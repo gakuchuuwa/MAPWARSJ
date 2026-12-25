@@ -159,24 +159,10 @@ export function moveClassForHeroKey(heroKey: string): 'CAVALRY' | 'INFANTRY' | '
 // 🔴 [2026-11-07 主人定「用乱入者VS维序者」] 玩家默认称呼改为「乱入者」，战术模式敌方对峙代表为「维序者」
 export const PLAYER_HERO_NAME = '乱入者';
 export const ORDER_KEEPER_NAME = '维序者';
-/**
- * 出生据点：**君士坦丁堡**（博斯普鲁斯海峡畔）。
- *  🔴 [2026-11-25 主人令「把玩家的开局出现地改为君士坦丁堡附近」] 历史模式（开局默认模式）起点固定在此。
- *     沿革：长安（2026-09-15）→ 君士坦丁堡（2026-11-14 上午）→ 阿达纳（2026-11-14 下午）→ 君士坦丁堡（2026-11-25）。
- *     镜头同源：`GameApp.setupPlayer()` 用它做 `setView`，
- *     改这一个常量，玩家出生点与开局画面一起走，不要再各写一份坐标。
- */
-export const PLAYER_START_CITY_ID = 'city_junshitandingbao';
+/** 历史模式人物与开局镜头共用长安据点。 */
+export const PLAYER_START_CITY_ID = 'city_changan';
 
-/**
- * 出生点相对出生据点的**偏移**（度）。
- *
- * 🔴 [2026-11-25 主人令「开局，你把玩家放到君士坦丁堡，不要总是找不到路」]
- *     改为 `{ lat: 0, lng: 0 }`，直接落在君士坦丁堡据点本身（`41.01N, 28.97E`）。
- *     原偏移 `{ lat: -0.025017, lng: 0.209539 }` 位于博斯普鲁斯海峡东岸（城东 18 公里），
- *     入路寻路到西岸君士坦丁堡节点时因直线横穿海峡被 `straightCrossesSea` 拦截，导致开局「无路可达」；
- *     直接落城点（距离 0 km）后直接命中君士坦丁堡路网节点（4 陆路 + 6 海路），永不丢路。
- */
+/** 零偏移，直接落在据点路网节点上。 */
 export const PLAYER_START_OFFSET = { lat: 0, lng: 0 };
 
 /** 单骑行军速度倍率（相对军团统一行军速度） */

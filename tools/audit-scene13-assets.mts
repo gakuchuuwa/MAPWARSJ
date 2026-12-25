@@ -15,13 +15,14 @@
  *
  * 跑法：npx tsx tools/audit-scene13-assets.mts
  */
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 
 let fail = 0;
 const ok = (m: string) => console.log(`  ✅ ${m}`);
 const bad = (m: string) => { console.log(`  🔴 ${m}`); fail++; };
 
-const SRC = readFileSync('src/ui/Scene13WarLayer.ts', 'utf8');
+// 战斗层拆成了主文件 ＋ scene13/*.ts，函数在哪个文件都要查得到
+const SRC = ['src/ui/Scene13WarLayer.ts', ...readdirSync('src/ui/scene13').filter((f) => f.endsWith('.ts')).map((f) => `src/ui/scene13/${f}`)].map((f) => readFileSync(f, 'utf8')).join('\n');
 
 console.log('比例（与 DE 一致）：');
 const px = Number(/const UNIT_PX = (\d+)/.exec(SRC)?.[1] ?? 0);
@@ -30,7 +31,7 @@ if (px !== 64) {
 } else ok('UNIT_PX=64 → 单位缩放 1.00，与建筑同为 DE 原生尺寸');
 
 // 建筑必须保持 1:1（源宽高 = 目标宽高），否则比例又错开
-if (!/drawImage\(na\.img, sx, 0, sw, sh, s\.x - m\.anchor_x, drawY - m\.anchor_y, sw, sh\)/.test(SRC)) {
+if (!/drawImage\(img, sx, sy, sw, sh, s\.x - m\.anchor_x, drawY - m\.anchor_y, sw, sh\)/.test(SRC)) {
     bad('建筑不再是 1:1 原尺寸绘制 —— 与 UNIT_PX 的比例基准对不上了');
 } else ok('建筑仍为 1:1 原尺寸绘制');
 
@@ -49,15 +50,16 @@ if (existsSync(milMeta) && existsSync(casMeta)) {
 }
 
 console.log('\n进场加载阻塞：');
-if (!/const blocking = slot === 'move' \|\| slot === 'atk';/.test(SRC)) {
+if (!/const blocking = slot === 'move' \|\| slot === 'atk' \|\| this\.assetsReadyOnce;/.test(SRC)) {
     bad("没有按动作组分批 —— 六组全阻塞会让进场冻住（实测中位 7.3s）");
-} else ok('只有 move/atk 计入 pending（其余异步不冻画面）');
+} else ok('开场只有 move/atk 计入 pending（其余异步不冻画面）');
 
 // pending 增减必须配对走 inc，漏一处会永久卡死（pending 归不了零 → tick 永远 return）
 const incs = (SRC.match(/this\.pending \+= inc/g) ?? []).length;
-const decs = (SRC.match(/this\.pending -= inc/g) ?? []).length;
-if (incs === 0 || decs < 3) bad(`pending 增减没走 inc（+${incs} / -${decs}）—— 漏一处就永久卡死`);
-else ok(`pending 增减配对（+${incs} 处 / -${decs} 处，含 onload/onerror/catch）`);
+const decs = (SRC.match(/^(?!\s*\*).*this\.pending -= inc/gm) ?? []).length;   // 注释里提到的不算
+const inFinally = /finally[\s\S]{0,400}?if \(gen === this\.assetGen\) this\.pending -= inc/.test(SRC);
+if (incs === 0 || decs !== incs || !inFinally) bad(`pending 增减没配对（+${incs} / -${decs}，走 finally：${inFinally}）—— 漏一处就永久卡死`);
+else ok(`pending 增减配对（+${incs} / -${decs}，减在 finally 里，成功失败都会走到）`);
 // ⚠️ 判据只针对**单位精灵那段**（用 inc 的那个循环）。别处的裸 pending++/-- 是各自配对的：
 //    loadDynMeta（每兵种 1 次 DE meta）、抛射物预载、特效加载 —— 那三组量小且必须阻塞，不是 bug。
 //    第一版判据写成「全文件不得有裸 pending--」，把它们全误报了。
@@ -74,9 +76,9 @@ console.log('\n跨战斗缓存：');
 if (!/const CLEAN_CACHE = new Map<string, HTMLImageElement>/.test(SRC)) {
     bad('缺 CLEAN_CACHE —— 每场都要重新 HTTP + 抠绿 + 两次解码');
 } else ok('CLEAN_CACHE 存已解码 Image（模块级，bank 清空不影响）');
-const cap = Number(/const CLEAN_CACHE_MAX = (\d+)/.exec(SRC)?.[1] ?? 0);
+const cap = /const CLEAN_CACHE_MAX_BYTES = ([\d_* ]+)/.exec(SRC)?.[1]?.trim();
 if (!cap) bad('CLEAN_CACHE 没有上限 —— 会无限吃内存');
-else ok(`CLEAN_CACHE 上限 ${cap} 张（超了按插入序淘汰）`);
+else ok(`CLEAN_CACHE 上限 ${cap} 字节（超了先丢最旧的）`);
 
 if (fail) { console.log(`\n🔴 ${fail} 项不符`); process.exit(1); }
 console.log('\n✅ 全部符合');

@@ -6,13 +6,9 @@
  *   用来表示「这里没有势力」（无武将、也没有史实归属）。
  *
  *   表现口径（2026-11-20 主人令「前550年，所有没有势力的据点，看文化，用文化旗帜」）：
- *   · 旗面不挂势力色，贴**该据点建筑文化**的文化符号（见 `CityAssetManager.isCultureFallbackFlag`）；
+ *   · 旗形、旗色、图案都按**该据点建筑文化**（见 `CityAssetManager.cityFlagClass`）；
  *   · 不征兵、不出征、不能作为交战方势力；
  *   · 势力名统一显示「无主」（`FactionManager.getFactionName`）。
- *
- * ⚠️ 旧「叛军无字随机旗」（S10QZ 7–58，`.flag-rebel-*`）已不再使用；相关素材与
- *    `CityAssetManager` 里的旧代码保留只为兼容旧存档，勿再往新逻辑里接。
- *    旧占位势力 `panjun`（势力名「起义」）已于 2026-10-25 删除。
  *
  * 用法：需要判断「这是不是无主据点」时一律调 `isBlankRebelFaction()`，不许在各处再写 `=== 'panshu'`。
  */

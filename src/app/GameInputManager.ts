@@ -156,7 +156,7 @@ export class GameInputManager {
                     break;
                 case 'h':
                     // Reset Camera / Help
-                    this.map.flyTo({ lat: 34.5, lng: 112.5 }, 2, { zoom: 6 });
+                    this.map.flyTo({ lat: 34.5, lng: 112.5 }, 2);
                     break;
             }
 

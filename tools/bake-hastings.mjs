@@ -197,6 +197,19 @@ for (let y = 0; y < SIZE; y++) for (let x = 0; x < SIZE; x++) {
 }
 
 // ── 输出 ────────────────────────────────────────────────────
+// ── 营盘：攻方军营的踩实土地面 ───────────────────────────────
+// 营地由引擎按出兵口排布，实测中排出兵口格心在 (59.5, 111.6)；围栏整圈约 10×11.6 格。
+// 这里把这一块菱形铺成 Dirt 3（踩实的干土），与参考图营内黄土一致；营盘里不再留树与草簇。
+// ⚠️ 坐标系：烘焙数组是「转置前」布局，引擎 transposeMapData 后 运行期格 (gx,gy) = 烘焙格 (x=gy, y=gx)。
+//    实测营心运行期格 (59.5, 111.6) ⇒ 烘焙格 (x=111.6, y=59.5)。
+const CAMP = { x: 111.6, y: 59.5, rx: 5.8, ry: 5.2 };
+const inCamp = (x, y) => Math.abs(x + 0.5 - CAMP.x) / CAMP.rx + Math.abs(y + 0.5 - CAMP.y) / CAMP.ry <= 1;
+for (let y = 0; y < SIZE; y++) for (let x = 0; x < SIZE; x++) if (inCamp(x, y)) terrain[y * SIZE + x] = T.dirt;
+
+for (let k = objects.length - 1; k >= 0; k--) {
+  const o = objects[k];
+  if (inCamp(Math.floor(o.x), Math.floor(o.y))) objects.splice(k, 1);
+}
 const map = {
   header: {
     formatVersion: 1,
@@ -222,6 +235,7 @@ const map = {
 const out = new URL('../public/battlefields/site_bf_fcam7_3.json', import.meta.url);
 fs.writeFileSync(out, JSON.stringify(map));
 
+
 const hist = {};
 for (const t of terrain) hist[t] = (hist[t] || 0) + 1;
 const pct = (n) => (100 * n / (SIZE * SIZE)).toFixed(1) + '%';
@@ -229,6 +243,10 @@ console.log(`高程 ${hmin.toFixed(1)}–${hmax.toFixed(1)} m（原始 ${h0min.t
 console.log(`森林 ${pct(woodCells)} · 灌丛 ${pct(scrubCells)} · 湿地 ${pct(marshCells)} · 物件 ${objects.length}`);
 console.log('地形分布', Object.entries(hist).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k}:${pct(v)}`).join(' '));
 console.log('写入', out.pathname);
+
+
+
+
 
 
 

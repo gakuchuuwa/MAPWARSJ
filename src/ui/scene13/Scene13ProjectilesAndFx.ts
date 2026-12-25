@@ -431,7 +431,7 @@ export const PROJ_ARC_RATIO: Record<string, number> = {
     PROJ_WAR_WAGON: 0.05,      // DE 高丽战车弹丸 0.05 ✓（原值就对）
     PROJ_HELEPOLIS: 0.01,      // DE 攻城塔弹丸 0.01 ✓（原值就对）
     PROJ_GUNPOWDER: 0.05,      // DE Projectile Gunpowder (Primary) 0.05 ✓（原值就对）
-    PROJ_FIRE_LANCER: 0.55,    // 🔴 DE Projectile Rocket Cart = **0.55**（原写 0.05，差 11 倍 ✗ 已改正）
+    PROJ_FIRE_LANCER: 0.05,    // 🔴 [2026-12-07 修] 火矛手短程火铳是平直火药弹，与 PROJ_GUNPOWDER 同档（原误写火箭车 0.55 高抛弧）
     PROJ_HUSSITE_WAGON: 0.05,  // DE 0.05 ✓
     /* 🔴 [2026-09-17 主人报障「手推炮的炮弹在空中的轨迹会飘」→「请全部修复」] 0.04 → 0.15。
      * 病根是**参数与设计意图自相矛盾**：本弹丸被列在 PROJ_HIGH_ARC 里（注释写着「炮弹/手榴弹/投石：
@@ -552,6 +552,7 @@ export const FIREARM_TYPES = new Set([
 export const PROJ_ANGLE_OFFSET: Record<string, number> = {
     PROJ_SHOT: Math.PI / 2,
     PROJ_GUNPOWDER: Math.PI / 2,
+    PROJ_FIRE_LANCER: Math.PI / 2,
     PROJ_FIRE: Math.PI / 4,    // 猛火油柜喷火：素材等轴测斜 45°，补偿 π/4 使火舌正向水平喷射
     FLAMETHROWER_FLAME: Math.PI / 4,   // 希腊火：同一套火焰素材，同样斜 45°
 };
@@ -606,8 +607,8 @@ export const PROJ_SPEED_PX: Record<string, number> = Object.fromEntries(Object.e
     // 火枪弹必须近乎瞬达：旧值 300px/s，满射程 280px 要飞约 0.93s，视觉像弹丸飘行。
     // 提至 1200px/s 后满射程约 0.23s，与上方 PROJ_DUR 的 0.22s 演出尺度一致。
     PROJ_GUNPOWDER: 30 * 40,
-    PROJ_FIRE_LANCER: 7.5 * 40,
-    PROJ_HUSSITE_WAGON: 7 * 40,
+    PROJ_FIRE_LANCER: 24 * 40,
+    PROJ_HUSSITE_WAGON: 26 * 40,
     // 手推攻城火炮/榴弹炮炮弹（DE: BCANN id36 / HOUFNICE id1709 → Projectile Bombard Cannon id368）。
     // 🔴 [2026-09-15 核对 DE 本体 dat 后改准] 原注释两个数字都是错的：写「满射程 560px 要飞 3.5s」，
     //    但 560 是 bombard_cannon 的**视野**（SIGHT_MAP），射程是 480px = 12 格；3.5s 则是
@@ -722,6 +723,8 @@ export const FX_CFG: Record<string, { path: string; dirs: number }> = {
     FX_FIRE_ROOF: { path: 'FIRE/FIRE_ROOFEDGE', dirs: 1 },
     FX_FIRE_LARGE: { path: 'FIRE/FIRE_LARGE', dirs: 1 },
     FX_FIRE_LARGE_R: { path: 'FIRE/FIRE_LARGE_RIGHT', dirs: 1 },
+    // 夜里火把、城头火盆上的小火苗
+    FX_FIRE_TORCH: { path: 'FIRE/FIRE_TORCH', dirs: 1 },
 };
 /**
  * 特效缩放（DE 原生像素 → 13 的 UNIT_PX=50 尺度）。

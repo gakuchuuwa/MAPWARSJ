@@ -3,7 +3,7 @@
  * 跑法：node tools/chronicle/audit-gg-chapter-content.mjs 1 2 3
  */
 import fs from 'node:fs';
-const R = 'C:/MAPWARSJ/剧本模式/';
+const R = 'D:/MAPWARSJ/剧本模式/';
 const orig = Object.fromEntries(JSON.parse(fs.readFileSync(R + '02_播报文案/战争编年史_主线1022场合并战略播报_定稿_2026-11-15.json', 'utf8')).events.map((e) => [e.id, e]));
 const quota = Object.fromEntries(JSON.parse(fs.readFileSync(R + '02_播报文案/编年史主线1022场_史实日期表_2026-11-16.json', 'utf8')).map((r) => [r.id, r]));
 const D = { 〇: 0, 零: 0, 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 };

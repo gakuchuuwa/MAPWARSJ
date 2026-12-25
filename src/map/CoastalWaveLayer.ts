@@ -1,4 +1,5 @@
 import L from 'leaflet';
+import { STRATEGIC_MAX_ZOOM } from '../config/StrategicView';
 import { perfDoctor } from '../debug/PerfDoctor';
 import type { RiverOverlayLayer } from './RiverOverlayLayer';
 import { getSeaStormWaveBoostAt } from './WeatherLayer';
@@ -12,7 +13,6 @@ import { getSeaStormWaveBoostAt } from './WeatherLayer';
  */
 const PANE = 'coastalWavePane';
 const MIN_ZOOM = 7;
-const MAX_ZOOM = 12;
 const FRAME_MS = 1000 / 30;
 
 export class CoastalWaveLayer extends L.Layer {
@@ -107,7 +107,7 @@ export class CoastalWaveLayer extends L.Layer {
     private render(now: number): void {
         if (!this.map || !this.ctx || !this.riverLayer) return;
         const zoom = this.map.getZoom();
-        if (zoom < MIN_ZOOM || zoom > MAX_ZOOM) {
+        if (zoom < MIN_ZOOM || zoom > STRATEGIC_MAX_ZOOM) {
             this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
             return;
         }

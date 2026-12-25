@@ -641,7 +641,7 @@ body:has(.world-minimap:not(.is-collapsed)) #event-display.event-panel {
 
 /* 🔴 2026-09-16 主人定：军团面板与军情面板贴顶贴底不留缝隙，全屏毛玻璃透光，无需再截短 */
 /* 保留玩家面板避让 */
-body:has(#combat-ui-panel.is-battle-visible:not(.is-collapsed):not(.is-scene13)) #player-hero-panel {
+body:has(> #combat-ui-panel.is-battle-visible:not(.is-collapsed):not(.is-scene13)) #player-hero-panel {
     max-height: calc(100dvh - 330px);
 }
 

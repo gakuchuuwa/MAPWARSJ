@@ -1458,6 +1458,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "野战",
             "role": "attacker",
             "targetName": "小亚细亚西岸米卡列海角",
+            "chronicleCity": {
+                "cityId": "city_miletus",
+                "before": "aqimeinide",
+                "after": "aiaoniya"
+            },
             "routeVia": [
                 {
                     "name": "提洛",
@@ -5689,7 +5694,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 112.516479
                 },
                 {
-                    "name": "襄阳",
+                    "name": "鄢",
                     "lat": 32.01,
                     "lng": 112.12,
                     "leg": {
@@ -5780,7 +5785,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "新郑北郊韩国重镇华阳",
             "routeVia": [
                 {
-                    "name": "襄阳",
+                    "name": "鄢",
                     "lat": 32.01,
                     "lng": 112.12
                 },
@@ -7045,6 +7050,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "野战",
             "role": "attacker",
             "targetName": "蕲县故城南郊",
+            "chronicleCity": {
+                "cityId": "city_xucheng",
+                "before": "chuguo",
+                "after": "qin"
+            },
             "chronicleCitiesAfter": [
                 {
                     "cityId": "city_pengcheng",
@@ -13711,7 +13721,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "亚美尼亚高原战役",
+                    "name": "亚美尼亚高原",
                     "lat": 38,
                     "lng": 41.9,
                     "leg": {
@@ -15558,6 +15568,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "野战",
             "role": "attacker",
             "targetName": "清河清阳至魏郡馆陶",
+            "chronicleCity": {
+                "cityId": "city_daming",
+                "before": "tongma",
+                "after": "gengshi"
+            },
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []
@@ -20888,7 +20903,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "lng": 112.82
         },
         "leadGeneralId": "ruzhou_sunjian",
-        "leadFactionId": "han_d",
         "strategic": [
             "关东诸侯各自观望之际，长沙太守孙坚作为袁术前锋独力北上，连克南阳逼近洛阳，令董卓深感忌惮。公元一九一年春，董卓急遣大督护胡轸、骑督吕布与都督华雄自洛阳南出迎敌。然而西凉诸将内部猜忌不和，大军行至梁县阳人聚，军心已隐伏暗流。"
         ],
@@ -20920,7 +20934,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": []
             },
             "chronicleFrom": "city_nanyang",
-            "leadFactionId": "han_d",
             "targetLat": 34.18,
             "targetLng": 112.82,
             "myTroops": 10000,
@@ -25139,7 +25152,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "lng": 39.02
         },
         "leadGeneralId": "paermila_gen_296",
-        "leadFactionId": "luoma_diguo",
         "strategic": [
             "埃德萨一战后，沙普尔一世挥师横扫叙利亚、奇里乞亚与卡帕多西亚，劫掠大批财宝与工匠，随后押运绵长辎重向东班师。然而罗马东方盟友帕尔米拉统帅奥登纳图斯已悄然集结轻骑与叙利亚乡兵，正紧盯波斯归师行踪，一场渡口突袭即将在幼发拉底河畔爆发。"
         ],
@@ -25167,7 +25179,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "role": "attacker",
             "targetName": "幼发拉底河中游渡津",
             "chronicleFrom": "city_tademoer",
-            "leadFactionId": "luoma_diguo",
             "targetLat": 35.95,
             "targetLng": 39.02,
             "myTroops": 12000,
@@ -28598,6 +28609,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "野战",
             "role": "attacker",
             "targetName": "冀州中山魏昌廉台",
+            "chronicleCity": {
+                "cityId": "city_zhongshan",
+                "before": "ranwei_d",
+                "after": "murong"
+            },
             "routeVia": [
                 {
                     "name": "保定",
@@ -29475,6 +29491,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "野战",
             "role": "attacker",
             "targetName": "河东襄陵",
+            "chronicleCity": {
+                "cityId": "city_linfen",
+                "before": "fushi",
+                "after": "murong"
+            },
             "routeVia": [
                 {
                     "name": "安邑",
@@ -30845,7 +30866,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 112.18,
             "myTroops": 20000,
             "enemyFactionId": "dongjin",
-            "enemyFactionName": "司马晋",
+            "enemyFactionName": "东晋",
             "enemyGeneralId": "dongjin_gen_370",
             "enemyTroops": 20000,
             "introLines": []
@@ -31025,7 +31046,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 112.15,
             "myTroops": 20000,
             "enemyFactionId": "dongjin",
-            "enemyFactionName": "司马晋",
+            "enemyFactionName": "东晋",
             "enemyGeneralId": "dongjin_gen_373",
             "enemyTroops": 20000,
             "introLines": []
@@ -32855,6 +32876,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "野战",
             "role": "attacker",
             "targetName": "潘诺尼亚萨瓦河流域内达奥河",
+            "chronicleCity": {
+                "cityId": "city_sirmium",
+                "before": "xiongren",
+                "after": "gepids"
+            },
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []
@@ -33984,6 +34010,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "野战",
             "role": "attacker",
             "targetName": "河北平原博野白牛逻",
+            "chronicleCity": {
+                "cityId": "city_zhongshan",
+                "before": "tuoba",
+                "after": "liuzhen"
+            },
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []
@@ -38156,6 +38187,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "野战",
             "role": "attacker",
             "targetName": "洺州洺水南岸",
+            "chronicleCity": {
+                "cityId": "city_handan",
+                "before": "handong",
+                "after": "tang"
+            },
             "routeVia": [
                 {
                     "name": "武牢",
@@ -56411,6 +56447,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "野战",
             "role": "attacker",
             "targetName": "亚美尼亚高原加尔尼山谷",
+            "chronicleCity": {
+                "cityId": "city_ailiwen",
+                "before": "gelujiya",
+                "after": "huarazim"
+            },
             "routeVia": [
                 {
                     "name": "纳希切万",
@@ -58414,6 +58455,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "野战",
             "role": "attacker",
             "targetName": "江南东路池州铜陵丁家洲江面",
+            "chronicleCity": {
+                "cityId": "city_datong2",
+                "before": "song",
+                "after": "yuan_d"
+            },
             "routeVia": [
                 {
                     "name": "浔阳",
@@ -65719,9 +65765,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "lng": 127.95
         },
         "leadGeneralId": "sambyeol_lishunchen",
-        "leadFactionId": "ming_d",
         "strategic": [
-            "壬辰战局步入尾声，日本侵朝诸将奉密令全线撤军回国，西路日军被死死困于顺天倭城，急向泗川求援。公元一五九八年冬，朝鲜三道水军统制使李舜臣与明朝水师提督陈璘合兵一处，共举大明战旗自古今岛出航，抢先潜伏于庆尚道露梁海峡，静候前来接应的岛津义弘船队。"
+            "壬辰战局步入尾声，日本侵朝诸将奉密令全线撤军回国，西路日军被死死困于顺天倭城，急向泗川求援。公元一五九八年冬，朝鲜三道水军统制使李舜臣与明朝水师提督陈璘合兵一处，自古今岛出航，抢先潜伏于庆尚道露梁海峡，静候前来接应的岛津义弘船队。"
         ],
         "tactical": [
             "岛津义弘率萨摩船队乘夜驶入露梁海峡，企图接应顺天倭城的小西行长突围。李舜臣与明军水师提督陈璘预先在海峡两侧港湾设伏，子夜时分合兵封锁海峡东西出口，以虎蹲炮、佛郎机与延烧火箭夹击日舰。明将邓子龙跃上先导战船冲阵，李舜臣亦督舰紧逼，夜海火光冲天。"
@@ -65768,7 +65813,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 }
             },
             "chronicleFrom": "city_gogeumdo",
-            "leadFactionId": "ming_d",
             "targetLat": 34.62,
             "targetLng": 127.95,
             "myTroops": 20000,

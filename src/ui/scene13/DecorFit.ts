@@ -185,7 +185,7 @@ export function groundDecorTable(): Readonly<Record<string, GroundDecorSet>> {
 // 🔴 候选池只放外观确认过的贴图。fm2/o_rd3/rm2/gr8 这些没看过的一律不用。
 // 🔴 pm1/pm2（牧场）不进这张表——它们只在攻城战出现，走另一条线。
 // 🔴 雪地（snd/sno/sn2/snf）不在这里：DE 冬季地面就是「雪 + 露土枯草斑块」，
-//    那个高对比是**有意的**，由 buildGroundVariation 的 isWinterSnow 分支单独管。
+//    那个高对比是**有意的**，晋级赛由 Scene13DeGroundMix 的雪地铺法单独管。
 
 const GROUND_VARIATION_BY_BASE: Readonly<Record<string, readonly string[]>> = {
     des:               ['gr5', 'ds2', 'pal1'],          // DE PH_AFRICAN / AFROTROPICAL: Dirt(6) + Savannah(41) + Dirt2(11) + Cracked(45)

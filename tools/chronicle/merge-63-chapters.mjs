@@ -11,7 +11,7 @@
  */
 import fs from 'node:fs';
 const DRY = process.argv.includes('--dry');
-const R = 'C:/MAPWARSJ/剧本模式/';
+const R = 'D:/MAPWARSJ/剧本模式/';
 const LIB = R + '01_事件与故事/战争事件编年史_全二十四卷_前550至1870年_2526场纯史实引擎全库.json';
 const OUT = R + '02_播报文案/战争编年史_主线63章_定稿_2026-11-16.json';
 const split = JSON.parse(fs.readFileSync(R + '99_GG任务与交付/主线63章切分表_2026-11-16.json', 'utf8'));

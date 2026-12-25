@@ -60,6 +60,8 @@ export class SpriteTinter {
     // 缓存染色后的精灵图，避免每帧重复处理
     // Key: `${originalSrc}_${factionId}`；mask 染色的 key 前缀 `mask:` 区分
     private static tintedSpriteCache: Map<string, TintedSprite> = new Map();
+    /** 染色图 → 它是从哪张原图染来的（判断是不是借来的，见 borrowedSheetOf） */
+    private static tintedFrom = new WeakMap<TintedSprite, string>();
     /**
      * 染色图缓存**字节**预算。
      *
@@ -122,11 +124,14 @@ export class SpriteTinter {
      * 获取染色后的精灵图
      * @param originalSprite 原始精灵图
      * @param factionId 势力ID
-     * @returns 染色后的精灵图（如果不需要染色则返回原图）
+     * @param allowBorrow 这张还没染好时，能不能先借同兵种另一张染好的顶上（只有逐帧绘制能借，存进素材库的不能）
+     * @returns 染色后的精灵图（如果不需要染色则返回原图）。
+     *   🔴 可能是借来的另一张图，动作、朝向、帧框都不同：切图前必须问 borrowedSheetOf。
      */
     public static getTintedSprite(
         originalSprite: HTMLImageElement,
-        factionId: string
+        factionId: string,
+        allowBorrow = true
     ): TintedSprite {
         // 检查是否需要染色
         if (!FactionTintSystem.shouldTint(factionId)) {
@@ -149,7 +154,17 @@ export class SpriteTinter {
             return this.getLuminanceTinted(originalSprite, factionId, tintColor, tintHex);
         }
         const maskSrc = sourceUrl.replace(/\.png$/, '.pc.png');
-        return this.getMaskTinted(originalSprite, maskSrc, factionId, tintColor, tintHex, dir);
+        return this.getMaskTinted(originalSprite, maskSrc, factionId, tintColor, tintHex, dir, allowBorrow);
+    }
+
+    /**
+     * getTintedSprite 给的是借来的图时，返回那张图的路径；不是借的返回 null。
+     * 🔴 [2026-12-24] 借来的图必须按它自己的帧框切（LegionPhalanxDrawer.borrowedFrame），
+     *    按原动作的格子切会切出半个人、孤零零的矛尖。
+     */
+    public static borrowedSheetOf(originalSprite: HTMLImageElement, tinted: TintedSprite): string | null {
+        const from = this.tintedFrom.get(tinted);
+        return from && from !== ((originalSprite as any).sourceUrl || originalSprite.src) ? from : null;
     }
 
     /** 同一「图 × 势力」的**在途染色**去重表（见 getTintedSpriteReady 的说明）。 */
@@ -255,6 +270,7 @@ export class SpriteTinter {
             // 可直接 drawImage 的位图，不再经历 PNG 编码 → 图片解码往返。
             const image = Object.assign(bitmap, { naturalWidth: bitmap.width, naturalHeight: bitmap.height,
                 complete: true as const, src: '' });
+            this.tintedFrom.set(image, source);
             this.tintedCachePut(key, image);
             return this.tintedSpriteCache.get(key) ?? image;
         } finally {
@@ -357,7 +373,8 @@ export class SpriteTinter {
         originalSprite: HTMLImageElement,
         factionId: string
     ): Promise<TintedSprite> {
-        let tinted = await this.scheduleTint(() => this.getTintedSprite(originalSprite, factionId));
+        // 结果会被长期存进素材库，不许借别的动作的图
+        let tinted = await this.scheduleTint(() => this.getTintedSprite(originalSprite, factionId, false));
         if (!FactionTintSystem.shouldTint(factionId)) return tinted;
 
         const sourceUrl: string = (originalSprite as any).sourceUrl || originalSprite.src;
@@ -375,7 +392,7 @@ export class SpriteTinter {
                 });
             }
             // 遮罩成功则生成精确玩家色；确认不存在则在这里稳定回退亮度染色。
-            tinted = await this.scheduleTint(() => this.getTintedSprite(originalSprite, factionId));
+            tinted = await this.scheduleTint(() => this.getTintedSprite(originalSprite, factionId, false));
         }
 
         // 同步绘制入口在编码中返回原图；战术素材库必须等最终染色图解码完成。
@@ -513,7 +530,8 @@ export class SpriteTinter {
     }
 
     /**
-     * 查找同兵种已为该势力染好色的任意帧（作为遮罩加载中的安全过渡，杜绝闪灰原色）
+     * 查找同兵种已为该势力染好色的另一张图（作为遮罩加载中的安全过渡，杜绝闪灰原色）。
+     * 先挑同朝向的，再挑最近用过的：看上去就是上一个动作多停了一瞬。活人不借阵亡图。
      */
     private static findExistingTintedForUnit(
         sourceUrl: string,
@@ -523,15 +541,22 @@ export class SpriteTinter {
         const lastSlash = sourceUrl.lastIndexOf('/');
         if (lastSlash === -1) return null;
         const dir = sourceUrl.slice(0, lastSlash + 1);
+        const prefix = `mask:de:${dir}`;
         const suffix = `_${factionId}_${tintHex ?? 'raw'}`;
+        const wantDeath = sourceUrl.startsWith('death_', lastSlash + 1);
+        const facing = sourceUrl.slice(sourceUrl.lastIndexOf('_'));   // 「_3.png」
+        let best: TintedSprite | null = null;
+        let bestScore = 0;
+        // Map 按最近使用排序（touchTinted），同分取后面的 = 最近用过的
         for (const [key, sprite] of this.tintedSpriteCache.entries()) {
-            if (key.startsWith(`mask:de:${dir}`) && key.endsWith(suffix)) {
-                if ((sprite as any).complete && ((sprite as any).naturalWidth > 0 || (sprite as any).width > 0)) {
-                    return sprite;
-                }
-            }
+            if (!key.startsWith(prefix) || !key.endsWith(suffix)) continue;
+            if (!(sprite as any).complete || !((sprite as any).naturalWidth > 0 || (sprite as any).width > 0)) continue;
+            const isDeath = key.startsWith('death_', prefix.length);
+            if (isDeath && !wantDeath) continue;
+            const score = 1 + (key.endsWith(facing + suffix) ? 1 : 0) + (isDeath ? 2 : 0);
+            if (score >= bestScore) { best = sprite; bestScore = score; }
         }
-        return null;
+        return best;
     }
 
     private static getMaskTinted(
@@ -540,7 +565,8 @@ export class SpriteTinter {
         factionId: string,
         tint: TintColor,
         tintHex: string | null,
-        dir = ''
+        dir = '',
+        allowBorrow = true
     ): TintedSprite {
         // 🔴 [2026-08-30 修 13 卡顿·堆撞 4GB 天花板] key 必须用**源路径**，不能用 sprite.src。
         //    13 的素材经抠绿后 src 是 data URL，实测单张 **0.81MB**（576 张共 468MB）。
@@ -559,7 +585,9 @@ export class SpriteTinter {
 
         // 战术异步请求已接管同一张图，不让战略绘制入口重复在主线程染一次；在途期间先借同兵种已染好的帧（不闪灰）。
         if (this.workerTintKeys.has(cacheKey)) {
-            return this.findExistingTintedForUnit((sprite as any).sourceUrl || sprite.src, factionId, tintHex) ?? sprite;
+            return (allowBorrow
+                ? this.findExistingTintedForUnit((sprite as any).sourceUrl || sprite.src, factionId, tintHex)
+                : null) ?? sprite;
         }
 
         const maskState = this.maskCache.get(maskSrc);
@@ -584,7 +612,7 @@ export class SpriteTinter {
             //    超了且同兵种已有染好的帧 → 这张交 Worker 后台染，先借那一帧（不闪灰）。没有可借的照旧同步染。
             const now = performance.now();
             if (now - this.syncTintWindowAt > 16) { this.syncTintWindowAt = now; this.syncTintSpentMs = 0; }
-            if (this.syncTintSpentMs >= this.SYNC_TINT_BUDGET_MS) {
+            if (allowBorrow && this.syncTintSpentMs >= this.SYNC_TINT_BUDGET_MS) {
                 const borrow = this.findExistingTintedForUnit((sprite as any).sourceUrl || sprite.src, factionId, tintHex);
                 if (borrow) {
                     void this.getTintedSpriteReady(sprite, factionId).catch(() => { /* 下一帧回到同步路径重试 */ });
@@ -593,6 +621,7 @@ export class SpriteTinter {
             }
             const tinted = this.applyMaskTint(sprite, maskState, tint, maskSrc);
             this.syncTintSpentMs += performance.now() - now;
+            this.tintedFrom.set(tinted, (sprite as any).sourceUrl || sprite.src);
             this.tintedCachePut(cacheKey, tinted);
             return tinted;
         }
@@ -616,11 +645,10 @@ export class SpriteTinter {
             m.src = maskSrc;
             this.maskCachePut(maskSrc, m);
         }
-        // 🔴 [2026-09-27 杜绝闪灰] 遮罩在途中：优先返回同兵种已染好势力的任意帧，绝不呈现未染色的灰色占位原图！
+        // 🔴 [2026-09-27 杜绝闪灰] 遮罩在途中：优先返回同兵种已染好势力的另一张图，绝不呈现未染色的灰色占位原图！
+        if (!allowBorrow) return sprite;
         const sourceUrl: string = (sprite as any).sourceUrl || sprite.src;
-        const existing = this.findExistingTintedForUnit(sourceUrl, factionId, tintHex);
-        if (existing) return existing;
-        return sprite;
+        return this.findExistingTintedForUnit(sourceUrl, factionId, tintHex) ?? sprite;
     }
 
     /**

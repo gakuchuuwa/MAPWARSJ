@@ -24,10 +24,10 @@ const SRC = readFileSync('src/sea/SeaRouteEditor.ts', 'utf8');
 
 // ── ① 编辑器必须读合并版 ──
 console.log('数据源接线：');
-if (!/assets\/sea_routes_combined\.geojson/.test(SRC)) {
+if (!/data\/sea_routes_combined\.geojson/.test(SRC)) {
     bad('SeaRouteEditor 没有读 sea_routes_combined.geojson');
 } else ok('SeaRouteEditor 读的是合并版');
-if (/fetch\(`\$\{basePath\}assets\/sea_routes\.geojson`\)/.test(SRC)) {
+if (/fetch\([^)]*\/sea_routes\.geojson/.test(SRC)) {
     bad('又切回了旧的 sea_routes.geojson（现代渡轮 + 图碎成 152 块）');
 }
 

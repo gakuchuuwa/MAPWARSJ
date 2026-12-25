@@ -1,8 +1,12 @@
-/** zoom = 7：仅势力色，隐藏据点（zoom 6 见 REGION_BOUNDARY_ZOOM，不显示势力色） */
+export const STRATEGIC_MIN_ZOOM = 5;
+export const STRATEGIC_MAX_ZOOM = 13;
+
+/** zoom ≤ 7：宏观视图（柔边势力晕染 + 大国号 + 重点据点；隐藏军队/树木/道路/微据点） */
 export const FACTION_ONLY_MAX_ZOOM = 7;
 
-/** zoom ≤ 7：宏观视图（zoom 8 起显示军团/道路/河流） */
+/** zoom ≤ 7：宏观视图；zoom 8 为淡出过渡层；zoom 9–13 为纯净写实战略沙盘 */
 export const MACRO_VIEW_MAX_ZOOM = 7;
+export const MACRO_FADE_ZOOM = 8;
 
 /** zoom = 6：文化区界城环线（RegionBoundaryLayer） */
 export const REGION_BOUNDARY_ZOOM = 6;
@@ -36,14 +40,17 @@ export const MACRO_HIDDEN_INFRA_PANES = [
     'unitsPane',
     'unitsLowPane',
     'effectsPane',
-    'riverPane',
     'vectorRiverPane',
     'treePane',
+    'monumentPane',
+    'battlefieldPane',
+    'battlefieldLabelPane',
 ] as const;
 
 /** 仅 zoom ≤ 7 时额外隐藏据点与城名 */
 export const FACTION_ONLY_HIDDEN_PANES = [
     'cityGroundPane',
     'cityPane',
+    'cityFlagPane',
     'labelsPane',
 ] as const;

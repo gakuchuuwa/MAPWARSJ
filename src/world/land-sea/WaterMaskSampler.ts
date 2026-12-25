@@ -127,17 +127,23 @@ export class WaterMaskSampler {
      * 瓦片未缓存时返回 null（调用方据此回退到海拔判据）并触发后台拉取。
      */
     isWaterSync(lat: number, lng: number, zoom = DEM_ZOOM): boolean | null {
+        return this.sampleWaterSync(lat, lng, zoom) ?? null;
+    }
+
+    /** 批量采样逐点查一次。undefined 表示待加载，null 表示坏瓦片或失败冷却。 */
+    sampleWaterSync(lat: number, lng: number, zoom = DEM_ZOOM): boolean | null | undefined {
         const { tileX, tileY, pixelX, pixelY } = latLngToTilePixel(lat, lng, zoom);
         const key = tileCacheKey(zoom, tileX, tileY);
-        if (!this.cache.has(key)) {
-            void this.ensureTile(zoom, tileX, tileY);
-            return null;
-        }
         const mask = this.cache.get(key);
-        this.touchCache(key);
-        // 已缓存但为 null = 坏瓦片，判定不可用 → 让调用方回退海拔
-        if (!mask) return null;
-        return mask[pixelY * TERRARIUM_TILE_SIZE + pixelX] === 1;
+        if (mask !== undefined) {
+            this.touchCache(key);
+            return mask === null ? null : mask[pixelY * TERRARIUM_TILE_SIZE + pixelX] === 1;
+        }
+        if (this.pending.has(key)) return undefined;
+        const failedTs = this.failedAt.get(key);
+        if (failedTs !== undefined && Date.now() - failedTs < TILE_RETRY_COOLDOWN_MS) return null;
+        void this.ensureTile(zoom, tileX, tileY);
+        return this.pending.has(key) ? undefined : null;
     }
 
     /**

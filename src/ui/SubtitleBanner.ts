@@ -79,7 +79,7 @@ export class SubtitleBanner {
                     box-sizing: border-box;
                 }
                 ${isEditor ? '' : `
-                body:has(#combat-ui-panel.is-battle-visible:not(.is-collapsed), #combat-ui-panel.is-scene13) #${BANNER_ID} {
+                body:has(> #combat-ui-panel.is-battle-visible:not(.is-collapsed), > #combat-ui-panel.is-scene13) #${BANNER_ID} {
                     bottom: clamp(46px, 7.8vh, 84px);
                 }`}
                 /* 顶部与底部的微金流光饰线 */

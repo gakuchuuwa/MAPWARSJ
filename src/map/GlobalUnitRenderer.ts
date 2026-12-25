@@ -1,10 +1,16 @@
 import { drawUnitLabel, type UnitLabelStyle } from './UnitLabelCache';
+import { CinemaMode } from '../ui/CinemaMode';
 
 /** 军团标签三行字的样式（与 2026-11-09 之前逐行设到 ctx 上的值完全一致） */
 const LABEL_STYLE_GENERAL: UnitLabelStyle = { id: 'gen', font: 'bold 13px Arial', stroke: 'black', lineWidth: 3, fill: '#00FFFF' };
 const LABEL_STYLE_NAME: UnitLabelStyle = { id: 'name', font: 'bold 13px Arial', stroke: 'rgba(0, 0, 0, 0.85)', lineWidth: 3, fill: '#ffffff' };
 const LABEL_STYLE_PLAYER_NAME: UnitLabelStyle = { id: 'pname', font: "bold 13px 'Noto Serif SC', 'SimSun', serif", stroke: 'rgba(0, 0, 0, 0.85)', lineWidth: 3, fill: '#ffd27a' };
 const LABEL_STYLE_TROOPS: UnitLabelStyle = { id: 'troops', font: 'bold 12px Arial', stroke: 'black', lineWidth: 3, fill: '#ffd700' };
+
+/** 电影模式（?cinema=1 或 H 键）纪录片风宋楷衬线铭牌样式 */
+const CINEMA_LABEL_STYLE_GENERAL: UnitLabelStyle = { id: 'cgen', font: "700 13px 'Noto Serif SC', 'Songti SC', SimSun, serif", stroke: 'rgba(14, 11, 8, 0.90)', lineWidth: 3.2, fill: '#f6ecd6' };
+const CINEMA_LABEL_STYLE_NAME: UnitLabelStyle = { id: 'cname', font: "500 11.5px 'Noto Serif SC', 'Songti SC', SimSun, serif", stroke: 'rgba(14, 11, 8, 0.88)', lineWidth: 2.8, fill: '#dcc598' };
+const CINEMA_LABEL_STYLE_TROOPS: UnitLabelStyle = { id: 'ctroops', font: "600 11px 'Noto Serif SC', 'Songti SC', SimSun, serif", stroke: 'rgba(14, 11, 8, 0.86)', lineWidth: 2.8, fill: '#cab48a' };
 import { PLAYER_FALLBACK_HERO_KEY } from '../player/PlayerConfig';
 import L from 'leaflet';
 import { GameMap } from './GameMap';
@@ -12,7 +18,7 @@ import { OrientationSystem } from '../core/OrientationSystem';
 import { GridSystem } from '../systems/GridSystem';
 import { MAP_LAYER_ZINDEX, MAP_PANES } from '../config/MapLayers';
 import { perfDoctor } from '../debug/PerfDoctor';
-import { strategicArmyScale } from './strategicSpriteScale';
+import { STRATEGIC_ARMY_SCALE } from './strategicSpriteScale';
 import { STRATEGIC_SPACING_Y } from '../config/LegionSpacing';
 import { isMacroMapZoom } from '../config/StrategicView';
 import { PlayerPhalanxDrawer } from './player/PlayerPhalanxDrawer'; // [NEW] Preload only
@@ -26,6 +32,7 @@ import {
 import { LegionFlagDrawer } from './legion/LegionFlagDrawer'; // [AI FLAG SYSTEM]
 import { navalHiddenUnitIds, navalSceneFlags } from '../naval/navalSceneState';
 import { ProjectileRenderer } from './ProjectileRenderer'; // [NEW] Arrow System
+import { WAR_TYPES } from '../data/WarTypes';
 import { BanditDrawer, BanditState } from './BanditDrawer';
 import { LegionType } from '../types/UnitTypes';
 
@@ -83,6 +90,7 @@ export interface IRenderable {
     isDestroyed: boolean;
     name?: string;
     generalId?: string;
+    worldSimGeneralName?: string;
 }
 
 export interface IAnimatedUnit extends IRenderable {
@@ -316,9 +324,8 @@ export class GlobalUnitRenderer {
         myDw: number,
         myDh: number,
     ): { cityPt: L.Point; minDist: number } | null {
-        const zoom = this.map.getZoom();
         const cityPt = this.map.latLngToContainerPoint([city.latitude, city.longitude]);
-        const halfW = getSiegeCityScreenWidthPx(zoom) / 2;
+        const halfW = getSiegeCityScreenWidthPx() / 2;
         const halfH = halfW * GlobalUnitRenderer.CITY_ICON_HW_RATIO;
         const wx = squadPt.x - cityPt.x;
         const wy = squadPt.y - cityPt.y;
@@ -1316,9 +1323,7 @@ export class GlobalUnitRenderer {
         }
 
         // [NEW] Draw Projectiles AFTER units
-        const currentZoom = this.map.getZoom();
-        const effectiveZoom = Math.min(currentZoom, 10);
-        const scale = strategicArmyScale(effectiveZoom);
+        const scale = STRATEGIC_ARMY_SCALE;
 
         // [2026-08-11 13 v2] 出兵口互攻演出接管：地图上不画箭矢特效（主人实锤「射箭的特效还在」）。
         // 背景军团已被 collectVisibleUnitsInView 过滤，箭矢是独立渲染链，必须同门控。
@@ -1413,11 +1418,11 @@ export class GlobalUnitRenderer {
             // 海战场面接管的舰队：开火由 NavalWarLayer 按模拟发，这里不再双鱼对射
             if (!(unit.id && navalHiddenUnitIds.has(unit.id))) this.fireNavalProjectile(unit, currentPos);
         } else if (unit.isAttacking && isValidMapCoord(unit.targetPos)) {
-            const lType = unit.legionType || 'infantry';
-            const hasRangedSlots = ((unit as any).cultureSlots as string[] | undefined)?.some(
-                (s) => s === 'archer' || s === 'crossbow' || s === 'ballista' || s.includes('archer')
+            // 🔴 [2026-12-10 主人令] 只有编制里有远程兵的军团放箭：按兵种 DE 射程判（与战术层 isRangedWeapon 同一阈值 rng>65），不看名字。
+            //    原来 legionType==='infantry'/'mixed' 也算远程，几乎所有步兵军团都在放箭。
+            const isRanged = !!((unit as any).cultureSlots as string[] | null | undefined)?.some(
+                (s) => (WAR_TYPES[s]?.rng ?? 0) > 65,
             );
-            const isRanged = hasRangedSlots || lType.includes('archer') || lType === 'mixed' || lType === 'infantry';
 
             if (isRanged) {
                 const now = Date.now();
@@ -1686,7 +1691,7 @@ export class GlobalUnitRenderer {
         slot: number,
         enemySlot: number,
     ): NavalFieldBattlePose {
-        const zoomScale = Math.max(0.55, Math.pow(2, Math.min(10, this.map.getZoom()) - 10));
+        const zoomScale = 0.55; // 9 级舰队环绕半径比例
         const deployBlend = Math.min(1, elapsed / 1.2);
         const targetRx = GlobalUnitRenderer.NAVAL_FIELD_ORBIT_RX_PX * zoomScale;
         const targetRy = GlobalUnitRenderer.NAVAL_FIELD_ORBIT_RY_PX * zoomScale;
@@ -1963,12 +1968,10 @@ export class GlobalUnitRenderer {
             const dy = centerPoint.y - cityPt.y;
             const len = Math.hypot(dx, dy);
             if (len > 1) {
-                const zoom = this.map.getZoom();
-                const cityScale = Math.max(0, 1 + (zoom - 9) * 0.5);
-                // 跟拍放大：统一屏幕宽（1024×0.4@z10）；非跟拍攻城：平时城型底宽×pane scale
+                // 跟拍攻城沿用 9 级放大城宽，普通城使用城型底宽。
                 const screenW = cityZoomed
-                    ? getSiegeCityScreenWidthPx(zoom)
-                    : getCityMarkerBaseWidthPx(siegeTargetCity.type) * cityScale;
+                    ? getSiegeCityScreenWidthPx()
+                    : getCityMarkerBaseWidthPx(siegeTargetCity.type);
                 const halfW = screenW / 2;
                 const halfH = halfW * GlobalUnitRenderer.CITY_ICON_HW_RATIO;
                 const cosA = Math.abs(dx) / len;
@@ -2164,7 +2167,7 @@ export class GlobalUnitRenderer {
         const atkPos = unit.getPosition();
         if (!atkPos) return fallback;
         const cityPos = { lat: city.latitude, lng: city.longitude };
-        const scale = strategicArmyScale(Math.min(this.map.getZoom(), 10));
+        const scale = STRATEGIC_ARMY_SCALE;
 
         // 🔴 [2026-10-21 主人令「防守的也是武将，武将是什么军团，就出什么军团」] 守军按守将取军团
         //    无在场武将（只剩普通守军）→ 当时年份 × 据点建筑风格
@@ -2269,7 +2272,7 @@ export class GlobalUnitRenderer {
         screenDx: number,
         screenDy: number,
     ): number | null {
-        const scale = strategicArmyScale(Math.min(this.map.getZoom(), 10))
+        const scale = STRATEGIC_ARMY_SCALE
             * (unit.previewScale ?? 1);
         return this.scene13FrontRadiusCore(
             unit.cultureSlots ?? [],
@@ -2588,7 +2591,7 @@ export class GlobalUnitRenderer {
     /** 屏外单位不进本帧 drawList，单独推进外推缓存（离战收推） */
     private tickOffscreenSiegePushCaches(): void {
         if (this.siegePushCache.size === 0 && this.fieldPushCache.size === 0) return;
-        const scale = strategicArmyScale(Math.min(this.map.getZoom(), 10));
+        const scale = STRATEGIC_ARMY_SCALE;
         for (const unit of this.sortedUnitsCache) {
             const id = unit.id;
             if (!id) continue;
@@ -2616,9 +2619,7 @@ export class GlobalUnitRenderer {
 
         // 常态军团画在真实坐标；攻城外推、战略地图陆地野战对称拉开与纯舰队野战双鱼导演仅改变渲染点，不改逻辑坐标。
         // 下面 scale 仅供贴图/方阵尺寸计算使用。
-        const currentZoom = this.map.getZoom();
-        const effectiveZoom = Math.min(currentZoom, 10);
-        const scale = strategicArmyScale(effectiveZoom);
+        const scale = STRATEGIC_ARMY_SCALE;
         const navalFieldPose = this.getNavalFieldBattlePose(unit);
         if (navalFieldPose) centerPoint = navalFieldPose.point;
 
@@ -3155,9 +3156,6 @@ export class GlobalUnitRenderer {
 
 
             // 3. Draw Flag Body (On Top of Soldiers / Ship)
-            // [NEW] Get current year for conditional flag logic
-            const currentYear = (window as any).game?.timeSystem?.getYear() ?? -999;
-
             if (!playerNoFaction) {
                 // 🔴 [2026-09-23] 旗面与旗杆同一个位置（flagAt，见上方旗杆处）
                 LegionFlagDrawer.drawFlag(
@@ -3167,7 +3165,7 @@ export class GlobalUnitRenderer {
                     scale * (unit.previewScale ?? 1),   // 🔴 [2026-10-13 主人令] 海上军团不再额外乘 0.85，船与陆军同一基准（1.0）
                     Date.now(),
                     unit.factionId || 'panshu',
-                    currentYear, // [NEW] Pass year
+                    undefined, // 旗字随当前历史模式年份
                     flagPoleRatio,
                 );
             }
@@ -3194,7 +3192,7 @@ export class GlobalUnitRenderer {
         let eliteText = unit.name || '';
 
         if (unit.generalId) {
-            generalText = this.getLabelGeneralName(unit.generalId);
+            generalText = this.getLabelGeneralName(unit.generalId, unit.worldSimGeneralName);
         }
 
         // [MATCH CITY STYLE] Position label BELOW the unit
@@ -3205,28 +3203,59 @@ export class GlobalUnitRenderer {
         //    原来 elite 行前会把 shadowBlur 清 0（影响 drawImage），这里保留同样的保证。
         if (ctx.shadowBlur !== 0) ctx.shadowBlur = 0;
 
-        // 1. Draw General (if exists, Cyan)
-        if (generalText) {
-            drawUnitLabel(ctx, generalText, center.x, currentY, LABEL_STYLE_GENERAL);
-            currentY += 13 + 4;
-        }
-
-        // 2. Draw Elite / Unit Name (White, Player Gold Serif)
-        if (eliteText) {
-            const isPlayer = !!((unit as any).isPlayerHero || (unit as any).playerHero);
-            drawUnitLabel(ctx, eliteText, center.x, currentY, isPlayer ? LABEL_STYLE_PLAYER_NAME : LABEL_STYLE_NAME);
-            currentY += 13 + 4;
-        }
-
-        // 3. Draw Troops（虚张声势 ×2；与其他视野技同步——非战移动时生效）
-        // 🔴 [2026-09-05] 玩家英雄（乱入者）不显示兵力数字（无需显示"1"）
-        if ((unit as any).isPlayerHero || (unit as any).playerHero) return;
-
+        // 电影模式：替换荧光青/纯黄粗体为克制的纪录片风宣纸白 + 暗金宋楷衬线铭牌与窄底衬
+        const cinema = CinemaMode.isActive();
+        const isPlayer = !!((unit as any).isPlayerHero || (unit as any).playerHero);
         const bluffCount = generalIdHasStrategicEffect(unit.generalId, 'bluff_troop_count');
         const rawTroops = Math.floor(unit.getTroops());
         const bluffMult = getBluffMagnitude(unit.generalId);
         const displayTroops = (bluffCount && isMoving) ? Math.floor(rawTroops * bluffMult) : rawTroops;
-        drawUnitLabel(ctx, `${displayTroops}`, center.x, currentY, LABEL_STYLE_TROOPS);
+
+        if (cinema) {
+            const lines: string[] = [];
+            if (generalText) lines.push(generalText);
+            if (eliteText) lines.push(eliteText);
+            if (!isPlayer) lines.push(`${displayTroops}`);
+            if (lines.length > 0) {
+                const maxLen = lines.reduce((m, s) => {
+                    let w = 0;
+                    for (const ch of s) w += ch.charCodeAt(0) > 255 ? 12.6 : 7.0;
+                    return Math.max(m, w);
+                }, 0);
+                const plateW = Math.max(44, maxLen + 16);
+                const plateH = lines.length * 16 + 6;
+                const px = center.x - plateW / 2;
+                const py = currentY - 3;
+                ctx.save();
+                ctx.fillStyle = 'rgba(18, 15, 11, 0.56)';
+                ctx.strokeStyle = 'rgba(218, 189, 130, 0.42)';
+                ctx.lineWidth = 0.85;
+                ctx.beginPath();
+                if (typeof ctx.roundRect === 'function') ctx.roundRect(px, py, plateW, plateH, 3);
+                else ctx.rect(px, py, plateW, plateH);
+                ctx.fill();
+                ctx.stroke();
+                ctx.restore();
+            }
+        }
+
+        // 1. Draw General (if exists)
+        if (generalText) {
+            drawUnitLabel(ctx, generalText, center.x, currentY, cinema ? CINEMA_LABEL_STYLE_GENERAL : LABEL_STYLE_GENERAL);
+            currentY += cinema ? 16 : 13 + 4;
+        }
+
+        // 2. Draw Elite / Unit Name (White, Player Gold Serif)
+        if (eliteText) {
+            drawUnitLabel(ctx, eliteText, center.x, currentY, cinema ? CINEMA_LABEL_STYLE_NAME : (isPlayer ? LABEL_STYLE_PLAYER_NAME : LABEL_STYLE_NAME));
+            currentY += cinema ? 16 : 13 + 4;
+        }
+
+        // 3. Draw Troops（虚张声势 ×2；与其他视野技同步——非战移动时生效）
+        // 🔴 [2026-09-05] 玩家英雄（乱入者）不显示兵力数字（无需显示"1"）
+        if (isPlayer) return;
+
+        drawUnitLabel(ctx, `${displayTroops}`, center.x, currentY, cinema ? CINEMA_LABEL_STYLE_TROOPS : LABEL_STYLE_TROOPS);
     }
 
     /**
@@ -3234,7 +3263,9 @@ export class GlobalUnitRenderer {
      * 而这里每帧每军团只要一个名字；名字会随年份变（在场判定），1 秒刷新足够跟上。
      */
     private labelNameCache = new Map<string, { name: string; at: number }>();
-    private getLabelGeneralName(generalId: string): string {
+    private getLabelGeneralName(generalId: string, eventName?: string): string {
+        // 春季开战可能在上一年起兵。事件名只用于当前军团，不污染普通军团的年度缓存。
+        if (eventName) return eventName;
         const now = performance.now();
         const hit = this.labelNameCache.get(generalId);
         if (hit && now - hit.at < 1000) return hit.name;
@@ -3829,9 +3860,8 @@ export class GlobalUnitRenderer {
          *  中心格因此正好离城一个半阵深，最后一排贴着城边缘。 */
         extraOutPx = 0,
     ): L.Point | null {
-        const zoom = this.map.getZoom();
         const cityPt = this.map.latLngToContainerPoint([city.latitude, city.longitude]);
-        const screenW = getSiegeCityScreenWidthPx(zoom);
+        const screenW = getSiegeCityScreenWidthPx();
         const halfW = screenW / 2;
         const halfH = halfW * GlobalUnitRenderer.CITY_ICON_HW_RATIO;
         const dx = atkPos.lng - city.longitude;
@@ -3892,8 +3922,7 @@ export class GlobalUnitRenderer {
             const cultureSlots = expandCompositionSlots(slots);
             const cultureScales = expandCompositionScales(slots);
 
-            const zoom = this.map.getZoom();
-            const scale = strategicArmyScale(Math.min(zoom, 10));
+            const scale = STRATEGIC_ARMY_SCALE;
             // 守军面向攻方 = 城中心 → 攻方方向
             const directionIndex = OrientationSystem.get8DirectionIndex(
                 { lat: city.latitude, lng: city.longitude },
@@ -3957,7 +3986,7 @@ export class GlobalUnitRenderer {
             //     城图位置固定（城中心，不移动）；dw/dh = 城图全尺寸，type='city' 支撑
             //     半径 = 城图矩形投影（getSquadSupportRadius city 分支）。
             const cityPt = this.map.latLngToContainerPoint([city.latitude, city.longitude]);
-            const halfW = getSiegeCityScreenWidthPx(zoom) / 2;
+            const halfW = getSiegeCityScreenWidthPx() / 2;
             const halfH = halfW * GlobalUnitRenderer.CITY_ICON_HW_RATIO;
             if (import.meta.env.DEV) {
                 ctx.save();

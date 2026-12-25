@@ -164,7 +164,7 @@ export function showGameAppRuntimeErrorBadge(err: unknown): void {
 /** 加载字幕轮播 timer（hideLoadingOverlay 清除） */
 let loadingPhraseTimer: ReturnType<typeof setInterval> | null = null;
 
-/** 加载主题词（无真实进度，纯氛围；契合历史大乱斗）。message 传入时锁定不轮播。 */
+/** 加载主题词（无真实进度，纯氛围）。message 传入时锁定不轮播。 */
 const LOADING_PHRASES = [
     '正在排布列国…',
     '正在绘制山河…',

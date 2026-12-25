@@ -1,6 +1,10 @@
 import { isWaterPixel } from '../world/land-sea/WaterMask';
 import { TERRARIUM_TILE_URL } from '../world/land-sea/TerrariumCodec';
 import { loadStrategicWaterTexture, renderStrategicWater, type WaterTileMask } from '../map/StrategicWaterMaterial';
+import { neighborChangesTile, renderPaintedWater, setOpenCanals, setPaintedRiverLines, waitPaintedRivers, WATER_PAD, type WaterFields } from '../map/PaintedWater';
+import { loadModernReservoirs } from '../map/modernReservoirs';
+import { loadRiverIce } from '../world/environment/riverIce';
+import type { RiverLinesMessage } from '../map/paintedRivers';
 
 export interface RiverWorkerRequest {
     id: number; width: number; height: number; bitmap: ImageBitmap;
@@ -11,8 +15,13 @@ export interface RiverWorkerResponse {
     data: Uint8ClampedArray;
     waves?: Float32Array | null;
     ripples?: Float32Array | null;
+    /** 写实水面的封冻版；本块冬天不结冰时没有 */
+    winter?: Uint8ClampedArray | null;
     cacheKey?: string;
 }
+/** 写实水面开关与通水运河；切换后主线程会清缓存、整层重建 */
+export interface PaintedWaterMessage { type: 'paintedWater'; on: boolean; canalBits: number }
+let painted = false;
 const tiles = new Map<string, WaterTileMask>();
 const MAX_TILES_CACHE = 320;
 const keyOf = (t: {x: number; y: number; z: number}) => `${t.z}/${t.x}/${t.y}`;
@@ -28,64 +37,6 @@ function putTile(key: string, tile: WaterTileMask): void {
 }
 
 const PAD = 32;
-
-/**
- * 🔴 2026-10-21「江淮水岸」美化：ESRI 晕渲瓦片是 256px，判出来的水体是硬二值，
- *   放到战略视距后湖岸/海岸就是一格一格的直角台阶。
- *   这里直接读**本地地形瓦片**（512px，和底图同一张，只是不叠标签），按「偏蓝=水」逐子像素判定，
- *   再 2×2 降采样成 0~1 的「水体覆盖率」：形状比 ESRI 细一倍，边缘天然带抗锯齿，
- *   水里画什么、哪块是湖，都跟玩家看到的底图完全对齐。取不到就回落 ESRI 二值掩膜。
- */
-const LOCAL_TERRAIN_BASE = '/9dixingtu/Google Terrain Maps without labels  roads and POI  512px';
-const coverageCache = new Map<string, Uint8Array | null>();
-
-/** 本地地形瓦片 → 256×256 水体覆盖率（0/64/128/192/256）；取不到返回 null */
-async function loadLocalWaterCoverage(x: number, y: number, z: number): Promise<Uint8Array | null> {
-    const key = `${z}/${x}/${y}`;
-    const cached = coverageCache.get(key);
-    if (cached !== undefined) return cached;
-    let out: Uint8Array | null = null;
-    try {
-        const url = encodeURI(`${LOCAL_TERRAIN_BASE}/${x}/${y}.jpg`);
-        const resp = await fetch(url, { signal: AbortSignal.timeout(6000) });
-        if (resp.ok) {
-            const bmp = await createImageBitmap(await resp.blob());
-            const canvas = new OffscreenCanvas(512, 512);
-            const ctx = canvas.getContext('2d', { willReadFrequently: true });
-            if (ctx) {
-                ctx.drawImage(bmp, 0, 0, 512, 512);
-                const px = ctx.getImageData(0, 0, 512, 512).data;
-                const cov = new Uint8Array(256 * 256);
-                for (let cy = 0; cy < 256; cy++) {
-                    for (let cx = 0; cx < 256; cx++) {
-                        let n = 0;
-                        for (let sy = 0; sy < 2; sy++) {
-                            const rowBase = ((cy * 2 + sy) * 512) * 4;
-                            for (let sx = 0; sx < 2; sx++) {
-                                const i = rowBase + (cx * 2 + sx) * 4;
-                                const r0 = px[i], g0 = px[i + 1], b0 = px[i + 2];
-                                // 深海的本地底图偏暗（b≈120~150），不能卡 b>150，否则整块外海被判成陆地
-                                if (b0 > g0 + 6 && b0 > 90 && r0 < 205) n++;
-                            }
-                        }
-                        cov[cy * 256 + cx] = n * 64;
-                    }
-                }
-                out = cov;
-            }
-            bmp.close();
-        }
-    } catch {
-        out = null;
-    }
-    coverageCache.set(key, out);
-    if (coverageCache.size > 220) {
-        const oldest = coverageCache.keys().next().value;
-        if (oldest !== undefined) coverageCache.delete(oldest);
-    }
-    return out;
-}
-
 
 /** 检查 tile 朝向 (dx, dy) 方向的外侧 32px 边缘带内是否存在陆地像素（mask === 0） */
 function borderHasLand(tile: WaterTileMask, dx: number, dy: number): boolean {
@@ -103,6 +54,45 @@ function borderHasLand(tile: WaterTileMask, dx: number, dy: number): boolean {
     return false;
 }
 
+/** 邻块 nb（在 tile 的 dx, dy 方向）到齐会不会改变 tile 的画面 */
+const neighborMatters = (tile: WaterTileMask, nb: WaterTileMask, dx: number, dy: number): boolean => painted
+    ? neighborChangesTile(tile, nb, dx, dy)
+    : borderHasLand(tile, dx, dy) || borderHasLand(nb, -dx, -dy);
+
+/** 按当前画法出一块并寄回主线程 */
+function drawAndPost(tile: WaterTileMask, texture: Float32Array | null): void {
+    tile.renderedNeighborMask = computeCoastalNeighborMask(tile);
+    let data: Uint8ClampedArray | null = null, waves: Float32Array | null = null, ripples: Float32Array | null = null, winter: Uint8ClampedArray | null = null;
+    if (painted) {
+        const res = renderPaintedWater(tile, tiles, texture, tile.fields ?? null);
+        if (res) ({ data, waves, ripples, winter } = res);
+    } else if (tile.mask.some(v => v !== 0)) {
+        ({ data, waves, ripples } = renderStrategicWater(tile, tiles, texture));
+    }
+    data ??= new Uint8ClampedArray(tile.width * tile.height * 4);
+    const transfer: Transferable[] = [data.buffer as ArrayBuffer];
+    for (const buf of [waves, ripples, winter]) if (buf) transfer.push(buf.buffer as ArrayBuffer);
+    self.postMessage({ id: tile.id, cacheKey: keyOf(tile), data, waves, ripples, winter }, transfer as any);
+}
+
+/** 等着补画的邻块：一批瓦片同时到齐时每块只补一次，且让路给新瓦片的第一次出图 */
+const dirty = new Set<WaterTileMask>();
+let dirtyTimer: ReturnType<typeof setTimeout> | null = null;
+function markDirty(tile: WaterTileMask): void {
+    dirty.add(tile);
+    dirtyTimer ??= setTimeout(drainDirty, 40);
+}
+async function drainDirty(): Promise<void> {
+    dirtyTimer = null;
+    const tile = dirty.values().next().value as WaterTileMask | undefined;
+    if (!tile) return;
+    dirty.delete(tile);
+    if (painted && tiles.get(keyOf(tile)) === tile && tile.depthT !== undefined && tile.renderedNeighborMask !== computeCoastalNeighborMask(tile)) {
+        drawAndPost(tile, await loadStrategicWaterTexture());
+    }
+    if (dirty.size) dirtyTimer ??= setTimeout(drainDirty, 0);
+}
+
 /** 计算 tile 当前在 tiles 中已就绪、且交界 32px 带内含陆地的邻块位掩码 */
 function computeCoastalNeighborMask(tile: WaterTileMask): number {
     const worldWidth = 2 ** tile.z;
@@ -113,7 +103,7 @@ function computeCoastalNeighborMask(tile: WaterTileMask): number {
             if (dx !== 0 || dy !== 0) {
                 const nx = ((tile.x + dx) % worldWidth + worldWidth) % worldWidth;
                 const nb = tiles.get(`${tile.z}/${nx}/${tile.y + dy}`);
-                if (nb && (borderHasLand(tile, dx, dy) || borderHasLand(nb, -dx, -dy))) {
+                if (nb && neighborMatters(tile, nb, dx, dy)) {
                     bits |= bit;
                 }
             }
@@ -123,7 +113,12 @@ function computeCoastalNeighborMask(tile: WaterTileMask): number {
     return bits;
 }
 
-self.onmessage = async (e: MessageEvent<RiverWorkerRequest | { removeId: number } | { rebindId: number; x: number; y: number; z: number }>) => {
+self.onmessage = async (e: MessageEvent<RiverWorkerRequest | RiverLinesMessage | PaintedWaterMessage | { removeId: number } | { rebindId: number; x: number; y: number; z: number }>) => {
+    if ('type' in e.data) {
+        if (e.data.type === 'riverLines') setPaintedRiverLines(e.data.lines);
+        else { painted = e.data.on; setOpenCanals(e.data.canalBits); tiles.clear(); dirty.clear(); }
+        return;
+    }
     if ('removeId' in e.data) {
         return;
     }
@@ -137,22 +132,7 @@ self.onmessage = async (e: MessageEvent<RiverWorkerRequest | { removeId: number 
             if (existing.depthT !== undefined && existing.renderedNeighborMask !== computeCoastalNeighborMask(existing)) {
                 const texture = await loadStrategicWaterTexture();
                 if (tiles.get(key) === existing) {
-                    existing.renderedNeighborMask = computeCoastalNeighborMask(existing);
-                    let data: Uint8ClampedArray;
-                    let waves: Float32Array | null = null;
-                    let ripples: Float32Array | null = null;
-                    if (existing.mask.some(v => v !== 0)) {
-                        const res = renderStrategicWater(existing, tiles, texture);
-                        data = res.data;
-                        waves = res.waves;
-                        ripples = res.ripples;
-                    } else {
-                        data = new Uint8ClampedArray(existing.width * existing.height * 4);
-                    }
-                    const transferList: Transferable[] = [data.buffer];
-                    if (waves && waves.buffer) transferList.push(waves.buffer);
-                    if (ripples && ripples.buffer) transferList.push(ripples.buffer);
-                    self.postMessage({ id: existing.id, cacheKey: key, data, waves, ripples }, transferList as any);
+                    drawAndPost(existing, texture);
                 }
             }
         }
@@ -177,38 +157,26 @@ self.onmessage = async (e: MessageEvent<RiverWorkerRequest | { removeId: number 
         if (w) hasWater = true;
     }
     // 先把 ESRI 掩膜同步挂进 tiles（depthT 仍为 undefined），让并发先算完水深的邻块第一帧就能读到本块岸线
-    const tile: WaterTileMask = { id, width, height, x, y, z, mask, coverage: null };
+    const tile: WaterTileMask = { id, width, height, x, y, z, mask };
     putTile(keyOf(tile), tile);
-    // 🔴 有本地地形瓦片时，用它的 512px 覆盖率覆盖 ESRI 二值掩膜（形状与底图一致、边缘带抗锯齿）
-    let coverage: Uint8Array | null = null;
-    try {
-        coverage = await loadLocalWaterCoverage(x, y, z);
-    } catch {
-        coverage = null;
-    }
-    if (coverage) {
-        hasWater = false;
-        for (let i = 0; i < mask.length; i++) {
-            const w = coverage[i] >= 128 ? 1 : 0;
-            mask[i] = w;
-            if (w) hasWater = true;
-        }
-    }
-    tile.coverage = coverage;
-    putTile(keyOf(tile), tile);
+    // 写实水面：河流中心线、水库范围、封冻数据先到齐；三者都只等一次
+    const paintedNow = painted;
+    if (paintedNow) await Promise.all([waitPaintedRivers(), loadModernReservoirs(), loadRiverIce()]);
+    const measure = (): Promise<boolean> => paintedNow
+        ? computeFields(x, y, z, width, height).catch(() => null).then(f => { if (f) { tile.fields = packFields(f); tile.depthT = null; } return !!f; })
+        : computeDepthT(x, y, z, width, height).catch(() => null).then(d => { tile.depthT = d ?? undefined; return !!d; });
     // 先等水深算好再画第一次：避免「先平色、后变深」的闪烁与新旧块混排
-    let [texture, depthT] = await Promise.all([
-        loadStrategicWaterTexture(),
-        hasWater ? computeDepthT(x, y, z, width, height).catch(() => null) : Promise.resolve(null),
-    ]);
+    const needDepth = hasWater || paintedNow;
+    const [texture, first] = await Promise.all([loadStrategicWaterTexture(), needDepth ? measure() : Promise.resolve(true)]);
+    let ready = first;
     // 高程下载失败（行船时请求挤、超时）：不画、不缓存平色，退避重试到拿齐为止；瓦片卸载即停。
     // 旧做法按水深 0 涂整格浅蓝并永久缓存，就是海上深浅蓝方块的来源。
-    for (let wait = 1000; hasWater && !depthT; wait = Math.min(wait * 2, 8000)) {
+    for (let wait = 1000; !ready; wait = Math.min(wait * 2, 8000)) {
         await new Promise<void>((r) => setTimeout(r, wait));
         if (tiles.get(keyOf(tile)) !== tile) return;
-        depthT = await computeDepthT(x, y, z, width, height).catch(() => null);
+        ready = await measure();
     }
-    tile.depthT = depthT;
+    tile.depthT ??= null;
     if (tiles.get(keyOf(tile)) !== tile) return;
     // 新邻居到达时：仅重绘自身，以及交界 32px 内存在陆地（海岸线跨界）的相邻瓦片；
     // 纯海面交界不改变邻居的岸线距离，跳过无意义的 8 邻域重复重绘。
@@ -220,25 +188,9 @@ self.onmessage = async (e: MessageEvent<RiverWorkerRequest | { removeId: number 
         if (!neighbor) continue;
         // 邻块水深还没算好（undefined）就先别画它，等它自己算完再画 —— 否则会先出一块平色，再变深，拼成方块
         if (neighbor.depthT === undefined) continue;
-        if (!isSelf && !borderHasLand(tile, dx, dy) && !borderHasLand(neighbor, -dx, -dy)) {
-            continue;
-        }
-        let data: Uint8ClampedArray;
-        let waves: Float32Array | null = null;
-        let ripples: Float32Array | null = null;
-        if (neighbor.mask.some(v => v !== 0)) {
-            const res = renderStrategicWater(neighbor, tiles, texture);
-            data = res.data;
-            waves = res.waves;
-            ripples = res.ripples;
-        } else {
-            data = new Uint8ClampedArray(width * height * 4);
-        }
-        const transferList: Transferable[] = [data.buffer];
-        if (waves && waves.buffer) transferList.push(waves.buffer);
-        if (ripples && ripples.buffer) transferList.push(ripples.buffer);
-        neighbor.renderedNeighborMask = computeCoastalNeighborMask(neighbor);
-        self.postMessage({ id: neighbor.id, cacheKey: keyOf(neighbor), data, waves, ripples }, transferList as any);
+        if (!isSelf && !neighborMatters(neighbor, tile, -dx, -dy)) continue;
+        if (!isSelf && painted) { markDirty(neighbor); continue; }
+        drawAndPost(neighbor, texture);
     }
 };
 
@@ -281,12 +233,24 @@ function fetchDem(z: number, x: number, y: number): Promise<Float32Array | null>
     return p;
 }
 
-async function computeDepthT(x: number, y: number, z: number, w: number, h: number): Promise<Float32Array | null> {
+/** 每块要一直留着给邻块补画用：压成 16 位水深、8 位岸坡，省三分之二内存 */
+function packFields(f: { depth: Float32Array; relief: Float32Array }): WaterFields {
+    const depth = new Uint16Array(f.depth.length), relief = new Uint8Array(f.relief.length);
+    for (let i = 0; i < depth.length; i++) { depth[i] = f.depth[i] * 65535; relief[i] = Math.min(255, f.relief[i]); }
+    return { depth, relief };
+}
+
+const computeDepthT = (x: number, y: number, z: number, w: number, h: number): Promise<Float32Array | null> =>
+    computeCoarse(x, y, z, w, h, 0, false).then(f => f && f.depth);
+const computeFields = (x: number, y: number, z: number, w: number, h: number): Promise<{ depth: Float32Array; relief: Float32Array } | null> => computeCoarse(x, y, z, w, h, WATER_PAD, true);
+
+/** 外扩 pad 像素的水深权重；wantRelief 时同一份粗级高程再算岸坡 */
+async function computeCoarse(x: number, y: number, z: number, w: number, h: number, pad: number, wantRelief: boolean): Promise<{ depth: Float32Array; relief: Float32Array } | null> {
     const dz = Math.min(DEPTH_Z, z);
     const scale = 2 ** (z - dz);            // 本级 1 像素 = 1/scale 个粗级像素
     // 本块在粗级世界像素里的范围（外扩 4 像素供三遍 3×3 高斯平滑 + 插值，基于世界坐标跨瓦片天然无缝）
-    const gx0 = Math.floor((x * w) / scale) - 4, gx1 = Math.floor(((x + 1) * w) / scale) + 4;
-    const gy0 = Math.floor((y * h) / scale) - 4, gy1 = Math.floor(((y + 1) * h) / scale) + 4;
+    const gx0 = Math.floor((x * w - pad) / scale) - 4, gx1 = Math.floor(((x + 1) * w + pad) / scale) + 4;
+    const gy0 = Math.floor((y * h - pad) / scale) - 4, gy1 = Math.floor(((y + 1) * h + pad) / scale) + 4;
     const tiles = new Map<string, Float32Array | null>();
     const need: Promise<void>[] = [];
     for (let ty = Math.floor(gy0 / 256); ty <= Math.floor(gy1 / 256); ty++) {
@@ -310,8 +274,9 @@ async function computeDepthT(x: number, y: number, z: number, w: number, h: numb
     //    若直接对「米」做平滑与插值，-2000m 会以 100 倍权重吞噬 -20m，导致 20m→300m 过渡带被挤压在 1~2 个屏幕像素内，
     //    在全图大陆架边缘暴露出 z=6 粗网格的锯齿折线。先映射到有界 [0, 1] 再平滑，任何海沟深度都不会拉偏过渡带宽。
     const gw = gx1 - gx0 + 1, gh = gy1 - gy0 + 1;
-    let bufA = new Float32Array(gw * gh);
-    let bufB = new Float32Array(gw * gh);
+    let bufA: Float32Array = new Float32Array(gw * gh);
+    const bufB = new Float32Array(gw * gh);
+    const land = wantRelief ? new Float32Array(gw * gh) : null;
     for (let gy = gy0; gy <= gy1; gy++) {
         const lat = Math.atan(Math.sinh(Math.PI * (1 - 2 * (gy + 0.5) / coarseWorldPx))) * 180 / Math.PI;
         const inCaspianLat = lat > 36.5 && lat < 47.3;
@@ -322,6 +287,7 @@ async function computeDepthT(x: number, y: number, z: number, w: number, h: numb
                 const lng = (gx + 0.5) / coarseWorldPx * 360 - 180;
                 if (lng > 46.4 && lng < 55.6) e -= CASPIAN_SURFACE_M;
             }
+            if (land) land[rowOff + (gx - gx0)] = Math.max(0, e);
             const depth = -e;
             let t = 0;
             if (depth > 0) {
@@ -353,39 +319,56 @@ async function computeDepthT(x: number, y: number, z: number, w: number, h: numb
     bufA.set(bufB);
 
     // 三遍 3×3 高斯核平滑（等效 7×7 高斯核）：将 z=6 粗网格阶跃完全抹成宽广柔和的海底渐变带
-    for (let pass = 0; pass < 3; pass++) {
-        const margin = pass + 1;
-        for (let y0 = margin; y0 < gh - margin; y0++) {
-            const rowOff = y0 * gw;
-            for (let x0 = margin; x0 < gw - margin; x0++) {
-                const c = rowOff + x0;
-                bufB[c] = (
-                    bufA[c - gw - 1] + bufA[c - gw] * 2 + bufA[c - gw + 1] +
-                    bufA[c - 1] * 2 + bufA[c] * 4 + bufA[c + 1] * 2 +
-                    bufA[c + gw - 1] + bufA[c + gw] * 2 + bufA[c + gw + 1]
-                ) * 0.0625;
+    const smooth3 = (a: Float32Array, b: Float32Array): Float32Array => {
+        for (let pass = 0; pass < 3; pass++) {
+            const margin = pass + 1;
+            for (let y0 = margin; y0 < gh - margin; y0++) {
+                const rowOff = y0 * gw;
+                for (let x0 = margin; x0 < gw - margin; x0++) {
+                    const c = rowOff + x0;
+                    b[c] = (
+                        a[c - gw - 1] + a[c - gw] * 2 + a[c - gw + 1] +
+                        a[c - 1] * 2 + a[c] * 4 + a[c + 1] * 2 +
+                        a[c + gw - 1] + a[c + gw] * 2 + a[c + gw + 1]
+                    ) * 0.0625;
+                }
             }
+            const tmp = a; a = b; b = tmp;
         }
-        const tmp = bufA; bufA = bufB; bufB = tmp;
+        return a;
+    };
+    let slope: Float32Array | null = null;
+    if (land) {
+        // 岸坡：平滑前先取每格升降，窄海岸山脉才不会被抹平
+        slope = new Float32Array(gw * gh);
+        for (let y0 = 1; y0 < gh - 1; y0++) for (let x0 = 1; x0 < gw - 1; x0++) {
+            const c = y0 * gw + x0;
+            slope[c] = Math.hypot(land[c + 1] - land[c - 1], land[c + gw] - land[c - gw]) * 0.5;
+        }
+        slope = smooth3(slope, land);
     }
+    bufA = smooth3(bufA, bufB);
 
-    const out = new Float32Array(w * h);
-    for (let py = 0; py < h; py++) {
+    const ow = w + pad * 2, oh = h + pad * 2;
+    const out = new Float32Array(ow * oh), relief = new Float32Array(slope ? ow * oh : 0);
+    for (let py = -pad; py < h + pad; py++) {
         const wy = y * h + py + 0.5;
         const fy = wy / scale - 0.5;
         const iy = Math.floor(fy), rawTy = fy - iy;
         const ty = rawTy * rawTy * (3 - 2 * rawTy);
         const rowOff = (iy - gy0) * gw;
-        for (let px = 0; px < w; px++) {
+        for (let px = -pad; px < w + pad; px++) {
             const wx = x * w + px + 0.5;
             const fx = wx / scale - 0.5;
             const ix = Math.floor(fx), rawTx = fx - ix;
             const tx = rawTx * rawTx * (3 - 2 * rawTx);
             const idx = rowOff + (ix - gx0);
-            out[py * w + px] =
-                (bufA[idx] * (1 - tx) + bufA[idx + 1] * tx) * (1 - ty) +
-                (bufA[idx + gw] * (1 - tx) + bufA[idx + gw + 1] * tx) * ty;
+            const o = (py + pad) * ow + px + pad;
+            const lerp = (f: Float32Array): number =>
+                (f[idx] * (1 - tx) + f[idx + 1] * tx) * (1 - ty) + (f[idx + gw] * (1 - tx) + f[idx + gw + 1] * tx) * ty;
+            out[o] = lerp(bufA);
+            if (slope) relief[o] = lerp(slope);
         }
     }
-    return out;
+    return { depth: out, relief };
 }

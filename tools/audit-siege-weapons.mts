@@ -81,10 +81,11 @@ function main(): void {
     [/高棉|吴哥|洛韦克/, 'KHMER'], [/缅甸/, 'BURMESE'], [/越南|占婆/, 'VIETNAMESE'], [/马来|三佛齐|室利佛逝|满剌加|亚齐/, 'MALAY'],
     [/印度|德里|莫卧儿|印度斯坦|戒日|泰米尔|维查耶那加尔|科罗曼德尔/, 'INDIA'], [/孟加拉|高陀|波罗|恒河/, 'BENGALIS'], [/古吉拉特|拉杰普特|朱罗|注辇|孔雀|萨卡|古贾拉|第乌/, 'GURJARAS'],
     [/大理|南诏|滇/, 'NANZHAO'], [/岭南|南越/, 'LINGNAN'], [/波斯|阿契美尼德|萨珊/, 'PERSIAN'],
-    [/迦太基/, 'CARTHAGE'], [/贵霜|沙希|五河|旁遮普/, 'KUSHAN'],
+    [/迦太基/, 'CARTHAGE'], [/贵霜|沙希|五河|旁遮普|犍陀罗/, 'KUSHAN'],
+    [/卡韦里|德干|摩揭陀|多阿布|文迦/, 'INDIA'], [/湄公/, 'KHMER'],
   ];
   const regionOf = (legion: string): string => {
-    const stripped = legion.replace(/_(antiquity|feudal|castle|imperial)$/, '');
+    const stripped = legion.replace(/^BASE16_/, '').replace(/_(antiquity|feudal|castle|imperial)$/i, '');
     if (LEGION_TO_REGION[stripped]) return LEGION_TO_REGION[stripped];
     for (const [re, reg] of REGION_BY_KEYWORD) if (re.test(stripped)) return reg;
     return stripped;
@@ -134,12 +135,12 @@ function main(): void {
   }
 
   // 撞击：重械（冲车/攻城锤/装甲象）在命中相位出声
-  if (!/m\.siegeW && isHeavyNonBlade && !m\.slashed && m\.ph >= 3[\s\S]{0,160}?audioManager\.play\('siege_impact'\)/.test(SRC)) {
+  if (!/m\.siegeW && isHeavyNonBlade && !m\.slashed && m\.ph >= 3[\s\S]{0,200}?this\.playBattleSound\('siege_impact'/.test(SRC)) {
     console.log('  🔴 撞击声没挂在命中相位（应为 m.siegeW && isHeavyNonBlade && !m.slashed && m.ph >= 3）'); fail++;
   } else console.log('  ✅ 冲车/攻城锤/装甲象：撞击声在命中相位（与刀光同相 ph>=3，本轮一次）');
 
   // 发射：远程攻城器械与弹丸同相位
-  if (!/m\.shot = true;[\s\S]{0,400}?if \(m\.siegeW\) audioManager\.play\('siege_launch'\)/.test(SRC)) {
+  if (!/m\.shot = true;[\s\S]{0,400}?if \(m\.siegeW\) this\.playBattleSound\('siege_launch'/.test(SRC)) {
     console.log('  🔴 发射声没挂在弹丸相位（应紧跟 m.shot = true）'); fail++;
   } else console.log('  ✅ 投石车/弩炮/火箭车：发射声与弹丸同相位射出');
 

@@ -2,7 +2,7 @@
  * SeaRouteEditor — 海路编辑器（独立于道路编辑器）
  *
  * 与 VectorRoadEditor 完全分离，专门编辑海上航线：
- *  - 路网底图：public/data/sea_routes.geojson（Natural Earth Ferry Route + 手工历史航线）
+ *  - 路网底图：public/data/sea_routes_combined.geojson（MARNET 航线网 + 沿岸网）
  *  - 点击两个港口城市 → 在海上航线上 Dijkstra 寻路 → 生成海路 → 保存到 VectorSeaRouteData.ts
  *  - 跨洋无既有航线时回退为「大圆航线（great-circle）」，供用户手动微调
  *

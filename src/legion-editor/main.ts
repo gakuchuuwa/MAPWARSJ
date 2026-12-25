@@ -13,6 +13,7 @@
  */
 
 import { FACTIONS } from '../data/factions';
+import romeAtWarCatalog from './rome-at-war-units.json';
 import { CITIES_V2 } from '../data/cities_v2';
 import { STARTING_CAPITALS } from '../data/StartingCapitals';
 import { HISTORICAL_FACTION_COLORS } from '../data/HistoricalFactionColors';
@@ -40,6 +41,7 @@ import { getGeneralEra } from '../data/FactionEra';
 // 🔴 [2026-11-07 主人令「远征军团名…没用的删除」] 势力远征番号表已删，这里改取该势力武将自己的精锐
 import { getFactionEliteConfig } from '../data/ExpeditionLegions';
 import { WAR_TYPES, type WarType } from '../data/WarTypes';
+import { LEGION_NAVAL_FLEET_ROSTERS } from '../data/LegionNavalFleets.generated';
 import { DE_UNIT_SOURCE_TYPE, DE_SOURCE_TYPE_LABEL, DE_SOURCE_TYPE_ORDER, type DeSourceType } from '../data/deUnitSourceTypes';
 import { getCombatPower, getPowerRefs, getLegionPower, invalidateCombatPowerCache } from '../data/CombatPower';
 import { listNavalShipWeapons, listCultureNavalShips, type NavalWeapon, getCultureNavalShip, getNavalShipChineseName, getNavalWeapons } from '../types/NavalShipTiers';
@@ -1443,7 +1445,9 @@ let catalogSubFilter: 'all' | SubCategory = 'all';
 let catalogTierFilter: 'all' | 'elite' | 'base' = 'all';
 let catalogAgeFilter: 'all' | UnitAge = 'all';
 // 🔴 [2026-10-19 主人令] DE 来源七类：城堡兵、文化兵、区域兵、特殊兵、普通兵、英雄、精英兵；none＝DE 查不到出处（项目自建）
-let catalogSrcFilter: 'all' | DeSourceType | 'none' = 'all';
+let catalogSrcFilter: 'all' | DeSourceType | 'none' | 'rome-at-war' = 'all';
+let romeAtWarCivilization = 'all';
+const romeAtWarUnits = romeAtWarCatalog.units;
 const getUnitSource = (id: string): DeSourceType | 'none' => DE_UNIT_SOURCE_TYPE[id] ?? 'none';
 const srcLabel = (t: DeSourceType | 'none'): string => t === 'none' ? '项目自建' : DE_SOURCE_TYPE_LABEL[t];
 let catalogSortCol: 'name' | 'id' | 'category' | 'subcategory' | 'source' | 'tier' | 'age' | 'hp' | 'atk' | 'rng' | 'spd' | 'power' | 'model' = 'name';
@@ -1472,8 +1476,8 @@ app.innerHTML = `
 </header>
 <aside id="le-composition-rule" style="flex-shrink:0;padding:2px 16px;border-bottom:1px solid #8a6038;background:#302016;color:#9c8a6e;font-size:10px;line-height:1.35;">🔴 铁律：一个军团只能有一种编制，严禁同一军团多种编制 —— 前排/中排/后排兵种一致且阵型一样即同一种编制；武将换军团只改归属，编辑军团编制时所有使用者全部同步。</aside>
 <div class="le-viewtabs">
-  <button type="button" class="le-viewtab active" data-view="factions">⚔ 势力军团编排</button>
-  <button type="button" class="le-viewtab" data-view="legions">🏵 军团编辑</button>
+  <button type="button" class="le-viewtab active" data-view="legions">🏵 军团编辑</button>
+  <button type="button" class="le-viewtab" data-view="factions">⚔ 势力军团编排</button>
   <button type="button" class="le-viewtab" data-view="naval">🚢 海军编排</button>
   <button type="button" class="le-viewtab" data-view="units">🗂 兵种鉴赏 (${DE_UNITS_CATALOG.length})</button>
   <button type="button" class="le-viewtab" data-view="strategic">🗺️ 战略地图军团鉴赏</button>
@@ -1487,6 +1491,11 @@ app.innerHTML = `
   <span id="le-stats" class="le-stats">加载中…</span>
 </div>
 <div class="le-toolbar" id="le-toolbar-units" style="display:none;">
+  <select id="le-rome-civ-filter" class="le-select" hidden aria-label="Rome at War 文明" title="按模组科技树中的可用兵种筛选">
+    <option value="all">全部文明 (${romeAtWarCatalog.civilizations.length})</option>
+    ${romeAtWarCatalog.civilizations.map(civ =>
+        `<option value="${civ.id}">${civ.name} (${romeAtWarUnits.filter(unit => unit.civilizationIds.includes(civ.id)).length})</option>`).join('')}
+  </select>
   <input id="le-cat-search" class="le-input" type="search" placeholder="搜索兵种 中文名 / ID / 素材目录…" />
   <select id="le-cat-filter" class="le-select">
     <option value="all">全部类别 (${DE_UNITS_CATALOG.length})</option>
@@ -1511,9 +1520,10 @@ app.innerHTML = `
     <option value="elite">⭐ 仅精锐 / 帝国档 (${DE_UNITS_CATALOG.filter(u => getUnitTier(u) === 'elite').length})</option>
     <option value="base">仅普通档 (${DE_UNITS_CATALOG.filter(u => getUnitTier(u) !== 'elite').length})</option>
   </select>
-  <select id="le-src-filter" class="le-select" title="按 DE 来源分：城堡兵、文化兵、区域兵、特殊兵、普通兵、英雄、精英兵">
-    <option value="all">全部来源 (${DE_UNITS_CATALOG.length})</option>
+  <select id="le-src-filter" class="le-select" title="兵种来源">
+    <option value="all">全部 DE 来源 (${DE_UNITS_CATALOG.length})</option>
     ${[...DE_SOURCE_TYPE_ORDER, 'none' as const].map(t => `<option value="${t}">${srcLabel(t)} (${DE_UNITS_CATALOG.filter(u => getUnitSource(u.id) === t).length})</option>`).join('')}
+    <option value="rome-at-war">Rome at War (${romeAtWarUnits.length})</option>
   </select>
   <span id="le-cat-stats" class="le-stats">加载中…</span>
 </div>
@@ -1552,6 +1562,7 @@ const els = {
     toolbarFactions: document.getElementById('le-toolbar-factions')!,
     toolbarUnits: document.getElementById('le-toolbar-units')!,
     catSearch: document.getElementById('le-cat-search') as HTMLInputElement,
+    romeCivFilter: document.getElementById('le-rome-civ-filter') as HTMLSelectElement,
     catFilter: document.getElementById('le-cat-filter') as HTMLSelectElement,
     subFilter: document.getElementById('le-sub-filter') as HTMLSelectElement,
     tierFilter: document.getElementById('le-tier-filter') as HTMLSelectElement,
@@ -4468,10 +4479,10 @@ const COMBAT_CATEGORIES: UnitCategory[] = ['infantry', 'cavalry', 'ranged', 'sie
 
 /**
  * 战斗兵模套用统计（2026-10-19 主人令）：返回总数、各类数量、没被任何军团套用的兵模。
- * 套用来源：全部独立军团的三排兵种、二级军团硬表、势力实际编成、攻城武器发放表、舰队船型。
+ * 套用来源：全部独立军团的三排兵种、二级军团硬表、势力实际编成、攻城武器发放表、舰队表（旗舰＋三排船）。
  */
 /**
- * 兵模 → 套用它的军团名（含攻城武器发放表、舰队船型）。
+ * 兵模 → 套用它的军团名（含攻城武器发放表、舰队表）。
  * 🔴 [2026-10-26 主人报障「检查兵种没有被套用的功能有问题」] 自动检查与选兵弹窗「已套用/未套用」**共用这一份**：
  *    原先弹窗只数 getAllDistinctLegions 的三排兵种，漏了二级硬表、三级军团、势力编成、攻城发放表、船型，
  *    于是弹窗里标「未套用」的兵模，自动检查却说已套用，两边对不上。
@@ -4494,14 +4505,16 @@ function collectUnitUsage(): Map<string, string[]> {
     // 二级军团的权威硬表：势力存过自己的副本时，getAllDistinctLegions 会优先显示副本，硬表里的兵种会被遮住，这里补上
     for (const l2 of LEVEL_2_CIV_62_LEGIONS) {
         for (const s of l2.slots) add(s.type, l2.name);
-        if (l2.shipId) add(String(l2.shipId).toLowerCase(), l2.name);
     }
     for (const l3 of LEVEL_3_LEGIONS) {
         for (const s of l3.slots) add(s.type, l3.name);
-        if ((l3 as any).shipId) add(String((l3 as any).shipId).toLowerCase(), l3.name);
     }
     for (const r of allRows) for (const s of r.slots) add(s.type, effectiveLegionName(r));
     for (const [key, v] of Object.entries(LEGION_78_SIEGE_MAP)) for (const w of v.weapons) add(w, key);
+    // 船模以海军编排的舰队表为准（旗舰＋前中后三排），游戏里也读这张表
+    for (const [key, v] of Object.entries(LEGION_NAVAL_FLEET_ROSTERS)) {
+        for (const ship of [v.flagShipKey, v.frontShipKey, v.mainShipKey, v.backShipKey]) add(ship.toLowerCase(), key);
+    }
     return usage;
 }
 
@@ -4598,7 +4611,7 @@ function computeLegionNameViolations(): string[] {
 
     // 🔴 [2026-10-19 主人令「添加一个自动检查，一共多少兵模，哪个兵模没有被套用，就要报错」「战斗兵模没有被套用，就报错」]
     //    战斗兵模 ＝ 步兵、骑兵、远程、攻城、船只（英雄、非战斗、其他不算）。
-    //    「套用」＝ 被任何一支军团用上：三排兵种（含一/二/三级军团与势力副本）、攻城武器发放表、舰队船型（shipId）。
+    //    「套用」＝ 被任何一支军团用上：三排兵种（含一/二/三级军团与势力副本）、攻城武器发放表、舰队表（旗舰＋三排船）。
     //    判据是「有没有军团用它」而不是「有没有势力用它」（2026-09-14 修：军团定义里用了、只是暂时没势力挂的，不算没套用）。
     const cov = computeCombatUnitCoverage();
     if (cov.unused.length > 0) {
@@ -4916,7 +4929,7 @@ function openUnitPickerModal(row: FactionLegionRow, rowIdx: number): void {
         const appliedTotal = checkedUnits.filter(u => (usageMap.get(u.id)?.length ?? 0) > 0).length;
         const unappliedTotal = checkedUnits.length - appliedTotal;
 
-        const units = candidateUnits.filter(u => {
+        const matched = candidateUnits.filter(u => {
             const used = usageMap.get(u.id) ?? [];
             const isApplied = used.length > 0;
             if (unitStatusFilter !== 'all' && !isChecked(u)) return false;
@@ -4929,7 +4942,10 @@ function openUnitPickerModal(row: FactionLegionRow, rowIdx: number): void {
             if (isChecked(u) && !isApplied && (q === '未套用' || q === '闲置' || q === '空闲' || q === 'unapplied')) return true;
             if (used.some(leg => leg.toLowerCase().includes(q))) return true;
             return false;
-        }).sort((a, b) => a.name.localeCompare(b.name, 'zh-Hans-CN') || a.id.localeCompare(b.id));
+        });
+        const units = isCommander
+            ? sortHeroesByModel(matched, candidateUnits)
+            : matched.sort((a, b) => a.name.localeCompare(b.name, 'zh-Hans-CN') || a.id.localeCompare(b.id));
 
         const subOptions = (SUBCATEGORY_BY_CATEGORY[currentTab === 'aoc' ? 'infantry' : currentTab] || []).filter(s => !isCommander || (s !== 'naval_hero' && s !== 'noncombat_hero'));
         const subCount = (s: SubCategory) => DE_UNITS_CATALOG.filter(u => isAllowed(u) && getUnitSubcategory(u.id) === s).length;
@@ -5200,6 +5216,7 @@ function populateSubFilter(): void {
 
 function applyCatalogFilter(): void {
     const q = catalogSearch.trim().toLowerCase();
+    if (catalogSrcFilter === 'rome-at-war') return;
     catalogRows = DE_UNITS_CATALOG.filter(u => {
         if (catalogCatFilter !== 'all' && u.category !== catalogCatFilter) return false;
         if (catalogSubFilter !== 'all' && getUnitSubcategory(u.id) !== catalogSubFilter) return false;
@@ -5239,7 +5256,25 @@ function applyCatalogFilter(): void {
  */
 function unitModelTag(u: DeUnitDef): string {
     const seg = u.pathPrefix.split('/').filter(Boolean).pop();
-    return (seg ?? u.id).toUpperCase();
+    const tag = (seg ?? u.id).toUpperCase();
+    return tag === 'BASILEUS' ? 'POLEMARCH' : tag;   // 两个素材目录，图逐像素相同，算同一个兵模
+}
+
+/**
+ * 🔴 [2026-12-24 主人令「英雄样子一样的，排序放一起」「样子少的放前面，同兵模的多的放后面」]
+ * 选英雄弹窗的排序（军团编辑页、势力军团编排页共用）：同一兵模的挨在一起，独用兵模的在前，共用的英雄越多越靠后；其余按名称。
+ * @param pool 筛选前的全体候选。共用人数按它数，搜索或切「已套用/未套用」时先后不会跳。
+ */
+export function sortHeroesByModel(units: readonly DeUnitDef[], pool: readonly DeUnitDef[]): DeUnitDef[] {
+    const size = new Map<string, number>();
+    for (const u of pool) if (u.category === 'hero') size.set(unitModelTag(u), (size.get(unitModelTag(u)) ?? 0) + 1);
+    const byName = [...units].sort((a, b) => a.name.localeCompare(b.name, 'zh-Hans-CN') || a.id.localeCompare(b.id));
+    const lead = new Map<string, number>();   // 每个兵模里名字最靠前那位的名次，人数相同的兵模按它排
+    byName.forEach((u, i) => { if (!lead.has(unitModelTag(u))) lead.set(unitModelTag(u), i); });
+    return byName.sort((a, b) => {
+        const ta = unitModelTag(a), tb = unitModelTag(b);
+        return (size.get(ta) ?? 0) - (size.get(tb) ?? 0) || lead.get(ta)! - lead.get(tb)!;
+    });
 }
 
 function sortCatalogRows(): void {
@@ -5303,6 +5338,35 @@ function sortCatalogRows(): void {
 }
 
 function renderCatalogTable(): void {
+    const showMod = catalogSrcFilter === 'rome-at-war';
+    if (mainView === 'units') els.panel.style.display = showMod ? 'none' : '';
+    els.romeCivFilter.hidden = !showMod;
+    const civilizationUnits = romeAtWarCivilization === 'all' ? romeAtWarUnits : romeAtWarUnits
+        .filter(unit => unit.civilizationIds.includes(romeAtWarCivilization))
+        .sort((a, b) => a.civilizationIds.length - b.civilizationIds.length);
+    const sourceUnits = showMod ? civilizationUnits : DE_UNITS_CATALOG;
+    for (const option of els.catFilter.options) {
+        const count = option.value === 'all' ? sourceUnits.length : sourceUnits.filter(unit => unit.category === option.value).length;
+        option.textContent = option.textContent!.replace(/\(\d+\)$/, `(${count})`);
+    }
+    els.subFilter.disabled = els.ageFilter.disabled = els.tierFilter.disabled = showMod;
+    if (showMod) {
+        const query = catalogSearch.trim().toLowerCase();
+        const units = civilizationUnits.filter(unit =>
+            (catalogCatFilter === 'all' || unit.category === catalogCatFilter)
+            && [unit.name, unit.id, unit.source].some(value => value.toLowerCase().includes(query)));
+        els.catStats.textContent = `当前显示 ${units.length} / ${civilizationUnits.length}`;
+        els.catTableWrap.innerHTML = units.length ? `
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:12px;">
+            ${units.map(unit => `
+                <a href="${unit.img}" target="_blank" rel="noopener" title="${unit.source}"
+                   style="display:grid;grid-template-rows:106px auto auto;justify-items:center;gap:6px;padding:10px;text-align:center;text-decoration:none;color:#f5e6c8;background:#211c17;border:1px solid #43392d;border-radius:4px;">
+                    <img src="${unit.img}" alt="${unit.name}" loading="lazy" decoding="async" style="width:100%;height:106px;object-fit:contain;">
+                    <b>${unit.name}</b><span class="cat-tag">${CATEGORY_LABEL[unit.category as UnitCategory]}${unit.civilizationIds.length > 1 ? ` · ${unit.civilizationIds.length} 个文明共用` : ''}</span>
+                </a>`).join('')}
+            </div>` : '<div class="le-empty-hint">没有匹配的兵模</div>';
+        return;
+    }
     if (catalogRows.length === 0) {
         els.catTableWrap.innerHTML = `<div class="le-empty-hint">没有匹配的兵种</div>`;
         return;
@@ -6935,6 +6999,10 @@ document.querySelectorAll('.le-viewtab').forEach(tab => {
 
 // 兵种图鉴筛选
 const runCatalogFilter = () => { applyCatalogFilter(); renderCatalogTable(); };
+els.romeCivFilter.addEventListener('change', () => {
+    romeAtWarCivilization = els.romeCivFilter.value;
+    runCatalogFilter();
+});
 els.catSearch.addEventListener('input', debounce(() => {
     catalogSearch = els.catSearch.value;
     runCatalogFilter();
@@ -6983,8 +7051,10 @@ document.getElementById('le-check-legions')?.addEventListener('click', () => {
 window.addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key === 's') {
         e.preventDefault();
-        const saveButton = document.getElementById('le-btn-save-single')
-            ?? document.getElementById('le-btn-save-naval');
+        // 军团编辑页有自己的保存按钮；势力页的按钮此时只是藏着，不能点到它
+        const saveButton = mainView === 'legions'
+            ? document.getElementById('lp-save')
+            : document.getElementById('le-btn-save-single') ?? document.getElementById('le-btn-save-naval');
         if (saveButton) saveButton.click();
     }
 });
@@ -7002,6 +7072,17 @@ reportLegionNameViolations(true);
 // 默认选中第一个势力
 if (filteredRows.length > 0) {
     selectFaction(filteredRows[0].factionId);
+}
+const catalogParams = new URLSearchParams(location.search);
+if (catalogParams.get('source') === 'rome-at-war') {
+    els.srcFilter.value = catalogSrcFilter = 'rome-at-war';
+    const civilization = catalogParams.get('civ');
+    if (civilization && romeAtWarCatalog.civilizations.some(civ => civ.id === civilization)) {
+        els.romeCivFilter.value = romeAtWarCivilization = civilization;
+    }
+    switchMainView('units');
+} else {
+    switchMainView('legions');
 }
 
 

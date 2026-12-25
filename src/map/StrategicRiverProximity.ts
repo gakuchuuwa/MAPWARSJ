@@ -1,5 +1,6 @@
 export interface RiverFeatureIndex {
     bbox: [number, number, number, number];
+    scalerank?: number;
     lines: ReadonlyArray<ReadonlyArray<readonly [number, number]>>;
 }
 
@@ -37,7 +38,8 @@ export function setStrategicRiverProximityData(geojson: any): void {
             if (lat < minLat) minLat = lat;
             if (lat > maxLat) maxLat = lat;
         }
-        next.push({ bbox: [minLng, minLat, maxLng, maxLat], lines });
+        const sr = typeof feature?.properties?.scalerank === 'number' ? feature.properties.scalerank : undefined;
+        next.push({ bbox: [minLng, minLat, maxLng, maxLat], scalerank: sr, lines });
     }
     riverIndex = next;
     if (typeof window !== 'undefined') {
@@ -60,6 +62,29 @@ function pointSegmentDistanceKm(
     const len2 = dx * dx + dy * dy;
     const t = len2 > 0 ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / len2)) : 0;
     return Math.hypot(ax + dx * t, ay + dy * t);
+}
+
+/** 有没有河道穿过这块菱形地（中心经纬度、半宽经度、半高纬度）。河流数据还没到 → null */
+export function riverCrossesDiamond(lat: number, lng: number, halfLng: number, halfLat: number): boolean | null {
+    if (riverIndex.length === 0) return null;
+    for (const entry of riverIndex) {
+        const [minLng, minLat, maxLng, maxLat] = entry.bbox;
+        if (maxLng < lng - halfLng || minLng > lng + halfLng || maxLat < lat - halfLat || minLat > lat + halfLat) continue;
+        for (const line of entry.lines) for (let i = 1; i < line.length; i++) {
+            const ax = (line[i - 1][0] - lng) / halfLng, ay = (line[i - 1][1] - lat) / halfLat, bx = (line[i][0] - lng) / halfLng, by = (line[i][1] - lat) / halfLat;
+            if ((ax > 1 && bx > 1) || (ax < -1 && bx < -1) || (ay > 1 && by > 1) || (ay < -1 && by < -1)) continue;
+            // 斜 45 度看，菱形就是 [-1, 1]² 的方块：线段裁剪
+            let t0 = 0, t1 = 1;
+            for (const [s, e] of [[ax + ay, bx + by], [ax - ay, bx - by]]) {
+                const d = e - s;
+                if (Math.abs(d) < 1e-9) { if (Math.abs(s) > 1) t1 = -1; continue; }
+                const u = (-1 - s) / d, v = (1 - s) / d;
+                t0 = Math.max(t0, Math.min(u, v)); t1 = Math.min(t1, Math.max(u, v));
+            }
+            if (t0 <= t1) return true;
+        }
+    }
+    return false;
 }
 
 /** 战略地图的矢量河流中心线是否位于据点指定公里数内。 */

@@ -342,7 +342,10 @@ function startFieldBattleBetween(
     // 🔴 [2026-11-09 主人令「应该从接取任务的时候开始播报，就不要再播报其他的了」]
     //    名将经典战（firstBattleHero）在接取任务时已念过这一战的历史背景，这一场不再播开战三势句，
     //    免得同一仗两个声音、把背景解说掐断。普通野战照旧播。
-    if (followedFieldId && !firstBattleHero) {
+    //    晋级赛从头到尾由 TournamentCommentary 解说，开战句、收场句都让位。
+    const tournamentDuel = [...attLegions, ...defLegions]
+        .some((l) => !!(l as { __quickBattleTournament?: unknown }).__quickBattleTournament);
+    if (followedFieldId && !firstBattleHero && !tournamentDuel) {
         const onAtt = attLegions.some((l) => l.id === followedFieldId);
         const onDef = defLegions.some((l) => l.id === followedFieldId);
         if (onAtt || onDef) {
@@ -388,7 +391,7 @@ function startFieldBattleBetween(
         const endFollowedId = window.game?.cameraFollowUI?.getFollowedArmyId?.()
             ?? window.game?.playerHero?.getHostLegionId?.()
             ?? followedFieldId;
-        if (!endFollowedId) return;
+        if (!endFollowedId || tournamentDuel) return;
         const endOnAtt = attLegions.some((l) => l.id === endFollowedId);
         const endOnDef = defLegions.some((l) => l.id === endFollowedId);
         if (!endOnAtt && !endOnDef) return; // 中途编入的援军走通用覆没语音（其标记为默认 'siege'）

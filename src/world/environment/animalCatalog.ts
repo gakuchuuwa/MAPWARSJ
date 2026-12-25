@@ -218,7 +218,16 @@ export const ANIMAL_CATALOG: Readonly<Record<string, AnimalEntry>> = {
         strays: [{ zones: ['EAS', 'SWM'], maxLat: 24.5 }],
         excludeIslands: ['JAPAN', 'TAIWAN'],
     },
-    SNAKE_GROUND: { kind: 'wild', look: '花纹地蛇', zones: ['WEU', 'CEU', 'MED', 'WAH', 'HDS', 'STP', 'CAD', 'NCP', 'LOE', 'EAS', 'SWM', 'SAS', 'SEA', 'AFR', 'NEO', 'NAM', 'AND', 'AUS'] },
+    // 🔴 2026-12-18 主人问「东北有蟒蛇，不真实吧」：素材是粗身花斑的蟒，原表把它当温带广布蛇放到了全欧亚（东北、华北、草原、欧洲）。
+    //    改按蟒/蚺实际分布：缅甸蟒、网纹蟒（东南亚）、印度蟒（南亚、斯里兰卡）、非洲岩蟒、南美蚺与森蚺、澳洲地毯蟒常住；
+    //    中国境内缅甸蟒只到闽粤桂滇黔南部（北纬约 26° 以南）偶见，台湾有、琉球与日本无；阿根廷蚺南到约南纬 34°。
+    SNAKE_GROUND: {
+        kind: 'wild',
+        look: '蟒（粗身花斑：缅甸蟒、印度蟒、非洲岩蟒、南美蚺、澳洲地毯蟒）',
+        zones: ['SEA', 'SAS', 'AFR', 'NEO', 'AUS'],
+        strays: [{ zones: ['EAS', 'SWM'], maxLat: 26 }, { zones: ['AND'], minLat: -34 }],
+        excludeIslands: ['JAPAN'],
+    },
     SNAKE_WATER: { kind: 'wild', look: '水蛇', zones: [...SUBTROPICAL_AND_TROPICAL_ASIA, 'AFR', 'NEO'], habitat: 'river' },
     ZEBRA: { kind: 'wild', look: '斑马', zones: ['AFR'], herd: [1, 4] },
     // ── 美洲 ──

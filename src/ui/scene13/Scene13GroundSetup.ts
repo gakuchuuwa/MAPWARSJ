@@ -9,8 +9,11 @@ import { Scene13WarLayer } from '../Scene13WarLayer';
 import type { AnimalAction, DecorSprite } from './Scene13Types';
 import { DEFAULT_TERRAIN_TILE } from '../Scene13Biome';
 import { isWonderFounded } from '../../data/wonderFoundedYears';
+import { CITY_WONDER_ASSETS } from '../../data/CityWonders';
 import { FALLBACK_MAPDATA_URL, MAPDATA_DIR } from './Scene13CombatMath';
-import { Scene13GroundLayerGL, resolveNatureSprite, transposeMapData, TAC_TILE_W, TAC_TILE_H } from './Scene13GroundLayerGL';
+import { Scene13GroundLayerGL, resolveNatureSprite, transposeMapData, TAC_TILE_W, TAC_TILE_H, TAC_MAP_HALF_W, TAC_MAP_HALF_H } from './Scene13GroundLayerGL';
+import { paintDeGroundMix } from './Scene13DeGroundMix';
+import { paintTournamentGround, prepareTournamentGround, tournamentFortRadius } from './Scene13TournamentGround';
 import { pickTree, type TreeSeason } from './TreeAssignment';
 import { bareSandRejectsTree, deTerrainIsForest, deTerrainRollTreeAsset, isBareSandTerrain, seasonalDeTree, snowToPlainTree } from './Scene13DeTrees';
 import { deriveDeGroundTiles, mergeDeBakedGroundSlots } from './Scene13DeGround';
@@ -19,22 +22,32 @@ import { animalHerdSize } from '../../world/environment/animalCatalog';
 import { forestCoverAt, tacticalTreeKeepRatio } from '../../world/environment/forestModel';
 import { localSeasonAtLat } from '../../world/environment/seasonalGround';
 import { plantRegionalizeTree, plantTreeAt } from '../../world/environment/plantCatalog';
+import { resolveFactionWonder } from '../../world/environment/cultureClimateAnchor';
 import { LandSeaSystem } from '../../world/land-sea/LandSeaSystem';
 import { canSpawnDeepSeaWhaleOrNessie } from '../../map/MarineLifeLayer';
-import { applyDeCityToGround, decloneBattlefieldRocks, getClimateMountainPool, spawnMountainFoothillTrees } from './Scene13CityLayout';
+import { applyDeCityToGround, decloneBattlefieldRocks, farmPlotCount,getClimateMountainPool, placeExteriorCityWonders, spawnMountainFoothillTrees } from './Scene13CityLayout';
 import { groundDecorFor, decorFits } from './DecorFit';
-import { queryWinterSnow } from './WorldBaseMap';
+import { isMudGroundAt, queryWinterSnow } from './WorldBaseMap';
 import { resolveCityDeBuildingStyle } from '../../systems/cityDeStyle';
 import { setCachedViennaMapData } from './Scene13SpriteCache';
 import { loadDeCampaignMapForGround, populateDeCampaignObjects } from './Scene13DeCampaignLoader';
-import { clampMapWaterRatio, enrichDeBattlefieldMidfield } from './Scene13MapWaterAdapter';
+import { clampMapWaterRatio, enrichDeBattlefieldMidfield, mapSeaOrientationTransform } from './Scene13MapWaterAdapter';
 import { BATTLEFIELDS } from '../../data/Battlefields';
+import { applyMapEdits, loadMapEdits, mapEditKeyOf, refreshDecorLift } from './Scene13MapEdits';
+import { carveStrategicRoads, inMountainFootprint, localSettlementRoad, passValleyAxisFromRoads, projectTacticalRoads, resolveTacticalRoadSurface, roadsideTreeCandidates, tacticalRoadNodeId, type TacticalDockSite } from './Scene13StrategicRoads';
+import { isPointOnRoadNetwork } from './Scene13SuburbanRoads';
+
+const TREE_RE = /^(?!PLANT|UNDERBRUSH|ROCK|FORAGE|FALLEN_LEAVES|FELLED|STUMP|FLOWER|GRASS|WEED|SHRUB|BUSH_GREEN).*(TREE|PINE|OAK|BAMBOO|PALM|BIRCH|CYPRESS|MAPLE|WILLOW|OLIVE|BAOBAB|BRAZILWOOD|JUNGLE|RAINFOREST|ACACIA|MANGROVE|BLOSSOM|GINKGO|EUCALYPTUS|MONKEY_PUZZLE|SPRUCE)/i;
 
 /** 已制作专属古地理烘焙图（public/battlefields/site_bf_*.json）的野战战场白名单 */
-const BAKED_BATTLEFIELD_SITE_IDS = new Set<string>(['bf_wenquanguan', 'bf_bosimen', 'bf_haidasipaisihe', 'bf_changping', 'bf_kanni', 'bf_fcam7_3', 'bf_sifaketeliya']);
+const BAKED_BATTLEFIELD_SITE_IDS = new Set<string>([
+    'bf_wenquanguan', 'bf_bosimen', 'bf_haidasipaisihe', 'bf_changping', 'bf_kanni', 'bf_fcam7_3',
+    'bf_sifaketeliya', 'bf_langjuxu', 'bf_ayinzhaluete', 'bf_rcam1_4',
+]);
+const SNOW_FOUNDATION_TERRAIN_ID = 36; // DE g_snd，浅蓝积雪夹踩踏裸土
 const BAKED_EVENT_SITE_IDS = new Set([
-    'evt_0072', 'evt_0083', 'evt_0084', 'evt_0131', 'evt_0226', 'evt_0229', 'evt_0266', 'evt_0273', 'evt_0290', 'evt_0299', 'evt_0335', 'evt_0336', 'evt_0342', 'evt_0343', 'evt_0352', 'evt_0357',
-    'evt_0368', 'evt_0372', 'evt_0373', 'evt_0374', 'evt_0375', 'evt_0380', 'evt_0988',
+    'evt_0072', 'evt_0083', 'evt_0084', 'evt_0131', 'evt_0226', 'evt_0229', 'evt_0266', 'evt_0273', 'evt_0290', 'evt_0299', 'evt_0308', 'evt_0335', 'evt_0336', 'evt_0342', 'evt_0343', 'evt_0352', 'evt_0357',
+    'evt_0368', 'evt_0372', 'evt_0373', 'evt_0374', 'evt_0375', 'evt_0380', 'evt_0468', 'evt_0988',
 ]);
 
 /** 按战场中心坐标匹配 15 km 内已烘焙专属图的野战战场 ID */
@@ -79,10 +92,11 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
     const gen = this.assetGen;
     const cv = this.glCanvas;
     // 🔴 [2026-10-14 删除旧 13 的 2D 地面后] 开战前等 GL 地面就绪（占 1 个 pending，与兵种贴图同一道素材闸），
-    //    最多等 GL_GROUND_WAIT_MS，超时照常开打，绝不卡住战斗。实测本机 GL 地面 0.86~1.17s 就绪，比其余素材还早约 50ms。
+    //    最多等 GL_GROUND_WAIT_MS，超时照常开打，绝不卡住战斗。
     this.pending++;
+    this.groundLoading = true;
     let held = true;
-    const releaseGround = () => { if (!held) return; held = false; if (gen === this.assetGen) this.pending--; };
+    const releaseGround = () => { if (!held) return; held = false; if (gen === this.assetGen) { this.pending--; this.groundLoading = false; } };
     window.setTimeout(releaseGround, Scene13WarLayer.GL_GROUND_WAIT_MS);
 
     // 🔴 [2026-10-11「整合各场景素材」] 地图数据按**真实地理**取，三级退让：
@@ -134,7 +148,8 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
             return data;
         };
         const eventSiteId = battleEventId?.startsWith('chron:') ? battleEventId.slice(6) : '';
-        const fallbackSiteId = this.defenderCityId || resolveBakedBattlefieldSiteId(this.centerLat, this.centerLng, battleYear);
+        // 晋级赛沿用当地野战主题及其水体变体，不捡取恰好在附近的史实会战专图。
+        const fallbackSiteId = this.tournament ? null : this.defenderCityId || resolveBakedBattlefieldSiteId(this.centerLat, this.centerLng, battleYear);
         const siteIds = BAKED_EVENT_SITE_IDS.has(eventSiteId) ? [eventSiteId, fallbackSiteId] : [fallbackSiteId];
         for (const siteId of siteIds) {
             if (!siteId) continue;
@@ -268,11 +283,13 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
         const isJaxartes329 = rawMapData?.header?.skeleton?.siteId === 'bf_xierhe';
         const isHydaspes = rawMapData?.header?.skeleton?.siteId === 'bf_haidasipaisihe';
         const isChangping = rawMapData?.header?.skeleton?.siteId === 'bf_changping';
-        const isCannae = rawMapData?.header?.skeleton?.siteId === 'bf_kanni';
+        const isZ13AutoMap = rawMapData?.header?.z13AutoGenerated === true;
+        const isCannae = !isZ13AutoMap && rawMapData?.header?.skeleton?.siteId === 'bf_kanni';
         const isIssus = rawMapData?.header?.skeleton?.siteId === 'evt_0226';
         const isMarathon = rawMapData?.header?.skeleton?.siteId === 'evt_0072';
+        // 黑斯廷斯营地参考图是浅黄土夹稀草，踩踏层用 DE 泥土 2。
+        const isHastings = rawMapData?.header?.skeleton?.siteId === 'bf_fcam7_3';
         const isPlataea = rawMapData?.header?.skeleton?.siteId === 'evt_0083';
-        const isZ13AutoMap = rawMapData?.header?.z13AutoGenerated === true;
         if (isZ13AutoMap && this.environmentPlan && rawMapData?.header?.waterVariant) {
             const wv = rawMapData.header.waterVariant;
             if (wv === 'sea' || wv === 'river' || wv === 'none') {
@@ -302,6 +319,7 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
         const groundTiles = isSogdianRock ? { ...bakedGroundTiles, grass: 'sno', dirt: 'rck', dry: 'sn2', forest: 'snf' }
             : isPersianGate ? { ...bakedGroundTiles, dirt: 'rck' }
             : isMarathon ? { ...bakedGroundTiles, grass: 'gr7', dry: 'gr5', dirt: 'ds3', forest: 'qs2', sand: 'bch' }
+            : isHastings ? { ...bakedGroundTiles, dirt: 'ds2' }
             : isPlataea ? { ...bakedGroundTiles, grass: 'gr7', dry: 'gr5', dirt: 'ds3', sand: 'beach_wet', water: 'river_clean_green' }
             : isYique ? { ...bakedGroundTiles, dirt: 'rck', sand: 'beach_wet', water: 'river_clean_green' }
             : isEyu ? { ...bakedGroundTiles, dirt: 'ds3' }
@@ -323,7 +341,9 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
             if (this.groundLayerGL) this.groundLayerGL.destroy();
             // 🔴 [2026-10-11] 底面四张素材（草/沙/林/水）按战场所在气候主题取，来源＝一份 environmentPlan.groundTiles（沙漠＝沙地、雪原＝雪林等），不再恒为 gr2 绿草 + bch 沙 + for 林 + 绿河
             const yieldGroundStep = () => new Promise<void>((r) => window.setTimeout(r, 0));
-            const glLayer = await Scene13GroundLayerGL.create(cv, mapData, groundTiles, { isSiege: isSiegeMode });
+            // 晋级赛的杂地由 paintDeGroundMix 照 DE 一团团撒，着色器那层随机副地面收起来（副地面＝主地面）
+            const glTiles = this.tournament && groundTiles ? { ...groundTiles, dry: groundTiles.grass } : groundTiles;
+            const glLayer = await Scene13GroundLayerGL.create(cv, mapData, glTiles, { isSiege: isSiegeMode });
             if (gen !== this.assetGen) {
                 glLayer.destroy();
                 releaseGround();
@@ -364,6 +384,7 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
             if (data && data.isDeCampaign) {
                 try {
                     populateDeCampaignObjects(this, data.rawDeObjects || [], data.width, glLayer, VW, VH);
+                    placeExteriorCityWonders.call(this, glLayer, VW, VH, battleYear, new Set(), []);
                 } catch (deObjErr) {
                     console.error('[Scene13WarLayer] DE 战役物件落盘异常:', deObjErr);
                 }
@@ -375,12 +396,18 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
             //    挂雪树不能只看「底图是不是雪地」，还要看当地冬季**是不是真积雪**：
             //    WorldClim 冬季标志 1/2/3＝积雪/深雪/雪林，**4＝零星残雪（不覆连片白雪）**、0＝不积雪。
             //    高昌／吐鲁番—哈密盆地全年降水约十几毫米，标志是 4 —— 盆地里不积雪，植被上不该挂雪；
-            //    只有天山坡地、雪线以上的真积雪区才出 SNOW_*。数据查不到（null）时按底图判，维持原状。
+            //    只有天山坡地、雪线以上的真积雪区才出 SNOW_*。数据查不到（null）时按底图判，维持原状。晋级赛正下着雪（snowfall）时一律按积雪算。
             const snowRec = this.defenderCityRecord();
             const winterSnowFlag = queryWinterSnow(snowRec?.lat ?? this.centerLat ?? 30, snowRec?.lng ?? this.centerLng ?? 110);
-            const winterSnowArea = noSnowSubtropical ? false : (winterSnowFlag === null ? true : (winterSnowFlag > 0 && winterSnowFlag !== 4));
+            const winterSnowArea = noSnowSubtropical ? false : (this.environmentPlan?.snowfall || winterSnowFlag === null ? true : (winterSnowFlag > 0 && winterSnowFlag !== 4));
             let runMicroDecor: (() => void) | null = null;
+            let arenaEdge: ReturnType<typeof prepareTournamentGround> | undefined;
             if (data && data.objects) {
+                // 要塞和原来的木营一样，先落建筑再整地。复用险要排版，需等墙、门和角楼量好。
+                if (this.tournament) {
+                    await this.deCityPiecesReady;
+                    if (gen !== this.assetGen) { glLayer.destroy(); releaseGround(); return; }
+                }
                 // 🔴 [2026-10-11 主人「让植被，建筑等固定在地基上」] 给每栋建筑 / 城门 / 塔 / 墙脚下清出一块干燥平地（地基），
                 //    并拿掉落在地基上的树木与建筑冲突物。
                 const foundations: Array<{ x: number; y: number; r: number; dirt?: number }> = [];
@@ -395,6 +422,21 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
                 }
                 for (const sp of siegeBuildings) foundations.push({ x: sp.x, y: sp.y, r: 2.5, dirt: 0.86 });
                 for (const fd of foundations) glLayer.carveFoundation(fd.x, fd.y, VW, VH, fd.r, isSogdianRock ? 0 : fd.dirt ?? 0.88);
+                // 🔴 [2026-12-07 主人「先把营地的地面替换下」] 黑斯廷斯军营：营盘整片踩成干土。
+                //    单件地基建土只有 r=2.5 的小圆，营内还是一片草；这里沿营盘长轴铺 5 团、强度拉满，
+                //    外缘由 carveFoundation 自带衰减，不会出硬边。（营盘长轴＝围栏 u 轴：屏幕 (+48, −27.84)/单位）
+                if (rawMapData?.header?.skeleton?.siteId === 'bf_fcam7_3') {
+                    const corners = this.decorSprites.filter(s => s.campCorner);
+                    // 营寨按阵营依次绘制，每组四个栅角。
+                    for (let i = 0; i + 4 <= corners.length; i += 4) {
+                        const camp = corners.slice(i, i + 4);
+                        const cx = camp.reduce((a, s) => a + s.x, 0) / camp.length;
+                        const cy = camp.reduce((a, s) => a + s.y, 0) / camp.length;
+                        for (const k of [-5, -2.5, 0, 2.5, 5]) {
+                            glLayer.carveFoundation(cx + k * 48, cy - k * 27.84, VW, VH, 3.8, 1.0);
+                        }
+                    }
+                }
                 // 这些专用野战图已设定谷地或河岸高程，跳过会覆盖全图高程的通用造丘。
                 if (!this.deCity && !rawMapData?.header?.preserveElev && !isPersianGate && !isJaxartes329 && !isHydaspes && !isChangping && !isCannae && !isBakedEvent) {
                     const fieldProtect = [...foundations];
@@ -408,6 +450,38 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
                     const isHighland = elevBand === 'mountain' || elevBand === 'alpine' || elevBand === 'high_alpine' || elevBand === 'snow' || elevM >= 450 || slopeDeg >= 2.0;
                     glLayer.generateFieldBattleTerrain(VW, VH, seedStr, fieldProtect, isHighland);
                 }
+                // 🔴 [2026-12-07 主人「营地生成在河中了，请确保底图保底」「最好让营地附近的高地平整」]
+                //    每座野战营寨（四个栅角一组）脚下整成干燥平地（放在造丘之后，免得被丘陵盖回去）：栅栏菱形半轴 7 格，外扩 1.5 格盖住栅栏与角楼。
+                if (this.tournament) {
+                    const isAridBarren = this.environmentPlan?.biome === 'desert'
+                        || /^(des|pal|pal1|qs|gravel_default|rck)$/i.test(baseTerrain);
+                    const fc = typeof preForestCover === 'number' && Number.isFinite(preForestCover)
+                        ? preForestCover
+                        : (isAridBarren ? 0.08 : this.environmentPlan?.biome === 'mediterranean' ? 0.52 : 0.72);
+                    arenaEdge = prepareTournamentGround(glLayer, {
+                        seed: `${this.environmentPlan?.seed || 'tour'}_${Math.round((this.centerLat ?? 30) * 100)}_${Math.round((this.centerLng ?? 110) * 100)}`,
+                        forestCover: fc,
+                        allowBorderForest: !isAridBarren,
+                    });
+                    await paintTournamentGround(glLayer, arenaEdge.fords);
+                    if (gen !== this.assetGen) {
+                        if (this.groundLayerGL === glLayer) this.groundLayerGL = null;
+                        glLayer.destroy();
+                        releaseGround();
+                        return;
+                    }
+                } else {
+                    const campCorners = this.decorSprites.filter(s => s.campCorner);
+                    for (let i = 0; i + 4 <= campCorners.length; i += 4) {
+                        const camp = campCorners.slice(i, i + 4);
+                        const cx = camp.reduce((a, s) => a + s.x, 0) / 4;
+                        const cy = camp.reduce((a, s) => a + s.y, 0) / 4;
+                        // 🔴 [2026-12-08 主人「营地…是不是应该在相对高地略高一点的地方」] 营盘取偏高一侧再垫高 0.6 级
+                        glLayer.levelCampGround(cx, cy, VW, VH, 8.5, 8.5, false, 0.6);
+                    }
+                }
+                // 营地整好后，仍落在水里的出兵口（主将队、营外列阵的队）连同首波兵挪上岸
+                this.nudgeSpawnsOntoLand();
                 glLayer.flushFoundation();
                 await yieldGroundStep();
                 if (gen !== this.assetGen) {
@@ -428,7 +502,6 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
                 // 🔴 [2026-10-10 主人「这里光秃秃的，啥元素也没有呀」]
                 //    保留未落入建筑地基（!onFoundation）的自然植被与草花碎石，绝不一刀切清空整场生态
                 // 🔴 [2026-10-12 任务1] 地图数据自带完整树林时，剔除旧环境方案遗留的混杂树木，树种严格统一由地图数据决定
-                const TREE_RE = /^(?!PLANT|UNDERBRUSH|ROCK|FORAGE|FALLEN_LEAVES|FELLED|STUMP|FLOWER|GRASS|WEED|SHRUB|BUSH_GREEN).*(TREE|PINE|OAK|BAMBOO|PALM|BIRCH|CYPRESS|MAPLE|WILLOW|OLIVE|BAOBAB|BRAZILWOOD|JUNGLE|RAINFOREST|ACACIA|MANGROVE|BLOSSOM|GINKGO|EUCALYPTUS|MONKEY_PUZZLE|SPRUCE)/i;
                 this.decorSprites = this.decorSprites.filter((s) => {
                     const isBuilding = s.asset === '' || s.asset.startsWith('BUILDING:') || s.asset.startsWith('BUILDINGANIM:') || s.asset.startsWith('BATTLEFIELD:') || s.asset.includes('GATE') || s.asset.includes('TOWER') || s.asset.includes('WALL');
                     const isWaterPlant = s.asset === 'WATER_LILY' || s.asset === 'REEDS' || s.asset === 'SEA_ROCKS' || s.asset === 'SHIPWRECK';
@@ -644,6 +717,7 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
                             // ⓪ 疏化战术树林密度，避免林团每格一棵树（96×48 格塞 180px 树冠）叠成密不透风的树墙遮挡军队交战：
                             //    · 出生营地周边（260px）与野战中央主交锋区（380px）不留树，保证主战场视野开阔；
                             //    · 森林格按 treeKeep 疏伐，并统一施加树间最小等轴间距（minTreeGap），使林间留出透气空隙、能清楚看到林中作战部队。
+                            if (arenaEdge && arenaEdge(sx - VW / 2, sy - VH / 2) < 50) continue;
                             if (!this.deCity && Math.hypot(sx - VW / 2, (sy - VH / 2) * 1.45) < 380) {
                                 glLayer.clearForestAt(sx, sy, VW, VH, 1.8);
                                 continue;
@@ -920,9 +994,101 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
                 releaseGround();
                 return;
             }
-            applyDeCityToGround.call(this);
+            await this.deCityPiecesReady;
+            if (gen !== this.assetGen) { if (this.groundLayerGL === glLayer) this.groundLayerGL = null; glLayer.destroy(); releaseGround(); return; }
+            const skeleton = rawMapData.header?.skeleton;
+            const lat = preCityRec?.lat ?? skeleton?.lat ?? this.centerLat;
+            const lng = preCityRec?.lng ?? skeleton?.lng ?? this.centerLng;
+            const year = battleYear ?? (typeof preYear === 'number' ? preYearNum : undefined);
+            const center = typeof lat === 'number' && Number.isFinite(lat) && typeof lng === 'number' && Number.isFinite(lng)
+                ? { lat, lng } : null;
+            const legacySkeleton = !!skeleton && rawMapData.header?.script === 'Arabia.rms';
+            // 战略路先投影：关隘的山谷要在城池落地（生成高台地形）之前对准道路。
+            const paths = center ? projectTacticalRoads(data.width, {
+                center,
+                nodeId: tacticalRoadNodeId(center, skeleton?.siteId ?? skeleton?.id, this.defenderCityId, year),
+                year,
+                diagonal: legacySkeleton || rawMapData.header?.script === 'MarathonAncientGeo',
+                orient: legacySkeleton ? mapSeaOrientationTransform(oriented) : undefined,
+            }) : [];
+            if (this.defenderCityType === 'pass') {
+                const axis = passValleyAxisFromRoads(paths, data.width);
+                if (axis !== null) this.defenderPassRoadDir = axis;
+            }
+            const cityRoadLayout = applyDeCityToGround.call(this);
             runMicroDecor?.();
             decloneBattlefieldRocks.call(this);
+            let roadDocks: TacticalDockSite[] = [];
+            let strategicRoadCells: ReadonlySet<number> = new Set();
+            if (center) {
+                const cityOutlets = paths.length ? cityRoadLayout?.outlets ?? [] : [];
+                if (!paths.length && cityRoadLayout && !cityRoadLayout.hasRoads) {
+                    const local = localSettlementRoad(glLayer, VW, VH, cityRoadLayout.outlets, cityRoadLayout.localTargets);
+                    if (local.length) paths.push(local);
+                }
+                if (paths.length || cityRoadLayout?.roadCurves.length) {
+                    const cityCurves = cityRoadLayout?.roadCurves ?? [];
+                    const culture = preCityRec?.buildingStyle ?? this.environmentPlan?.buildingStyle;
+                    const surface = resolveTacticalRoadSurface(this.environmentPlan, culture, this.defenderCityType, year);
+                    const canFord = this.environmentPlan?.waterKind === 'river' && !isFloodedSiege;
+                    // 路要绕开大山：攻城图的山已摆好；野战专图声明的古地理山（customMountains）稍后才摆，这里先按同一锚点算进来。
+                    const headerMountains = (glLayer.data?.header?.customMountains as Array<{ gx: number; gy: number; scale?: number }> | undefined) ?? [];
+                    const mountains = [
+                        ...this.decorSprites.filter(sprite => sprite.asset.startsWith('MOUNTAIN_')),
+                        ...headerMountains.map(m => ({ ...glLayer.cellToScreen(m.gx + 0.5, m.gy + 0.5, VW, VH), scale: m.scale ?? 1.8 })),
+                    ];
+                    const { cells: roadCells, lines, docks } = await carveStrategicRoads(glLayer, VW, VH,
+                        paths, surface, cityOutlets, () => gen === this.assetGen, canFord, cityCurves.map(curve => curve.points), mountains);
+                    strategicRoadCells = roadCells;
+                    roadDocks = docks;
+                    if (gen !== this.assetGen) { if (this.groundLayerGL === glLayer) this.groundLayerGL = null; glLayer.destroy(); releaseGround(); return; }
+                    cityRoadLayout?.placeRoadDock?.(roadDocks);
+                    if (roadCells.size) {
+                        this.decorSprites = this.decorSprites.filter((sprite) => {
+                            if ('cityInterior' in sprite || 'moatBridge' in sprite || sprite.asset.startsWith('BUILDING') || !TREE_RE.test(sprite.asset)) return true;
+                            const cell = glLayer.screenToCell(sprite.x, sprite.y, VW, VH);
+                            return !cell || !roadCells.has(Math.floor(cell.gy) * data.width + Math.floor(cell.gx));
+                        });
+                    }
+                    const dryRegion = surface === 'grass' || this.environmentPlan?.biome === 'desert';
+                    const candidates = roadsideTreeCandidates(lines, dryRegion ? 23 : 15);
+                    const occupied = this.decorSprites.filter(sprite => sprite.layer === 'world');
+                    const rawSeason = noSnowSubtropical ? 2 : (calendarSeason ?? (window as any).game?.timeSystem?.getSeason?.());
+                    const season = localSeasonAtLat((typeof rawSeason === 'number' ? rawSeason & 3 : 2) as TreeSeason, lat);
+                    let planted = 0;
+                    for (const { edge, tree } of candidates) {
+                        if (planted >= (dryRegion ? 3 : 10)) break;
+                        const gx = Math.floor(tree.x), gy = Math.floor(tree.y);
+                        if (gx < 1 || gy < 1 || gx >= data.width - 1 || gy >= data.height - 1) continue;
+                        if (glLayer.getWaterDensityAt(edge.x, edge.y) >= 0.16 || glLayer.getWaterDensityAt(gx, gy) >= 0.16) continue;
+                        const cell = gy * data.width + gx;
+                        if (roadCells.has(cell)) continue;
+                        const { x, y } = glLayer.cellToScreen(tree.x, tree.y, VW, VH);
+                        if (arenaEdge && arenaEdge(x - VW / 2, y - VH / 2) < 50) continue;
+                        if (isPointOnRoadNetwork(cityCurves, x, y, 24)) continue;
+                        if (this.deCity) {
+                            const c = this.deCityCenter;
+                            if (Math.hypot((x - c.x) / (this.deCity.width / 2 + 98),
+                                (y - c.y) / (this.deCity.height / 2 + 49)) < 1) continue;
+                        } else if (Math.hypot(x - VW / 2, (y - VH / 2) * 1.45) < 380) continue;
+                        if (this.spawns.some(sp => Math.hypot(x - sp.x, (y - sp.y) * 1.45) < 260)) continue;
+                        if (occupied.some(sp => Math.hypot(x - sp.x, (y - sp.y) * 1.45) < 185)) continue;
+                        const hash = Math.abs(Math.round(tree.x * 191 + tree.y * 251));
+                        const species = plantTreeAt(lat, lng, (hash % 997) / 997);
+                        if (bareSandRejectsTree(data.terrain[cell], species)) continue;
+                        const asset = seasonalDeTree(species, season, isSnowGround && winterSnowArea);
+                        const sprite: DecorSprite = {
+                            asset, x, y, frame: hash, flip: hash % 2 === 0, layer: 'world', z: 0,
+                            scale: 0.74 + (hash % 13) / 100, lift: glLayer.elevationLiftAt(x, y, VW, VH),
+                            obstructionContactSec: 0, obstructionTouched: false, obstructionDisabled: true,
+                        };
+                        this.ensureNatureAsset(asset);
+                        this.decorSprites.push(sprite);
+                        occupied.push(sprite);
+                        planted++;
+                    }
+                }
+            }
             spawnTacticalNessie.call(this, glLayer, VW, VH);
             if (!this.deCity) {
                 for (const sp of this.decorSprites) {
@@ -932,7 +1098,123 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
                 }
             }
             // 专用会战地形排除通用村落和矿点。
-            if (!isCannae && !isIssus && !hasAuthoredGroundDecor && rawMapData?.header?.skeleton?.siteId !== 'evt_0229') spawnBattlefieldRelics.call(this, glLayer, VW, VH);
+            if (!isCannae && !isIssus && !hasAuthoredGroundDecor && rawMapData?.header?.skeleton?.siteId !== 'evt_0229') {
+                spawnBattlefieldRelics.call(this, glLayer, VW, VH, roadDocks, calendarSeason, strategicRoadCells, arenaEdge);
+            }
+            // 晋级赛按 DE 地图生态与当地气候/季节密植植被：
+            //   1) 四周森林环带与两翼林团按 DE 1×1 森林格密度（树冠紧挨成片、不留光秃空洞）密植本区树种；
+            //   2) 开阔原野与凹凸高地坡肩（避开 100 个出兵口与要塞）自然点缀 DE 散树（STRAGGLER_NEUTRAL）；
+            //   3) 沙漠/裸岩仅在外围绿洲角点缀棕榈与枯树，绝不跨气候乱种温带密林。
+            if (this.tournament && arenaEdge) {
+                // 地图 1（中央争霸丘 central_hill）：守方有专属奇观就立本势力奇观；无专属奇观的小势力改为立一座气候匹配的山峰，绝不强借他方奇观
+                if (arenaEdge.kind === 'central_hill') {
+                    const factionWonder = resolveFactionWonder(this.sideFaction[1]);
+                    const mountainPool = factionWonder ? [] : getClimateMountainPool.call(this, isSnowGround && winterSnowArea);
+                    const centerAsset = factionWonder
+                        ? 'BUILDING:' + factionWonder
+                        : (mountainPool[0] ?? null);
+                    if (centerAsset) {
+                        const wx = VW / 2, wy = VH / 2;
+                        this.ensureNatureAsset(centerAsset);
+                        // 清理山顶底座周围 260px 内的杂树与碎石，保证视野开阔
+                        this.decorSprites = this.decorSprites.filter((sp) => sp.layer !== 'world' || sp.asset.startsWith('BUILDING:') || Math.hypot(sp.x - wx, (sp.y - wy) * 1.45) > 260);
+                        this.decorSprites.push({
+                            asset: centerAsset, x: wx, y: wy, frame: 0, layer: 'world', z: 1,
+                            scale: factionWonder ? 0.92 : 1.45, flip: false,
+                            lift: glLayer.elevationLiftAt(wx, wy, VW, VH), indestructible: true,
+                            obstructionContactSec: 0, obstructionTouched: false, obstructionDisabled: true,
+                        });
+                    }
+                }
+                const { N, forest, water } = glLayer.editorBuffers();
+                const mapLat = this.centerLat ?? 35, mapLng = this.centerLng ?? 110;
+                const rawS = noSnowSubtropical ? 2 : (calendarSeason ?? (window as any).game?.timeSystem?.getSeason?.());
+                const season = localSeasonAtLat((typeof rawS === 'number' ? rawS & 3 : 2) as TreeSeason, mapLat);
+                const isArid = this.environmentPlan?.biome === 'desert' || /^(des|pal|pal1|qs|gravel_default|rck)$/i.test(baseTerrain);
+                const isOasis = arenaEdge.kind === 'oasis'; // 沙漠里唯一长中场林的布局
+                const isSteppe = this.environmentPlan?.biome === 'cold_steppe' || this.environmentPlan?.biome === 'savanna';
+                // O(1) 空间网格索引，避免全图密植时 O(N^2) 拖慢进场
+                const CELL = 160;
+                const treeGrid = new Map<number, Array<{ x: number; y: number }>>();
+                const blockGrid = new Map<number, Array<{ x: number; y: number }>>();
+                const gKey = (cx: number, cy: number) => ((cx + 256) << 10) | (cy + 256);
+                const addToGrid = (grid: Map<number, Array<{ x: number; y: number }>>, x: number, y: number) => {
+                    const k = gKey(Math.floor(x / CELL), Math.floor(y / CELL));
+                    let arr = grid.get(k);
+                    if (!arr) { arr = []; grid.set(k, arr); }
+                    arr.push({ x, y });
+                };
+                const hasNear = (grid: Map<number, Array<{ x: number; y: number }>>, x: number, y: number, gap: number, yScale = 1.5) => {
+                    const gx0 = Math.floor((x - gap) / CELL), gx1 = Math.floor((x + gap) / CELL);
+                    const gy0 = Math.floor((y - gap) / CELL), gy1 = Math.floor((y + gap) / CELL);
+                    for (let cy = gy0; cy <= gy1; cy++) for (let cx = gx0; cx <= gx1; cx++) {
+                        const arr = grid.get(gKey(cx, cy));
+                        if (!arr) continue;
+                        for (const p of arr) if (Math.hypot(x - p.x, (y - p.y) * yScale) < gap) return true;
+                    }
+                    return false;
+                };
+                for (const s of this.decorSprites) {
+                    if (s.layer !== 'world') continue;
+                    if (TREE_RE.test(s.asset)) addToGrid(treeGrid, s.x, s.y);
+                    else if (s.asset.startsWith('BUILDING:') || s.asset.startsWith('MOUNTAIN_')) addToGrid(blockGrid, s.x, s.y);
+                }
+                const forestGap = isArid ? 92 : (isSteppe ? 74 : 62); // DE 真森林冠层紧凑度
+                const stragglerGap = isArid ? 260 : (isSteppe ? 210 : 175);
+                const allPorts = this.tournament.pools;
+                const nearAnyPort = (x: number, y: number) => allPorts.some(sp => Math.hypot(x - sp.x, (y - sp.y) * 1.35) < 230);
+
+                for (let gy = 1; gy < N - 1; gy++) {
+                    for (let gx = 1; gx < N - 1; gx++) {
+                        const cell = gy * N + gx;
+                        if (water[cell] >= 0.14) continue;
+                        const h = Math.abs(Math.imul(gx * 374761393 + gy * 668265263, 1274126177)) >>> 0;
+                        const jx = gx + 0.18 + ((h & 255) / 255) * 0.64;
+                        const jy = gy + 0.18 + (((h >>> 8) & 255) / 255) * 0.64;
+                        const { x, y } = glLayer.cellToScreen(jx, jy, VW, VH);
+                        const edgeD = arenaEdge(x - VW / 2, y - VH / 2);
+                        const fVal = forest[cell];
+                        // A) 四周森林带 + 中场林岛/山脊密林（DE 森林格 1×1 密植，避开要塞与出兵口）
+                        const farFromFort = tournamentFortRadius(x - VW / 2, y - VH / 2) > 23.8;
+                        const rimDist = Math.min(gx, N - 1 - gx, gy, N - 1 - gy);
+                        const isBorderRim = rimDist <= 9 && fVal >= 0.30 && farFromFort;
+                        const isMidfieldForest = !isBorderRim && (!isArid || isOasis) && edgeD < 85 && fVal >= 0.35 && farFromFort && !nearAnyPort(x, y);
+                        const isForestSpot = isBorderRim || (!isArid && edgeD >= 85 && fVal >= 0.30) || isMidfieldForest;
+                        // B) 开阔原野与高丘缓坡自然散树（DE STRAGGLER_NEUTRAL：避开要塞、主战核心与全部出兵口）
+                        const elevHere = glLayer.elevationLevelAt(x, y, VW, VH);
+                        const isStragglerSpot = !isForestSpot
+                            && ((edgeD >= 90 && (h % 100) < (isArid ? 6 : isSteppe ? 12 : 18))
+                                || (edgeD < 90 && Math.hypot(x - VW / 2, (y - VH / 2) * 1.4) > 520
+                                    && tournamentFortRadius(x - VW / 2, y - VH / 2) > 24.5
+                                    && elevHere >= 0.75 && !nearAnyPort(x, y) && (h % 100) < (isArid ? 3 : isSteppe ? 5 : 9)));
+                        if (!isForestSpot && !isStragglerSpot) continue;
+                        const forestKeepPct = isBorderRim
+                            ? (fVal >= 0.78 ? 100 : Math.round(Math.min(1, 0.55 + fVal * 0.50) * 100))
+                            : Math.round((isMidfieldForest ? Math.min(0.76, 0.36 + fVal * 0.40) : Math.min(0.98, 0.50 + fVal * 0.52)) * 100);
+                        if (isForestSpot && (h % 100) >= forestKeepPct) continue;
+                        if (glLayer.isWaterAt(x, y, VW, VH)) continue;
+                        if (hasNear(blockGrid, x, y, 185, 1.45)) continue;
+                        const minTreeGap = isBorderRim
+                            ? Math.max(30, forestGap - 20)
+                            : (isMidfieldForest ? forestGap + 38 : (isForestSpot ? forestGap : stragglerGap));
+                        if (hasNear(treeGrid, x, y, minTreeGap, 1.5)) continue;
+                        const rawTree = plantTreeAt(mapLat, mapLng, ((h >>> 16) % 997) / 997);
+                        if (bareSandRejectsTree(data.terrain[cell], rawTree)) continue;
+                        if (isOasis && isMidfieldForest && /SPRUCE|PINE|BIRCH/.test(rawTree)) continue; // 山地寒林不长在绿洲
+                        const asset = seasonalDeTree(rawTree, season, isSnowGround && winterSnowArea);
+                        if (baseTerrain === 'gravel_default' && /^(SNOW_PINE|PINE|ASIAN_PINE)$/.test(asset)) continue;
+                        const sprite: DecorSprite = {
+                            asset, x, y, frame: h, flip: (h & 1) === 0, layer: 'world', z: 0,
+                            scale: (isForestSpot ? 0.84 : 0.78) + ((h >>> 4) % 22) / 100,
+                            lift: elevHere * 24,
+                            obstructionContactSec: 0, obstructionTouched: false, obstructionDisabled: true,
+                        };
+                        this.ensureNatureAsset(asset);
+                        this.decorSprites.push(sprite);
+                        addToGrid(treeGrid, x, y);
+                    }
+                }
+            }
             // 🔴 [2026-10-31 主人问「高昌的冬天，植被上有雪吗？」] 非真积雪区兜底：高昌这类极旱区（冬季标志 4＝零星残雪）
             //    场景里不许出现任何挂雪树 —— 不管这棵树是 DE 烘焙物件、气候主题主树还是城郊庭院树走哪条支路带进来的，
             //    收尾时统一把 SNOW_* 剥回同族无雪树（真积雪区 1/2/3 不动，数据查不到也不动）。
@@ -948,6 +1230,212 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
             //    （营地拒马圈 / 攻城残骸），只要脚下是水（密度 ≥0.18 的湿岸也算）就一律移除。
             //    放在最后一步做，是因为前面 carveFoundation 会改水体势场，就地判断可能漏掉。
             pruneWetBarricades.call(this, glLayer, VW, VH);
+            // 🔴 [2026-12-08 主人「可以改为所有建筑的底图也是平整的吗？同时保留高地的起伏」]
+            //    野战图上每栋建筑、每块农田脚下整一块平地（半轴＝碰撞半径＋1，至少 2.5 格，外缘 2 格缓坡），丘陵其余部分不动。
+            //    放在村落/农田（spawnBattlefieldRelics）摆完之后、地图编辑器手工改动之前（手工高程以主人为准）。
+            //    城池图不做：城址已由 Scene13CityLayout 整平（险要/城寨有台地，逐栋拉平会削掉台阶）。
+            //    压在水上的建筑（码头等）跳过；营寨内的建筑跳过（营地已整平，逐栋再平会在营里拉出小坑）。
+            if (!this.deCity) {
+                const campCorners = this.decorSprites.filter(s => s.campCorner);
+                const camps: Array<{ x: number; y: number }> = [];
+                for (let i = 0; i + 4 <= campCorners.length; i += 4) {
+                    const camp = campCorners.slice(i, i + 4);
+                    camps.push({ x: camp.reduce((a, s) => a + s.x, 0) / 4, y: camp.reduce((a, s) => a + s.y, 0) / 4 });
+                }
+                const isPad = (a: string) => a.startsWith('BUILDING:') || a.startsWith('BUILDINGANIM:') || a.includes('GATE') || a.includes('TOWER') || a.includes('WALL')
+                    || /^RESOURCE:(?:FARM|RFARM|PASTURE|VINEYARD)/.test(a);
+                const leveled: DecorSprite[] = [];
+                for (const b of this.decorSprites) {
+                    if (!isPad(b.asset) || b.campCorner || b.flagHost || (arenaEdge && arenaEdge(b.x - VW / 2, b.y - VH / 2) <= 160)) continue;
+                    const c = glLayer.screenToCell(b.x, b.y, VW, VH);
+                    if (!c || glLayer.getWaterDensityAt(Math.round(c.gx), Math.round(c.gy)) > 0.42) continue;
+                    if (camps.some((cp) => {
+                        const k = glLayer.screenToCell(cp.x, cp.y, VW, VH);
+                        return !!k && Math.abs(c.gx - k.gx) + Math.abs(c.gy - k.gy) < 10.5;
+                    })) continue;
+                    const hx = Math.max(2.5, (b.obstruction?.x ?? 0) + 1), hy = Math.max(2.5, (b.obstruction?.y ?? 0) + 1);
+                    glLayer.levelCampGround(b.x, b.y, VW, VH, hx, hy, true);
+                    leveled.push(b);
+                }
+                if (leveled.length) {
+                    glLayer.flushFoundation();
+                    refreshDecorLift(this.decorSprites, glLayer, VW, VH);   // 整地后树石草花跟着地面重算抬高
+                    // 建筑摆放时按旧地面记了抬高，整地后改落到新平地上（refreshDecorLift 不管建筑）
+                    for (const b of leveled) if (b.lift !== undefined) b.lift = glLayer.elevationLiftAt(b.x, b.y, VW, VH);
+                }
+            }
+            if (/^(sno|sn2|snf|snd|snr|ic2|ic3|ice)/.test(baseTerrain)) {
+                const corners = this.decorSprites.filter(s => s.campCorner);
+                if (corners.length >= 4) {
+                    const terrain = await glLayer.ensurePaintTerrain(SNOW_FOUNDATION_TERRAIN_ID);
+                    if (gen !== this.assetGen) { if (this.groundLayerGL === glLayer) this.groundLayerGL = null; glLayer.destroy(); releaseGround(); return; }
+                    if (terrain >= 0) {
+                        const { N, paint, water } = glLayer.editorBuffers();
+                        // 逐营寨铺雪地基，沿栅墙外侧少量延伸后与原雪层渐隐。
+                        for (let i = 0; i + 4 <= corners.length; i += 4) {
+                            const camp = corners.slice(i, i + 4);
+                            const cx = camp.reduce((sum, p) => sum + p.x, 0) / camp.length;
+                            const cy = camp.reduce((sum, p) => sum + p.y, 0) / camp.length;
+                            const center = glLayer.screenToCell(cx, cy, VW, VH);
+                            if (!center) continue;
+                            const rx = Math.max(...camp.map(p => Math.abs(p.x - cx))) / TAC_TILE_W;
+                            const ry = Math.max(...camp.map(p => Math.abs(p.y - cy))) / TAC_TILE_H;
+                            const x0 = Math.max(0, Math.floor(center.gx - rx * 1.4));
+                            const x1 = Math.min(N, Math.ceil(center.gx + rx * 1.4));
+                            const y0 = Math.max(0, Math.floor(center.gy - ry * 1.4));
+                            const y1 = Math.min(N, Math.ceil(center.gy + ry * 1.4));
+                            for (let y = y0; y < y1; y++) {
+                                for (let x = x0; x < x1; x++) {
+                                    const dist = Math.abs(x + 0.5 - center.gx) / rx + Math.abs(y + 0.5 - center.gy) / ry;
+                                    const coverage = Math.round(Math.max(0, Math.min(1, (1.4 - dist) / 0.3)) * 255);
+                                    const cell = y * N + x;
+                                    if (coverage <= paint[cell * 4 + 3] || water[cell] >= 0.2) continue;
+                                    // g/b 清零：否则盖到草路格上会继承踏道标记，雪地基被压暗。
+                                    paint.set([terrain, 0, 0, coverage], cell * 4);
+                                }
+                            }
+                        }
+                        glLayer.markEdited(false);
+                        glLayer.flushFoundation();
+                    }
+                }
+            }
+            // 城郊和野战的装饰都落地后，清掉山体底座及投影面内的散石。
+            const mountains = this.decorSprites.filter(sprite => sprite.asset.startsWith('MOUNTAIN_'));
+            if (mountains.length) {
+                this.decorSprites = this.decorSprites.filter(sprite => {
+                    if (!/^(?:RESOURCE:)?(?:ROCK|MINE_STONE)/.test(sprite.asset)) return true;
+                    const lift = sprite.lift ?? glLayer.elevationLiftAt(sprite.x, sprite.y, VW, VH);
+                    return !mountains.some(mountain => {
+                        const scale = mountain.scale ?? 1;
+                        const mountainLift = mountain.lift ?? glLayer.elevationLiftAt(mountain.x, mountain.y, VW, VH);
+                        const dx = (sprite.x - mountain.x) / (395 * scale);
+                        const dy = (sprite.y - mountain.y - 12 * scale) / (235 * scale);
+                        const projectedY = dy + (mountainLift - lift) / (235 * scale);
+                        return dx * dx + Math.min(dy * dy, projectedY * projectedY) < 1;
+                    });
+                });
+            }
+            placeExteriorCityWonders.call(this, glLayer, VW, VH, battleYear, strategicRoadCells, cityRoadLayout?.roadCurves ?? []);
+            // 地图编辑器画过的手工改动最后叠上去（见 Scene13MapEdits）
+            this.mapEditKey = mapEditKeyOf({ battleType: this.battleType, defenderCityId: this.defenderCityId, battleEventId, centerLat: this.centerLat, centerLng: this.centerLng });
+            const mapEdits = await loadMapEdits(this.mapEditKey);
+            if (gen !== this.assetGen) { if (this.groundLayerGL === glLayer) this.groundLayerGL = null; glLayer.destroy(); releaseGround(); return; }
+            if (mapEdits) {
+                const edited = await applyMapEdits(mapEdits, glLayer, this.decorSprites, VW, VH, (a) => this.ensureNatureAsset(a),
+                    [this.wallGates, this.defBuildings, this.arrowTowers, this.castleTowers, this['cityBuildings']] as any);
+                if (gen !== this.assetGen) { if (this.groundLayerGL === glLayer) this.groundLayerGL = null; glLayer.destroy(); releaseGround(); return; }
+                this.decorSprites = edited;
+                this.wallIndex.reset();
+            }
+            // 🔴 [2026-12-08 主人「良田是不是修改了比例，和 DE 游戏中不一样呀，而且良田应该在植被上」]
+            //    旧良田精灵 FARM_* 是拿地形纹理压成 4:3、四周高斯羽化的菱形（不是 DE 原物），比例、边缘都走样，还被草花树压在上面。
+            //    改照 DE：良田、水田、牧场＝3×3 格铺 DE 原地形贴图（public/SUCAI_TERRAIN，由 DE 本体 g_*.dds 缩到 512），
+            //    纹理比例与地面同一口径；田上的树、草、花、石一律清掉。放在手工改动之后，编辑器里摆的田也一并换成地形。
+            // 🔴 [2026-12-08 主人「四季用的图不能一样」] 四季各用一张 DE 田地贴图（按农时：春出苗、夏长成、秋收割、冬翻耕休耕）：
+            //    良田 fc3 / fm1 / fm2 / fc1；水田 rc3 / rm1 / rm2 / rc1；牧场 pc3 / pm1 / pm2 / pc1。
+            {
+                const FIELD_TILES: Record<string, Record<string, string>> = {
+                    FARM: { SPRING: 'fc3', SUMMER: 'fm1', AUTUMN: 'fm2', WINTER: 'fc1' },
+                    RFARM: { SPRING: 'rc3', SUMMER: 'rm1', AUTUMN: 'rm2', WINTER: 'rc1' },
+                    PASTURE: { SPRING: 'pc3', SUMMER: 'pm1', AUTUMN: 'pm2', WINTER: 'pc1' },
+                };
+                const tileOf = (a: string): string | null => {
+                    const m = /^RESOURCE:(FARM|RFARM|PASTURE)_(SPRING|SUMMER|AUTUMN|WINTER)$/.exec(a);
+                    return m ? FIELD_TILES[m[1]][m[2]] : null;
+                };
+                const farms = this.decorSprites.filter(s => tileOf(s.asset));
+                if (farms.length) {
+                    const slotOf = new Map<string, number>();
+                    for (const t of new Set(farms.map(f => tileOf(f.asset)!))) slotOf.set(t, await glLayer.ensurePaintTile(t));
+                    if (gen !== this.assetGen) { if (this.groundLayerGL === glLayer) this.groundLayerGL = null; glLayer.destroy(); releaseGround(); return; }
+                    const { N, paint, field: fieldPx } = glLayer.editorBuffers();
+                    const fieldSlots = new Set([...slotOf.values()].filter(s => s >= 0));
+                    const farmCells = new Set<number>();
+                    const painted = new Set<DecorSprite>();
+                    // 🔴 [2026-12-08 主人「良田属于建筑，地面要平整」] 田块脚下整平；挨在一起的田（相距 < 420px）连成一片，
+                    //    整片取同一个高度（各块田心原高程的平均），免得后整的田把前一块的田边削成坡。野战、城郊一样。
+                    {
+                        const { elev } = glLayer.editorBuffers(), V = N + 1;
+                        const group = farms.map((_, i) => i);
+                        const root = (i: number): number => (group[i] === i ? i : (group[i] = root(group[i])));
+                        for (let i = 0; i < farms.length; i++) for (let j = i + 1; j < farms.length; j++) {
+                            if (Math.hypot(farms[i].x - farms[j].x, farms[i].y - farms[j].y) < 420) group[root(i)] = root(j);
+                        }
+                        const sum = new Map<number, { s: number; n: number }>();
+                        for (let i = 0; i < farms.length; i++) {
+                            const c = glLayer.screenToCell(farms[i].x, farms[i].y, VW, VH);
+                            if (!c) continue;
+                            const g = sum.get(root(i)) ?? { s: 0, n: 0 };
+                            g.s += elev[Math.round(c.gy) * V + Math.round(c.gx)]; g.n++;
+                            sum.set(root(i), g);
+                        }
+                        for (let i = 0; i < farms.length; i++) {
+                            const g = sum.get(root(i)), c = glLayer.screenToCell(farms[i].x, farms[i].y, VW, VH);
+                            if (!g || !c) continue;
+                            // 以田块中心格的格心为圆心（与下方铺地形同一格），半径 2.1 盖住「中心＋上下左右」5 格的所有角点
+                            const p = glLayer.cellToScreen(Math.floor(c.gx) + 0.5, Math.floor(c.gy) + 0.5, VW, VH);
+                            glLayer.flattenFoundation(p.x, p.y, VW, VH, 2.1, g.s / g.n);
+                        }
+                    }
+                    for (const f of farms) {
+                        const slot = slotOf.get(tileOf(f.asset)!) ?? -1;
+                        const c = glLayer.screenToCell(f.x, f.y, VW, VH);
+                        if (slot < 0 || !c) continue;
+                        // DE 一块田＝3×3 等距格＝屏幕 288×144 的 2:1 菱形；本地面格是 96×48 的屏幕方格，
+                        //    铺「中心＋上下左右」5 格，着色器按格心双线性插值，0.5 等值线正好落在菱形四边上。
+                        const gx = Math.floor(c.gx), gy = Math.floor(c.gy);
+                        for (const [x, y] of [[gx, gy], [gx - 1, gy], [gx + 1, gy], [gx, gy - 1], [gx, gy + 1]]) {
+                            if (x < 0 || y < 0 || x >= N || y >= N) continue;
+                            const i = y * N + x;
+                            // 已铺了路面（或编辑器手绘）的格不盖：田让路
+                            if (paint[i * 4 + 3] > 0 && !fieldSlots.has(paint[i * 4])) continue;
+                            paint.set([slot, 0, 0, 255], i * 4);
+                            if (fieldPx) fieldPx[i * 4 + 3] = 0;   // 摆田时 carveFoundation 踩出的泥地会盖在田上把田洗淡，田格去掉
+                            farmCells.add(i);
+                        }
+                        painted.add(f);
+                    }
+                    // 连片田块按 (114,86) 步进排，落到地面格上中间会漏出草地小洞：上下左右四格里有三格是田的格也铺成田（同上邻的贴图）
+                    for (const i of [...farmCells]) {
+                        for (const j of [i - 1, i + 1, i - N, i + N]) {
+                            if (j < 0 || j >= N * N || farmCells.has(j) || (paint[j * 4 + 3] > 0 && !fieldSlots.has(paint[j * 4]))) continue;
+                            const nb = [j - 1, j + 1, j - N, j + N].filter((k) => farmCells.has(k));
+                            if (nb.length < 3) continue;
+                            paint.set([paint[nb[0] * 4], 0, 0, 255], j * 4);
+                            if (fieldPx) fieldPx[j * 4 + 3] = 0;
+                            farmCells.add(j);
+                        }
+                    }
+                    if (painted.size) {
+                        const isStructure = (a: string) => a === '' || a.startsWith('BUILDING') || a.startsWith('ANIMAL:') || a.includes('GATE') || a.includes('TOWER') || a.includes('WALL');
+                        this.decorSprites = this.decorSprites.filter((s) => {
+                            if (painted.has(s)) return false;
+                            if (isStructure(s.asset) || s.campCorner) return true;
+                            const c = glLayer.screenToCell(s.x, s.y, VW, VH);
+                            if (!c) return true;
+                            // 与着色器同一口径：格心双线性插值出该点的良田覆盖度，田边过渡带也算田
+                            const px0 = Math.floor(c.gx - 0.5), py0 = Math.floor(c.gy - 0.5), fx = c.gx - 0.5 - px0, fy = c.gy - 0.5 - py0;
+                            let cov = 0;
+                            for (const [ox, oy, w] of [[0, 0, (1 - fx) * (1 - fy)], [1, 0, fx * (1 - fy)], [0, 1, (1 - fx) * fy], [1, 1, fx * fy]]) {
+                                if (farmCells.has((py0 + oy) * N + px0 + ox)) cov += w;
+                            }
+                            return cov < 0.12;
+                        });
+                        glLayer.markEdited(true);
+                        glLayer.flushFoundation();
+                        // 整平后树石草花与村里建筑按新地面重算抬高
+                        refreshDecorLift(this.decorSprites, glLayer, VW, VH);
+                        if (!this.deCity) for (const s of this.decorSprites) if (s.lift !== undefined && s.asset.startsWith('BUILDING')) s.lift = glLayer.elevationLiftAt(s.x, s.y, VW, VH);
+                    }
+                }
+            }
+            if (this.tournament) {
+                // 放在道路、营寨、手工改动、良田之后：只掺还空着的地
+                await paintDeGroundMix(glLayer, baseTerrain, `${this.environmentPlan?.seed || 'tour'}_${this.centerLat}_${this.centerLng}`,
+                    this.centerLat !== undefined && this.centerLng !== undefined && isMudGroundAt(this.centerLat, this.centerLng, this.environmentPlan?.buildingStyle));
+                if (gen !== this.assetGen) { if (this.groundLayerGL === glLayer) this.groundLayerGL = null; glLayer.destroy(); releaseGround(); return; }
+            }
             activateGroundCanvas();
             releaseGround();
         } catch (err) {
@@ -970,7 +1458,7 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
  *       4) 江河海滩沉船、荒野渡口栈桥船坞与浅滩礁石鱼群（战船/商船沉船残骸、海岸搁浅巨鲸、渡口船坞+停泊小舟、水中礁石与鱼群）
  *       5) 远翼大山、特种地质奇观与惨烈古战场遗骸（高地远山、野生金矿/石矿/采石坑、地表裂隙/弹坑/盐壳/硫磺口、战车与攻城器残骸、战场白骨与荒冢）
  */
-export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13GroundLayerGL, VW: number, VH: number): void {
+export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13GroundLayerGL, VW: number, VH: number, roadDocks: readonly TacticalDockSite[], calendarSeason?: TreeSeason, roadCells: ReadonlySet<number> = new Set(), arenaEdge?: ReturnType<typeof prepareTournamentGround>): void {
     const seedStr = `${this.defenderCityId || 'field'}_${Math.round((this.centerLat ?? 30) * 100)}_${Math.round((this.centerLng ?? 110) * 100)}_${this.battleType}_${this.environmentPlan?.seed ?? ''}`;
     let rSeed = 2166136261 >>> 0;
     for (let i = 0; i < seedStr.length; i++) {
@@ -983,6 +1471,8 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
     };
 
     const { x: cx, y: cy } = this.deCity ? this.deCityCenter : { x: VW * 0.5, y: VH * 0.5 };
+    // 普通野战在首屏取样。晋级赛的首屏通常全是交锋区，原有聚落、矿点等改在整张图的两翼选址。
+    const halfW = arenaEdge ? TAC_MAP_HALF_W : VW / 2, halfH = arenaEdge ? TAC_MAP_HALF_H : VH / 2;
     const rx = this.deCity ? this.deCity.width / 2 : 0;
     const ry = this.deCity ? this.deCity.height / 2 : 0;
     const ringLm = this.deCity ? Math.max(0, (rx - 200) / (TAC_TILE_W / 2)) : 0;
@@ -1017,7 +1507,8 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
 
     // 校验聚落中心或独立点位的基础地形与禁区（不含同聚落内部子建筑的自斥）
     const isTerrainAndCorridorSafe = (sx: number, sy: number, centerRx = 460, centerRy = 310, edgePadX = 250, edgePadY = 115): boolean => {
-        if (sx < edgePadX || sx > VW - edgePadX || sy < edgePadY || sy > VH - edgePadY) return false;
+        if (Math.abs(sx - VW / 2) > halfW - edgePadX || Math.abs(sy - VH / 2) > halfH - edgePadY) return false;
+        if (arenaEdge && arenaEdge(sx - cx, sy - cy) < 210) return false;
         // 避开中央核心交战区（用椭圆代替整条横贯全图的水平禁带，允许左右远翼与四角在不同高度自由散布，打破水平排队）
         if (((sx - cx) / centerRx) ** 2 + ((sy - cy) / centerRy) ** 2 < 1.0) return false;
         // 攻城战避开城池、护城河及四门大道
@@ -1174,8 +1665,8 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
         centerRy = 320,
     ): { x: number; y: number } | null => {
         for (let attempt = 0; attempt < 60; attempt++) {
-            const sx = VW * (0.10 + rnd() * 0.80);
-            const sy = VH * (0.08 + rnd() * 0.84);
+            const sx = VW / 2 + halfW * (rnd() - 0.5) * 1.6;
+            const sy = VH / 2 + halfH * (rnd() - 0.5) * 1.68;
             if (isSafeSpot(sx, sy, minGap, centerRx, centerRy)) return { x: sx, y: sy };
         }
         return null;
@@ -1221,10 +1712,16 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
     const isArid = /^(des|pal|qs|ds5|pal1)/i.test(baseTerrain);
     const elevM = this.environmentPlan?.elevationM ?? 0;
     const elevBand = this.environmentPlan?.elevationBand;
-    const calSeason = this.sceneSeason ?? 1;
+    // 🔴 [2026-12-08 主人「四季用的图不能一样」] 与城郊村落同一口径取当地季节（0 春 1 夏 2 秋 3 冬，南半球对调）；
+    //    旧写法拿 sceneSeason（0 夏 1 秋 2 冬）当四季用，冬天的田会贴成秋天，春天永远出不来。
+    const rawCalSeason = calendarSeason ?? (window as any).game?.timeSystem?.getSeason?.();
+    const rawSeason4: TreeSeason = (rawCalSeason === 0 || rawCalSeason === 1 || rawCalSeason === 2 || rawCalSeason === 3)
+        ? rawCalSeason
+        : (this.sceneSeason === 2 ? 3 : this.sceneSeason === 1 ? 2 : 1);
+    const calSeason: TreeSeason = localSeasonAtLat(rawSeason4, this.centerLat ?? 30);
     const seasonTag = isSnow
         ? 'WINTER'
-        : (calSeason === 0 ? 'SPRING' : calSeason === 2 ? 'AUTUMN' : 'SUMMER');
+        : (calSeason === 0 ? 'SPRING' : calSeason === 2 ? 'AUTUMN' : calSeason === 3 ? 'WINTER' : 'SUMMER');
 
     // 文化圈归类（严格遵守「美洲是聚落」与世界各地 DE 文明史实风貌，绝不跨文明混放）
     const isAmericas = deStyle === 'ANDE' || deStyle === 'MESO'
@@ -1434,6 +1931,7 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
         const midY = (atkCen.y + defCen.y) * 0.5;
         const MOUNTAIN_HALF_W = 580; // scale = 1.85 山体半宽，防止山体与山脚树压入主战场
         const isInMainBattlefield = (px: number, py: number, extraMargin: number): boolean => {
+            if (arenaEdge && arenaEdge(px - cx, py - cy) < MOUNTAIN_HALF_W + extraMargin) return true;
             const rx0 = px - atkCen.x;
             const ry0 = py - atkCen.y;
             const along = rx0 * ux + ry0 * uy;
@@ -1450,14 +1948,17 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
             return false;
         };
 
+        const roadPts = [...roadCells].map(cell => glLayer.cellToScreen(cell % N + 0.5, Math.floor(cell / N) + 0.5, VW, VH));
         const hillCands: Array<{ x: number; y: number }> = [];
         const fallbackCands: Array<{ x: number; y: number }> = [];
         for (let gy = 6; gy <= N - 6; gy += 3) {
             for (let gx = 6; gx <= N - 6; gx += 3) {
                 const pt = glLayer.cellToScreen(gx + 0.5, gy + 0.5, VW, VH);
-                if (pt.x < 680 || pt.x > VW - 680 || pt.y < 420 || pt.y > VH - 420) continue;
+                if (Math.abs(pt.x - VW / 2) > halfW - 680 || Math.abs(pt.y - VH / 2) > halfH - 420) continue;
                 if (isInMainBattlefield(pt.x, pt.y, 320)) continue;
                 if (!isSafeSpot(pt.x, pt.y, 680, 760, 560)) continue;
+                // 野战随机大山在铺路之后才摆：山体占地压到战略路就换点（与路绕山同一占地口径）。
+                if (roadPts.some(p => inMountainFootprint(p.x, p.y, { x: pt.x, y: pt.y, scale: 1.85 }))) continue;
                 const el = glLayer.elevationLevelAt(pt.x, pt.y, VW, VH);
                 let sumE = 0;
                 for (const dy of [-2, 0, 2]) {
@@ -1671,8 +2172,8 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
                 [-fieldSide * 138, 168],
             ]);
             // 🔴 [2026-11-07 主人令「田地之间要挨着，是不是更现实？」]
-            //    FARM / RFARM 贴图为 256×192 等距菱形（PASTURE 384×288 缩放到 0.66 后同尺寸），
-            //    沿菱形四边紧挨拼接的步进向量为 (Δx = ±114, Δy = ±86)，4 块田即可拼成严丝合缝的 2×2 连片农田。
+            //    田块按步进 (Δx = ±114, Δy = ±86) 的等距网格挨着排；良田铺成地形后相邻田块连成一片（见良田铺地形那段）。
+            //    由近到远排，平原最多 7 块（farmPlotCount）。
             const farmCandOffsets: ReadonlyArray<readonly [number, number]> = [
                 [fieldSide * 195, 16],
                 [fieldSide * 309, 102],
@@ -1680,6 +2181,10 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
                 [fieldSide * 423, 16],
                 [fieldSide * 195, 188],
                 [fieldSide * 195, -156],
+                [fieldSide * 423, 188],
+                [fieldSide * 423, -156],
+                [fieldSide * 537, 102],
+                [fieldSide * 537, -70],
             ];
             let validHousesPreview = 0;
             for (const [dx, dy] of houseCandOffsets) {
@@ -1700,8 +2205,8 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
             pushRelic(millAsset, vx, vy, rnd() < 0.5, 0.78, 0, 0, true);
             const millAnchor = { x: vx, y: vy, minIsoDist: 96 };
 
-            // 一侧按 DE 2×2 等距菱形网格紧密拼接 3~4 块连片农田 / 水田 / 牧草场（田连阡陌，田块挨着不留空隙）
-            const targetPlots = 4;
+            // 一侧按等距网格紧密拼接连片农田 / 水田 / 牧草场（田连阡陌），块数按平原/丘陵/山地分档（farmPlotCount）
+            const targetPlots = farmPlotCount(this.environmentPlan);
             const plotScale = isNomad ? 0.66 : 0.98;
             let plotsPlaced = 0;
             for (const [dx, dy] of farmCandOffsets) {
@@ -1785,7 +2290,7 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
         //    ① 河西走廊（HEXI）与东亚汉地：大佛像、古塔群、中式遗址、佛寺；绝无巨石阵与凯尔特神木
         //    ② 草原游牧（MONGOL/XIANBEI/HUNS/TURKS）：草原大佛/石人、藏蒙白塔、萨满金顶神帐、草原古墓荒冢、塞外古代废墟；巨石阵严格归入欧洲森林异教
         //    ③ 巨石阵（SCEN_STONEHENGE）与神木（PAGAN_SHRINE）严格仅限欧洲异教（isPaganNorth），绝不跨大陆乱入
-        const monumentPool: string[] = isAmericas
+        const monumentPool = (isAmericas
             ? (deStyle === 'ANDE'
                 ? ['BUILDING:SCEN_ANDEAN_RUINS', 'BATTLEFIELD:ANDEAN_RUINS', `BUILDING:${deStyle}_MONASTERY_AGE3`, 'BUILDING:SCEN_ANCIENT_RUINS']
                 : [`BUILDING:${deStyle}_MONASTERY_AGE3`, 'BUILDING:SCEN_ANCIENT_RUINS'])
@@ -1871,7 +2376,7 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
                                                         'BUILDING:SCEN_AACHEN_CATHEDRAL', 'BUILDING:QUIMPER_CATHEDRAL',
                                                         'BUILDING:SCEN_CASTLE_RUINS', 'BUILDING:SCEN_CHURCH_RUINS', 'BUILDING:SCEN_MEDI_RUINS',
                                                         `BUILDING:${deStyle}_MONASTERY_AGE3`,
-                                                    ];
+                                                    ]).filter((asset) => !CITY_WONDER_ASSETS.has(asset.replace(/^BUILDING:/, '')));
 
         // 🔴 [2026-11-09 主人令「野战战场上的建筑摆放都是平行的，这不对吧，哪有野外摆放这么规整的？」]
         //    院落配套建筑偏移全部采用非对称斜向错落坐标（|Δy| ≥ 96~172px，且左右两侧深度互不镜像），
@@ -1986,7 +2491,7 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
                                     ? [civCastleAsset, 'BUILDING:POENARI_CASTLE', 'BUILDING:WOODEN_FORT', 'BUILDING:FORTIFIED_OUTPOST', `BUILDING:${deStyle}_TOWER_AGE3`]
                                     : [civCastleAsset, `BUILDING:${deStyle}_TOWER_AGE3`, `BUILDING:${deStyle}_SIEGE_WORKSHOP_AGE3`, `BUILDING:${deStyle}_BARRACKS_AGE3`];
                     // 🔴 [2026-12-02 主人令「野战中的城堡删除」] 本段只在野战跑：军营一律不摆城堡（含木堡以外的各文明城堡）
-                    const fortPool = rawFortPool.filter((a) => !a.includes('CASTLE'));
+                    const fortPool = rawFortPool.filter((a) => !a.includes('CASTLE') && !CITY_WONDER_ASSETS.has(a.replace(/^BUILDING:/, '')));
                     const garrisonBarracksAsset = isTibet
                         ? (rnd() < 0.5 ? 'BUILDING:PURU_BARRACKS_AGE2' : 'BUILDING:PURU_ARCHERY_RANGE_AGE2')
                         : isNomad
@@ -2054,7 +2559,7 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
                     const flagAsset = flagPool[Math.floor(rnd() * flagPool.length)];
                     const flagSpot = findCompanionSpot(sx, sy, flagAsset, [[toCenterX * 108, -34], [-toCenterX * 108, -34], [0, 96]], 430, 285, mainAnchor);
                     if (flagSpot) {
-                        pushRelic(flagAsset, flagSpot.x, flagSpot.y, rnd() < 0.5, 0.82, 0, 0, false);
+                        pushRelic(flagAsset, flagSpot.x, flagSpot.y, /SCEN_FLAG_[NSU]$/.test(flagAsset), 0.82, 0, 0, false);
                     }
                     const torchSpot = findCompanionSpot(sx, sy, 'BATTLEFIELD:TORCH_A', [[toCenterX * 96, 46], [-toCenterX * 96, 46]], 430, 285, mainAnchor);
                     if (torchSpot) {
@@ -2063,6 +2568,7 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
                 } else {
                     // DE 宗教圣地院落配套组合：修道院/古塔/大佛/遗迹主建筑 + 配套僧舍/偏殿/祭坛 + 石径 + 对称花坛 + 鸟居/雕像/幡旗
                     if (battleYear > -326 && battleYear <= -195 && (isEastAsia || isHexi || isTibet || isNomad)) continue;
+                    if (!monumentPool.length) continue;
                     const mAsset = pickUniqueFromPool(monumentPool);
                     if (this.defenderCityId === 'city_malisi' && battleYear >= -325 && !isWonderFounded(mAsset.replace(/^BUILDING:/, ''), battleYear)) continue;
                     const mScale = /AMPHITHEATRE|COLOSSEUM|ARCH_OF_CONSTANTINE|SANCHI_STUPA|CATHEDRAL|GREAT_PYRAMID|DOME_OF_THE_ROCK|GOL_GUMBAZ/.test(mAsset)
@@ -2073,7 +2579,7 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
 
                     // 必配附属建筑：配套僧舍/偏殿/祭坛（使宗教圣地形成完整院落，不孤零零单立）
                     const shrineWingAsset = (isTibet || isHexi)
-                        ? (mAsset === 'BUILDING:SCEN_PAGODA_C' ? 'BUILDING:SCEN_BUDDHA_STATUE' : 'BUILDING:SCEN_PAGODA_C')
+                        ? `BUILDING:${deStyle}_MONASTERY_AGE3`
                         : isNomad
                             ? (mAsset === 'BUILDING:YURT_A' ? 'BUILDING:SCEN_FLAG_RITUAL_A' : (mAsset.includes('PAGODA') || mAsset.includes('BUDDHA') ? 'BUILDING:YURT_E' : 'BUILDING:SCEN_GRAVES'))
                             : isPaganNorth
@@ -2084,7 +2590,7 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
                                         ? `BUILDING:${deStyle}_MONASTERY_AGE3`
                                         : culturalHousePool[0];
                     const wingSpot = findCompanionSpot(sx, sy, shrineWingAsset, companionWingOffsets, 430, 285);
-                    if (wingSpot) {
+                    if (wingSpot && !CITY_WONDER_ASSETS.has(shrineWingAsset.replace(/^BUILDING:/, ''))) {
                         clearTreesInRadius(wingSpot.x, wingSpot.y, 130);
                         glLayer.carveFoundation(wingSpot.x, wingSpot.y, VW, VH, 1.5);
                         pushRelic(shrineWingAsset, wingSpot.x, wingSpot.y, rnd() < 0.5, 0.74, 0, 0, false);
@@ -2100,13 +2606,7 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
                             pushRelic('FLOWERBED', fbRight.x, fbRight.y, true, 0.84, -6, 1, false);
                         }
                     }
-                    // 神道鸟居（SCEN_TORII_GATE）严格仅限日本文化；希罗神庙前院配 1 尊古希腊英雄雕像；其余配祭祀幡旗
-                    if (isJapan && mAsset !== 'BUILDING:SCEN_BUDDHA_STATUE') {
-                        const toriiSpot = findCompanionSpot(sx, sy, 'BUILDING:SCEN_TORII_GATE', [[0, 145], [145, 72], [-145, 72]], 430, 285, mainAnchor);
-                        if (toriiSpot) {
-                            pushRelic('BUILDING:SCEN_TORII_GATE', toriiSpot.x, toriiSpot.y, false, 0.76, 0, 0, false);
-                        }
-                    } else if (isGrecoRoman) {
+                    if (isGrecoRoman) {
                         const greekStatues = [
                             'BUILDING:SCEN_STATUE_ALEXANDER',
                             'BUILDING:SCEN_STATUE_HEPHAISTION',
@@ -2119,11 +2619,11 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
                         if (stSpot) {
                             pushRelic(stAsset, stSpot.x, stSpot.y, rnd() < 0.5, 0.78, 0, 0, false);
                         }
-                    } else {
+                    } else if (!isJapan) {
                         const fAsset = flagPool[Math.floor(rnd() * flagPool.length)];
                         const fSpot = findCompanionSpot(sx, sy, fAsset, [[0, 112], [118, 52], [-118, 52]], 430, 285, mainAnchor);
                         if (fSpot) {
-                            pushRelic(fAsset, fSpot.x, fSpot.y, rnd() < 0.5, 0.80, 0, 0, false);
+                            pushRelic(fAsset, fSpot.x, fSpot.y, /SCEN_FLAG_[NSU]$/.test(fAsset), 0.80, 0, 0, false);
                         }
                     }
                 }
@@ -2171,7 +2671,7 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
                 }
             }
         }
-        if (shoreSpots.length > 0) {
+        if (shoreSpots.length > 0 || roadDocks.length > 0) {
             // 真实随机打乱岸线候选点（Fisher-Yates），避免 V8 sort 偏倚导致每次搁浅在同一地点
             for (let i = shoreSpots.length - 1; i > 0; i--) {
                 const j = Math.floor(rnd() * (i + 1));
@@ -2190,15 +2690,13 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
 
             // (5a) DE 渡口船坞码头聚落组合：船坞/造船厂 + 岸上渔夫小屋 + 码头货桶 + 停泊本文化舟船 + 近岸芦苇/海藻 + 双鱼群簇
             const riverSiteId = glLayer.data?.header?.skeleton?.siteId;
-            if (!isNomad && !glLayer.data?.header?.bakedRiverBanks && riverSiteId !== 'bf_changping' && riverSiteId !== 'evt_0273' && riverSiteId !== 'evt_0342') {
-                const ferrySpot = shoreSpots[0];
+            const ferrySpot = roadDocks.find(({ x, y }) => Math.abs(y - cy) >= 280
+                && !this.spawns.some(sp => Math.hypot(x - sp.x, (y - sp.y) * 1.4) < 420));
+            const hasDock = this.decorSprites.some(sp => /^BUILDING:.*(?:_DOCK_|_SHIPYARD_)/.test(sp.asset));
+            if (ferrySpot && !hasDock && !isNomad && !glLayer.data?.header?.bakedRiverBanks && riverSiteId !== 'bf_changping' && riverSiteId !== 'evt_0273' && riverSiteId !== 'evt_0342') {
                 clearTreesInRadius(ferrySpot.x, ferrySpot.y, 130);
                 clearTreesInRadius(ferrySpot.landX, ferrySpot.landY, 110);
-                const dockPool = deStyle === 'YURT'
-                    ? ['BUILDING:ASIA_DOCK_AGE2']
-                    : isGrecoRoman
-                        ? [`BUILDING:${deStyle}_DOCK_AGE2`, 'BUILDING:GREEK_SHIPYARD_AGE2', 'BUILDING:THRACIAN_SHIPYARD_AGE2']
-                        : [`BUILDING:${deStyle}_DOCK_AGE2`];
+                const dockAsset = deStyle === 'YURT' ? 'BUILDING:ASIA_DOCK_AGE2' : `BUILDING:${deStyle}_DOCK_AGE2`;
                 const boatPool = (isAmericas || deStyle === 'AFRI')
                     ? ['TRADE:CANOE/idle_2', 'TRADE:TRANSPORT_SHIP/idle_2']
                     : (isEastAsia || deStyle === 'SEAS')
@@ -2206,12 +2704,12 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
                         : (deStyle === 'WEST' || deStyle === 'CEAS' || deStyle === 'EAST' || deStyle === 'SLAV')
                             ? ['TRADE:TRADE_COG/idle_2', 'TRADE:MERCHANT_SHIP/idle_2', 'TRADE:TRANSPORT_SHIP/idle_2']
                             : ['TRADE:MERCHANT_SHIP/idle_2', 'TRADE:TRANSPORT_SHIP/idle_2', 'TRADE:CANOE/idle_2'];
-                pushRelic(pickUniqueFromPool(dockPool), ferrySpot.x, ferrySpot.y, rnd() < 0.5, 0.78, 0, 0, true);
+                pushRelic(pickUniqueFromPool([dockAsset]), ferrySpot.x, ferrySpot.y, rnd() < 0.5, 0.78, 0, 0, true);
                 // 停泊舟船
                 pushRelic(
                     pickUniqueFromPool(boatPool),
-                    (ferrySpot.x + ferrySpot.waterX) * 0.5,
-                    (ferrySpot.y + ferrySpot.waterY) * 0.5,
+                    ferrySpot.waterX,
+                    ferrySpot.waterY,
                     rnd() < 0.5,
                     0.75,
                     0,
@@ -2570,6 +3068,7 @@ function populateBattlefieldMicroDecor(
     const isSafeMicroSpot = (sx: number, sy: number): boolean => {
         if (onFoundation(sx, sy)) return false;
         if (this.deCity && (((sx - cx) / cityRx) ** 2 + ((sy - cy) / cityRy) ** 2 <= 1.0)) return false;
+        if (this.tournament && tournamentFortRadius(sx - VW / 2, sy - VH / 2) <= 21.8) return false;
         const wc = glLayer.screenToCell(sx, sy, VW, VH);
         if (!wc || glLayer.getWaterDensityAt(wc.gx, wc.gy) >= 0.18) return false;
         for (const sp of this.spawns) {
@@ -2620,10 +3119,12 @@ function populateBattlefieldMicroDecor(
     const centerSlopes: Spot[] = [];
     const centerPlains: Spot[] = [];
 
-    for (let gy = 8; gy <= 112; gy += 2) {
-        for (let gx = 8; gx <= 112; gx += 2) {
+    const isTour = !!this.tournament;
+    const gMin = isTour ? 3 : 8, gMax = isTour ? 117 : 112;
+    for (let gy = gMin; gy <= gMax; gy += 2) {
+        for (let gx = gMin; gx <= gMax; gx += 2) {
             const dCells = Math.hypot(gx - 60, gy - 60);
-            if (dCells > 50) continue;
+            if (!isTour && dCells > 50) continue;
             const pt = glLayer.cellToScreen(gx + 0.5, gy + 0.5, VW, VH);
             if (!isSafeMicroSpot(pt.x, pt.y)) continue;
 
@@ -2631,8 +3132,8 @@ function populateBattlefieldMicroDecor(
             const eR = glLayer.elevationLevelAt(pt.x + TAC_TILE_W, pt.y, VW, VH);
             const eD = glLayer.elevationLevelAt(pt.x, pt.y + TAC_TILE_H, VW, VH);
             const slope = Math.hypot(eR - eC, eD - eC);
-            const isSlope = slope >= 0.30 || eC >= 0.85;
-            const sec = Math.min(3, Math.floor((gy - 8) / 26)) * 4 + Math.min(3, Math.floor((gx - 8) / 26));
+            const isSlope = slope >= 0.28 || eC >= 0.85;
+            const sec = Math.min(3, Math.floor((gy - gMin) / 29)) * 4 + Math.min(3, Math.floor((gx - gMin) / 29));
             const spot: Spot = { x: pt.x, y: pt.y, dist: dCells, sec, isSlope };
 
             if (dCells <= 15.0) {
@@ -2681,8 +3182,11 @@ function populateBattlefieldMicroDecor(
             placedRocks.push({ x: sp.x, y: sp.y });
         }
     }
-    const targetRocks = glLayer.data?.header?.skeleton?.siteId === 'bf_kanni' ? 4 : isField ? 36 : 26;
-    const minRockGap = isField ? 350 : 380;
+    const targetRocks = (glLayer.data?.header?.skeleton?.siteId === 'bf_kanni' && !glLayer.data?.header?.z13AutoGenerated) ? 4
+        : glLayer.data?.header?.z13AutoGenerated ? 6
+        : isTour ? 84
+        : isField ? 36 : 26;
+    const minRockGap = isTour ? 240 : (isField ? 350 : 380);
     const rockPool = validSolid.length > 0 ? validSolid : ['ROCK1', 'ROCK2'];
 
     let microRocksAdded = 0;
@@ -2706,8 +3210,8 @@ function populateBattlefieldMicroDecor(
     // 2. 全战场成簇花草灌木微景（③ 首屏与各方向行军视野均补齐低矮花草灌木，野战按气候×季节加密）
     if (validFlat.length > 0) {
         const placedFlats: Array<{ x: number; y: number }> = [];
-        const targetFlats = isField ? Math.round(56 * fieldVegMult) : 40;
-        const minFlatGap = isField ? Math.max(155, Math.round(230 / Math.sqrt(fieldVegMult))) : 250;
+        const targetFlats = isTour ? Math.round(175 * fieldVegMult) : (isField ? Math.round(56 * fieldVegMult) : 40);
+        const minFlatGap = isTour ? Math.max(108, Math.round(145 / Math.sqrt(fieldVegMult))) : (isField ? Math.max(155, Math.round(230 / Math.sqrt(fieldVegMult))) : 250);
         for (const fs of flatCands) {
             if (placedFlats.length >= targetFlats) break;
             if (placedFlats.some((p) => Math.hypot(p.x - fs.x, (p.y - fs.y) * 1.5) < minFlatGap)) continue;
@@ -2733,8 +3237,8 @@ function populateBattlefieldMicroDecor(
 
     // 3. 全战场散生草丛（DE AESTHETIC_SCATTER，野战按气候×季节真实加密）
     if (validScatter.length > 0) {
-        const targetScatter = isField ? Math.round(88 * fieldVegMult) : 60;
-        const minScatterGap = isField ? Math.max(105, Math.round(150 / Math.sqrt(fieldVegMult))) : 150;
+        const targetScatter = isTour ? Math.round(280 * fieldVegMult) : (isField ? Math.round(88 * fieldVegMult) : 60);
+        const minScatterGap = isTour ? Math.max(76, Math.round(104 / Math.sqrt(fieldVegMult))) : (isField ? Math.max(105, Math.round(150 / Math.sqrt(fieldVegMult))) : 150);
         const placedScatters: Array<{ x: number; y: number }> = [];
         let scatterPlaced = 0;
         for (const sp of flatCands) {
@@ -2762,15 +3266,15 @@ function populateBattlefieldMicroDecor(
         const nGrid = glLayer.data?.width ?? 120;
         const terrainArr: ArrayLike<number> | undefined = glLayer.data?.terrain;
         const edgeSectorBuckets: Spot[][] = Array.from({ length: 16 }, () => []);
-        for (let gy = 8; gy <= 112; gy += 2) {
-            for (let gx = 8; gx <= 112; gx += 2) {
+        for (let gy = gMin; gy <= gMax; gy += 2) {
+            for (let gx = gMin; gx <= gMax; gx += 2) {
                 const idx = gy * nGrid + gx;
                 const sf = glLayer.smoothForest[idx] ?? 0;
-                if (sf < 0.14 || sf > 0.44) continue;
+                if (sf < 0.14 || sf > 0.48) continue;
                 if (terrainArr && isBareSandTerrain(terrainArr[idx] ?? -1)) continue;
                 const pt = glLayer.cellToScreen(gx + 0.5, gy + 0.5, VW, VH);
                 if (!isSafeMicroSpot(pt.x, pt.y)) continue;
-                const sec = Math.min(3, Math.floor((gy - 8) / 26)) * 4 + Math.min(3, Math.floor((gx - 8) / 26));
+                const sec = Math.min(3, Math.floor((gy - gMin) / 29)) * 4 + Math.min(3, Math.floor((gx - gMin) / 29));
                 edgeSectorBuckets[sec].push({
                     x: pt.x,
                     y: pt.y,
@@ -2781,11 +3285,11 @@ function populateBattlefieldMicroDecor(
             }
         }
         const edgeCands = interleaveBuckets(secOrder.map((s) => edgeSectorBuckets[s]));
-        const targetEdge = isField ? Math.round(32 * Math.max(0.75, fieldVegMult)) : 24;
+        const targetEdge = isTour ? Math.round(165 * Math.max(0.75, fieldVegMult)) : (isField ? Math.round(32 * Math.max(0.75, fieldVegMult)) : 24);
         const placedEdge: Array<{ x: number; y: number }> = [];
         for (const es of edgeCands) {
             if (placedEdge.length >= targetEdge) break;
-            if (placedEdge.some((p) => Math.hypot(p.x - es.x, (p.y - es.y) * 1.5) < 135)) continue;
+            if (placedEdge.some((p) => Math.hypot(p.x - es.x, (p.y - es.y) * 1.5) < (isTour ? 86 : 135))) continue;
             const bushAsset = edgePool[Math.floor(mRnd() * edgePool.length)];
             const jx = (mRnd() - 0.5) * 34;
             const jy = (mRnd() - 0.5) * 18;
@@ -2804,13 +3308,15 @@ function populateBattlefieldMicroDecor(
             ...secOrder.map((s) => shuffle(sectorSlopes[s])),
             shuffle(centerSlopes),
         ]);
-        const targetSlopeTrees = slopeForestCover >= 0.65 ? 16 : (slopeForestCover >= 0.42 ? 12 : 8);
+        const targetSlopeTrees = isTour
+            ? (slopeForestCover >= 0.65 ? 52 : (slopeForestCover >= 0.42 ? 36 : 22))
+            : (slopeForestCover >= 0.65 ? 16 : (slopeForestCover >= 0.42 ? 12 : 8));
         const placedSlopeTrees: Array<{ x: number; y: number }> = [];
         for (const st of slopeTreeCands) {
             if (placedSlopeTrees.length >= targetSlopeTrees) break;
             // 严格避开中央横向交战带（|y - cy| < 260 且 |x - cx| < 1200），不遮挡交锋士兵
             if (Math.abs(st.y - cy) < 260 && Math.abs(st.x - cx) < 1200) continue;
-            if (placedSlopeTrees.some((p) => Math.hypot(p.x - st.x, (p.y - st.y) * 1.45) < 210)) continue;
+            if (placedSlopeTrees.some((p) => Math.hypot(p.x - st.x, (p.y - st.y) * 1.45) < (isTour ? 155 : 210))) continue;
             const rawTree = plantTreeAt(decorCtx.lat, decorCtx.lng, mRnd());
             const seasonalTree = seasonalDeTree(rawTree, calS, decorCtx.winterSnow);
             if (!seasonalTree) continue;

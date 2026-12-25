@@ -8,6 +8,7 @@ import { CityAssetManager } from '../assets/CityAssetManager';
 import { GameConfig } from '../config/GameConfig';
 import { resolveFactionCulture66 } from '../systems/CultureRegion';
 import { getGlobalUnitRenderer } from '../map/UnitRenderer';
+import { tickWorldSim } from '../data/chronicle/ChronicleWorldSim';
 import type { GameApp } from './GameApp';
 
 
@@ -346,7 +347,7 @@ function clampFrameDelta(rawDelta: number): number {
 
 /**
  * [2026-09-05 玩家] 跟随目标解析：玩家单骑不在 LegionManager 里，id 命中玩家就返回玩家本体，
- * 否则按军团查。跟拍/自动缩放/音效都走这一个入口，别再各写一份。
+ * 否则按军团查。跟拍和音效都走这一个入口。
  */
 function resolveFollowTarget(app: GameApp, id: string) {
     const hero = app.playerHero;
@@ -481,6 +482,7 @@ export function tickGameLogicOnly(app: GameApp, timestamp: number): void {
             }
             app.historicalEventManager.updateEvents(gameDelta);
             // [2026-09-05 玩家] 单骑行军 / 入伍贴军团（大战略未暂停才动；13 期间冻结）
+            tickWorldSim();
             app.playerHero?.update(gameDelta);
             // 🔴 [2026-11-10 主人定] 关闭历史模式马匹生老病死（探马长寿编年史模式不再触发马匹老死/生小马干扰）
             app.playerHero?.horses.tick(false);
@@ -573,6 +575,7 @@ export function tickGameAppFrame(app: GameApp, timestamp: number): void {
                 perfMonitor.startTimer('historicalEvent');
                 app.historicalEventManager.updateEvents(gameDelta);
             // [2026-09-05 玩家] 单骑行军 / 入伍贴军团（大战略未暂停才动；13 期间冻结）
+            tickWorldSim();
             app.playerHero?.update(gameDelta);
             // 🔴 [2026-11-10 主人定] 关闭历史模式马匹生老病死（探马长寿编年史模式不再触发马匹老死/生小马干扰）
             app.playerHero?.horses.tick(false);
@@ -682,26 +685,17 @@ export function tickGameAppFrame(app: GameApp, timestamp: number): void {
                 resetFollowPanState();
                 lastFollowPanArmyId = followedId;
             }
-            // 独立战斗画布激活时冻结战略地图的自动缩放与普通跟拍。
+            // 独立战斗画布激活时冻结战略地图跟拍。
             const sceneActive = !!app.battleScene?.isActive();
             if (followedId && legionManager) {
                 const lMap = app.map.getLeafletMap();
                 const followedArmy = resolveFollowTarget(app, followedId);
 
-                // ── 自动缩放（ZoomController）──
-                // 规则见 ZoomController 文件头（2026-09-01 主人重定）：
-                //   跟随新军团 → 8；战略地图上一开打就切（海战 10 / 陆地战 9，攻城算陆地战）；
-                //   战术层 13 期间冻结；战斗结束不再切。
-                // ── 自动缩放/镜头自动跟随总开关（调试面板「🔍 自动缩放」）──
-                // 关闭后：战略层不自动缩放（ZoomController 停）也不自动跟拍（tickFollowCamera 停），
-                // 镜头完全交给玩家手动控制，除非玩家自己操作。开启时行为保持不变。
-                const autoCtrl = app.zoomController.enabled;
-                if (autoCtrl) app.zoomController.tick();
                 app.garrisonCityZoom?.tick(followedArmy, !!sceneActive);
 
                 if (!sceneActive) {
-                    if (!autoCtrl) {
-                        resetFollowPanState();   // 关闭自动缩放：镜头冻结，交给玩家手动控制
+                    if (!app.autoFollowEnabled) {
+                        resetFollowPanState();
                     } else {
                         app.cameraFollowUI.tickFollowCamera(
                         (id) => resolveFollowTarget(app, id),
@@ -741,7 +735,7 @@ export function tickGameAppFrame(app: GameApp, timestamp: number): void {
                     );
                     }
                 } else {
-                    // 场景激活 → 不跑战略地图跟拍/自动缩放，只维护战斗场景生命周期。
+                    // 场景激活时只维护战斗场景生命周期。
                     resetFollowPanState();
                     if (!app.combatUI?.isCorrectorOpen()) {
                         app.battleScene?.tick();

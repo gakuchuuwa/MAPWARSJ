@@ -16,6 +16,7 @@ export const STARTING_CAPITALS: Record<string, string> = {
     'libiya': 'city_deliboli',   // 利比亚（经典战导入，登记用）🔴 [2026-11-11 按史] 原写凯鲁万（公元六七〇年建，前240年尚无此城）→ 改的黎波里（古典名欧亚，前七世纪腓尼基人所建，利比亚塔尼亚首邑）
     'jiaxite': 'city_babilun',   // 加喜特（经典战导入，登记用）
     'pattani': 'city_pattani',
+    'qi_guo_chunqiu': 'city_weifang',   // 杞国：潍坊据点坐标取淳于故城，春秋杞国后期都城（见 cities_v2 该条 note、evt_0113 楚灭杞）
     // 🔴 [2026-10-24] 恢复 2026-10-23 归并时被并入占位势力的各家政权（登记用，不作开局依据）
     'qiufu': 'city_shanxian',
     'chendiaoyan': 'city_zhangzhou',
@@ -174,6 +175,8 @@ export const STARTING_CAPITALS: Record<string, string> = {
     'serbia_revolution': 'city_nis',   // 登记用，不改据点归属
     'caledonia': 'city_scone',   // 登记用，不改据点归属
     'goths_migration': 'city_weishibi',   // 登记用，不改据点归属
+    'vitalien': 'city_weishibi',   // 登记用，不改据点归属
+    'gaekwad': 'city_patan',   // 登记用，不改据点归属
     'syracuse': 'city_syracuse',   // 登记用，不改据点归属
     'hamdanid': 'city_alepo',   // 登记用，不改据点归属
     'wiman_joseon': 'city_pyongyang',   // 登记用，不改据点归属
@@ -264,6 +267,7 @@ export const STARTING_CAPITALS: Record<string, string> = {
     'xinluo': 'city_jincheng_silla',
     'ashikaga': 'city_kyoto',
     'yamato': 'city_kyoto',   // 大和朝廷（平安京；与室町同城登记，仅编辑器参考）
+    'riben': 'city_kyoto',
 'zhao': 'city_handan',
 'song': 'city_bianliang',
 'han': 'city_xinzheng',
@@ -390,7 +394,7 @@ export const STARTING_CAPITALS: Record<string, string> = {
 'huarazim': 'city_urgench',
 'pagan': 'city_pagan',
     'champa': 'city_myson',
-    'dongxia': 'city_longtanshancheng',
+    'dongxia': 'city_xupin',   // 2026-12-18 CC：东夏都南京（图们磨盘村山城），原挂吉林龙潭山无史据
 'chagatai': 'city_bieshibali',
 'kereyid': 'city_karakorum',
     'naiman': 'city_fuhai',
@@ -835,6 +839,7 @@ export const STARTING_CAPITALS: Record<string, string> = {
 'yalan': 'city_damasikusi',
   // 🔴 [2026-11-01] 三家起义政权补登记首都（消 batch-manager「缺 StartingCapitals」警告；本表登记用，不作开局依据）
   'zhangchu': 'city_huaiyang',      // 张楚·陈胜 都 陈（宛丘＝陈国故都，《史记·陈涉世家》）
+  'wei_jiu': 'city_bianliang',        // 魏王咎 都 临济（今封丘东，归开封一带）
   'desheng': 'city_yunyang',        // 德胜·刘通 据 郧阳 称汉王（成化荆襄流民起义）
   // 🔴 [2026-11-05 按A执行] 'wuzhou_yijun'（婺州义军）已并入隋国，首府登记删除
   'chalkidike': 'city_aolinsuosi',   // 卡尔基季基同盟
@@ -883,6 +888,7 @@ export const STARTING_CAPITALS: Record<string, string> = {
   'scaliger': 'city_verona',   // 斯卡利杰里家族
   'mantinea': 'city_mantinea',   // 曼丁尼亚
   'phokis': 'city_deerfei',   // 福基斯
+    'etruria': 'city_bologna',
   'wuguobu': 'city_wuguo',   // 五国部
   'balti': 'city_puticheng',   // 巴尔蒂
   // 🔴 [2026-11-05 按A执行] 'qingyuan_yijun' 已并入大元、首府登记删除

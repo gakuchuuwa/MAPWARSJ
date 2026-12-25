@@ -44,6 +44,8 @@ interface SpeakOptions {
   skipGlobalNameReplace?: boolean;
   /** 直连微软时用哪个音色（不填＝当前战争播报男声云健/云希） */
   voice?: EdgeVoice;
+  /** 不占字幕条，也不亮「跳过」小叉：晋级赛解说一句接一句，句句都亮会在直播画面右下角一直闪 */
+  noBanner?: boolean;
   /** TTS 真正开口时回调（技能 Cut-in 与念名同刻；引擎无 onstart 时在 speak 前兜底） */
   onStart?: () => void;
   /** 念完、被丢弃或玩家跳过后回调；主动跳过时传 true。 */
@@ -63,6 +65,11 @@ function getFactionNameForSpeech(factionId: string): string {
   const name = (window as any).game?.factionManager?.getFactionName?.(factionId);
   if (name && name !== "未知势力") return name;
   return factionId;
+}
+
+/** 「某势力的军队」念法：名字本身以「军」结尾（成都王军、瓦岗军、关中联军…共 51 个）就不再加「军」，免得念成「军军」（2026-12-07 主人报） */
+export function factionTroopsName(factionName: string): string {
+  return factionName.endsWith("军") ? factionName : `${factionName}军`;
 }
 
 function hasEliteName(name: string): boolean {
@@ -206,8 +213,9 @@ export class SpeechAnnouncer {
    *    音色＝云健、语速＝0.92（SSML -8%）、音高＝0（SSML +0Hz）、句间气口＝0ms。
    *    「战略 -2Hz／战术 -4Hz」「战略 450ms／战术 280ms」等旧变奏自 2026-11-14 起全部作废。
    * 🔴 [2026-11-17 主人定「0.92」] 默认 1.0 偏快，云健旁白统一放慢到 0.92；
-   *    不只这四类，凡是云健开口（各处直接 speak、直连失败后的网页语音兜底）都用这个语速，见 narratorRate()。
+   *    不只这四类，云健别的播报（各处直接 speak、直连失败后的网页语音兜底）也用这个语速，见 narratorRate()。
    *    观众互动层（晓晓）不受影响。
+   * 🔴 [2026-12-22 主人试听后定「做」] 晋级赛解说例外：语速、音高随战况变（见 TournamentCommentary 的 TONE），只走 speakCommentary。
    */
   private static readonly NARRATION_RATE = 0.92;
   private static readonly NARRATION_PITCH_HZ = 0;
@@ -243,7 +251,8 @@ export class SpeechAnnouncer {
   /** 等着开口的大事播报（一级）：排队超过 PENDING_STIER_STALE_MS 还没轮到就丢弃 */
   private pendingSTier: { text: string; opts?: SpeakOptions; at: number }[] = [];
   private static readonly PENDING_STIER_STALE_MS = 30_000;
-  private static readonly VIEWER_NOTICE_STALE_MS = 10_000;
+  /** 晋级赛解说最长一句约 12 秒，观众的回执要等得过这一句 */
+  private static readonly VIEWER_NOTICE_STALE_MS = 15_000;
   private skillSpeaking = false;
   /** 播报会话：技能连播期间保持 ducking，避免句间音效/音乐脉冲 */
   private speechDuckSession = false;
@@ -572,6 +581,25 @@ export class SpeechAnnouncer {
     return this.isSkillVoiceIdle() && !this.isSTierBusy() && this.activeEdgeAudio === null;
   }
 
+  /** 晋级赛解说此刻能不能开口：嗓子空着，也没有别的话在排队（观众回执、大事先说） */
+  public canCommentate(): boolean {
+    return this.enabled && this.isSkillVoiceIdle() && this.pendingSTier.length === 0 && !this.isSpeechBusy() && !this.isSTierBusy();
+  }
+
+  /** 晋级赛解说念一句（云健）。先问 canCommentate()，忙的时候 speak 会把这句直接丢掉。 */
+  public speakCommentary(text: string, tone: { rate: number; pitchHz: number }, onDone: () => void): void {
+    this.speak(text, { ...tone, noBanner: true, maxWaitMs: 30_000, onDone: () => onDone() });
+  }
+
+  private commentaryPrefetch: Promise<unknown> = Promise.resolve();
+  /** 提前合成解说，开口零等待。一句一句排着合成：同时开十几条连接容易被微软拒绝，一拒就全局停用五分钟。 */
+  public prefetchCommentary(text: string, tone: { rate: number; pitchHz: number }): void {
+    if (!this.enabled) return;
+    this.commentaryPrefetch = this.commentaryPrefetch
+      .then(() => edgeTtsClient.synthesize(prepareSpeechText(text), { voice: this.currentEdgeVoice(), ...tone }))
+      .catch(() => { /* 合成不了就等开口时再走兜底 */ });
+  }
+
   /** 🔴 [2026-11-14 主人定「一个声音」] 只剩云健一个音色，切换接口保留为空转，不再换声、不再试播 */
   public toggleVoicePreference(): void {
     // 单一音色，无备选可切
@@ -687,8 +715,8 @@ export class SpeechAnnouncer {
       : null; // 攻方无将则不加将名，只用势力军（锚定将≠出征将）
     const attFaction = getFactionNameForSpeech(opts.attackerFactionId);
     const attackerLead = attGeneral
-      ? `${getGeneralNameForSpeech(attGeneral.generalId, attGeneral.generalName)}率领${attFaction}军`
-      : `${attFaction}军`;
+      ? `${getGeneralNameForSpeech(attGeneral.generalId, attGeneral.generalName)}率领${factionTroopsName(attFaction)}`
+      : `${factionTroopsName(attFaction)}`;
     const verb = opts.isPass ? "攻打" : "兵临"; // 关隘攻打、城池兵临
 
     const defGeneral = opts.defenderGeneralId
@@ -743,12 +771,12 @@ export class SpeechAnnouncer {
     let text: string;
     if (!defGeneral) {
       // 守方无武将 → 简报
-      text = `${att}军，攻占${cityPhrase}`;
+      text = `${factionTroopsName(att)}，攻占${cityPhrase}`;
     } else {
       const defFaction = opts.defenderFactionId ? getFactionNameForSpeech(opts.defenderFactionId) : "";
       const defGenSpeech = getGeneralNameForSpeech(defGeneral.generalId, defGeneral.generalName);
       const defPrefix = defFaction && !defGenSpeech.startsWith(defFaction) ? defFaction : "";
-      text = `${att}军，${CAPTURE_WIN[ju]}，攻占${cityPhrase}。${defPrefix}${defGenSpeech}，${CAPTURE_DEFEAT[ju]}`;
+      text = `${factionTroopsName(att)}，${CAPTURE_WIN[ju]}，攻占${cityPhrase}。${defPrefix}${defGenSpeech}，${CAPTURE_DEFEAT[ju]}`;
     }
     console.log("[Speech] 攻占:", text);
     if (isCenter) {
@@ -777,8 +805,8 @@ export class SpeechAnnouncer {
     const att = getFactionNameForSpeech(opts.attackerFactionId);
     const city = (opts.cityName ?? "").trim();
     const text = city
-      ? `${att}军，兵临城下，${city}开城归附`
-      : `${att}军，兵临城下，开城归附`;
+      ? `${factionTroopsName(att)}，兵临城下，${city}开城归附`
+      : `${factionTroopsName(att)}，兵临城下，开城归附`;
     console.log("[Speech] 不战而下:", text);
     if (opts.regionLabel) {
       this.speak(text, { sTier: true });
@@ -808,7 +836,7 @@ export class SpeechAnnouncer {
     const namePart = (factionId: string, generalId?: string | null): string => {
       const faction = getFactionNameForSpeech(factionId);
       const rec = generalId ? getGeneralRecordByGeneralId(generalId) : null;
-      if (!rec) return `${faction}军`;
+      if (!rec) return `${factionTroopsName(faction)}`;
       return isFamousGeneral(rec.generalId)
         ? `${faction}，名将，${getGeneralNameForSpeech(rec.generalId, rec.generalName)}`
         : `${faction}，${getGeneralNameForSpeech(rec.generalId, rec.generalName)}`;
@@ -843,14 +871,14 @@ export class SpeechAnnouncer {
       // 跟随胜：主角结果永远播。敌方有将则续「敌国军，某将，败局四字」，无将则省将名。
       const enemy = opts.enemyGeneralId ? getGeneralRecordByGeneralId(opts.enemyGeneralId) : null;
       const eFaction = opts.enemyFactionId ? getFactionNameForSpeech(opts.enemyFactionId) : "";
-      const eLead = eFaction ? `${eFaction}军` : "敌军";
+      const eLead = eFaction ? `${factionTroopsName(eFaction)}` : "敌军";
       const enemyClause = enemy
         ? `${eLead}，${getGeneralNameForSpeech(enemy.generalId, enemy.generalName)}`
         : eLead;
-      text = `${fFaction}军，${FIELD_WIN_METHOD[ju]}，${FIELD_WIN_BREAK[ju]}，${enemyClause}，${FIELD_WIN_ROUT[ju]}`;
+      text = `${factionTroopsName(fFaction)}，${FIELD_WIN_METHOD[ju]}，${FIELD_WIN_BREAK[ju]}，${enemyClause}，${FIELD_WIN_ROUT[ju]}`;
     } else {
       // 跟随败：只报跟随军团崩溃，不提敌方（always 播，野战里取代通用覆没语音）
-      text = `${fFaction}军，${FIELD_LOSE[ju]}`;
+      text = `${factionTroopsName(fFaction)}，${FIELD_LOSE[ju]}`;
     }
     console.log("[Speech] 野战结束:", text);
     this.speak(text);
@@ -872,7 +900,7 @@ export class SpeechAnnouncer {
     this.sTierBusyUntilMs = 0;
     const ju: CaptureJu = opts.ju;
     const fFaction = getFactionNameForSpeech(opts.attackerFactionId);
-    const text = `${fFaction}军，${SIEGE_FAIL_PHRASE[ju]}，${SIEGE_FAIL_VERB[ju]}${opts.cityName}`;
+    const text = `${factionTroopsName(fFaction)}，${SIEGE_FAIL_PHRASE[ju]}，${SIEGE_FAIL_VERB[ju]}${opts.cityName}`;
     console.log("[Speech] 攻城失败:", text);
     this.speak(text);
   }
@@ -1153,7 +1181,7 @@ export class SpeechAnnouncer {
     return SpeechAnnouncer.NARRATOR_VOICE;
   }
 
-  /** 实际语速：调用方显式给了就用；否则云健旁白一律 NARRATION_RATE，观众互动层（晓晓）保持默认 */
+  /** 实际语速：调用方显式给了就用（晋级赛解说）；否则云健旁白一律 NARRATION_RATE，观众互动层（晓晓）保持默认 */
   private narratorRate(opts: SpeakOptions | undefined): number | undefined {
     if (opts?.rate !== undefined) return opts.rate;
     return opts?.voice === SpeechAnnouncer.VIEWER_LIVE_VOICE ? undefined : SpeechAnnouncer.NARRATION_RATE;
@@ -1188,9 +1216,10 @@ export class SpeechAnnouncer {
         if (cb.isSettled()) return;
         const url = URL.createObjectURL(blob);
         const audio = new Audio(url);
-        audio.volume = Math.max(0.05, audioManager.getSpeechVolume());
+        const releaseAudio = audioManager.prepareSpeechAudio(audio);
         this.activeEdgeAudio = audio;
         const cleanup = () => {
+          releaseAudio?.();
           URL.revokeObjectURL(url);
           if (this.activeEdgeAudio === audio) this.activeEdgeAudio = null;
         };
@@ -1271,7 +1300,7 @@ export class SpeechAnnouncer {
     let bannerFallbackTimer = 0;
     let skipSpeech: (() => void) | undefined;
     const showBanner = (): void => {
-      if (bannerShown) return;
+      if (bannerShown || opts?.noBanner) return;
       bannerShown = true;
       bannerShownAt = Date.now();
       window.clearTimeout(bannerFallbackTimer);
@@ -1421,7 +1450,7 @@ export class SpeechAnnouncer {
           utterance.lang = "zh-CN";
           const rate = this.narratorRate(opts);
           if (rate !== undefined) utterance.rate = rate;
-          utterance.volume = Math.max(0.05, audioManager.getSpeechVolume());
+          audioManager.prepareSpeechAudio(utterance);
 
           const picked = candidates[idx];
           if (picked) {

@@ -30,6 +30,9 @@ export interface Scene13PlayerApi {
     getTacticalZoom?(): number;
     setTacticalZoomKeepCenter?(z: number): void;
     getZoomBounds?(): { min: number; max: number };
+    /** 战场美化开着没有，全部战术战斗共用一个开关 */
+    getBattleLook?(): boolean;
+    setBattleLook?(on: boolean): void;
     /** 缩放后重绘 DE 城地面（可选钩子；Scene13WarLayer 目前没有实现——地面/装饰按 zoom 每帧重绘，缩放本身不需要它） */
     syncDeCityGround?(): void;
 }
@@ -39,12 +42,14 @@ const FONT = "'Noto Serif SC', 'SimSun', 'Songti SC', serif";
 export class PlayerScene13Control {
     private bar: HTMLDivElement | null = null;
     private info: HTMLSpanElement | null = null;
+    private infoMarkup = '';
     private countdownEl: HTMLSpanElement | null = null;
     private btnAttack: HTMLButtonElement | null = null;
     private btnHold: HTMLButtonElement | null = null;
     private btnExit: HTMLButtonElement | null = null;
     private btnVeto: HTMLButtonElement | null = null;
     private hint: HTMLSpanElement | null = null;
+    private btnLook: HTMLButtonElement | null = null;
     private zoomSlider: HTMLInputElement | null = null;
     private zoomLabel: HTMLSpanElement | null = null;
     private keys = new Set<string>();
@@ -211,6 +216,26 @@ export class PlayerScene13Control {
         this.btnAttack = mk('Q 自动', 'attack', 6);
         this.btnHold = mk('E 待命', 'hold', 7);
 
+        // [2026-12-23 主人令「先在晋级赛做调色和战尘，加个开关」；12-24 令「统一到其他模式」] 全部战术战斗都有，当场生效
+        const lookCss = `
+            order:8; display:none; align-items:center; height:22px; padding:0 8px; cursor:pointer; font-family:inherit; font-weight:800; font-size:11.5px;
+            border:1px solid rgba(212,175,55,0.36); border-radius:4px; transition:all 0.16s ease;`;
+        const toggle = (title: string, flip: () => void): HTMLButtonElement => {
+            const b = document.createElement('button');
+            b.className = 's13-bar-cmd s13-bar-look';
+            b.title = title;
+            b.style.cssText = lookCss;
+            b.addEventListener('click', (e) => {
+                e.stopPropagation();
+                flip();
+                this.refresh();
+            });
+            bar.appendChild(b);
+            return b;
+        };
+        this.btnLook = toggle('战场的明暗光斑、泥地、战尘、积水、火光和薄雾，点一下切换，关掉就是原来的画面',
+            () => this.scene.setBattleLook?.(!this.scene.getBattleLook?.()));
+
         // 🔴 [2026-10-11 主人令「在上方的玩家面板中，给战术模式添加一个地图缩放功能」]
         const zoomWrap = document.createElement('div');
         zoomWrap.className = 's13-bar-zoom';
@@ -313,9 +338,19 @@ export class PlayerScene13Control {
         }
         this.bar.style.display = 'flex';
         this.syncZoomUI();
+        const showToggle = (b: HTMLButtonElement | null, state: boolean | null, text: string): void => {
+            if (!b) return;
+            b.style.display = state === null ? 'none' : 'inline-flex';
+            b.textContent = text;
+            b.style.background = state ? 'linear-gradient(180deg, rgba(132,94,28,0.88), rgba(68,46,12,0.94))' : 'rgba(18,14,10,0.82)';
+            b.style.color = state ? '#fff6dc' : '#cbb898';
+        };
+        const look = this.scene.getBattleLook?.() ?? null;
+        showToggle(this.btnLook, look, look ? '美化 开' : '美化 关');
         if (this.countdownEl) {
             const rem = this.scene.getRemainingSec();
-            this.countdownEl.textContent = `⧗ ${Math.floor(rem / 60)}:${String(rem % 60).padStart(2, '0')}`;
+            const countdown = `⧗ ${Math.floor(rem / 60)}:${String(rem % 60).padStart(2, '0')}`;
+            if (this.countdownEl.textContent !== countdown) this.countdownEl.textContent = countdown;
             this.countdownEl.style.color = rem <= 60 ? '#ff7b7b' : '#ffe08c';
             this.countdownEl.style.borderColor = rem <= 60 ? 'rgba(255,107,107,0.75)' : 'rgba(218,180,94,0.52)';
         }
@@ -330,6 +365,7 @@ export class PlayerScene13Control {
         }
         const st = this.isControlling() ? this.scene.getPlayerBattleState() : null;
         const sep = `<span style="color:rgba(212,175,55,0.38); margin:0 2px;">·</span>`;
+        let infoMarkup: string;
         if (st) {
             const rank = this.hero.getRank();
             const hp = Math.max(0, Math.round(st.heroHp));
@@ -347,7 +383,7 @@ export class PlayerScene13Control {
                     ? `<span style="color:#ff6b6b; font-weight:900;">阵亡（${respawnSec}秒后复活）</span>`
                     : '<span style="color:#ff8585; font-weight:900;">阵亡复活中</span>');
             this.info.title = `统率权限：${ctl}`;
-            this.info.innerHTML =
+            infoMarkup =
                 `${factionHtml}<b style="color:#ffe08c;">${this.hero.name}</b>`
                 + `${sep}<span style="color:#cbb592;">${rank.title}</span>`
                 + `${sep}${hpText}`
@@ -373,11 +409,15 @@ export class PlayerScene13Control {
             }
             if (this.hint) this.hint.style.display = 'none';
         } else {
-            this.info.innerHTML =
+            infoMarkup =
                 `${factionHtml}<b style="color:#ffe08c;">${this.hero.name}</b>${sep}<span style="color:#ba9e7b;">观战中</span>`;
             if (this.btnAttack) this.btnAttack.style.display = 'none';
             if (this.btnHold) this.btnHold.style.display = 'none';
             if (this.hint) this.hint.style.display = 'none';
+        }
+        if (this.infoMarkup !== infoMarkup) {
+            this.infoMarkup = infoMarkup;
+            this.info.innerHTML = infoMarkup;
         }
         if (this.btnExit) {
             this.btnExit.style.display = 'inline-flex';

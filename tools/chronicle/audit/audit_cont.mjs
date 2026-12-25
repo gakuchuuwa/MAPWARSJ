@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-const ROOT='C:\\MAPWARSJ';
+const ROOT='D:\\MAPWARSJ';
 const OUT=ROOT+'\\tools\\chronicle\\audit';
 const gen=JSON.parse(fs.readFileSync(OUT+'\\mainline_parsed.json','utf8'));
 const cities=JSON.parse(fs.readFileSync(OUT+'\\cities_parsed.json','utf8'));

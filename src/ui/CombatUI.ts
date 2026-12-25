@@ -1,6 +1,7 @@
 import {FACTION_GENERALS, formatLegionEliteName, formatLegionGeneralName, getFactionIdOfGeneral, getGeneralRecordByGeneralId, setGeneralPortraitOverride} from '../data/FactionGenerals';
 import { isBlankRebelFaction } from '../data/RebelFaction';
 import { FACTIONS } from '../data/factions';
+import { CULTURE_TEAM_PREFIX, cultureTeamName, getCultureEmblemFile } from '../data/CultureEmblems';
 import { registerPortraitPathRuntime, unregisterPortraitPathRuntime } from '../config/portrait_defaults';
 import { Battle, IBattleUnit } from '../core/CombatSystem';
 import { BattleField } from '../core/BattleField';
@@ -36,7 +37,7 @@ import {
     type PortraitAdjustData,
     type PortraitAdjustValues,
 } from '../data/portrait_adjust';
-import {COMBAT_UI_TOKENS, uiPx} from '../config/combat-ui-tokens';
+import {COMBAT_UI_SCALE, COMBAT_UI_TOKENS, uiPx} from '../config/combat-ui-tokens';
 import {summarizeTechEffects, summarizeSingleTechEffect} from '../systems/MilitaryTechState';
 import type { MilitaryTech } from '../data/MilitaryTechs';
 import { PortraitConfigManager } from '../core/PortraitConfigManager';
@@ -417,6 +418,11 @@ export class CombatUI {
     private rightPortraitWrap!: HTMLDivElement;
     private leftPortraitFrame!: HTMLDivElement;
     private rightPortraitFrame!: HTMLDivElement;
+    private tournamentPortraits: HTMLDivElement[] | null = null;
+    private tournamentLineups: Scene13WarInit['tournamentLineups'] | null = null;
+    /** 晋级赛两队势力名 [攻方, 守方]（大立绘名牌下一行、换将播报用） */
+    private tournamentNames: [string, string] | null = null;
+    private tournamentPortraitLayout: (() => void) | null = null;
     private leftGeneralNameTag!: HTMLDivElement;
     private rightGeneralNameTag!: HTMLDivElement;
     private leftLegionTag!: HTMLDivElement;
@@ -474,6 +480,8 @@ export class CombatUI {
     private readonly skillSpentAt = new Map<string, number>();
     /** 胜负定格（P0）：true 时 updateStats 不再覆写拉锯条/交界（终态已由 showBattleOutcome 写死） */
     private outcomeLocked = false;
+    /** 兵力条上次写进页面的位置（%）；归位后置 NaN，保证下一次必写 */
+    private barWrittenPct = NaN;
     /** 第三幕剧本锚点（2026-07-18 主人定）：进入第三幕瞬间的真实攻方%，崩溃/僵持/断崖从此起算 */
     private collapseStartAttPct: number | null = null;
     /** 平滑过渡的目标锚点：防止引擎翻盘时标尺跨半屏瞬间闪现 */
@@ -712,7 +720,7 @@ export class CombatUI {
     private injectGlobalStyles() {
         const style = document.createElement('style');
         style.innerHTML = `
-            @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&family=Cinzel:wght@700&display=swap');
+            /* 字体已由 src/ui/local-fonts.css 自带本地映射，不再外链 fonts.googleapis.com */
 
             @keyframes text-shimmer {
                 0% { text-shadow: 0 0 5px rgba(255,215,0,0.3); }
@@ -1530,6 +1538,7 @@ export class CombatUI {
         this.container.classList.toggle('is-scene13', on);
 
         if (!on) {
+            if (this.tournamentPortraits) this.mountTournamentPortraits(undefined);
             this.scene13SpeedButton?.remove();
             this.scene13SpeedButton = null;
             this.scene13TechSizeObserver?.disconnect();
@@ -1671,6 +1680,7 @@ export class CombatUI {
             this.centerPanel.style.display = 'flex';
         }
         if (this.healthBarContainer) {
+            this.healthBarContainer.style.contain = 'layout';
             this.healthBarContainer.style.width = '100vw';
             this.healthBarContainer.style.maxWidth = '100vw';
             this.healthBarContainer.style.height = '42px';
@@ -1983,6 +1993,12 @@ export class CombatUI {
         }
         // 启用 13 专属布局并刷新
         this.applyScene13Layout(true);
+        if (init.tournamentNames) {
+            // 晋级赛每队代表一个势力：名牌下一行先写势力名，highlightTournamentGeneral 再改成「本将政权」
+            [attackerLegionTag.textContent, defenderLegionTag.textContent] = init.tournamentNames;
+            attackerLegionTag.title = defenderLegionTag.title = '';
+        }
+        this.mountTournamentPortraits(init.tournamentLineups, init.tournamentNames, init.tournamentCultures);
         // 🔴 [2026-10-22] 小队模式（故事块小仗）：没有武将、军团、精锐，不显示立绘、名牌、军团名
         if (init.skirmish) {
             for (const el of [this.leftPortraitFrame, this.rightPortraitFrame,
@@ -2565,8 +2581,17 @@ export class CombatUI {
             width: 100%;
         `;
 
+        // 晋级赛数值不同（TOURNAMENT_SIX），悬停说明另写
+        const TOURNAMENT_TIPS: Record<TacticalSixSet, string> = {
+            gongzhan: '【攻】振己威：10秒内全军伤害、攻速各加六成，在场不足一万时伤害加得更多',
+            shengzhan: '【胜】固己防：解除己方混乱，10秒内全军无敌，并加一万兵一成的血量',
+            dizhan: '【敌】伏兵偷袭：己方在场兵力的二成从敌后杀出，至少两千人',
+            hunzhan: '【混】乱敌阵：驱散敌方增益，敌军混乱10秒，不能还手、受伤加重五成，并掉一万兵一成的血量',
+            bingzhan: '【并】夺敌兵：敌方在场兵力的一成倒戈，至少一千人',
+            baizhan: '【败】减敌兵：敌方在场兵力的二成当场折损，至少两千人',
+        };
         const SIX_LIST: { key: TacticalSixSet; char: string; sub: string; tip: string }[] = [
-            { key: 'gongzhan', char: '攻', sub: '振威', tip: '【攻】振己威：10秒内全军伤害+50%、攻速+50%、移速翻倍\n点击钦定/取消下次释放' },
+            { key: 'gongzhan', char: '攻', sub: '振威', tip: '【攻】振己威：10秒内全军伤害、攻速、移速各+20%\n点击钦定/取消下次释放' },
             { key: 'shengzhan', char: '胜', sub: '无敌', tip: '【胜】固己防：解除己方混乱，10秒内全军无敌并持续涨全军10%总血量（残血回满、满血突破上限）\n点击钦定/取消下次释放' },
             { key: 'dizhan', char: '敌', sub: '偷袭', tip: '【敌】伏兵偷袭：立即征召10%初始兵力作为伏兵从敌方斜后方杀出\n点击钦定/取消下次释放' },
             { key: 'hunzhan', char: '混', sub: '乱阵', tip: '【混】乱敌阵：驱散敌方已生效的增益，令敌军混乱10秒（四处乱跑、无法攻击、持续掉全军10%总血量，且受到伤害×2.5）\n点击钦定/取消下次释放' },
@@ -2579,6 +2604,7 @@ export class CombatUI {
             btn.type = 'button';
             btn.dataset.six = item.key;
             btn.title = item.tip;
+            btn.addEventListener('mouseenter', () => { btn.title = this.tournamentLineups ? TOURNAMENT_TIPS[item.key] : item.tip; });
             btn.style.cssText = `
                 height: 31px;
                 padding: 2px 1px;
@@ -2633,6 +2659,7 @@ export class CombatUI {
             flex: 1;
             min-width: 146px;
             height: 8px;
+            contain: layout;
             border-radius: 4px;
             background: rgba(6, 5, 4, 0.95);
             border: 1px solid rgba(208, 170, 88, 0.55);
@@ -2647,8 +2674,7 @@ export class CombatUI {
             height: 100%;
             width: 0%;
             border-radius: 2.5px;
-            transition: width 0.1s linear;
-        `;
+        `;   // 不加 transition：宽度几乎每帧都变，过渡每帧被打断重建，见 lag-casebook 案例 R
         track.appendChild(fill);
 
         const pctSpan = document.createElement('span');
@@ -2675,6 +2701,200 @@ export class CombatUI {
         if (visualSide === 'left') this.leftScene13SkillBar = bar;
         else this.rightScene13SkillBar = bar;
         return bar;
+    }
+
+    /**
+     * 晋级赛五将：底部保留原版 1V1 大立绘完全不动（显示当前正在出战的主将）；
+     * 只在原版大立绘上方，把其余 4 名武将做成紧凑小立绘（无框、严格沿用主人调校等比缩小）依次往上排。
+     */
+    private mountTournamentPortraits(lineups: Scene13WarInit['tournamentLineups'], names?: Scene13WarInit['tournamentNames'], cultures?: Scene13WarInit['tournamentCultures']): void {
+        if (this.tournamentPortraitLayout) window.removeEventListener('resize', this.tournamentPortraitLayout);
+        this.tournamentPortraitLayout = null;
+        this.tournamentPortraits?.forEach(el => el.remove());
+        this.tournamentPortraits = null;
+        this.tournamentLineups = lineups ?? null;
+        this.tournamentNames = lineups && names ? [names[0], names[1]] : null;
+        this.container.classList.toggle('is-tournament', !!lineups);
+        if (!lineups) return;
+        this.refreshCorrectorDataOnBattleOpen();
+        const clipH = Math.round(550 * COMBAT_UI_SCALE);
+        this.tournamentPortraits = lineups.map((lineup, f) => {
+            const left = (f === 0) !== this.scene13SidesFlipped;
+            const column = document.createElement('div');
+            column.className = 'qt-roster ' + (left ? 'qt-left' : 'qt-right') + (f ? ' qt-def' : ' qt-att');
+            const cultureKey = cultures?.[f];
+            const cultureLabel = cultureKey ? (cultureTeamName(CULTURE_TEAM_PREFIX + cultureKey) ?? cultureKey) : '';
+            const teamName = names?.[f]?.trim() ?? '';
+            if (cultureLabel || teamName) {
+                const banner = document.createElement('div');
+                banner.className = 'qt-team-banner';
+                const emblemFile = getCultureEmblemFile(cultureKey);
+                if (emblemFile) {
+                    const icon = document.createElement('i');
+                    icon.className = 'qt-team-emblem';
+                    icon.style.setProperty('--emblem', `url(/culture-emblems/faction/${emblemFile}_w.png)`);
+                    banner.appendChild(icon);
+                }
+                const text = document.createElement('div');
+                text.className = 'qt-team-text';
+                const cultureEl = document.createElement('span');
+                cultureEl.className = 'qt-team-culture';
+                cultureEl.textContent = cultureLabel || teamName;
+                const facEl = document.createElement('span');
+                facEl.className = 'qt-team-faction';
+                facEl.textContent = (f === 0 ? '攻方' : '守方')
+                    + (cultureLabel && teamName && teamName !== cultureLabel ? ` · ${teamName}` : '');
+                text.append(cultureEl, facEl);
+                banner.appendChild(text);
+                column.appendChild(banner);
+            }
+            lineup.forEach((general, i) => {
+                const card = document.createElement('div');
+                card.className = 'qt-general';
+                card.dataset.generalId = general.generalId;
+
+                const stage = document.createElement('div');
+                stage.className = 'qt-stage';
+                const scaleBox = document.createElement('div');
+                scaleBox.className = 'qt-scale';
+                const wrap = document.createElement('div');
+                wrap.className = 'qt-wrap';
+                const sourceFacing = resolvePortraitSourceFacing(undefined, general.portrait);
+                if (shouldMirrorPortraitForSide(left ? 'attacker' : 'defender', sourceFacing)) {
+                    wrap.style.transform = 'scaleX(-1)';
+                }
+
+                const clip = this.createPortraitClip();
+                clip.classList.add('qt-clip');
+                const portrait = this.createPortraitImage();
+                portrait.style.pointerEvents = 'none';
+                portrait.dataset.portraitPath = general.portrait;
+                portrait.src = general.portrait;
+                portrait.alt = general.generalName;
+                applyPortraitAdjustToElement(portrait, general.portrait, this.correctorData);
+
+                clip.appendChild(portrait);
+                wrap.appendChild(clip);
+                scaleBox.appendChild(wrap);
+                stage.appendChild(scaleBox);
+
+                const captionRow = document.createElement('div');
+                captionRow.className = 'qt-caption-row';
+                const caption = document.createElement('div');
+                caption.className = 'qt-caption';
+                const order = document.createElement('span');
+                order.className = 'qt-order';
+                order.textContent = String(i + 1);
+                const name = document.createElement('b');
+                name.className = 'qt-name';
+                name.textContent = general.generalName;
+                if (name.textContent.length > 6) name.classList.add('qt-long');
+                caption.append(order, name);
+                if (getGeneralProfile(general.generalId)?.tier === 'famous') {
+                    const badge = document.createElement('em');
+                    badge.className = 'qt-famous';
+                    badge.textContent = '名将';
+                    caption.appendChild(badge);
+                }
+                captionRow.appendChild(caption);
+
+                card.append(stage, captionRow);
+                column.appendChild(card);
+            });
+            document.body.appendChild(column);
+            return column;
+        });
+        const layout = () => {
+            const vh = window.innerHeight;
+            const topPad = vh <= 680 ? 34 : 44;
+            // 原版 1V1 立绘高 385px 贴底；上方 4 人紧接其上依次排开，尽量占满上方空间（封顶约主将 56%）
+            const bottomBase = vh < 760 ? Math.max(300, Math.min(382, vh - 350)) : 382;
+            const gap = vh < 780 ? 3 : 6;
+            const avail = Math.max(200, vh - topPad - bottomBase);
+            const slotH = Math.max(64, Math.min(215, Math.floor((avail - gap * 3) / 4)));
+            const slotW = Math.round(slotH * 0.75);
+            const scale = (slotH / clipH).toFixed(4);
+            for (const column of this.tournamentPortraits ?? []) {
+                column.style.top = `${topPad}px`;
+                column.style.bottom = `${bottomBase}px`;
+                column.style.setProperty('--qt-gap', `${gap}px`);
+                column.style.setProperty('--qt-slot-h', `${slotH}px`);
+                column.style.setProperty('--qt-slot-w', `${slotW}px`);
+                column.style.setProperty('--qt-scale', scale);
+            }
+        };
+        layout();
+        window.addEventListener('resize', layout);
+        this.tournamentPortraitLayout = layout;
+        this.highlightTournamentGeneral(0, lineups[0][0].generalId);
+        this.highlightTournamentGeneral(1, lineups[1][0].generalId);
+    }
+
+    private applyTournamentPortraitAdjusts(): void {
+        if (!this.tournamentPortraits) return;
+        for (const column of this.tournamentPortraits) {
+            for (const img of column.querySelectorAll<HTMLImageElement>('img[data-portrait-path]')) {
+                const path = img.dataset.portraitPath;
+                if (path) applyPortraitAdjustToElement(img, path, this.correctorData);
+            }
+        }
+    }
+
+    private highlightTournamentGeneral(f: 0 | 1, id: string): void {
+        const column = this.tournamentPortraits?.[f];
+        if (!column || column.dataset.current === id) return;
+        column.dataset.current = id;
+        let passed = true;
+        for (const card of column.querySelectorAll<HTMLElement>('.qt-general')) {
+            const current = card.dataset.generalId === id;
+            if (current) passed = false;
+            card.classList.toggle('qt-leading', current);
+            card.classList.toggle('qt-past', passed);
+        }
+        // 将当前出战主将同步到原版 1V1 大立绘（保留原版大立绘位置、尺寸、调校、名牌与名将印完全不变）
+        const general = this.tournamentLineups?.[f]?.find(g => g.generalId === id);
+        if (general) {
+            const side: 'attacker' | 'defender' = f === 0 ? 'attacker' : 'defender';
+            const img = this.sideElement(side, this.leftPortrait, this.rightPortrait);
+            const nameTag = this.sideElement(side, this.leftGeneralNameTag, this.rightGeneralNameTag);
+            const famousBadge = this.sideElement(side, this.leftFamousBadge, this.rightFamousBadge);
+            nameTag.textContent = general.generalName;
+            nameTag.dataset.generalId = general.generalId;
+            nameTag.dataset.side = side;
+            nameTag.style.display = 'block';
+            famousBadge.style.display = getGeneralProfile(id)?.tier === 'famous' ? 'block' : 'none';
+            this.portraitSourceFacing[side] = resolvePortraitSourceFacing(undefined, general.portrait);
+            this.applyPortraitFacing(side);
+            const nextSrc = this.portraitPickerCatalogRev
+                ? `${general.portrait}?v=${this.portraitPickerCatalogRev}`
+                : general.portrait;
+            if (img.getAttribute('src') !== nextSrc) {
+                img.onload = () => {
+                    img.onload = null;
+                    this.applyPortraitFacing(side);
+                    applyPortraitAdjustToElement(img, general.portrait, this.correctorData);
+                };
+                img.src = nextSrc;
+            }
+            applyPortraitAdjustToElement(img, general.portrait, this.correctorData);
+            // 名牌下一行：只写本将所属政权（换将时跟着换；查不到政权才回落队名），不加 ①②、不拼文化名
+            const team = this.tournamentNames?.[f] ?? '';
+            const facName: string = general.factionId ? ((window as any).game?.cityManager?.getFactionName?.(general.factionId) ?? '') : '';
+            const label = facName || team;
+            const legionTag = this.sideElement(side, this.leftLegionTag, this.rightLegionTag);
+            legionTag.textContent = label;
+            legionTag.style.display = 'block';
+            legionTag.title = '';
+        }
+        const legion = resolveGeneralLegionName(general?.factionId ?? (f ? this.defenderFactionId : this.attackerFactionId), id) ?? '';
+        const elite = getGeneralEliteLegionName(id) ?? '';
+        if (f === 0) {
+            this.currentAttackerLegionName = legion;
+            this.currentAttackerEliteName = elite;
+        } else {
+            this.currentDefenderLegionName = legion;
+            this.currentDefenderEliteName = elite;
+        }
     }
 
     private renderScene13SkillBars(): void {
@@ -2727,6 +2947,7 @@ export class CombatUI {
             if (bar.style.display !== 'flex') bar.style.display = 'flex';
 
             const isAtt = sideKey === 'attacker';
+            if (this.tournamentPortraits && s.generalId) this.highlightTournamentGeneral(isAtt ? 0 : 1, s.generalId);
             const nextSix: TacticalSixSet = s.queuedSkill ?? s.autoNextSkill;
             const isManual = s.queuedSkill !== null;
             // 对方刚放、我还没回应的那一计（只用来显示武将接下来按顺序放哪一计）
@@ -4277,11 +4498,21 @@ export class CombatUI {
         const sideSig = `${isLeft ? 'L' : 'R'}|${name}|${troopStr}`;
         if (nameEl.dataset.sig !== sideSig) {
             nameEl.dataset.sig = sideSig;
-            const nameHtml = `<span style="white-space: nowrap; color: #f6eedc; text-shadow: 0 1px 4px rgba(0,0,0,0.95);">${name}</span>`;
-            const troopHtml = `<span style="display: inline-block; padding: 1px ${uiPx(7)}; border-radius: 3px; background: linear-gradient(180deg, rgba(255, 215, 0, 0.2) 0%, rgba(180, 125, 20, 0.14) 100%); border: 1px solid rgba(255, 215, 0, 0.45); font-weight: 800; font-size: 0.92em; color: #ffe47a; font-variant-numeric: tabular-nums; letter-spacing: 0.03em; white-space: nowrap; box-shadow: 0 1px 4px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.15);">${troopStr}</span>`;
-            nameEl.innerHTML = isLeft
-                ? `${nameHtml}<span style="margin-left: 8px;">${troopHtml}</span>`
-                : `<span style="margin-right: 8px;">${troopHtml}</span>${nameHtml}`;
+            const troopPadding = uiPx(7);
+            const labelSig = `${isLeft}|${troopPadding}|${name}`;
+            const troopWrapper = isLeft ? nameEl.lastElementChild : nameEl.firstElementChild;
+            const troopText = troopWrapper?.firstElementChild?.firstChild;
+            if (this.scene13LayoutOn && nameEl.dataset.scene13Label === labelSig && troopText instanceof Text) {
+                troopText.data = troopStr;
+            } else {
+                if (this.scene13LayoutOn) nameEl.dataset.scene13Label = labelSig;
+                else delete nameEl.dataset.scene13Label;
+                const nameHtml = `<span style="white-space: nowrap; color: #f6eedc; text-shadow: 0 1px 4px rgba(0,0,0,0.95);">${name}</span>`;
+                const troopHtml = `<span style="display: inline-block; padding: 1px ${troopPadding}; border-radius: 3px; background: linear-gradient(180deg, rgba(255, 215, 0, 0.2) 0%, rgba(180, 125, 20, 0.14) 100%); border: 1px solid rgba(255, 215, 0, 0.45); font-weight: 800; font-size: 0.92em; color: #ffe47a; font-variant-numeric: tabular-nums; letter-spacing: 0.03em; white-space: nowrap; box-shadow: 0 1px 4px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.15);">${troopStr}</span>`;
+                nameEl.innerHTML = isLeft
+                    ? `${nameHtml}<span style="margin-left: 8px;">${troopHtml}</span>`
+                    : `<span style="margin-right: 8px;">${troopHtml}</span>${nameHtml}`;
+            }
         }
 
         if (barTroopsBadge) {
@@ -4290,7 +4521,7 @@ export class CombatUI {
             const totSig = `${side}|${totStr}|${tot}`;
             if (barTroopsBadge.dataset.sig !== totSig) {
                 barTroopsBadge.dataset.sig = totSig;
-                barTroopsBadge.textContent = totStr;
+                if (barTroopsBadge.textContent !== totStr) barTroopsBadge.textContent = totStr;
                 barTroopsBadge.title = `${side === 'attacker' ? '攻方' : '守方'}全军总兵力：${tot} 人（含各路援军）`;
                 barTroopsBadge.style.display = 'inline-block';
             }
@@ -4495,6 +4726,7 @@ export class CombatUI {
         }
         // P0 终态复位：恢复拉锯条/交界/兵力牌同频 0.45s 缓动与呼吸、标题动画
         this.outcomeLocked = false;
+        this.barWrittenPct = NaN;
         this.attackerBar.style.transition = 'width 0.45s cubic-bezier(0.16, 1, 0.3, 1)';
         this.clashEffect.style.transition = 'left 0.45s cubic-bezier(0.16, 1, 0.3, 1)';
         this.leftBarTroopsBadge.style.transition = 'right 0.45s cubic-bezier(0.16, 1, 0.3, 1)';
@@ -5535,6 +5767,7 @@ export class CombatUI {
     private applyBothCorrectorPortraits(): void {
         this.applyPortraitAdjustToImg(this.leftPortrait);
         this.applyPortraitAdjustToImg(this.rightPortrait);
+        this.applyTournamentPortraitAdjusts();
     }
 
     /** 立绘 img 布局盒就绪后再铺准星（避免 offset 为 0） */
@@ -6478,7 +6711,8 @@ export class CombatUI {
             else if (Math.abs(getWonderCityCombatMultiplier(cityUnit) - 1) > 0.001) suffix = '名城';
         }
         
-        this.renderBattleTitleBar(title, year || titleYearHint, suffix);
+        // 晋级赛开战时已写入轮次和场次，保留到本场结算。
+        if (!this.tournamentPortraits) this.renderBattleTitleBar(title, year || titleYearHint, suffix);
         
         this.battleYear.textContent = year;
         this.battleYear.style.display = year ? 'block' : 'none';
@@ -6728,8 +6962,12 @@ export class CombatUI {
         }
         attPct = Math.max(0, Math.min(100, attPct));
 
-        if (!this.outcomeLocked) {
-            const visualLeftPct = this.scene13SidesFlipped ? 100 - attPct : attPct;
+        const visualLeftPct = this.scene13SidesFlipped ? 100 - attPct : attPct;
+        // 每写一次就新起 4 个 0.45s 过渡，逐帧写会越攒越多、排版越来越慢（案例 R）：挪不到 0.1%（约 2 像素）就不写，撞到两头必写
+        const barMoved = visualLeftPct !== this.barWrittenPct
+            && (visualLeftPct === 0 || visualLeftPct === 100 || !(Math.abs(visualLeftPct - this.barWrittenPct) < 0.1));
+        if (!this.outcomeLocked && barMoved) {
+            this.barWrittenPct = visualLeftPct;
             this.attackerBar.style.width = `${visualLeftPct}%`;
             this.clashEffect.style.left = `calc(${visualLeftPct}% - 8px)`;
             this.leftBarTroopsBadge.style.right = `clamp(${uiPx(84)}, calc(${100 - visualLeftPct}% + ${uiPx(20)}), calc(100% - ${uiPx(68)}))`;
@@ -6926,6 +7164,7 @@ export class CombatUI {
     }
 
     private updateGeneralNameTags(attacker: IBattleUnit, defender: IBattleUnit): void {
+        if (this.tournamentPortraits) return;
         this.fillGeneralNameTag(this.sideElement('attacker', this.leftGeneralNameTag, this.rightGeneralNameTag), attacker, 'attacker');
         this.fillGeneralNameTag(this.sideElement('defender', this.leftGeneralNameTag, this.rightGeneralNameTag), defender, 'defender');
     }

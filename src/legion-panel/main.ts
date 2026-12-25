@@ -28,11 +28,12 @@ import { WAR_TYPES } from '../data/WarTypes';
 import {
     DE_UNITS_CATALOG, CATEGORY_LABEL, SUBCATEGORY_LABEL,
     getUnitSubcategory, getUnitTier, observeThumbs, drawUnitThumb,
-    attachUnitThumbZoom, hideThumbZoom,
+    attachUnitThumbZoom, hideThumbZoom, sortHeroesByModel,
 } from '../legion-editor/main';
 import { getNavalShipChineseName } from '../types/NavalShipTiers';
 import { getUnitLookNote } from '../data/UnitLookNotes';
 import { LEGION_78_SIEGE_MAP } from '../data/SiegeWeaponsByCulture';
+import { LEGION_NAVAL_FLEET_ROSTERS } from '../data/LegionNavalFleets.generated';
 
 const BASE_16_LEGION_NAMES: Record<string, string> = {
     CENTRAL: '东亚军团', STEPPE: '中亚军团', INDIA: '印度军团', GERMANIC: '西欧军团',
@@ -63,6 +64,7 @@ interface LegionRow {
     layer: Layer;
     mode: FormationMode;
     slots: { type: string; count: number }[];
+    /** 在用势力家数 */
     users: number;
     shipId: string;
     /** 隶属的建筑风格文化（62+4之一） */
@@ -126,24 +128,27 @@ function styleSelectHtml(current: string): string {
 }
 
 /**
- * 🔴 [2026-10-25 主人令「全面修复」] 这列改成**武将实际使用数**。
- *   旧口径数的是「势力编制指针」（`FACTION_COMPOSITIONS[fid].legionName`，没写的势力取首府文化默认军团）：
- *   一家势力只指一支军团 → 同一个文化其余 3 个时代的军团永远是 0 家，看着像「没人用」，
- *   其实带将部队早按「势力时代 × 据点文化」自动取（`getLegionNameOfGeneral`），
- *   势力指针只在「该格没有军团」时兜底。
- *   现在一个势力有几名武将在这个军团里，就记几 —— 这才是真实在用。
+ * 🔴 [2026-12-24 主人令「应该是在用势力」「军团由势力的时代+文化构成，势力才是武将构成」] 这列数**在用势力**，一家只算一次。
+ *   跟游戏取军团同一条规则（`getLegionNameOfGeneral`）：跨时代的势力，在它各时代用的军团里各算一家；
+ *   还没有武将的势力走它自己那支（时代 × 文化）。
  */
-function countUsers(): Map<string, number> {
-    const m = new Map<string, number>();
+function countUsers(): Map<string, Set<string>> {
+    const m = new Map<string, Set<string>>();
+    const add = (factionId: string, generalId?: string): void => {
+        const name = resolveRenamedLegion(getLegionNameOfGeneral(factionId, generalId) ?? '');
+        if (name) m.set(name, (m.get(name) ?? new Set<string>()).add(factionId));
+    };
+    const withGenerals = new Set<string>();
     for (const [blockFid, entry] of Object.entries(FACTION_GENERALS as Record<string, unknown>)) {
         const list = (Array.isArray(entry) ? entry : [entry]) as Array<{ generalId?: string; factionId?: string }>;
         for (const g of list) {
             if (!g?.generalId) continue;
-            const name = resolveRenamedLegion(getLegionNameOfGeneral(g.factionId ?? blockFid, g.generalId) ?? '');
-            if (!name) continue;
-            m.set(name, (m.get(name) ?? 0) + 1);
+            const fid = g.factionId ?? blockFid;
+            withGenerals.add(fid);
+            add(fid, g.generalId);
         }
     }
+    for (const f of FACTIONS) if (!withGenerals.has(f.id)) add(f.id);
     return m;
 }
 
@@ -165,7 +170,7 @@ function buildRows(): LegionRow[] {
         out.push({
             name, layer, mode: c.formationMode,
             slots: c.slots.map(s => ({ type: s.type, count: s.count })),
-            users: users.get(name) ?? 0,
+            users: users.get(name)?.size ?? 0,
             shipId: c.shipId ?? '',
             buildingStyle,
             commanderUnit: c.commanderUnit ?? l2?.commanderUnit ?? l3?.commanderUnit ?? '',
@@ -198,7 +203,7 @@ function currentRow(): LegionRow | undefined {
         ?? rows.find((r) => r.name === selected);
 }
 /** 🔴 [2026-09-16 主人「加一个势力排序」] 按「用它的势力家数」排：none=表原顺序（一→二→三级）/ desc=多在前 / asc=少在前。
- *  点「在用武将」表头循环切换。没人用的军团要找出来，点两下切到 asc 就全在最上面。 */
+ *  点「在用势力」表头循环切换。没人用的军团要找出来，点两下切到 asc 就全在最上面。 */
 let sortByUsers: 'none' | 'desc' | 'asc' = 'none';
 let sortByStyle: 'none' | 'asc' | 'desc' = 'none';
 /** 🔴 [2026-10-16 主人「给军团名添加一个排序」] 按军团名排：none=表原顺序（一→二→三→四级）/ asc=拼音升序 / desc=拼音降序。
@@ -370,8 +375,9 @@ function openUnitPicker(rowIdx: number, onPick?: (unitId: string) => void, picke
     for (const r of allRows) {
         const curDraft = (draft && r.name === selected) ? draft : null;
         // 兵种与战船一起数：选兵弹窗切到「船只」分类时也要看得到哪些船已被军团套用
-        const ship = curDraft ? curDraft.shipId : r.shipId;
-        if (ship) for (const k of [shipUnitId(ship), ship, ship.toUpperCase()]) addUse(k, r.name);
+        // 船模以海军编排的舰队表为准（旗舰＋前中后三排），与「检查军团命名」同一口径
+        const fleet = LEGION_NAVAL_FLEET_ROSTERS[r.name];
+        if (fleet) for (const k of [fleet.flagShipKey, fleet.frontShipKey, fleet.mainShipKey, fleet.backShipKey]) addUse(shipUnitId(k), r.name);
         const types = curDraft ? curDraft.types : r.slots.map(s => s.type);
         for (const t of types) if (t) addUse(t, r.name);
         // 🔴 [2026-10-26 主人令「英雄被套用的显示取消了，请恢复」] 英雄（主队 commanderUnit）也照常显示被哪些军团套用；
@@ -424,9 +430,10 @@ function openUnitPicker(rowIdx: number, onPick?: (unitId: string) => void, picke
             if (!groups.has(key)) groups.set(key, [] as unknown as typeof list);
             groups.get(key)!.push(u);
         }
-        // 🔴 兵种按名称排序：仅在每个子分类组内按中文拼音排序
-        for (const us of groups.values()) {
-            us.sort((a, b) => a.name.localeCompare(b.name, 'zh-Hans-CN') || a.id.localeCompare(b.id));
+        // 🔴 子分类组内排序：英雄按兵模归堆（见 sortHeroesByModel），其余兵种按中文拼音
+        for (const [key, us] of groups) {
+            if (us[0].category === 'hero') groups.set(key, sortHeroesByModel(us, candidateUnits));
+            else us.sort((a, b) => a.name.localeCompare(b.name, 'zh-Hans-CN') || a.id.localeCompare(b.id));
         }
         // 🔴 分类顺序严格按系统原始分类顺序排列（刀盾、双手、长矛...）
         const sortedGroups = [...groups.entries()].sort(
@@ -607,7 +614,7 @@ function formatLegionInfoText(r: LegionRow, useDraft = false): string {
             return `${rowLabels[i]}：${cn(t ?? '—')} ×${c}`;
         }),
         `舰队：${shipLabel(rShip)}`,
-        `在用武将：${r.users ? `${r.users} 位` : '无'}`,
+        `在用势力：${r.users ? `${r.users} 家` : '无'}`,
     ];
     return lines.join('\n');
 }
@@ -680,9 +687,9 @@ function render(): void {
               <th style="padding:7px 10px;">中坚</th>
               <th style="padding:7px 10px;">后排</th>
               <th style="padding:7px 10px;">舰队</th>
-              <th id="lp-sort-users" title="点击按在用武将数排序（多在前 / 少在前 / 原顺序）"
+              <th id="lp-sort-users" title="点击按在用势力数排序（多在前 / 少在前 / 原顺序）"
                   style="padding:7px 10px;cursor:pointer;user-select:none;${sortByUsers !== 'none' ? 'color:#f6e05e;' : ''}">
-                在用武将${sortByUsers === 'desc' ? ' ▼' : sortByUsers === 'asc' ? ' ▲' : ' ⇅'}</th>
+                在用势力${sortByUsers === 'desc' ? ' ▼' : sortByUsers === 'asc' ? ' ▲' : ' ⇅'}</th>
               <th style="padding:7px 10px;width:54px;">复制</th>
             </tr>
           </thead>
@@ -728,7 +735,7 @@ function render(): void {
                     ${rShip ? `<canvas class="le-unit-thumb" data-uid="${esc(shipUnitId(rShip))}" width="36" height="36" style="width:36px;height:36px;background:#141210;border-radius:3px;image-rendering:pixelated;flex:0 0 36px;"></canvas>` : ''}
                     <span>${esc(shipLabel(rShip))}</span>
                   </div></td>
-                <td style="padding:6px 10px;color:${r.users ? '#8a8378' : '#e07a7a'};"${r.users ? '' : ` title="${r.layer === '二级' ? '这一格＝某建筑文化 × 某时代，目前没有任何武将（跨时代空格，规则允许空置，不是缺将）' : r.layer === '一级' ? '一级 16 母体只作素材底座，武将不直接使用' : '目前没有武将挂这支军团'}"`}>${r.users || '无'}</td>
+                <td style="padding:6px 10px;color:${r.users ? '#8a8378' : '#e07a7a'};"${r.users ? '' : ` title="${r.layer === '二级' ? '这一格＝某建筑文化 × 某时代，目前没有这个时代、这种文化的势力（规则允许空置）' : r.layer === '一级' ? '一级 16 母体只作素材底座，势力不直接使用' : '目前没有势力用这支军团'}"`}>${r.users || '无'}</td>
                 <td style="padding:4px 10px;">
                   <button type="button" class="lp-copy-row" data-name="${esc(r.name)}" data-layer="${r.layer}" title="复制【${esc(r.name)}】的军团信息"
                     style="padding:3px 8px;background:#243246;border:1px solid #4a5568;color:#cbd5e1;border-radius:3px;font-size:12px;cursor:pointer;white-space:nowrap;">📋 复制</button>
@@ -745,7 +752,7 @@ function render(): void {
             <div>
               <div style="font-size:16px;color:#f6e05e;">${esc(sel.name)}</div>
               <div style="font-size:12px;color:#8a8378;margin:4px 0 14px;">
-                ${sel.layer}军团 · ${sel.users ? `${sel.users} 位武将在用` : '当前没有武将在用'}
+                ${sel.layer}军团 · ${sel.users ? `${sel.users} 家势力在用` : '当前没有势力在用'}
               </div>
             </div>
             <button id="lp-copy-sel" type="button" title="复制【${esc(sel.name)}】的军团信息"
@@ -852,7 +859,7 @@ function render(): void {
           </button>
           ${sel.layer === '三级' ? `
             <button id="lp-delete" style="width:100%;padding:7px;margin-top:18px;background:#3a1a1a;border:1px solid #7a3a3a;color:#e0a0a0;border-radius:4px;font-size:12px;cursor:pointer;">
-              🗑 删除这支军团${sel.users ? `（${sel.users} 位武将在用，删除后按格位重套）` : ''}
+              🗑 删除这支军团${sel.users ? `（${sel.users} 家势力在用，删除后按格位重套）` : ''}
             </button>` : `
             <div style="font-size:11px;color:#6a6358;margin-top:18px;line-height:1.7;">
               ${sel.layer}军团不可删除（一级 16 母体是底座，二级 62 文明是定数）。

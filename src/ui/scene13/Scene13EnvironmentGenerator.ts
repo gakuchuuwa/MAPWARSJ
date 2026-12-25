@@ -16,7 +16,7 @@ import { LandSeaSystem } from '../../world/land-sea/LandSeaSystem';
 import { latLngToTilePixel } from '../../world/land-sea/ElevationSampler';
 import { isNearStrategicRiver } from '../../map/StrategicRiverProximity';
 import { queryAridSand, queryStrategicBaseTile } from '../../map/StrategicTerrainMaterial';
-import { refineBaseTileWithBuildingStyle } from './WorldBaseMap';
+import { isMudGroundAt, refineBaseTileWithBuildingStyle } from './WorldBaseMap';
 import {
     isMediterraneanClimateAt,
     isTropicalMonsoonOrSavannaAt,
@@ -96,6 +96,8 @@ export interface Scene13ClimateInput {
     isSiege?: boolean;
     /** 据点建筑风格（66 种二/三级风格或 16 种一级风格）：作为底图设计的第一层基调 */
     buildingStyle?: string;
+    /** 正在下雪（晋级赛随机天气）：不论季节、积雪标志，地面一律铺雪 */
+    snowfall?: boolean;
 }
 
 /** 战场气候判定的结果：新战术模式（GL 地面层）只用这几项挑地图主题、地面四张贴图、季节与时段色调。 */
@@ -112,6 +114,21 @@ export interface Scene13ClimatePlan {
     groundTiles: Partial<Scene13GroundTiles>;
     waterKind: 'sea' | 'lake' | 'river' | 'none';
     buildingStyle?: string;
+    /** 正在下雪：树木、山体、花草也按积雪处理，不再看当地冬季积雪标志 */
+    snowfall?: boolean;
+}
+
+/** 雪地、冰原底图 */
+export const SNOW_GROUND_RE = /^(sno|sn2|snd|snf|ic3|ice)/;
+
+/**
+ * 🔴 [2026-12-22 主人「雪地的话，河水改为冰河吗」] 晋级赛雪地上的河、湖、塘一律封冻，岸边铺冰岸。
+ * 用 DE 能走人的实冰（ice）；地面本身就是冰原时换浮冰（ic2），免得河与地面同一张贴图看不出来。
+ */
+export function freezeWaterOnSnow(plan: Scene13ClimatePlan): void {
+    if (!SNOW_GROUND_RE.test(plan.baseTerrain)) return;
+    const ice = plan.baseTerrain.startsWith('ic') ? 'ic2' : 'ice';
+    plan.groundTiles = { ...plan.groundTiles, water: ice, moatWater: ice, sand: 'ice_beach' };
 }
 
 // ── 种子派生（只用真实数据，禁止凭空假设 battleId） ──────────────
@@ -259,6 +276,8 @@ export function resolveEnvironmentClimate(input: Scene13ClimateInput): Scene13Cl
     let baseTerrain: string = fromWorld ?? (hasCoord && buildingStyle
         ? refineBaseTileWithBuildingStyle(rawFallbackTerrain, buildingStyle, input.lat!, input.lng!, false, isWinter)
         : rawFallbackTerrain);
+    // 🔴 [2026-12-22 主人「天气和底图对不上吗，这是雪天」] 高寒地区春夏秋也下雪、残雪区冬天也下雪，底图却只在冬季积雪区才换：下雪就铺雪
+    if (input.snowfall && !SNOW_GROUND_RE.test(baseTerrain)) baseTerrain = 'sno';
 
     const siegeFromWorld = (isSiege && hasCoord)
         ? queryStrategicBaseTile({
@@ -284,7 +303,7 @@ export function resolveEnvironmentClimate(input: Scene13ClimateInput): Scene13Cl
     // ── 分气候带四季战术底图与副地表同步（地中海夏干冬润 · 热带旱雨季 · 温带秋草金黄） ──
     let seasonalDryOverride: string | undefined;
     if (hasCoord) {
-        const isSnowRaw = /^(sno|sn2|snd|snf|ic3|ice)/.test(baseTerrain);
+        const isSnowRaw = SNOW_GROUND_RE.test(baseTerrain);
         if (!isSnowRaw) {
             const [arid, sand] = queryAridSand(input.lat!, input.lng!);
             if (isMediterraneanClimateAt(input.lat!, input.lng!)) {
@@ -321,7 +340,9 @@ export function resolveEnvironmentClimate(input: Scene13ClimateInput): Scene13Cl
             ?? variations[0]
             ?? gList.find((t) => /gr3|gr7|gr8|gr9|gravel|pc/i.test(t) && t !== baseTerrain)
             ?? (baseTerrain === 'gr7' ? 'gr3' : 'gr7');
-        const themeDirt = variations[1]
+        // 江南、江淮、湖广、东北、孟加拉、斯拉夫：主底图是草地，黑土、水稻土露在泥地斑块里
+        const muddy = /^(grs|gr2|gr3|gr6)$/.test(baseTerrain) && isMudGroundAt(input.lat!, input.lng!, buildingStyle);
+        const themeDirt = muddy ? 'gr4' : variations[1]
             ?? variations[0]
             ?? gList.find((t) => /^(ds|des|mud)/i.test(t))
             ?? 'ds3';
@@ -335,7 +356,7 @@ export function resolveEnvironmentClimate(input: Scene13ClimateInput): Scene13Cl
         const isAlpineGravelBase = baseTerrain === 'gravel_default' || baseTerrain === 'rck';
         groundTiles = {
             grass: baseTerrain,
-            sand: beachTerrainForTheme(theme, season, input.lat ?? 35, elev, biome, input.lng),
+            sand: input.snowfall ? 'ice_beach' : beachTerrainForTheme(theme, season, input.lat ?? 35, elev, biome, input.lng),
             forest: isAlpineGravelBase
                 ? 'gravel_default'
                 : isSnowBase
@@ -358,6 +379,6 @@ export function resolveEnvironmentClimate(input: Scene13ClimateInput): Scene13Cl
     return {
         seed, climateRegion, elevationBand, elevationM: elev, slopeDeg: slope,
         biome, deMapTheme: hasCoord && theme ? theme.id : null, season, baseTerrain, groundTiles, waterKind,
-        buildingStyle,
+        buildingStyle, snowfall: input.snowfall,
     };
 }

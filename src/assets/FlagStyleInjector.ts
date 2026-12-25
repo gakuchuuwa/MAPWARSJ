@@ -1,5 +1,5 @@
 /**
- * 旗帜 CSS 注入器（.flag-faction-* / .flag-rebel-*）
+ * 旗帜 CSS 注入器（.flag-faction-* / .flag-culture-*）
  *
  * [PERF 2026-07-17 重写] 旧实现读写整个 <style> 的 textContent：719 条内嵌 dataURL 的规则
  * ≈ 数十 MB 字符串，每次更新 = 多 MB 正则 + 整表重新解析 + 全 DOM 样式重算。
@@ -28,9 +28,13 @@ function getSheet(): CSSStyleSheet | null {
 }
 
 /** 单条规则新建/更新（dataURL 为 base64，不含引号；路径 URL 仍做防御性转义） */
-function setRule(selector: string, url: string): void {
+function flagImageValue(url: string): string {
+    return `url('${url.replace(/'/g, "\\'")}')`;
+}
+
+function setRule(selector: string, url: string, backgroundImage?: string): void {
     if (urlBySelector.get(selector) === url && ruleBySelector.has(selector)) return;
-    const cssUrl = `url('${url.replace(/'/g, "\\'")}')`;
+    const cssUrl = backgroundImage ?? flagImageValue(url);
     const existing = ruleBySelector.get(selector);
     if (existing) {
         existing.style.backgroundImage = cssUrl;
@@ -44,7 +48,7 @@ function setRule(selector: string, url: string): void {
     urlBySelector.set(selector, url);
 }
 
-/** 启动占位：按势力写入各自 .flag-faction-* 规则（六级旗形不同） */
+/** 启动占位：按势力写入各自 .flag-faction-* 规则（旗形按文化不同） */
 export function appendBootPlaceholderFlagRulesByFaction(
     factionIdToUrl: ReadonlyMap<string, string> | Record<string, string>,
 ): void {
@@ -52,9 +56,20 @@ export function appendBootPlaceholderFlagRulesByFaction(
         factionIdToUrl instanceof Map
             ? factionIdToUrl.entries()
             : Object.entries(factionIdToUrl);
+    // 每张占位图在样式表中存一次。势力规则仍可单独换成染色后的旗。
+    const sharedImages = new Map<string, string>();
     for (const [factionId, url] of entries) {
         if (!factionId || factionId === 'panjun' || !url) continue;
-        setRule(`.flag-faction-${factionId}`, url);
+        let image = sharedImages.get(url);
+        if (!image) {
+            const sheet = getSheet();
+            if (!sheet) return;
+            const property = `--boot-flag-image-${sheet.cssRules.length}`;
+            sheet.insertRule(`:root { ${property}: ${flagImageValue(url)}; }`, sheet.cssRules.length);
+            image = `var(${property})`;
+            sharedImages.set(url, image);
+        }
+        setRule(`.flag-faction-${factionId}`, url, image);
     }
 }
 
@@ -66,9 +81,9 @@ export function appendBootPlaceholderFlagRules(factionIds: string[], url: string
     }
 }
 
-/** 写入/更新单条叛军旗号 CSS（index 为 processedRebelFlags 下标） */
-export function setRebelFlagStyleRule(index: number, url: string): void {
-    setRule(`.flag-rebel-${index}`, url);
+/** 文化旗：多写一个类名，压过同一元素上的势力旗 */
+export function setCultureFlagStyleRule(culture: string, url: string): void {
+    setRule(`.city-flag-body.flag-culture-${culture}`, url);
 }
 
 /** 写入/更新单条势力旗号 CSS（占位→染色时必须能覆盖旧规则） */

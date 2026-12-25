@@ -1,22 +1,19 @@
 import { DynamicFlagTextGenerator } from '../utils/DynamicFlagTextGenerator';
-import { SANDBOX_DISPLAY_NAMES } from '../data/SandboxDisplayNames';
+import { getFactionFlagTextAt } from '../data/SandboxDisplayNames';
+import { getCurrentStageYear } from '../data/generalOnStage';
 import { isFactionIdle } from '../data/eraFactionDisplay';
-import { CULTURE_TEXT_FLAG, getCultureEmblemFile } from '../data/CultureEmblems';
+import { CULTURE_TEXT_FLAG, cultureOfTeamId, getCultureEmblemFile } from '../data/CultureEmblems';
 import { FACTIONS } from '../data/factions';
 import { getFactionCultureAt } from '../data/FactionCulture';
 import { FLAG_TEXT_WHITE_STYLE_FACTIONS, FLAG_TEXT_BLACK_STYLE_FACTIONS, HISTORICAL_FACTION_COLORS, FLAG_TEXT_LUM_THRESHOLD } from '../data/HistoricalFactionColors';
 import type { FactionManager } from '../world/FactionManager';
 import { PerformanceMonitor } from '../debug/PerformanceMonitor';
-import {
-    PANJUN_REBEL_FLAG_COUNT,
-    PANJUN_REBEL_FLAG_ID_MAX,
-    PANJUN_REBEL_FLAG_ID_MIN,
-} from './RebelFlagConstants';
-import { getAllFactionFlagTemplatePaths, getFactionFlagTemplatePath } from '../data/FactionTier';
+import { CULTURE_FLAG_COLOR, FLAG_SHAPES, flagShapeOfCulture, flagShapeOfFaction, type FlagShape } from '../data/FlagShapes';
 import { getFactionEmblemKey } from '../data/FactionEmblems';
-import { HISTORICAL_SINGLE_CHAR_FLAGS, HISTORICAL_TWO_CHAR_FLAG_FACTIONS, toFlagText } from '../data/FlagOneChar';
+import { toFlagText, wantsCultureSymbol } from '../data/FlagOneChar';
 import { isBlankRebelFaction } from '../data/RebelFaction';
-import { appendBootPlaceholderFlagRulesByFaction, setFactionFlagStyleRule, setRebelFlagStyleRule } from './FlagStyleInjector';
+import { appendBootPlaceholderFlagRulesByFaction, setCultureFlagStyleRule, setFactionFlagStyleRule } from './FlagStyleInjector';
+import { dyeFlagCloth, FLAG_POLE_SRC, NEUTRAL_FLAG_COLOR } from './FlagCloth';
 import { notifyFactionFlagReady as dispatchFactionFlagReady } from './factionFlagNotify';
 import { gameLog } from '../utils/GameLogger';
 
@@ -26,43 +23,26 @@ import { gameLog } from '../utils/GameLogger';
  *
  * ── AI / 维护者必读（详版见项目根目录 AGENTS.md 第十节）──
  *
- * ══ 两套系统，禁止混用 ══
- *
- * 【A · 正规势力色系统】FactionManager + HistoricalFactionColors
- *   每个正规 factionId（≠ panshu 叛军）有唯一 hex 势力色，三处共用同一值：
+ * 【势力旗】FactionManager + HistoricalFactionColors
+ *   每个 factionId 有唯一 hex 势力色，三处共用同一值：
  *     · 势力色 / 领土色块  → getFactionColor()
- *     · 旗帜色             → chromaKey(模板旗, colorHex) → `.flag-faction-{id}`
+ *     · 旗帜色             → 布旗底图 × colorHex（FlagCloth）→ `.flag-faction-{id}`
  *     · 军队色             → FactionTintSystem 读同一 hex 染兵种贴图
  *   固定色表优先，其余每局随机；邻邦 assignSpatialColors 避撞色。
  *
- * 【B · 叛军随机旗面系统】RebelFlagConstants + processedRebelFlags（与 A 无关）
- *   `panshu`（势力名「叛军」，特殊势力＝无主状态）**没有势力色、不染色、
- *   无领土色、军队不染色**；据点 CSS 都走 `.flag-rebel-{index}`（index = getProcessedRebelFlagIndex(cityId)），
- *   即每座城随机绑定 S10QZ 7–58 共 52 张**原素材旗面**之一（chromaKey 时 color=null，
- *   素材本身已带各色图案，不是「随机 hex 染同一模板」）。
- *   🔴 [2026-11-20 主人令「把叛军删除，不设置叛军势力」「前550年，所有没有势力的据点，看文化，用文化旗帜」]
- *     `panshu` 已不是势力（`FACTIONS` 无此条），只剩「无主据点」内部标记：
- *     · 旗面：不挂势力色的中立旗底（`isCultureFallbackFlag` → `ensureCultureFallbackFlagCss`）；
- *     · 旗号文字：贴本据点建筑文化的文化符号（`resolveFlagTextSpec` 的 culture fallback 分支）；
- *     · 势力名统一显示「无主」（`FactionManager.getFactionName`）。
- *     · 旧的「叛军无字随机旗」（`.flag-rebel-*` / S10QZ 7–58）**不再走**，相关代码与素材留作旧档兼容。
- *   🔴 [2026-10-24 主人令「叛军是旗帜上没有字」]（已被 2026-11-20「删除叛军」取代）
- *     · `panshu` 叛军＝**无字旗**：`factionFlagMap` 值登记 'RANDOM'，见 `isBlankRebelFlagFaction()`；
- *       旗号文字一律不生成（连「叛军」二字都不许画），军团/战场旗面也用同一套随机原素材。
- *     · 旧占位势力 `panjun`（势力名「起义」）已于 2026-10-25 删除（主人「删除起义势力」）；
- *       历史起义首领的政权是各自独立的正常势力，走 A 系统、各有旗号。
- *   改叛军逻辑勿读 FactionManager；改势力色勿动 processedRebelFlags。
+ *   旗形按势力文化选五种之一（data/FlagShapes.ts），据点、军团、海战、战场同一张旗面。
  *
- * 【性能】chromaKey 逐个 + idle 让步；禁止 Promise.all 并行 chromaKey。
+ * 【无主据点】`panshu` 不是势力，只是「这里没有势力」的内部标记（2026-11-20 主人令「把叛军删除，不设置叛军势力」
+ *   「前550年，所有没有势力的据点，看文化，用文化旗帜」）：旗形、旗色、图案都按本据点的建筑文化，
+ *   样式类 `.flag-culture-{文化}`，武将不在场的势力同一口径；名字统一显示「无主」（`FactionManager.getFactionName`）。
+ *
+ * 【性能】染色逐个做、累计满预算就让步；禁止一次并行染一批势力。
  *
  * 【启动 2026-06】占位旗批量 CSS；视口内优先染色；deferred 全图染色推迟到 dragend。
  */
 type ChromaScheduleMode = 'boot' | 'background' | 'onDemand';
 
 export class CityAssetManager {
-    // Flag asset paths - RESTORED from CityManager.ts.bak
-    private static readonly flagPolePath = '/SUCAI/S10QZ/1-1.png';
-
     // [PUBLIC] CityEditor 等 UI 模块需要在编辑时实时检测某 faction 是否登记了 flag 映射，
     // 因此从 private 改为 public。仅作只读引用，请勿在外部修改其内容。
     public static readonly factionFlagMap: { [key: string]: string } = {
@@ -73,7 +53,7 @@ export class CityAssetManager {
         'bulidi': '布迪',   // 布里迪埃米尔国（经典战导入）
         'tahirid': '塔氏',   // 塔希尔埃米尔国（经典战导入）
         'heruli': '赫鲁',   // 赫鲁利（经典战导入）
-        'huanchu': '桓楚',   // 桓楚（经典战导入）
+        'huanchu': '楚',   // 桓楚（经典战导入）
         'gallic_empire': '高卢',   // 高卢帝国（经典战导入）
         'jingzhou': '荆',   // 荆州（经典战导入）
         'libiya': '利比',   // 利比亚（经典战导入）
@@ -145,6 +125,7 @@ export class CityAssetManager {
 
         'ashikaga': '室町',
         'yamato': '大和',
+        'riben': '日本',
 
 
         'min': '闽',
@@ -174,10 +155,10 @@ export class CityAssetManager {
 'chen': '陈',
 'sui': '隋',
         'tang': '唐',
-'da_qin': '秦',   // 🔴 [2026-10-28] 大秦（朱泚）｜与 SandboxDisplayNames 同口径
+'da_qin': '大秦',   // 🔴 [2026-10-28] 大秦（朱泚）｜与 SandboxDisplayNames 同口径
 'shatuo': '沙陀',
 'bohai': '渤海',
-'dangxiang': '夏',   // 2026-11-09 同步正表（国号本字）
+'dangxiang': '夏',   // 与 SandboxDisplayNames 同口径
 'menggu_d': '蒙古',
 'manzhou_d': '清',
 'ming_d': '明',
@@ -228,7 +209,7 @@ export class CityAssetManager {
 
 'sunwu_d': '吴',
 
-'linshihong': '干越',
+'linshihong': '楚',
 'xijue': '十箭',
 
 'xueyantuo': '薛延',
@@ -250,14 +231,14 @@ export class CityAssetManager {
 'huarazim': '花剌',
         'pagan': '缅',
         'champa': '占婆',
-'dongxia': '东夏',
+'dongxia': '大真',
 'chagatai': '车师',
 'kereyid': '克烈',
         'naiman': '乃蛮',
         'tatar': '塔塔',
 'ongut': '汪古',
 'xushouhui': '天完',
-        'zhangshicheng': '周',   // 2026-11-09 同步正表（大周，「大」是尊称）
+        'zhangshicheng': '大周',   // 2026-11-09 同步正表（大周，「大」是尊称）
 
         'dengmaoqi': '铲平',
 'dada_ming': '鞑靼',
@@ -273,7 +254,7 @@ export class CityAssetManager {
 'chenla': '真腊',
         'dashun': '大顺',
 'daxi_ming': '大西',
-'chenghan': '成',
+'chenghan': '大成',
         // 🔴 [2026-11-09 主人令] 隆武（南明，朱聿键）国号仍是「明」，隆武只是年号 → 旗号写国号「明」
         'longwu': '明',
         // 🔴 [2026-11-09 主人令] 鲁监（鲁王朱以海监国）→ 旗号「明」（原「婺」是地名简称，无依据）
@@ -289,7 +270,8 @@ export class CityAssetManager {
 'kokand': '霍罕',
         'badakhshan': '达克',
 'taiping': '太平',
-        'zhangchu': '张楚',
+        'zhangchu': '楚',
+        'wei_jiu': '魏',
         'desheng': '汉',   // 2026-11-09 刘通称汉王（国号汉）
         // 🔴 [2026-11-05 按A执行] 'wuzhou_yijun'（婺州义军）已并入隋国，旗面登记删除
         'hulumusi': '忽鲁',          // 2026-11-03 补登记（旧登记表缺口）
@@ -343,6 +325,7 @@ export class CityAssetManager {
         'scaliger': '斯卡',   // 斯卡利杰里家族
         'mantinea': '丁尼',
         'phokis': '福基',
+        'etruria': '伊特',
         'wuguobu': '五部',
         'balti': '巴尔',
         // 🔴 [2026-11-05 按A执行] 'qingyuan_yijun'（清远义军）已并入大元，旗面登记删除
@@ -385,7 +368,7 @@ export class CityAssetManager {
         'hantawadi': '汉达',
         'pyu': '骠',
         'mon': '孟族',
-        // 🔴 [2026-11-09 主人令] 明郑旗号改为「明」（与大明同国号同字重旗，靠势力色＋旗形区分）
+        // 🔴 [2026-11-09 主人令] 明郑旗号改为「明」（与大明同国号同字重旗，靠势力色区分）
         'ming_zheng': '明',
         'xiou': '西瓯',
         'paiwan': '排湾',
@@ -468,14 +451,14 @@ export class CityAssetManager {
         'zhuerqi': '主儿',
         'yumi': '扜弥',
         'xiye': '西夜',
-    'panshu': 'RANDOM',   // 🔴 [2026-10-24] 叛军：旗面无字（随机 S10QZ 叛军旗面）
+    'panshu': 'RANDOM',   // 无主据点：灰布旗＋本据点文化图案
         // 🔴 [2026-10-24] 恢复 2026-10-23 归并时被并入占位势力的各家政权（旗面照常染色；起义势力不特殊处理）
         'qiufu': '剡中',
         'chendiaoyan': '畲汉',
         'yezongliu': '处',
         'qianhui': '回',   // 🔴 [2026-10-28 势力改名「回军→回民」，旗号同步单字「回」]
         'miaomin': '苗',
-        'zhongxiang': '鼎',
+        'zhongxiang': '楚',
         'yang_bozhou': '播',
         'she': '奢安',
         'tan_d': '土家',
@@ -559,7 +542,7 @@ export class CityAssetManager {
         'fanyanna': '梵衍',
         'kepantuo': '渴盘',
 'yangguan': '凉',
-'xiliangjun': '董',
+'xiliangjun': '凉',
         // ── 2026-06-19 新增：马尔吉亚纳·乌古斯 ──
         'kumoxi': '奚',
 'shanshan': '鄯善',
@@ -721,7 +704,7 @@ export class CityAssetManager {
 'yuan_shao': '冀',
 'hou_jin': '晋',
 'hou_zhao': '赵',
-'da_yan': '燕',   // 2026-11-09 同步正表（安禄山国号燕）
+'da_yan': '大燕',   // 2026-11-09 同步正表（安禄山国号燕）
 'hou_liang': '梁',
 'han_zhao': '汉',
 'dongjin': '晋',
@@ -730,7 +713,7 @@ export class CityAssetManager {
 'yiqu': '义渠',
 'hou_zhou': '周',
 'lvbu': '徐',
-'chengjia': '成',
+'chengjia': '成家',
 'qianshu': '蜀',
 'chuguo': '楚',
 'liusong': '宋',
@@ -740,7 +723,7 @@ export class CityAssetManager {
 'machu': '楚',
 'nanhan': '汉',
 'nanping': '南平',  // 2026-11-21 南平（荆南）
-'dachanghe': '和',
+'dachanghe': '长和',
 'taifa_sevilla': '塞维',
 'taifa_zaragoza': '萨戈',
 'shensheng': '神罗',
@@ -870,6 +853,8 @@ export class CityAssetManager {
         'habusibao': '哈布',
         'hamade': '哈马',
         'hansa': '汉萨',
+        'vitalien': '粮盟',
+        'gaekwad': '盖克',
         'jialixiya': '哈尔',
         'jiatailuoniya': '加泰',
         'jinzhang': '金帐',
@@ -937,9 +922,9 @@ export class CityAssetManager {
         'tongma': '铜马',
         'wanglang_han': '汉',
         'liuyong_liang': '梁',
-        'yan_pengchong': '渔阳',
+        'yan_pengchong': '燕',
         'shuoning': '朔宁',
-        'zhangfeng_jun': '涿郡',
+        'zhangfeng_jun': '无上',
         'dou_hexi': '河西',
         'canlang_qiang': '参狼',
         'zhong_qiang': '钟羌',
@@ -958,7 +943,7 @@ export class CityAssetManager {
         'shilang_jun': '河东',
         'murong_ren': '平郭',
         'duanqi': '齐',
-        'fuliu_jun': '蒲坂',
+        'fuliu_jun': '晋公',
         'hou_liang_lv': '凉',
         'zhaiwei': '魏',
         'sunen_jun': '天师',
@@ -967,15 +952,15 @@ export class CityAssetManager {
         'gaiwu_jun': '天台',
         'xiangzhou_jun': '蜀公',
         'bingzhou_jun': '汉王',
-        'yangxuangan_jun': '黎阳',
+        'yangxuangan_jun': '楚公',
         'wagang': '魏',
         'xue_qin': '秦',
-        'yuwen_xu': '宇文',
-        'wang_zheng': '王郑',
+        'yuwen_xu': '许',
+        'wang_zheng': '郑',
         'dingyang': '定杨',
         'fusong': '宋',
         'qidan_tang': '契丹',
-        'lihuaiguang_jun': '河中',
+        'lihuaiguang_jun': '朔方',
         'ziqing': '淄青',
         'chengde': '成德',
         'henghai': '横海',
@@ -986,18 +971,18 @@ export class CityAssetManager {
         'jieyan': '燕',
         'yichang': '义昌',
         'pinglu_wang': '平卢',
-        'qi_li': '凤翔',
+        'qi_li': '岐',
         'hou_tang': '唐',
         'yiwu_jun': '义武',
         'hou_shu': '蜀',
-        'lishouzhen_jun': '秦王',
+        'lishouzhen_jun': '秦',
         'wuping': '武平',
-        'xingguo_jun': '西川',
+        'xingguo_jun': '兴军',
         'liugubu': '六谷',
         'songjiang_jun': '梁山',
         'liu_qi': '齐',
         'helin_hanting': '和林',
-        'ogedei': '海都',
+        'ogedei': '窝阔',
         'dongdao_zongwang': '东道',
         'shangdu_jun': '上都',
         'hansong': '宋',
@@ -1060,17 +1045,51 @@ export class CityAssetManager {
         'tbilisi_emirate': '第比',
         'hafsids': '哈夫',
         'lorraine': '洛林',
-        'nan_xiongnu': '南匈',
+        'nan_xiongnu': '匈奴',
         'yudan_xiongnu': '于单',
         'shifa_rouran': '示发',
         'maoyi': '茂宜',
+    // 中国史段补登：先秦国、卿族及汉末地方军。
+    'cai_guo': '蔡',
+    'ju_guo': '莒',
+    'cao_guo': '曹',
+    'qi_guo_chunqiu': '杞',
+    'tan_guo': '郯',
+    'zheng_guo': '郑',
+    'luan_shi': '栾',
+    'wuzhong': '无终',
+    'baiyue': '百越',
+    'hua_shi': '华',
+    'yang_hu': '阳',
+    'fei_yi': '费',
+    'fan_shi': '范',
+    'zhonghang_shi': '中行',
+    'gumo': '姑墨',
+    'zhenggong_jun': '山君',
+    'suling_jun': '铁徒',
+    'qinfeng_chu': '楚黎',
+    'dongxian_jun': '海西',
+    'lufang_han': '汉',
+    'dengfeng_jun': '淯阳',
+    'pangmeng_jun': '庞',
+    'zhangying_jun': '广陵',
+    'chenjing_jun': '陈留',
+    'zhuda_jun': '居风',
+    'buyang_jun': '长零',
+    'hulan_jun': '桂阳',
+    'xuchang_yijun': '阳明',
+    'lianglong_jun': '乌浒',
+    'yizhou_mu': '益',
+    'liuyao_jun': '刘',
+    'liubei_jun': '汉',
+    'nanzhong_yijun': '南中',
+    'jiuzhen_yijun': '九真',
+    'jiaozhi_yijun': '吕',
+    'jiangdong': '江东',
 };
 
     // [DYNAMIC REFACTOR] Removed factionFlagTextMap to dynamically generate all texts
     private static readonly factionFlagTextMap: { [key: string]: string } = {};
-
-    // Map to store randomly assigned flags so they stay consistent during one session
-    private static assignedRandomFlags: Map<string, string> = new Map();
 
     // Cache for processed images (Blob URLs / Data URLs)
     private static processedFlagCache: Map<string, string> = new Map();
@@ -1080,8 +1099,6 @@ export class CityAssetManager {
      * 各有一套（`dynamic_text_${factionId}@${buildingStyle}_w|b`）；换时代/换色失效时要连同这些一起清。
      */
     private static flagTextVariantKeys: Map<string, Set<string>> = new Map();
-    // Cache for rebel flags (multiple random flags)
-    private static processedRebelFlags: string[] = [];
     /** 旗帜中心区域平均亮度缓存 (0-255). 用于黑/白字自适应选择. */
     private static flagLumCache: Map<string, number> = new Map();
 
@@ -1128,8 +1145,6 @@ export class CityAssetManager {
         }
     }
     private static flagsLoaded = false;
-    /** 叛军 S10QZ 7–58 是否已全部 chromaKey（见 PANJUN_REBEL_FLAG_* 常量） */
-    private static panjunRebelsFullyLoaded = false;
     private static loadingPromise: Promise<void> | null = null;
     private static flagProcessingPromises = new Map<string, Promise<void>>();
     private static factionFlagReadyCallbacks = new Map<string, Set<() => void>>();
@@ -1148,26 +1163,9 @@ export class CityAssetManager {
     private static deferredDrainUnlocked = false;
     /** 镜头跟随军团：该势力旗号插队到 onDemand 队列最前 */
     private static followPriorityFactionId: string | null = null;
-    /** ⚠️ 名字里的 PANJUN 是历史命名（当年那个占位势力叫 panjun），实指**叛军 panshu** 的随机旗面池缓存键；不随势力删除而改名 */
-    private static readonly _PANJUN_ID = 'pan' + 'jun';
-
-    /**
-     * 🔴 [2026-10-24 主人令「叛军是旗帜上没有字、不能出征」「应该是只有旗帜，没有字」]
-     *
-     * `factionFlagMap` 的**值**登记为 'RANDOM' 的势力（现只有 `panshu`「叛军」）＝**无字叛军旗**：
-     *   · 据点旗面：`.flag-rebel-{index}`（S10QZ 7–58 随机原素材，见 TerritoryFlagClass）；
-     *   · 旗号文字：`getProcessedFlagText / getProcessedFlagTextSync` 一律返回 null ——
-     *     旧实现落到 `factionManager.getFactionName('panshu')` 拿到「叛军」，把这两个字画到旗上，
-     *     就是主人 2026-10-24 报的「旗上写着叛军」；
-     *   · 旗面不染势力色：军团旗 / 战场旗的旗面（`getProcessedFlag`）也用随机叛军原素材，
-     *     不生成 `.flag-faction-panshu` 的染色旗。
-     *
-     * ⚠️ 旧占位势力 `panjun`（势力名「起义」）已于 2026-10-25 删除，勿再把它当正规势力；
-     *    本判定只认 `panshu` 与 `factionFlagMap` 的 'RANDOM' 登记。
-     */
+    /** 是不是无主据点（数据语义 RebelFaction.ts ＋ `factionFlagMap` 登记 'RANDOM'）：不染势力色，不写字，只贴文化图案 */
     public static isBlankRebelFlagFaction(factionId: string | null | undefined): boolean {
         if (!factionId) return false;
-        // 两处登记同一件事：数据语义（RebelFaction.ts）＋ 旗面素材登记（factionFlagMap 的 'RANDOM'）
         return isBlankRebelFaction(factionId) || this.factionFlagMap[factionId] === 'RANDOM';
     }
 
@@ -1177,26 +1175,39 @@ export class CityAssetManager {
      * 没有势力的据点（`panshu` 只剩「无主」这一层内部标记，FACTIONS 里已无「叛军」这一势力）
      * 一律走**文化旗帜兜底** —— 不挂势力色的中立旗面 ＋ 该据点建筑文化的文化符号
      * （文案层见 `resolveFlagTextSpec`，旗面 CSS 见 `ensureCultureFallbackFlagCss`）。
-     * 任何模式都不再插随机叛军原素材、也不画「叛军」二字。
      */
     public static isCultureFallbackFlag(factionId: string | null | undefined): boolean {
         return this.isBlankRebelFlagFaction(factionId);
     }
 
-    /**
-     * 历史模式无主据点的旗面：写一条 `.flag-faction-panshu` 指向中立旗底（S10QZ/7-1 灰旗），
-     * 让 `TerritoryFlagClass` 用正规旗类（不写 `.flag-rebel-*`），旗面不挂势力色。
-     */
-    public static ensureCultureFallbackFlagCss(factionId: string): void {
-        if (!this.isCultureFallbackFlag(factionId)) return;
-        const idleUrl = this.idleNeutralFlagUrl;
-        if (idleUrl) {
-            setFactionFlagStyleRule(factionId, idleUrl);
-            return;
-        }
-        void this.ensureIdleNeutralFlag().then((url) => {
-            if (this.isCultureFallbackFlag(factionId)) setFactionFlagStyleRule(factionId, url);
+    /** 据点旗面的样式类：势力旗；无主据点、武将不在场的势力再叠一个本据点文化的文化旗 */
+    public static cityFlagClass(factionId: string, buildingStyle?: string): string {
+        const own = `flag-faction-${factionId}`;
+        if (!this.isBlankRebelFlagFaction(factionId) && !isFactionIdle(factionId)) return own;
+        const culture = buildingStyle ?? getFactionCultureAt(factionId, undefined);
+        if (!culture) return own;
+        this.requestCultureFlag(culture);
+        return `${own} flag-culture-${culture}`;
+    }
+
+    /** 文化旗（文化旗形 × 文化旗色），用到才染，每种文化只染一次 */
+    private static readonly cultureFlags = new Map<string, string>();
+    private static requestCultureFlag(culture: string): void {
+        if (this.cultureFlags.has(culture)) return;
+        this.cultureFlags.set(culture, '');
+        void dyeFlagCloth(flagShapeOfCulture(culture), CULTURE_FLAG_COLOR[culture] ?? NEUTRAL_FLAG_COLOR).then((url) => {
+            this.cultureFlags.set(culture, url);
+            setCultureFlagStyleRule(culture, url);
+        }, (e) => {
+            this.cultureFlags.delete(culture);
+            console.error(`[CityAssetManager] 文化旗没染出来：${culture}`, e);
         });
+    }
+
+    /** 文化图案（透明底）：深旗用白边、浅旗用黑边 */
+    private static cultureEmblemPath(file: string, culture: string | undefined): string {
+        const dark = this.computeLumFromHex(CULTURE_FLAG_COLOR[culture ?? ''] ?? NEUTRAL_FLAG_COLOR) < FLAG_TEXT_LUM_THRESHOLD;
+        return `/culture-emblems/faction/${file}_${dark ? 'w' : 'b'}.png`;
     }
 
     public static setTerritoryWorkActive(active: boolean): void {
@@ -1277,10 +1288,7 @@ export class CityAssetManager {
 
     /** 启动前：势力入 deferred 队列，不 chroma、不 drain（等地图/拖图） */
     public static prepareDeferredFlagQueue(allFactions: string[]): void {
-        const _PANJUN = this._PANJUN_ID;
-        for (const id of allFactions) {
-            if (id !== _PANJUN) this.enqueueDeferredFaction(id);
-        }
+        for (const id of allFactions) this.enqueueDeferredFaction(id);
         this.loadingPromise = Promise.resolve();
         gameLog(
             'startup',
@@ -1372,8 +1380,8 @@ export class CityAssetManager {
     }
 
     private static needsFactionTint(factionId: string): boolean {
-        // 🔴 [2026-10-24] 无字叛军旗（panshu）不染势力色（旗面用随机叛军原素材）
-        if (!factionId || factionId === this._PANJUN_ID || this.isBlankRebelFlagFaction(factionId)) return false;
+        // 无主据点不染势力色
+        if (!factionId || this.isBlankRebelFlagFaction(factionId)) return false;
         return (
             !this.processedFlagCache.has(factionId) ||
             this.placeholderFactionIds.has(factionId)
@@ -1565,11 +1573,9 @@ export class CityAssetManager {
     private static readonly BOOT_VIEW_RADIUS_LAT = 1.35;
     private static readonly BOOT_VIEW_RADIUS_LNG = 1.62;
 
-    // 兼容占位；正规势力旗面见 getFactionFlagTemplatePath(factionId)
-    private static readonly templateFlagPath = '/SUCAI/S10QZ/7-1.png';
-    /** 已抠绿、未染色的模板旗（按 S10QZ 路径缓存，六级各一种形） */
-    private static readonly chromaNeutralTemplateByPath = new Map<string, string>();
-    private static readonly chromaNeutralTemplatePromises = new Map<string, Promise<string>>();
+    /** 灰布旗，五种旗形各一面：还没染好色的势力先用它 */
+    private static readonly neutralFlags = new Map<FlagShape, string>();
+    private static neutralFlagsPromise: Promise<void> | null = null;
     /** 仍为占位旗的势力；后台染色完成后从此集合移除 */
     private static readonly placeholderFactionIds = new Set<string>();
     private static boundFactionManager: FactionManager | null = null;
@@ -1589,87 +1595,31 @@ export class CityAssetManager {
         return fm?.getFactionColor(factionId) ?? '#999999';
     }
 
-    /** 抠绿不染色，同一路径只处理一次（六级 → 最多 6 张底图） */
-    private static async ensureChromaNeutralTemplateForPath(src: string): Promise<string> {
-        const cached = this.chromaNeutralTemplateByPath.get(src);
-        if (cached) return cached;
-
-        let pending = this.chromaNeutralTemplatePromises.get(src);
-        if (!pending) {
-            pending = this.chromaKeyImage(src, null)
-                .then((url) => {
-                    this.chromaNeutralTemplateByPath.set(src, url);
-                    return url;
-                })
-                .catch(async () => {
-                    const fallback = await this.ensureChromaNeutralTemplate();
-                    this.chromaNeutralTemplateByPath.set(src, fallback);
-                    return fallback;
-                })
-                .finally(() => {
-                    this.chromaNeutralTemplatePromises.delete(src);
-                });
-            this.chromaNeutralTemplatePromises.set(src, pending);
-        }
-        return pending;
+    private static ensureNeutralFlags(): Promise<void> {
+        this.neutralFlagsPromise ??= Promise.all(
+            FLAG_SHAPES.map(async (shape) => { this.neutralFlags.set(shape, await dyeFlagCloth(shape, NEUTRAL_FLAG_COLOR)); }),
+        ).then(() => undefined, (e) => {
+            this.neutralFlagsPromise = null;
+            throw e;
+        });
+        return this.neutralFlagsPromise;
     }
 
-    private static async ensureChromaNeutralTemplate(): Promise<string> {
-        return this.ensureChromaNeutralTemplateForPath(this.templateFlagPath);
+    /** 该势力旗形的灰布旗；还没画好时为空串 */
+    private static neutralFlagOf(factionId: string): string {
+        return this.neutralFlags.get(flagShapeOfFaction(factionId)) ?? '';
     }
 
-    /** 历史模式无在场武将（idle）专用无势力色中立灰旗底图（S10QZ/7-1.png，与小地图 #999999 同口径且无宽旗露边） */
-    private static idleNeutralFlagUrl: string | null = null;
-    private static idleNeutralFlagPromise: Promise<string> | null = null;
-
-    private static async ensureIdleNeutralFlag(): Promise<string> {
-        if (this.idleNeutralFlagUrl) return this.idleNeutralFlagUrl;
-        if (!this.idleNeutralFlagPromise) {
-            this.idleNeutralFlagPromise = this.chromaKeyImage(this.templateFlagPath, '#999999')
-                .then((url) => {
-                    this.idleNeutralFlagUrl = url;
-                    return url;
-                })
-                .catch(async () => {
-                    const fallback = await this.ensureChromaNeutralTemplate();
-                    this.idleNeutralFlagUrl = fallback;
-                    return fallback;
-                })
-                .finally(() => {
-                    this.idleNeutralFlagPromise = null;
-                });
-        }
-        return this.idleNeutralFlagPromise;
-    }
-
-    /** 根据当前是否 idle 写入 `.flag-faction-${factionId}` CSS（不改动 processedFlagCache 内的势力本色缓存） */
+    /** 写入 `.flag-faction-${factionId}`；武将不在场时据点另叠文化旗（见 cityFlagClass），这里始终是势力本色 */
     private static applyFactionFlagCssRule(factionId: string): void {
-        if (isFactionIdle(factionId)) {
-            const idleUrl =
-                this.idleNeutralFlagUrl ??
-                this.chromaNeutralTemplateByPath.get(this.templateFlagPath) ??
-                this.templateFlagPath;
-            setFactionFlagStyleRule(factionId, idleUrl);
-            return;
-        }
         const url = this.processedFlagCache.get(factionId);
         if (url) setFactionFlagStyleRule(factionId, url);
     }
 
-    /** 历史模式武将登场/退场或切模式时：同步刷新旗面是否挂势力色＋清文字缓存 */
+    /** 历史模式武将登场/退场或切模式时：清文字缓存，重新在场的把势力色补上（据点换旗类由 patchFactionFlagTexts 做） */
     public static syncFactionIdleState(factionId: string): void {
         this.invalidateFlagTextCache(factionId);
-        if (!factionId || factionId === 'panjun' || this.isBlankRebelFlagFaction(factionId)) return;
-        if (isFactionIdle(factionId)) {
-            if (this.idleNeutralFlagUrl) {
-                setFactionFlagStyleRule(factionId, this.idleNeutralFlagUrl);
-            } else {
-                void this.ensureIdleNeutralFlag().then((url) => {
-                    if (isFactionIdle(factionId)) setFactionFlagStyleRule(factionId, url);
-                });
-            }
-            return;
-        }
+        if (!factionId || this.isBlankRebelFlagFaction(factionId) || isFactionIdle(factionId)) return;
         if (this.processedFlagCache.has(factionId) && !this.placeholderFactionIds.has(factionId)) {
             setFactionFlagStyleRule(factionId, this.processedFlagCache.get(factionId)!);
         } else {
@@ -1678,41 +1628,34 @@ export class CityAssetManager {
         }
     }
 
-    /**
-     * 启动占位：按六级选用 9/16/26/57/33/53 抠绿占位，后台再染势力色。
-     */
-    public static async seedBootPlaceholderFlags(factionIds: string[]): Promise<void> {
-        const unique = [...new Set(factionIds)];
-        const _PANJUN = 'pan' + 'jun';
+    /** 地图初始化前先画好五种旗形的灰布旗，启动占位时再按势力应用。 */
+    public static async prepareBootPlaceholderFlags(): Promise<void> {
+        (window as any).__flagPerf = this.flagPerf;
+        // 底图取不到也要让游戏进得去，只是旗面画不出来
+        await this.ensureNeutralFlags().catch((e) => console.error('[CityAssetManager] 灰布旗没画出来', e));
+    }
 
-        // [PERF 2026-07-17] 模板并行处理：像素工作仅 ~3ms/张，启动期主线程被山体瓦片等挤占时
-        // 逐张 await 的每个 hop 要等数百 ms～数秒，改并行让等待重叠（不构成并行 chromaKey 风暴）。
-        await Promise.all([
-            this.ensureFlagPole(),
-            this.ensureIdleNeutralFlag(),
-            ...getAllFactionFlagTemplatePaths().map((p) => this.ensureChromaNeutralTemplateForPath(p)),
-        ]);
+    /** 按势力应用占位旗，后台再染势力色。 */
+    public static async seedBootPlaceholderFlags(
+        factionIds: string[],
+        assetsReady = this.prepareBootPlaceholderFlags(),
+    ): Promise<void> {
+        const unique = [...new Set(factionIds)];
+        await assetsReady;
 
         const placeholderByFaction = new Map<string, string>();
         for (const factionId of unique) {
-            if (factionId === _PANJUN) continue;
-            // 🔴 [2026-10-24] 叛军（panshu）无字旗：没有 `.flag-faction-panshu` 可占位，别写这条残留 CSS
+            // 无主据点用文化旗，见 cityFlagClass
             if (this.isBlankRebelFlagFaction(factionId)) continue;
-            const templatePath = getFactionFlagTemplatePath(factionId);
-            const tpl =
-                this.chromaNeutralTemplateByPath.get(templatePath) ??
-                (await this.ensureChromaNeutralTemplateForPath(templatePath));
-            this.processedFlagCache.set(factionId, tpl);
+            const flag = this.neutralFlagOf(factionId);
+            this.processedFlagCache.set(factionId, flag);
             this.placeholderFactionIds.add(factionId);
-            placeholderByFaction.set(
-                factionId,
-                isFactionIdle(factionId) && this.idleNeutralFlagUrl ? this.idleNeutralFlagUrl : tpl,
-            );
+            placeholderByFaction.set(factionId, flag);
         }
         appendBootPlaceholderFlagRulesByFaction(placeholderByFaction);
     }
 
-    /** 等待全部旗号就绪（正规势力全表 + 叛军 52 面）；启动主链不走这里，见 prepareDeferredFlagQueue */
+    /** 等待全部势力旗就绪；启动主链不走这里，见 prepareDeferredFlagQueue */
     public static async preloadFlags(neededFactions?: string[]): Promise<void> {
         if (this.flagsLoaded) return;
         if (this.loadingPromise) {
@@ -1723,7 +1666,6 @@ export class CityAssetManager {
             neededFactions ?? Object.keys(this.factionFlagMap),
             { label: 'full' }
         )
-            .then(() => this.ensureFullPanjunRebelFlags())
             .then(() => {
                 this.flagsLoaded = true;
             });
@@ -1734,92 +1676,11 @@ export class CityAssetManager {
         }
     }
 
-    private static async ensureFlagPole(): Promise<void> {
-        if (this.processedFlagCache.has(this.flagPolePath)) return;
-        try {
-            const poleUrl = await this.chromaKeyImage(this.flagPolePath, null);
-            this.processedFlagCache.set(this.flagPolePath, poleUrl);
-            if (typeof document !== 'undefined') {
-                document.querySelectorAll<HTMLImageElement>('img.city-flag-pole').forEach((img) => {
-                    if (img.src !== poleUrl) img.src = poleUrl;
-                });
-            }
-        } catch {
-            this.processedFlagCache.set(this.flagPolePath, this.flagPolePath);
-        }
-    }
-
-    /** 后台补全叛军随机旗（若启动阶段未跑满 7–58） */
-    private static async ensureFullPanjunRebelFlags(): Promise<void> {
-        await this.processPanjunFlags(true);
-    }
-
-    private static appendRebelFlagStyleRules(): void {
-        this.processedRebelFlags.forEach((url, i) => {
-            setRebelFlagStyleRule(i, url);
-        });
-    }
-
-    /** cityId → 稳定下标（0..len-1），替代 Math.random 避免扎堆与 len=1 时全图 index=0 */
-    private static hashCityIdForRebelIndex(cityId: string, len: number): number {
-        let h = 5381;
-        for (let i = 0; i < cityId.length; i++) {
-            h = ((h << 5) + h + cityId.charCodeAt(i)) >>> 0;
-        }
-        return h % len;
-    }
-
-    /** 叛军旗加载完成后刷新已渲染据点的 flag-rebel-* class（补 len=0 时全为 0 的 DOM） */
-    private static notifyRebelFlagsReady(): void {
-        const cm = (window as any).game?.cityManager as
-            | { refreshPanjunRebelFlagMarkers?: () => void }
-            | undefined;
-        cm?.refreshPanjunRebelFlagMarkers?.();
-    }
-
-    /** 新局/刷新：清空叛军 cityId→旗面下标缓存 */
-    public static resetRebelFlagAssignments(): void {
-        this.assignedRandomFlags.clear();
-    }
-
     /** [诊断 2026-07-17] 旗帜管线耗时分解（图片加载/像素工作/让步等待），finishBoot 随 boot-timing 上报 */
-    public static readonly flagPerf = { imgLoadMs: 0, sliceMs: 0, yieldMs: 0, flags: 0 };
+    public static readonly flagPerf = { sliceMs: 0, flags: 0 };
 
     /**
-     * 画据点前加载叛军旗兜底面。S10QZ 编号 PANJUN_REBEL_FLAG_ID_MIN–MAX 共 52 面，
-     * 但**开局只 await 第 1 面**（开局全图皆叛军城，全量 await 是白等），
-     * 其余 3 秒后后台断点续载补满。AGENTS.md §10.3
-     */
-    public static async preloadRebelFlagsForBoot(): Promise<void> {
-        (window as any).__flagPerf = this.flagPerf;
-        this.resetRebelFlagAssignments();
-        if (this.panjunRebelsFullyLoaded) {
-            if (this.processedRebelFlags.length > 0) {
-                this.appendRebelFlagStyleRules();
-                this.notifyRebelFlagsReady();
-            }
-            return;
-        }
-        await this.ensureFlagPole();
-        // [PERF 2026-07-17 主人定] 沙盒开局除各势力首都外全图皆叛军城（约 660+ 座，见 GameAppCityLoader），
-        // 但启动全量 await 52 面仍是白等：只装第 1 面兜底（开局短暂全穿同一面旗），
-        // 其余开局 3s 后后台断点续载补满，notifyRebelFlagsReady 会刷新已渲染据点换上各自的旗。
-        await this.processPanjunFlags(false, 1);
-        setTimeout(() => { void this.ensureFullPanjunRebelFlags().catch(() => { /* 后台补载失败下次 preloadFlags 再续 */ }); }, 3000);
-    }
-
-    /**
-     * chromaKey 像素环每步最多处理行数，避免单次 Long Task >50ms。
-     * [PERF 2026-06-12] 36 → 512：整面旗（128×320，约 4 万像素）画布+取像素+像素环+
-     * 写回+toDataURL 全流程只要 ~3ms，远低于 50ms 预算，没必要切片；
-     * 旧值 36 = 每面旗被切成 13 个调度步、步步等 idle（最多 80ms/步），
-     * 实测启动 46.7s 里 ~46s 是旗号在排队等 idle 而不是在干活。
-     * 仅对超大图（>512 行）保留分片保护。
-     */
-    private static readonly CHROMA_ROWS_PER_SLICE = 512;
-
-    /**
-     * chroma 分片调度：只用 idle/setTimeout，禁止 rAF（与 GameApp / 画布共用 rAF 会「半秒一停」）。
+     * 染色调度：只用 idle/setTimeout，禁止 rAF（与 GameApp / 画布共用 rAF 会「半秒一停」）。
      */
     private static scheduleChromaWorkStep(cb: () => void): void {
         if (document.hidden) {
@@ -1838,84 +1699,6 @@ export class CityAssetManager {
         setTimeout(cb, mode === 'background' ? 16 : 0);
     }
 
-    /**
-     * 叛军旗装载串行闸。
-     * [FIX 2026-08-05] 有两个入口会同时触发补载：preloadRebelFlagsForBoot 的 3 秒定时器，
-     * 和 LegionFlagDrawer.preload → preloadFlags() 链尾的 ensureFullPanjunRebelFlags。
-     * 而 panjunRebelsFullyLoaded 要跑完才置位、中途没有在途标记，两条线会各自按进入时的
-     * processedRebelFlags.length 算起点、同时往同一个数组里 push —— 52 面旗被抠两遍、
-     * 数组里还会塞进重复项，且正好砸在启动最堵的窗口。串起来跑，后一条自然从断点续载。
-     */
-    private static panjunFlagChain: Promise<void> = Promise.resolve();
-
-    private static processPanjunFlags(preferIdleYield = false, maxCount?: number): Promise<void> {
-        const next = this.panjunFlagChain.then(() => this.runProcessPanjunFlags(preferIdleYield, maxCount));
-        this.panjunFlagChain = next.catch(() => { /* 失败不阻断后续补载 */ });
-        return next;
-    }
-
-    /** 叛军 S10QZ 7–58 共 52 面；可断点续载（processedRebelFlags.length） */
-    private static async runProcessPanjunFlags(preferIdleYield = false, maxCount?: number): Promise<void> {
-        if (this.panjunRebelsFullyLoaded) return;
-        const _PANJUN = 'pan' + 'jun';
-        const minId = PANJUN_REBEL_FLAG_ID_MIN;
-        const maxId = PANJUN_REBEL_FLAG_ID_MAX;
-        const start = minId + this.processedRebelFlags.length;
-        if (start > maxId) {
-            this.panjunRebelsFullyLoaded = true;
-            return;
-        }
-        const rebelT0 = performance.now();
-        const prevMode = this.chromaScheduleMode;
-        this.chromaScheduleMode = preferIdleYield ? 'background' : 'boot';
-        const endId = maxCount !== undefined ? Math.min(maxId, start + maxCount - 1) : maxId;
-        for (let i = start; i <= endId; i++) {
-            const path = `/SUCAI/S10QZ/${i}-1.png`;
-            const dataUrl = await this.chromaKeyImage(path, null).catch(() => null);
-            if (dataUrl) {
-                const rebelIdx = this.processedRebelFlags.length;
-                this.processedRebelFlags.push(dataUrl);
-                setRebelFlagStyleRule(rebelIdx, dataUrl);
-            }
-            const tYield = performance.now();
-            await CityAssetManager.yieldSchedulingSlice(preferIdleYield);
-            this.flagPerf.yieldMs += performance.now() - tYield;
-            this.flagPerf.flags++;
-        }
-        this.chromaScheduleMode = prevMode;
-        const loaded = this.processedRebelFlags.length;
-        if (loaded > 0) {
-            this.processedFlagCache.set(_PANJUN, this.processedRebelFlags[0]);
-        }
-        // [PERF 2026-07-17] 部分装载（开局仅兜底面）：样式先可用，不标记完成，留给后台断点续载补满
-        if (endId < maxId) {
-            if (loaded > 0) {
-                this.appendRebelFlagStyleRules();
-                this.notifyRebelFlagsReady();
-            }
-            return;
-        }
-        if (loaded === 0) {
-            console.error(
-                `[CityAssetManager] 叛军旗 0/${PANJUN_REBEL_FLAG_COUNT} 加载成功，请检查 /SUCAI/S10QZ/${PANJUN_REBEL_FLAG_ID_MIN}-${PANJUN_REBEL_FLAG_ID_MAX}-1.png`,
-            );
-            this.panjunRebelsFullyLoaded = false;
-            return;
-        }
-        if (loaded < PANJUN_REBEL_FLAG_COUNT) {
-            console.warn(
-                `[CityAssetManager] 叛军旗仅 ${loaded}/${PANJUN_REBEL_FLAG_COUNT}；未加载的编号将不可分配，相邻城易撞旗`,
-            );
-        } else {
-            gameLog('startup', `🚩 [CityAssetManager] 叛军旗 ${loaded}/${PANJUN_REBEL_FLAG_COUNT} 就绪`);
-        }
-        this.panjunRebelsFullyLoaded = true;
-        this.appendRebelFlagStyleRules();
-        this.notifyRebelFlagsReady();
-        const metricKey = preferIdleYield ? 'flagLoadBg' : 'flagLoadBoot';
-        PerformanceMonitor.getInstance().noteAsyncWork(metricKey, performance.now() - rebelT0);
-    }
-
     private static async processStandardFaction(factionId: string): Promise<void> {
         if (this.processedFlagCache.has(factionId) && !this.placeholderFactionIds.has(factionId)) {
             this.applyFactionFlagCssRule(factionId);
@@ -1924,8 +1707,10 @@ export class CityAssetManager {
         }
         try {
             const colorHex = this.resolveFactionDisplayColor(factionId);
-            const templatePath = getFactionFlagTemplatePath(factionId);
-            const dataUrl = await this.chromaKeyImage(templatePath, colorHex);
+            const t0 = performance.now();
+            const dataUrl = await dyeFlagCloth(flagShapeOfFaction(factionId), colorHex);
+            this.flagPerf.sliceMs += performance.now() - t0;
+            this.flagPerf.flags++;
             this.processedFlagCache.set(factionId, dataUrl);
             this.placeholderFactionIds.delete(factionId);
             const rgb = this.hexToRgb(colorHex);
@@ -1938,10 +1723,7 @@ export class CityAssetManager {
             this.notifyFactionFlagReady(factionId);
         } catch (e) {
             console.error(`Failed to process flag for faction: ${factionId}`, e);
-            const templatePath = getFactionFlagTemplatePath(factionId);
-            const fallback =
-                this.chromaNeutralTemplateByPath.get(templatePath) ?? this.templateFlagPath;
-            this.processedFlagCache.set(factionId, fallback);
+            this.processedFlagCache.set(factionId, this.neutralFlagOf(factionId));
             this.applyFactionFlagCssRule(factionId);
             this.notifyFactionFlagReady(factionId);
         }
@@ -1949,8 +1731,8 @@ export class CityAssetManager {
 
     /** 势力旗号染色完成（或已缓存）时回调；占城后轻量 patch 用 */
     public static whenFactionFlagReady(factionId: string, cb: () => void): void {
-        // 🔴 [2026-10-24] panshu 叛军＝无字旗、无势力色，没有「染色完成」这一步
-        if (!factionId || factionId === 'panjun' || this.isBlankRebelFlagFaction(factionId)) return;
+        // 无主据点不染色，没有「染色完成」这一步
+        if (!factionId || this.isBlankRebelFlagFaction(factionId)) return;
         if (this.processedFlagCache.has(factionId) && !this.placeholderFactionIds.has(factionId)) {
             cb();
             return;
@@ -1983,25 +1765,17 @@ export class CityAssetManager {
         if (unique.length === 0) return;
 
         gameLog('startup', `🚩 [CityAssetManager] Preloading flags [${label}]: ${unique.length} factions`);
-        await this.ensureFlagPole();
 
         const startTime = performance.now();
         const isBackground = label === 'background';
         const prevMode = this.chromaScheduleMode;
         this.chromaScheduleMode = opts.scheduleMode ?? (isBackground ? 'background' : 'boot');
-        const _PANJUN = this._PANJUN_ID;
         const processFaction = async (factionId: string): Promise<void> => {
-            if (factionId === _PANJUN) {
-                if (this.panjunRebelsFullyLoaded) return;
-                await this.processPanjunFlags(isBackground);
-                return;
-            }
-            // 🔴 [2026-10-24] panshu 叛军无字旗：旗面走随机叛军原素材（见 getProcessedFlag），不染势力色
             if (this.isBlankRebelFlagFaction(factionId)) return;
             await this.processStandardFaction(factionId);
         };
 
-        // chromaKey + toDataURL 必须逐个做并让步，并行会占死主线程（F12 都打不开）
+        // 染色 + 编码必须逐个做并让步，并行会占死主线程（F12 都打不开）
         for (let i = 0; i < unique.length; i++) {
             await processFaction(unique[i]);
             await CityAssetManager.yieldSchedulingSlice(isBackground);
@@ -2020,8 +1794,7 @@ export class CityAssetManager {
 
     /** 确保势力旗号 CSS 已就绪（占城等新 faction 时按需补载，绝不阻塞主线程） */
     public static async ensureFactionFlag(factionId: string): Promise<void> {
-        // 🔴 [2026-10-24] panshu 叛军＝无字旗、无势力色：没有 `.flag-faction-panshu` 可补
-        if (!factionId || factionId === 'panjun' || this.isBlankRebelFlagFaction(factionId)) return;
+        if (!factionId || this.isBlankRebelFlagFaction(factionId)) return;
 
         // 如果已经处理完染色（且不是占位），直接应用并返回
         if (this.processedFlagCache.has(factionId) && !this.placeholderFactionIds.has(factionId)) {
@@ -2032,10 +1805,10 @@ export class CityAssetManager {
         }
 
         // 没处理完或者是占位：
-        // 1. 如果连占位图都没有，立刻塞一个“已抠绿未染色”的中立旗作为临时占位，防止显示绿幕原图
+        // 1. 如果连占位图都没有，先用灰布旗顶上
         if (!this.processedFlagCache.has(factionId)) {
-            const tpl = await this.ensureChromaNeutralTemplate();
-            this.processedFlagCache.set(factionId, tpl);
+            await this.ensureNeutralFlags();
+            this.processedFlagCache.set(factionId, this.neutralFlagOf(factionId));
             this.placeholderFactionIds.add(factionId);
             this.applyFactionFlagCssRule(factionId);
             this.getProcessedFlagText(factionId);
@@ -2071,71 +1844,16 @@ export class CityAssetManager {
     }
 
     /**
-     * Get processed flag data URL for a faction.
+     * 势力旗面地址（四帧一行）；军团、海战、战场的画布旗用。
      */
     public static getProcessedFlag(factionId: string): string {
-        // 🔴 [2026-10-24 主人「叛军是旗帜上没有字」] 无字叛军旗（panshu）：**不染势力色**，
-        //   军团旗 / 战场旗的旗面直接用随机叛军原素材，与据点旗同一套（S10QZ 7–58）。
-        //   素材还没载入时退回「已抠绿未染色」的模板，绝不落回 A 系统（会给叛军一个随机势力色）。
-        if (this.isBlankRebelFlagFaction(factionId)) {
-            // 🔴 [2026-11-20 主人「历史模式没有叛军」「看文化，用文化旗帜」]
-            //   历史模式的无主据点不插叛军原素材，用不挂势力色的中立旗底（文化符号由文字层贴）
-            if (this.isCultureFallbackFlag(factionId)) {
-                return (
-                    this.idleNeutralFlagUrl ||
-                    this.chromaNeutralTemplateByPath.get(this.templateFlagPath) ||
-                    this.templateFlagPath
-                );
-            }
-            if (this.processedRebelFlags.length > 0) return this.processedRebelFlags[0];
-            return this.chromaNeutralTemplateByPath.get(this.templateFlagPath) || this.templateFlagPath;
+        // 武将不在场的势力用本文化的文化旗；都还没画好时返回空串，画旗的一方先不画
+        if (this.isBlankRebelFlagFaction(factionId) || isFactionIdle(factionId)) {
+            const culture = getFactionCultureAt(factionId, undefined);
+            if (culture) this.requestCultureFlag(culture);
+            return (culture && this.cultureFlags.get(culture)) || this.neutralFlagOf(factionId);
         }
-        if (isFactionIdle(factionId)) {
-            return (
-                this.idleNeutralFlagUrl ||
-                this.chromaNeutralTemplateByPath.get(this.templateFlagPath) ||
-                this.templateFlagPath
-            );
-        }
-        const cached = this.processedFlagCache.get(factionId);
-        if (cached) return cached;
-        const templatePath = getFactionFlagTemplatePath(factionId);
-        return this.chromaNeutralTemplateByPath.get(templatePath) || this.templateFlagPath;
-    }
-
-    /**
-     * 叛军据点 → `flag-rebel-{index}`；index 为 processedRebelFlags 下标，非 S10QZ 素材编号。
-     * 素材编号见 PANJUN_REBEL_FLAG_ID_MIN–MAX（7–58，共 52 面）。
-     *
-     * 【叛军专用 · 与 FactionManager 势力色无关】
-     * 当前实现：hash(cityId) % len 稳定分配，局内缓存；非 Math.random()。
-     * len=1 时仍全图 index=0（素材未齐）；len=52 时每城不同面。不做邻城避重复。
-     */
-    public static getProcessedRebelFlagIndex(cityId: string): number {
-        const len = this.processedRebelFlags.length;
-        if (len === 0) return 0;
-
-        const cached = this.assignedRandomFlags.get(cityId);
-        if (cached !== undefined) {
-            const idx = Number.parseInt(cached, 10);
-            if (Number.isFinite(idx) && idx >= 0 && idx < len) return idx;
-        }
-
-        const index = this.hashCityIdForRebelIndex(cityId, len);
-        this.assignedRandomFlags.set(cityId, String(index));
-        return index;
-    }
-
-    /**
-     * 叛军据点旗号：每局随机 52 面之一，同一局内同一 cityId 不变。
-     */
-    public static getProcessedRebelFlag(cityId: string): string {
-        if (this.processedRebelFlags.length === 0) {
-            // 'panjun' 是叛军旗素材缓存键的历史命名，实指叛军 panshu 的旗面池（见 _PANJUN_ID 注释）
-            return this.getProcessedFlag('panjun');
-        }
-        const index = this.getProcessedRebelFlagIndex(cityId);
-        return this.processedRebelFlags[index];
+        return this.processedFlagCache.get(factionId) ?? this.neutralFlagOf(factionId);
     }
 
     /**
@@ -2302,8 +2020,16 @@ export class CityAssetManager {
     private static resolveFlagTextSpec(
         factionId: string,
         buildingStyle?: string,
+        flagYear = getCurrentStageYear(),
     ): { factionId: string; variantKey: string; text: string; fill: string; stroke: string; emblemPath?: string } {
-        // 🔴 [2026-10-24] 无字叛军旗（panshu）：**任何调用者都拿不到文字**（防空规格兜底，见 getProcessedFlagText）
+        const teamCulture = cultureOfTeamId(factionId);
+        if (teamCulture) {
+            const ink = this.resolveFlagTextIsDark(factionId) ? 'w' : 'b';
+            return {
+                factionId, variantKey: `culture_team_${teamCulture}_${ink}`, text: '', fill: '', stroke: '',
+                emblemPath: `/culture-emblems/faction/${getCultureEmblemFile(teamCulture)}_${ink}.png`,
+            };
+        }
         if (this.isBlankRebelFlagFaction(factionId)) {
             // 🔴 [2026-11-20 主人「历史模式没有叛军」「前550年，所有没有势力的据点，看文化，用文化旗帜」]
             //   历史模式无主据点：旗面不挂势力色，贴**本据点建筑文化**的文化符号（口径同 idle 势力）
@@ -2317,7 +2043,7 @@ export class CityAssetManager {
                         text: '',
                         fill: '',
                         stroke: '',
-                        emblemPath: `/culture-emblems/sprite/${cultureEmblem}.png`,
+                        emblemPath: this.cultureEmblemPath(cultureEmblem, culture),
                     };
                 }
                 const cultureChar = culture ? CULTURE_TEXT_FLAG[culture] : undefined;
@@ -2346,7 +2072,7 @@ export class CityAssetManager {
                     text: '',
                     fill: '',
                     stroke: '',
-                    emblemPath: `/culture-emblems/sprite/${cultureEmblem}.png`,
+                    emblemPath: this.cultureEmblemPath(cultureEmblem, idleStyle),
                 };
             }
             const cultureChar = idleStyle ? CULTURE_TEXT_FLAG[idleStyle] : undefined;
@@ -2375,12 +2101,12 @@ export class CityAssetManager {
             };
         }
 
-        let textToRender = SANDBOX_DISPLAY_NAMES[factionId];
-
-        if (!textToRender) {
-            const factionManager = (window as any).game?.factionManager;
-            const factionName = factionManager ? factionManager.getFactionName(factionId) : '';
-            textToRender = (factionName && factionName !== '未知势力') ? factionName : factionId;
+        const registeredFlag = getFactionFlagTextAt(factionId, flagYear);
+        let textToRender = registeredFlag || factionId;
+        if (!registeredFlag) {
+            const factionManager = (window as any).game?.factionManager as FactionManager | undefined;
+            const factionName = factionManager?.getFactionName(factionId);
+            if (factionName && factionName !== '未知势力') textToRender = factionName;
         }
 
         // 旗号仅显示前两字（AGENTS.md：旗面 1–2 汉字）；「X州/X国/X族/X氏…」能否缩成一字见 FlagOneChar.ts
@@ -2388,16 +2114,12 @@ export class CityAssetManager {
             textToRender = toFlagText(textToRender, factionId, buildingStyle);
         }
 
-        // 🔴 [2026-11-13 主人令] 势力旗帜规则：
-        //   势力名字二字保留二字旗帜；三个字以上的改符号（已定单字国号/专属单字保留 1 字旗；
-        //   其余 3 字以上在场势力贴透明底文化符号 `/culture-emblems/faction/{key}_{w|b}.png`，保留各势力独立旗色）。
+        // 🔴 势力旗帜规则（口径见 FlagOneChar.wantsCultureSymbol）：汉字区外一律图案；汉字区内两字以内写字，三字以上贴文化符号。
+        //   符号为透明底 `/culture-emblems/faction/{key}_{w|b}.png`，保留各势力独立旗色。
         const fullName = this.getFactionFullName(factionId);
-        const isHistoricalOneChar =
-            !!textToRender &&
-            Array.from(textToRender).length === 1 &&
-            HISTORICAL_SINGLE_CHAR_FLAGS.has(textToRender);
-        if (!idle && Array.from(fullName).length >= 3 && !isHistoricalOneChar && !HISTORICAL_TWO_CHAR_FLAG_FACTIONS.has(factionId)) {
-            const culture = getFactionCultureAt(factionId, undefined) ?? buildingStyle;
+        const flagCulture = getFactionCultureAt(factionId, undefined) ?? buildingStyle;
+        if (!idle && wantsCultureSymbol(factionId, fullName, textToRender, flagCulture)) {
+            const culture = flagCulture;
             const cultureEmblem = getCultureEmblemFile(culture);
             if (cultureEmblem) {
                 const useWhiteSym = this.resolveFlagTextIsDark(factionId);
@@ -2417,7 +2139,7 @@ export class CityAssetManager {
         const styleSuffix = buildingStyle ? `@${buildingStyle}` : '';
         return {
             factionId,
-            variantKey: `dynamic_text_${factionId}${styleSuffix}_${idle ? 'idle' : (useWhiteText ? 'w' : 'b')}`,
+            variantKey: `dynamic_text_${factionId}${styleSuffix}_${textToRender}_${idle ? 'idle' : (useWhiteText ? 'w' : 'b')}`,
             text: textToRender,
             fill: useWhiteText ? '#f8f8f4' : '#111111',
             stroke: useWhiteText ? 'rgba(0,0,0,0.95)' : 'rgba(255,255,255,0.95)',
@@ -2426,10 +2148,7 @@ export class CityAssetManager {
 
     /** 真正生成并入缓存（同步编码，供队列按帧预算调用） */
     private static buildFlagTextSync(factionId: string, buildingStyle?: string): string | null {
-        // 🔴 [2026-10-24] 无字叛军旗（panshu）：不生成、不入缓存、永远返回 null
-        // 🔴 [2026-11-20] 历史模式无主据点例外：走文化旗帜兜底（贴文化符号）
         if (!factionId) return null;
-        if (this.isBlankRebelFlagFaction(factionId) && !this.isCultureFallbackFlag(factionId)) return null;
         const spec = this.resolveFlagTextSpec(factionId, buildingStyle);
         const cached = this.processedFlagCache.get(spec.variantKey);
         if (cached) return cached;
@@ -2447,12 +2166,7 @@ export class CityAssetManager {
      *   · 本帧生成预算用完、已排队 → **保留**已有文字，等补齐，别抹（抹了会闪）
      */
     public static getProcessedFlagText(factionId: string, buildingStyle?: string): string | null {
-        // 🔴 [2026-10-24 主人「叛军是旗帜上没有字」] panshu（叛军）**永远不写字**：
-        //    值登记 'RANDOM' 的势力直接返回 null，连「叛军」二字都不许画到旗上。
-        //    （旧 panjun 起义占位势力已于 2026-10-25 删除，不再有「panjun 旗号要写字」的特例。）
-        // 🔴 [2026-11-20] 例外：历史模式无主据点走文化旗帜兜底（贴文化符号），见 isCultureFallbackFlag
         if (!factionId) return null;
-        if (this.isBlankRebelFlagFaction(factionId) && !this.isCultureFallbackFlag(factionId)) return null;
 
         const spec = this.resolveFlagTextSpec(factionId, buildingStyle);
         const cached = this.processedFlagCache.get(spec.variantKey);
@@ -2481,12 +2195,9 @@ export class CityAssetManager {
      *    排队按插入顺序清、1087 个据点旗排在前面，军团旗要等十几秒才轮得到。
      *    军团旗改走这里——同步编码、立即返回并写缓存（据点旗排队命中缓存即可，不重复生成）。
      */
-    public static getProcessedFlagTextSync(factionId: string, buildingStyle?: string): string | null {
-        // 🔴 [2026-10-24] 无字叛军旗（panshu）：军团旗 / 战场旗也不许写字（同 getProcessedFlagText）
-        // 🔴 [2026-11-20] 历史模式无主据点例外：走文化旗帜兜底
+    public static getProcessedFlagTextSync(factionId: string, buildingStyle?: string, flagYear?: number): string | null {
         if (!factionId) return null;
-        if (this.isBlankRebelFlagFaction(factionId) && !this.isCultureFallbackFlag(factionId)) return null;
-        const spec = this.resolveFlagTextSpec(factionId, buildingStyle);
+        const spec = this.resolveFlagTextSpec(factionId, buildingStyle, flagYear);
         const cached = this.processedFlagCache.get(spec.variantKey);
         if (cached) return cached;
         if (spec.emblemPath) {
@@ -2522,118 +2233,6 @@ export class CityAssetManager {
      * Get processed pole image.
      */
     public static getProcessedPole(): string {
-        return this.processedFlagCache.get(this.flagPolePath) || this.flagPolePath;
-    }
-
-    /**
-     * Apply chroma key to remove green background from image, and optionally tint to a hex color.
-     * 像素环分片 + rAF 让步，避免 img.onload 内一次性扫全图触发 50ms+ Long Task。
-     */
-    private static async chromaKeyImage(src: string, tintColorHex: string | null): Promise<string> {
-        // [PERF 2026-07-17] fetch+createImageBitmap 取代 <img>：后台标签页里 <img> 的加载/解码
-        // 被 Chrome 降优先级（52 面叛军旗串行实测 9.2s，文件仅 ~3KB/面）；fetch 不受该节流。
-        // 行为不变：成功返回 dataURL，加载失败照旧抛错（调用方 catch 兜底）。
-        const tStart = performance.now();
-        const resp = await fetch(src);
-        if (!resp.ok) throw new Error(`Failed to load flag image: ${src}`);
-        const blob = await resp.blob();
-        const img = await createImageBitmap(blob);
-        CityAssetManager.flagPerf.imgLoadMs += performance.now() - tStart;
-        return new Promise((resolve, reject) => {
-            const run = () => {
-                const w = img.width;
-                const h = img.height;
-
-                // [PERF 2026-06-12] 整面旗合并为单个调度步（像素算法未动）：
-                // 旧版把 画布→取像素→像素环×9片→写回→toDataURL 切成 13 步、步步等 idle，
-                // 等待时间是实际工作（~3ms）的百倍，是启动 46.7s 的主因。
-                // 现在小图一步做完；超大图（>CHROMA_ROWS_PER_SLICE 行）仍按行分片让步。
-                let tintR = 255;
-                let tintG = 255;
-                let tintB = 255;
-                if (tintColorHex) {
-                    const rgb = CityAssetManager.hexToRgb(tintColorHex);
-                    if (rgb) {
-                        tintR = rgb.r;
-                        tintG = rgb.g;
-                        tintB = rgb.b;
-                    }
-                }
-
-                let canvas: HTMLCanvasElement | null = null;
-                let ctx: CanvasRenderingContext2D | null = null;
-                let imageData: ImageData | null = null;
-                let y0 = 0;
-                const rowsPerSlice = CityAssetManager.CHROMA_ROWS_PER_SLICE;
-
-                const processSlice = () => {
-                    const tSlice = performance.now();
-                    try {
-                        if (!canvas) {
-                            canvas = document.createElement('canvas');
-                            canvas.width = w;
-                            canvas.height = h;
-                            // [2026-09-05] 本函数逐片 getImageData 抠色，画布必须走 CPU 后端
-                            //（不带这个标志每次读像素都要 GPU→CPU 回读；同族坑见 TileDecoder.ts）
-                            ctx = canvas.getContext('2d', { willReadFrequently: true });
-                            if (!ctx) {
-                                reject(new Error('Canvas 2d unavailable'));
-                                return;
-                            }
-                            ctx.drawImage(img, 0, 0);
-                            imageData = ctx.getImageData(0, 0, w, h);
-                        }
-                        const data = imageData!.data;
-
-                        const yEnd = Math.min(y0 + rowsPerSlice, h);
-                        for (let y = y0; y < yEnd; y++) {
-                            let i = y * w * 4;
-                            const rowEnd = i + w * 4;
-                            while (i < rowEnd) {
-                                const r = data[i];
-                                const g = data[i + 1];
-                                const b = data[i + 2];
-                                const a = data[i + 3];
-
-                                if (g > 200 && r < 100 && b < 100) {
-                                    data[i + 3] = 0;
-                                } else if (tintColorHex && a > 0) {
-                                    let lum =
-                                        (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-                                    lum = Math.min(1, lum * 1.5);
-                                    data[i] = Math.round(lum * tintR);
-                                    data[i + 1] = Math.round(lum * tintG);
-                                    data[i + 2] = Math.round(lum * tintB);
-                                }
-                                i += 4;
-                            }
-                        }
-                        y0 = yEnd;
-                        if (y0 < h) {
-                            CityAssetManager.flagPerf.sliceMs += performance.now() - tSlice;
-                            CityAssetManager.scheduleChromaWorkStep(processSlice);
-                            return;
-                        }
-
-                        ctx!.putImageData(imageData!, 0, 0);
-                        const out = canvas.toDataURL('image/png');
-                        CityAssetManager.flagPerf.sliceMs += performance.now() - tSlice;
-                        resolve(out);
-                    } catch (e) {
-                        reject(e);
-                    }
-                };
-
-                // [PERF 2026-07-17] 小图（≤CHROMA_ROWS_PER_SLICE 行）同步一步做完，不进调度器：
-                // rIC/setTimeout 在后台标签页被节流到 ≥1 秒/次，52 面叛军旗的调度 hop 曾把启动
-                // 吃到 98s（实际像素工作仅 ~3ms/面，见 2026-06-12 同病历史）。超大图仍分片走调度。
-                if (h <= rowsPerSlice) {
-                    processSlice();
-                } else {
-                    CityAssetManager.scheduleChromaWorkStep(processSlice);
-                }
-            };
-            run();
-        });
+        return FLAG_POLE_SRC;
     }
 }

@@ -4,7 +4,7 @@
  * 每条修改都校验原文确实存在、修改后字数仍在区间内；修改记录写入 99_GG任务与交付。
  */
 import fs from 'node:fs';
-const R = 'C:/MAPWARSJ/剧本模式/';
+const R = 'D:/MAPWARSJ/剧本模式/';
 const DIR = R + '99_GG任务与交付/';
 const quota = Object.fromEntries(JSON.parse(fs.readFileSync(R + '02_播报文案/编年史主线1022场_战略播报字数设计表_63章新序_2026-11-16.json', 'utf8')).map((r) => [r.id, r]));
 const len = (s) => Array.from(s).length;

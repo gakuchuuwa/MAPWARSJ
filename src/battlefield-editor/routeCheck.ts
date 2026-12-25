@@ -28,20 +28,9 @@ import { HISTORICAL_EVENT_SCRIPT, resolveEventBattlefieldId } from '../data/Hist
 import { getGeneralEra, type GeneralEra } from '../data/GeneralEra';
 import { CITY_FOUNDED_YEAR } from '../data/cityFoundedYears';
 
-const ERA_ORDER: GeneralEra[] = ['antiquity', 'feudal', 'castle', 'imperial'];
-const ERA_NAME: Record<GeneralEra, string> = {
-    antiquity: '古典', feudal: '封建', castle: '城堡', imperial: '帝国',
-};
-function eraOfYear(year: number): GeneralEra {
-    if (year < 476) return 'antiquity';
-    if (year < 1050) return 'feudal';
-    if (year < 1500) return 'castle';
-    return 'imperial';
-}
-
 /**
  * 🔴 [2026-09-24 主人定「不光是阿卡，**所有的据点都应该按年代才能显示**，尤其是大城、中城、关隘」]
- * 年代闸门 —— 与游戏 `ScriptCityVisibility.compute` **同一套口径**：建立年代 + 归属武将时代，两道都要过。
+ * 年代闸门 —— 与游戏同一个判据：到了据点起始年才有。
  * 没过闸的城那年不上图（**路照走**，只是不画）。编辑器必须照实报，否则这一栏会让主人以为会上图。
  */
 export function eraGateReason(cityId: string, year: number | undefined): string | null {

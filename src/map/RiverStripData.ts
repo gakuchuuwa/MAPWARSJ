@@ -8,6 +8,8 @@
  *    实测首块瓦片慢 0.6 秒（scratch/terrain_ab/bench_firstscreen.mjs）。
  */
 
+import { canalIndex, openCanalBits } from '../world/environment/riverCatalog';
+
 /** 绿带半宽（公里），按 Natural Earth scalerank；取 7 级及以上（阿姆河/锡尔河 5 级，赫尔曼德河/奇纳布河 6 级；
  *  7 级不能省：巴比伦城边的幼发拉底河希拉河道、尼罗河三角洲西支都是 7 级） */
 export const RIVER_HALF_WIDTH_KM: Readonly<Record<number, number>> = { 0: 9, 1: 9, 2: 10, 3: 13, 4: 12, 5: 10, 6: 6, 7: 5 };
@@ -33,8 +35,12 @@ export function buildRiverSegments(geojson: any): Float32Array {
         }
         for (const child of c) walk(child, w);
     };
+    const canalsOpen = openCanalBits(0);
     for (const f of geojson?.features ?? []) {
         if (f?.properties?.featurecla !== 'River') continue;
+        // 近代才开的运河（苏伊士等）两岸古代没有绿带
+        const canal = canalIndex(f.properties.name_en);
+        if (canal && !(canalsOpen >> canal & 1)) continue;
         const w = RIVER_HALF_WIDTH_KM[f.properties.scalerank as number];
         if (w) walk(f.geometry?.coordinates, w);
     }

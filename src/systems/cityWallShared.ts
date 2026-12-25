@@ -331,10 +331,10 @@ export function buildStockadeShapeRing(shape: StockadeShapeKey, baseSize: number
 /**
  * 🔴 [2026-10-02 主人令「圆城 / 八角 / 椭圆，除了篱笆的。其他三种栅栏外围**先停用**」]
  *
- * **弧形三种（圆城 / 八角 / 椭圆）只许配「密编荆篱」（FENCE）材质**；另外三套材质一律换成直边形制。
+ * **弧形三种（圆城 / 八角 / 椭圆）只许配「木栏篱笆」（FENCE）材质**；另外三套材质一律换成直边形制。
  *
  * 为什么（实测，见 AGENTS.md §三之三「素材走向实测」）：
- *   · 四套材质里**只有密编荆篱那一套有 L 形转角件**（`FENCE_CORNER`），它是唯一能把拐角画圆的件；
+ *   · 四套材质里**只有木栏篱笆那一套有 L 形转角件**（`FENCE_CORNER`），它是唯一能把拐角画圆的件；
  *   · 硬木粗桩 / 原木尖桩 / 横木平切只有 `NE` / `SE` / `POST` 三个朝向的墙片，**没有一件弧形件**，
  *     拿它们拼弧 = 斜片硬拼 → 画出来是**扇状重叠、双层木栅**（真素材试拼页 `/scratch/_wall_dir_test.html` 可复现）。
  *
@@ -345,11 +345,11 @@ export const STOCKADE_FENCE_ONLY_SHAPES = ['round', 'octagon', 'oval'] as const;
 export const STOCKADE_SHAPE_FALLBACK: Record<string, StockadeShapeKey> = {
     round: 'square', octagon: 'rect', oval: 'trapezoid',
 };
-/** 这个形制是不是「只许配密编荆篱」的弧形三形之一 */
+/** 这个形制是不是「只许配木栏篱笆」的弧形三形之一 */
 export function isFenceOnlyStockadeShape(shape: string): boolean {
     return (STOCKADE_FENCE_ONLY_SHAPES as readonly string[]).includes(shape);
 }
-/** 按材质把形制落定：材质不是密编荆篱（FENCE）时，弧形三形自动换成对应直边形制；其余原样返回。 */
+/** 按材质把形制落定：材质不是木栏篱笆（FENCE）时，弧形三形自动换成对应直边形制；其余原样返回。 */
 export function resolveStockadeShapeByFence(shape: string, fenceKey: string | null | undefined): StockadeShapeKey {
     if (!isFenceOnlyStockadeShape(shape)) return shape as StockadeShapeKey;
     if (fenceKey === 'FENCE') return shape as StockadeShapeKey;
@@ -590,7 +590,7 @@ export function corralPiecesFromLoop(loop: CorralXY[], step: number, gateFrac: n
     return pieces;
 }
 
-/** 🔴 [2026-10-02 主人令「AI 把我以前篱笆做的圆城、八角改坏了，只改篱笆的」] **篱笆（密编荆篱 FENCE）这一套的圆城与八角，恢复主人 2026-09-08 手工做的原版**：
+/** 🔴 [2026-10-02 主人令「AI 把我以前篱笆做的圆城、八角改坏了，只改篱笆的」] **篱笆（木栏篱笆 FENCE）这一套的圆城与八角，恢复主人 2026-09-08 手工做的原版**：
  *  圆城＝34 等分椭圆（Rx=7.0 格）、每 4 件一垛；八角＝四条直边 + 四个 3 垛过渡角（约 7.1 格）。几何逐行照原版，不套「三件套标准」。
  *  其余三套材质（硬木／原木／横木）仍走下面重设计过的拼法。 */
 export function legacyFenceRoundWall(baseSize: number): StockadeRingPiece[] {
@@ -770,10 +770,10 @@ export function autoInsertStockadePosts(pieces: StockadeRingPiece[]): StockadeRi
  *  - ARCHAIC（横木平切）：地中海 (MEDI) / 希腊 (GREEK) / 东南欧 (EAST) / 中亚 (CEAS) / **草原营地 (YURT)**
  *  🔴 [2026-10-01 主人定「普鲁改成硬木粗桩，草原营地并入横木平切」]：PURU = 普鲁·南亚古典（旁遮普、阿托克一带，波鲁斯一脉），
  *     不是东北欧的普鲁士；南亚早期城栅史载用硬木立栅（华氏城木栅），与印度同类。YURT 属草原，随中亚用横木平切。
- *  - FENCE（密编荆篱）：中美 (MESO) / 安第斯 (ANDE) / 非洲 (AFRI) / 东南亚 (SEAS)
+ *  - FENCE（木栏篱笆）：中美 (MESO) / 安第斯 (ANDE) / 非洲 (AFRI) / 东南亚 (SEAS)
  *
  * 🔴 [2026-10-18 主人令「这四种安排给 66 个建筑风格，不要分给 16 个。要符合真实的地理和历史。」]
- *     **真正生效的是下面 `STOCKADE_FENCE_BY_STYLE66`（66 种建筑风格逐个指定）**；
+ *     **真正生效的是下面 `STOCKADE_FENCE_OPTIONS`（67 文化候选表，按年代、当地木料挑）**；
  *     本 16 母体表只留作**兜底**（调用方拿不到二/三级风格时，如战场 `bf_*`、评估页未选分支）。
  */
 export const STYLE_TO_STOCKADE_FENCE: Record<string, StockadeFenceKey> = {
@@ -793,7 +793,7 @@ export const STYLE_TO_STOCKADE_FENCE: Record<string, StockadeFenceKey> = {
     EAST: 'ARCHAIC',
     CEAS: 'ARCHAIC',
     YURT: 'ARCHAIC',    // 草原营地（蒙古包）并入横木平切
-    // ④ 密编荆篱（FENCE）
+    // ④ 木栏篱笆（FENCE）
     MESO: 'FENCE',
     ANDE: 'FENCE',
     AFRI: 'FENCE',
@@ -801,102 +801,140 @@ export const STYLE_TO_STOCKADE_FENCE: Record<string, StockadeFenceKey> = {
 };
 
 /**
- * 🔴 [2026-10-18 主人令「这四种安排给 66 个建筑风格，不要分给 16 个。要符合真实的地理和历史。」]
- * 66 种建筑风格（二级 62 ＋ 三级 4）逐个指定城寨栅栏材质。按**筑城防御形制／林木资源禀赋／工程传统**归四系：
- *   · HARDWOOD 硬木粗桩：解锯方木、深埋重桩、榫卯紧固、防腐硬木（橡木/柚木/娑罗双）——东亚中原圈（中原/巴蜀/江南/河朔）、
- *     南亚古典圈（普鲁/瞿折罗/印度斯坦）、近东与小亚（阿契美尼德/波斯/奥斯曼）、地中海帝国（罗马/拜占庭）、
- *     西欧重装封建（法兰克/条顿/勃艮第）、东亚山海营造（日本/高丽）。
- *   · DARK 原木尖桩：整木剥皮/带皮、顶端削尖、密排成刺，倚林海资源抗骑/山林据点——古典希腊世界（古典希腊/雅典/斯巴达/马其顿）、
- *     诺斯与北海（维京/丹麦/撒克逊/瓦良格）、东欧斯拉夫（斯拉夫/波兰/波希米亚/保加利亚/立陶宛）、
- *     北方林海与山地（白山黑水/漠南鲜卑/哥特）、高加索与巴尔干（亚美尼亚/格鲁吉亚/色雷斯）、美洲林地部落（马普切）。
- *   · ARCHAIC 横木平切：横木垒叠（井干式/车营）、平截顶桩、石木夹筑、荒漠干打垒附木——欧亚草原游牧（蒙古/匈人/鞑靼/库曼/马扎尔）、
- *     干燥戈壁要道（河西）、前哥伦布石木过渡（玛雅/阿兹特克/印加/穆伊斯卡）、西地中海干燥地带（西班牙/葡萄牙/西西里/意大利）。
- *   · FENCE 密编荆篱：枝条编织（wattle）、竹木藤篾、红柳芦苇、椰枣荆棘——西北欧（凯尔特/不列颠）、内亚绿洲与高原（西域/青藏）、
- *     西亚北非干旱/绿洲（中东/埃塞俄比亚/柏柏尔/马里）、南亚三角洲（孟加拉/达罗毗荼）、东南亚热带竹水（越南/高棉/缅甸/马来）、
- *     南美热带密林（图皮）。
- * ⚠️ 底下 16 母体表不参与城寨取材质，只在拿不到 66 风格键时兜底。
- * ⚠️ 主人原表把「普鲁」归 DARK「北方林海」是望文生义误认成古普鲁士；本项目 PURU＝南亚普鲁（波鲁斯/旁遮普，
- *    吠陀十六雄国—孔雀帝国谱系）。华氏城木栅经麦加斯梯尼《印度史》记载、布尔兰迪巴格遗址出土精细方木榫卯排桩，
- *    材质为娑罗双/柚木等重硬木 → HARDWOOD（已更正）。
+ * 🔴 [2026-12-07 主人令「四种栅栏给 67 个文化不真实，有的文化应该可以拥有更多种类的栅栏」「应该对应当地的植被」
+ *     「请你根据网上的信息，按真实的历史进行设计」]
+ * 每个文化列出历史上用过的几种栅栏（第一个＝首选，兜底用），开局按【年份】【当地木料】筛，再在剩下的里挑一种。
+ * 四套按素材样子判（不看名字）：
+ *   · HARDWOOD 粗桩：削尖粗原木立在木板箱座／土台上，带八角角楼 —— 木料要锯要运，国家级驻军工事；
+ *   · DARK     尖桩：带皮原木削尖、参差密排在土埂上 —— 就地伐木；竹栅也是这个样子；
+ *   · ARCHAIC  横木：削尖桩以两道横木绑扎、立在石砌墙基上 —— 石多木少、或石墙顶上加木栅；
+ *   · FENCE    木栏：矮木桩加横杆的栏栅 —— 木料细小，草原、干旱、牧区。
+ * 植被（timberAvailabilityAt）：林区 ≥0.35 用 粗桩/尖桩/横木；疏林 四种都行；旷野 <0.12 只用 横木/木栏，
+ *   标 open 的选项在旷野也可用（帝国调运木料的粗桩；萨赫勒稀树草原的密桩）。
+ * from/to＝该选项可用的年份（含）。依据逐行写在后面；定稿见 claudedocs/城寨栅栏_67文化对照表.md。
  */
-export const STOCKADE_FENCE_BY_STYLE66: Record<string, StockadeFenceKey> = {
-    // ── ① 硬木粗桩 HARDWOOD（解锯方木/深埋重桩/榫卯紧固）────────────────────────
-    CENTRAL: 'HARDWOOD',      // 中原：木栅/木寨，榫卯版筑附木，粗方硬木立柱
-    BASHU: 'HARDWOOD',        // 巴蜀：中华定居核心圈，官制木作，粗方硬木立柱
-    JIANGNAN: 'HARDWOOD',     // 江南：中华定居核心圈，榫卯版筑附木，正规城池/军寨粗方硬木立柱与拒马
-    HUGUANG: 'HARDWOOD',      // 湖广：湖北、湖南、广东、广西、福建，沿用中华定居核心圈硬木城寨
-    WEI: 'HARDWOOD',          // 河朔：边防亭障/军寨粗方木栅
-    PURU: 'HARDWOOD',         // 南亚普鲁（旁遮普/印度河，非普鲁士）：华氏城木栅·方木榫卯排桩（娑罗双/柚木）
-    GURJARAS: 'HARDWOOD',     // 瞿折罗：娑罗双/柚木等耐腐硬木重桩，木石混筑
-    MUGHAL: 'HARDWOOD',       // 印度斯坦：莫卧儿木石混合工事，耐腐硬木重桩
-    PERSIAN: 'HARDWOOD',      // 阿契美尼德波斯：近东中央集权，帝国工匠体系，边境要塞/后勤据点精修硬木桩柱
-    SASANIAN: 'HARDWOOD',     // 萨珊波斯：近东中央集权，精修硬木桩柱工事
-    TURKS: 'HARDWOOD',        // 奥斯曼：palanka 木栅堡（橡木桩+土），边境后勤据点
-    ROMA: 'HARDWOOD',         // 罗马：边墙木栅（Limes 橡木劈分桩排）、军团工事标准木桩
-    BYZANTINE: 'HARDWOOD',    // 拜占庭：罗马工程传统，野战木栅/木桩工事
-    FRANKS: 'HARDWOOD',       // 法兰克：motte-and-bailey 巨型橡木粗桩外郭
-    GERMANIC: 'HARDWOOD',     // 条顿：中欧阔叶林橡木粗桩（Bailey 外郭）
-    BURGUNDIANS: 'HARDWOOD',  // 勃艮第：重装封建城堡木栅外郭
-    JAPAN: 'HARDWOOD',        // 日本：城柵材木塀/外城重木垣（规整木板与方木）
-    KOREA: 'HARDWOOD',        // 高丽：山城木柵/板塀，整方松木
-    // ── ② 原木尖桩 DARK（整木削尖、密排成刺）─────────────────────────────────
-    GREECE: 'DARK',           // 古典希腊（三级）：石构之外以尖桩木栅野战筑城
-    ATHENIANS: 'DARK',        // 雅典：石城之外的野战木栅（charax 尖桩）
-    SPARTANS: 'DARK',         // 斯巴达：同希腊军营尖桩木栅
-    MACEDONIAN: 'DARK',       // 马其顿：同希腊军营尖桩木栅
-    VIKINGS: 'DARK',          // 维京：环形木堡（Trelleborg）原木尖桩
-    DANES: 'DARK',            // 丹麦：海岸护垒原木尖桩
-    SAXONS: 'DARK',           // 撒克逊：盎格鲁-撒克逊 burh 土垒+原木尖桩
-    VARANGIANS: 'DARK',       // 瓦良格：诺斯原木尖桩
-    SLAVIC: 'DARK',           // 斯拉夫：木城（город/острог）原木尖桩
-    POLES: 'DARK',            // 波兰：斯拉夫木城尖桩
-    BOHEMIANS: 'DARK',        // 波希米亚：斯拉夫木城尖桩
-    BULGARIANS: 'DARK',       // 保加利亚：巴尔干木栅土垒
-    LITHUANIANS: 'DARK',      // 立陶宛：波罗的木质堡寨尖桩
-    NORTHEAST: 'DARK',        // 白山黑水（女真/通古斯）：原生密林削尖原木
-    XIANBEI: 'DARK',          // 漠南鲜卑：大兴安岭—阴山森林草原，落叶松/桦木削尖立栅
-    GOTHS: 'DARK',            // 哥特：东日耳曼林区原木尖桩
-    ARMENIANS: 'DARK',        // 亚美尼亚：高加索山地针叶林，木石要冲尖桩
-    GEORGIANS: 'DARK',        // 格鲁吉亚：高加索山地针叶林尖桩
-    THRACIAN: 'DARK',         // 色雷斯：木石结构要冲，木栅土垒
-    MAPUCHE: 'DARK',          // 马普切：智利南部原生林木削尖立栅
-    // ── ③ 横木平切 ARCHAIC（横木垒叠/车营/石木夹筑/干打垒附木）─────────────────
-    MONGOL: 'ARCHAIC',        // 漠北草原：毡帐营地，车营 Kürien/横木围栏
-    HUNS: 'ARCHAIC',          // 匈人：草原车营/横木营垒
-    CENTRAL_ASIA: 'ARCHAIC',  // 鞑靼/中亚：草原车营与土坯木栅混合
-    CUMAN: 'ARCHAIC',         // 库曼：草原车营/横木营垒
-    MAGYAR: 'ARCHAIC',        // 马扎尔：szekérvár 车营/横木营垒
-    HEXI: 'ARCHAIC',        // 河西：荒漠戈壁缺大木，横木框架夹夯土、胡杨平切
-    MAYANS: 'ARCHAIC',        // 玛雅：前哥伦布石木过渡，石构/灰浆核心+横木架搭、平截挡栏
-    AMERICA: 'ARCHAIC',       // 阿兹特克/中美：石木过渡，横木架搭防护
-    INCA: 'ARCHAIC',          // 印加：前哥伦布石木过渡，石构核心+横木挡栏
-    MUISCA: 'ARCHAIC',        // 穆伊斯卡：石木过渡，横木架搭防护
-    SPANISH: 'ARCHAIC',       // 西班牙：旱区石基+横木工事
-    PORTUGUESE: 'ARCHAIC',    // 葡萄牙：旱区石基+横木工事
-    SICILIANS: 'ARCHAIC',     // 西西里：干旱少林，石基横木
-    LATIN: 'ARCHAIC',         // 意大利：旱区石基+横向木梁/平切粗桩（Palizada）
-    // ── ④ 密编荆篱 FENCE（枝条编织/竹木藤篾/红柳芦苇/椰枣荆棘）──────────────────
-    CELTS: 'FENCE',           // 凯尔特：枝条编织工事（wattle hurdles），环状土垒编枝篱
-    BRITONS: 'FENCE',         // 不列颠：凯尔特-罗曼-不列颠村落/围场编篱（wattle）
-    WESTERN: 'FENCE',         // 西域：塔里木绿洲柽柳（红柳）/胡杨细枝编篱，柴泥墙草篱
-    TIBET: 'FENCE',           // 青藏：红柳/沙棘/荆棘密编，防风防兽（与石墙并存）
-    ORIE: 'FENCE',            // 中东：两河下游/绿洲湿地椰枣棕榈叶肋、芦苇编篱
-    ETHIOPIANS: 'FENCE',      // 埃塞俄比亚：稀树草原灌木/荆棘编篱
-    BERBER: 'FENCE',          // 柏柏尔：骆驼刺/灌木密编刺篱
-    AFRICA: 'FENCE',          // 马里/西非：稀树草原灌木密编刺篱
-    BENGALIS: 'FENCE',        // 孟加拉：三角洲竹篾/苇编篱
-    INDIA: 'FENCE',           // 达罗毗荼/南印：三角洲水网竹编、密刺灌木篱
-    VIETNAMESE: 'FENCE',      // 越南：竹篱（lũy tre）/刺竹水栅
-    KHMER: 'FENCE',           // 高棉：竹编水栅
-    BURMESE: 'FENCE',         // 缅甸：竹编篱
-    MALAY: 'FENCE',           // 马来：热带沼泽竹编水栅（Bamboo palisade）
-    TUPI: 'FENCE',            // 图皮：亚马逊藤蔓/灌木编篱围合环形村落
+export interface StockadeFenceOption { key: StockadeFenceKey; from?: number; to?: number; open?: true }
+const H = (o: Omit<StockadeFenceOption, 'key'> = {}): StockadeFenceOption => ({ key: 'HARDWOOD', ...o });
+const D = (o: Omit<StockadeFenceOption, 'key'> = {}): StockadeFenceOption => ({ key: 'DARK', ...o });
+const A = (o: Omit<StockadeFenceOption, 'key'> = {}): StockadeFenceOption => ({ key: 'ARCHAIC', ...o });
+const F = (o: Omit<StockadeFenceOption, 'key'> = {}): StockadeFenceOption => ({ key: 'FENCE', ...o });
+export const STOCKADE_FENCE_OPTIONS: Record<string, readonly StockadeFenceOption[]> = {
+    // ── 东亚 ──
+    CENTRAL: [H({ open: true, from: -475 }), D(), A({ to: 220 })],   // 史书屡见「立栅」「木栅」「鹿角」；汉代西北边塞亭障夯土加木（居延）
+    BASHU: [H(), D()],                  // 蜀道山地林木多，沿山立营栅
+    JIANGNAN: [H(), D()],               // 水网林地，竹木栅寨（竹栅形似尖桩）
+    HUGUANG: [H(), D()],                // 湖湘、岭南竹木栅
+    WEI: [H({ open: true }), D(), A()], // 太行燕山林区原木；坝上旷野边塞夯土石基
+    NORTHEAST: [D(), H({ from: 1115 })], // 女真木栅城寨（《金史》）；金建国后规整城寨
+    XIANBEI: [D(), F()],                // 大兴安岭—阴山森林草原原木；草原上围栏
+    MONGOL: [A(), F()],                 // 游牧圈营（古列延，以车帐围圈），无原木城栅
+    HEXI: [A(), F()],                   // 汉长城河西段芦苇红柳夹沙砾夯筑，缺大木
+    WESTERN: [F(), A()],                // 塔里木绿洲胡杨红柳；楼兰、尼雅木柱加红柳编篱
+    TIBET: [F(), A(), D()],             // 高原石砌（碉楼），藏东南林区原木
+    JAPAN: [H(), D()],                  // 古代城柵（多賀城，8 世纪）材木塀
+    KOREA: [H(), D(), A()],             // 山城石筑加木栅
+    // ── 草原与中亚 ──
+    HUNS: [A(), F()],                   // 草原车营
+    CENTRAL_ASIA: [A(), F()],           // 草原车营与绿洲土坯
+    CUMAN: [A(), F()],                  // 草原车营
+    MAGYAR: [A(), F({ to: 1000 }), D({ from: 1000 })],   // 定居前车营；定居后土木堡 földvár（10–11 世纪）
+    // ── 南亚 ──
+    PURU: [A(), H({ from: -320 })],     // 犍陀罗—旁遮普城防先土垒后砾石泥浆石墙（巴里果德），比拉·希萨尔的木栅说已被否；孔雀帝国起有规整木栅（华氏城）
+    GURJARAS: [H(), A()],               // 拉贾斯坦旷野石筑
+    MUGHAL: [H({ open: true }), A()],   // 木石混合工事
+    BENGALIS: [F(), D()],               // 三角洲竹木栅
+    INDIA: [F(), D(), H({ from: 300 })], // 竹栅刺木；南印王国规整城寨
+    // ── 西亚 ──
+    PERSIAN: [H({ open: true }), A()],  // 希罗多德：普拉提亚战前马尔多尼奥斯在阿索波斯河边筑木城
+    SASANIAN: [H({ open: true }), A()], // 帝国驻军木栅；旷野石基泥砖
+    TURKS: [H({ open: true }), D()],    // palanka 木桩夹土堡，巴尔干林区
+    ORIE: [A(), H({ open: true })],     // 新亚述营地（ušmannu）浮雕：墙体嵌木梁、上立塔楼，方形或圆形
+    ARMENIANS: [D(), A()],              // 高加索山林；石作传统
+    GEORGIANS: [D(), A()],
+    // ── 地中海与欧洲 ──
+    ROMA: [H({ open: true, from: -200 }), A()],   // 军团营地 vallum 插营桩（pila muralia），边墙早期木构
+    BYZANTINE: [H({ open: true }), A()],
+    GREECE: [D(), A()],                 // 波利比乌斯卷 18：希腊营桩为带枝大木桩；希腊多石少林
+    ATHENIANS: [D(), A()],
+    SPARTANS: [D(), A()],
+    MACEDONIAN: [D(), A()],
+    THRACIAN: [D(), A()],
+    VIKINGS: [D(), H({ from: 950 })],   // 特瑞堡式环堡（约 980）土垒以木板护面
+    DANES: [D(), H({ from: 950 })],
+    VARANGIANS: [D(), H({ from: 950 })],
+    SAXONS: [D(), H({ from: 880 })],    // 阿尔弗雷德 burh 设防城
+    SLAVIC: [D(), H({ from: 800 })],    // 斯拉夫木城土垒内箱式木结构
+    POLES: [D(), H({ from: 800 })],
+    BOHEMIANS: [D(), H({ from: 800 })],
+    BULGARIANS: [D(), A()],             // 普利斯卡土垒加木栅，后改石墙
+    LITHUANIANS: [D(), H({ from: 1200 })],
+    GOTHS: [D(), F()],                  // 日耳曼林区原木；阿德里安堡前以车营围营（阿米亚努斯）
+    FRANKS: [H({ from: 950 }), D()],    // 土丘外廓城堡（10 世纪起）；早期原木栅
+    GERMANIC: [H({ from: 950 }), D()],
+    BURGUNDIANS: [H({ from: 950 }), D()],
+    CELTS: [F(), D(), A()],             // 恺撒《高卢战记》卷 7：高卢墙木梁与石块交替砌筑
+    BRITONS: [F(), D()],                // 山堡土垒加木栅
+    SPANISH: [A(), H({ from: 1000 }), D()],   // 半岛多石旱地；收复失地期封建木堡；北部林区
+    PORTUGUESE: [A(), H({ from: 1000 })],
+    SICILIANS: [A(), H({ from: 1060 })],      // 诺曼入主后土木堡
+    LATIN: [A(), H({ from: 950 })],
+    // ── 非洲 ──
+    ETHIOPIANS: [F(), A()],             // 高原石砌；灌木围栏
+    BERBER: [F(), A()],                 // 山地石砌村寨
+    AFRICA: [D({ open: true }), A()],   // 曼丁语 saosan＝密排木桩的栅寨；tata＝木料加夯土的设防城（Canós-Donnay）
+    // ── 东南亚 ──
+    VIETNAMESE: [F(), D()],             // 村落竹篱、刺竹栅
+    KHMER: [F(), D()],
+    BURMESE: [D(), H()],                // 第一次英缅战争（1824）缅军柚木栅寨
+    MALAY: [F(), D()],
+    // ── 美洲 ──
+    MAYANS: [A(), D({ from: 700 })],    // 佩特克斯巴吞（约 760）：石砌防御墙顶上立木栅；其后小村也立木栅、壕沟
+    AMERICA: [A()],                     // 阿兹特克以石墙土墙为主，查无木栅实证
+    INCA: [A(), F()],                   // 山地石砌堡垒（pucara）
+    MUISCA: [D(), F()],                 // 西班牙编年史：王者居所四周围以木栅（cercado）
+    MAPUCHE: [D(), F()],                // 智利南部林区木栅寨
+    TUPI: [D(), F()],                   // 施塔登（16 世纪）：图皮南巴村落围双重木栅
 };
 
-/** 取某建筑风格的城寨栅栏材质：先查 66 风格表，再退回 16 母体表（兜底）。 */
-export function getStockadeFenceKeyByStyle(style: string | undefined | null): StockadeFenceKey {
-    if (!style) return 'HARDWOOD';
-    return STOCKADE_FENCE_BY_STYLE66[style] ?? STYLE_TO_STOCKADE_FENCE[style] ?? 'HARDWOOD';
+/** 各文化首选（候选表第一个）：战略地图静态据点、拿不到年份地点时用它 */
+export const STOCKADE_FENCE_BY_STYLE66: Record<string, StockadeFenceKey> = Object.fromEntries(
+    Object.entries(STOCKADE_FENCE_OPTIONS).map(([k, v]) => [k, v[0].key]),
+);
+
+/** 植被档：林区不用木栏；旷野只用横木、木栏与标 open 的选项 */
+const TIMBER_FOREST = 0.35, TIMBER_OPEN = 0.12;
+
+/**
+ * 按年份与当地木料挑栅栏。ctx 不传＝首选。
+ * seed 相同→结果相同（战略地图与战术攻城战同一座城传同一个 seed，画的是同一套）；给 rnd 则每次随机（野战营地）。
+ * year 为 null＝不按年代筛；timber 为 null（植被掩膜未载入）＝按疏林。
+ */
+export function pickStockadeFenceKey(
+    style: string | undefined | null,
+    ctx?: { seed?: string; rnd?: () => number; year?: number | null; timber?: number | null },
+): StockadeFenceKey {
+    const opts = (style && STOCKADE_FENCE_OPTIONS[style]) || null;
+    if (!opts) return (style && STYLE_TO_STOCKADE_FENCE[style]) || 'HARDWOOD';
+    if (!ctx) return opts[0].key;
+    const year = ctx.year ?? null, t = ctx.timber ?? null;
+    const ok = opts.filter((o) => {
+        if (year !== null && ((o.from !== undefined && year < o.from) || (o.to !== undefined && year > o.to))) return false;
+        if (t === null) return true;
+        if (t >= TIMBER_FOREST) return o.key !== 'FENCE';
+        if (t < TIMBER_OPEN) return o.key === 'ARCHAIC' || o.key === 'FENCE' || !!o.open;
+        return true;
+    });
+    if (!ok.length) return opts[0].key;
+    const i = ctx.rnd ? Math.floor(ctx.rnd() * ok.length) : deHashString((ctx.seed ?? '') + '|stockade_fence') % ok.length;
+    return ok[Math.min(ok.length - 1, i)].key;
+}
+
+/** 取某建筑风格的城寨栅栏材质：先查 67 文化候选表（给 ctx 按年代植被挑，不给取首选），再退回 16 母体表（兜底）。 */
+export function getStockadeFenceKeyByStyle(
+    style: string | undefined | null,
+    ctx?: Parameters<typeof pickStockadeFenceKey>[1],
+): StockadeFenceKey {
+    return pickStockadeFenceKey(style, ctx);
 }
 
 export interface StockadeFenceSet {
@@ -923,17 +961,22 @@ export const STOCKADE_FENCE_SETS: Record<StockadeFenceKey, StockadeFenceSet> = {
     },
     FENCE: {
         key: 'FENCE',
-        label: '密编荆篱',
+        label: '木栏篱笆',
         anchors: DE_FENCE_ANCHORS,
     },
 };
 
-export function getStockadeFenceSetByStyle(style: string | undefined | null): StockadeFenceSet {
-    return STOCKADE_FENCE_SETS[getStockadeFenceKeyByStyle(style)];
+export function getStockadeFenceSetByStyle(
+    style: string | undefined | null,
+    ctx?: Parameters<typeof pickStockadeFenceKey>[1],
+): StockadeFenceSet {
+    return STOCKADE_FENCE_SETS[pickStockadeFenceKey(style, ctx)];
 }
 
-/** 城寨为密编荆篱（FENCE）的 15 个文化，在小城（封建级木栅）升格对应的木栅系 */
-const SMALL_CITY_PALISADE_FOR_FENCE: Record<string, 'HARDWOOD' | 'DARK' | 'ARCHAIC'> = {
+/** 小城（封建级木栅）的指定木栅：城寨首选是木栏篱笆的文化升格成木栅；城寨首选 12-07 改过的文化保持原小城样子 */
+const SMALL_CITY_PALISADE_BY_STYLE: Record<string, 'HARDWOOD' | 'DARK' | 'ARCHAIC'> = {
+    PURU: 'HARDWOOD',
+    MUISCA: 'ARCHAIC',
     CELTS: 'DARK',
     BRITONS: 'DARK',
     TUPI: 'DARK',
@@ -953,9 +996,9 @@ const SMALL_CITY_PALISADE_FOR_FENCE: Record<string, 'HARDWOOD' | 'DARK' | 'ARCHA
 
 /** 取非石墙小城的木栅材质（按 67 文化分配 HARDWOOD / DARK / ARCHAIC 三套木栅） */
 export function getSmallCityPalisadeKeyByStyle(style: string | undefined | null): 'HARDWOOD' | 'DARK' | 'ARCHAIC' {
+    if (style && SMALL_CITY_PALISADE_BY_STYLE[style]) return SMALL_CITY_PALISADE_BY_STYLE[style];
     const k = getStockadeFenceKeyByStyle(style);
-    if (k === 'DARK' || k === 'ARCHAIC' || k === 'HARDWOOD') return k;
-    return (style && SMALL_CITY_PALISADE_FOR_FENCE[style]) || 'HARDWOOD';
+    return k === 'FENCE' ? 'HARDWOOD' : k;
 }
 
 /** 取非石墙小城的木栅锚点表（战略与战术共用） */

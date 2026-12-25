@@ -243,17 +243,353 @@ const REGIONAL_PALETTES = {
         waterBirds: ['FLAMINGO', 'STORK'],
         raptor: 'HAWKX',
     },
+
+    // 寒温带针叶林 / 西伯利亚与北欧泰加林
+    europe_taiga: {
+        theme: 'palaearctic_europe_taiga',
+        noSnowGround: false,
+        groundTiles: { grass: 'gr7', dry: 'gr4', dirt: 'ds3', forest: 'for', sand: 'bch', water: 'wtr', moatWater: 'wtr' },
+        riparianForestIds: [110, 19],
+        riparianTrees: ['BIRCH_GREEN', 'WILLOW', 'PINE'],
+        midForestIds: [19, 131, 110],
+        midTrees: ['PINE', 'SPRUCE', 'BIRCH_GREEN', 'DEAD_TREE'],
+        highForestIds: [131, 19],
+        highTrees: ['SPRUCE', 'PINE', 'DEAD_TREE'],
+        forestFloor: ['UNDERBRUSH', 'PLANT_DEAD', 'STUMP_GENERIC', 'FELLED_GENERIC'],
+        riparianFloor: ['UNDERBRUSH', 'STUMP_GENERIC'],
+        stragglers: ['PINE', 'SPRUCE', 'BIRCH_GREEN', 'DEAD_TREE'],
+        riparianStragglers: ['BIRCH_GREEN', 'WILLOW'],
+        bushes: ['SHRUB_GREEN', 'BUSH_TREE_A', 'FORAGE_BUSH'],
+        flora: ['SHRUB_GREEN', 'PLANT_DEAD', 'WEED', 'GRASS_DRY'],
+        wetFlora: ['WEED', 'SHRUB_GREEN', 'GRASS_GREEN'],
+        lowRocks: ['ROCK1', 'ROCK2', 'ROCK_MOSSY'],
+        highRocks: ['ROCK1', 'ROCK2', 'ROCK_LIMESTONE'],
+        mountains: ['MOUNTAIN_06', 'MOUNTAIN_07', 'MOUNTAIN_02'],
+        landAnimals: ['DEER', 'BOAR', 'HAREB', 'REDFOX'],
+        apexAnimal: 'WOLF',
+        waterBirds: ['GOOSE', 'STORK'],
+        raptor: 'FALCO',
+    },
+
+    // 中亚戈壁 / 河西走廊 / 塔里木荒漠
+    asia_desert: {
+        theme: 'palaearctic_asia_desert',
+        noSnowGround: true,
+        groundTiles: { grass: 'ds2', dry: 'des', dirt: 'ds3', forest: 'ds2', sand: 'bc3', water: 'wtr', moatWater: 'wtr' },
+        riparianForestIds: [89],
+        riparianTrees: ['WILLOW', 'BUSH_TREE_A'],
+        midForestIds: [89],
+        midTrees: ['DEAD_TREE', 'BUSH_TREE_A'],
+        highForestIds: [89],
+        highTrees: ['DEAD_TREE'],
+        forestFloor: ['PLANT_DEAD', 'GRASS_DRY'],
+        riparianFloor: ['WEED', 'GRASS_DRY'],
+        stragglers: ['DEAD_TREE', 'BUSH_TREE_A'],
+        riparianStragglers: ['WILLOW', 'DEAD_TREE'],
+        bushes: ['BUSH_TREE_A', 'FORAGE_BUSH'],
+        flora: ['PLANT_DEAD', 'GRASS_DRY', 'WEED', 'DECAL_CRACK'],
+        wetFlora: ['WEED', 'GRASS_DRY'],
+        lowRocks: ['ROCK3', 'ROCK1', 'ROCK_FORMATION1'],
+        highRocks: ['ROCK_FORMATION1', 'ROCK_FORMATION2', 'ROCK1', 'ROCK2'],
+        mountains: ['MOUNTAIN_03', 'MOUNTAIN_04'],
+        landAnimals: ['GAZELLE', 'HORSW', 'HAREB', 'IBEX'],
+        apexAnimal: 'WOLF',
+        waterBirds: ['GOOSE'],
+        raptor: 'VULTURE',
+    },
+
+    // 龟裂盐漠（罗布泊 / 卡维尔 / 卢特 / 咸海 / 杰里德 / 乌尤尼）
+    salt_desert: {
+        theme: 'palaearctic_salt_desert',
+        noSnowGround: true,
+        groundTiles: { grass: 'pal1', dry: 'pal', dirt: 'des', forest: 'pal1', sand: 'bc3', water: 'wtr', moatWater: 'wtr' },
+        riparianForestIds: [89],
+        riparianTrees: ['DEAD_TREE'],
+        midForestIds: [89],
+        midTrees: ['DEAD_TREE'],
+        highForestIds: [89],
+        highTrees: ['DEAD_TREE'],
+        forestFloor: ['PLANT_DEAD', 'DECAL_CRACK'],
+        riparianFloor: ['PLANT_DEAD'],
+        stragglers: ['DEAD_TREE'],
+        riparianStragglers: ['DEAD_TREE'],
+        bushes: ['PLANT_DEAD'],
+        flora: ['PLANT_DEAD', 'GRASS_DRY', 'DECAL_CRACK'],
+        wetFlora: ['PLANT_DEAD'],
+        lowRocks: ['ROCK_LIMESTONE', 'ROCK3'],
+        highRocks: ['ROCK_FORMATION1', 'ROCK_FORMATION2', 'ROCK_LIMESTONE'],
+        mountains: ['MOUNTAIN_03', 'MOUNTAIN_04'],
+        landAnimals: ['GAZELLE', 'HAREB'],
+        apexAnimal: 'AWOLF',
+        waterBirds: [],
+        raptor: 'VULTURE',
+    },
+
+    // 伊朗高原 / 扎格罗斯 / 安纳托利亚高地
+    middle_east_highland: {
+        theme: 'palaearctic_middle_east_highland',
+        noSnowGround: true,
+        groundTiles: { grass: 'ds3', dry: 'ds2', dirt: 'rck', forest: 'for', sand: 'bch', water: 'wtr', moatWater: 'wtr' },
+        riparianForestIds: [88],
+        riparianTrees: ['CYPRESS', 'OLIVE', 'PINE'],
+        midForestIds: [19, 88],
+        midTrees: ['PINE', 'CYPRESS', 'OAK', 'BUSH_TREE_A'],
+        highForestIds: [19],
+        highTrees: ['PINE', 'DEAD_TREE'],
+        forestFloor: ['PLANT_DEAD', 'GRASS_DRY', 'STUMP_GENERIC'],
+        riparianFloor: ['SHRUB_GREEN', 'WEED'],
+        stragglers: ['PINE', 'CYPRESS', 'DEAD_TREE'],
+        riparianStragglers: ['CYPRESS', 'OLIVE'],
+        bushes: ['BUSH_TREE_A', 'SHRUB_GREEN', 'FORAGE_BUSH'],
+        flora: ['GRASS_DRY', 'PLANT_DEAD', 'WEED', 'SHRUB_GREEN', 'DECAL_CRACK'],
+        wetFlora: ['WEED', 'SHRUB_GREEN'],
+        lowRocks: ['ROCK1', 'ROCK2', 'ROCK3'],
+        highRocks: ['ROCK_LIMESTONE', 'ROCK1', 'ROCK2', 'ROCK_FORMATION1'],
+        mountains: ['MOUNTAIN_03', 'MOUNTAIN_04', 'MOUNTAIN_02'],
+        landAnimals: ['IBEX', 'GAZELLE', 'BOAR', 'HAREB'],
+        apexAnimal: 'WOLF',
+        waterBirds: ['STORK'],
+        raptor: 'FALCO',
+    },
+
+    // 全球低洼沼泽湿地（云梦泽 / 三江 / 普里皮亚季 / 恒河三角洲等）
+    palustrine_swamp: {
+        theme: 'palustrine_swamp',
+        noSnowGround: true,
+        groundTiles: { grass: 'qs2', dry: 'gr4', dirt: 'sh4', forest: 'fo2', sand: 'beach_wet', water: 'wt_brown', moatWater: 'wt_brown' },
+        riparianForestIds: [10, 113],
+        riparianTrees: ['WILLOW', 'DEAD_TREE'],
+        midForestIds: [10],
+        midTrees: ['WILLOW', 'DEAD_TREE', 'OAK'],
+        highForestIds: [10],
+        highTrees: ['OAK', 'WILLOW'],
+        forestFloor: ['FERNPATCH', 'UNDERBRUSH', 'STUMP_GENERIC'],
+        riparianFloor: ['FERNPATCH', 'WEED'],
+        stragglers: ['WILLOW', 'DEAD_TREE'],
+        riparianStragglers: ['WILLOW', 'DEAD_TREE'],
+        bushes: ['BUSH_GREEN', 'SHRUB_GREEN', 'FORAGE_BUSH'],
+        flora: ['WEED', 'SHRUB_GREEN', 'GRASS_GREEN'],
+        wetFlora: ['WEED', 'SHRUB_GREEN', 'GRASS_GREEN'],
+        lowRocks: ['ROCK_MOSSY', 'ROCK1', 'ROCK2'],
+        highRocks: ['ROCK_MOSSY', 'ROCK1', 'ROCK2'],
+        mountains: ['MOUNTAIN_01', 'MOUNTAIN_05'],
+        landAnimals: ['DEER', 'BOAR', 'HAREA'],
+        apexAnimal: 'WOLF',
+        waterBirds: ['CRANE', 'GOOSE', 'STORK'],
+        raptor: 'HAWKX',
+    },
+
+    // 东非 / 撒哈拉以南热带稀树草原（塞伦盖蒂）
+    serengeti: {
+        theme: 'serengeti',
+        noSnowGround: true,
+        groundTiles: { grass: 'gr5', dry: 'ds3', dirt: 'ds4', forest: 'gr5', sand: 'bch', water: 'wt_brown', moatWater: 'wt_brown' },
+        riparianForestIds: [48, 13],
+        riparianTrees: ['PALM', 'ACACIA'],
+        midForestIds: [48, 49],
+        midTrees: ['ACACIA', 'BAOBAB'],
+        highForestIds: [48],
+        highTrees: ['ACACIA', 'DEAD_TREE'],
+        forestFloor: ['GRASS_DRY', 'PLANT_DEAD', 'STUMP_BAOBAB'],
+        riparianFloor: ['GRASS_DRY', 'WEED'],
+        stragglers: ['ACACIA', 'BAOBAB'],
+        riparianStragglers: ['PALM', 'ACACIA'],
+        bushes: ['BUSH_TREE_A', 'FORAGE_BUSH'],
+        flora: ['GRASS_DRY', 'PLANT_DEAD', 'WEED', 'SHRUB_GREEN'],
+        wetFlora: ['WEED', 'GRASS_DRY'],
+        lowRocks: ['ROCK_FORMATION1', 'ROCK_FORMATION2', 'ROCK1'],
+        highRocks: ['ROCK_FORMATION1', 'ROCK_FORMATION2', 'ROCK_FORMATION3', 'ROCK_LIMESTONE'],
+        mountains: ['MOUNTAIN_03', 'MOUNTAIN_04'],
+        landAnimals: ['ZEBRA', 'OSTRICH', 'RHINO', 'WELEF'],
+        apexAnimal: 'LION',
+        waterBirds: ['FLAMINGO', 'STORK'],
+        raptor: 'VULTURE',
+    },
+
+    // 非洲热带雨林（刚果 / 几内亚湾）
+    afrotropical_tropical: {
+        theme: 'afrotropical_tropical',
+        noSnowGround: true,
+        groundTiles: { grass: 'gr6', dry: 'gr3', dirt: 'ds4', forest: 'fo2', sand: 'bch', water: 'wt_brown', moatWater: 'wt_brown' },
+        riparianForestIds: [55, 56],
+        riparianTrees: ['MANGROVE', 'PALM', 'RAINFOREST'],
+        midForestIds: [56, 17],
+        midTrees: ['RAINFOREST', 'JUNGLE', 'PALM'],
+        highForestIds: [56],
+        highTrees: ['RAINFOREST', 'JUNGLE'],
+        forestFloor: ['FERNPATCH', 'PLANT_RAINFOREST', 'UNDERBRUSH_RAINFOREST'],
+        riparianFloor: ['FERNPATCH', 'PLANT_RAINFOREST'],
+        stragglers: ['PALM', 'RAINFOREST', 'ACACIA'],
+        riparianStragglers: ['PALM', 'MANGROVE'],
+        bushes: ['BUSH_GREEN', 'SHRUB_GREEN', 'FORAGE_PAPAYA'],
+        flora: ['PLANT_RAINFOREST', 'UNDERBRUSH_RAINFOREST', 'SHRUB_GREEN', 'GRASS_GREEN'],
+        wetFlora: ['PLANT_RAINFOREST', 'SHRUB_GREEN', 'GRASS_GREEN'],
+        lowRocks: ['ROCK_JUNGLE', 'ROCK_FORMATION1', 'ROCK1'],
+        highRocks: ['ROCK_FORMATION1', 'ROCK_FORMATION2', 'ROCK_LIMESTONE'],
+        mountains: ['MOUNTAIN_01', 'MOUNTAIN_05'],
+        landAnimals: ['WELEF', 'RHINO', 'WMONKEY'],
+        apexAnimal: 'LION',
+        waterBirds: ['FLAMINGO', 'STORK'],
+        raptor: 'HAWKX',
+    },
+
+    // 北美温带森林与大平原
+    nearctic_temperate: {
+        theme: 'nearctic_temperate',
+        noSnowGround: false,
+        groundTiles: { grass: 'gr2', dry: 'gr3', dirt: 'ds3', forest: 'for', sand: 'bch', water: 'wtr', moatWater: 'wtr' },
+        riparianForestIds: [10, 110],
+        riparianTrees: ['WILLOW', 'OAK', 'BIRCH_GREEN'],
+        midForestIds: [19, 10, 110],
+        midTrees: ['PINE', 'OAK', 'BIRCH_GREEN', 'SPRUCE'],
+        highForestIds: [19, 131],
+        highTrees: ['PINE', 'SPRUCE'],
+        forestFloor: ['FERNPATCH', 'UNDERBRUSH', 'STUMP_GENERIC', 'FELLED_GENERIC'],
+        riparianFloor: ['FERNPATCH', 'UNDERBRUSH'],
+        stragglers: ['PINE', 'OAK', 'BIRCH_GREEN'],
+        riparianStragglers: ['WILLOW', 'BIRCH_GREEN'],
+        bushes: ['BUSH_GREEN', 'BUSH_TREE_A', 'SHRUB_GREEN', 'FORAGE_BUSH'],
+        flora: ['FLOWER', 'BUSH_GREEN', 'SHRUB_GREEN', 'WEED', 'GRASS_GREEN'],
+        wetFlora: ['WEED', 'SHRUB_GREEN', 'GRASS_GREEN'],
+        lowRocks: ['ROCK1', 'ROCK2', 'ROCK_MOSSY'],
+        highRocks: ['ROCK1', 'ROCK2', 'ROCK_LIMESTONE'],
+        mountains: ['MOUNTAIN_01', 'MOUNTAIN_02', 'MOUNTAIN_06'],
+        landAnimals: ['DEER', 'BOAR', 'HAREA', 'REDFOX'],
+        apexAnimal: 'BEAR',
+        waterBirds: ['GOOSE'],
+        raptor: 'FALCO',
+    },
+
+    // 新热带雨林（亚马逊 / 中美洲）
+    neotropical_tropical: {
+        theme: 'neotropical_tropical',
+        noSnowGround: true,
+        groundTiles: { grass: 'gr6', dry: 'gr7', dirt: 'ds4', forest: 'fo2', sand: 'bc2', water: 'wt_brown', moatWater: 'wt_brown' },
+        riparianForestIds: [55, 56],
+        riparianTrees: ['MANGROVE', 'WAX_PALM', 'RAINFOREST'],
+        midForestIds: [56, 17],
+        midTrees: ['RAINFOREST', 'JUNGLE', 'BRAZILWOOD', 'WAX_PALM'],
+        highForestIds: [56, 19],
+        highTrees: ['RAINFOREST', 'PINE', 'GREEN_OAK'],
+        forestFloor: ['FERNPATCH', 'PLANT_RAINFOREST', 'UNDERBRUSH_RAINFOREST'],
+        riparianFloor: ['FERNPATCH', 'PLANT_RAINFOREST'],
+        stragglers: ['WAX_PALM', 'BRAZILWOOD', 'RAINFOREST'],
+        riparianStragglers: ['WAX_PALM', 'MANGROVE'],
+        bushes: ['BUSH_GREEN', 'SHRUB_GREEN', 'FORAGE_PAPAYA', 'FORAGE_PINEAPPLE'],
+        flora: ['PLANT_RAINFOREST', 'UNDERBRUSH_RAINFOREST', 'SHRUB_GREEN', 'GRASS_GREEN'],
+        wetFlora: ['PLANT_RAINFOREST', 'SHRUB_GREEN', 'GRASS_GREEN'],
+        lowRocks: ['ROCK_JUNGLE', 'ROCK1', 'ROCK2'],
+        highRocks: ['ROCK_JUNGLE', 'ROCK1', 'ROCK_LIMESTONE'],
+        mountains: ['MOUNTAIN_01', 'MOUNTAIN_05'],
+        landAnimals: ['DEER', 'TAPIR', 'WMONKEY'],
+        apexAnimal: 'JAGUAR',
+        waterBirds: ['MACAW', 'FLAMINGO'],
+        raptor: 'HAWKX',
+    },
+
+    // 南美安第斯温带 / 智利巴塔哥尼亚
+    neotropical_temperate: {
+        theme: 'neotropical_temperate',
+        noSnowGround: true,
+        groundTiles: { grass: 'gr2', dry: 'gr7', dirt: 'ds3', forest: 'for', sand: 'bch', water: 'wtr', moatWater: 'wtr' },
+        riparianForestIds: [10],
+        riparianTrees: ['GREEN_OAK', 'WILLOW'],
+        midForestIds: [10, 19],
+        midTrees: ['MONKEY_PUZZLE', 'GREEN_OAK', 'ACACIA'],
+        highForestIds: [19],
+        highTrees: ['MONKEY_PUZZLE', 'DEAD_TREE'],
+        forestFloor: ['UNDERBRUSH', 'STUMP_GENERIC', 'FELLED_GENERIC'],
+        riparianFloor: ['WEED', 'SHRUB_GREEN'],
+        stragglers: ['MONKEY_PUZZLE', 'GREEN_OAK'],
+        riparianStragglers: ['WILLOW', 'GREEN_OAK'],
+        bushes: ['BUSH_GREEN', 'SHRUB_GREEN', 'FORAGE_BUSH'],
+        flora: ['WEED', 'FLOWER', 'SHRUB_GREEN', 'GRASS_GREEN'],
+        wetFlora: ['WEED', 'SHRUB_GREEN', 'GRASS_GREEN'],
+        lowRocks: ['ROCK1', 'ROCK2'],
+        highRocks: ['ROCK1', 'ROCK2', 'ROCK_LIMESTONE'],
+        mountains: ['MOUNTAIN_06', 'MOUNTAIN_02', 'MOUNTAIN_01'],
+        landAnimals: ['LLAMA', 'DEER', 'HAREA'],
+        apexAnimal: 'JAGUAR',
+        waterBirds: ['GOOSE'],
+        raptor: 'FALCO',
+    },
+
+    // 澳大利亚东南温带
+    australasian_temperate: {
+        theme: 'australasian_temperate',
+        noSnowGround: true,
+        groundTiles: { grass: 'gr2', dry: 'gr7', dirt: 'ds3', forest: 'for', sand: 'bch', water: 'wtr', moatWater: 'wtr' },
+        riparianForestIds: [48],
+        riparianTrees: ['ACACIA', 'PALM'],
+        midForestIds: [48],
+        midTrees: ['ACACIA', 'BUSH_TREE_A'],
+        highForestIds: [48],
+        highTrees: ['ACACIA', 'BUSH_TREE_A'],
+        forestFloor: ['UNDERBRUSH', 'STUMP_GENERIC'],
+        riparianFloor: ['WEED', 'SHRUB_GREEN'],
+        stragglers: ['ACACIA', 'BUSH_TREE_A'],
+        riparianStragglers: ['PALM', 'ACACIA'],
+        bushes: ['BUSH_GREEN', 'SHRUB_GREEN', 'FORAGE_BUSH'],
+        flora: ['SHRUB_GREEN', 'FLOWER', 'BUSH_GREEN', 'GRASS_GREEN'],
+        wetFlora: ['WEED', 'SHRUB_GREEN', 'GRASS_GREEN'],
+        lowRocks: ['ROCK1', 'ROCK2'],
+        highRocks: ['ROCK1', 'ROCK2', 'ROCK3'],
+        mountains: ['MOUNTAIN_01', 'MOUNTAIN_03'],
+        landAnimals: ['HAREB', 'DEER'],
+        apexAnimal: 'WOLF',
+        waterBirds: ['STORK'],
+        raptor: 'FALCO',
+    },
 };
 
+const SALT_FLAT_BOXES = [
+    [38.5, 41.5, 88.0, 92.5], [43.5, 47.0, 58.0, 62.0], [33.0, 36.5, 52.0, 58.0],
+    [29.0, 32.0, 57.0, 60.0], [33.0, 34.0, 8.0, 10.0], [-24.0, -19.0, -69.0, -66.5],
+    [39.0, 42.5, -114.0, -112.0],
+];
+const MARSH_BOXES = [
+    [28.0, 31.5, 111.0, 115.0], [45.0, 48.5, 130.0, 135.0], [21.5, 25.0, 88.0, 92.5],
+    [51.0, 53.5, 26.0, 31.0], [-20.0, -16.0, -58.5, -55.0], [5.0, 10.0, 28.0, 33.0],
+    [25.0, 29.0, -82.5, -80.0], [58.0, 63.0, 68.0, 82.0],
+];
+const inBoxes = (lat, lng, boxes) => boxes.some(([s, n, w, e]) => lat >= s && lat <= n && lng >= w && lng <= e);
+
 function selectRegionalPalette(lat, lng, avgElev) {
+    if (inBoxes(lat, lng, SALT_FLAT_BOXES)) return REGIONAL_PALETTES.salt_desert;
+    if (avgElev < 200 && inBoxes(lat, lng, MARSH_BOXES)) return REGIONAL_PALETTES.palustrine_swamp;
     if (lat >= 26 && lat <= 40 && lng >= 78 && lng <= 104 && avgElev >= 2400) return REGIONAL_PALETTES.tibetan_alpine;
+    // 美洲
+    if (lng < -30) {
+        if (lat >= 25) return REGIONAL_PALETTES.nearctic_temperate;
+        if (lat <= -22) return REGIONAL_PALETTES.neotropical_temperate;
+        return REGIONAL_PALETTES.neotropical_tropical;
+    }
+    // 澳洲
+    if (lat <= -10 && lng >= 110) return REGIONAL_PALETTES.australasian_temperate;
+    // 撒哈拉以南非洲
+    if (lat < 16 && lng >= -20 && lng <= 52) {
+        if (lat >= -8 && lat <= 8 && lng >= -15 && lng <= 30) return REGIONAL_PALETTES.afrotropical_tropical;
+        return REGIONAL_PALETTES.serengeti;
+    }
+    // 印马热带
     if (Math.abs(lat) < 24.5 && lng >= 70 && lng <= 135) return REGIONAL_PALETTES.tropical_lush;
+    // 寒温带泰加林
+    if (lat >= 55) return REGIONAL_PALETTES.europe_taiga;
+    // 中亚戈壁荒漠（塔里木 / 河西 / 吐鲁番）
+    if (lat >= 36 && lat <= 46 && lng >= 54 && lng <= 105 && avgElev < 2000 && lng < 98) return REGIONAL_PALETTES.asia_desert;
+    // 伊朗高原 / 扎格罗斯高地
+    if (lat >= 28 && lat <= 41 && lng >= 42 && lng <= 68 && avgElev >= 850) return REGIONAL_PALETTES.middle_east_highland;
+    // 中东 / 黎凡特内陆与北非热沙漠
+    if (lat >= 15 && lat <= 35.5 && lng >= -15 && lng <= 65 && (lng >= 34.5 || lat < 30.5)) return REGIONAL_PALETTES.arid_desert;
+    // 地中海夏旱山海
     if (lat >= 28 && lat <= 45 && lng >= -10 && lng <= 40) return REGIONAL_PALETTES.mediterranean;
+    // 塞外干草原 / 漠北名山
     if (lat >= 41 && lng >= 75 && lng <= 126 && avgElev >= 500) return REGIONAL_PALETTES.asia_steppe;
-    if (lat >= 15 && lat <= 36 && lng >= -15 && lng <= 65 && avgElev < 900) return REGIONAL_PALETTES.arid_desert;
+    // 东亚湿润 & 华北温带
     if (lng >= 98 && lat >= 24.5 && lat <= 34.2) return REGIONAL_PALETTES.east_asia_lush;
     if (lng >= 100 && lat > 34.2 && lat <= 42.5) return REGIONAL_PALETTES.north_china_temperate;
-    if (lng >= -12 && lng <= 45 && lat >= 42) return REGIONAL_PALETTES.europe_temperate;
+    // 欧洲温带
+    if (lng >= -12 && lng <= 55 && lat >= 42) return REGIONAL_PALETTES.europe_temperate;
     return lng >= 70 ? REGIONAL_PALETTES.east_asia_lush : REGIONAL_PALETTES.europe_temperate;
 }
 
@@ -276,10 +612,28 @@ function resolveTargetSite(targetId) {
         fs.readFileSync('src/data/Battlefields.ts', 'utf8'),
         fs.readFileSync('src/data/cities_v2.ts', 'utf8'),
     ].join('\n');
+    const idToken = `id: '${targetId}'`;
+    const pos = sources.indexOf(idToken);
+    if (pos >= 0) {
+        const chunk = sources.slice(pos, pos + 420);
+        const nameM = /name:\s*'([^']+)'/.exec(chunk);
+        const latM = /lat:\s*(-?[\d.]+)/.exec(chunk);
+        const lngM = /lng:\s*(-?[\d.]+)/.exec(chunk);
+        const typeM = /type:\s*'(big_city|medium_city|small_city|stockade|pass)'/.exec(chunk);
+        if (nameM && latM && lngM) {
+            return {
+                id: targetId,
+                name: nameM[1],
+                lat: +latM[1],
+                lng: +lngM[1],
+                cityType: typeM ? typeM[1] : null,
+            };
+        }
+    }
     const re = new RegExp(`id:\\s*'${targetId}'[\\s\\S]{0,240}?name:\\s*'([^']+)'[\\s\\S]{0,260}?lat:\\s*(-?[\\d.]+),\\s*lng:\\s*(-?[\\d.]+)`);
     const m = re.exec(sources);
     if (!m) throw new Error(`未找到站点 ID: ${targetId}`);
-    return { id: targetId, name: m[1], lat: +m[2], lng: +m[3] };
+    return { id: targetId, name: m[1], lat: +m[2], lng: +m[3], cityType: null };
 }
 
 function findWaterCache(lat0, lng0) {
@@ -344,7 +698,7 @@ function webMercPx(lat, lng) {
 }
 
 // ── 4. 主生成管线 ──
-export async function generateBattlefieldFromZ13(targetId, aliasIds = []) {
+export async function generateBattlefieldFromZ13(targetId, aliasIds = [], opts = {}) {
     const site = resolveTargetSite(targetId);
     const { rnd, seedNum } = makeRng(site.id);
     const idx = tileIndex();
@@ -401,33 +755,53 @@ export async function generateBattlefieldFromZ13(targetId, aliasIds = []) {
         if (h > hMax) hMax = h;
     }
     const avgElev = hSum / (N * N);
-    const reliefM = Math.max(0, hMax - Math.max(0, hMin));
 
     // 4.2 水体提取、河道窄断口修补与 <= 22.5% 水域上限收拢
+    // 🔴 注意：约旦裂谷（阿音贾鲁特 -106m）、吐鲁番盆地（-154m）、里海低地（-28m）均为海平面以下的干旱内陆盆地；
+    //    Terrarium 真实海面高程恒在 [-2.5m, +0.45m] 附近，严禁把 H < -3m 的内陆负海拔盆地误判为海洋！
     const wcHit = findWaterCache(site.lat, site.lng);
     const wcRaw = wcHit ? JSON.parse(fs.readFileSync(wcHit.file, 'utf8')).waterGrid : null;
+    const isInlandDepression = hMax < -3.0 || hMin < -12.0;
     const isWater = new Uint8Array(N * N);
     let seaElevCells = 0;
     for (let gy = 0; gy < N; gy++) {
         for (let gx = 0; gx < N; gx++) {
             const idx = gy * N + gx;
-            if (H[idx] <= 0.2) seaElevCells++;
+            if (!isInlandDepression && H[idx] >= -2.5 && H[idx] <= 0.25) seaElevCells++;
             if (wcRaw) {
                 const { dEast, dNorth } = sampleCoords[idx];
                 const u = Math.round(-(dEast + dNorth) * Math.SQRT2 / 50 + 59.5);
                 const v = Math.round((dEast - dNorth) * Math.SQRT2 / 50 + 59.5);
                 if (u >= 0 && u < N && v >= 0 && v < N && wcRaw[v * N + u]) {
                     isWater[idx] = 1;
-                } else if (H[idx] <= -0.5) {
+                } else if (!isInlandDepression && H[idx] >= -2.5 && H[idx] <= -0.3) {
                     isWater[idx] = 1;
                 }
-            } else if (H[idx] <= 0) {
+            } else if (!isInlandDepression && H[idx] >= -2.5 && H[idx] <= 0.0) {
                 isWater[idx] = 1;
             }
         }
     }
 
-    const isCoastalSea = hMin <= 1.5 && seaElevCells >= 180;
+    // 可选：按史实古河道走向叠加（如长平丹水 --river=ns：北偏西→南偏东的南北向谷地河道，避免现代卫星因水库干涸漏河）
+    if (opts.riverMode === 'ns') {
+        for (let gy = 0; gy < N; gy++) {
+            const t = gy / (N - 1);
+            // 北偏西(54) → 南偏东(67)，叠加自然低频河曲，完全契合高平丹水 NNW→SSE 南北走向
+            const centerX = 54 + t * 13 + Math.sin(t * Math.PI * 2.1 + 0.4) * 5.2 + Math.sin(t * Math.PI * 4.7) * 1.8;
+            const halfW = 2.6 + Math.sin(t * Math.PI * 3.3 + 0.9) * 0.75;
+            for (let gx = 0; gx < N; gx++) {
+                const warp = fbm(gx * 0.14, gy * 0.14, 733) * 0.9;
+                if (Math.abs(gx - centerX) <= halfW + warp) {
+                    isWater[gy * N + gx] = 1;
+                }
+            }
+        }
+    }
+
+    const isCoastalSea = !opts.riverMode && !isInlandDepression && hMin >= -8.0 && hMin <= 1.5 && seaElevCells >= 180;
+    const floorRefM = isCoastalSea ? Math.max(0, hMin) : hMin;
+    const reliefM = Math.max(0, hMax - floorRefM);
     if (isCoastalSea) {
         // 滨海图：WorldCover 缓存为 45° 旋转网格，四角外海可能超出缓存框而 Terrarium 海面高程恰为 0m；
         // 从已知海格沿 H <= 0.45m 连通洪水填充，还原完整无切角的真实海湾水面。
@@ -548,7 +922,10 @@ export async function generateBattlefieldFromZ13(targetId, aliasIds = []) {
     for (let i = 0; i < N * N; i++) if (isWater[i]) curWaterCount++;
 
     const waterVariant = curWaterCount < 30 ? 'none' : (isCoastalSea ? 'sea' : 'river');
-    const palette = selectRegionalPalette(site.lat, site.lng, avgElev);
+    const basePalette = selectRegionalPalette(site.lat, site.lng, avgElev);
+    const palette = opts.cleanRiver
+        ? { ...basePalette, groundTiles: { ...basePalette.groundTiles, water: 'river_clean_green', moatWater: 'river_clean_green' } }
+        : basePalette;
 
     // 计算陆地到水体的最近距离 & 水体内部离岸深度距离
     const distToWater = new Float32Array(N * N).fill(999);
@@ -593,47 +970,65 @@ export async function generateBattlefieldFromZ13(targetId, aliasIds = []) {
     }
 
     // ── 4.3 构建 0–16 级立体高地（Z13 分阶台地山脉 + 同海拔带随机多样化 DE 高地团块） ──
-    const baseFloorM = Math.max(0, hMin) + Math.min(16, reliefM * 0.05);
+    const baseFloorM = floorRefM + Math.min(16, reliefM * 0.05);
     const targetMacroTop = reliefM >= 500 ? 13.0
         : reliefM >= 260 ? 11.2
         : reliefM >= 140 ? 9.2
         : reliefM >= 70 ? 6.8
         : 3.2;
 
-    const protectZones = [
-        { gx: 34, gy: 52, r: 5.5 },
-        { gx: 68, gy: 60, r: 5.5 },
-    ];
+    const settlementProtectR = site.cityType === 'big_city'
+        ? 17.0
+        : site.cityType === 'medium_city'
+            ? 15.0
+            : site.cityType === 'small_city' || site.cityType === 'pass'
+                ? 14.0
+                : site.cityType === 'stockade'
+                    ? 12.0
+                    : 0;
+    const protectZones = settlementProtectR > 0
+        ? [{ gx: 59.5, gy: 59.5, r: settlementProtectR }]
+        : [
+            { gx: 34, gy: 52, r: 5.5 },
+            { gx: 68, gy: 60, r: 5.5 },
+        ];
+    // 平原缓冲小些（紧凑起丘）、丘陵中等、山地缓冲更大（给高山留足山脚缓升过渡带）
+    const protectInnerMul = reliefM < 70 ? 0.85 : reliefM < 180 ? 0.75 : 0.65;
+    const protectOuterMul = reliefM < 70 ? 1.18 : reliefM < 180 ? 1.40 : 1.75;
     const protectWeightAt = (gx, gy) => {
         let w = 1.0;
         for (const pz of protectZones) {
             const d = Math.hypot(gx - pz.gx, gy - pz.gy);
-            w = Math.min(w, smoothstep(pz.r * 0.6, pz.r * 1.6, d));
+            w = Math.min(w, smoothstep(pz.r * protectInnerMul, pz.r * protectOuterMul, d));
         }
         return w;
     };
 
-    // 78 组随机多样化平顶高台、弯曲短脊与山间凹鞍（确保同一海拔带内绝不弄成死平地）
+    // 92 组全图高低不等随机分布的平顶高台、弯曲短脊与山间凹鞍（平原坡缓幅小、山地缓冲更宽且高低落差更大）
     const localHills = [];
-    for (let k = 0; k < 78; k++) {
+    const isPlainTerrain = reliefM < 70;
+    const isMountainTerrain = reliefM >= 180;
+    for (let k = 0; k < 92; k++) {
         const cx = 6 + rnd() * (N - 12);
         const cy = 6 + rnd() * (N - 12);
         const ci = Math.round(cy) * N + Math.round(cx);
         if (distToWater[ci] < 3.2) continue;
         const relH = Math.max(0, H[ci] - baseFloorM) / Math.max(1, hMax - baseFloorM);
         const isLowlandBand = relH < 0.18;
-        const isSaddle = !isLowlandBand && k % 6 === 5;
+        const isSaddle = !isLowlandBand && k % 5 === 4;
         const angle = rnd() * Math.PI;
         const shapeKind = k % 3;
-        const len = shapeKind === 0 ? (3.2 + rnd() * 3.5) : (5.0 + rnd() * 6.6);
-        const wid = shapeKind === 0 ? (2.8 + rnd() * 3.2) : (2.2 + rnd() * 3.4);
+        const sizeMul = isPlainTerrain ? 0.85 : isMountainTerrain ? 1.20 : 1.0;
+        const len = (shapeKind === 0 ? (3.0 + rnd() * 3.6) : (4.8 + rnd() * 6.8)) * sizeMul;
+        const wid = (shapeKind === 0 ? (2.6 + rnd() * 3.2) : (2.2 + rnd() * 3.6)) * sizeMul;
         const asym = 0.65 + rnd() * 0.70;
         const amp = isSaddle
-            ? -(1.5 + rnd() * 1.6)
+            ? -(1.5 + rnd() * (isMountainTerrain ? 2.2 : 1.4))
             : isLowlandBand
-                ? Math.round(1.5 + rnd() * 2.2) // 低海拔平原/海岸带随机立起 2~4 级立体高地！
-                : Math.round(2.0 + rnd() * 2.6); // 中高海拔台地上随机叠加独立子峰！
-        const flatTop = 0.42 + rnd() * 0.28;
+                ? Math.round(1.0 + rnd() * (isPlainTerrain ? 2.0 : 2.8))
+                : Math.round(1.5 + rnd() * (isMountainTerrain ? 4.2 : 2.6));
+        // 平原小高地坡窄顶稍平，山地缓冲更宽（平顶比更小，斜坡过渡更舒展）
+        const flatTop = isMountainTerrain ? (0.32 + rnd() * 0.24) : (0.44 + rnd() * 0.26);
         localHills.push({ cx, cy, cosA: Math.cos(angle), sinA: Math.sin(angle), len, wid, asym, amp, flatTop });
     }
 
@@ -668,11 +1063,13 @@ export async function generateBattlefieldFromZ13(targetId, aliasIds = []) {
 
     // 从 Z13 高程自动寻找安全画幅 [18..102] 内的最高真实山峰锚点（最多 2 座且相距 >= 36 格）
     const summitAnchors = [];
+    const peakCenterClearR = settlementProtectR > 0 ? settlementProtectR + 9.0 : 0;
     if (reliefM >= 140) {
         const rawPeaks = [];
         for (let gy = 18; gy <= N - 18; gy += 2) {
             for (let gx = 18; gx <= N - 18; gx += 2) {
                 if (distToWater[gy * N + gx] < 10) continue;
+                if (peakCenterClearR > 0 && Math.hypot(gx - 59.5, gy - 59.5) < peakCenterClearR) continue;
                 rawPeaks.push({ gx, gy, h: H[gy * N + gx] });
             }
         }
@@ -813,7 +1210,7 @@ export async function generateBattlefieldFromZ13(targetId, aliasIds = []) {
                     if (hRand < 0.28) pushObj('REEDS', gx, gy);
                 } else {
                     sTerrain[idx] = dw < 1.3 ? 108 : 2;
-                    if (hRand < 0.035) {
+                    if (hRand < 0.008) {
                         const shoreRock = palette.lowRocks[palette.lowRocks.length - 1];
                         pushObj(shoreRock, gx, gy);
                     } else if (waterVariant === 'sea' && nPatch2 > 0.26 && hRand > 0.92) {
@@ -829,12 +1226,12 @@ export async function generateBattlefieldFromZ13(targetId, aliasIds = []) {
                 sTerrain[idx] = 40;
                 sLayer[idx] = 40;
                 if (!nearSummitPeak && gx > 3 && gx < N - 3 && gy > 3 && gy < N - 3 && protectWeightAt(gx, gy) > 0.6) {
-                    if (hRand < 0.068) {
+                    if (hRand < 0.009) {
                         const rockList = e >= 8 ? palette.highRocks : palette.lowRocks;
                         pushObj(rockList[(gx * 7 + gy * 3) % rockList.length], gx, gy);
-                    } else if (sl >= 0.72 && hRand > 0.986) {
+                    } else if (sl >= 0.72 && hRand > 0.9975) {
                         pushObj('MINE_STONE', gx, gy);
-                    } else if (e >= 10 && hRand > 0.972 && hRand <= 0.986) {
+                    } else if (e >= 10 && hRand > 0.985 && hRand <= 0.9975) {
                         pushObj('DEAD_TREE', gx, gy);
                     }
                 }
@@ -901,7 +1298,7 @@ export async function generateBattlefieldFromZ13(targetId, aliasIds = []) {
                 } else if (hRand >= 0.040 && hRand < 0.075) {
                     const flPool = dw < 5.5 ? palette.wetFlora : palette.flora;
                     pushObj(flPool[(gx * 7 + gy * 13) % flPool.length], gx, gy);
-                } else if (e >= 2 && hRand >= 0.075 && hRand < 0.089) {
+                } else if (e >= 3 && hRand >= 0.075 && hRand < 0.077) {
                     const rPool = palette.lowRocks;
                     pushObj(rPool[(gx + gy * 5) % rPool.length], gx, gy);
                 }
@@ -1031,10 +1428,13 @@ if (import.meta.url.endsWith(path.basename(process.argv[1]))) {
     const args = process.argv.slice(2);
     const target = args.find((a) => !a.startsWith('--'));
     const aliasArg = args.find((a) => a.startsWith('--alias='));
+    const riverArg = args.find((a) => a.startsWith('--river='));
+    const cleanRiver = args.includes('--clean-river');
     const aliases = aliasArg ? aliasArg.slice('--alias='.length).split(',').filter(Boolean) : [];
+    const riverMode = riverArg ? riverArg.slice('--river='.length) : null;
     if (!target) {
-        console.error('用法: node tools/bake-z13-battlefield.mjs <evt_id|bf_id|city_id> [--alias=id1,id2]');
+        console.error('用法: node tools/bake-z13-battlefield.mjs <evt_id|bf_id|city_id> [--alias=id1,id2] [--river=ns] [--clean-river]');
         process.exit(1);
     }
-    await generateBattlefieldFromZ13(target, aliases);
+    await generateBattlefieldFromZ13(target, aliases, { riverMode, cleanRiver });
 }

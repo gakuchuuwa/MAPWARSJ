@@ -6,7 +6,7 @@
  *   · 海面：不再自己画——画布透明，仗就打在**战略地图的真实海面**上（海岸、海浪层、海洋生物原样），
  *     镜头平移战略地图本身；船按真实海陆绕开陆地（开局就近挑一片够大的水面）。
  *   · 飞鸟：与陆战 Scene13 同口径（animalCatalog 区系 + 成群 + fly⇄hover），盖在船之上（2026-11-20）。
- *   · 船：与战略地图同一套尺寸（strategicArmyScale × drawNaval 基准）、16 向帧、残差微旋、船帆、势力染色；
+ *   · 船：与战略地图同一套尺寸（STRATEGIC_ARMY_SCALE × drawNaval 基准）、16 向帧、残差微旋、船帆、势力染色；
  *     船尾/船头浪花直接用 NavalWakeDrawer（DE 原版浪花）。
  *   · 炮弹 / 箭 / 石弹 / 希腊火、落水水花、炮口焰：走战略地图的 ProjectileRenderer（spawnProjectileVolley naval）。
  *   · 旗舰：战略地图同款军旗（LegionFlagDrawer）；名字/兵力标签 2026-11-18 按主人令删除（与陆战一致）。
@@ -22,7 +22,7 @@ import L from 'leaflet';
 import { LegionPhalanxDrawer } from '../map/legion/LegionPhalanxDrawer';
 import { NavalWakeDrawer, type WakeProjection } from '../map/legion/NavalWakeDrawer';
 import { LegionFlagDrawer } from '../map/legion/LegionFlagDrawer';
-import { strategicArmyScale } from '../map/strategicSpriteScale';
+import { STRATEGIC_ARMY_SCALE } from '../map/strategicSpriteScale';
 import { SpriteTinter } from '../systems/tinting/SpriteTinter';
 import { FactionTintSystem } from '../systems/tinting/FactionTintSystem';
 import { TerrainSpeedSystem } from '../core/TerrainSpeedSystem';
@@ -36,6 +36,8 @@ import { navalHiddenUnitIds, navalSceneFlags } from './navalSceneState';
 import { syncTacticalWeatherAt, renderTacticalWeather, queryWeatherAt, getSeaStormWaveBoostAt, type TacticalWeatherContext } from '../map/WeatherLayer';
 import { Scene13GroundLayerGL, resolveNatureSprite, TAC_MAP_HALF_W, TAC_MAP_HALF_H } from '../ui/scene13/Scene13GroundLayerGL';
 import { drawMeleeSlashEffect } from '../ui/scene13/Scene13Render';
+import { battleLookOn, drawFarHaze } from '../ui/scene13/Scene13BattleLook';
+import { FireVeil, NIGHT_DARK, NIGHT_DARK_WET } from '../ui/scene13/Scene13FireLight';
 import { drawScene13SkillCastVfx, drawShipSkillStatusVfx, type Scene13SkillVfx, type ShipSkillStatusItem } from '../ui/scene13/Scene13SkillVfx';
 import { ensureCleanImage } from '../ui/scene13/Scene13SpriteCache';
 import { buildNavalGroundData, type NavalDecorItem } from './NavalGroundBuilder';
@@ -160,7 +162,7 @@ const NAVAL_SCENE_ZOOM = 9;
 /** drawNaval 的船体基准：baseHeight 72 / 帧框基准 64 */
 const HULL_BASE = 72 / 64;
 /** zoom 9 时 1 世界单位 = 多少屏幕 CSS 像素 */
-const U_REF = HULL_BASE * strategicArmyScale(NAVAL_SCENE_ZOOM) * getNavalShipDrawScale(undefined) / SPRITE_WS;
+const U_REF = HULL_BASE * STRATEGIC_ARMY_SCALE * getNavalShipDrawScale(undefined) / SPRITE_WS;
 /** 海陆采样格（世界单位）与外扩边（溃逃船会驶出战场矩形） */
 const LAND_CELL = 50;
 const LAND_MARGIN = 500;
@@ -202,7 +204,7 @@ const DE_EXTRA_BASE: Record<string, string> = {
     FX_WALL_DUST: '/SUCAI_FX/IMPACT_DUST/dir00/',
 };
 const DE_FX_KEYS = [
-    'FX_FIRE_SMALL', 'FX_FIRE_MEDIUM', 'FX_FIRE_LARGE',
+    'FX_FIRE_SMALL', 'FX_FIRE_MEDIUM', 'FX_FIRE_LARGE', 'FX_FIRE_TORCH',
     'FX_EXPLOSION', 'FX_PETARD', 'FX_TREBUCHET_SMOKE', 'FX_WALL_DUST',
     'PROJ_ARROW', 'PROJ_ARROW_FIRE', 'PROJ_BOLT', 'PROJ_SPEAR', 'PROJ_BALL', 'PROJ_ROCK', 'FLAMETHROWER_FLAME',
 ] as const;
@@ -337,6 +339,10 @@ export class NavalWarLayer {
     private focus: { x: number; y: number; until: number } | null = null;
     private colors: Record<NavalSide, string> = { ...DEFAULT_COLOR };
     private wallT = 0;
+    /** 夜里的火光，与陆战同一套（见 Scene13FireLight）；坐标用屏幕 CSS 像素 */
+    private readonly fireVeil = new FireVeil();
+    /** 阴天程度 0～1：风雨雾里海面没有阳光光斑 */
+    private lookOvercast = 0;
     private sfxAt: Record<string, number> = {};
     /** 海战接触交战循环音景（naval_battle_loop）的开关与静音缓冲计时（对齐陆战 Scene13WarLayer.tickContactSfx） */
     private contactSfxOn = false;
@@ -1043,7 +1049,7 @@ export class NavalWarLayer {
 
     /** 船、旗、标签、浪花的固定缩放（恒为战略 zoom 9 同大，不随战略地图 zoom 变动） */
     private mapScaleAt(): number {
-        return strategicArmyScale(NAVAL_SCENE_ZOOM);
+        return STRATEGIC_ARMY_SCALE;
     }
 
     private isWaterAt(x: number, y: number): boolean {
@@ -1572,7 +1578,7 @@ export class NavalWarLayer {
 
     // ─────────────────────────── 绘制 ───────────────────────────
 
-    private render(_dt: number): void {
+    private render(dt: number): void {
         const cv = this.canvas, ctx = this.ctx, sim = this.sim;
         if (!cv || !ctx || !sim) return;
         const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -1588,6 +1594,15 @@ export class NavalWarLayer {
             toWorld: (p) => ({ x: this.camWorldX + (p.x - vw / 2) / U_REF, y: this.camWorldY + (p.y - vh / 2) / U_REF }),
             toScreen: (p) => ({ x: vw / 2 + (p.x - this.camWorldX) * U_REF, y: vh / 2 + (p.y - this.camWorldY) * U_REF }),
         };
+        // 战场美化与陆战共用一个开关：海面有云影光斑，夜里压成深蓝、着火的船和火箭照亮四周
+        const lookOn = battleLookOn();
+        const night = lookOn && this.init?.isNightBattle === true ? Math.min(1, Math.max(0, this.wallT / 1.5)) : 0;
+        const look = lookOn ? 1 - 0.5 * night : 0;
+        this.fireVeil.begin(night > 0);
+        const wq = this.weatherQuery();
+        const sky = lookOn && wq ? queryWeatherAt(wq) : null;
+        const grey = !!sky && sky.strength >= 0.3 && !/^(HEATWAVE|GALE|FREEZE)$/.test(sky.kind);
+        this.lookOvercast = Math.min(1, Math.max(0, this.lookOvercast + (grey ? dt : -dt) / 3));
         const order = sim.ships.filter((s) => s.state !== 'sunk' && s.state !== 'fled').sort((a, b) => a.y - b.y);
         const poses = new Map<number, ShipPose>();
         for (const s of order) poses.set(s.id, this.shipPose(s, toS(s.x, s.y)));
@@ -1602,6 +1617,8 @@ export class NavalWarLayer {
             const camX = xf.ax * dpr - TAC_MAP_HALF_W * camZoom;
             const camY = xf.ay * dpr - TAC_MAP_HALF_H * camZoom;
             this.groundLayerGL.setCamera({ x: camX, y: camY, zoom: camZoom });
+            this.groundLayerGL.look = look;
+            this.groundLayerGL.overcast = this.lookOvercast;
             this.groundLayerGL.render();
         } else {
             this.drawDeSeaBackground(ctx, toS, vw, vh);
@@ -1626,7 +1643,6 @@ export class NavalWarLayer {
         }
         for (const s of order) this.drawBoardingLink(ctx, s, toS, xf.u);
         // ② 旗杆（在船后面）→ 船 → 旗面，穿插海岸树木与海礁按脚点 y 深度排序
-        const year = (window as any).game?.timeSystem?.getYear?.() ?? -999;
         const decor = this.decorItems;
         let di = 0;
         let si = 0;
@@ -1642,10 +1658,16 @@ export class NavalWarLayer {
                 ctx.restore();
             }
             this.drawShip(ctx, s, p, xf.u, mapScale);
+            if (night > 0 && s.state === 'alive') {
+                // 夜航的船尾挂一盏灯
+                const lx = p.x - Math.cos(s.heading) * p.len * 0.38, ly = p.y - Math.sin(s.heading) * p.len * 0.30 - p.len * 0.14;
+                drawDeFxFrame(ctx, 'FX_FIRE_TORCH', lx, ly, (this.wallT * 0.6 + s.id * 0.23) % 1, 0.5 * p.hs, routA);
+                this.fireVeil.add(lx, ly + p.len * 0.12, p.len * 1.15, 0.62 * routA, s.id);
+            }
             if (showFlag) {
                 ctx.save();
                 ctx.globalAlpha *= routA;
-                LegionFlagDrawer.drawFlag(ctx, { x: p.x, y: p.y }, 0, flagScale, Date.now() + s.id * 180, s.factionId || 'panshu', year);
+                LegionFlagDrawer.drawFlag(ctx, { x: p.x, y: p.y }, 0, flagScale, Date.now() + s.id * 180, s.factionId || 'panshu', this.init?.battleYear ?? undefined);
                 ctx.restore();
             }
         };
@@ -1690,7 +1712,7 @@ export class NavalWarLayer {
         for (const s of order) this.drawShipBadge(ctx, s, poses.get(s.id)!, mapScale);
         drawShipSkillStatusVfx(ctx, this.collectShipSkillStatus(order, poses), vfxNow * 0.001);
         // ②.5 夜战滤镜（半透明冷蓝夜幕，连同下层 glCanvas 海面与本层战船一并压暗；叠暗色天气时略浅防黑成一团）
-        if (this.init?.isNightBattle === true) {
+        if (!lookOn && this.init?.isNightBattle === true) {
             const w = this.init?.weatherKind ?? null;
             const isDarkWeather =
                 w === 'SEA_STORM' || w === 'MONSOON_SQUALL' || w === 'DRIZZLE_MIST' ||
@@ -1704,10 +1726,14 @@ export class NavalWarLayer {
             ctx.restore();
         }
         // ③ 天气：与陆战战术模式同一套整屏雨雪雾（WeatherLayer.renderTactical），盖在船上面
-        const wq = this.weatherQuery();
         if (wq) {
             ctx.setTransform(1, 0, 0, 1, 0, 0);
             try { renderTacticalWeather(ctx, cw, ch, wq); } catch { /* 天气失败不影响海战 */ }
+        }
+        if (look) {
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            drawFarHaze(ctx, cw, ch, true, look);
+            this.fireVeil.draw(ctx, { scale: dpr, ox: 0, oy: 0 }, this.wallT, night, NIGHT_DARK + (NIGHT_DARK_WET - NIGHT_DARK) * this.lookOvercast, 0);
         }
         // ④ 风向罗盘（右上，屏幕坐标）
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1987,6 +2013,7 @@ export class NavalWarLayer {
                 const vis = pr.arrowVisual ?? 'arrow';
                 if (vis === 'fire' && getDeFx('PROJ_ARROW_FIRE')) {
                     drawDeFxFrame(ctx, 'PROJ_ARROW_FIRE', x, y, p, baseScale * 1.9, 1, angle + Math.PI / 2, 0);
+                    this.fireVeil.add(x, y, 60 * u, 0.6, pr.x0);
                 } else if (vis === 'bolt' && getDeFx('PROJ_BOLT')) {
                     drawDeFxFrame(ctx, 'PROJ_BOLT', x, y, p, baseScale * 1.55, 1, angle, 0);
                 } else {
@@ -2002,6 +2029,7 @@ export class NavalWarLayer {
             } else if (pr.kind === 'trebuchet') {
                 drawDeFxFrame(ctx, 'PROJ_ROCK', x, y, (p * 2) % 1, baseScale * 1.35, 1, angle);
             } else if (pr.kind === 'greekfire') {
+                this.fireVeil.add(x, y, 130 * u, 1, pr.x0);
                 for (let k = 0; k < 3; k++) {
                     const pk = Math.max(0, Math.min(1, p - k * 0.06));
                     const gx = s0.x + dx * pk;
@@ -2046,11 +2074,14 @@ export class NavalWarLayer {
             const arr: HTMLImageElement[] = set[anim] ?? set.IDLE ?? [];
             const raw = arr[p.dir] || arr[0];
             if (raw && raw.complete && raw.naturalWidth > 0) {
-                const img = (SpriteTinter.getTintedSprite(raw, s.factionId) ?? raw) as CanvasImageSource;
+                const tinted = SpriteTinter.getTintedSprite(raw, s.factionId);
+                const img = tinted as CanvasImageSource;
+                // 借来顶上的图按它自己的帧框切（见 LegionPhalanxDrawer.borrowedFrame）
+                const borrowed = LegionPhalanxDrawer.borrowedFrame(raw, tinted);
                 const dyn = set.dyn?.[anim] ?? set.dyn?.IDLE;
                 // 战船是 16 向素材：帧框键就是 16 向下标；通用沉船动画（SHIP_SINK_*）为单向，兜底取 '0'
-                const meta = dyn?.dirs ? (dyn.dirs[String(p.dir)] ?? dyn.dirs['0']) : undefined;
-                const frames = dyn?.frames ?? Math.max(1, Math.round(raw.naturalWidth / raw.naturalHeight));
+                const meta = borrowed?.box ?? (dyn?.dirs ? (dyn.dirs[String(p.dir)] ?? dyn.dirs['0']) : undefined);
+                const frames = borrowed?.frames ?? dyn?.frames ?? Math.max(1, Math.round(raw.naturalWidth / raw.naturalHeight));
                 let fi: number;
                 if (useDeath) fi = Math.min(frames - 1, Math.floor(sinkT / (frames <= 12 ? 0.25 : 0.15)));
                 else fi = Math.floor((this.wallT + s.id * 0.13) * frames / 1.5) % frames;
@@ -2062,7 +2093,7 @@ export class NavalWarLayer {
                 if (meta) {
                     ctx.drawImage(img, fi * meta.fw, 0, meta.fw, meta.fh, -meta.hx * hs, -meta.hy * hs, meta.fw * hs, meta.fh * hs);
                     if (!useDeath) {
-                        const sails = buildSailLayers(s.shipKey, p.dir, hs, LegionPhalanxDrawer.sailGroupOf(s.factionId));
+                        const sails = buildSailLayers(s.shipKey, borrowed?.dir ?? p.dir, hs, LegionPhalanxDrawer.sailGroupOf(s.factionId));
                         if (sails) for (const sl of sails) ctx.drawImage(sl.img, sl.ox, sl.oy, sl.w, sl.h);
                     }
                 } else {
@@ -2126,6 +2157,7 @@ export class NavalWarLayer {
             const phase = ((this.wallT * 0.55 + s.id * 0.17 + i * 0.29) % 1);
             drawDeFxFrame(ctx, key, px + dx * u, py + dy * u, phase, fireScale, 0.95 * alpha);
         }
+        this.fireVeil.add(px, py - 12 * u, (s.role === 'flag' ? 330 : 240) * u, 1.15 * alpha, s.id);
     }
 
     private drawBubbles(ctx: CanvasRenderingContext2D, px: number, py: number, t: number, u: number): void {
@@ -2195,12 +2227,14 @@ export class NavalWarLayer {
                     const k = Math.min(1, f.t / dur);
                     const aim = toS(f.tx, f.ty);
                     const rot = Math.atan2(aim.y - py, aim.x - px);
+                    this.fireVeil.add(px, py, 130 * u, 1 - k);
                     NavalFxSprites.draw(ctx, 'CANNON_MUZZLE', px, py, k, mapScale, rot);
                     break;
                 }
                 case 'deImpact': {
                     const k = Math.min(1, f.t / f.dur);
                     drawDeFxFrame(ctx, f.key, px, py - 8 * u, k, fxScale * f.scale, 0.95);
+                    if (/FLAME|EXPLOSION|PETARD/.test(f.key)) this.fireVeil.add(px, py - 8 * u, 130 * u, 1 - k);
                     break;
                 }
                 case 'boom': {
@@ -2212,6 +2246,7 @@ export class NavalWarLayer {
                         const ek = k / 0.55;
                         const key = f.big ? 'FX_PETARD' : 'FX_EXPLOSION';
                         drawDeFxFrame(ctx, key, px, py - 8 * u, ek, fxScale * (f.big ? 1.15 : 0.78), 0.95);
+                        this.fireVeil.add(px, py - 8 * u, (f.big ? 300 : 180) * u, 1.4 * (1 - ek));
                     }
                     drawDeFxFrame(ctx, 'FX_TREBUCHET_SMOKE', px, py - 12 * u - k * 24 * u, k, fxScale * (f.big ? 1.25 : 0.8), fade * 0.85);
                     break;

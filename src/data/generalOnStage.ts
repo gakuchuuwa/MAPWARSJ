@@ -1,3 +1,4 @@
+import { eventGeneralById } from './chronicle/EventGenerals';
 /**
  * 武将在不在场（剧本模式按生卒年闸门）—— 🔴 [2026-10-16 主人定]
  *
@@ -179,7 +180,10 @@ export function getCentenarianStageWindow(generalId: string): { from: number; to
 
 function rawCentenarianStageWindow(generalId: string): { from: number; to: number } | null {
     const life = GENERAL_LIFE_YEARS[generalId];
-    if (!life) return null;
+    if (!life) {
+        const entry = eventGeneralById.get(generalId);
+        return entry ? { from: entry.from, to: entry.to } : null;
+    }
     const debut = getGeneralDebutYear(generalId);
     if (debut == null) return null;
     return { from: debut, to: Math.max(debut, life.death) };

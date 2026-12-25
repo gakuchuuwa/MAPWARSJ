@@ -48,7 +48,8 @@ const ownerAt = (cityId: string, year: number, fallback: string): string => {
 };
 const rows: unknown[] = [];
 for (const ev of CHRONICLE_MAINLINE) {
-    const b = ev.battle!;
+    const b = ev.battle;
+    if (!b) continue;   // 主线里有不打仗的事件
     const inBatch = ev.chapter?.act === ACT && ev.chapter.no >= FROM && ev.chapter.no <= TO;
     if (inBatch) {
         const lead = gen.get(ev.leadGeneralId);

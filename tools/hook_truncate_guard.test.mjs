@@ -28,7 +28,7 @@ const cases = [
   ['⑧新建文件随便写',                          'Write', 'src/__nope__.ts', 1, 0],
   ['⑨Edit 不在射程',                           'Edit',  MAIN,  1,         0],
   ['⑩scratch 豁免(相对路径)',                  'Write', 'scratch/portrait_adjust_0819.ts', 1, 0],
-  ['⑪scratch 豁免(绝对路径)',                  'Write', 'C:/MAPWARSJ/scratch/portrait_adjust_0819.ts', 1, 0],
+  ['⑪scratch 豁免(绝对路径)',                  'Write', 'D:/MAPWARSJ/scratch/portrait_adjust_0819.ts', 1, 0],
   ['⑫清空文件也要拦',                          'Write', MAIN,  0,         2],
 ];
 let bad = 0;

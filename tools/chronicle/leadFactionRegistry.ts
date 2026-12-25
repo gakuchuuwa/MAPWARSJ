@@ -29,7 +29,6 @@ export interface LeadFactionRegistryEntry {
 
 /**
  * 现库档案势 ≠ leadFactionId（0142 已改回叙拉古本体清项）。
- * 其余第30轮联席点名违史（0876／2278）标「待纠非易帜」；
  * 其余暂挂「易帜直属」并注明「待 BB 逐条复核」，BB 驳回即改 kind 或删 leadFactionId。
  */
 export const LEAD_FACTION_REGISTRY: readonly LeadFactionRegistryEntry[] = [
@@ -80,15 +79,6 @@ export const LEAD_FACTION_REGISTRY: readonly LeadFactionRegistryEntry[] = [
         bbSign: '第29轮BB定案·待第30轮复核',
     },
     {
-        eventId: 'evt_0793',
-        archiveFactionId: 'sunwu_d',
-        leadFactionId: 'han_d',
-        coalitionKind: '易帜直属',
-        yearAffiliation: '191 孙坚讨董时尚以汉臣／联军汉旗',
-        armyCommanded: '讨董联军中孙坚部（汉旗）',
-        bbSign: '第29轮BB定案·待第30轮复核',
-    },
-    {
         eventId: 'evt_0795',
         archiveFactionId: 'lvbu',
         leadFactionId: 'han_d',
@@ -98,31 +88,13 @@ export const LEAD_FACTION_REGISTRY: readonly LeadFactionRegistryEntry[] = [
         bbSign: '第29轮BB定案·待第30轮复核',
     },
     {
-        eventId: 'evt_0876',
-        archiveFactionId: 'paermila',
-        leadFactionId: 'luoma_diguo',
-        coalitionKind: '待纠非易帜',
-        yearAffiliation: '待纠：261 奥登纳图斯领帕尔米拉军，非罗马帝国直属编制',
-        armyCommanded: '待纠：帕尔米拉本国军',
-        bbSign: '第30轮联席P0待改回paermila',
-    },
-    {
         eventId: 'evt_1919',
         archiveFactionId: 'yuan_d',
         leadFactionId: 'menggu_d',
         coalitionKind: '易帜直属',
         yearAffiliation: '1259 忽必烈尚以大蒙古国号／旗号征宋',
         armyCommanded: '蒙古军（忽必烈部）',
-        bbSign: '第29轮BB定案·待第30轮复核',
-    },
-    {
-        eventId: 'evt_2278',
-        archiveFactionId: 'joseon',
-        leadFactionId: 'ming_d',
-        coalitionKind: '待纠非易帜',
-        yearAffiliation: '待纠：1598 露梁为明鲜联军，李舜臣领朝鲜水师非大明直属',
-        armyCommanded: '待纠：朝鲜水师为主（明水师另有提督）',
-        bbSign: '第30轮联席P0待去ming_d冒挂',
+        bbSign: '第29轮BB定案·2026-12-18 CC复核：元朝1271年才建号',
     },
     {
         eventId: 'evt_2431',
@@ -131,7 +103,7 @@ export const LEAD_FACTION_REGISTRY: readonly LeadFactionRegistryEntry[] = [
         coalitionKind: '易帜直属',
         yearAffiliation: '1755 阿睦尔撒纳以清军编制征准噶尔',
         armyCommanded: '清军（阿睦尔撒纳所部）',
-        bbSign: '第29轮BB定案·待第30轮复核',
+        bbSign: '第29轮BB定案·2026-12-18 CC复核：1755 授定边左副将军随班第西征',
     },
     // ── 2026-11-28 UU813：BB §1.5 第1至2幕净化 4 条易帜直属 ──
     {

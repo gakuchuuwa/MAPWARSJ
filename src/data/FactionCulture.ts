@@ -8,6 +8,45 @@
 import type { BuildingStyle } from './cities_v2';
 
 export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly [number, BuildingStyle])[]> = {
+    // [2026-12-22] 补登漏掉的势力：取武将所在据点的风格
+    "zhao_shi": 'CENTRAL',
+    "song_guo": 'CENTRAL',
+    "cai_guo": 'CENTRAL',
+    "cao_guo": 'CENTRAL',
+    "chen_gui": 'CENTRAL',
+    "chenjing_jun": 'CENTRAL',
+    "dengfeng_jun": 'CENTRAL',
+    "fei_yi": 'CENTRAL',
+    "hua_shi": 'CENTRAL',
+    "ju_guo": 'CENTRAL',
+    "pangmeng_jun": 'CENTRAL',
+    "qi_guo_chunqiu": 'CENTRAL',
+    "suling_jun": 'CENTRAL',
+    "tan_guo": 'CENTRAL',
+    "yang_hu": 'CENTRAL',
+    "zheng_guo": 'CENTRAL',
+    "wei_shi": 'WEI',
+    "dai_chenyu": 'WEI',
+    "dai_zhaojia": 'WEI',
+    "fan_shi": 'WEI',
+    "lufang_han": 'WEI',
+    "wuzhong": 'WEI',
+    "xiwei": 'WEI',
+    "zhao_liusui": 'WEI',
+    "zhonghang_shi": 'WEI',
+    "baiyue": 'HUGUANG',
+    "buyang_jun": 'HUGUANG',
+    "hulan_jun": 'HUGUANG',
+    "liubei_jun": 'HUGUANG',
+    "qinfeng_chu": 'HUGUANG',
+    "zhangying_jun": 'JIANGNAN',
+    "xuchang_yijun": 'JIANGNAN',
+    "gumo": 'WESTERN',
+    "zhenggong_jun": 'BASHU',
+    "jiaozhi_yijun": 'VIETNAMESE',   // 交趾、九真义军
+    "jiuzhen_yijun": 'VIETNAMESE',   // 交趾、九真义军
+    "zhuda_jun": 'VIETNAMESE',   // 交趾、九真义军
+    "lianglong_jun": 'VIETNAMESE',   // 交趾、九真义军
     "barakzai_afghan": 'PERSIAN',   // 巴拉克宰
     "zand_dynasty": 'PERSIAN',   // 赞德
     "aizu_ashina": 'JAPAN',   // 芦名家
@@ -71,11 +110,13 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "macedon_royal": 'MACEDONIAN',   // 马其顿王军
     "naxos": 'GREECE',   // 纳克索斯
     "phokis": 'GREECE',   // 福基斯
+    "etruria": 'LATIN',
     "wuguobu": 'NORTHEAST',   // 五国部
     "balti": 'TIBET',   // 巴尔蒂
     "zhenghe_yijun": 'HUGUANG',   // 头陀军
     "desheng": 'HUGUANG',   // 德胜
     "zhangchu": 'CENTRAL',   // 张楚
+    "wei_jiu": 'WEI',   // 魏王咎
     "pattani": 'MALAY',   // 北大年
     "kilwa": 'ORIE',   // 基尔瓦苏丹国
     "mombasa": 'ORIE',   // 蒙巴萨苏丹国
@@ -322,6 +363,7 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "xinluo": 'KOREA',   // 新罗
     "ashikaga": 'JAPAN',   // 室町
     "yamato": 'JAPAN',   // 大和
+    "riben": 'JAPAN',   // 日本
     "rouran": 'MONGOL',   // 柔然
     "baiji": 'KOREA',   // 百济
     "tubo": 'TIBET',   // 吐蕃
@@ -709,7 +751,9 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "da_yan": 'WEI',   // 大燕
     "hou_liang": 'CENTRAL',   // 朱梁
     "han_zhao": 'WEI',   // 汉赵
-    "dongjin": 'JIANGNAN',   // 司马晋
+    "dongjin": 'JIANGNAN',   // 东晋
+    "xijin": 'JIANGNAN',   // 西晋
+    "jiangdong": 'JIANGNAN',   // 江东
     "nan_liang": 'JIANGNAN',   // 萧梁
     "hou_qin": 'CENTRAL',   // 姚秦
     "yiqu": 'HEXI',   // 义渠
@@ -915,6 +959,29 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "yudan_xiongnu": 'MONGOL',
     "shifa_rouran": 'MONGOL',
     "maoyi": 'MALAY',
+    // 2026-12-13 第一段中国新增势力补文化（按都城据点文化），三字以上名走文化符号旗、军团按此文化
+    "dali_rong": 'CENTRAL',   // 大荔戎（都同州）
+    "kunming_yi": 'BASHU',   // 昆明夷（都叶榆）
+    "lizhong_man": 'BASHU',   // 澧中蛮（都慈利）
+    "yizhou_yi": 'BASHU',   // 益州诸夷（都滇池）
+    "gija_joseon": 'KOREA',   // 箕氏朝鲜（都平壤）
+    "franks_tribes": 'FRANKS',   // 法兰克诸部
+    "burgundian_tribes": 'BURGUNDIANS',   // 勃艮第诸部
+    // 2026-12-23 补齐剩余 12 家中国编年史势力文化归属
+    "nanzhong_yijun": 'BASHU',   // 南中（蜀汉南中诸郡）
+    "yizhou_mu": 'BASHU',   // 益州（刘焉/刘璋）
+    "zhou_wang": 'CENTRAL',   // 周王室
+    "dongzhou_guo": 'CENTRAL',   // 东周国
+    "wei_guo": 'CENTRAL',   // 卫国
+    "luan_shi": 'CENTRAL',   // 栾氏（晋卿，归中原）
+    "zhi_shi": 'CENTRAL',   // 智氏（晋卿，归中原）
+    "han_xin": 'CENTRAL',   // 韩王信国
+    "dongxian_jun": 'CENTRAL',   // 海西（董宪，东海郡）
+    "xu_guo": 'CENTRAL',   // 徐国（淮河下游徐淮古国）
+    "liuyao_jun": 'JIANGNAN',   // 刘繇军（扬州刺史，治曲阿）
+    "vitalien": 'SAXONS',   // 粮食兄弟会
+    "gaekwad": 'GURJARAS',   // 盖克瓦德
+    "chen_nan": 'JIANGNAN',   // 南陈（建康）
 };
 
 /** 势力在某年的文化；年份未知取第一段 */

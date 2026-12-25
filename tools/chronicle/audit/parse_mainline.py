@@ -3,7 +3,7 @@
 """解析 ChronicleMainline.generated.ts -> JSON 便于审核。"""
 import json, re, sys, os, collections
 
-ROOT = r"C:\MAPWARSJ"
+ROOT = r"D:\MAPWARSJ"
 GEN = os.path.join(ROOT, r"src\data\chronicle\ChronicleMainline.generated.ts")
 OUT = os.path.join(ROOT, r"tools\chronicle\audit\mainline_parsed.json")
 

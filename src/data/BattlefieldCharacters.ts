@@ -1,3 +1,5 @@
+import { WORLD_ATOM_BATTLEFIELD_CHARS } from './chronicle/WorldAtomBattlefieldChars.generated';
+
 /**
  * 战场人物 —— 🔴 [2026-09-19 主人定] 「缺少的人物，做成战场人物。人物和战场点绑定。」
  *
@@ -66,7 +68,7 @@ export const BATTLEFIELD_CHARACTERS: Readonly<Record<string, BattlefieldCharacte
     bfe_cb_caowei_2: { generalId: 'bfe_cb_caowei_2', generalName: '朱光', factionId: 'caowei', portrait: '/assets/WEI/bfe_cb_caowei_2.webp', note: '🔴 [经典战导入] 皖城之战敌方主将' },
     bfe_cb_han_d_1: { generalId: 'bfe_cb_han_d_1', generalName: '王朗', factionId: 'han_d', portrait: '/assets/CENTRAL/bfe_cb_han_d_1.webp', note: '🔴 [经典战导入] 会稽之战敌方主将' },
     bfe_cb_baibo_2: { generalId: 'bfe_cb_baibo_2', generalName: '赵弘', factionId: 'baibo', portrait: '/assets/WEI/bfe_cb_baibo_2.webp', note: '🔴 [经典战导入] 宛城之战敌方主将' },
-    bfe_cb_shanshan_1: { generalId: 'bfe_cb_shanshan_1', generalName: '广', factionId: 'shanshan', portrait: '/assets/WESTERN/bfe_cb_shanshan_1.webp', note: '🔴 [经典战导入] 鄯善之战敌方主将' },
+    bfe_cb_shanshan_1: { generalId: 'bfe_cb_shanshan_1', generalName: '国王广', factionId: 'shanshan', portrait: '/assets/WESTERN/bfe_cb_shanshan_1.webp', note: '🔴 [经典战导入] 鄯善之战敌方主将' },
     bfe_cb_chagatai_1: { generalId: 'bfe_cb_chagatai_1', generalName: '安得', factionId: 'chagatai', portrait: '/assets/WESTERN/bfe_cb_chagatai_1.webp', note: '🔴 [经典战导入] 车师之战敌方主将' },
     bfe_cb_luoma_diguo_7: { generalId: 'bfe_cb_luoma_diguo_7', generalName: '凯里亚利斯', factionId: 'luoma_diguo', portrait: '/assets/ROMA/bfe_cb_luoma_diguo_7.webp', note: '🔴 [经典战导入] 卡斯特拉韦特拉之战敌方主将' },
     bfe_cb_qi_2: { generalId: 'bfe_cb_qi_2', generalName: '费邑', factionId: 'qi_zhangbu', portrait: '/assets/CENTRAL/bfe_cb_qi_2.webp', note: '🔴 [经典战导入] 祝阿之战敌方主将' },
@@ -88,21 +90,19 @@ export const BATTLEFIELD_CHARACTERS: Readonly<Record<string, BattlefieldCharacte
     bfe_cb_menggu_d_2: { generalId: 'bfe_cb_menggu_d_2', generalName: '塔尔吉', factionId: 'menggu_d', portrait: '/assets/MONGOL/bfe_cb_menggu_d_2.webp', note: '🔴 [经典战导入] 德里之战敌方主将' },
     bfe_cb_menggu_d_1: { generalId: 'bfe_cb_menggu_d_1', generalName: '朵儿伯朵黑申', factionId: 'menggu_d', portrait: '/assets/MONGOL/bfe_cb_menggu_d_1.webp', note: '🔴 [经典战导入] 木尔坦之战敌方主将' },
     bfe_cb_heishi_1: { generalId: 'bfe_cb_heishi_1', generalName: '平维盛', factionId: 'heishi', portrait: '/assets/JAPAN/bfe_cb_heishi_1.webp', note: '🔴 [经典战导入] 富士川之战敌方主将' },
-    bfe_cb_tahirid_2: { generalId: 'bfe_cb_tahirid_2', generalName: '易卜拉欣·伊利亚斯', factionId: 'tahirid', portrait: '/assets/SASANIAN/bfe_cb_tahirid_2.webp', note: '🔴 [经典战导入] 赫拉特之战敌方主将' },
+    bfe_cb_tahirid_2: { generalId: 'bfe_cb_tahirid_2', generalName: '易卜拉欣伊利亚斯', factionId: 'tahirid', portrait: '/assets/SASANIAN/bfe_cb_tahirid_2.webp', note: '🔴 [经典战导入] 赫拉特之战敌方主将' },
     bfe_cb_dalriada_1: { generalId: 'bfe_cb_dalriada_1', generalName: '敦加尔', factionId: 'dalriada', portrait: '/assets/CELTS/bfe_cb_dalriada_1.webp', note: '🔴 [经典战导入] 邓哈芬之战敌方主将' },
     bfe_cb_tubo_1: { generalId: 'bfe_cb_tubo_1', generalName: '跋地设', factionId: 'tubo', portrait: '/assets/TIBET/bfe_cb_tubo_1.webp', note: '🔴 [经典战导入] 烽子山之战敌方主将' },
     bfe_cb_tujue_1: { generalId: 'bfe_cb_tujue_1', generalName: '欲谷设', factionId: 'tujue', portrait: '/assets/MONGOL/bfe_cb_tujue_1.webp', note: '🔴 [经典战导入] 马鬣山之战敌方主将' },
     bfe_cb_sashan_1: { generalId: 'bfe_cb_sashan_1', generalName: '斯姆巴特', factionId: 'sashan', portrait: '/assets/SASANIAN/bfe_cb_sashan_1.webp', note: '🔴 [经典战导入] 吉兰之战敌方主将' },
     bfe_cb_tufa_d_1: { generalId: 'bfe_cb_tufa_d_1', generalName: '秃发虎台', factionId: 'tufa_d', portrait: '/assets/XIANBEI/bfe_cb_tufa_d_1.webp', note: '🔴 [经典战导入] 乐都之战敌方主将' },
     bfe_cb_aizu_ashina_1: { generalId: 'bfe_cb_aizu_ashina_1', generalName: '芦名盛氏', factionId: 'aizu_ashina', portrait: '/assets/JAPAN/bfe_cb_aizu_ashina_1.webp', note: '🔴 [经典战导入] 芦名家名将：会津战国大名、芦名氏第十六代当主' },
-    bfe_cb_wei_1: { generalId: 'bfe_cb_wei_1', generalName: '公孙喜', factionId: 'wei', portrait: '/assets/WEI/bfe_cb_wei_1.webp', note: '🔴 [经典战导入] 伊阙之战敌方主将' },
     bfe_cb_luoma_diguo_2: { generalId: 'bfe_cb_luoma_diguo_2', generalName: '登塔图斯', factionId: 'luoma_gongheguo', portrait: '/assets/ROMA/bfe_cb_luoma_diguo_2.webp', note: '🔴 [经典战导入] 贝内文图姆之战敌方主将' },
     bfe_cb_luoma_diguo_1: { generalId: 'bfe_cb_luoma_diguo_1', generalName: '德西乌斯', factionId: 'luoma_gongheguo', portrait: '/assets/ROMA/bfe_cb_luoma_diguo_1.webp', note: '🔴 [经典战导入] 阿斯库路姆之战敌方主将' },
     bfe_cb_seleisi_1: { generalId: 'bfe_cb_seleisi_1', generalName: '利西马科斯', factionId: 'seleisi', portrait: '/assets/THRACIAN/bfe_cb_seleisi_1.webp', note: '🔴 [经典战导入] 库鲁佩迪安之战敌方主将' },
     bfe_cb_kaliya_1: { generalId: 'bfe_cb_kaliya_1', generalName: '摩索拉斯', factionId: 'kaliya', portrait: '/assets/GREECE/bfe_cb_kaliya_1.webp', note: '🔴 [经典战导入] 基奥斯之战敌方主将' },
     bfe_cb_xila_1: { generalId: 'bfe_cb_xila_1', generalName: '安提奥库斯', factionId: 'xila', portrait: '/assets/ATHENIANS/bfe_cb_xila_1.webp', note: '🔴 [经典战导入] 诺提姆之战敌方主将' },
-    bfe_cb_wu_1: { generalId: 'bfe_cb_wu_1', generalName: '阖闾', factionId: 'wu', portrait: '/assets/JIANGNAN/bfe_cb_wu_1.webp', note: '🔴 [经典战导入] 槜李之战敌方主将' },
-    bfe_cb_qi_1: { generalId: 'bfe_cb_qi_1', generalName: '国书', factionId: 'jiangqi', portrait: '/assets/CENTRAL/bfe_cb_qi_1.webp', note: '🔴 [经典战导入] 艾陵之战敌方主将' },
+    // 🔴 [2026-12-14] 阖闾 bfe_cb_wu_1、国书 bfe_cb_qi_1 已升级为正式据点武将（战争事件目录 1–13 号），本表不再保留
     bfe_cb_aiji_1: { generalId: 'bfe_cb_aiji_1', generalName: '尼科二世', factionId: 'aiji', portrait: '/assets/ORIE/bfe_cb_aiji_1.webp', note: '🔴 [经典战导入] 卡基米什之战敌方主将' },
     bfe_cb_qin_1: { generalId: 'bfe_cb_qin_1', generalName: '孟明视', factionId: 'qin', portrait: '/assets/CENTRAL/bfe_cb_qin_1.webp', note: '🔴 [经典战导入] 殽之战敌方主将' },
     bfe_cb_jialedi_1: { generalId: 'bfe_cb_jialedi_1', generalName: '米罗达巴拉旦', factionId: 'jialedi', portrait: '/assets/ORIE/bfe_cb_jialedi_1.webp', note: '🔴 [经典战导入] 巴比伦之战敌方主将' },
@@ -126,19 +126,22 @@ export const BATTLEFIELD_CHARACTERS: Readonly<Record<string, BattlefieldCharacte
     //    配据点＋势力＋时代＋名将/普将＋精锐 T0–T4，立绘留空），本表不再保留他们的条目。
 };
 
-/** 按 id 取战场人物（查不到返回 null） */
+/** 按 id 取战场人物（查不到返回 null；含世界推演原子补将） */
 export function getBattlefieldCharacter(generalId: string): BattlefieldCharacter | null {
-    return BATTLEFIELD_CHARACTERS[generalId] ?? null;
+    return BATTLEFIELD_CHARACTERS[generalId] ?? WORLD_ATOM_BATTLEFIELD_CHARS[generalId] ?? null;
 }
 
 /** 某位人物是不是「只在场战上出现的人」（不参与城池掷将） */
 export function isBattlefieldCharacter(generalId: string): boolean {
-    return Object.prototype.hasOwnProperty.call(BATTLEFIELD_CHARACTERS, generalId);
+    return (
+        Object.prototype.hasOwnProperty.call(BATTLEFIELD_CHARACTERS, generalId) ||
+        Object.prototype.hasOwnProperty.call(WORLD_ATOM_BATTLEFIELD_CHARS, generalId)
+    );
 }
 
 /** 取全部战场人物（编辑器下拉用，按名字排序） */
 export function getAllBattlefieldCharacters(): BattlefieldCharacter[] {
-    return Object.values(BATTLEFIELD_CHARACTERS)
+    return [...Object.values(BATTLEFIELD_CHARACTERS), ...Object.values(WORLD_ATOM_BATTLEFIELD_CHARS)]
         .slice()
         .sort((a, b) => a.generalName.localeCompare(b.generalName, 'zh'));
 }

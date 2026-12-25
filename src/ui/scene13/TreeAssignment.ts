@@ -24,7 +24,7 @@
  */
 
 /** 季节：春0 / 夏1 / 秋2 / 冬3（与 TimeSystem 的四季 1:1） */
-import { hasWorldBaseData, queryBaseTile } from './WorldBaseMap';
+import { hasWorldBaseData, isMudGroundAt, queryBaseTile } from './WorldBaseMap';
 
 export type TreeSeason = 0 | 1 | 2 | 3;
 
@@ -243,12 +243,25 @@ const REGION_TREES: readonly RegionTree[] = [
     //    圣多明各掉回巴西木。古巴的标志树是王棕（国树），整个加勒比的优势景观木本就是棕榈。
     { box: [15.0, 27.0, -90.0, -60.0], bases: ['gr6', 'fo2', 'ds4', 'ds3', 'grs', 'gr2', 'for'],
       tree: 'PALM', why: '加勒比岛屿 —— 棕榈（古巴王棕）' },
-    // 城池表里美洲只有 6 座，全在中南美；北美东部一座都没有，所以那棵大树给中美高原。
+    { box: [10.0, 15.0, -64.0, -59.0], bases: ['gr6', 'fo2', 'ds4', 'ds3', 'grs', 'gr2', 'for'],
+      tree: 'PALM', why: '小安的列斯南段 —— 棕榈' },
+    // [2026-12-24] 百慕大底图 gr6 掉回茂竹；岛上特有的是百慕大棕榈。
+    { box: [31.0, 34.0, -67.0, -62.0], tree: 'PALM', why: '百慕大 —— 特有棕榈' },
+    // [2026-12-24] 太平洋诸岛（夏威夷、大溪地、汤加、波纳佩）掉回茂竹/巴西木；椰子才是这些岛的景观树。
+    { box: [-28.0, 30.0, -180.0, -120.0], tree: 'PALM', why: '波利尼西亚 —— 椰子' },
+    { box: [-28.0, 15.0, 155.0, 180.0], tree: 'PALM', why: '密克罗尼西亚/美拉尼西亚 —— 椰子' },
+    { box: [-24.0, -3.0, 54.0, 64.0], tree: 'PALM', why: '马斯克林/塞舌尔 —— 特有棕榈与椰子' },
+    // [2026-12-24] 魁北克底图是针叶林地，掉回默认的亚洲松；北美北方针叶林的优势种是云杉。
+    { box: [44.0, 72.0, -170.0, -52.0], bases: ['underbrush_leaves', 'gravel_default'],
+      tree: 'SPRUCE', why: '北美北方针叶林 —— 云杉' },
+    // 半干旱高原先单列，中美其余地方才给那棵阔叶大树。
     // 墨西哥高原：半干旱仙人掌/龙舌兰（阿兹特克），不是温带橡树
     { box: [17.0, 24.0, -107.0, -96.0], bases: ['for', 'ds3', 'ds4', 'gr2', 'grs', 'gr5', 'gr7', 'gr3'],
       tree: 'CACTUS', why: '墨西哥高原 —— 半干旱仙人掌/龙舌兰' },
     { box: [2.0, 24.0, -106.0, -70.0], bases: ['ds3', 'ds4', 'ds2', 'gr2', 'grs', 'gr5', 'gr7', 'gr3', 'for'],
       tree: 'SCENARIO_TREE_J', why: '中美/安第斯北高原 —— 阔叶大树（for 也覆盖，哥伦比亚热带山地别长温带橡树）' },
+    { box: [7.0, 24.0, -106.0, -77.0], bases: ['gr6'],
+      tree: 'SCENARIO_TREE_J', why: '尤卡坦/中美雨林 —— 阔叶大树，不是茂竹' },
     // 北界必须到 2°N 接上中美框：库斯科在 -13.5，卡在 -20 会掉进两框中间的空隙，
     // 落到底图默认的亚洲松——秘鲁高原长亚洲松是硬伤。
     { box: [-56.0, 2.0, -82.0, -53.0],
@@ -373,7 +386,8 @@ function pickTreeByBuildingStyle(q: TreeQuery): string | undefined {
         return 'WILLOW';
     }
     if (sub === 'JIANGNAN' || sub === 'HUGUANG') {
-        return (q.lat >= 28.0 && (baseForBiome === 'gr4' || baseForBiome === 'qs2' || baseForBiome === 'sh4'))
+        // 水田一带主底图已改草地，是不是水乡要看当地气候图
+        return (q.lat >= 28.0 && (baseForBiome === 'gr4' || baseForBiome === 'qs2' || baseForBiome === 'sh4' || isMudGroundAt(q.lat, q.lng)))
             ? 'WILLOW'
             : (q.lat < 25.5 ? 'LUSH_BAMBOO' : 'BAMBOO');
     }
@@ -407,6 +421,10 @@ function pickTreeByBuildingStyle(q: TreeQuery): string | undefined {
     if (sub === 'INDIA' || sub === 'MUGHAL' || sub === 'INDI') return 'WAX_PALM';
 
     // ── 波斯 / 中东 / 非洲 / 美洲 / 欧洲 ──
+    // 海外据点（欧洲人在美洲、非洲、印度、南洋的城）地面照当地，树也照当地：按地区表挑，不长欧洲橡树、橄榄
+    if (/^(WEST|FRANKS|GERMANIC|BRITONS|MEDI|LATIN|SPANISH|PORTUGUESE)$/.test(sub) && (Math.abs(q.lat) < 28 || q.lng < -20)) return undefined;
+    // 安第斯东坡与加勒比岸的丛林不长智利南洋杉
+    if ((sub === 'INCA' || sub === 'MUISCA') && baseForBiome === 'gr6') return undefined;
     if (sub === 'PERSIAN' || sub === 'SASANIAN' || sub === 'ACHAEMENIDS') {
         // 🔴 [2026-10-21 主人令「沙子里面长树，这对吗，看看DE是如何设计的」]
         //    旧逻辑 `lat >= 33 或非沙底 → PINE` 把寒带针叶树（PINE 属泰加/雪林，见 DE-nature-asset-classification.md）

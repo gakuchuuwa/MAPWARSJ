@@ -6,7 +6,7 @@
 interface LandUseMaskData {
     width: number;
     height: number;
-    pixels: Uint8ClampedArray;
+    pixels: Uint8Array;
 }
 
 let store: LandUseMaskData | null = null;
@@ -21,7 +21,10 @@ export function isLandUseMaskReady(): boolean {
 
 /** 命令行工具直接注入像素 */
 export function setLandUseMaskData(pixels: Uint8ClampedArray, width: number, height: number): void {
-    store = { width, height, pixels };
+    // RGBA → 只留三个时间点（3 字节一格），主线程与 3 个 Worker 各存一份也不占多少内存
+    const packed = new Uint8Array(width * height * 3);
+    for (let i = 0, p = 0; p < packed.length; i += 4) for (let c = 0; c < 3; c++) packed[p++] = pixels[i + c];
+    store = { width, height, pixels: packed };
 }
 
 /** 该年份该处被开垦（耕地 + 牧场）的面积比例 0–1；三个时间点之间线性插值，两端取端点；未载入返回 null */
@@ -29,7 +32,7 @@ export function queryLandUseFraction(lat: number, lng: number, year: number): nu
     if (!store) return null;
     const x = ((Math.floor(((lng + 180) / 360) * store.width) % store.width) + store.width) % store.width;
     const y = Math.max(0, Math.min(store.height - 1, Math.floor(((90 - lat) / 180) * store.height)));
-    const i = (y * store.width + x) * 4;
+    const i = (y * store.width + x) * 3;
     const v = [store.pixels[i] / 255, store.pixels[i + 1] / 255, store.pixels[i + 2] / 255];
     if (year <= SNAPSHOT_YEARS[0]) return v[0];
     for (let k = 1; k < SNAPSHOT_YEARS.length; k++) {
@@ -49,14 +52,12 @@ export function loadLandUseMask(url = '/world/land-use-hyde.png'): Promise<boole
             const response = await fetch(url);
             if (!response.ok) return false;
             const bitmap = await createImageBitmap(await response.blob());
-            const canvas = document.createElement('canvas');
-            canvas.width = bitmap.width;
-            canvas.height = bitmap.height;
-            const ctx = canvas.getContext('2d', { willReadFrequently: true });
+            // 晕渲 Worker 也要用这份掩膜，Worker 里没有 document
+            const ctx = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d', { willReadFrequently: true });
             if (!ctx) return false;
             ctx.drawImage(bitmap, 0, 0);
             const data = ctx.getImageData(0, 0, bitmap.width, bitmap.height).data;
-            store = { width: bitmap.width, height: bitmap.height, pixels: data };
+            setLandUseMaskData(data, bitmap.width, bitmap.height);
             bitmap.close();
             return true;
         } catch {

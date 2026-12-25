@@ -19,7 +19,7 @@
  *    SPREAD_CAP 只该在**分配新目标**时分流，不该驱赶已在交战的人（DE 同理：
  *    单位锁定目标后打到目标死）。
  *
- * 跑法：npx tsx tools/audit-scene13-targeting.mts
+ * 跑法：npx tsx --import ./tools/sim-preload.mjs tools/audit-scene13-targeting.mts
  */
 import { readFileSync } from 'node:fs';
 import './test-scene13-targeting.mjs';
@@ -40,20 +40,7 @@ else if (/claims/.test(keepBlock)) {
     bad('keep 里又出现了 `claims < SPREAD_CAP` —— 会把交战中的兵挤掉、原地发呆 0.2 秒');
 } else ok('keep 不带 claims 闸（交战中的兵不会被挤掉）');
 
-// ② search 的兜底必须在：没有空闲目标时照旧返回最近的，绝不让人没目标
-if (!/const chosen = free \?\? inRange \?\? best;/.test(SRC)) {
-    bad('search 丢了最小射程优先及最近敌人兜底');
-} else ok('search 保留可射击目标优先及最近敌人兜底');
-
-// ③ SPREAD_CAP 仍在「分配新目标」时分流（去掉的是 keep，不是分流本身）
-if (!/if \(o\.claims >= SPREAD_CAP\) continue;/.test(SRC)) {
-    bad('search 里没有 `o.claims >= SPREAD_CAP` 分流 —— 第 5 个人白挤（围殴加成 4 人封顶）');
-} else ok('search 仍按 SPREAD_CAP 分流新目标（第 5 个人去找次近的）');
-
-// ④ 环形最近邻不得退化（2026-08-17「攻方白拿 10~15% 战力」的老毛病）
-if (!/只走本环/.test(SRC) || !/环形/.test(SRC)) {
-    bad('search 的环形最近邻结构不见了 —— 逮到就返回/截断都会重新引入方向偏袒');
-} else ok('search 仍是环形最近邻（对双方对称，无扫描方向偏袒）');
+// ②～④ 最近敌人兜底、第 5 个人分流、左右无偏袒：由上面 import 的行为测试（含 2000 个随机场景对全量排序）直接验，不再查源码字样。
 
 console.log('\nwar_sim 口径（错了就会假报）：');
 // ⑤ war_sim 默认值必须对齐游戏层，否则跑出来的不是游戏里的行为
@@ -90,9 +77,9 @@ console.log('\n残局待命（战斗结束后那 5 秒）：');
 }
 
 console.log('\n交战音效：');
-if (!/if \(!this\.contactSfxPlayed && !this\.defenderHolding\)/.test(SRC)) {
-    bad('首次交战音效没有按 defenderHolding 判断——城寨可能无声，普通城池也可能提前播放');
-} else ok('野战/城寨首次交战播放，普通城池仍等待塌墙');
+if (!/if \(this\.meleeContactCount > 0\)[\s\S]{0,600}?startSceneLoop\('land_contact'\)/.test(SRC)) {
+    bad('近战音景没有按 meleeContactCount 开关——没人贴身也会响，或贴身了不响');
+} else ok('近战音景只在有人贴身肉搏时响');
 
 if (fail) { console.log(`\n🔴 ${fail} 项不符`); process.exit(1); }
 console.log('\n✅ 全部符合');

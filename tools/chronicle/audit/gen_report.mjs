@@ -1,6 +1,6 @@
 import fs from 'node:fs';
-const gen=JSON.parse(fs.readFileSync('C:\\MAPWARSJ\\tools\\chronicle\\audit\\mainline_parsed.json','utf8'));
-const cities=JSON.parse(fs.readFileSync('C:\\MAPWARSJ\\tools\\chronicle\\audit\\cities_year.json','utf8'));
+const gen=JSON.parse(fs.readFileSync('D:\\MAPWARSJ\\tools\\chronicle\\audit\\mainline_parsed.json','utf8'));
+const cities=JSON.parse(fs.readFileSync('D:\\MAPWARSJ\\tools\\chronicle\\audit\\cities_year.json','utf8'));
 const seq=new Map(gen.map((e,i)=>[e.id,i+1]));
 const byId=new Map(gen.map(e=>[e.id,e]));
 const nm=id=>cities[id]?cities[id].name:id;
@@ -247,5 +247,5 @@ md.push('---');
 md.push('');
 md.push('**复核方式**：自建只读审计脚本（`tools/chronicle/audit/`）解析 1,022 场与 6 份 JSON，程序化比对 from/route/troops/坐标/建城年/几何折返，再按 5 组分批人工＋史料复核；问题条目均已用产物原文与史源双向验证。未改动任何 `src/` 文件与交付 JSON。');
 md.push('');
-fs.writeFileSync('C:\\MAPWARSJ\\剧本模式\\99_GG任务与交付\\审核报告_主线1022场兵力与连续性终验_2026-11-15.md',md.join('\n'),'utf8');
+fs.writeFileSync('D:\\MAPWARSJ\\剧本模式\\99_GG任务与交付\\审核报告_主线1022场兵力与连续性终验_2026-11-15.md',md.join('\n'),'utf8');
 console.log('条目数',items.length,'唯一场次',uniq.size,'分类',JSON.stringify(byDim));

@@ -24,6 +24,7 @@
 import { CITIES_V2 } from './cities_v2';
 import { FACTIONS } from './factions';
 import { FACTION_SPAN } from './FactionLifeYears';
+import { getFactionFlagTextAt, HISTORICAL_FACTION_FLAG_TEXT } from './SandboxDisplayNames';
 import { FACTION_GENERALS, type FactionGeneral } from './FactionGenerals';
 import { getGameMode, isGeneralOnStage } from './generalOnStage';
 import {
@@ -223,6 +224,7 @@ let displayIdleFactions = new Set<string>();
 
 /** 历史模式当前时代（`refreshEraFactionDisplays` 写入；null = 未启用 / 非历史模式），供据点级时代名用 */
 let activeEra: DefenseEraAge | null = null;
+let activeFlagYear: number | null = null;
 
 /**
  * 🔴 [2026-11-13 主人令「当然要显示势力本名，一切按历史」] 该势力此刻在历史模式里有没有在场武将（无 → true）。
@@ -326,6 +328,13 @@ export function refreshEraFactionDisplays(year: number | null): string[] {
         }
     }
     const changed = new Set<string>();
+    const nextFlagYear = era ? year : null;
+    for (const factionId of Object.keys(HISTORICAL_FACTION_FLAG_TEXT)) {
+        if (getFactionFlagTextAt(factionId, activeFlagYear) !== getFactionFlagTextAt(factionId, nextFlagYear)) {
+            changed.add(factionId);
+        }
+    }
+    activeFlagYear = nextFlagYear;
     for (const factionId of nextDisplayIdle) {
         if (!displayIdleFactions.has(factionId)) changed.add(factionId);
     }

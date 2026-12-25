@@ -1,4 +1,5 @@
 import L from 'leaflet';
+import { STRATEGIC_MAX_ZOOM } from '../config/StrategicView';
 import { CITIES_V2 } from '../data/cities_v2';
 import { resolveTerrainTile } from '../ui/Scene13Biome';
 import { loadWorldBaseData, queryBaseTile, queryWinterSnow } from '../ui/scene13/WorldBaseMap';
@@ -12,19 +13,18 @@ import {
     queryStrategicForestBiome,
 } from './StrategicForestMask';
 import { loadLandUseMask } from './LandUseMask';
-import { FOREST_COVER_THRESHOLD, forestCoverAt } from '../world/environment/forestModel';
+import { FOREST_COVER_THRESHOLD, forestCoverAt, forestPotentialAt, treeLineAt } from '../world/environment/forestModel';
 import { envZoneAt } from '../world/environment/envZones';
 import { plantTreeAt } from '../world/environment/plantCatalog';
 import { seasonalDeTree } from '../ui/scene13/Scene13DeTrees';
 import { localSeasonAtLat } from '../world/environment/seasonalGround';
 import { VECTOR_ROAD_DATA } from '../data/VectorRoadData';
 import { getStrategicRiverFeatures } from './StrategicRiverProximity';
-import { strategicTreeScale } from './strategicSpriteScale';
+import { STRATEGIC_TREE_SCALE } from './strategicSpriteScale';
 
 const PANE = 'vegetationPane';
 const SAMPLE_ZOOM = 9;
 const MIN_ZOOM = 9;
-const MAX_ZOOM = 10;
 const CITY_CLEAR_PX = 74;
 /** 战略道路穿过森林时的半幅净空（px，SAMPLE_ZOOM=9 下 20px，全幅 40px 林间走廊） */
 const ROAD_CLEAR_PX = 20;
@@ -621,28 +621,6 @@ function colorFor(asset: string, season: TreeSeason): [number, number, number] {
  * - 低纬度高山：3600m~3800m
  * - 高纬度寒温带：1200m~1500m
  */
-function getTreeLine(lat: number, lng?: number): number {
-    const absLat = Math.abs(lat);
-    if (lng !== undefined) {
-        // 青藏高原、横断山脉、祁连山、贺兰山（25°~40.5°N, 74°~107°E）
-        if (lng >= 74 && lng <= 107 && absLat >= 25 && absLat <= 40.5) {
-            return 4100;
-        }
-        // 天山山脉与帕米尔北缘（40.5°~45.2°N, 70°~96°E）：雪岭云杉林线约 2850~2900m
-        if (lng >= 70 && lng <= 96 && absLat > 40.5 && absLat <= 45.2) {
-            return 2900;
-        }
-        // 阿尔泰山、杭爱山、肯特山等内陆大陆性山脉（45.2°~52.5°N, 84°~115°E）：林线约 2450m
-        if (lng >= 84 && lng <= 115 && absLat > 45.2 && absLat <= 52.5) {
-            return 2450;
-        }
-    }
-    if (absLat < 30) return 3800;
-    if (absLat < 44) return 2600;
-    if (absLat < 54) return 2150; // 阿尔卑斯山、欧洲高地
-    if (absLat < 64) return 1400;
-    return 600;
-}
 
 const TREE_GRID_STEP = 46;
 /** 采样窗对齐粒度（格距整数倍）：跟拍平移每走这么远才整层重采样一次 */
@@ -812,6 +790,18 @@ export class VegetationLayer {
         this.startSeasonBlendWatch();
     }
 
+    /**
+     * 写实山林地貌开着时，天然长林的地方由地面瓦片铺树（PaintedTerrain.ts），这里不再叠一层大树；
+     * 本层只管地面不画树的地方：绿洲、荒漠河岸、草原路边的单株。
+     */
+    private paintedForest = false;
+    public setPaintedForest(enabled: boolean): void {
+        if (this.paintedForest === enabled) return;
+        this.paintedForest = enabled;
+        this.invalidateCells();
+        this.scheduleRender();
+    }
+
     public setVisible(visible: boolean): void {
         this.visible = visible;
         this.canvas.style.display = visible ? 'block' : 'none';
@@ -939,7 +929,7 @@ export class VegetationLayer {
         ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
         if (!this.visible || this.trees.length === 0) return;
         const zoom = Math.floor(this.map.getZoom());
-        if (zoom < MIN_ZOOM || zoom > MAX_ZOOM) return;
+        if (zoom < MIN_ZOOM || zoom > STRATEGIC_MAX_ZOOM) return;
 
         const gameSeason = currentGameSeason();
         // 换季翻转瞬间若 paint 先于 seasonTimer 触发，立即同步执行 renderInner 刷新四季树种，杜绝闪回上一季旧树
@@ -955,7 +945,7 @@ export class VegetationLayer {
         const baseBlend = this.sampledGameSeason === gameSeason
             ? Math.min(1, Math.max(0, seasonBlend()))
             : 0;
-        const treeBaseScale = strategicTreeScale(zoom);
+        const treeBaseScale = STRATEGIC_TREE_SCALE;
         const W = this.canvas.width, H = this.canvas.height;
         const topLeftX = this.canvasTopLeft.x;
         const topLeftY = this.canvasTopLeft.y;
@@ -1127,7 +1117,7 @@ export class VegetationLayer {
         if (!this.visible) { this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height); return; }
 
         const zoom = Math.floor(this.map.getZoom());
-        const inRange = zoom >= MIN_ZOOM && zoom <= MAX_ZOOM;
+        const inRange = zoom >= MIN_ZOOM && zoom <= STRATEGIC_MAX_ZOOM;
         this.canvas.style.display = inRange ? 'block' : 'none';
         if (!inRange) { this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height); this.lastRenderKey = ''; return; }
         // 森林模型按史实开垦随年份变化：一次渲染取一次年份（换季重绘时自然跟上新年份）
@@ -1376,8 +1366,8 @@ export class VegetationLayer {
         /** SAMPLE_ZOOM=9 下指定像素半径圆周上是否触及水域掩膜（用于宽阔大河、湖泊、水路岸线净空与无林区河岸判定） */
         /** 判水（null=瓦片未到：按「不是水」放行，但标记本格不入缓存，瓦片到了再重算） */
         const waterAt = (lat: number, lng: number): boolean => {
-            const w = waterSampler.isWaterSync(lat, lng);
-            if (w === null && waterSampler.isPendingSync(lat, lng)) cellIncomplete = true;
+            const w = waterSampler.sampleWaterSync(lat, lng);
+            if (w === undefined) cellIncomplete = true;
             return w === true;
         };
         const hasWaterWithinPx = (lat: number, lng: number, radiusPx: number): boolean => {
@@ -1399,28 +1389,38 @@ export class VegetationLayer {
         /** 本格是否用到了未就绪的瓦片（null 判据）——是则不入缓存 */
         let cellIncomplete = false;
 
+        const isWithinCityClearance = (x: number, y: number, huntingRadius: number, cityRadius: number): boolean => {
+            for (const city of visibleCities) {
+                const radius = city.isForestHunting ? huntingRadius : cityRadius;
+                const dx = city.wx - x;
+                const dy = city.wy - y;
+                if (Math.abs(dx) < radius && Math.abs(dy) < radius && Math.hypot(dx, dy) < radius) return true;
+            }
+            return false;
+        };
+
         const sampleCell = (gx: number, gy: number, out: TreeDrawCommand[]): void => {
                 // 有机微抖动：打破网格机械感
                 const px = gx + TREE_GRID_STEP * 0.5 + (hash(gx, gy, 11) - 0.5) * (TREE_GRID_STEP * 0.65);
                 const py = gy + TREE_GRID_STEP * 0.5 + (hash(gx, gy, 12) - 0.5) * (TREE_GRID_STEP * 0.65);
                 const ptLatLng = this.map.unproject([px, py], SAMPLE_ZOOM);
                 if (ptLatLng.lat < -58 || ptLatLng.lat > 75) return;
+                if (this.paintedForest && (forestPotentialAt(ptLatLng.lat, ptLatLng.lng) ?? 0) > 0.3) return;
 
                 // 据点避让统一在 SAMPLE_ZOOM 世界像素坐标系下计算，彻底杜绝因平移/缩放亚像素取整导致的城周树木闪现
-                if (visibleCities.some((c) => Math.hypot(c.wx - px, c.wy - py) < (c.isForestHunting ? 34 : CITY_CLEAR_PX))) return;
+                if (isWithinCityClearance(px, py, 34, CITY_CLEAR_PX)) return;
 
-                const water = waterSampler.isWaterSync(ptLatLng.lat, ptLatLng.lng);
+                const water = waterSampler.sampleWaterSync(ptLatLng.lat, ptLatLng.lng);
                 if (water === true || LandSeaSystem.isSeaAt(ptLatLng)) return;
-                if (water === null) {
+                if (water == null) {
                     waterNulls++;
-                    if (waterSampler.isPendingSync(ptLatLng.lat, ptLatLng.lng)) cellIncomplete = true;
-                    waterSampler.scheduleFetch(ptLatLng.lat, ptLatLng.lng);
+                    if (water === undefined) cellIncomplete = true;
                 }
 
                 // 自然地理林线与高寒冻土门控：
                 // 1. 阿尔卑斯山（44°~54°N）林线 2150m，青藏高原 4100m，高纬度 1400m；
                 // 2. 超出林线或裸岩、高山雪原一律不长树，刃脊与雪峰自然裸露。
-                const treeLine = getTreeLine(ptLatLng.lat, ptLatLng.lng);
+                const treeLine = treeLineAt(ptLatLng.lat, ptLatLng.lng);
                 const elev = LandSeaSystem.getElevationAtMapPixel(
                     px, py, SAMPLE_ZOOM, ptLatLng.lat, ptLatLng.lng,
                 );
@@ -1613,7 +1613,7 @@ export class VegetationLayer {
 
                     // 单株树干级城郊避让、战略官道退让与矢量河流退让：
                     // 森林区用 20px 半幅净空切开林海；无林区贴岸单株树用 11px 净空（使其能紧贴在距河/路 13~18px 处）
-                    if (visibleCities.some((c) => Math.hypot(c.wx - curPx, c.wy - curPy) < (c.isForestHunting ? 32 : CITY_CLEAR_PX - 4))) continue;
+                    if (isWithinCityClearance(curPx, curPy, 32, CITY_CLEAR_PX - 4)) continue;
                     const minRoadClear = corridorBoost > 0 ? 11 : ROAD_CLEAR_PX;
                     const minRiverClear = corridorBoost > 0 ? 11 : RIVER_CLEAR_PX;
                     if (distSqToRoad(curPx, curPy) < minRoadClear * minRoadClear) continue;
@@ -1625,8 +1625,8 @@ export class VegetationLayer {
                     //    1. 单株树偏移后重新校验落点水体、水道岸线净空与海洋：严禁密林子树抖动或象限抽样甩进海水/湖泊/河道
                     //    2. 校验树根接地处（curPx, curPy）的海拔，<= 0m 直接剔除
                     //    3. 岸线安全边距检测（低海拔/近海区 8px 退让）：杜绝岸边悬崖林木半身探入海湾
-                    const curWater = waterSampler.isWaterSync(curLatLng.lat, curLatLng.lng);
-                    if (curWater === null && waterSampler.isPendingSync(curLatLng.lat, curLatLng.lng)) cellIncomplete = true;
+                    const curWater = waterSampler.sampleWaterSync(curLatLng.lat, curLatLng.lng);
+                    if (curWater === undefined) cellIncomplete = true;
                     if (
                         curWater === true ||
                         LandSeaSystem.isSeaAt(curLatLng) ||

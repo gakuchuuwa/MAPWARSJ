@@ -5,8 +5,13 @@ import type { HillshadeRequest, HillshadeResponse, HillshadeRegion } from '../wo
 import { HISTORICAL_REGIONS, NILE_VALLEY_EXP_BOUNDS } from '../data/HistoricalRegions';
 import { gameLog } from '../utils/GameLogger';
 import { ESRI_SHADED_RELIEF_URL } from '../world/land-sea/WaterMask';
+import { STRATEGIC_MAX_ZOOM } from '../config/StrategicView';
 import { MATERIAL_BUDGET_BYTES } from './StrategicTerrainMaterial';
 import type { RiverSegmentsMessage } from './RiverStripData';
+import type { RoadSegmentsMessage } from './PaintedTerrain';
+import { buildPaintedRoadSegments } from './paintedRoads';
+import { displaySeasonBlend, type SeasonBlend } from './seasonBlend';
+import { VECTOR_ROAD_DATA } from '../data/VectorRoadData';
 
 // 转换 HistoricalRegion 为 Worker 友好结构(扁平化, 默认值)
 const REGIONS_FOR_WORKER: HillshadeRegion[] = HISTORICAL_REGIONS.map(r => ({
@@ -41,14 +46,16 @@ interface HillshadeOptions extends L.GridLayerOptions {
     useElevationColor?: boolean;
     /** 沙漠/湿地/古湖等历史区域涂色（HISTORICAL_REGIONS），默认开 */
     useDesertColoring?: boolean;
-    /** 战略山体浮雕（Zoom7–12），默认开 */
+    /** 战略山体浮雕（Zoom7–13），默认开 */
     experimentalRelief?: boolean;
     /** 尼罗河谷冲积地貌试验（ZOOM 9），独立开关 */
     valleyReliefExp?: boolean;
-    /** 7 层高地试验（DE 台地光照，浮雕瓦片 Zoom7–12），默认关 */
+    /** 7 层高地试验（DE 台地光照，浮雕瓦片 Zoom7–13），默认关 */
     terraceExp?: boolean;
     /** 文明6风格光影试验，默认开 */
     civ6LightExp?: boolean;
+    /** 写实山林地貌（浮雕瓦片 Zoom7–13，见 PaintedTerrain.ts），默认开 */
+    paintedTerrain?: boolean;
 }
 
 const WORKER_POOL_SIZE = 3;
@@ -108,8 +115,8 @@ type TileCommitJob =
 
 /** ESRI World_Shaded_Relief 最细一级（更高缩放借这一级的父瓦片当水域掩膜） */
 const ESRI_MASK_MAX_Z = 13;
-/** zoom > 12（如海战 zoom 15）统一从原生 zoom 12 瓦片裁剪平滑放大，避免高缩放 DEM 缺块与 0m 误判绿块 */
-const HILLSHADE_MAX_NATIVE_Z = 12;
+/** zoom > 13（如海战 zoom 15）统一从原生 zoom 13 瓦片裁剪平滑放大，避免高缩放 DEM 缺块与 0m 误判绿块 */
+const HILLSHADE_MAX_NATIVE_Z = STRATEGIC_MAX_ZOOM;
 
 export class HillshadeLayer extends L.GridLayer {
     private zFactor: number;
@@ -120,6 +127,11 @@ export class HillshadeLayer extends L.GridLayer {
     private valleyReliefExp: boolean = true;
     private terraceExp: boolean = false;
     private civ6LightExp: boolean = false;
+    private paintedTerrain: boolean = true;
+    /** 森林按哪一年画（200 年一档）；换档时把屏上瓦片原地重算，不闪白 */
+    private forestYear: number = 0;
+    private forestYearDriftSince: number = 0;
+    private paintedRoadSegs: Float32Array | null = null;
     private modeVersion: number = 0;
 
     private workers: Worker[] = [];
@@ -152,7 +164,7 @@ export class HillshadeLayer extends L.GridLayer {
     private seasonRafId: number | null = null;
     /** 已发过预取请求的 z/x/y，避免每次 zoomend 重复占用连接 */
     private prefetchedKeys: Set<string> = new Set();
-    /** zoom > 12 共用同一块 zoom 12 原生瓦片的回调队列 */
+    /** zoom > 13 共用同一块 zoom 13 原生瓦片的回调队列 */
     private nativePendingCallbacks: Map<string, Array<(bmp: ImageBitmap) => void>> = new Map();
 
     // [诊断 2026-07-27] 只读计数器，供 ZoomPerfProbe 判断某次缩放到底新算了多少块瓦片
@@ -193,6 +205,8 @@ export class HillshadeLayer extends L.GridLayer {
         this.valleyReliefExp = options?.valleyReliefExp ?? true;
         this.terraceExp = options?.terraceExp ?? false;
         this.civ6LightExp = options?.civ6LightExp ?? false;
+        this.paintedTerrain = options?.paintedTerrain ?? true;
+        this.forestYear = this.gameForestYear() ?? 0;
         perfDoctor.registerCache({
             name: 'HillshadeLayer:DE materials(战略地表)',
             where: 'src/map/StrategicTerrainMaterial.ts:textures',
@@ -225,6 +239,9 @@ export class HillshadeLayer extends L.GridLayer {
             w.onmessage = this.handleWorkerMessage.bind(this);
             // 重建的 Worker 也要拿到河流线段（沙漠河流绿带用）
             if (this.riverSegments !== undefined) w.postMessage({ type: 'rivers', segs: this.riverSegments } satisfies RiverSegmentsMessage);
+            // 林子要给道路让位（只读道路数据）
+            this.paintedRoadSegs ??= buildPaintedRoadSegments(VECTOR_ROAD_DATA.features);
+            w.postMessage({ type: 'roads', segs: this.paintedRoadSegs } satisfies RoadSegmentsMessage);
             this.workers.push(w);
         }
         this.rrIndex = 0;
@@ -361,17 +378,26 @@ export class HillshadeLayer extends L.GridLayer {
                         autumnBitmap?.close();
                         winterBitmap?.close();
                     } else if (tile.isConnected) {
-                        this.paintTileCanvas(ctx, size.x, size.y, bitmap, summerBitmap, autumnBitmap, winterBitmap);
-                        this.attachTileBitmaps(tile, bitmap, summerBitmap, autumnBitmap, winterBitmap, true);
+                        // 优先用缓存中已渲染的最近父级瓦片平滑放大过渡，避免显示无纹理平涂方块
+                        const paintedAncestor = this.paintFromCachedAncestor(ctx, coords, size.x, size.y);
+                        if (paintedAncestor) {
+                            bitmap.close();
+                            summerBitmap?.close();
+                            autumnBitmap?.close();
+                            winterBitmap?.close();
+                        } else {
+                            this.paintTileCanvas(ctx, size.x, size.y, bitmap, summerBitmap, autumnBitmap, winterBitmap);
+                            this.attachTileBitmaps(tile, bitmap, summerBitmap, autumnBitmap, winterBitmap, true);
+                        }
                     } else {
                         bitmap.close();
                         summerBitmap?.close();
                         autumnBitmap?.close();
                         winterBitmap?.close();
                     }
-                    if (retryCount < 4) {
+                    if (retryCount < 8) {
                         const nextRetry = retryCount + 1;
-                        const delayMs = 2000 * nextRetry;
+                        const delayMs = Math.min(6000, 1500 * nextRetry);
                         setTimeout(() => {
                             if ((!tile.isConnected && !isNativeFetch) || task.modeVersion !== this.modeVersion) return;
                             this.dispatchTile(coords, size, bounds, ctx, tile, () => {}, cacheKey, isExpTile, isValleyTile, nextRetry);
@@ -381,6 +407,7 @@ export class HillshadeLayer extends L.GridLayer {
                     if (tile.isConnected && !isNativeFetch) {
                         this.paintTileCanvas(ctx, size.x, size.y, bitmap, summerBitmap, autumnBitmap, winterBitmap);
                         this.attachTileBitmaps(tile, bitmap, summerBitmap, autumnBitmap, winterBitmap, false);
+                        (tile as any).__hsCacheKey = cacheKey;   // 换年原地重算的瓦片，换好了才改认新键
                     }
                     this.cachePut(cacheKey, bitmap, summerBitmap, autumnBitmap, winterBitmap);
                     const cbs = this.nativePendingCallbacks.get(cacheKey);
@@ -469,9 +496,9 @@ export class HillshadeLayer extends L.GridLayer {
         delete (tile as any).__hsBmps;
     }
 
-    /** 山体浮雕试验的适用瓦片：只在战略档位 zoom7~12 生效 */
+    /** 山体浮雕试验的适用瓦片：只在战略档位 zoom7~13 生效 */
     private isReliefTile(z: number): boolean {
-        return this.experimentalRelief && z >= 7 && z <= 12;
+        return this.experimentalRelief && z >= 7 && z <= HILLSHADE_MAX_NATIVE_Z;
     }
 
     /** 尼罗河谷试验的适用瓦片：zoom9 且与试验范围相交 */
@@ -489,8 +516,48 @@ export class HillshadeLayer extends L.GridLayer {
      * 🔴 createTile 与 prefetchAdjacentZoom 必须走这一个函数——两边各写一份标签字面量时，
      *    预取侧的版本号落后（v3 vs v6）就再也判不出「这块已经算好了」，每次切 zoom 都白发一轮请求。
      */
+    /** 从已缓存的最近父级瓦片（z-1 .. z-4）平滑裁切放大，作临时过渡画布 */
+    private paintFromCachedAncestor(
+        ctx: CanvasRenderingContext2D,
+        coords: L.Coords,
+        width: number,
+        height: number,
+    ): boolean {
+        for (let dz = 1; dz <= 4; dz++) {
+            const az = coords.z - dz;
+            if (az < 5) break;
+            const ax = coords.x >> dz;
+            const ay = coords.y >> dz;
+            const aBounds = tileBoundsFromCoords(az, ax, ay);
+            const aExp = this.isReliefTile(az);
+            const aValley = this.isValleyTile(az, aBounds);
+            const aKey = this.tileCacheKey(az, ax, ay, aExp, aValley);
+            const aSpring = this.tileCache.get(aKey);
+            if (!aSpring) continue;
+            const aBmp = this.pickSeasonBmp(
+                this.currentSeason,
+                aSpring,
+                this.summerTileCache.get(aKey),
+                this.autumnTileCache.get(aKey),
+                this.winterTileCache.get(aKey),
+            );
+            const sub = aBmp.width >> dz;
+            if (sub < 8) break;
+            const sx = (coords.x - (ax << dz)) * sub;
+            const sy = (coords.y - (ay << dz)) * sub;
+            ctx.save();
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            ctx.clearRect(0, 0, width, height);
+            ctx.drawImage(aBmp, sx, sy, sub, sub, 0, 0, width, height);
+            ctx.restore();
+            return true;
+        }
+        return false;
+    }
+
     private tileCacheKey(z: number, x: number, y: number, isRelief: boolean, isValley: boolean): string {
-        return `${z}/${x}/${y}:${isRelief ? 'relief_4season_v21' : 'std_4season_v12'}:${isValley ? 'valley_nile_v1' : 'v0'}${isRelief && this.terraceExp ? ':terrace7_v1' : ''}`;
+        return `${z}/${x}/${y}:${isRelief ? 'relief_4season_v22' : 'std_4season_v12'}:${isValley ? 'valley_nile_v1' : 'v0'}${isRelief && this.terraceExp ? ':terrace7_v1' : ''}${isRelief && this.paintedTerrain ? `:painted_v3_${this.forestYear}` : ''}`;
     }
 
     /** LRU 读：命中则移到队尾标记为最近使用 */
@@ -607,20 +674,7 @@ export class HillshadeLayer extends L.GridLayer {
      * 计算当前游戏季节（0春 1夏 2秋 3冬）与向下一季的过渡混合系数（0..1），
      * 与 VegetationLayer / CityLifeAmbientLayer 的 SEASON_BLEND_SECONDS = 5.0 100% 同步。
      */
-    private computeSeasonState(): { season: 0 | 1 | 2 | 3; next: 0 | 1 | 2 | 3; blend: number } {
-        const ts = (window as any).game?.timeSystem;
-        const rawSeason = ts?.getDisplaySeason?.();
-        const season = (typeof rawSeason === 'number' ? (rawSeason & 3) : 1) as 0 | 1 | 2 | 3;
-        const rawNext = ts?.getDisplayNextSeason?.();
-        const next = (typeof rawNext === 'number' ? (rawNext & 3) : ((season + 1) & 3)) as 0 | 1 | 2 | 3;
-        const remain = ts?.getDisplayTimeToNextSeason?.();
-        const BLEND_SEC = 5.0;
-        if (typeof remain !== 'number' || remain >= BLEND_SEC) {
-            return { season, next, blend: 0 };
-        }
-        const t = Math.min(1, Math.max(0, (BLEND_SEC - Math.max(0, remain)) / BLEND_SEC));
-        return { season, next, blend: t * t * (3 - 2 * t) };
-    }
+    private computeSeasonState(): SeasonBlend { return displaySeasonBlend(); }
 
     private pickSeasonBmp(
         season: 0 | 1 | 2 | 3,
@@ -738,6 +792,7 @@ export class HillshadeLayer extends L.GridLayer {
         };
 
         this.seasonTimer = window.setInterval(() => {
+            this.syncForestYear();
             const b = syncBlend();
             if (b > 0.001 && b < 0.999 && !isRafActive && this._map?.getContainer()?.style?.visibility !== 'hidden') {
                 isRafActive = true;
@@ -866,6 +921,40 @@ export class HillshadeLayer extends L.GridLayer {
         this.redraw();
     }
 
+    public setPaintedTerrain(enabled: boolean): void {
+        if (this.paintedTerrain === enabled) return;
+        this.paintedTerrain = enabled;
+        this.modeVersion++;
+        this.clearTileCache();
+        this.redraw();
+    }
+
+    /** 当前游戏年份归到 200 年一档（开垦数据只有前 1000、1000、1500 三个时间点，中间线性变化，再细看不出差别） */
+    private gameForestYear(): number | null {
+        const y = (window as any).game?.timeSystem?.getYear?.();
+        return typeof y === 'number' && Number.isFinite(y) ? Math.max(-1000, Math.min(1500, Math.round(y / 200) * 200)) : null;
+    }
+
+    /** 年份换档并稳定 2.5 秒后，屏上瓦片在原画布上重算：旧画面一直留到新的算好 */
+    private syncForestYear(): void {
+        if (!this.paintedTerrain) return;
+        const year = this.gameForestYear();
+        if (year === null || year === this.forestYear) { this.forestYearDriftSince = 0; return; }
+        const now = performance.now();
+        if (this.forestYearDriftSince === 0) { this.forestYearDriftSince = now; return; }
+        if (now - this.forestYearDriftSince < 2500 || this._map?.getContainer()?.style?.visibility === 'hidden') return;
+        this.forestYearDriftSince = 0;
+        this.forestYear = year;
+        const tilesObj = (this as any)._tiles as Record<string, { el?: HTMLCanvasElement; coords?: L.Coords }> | undefined;
+        for (const k in tilesObj) {
+            const { el, coords } = tilesObj[k];
+            const ctx = el?.isConnected ? el.getContext('2d') : null;
+            if (!el || !ctx || !coords || !this.isReliefTile(coords.z)) continue;
+            const bounds = tileBoundsFromCoords(coords.z, coords.x, coords.y), valley = this.isValleyTile(coords.z, bounds);
+            this.dispatchTile(coords, this.getTileSize(), bounds, ctx, el, () => { }, this.tileCacheKey(coords.z, coords.x, coords.y, true, valley), true, valley, 0);
+        }
+    }
+
     createTile(coords: L.Coords, done: L.DoneCallback): HTMLElement {
         const tile = L.DomUtil.create('canvas', 'leaflet-tile') as HTMLCanvasElement;
         tile.style.pointerEvents = 'none';
@@ -971,7 +1060,8 @@ export class HillshadeLayer extends L.GridLayer {
             return tile;
         }
 
-        // 未命中缓存（需网络请求 + Worker 计算）：先铺上无缝「未探索灰雾」遮罩，算完后自动拨雾显现地形
+        // 未命中缓存（需网络请求 + Worker 计算）：先用已缓存父级瓦片平滑放大占位，算完后无感替换成高清地形
+        this.paintFromCachedAncestor(ctx, coords, size.x, size.y);
         this.dispatchTile(coords, size, bounds, ctx, tile, done, cacheKey, isExpTile, isValleyTile, 0);
         return tile;
     }
@@ -1047,6 +1137,8 @@ export class HillshadeLayer extends L.GridLayer {
             valleyReliefExp: isValleyTile,
             terraceExp: isExpTile && this.terraceExp,
             civ6LightExp: this.civ6LightExp,
+            paintedTerrain: isExpTile && this.paintedTerrain,
+            forestYear: this.forestYear,
             modeVersion: this.modeVersion
         };
 

@@ -3,8 +3,7 @@
  *
  * 兵种贴图染色 — **仅正规势力**；颜色与 FactionManager（旗帜、领土）同一 hex 来源。
  *
- * 叛军（panshu，特殊势力）不在此系统：无势力色、军队保持 NPC 原色（见 NO_TINT_FACTION_IDS）。
- * 叛军（panshu）视觉差异仅来自据点随机旗面（CityAssetManager.getProcessedRebelFlagIndex）。
+ * 无主（panshu）不在此系统：无势力色，军队保持原色（见 NO_TINT_FACTION_IDS）。
  */
 
 import type { FactionManager } from '../../core/FactionManager';

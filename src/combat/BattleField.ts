@@ -1345,7 +1345,9 @@ export class BattleField implements IOpeningPulseSink {
         if (followedId) {
             const isWinner = winnerGroup.units.some(u => u.unit.id === followedId);
             const isLoser = loserGroup.units.some(u => u.unit.id === followedId);
-            if (isWinner) {
+            // 晋级赛观众看的是两队，哪边赢都奏胜利乐句
+            const tournament = [...winnerGroup.units, ...loserGroup.units].some(u => u.unit.getEntity?.()?.__quickBattleTournament);
+            if (isWinner || (isLoser && tournament)) {
                 audioManager.play('battle_victory');
             } else if (isLoser) {
                 audioManager.play('battle_defeat');

@@ -4,7 +4,7 @@
  * 输出：剧本模式/99_GG任务与交付/待核主线1022场史实日期底表_2026-11-16.json（按现年份排序，分 6 批）
  */
 import fs from 'node:fs';
-const R = 'C:/MAPWARSJ/剧本模式/';
+const R = 'D:/MAPWARSJ/剧本模式/';
 const lib = JSON.parse(fs.readFileSync(R + '01_事件与故事/战争事件编年史_全二十四卷_前550至1870年_2526场纯史实引擎全库.json', 'utf8'));
 const split = JSON.parse(fs.readFileSync(R + '99_GG任务与交付/主线63章切分表_2026-11-16.json', 'utf8'));
 const byId = new Map(lib.events.map((e) => [e['事件ID'], e]));

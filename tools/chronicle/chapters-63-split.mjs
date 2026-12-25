@@ -5,7 +5,7 @@
  *   node tools/chronicle/chapters-63-gen-tables.mjs   （生成切分表、字数设计表、GG任务单）
  */
 ﻿import fs from 'node:fs';
-const d = JSON.parse(fs.readFileSync('C:/MAPWARSJ/剧本模式/01_事件与故事/战争编年史_主线全卷连读本_2026-11-14.json', 'utf8'));
+const d = JSON.parse(fs.readFileSync('D:/MAPWARSJ/剧本模式/01_事件与故事/战争编年史_主线全卷连读本_2026-11-14.json', 'utf8'));
 const ev = d.events.slice().sort((a, b) => a.主线序号 - b.主线序号);
 const batons = [];
 let cur = null;

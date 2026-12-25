@@ -336,7 +336,7 @@ export function isSnowArea(
     if (lng !== undefined) {
         const flag = queryWinterSnow(lat, lng);
         // 🔴 flag 4 = 零星残雪（-3~+2°C，会下雪但存不住）**不算雪区**：
-        //    底图不换、树不换雪松、装饰不进冰。雪由 buildGroundVariation 铺少量斑块表现。
+        //    底图不换、树不换雪松、装饰不进冰。
         if (flag !== null) return flag > 0 && flag !== 4;
     }
     // ── 以下是拿不到气候数据时的兜底估算，不要拿它当判据本身 ──

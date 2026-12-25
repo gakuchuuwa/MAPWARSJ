@@ -8,7 +8,7 @@
  * - 周边: 日本七道、朝鲜八道、各古代政权首都 — 待补充
  *
  * 命名原则:
- * - 历史大乱斗游戏, 使用各城市最有知名度的名字
+ * - 使用各城市最有知名度的名字
  * - 朝代切换时, 通过 historicalNames 数组 (待实现) 动态改名
  *
  * 距离约束 (来自 cities.ts / AGENTS §2.1 / §2.1.1):
@@ -98,10 +98,6 @@ export interface CityDataV2 {
     buildingStyle?: BuildingStyle;
     /** 关隘/港口朝向镜像 */
     mirror?: boolean;
-    /** 据点出现的游戏起始年（含）*/
-    startYear?: number;
-    /** 据点消失的游戏终止年（含）*/
-    endYear?: number;
     /** 城寨显式固定形制（不填走六形制哈希）：square | round | octagon | rect | oval | trapezoid */
     stockadeShape?: 'square' | 'round' | 'octagon' | 'rect' | 'oval' | 'trapezoid';
     /** 城寨显式固定外围材质（不填按建筑风格匹配）：HARDWOOD | DARK | ARCHAIC | FENCE */
@@ -1386,6 +1382,7 @@ buildingStyle: 'BASHU', troops: 10000,
     { id: 'city_dengzhou', name: '蓬莱', factionId: 'yang_aner', lat: 37.82, lng: 120.72, type: 'small_city', isPort: true, troops: 10000, region: 'NORTH', buildingStyle: 'CENTRAL' , note: '[唐神龙移登州治蓬莱至北宋刀鱼水师、明洪武备倭登州卫府双城·丹崖山石砖水城与周九里砖石府城] 唐新罗渤海朝贡登陆主港，明洪武九年于宋刀鱼水寨址筑条石包砖蓬莱水城并扩筑登州府砖城设登莱巡抚（《新唐书·地理志》《登州府志》），水陆军商达2.5–3.5万，>1万定小城。' },
 
     { id: 'city_jiaoxi', name: '黔陬', factionId: 'qi', lat: 36.228777, lng: 119.924011, type: 'small_city', troops: 10000, region: 'CENTRAL', buildingStyle: 'CENTRAL' , note: '[战国齐黔陬、汉胶西高密至北宋元祐设市舶司板桥镇明胶州城·胶州湾西岸包砖海贸州城] 北宋哲宗元祐三年于密州板桥镇（今胶州）特设密州市舶司为北方唯一法定海贸巨港，海商云集，明洪武包砖修筑胶州城（《宋史·食货志下八》《胶州志》），宋市舶港及明州城达2–3万，>1万定小城。' },
+    { id: 'city_weifang', name: '潍坊', factionId: 'qi_guo_chunqiu', lat: 36.52, lng: 119.34, type: 'small_city', troops: 10000, region: 'CENTRAL', buildingStyle: 'CENTRAL' , note: '[春秋淳于（杞国后期都城）—隋唐潍州、北海—明清潍县·潍水流域] 据点代表方圆 50 km：坐标取淳于故城（今安丘东北，evt_0113 楚灭杞），一带最知名的是潍县（今潍坊，距 26 km）。人口：清代潍县为鲁北商埠，有「南苏州、北潍县」之称，城居人口过万、算不到十万，定小城。离黔陬 62 km，CC 2026-12-13 按「超过 50 km 可建」为 evt_0113 建。' },
 
 
 
@@ -2686,6 +2683,8 @@ export const CITIES_V2: CityDataV2[] = [
     { id: 'city_duanshi', name: '端氏', factionId: 'wei', lat: 35.65, lng: 112.55, type: 'stockade', troops: 10000, region: 'NORTH', buildingStyle: 'WEI', note: '[战国三家分晋旧邑至汉晋上党南翼端氏城（今沁水东）·山间夯土小邑] 战国至汉魏夯土山城，常住数千人，定城寨（《读史方舆纪要》及地方府县志）。' },
     { id: 'city_liaozhou', name: '辽州', factionId: 'song', lat: 37.03, lng: 113.42, type: 'small_city', troops: 10000, region: 'NORTH', buildingStyle: 'WEI', note: '[隋唐辽州至明清太行脊梁左权（辽州）·石砌包砖州城] 控太行十八盘西出晋中大道，明清砖石州城，定小城（《读史方舆纪要》及地方府县志）。' },
     { id: 'city_juye', name: '巨野', factionId: 'song', lat: 35.39, lng: 116.09, type: 'small_city', troops: 10000, region: 'CENTRAL', buildingStyle: 'CENTRAL', note: '[两汉山阳昌邑至唐宋明清鲁西南大县巨野·大野泽畔包砖县城] 明嘉靖筑周七里砖石城墙，1850年前城居逾万，定小城（《读史方舆纪要》及地方府县志）。' },
+    { id: 'city_qixuzhou', name: '薛城', factionId: 'qi', lat: 35, lng: 117.15, type: 'stockade', troops: 10000, region: 'CENTRAL', buildingStyle: 'CENTRAL', note: '齐徐州，取山东滕州南薛地说。03战国军事史第1630、1632行。为保持城距，地图代表点在薛城遗址西北约11公里。' },
+    { id: 'city_linqiu', name: '廪丘', factionId: 'qi', lat: 35.72, lng: 115.65, type: 'stockade', troops: 10000, region: 'CENTRAL', buildingStyle: 'CENTRAL', note: '[春秋齐邑廪丘·前405年廪丘之战齐田布攻廪丘、三晋救而大破齐军] 今山东鄄城东北（《战国军事史》），距最近城据点巨野约54km，按「城与城间距大于50km」新建（2026-12-14 主人令，取代原战场 bf_linqiu）。夯土小邑，定城寨。' },
     { id: 'city_dingyuan', name: '定远', factionId: 'ming_d', lat: 32.53, lng: 117.68, type: 'small_city', troops: 10000, region: 'CENTRAL', buildingStyle: 'CENTRAL', note: '[淮南西路濠州重县定远（《明史·地理志》）·朱元璋起兵濠州南翼门户包砖县城] 明筑砖石城垣，1850年前城居逾万，定小城。' },
     { id: 'city_lishui', name: '溧水', factionId: 'ming_d', lat: 31.65, lng: 119.02, type: 'small_city', troops: 10000, region: 'JIANGNAN', buildingStyle: 'JIANGNAN', note: '[隋唐至明清南京南翼屏藩溧水州县·条石环城墙] 太平天国与南宋建康南道门户，具石城垣且人口逾万，定小城（《读史方舆纪要》及地方府县志）。' },
     { id: 'city_baibaocheng', name: '白豹城', factionId: 'song', lat: 36.95, lng: 108.15, type: 'stockade', troops: 10000, region: 'NORTH', buildingStyle: 'WEI', note: '[宋夏延州—庆州间西夏白豹城·陕北黄土高原夯土边城] 1041年范仲淹、任福袭破之西夏前沿夯土寨城，常住数千人，定城寨（《读史方舆纪要》及地方府县志）。' },
@@ -3085,7 +3084,7 @@ buildingStyle: 'MONGOL', troops: 10000,
     { id: 'city_naomaohu', name: '淖毛湖', factionId: 'xiongnu', lat: 43.279321, lng: 94.713135, type: 'stockade', troops: 10000, region: 'STEPPE_ANTIQUITY', buildingStyle: 'MONGOL', note: '[汉伊吾卢北境匈奴呼衍王牧地淖毛湖·东天山北麓莫钦乌兰山前胡杨戈壁绿洲营地] 东汉与北匈奴争夺伊吾屯田之北翼戈壁水草点（《后汉书·西域传》），无砖石城郭且沙漠绿洲游牧聚落不足2000人，定城寨。' },
 
     { id: 'city_aodongcheng', name: '敖东城', factionId: 'liao_d', lat: 43.37, lng: 128.22, type: 'small_city', region: 'NORTHEAST', buildingStyle: 'NORTHEAST', troops: 10000, note: '[698至742年渤海国震国公高王大祚荣开国四十四年古都旧国·牡丹江上游敦化城山子山城与平原敖东城] 圣历元年大祚荣东保东牟山筑城立国（《旧唐书·渤海靺鞨传》「筑城以居，靺鞨之众及高丽余烬稍归之，地方五千里户十余万」），迁中京显德府前开国王都聚居军民贵族约1.5–2.5万，>1万定小城。' },
-    { id: 'city_longtanshancheng', name: '龙潭山', factionId: 'dongxia', lat: 43.834536, lng: 126.589966, type: 'pass', region: 'JURCHEN', buildingStyle: 'NORTHEAST', troops: 10000, note: '[高句丽北境至金末东夏国·松花江畔块石夯土山城要塞] 高句丽始筑、金末蒲鲜万奴东夏国据守之吉林龙潭山城，现存周2.4公里块石夹筑夯土山城高垣及水牢兵库（《元史·太祖纪》及全国重点文保考古报告），纯军事山城具石土墙且<1万，定险要。' },
+    { id: 'city_longtanshancheng', name: '龙潭山', factionId: 'gaogouli', lat: 43.834536, lng: 126.589966, type: 'pass', region: 'JURCHEN', buildingStyle: 'NORTHEAST', troops: 10000, note: '[高句丽北境·松花江畔块石夯土山城要塞] 高句丽始筑之吉林龙潭山城（🔴 2026-12-18 CC：原写「东夏据守」无史据已删，东夏都南京在图们），现存周2.4公里块石夹筑夯土山城高垣及水牢兵库（《元史·太祖纪》及全国重点文保考古报告），纯军事山城具石土墙且<1万，定险要。' },
     { id: 'city_bamiancheng', name: '八面关', factionId: 'yehe', lat: 43.189189, lng: 124.354248, type: 'stockade', troops: 10000, region: 'MANCHU', buildingStyle: 'NORTHEAST', note: '[辽金韩州故址至明末叶赫南境·辽北平原夯土故城聚落] 实为辽金韩州柳河县八面城夯土四门县城遗址，明末为叶赫部金台吉南境边地（《辽史·地理志》《明神宗实录》，史名八面城而非关隘），系荒废夯土县邑聚落且人口<1万，定城寨。' },
 
     { id: 'city_tuhe', name: '徒河', factionId: 'ming_d', lat: 41.12, lng: 121.14, type: 'small_city', troops: 10000, region: 'WEI', buildingStyle: 'WEI' , note: '[汉辽西徒河、辽锦州临海军至明辽东重镇锦州卫中左所（祖大寿洪承畴松山锦州大战）·小凌河包砖大城] 明洪武二十四年置广宁中屯、左屯二卫于锦州，崇祯间祖大寿大修包砖石基内外双城及关厢拒皇太极长围（《辽东志》《明季北略》载城中辽军与商民数万口），>1万且具包砖坚城，定小城。' },
@@ -3209,7 +3208,7 @@ buildingStyle: 'CENTRAL', troops: 10000,
     { id: 'city_ningyuan', name: '宁远城', factionId: 'ming_d', lat: 40.618, lng: 120.72, type: 'pass', troops: 10000, region: 'WEI', buildingStyle: 'WEI', mirror: true , note: '[明宣德至天启崇祯·辽西走廊条石包砖四门卫城] 宣德三年筑宁远卫砖石城（周仅四里一百六十步约0.36平方公里），天启六年袁崇焕凭城发红夷大炮挫努尔哈赤后金主力（《明史·袁崇焕传》《辽东志》），城池狭小属纯走廊要塞且常住<1万，定险要。' },
 
 
-    { id: 'city_salhu', name: '萨尔浒', factionId: 'manzhou_d', lat: 41.841, lng: 124.046, type: 'pass', troops: 10000, region: 'MANCHU', buildingStyle: 'NORTHEAST' , note: '[明万历四十七年后金筑城·浑河苏子河汇口石土山城要塞] 万历四十七年（1619）正月努尔哈赤于萨尔浒山巅筑石基夯土军城屯兵储粮，三月破明杨镐四路大军于城下（《满洲实录》《明史·杨镐传》），纯军事山城具石土墙且无居民城，定险要。' },
+    { id: 'city_salhu', name: '萨尔浒', factionId: 'manzhou_d', lat: 41.9064, lng: 124.2856, type: 'pass', troops: 10000, region: 'MANCHU', buildingStyle: 'NORTHEAST' , note: '[明万历四十七年后金筑城·浑河苏子河汇口石土山城要塞] 万历四十七年（1619）正月努尔哈赤于萨尔浒山巅筑石基夯土军城屯兵储粮，三月破明杨镐四路大军于城下（《满洲实录》《明史·杨镐传》），纯军事山城具石土墙且无居民城，定险要。' },
 
 
     { id: 'city_wuchang', name: '武昌', factionId: 'sunwu_d', lat: 30.53, lng: 114.32, type: 'medium_city', troops: 10000, region: 'JIANGNAN', buildingStyle: 'JIANGNAN', mirror: true , note: '[孙吴武昌至南宋鄂州明武昌府·条石包砖江防省会] 南宋岳飞屯驻时鄂州城外南市关厢沿江十里商贾辐辏，及明万历湖广省会武昌府砖石城垣加南关汉口埠岸，城居峰值约10–15万（陆游《入蜀记》、Chandler表8.4–10万及曹树基考算），≥10万定中城。' },
@@ -3471,7 +3470,9 @@ buildingStyle: 'KOREA', troops: 10000,
 
     { id: 'city_xianping', name: '咸平', factionId: 'liao_d', lat: 42.579367, lng: 124.07959, type: 'small_city', troops: 10000, region: 'STEPPE', buildingStyle: 'NORTHEAST', note: '[辽金咸平路咸平府至明三万卫开原城·辽北包砖十二里马市重镇] 金置咸平路总管府，明洪武二十一年置三万卫、永乐设辽东镇北关马市并包砖修筑周十二里开原大城，卫所军余与互市商民达1.5–2.5万（《金史·地理志》《全辽志》），>1万且具包砖墙，定小城。' },
 
-    { id: 'city_xupin', name: '恤品', factionId: 'dongxia', lat: 42.994587, lng: 129.828186, type: 'stockade', troops: 10000, region: 'JURCHEN', buildingStyle: 'NORTHEAST' , note: '[唐渤海率宾府、金置恤品路节度使至金末蒲鲜万奴东夏国南京·绥芬河双城子周4公里夯土方城] 《金史·地理志》上京路恤品路（乌苏里斯克克拉斯诺亚尔山城及西侧平原夯土城遗址），地处滨海苦寒林莽、元置水达达路后荒废，纯夯土城垣且查无破万城居人口，定城寨。' },
+    { id: 'city_xupin', name: '珲春', factionId: 'dongxia', lat: 42.994587, lng: 129.828186, type: 'small_city', troops: 10000, region: 'JURCHEN', buildingStyle: 'NORTHEAST' , note: '[高句丽栅城、渤海东京龙原府（八连城）、东夏南京（城子山／磨盘村山城）、清珲春·图们江下游] 🔴 [2026-12-18 CC 按史修正] 原名「恤品」及注释写的是双城子（金恤品路治所），坐标却在图们，与双城子相距193km；恤品路已归新据点双城子，本据点按本址方圆50km的历史改名。《三国史记·高句丽本纪》太祖大王四十六年（98）东巡栅城（珲春温特赫部城）；渤海贞元年间（785）东迁东京龙原府（珲春八连城，外城周约4km），794年还都上京；1217年蒲鲜万奴复立东夏，都南京（图们磨盘村山城，石筑城墙周4.5km），1233年蒙古擒万奴于南京；1714年清设珲春协领（珲春地名首见官方）。渤海东京与东夏南京两度为都城时定小城，其余时段城寨。' },
+    { id: 'city_shuangchengzi', name: '双城子', factionId: 'bohai', lat: 43.80, lng: 131.95, type: 'stockade', troops: 10000, region: 'MOHE', buildingStyle: 'NORTHEAST', note: '[唐渤海率宾府治华州、金恤品路治所、东夏开元城、清双城子、1860年《北京条约》割俄·绥芬河下游南北两座夯土城] 《新唐书·渤海传》率宾府领华、益、建三州，府治华州；《金史·地理志》恤品路「辽时为率宾府……天会二年……遂迁于此」（乌苏里斯克南城、西城及克拉斯诺亚尔山城遗址，城垣皆夯土）；查无城居破万人口，1866年俄建尼科利斯克村至1870年仍不足万人，全时段定城寨。🔴 [2026-12-18 主人令建] 距最近据点东康82km。' },
+    { id: 'city_haishenwai', name: '海参崴', factionId: 'bohai', lat: 43.12, lng: 131.89, type: 'stockade', isPort: true, troops: 10000, region: 'MOHE', buildingStyle: 'NORTHEAST', note: '[渤海率宾府益州、清海参崴渔猎海口、1860年《北京条约》割俄建符拉迪沃斯托克哨所·金角湾] 渤海率宾府领华、益、建三州（《新唐书·渤海传》），益州按主人定在此；清代为采参捕海参的季节渔屯，1860年俄于金角湾建哨所，1870年常住仅千余人，无砖石城墙，全时段定城寨。🔴 [2026-12-18 主人令建] 距双城子75km、距最近旧据点东康150km。' },
 
     { id: 'city_huifa', name: '辉发', factionId: 'haixi_nvzhen', lat: 42.70463, lng: 125.922546, type: 'pass', troops: 10000, region: 'MANCHU', buildingStyle: 'NORTHEAST' , note: '[明中叶至万历海西女真辉发部·辉发河畔扈尔奇三道石土山城] 辉发贝勒王机砶、拜音达里凭险筑扈尔奇三道石砌夯土山城拒努尔哈赤，万历三十五年城破（《满洲实录》及辉发城遗址考古报告），军事山城具石土三重墙且常住<1万，定险要。' },
 
@@ -4180,10 +4181,10 @@ buildingStyle: 'TIBET', troops: 10000,
     { id: 'city_manila', name: '马尼拉', factionId: 'maynila', lat: 14.5904, lng: 120.9804, type: 'medium_city', isPort: true, troops: 10000, region: 'SEASIA_IMPERIAL', buildingStyle: 'MALAY', note: '[1571至1850年西属菲律宾都督府首府·王城（Intramuros）巨石棱堡环墙与岷伦洛汤都连片商厢] 王城巨石棱堡隔帕西格河紧接岷伦洛（Binondo）华人商坊与汤都城区，1845–1850年西属官方教区与市政户口实测连片城居达13–14万（Buzeta 1850《菲律宾辞典》及Chandler 1850年表14万），>10万定中城。' },
     { id: 'city_patan', name: '帕坦', factionId: 'gurjara', lat: 23.84, lng: 72.12, type: 'medium_city', troops: 10000, region: 'GURJARAS', buildingStyle: 'GURJARAS', note: '[11至13世纪索兰基（遮娄其）古吉拉特王都·石砖城垣阿纳希拉瓦拉] 索兰基王朝都城阿纳希拉帕塔卡（帕坦）1100–1250年石砖城垣内人口峰值约10万（海马赞德拉文献及Chandler 1100–1200年表10万），≥10万定中城。' },
     { id: 'city_suomunate', name: '索姆纳特', factionId: 'suomunate', lat: 20.8878, lng: 70.4014, type: 'stockade', isPort: true, troops: 10000, region: 'INDIA_CASTLE', buildingStyle: 'GURJARAS', note: '[1026年伽色尼马哈茂德远征洗劫与12世纪索兰基库马拉帕拉王重建之印度教圣庙索姆纳特·海滨神庙石垣朝圣小港镇] 十二光辉林伽之首湿婆大庙所在地帕布哈斯帕坦，伊本·阿西尔《全史》记神庙卫垣而非巨型市民都城，中世纪屡经苏丹国拆毁，平时常住祭司渔商约4000–7000人<1万，定城寨。' },
-    { id: 'city_surat', name: '苏拉特', factionId: 'mowoer', lat: 21.1702, lng: 72.8311, type: 'medium_city', isPort: true, region: 'INDIA_CASTLE', buildingStyle: 'GURJARAS', troops: 10000, startYear: 1615, note: '[17世纪莫卧儿西岸第一大港·烧砖石砌双道城墙商都] 奥朗则布筑砖石内外墙时期（1660–1700年）苏拉特港城常住人口达15–20万（欧亚商船日志及Chandler 1700年表20万、Gokhale《苏拉特与十七世纪》），>10万定中城。' },
-    { id: 'city_madras', name: '马德拉斯', factionId: 'yinggelan', lat: 13.0827, lng: 80.2707, type: 'medium_city', isPort: true, region: 'INDIA_CASTLE', buildingStyle: 'INDIA', troops: 10000, startYear: 1639, note: '[17至19世纪中叶英属马德拉斯管区首府·圣乔治砖石棱堡城与黑城连片城区] 1639年建圣乔治堡，1700年约5万，至1850年达约30万（Love《旧马德拉斯遗录》及Chandler 1850年表30万），>10万定中城。' },
-    { id: 'city_mumbai', name: '孟买', factionId: 'yinggelan', lat: 18.9388, lng: 72.8354, type: 'big_city', isPort: true, region: 'INDIA_CASTLE', buildingStyle: 'INDIA', troops: 10000, startYear: 1668, note: '[1661年英属东印度公司西岸总部孟买·孟买石砌星形城堡墙与港岛连片商都] 1668年移交英国东印度公司筑石砌堡城，18世纪末至1850年鸦片与棉花海贸激增至约50万（Chandler 1850年表50万），≥50万定大城。' },
-    { id: 'city_kolkata', name: '加尔各答', factionId: 'yinggelan', lat: 22.5726, lng: 88.3639, type: 'big_city', region: 'BENGALIS', buildingStyle: 'BENGALIS', troops: 10000, startYear: 1690, note: '[18世纪末至1850年英属印度总督府首都·威廉堡砖石棱堡与连片大都会] 1773年起定为英属印度最高总督驻都，至1850年威廉堡与白城、黑城连片建成区常住人口达41.3万（Chandler 1850年表41.3万及1850年加尔各答市政普查），≤1850年峰值≥40万容差线，定大城。' },
+    { id: 'city_surat', name: '苏拉特', factionId: 'mowoer', lat: 21.1702, lng: 72.8311, type: 'medium_city', isPort: true, region: 'INDIA_CASTLE', buildingStyle: 'GURJARAS', troops: 10000, note: '[17世纪莫卧儿西岸第一大港·烧砖石砌双道城墙商都] 奥朗则布筑砖石内外墙时期（1660–1700年）苏拉特港城常住人口达15–20万（欧亚商船日志及Chandler 1700年表20万、Gokhale《苏拉特与十七世纪》），>10万定中城。' },
+    { id: 'city_madras', name: '马德拉斯', factionId: 'yinggelan', lat: 13.0827, lng: 80.2707, type: 'medium_city', isPort: true, region: 'INDIA_CASTLE', buildingStyle: 'INDIA', troops: 10000, note: '[17至19世纪中叶英属马德拉斯管区首府·圣乔治砖石棱堡城与黑城连片城区] 1639年建圣乔治堡，1700年约5万，至1850年达约30万（Love《旧马德拉斯遗录》及Chandler 1850年表30万），>10万定中城。' },
+    { id: 'city_mumbai', name: '孟买', factionId: 'yinggelan', lat: 18.9388, lng: 72.8354, type: 'big_city', isPort: true, region: 'INDIA_CASTLE', buildingStyle: 'INDIA', troops: 10000, note: '[1661年英属东印度公司西岸总部孟买·孟买石砌星形城堡墙与港岛连片商都] 1668年移交英国东印度公司筑石砌堡城，18世纪末至1850年鸦片与棉花海贸激增至约50万（Chandler 1850年表50万），≥50万定大城。' },
+    { id: 'city_kolkata', name: '加尔各答', factionId: 'yinggelan', lat: 22.5726, lng: 88.3639, type: 'big_city', region: 'BENGALIS', buildingStyle: 'BENGALIS', troops: 10000, note: '[18世纪末至1850年英属印度总督府首都·威廉堡砖石棱堡与连片大都会] 1773年起定为英属印度最高总督驻都，至1850年威廉堡与白城、黑城连片建成区常住人口达41.3万（Chandler 1850年表41.3万及1850年加尔各答市政普查），≤1850年峰值≥40万容差线，定大城。' },
     { id: 'city_guoa', name: '果阿', factionId: 'putaoya', lat: 15.5023, lng: 73.9117, type: 'medium_city', isPort: true, troops: 10000, region: 'INDIA', buildingStyle: 'PORTUGUESE', note: '[16世纪末至17世纪初葡属东方首府黄金果阿·红土巨石城垣] 1580–1620年「东方罗马」果阿旧城红土石外墙与近关教区常住人口峰值约8–10万（林斯霍滕《东印度水路志》及Pearson／Subrahmanyam据教会户籍折算约8–10万；Chandler 1600年表7.5–10万），≥8万定中城。' },
     { id: 'city_guli', name: '古里', factionId: 'zhamolin', lat: 11.25, lng: 75.78, type: 'medium_city', isPort: true, troops: 10000, region: 'INDIA', buildingStyle: 'INDIA', note: '[15世纪萨穆里王朝香料大港古里·红土石木宫垣连片港市] 郑和七下西洋与1498年达·伽马登陆时卡利卡特（古里）连片海岸商埠常住人口约8–10万（马欢《瀛涯胜览》、瓦尔泰马游记及Chandler 1500年表8–9万），≥8万容差线，定中城。' },
     { id: 'city_cochin', name: '柯枝', factionId: 'zhamolin', lat: 9.9700, lng: 76.2400, type: 'small_city', isPort: true, region: 'INDIA', buildingStyle: 'INDIA', troops: 10000, note: '[15至17世纪柯枝王国与葡荷首府·圣十字石砖棱堡环城港市] 郑和立碑之柯枝国，1503年葡筑首堡并发展为石砖环墙之圣十字城与邻接马坦切里商区，16–17世纪初城居约2–3万（博卡罗1635《要塞图志》及Malekandathil考算），>1万定小城。' },
@@ -4239,7 +4240,7 @@ buildingStyle: 'TIBET', troops: 10000,
     { id: 'city_portobelo', name: '波多韦洛', factionId: 'xibanya', lat: 9.5544, lng: -79.6644, type: 'stockade', isPort: true, troops: 10000, region: 'NORTHAM_IMPERIAL', buildingStyle: 'SPANISH', note: '[17世纪西属巴拿马珍宝船队装银港·湾口分立石炮台与无环墙海关镇] 1597年设港，虽湾口山嘴分设圣费利佩、圣地亚哥海防炮台，但市镇本身无合围城墙（1668年摩根自陆侧长驱入镇），平时常住仅2000–3000人（商展客商属临时流动），<1万定城寨（区域历史地理志及考古实录）。' },
     // 🔴 [2026-09-18 主人定「据点必须二级 62+3 选 1（套城堡素材）」] 原「MEDI」推出的二级与史实不符 → 归 SPANISH：圣多明各：西班牙美洲第一城
     { id: 'city_shengduomingge', name: '圣多明各', factionId: 'xibanya', lat: 18.4715, lng: -69.8868, type: 'small_city', isPort: true, troops: 10000, region: 'AMERICA', buildingStyle: 'SPANISH', note: '[1496至1700年西班牙美洲首座总督最高法院首府·奥萨马河西岸珊瑚石灰岩完整环城棱堡墙] 哥伦布胞弟建城、奥万多按石构棋盘重建，1543年起修筑完整珊瑚石灰岩环城墙与二十二棱堡门（1655年凭石墙击退英军佩恩与维纳布尔斯万军登陆），城居约6000–10000人具完整石墙，定小城（区域历史地理志及考古实录）。' },
-    { id: 'city_martinique', name: '马提尼克', factionId: 'gaolu', lat: 14.60, lng: -61.07, type: 'stockade', isPort: true, region: 'AMERICA', buildingStyle: 'FRANKS', troops: 10000, startYear: 1635, note: '[17世纪法属安的列斯首府皇家堡·海岬木石小堡与木构港镇] 1635年设防、1669年筑皇家堡（Fort-Royal），1674年击退荷兰德·鲁伊特舰队，≤1850年市镇人口仅约2000–3000人且镇区无环城石墙（Pritchard法属美洲史），定城寨（区域历史地理志及考古实录）。' },
+    { id: 'city_martinique', name: '马提尼克', factionId: 'gaolu', lat: 14.60, lng: -61.07, type: 'stockade', isPort: true, region: 'AMERICA', buildingStyle: 'FRANKS', troops: 10000, note: '[17世纪法属安的列斯首府皇家堡·海岬木石小堡与木构港镇] 1635年设防、1669年筑皇家堡（Fort-Royal），1674年击退荷兰德·鲁伊特舰队，≤1850年市镇人口仅约2000–3000人且镇区无环城石墙（Pritchard法属美洲史），定城寨（区域历史地理志及考古实录）。' },
     // 🔴 [2026-09-18 主人定「据点必须二级 62+3 选 1（套城堡素材）」] 原「MEDI」推出的二级与史实不符 → 归 SPANISH：卡塔赫纳（哥伦比亚）：西班牙殖民地
     { id: 'city_katachena', name: '卡塔赫纳', factionId: 'xibanya', lat: 10.4266, lng: -75.5442, type: 'small_city', isPort: true, troops: 10000, region: 'NORTHAM_IMPERIAL', buildingStyle: 'SPANISH', note: '[16至17世纪西属新格拉纳达珍宝船队第一坚城·圣费利佩石堡与环城珊瑚石灰岩巨墙卡塔赫纳] 南美白银黄金与奴隶总集散港，1586年后安东尼利父子设计修筑厚重珊瑚石灰岩环城高墙（Murallas）围合主城与赫塞马尼关厢，17世纪下半叶常住人口达1–1.5万且具巨石城墙，定小城（区域历史地理志及考古实录）。' },
     { id: 'city_lalibeila', name: '拉利贝拉', factionId: 'zhagewei', lat: 12.033689, lng: 39.043350, type: 'stockade', troops: 10000, region: 'AFRICA_CASTLE', buildingStyle: 'ETHIOPIANS', note: '[12世纪末至13世纪初埃塞俄比亚扎格维王朝拉利贝拉王凿建「新耶路撒冷」罗哈·凝灰岩整石下沉式十一教堂圣镇] 海拔2600米拉斯塔山区向下凿岩而成之朝圣宗教中心（1520年葡国神父阿尔瓦雷斯亲访实记当时罗哈已非政治都城，仅住祭司修士与少量农户），无防御城墙且常住不足5000人，定城寨（区域历史地理志及考古实录）。' },

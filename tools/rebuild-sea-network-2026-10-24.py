@@ -16,10 +16,10 @@ v1 暴露的问题与修正：
   · 孟加拉湾一圈与印度洋断开 → 按史补「普里—阿努拉德」（法显 414 年多摩梨帝→师子国同路）。
 """
 import sys, re, json, math, heapq, tempfile
-sys.path.insert(0, 'C:/MAPWARSJ/tools')
+sys.path.insert(0, 'D:/MAPWARSJ/tools')
 import sea_route_core as core
 
-ROOT = 'C:/MAPWARSJ/'
+ROOT = 'D:/MAPWARSJ/'
 TMP = tempfile.gettempdir().replace('\\', '/') + '/'
 DATA = sys.argv[1] if len(sys.argv) > 1 else ROOT + 'src/data/VectorSeaRouteData.ts'   # 输入：待重排的海路文件
 CITIES = ROOT + 'src/data/cities_v2.ts'

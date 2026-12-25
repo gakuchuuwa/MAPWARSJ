@@ -16336,5 +16336,26 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                 ]
             }
         },
+        {
+            type: "Feature",
+            properties: {
+                name: "海参崴-胜山馆",
+                type: "sea",
+                id: "sea_city_haishenwai_city_katsuyama_1797593647164",
+                startConnection: "city_haishenwai",
+                endConnection: "city_katsuyama"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [131.89, 43.12],
+                    [132, 42.3],
+                    [134.95662, 41.90463],
+                    [135.95561, 41.77048],
+                    [138.91667, 41.16667],
+                    [140.0994, 41.8008],
+                ]
+            }
+        },
     ]
 };

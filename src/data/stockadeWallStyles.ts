@@ -3,7 +3,7 @@
  * **不要手改** —— 要改样式请回编辑器画好再存盘，这里会被整份覆盖。
  *
  * 坐标一律按 `baseSizeRef = 100` 存；游戏按据点实际 baseSize 等比缩放（见 TerritorySystem.buildDeStockadeStackHtml）。
- * 件种 = 围栏三件套标准：城墙 NE / SE（含镜像）· 城垛 POST · 城门 GATE（CORNER 只在密编荆篱材质下画得出）。
+ * 件种 = 围栏三件套标准：城墙 NE / SE（含镜像）· 城垛 POST · 城门 GATE（CORNER 只在木栏篱笆材质下画得出）。
  * 生成时间：2026-10-01T14:29:46.651Z
  */
 

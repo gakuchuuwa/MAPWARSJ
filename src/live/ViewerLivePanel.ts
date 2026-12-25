@@ -32,7 +32,7 @@ export class ViewerLivePanel {
 
     constructor(private readonly live: ViewerLive, private readonly link: YouTubeOfficialBridge) {
         const howTo = new HowToPlayCard();
-        this.live.onNewcomer = () => howTo.show();
+        this.live.onNewcomer = () => howTo.show(this.live.campHint());
         this.root = document.createElement('div');
         this.root.id = PANEL_ID;
         this.contentRow = document.createElement('div');
@@ -241,7 +241,7 @@ export class ViewerLivePanel {
                 + `<span style="display:inline-block;width:${this.inScene13Bar ? 32 : 44}px;height:5px;background:#3a2a16;border-radius:3px;overflow:hidden;vertical-align:middle;"><span style="display:block;height:5px;width:${pct}%;background:#d4af37;"></span></span></span>`
             );
         }
-        if (s.top.length) {
+        if (s.top.length && !s.bet.teams) {
             subItems.push(`<span>积分：${s.top.slice(0, this.inScene13Bar ? 2 : 3).map((t) =>
                 `<span style="white-space:nowrap;${t.n >= ORDERS_PER_CAST ? 'color:#ffd700;' : ''}">${esc(t.name)} <b>${t.n}</b></span>`).join('　')}</span>`);
         }
@@ -269,12 +269,18 @@ export class ViewerLivePanel {
         let joinGrid = '';
         if (this.duel) {
             const [stakeA, stakeD, stakeT] = s.bet.stakes;
+            // 晋级赛只有出兵；其余快速对决照旧乱入者／维序者／平局
+            const teams = s.bet.teams;
+            const n1 = '乱入者', n2 = '维序者';
             const betState = s.bet.open ? `${b('押1')}/${b('押2')}/${b('押平')} 押注中` : '交战中';
-            const betLine = `<span style="font-size:${f.main}px;">发${b('1')}助${b('乱入者')} · 发${b('2')}助${b('维序者')} 随机放计 (${betState})`
-                + `<span style="font-size:${f.sub}px;color:#e0cfa9;"> 乱${b(String(stakeA))} 维${b(String(stakeD))} 平${b(String(stakeT))}</span></span>`;
+            const stakeTxt = `乱${b(String(stakeA))} 维${b(String(stakeD))} 平${b(String(stakeT))}`;
+            const betLine = `<span style="font-size:${f.main}px;">发${b('1')}助${b(n1)} · 发${b('2')}助${b(n2)} 随机放计 (${betState})`
+                + `<span style="font-size:${f.sub}px;color:#e0cfa9;"> ${stakeTxt}</span></span>`;
             const castLine = `<span style="font-size:${f.main}px;">或发 ${b('攻 胜 敌 混 并 败')} 指定计`
                 + `<span style="font-size:${f.sub}px;color:#e0cfa9;">(${b(`${ORDERS_PER_CAST}分`)})</span></span>`;
-            mainRow = `<div style="display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;">${titleBadge}${sep}${betLine}${sep}${castLine}${liveInfoPart}</div>`;
+            const troopLine = teams ? `<span style="font-size:${f.main}px;">弹幕发 ${b('1')}，${b(esc(teams[0]))}出一队兵 · 发 ${b('2')}，${b(esc(teams[1]))}出一队兵`
+                + `<span style="font-size:${f.sub}px;color:#e0cfa9;"> 已出 ${b(String(s.bet.troops[0]))} 队对 ${b(String(s.bet.troops[1]))} 队，赢了还兵符</span></span>` : '';
+            mainRow = `<div style="display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;">${titleBadge}${sep}${teams ? troopLine : `${betLine}${sep}${castLine}`}${liveInfoPart}</div>`;
         } else if (s.on) {
             const [stakeA, stakeD, stakeT] = s.bet.stakes;
             const phaseText = s.bet.open
@@ -471,7 +477,7 @@ export class ViewerLivePanel {
             sideLabel.textContent = '即时战斗选边（1攻方 / 2守方）：';
             sideLabel.style.cssText = 'color:#8fd3ff;font-size:12px;margin-bottom:2px;';
             const betLabel = document.createElement('div');
-            betLabel.textContent = '下注（用筹码，与放计积分分开）：';
+            betLabel.textContent = '下注（与放计同一本积分账）：';
             betLabel.style.cssText = 'color:#8fd3ff;font-size:12px;margin-bottom:2px;';
             modeRows.push(sideLabel, row(['1', '2'], send), betLabel, row(['押1 5', '押2 5', '押和 2'], send));
         }

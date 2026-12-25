@@ -457,8 +457,8 @@ export function materialOriginForTile(z: number, x: number, y: number): Material
     //    高于 10 时按 zoom 10 的放大倍数铺（纹理按屏幕尺度重复）。zoom 9 / 10 逐像素不变。
     const texZ = Math.min(z, 10);
     const scale = 2 ** (9 - texZ);
-    const k = 2 ** (texZ - z);
-    return { gx9: x * 256 * k * scale, gy9: y * 256 * k * scale, scale };
+    // 原点步长必须等于瓦片宽 × scale：原来另乘了 2^(texZ−z)，zoom 11 以上相邻瓦片对不上，冬季残雪会露出方块接缝
+    return { gx9: x * 256 * scale, gy9: y * 256 * scale, scale };
 }
 
 /**

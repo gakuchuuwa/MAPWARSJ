@@ -1,6 +1,7 @@
 import { SPRITE_PATHS } from '../../config/GameConfig';
 import { resolvePortraitAssetPath, getRandomRegionPortraitPath } from '../../config/portrait_defaults';
 import { CityAssetManager } from '../../core/CityAssetManager';
+import { FLAG_POLE_ASPECT, FLAG_POLE_SRC } from '../../assets/FlagCloth';
 import { gameLog } from '../../utils/GameLogger';
 
 /**
@@ -10,6 +11,7 @@ import { gameLog } from '../../utils/GameLogger';
  */
 export class LegionFlagDrawer {
     private static pole: HTMLImageElement;
+    private static poleLoading: Promise<void> | null = null;
     private static factionFlags: Map<string, HTMLImageElement> = new Map();
     /** 与 CityAssetManager.processedFlagCache 同步，染色完成后 URL 变化须重载 */
     private static factionFlagSourceUrl: Map<string, string> = new Map();
@@ -20,12 +22,15 @@ export class LegionFlagDrawer {
     private static generalPortraits: Map<string, HTMLImageElement> = new Map();
     private static isLoaded: boolean = false;
 
-    // Dimensions
-    private static FRAME_COLS = 4; // Animation frames
-    private static FRAME_ROWS = 8; // Directions
+    /** 旗面四帧一行；旗号文字图 4×6 格，只用第 5 行（从左向右飘，与据点旗一致） */
+    private static readonly FRAME_COLS = 4;
+    private static readonly TEXT_ROWS = 6;
+    private static readonly TEXT_ROW = 4;
+    /** 旗面高（scale＝1 时），单位像素 */
+    private static readonly FLAG_HEIGHT = 60;
 
     private static getDefaultFlagFallback(): HTMLImageElement | null {
-        // 兜底旗＝叛军无字旗（panshu）；旧 panjun 占位势力已于 2026-10-25 删除，不再作为势力兜底
+        // 本势力的旗还没染好时先用灰布旗（panshu＝无主）
         return this.factionFlags.get('qin') ?? this.factionFlags.get('panshu') ?? null;
     }
 
@@ -45,7 +50,7 @@ export class LegionFlagDrawer {
      */
     private static getOrLoadFactionFlag(factionId: string): HTMLImageElement | null {
         // 🔴 [2026-10-26 主人报「这么多这种问题，请修复」] 军团旗同样兜底染色：
-        //    该势力旗号还没染色时，军团旗会拿「已抠绿未染色」的中性旗（黑/透明，看上去没有颜色）。
+        //    该势力旗号还没染色时，军团旗拿到的是灰布旗。
         //    画军团旗的这一刻顺手把它排进染色队列（幂等，已染色势力直接返回）。
         CityAssetManager.requestFactionFlagTint(factionId);
         const flagUrl = CityAssetManager.getProcessedFlag(factionId);
@@ -79,9 +84,9 @@ export class LegionFlagDrawer {
     /**
      * Dynamically retrieve or asynchronously load the faction flag text mask.
      */
-    private static getOrLoadFactionText(factionId: string): HTMLImageElement | null {
+    private static getOrLoadFactionText(factionId: string, flagYear?: number): HTMLImageElement | null {
         // 🔴 [2026-09-10 主人报「军团旗字看不见」] 军团旗不排队，走同步生成立即拿到文字。
-        const textUrl = CityAssetManager.getProcessedFlagTextSync(factionId);
+        const textUrl = CityAssetManager.getProcessedFlagTextSync(factionId, undefined, flagYear);
         if (!textUrl) {
             return null;
         }
@@ -123,7 +128,7 @@ export class LegionFlagDrawer {
 
         try {
             // Load pole (shared by all factions)
-            this.pole = this.processImage(await loadImg(SPRITE_PATHS.PHALANX.FLAG.POLE));
+            await this.preloadPole();
 
             // [PERF 2026-08-05] 立绘和旗号互不依赖，并发起跑。
             // 原先 23 张立绘（共 23.6MB，均 1MB/张）排在 preloadFlags 之后逐张 await，
@@ -172,36 +177,40 @@ export class LegionFlagDrawer {
         }
     }
 
-    /**
-     * Simple Chroma Key (Green Removal)
-     */
-    private static processImage(img: HTMLImageElement): HTMLImageElement {
-        const canvas = document.createElement('canvas');
-        canvas.width = img.width;
-        canvas.height = img.height;
-        // [2026-09-05] 抠绿要逐像素读，画布必须走 CPU 后端（同 LegionPhalanxDrawer.doProcessImage）
-        const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
-        ctx.drawImage(img, 0, 0);
+    private static preloadPole(): Promise<void> {
+        if (this.pole?.complete && this.pole.naturalWidth > 0) return Promise.resolve();
+        this.poleLoading ??= (async () => {
+            const pole = new Image();
+            pole.src = FLAG_POLE_SRC;
+            await pole.decode();
+            this.pole = pole;
+        })().finally(() => { this.poleLoading = null; });
+        return this.poleLoading;
+    }
 
-        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-        const data = imageData.data;
+    /** 战术镜头之外的营寨也提前准备旗面和旗号。 */
+    public static async preloadCampFlags(factions: readonly string[]): Promise<void> {
+        await Promise.all([this.preloadPole(), ...factions.map(faction => CityAssetManager.ensureFactionFlag(faction))]);
+    }
 
-        for (let i = 0; i < data.length; i += 4) {
-            const r = data[i];
-            const g = data[i + 1];
-            const b = data[i + 2];
-
-            // Green Screen: R < 100, G > 200, B < 100
-            if (g > 200 && r < 100 && b < 100) {
-                data[i + 3] = 0; // Alpha 0
-            }
-        }
-
-        ctx.putImageData(imageData, 0, 0);
-
-        const newImg = new Image();
-        newImg.src = canvas.toDataURL();
-        return newImg;
+    /** 营旗使用原来的旗位和势力旗，直到本势力旗面就绪才切换。 */
+    public static drawCampFlag(
+        ctx: CanvasRenderingContext2D,
+        center: { x: number; y: number },
+        scale: number,
+        tick: number,
+        factionId: string,
+        flagYear?: number,
+    ): boolean {
+        if (!factionId || !this.pole?.complete) return false;
+        this.getOrLoadFactionFlag(factionId);
+        const source = CityAssetManager.getProcessedFlag(factionId);
+        if (this.factionFlagLoading.has(factionId) || !this.factionFlags.has(factionId)
+            || this.factionFlagSourceUrl.get(factionId) !== source) return false;
+        const poleRatio = 0.8;
+        this.drawPole(ctx, center, scale, factionId, poleRatio);
+        this.drawFlag(ctx, center, 5, scale, tick, factionId, flagYear, poleRatio);
+        return true;
     }
 
     /**
@@ -225,26 +234,17 @@ export class LegionFlagDrawer {
          */
         poleLift: number = 0
     ): void {
-        if (!this.isLoaded) return;
+        if (!this.pole?.complete) return;
 
         const body = this.getOrLoadFactionFlag(factionId);
         if (!body) return;
 
-        const baseSize = 60; // Reduced flag size
-        const frameWidth = body.width / this.FRAME_COLS;
-        const frameHeight = body.height / this.FRAME_ROWS;
-        const flagRenderHeight = baseSize * scale;
-
-        const poleRenderHeight = flagRenderHeight * (this.pole.height / frameHeight) * poleRatio;
-        const poleRenderWidth = poleRenderHeight * (this.pole.width / this.pole.height);
-
-        const poleX = center.x - poleRenderWidth / 2;
+        const flagRenderHeight = this.FLAG_HEIGHT * scale;
+        const poleRenderHeight = flagRenderHeight * poleRatio;
+        const poleRenderWidth = poleRenderHeight * FLAG_POLE_ASPECT;
         const poleY = center.y - poleRenderHeight - flagRenderHeight * poleLift;
 
-        ctx.drawImage(
-            this.pole,
-            poleX, poleY, poleRenderWidth, poleRenderHeight
-        );
+        ctx.drawImage(this.pole, center.x - poleRenderWidth / 2, poleY, poleRenderWidth, poleRenderHeight);
     }
 
     /**
@@ -253,11 +253,11 @@ export class LegionFlagDrawer {
     public static drawFlag(
         ctx: CanvasRenderingContext2D,
         center: { x: number, y: number },
-        _direction: number, // 0-7 (废弃, 用城市统一方向)
+        _direction: number, // 不用：旗一律从左向右飘
         scale: number,
         tick: number,
         factionId: string = 'panshu',
-        year: number = -999, // [NEW] Year parameter for conditional text
+        flagYear?: number,
         /**
          * [2026-08-12] 旗杆高度系数，**只影响旗面贴在哪个高度，不改旗面自身大小**。
          * 默认 1 = 原行为，大地图一个像素不变。必须与 drawPole 传同一个值（见那边的说明）。
@@ -268,74 +268,32 @@ export class LegionFlagDrawer {
          */
         poleLift: number = 0
     ): void {
-        if (!this.isLoaded) return;
+        if (!this.pole?.complete) return;
 
         const body = this.getOrLoadFactionFlag(factionId);
         if (!body) return;
 
-        // [2026-05-30 用户公理] 军队旗帜跟据点统一: 永远 row 5 (NW向, 飘向一边)
-        // 据点 TerritorySystem.ts background-position-y: -200 * 1.4 → row=5
-        const direction: number = 5;
-
+        // [2026-05-30 用户公理] 军队旗帜跟据点统一：永远从左向右飘，不跟行军方向变
         const frameIndex = Math.floor(tick / 150) % this.FRAME_COLS;
-        const frameWidth = body.width / this.FRAME_COLS;
-        const frameHeight = body.height / this.FRAME_ROWS;
-        const baseSize = 60; // Reduced flag size
-        const flagRenderHeight = baseSize * scale;
+        const frameWidth = body.width / this.FRAME_COLS, frameHeight = body.height;
+        const flagRenderHeight = this.FLAG_HEIGHT * scale;
         const flagRenderWidth = flagRenderHeight * (frameWidth / frameHeight);
 
-        const poleRenderHeight = flagRenderHeight * (this.pole.height / frameHeight) * poleRatio;
-        const poleRenderWidth = poleRenderHeight * (this.pole.width / this.pole.height);
-        const poleX = center.x - poleRenderWidth / 2;
-        const poleY = center.y - poleRenderHeight - flagRenderHeight * poleLift;
+        // 旗面从旗杆边上、铜矛头底下挂起
+        const poleRenderHeight = flagRenderHeight * poleRatio;
+        const flagX = center.x + flagRenderHeight * 0.009;
+        const flagY = center.y - poleRenderHeight * 0.91 - flagRenderHeight * poleLift;
 
-        // === Draw Flag Body ===
-        const facingLeft = direction >= 4 && direction <= 6;
-        let flagX: number;
-        if (facingLeft) {
-            flagX = poleX + poleRenderWidth;
-        } else if (direction === 3 || direction === 7) {
-            flagX = poleX - flagRenderWidth / 2 + poleRenderWidth / 2;
-        } else {
-            flagX = poleX - flagRenderWidth;
-        }
+        ctx.drawImage(body, frameIndex * frameWidth, 0, frameWidth, frameHeight, flagX, flagY, flagRenderWidth, flagRenderHeight);
 
-        let flagY: number;
-        if (direction === 2 || direction === 3 || direction === 4) {
-            flagY = poleY - flagRenderHeight * 0.3;
-        } else {
-            flagY = poleY + poleRenderHeight * 0.05;
-        }
-
-        const sx = frameIndex * frameWidth;
-        const sy = direction * frameHeight;
-
-        ctx.drawImage(
-            body,
-            sx, sy, frameWidth, frameHeight,
-            flagX, flagY, flagRenderWidth, flagRenderHeight
-        );
-
-        // === Draw Text Overlay ===
-        // [CLEANED] Removed hardcoded year-based text hiding and variant swapping.
-        // Flags will now always display their assigned text asset dynamically.
-
-        let text: HTMLImageElement | null = this.getOrLoadFactionText(factionId);
-
-        if (text && direction !== 3 && direction !== 7) {
+        const text = this.getOrLoadFactionText(factionId, flagYear);
+        if (text) {
             const textFrameWidth = text.width / this.FRAME_COLS;
-            const textFrameHeight = text.height / 6;
-
-            let textRow = direction;
-            if (direction >= 4) textRow = direction - 1;
-
-            const textSx = frameIndex * textFrameWidth;
-            const textSy = textRow * textFrameHeight;
-
+            const textFrameHeight = text.height / this.TEXT_ROWS;
             ctx.drawImage(
                 text,
-                textSx, textSy, textFrameWidth, textFrameHeight,
-                flagX, flagY, flagRenderWidth, flagRenderHeight
+                frameIndex * textFrameWidth, this.TEXT_ROW * textFrameHeight, textFrameWidth, textFrameHeight,
+                flagX, flagY, flagRenderWidth, flagRenderHeight,
             );
         }
     }
@@ -385,7 +343,7 @@ export class LegionFlagDrawer {
         scale: number,
         tick: number,
         factionId: string = 'panshu',
-        year: number = -999, // [NEW] Pass through
+        flagYear?: number,
         generalId?: string   // [NEW] Optional General ID
     ): void {
         if (!this.isLoaded) return;
@@ -407,6 +365,6 @@ export class LegionFlagDrawer {
         }
 
         this.drawPole(ctx, flagCenter, scale, factionId);
-        this.drawFlag(ctx, flagCenter, direction, scale, tick, factionId, year);
+        this.drawFlag(ctx, flagCenter, direction, scale, tick, factionId, flagYear);
     }
 }

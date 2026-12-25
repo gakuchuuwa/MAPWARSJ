@@ -155,7 +155,7 @@ function createTools(app: GameApp): WebMcpToolDefinition[] {
         {
             name: 'set_simulation_playback',
             title: '设置推演播放状态',
-            description: '明确设置历史大乱斗为播放或暂停；只有状态需要变化时才触发页面现有的播放按钮。',
+            description: '明确设置历史推演为播放或暂停；只有状态需要变化时才触发页面现有的播放按钮。',
             inputSchema: {
                 type: 'object',
                 properties: {

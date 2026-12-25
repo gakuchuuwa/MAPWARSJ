@@ -9,21 +9,14 @@
 export const SEALED_CHAPTER_NOS: ReadonlySet<number> = new Set([1, 2, 3]);
 
 /**
- * 守城非 relief 且 from≠目标城：存量白名单（逐章清零时删 id）。
- * 新改场次不得加入；不在白名单 → 硬拦。
- * 生成自 2026-11-27 现库扫描（35 场）。
+ * 守城非 relief 且 from≠目标城的豁免名单。
+ * 2026-12-18 闸4 不再查野战后，旧存量 35 场已全部不触发，名单清空；新场次不得加入。
  */
-export const DEFENDER_REMOTE_FROM_WHITELIST: ReadonlySet<string> = new Set([
-    'evt_0131', 'evt_0395', 'evt_0402', 'evt_0403', 'evt_0431', 'evt_0437', 'evt_0444',
-    'evt_0546', 'evt_0547', 'evt_0555', 'evt_0747', 'evt_0790', 'evt_0844', 'evt_0846',
-    'evt_0855', 'evt_0875', 'evt_0907', 'evt_0929', 'evt_0998', 'evt_1016', 'evt_1156',
-    'evt_1330', 'evt_1358', 'evt_1396', 'evt_1545', 'evt_1662', 'evt_1663', 'evt_1777',
-    'evt_1784', 'evt_1794', 'evt_1817', 'evt_1831', 'evt_2210', 'evt_2325', 'evt_2327',
-]);
+export const DEFENDER_REMOTE_FROM_WHITELIST: ReadonlySet<string> = new Set<string>([]);
 
 /** 播报「共举／挂旗」违史措辞 */
 export const FLAG_CLAIM_RE =
-    /共举[^。；\n]{0,12}战旗|高举[^。；\n]{0,12}战旗|挂上?[^。；\n]{0,8}旗|改挂[^。；\n]{0,8}旗/;
+    /共举[^。；\n]{0,12}战旗|高举[^。；\n]{0,12}战旗|挂上?(?![^。；\n]{0,3}白旗)[^。；\n]{0,8}旗|改挂[^。；\n]{0,8}旗/;
 
 export function isSealedChapter(chapterNo: number | undefined | null): boolean {
     return chapterNo != null && SEALED_CHAPTER_NOS.has(chapterNo);

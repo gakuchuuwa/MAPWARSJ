@@ -184,7 +184,7 @@ export function resolveTimeOfDay(input: ResolveInput): TimeOfDayGrade {
         return { phase: 'night', multiply: BASE_MULTIPLY.night, screen: BASE_SCREEN.night, driftTo: null };
     }
     const phase = forcedPhase() ?? pickPhase(input.seed, input);
-    // 🔴 [2026-09-17 主人定] 彻底删除战术模式全屏时段滤镜（黄昏/黎明/时段/季节压暗全面废除，恢复 DE 原版纯正清亮通透原色）。
+    // 🔴 [2026-09-17 主人定] 彻底删除战术模式全屏时段滤镜（黄昏/黎明/时段/季节压暗全面废除，恢复 DE 原版纯正清亮通透原色）。例外只有战场美化（2026-12-23 主人令，12-24 起全部战术模式共用，带开关，见 Scene13BattleLook）。
     return {
         phase,
         multiply: [255, 255, 255],
@@ -202,6 +202,14 @@ export class Scene13TimeOfDayGrader {
     private t0 = 0;
     private gradCache: { w: number; h: number; key: string; g: CanvasGradient | string } | null = null;
     private lastCssFilter = '';
+    /** 精灵画布平时挂的滤镜（战场美化用，见 Scene13BattleLook）；空串 = 原样 */
+    dayCssFilter = '';
+    /**
+     * 夜里怎么画，每帧由渲染层按美化开关定：
+     *   lit  ＝ 开着美化：地面和兵都不在这里压暗，统一交给火光层（Scene13FireLight），火光照得亮四周；
+     *   flat ＝ 关着美化：老办法，整张一起压暗。
+     */
+    nightMode: 'lit' | 'flat' = 'flat';
     private static readonly FADE_MS = 1500;
     private static readonly DRIFT_MS = 60_000;
 
@@ -210,6 +218,7 @@ export class Scene13TimeOfDayGrader {
         this.t0 = now;
         this.gradCache = null;
         this.lastCssFilter = '';
+        this.dayCssFilter = '';
     }
 
     end(): void {
@@ -220,13 +229,21 @@ export class Scene13TimeOfDayGrader {
 
     get active(): boolean { return !!this.grade; }
 
+    /** 这一场是不是夜里 */
+    get isNight(): boolean { return this.grade?.phase === 'night'; }
+
+    /** 入夜程度 0～1（含进场淡入）；白天恒 0 */
+    nightAmount(now: number): number {
+        return this.isNight ? Math.min(1, Math.max(0, (now - this.t0) / Scene13TimeOfDayGrader.FADE_MS)) : 0;
+    }
+
     /**
-     * 当前夜战压色（0~1 RGB，含进场淡入）；非夜战返回 null。
+     * 老办法的夜战压色（0~1 RGB，含进场淡入）；白天、或火光层接手时返回 null。
      * 供 WebGL 地面层与 2D 精灵同步乘色。
      */
     getNightMultiply01(now: number): [number, number, number] | null {
         const g = this.grade;
-        if (!g || g.phase !== 'night' || g.multiply[0] >= 255) return null;
+        if (this.nightMode !== 'flat' || !g || g.phase !== 'night' || g.multiply[0] >= 255) return null;
         const k = Math.min(1, Math.max(0, (now - this.t0) / Scene13TimeOfDayGrader.FADE_MS));
         const m = mix([255, 255, 255], g.multiply, k);
         return [m[0] / 255, m[1] / 255, m[2] / 255];
@@ -238,21 +255,21 @@ export class Scene13TimeOfDayGrader {
      */
     getNightScreen01(now: number): [number, number, number, number] | null {
         const g = this.grade;
-        if (!g || g.phase !== 'night' || g.multiply[0] >= 255 || g.screen.top <= 0) return null;
+        if (this.nightMode !== 'flat' || !g || g.phase !== 'night' || g.multiply[0] >= 255 || g.screen.top <= 0) return null;
         const k = Math.min(1, Math.max(0, (now - this.t0) / Scene13TimeOfDayGrader.FADE_MS));
         const s = g.screen;
         return [s.rgb[0] / 255, s.rgb[1] / 255, s.rgb[2] / 255, s.top * k];
     }
 
     /**
-     * 计算当前帧夜战 CSS filter 字符串（非夜战返回空串）。
+     * 计算当前帧精灵画布的 CSS filter 字符串（老办法的夜战＝压暗；其余＝dayCssFilter，平时是空串）。
      * 🔴 [2026-11-26 性能优化] 替代原先每帧把 2552×1274 画布拷进离屏 alphaMaskCv 再挂 2D ctx.filter 画回来的双拷贝路径
      *    （巴比伦夜战实测每帧烧 25~80ms）；直接挂在 2D 精灵画布 DOM 元素的 style.filter 上由 GPU 合成器零拷贝完成，
      *    原像素 alpha 1:1 保留、暗部不泛青灰膜，视觉逐像素等价且 1.5s 渐入完成后零 DOM 写入。
      */
-    getNightCssFilter(now: number): string {
+    getCanvasCssFilter(now: number): string {
         const g = this.grade;
-        if (!g || g.phase !== 'night' || g.multiply[0] >= 255) return '';
+        if (this.nightMode !== 'flat' || !g || g.phase !== 'night' || g.multiply[0] >= 255) return g ? this.dayCssFilter : '';
         const k = Math.min(1, Math.max(0, (now - this.t0) / Scene13TimeOfDayGrader.FADE_MS));
         const m = mix([255, 255, 255], g.multiply, k);
         const bri = (m[0] * 0.299 + m[1] * 0.587 + m[2] * 0.114) / 255;
@@ -265,7 +282,7 @@ export class Scene13TimeOfDayGrader {
     }
 
     syncCanvasFilter(cv: HTMLCanvasElement, enabled: boolean, now: number): void {
-        const next = enabled ? this.getNightCssFilter(now) : '';
+        const next = enabled ? this.getCanvasCssFilter(now) : '';
         if (next === this.lastCssFilter) return;
         this.lastCssFilter = next;
         cv.style.filter = next;

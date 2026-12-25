@@ -544,7 +544,6 @@ export class CityEditor implements IEditor {
 
                 if (this.selectedCityId) {
                     // 更新模式：直接更新现有城市
-                    // 注: startYear/endYear 暂未提供 UI 输入框，仅保留代码生成逻辑兼容手工编辑数据
                     this.cityManager.updateCity(this.selectedCityId, {
                         name,
                         factionId: faction,
@@ -991,17 +990,11 @@ export class CityEditor implements IEditor {
         // [FIX] Image is now determined by RegionSystem at runtime based on region + type
         // No need to store image in cities_v2.ts
 
-        // [NEW] Read startYear/endYear if available in DOM
-        const startYearStr = (container.querySelector('#ce-start-year') as HTMLInputElement)?.value;
-        const endYearStr = (container.querySelector('#ce-end-year') as HTMLInputElement)?.value;
-
         const mirrorCode = mirror ? ", mirror: true" : "";
         const regionCode = region ? `, region: '${region}'` : "";
         const styleCode = buildingStyle ? `, buildingStyle: '${buildingStyle}'` : "";
-        const startYearCode = startYearStr ? `, startYear: ${startYearStr}` : "";
-        const endYearCode = endYearStr ? `, endYear: ${endYearStr}` : "";
 
-        return `{ id: '${id}', name: '${name}', factionId: '${faction}', lat: ${lat}, lng: ${lng}, type: '${type}'${regionCode}${styleCode}, troops: ${troops}${mirrorCode}${startYearCode}${endYearCode} }`;
+        return `{ id: '${id}', name: '${name}', factionId: '${faction}', lat: ${lat}, lng: ${lng}, type: '${type}'${regionCode}${styleCode}, troops: ${troops}${mirrorCode} }`;
     }
 
     private updatePendingUI(): void {

@@ -50,6 +50,7 @@
 
 import { resolveGeneralPortraitPath, registerPortraitPathRuntime } from '../config/portrait_defaults';
 
+import { eventGenerals, eventFactionAt } from './chronicle/EventGenerals';
 import { getBattlefieldCharacter } from './BattlefieldCharacters';
 
 import { isGeneralOnStage, getGameMode, getCurrentStageYear, setGeneralFactionStartProvider } from './generalOnStage';
@@ -188,6 +189,10 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'phokis_feiluomoluosi', factionId: 'phokis', cityId: 'city_deerfei', generalName: '菲洛墨洛斯', portrait: '/assets/GREECE/phokis_feiluomoluosi.webp', eliteName: '福基斯步兵', eliteTier: 4 },   // 🔴 [2026-11-01 补将·新建势力] 前357 袭取德尔斐、筑垒设防并以神殿财宝募兵，据守至前354 战死（狄奥多罗斯 XVI.23–28）
         { generalId: 'phokis_aonuomakusi', factionId: 'phokis', cityId: 'city_deerfei', generalName: '奥诺马库斯', portrait: '/assets/GREECE/phokis_aonuomakusi.webp', eliteName: '福基斯步兵', eliteTier: 4 },   // 🔴 [2026-11-01 补将·新建势力] 前354 继统福基斯军，仍以德尔斐为治所（狄奥多罗斯 XVI.31–35）
     ],
+    etruria: [
+        { generalId: 'etruria_porsena', factionId: 'etruria', cityId: 'city_bologna', generalName: '拉尔斯波塞纳', portrait: '/assets/LATIN/etruria_porsena.webp', eliteName: '伊特鲁里亚重步', eliteTier: 4 },   // 古典意大利补将：克卢西乌姆王，约前508年围攻罗马、迫签和约（李维 II.9–14）
+        { generalId: 'etruria_tolumnius', factionId: 'etruria', cityId: 'city_pisa', generalName: '托鲁姆尼乌斯', portrait: '/assets/LATIN/etruria_tolumnius.webp', eliteName: '维爱盾矛军', eliteTier: 4 },   // 古典意大利补将：维爱王，前438–前437年联合菲德奈抗击罗马（李维 IV.17–19）
+    ],
     wuguobu: [
         { generalId: 'wuguobu_hunchang', factionId: 'wuguobu', cityId: 'city_wuguo', generalName: '浑敞', portrait: '/assets/NORTHEAST/wuguobu_hunchang.webp', eliteName: '五国城戍兵', eliteTier: 4 },   // 🔴 [2026-11-01 补将·新建势力] 越里吉（五国头城）世居酋帅，1037 年为其部所讼（《辽史·营卫志下》五国部条）
     ],
@@ -208,8 +213,12 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'desheng_liutong', factionId: 'desheng', cityId: 'city_yunyang', generalName: '刘通', portrait: '/assets/HUGUANG/desheng_liutong.webp', eliteName: '荆襄流民', eliteTier: 4 },   // 🔴 [2026-11-01 补将] 明成化荆襄流民起义首领，据郧阳、称汉王、建元德胜（《明朝军事史》郧阳地区农民起义）
     ],
     zhangchu: [
-        { generalId: 'zhangchu_chensheng', factionId: 'zhangchu', cityId: 'city_huaiyang', generalName: '陈胜', portrait: '/assets/CENTRAL/zhangchu_chensheng.webp', eliteName: '大泽戍卒', eliteTier: 4 },   // 🔴 [2026-11-01 补将] 陈王都陈（宛丘即陈国故都），张楚政权立于陈（《史记·陈涉世家》）；文化随据点＝CENTRAL
+        { generalId: 'zhangchu_chensheng', factionId: 'zhangchu', cityId: 'city_huaiyang', generalName: '陈胜', portrait: '/assets/CENTRAL/zhangchu_chensheng.webp', legionName: '先秦军团', eliteName: '大泽戍卒', eliteTier: 4 },   // 🔴 [2026-11-01 补将] 陈王都陈（宛丘即陈国故都），张楚政权立于陈（《史记·陈涉世家》）；文化随据点＝CENTRAL
+        { generalId: 'zhangchu_zhanghe', factionId: 'zhangchu', cityId: 'city_huaiyang', generalName: '张贺', portrait: '/assets/CENTRAL/zhangchu_zhanghe.webp', legionName: '先秦军团', eliteName: '大泽戍卒', eliteTier: 4 },   // 张楚将，前209年冬陈胜使出军陈西御章邯，战死（02第7321—7323行）
         { generalId: 'zhangchu_zhouwen', factionId: 'zhangchu', cityId: 'city_huaiyang', generalName: '周文', portrait: '/assets/CENTRAL/zhangchu_zhouwen.webp', eliteName: '大泽戍卒', eliteTier: 4 },   // [2026-11-18 编年史补将] 张楚西征军统帅，前209年戏水败于章邯
+    ],
+    wei_jiu: [
+        { generalId: 'wei_jiu_weijiu', factionId: 'wei_jiu', cityId: 'city_bianliang', generalName: '魏咎', portrait: '/assets/WEI/wei_jiu_weijiu.webp', legionName: '先秦军团', eliteName: '魏国甲士', eliteTier: 4 },   // 魏王咎：前208年临济坚城自守，举城投降自焚
     ],
     // ── 2026-10-24 环非洲新将（普将：皆为一隅镇守/城邦之主，无战略级胜绩；立绘留空）──
     kilwa: { generalId: 'kilwa_suleiman', generalName: '苏莱曼哈桑', cityId: 'city_kilwa', portrait: '/assets/ORIE/kilwa_suleiman.webp', eliteName: '基尔卫兵', eliteTier: 4 },
@@ -232,7 +241,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
     ayinu_ezo: [
 
-        { generalId: 'ayinu_hushemoquan', factionId: 'ayinu_ezo', cityId: 'city_bailao', generalName: '胡奢魔犬', portrait: '/assets/JAPAN/ayinu_hushemoquan.webp', eliteName: '阿伊努弓手', eliteTier: 4 },
+        { generalId: 'ayinu_hushemoquan', factionId: 'ayinu_ezo', cityId: 'city_katsuyama', generalName: '胡奢魔犬', portrait: '/assets/JAPAN/ayinu_hushemoquan.webp', eliteName: '阿伊努弓手', eliteTier: 4 },
 
         { generalId: 'beihai_shamusheyun', factionId: 'ayinu_ezo', cityId: 'city_zonggu', generalName: '沙牟奢允', portrait: '/assets/JAPAN/beihai_shamusheyun.webp', eliteName: '虾夷弓兵', eliteTier: 3 },
 
@@ -270,6 +279,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'gen_gajah_mada', cityId: 'city_teluowulan', generalName: '加查马达', portrait: '/assets/MALAY/gen_gajah_mada.webp', eliteName: '满者伯夷矛兵', eliteTier: 4 },
         { generalId: 'manzheboyi_radenwijaya', factionId: 'manzheboyi', cityId: 'city_teluowulan', generalName: '拉登甲亮', portrait: '/assets/MALAY/manzheboyi_radenwijaya.webp', eliteName: '满者百哈央卫', eliteTier: 3 },
         { generalId: 'manzheboyi_jayanegara', factionId: 'manzheboyi', cityId: 'city_teluowulan', generalName: '贾亚纳加拉', portrait: '/assets/MALAY/manzheboyi_jayanegara.webp', eliteName: '巽他卫队', eliteTier: 4 },
+        { generalId: 'manzheboyi_gitarja', factionId: 'manzheboyi', cityId: 'city_teluowulan', generalName: '吉塔尔贾', portrait: '/assets/MALAY/manzheboyi_gitarja.webp', eliteName: '满者百哈央卫', eliteTier: 3 },   // Dyah Gitarja，1331年亲自率军平萨登之乱。
+        { generalId: 'manzheboyi_mpu_nala', factionId: 'manzheboyi', cityId: 'city_teluowulan', generalName: '纳拉', portrait: '/assets/MALAY/manzheboyi_mpu_nala.webp', eliteName: '满者伯夷舟师', eliteTier: 3 },   // Mpu Nala，满者伯夷海军将领，受命东征多姆普等地，见印尼海军《Cakrawala》。
     ],
 
     zhelouqi: [
@@ -292,7 +303,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         // 🔴 [2026-11-09 主人令「对不上的可以新建势力」「势力对照年代，要用年份长的，知名度高的」] 从原势力挪入（武将本人年代落在原势力存续期之外）
         { generalId: 'emesene_xierkuhe', factionId: 'antiaokegongguo', cityId: 'city_emesa', generalName: '希尔库赫', portrait: '/assets/ORIE/emesene_xierkuhe.webp', eliteName: '霍姆斯重甲骑', eliteTier: 2 },   // 🔴 [2026-11-23 主人令「不要这种特指，用泛称」] 原「阿萨德重装骑」取自希尔库赫本名号 Asad al-Din；改以其受封的霍姆斯（Emesa，即本据点）重甲骑为号
     
-        { generalId: 'antiaokegongguo_gen_616', factionId: 'antiaokegongguo', cityId: 'city_niniwei', generalName: '赛义夫丁·加齐二世', portrait: '/assets/ORIE/antiaokegongguo_gen_616.webp', eliteName: '赞吉征战锐卒', eliteTier: 4 },
+        { generalId: 'antiaokegongguo_gen_616', factionId: 'antiaokegongguo', cityId: 'city_niniwei', generalName: '赛义夫丁加齐二世', portrait: '/assets/ORIE/antiaokegongguo_gen_616.webp', eliteName: '赞吉征战锐卒', eliteTier: 4 },
     ],
 
     saimien: { generalId: 'gen_yodit', cityId: 'city_saimien', generalName: '尤迪特', portrait: '/assets/ETHIOPIANS/gen_yodit.webp', eliteName: '塞米恩卫兵', eliteTier: 4 },
@@ -322,12 +333,14 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
     kuman_oleshky: [
         { generalId: 'kuman_tugorkan', factionId: 'kuman_oleshky', cityId: 'city_oleshky', generalName: '图戈尔坎', portrait: '/assets/CUMAN/kuman_tugorkan.webp', eliteName: '波洛伏齐弓骑', eliteTier: 2 },   // 🔴 [2026-10-25 按史] 经典战敌将；库曼汗，1096 特鲁别日河战死；据点奥列什基（CUMAN）；用势力精锐库曼弓骑
+        { generalId: 'kuman_oleshky_boniak', factionId: 'kuman_oleshky', cityId: 'city_oleshky', generalName: '博尼亚克', portrait: '/assets/CUMAN/kuman_oleshky_boniak.webp', eliteName: '波洛伏齐弓骑', eliteTier: 2 },   // 🔴 [2026-12-24 晋级赛补第五将] 1091年与拜占庭合击破佩切涅格
 
         { generalId: 'gen_kotyan', cityId: 'city_oleshky', generalName: '忽炭汗', portrait: '/assets/CUMAN/gen_kotyan.webp', eliteName: '库曼骑手', eliteTier: 4 },
 
         // 2026-10-20：克里米亚汗国奠基者哈吉·格莱（1397–1466）→ 黑海北岸库曼（克里米亚鞑靼族源）奥列什基；CUMAN×城堡＝库曼军团
 
         { generalId: 'gen_haci_giray', factionId: 'kelimiya_han', cityId: 'city_oleshky', generalName: '哈吉格莱', portrait: '/assets/CENTRAL_ASIA/gen_haci_giray.webp', eliteName: '克里米亚骑兵', eliteTier: 4 },
+        { generalId: 'kelimiya_han_devlet', factionId: 'kelimiya_han', cityId: 'city_heersongniesi', generalName: '德夫莱特', portrait: '/assets/CENTRAL_ASIA/kelimiya_han_devlet.webp', eliteName: '克里中军精骑', eliteTier: 3 },   // 🔴 [2026-12-24 晋级赛补第五将] 1571年破莫斯科
 
         // 🔴 [2026-10-20 主人令「这些据点违规了……请删除。据点中有武将的话，请放到相同风格的临近据点」] 原据点 city_cimmericum 已删 → 迁奥列什基（同建筑风格最近），仍挂本政权 cimmerian
 
@@ -344,6 +357,9 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     tamoyue: [
         { generalId: 'gen_cunhambebe', cityId: 'city_kabufoliwu', generalName: '昆汉贝贝', portrait: '/assets/TUPI/gen_cunhambebe.webp', eliteName: '塔莫约战士', eliteTier: 4 },
         { generalId: 'tamoyue_gen_742', factionId: 'tamoyue', cityId: 'city_kabufoliwu', generalName: '艾姆比雷', portrait: '/assets/TUPI/tamoyue_gen_742.webp', eliteName: '乌鲁苏米林卫', eliteTier: 4 },
+        { generalId: 'tamoyue_guaixara', factionId: 'tamoyue', cityId: 'city_kabufoliwu', generalName: '瓜伊沙拉', portrait: '/assets/TUPI/tamoyue_guaixara.webp', eliteName: '塔莫约战士', eliteTier: 4 },   // Guaixará，卡布弗里乌塔莫约首领，参加瓜纳巴拉湾争夺。
+        { generalId: 'tamoyue_pindobucu', factionId: 'tamoyue', cityId: 'city_guanabara', generalName: '平多布苏', portrait: '/assets/TUPI/tamoyue_pindobucu.webp', eliteName: '塔莫约战士', eliteTier: 4 },   // Pindobuçu，1555年率部击退特米米诺人，此后在瓜纳巴拉湾抗击葡军。
+        { generalId: 'tamoyue_paranapucu', factionId: 'tamoyue', cityId: 'city_guanabara', generalName: '帕拉纳普苏', portrait: '/assets/TUPI/tamoyue_paranapucu.webp', eliteName: '塔莫约战士', eliteTier: 4 },   // Paranapucu，平多布苏之子，率部固守瓜纳巴拉湾岛寨。
     ],
 
     // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 naweierbuta 块已并入 mapuche
@@ -364,7 +380,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'montereau_pressy', generalName: '普雷西', factionId: 'bogendigongguo', cityId: 'city_mengteluo', portrait: '/assets/BURGUNDIANS/bogendigongguo_rangdepuleixi.webp', eliteName: '勃艮第卫队', eliteTier: 4 },
         { generalId: 'bogendi_jacqueline', factionId: 'bogendigongguo', cityId: 'city_bruges', generalName: '埃诺的杰奎琳', portrait: '/assets/BURGUNDIANS/bogendi_jacqueline.webp', eliteName: '埃诺卫队', eliteTier: 4 },
     
-        { generalId: 'bogendigongguo_gen_683', factionId: 'bogendigongguo', cityId: 'city_dijon', generalName: '雅克·德·萨伏依', portrait: '/assets/BURGUNDIANS/bogendigongguo_gen_683.webp', eliteName: '勃艮征战锐卒', eliteTier: 4 },
+        { generalId: 'bogendigongguo_gen_683', factionId: 'bogendigongguo', cityId: 'city_dijon', generalName: '雅克德萨伏依', portrait: '/assets/BURGUNDIANS/bogendigongguo_gen_683.webp', eliteName: '勃艮征战锐卒', eliteTier: 4 },
     ],
 
     amaniyake: [
@@ -421,8 +437,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     
         { generalId: 'kelite_gen_513', factionId: 'kelite', cityId: 'city_venice', generalName: '帕尔提奇帕齐奥', portrait: '/assets/LATIN/kelite_gen_513.webp', eliteName: '威尼中军精骑', eliteTier: 3 },
   // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「安杰洛·帕尔提奇帕齐奥」
-        { generalId: 'kelite_gen_677', factionId: 'kelite', cityId: 'city_thebes', generalName: '保罗·埃里佐', portrait: '/assets/LATIN/kelite_gen_677.webp', eliteName: '威尼征战锐卒', eliteTier: 4 },
-        { generalId: 'kelite_gen_678', factionId: 'kelite', cityId: 'city_antiwali', generalName: '安东尼奥·达·莱泽', portrait: '/assets/LATIN/kelite_gen_678.webp', eliteName: '威尼中军精骑', eliteTier: 3 },
+        { generalId: 'kelite_gen_677', factionId: 'kelite', cityId: 'city_thebes', generalName: '保罗埃里佐', portrait: '/assets/LATIN/kelite_gen_677.webp', eliteName: '威尼征战锐卒', eliteTier: 4 },
+        { generalId: 'kelite_gen_678', factionId: 'kelite', cityId: 'city_antiwali', generalName: '安东尼奥达莱泽', portrait: '/assets/LATIN/kelite_gen_678.webp', eliteName: '威尼中军精骑', eliteTier: 3 },
     ],
 
     leangongguo: [
@@ -476,13 +492,13 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     ],
     kelite_amier: [
         // 🔴 [2026-11-13 主人令「一个事件两个势力，一个势力一个武将，没有名字的就用泛指」] 0 据点势力补将
-        { generalId: 'bfe_cb_crete_emirate_1', factionId: 'kelite_amier', cityId: 'city_knossos', generalName: '阿布·哈夫斯', portrait: '/assets/ORIE/bfe_cb_crete_emirate_1.webp', eliteName: '安达卢斯水军', eliteTier: 3 },   // 安达卢斯流亡者首领，约 827 年据克里特筑干地亚，败杀拜占庭统帅克拉特罗斯（《狄奥法尼斯续编》）
+        { generalId: 'bfe_cb_crete_emirate_1', factionId: 'kelite_amier', cityId: 'city_knossos', generalName: '阿布哈夫斯', portrait: '/assets/ORIE/bfe_cb_crete_emirate_1.webp', eliteName: '安达卢斯水军', eliteTier: 3 },   // 安达卢斯流亡者首领，约 827 年据克里特筑干地亚，败杀拜占庭统帅克拉特罗斯（《狄奥法尼斯续编》）
     ],
     tahirid: [
-        { generalId: 'bfe_cb_tahirid_3', factionId: 'tahirid', cityId: 'city_nishabuer', generalName: '穆罕默德·塔希尔', portrait: '/assets/SASANIAN/bfe_cb_tahirid_3.webp', eliteName: '尼沙布尔骑兵', eliteTier: 4 },   // 塔希尔王朝末主（862–873 在位），873 雅库布·本·莱斯陷内沙布尔被执（塔巴里）；原「塔希尔」(aliya_muhammad_tahir) 误挂阿拔斯，已并入本条
+        { generalId: 'bfe_cb_tahirid_3', factionId: 'tahirid', cityId: 'city_nishabuer', generalName: '穆罕默德塔希尔', portrait: '/assets/SASANIAN/bfe_cb_tahirid_3.webp', eliteName: '尼沙布尔骑兵', eliteTier: 4 },   // 塔希尔王朝末主（862–873 在位），873 雅库布·本·莱斯陷内沙布尔被执（塔巴里）；原「塔希尔」(aliya_muhammad_tahir) 误挂阿拔斯，已并入本条
   // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「穆罕默德·本·塔希尔」
         // 🔴 [2026-11-13 主人令「一个事件两个势力，一个势力一个武将，没有名字的就用泛指」] 0 据点势力补将
-        { generalId: 'bfe_cb_tahirid_1', factionId: 'tahirid', cityId: 'city_nishabuer', generalName: '塔希尔·本·侯赛因', portrait: '/assets/SASANIAN/bfe_cb_tahirid_1.webp', eliteName: '呼罗珊精骑', eliteTier: 3 },   // 811 雷伊以寡破阿明大将阿里·本·伊萨（塔巴里），821 受任呼罗珊总督开塔希尔王朝
+        { generalId: 'bfe_cb_tahirid_1', factionId: 'tahirid', cityId: 'city_nishabuer', generalName: '塔希尔本侯赛因', portrait: '/assets/SASANIAN/bfe_cb_tahirid_1.webp', eliteName: '呼罗珊精骑', eliteTier: 3 },   // 811 雷伊以寡破阿明大将阿里·本·伊萨（塔巴里），821 受任呼罗珊总督开塔希尔王朝
     ],
     huanchu: [
         // 🔴 [2026-11-13 主人令「一个事件两个势力，一个势力一个武将，没有名字的就用泛指」] 0 据点势力补将
@@ -495,6 +511,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'bfe_cb_gallic_empire_1', factionId: 'gallic_empire', cityId: 'city_teerier', generalName: '泰特里库斯一世', portrait: '/assets/ROMA/bfe_cb_gallic_empire_1.webp', eliteName: '莱茵边防军团', eliteTier: 4 },   // 高卢帝国末帝，都特里尔；274 沙隆降奥勒良（《罗马帝王纪·奥勒良传》）
     ],
     zhongshan: [
+        { generalId: 'zhongshan_wujiang', factionId: 'zhongshan', cityId: 'city_zhongshan', generalName: '中山国武将', portrait: '/assets/WEI/zhongshan_wujiang.webp', legionName: '先秦军团', eliteName: '中山车兵', eliteTier: 4 },
         // 🔴 [2026-11-13 主人令「一个事件两个势力，一个势力一个武将，没有名字的就用泛指」] 0 据点势力补将
         { generalId: 'zhongshan_simazhou', factionId: 'zhongshan', cityId: 'city_zhongshan', generalName: '中山王错', portrait: '/assets/WEI/zhongshan_simazhou.webp', legionName: '先秦军团', eliteName: '中山车兵', eliteTier: 4 },   // 中山相邦；中山王鼎铭「命相邦赒……伐燕」，约前314 统军伐燕
         { generalId: 'zhongshan_wangshang', factionId: 'zhongshan', cityId: 'city_zhending', generalName: '中山王尚', portrait: '/assets/WEI/zhongshan_wangshang.webp', legionName: '先秦军团', eliteName: '中山车兵', eliteTier: 4 },   // [2026-11-18 编年史补将] 前296年灵寿灭中山末代国君；🔴 [2026-11-23 主人令] 改套先秦军团（原自动落到古典时代太行军团）
@@ -586,35 +603,35 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'luoma_gongheguo_marcius', factionId: 'luoma_gongheguo', cityId: 'city_luoma', generalName: '马尔基乌斯', portrait: '/assets/ROMA/luoma_gongheguo_marcius.webp', eliteName: '马其顿战场老兵', eliteTier: 3 },   // 前169年乌斯卡纳对珀尔修斯（李维《罗马史》XLIII）
         { generalId: 'bfe_crassus', factionId: 'luoma_gongheguo', cityId: 'city_luoma', generalName: '克拉苏', portrait: '/assets/ROMA/bfe_crassus.webp', eliteName: '高卢骑兵', eliteTier: 3 },
     
-        { generalId: 'luoma_gongheguo_gen_1', factionId: 'luoma_gongheguo', cityId: 'city_yifusuo', generalName: '曼利乌斯·武尔索', portrait: '/assets/ROMA/luoma_gongheguo_gen_1.webp', eliteName: '罗马征战锐卒', eliteTier: 4 },
-        { generalId: 'luoma_gongheguo_gen_2', factionId: 'luoma_gongheguo', cityId: 'city_luoma', generalName: '埃米利乌斯·保卢斯', portrait: '/assets/ROMA/luoma_gongheguo_gen_2.webp', eliteName: '罗马中军精骑', eliteTier: 3 },
-        { generalId: 'luoma_gongheguo_gen_3', factionId: 'luoma_gongheguo', cityId: 'city_luoma', generalName: '小西庇阿', portrait: '/assets/ROMA/luoma_gongheguo_gen_3.webp', eliteName: '罗马中军精骑', eliteTier: 3 },
+        { generalId: 'luoma_gongheguo_gen_1', factionId: 'luoma_gongheguo', cityId: 'city_yifusuo', generalName: '曼利乌斯武尔索', portrait: '/assets/ROMA/luoma_gongheguo_gen_1.webp', eliteName: '罗马征战锐卒', eliteTier: 4 },
+        { generalId: 'luoma_gongheguo_gen_2', factionId: 'luoma_gongheguo', cityId: 'city_luoma', generalName: '埃米利乌斯保卢斯', portrait: '/assets/ROMA/luoma_gongheguo_gen_2.webp', eliteName: '马其顿征伐团', eliteTier: 1 },
+        { generalId: 'luoma_gongheguo_gen_3', factionId: 'luoma_gongheguo', cityId: 'city_luoma', generalName: '小西庇阿', portrait: '/assets/ROMA/luoma_gongheguo_gen_3.webp', eliteName: '阿非利加军团', eliteTier: 1 },
   // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「西庇阿·埃米利安努斯」
-        { generalId: 'luoma_gongheguo_gen_6', factionId: 'luoma_gongheguo', cityId: 'city_antiejiya', generalName: '文蒂迪乌斯', portrait: '/assets/ROMA/luoma_gongheguo_gen_6.webp', eliteName: '罗马中军精骑', eliteTier: 3 },
+        { generalId: 'luoma_gongheguo_gen_6', factionId: 'luoma_gongheguo', cityId: 'city_antiejiya', generalName: '文蒂迪乌斯', portrait: '/assets/ROMA/luoma_gongheguo_gen_6.webp', eliteName: '帕提亚征伐团', eliteTier: 2 },
         { generalId: 'luoma_gongheguo_gen_51', factionId: 'luoma_gongheguo', cityId: 'city_luoma', generalName: '格拉布里奥', portrait: '/assets/ROMA/luoma_gongheguo_gen_51.webp', eliteName: '罗马征战锐卒', eliteTier: 4 },
   // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「阿基利乌斯·格拉布里奥」
-        { generalId: 'luoma_gongheguo_gen_52', factionId: 'luoma_gongheguo', cityId: 'city_luoma', generalName: '马库斯·加图', portrait: '/assets/ROMA/luoma_gongheguo_gen_52.webp', eliteName: '罗马中军精骑', eliteTier: 3 },
+        { generalId: 'luoma_gongheguo_gen_52', factionId: 'luoma_gongheguo', cityId: 'city_luoma', generalName: '马库斯加图', portrait: '/assets/ROMA/luoma_gongheguo_gen_52.webp', eliteName: '罗马中军精骑', eliteTier: 3 },
         { generalId: 'bfe_cb_luoma_diguo_5', factionId: 'luoma_gongheguo', cityId: 'city_luoma', generalName: '卢基乌斯西庇阿', portrait: '/assets/ROMA/bfe_cb_luoma_diguo_5.webp', eliteName: '罗马征战锐卒', eliteTier: 4 },
         { generalId: 'luoma_gongheguo_gen_59', factionId: 'luoma_gongheguo', cityId: 'city_zaragoza', generalName: '弗拉库斯', portrait: '/assets/ROMA/luoma_gongheguo_gen_59.webp', eliteName: '罗马中军精骑', eliteTier: 3 },
   // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「富尔维乌斯·弗拉库斯」
-        { generalId: 'luoma_gongheguo_gen_60', factionId: 'luoma_gongheguo', cityId: 'city_zaragoza', generalName: '提比略·格拉古', portrait: '/assets/ROMA/luoma_gongheguo_gen_60.webp', eliteName: '罗马中军精骑', eliteTier: 3 },
-        { generalId: 'luoma_gongheguo_gen_63', factionId: 'luoma_gongheguo', cityId: 'city_pelina', generalName: '普布利乌斯·克拉苏', portrait: '/assets/ROMA/luoma_gongheguo_gen_63.webp', eliteName: '罗马征战锐卒', eliteTier: 4 },
+        { generalId: 'luoma_gongheguo_gen_60', factionId: 'luoma_gongheguo', cityId: 'city_zaragoza', generalName: '提比略格拉古', portrait: '/assets/ROMA/luoma_gongheguo_gen_60.webp', eliteName: '努曼西亚军团', eliteTier: 2 },
+        { generalId: 'luoma_gongheguo_gen_63', factionId: 'luoma_gongheguo', cityId: 'city_pelina', generalName: '普布利乌斯克拉苏', portrait: '/assets/ROMA/luoma_gongheguo_gen_63.webp', eliteName: '罗马征战锐卒', eliteTier: 4 },
   // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「普布利乌斯·李锡尼·克拉苏」
-        { generalId: 'luoma_gongheguo_gen_64', factionId: 'luoma_gongheguo', cityId: 'city_pelina', generalName: '西庇阿·纳西卡', portrait: '/assets/ROMA/luoma_gongheguo_gen_64.webp', eliteName: '罗马征战锐卒', eliteTier: 4 },
+        { generalId: 'luoma_gongheguo_gen_64', factionId: 'luoma_gongheguo', cityId: 'city_pelina', generalName: '西庇阿纳西卡', portrait: '/assets/ROMA/luoma_gongheguo_gen_64.webp', eliteName: '罗马征战锐卒', eliteTier: 4 },
         { generalId: 'luoma_gongheguo_gen_65', factionId: 'luoma_gongheguo', cityId: 'city_zaragoza', generalName: '诺比利奥尔', portrait: '/assets/ROMA/luoma_gongheguo_gen_65.webp', eliteName: '罗马征战锐卒', eliteTier: 4 },
   // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「富尔维乌斯·诺比利奥尔」
-        { generalId: 'luoma_gongheguo_gen_67', factionId: 'luoma_gongheguo', cityId: 'city_zaragoza', generalName: '克劳狄·马塞卢斯', portrait: '/assets/ROMA/luoma_gongheguo_gen_67.webp', eliteName: '罗马中军精骑', eliteTier: 3 },
-        { generalId: 'luoma_gongheguo_gen_68', factionId: 'luoma_gongheguo', cityId: 'city_zaragoza', generalName: '卢基乌斯·卢库卢斯', portrait: '/assets/ROMA/luoma_gongheguo_gen_68.webp', eliteName: '罗马征战锐卒', eliteTier: 4 },
-        { generalId: 'luoma_gongheguo_gen_101', factionId: 'luoma_gongheguo', cityId: 'city_cordoba', generalName: '阿西尼乌斯·波利奥', portrait: '/assets/ROMA/luoma_gongheguo_gen_101.webp', eliteName: '罗马征战锐卒', eliteTier: 4 },
-        { generalId: 'luoma_gongheguo_gen_102', factionId: 'luoma_gongheguo', cityId: 'city_luoma', generalName: '奥卢斯·希尔提乌斯', portrait: '/assets/ROMA/luoma_gongheguo_gen_102.webp', eliteName: '罗马征战锐卒', eliteTier: 4 },
-        { generalId: 'luoma_gongheguo_gen_108', factionId: 'luoma_gongheguo', cityId: 'city_antiejiya', generalName: '德基迪乌斯·萨克萨', portrait: '/assets/ROMA/luoma_gongheguo_gen_108.webp', eliteName: '罗马镇军丙营', eliteTier: 4 },
-        { generalId: 'luoma_gongheguo_gen_110', factionId: 'luoma_gongheguo', cityId: 'city_antiejiya', generalName: '盖乌斯·索西乌斯', portrait: '/assets/ROMA/luoma_gongheguo_gen_110.webp', eliteName: '罗马镇军丙营', eliteTier: 4 },
+        { generalId: 'luoma_gongheguo_gen_67', factionId: 'luoma_gongheguo', cityId: 'city_zaragoza', generalName: '克劳狄马塞卢斯', portrait: '/assets/ROMA/luoma_gongheguo_gen_67.webp', eliteName: '叙拉古围城团', eliteTier: 2 },
+        { generalId: 'luoma_gongheguo_gen_68', factionId: 'luoma_gongheguo', cityId: 'city_zaragoza', generalName: '卢基乌斯卢库卢斯', portrait: '/assets/ROMA/luoma_gongheguo_gen_68.webp', eliteName: '罗马征战锐卒', eliteTier: 4 },
+        { generalId: 'luoma_gongheguo_gen_101', factionId: 'luoma_gongheguo', cityId: 'city_cordoba', generalName: '阿西尼乌斯波利奥', portrait: '/assets/ROMA/luoma_gongheguo_gen_101.webp', eliteName: '罗马征战锐卒', eliteTier: 4 },
+        { generalId: 'luoma_gongheguo_gen_102', factionId: 'luoma_gongheguo', cityId: 'city_luoma', generalName: '奥卢斯希尔提乌斯', portrait: '/assets/ROMA/luoma_gongheguo_gen_102.webp', eliteName: '罗马征战锐卒', eliteTier: 4 },
+        { generalId: 'luoma_gongheguo_gen_108', factionId: 'luoma_gongheguo', cityId: 'city_antiejiya', generalName: '德基迪乌斯萨克萨', portrait: '/assets/ROMA/luoma_gongheguo_gen_108.webp', eliteName: '罗马镇军丙营', eliteTier: 4 },
+        { generalId: 'luoma_gongheguo_gen_110', factionId: 'luoma_gongheguo', cityId: 'city_antiejiya', generalName: '盖乌斯索西乌斯', portrait: '/assets/ROMA/luoma_gongheguo_gen_110.webp', eliteName: '罗马镇军丙营', eliteTier: 4 },
         { generalId: 'luoma_gongheguo_gen_111', factionId: 'luoma_gongheguo', cityId: 'city_antiejiya', generalName: '大希律王', portrait: '/assets/ROMA/luoma_gongheguo_gen_111.webp', eliteName: '罗马镇军丙营', eliteTier: 4 },
         { generalId: 'luoma_gongheguo_gen_115', factionId: 'luoma_gongheguo', cityId: 'city_banjiaxi', generalName: '加卢斯', portrait: '/assets/ROMA/luoma_gongheguo_gen_115.webp', eliteName: '罗马镇军丙营', eliteTier: 4 },
   // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「科尔内利乌斯·加卢斯」
-        { generalId: 'luoma_gongheguo_gen_116', factionId: 'luoma_gongheguo', cityId: 'city_salonica', generalName: '马库斯·克拉苏', portrait: '/assets/ROMA/luoma_gongheguo_gen_116.webp', eliteName: '罗马中军丁营', eliteTier: 3 },
+        { generalId: 'luoma_gongheguo_gen_116', factionId: 'luoma_gongheguo', cityId: 'city_salonica', generalName: '马库斯克拉苏', portrait: '/assets/ROMA/luoma_gongheguo_gen_116.webp', eliteName: '奥古斯都军团', eliteTier: 2 },
   // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「马库斯·李锡尼·克拉苏」
-        { generalId: 'luoma_gongheguo_gen_118', factionId: 'luoma_gongheguo', cityId: 'city_nabone', generalName: '梅萨拉·科尔维努斯', portrait: '/assets/ROMA/luoma_gongheguo_gen_118.webp', eliteName: '罗马中军丁营', eliteTier: 3 },
+        { generalId: 'luoma_gongheguo_gen_118', factionId: 'luoma_gongheguo', cityId: 'city_nabone', generalName: '梅萨拉科尔维努斯', portrait: '/assets/ROMA/luoma_gongheguo_gen_118.webp', eliteName: '罗马中军丁营', eliteTier: 3 },
         { generalId: 'luoma_gongheguo_shouling', factionId: 'luoma_gongheguo', cityId: 'city_luoma', generalName: '罗马共和国主将', portrait: '/assets/ROMA/luoma_gongheguo_shouling.webp', eliteName: '罗马卫戍锐卒', eliteTier: 4 },
     ],
     guge: [   // 🔴 [2026-11-13] 古格
@@ -626,7 +643,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     houjin: [   // 🔴 [2026-11-13] 后金
         { generalId: 'jianzhou_nvzhen_limanzhu', factionId: 'houjin', cityId: 'city_tongjiajiang', generalName: '李满住', portrait: '/assets/NORTHEAST/jianzhou_nvzhen_limanzhu.webp', eliteName: '建州卫兵', eliteTier: 4  },   // 🔴 [2026-11-09 主人令「建州女真和大清势力合并」] 原势力 jianzhou 并入大清；按史：李满住为建州卫首领，八旗未建（《明史·朝鲜传》《清史稿·太祖纪》追述）
         { generalId: 'manzhou_nuerhachi', factionId: 'houjin', cityId: 'city_salhu', generalName: '努尔哈赤', portrait: '/assets/NORTHEAST/manzhou_nuerhachi.webp', eliteName: '白甲兵', eliteTier: 0 },
-        { generalId: 'hezhe_shaerhuda', factionId: 'houjin', cityId: 'city_wuyun', generalName: '沙尔虎达', portrait: '/assets/NORTHEAST/hezhe_shaerhuda.webp', eliteName: '八旗骁骑', eliteTier: 3 },
+        { generalId: 'houjin_eyidu', factionId: 'houjin', cityId: 'city_hetuala', generalName: '额亦都', portrait: '/assets/NORTHEAST/houjin_eyidu.webp', eliteName: '八旗骁骑', eliteTier: 3 },   // 🔴 [2026-12-24 晋级赛补第五将] 随努尔哈赤起兵，屡破强敌
+        { generalId: 'hezhe_shaerhuda', factionId: 'houjin', cityId: 'city_ningan', generalName: '沙尔虎达', portrait: '/assets/NORTHEAST/hezhe_shaerhuda.webp', eliteName: '八旗骁骑', eliteTier: 3 },
         { generalId: 'bfe_wanggao', factionId: 'houjin', cityId: 'city_hetuala', generalName: '王杲', portrait: '/assets/NORTHEAST/bfe_wanggao.webp', eliteName: '建州骑兵', eliteTier: 4 },
     ],
     buyid: [   // 🔴 [2026-11-13] 白益王朝
@@ -655,6 +673,9 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'gen_dinhle', factionId: 'houli', cityId: 'city_yian', generalName: '丁礼', portrait: '/assets/VIETNAMESE/gen_dinhle.webp', eliteName: '瞿越护卫', eliteTier: 4 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 later_le 块
     ],
     jiangqi: [   // 🔴 [2026-11-13] 姜齐｜🔴 [2026-11-26] 先秦武将一律手写先秦军团（防时代×文化格落到古典华夏）
+        { generalId: 'jiangqi_tianbu', factionId: 'jiangqi', cityId: 'city_liaocheng', generalName: '田布', portrait: '/assets/CENTRAL/jiangqi_tianbu.webp', legionName: '先秦军团', eliteName: '齐国甲士', eliteTier: 4 },
+        { generalId: 'jiangqi_wujiang', factionId: 'jiangqi', cityId: 'city_linzi', generalName: '姜齐武将', portrait: '/assets/CENTRAL/jiangqi_wujiang.webp', legionName: '先秦军团', eliteName: '齐国甲士', eliteTier: 4 },   // 春秋补录
+        { generalId: 'bfe_cb_qi_1', factionId: 'jiangqi', cityId: 'city_licheng', generalName: '国书', portrait: '/assets/CENTRAL/bfe_cb_qi_1.webp', legionName: '先秦军团', eliteName: '齐国甲士', eliteTier: 4 },   // [2026-12-14 事件武将] 战争事件目录 1–13 号：前484 艾陵之战齐主将
         { generalId: 'bfe2_bao_shuya', factionId: 'jiangqi', cityId: 'city_linzi', generalName: '鲍叔牙', portrait: '/assets/CENTRAL/bfe2_bao_shuya.webp', legionName: '先秦军团', eliteName: '齐国甲士', eliteTier: 4 },
         { generalId: 'qi_simarangju', factionId: 'jiangqi', cityId: 'city_linzi', generalName: '司马穰苴', portrait: '/assets/CENTRAL/qi_simarangju.webp' , legionName: '先秦军团', eliteName: '齐申明军甲士', eliteTier: 2 },
         { generalId: 'bfe2_qi_qinggong', factionId: 'jiangqi', cityId: 'city_linzi', generalName: '齐顷公', portrait: '/assets/CENTRAL/bfe2_qi_qinggong.webp', legionName: '先秦军团', eliteName: '齐国甲士', eliteTier: 4 },
@@ -672,10 +693,10 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'zhunge_gen_727', factionId: 'zhunge', cityId: 'city_yili', generalName: '达瓦齐', portrait: '/assets/MONGOL/zhunge_gen_727.webp', eliteName: '准噶征战锐卒', eliteTier: 4 },
     ],
     hou_womaya: [   // 🔴 [2026-11-13] 后倭马亚
-        { generalId: 'malwan_ibn_marwan', factionId: 'hou_womaya', cityId: 'city_merida', generalName: '伊本·马尔万', portrait: '/assets/ORIE/malwan_ibn_marwan.webp', eliteName: '穆瓦拉德步兵', eliteTier: 4 },   // 🔴 [2026-11-05 补将] 穆瓦拉德首领，868 年据梅里达起事对抗科尔多瓦埃米尔，875 年建巴达霍斯；普将
+        { generalId: 'malwan_ibn_marwan', factionId: 'hou_womaya', cityId: 'city_merida', generalName: '伊本马尔万', portrait: '/assets/ORIE/malwan_ibn_marwan.webp', eliteName: '穆瓦拉德步兵', eliteTier: 4 },   // 🔴 [2026-11-05 补将] 穆瓦拉德首领，868 年据梅里达起事对抗科尔多瓦埃米尔，875 年建巴达霍斯；普将
         { generalId: 'gen_abd_al_rahman_iii', factionId: 'hou_womaya', cityId: 'city_cordoba', generalName: '拉赫曼三世', portrait: '/assets/ORIE/gen_abd_al_rahman_iii.webp', eliteName: '后倭马亚骑', eliteTier: 1 },
     
-        { generalId: 'hou_womaya_gen_509', factionId: 'hou_womaya', cityId: 'city_barcelona', generalName: '萨敦·鲁艾尼', portrait: '/assets/ORIE/hou_womaya_gen_509.webp', eliteName: '后倭征战锐卒', eliteTier: 4 },
+        { generalId: 'hou_womaya_gen_509', factionId: 'hou_womaya', cityId: 'city_barcelona', generalName: '萨敦鲁艾尼', portrait: '/assets/ORIE/hou_womaya_gen_509.webp', eliteName: '后倭征战锐卒', eliteTier: 4 },
     ],
     hasmonean: [   // 🔴 [2026-11-13] 哈斯蒙尼王朝
         { generalId: 'xibolai_majiabi', factionId: 'hasmonean', cityId: 'city_yelusaleng', generalName: '犹大马加比', portrait: '/assets/ORIE/xibolai_youdamajiabi.webp', eliteName: '犹太勇士', eliteTier: 2 },
@@ -853,7 +874,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
     bosiniya: [
         { generalId: 'gen_tvrtko', cityId: 'city_sarajevo', generalName: '特夫尔特科', portrait: '/assets/SLAVIC/bosiniya_tefuerteke.webp', eliteName: '巴恩亲卫', eliteTier: 4 },
-        { generalId: 'bosiniya_gen_675', factionId: 'bosiniya', cityId: 'city_sarajevo', generalName: '斯特凡·托马舍维奇', portrait: '/assets/SLAVIC/bosiniya_gen_675.webp', eliteName: '波斯征战锐卒', eliteTier: 4 },
+        { generalId: 'bosiniya_gen_675', factionId: 'bosiniya', cityId: 'city_sarajevo', generalName: '斯特凡托马舍维奇', portrait: '/assets/SLAVIC/bosiniya_gen_675.webp', eliteName: '波斯征战锐卒', eliteTier: 4 },
     ],
 
     mulabite: [
@@ -882,7 +903,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'buni_mathos', factionId: 'libiya', cityId: 'city_jiataji', generalName: '马托斯', portrait: '/assets/BERBER/buni_mathos.webp', eliteName: '利比亚矛兵', eliteTier: 4 },   // 🔴 [2026-10-25 按史] 经典战敌将；雇佣兵战争叛军首领，前238 锯谷被擒处死；库无利比亚叛乱方势力，暂以 buni 迦太基作同势力内战处理；据点迦太基城（BERBER）；用势力精锐努米底亚骑
         { generalId: 'bfe_bomilcar', cityId: 'city_jiataji', generalName: '波米尔卡', portrait: '/assets/BERBER/bfe_bomilcar.webp', eliteName: '迦太基骑手', eliteTier: 4 },
 
-        { generalId: 'gen_hannibal', cityId: 'city_jiataji', generalName: '汉尼拔', portrait: '/assets/BERBER/buni_hanniba.webp', eliteName: '迦太基圣团', eliteTier: 0 },
+        { generalId: 'gen_hannibal', cityId: 'city_jiataji', generalName: '汉尼拔', portrait: '/assets/BERBER/gen_hannibal.webp', eliteName: '迦太基圣团', eliteTier: 0 },
 
         // 2026-10-20：汪达尔国王盖萨里克（389–477，439 年取迦太基）→ 迦太基；BERBER×古典＝迦太基军团
 
@@ -892,6 +913,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
     
         { generalId: 'buni_gen_70', factionId: 'buni', cityId: 'city_jiataji', generalName: '哈斯德鲁巴', portrait: '/assets/BERBER/buni_gen_70.webp', eliteName: '迦太征战锐卒', eliteTier: 4 },
+        { generalId: 'buni_hanno', factionId: 'buni', cityId: 'city_jiataji', generalName: '汉诺', portrait: '/assets/BERBER/buni_hanno.webp', eliteName: '迦太基战象队', eliteTier: 3 },   // 迦太基遣军解乌提卡之围，见波利比乌斯《历史》卷一第73–74节。
     ],
 
     aguelabu: [
@@ -964,14 +986,18 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'seleisi_brygi_shouling', factionId: 'seleisi', cityId: 'city_plovdiv', generalName: '布里吉部族首领', portrait: '/assets/THRACIAN/seleisi_brygi_shouling.webp', eliteName: '色雷卫戍锐卒', eliteTier: 4 },   // [2026-11-18 编年史补将] 泛指：前492年伏击马尔多尼乌斯之色雷斯山地部族
         { generalId: 'seleisi_edoni_shouling', factionId: 'seleisi', cityId: 'city_plovdiv', generalName: '埃多尼部族首领', portrait: '/assets/THRACIAN/seleisi_edoni_shouling.webp', eliteName: '色雷征战锐卒', eliteTier: 4 },   // [2026-11-18 编年史补将] 泛指：前436年安菲波利斯埃多尼部族统领
         { generalId: 'seleisi_kersobleptes', factionId: 'seleisi', cityId: 'city_plovdiv', generalName: '凯尔索布莱普特斯', portrait: '/assets/THRACIAN/seleisi_kersobleptes.webp', eliteName: '奥德里轻盾兵', eliteTier: 4 },   // [2026-11-18 编年史补将] 色雷斯奥德里西亚国王，前341年被腓力二世击败废黜
+        { generalId: 'seleisi_rhoemetalces_ii', factionId: 'seleisi', cityId: 'city_plovdiv', generalName: '罗伊梅塔尔克斯二世', portrait: '/assets/THRACIAN/seleisi_rhoemetalces_ii.webp', eliteName: '色雷斯城卫', eliteTier: 4 },   // Rhoemetalces II，21年固守菲利波波利斯，见塔西佗《编年史》卷三第38–39节。
     ],
 
     pufaerci: { generalId: 'gen_ludwig_iv', cityId: 'city_heidelberg', generalName: '路德维希', portrait: '/assets/GERMANIC/pufaerci_ludeweixi.webp', eliteName: '莱茵守卫', eliteTier: 4 },
 
-    hansa: [
+    vitalien: [
 
-        { generalId: 'gen_stortebeker', cityId: 'city_hamburg', generalName: '克劳斯', portrait: '/assets/SAXONS/hansa_kelaosi.webp', eliteName: '汉萨武装商卫', eliteTier: 4 },
+        { generalId: 'gen_stortebeker', cityId: 'city_weishibi', generalName: '克劳斯', portrait: '/assets/SAXONS/hansa_kelaosi.webp', eliteName: '兄弟会水手', eliteTier: 4 },
 
+    ],
+    gaekwad: [
+        { generalId: 'gaekwad_damaji', cityId: 'city_patan', generalName: '达马吉', portrait: '/assets/GURJARAS/gaekwad_damaji.webp', eliteName: '盖克瓦德骑兵', eliteTier: 4 },
     ],
 
     batawei: { generalId: 'gen_civilis', cityId: 'city_hague', generalName: '西维利斯', portrait: '/assets/GERMANIC/batawei_xiweilisi.webp', eliteName: '莱茵巴塔维营', eliteTier: 2 },
@@ -1160,18 +1186,18 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'gen_champlain', factionId: 'gaolu', cityId: 'city_quebec', generalName: '尚普兰', portrait: '/assets/FRANKS/gen_champlain.webp', eliteName: '圣劳伦火枪卫', eliteTier: 4 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 france_modern 块
         { generalId: 'gaolu_labuerdonei', factionId: 'gaolu', cityId: 'city_mauritius', generalName: '拉布尔多内', portrait: '/assets/FRANKS/gaolu_labuerdonei.webp', eliteName: '毛里求斯舰队', eliteTier: 3 },   // 1735–1746 法兰西岛（毛里求斯）总督，1746 年自毛里求斯率舰队出征马德拉斯（按出发点挂毛里求斯，禁挂攻占敌城马德拉斯）
     
-        { generalId: 'gaolu_gen_40', factionId: 'gaolu', cityId: 'city_bali', generalName: '蒂雷纳', portrait: '/assets/FRANKS/gaolu_gen_40.webp', eliteName: '法兰中军精骑', eliteTier: 3 },
+        { generalId: 'gaolu_gen_40', factionId: 'gaolu', cityId: 'city_bali', generalName: '蒂雷纳', portrait: '/assets/FRANKS/gaolu_gen_40.webp', eliteName: '法兰西胸甲骑', eliteTier: 1 },
         { generalId: 'gaolu_gen_628', factionId: 'gaolu', cityId: 'city_damietta', generalName: '路易九世', portrait: '/assets/FRANKS/gaolu_gen_628.webp', eliteName: '法兰镇军丙营', eliteTier: 4 },
-        { generalId: 'gaolu_gen_642', factionId: 'gaolu', cityId: 'city_bruges', generalName: '雨果·基耶雷', portrait: '/assets/FRANKS/gaolu_gen_642.webp', eliteName: '法兰镇军丙营', eliteTier: 4 },
-        { generalId: 'gaolu_gen_646', factionId: 'gaolu', cityId: 'city_toulouse', generalName: '路易·德·普瓦捷', portrait: '/assets/FRANKS/gaolu_gen_646.webp', eliteName: '法兰镇军丙营', eliteTier: 4 },
+        { generalId: 'gaolu_gen_642', factionId: 'gaolu', cityId: 'city_bruges', generalName: '雨果基耶雷', portrait: '/assets/FRANKS/gaolu_gen_642.webp', eliteName: '法兰镇军丙营', eliteTier: 4 },
+        { generalId: 'gaolu_gen_646', factionId: 'gaolu', cityId: 'city_toulouse', generalName: '路易德普瓦捷', portrait: '/assets/FRANKS/gaolu_gen_646.webp', eliteName: '法兰镇军丙营', eliteTier: 4 },
         { generalId: 'gaolu_gen_647', factionId: 'gaolu', cityId: 'city_bali', generalName: '腓力六世', portrait: '/assets/FRANKS/gaolu_gen_647.webp', eliteName: '法兰镇军丙营', eliteTier: 4 },
-        { generalId: 'gaolu_gen_648', factionId: 'gaolu', cityId: 'city_calais', generalName: '让·德·维也纳', portrait: '/assets/FRANKS/gaolu_gen_648.webp', eliteName: '法兰中军精骑', eliteTier: 3 },
-        { generalId: 'gaolu_gen_649', factionId: 'gaolu', cityId: 'city_bali', generalName: '让·德·利勒', portrait: '/assets/FRANKS/gaolu_gen_649.webp', eliteName: '法兰镇军丙营', eliteTier: 4 },
-        { generalId: 'gaolu_gen_651', factionId: 'gaolu', cityId: 'city_rennes', generalName: '贝特朗·杜·盖克兰', portrait: '/assets/FRANKS/gaolu_gen_651.webp', eliteName: '法兰中军精骑', eliteTier: 3 },
-        { generalId: 'gaolu_gen_653', factionId: 'gaolu', cityId: 'city_bali', generalName: '加斯东·费比斯', portrait: '/assets/FRANKS/gaolu_gen_653.webp', eliteName: '法兰中军精骑', eliteTier: 3 },
-        { generalId: 'gaolu_gen_668', factionId: 'gaolu', cityId: 'city_caen', generalName: '纪尧姆·德·蒙特纳', portrait: '/assets/FRANKS/gaolu_gen_668.webp', eliteName: '法兰镇军丙营', eliteTier: 4 },
-        { generalId: 'gaolu_gen_669', factionId: 'gaolu', cityId: 'city_rouen', generalName: '居伊·勒·布泰耶', portrait: '/assets/FRANKS/gaolu_gen_669.webp', eliteName: '法兰镇军丙营', eliteTier: 4 },
-        { generalId: 'gaolu_gen_691', factionId: 'gaolu', cityId: 'city_turin', generalName: '纪尧姆·德·古菲耶', portrait: '/assets/FRANKS/gaolu_gen_691.webp', eliteName: '法兰镇军丙营', eliteTier: 4 },
+        { generalId: 'gaolu_gen_648', factionId: 'gaolu', cityId: 'city_calais', generalName: '让德维也纳', portrait: '/assets/FRANKS/gaolu_gen_648.webp', eliteName: '法兰中军精骑', eliteTier: 3 },
+        { generalId: 'gaolu_gen_649', factionId: 'gaolu', cityId: 'city_bali', generalName: '让德利勒', portrait: '/assets/FRANKS/gaolu_gen_649.webp', eliteName: '法兰镇军丙营', eliteTier: 4 },
+        { generalId: 'gaolu_gen_651', factionId: 'gaolu', cityId: 'city_rennes', generalName: '贝特朗杜盖克兰', portrait: '/assets/FRANKS/gaolu_gen_651.webp', eliteName: '黑甲游击骑兵', eliteTier: 2 },
+        { generalId: 'gaolu_gen_653', factionId: 'gaolu', cityId: 'city_bali', generalName: '加斯东费比斯', portrait: '/assets/FRANKS/gaolu_gen_653.webp', eliteName: '法兰中军精骑', eliteTier: 3 },
+        { generalId: 'gaolu_gen_668', factionId: 'gaolu', cityId: 'city_caen', generalName: '纪尧姆德蒙特纳', portrait: '/assets/FRANKS/gaolu_gen_668.webp', eliteName: '法兰镇军丙营', eliteTier: 4 },
+        { generalId: 'gaolu_gen_669', factionId: 'gaolu', cityId: 'city_rouen', generalName: '居伊勒布泰耶', portrait: '/assets/FRANKS/gaolu_gen_669.webp', eliteName: '法兰镇军丙营', eliteTier: 4 },
+        { generalId: 'gaolu_gen_691', factionId: 'gaolu', cityId: 'city_turin', generalName: '纪尧姆德古菲耶', portrait: '/assets/FRANKS/gaolu_gen_691.webp', eliteName: '法兰镇军丙营', eliteTier: 4 },
     ],
 
     kaernute: { generalId: 'gen_kaernute_kotuatousi', cityId: 'city_shatteer', generalName: '科图阿图斯', portrait: '/assets/FRANKS/gen_kaernute_kotuatousi.webp', eliteName: '橡木铁卫', eliteTier: 4 },
@@ -1215,18 +1241,18 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'yinggelan_henlimogen', factionId: 'yinggelan', cityId: 'city_portroyal', generalName: '亨利摩根', portrait: '/assets/BRITONS/yinggelan_henlimogen.webp', eliteName: '牙买加私掠', eliteTier: 2 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 england_modern 块
         { generalId: 'gen_vernon', factionId: 'yinggelan', cityId: 'city_portroyal', generalName: '弗农', portrait: '/assets/BRITONS/gen_vernon.webp', eliteName: '英格兰骑士', eliteTier: 3 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 england_modern 块
         { generalId: 'yinggelan_delake', factionId: 'yinggelan', cityId: 'city_plymouth', generalName: '德雷克', portrait: '/assets/BRITONS/yinggelan_delake.webp', eliteName: '金鹿号船队', eliteTier: 2 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 england_modern 块
-        { generalId: 'yinggelan_dai', factionId: 'yinggelan', cityId: 'city_madras', generalName: '戴', portrait: '/assets/BRITONS/yinggelan_dai.webp', eliteName: '西帕依銃营', eliteTier: 3 },   // 弗朗西斯·戴 1639 建圣乔治堡（马德拉斯管区） ｜🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 england_modern 块
+        { generalId: 'yinggelan_dai', factionId: 'yinggelan', cityId: 'city_madras', generalName: '弗朗西斯戴', portrait: '/assets/BRITONS/yinggelan_dai.webp', eliteName: '西帕依銃营', eliteTier: 3 },   // 弗朗西斯·戴 1639 建圣乔治堡（马德拉斯管区） ｜🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 england_modern 块
         { generalId: 'yinggelan_angjier', factionId: 'yinggelan', cityId: 'city_mumbai', generalName: '昂吉尔', portrait: '/assets/BRITONS/yinggelan_angjier.webp', eliteName: '西帕依銃营', eliteTier: 3 },   // 杰拉德·昂吉尔 1668 孟买首任总督 ｜🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 england_modern 块
         { generalId: 'yinggelan_chanuoke', factionId: 'yinggelan', cityId: 'city_kolkata', generalName: '查诺克', portrait: '/assets/BRITONS/yinggelan_chanuoke.webp', eliteName: '西帕依銃营', eliteTier: 3 },   // 乔布·查诺克 1690 建加尔各答（孟加拉管区） ｜🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 england_modern 块
         { generalId: 'yinggelan_yuehansimisi', factionId: 'yinggelan', cityId: 'city_jamestown', generalName: '约翰史密斯', portrait: '/assets/BRITONS/yinggelan_yuehansimisi.webp', eliteName: '边区戍兵', eliteTier: 4 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 england_modern 块
     
         { generalId: 'yinggelan_gen_588', factionId: 'yinggelan', cityId: 'city_geluosite', generalName: '拉尔夫', portrait: '/assets/BRITONS/yinggelan_gen_588.webp', eliteName: '英格征战锐卒', eliteTier: 4 },
         { generalId: 'yinggelan_gen_590', factionId: 'yinggelan', cityId: 'city_york', generalName: '瓦尔塞奥夫', portrait: '/assets/BRITONS/yinggelan_gen_590.webp', eliteName: '英格征战锐卒', eliteTier: 4 },
-        { generalId: 'yinggelan_gen_641', factionId: 'yinggelan', cityId: 'city_lundun', generalName: '爱德华三世', portrait: '/assets/BRITONS/yinggelan_gen_641.webp', eliteName: '英格中军精骑', eliteTier: 3 },
-        { generalId: 'yinggelan_gen_644', factionId: 'yinggelan', cityId: 'city_kanpeier', generalName: '威廉·德·博亨', portrait: '/assets/BRITONS/yinggelan_gen_644.webp', eliteName: '英格中军精骑', eliteTier: 3 },
-        { generalId: 'yinggelan_gen_645', factionId: 'yinggelan', cityId: 'city_bordeaux', generalName: '格罗斯蒙特', portrait: '/assets/BRITONS/yinggelan_gen_645.webp', eliteName: '英格中军精骑', eliteTier: 3 },
+        { generalId: 'yinggelan_gen_641', factionId: 'yinggelan', cityId: 'city_lundun', generalName: '爱德华三世', portrait: '/assets/BRITONS/yinggelan_gen_641.webp', eliteName: '英格兰长弓兵', eliteTier: 1 },
+        { generalId: 'yinggelan_gen_644', factionId: 'yinggelan', cityId: 'city_kanpeier', generalName: '威廉德博亨', portrait: '/assets/BRITONS/yinggelan_gen_644.webp', eliteName: '英格中军精骑', eliteTier: 3 },
+        { generalId: 'yinggelan_gen_645', factionId: 'yinggelan', cityId: 'city_bordeaux', generalName: '格罗斯蒙特', portrait: '/assets/BRITONS/yinggelan_gen_645.webp', eliteName: '阿基坦长弓兵', eliteTier: 2 },
   // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「亨利·德·格罗斯蒙特」
-        { generalId: 'yinggelan_gen_650', factionId: 'yinggelan', cityId: 'city_bordeaux', generalName: '让·德·格拉伊', portrait: '/assets/BRITONS/yinggelan_gen_650.webp', eliteName: '英格中军精骑', eliteTier: 3 },
+        { generalId: 'yinggelan_gen_650', factionId: 'yinggelan', cityId: 'city_bordeaux', generalName: '让德格拉伊', portrait: '/assets/BRITONS/yinggelan_gen_650.webp', eliteName: '英格中军精骑', eliteTier: 3 },
     ],
 
     piketai: [
@@ -1244,7 +1270,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'gen_gilles_de_rais', factionId: 'bulietani', cityId: 'city_nantes', generalName: '吉尔德雷斯', portrait: '/assets/CELTS/gen_gilles_de_rais.webp', eliteName: '白貂骁卫', eliteTier: 4 },
 
     
-        { generalId: 'bulietani_gen_643', factionId: 'bulietani', cityId: 'city_rennes', generalName: '查理·德·布卢瓦', portrait: '/assets/CELTS/bulietani_gen_643.webp', eliteName: '布列征战锐卒', eliteTier: 4 },
+        { generalId: 'bulietani_gen_643', factionId: 'bulietani', cityId: 'city_rennes', generalName: '查理德布卢瓦', portrait: '/assets/CELTS/bulietani_gen_643.webp', eliteName: '布列征战锐卒', eliteTier: 4 },
     ],
 
     saierweiya: [
@@ -1256,6 +1282,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'gen_vukasin', eliteName: '普里莱普枪骑', eliteTier: 3, cityId: 'city_prilep', generalName: '武卡辛', portrait: '/assets/SLAVIC/gen_vukasin.webp' }, // 普里莱普领主本部
 
         { generalId: 'gen_carpini', factionId: 'jiaohuangguo', cityId: 'city_antiwali', generalName: '柏朗嘉宾', portrait: '/assets/ROMA/zeta_bolangjiabin.webp', eliteName: '塞尔维白鹰', eliteTier: 4 },
+        { generalId: 'jiaohuangguo_cesare', factionId: 'jiaohuangguo', cityId: 'city_luoma', generalName: '切萨雷', portrait: '/assets/ROMA/jiaohuangguo_cesare.webp', eliteName: '教廷卫戍兵', eliteTier: 3 },   // 🔴 [2026-12-24 晋级赛补第五将] 教廷军统帅，连下罗马涅诸城
 
     ],
 
@@ -1313,34 +1340,34 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
     
         { generalId: 'luoma_diguo_gen_8', factionId: 'luoma_diguo', cityId: 'city_luoma', generalName: '屋大维', portrait: '/assets/ROMA/luoma_diguo_gen_8.webp', eliteName: '罗马中军丙营', eliteTier: 3 },
-        { generalId: 'luoma_diguo_gen_9', factionId: 'luoma_diguo', cityId: 'city_luoma', generalName: '阿格里帕', portrait: '/assets/ROMA/luoma_diguo_gen_9.webp', eliteName: '罗马中军丙营', eliteTier: 3 },
-        { generalId: 'luoma_diguo_gen_10', factionId: 'luoma_diguo', cityId: 'city_gradeci', generalName: '提比略', portrait: '/assets/ROMA/luoma_diguo_gen_10.webp', eliteName: '罗马中军丙营', eliteTier: 3 },
-        { generalId: 'luoma_diguo_gen_11', factionId: 'luoma_diguo', cityId: 'city_kelong', generalName: '日耳曼尼库斯', portrait: '/assets/ROMA/luoma_diguo_gen_11.webp', eliteName: '罗马中军丙营', eliteTier: 3 },
-        { generalId: 'luoma_diguo_gen_12', factionId: 'luoma_diguo', cityId: 'city_antiejiya', generalName: '科尔布罗', portrait: '/assets/ROMA/luoma_diguo_gen_12.webp', eliteName: '罗马中军丙营', eliteTier: 3 },
-        { generalId: 'luoma_diguo_gen_13', factionId: 'luoma_diguo', cityId: 'city_luoma', generalName: '图拉真', portrait: '/assets/ROMA/luoma_diguo_gen_13.webp', eliteName: '罗马中军丙营', eliteTier: 3 },
-        { generalId: 'luoma_diguo_gen_119', factionId: 'luoma_diguo', cityId: 'city_verona', generalName: '西利乌斯·涅尔瓦', portrait: '/assets/ROMA/luoma_diguo_gen_119.webp', eliteName: '罗马镇军丁营', eliteTier: 4 },
-        { generalId: 'luoma_diguo_gen_121', factionId: 'luoma_diguo', cityId: 'city_teerier', generalName: '马库斯·洛利乌斯', portrait: '/assets/ROMA/luoma_diguo_gen_121.webp', eliteName: '罗马镇军丁营', eliteTier: 4 },
-        { generalId: 'luoma_diguo_gen_122', factionId: 'luoma_diguo', cityId: 'city_meiyinci', generalName: '德鲁苏斯', portrait: '/assets/ROMA/luoma_diguo_gen_122.webp', eliteName: '罗马中军丙营', eliteTier: 3 },
+        { generalId: 'luoma_diguo_gen_9', factionId: 'luoma_diguo', cityId: 'city_luoma', generalName: '阿格里帕', portrait: '/assets/ROMA/luoma_diguo_gen_9.webp', eliteName: '阿克提姆舰队', eliteTier: 1 },
+        { generalId: 'luoma_diguo_gen_10', factionId: 'luoma_diguo', cityId: 'city_gradeci', generalName: '提比略', portrait: '/assets/ROMA/luoma_diguo_gen_10.webp', eliteName: '日耳曼远征团', eliteTier: 2 },
+        { generalId: 'luoma_diguo_gen_11', factionId: 'luoma_diguo', cityId: 'city_kelong', generalName: '日耳曼尼库斯', portrait: '/assets/ROMA/luoma_diguo_gen_11.webp', eliteName: '莱茵远征军团', eliteTier: 2 },
+        { generalId: 'luoma_diguo_gen_12', factionId: 'luoma_diguo', cityId: 'city_antiejiya', generalName: '科尔布罗', portrait: '/assets/ROMA/luoma_diguo_gen_12.webp', eliteName: '叙利亚远征团', eliteTier: 2 },
+        { generalId: 'luoma_diguo_gen_13', factionId: 'luoma_diguo', cityId: 'city_luoma', generalName: '图拉真', portrait: '/assets/ROMA/luoma_diguo_gen_13.webp', eliteName: '达契亚远征团', eliteTier: 1 },
+        { generalId: 'luoma_diguo_gen_119', factionId: 'luoma_diguo', cityId: 'city_verona', generalName: '西利乌斯涅尔瓦', portrait: '/assets/ROMA/luoma_diguo_gen_119.webp', eliteName: '罗马镇军丁营', eliteTier: 4 },
+        { generalId: 'luoma_diguo_gen_121', factionId: 'luoma_diguo', cityId: 'city_teerier', generalName: '马库斯洛利乌斯', portrait: '/assets/ROMA/luoma_diguo_gen_121.webp', eliteName: '罗马镇军丁营', eliteTier: 4 },
+        { generalId: 'luoma_diguo_gen_122', factionId: 'luoma_diguo', cityId: 'city_meiyinci', generalName: '德鲁苏斯', portrait: '/assets/ROMA/luoma_diguo_gen_122.webp', eliteName: '易北河军团', eliteTier: 2 },
   // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「尼禄·克劳狄·德鲁苏斯」
-        { generalId: 'luoma_diguo_gen_123', factionId: 'luoma_diguo', cityId: 'city_kelong', generalName: '马库斯·维尼基乌斯', portrait: '/assets/ROMA/luoma_diguo_gen_123.webp', eliteName: '罗马中军丙营', eliteTier: 3 },
-        { generalId: 'luoma_diguo_gen_124', factionId: 'luoma_diguo', cityId: 'city_belgrade', generalName: '凯基纳·塞维鲁', portrait: '/assets/ROMA/luoma_diguo_gen_124.webp', eliteName: '罗马中军戊营', eliteTier: 3 },
-        { generalId: 'luoma_diguo_gen_125', factionId: 'luoma_diguo', cityId: 'city_gradeci', generalName: '梅萨拉·梅萨利努斯', portrait: '/assets/ROMA/luoma_diguo_gen_125.webp', eliteName: '罗马镇军丁营', eliteTier: 4 },
+        { generalId: 'luoma_diguo_gen_123', factionId: 'luoma_diguo', cityId: 'city_kelong', generalName: '马库斯维尼基乌斯', portrait: '/assets/ROMA/luoma_diguo_gen_123.webp', eliteName: '罗马中军丙营', eliteTier: 3 },
+        { generalId: 'luoma_diguo_gen_124', factionId: 'luoma_diguo', cityId: 'city_belgrade', generalName: '凯基纳塞维鲁', portrait: '/assets/ROMA/luoma_diguo_gen_124.webp', eliteName: '罗马中军戊营', eliteTier: 3 },
+        { generalId: 'luoma_diguo_gen_125', factionId: 'luoma_diguo', cityId: 'city_gradeci', generalName: '梅萨拉梅萨利努斯', portrait: '/assets/ROMA/luoma_diguo_gen_125.webp', eliteName: '罗马镇军丁营', eliteTier: 4 },
         { generalId: 'luoma_diguo_gen_126', factionId: 'luoma_diguo', cityId: 'city_belgrade', generalName: '西尔瓦努斯', portrait: '/assets/ROMA/luoma_diguo_gen_126.webp', eliteName: '罗马镇军丁营', eliteTier: 4 },
   // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「普劳提乌斯·西尔瓦努斯」
         { generalId: 'luoma_diguo_gen_127', factionId: 'luoma_diguo', cityId: 'city_kelong', generalName: '瓦鲁斯', portrait: '/assets/ROMA/luoma_diguo_gen_127.webp', eliteName: '罗马镇军丁营', eliteTier: 4 },
   // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「昆克蒂利乌斯·瓦鲁斯」
-        { generalId: 'luoma_diguo_gen_168', factionId: 'luoma_diguo', cityId: 'city_mazaka', generalName: '凯森尼乌斯·派图斯', portrait: '/assets/ROMA/luoma_diguo_gen_168.webp', eliteName: '罗马镇军丁营', eliteTier: 4 },
-        { generalId: 'luoma_diguo_gen_187', factionId: 'luoma_diguo', cityId: 'city_antiejiya', generalName: '卢修斯·奎图斯', portrait: '/assets/ROMA/luoma_diguo_gen_187.webp', eliteName: '罗马中军戊营', eliteTier: 3 },
-        { generalId: 'luoma_diguo_gen_294', factionId: 'luoma_diguo', cityId: 'city_antiejiya', generalName: '泰姆西修斯', portrait: '/assets/ROMA/luoma_diguo_gen_294.webp', eliteName: '罗马中军戊营', eliteTier: 3 },
+        { generalId: 'luoma_diguo_gen_168', factionId: 'luoma_diguo', cityId: 'city_mazaka', generalName: '凯森尼乌斯派图斯', portrait: '/assets/ROMA/luoma_diguo_gen_168.webp', eliteName: '罗马镇军丁营', eliteTier: 4 },
+        { generalId: 'luoma_diguo_gen_187', factionId: 'luoma_diguo', cityId: 'city_antiejiya', generalName: '卢修斯奎图斯', portrait: '/assets/ROMA/luoma_diguo_gen_187.webp', eliteName: '摩尔辅助骑兵', eliteTier: 2 },
+        { generalId: 'luoma_diguo_gen_294', factionId: 'luoma_diguo', cityId: 'city_antiejiya', generalName: '泰姆西修斯', portrait: '/assets/ROMA/luoma_diguo_gen_294.webp', eliteName: '禁卫军骑兵团', eliteTier: 2 },
         { generalId: 'luoma_diguo_gen_298', factionId: 'luoma_diguo', cityId: 'city_yadian', generalName: '德克西普斯', portrait: '/assets/ROMA/luoma_diguo_gen_298.webp', eliteName: '罗马镇军丁营', eliteTier: 4 },
         { generalId: 'luoma_diguo_gen_299', factionId: 'luoma_diguo', cityId: 'city_junshitandingbao', generalName: '克莱奥达姆斯', portrait: '/assets/ROMA/luoma_diguo_gen_299.webp', eliteName: '罗马镇军丁营', eliteTier: 4 },
-        { generalId: 'luoma_diguo_gen_300', factionId: 'luoma_diguo', cityId: 'city_milan', generalName: '克劳狄二世', portrait: '/assets/ROMA/luoma_diguo_gen_300.webp', eliteName: '罗马中军戊营', eliteTier: 3 },
-        { generalId: 'luoma_diguo_gen_304', factionId: 'luoma_diguo', cityId: 'city_lyon', generalName: '普罗布斯', portrait: '/assets/ROMA/luoma_diguo_gen_304.webp', eliteName: '罗马中军戊营', eliteTier: 3 },
+        { generalId: 'luoma_diguo_gen_300', factionId: 'luoma_diguo', cityId: 'city_milan', generalName: '克劳狄二世', portrait: '/assets/ROMA/luoma_diguo_gen_300.webp', eliteName: '纳伊苏斯骑兵', eliteTier: 2 },
+        { generalId: 'luoma_diguo_gen_304', factionId: 'luoma_diguo', cityId: 'city_lyon', generalName: '普罗布斯', portrait: '/assets/ROMA/luoma_diguo_gen_304.webp', eliteName: '莱茵重步兵团', eliteTier: 2 },
         { generalId: 'luoma_diguo_gen_349', factionId: 'luoma_diguo', cityId: 'city_nixibisi', generalName: '卢基利亚努斯', portrait: '/assets/ROMA/luoma_diguo_gen_349.webp', eliteName: '罗马镇军戊营', eliteTier: 4 },
         { generalId: 'luoma_diguo_gen_350', factionId: 'luoma_diguo', cityId: 'city_nixibisi', generalName: '乌尔西基努斯', portrait: '/assets/ROMA/luoma_diguo_gen_350.webp', eliteName: '罗马镇军戊营', eliteTier: 4 },
         { generalId: 'luoma_diguo_gen_351', factionId: 'luoma_diguo', cityId: 'city_junshitandingbao', generalName: '里科梅雷斯', portrait: '/assets/ROMA/luoma_diguo_gen_351.webp', eliteName: '罗马镇军戊营', eliteTier: 4 },
         { generalId: 'luoma_diguo_gen_352', factionId: 'luoma_diguo', cityId: 'city_junshitandingbao', generalName: '瓦伦斯', portrait: '/assets/ROMA/luoma_diguo_gen_352.webp', eliteName: '罗马镇军戊营', eliteTier: 4 },
-        { generalId: 'luoma_diguo_gen_353', factionId: 'luoma_diguo', cityId: 'city_salonica', generalName: '狄奥多西一世', portrait: '/assets/ROMA/luoma_diguo_gen_353.webp', eliteName: '罗马中军戊营', eliteTier: 3 },
+        { generalId: 'luoma_diguo_gen_353', factionId: 'luoma_diguo', cityId: 'city_salonica', generalName: '狄奥多西一世', portrait: '/assets/ROMA/luoma_diguo_gen_353.webp', eliteName: '哥特联邦辅军', eliteTier: 2 },
         { generalId: 'luoma_diguo_shouling', factionId: 'luoma_diguo', cityId: 'city_luoma', generalName: '辛加拉军团统领', portrait: '/assets/ROMA/luoma_diguo_shouling.webp', eliteName: '罗马卫戍锐卒营', eliteTier: 4 },
         { generalId: 'luoma_diguo_shouling_2', factionId: 'luoma_diguo', cityId: 'city_aquileia', generalName: '阿奎莱亚守将', portrait: '/assets/ROMA/luoma_diguo_shouling_2.webp', eliteName: '罗马卫戍锐卒队', eliteTier: 4 },
         { generalId: 'bfe_cb_luoma_diguo_8', factionId: 'luoma_diguo', cityId: 'city_luoma', generalName: '戈尔迪安三世', portrait: '/assets/ROMA/bfe_cb_luoma_diguo_8.webp', eliteName: '罗马镇军丁营', eliteTier: 4 },
@@ -1351,10 +1378,12 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'xiongren_bleda', factionId: 'xiongren', cityId: 'city_saigede', generalName: '布莱达', portrait: '/assets/HUNS/xiongren_bleda.webp', eliteName: '匈人骑射', eliteTier: 3 },
     
         { generalId: 'xiongren_gen_395', factionId: 'xiongren', cityId: 'city_saigede', generalName: '埃拉克', portrait: '/assets/HUNS/xiongren_gen_395.webp', eliteName: '匈人征战锐卒', eliteTier: 4 },
+        { generalId: 'xiongren_ruga', factionId: 'xiongren', cityId: 'city_saigede', generalName: '鲁加', portrait: '/assets/HUNS/xiongren_ruga.webp', eliteName: '匈人骑射', eliteTier: 3 },   // Ruga，阿提拉之叔，据匈牙利平原威胁东罗马，434年卒。
+        { generalId: 'xiongren_octar', factionId: 'xiongren', cityId: 'city_saigede', generalName: '奥克塔尔', portrait: '/assets/HUNS/xiongren_octar.webp', eliteName: '匈人骑射', eliteTier: 3 },   // Octar，鲁加之兄弟，统率西部匈人，征勃艮第人时死，见《剑桥早期内亚史》。
     ],
 
     putaoya: [
-        { generalId: 'putaoya_duarte_coelho', factionId: 'putaoya', cityId: 'city_olinda', generalName: '杜阿尔特·科埃略', portrait: '/assets/PORTUGUESE/putaoya_duarte_coelho.webp', eliteName: '伯南布哥銃队', eliteTier: 4 },   // 🔴 [2026-11-05 补将] 伯南布哥世袭领主，1537 年建奥林达并镇守至卒；普将
+        { generalId: 'putaoya_duarte_coelho', factionId: 'putaoya', cityId: 'city_olinda', generalName: '杜阿尔特科埃略', portrait: '/assets/PORTUGUESE/putaoya_duarte_coelho.webp', eliteName: '伯南布哥銃队', eliteTier: 4 },   // 🔴 [2026-11-05 补将] 伯南布哥世袭领主，1537 年建奥林达并镇守至卒；普将
         // 🔴 [2026-11-04 主人令「按历史修复」] 原势力「亚速尔（yasuer，葡属大西洋群岛，非政权）」已删，西普里亚诺改挂葡萄牙；据点安格拉同步改归葡萄牙
         { factionId: 'putaoya', generalId: 'gen_cipriano_figueiredo', cityId: 'city_angra', generalName: '西普里亚诺', portrait: '/assets/PORTUGUESE/gen_cipriano_figueiredo.webp' , legionName: '帝国时代葡萄牙风琴军团', eliteName: '特塞拉剑盾兵', eliteTier: 4 },
         // 安东尼奥·拉波索·塔瓦雷斯（António Raposo Tavares，1598—1658）：葡萄牙圣保罗旗队（Bandeirantes）统帅，1628年自圣保罗率军远征伊瓜苏/瓜伊拉并横穿南美内陆（按史：巴西旗队史；对手无具名主帅 → 普将）
@@ -1395,14 +1424,14 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'gen_maximilian', cityId: 'city_weiyeena', generalName: '马克西米', portrait: '/assets/GERMANIC/habusibao_makeximi.webp', eliteName: '双鹰骁卫', eliteTier: 4 },
         { generalId: 'bfe_frederick_iii', factionId: 'habusibao', cityId: 'city_weiyeena', generalName: '腓特烈三世', portrait: '/assets/GERMANIC/bfe_frederick_iii.webp', eliteName: '帝国骑士', eliteTier: 4 },
     
-        { generalId: 'habusibao_gen_41', factionId: 'habusibao', cityId: 'city_weiyeena', generalName: '蒙特库科利', portrait: '/assets/GERMANIC/habusibao_gen_41.webp', eliteName: '哈布中军精骑', eliteTier: 3 },
-        { generalId: 'habusibao_gen_690', factionId: 'habusibao', cityId: 'city_milan', generalName: '查理·德·朗努瓦', portrait: '/assets/GERMANIC/habusibao_gen_690.webp', eliteName: '哈布中军精骑', eliteTier: 3 },
-        { generalId: 'habusibao_gen_692', factionId: 'habusibao', cityId: 'city_naples', generalName: '费尔南多·达瓦洛斯', portrait: '/assets/GERMANIC/habusibao_gen_692.webp', eliteName: '哈布中军精骑', eliteTier: 3 },
-        { generalId: 'habusibao_gen_694', factionId: 'habusibao', cityId: 'city_weiyeena', generalName: '萨尔姆', portrait: '/assets/GERMANIC/habusibao_gen_694.webp', eliteName: '哈布中军精骑', eliteTier: 3 },
+        { generalId: 'habusibao_gen_41', factionId: 'habusibao', cityId: 'city_weiyeena', generalName: '蒙特库科利', portrait: '/assets/GERMANIC/habusibao_gen_41.webp', eliteName: '帝国胸甲骑兵', eliteTier: 2 },
+        { generalId: 'habusibao_gen_690', factionId: 'habusibao', cityId: 'city_milan', generalName: '查理德朗努瓦', portrait: '/assets/GERMANIC/habusibao_gen_690.webp', eliteName: '哈布中军精骑', eliteTier: 3 },
+        { generalId: 'habusibao_gen_692', factionId: 'habusibao', cityId: 'city_naples', generalName: '费尔南多达瓦洛斯', portrait: '/assets/GERMANIC/habusibao_gen_692.webp', eliteName: '帕维亚火枪兵', eliteTier: 1 },
+        { generalId: 'habusibao_gen_694', factionId: 'habusibao', cityId: 'city_weiyeena', generalName: '萨尔姆', portrait: '/assets/GERMANIC/habusibao_gen_694.webp', eliteName: '维也纳守城团', eliteTier: 2 },
   // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「尼古拉斯·冯·萨尔姆」
-        { generalId: 'habusibao_gen_697', factionId: 'habusibao', cityId: 'city_weiyeena', generalName: '威廉·冯·罗根多夫', portrait: '/assets/GERMANIC/habusibao_gen_697.webp', eliteName: '哈布征战锐卒', eliteTier: 4 },
-        { generalId: 'habusibao_gen_718', factionId: 'habusibao', cityId: 'city_budapeisi', generalName: '查理五世', portrait: '/assets/GERMANIC/habusibao_gen_718.webp', eliteName: '哈布中军精骑', eliteTier: 3 },
-        { generalId: 'habusibao_gen_721', factionId: 'habusibao', cityId: 'city_budapeisi', generalName: '路易·威廉', portrait: '/assets/GERMANIC/habusibao_gen_721.webp', eliteName: '哈布中军精骑', eliteTier: 3 },
+        { generalId: 'habusibao_gen_697', factionId: 'habusibao', cityId: 'city_weiyeena', generalName: '威廉冯罗根多夫', portrait: '/assets/GERMANIC/habusibao_gen_697.webp', eliteName: '哈布征战锐卒', eliteTier: 4 },
+        { generalId: 'habusibao_gen_718', factionId: 'habusibao', cityId: 'city_budapeisi', generalName: '查理五世', portrait: '/assets/GERMANIC/habusibao_gen_718.webp', eliteName: '西班牙大方阵', eliteTier: 1 },
+        { generalId: 'habusibao_gen_721', factionId: 'habusibao', cityId: 'city_budapeisi', generalName: '路易威廉', portrait: '/assets/GERMANIC/habusibao_gen_721.webp', eliteName: '巴登帝国步兵', eliteTier: 2 },
     ],
 
     boximiya: [
@@ -1412,7 +1441,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'gen_swatopluk', cityId: 'city_aoermuci', generalName: '斯瓦托', portrait: '/assets/BOHEMIANS/gen_swatopluk.webp', factionId: 'damolaweiya', eliteName: '摩拉维亚重骑', eliteTier: 2 },
 
     
-        { generalId: 'boximiya_gen_670', factionId: 'boximiya', cityId: 'city_bulage', generalName: '迪维什·博雷克', portrait: '/assets/BOHEMIANS/boximiya_gen_670.webp', eliteName: '波西中军精骑', eliteTier: 3 },
+        { generalId: 'boximiya_gen_670', factionId: 'boximiya', cityId: 'city_bulage', generalName: '迪维什博雷克', portrait: '/assets/BOHEMIANS/boximiya_gen_670.webp', eliteName: '波西中军精骑', eliteTier: 3 },
     ],
 
     mazhaer: [
@@ -1471,8 +1500,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'falanji_gen_510', factionId: 'falanji', cityId: 'city_yachen', generalName: '小查理', portrait: '/assets/FRANKS/falanji_gen_510.webp', eliteName: '法兰中军丙营', eliteTier: 3 },
         { generalId: 'falanji_gen_512', factionId: 'falanji', cityId: 'city_ravenna', generalName: '丕平', portrait: '/assets/FRANKS/falanji_gen_512.webp', eliteName: '法兰征战锐卒', eliteTier: 4 },
         { generalId: 'falanji_gen_535', factionId: 'falanji', cityId: 'city_bali', generalName: '卡洛曼二世', portrait: '/assets/FRANKS/falanji_gen_535.webp', eliteName: '法兰征战锐卒', eliteTier: 4 },
-        { generalId: 'falanji_shouling', factionId: 'falanji', cityId: 'city_kelong', generalName: '埃里克二', portrait: '/assets/FRANKS/falanji_shouling.webp', eliteName: '法兰卫戍锐卒', eliteTier: 4 },
-        { generalId: 'falanji_shouling_2', factionId: 'falanji', cityId: 'city_kelong', generalName: '路易三世二', portrait: '/assets/FRANKS/falanji_shouling_2.webp', eliteName: '法兰卫戍锐卒营', eliteTier: 4 },
+        { generalId: 'falanji_shouling', factionId: 'falanji', cityId: 'city_kelong', generalName: '埃里克公爵', portrait: '/assets/FRANKS/falanji_shouling.webp', eliteName: '法兰卫戍锐卒', eliteTier: 4 },
+        { generalId: 'falanji_shouling_2', factionId: 'falanji', cityId: 'city_kelong', generalName: '小路易', portrait: '/assets/FRANKS/falanji_shouling_2.webp', eliteName: '法兰卫戍锐卒营', eliteTier: 4 },
     ],
 
     shiwaben: [
@@ -1484,7 +1513,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'gen_albrecht_bear', cityId: 'city_bolandengbao', generalName: '阿尔布雷', portrait: '/assets/GERMANIC/asikanani_aerbulei.webp', eliteName: '红鹰骁卫', eliteTier: 4 },
         { generalId: 'gen_frederick_i_nuremberg', factionId: 'asikanani', cityId: 'city_niulunbao', generalName: '腓特烈一世', portrait: '/assets/GERMANIC/huohengsuolun_feitelieyishi.webp', eliteName: '红鹰骁卫', eliteTier: 4 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 huohengsuolun 块
     
-        { generalId: 'asikanani_gen_715', factionId: 'asikanani', cityId: 'city_magedebao', generalName: '腓特烈·威廉', portrait: '/assets/GERMANIC/asikanani_gen_715.webp', eliteName: '勃兰中军精骑', eliteTier: 3 },
+        { generalId: 'asikanani_gen_715', factionId: 'asikanani', cityId: 'city_magedebao', generalName: '腓特烈威廉', portrait: '/assets/GERMANIC/asikanani_gen_715.webp', eliteName: '勃兰登堡精骑', eliteTier: 1 },
     ],
 
     xinbuli: [
@@ -1529,7 +1558,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     ],
     xisa: [
         // 🔴 [2026-10-25 补A] 查斯塔纳（约 78–130，西萨特拉普王；抗沙卡、护佛法，铭文可考）｜势力 西萨特拉普｜据点 帕坦（GURJARAS 文化）｜普将（实胜不明）｜精锐「萨卡骑兵」T4｜立绘留空
-        { generalId: 'xisa_chastana', factionId: 'xisa', cityId: 'city_patan', generalName: '查斯塔纳', portrait: '/assets/GURJARAS/xisa_chastana.webp', eliteName: '萨卡骑兵', eliteTier: 4 },
+        { generalId: 'xisa_chastana', factionId: 'xisa', cityId: 'city_suomunate', generalName: '查斯塔纳', portrait: '/assets/GURJARAS/xisa_chastana.webp', eliteName: '萨卡骑兵', eliteTier: 4 },
     ],
     xilawangguo: [
         // 🔴 [2026-10-25 补B] 扬尼斯·古拉斯（1791–1826，希腊独立战争阿提卡战区最高军事长官、雅典卫城司令；1824 马拉松击败奥斯曼军，1826 卫城围攻中阵亡）｜势力 希腊王国｜据点 雅典（ATHENIANS 文化，阿提卡）｜普将｜精锐「阿提卡义军」T4｜立绘留空
@@ -1549,7 +1578,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     ],
     ante: [
         // 🔴 [2026-10-25 补B] 博兹（约 350–376，安特首领，376 战哥特王维尼塔里乌斯，有实名）｜势力 安特｜据点 基辅（SLAVIC 文化，第聂伯）｜普将｜精锐「安特战斧」T4｜立绘留空
-        { generalId: 'ante_boz', factionId: 'ante', cityId: 'city_jifu', generalName: '博兹', portrait: '/assets/SLAVIC/ante_boz.webp', eliteName: '安特战斧', eliteTier: 4 },
+        { generalId: 'ante_boz', factionId: 'ante', cityId: 'city_peilieyasilafu', generalName: '博兹', portrait: '/assets/SLAVIC/ante_boz.webp', eliteName: '安特战斧', eliteTier: 4 },
     ],
     suweihui: [
         // 🔴 [2026-10-25 补B] 马罗博杜斯（约前 30–公元 37，马科曼尼人国王；前 9 年率部迁入波希米亚盆地，建 7 万步兵＋4000 骑兵的军事王国，罗马视为心腹大患）｜势力 苏维汇｜据点 布拉格（BOHEMIANS 文化，波希米亚盆地）｜普将｜精锐「马科曼尼兵」T4｜立绘留空
@@ -1572,16 +1601,17 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     yili: [
         // 🔴 [2026-11-13 编年史第一段补将] 伊利里亚王；前360 自达萨雷提方向入上马其顿，杀佩尔狄卡斯三世；前358 年九十败死于腓力二世（狄奥多罗斯 XVI.2、XVI.4；琉善《长寿者》10）
         { generalId: 'yili_bardylis', factionId: 'yili', cityId: 'city_peiliang', generalName: '巴尔迪利斯', portrait: '/assets/THRACIAN/yili_bardylis.webp', eliteName: '伊利里亚方阵', eliteTier: 3 },
+        { generalId: 'yili_teuta', factionId: 'yili', cityId: 'city_ragusa', generalName: '图塔', portrait: '/assets/THRACIAN/yili_teuta.webp', eliteName: '伊利里亚矛兵', eliteTier: 4 },   // 🔴 [2026-12-24 晋级赛补第五将] 伊利里亚女王，发兵攻伊庇鲁斯
         // 🔴 [2026-10-25 补B] 巴托（Bato，前 6–9 年 伊利里亚/潘诺尼亚大起义领袖，有实名）｜势力 伊利里亚｜据点 布达佩斯（MAGYAR 文化，潘诺尼亚）｜普将｜精锐「伊利里亚军」T4｜立绘留空
         { generalId: 'yili_bato', factionId: 'yili', cityId: 'city_gradeci', generalName: '巴托', portrait: '/assets/THRACIAN/yili_bato.webp', eliteName: '伊利里亚矛兵', eliteTier: 4 },
         { generalId: 'yili_pleuratus_i', factionId: 'yili', cityId: 'city_peiliang', generalName: '普莱乌拉图斯一世', portrait: '/assets/THRACIAN/yili_pleuratus_i.webp', eliteName: '伊利里亚矛兵', eliteTier: 4 },   // [2026-11-18 编年史补将] 伊利里亚阿尔迪亚伊国王，前345/344年败于腓力二世
-        { generalId: 'yili_pleurias', factionId: 'yili', cityId: 'city_budapeisi', generalName: '普莱乌里亚斯', portrait: '/assets/THRACIAN/yili_pleurias.webp', eliteName: '伊利里亚矛兵', eliteTier: 4 },   // [2026-11-18 编年史补将] 伊利里亚奥塔里亚泰王，前337年败于腓力二世
+        { generalId: 'yili_pleurias', factionId: 'yili', cityId: 'city_peiliang', generalName: '普莱乌里亚斯', portrait: '/assets/THRACIAN/yili_pleurias.webp', eliteName: '伊利里亚矛兵', eliteTier: 4 },   // [2026-11-18 编年史补将] 伊利里亚奥塔里亚泰王，前337年败于腓力二世
     ],
     daqiya: [
         // 🔴 [2026-10-25 补B] 布雷比斯塔（前 82–44 达契亚王，统一达契亚部落）｜势力 达契亚｜据点 索非亚（BULGARIANS 文化，巴尔干）｜普将｜精锐「达契亚弯刀」T4｜立绘留空
         { generalId: 'daqiya_burebista', factionId: 'daqiya', cityId: 'city_sofia', generalName: '布雷比斯塔', portrait: '/assets/THRACIAN/daqiya_burebista.webp', eliteName: '达契亚镰刀手', eliteTier: 4 },
     
-        { generalId: 'daqiya_gen_185', factionId: 'daqiya', cityId: 'city_huneiduolala', generalName: '德凯巴鲁斯', portrait: '/assets/THRACIAN/daqiya_gen_185.webp', eliteName: '达契中军精骑', eliteTier: 3 },
+        { generalId: 'daqiya_gen_185', factionId: 'daqiya', cityId: 'city_huneiduolala', generalName: '德凯巴鲁斯', portrait: '/assets/THRACIAN/daqiya_gen_185.webp', eliteName: '达契亚弯刀士', eliteTier: 2 },
     ],
     qiajia: [
         // 🔴 [2026-10-25 补B] 阿迦穆罕默德（1742–1797，恺加王朝建立者；1795 克尔察尼西大破格鲁吉亚）｜势力 恺加｜据点 卡曼尼亚（PERSIAN 文化）｜名将｜精锐「恺加骑兵」T1｜立绘留空｜经典战待补
@@ -1592,7 +1622,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'bfe_rhetogenes', factionId: 'arevaci', cityId: 'city_numantia', generalName: '雷图格诺斯', portrait: '/assets/SPANISH/bfe_rhetogenes.webp', eliteName: '努曼提亚剑士', eliteTier: 4 },
     
         { generalId: 'arevaci_gen_66', factionId: 'arevaci', cityId: 'city_numantia', generalName: '卡鲁斯', portrait: '/assets/SPANISH/arevaci_gen_66.webp', eliteName: '阿雷征战锐卒', eliteTier: 4 },
-        { generalId: 'arevaci_shouling', factionId: 'arevaci', cityId: 'city_numantia', generalName: '阿雷瓦西主将', portrait: '/assets/SPANISH/arevaci_shouling.webp', eliteName: '阿雷卫戍锐卒', eliteTier: 4 },
+        { generalId: 'arevaci_shouling', factionId: 'arevaci', cityId: 'city_numantia', generalName: '阿雷瓦西主将', portrait: '/assets/SPANISH/arevaci_shouling.webp', eliteName: '阿雷卫戍锐卒', eliteTier: 4 }, // 前181埃布拉、前180曼利亚努斯山隘、前179孔普莱加三战的凯尔特伊比利亚统帅，李维卷四十、阿庇安《伊比利亚战争》43 均未记名，史失其名。
     ],
     belli: [
         { generalId: 'belli_shouling', factionId: 'belli', cityId: 'city_zaragoza', generalName: '贝利首领', portrait: '/assets/BYZANTINE/belli_shouling.webp', eliteName: '贝利卫戍步兵', eliteTier: 4 }, // 内尔托布里加守方首领史失其名。
@@ -1636,7 +1666,10 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         // 杨·杰士卡（约 1360–1424，胡斯派统帅；1420 维特科夫山、1422 库特纳霍拉以车阵屡破十字军，终生未尝一败）｜势力 胡斯派（新增）｜据点 布拉格（BOHEMIANS）｜名将｜精锐「胡斯车阵兵」T1｜立绘留空
         { generalId: 'gen_jan_zizka', factionId: 'hussites', cityId: 'city_bulage', generalName: '扬杰式卡', portrait: '/assets/BOHEMIANS/gen_jan_zizka.webp', eliteName: '胡斯战车', eliteTier: 1 },
     
-        { generalId: 'hussites_gen_38', factionId: 'hussites', cityId: 'city_bulage', generalName: '大普罗科普', portrait: '/assets/BOHEMIANS/hussites_gen_38.webp', eliteName: '胡斯中军精骑', eliteTier: 3 },
+        { generalId: 'hussites_gen_38', factionId: 'hussites', cityId: 'city_bulage', generalName: '大普罗科普', portrait: '/assets/BOHEMIANS/hussites_gen_38.webp', eliteName: '胡斯车垒战团', eliteTier: 1 },
+        { generalId: 'hussites_hynek_krusina', factionId: 'hussites', cityId: 'city_bulage', generalName: '希内克克鲁希纳', portrait: '/assets/BOHEMIANS/hussites_hynek_krusina.webp', eliteName: '胡斯中军精骑', eliteTier: 3 },   // Hynek Krušina，1420年维谢赫拉德之战胡斯军指挥，击败西吉斯蒙德援军。
+        { generalId: 'hussites_zelivsky', factionId: 'hussites', cityId: 'city_bulage', generalName: '扬热利夫斯基', portrait: '/assets/BOHEMIANS/hussites_zelivsky.webp', eliteName: '布拉格市民军', eliteTier: 4 },   // Jan Želivský，1421年率布拉格军出征莫斯特，见《胡斯时期布拉格军队的组织与部署》。
+        { generalId: 'hussites_capek', factionId: 'hussites', cityId: 'city_bulage', generalName: '扬恰佩克', portrait: '/assets/BOHEMIANS/hussites_capek.webp', eliteName: '胡斯中军精骑', eliteTier: 3 },   // Jan Čapek ze Sán，孤儿军将领，1434年利帕尼之战率领骑兵。
     ],
     cherusci: [
         // 🔴 [2026-11-09 主人令「每个军团都要有势力和武将」「对不上的可以新建势力」]
@@ -1672,7 +1705,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         // 🔴 [2026-11-09 主人令「可以继续用海贼倭寇。这种势力统一就行，旗号用倭」] 前期倭寇不再单立势力：阿只拔都并回海贼倭寇（同「倭寇」一股），势力名沿用「海贼倭寇」、旗号「倭」；势力时代按史分段（1350–1499 城堡／1500 起帝国），此人 1380 荒山之战→城堡时代
         { generalId: 'bfe_ajibaldo', factionId: 'haikou', cityId: 'city_tsushima', generalName: '阿只拔都', portrait: '/assets/JAPAN/bfe_ajibaldo.webp', eliteName: '高丽倭寇', eliteTier: 4, legionName: '海贼倭寇军团' },
     
-        { generalId: 'haikou_gen_698', factionId: 'haikou', cityId: 'city_zhoushan', generalName: '许栋', portrait: '/assets/JAPAN/haikou_gen_698.webp', eliteName: '海贼征战锐卒', eliteTier: 4 },
+        { generalId: 'haikou_gen_698', factionId: 'haikou', cityId: 'city_zhoushan', generalName: '许栋', portrait: '/assets/CENTRAL/haikou_gen_698.webp', eliteName: '海贼征战锐卒', eliteTier: 4 },
         { generalId: 'haikou_shouling', factionId: 'haikou', cityId: 'city_yuanzhishi', generalName: '倭寇大头目', portrait: '/assets/JAPAN/haikou_shouling.webp', eliteName: '海贼卫戍锐卒', eliteTier: 4 },
     ],
     mac_dynasty: [
@@ -1712,9 +1745,9 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'gen_alaric', factionId: 'goths_migration', cityId: 'city_ravenna', generalName: '亚拉里克', portrait: '/assets/GOTHS/gen_alaric.webp', eliteName: '西哥特铁骑', eliteTier: 1 },
         { generalId: 'gen_ataulf', factionId: 'goths_migration', cityId: 'city_nabone', generalName: '阿陶尔夫', portrait: '/assets/GOTHS/gen_ataulf.webp', eliteName: '哥特战士', eliteTier: 4 },
     
-        { generalId: 'goths_migration_gen_21', factionId: 'goths_migration', cityId: 'city_aidiernei', generalName: '弗里蒂根', portrait: '/assets/GOTHS/goths_migration_gen_21.webp', eliteName: '哥特中军精骑', eliteTier: 3 },
+        { generalId: 'goths_migration_gen_21', factionId: 'goths_migration', cityId: 'city_aidiernei', generalName: '弗里蒂根', portrait: '/assets/GOTHS/goths_migration_gen_21.webp', eliteName: '阿德里安堡骑', eliteTier: 1 },
         { generalId: 'goths_migration_gen_297', factionId: 'goths_migration', cityId: 'city_asu', generalName: '诺洛巴图斯', portrait: '/assets/GOTHS/goths_migration_gen_297.webp', eliteName: '哥特征战锐卒', eliteTier: 4 },
-        { generalId: 'goths_migration_shouling', factionId: 'goths_migration', cityId: 'city_weishibi', generalName: '哥特南侵盟主', portrait: '/assets/GOTHS/goths_migration_shouling.webp', eliteName: '哥特卫戍锐卒', eliteTier: 4 },
+        { generalId: 'goths_migration_shouling', factionId: 'goths_migration', cityId: 'city_asu', generalName: '哥特南侵盟主', portrait: '/assets/GOTHS/goths_migration_shouling.webp', eliteName: '哥特卫戍锐卒', eliteTier: 4 },
     ],
     syracuse: [
         // 🔴 [2026-11-09 主人令「对不上的可以新建势力」「势力对照年代，要用年份长的，知名度高的」] 从原势力挪入（武将本人年代落在原势力存续期之外）
@@ -1742,11 +1775,12 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 yarlung 块已并入 tubo
     old_saxons: [
         // 🔴 [2026-11-09 主人令「对不上的可以新建势力」「势力对照年代，要用年份长的，知名度高的」] 从原势力挪入（武将本人年代落在原势力存续期之外）
-        { generalId: 'wende_hengist', factionId: 'old_saxons', cityId: 'city_magedebao', generalName: '亨吉斯特', portrait: '/assets/SAXONS/wende_hengist.webp', eliteName: '撒克逊战团', eliteTier: 4 },
+        { generalId: 'wende_hengist', factionId: 'old_saxons', cityId: 'city_jelling', generalName: '亨吉斯特', portrait: '/assets/SAXONS/wende_hengist.webp', eliteName: '撒克逊战团', eliteTier: 4 },
+        { generalId: 'old_saxons_hessi', factionId: 'old_saxons', cityId: 'city_eresburg', generalName: '赫西', portrait: '/assets/SAXONS/old_saxons_hessi.webp', eliteName: '撒克逊战团', eliteTier: 4 },   // 🔴 [2026-12-24 晋级赛补第五将] 东法伦人首领，抗查理
         { generalId: 'wende_siegfried', factionId: 'old_saxons', cityId: 'city_aogesibao', generalName: '齐格菲', portrait: '/assets/SAXONS/wende_siegfried.webp', eliteName: '古撒克逊盾卫', eliteTier: 4 },
     
         { generalId: 'old_saxons_gen_505', factionId: 'old_saxons', cityId: 'city_bremen', generalName: '维杜金德', portrait: '/assets/SAXONS/old_saxons_gen_505.webp', eliteName: '古撒中军精骑', eliteTier: 3 },
-        { generalId: 'old_saxons_shouling', factionId: 'old_saxons', cityId: 'city_magedebao', generalName: '赫尔曼二', portrait: '/assets/SAXONS/old_saxons_shouling.webp', eliteName: '古撒卫戍锐卒', eliteTier: 4 },
+        { generalId: 'old_saxons_shouling', factionId: 'old_saxons', cityId: 'city_eresburg', generalName: '赫尔曼二', portrait: '/assets/SAXONS/old_saxons_shouling.webp', eliteName: '古撒卫戍锐卒', eliteTier: 4 },
     ],
     alamanni: [
         // 🔴 [2026-11-09 主人令「对不上的可以新建势力」「势力对照年代，要用年份长的，知名度高的」] 从原势力挪入（武将本人年代落在原势力存续期之外）
@@ -1795,7 +1829,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         // 🔴 [2026-11-09 主人令「对不上的可以新建势力」「势力对照年代，要用年份长的，知名度高的」] 从原势力挪入（武将本人年代落在原势力存续期之外）
         { generalId: 'gen_ezana', factionId: 'aksum', cityId: 'city_aksum', generalName: '埃扎纳', portrait: '/assets/ETHIOPIANS/gen_ezana.webp', eliteName: '阿克苏姆卫兵', eliteTier: 4 },
         { generalId: 'ethiopia_abraha', factionId: 'aksum', cityId: 'city_aksum', generalName: '阿布拉哈', portrait: '/assets/ETHIOPIANS/ethiopia_abraha.webp', eliteName: '红海远征象兵', eliteTier: 3 },
-        { generalId: 'gen_dagnajan', factionId: 'aksum', cityId: 'city_debuleilibanuosi', generalName: '达格纳詹', portrait: '/assets/ETHIOPIANS/gen_dagnajan.webp', eliteName: '阿克苏姆卫兵', eliteTier: 4 },
+        { generalId: 'gen_dagnajan', factionId: 'aksum', cityId: 'city_aksum', generalName: '达格纳詹', portrait: '/assets/ETHIOPIANS/gen_dagnajan.webp', eliteName: '阿克苏姆卫兵', eliteTier: 4 },
     ],
     // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 castile_county 块已并入 kasidiliya
     milan_duchy: [
@@ -1816,11 +1850,15 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         // 🔴 [2026-11-09 主人令「对不上的可以新建势力」「势力对照年代，要用年份长的，知名度高的」] 从原势力挪入（武将本人年代落在原势力存续期之外）
         { generalId: 'gen_thoros', factionId: 'cilicia_armenia', cityId: 'city_waka', generalName: '托罗斯二世', portrait: '/assets/ARMENIANS/gen_thoros.webp', eliteName: '瓦卡山岳骑', eliteTier: 2 },
         { generalId: 'wulaertu_mleh', factionId: 'cilicia_armenia', cityId: 'city_waka', generalName: '姆莱', portrait: '/assets/ARMENIANS/wulaertu_mleh.webp', eliteName: '瓦卡山岳骑', eliteTier: 2 },
-        { generalId: 'wulaertu_stephan', factionId: 'cilicia_armenia', cityId: 'city_waka', generalName: '斯蒂芬（亚美尼亚）', portrait: '/assets/ARMENIANS/wulaertu_stephan.webp', eliteName: '瓦卡亚美骑兵', eliteTier: 4 },
+        { generalId: 'wulaertu_stephan', factionId: 'cilicia_armenia', cityId: 'city_waka', generalName: '斯蒂芬', portrait: '/assets/ARMENIANS/wulaertu_stephan.webp', eliteName: '瓦卡亚美骑兵', eliteTier: 4 },
+        { generalId: 'cilicia_armenia_kostandin_i', factionId: 'cilicia_armenia', cityId: 'city_waka', generalName: '科斯坦丁一世', portrait: '/assets/ARMENIANS/cilicia_armenia_kostandin_i.webp', eliteName: '瓦卡亚美骑兵', eliteTier: 4 },   // Kostandin I，约1091年夺取瓦卡，此后以此堡为鲁本家族据点。
+        { generalId: 'cilicia_armenia_thoros_i', factionId: 'cilicia_armenia', cityId: 'city_waka', generalName: '托罗斯一世', portrait: '/assets/ARMENIANS/cilicia_armenia_thoros_i.webp', eliteName: '瓦卡山岳骑', eliteTier: 2 },   // Toros I，继承瓦卡据点，出兵平原，占领阿纳扎尔布斯，见Der Nersessian《奇里乞亚亚美尼亚王国》。
     ],
     armenia_arsacid: [
         // 🔴 [2026-11-09 主人令「对不上的可以新建势力」「势力对照年代，要用年份长的，知名度高的」] 从原势力挪入（武将本人年代落在原势力存续期之外）
         { generalId: 'wulaertu_ajishenti', factionId: 'armenia_arsacid', cityId: 'city_ailiwen', generalName: '瓦尔丹', portrait: '/assets/ARMENIANS/wulaertu_ajishenti.webp', eliteName: '埃里温轻骑兵', eliteTier: 4 },
+        { generalId: 'armenia_arsacid_mushegh', factionId: 'armenia_arsacid', cityId: 'city_ailiwen', generalName: '穆舍格', portrait: '/assets/ARMENIANS/armenia_arsacid_mushegh.webp', eliteName: '亚美尼亚甲骑', eliteTier: 3 },   // 🔴 [2026-12-24 晋级赛补第五将] 371年济拉夫之战主将
+        { generalId: 'armenia_arsacid_vasak', factionId: 'armenia_arsacid', cityId: 'city_ailiwen', generalName: '瓦萨克', portrait: '/assets/ARMENIANS/armenia_arsacid_vasak.webp', eliteName: '亚美尼亚甲骑', eliteTier: 3 },   // 🔴 [2026-12-24 晋级赛补第五将] 军事统帅，屡破波斯军
     
         { generalId: 'armenia_arsacid_gen_166', factionId: 'armenia_arsacid', cityId: 'city_ailiwen', generalName: '提里达特斯一世', portrait: '/assets/ARMENIANS/armenia_arsacid_gen_166.webp', eliteName: '阿萨征战锐卒', eliteTier: 4 },
         { generalId: 'armenia_arsacid_gen_186', factionId: 'armenia_arsacid', cityId: 'city_erzurum', generalName: '帕尔塔马西里斯', portrait: '/assets/ARMENIANS/armenia_arsacid_gen_186.webp', eliteName: '阿萨征战锐卒', eliteTier: 4 },
@@ -1856,7 +1894,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     xinmeiliyan: [
         // 🔴 [2026-11-09 主人令「先确立这些军团该存在吗，然后给存在的军团补武将，没有的话就新建武将」]
         //    图格达梅（Lygdamis／Dugdamme，约前 7 世纪辛梅里安王，横扫吕底亚、焚以弗所阿耳忒弥斯神庙）原错挂在库曼（城堡时代）名下，迁入新增势力「辛梅里安」，回到古典时代
-        { generalId: 'bfe_cimmerian_king', factionId: 'xinmeiliyan', cityId: 'city_oleshky', generalName: '图格达梅', portrait: '/assets/CUMAN/bfe_cimmerian_king.webp' , eliteName: '辛梅里安弓骑', eliteTier: 4},
+        { generalId: 'bfe_cimmerian_king', factionId: 'xinmeiliyan', cityId: 'city_geerdiweng', generalName: '图格达梅', portrait: '/assets/CUMAN/bfe_cimmerian_king.webp' , eliteName: '辛梅里安弓骑', eliteTier: 4},
     ],
     taluma: [
         // 🔴 [2026-10-25 补B] 普尔纳跋摩（395–434 在位，塔鲁玛迦拉极盛期君主；图古、芝阿鲁腾梵文碑铭记其身披重甲统战象水陆大军、攻破摧毁敌国 21 座设防城）｜势力 塔鲁玛迦拉｜据点 巴达维亚（MALAY 文化，西爪哇）｜普将｜精锐「巽他战象」T4｜立绘留空
@@ -1873,7 +1911,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
         { generalId: 'wende_johnfriedrich', factionId: 'wende', cityId: 'city_magedebao', generalName: '约翰腓特烈', portrait: '/assets/SAXONS/wende_johnfriedrich.webp', eliteName: '萨克森卫队', eliteTier: 4 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 saxony_electorate 块
     
-        { generalId: 'wende_gen_27', factionId: 'wende', cityId: 'city_magedebao', generalName: '亨利一世', portrait: '/assets/SAXONS/wende_gen_27.webp', eliteName: '萨克中军精骑', eliteTier: 3 },
+        { generalId: 'wende_gen_27', factionId: 'wende', cityId: 'city_magedebao', generalName: '亨利一世', portrait: '/assets/SAXONS/wende_gen_27.webp', eliteName: '萨克森铁骑兵', eliteTier: 2 },
     ],
 
     bafaliya: [
@@ -1887,7 +1925,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         // 🔴 [2026-10-20 主人令「遇到问题先看符合历史，下结论再动手」] 经典战回补安置按史实复核：卡洛曼＝东法兰克巴伐利亚王，驻雷根斯堡；科隆不是他的驻地 → 放雷根斯堡（bafaliya，风格 GERMANIC）；仍挂本政权 falanji
         { generalId: 'falanji_kalman', cityId: 'city_leigensibao', factionId: 'falanji', generalName: '卡洛曼', portrait: '/assets/FRANKS/falanji_kalman.webp', eliteName: '法兰克双斧卫', eliteTier: 4 },
     
-        { generalId: 'bafaliya_gen_719', factionId: 'bafaliya', cityId: 'city_budapeisi', generalName: '马克西米利安二世', portrait: '/assets/GERMANIC/bafaliya_gen_719.webp', eliteName: '巴伐中军精骑', eliteTier: 3 },
+        { generalId: 'bafaliya_gen_719', factionId: 'bafaliya', cityId: 'city_budapeisi', generalName: '马克西米利安二世', portrait: '/assets/GERMANIC/bafaliya_gen_719.webp', eliteName: '巴伐利亚蓝军', eliteTier: 2 },
   // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「马克西米利安二世·埃马努埃尔」
     ],
 
@@ -1897,12 +1935,12 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'gen_winkelried', cityId: 'city_basaier', generalName: '温克尔里德', portrait: '/assets/GERMANIC/ruishi_ciwenli.webp', eliteName: '森帕赫长戟卫', eliteTier: 2 },
         { generalId: 'ruishi_gen_682', factionId: 'ruishi', cityId: 'city_basaier', generalName: '沙尔纳赫塔尔', portrait: '/assets/GERMANIC/ruishi_gen_682.webp', eliteName: '瑞士中军精骑', eliteTier: 3 },
   // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「尼古拉斯·冯·沙尔纳赫塔尔」
-        { generalId: 'ruishi_gen_684', factionId: 'ruishi', cityId: 'city_basaier', generalName: '汉斯·瓦尔德曼', portrait: '/assets/GERMANIC/ruishi_gen_684.webp', eliteName: '瑞士中军精骑', eliteTier: 3 },
+        { generalId: 'ruishi_gen_684', factionId: 'ruishi', cityId: 'city_basaier', generalName: '汉斯瓦尔德曼', portrait: '/assets/GERMANIC/ruishi_gen_684.webp', eliteName: '瑞士长戟方阵', eliteTier: 1 },
     ],
 
     // 斯瓦托普卢克＝大摩拉维亚国王（摩拉维亚势力只是同国另一据点）→ 挂大摩拉维亚
 
-    damolaweiya: { generalId: 'gen_mojmir_i', cityId: 'city_buernuo', generalName: '莫伊米尔', portrait: '/assets/BOHEMIANS/gen_mojmir_i.webp', eliteName: '摩拉维亚矛兵', eliteTier: 4 },
+    damolaweiya: { generalId: 'gen_mojmir_i', cityId: 'city_aoermuci', generalName: '莫伊米尔', portrait: '/assets/BOHEMIANS/gen_mojmir_i.webp', eliteName: '摩拉维亚矛兵', eliteTier: 4 },
 
     luosi: [
         { generalId: 'bfe_mstislav_kiev', factionId: 'luosi', cityId: 'city_jifu', generalName: '姆斯季斯拉夫', portrait: '/assets/VARANGIANS/bfe_mstislav_kiev.webp', eliteName: '基辅亲卫重骑', eliteTier: 3 },
@@ -1959,8 +1997,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'gen_vladimir_andreyevich', factionId: 'eluosi_diguo', cityId: 'city_xieerpuhuofu', generalName: '勇者弗拉基', portrait: '/assets/SLAVIC/xieerpuhuofu_gongguo_yongzhefulaji.webp', eliteName: '顿河伏击骑', eliteTier: 2 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 mosike_gongguo 块
     
         { generalId: 'eluosi_diguo_gen_659', factionId: 'eluosi_diguo', cityId: 'city_mosike', generalName: '奥斯泰伊', portrait: '/assets/SLAVIC/eluosi_diguo_gen_659.webp', eliteName: '俄罗征战锐卒', eliteTier: 4 },
-        { generalId: 'eluosi_diguo_gen_725', factionId: 'eluosi_diguo', cityId: 'city_yakesa', generalName: '阿列克谢·托尔布津', portrait: '/assets/SLAVIC/eluosi_diguo_gen_725.webp', eliteName: '俄罗征战锐卒', eliteTier: 4 },
-        { generalId: 'eluosi_diguo_gen_730', factionId: 'eluosi_diguo', cityId: 'city_orenburg', generalName: '尼古拉·特劳本贝格', portrait: '/assets/SLAVIC/eluosi_diguo_gen_730.webp', eliteName: '俄罗征战锐卒', eliteTier: 4 },
+        { generalId: 'eluosi_diguo_gen_725', factionId: 'eluosi_diguo', cityId: 'city_yakesa', generalName: '阿列克谢托尔布津', portrait: '/assets/SLAVIC/eluosi_diguo_gen_725.webp', eliteName: '俄罗征战锐卒', eliteTier: 4 },
+        { generalId: 'eluosi_diguo_gen_730', factionId: 'eluosi_diguo', cityId: 'city_orenburg', generalName: '尼古拉特劳本贝格', portrait: '/assets/SLAVIC/eluosi_diguo_gen_730.webp', eliteName: '俄罗征战锐卒', eliteTier: 4 },
     ],
 
     daniebo: [
@@ -1984,7 +2022,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
     jinzhang: [
 
-        { generalId: 'gen_batu', cityId: 'city_salai', generalName: '拔都', portrait: '/assets/CENTRAL_ASIA/gen_batu.webp', eliteName: '金帐怯薛铁骑', eliteTier: 2 },   // 🔴 [2026-11-23 主人令] 按核定表「拔都、马麦、那海统一改挂金帐怯薛铁骑」落回；原「钦察怯薛铁骑」与另两将不同号
+        { generalId: 'gen_batu', cityId: 'city_saksin', generalName: '拔都', portrait: '/assets/CENTRAL_ASIA/gen_batu.webp', eliteName: '金帐怯薛铁骑', eliteTier: 2 },   // 🔴 [2026-11-23 主人令] 按核定表「拔都、马麦、那海统一改挂金帐怯薛铁骑」落回；原「钦察怯薛铁骑」与另两将不同号
         // 🔴 [2026-11-26 UU 九幕 v3] 拜答儿＝察合台系西征北路军统帅（1241 莱格尼察破亨里克二世）；挂萨莱便于与拔都西征线同势；立绘留空
         { generalId: 'jinzhang_baidaer', factionId: 'jinzhang', cityId: 'city_jifu', generalName: '拜答儿', portrait: '/assets/MONGOL/jinzhang_baidaer.webp', eliteName: '金帐征战锐卒', eliteTier: 4 },   // 挂 evt_1898 出发点基辅（UU 2026-11-26；察合台子随拔都西征代理金帐）
 
@@ -2077,10 +2115,10 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     
         { generalId: 'baizanting_gen_36', factionId: 'baizanting', cityId: 'city_junshitandingbao', generalName: '曼努埃尔一世', portrait: '/assets/BYZANTINE/baizanting_gen_36.webp', eliteName: '拜占中军精骑', eliteTier: 3 },
         { generalId: 'baizanting_gen_392', factionId: 'baizanting', cityId: 'city_junshitandingbao', generalName: '阿斯帕尔', portrait: '/assets/BYZANTINE/baizanting_gen_392.webp', eliteName: '拜占征战锐卒', eliteTier: 4 },
-        { generalId: 'baizanting_gen_514', factionId: 'baizanting', cityId: 'city_junshitandingbao', generalName: '利奥五世', portrait: '/assets/BYZANTINE/baizanting_gen_514.webp', eliteName: '拜占中军精骑', eliteTier: 3 },
+        { generalId: 'baizanting_gen_514', factionId: 'baizanting', cityId: 'city_junshitandingbao', generalName: '利奥五世', portrait: '/assets/BYZANTINE/baizanting_gen_514.webp', eliteName: '帝国近卫军团', eliteTier: 2 },
         { generalId: 'baizanting_gen_591', factionId: 'baizanting', cityId: 'city_ani', generalName: '帕库里亚诺斯', portrait: '/assets/BYZANTINE/baizanting_gen_591.webp', eliteName: '拜占中军精骑', eliteTier: 3 },
   // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「格雷戈里·帕库里亚诺斯」
-        { generalId: 'baizanting_gen_593', factionId: 'baizanting', cityId: 'city_junshitandingbao', generalName: '曼努埃尔·科穆宁', portrait: '/assets/BYZANTINE/baizanting_gen_593.webp', eliteName: '拜占征战锐卒', eliteTier: 4 },
+        { generalId: 'baizanting_gen_593', factionId: 'baizanting', cityId: 'city_junshitandingbao', generalName: '曼努埃尔科穆宁', portrait: '/assets/BYZANTINE/baizanting_gen_593.webp', eliteName: '拜占征战锐卒', eliteTier: 4 },
         { generalId: 'baizanting_gen_594', factionId: 'baizanting', cityId: 'city_junshitandingbao', generalName: '罗曼努斯四世', portrait: '/assets/BYZANTINE/baizanting_gen_594.webp', eliteName: '拜占征战锐卒', eliteTier: 4 },
         { generalId: 'baizanting_shouling', factionId: 'baizanting', cityId: 'city_junshitandingbao', generalName: '雷焦守将', portrait: '/assets/BYZANTINE/baizanting_shouling.webp', eliteName: '拜占卫戍锐卒', eliteTier: 4 },
     ],
@@ -2144,12 +2182,12 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
         { generalId: 'gen_boleslaw_brave', factionId: 'bolan', cityId: 'city_poznan', generalName: '勇者波列', portrait: '/assets/POLES/gen_boleslaw_brave.webp', eliteName: '皮亚斯特铁骑', eliteTier: 2 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 poland_duchy 块
     
-        { generalId: 'bolan_gen_135', factionId: 'bolan', cityId: 'city_liweifu', generalName: '尼古拉·波托茨基', portrait: '/assets/POLES/bolan_gen_135.webp', eliteName: '波兰征战锐卒', eliteTier: 4 },
+        { generalId: 'bolan_gen_135', factionId: 'bolan', cityId: 'city_liweifu', generalName: '尼古拉波托茨基', portrait: '/assets/POLES/bolan_gen_135.webp', eliteName: '波兰征战锐卒', eliteTier: 4 },
         { generalId: 'bolan_gen_136', factionId: 'bolan', cityId: 'city_liweifu', generalName: '卡利诺夫斯基', portrait: '/assets/POLES/bolan_gen_136.webp', eliteName: '波兰征战锐卒', eliteTier: 4 },
   // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「马尔钦·卡利诺夫斯基」
-        { generalId: 'bolan_gen_138', factionId: 'bolan', cityId: 'city_huasha', generalName: '扬二世·卡齐米日', portrait: '/assets/POLES/bolan_gen_138.webp', eliteName: '波兰中军精骑', eliteTier: 3 },
-        { generalId: 'bolan_gen_696', factionId: 'bolan', cityId: 'city_liweifu', generalName: '扬·塔尔诺夫斯基', portrait: '/assets/POLES/bolan_gen_696.webp', eliteName: '波兰中军精骑', eliteTier: 3 },
-        { generalId: 'bolan_gen_724', factionId: 'bolan', cityId: 'city_liweifu', generalName: '费利克斯·波托茨基', portrait: '/assets/POLES/bolan_gen_724.webp', eliteName: '波兰中军精骑', eliteTier: 3 },
+        { generalId: 'bolan_gen_138', factionId: 'bolan', cityId: 'city_huasha', generalName: '扬二世卡齐米日', portrait: '/assets/POLES/bolan_gen_138.webp', eliteName: '波兰贵族骑兵', eliteTier: 2 },
+        { generalId: 'bolan_gen_696', factionId: 'bolan', cityId: 'city_liweifu', generalName: '扬塔尔诺夫斯基', portrait: '/assets/POLES/bolan_gen_696.webp', eliteName: '奥伯廷翼骑兵', eliteTier: 1 },
+        { generalId: 'bolan_gen_724', factionId: 'bolan', cityId: 'city_liweifu', generalName: '费利克斯波托茨基', portrait: '/assets/POLES/bolan_gen_724.webp', eliteName: '波兰中军精骑', eliteTier: 3 },
   // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「费利克斯·卡齐米日·波托茨基」
     ],
 
@@ -2183,15 +2221,16 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'gen_mikhail_tatarinov', factionId: 'gesake', cityId: 'city_weishen', generalName: '塔塔里诺夫', portrait: '/assets/CUMAN/dunhe_tatalinuofu.webp', eliteName: '扎波罗热营卫', eliteTier: 4 },
 
     
-        { generalId: 'gesake_gen_139', factionId: 'gesake', cityId: 'city_cherkasy', generalName: '伊万·博贡', portrait: '/assets/CUMAN/gesake_gen_139.webp', eliteName: '哥萨中军精骑', eliteTier: 3 },
+        { generalId: 'gesake_gen_139', factionId: 'gesake', cityId: 'city_cherkasy', generalName: '伊万博贡', portrait: '/assets/CUMAN/gesake_gen_139.webp', eliteName: '哥萨中军精骑', eliteTier: 3 },
     ],
 
     moerdaweiya: [
         { generalId: 'gen_stephen_great', eliteName: '摩尔达维亚骑', eliteTier: 2, cityId: 'city_suceava', generalName: '斯蒂芬大帝', portrait: '/assets/SLAVIC/moerdaweiya_sidifendadi.webp' },
+        { generalId: 'moerdaweiya_ioan', factionId: 'moerdaweiya', cityId: 'city_yaxi', generalName: '约安三世', portrait: '/assets/SLAVIC/moerdaweiya_ioan.webp', eliteName: '摩尔达维亚骑', eliteTier: 2 },   // 🔴 [2026-12-24 晋级赛补第五将] 1574年吉利什泰大胜
     { generalId: 'moerdaweiya_lepushenneiyanu', factionId: 'moerdaweiya', cityId: 'city_yaxi', generalName: '勒普什内亚努', portrait: '/assets/SLAVIC/moerdaweiya_lepushenneiyanu.webp', eliteName: '摩尔多瓦步兵', eliteTier: 4 },   // 🔴 [2026-11-01 空据点补将] 1565 迁都雅西，驻此理政
     { generalId: 'moerdaweiya_lupu', factionId: 'moerdaweiya', cityId: 'city_yaxi', generalName: '卢普', portrait: '/assets/SLAVIC/moerdaweiya_lupu.webp', eliteName: '雅西守备', eliteTier: 4 },   // 🔴 [2026-11-01 空据点补将] 1634—1653 摩尔达维亚大公，以雅西为都
     
-        { generalId: 'moerdaweiya_gen_695', factionId: 'moerdaweiya', cityId: 'city_suceava', generalName: '彼得鲁·拉雷什', portrait: '/assets/SLAVIC/moerdaweiya_gen_695.webp', eliteName: '摩尔征战锐卒', eliteTier: 4 },
+        { generalId: 'moerdaweiya_gen_695', factionId: 'moerdaweiya', cityId: 'city_suceava', generalName: '彼得鲁拉雷什', portrait: '/assets/SLAVIC/moerdaweiya_gen_695.webp', eliteName: '摩尔征战锐卒', eliteTier: 4 },
     ],
     walajiyia: [
 
@@ -2210,7 +2249,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     xierhe: [
         { generalId: 'xierhe_saerjue', factionId: 'seljuq', cityId: 'city_qihe', generalName: '塞尔柱', portrait: '/assets/CENTRAL_ASIA/xierhe_saerjue.webp', eliteName: '哲德乌古斯骑', eliteTier: 4 },
         { generalId: 'xianhai_shamalike', factionId: 'xierhe', cityId: 'city_yangjigan', generalName: '沙马利克', portrait: '/assets/CENTRAL_ASIA/xianhai_shamalike.webp', eliteName: '养吉干乌古骑', eliteTier: 4 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 xianhai 块
-        { generalId: 'wuhu_dukake', factionId: 'xierhe', cityId: 'city_zhenzhuhe', generalName: '都卡克', portrait: '/assets/CENTRAL_ASIA/wuhu_dukake.webp', eliteName: '乌护骑兵', eliteTier: 4 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 wuhu 块
+        { generalId: 'wuhu_dukake', factionId: 'xierhe', cityId: 'city_zhande', generalName: '都卡克', portrait: '/assets/CENTRAL_ASIA/wuhu_dukake.webp', eliteName: '乌护骑兵', eliteTier: 4 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 wuhu 块
     ],
 
     // ── 2026-08-04 新增：多涅茨（哈尔科夫团上校，抗鞑靼、扩建团境）──
@@ -2220,35 +2259,39 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     peilieya_gongguo: { generalId: 'gen_vladimir_monomakh', cityId: 'city_peilieyasilafu', generalName: '莫诺马赫', portrait: '/assets/SLAVIC/peilieya_gongguo_monuomahe.webp', eliteName: '佩列王公骑', eliteTier: 1 },
 
     qin: [
+        { generalId: 'qin_ganmao', factionId: 'qin', cityId: 'city_hanguguan', generalName: '甘茂', portrait: '/assets/CENTRAL/qin_ganmao.webp', legionName: '先秦军团', eliteName: '秦关中甲士', eliteTier: 3 },
+        { generalId: 'qin_weizhang', factionId: 'qin', cityId: 'city_wuguan', generalName: '魏章', portrait: '/assets/CENTRAL/qin_weizhang.webp', legionName: '先秦军团', eliteName: '秦丹阳锐甲卒', eliteTier: 2 },
+        { generalId: 'qin_wujiang', factionId: 'qin', cityId: 'city_shayuan', generalName: '秦国武将', portrait: '/assets/CENTRAL/qin_wujiang.webp', legionName: '先秦军团', eliteName: '秦国甲士', eliteTier: 4 },
+        { generalId: 'qin_zipu', factionId: 'qin', cityId: 'city_weinan', generalName: '子蒲', portrait: '/assets/CENTRAL/qin_zipu.webp', legionName: '先秦军团', eliteName: '秦国甲士', eliteTier: 4 },   // 春秋补录
         // 🔴 [2026-11-13 编年史第二段补将] 齐人入秦，庄襄王二年（前248）攻赵定太原，三年河外为魏无忌所败；始皇七年（前240）卒（《史记·秦始皇本纪》《蒙恬列传》）
-        { generalId: 'qin_mengao', factionId: 'qin', cityId: 'city_changan', generalName: '蒙骜', portrait: '/assets/CENTRAL/qin_mengao.webp', eliteName: '秦关中甲士', eliteTier: 3 },
+        { generalId: 'qin_mengao', factionId: 'qin', cityId: 'city_changan', generalName: '蒙骜', portrait: '/assets/CENTRAL/qin_mengao.webp', legionName: '先秦军团', eliteName: '秦关中甲士', eliteTier: 3 },
         { generalId: 'qin_renxiao', factionId: 'qin', cityId: 'city_panyu', generalName: '任嚣', portrait: '/assets/CENTRAL/qin_renxiao.webp', eliteName: '岭南戍卒', eliteTier: 3 },   // 秦南海尉，前214平岭南主帅（《史记·南越列传》）
         // 🔴 [2026-11-13 编年史第二段补将]
-        { generalId: 'qin_jiu', factionId: 'qin', cityId: 'city_changan', generalName: '摎', portrait: '/assets/CENTRAL/qin_jiu.webp', eliteName: '秦军甲士', eliteTier: 3 },   // 秦昭王五十一年（前256）将军摎攻西周，西周君献邑三十六（《史记·秦本纪》《周本纪》）
-        { generalId: 'qin_teng', factionId: 'qin', cityId: 'city_huojia', generalName: '腾', portrait: '/assets/CENTRAL/qin_teng.webp', eliteName: '秦军甲士', eliteTier: 3 },   // 始皇十六年受韩南阳（河内获嘉一带，非宛城），十七年以内史自河北南下攻韩，得韩王安（《史记·秦始皇本纪》《括地志》）
-        { generalId: 'qin_wangben', factionId: 'qin', cityId: 'city_changan', generalName: '王贲', portrait: '/assets/CENTRAL/qin_wangben.webp', eliteName: '秦锐士', eliteTier: 1 },   // 王翦之子；始皇二十二年攻魏，引河沟灌大梁（《史记·秦始皇本纪》）
+        { generalId: 'qin_jiu', factionId: 'qin', cityId: 'city_changan', generalName: '将军摎', portrait: '/assets/CENTRAL/qin_jiu.webp', eliteName: '秦军甲士', eliteTier: 3 },   // 秦昭王五十一年（前256）将军摎攻西周，西周君献邑三十六（《史记·秦本纪》《周本纪》）
+        { generalId: 'qin_teng', factionId: 'qin', cityId: 'city_huojia', generalName: '内史腾', portrait: '/assets/CENTRAL/qin_teng.webp', legionName: '先秦军团', eliteName: '秦军甲士', eliteTier: 3 },   // 始皇十六年受韩南阳（河内获嘉一带，非宛城），十七年以内史自河北南下攻韩，得韩王安（《史记·秦始皇本纪》《括地志》）
+        { generalId: 'qin_wangben', factionId: 'qin', cityId: 'city_changan', generalName: '王贲', portrait: '/assets/CENTRAL/qin_wangben.webp', legionName: '先秦军团', eliteName: '秦锐士', eliteTier: 1 },   // 王翦之子；始皇二十二年攻魏，引河沟灌大梁（《史记·秦始皇本纪》）
         { generalId: 'qin_huigong', factionId: 'qin', cityId: 'city_changan', generalName: '秦惠公', portrait: '/assets/CENTRAL/qin_huigong.webp', eliteName: '秦关中甲士', eliteTier: 3 },
         { generalId: 'qin_hengyi', factionId: 'qin', cityId: 'city_changan', generalName: '桓齮', portrait: '/assets/CENTRAL/qin_hengyi.webp', eliteName: '咸阳锐甲铁骑', eliteTier: 2 },   // 🔴 [2026-10-25 按史] 经典战敌将；秦将，前233 肥下败走桓齮；据点长安（CENTRAL，秦本部同文化）；用势力精锐铁鹰锐士
 
-        { generalId: 'qin_simacuo', cityId: 'city_changan', generalName: '司马错', portrait: '/assets/CENTRAL/qin_simacuo.webp', eliteName: '少梁灭蜀锐师', eliteTier: 2 },
+        { generalId: 'qin_simacuo', cityId: 'city_changan', generalName: '司马错', portrait: '/assets/CENTRAL/qin_simacuo.webp', legionName: '先秦军团', eliteName: '少梁灭蜀锐师', eliteTier: 2 },
 
         // 🔴 [2026-10-20 主人令「放到离他事发地最近的相同建筑风格文化的据点」「所有武将都这么处理，不要擅自添加据点」] 事发地＝助光武夹击隗嚣陇右战 → 最近同风格据点天水
 
         { generalId: 'bfe_niu_han', factionId: 'han_d', cityId: 'city_tianshui', generalName: '牛邯', portrait: '/assets/CENTRAL/bfe_niu_han.webp' , eliteName: '陇西戍兵', eliteTier: 4},
 
-        { generalId: 'wazhai_zhanghan', factionId: 'qin', cityId: 'city_changan', generalName: '章邯', portrait: '/assets/CENTRAL/wazhai_zhanghan.webp', eliteName: '骊山刑徒', eliteTier: 2 },
+        { generalId: 'wazhai_zhanghan', factionId: 'qin', cityId: 'city_changan', generalName: '章邯', portrait: '/assets/CENTRAL/wazhai_zhanghan.webp', legionName: '先秦军团', eliteName: '骊山刑徒', eliteTier: 2 },
 
-        { generalId: 'ruo_wangjian', factionId: 'qin', cityId: 'city_changan', generalName: '王翦', portrait: '/assets/CENTRAL/ruo_wangjian.webp', eliteName: '秦锐士', eliteTier: 1 },
+        { generalId: 'ruo_wangjian', factionId: 'qin', cityId: 'city_changan', generalName: '王翦', portrait: '/assets/CENTRAL/ruo_wangjian.webp', legionName: '先秦军团', eliteName: '秦锐士', eliteTier: 1 },
 
         { generalId: 'yangshao_zhoubo', factionId: 'han_d', cityId: 'city_changan', generalName: '周勃', portrait: '/assets/CENTRAL/yangshao_zhoubo.webp', eliteName: '北军五校', eliteTier: 2 },
 
-        { generalId: 'xin_baiqi', cityId: 'city_changan', generalName: '白起', portrait: '/assets/CENTRAL/xin_baiqi.webp', factionId: 'qin' , eliteName: '铁鹰锐士', eliteTier: 0 },
+        { generalId: 'xin_baiqi', cityId: 'city_changan', generalName: '白起', portrait: '/assets/CENTRAL/xin_baiqi.webp', factionId: 'qin' , legionName: '先秦军团', eliteName: '铁鹰锐士', eliteTier: 0 },
 
         { generalId: 'qin_weisili', factionId: 'qin', cityId: 'city_hanguguan', generalName: '尉斯离', portrait: '/assets/CENTRAL/qin_weisili.webp', eliteName: '秦关中甲士', eliteTier: 3 },   // 前284 五国伐齐，秦将尉斯离率军东出会师济西（《史记·乐毅列传》《秦本纪》）
 
         { generalId: 'shangzhou_shangyang', factionId: 'qin', cityId: 'city_shangluo', generalName: '商鞅', portrait: '/assets/CENTRAL/shangzhou_shangyang.webp', eliteName: '秦国甲士', eliteTier: 4 },
 
-        { generalId: 'baiyang_mengtian', factionId: 'qin', cityId: 'city_fushi', generalName: '蒙恬', portrait: '/assets/CENTRAL/baiyang_mengtian.webp', eliteName: '九原长城铁骑', eliteTier: 2 },   // 🔴 [2026-10-24 主人核定] 蒙恬＝秦上郡守将，长年驻节上郡肤施（统三十万北击匈奴、筑长城直道）→ 迁肤施；军团随中原文化自动取。🔴 [2026-11-02 主人令] 精锐改「长城军」（原「秦北军」T2 与旧精锐表的 T3 打架，本次统一为 T3；旧表 GENERAL_ELITE_LEGIONS 已于 2026-11-07 随远征番号一并删除）
+        { generalId: 'baiyang_mengtian', factionId: 'qin', cityId: 'city_fushi', generalName: '蒙恬', portrait: '/assets/CENTRAL/baiyang_mengtian.webp', legionName: '先秦军团', eliteName: '九原长城铁骑', eliteTier: 2 },   // 🔴 [2026-10-24 主人核定] 蒙恬＝秦上郡守将，长年驻节上郡肤施（统三十万北击匈奴、筑长城直道）→ 迁肤施；军团随中原文化自动取。🔴 [2026-11-02 主人令] 精锐改「长城军」（原「秦北军」T2 与旧精锐表的 T3 打架，本次统一为 T3；旧表 GENERAL_ELITE_LEGIONS 已于 2026-11-07 随远征番号一并删除）
 
         { generalId: 'chile_hulvjin', factionId: 'gaoqi_d', cityId: 'city_taiyuan', generalName: '斛律金', portrait: '/assets/WEI/chile_hulvjin.webp', eliteName: '高齐骑兵', eliteTier: 4 },
 
@@ -2263,6 +2306,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     ],
 
     tang: [
+        { generalId: 'tiele_qibiheli', factionId: 'tang', cityId: 'city_wuwei', generalName: '契苾何力', portrait: '/assets/CENTRAL/tiele_qibiheli.webp', eliteName: '契苾铁勒骁骑', eliteTier: 2  },   // 按史：铁勒契苾部酋长，自选骁骑千余夜袭突沦川（《旧唐书·卷一〇九·契苾何力传》）
         { generalId: 'juandu_peixingjian', factionId: 'tang', cityId: 'city_yiluolucheng', generalName: '裴行俭', portrait: '/assets/CENTRAL/juandu_peixingjian.webp', eliteName: '安西都护铁骑', eliteTier: 1 },
         // 🔴 [2026-11-09 主人令「对不上的可以新建势力」「势力对照年代，要用年份长的，知名度高的」] 从原势力挪入（武将本人年代落在原势力存续期之外）
         { generalId: 'sai_gaijiayun', factionId: 'tang', cityId: 'city_wosedecheng', generalName: '盖嘉运', portrait: '/assets/CENTRAL/sai_gaijiayun.webp', eliteName: '北庭瀚海铁骑', eliteTier: 2 },
@@ -2297,17 +2341,17 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
         // 屠睢（秦将，站长安、挂秦旗）
 
-        { generalId: 'bfe3_14', cityId: 'city_changan', generalName: '屠睢', portrait: '/assets/CENTRAL/bfe3_14.webp', factionId: 'qin', eliteName: '秦军甲士', eliteTier: 3 },   // 🔴 精锐随将：秦将配秦锐士（不配唐玄甲军）
+        { generalId: 'bfe3_14', cityId: 'city_changan', generalName: '屠睢', portrait: '/assets/CENTRAL/bfe3_14.webp', factionId: 'qin', legionName: '先秦军团', eliteName: '秦军甲士', eliteTier: 3 },   // 🔴 精锐随将：秦将配秦锐士（不配唐玄甲军）
 
         // 王离（秦将，站长安、挂秦旗）
 
         // 王龁（秦将，站长安、挂秦旗）
 
-        { generalId: 'bfe3_9', cityId: 'city_changan', generalName: '王龁', portrait: '/assets/CENTRAL/bfe3_9.webp', factionId: 'qin', eliteName: '秦丹阳锐甲卒', eliteTier: 2 },   // 前260 长平前期秦军本部
+        { generalId: 'bfe3_9', cityId: 'city_changan', generalName: '王龁', portrait: '/assets/CENTRAL/bfe3_9.webp', factionId: 'qin', legionName: '先秦军团', eliteName: '秦丹阳锐甲卒', eliteTier: 2 },   // 前260 长平前期秦军本部
 
         // 胡阳（秦将，站长安、挂秦旗）
 
-        { generalId: 'bfe3_7', cityId: 'city_changan', generalName: '胡阳', portrait: '/assets/CENTRAL/bfe3_7.webp', factionId: 'qin', eliteName: '秦军甲士', eliteTier: 3 },   // 🔴 精锐随将：秦将配秦锐士（不配唐玄甲军）
+        { generalId: 'bfe3_7', cityId: 'city_changan', generalName: '胡阳', portrait: '/assets/CENTRAL/bfe3_7.webp', factionId: 'qin', legionName: '先秦军团', eliteName: '秦军甲士', eliteTier: 3 },   // 🔴 精锐随将：秦将配秦锐士（不配唐玄甲军）
 
         // 🔴 [2026-10-20 经典战规则] 李宓＝754 唐征南诏主帅（西洱河全军覆没）→ 长安·唐国；普将；立绘留空
 
@@ -2431,32 +2475,32 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'hepan_gaoxianzhi', factionId: 'tang', cityId: 'city_yiluolucheng', generalName: '高仙芝', portrait: '/assets/CENTRAL/hepan_gaoxianzhi.webp', eliteName: '安西都护铁骑', eliteTier: 1 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 hepan 块
         { generalId: 'anxi_guoxin', factionId: 'tang', cityId: 'city_bohuancheng', generalName: '郭昕', portrait: '/assets/CENTRAL/anxi_guoxin.webp', eliteName: '安西锐骑', eliteTier: 4 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 anxi 块
     
-        { generalId: 'tang_gen_441', factionId: 'tang', cityId: 'city_taiyuan', generalName: '李渊', portrait: '/assets/CENTRAL/tang_gen_441.webp', eliteName: '李唐中军精骑', eliteTier: 3 },
+        { generalId: 'tang_gen_441', factionId: 'tang', cityId: 'city_taiyuan', generalName: '李渊', portrait: '/assets/CENTRAL/tang_gen_441.webp', eliteName: '太原义师', eliteTier: 2 },
         { generalId: 'tang_gen_445', factionId: 'tang', cityId: 'city_changan', generalName: '李建成', portrait: '/assets/CENTRAL/tang_gen_445.webp', eliteName: '李唐征战锐卒', eliteTier: 4 },
-        { generalId: 'tang_gen_447', factionId: 'tang', cityId: 'city_changan', generalName: '柴绍', portrait: '/assets/CENTRAL/tang_gen_447.webp', eliteName: '李唐中军精骑', eliteTier: 3 },
-        { generalId: 'tang_gen_449', factionId: 'tang', cityId: 'city_shengle', generalName: '高侃', portrait: '/assets/CENTRAL/tang_gen_449.webp', eliteName: '李唐中军精骑', eliteTier: 3 },
-        { generalId: 'tang_gen_452', factionId: 'tang', cityId: 'city_sabi', generalName: '刘仁轨', portrait: '/assets/CENTRAL/tang_gen_452.webp', eliteName: '李唐中军精骑', eliteTier: 3 },
-        { generalId: 'tang_gen_457', factionId: 'tang', cityId: 'city_kaesong', generalName: '李谨行', portrait: '/assets/CENTRAL/tang_gen_457.webp', eliteName: '李唐中军精骑', eliteTier: 3 },
+        { generalId: 'tang_gen_447', factionId: 'tang', cityId: 'city_changan', generalName: '柴绍', portrait: '/assets/CENTRAL/tang_gen_447.webp', eliteName: '右骁卫军', eliteTier: 2 },
+        { generalId: 'tang_gen_449', factionId: 'tang', cityId: 'city_shengle', generalName: '高侃', portrait: '/assets/CENTRAL/tang_gen_449.webp', eliteName: '安北精骑', eliteTier: 2 },
+        { generalId: 'tang_gen_452', factionId: 'tang', cityId: 'city_sabi', generalName: '刘仁轨', portrait: '/assets/CENTRAL/tang_gen_452.webp', eliteName: '熊津水师', eliteTier: 1 },
+        { generalId: 'tang_gen_457', factionId: 'tang', cityId: 'city_pyongyang', generalName: '李谨行', portrait: '/assets/CENTRAL/tang_gen_457.webp', eliteName: '李唐中军精骑', eliteTier: 3 },
         { generalId: 'tang_gen_461', factionId: 'tang', cityId: 'city_yiluolucheng', generalName: '韦待价', portrait: '/assets/CENTRAL/tang_gen_461.webp', eliteName: '李唐征战锐卒', eliteTier: 4 },
         { generalId: 'tang_gen_467', factionId: 'tang', cityId: 'city_lingzhou', generalName: '沙吒忠义', portrait: '/assets/CENTRAL/tang_gen_467.webp', eliteName: '李唐征战锐卒', eliteTier: 4 },
-        { generalId: 'tang_gen_468', factionId: 'tang', cityId: 'city_lintao', generalName: '王晙', portrait: '/assets/CENTRAL/tang_gen_468.webp', eliteName: '李唐中军精骑', eliteTier: 3 },
+        { generalId: 'tang_gen_468', factionId: 'tang', cityId: 'city_lintao', generalName: '王晙', portrait: '/assets/CENTRAL/tang_gen_468.webp', eliteName: '朔方铁骑', eliteTier: 2 },
         { generalId: 'tang_gen_470', factionId: 'tang', cityId: 'city_ledou', generalName: '郭知运', portrait: '/assets/CENTRAL/tang_gen_470.webp', eliteName: '李唐中军精骑', eliteTier: 3 },
-        { generalId: 'tang_gen_471', factionId: 'tang', cityId: 'city_zhangye', generalName: '王君㚟', portrait: '/assets/CENTRAL/tang_gen_471.webp', eliteName: '李唐中军精骑', eliteTier: 3 },
-        { generalId: 'tang_gen_477', factionId: 'tang', cityId: 'city_bieshibali', generalName: '郭虔瓘', portrait: '/assets/CENTRAL/tang_gen_477.webp', eliteName: '李唐中军丙营', eliteTier: 3 },
-        { generalId: 'tang_gen_478', factionId: 'tang', cityId: 'city_yiluolucheng', generalName: '张孝嵩', portrait: '/assets/CENTRAL/tang_gen_478.webp', eliteName: '李唐中军丙营', eliteTier: 3 },
-        { generalId: 'tang_gen_481', factionId: 'tang', cityId: 'city_ledou', generalName: '李祎', portrait: '/assets/CENTRAL/tang_gen_481.webp', eliteName: '李唐中军丙营', eliteTier: 3 },
+        { generalId: 'tang_gen_471', factionId: 'tang', cityId: 'city_zhangye', generalName: '王君㚟', portrait: '/assets/CENTRAL/tang_gen_471.webp', eliteName: '河西骁骑', eliteTier: 2 },
+        { generalId: 'tang_gen_477', factionId: 'tang', cityId: 'city_bieshibali', generalName: '郭虔瓘', portrait: '/assets/CENTRAL/tang_gen_477.webp', eliteName: '安西铁骑', eliteTier: 2 },
+        { generalId: 'tang_gen_478', factionId: 'tang', cityId: 'city_yiluolucheng', generalName: '张孝嵩', portrait: '/assets/CENTRAL/tang_gen_478.webp', eliteName: '疏勒戍军', eliteTier: 2 },
+        { generalId: 'tang_gen_481', factionId: 'tang', cityId: 'city_ledou', generalName: '李祎', portrait: '/assets/CENTRAL/tang_gen_481.webp', eliteName: '信安精骑', eliteTier: 2 },
         { generalId: 'tang_gen_483', factionId: 'tang', cityId: 'city_beijing', generalName: '郭英杰', portrait: '/assets/CENTRAL/tang_gen_483.webp', eliteName: '李唐征战锐卒', eliteTier: 4 },
         { generalId: 'tang_gen_485', factionId: 'tang', cityId: 'city_ledou', generalName: '皇甫惟明', portrait: '/assets/CENTRAL/tang_gen_485.webp', eliteName: '李唐中军丙营', eliteTier: 3 },
         { generalId: 'tang_gen_487', factionId: 'tang', cityId: 'city_fanyang', generalName: '张孝忠', portrait: '/assets/CENTRAL/tang_gen_487.webp', eliteName: '李唐中军丙营', eliteTier: 3 },
         { generalId: 'tang_gen_492', factionId: 'tang', cityId: 'city_yiluolucheng', generalName: '封常清', portrait: '/assets/CENTRAL/tang_gen_492.webp', eliteName: '李唐中军丙营', eliteTier: 3 },
         { generalId: 'tang_gen_495', factionId: 'tang', cityId: 'city_anyang', generalName: '薛雄', portrait: '/assets/CENTRAL/tang_gen_495.webp', eliteName: '李唐征战锐卒', eliteTier: 4 },
-        { generalId: 'tang_gen_496', factionId: 'tang', cityId: 'city_shangdang', generalName: '马燧', portrait: '/assets/CENTRAL/tang_gen_496.webp', eliteName: '李唐中军丙营', eliteTier: 3 },
+        { generalId: 'tang_gen_496', factionId: 'tang', cityId: 'city_shangdang', generalName: '马燧', portrait: '/assets/CENTRAL/tang_gen_496.webp', eliteName: '河东铁骑', eliteTier: 2 },
         { generalId: 'tang_gen_501', factionId: 'tang', cityId: 'city_dunhuang', generalName: '阎朝', portrait: '/assets/CENTRAL/tang_gen_501.webp', eliteName: '李唐中军丙营', eliteTier: 3 },
-        { generalId: 'tang_gen_516', factionId: 'tang', cityId: 'city_xuchang', generalName: '李光颜', portrait: '/assets/CENTRAL/tang_gen_516.webp', eliteName: '李唐中军丁营', eliteTier: 3 },
+        { generalId: 'tang_gen_516', factionId: 'tang', cityId: 'city_xuchang', generalName: '李光颜', portrait: '/assets/CENTRAL/tang_gen_516.webp', eliteName: '忠武精骑', eliteTier: 1 },
         { generalId: 'tang_gen_517', factionId: 'tang', cityId: 'city_daming', generalName: '田弘正', portrait: '/assets/CENTRAL/tang_gen_517.webp', eliteName: '李唐中军丁营', eliteTier: 3 },
         { generalId: 'tang_gen_520', factionId: 'tang', cityId: 'city_luze', generalName: '牛元翼', portrait: '/assets/CENTRAL/tang_gen_520.webp', eliteName: '李唐征战锐卒', eliteTier: 4 },
         { generalId: 'tang_gen_521', factionId: 'tang', cityId: 'city_liaocheng', generalName: '李祐', portrait: '/assets/CENTRAL/tang_gen_521.webp', eliteName: '李唐中军丁营', eliteTier: 3 },
-        { generalId: 'tang_gen_522', factionId: 'tang', cityId: 'city_datong', generalName: '石雄', portrait: '/assets/CENTRAL/tang_gen_522.webp', eliteName: '李唐中军丁营', eliteTier: 3 },
+        { generalId: 'tang_gen_522', factionId: 'tang', cityId: 'city_datong', generalName: '石雄', portrait: '/assets/CENTRAL/tang_gen_522.webp', eliteName: '振武锐骑', eliteTier: 2 },
         { generalId: 'tang_gen_527', factionId: 'tang', cityId: 'city_binzhou2', generalName: '康季荣', portrait: '/assets/CENTRAL/tang_gen_527.webp', eliteName: '李唐征战锐卒', eliteTier: 4 },
         { generalId: 'tang_gen_528', factionId: 'tang', cityId: 'city_longxi', generalName: '尚延心', portrait: '/assets/CENTRAL/tang_gen_528.webp', eliteName: '李唐征战锐卒', eliteTier: 4 },
         { generalId: 'tang_gen_537', factionId: 'tang', cityId: 'city_changan', generalName: '张濬', portrait: '/assets/CENTRAL/tang_gen_537.webp', eliteName: '李唐征战锐卒', eliteTier: 4 },
@@ -2471,8 +2515,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'gen_shi_chaoyi', factionId: 'da_yan', cityId: 'city_luoyang', generalName: '史朝义', portrait: '/assets/WEI/gen_shi_chaoyi.webp' , eliteName: '同罗骑', eliteTier: 4},
         { generalId: 'bfe_likaigu', factionId: 'wuzhou_d', cityId: 'city_luoyang', generalName: '李楷固', portrait: '/assets/CENTRAL/bfe_likaigu.webp', eliteName: '玉钤卫兵', eliteTier: 4 },
     
-        { generalId: 'wuzhou_d_gen_25', factionId: 'wuzhou_d', cityId: 'city_luoyang', generalName: '王孝杰', portrait: '/assets/CENTRAL/wuzhou_d_gen_25.webp', eliteName: '武周中军精骑', eliteTier: 3 },
-        { generalId: 'wuzhou_d_gen_26', factionId: 'wuzhou_d', cityId: 'city_wuwei', generalName: '唐休璟', portrait: '/assets/CENTRAL/wuzhou_d_gen_26.webp', eliteName: '武周中军精骑', eliteTier: 3 },
+        { generalId: 'wuzhou_d_gen_25', factionId: 'wuzhou_d', cityId: 'city_luoyang', generalName: '王孝杰', portrait: '/assets/CENTRAL/wuzhou_d_gen_25.webp', eliteName: '清边道军', eliteTier: 2 },
+        { generalId: 'wuzhou_d_gen_26', factionId: 'wuzhou_d', cityId: 'city_wuwei', generalName: '唐休璟', portrait: '/assets/CENTRAL/wuzhou_d_gen_26.webp', eliteName: '陇右精骑', eliteTier: 2 },
         { generalId: 'wuzhou_d_gen_463', factionId: 'wuzhou_d', cityId: 'city_lingzhou', generalName: '李多祚', portrait: '/assets/CENTRAL/wuzhou_d_gen_463.webp', eliteName: '武周中军精骑', eliteTier: 3 },
     ],
 
@@ -2523,6 +2567,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'yansui_wangwei', factionId: 'ming_d', cityId: 'city_yulin', generalName: '王威', portrait: '/assets/WEI/yansui_wangwei.webp', eliteName: '腾骧四卫', eliteTier: 4 },
 
         { generalId: 'jinan_tiexuan', factionId: 'jianwen', cityId: 'city_licheng', generalName: '铁铉', portrait: '/assets/JIANGNAN/jinan_tiexuan.webp', eliteName: '济南守御劲卒', eliteTier: 2 },
+        { generalId: 'jianwen_xuhuizu', factionId: 'jianwen', cityId: 'city_nanjing', generalName: '徐辉祖', portrait: '/assets/JIANGNAN/jianwen_xuhuizu.webp', eliteName: '齐眉山劲卒', eliteTier: 3 },   // 🔴 [2026-12-24 晋级赛补第五将] 1402年齐眉山败燕军
 
         { generalId: 'sunqin_sunchuanting', factionId: 'ming_d', cityId: 'city_tongguan', generalName: '孙传庭', portrait: '/assets/WEI/sunqin_sunchuanting.webp', eliteName: '秦督火车锐营', eliteTier: 2 },
 
@@ -2587,7 +2632,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
         { generalId: 'gen_kangxi', factionId: 'manzhou_d', cityId: 'city_shenyang', generalName: '康熙', portrait: '/assets/NORTHEAST/gen_kangxi.webp', eliteName: '八旗骁骑', eliteTier: 3 },
         { generalId: 'ying_caojingzong', factionId: 'nan_liang', cityId: 'city_bengbu', generalName: '曹景宗', portrait: '/assets/JIANGNAN/ying_caojingzong.webp', eliteName: '江淮水陆锐师', eliteTier: 2 },
-        { generalId: 'yuan_d_tuotuo', factionId: 'yuan_d', cityId: 'city_merkit', generalName: '脱脱', portrait: '/assets/XIANBEI/yuan_d_tuotuo.webp', eliteName: '上都虎贲骑手', eliteTier: 4 },
+        { generalId: 'yuan_d_tuotuo', factionId: 'yuan_d', cityId: 'city_beijing', generalName: '脱脱', portrait: '/assets/XIANBEI/yuan_d_tuotuo.webp', eliteName: '上都虎贲骑手', eliteTier: 4 },
         { generalId: 'dajin_wanyanchengyu', factionId: 'dajin', cityId: 'city_huining', generalName: '完颜承裕', portrait: '/assets/NORTHEAST/dajin_wanyanchengyu.webp', eliteName: '会宁乌林答骑', eliteTier: 4  },   // 🔴 [2026-10-25 按史] 通远军节度使（巩州，今陇西）、陕西兵马都统副使，野狐岭主帅（《金史·宗室传·承裕》）；巩州无据点 → 取最近同文化据点天水（秦州，同属陇右）；精锐与其本部通远军对应
         { generalId: 'dajin_wanyanheda', factionId: 'dajin', cityId: 'city_huining', generalName: '完颜合达', portrait: '/assets/NORTHEAST/dajin_wanyanheda.webp', eliteName: '金廷亲卫铁骑', eliteTier: 2  },   // 按史：完颜合达在卫州以亲卫军三千破蒙古（《金史·完颜合达传》）
         // 🔴 [2026-10-24 险要补将·镇守] 韩青＝明都指挥，1449 年也先攻紫荆关，死守殉国；普将；精锐「紫荆守军」T4
@@ -2598,8 +2643,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'ming_d_wuweizhong', factionId: 'ming_d', cityId: 'city_hengyu', generalName: '吴惟忠', portrait: '/assets/WEI/ming_d_wuweizhong.webp', eliteName: '横屿水师', eliteTier: 4 },   // 戚家军部将，1562 横屿之战涉海破倭（参战驻守横屿）
         { generalId: 'ming_d_tanlun', factionId: 'ming_d', cityId: 'city_gubeikou', generalName: '谭纶', portrait: '/assets/WEI/ming_d_tanlun.webp', eliteName: '九边夜不收', eliteTier: 3 },   // 明蓟辽总督，与戚继光同修古北口—山海关边墙（镇守古北口）
     
-        { generalId: 'ming_d_gen_39', factionId: 'ming_d', cityId: 'city_liaoyang', generalName: '李如松', portrait: '/assets/WEI/ming_d_gen_39.webp', eliteName: '大明中军精骑', eliteTier: 3 },
-        { generalId: 'ming_d_gen_663', factionId: 'ming_d', cityId: 'city_zhennanguan', generalName: '张辅', portrait: '/assets/WEI/ming_d_gen_663.webp', eliteName: '大明中军精骑', eliteTier: 3 },
+        { generalId: 'ming_d_gen_39', factionId: 'ming_d', cityId: 'city_liaoyang', generalName: '李如松', portrait: '/assets/WEI/ming_d_gen_39.webp', eliteName: '辽东家丁', eliteTier: 1 },
+        { generalId: 'ming_d_gen_663', factionId: 'ming_d', cityId: 'city_zhennanguan', generalName: '张辅', portrait: '/assets/WEI/ming_d_gen_663.webp', eliteName: '征夷锐旅', eliteTier: 1 },
         { generalId: 'ming_d_gen_665', factionId: 'ming_d', cityId: 'city_beijing', generalName: '丘福', portrait: '/assets/WEI/ming_d_gen_665.webp', eliteName: '大明征战锐卒', eliteTier: 4 },
         { generalId: 'ming_d_gen_708', factionId: 'ming_d', cityId: 'city_beijing', generalName: '朱由检', portrait: '/assets/WEI/ming_d_gen_708.webp', eliteName: '大明征战锐卒', eliteTier: 4 },
     ],
@@ -2610,7 +2655,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'shu_masu', factionId: 'shu', cityId: 'city_chengdu', generalName: '马谡', portrait: '/assets/BASHU/shu_masu.webp', eliteName: '蜀汉连弩士', eliteTier: 3 },   // 🔴 [2026-10-25 按史] 经典战敌将；蜀汉参军，228 街亭大败；据点成都（BASHU）；用势力精锐白毦精兵
         { generalId: 'bfe3_83', cityId: 'city_chengdu', generalName: '李势', portrait: '/assets/BASHU/bfe3_83.webp', factionId: 'chenghan', eliteName: '成汉弩士', eliteTier: 3 },
         { generalId: 'bfe3_80', cityId: 'city_chengdu', generalName: '张微', portrait: '/assets/JIANGNAN/bfe3_80.webp', factionId: 'dongjin', eliteName: '益州晋连弩营', eliteTier: 3 },
-        { generalId: 'bfe3_2', cityId: 'city_chengdu', generalName: '芦子霸王', portrait: '/assets/BASHU/bfe3_2.webp', factionId: 'gushu', eliteName: '开明王朝武士', eliteTier: 3 },
+        { generalId: 'bfe3_2', cityId: 'city_chengdu', generalName: '芦子霸王', portrait: '/assets/BASHU/bfe3_2.webp', factionId: 'gushu', legionName: '先秦军团', eliteName: '开明王朝武士', eliteTier: 3 },
         // 🔴 [2026-10-20 史实] 岳钟琪＝川陕总督，最知名驻扎成都；据点成都（BASHU）；帝国时代四川军团
         { generalId: 'qinghai_yuezhongqi', cityId: 'city_chengdu', generalName: '岳钟琪', portrait: '/assets/NORTHEAST/qinghai_yuezhongqi.webp', factionId: 'manzhou_d', eliteName: '四川绿营', eliteTier: 1  },   // 按史：岳钟琪统四川绿营提标（《清史稿·岳钟琪传》）
 
@@ -2636,6 +2681,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'langzhou_zhangfei', factionId: 'shu', cityId: 'city_langzhong_gucheng', generalName: '张飞', portrait: '/assets/BASHU/langzhou_zhangfei.webp', eliteName: '阆中虎步精卒', eliteTier: 2 },
 
         { generalId: 'sou_gaodingyuan', factionId: 'sou', cityId: 'city_jianchang', generalName: '高定元', portrait: '/assets/BASHU/sou_gaodingyuan.webp', eliteName: '越嶲叟族矛兵', eliteTier: 4 },   // 🔴 [2026-11-01] 精锐名按 BASHU 远征表正名（原占位「巴蜀弩士」）
+        { generalId: 'sou_weiqu', factionId: 'sou', cityId: 'city_jianchang', generalName: '隗渠', portrait: '/assets/BASHU/sou_weiqu.webp', eliteName: '越嶲征战锐卒', eliteTier: 4 },   // 🔴 [2026-12-24 晋级赛补第五将] 苏祁邑君之弟，蜀汉时抗张嶷
 
         { generalId: 'huizhou_zhugeliang', factionId: 'shu', cityId: 'city_hanzhong', generalName: '诸葛亮', portrait: '/assets/BASHU/huizhou_zhugeliang.webp', eliteName: '元戎弩士', eliteTier: 1 },
 
@@ -2655,14 +2701,14 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'shu_wulan', factionId: 'shu', cityId: 'city_huixian', generalName: '吴兰', portrait: '/assets/BASHU/shu_wulan.webp', eliteName: '武都氐羌骑兵', eliteTier: 4 },   // 蜀汉将，218 下辨之战与曹洪、曹休对垒于武都（镇守武都）
     
         { generalId: 'shu_gen_245', factionId: 'shu', cityId: 'city_jianmenguan', generalName: '庞统', portrait: '/assets/BASHU/shu_gen_245.webp', eliteName: '蜀汉中军精骑', eliteTier: 3 },
-        { generalId: 'shu_gen_246', factionId: 'shu', cityId: 'city_jianmenguan', generalName: '黄忠', portrait: '/assets/BASHU/shu_gen_246.webp', eliteName: '蜀汉中军精骑', eliteTier: 3 },
+        { generalId: 'shu_gen_246', factionId: 'shu', cityId: 'city_jianmenguan', generalName: '黄忠', portrait: '/assets/JIANGNAN/shu_gen_246.webp', eliteName: '定军锐士', eliteTier: 2 },
         { generalId: 'shu_gen_252', factionId: 'shu', cityId: 'city_jianmenguan', generalName: '法正', portrait: '/assets/BASHU/shu_gen_252.webp', eliteName: '蜀汉中军精骑', eliteTier: 3 },
         { generalId: 'shu_gen_255', factionId: 'shu', cityId: 'city_shangyong', generalName: '刘封', portrait: '/assets/BASHU/shu_gen_255.webp', eliteName: '蜀汉征战锐卒', eliteTier: 4 },
         { generalId: 'shu_gen_259', factionId: 'shu', cityId: 'city_baidicheng2', generalName: '冯习', portrait: '/assets/BASHU/shu_gen_259.webp', eliteName: '蜀汉征战锐卒', eliteTier: 4 },
         { generalId: 'shu_gen_260', factionId: 'shu', cityId: 'city_baidicheng2', generalName: '张南', portrait: '/assets/BASHU/shu_gen_260.webp', eliteName: '蜀汉征战锐卒', eliteTier: 4 },
         { generalId: 'shu_gen_266', factionId: 'shu', cityId: 'city_chengdu', generalName: '李恢', portrait: '/assets/BASHU/shu_gen_266.webp', eliteName: '蜀汉征战锐卒', eliteTier: 4 },
         { generalId: 'shu_gen_271', factionId: 'shu', cityId: 'city_hanzhong', generalName: '陈式', portrait: '/assets/BASHU/shu_gen_271.webp', eliteName: '蜀汉征战锐卒', eliteTier: 4 },
-        { generalId: 'shu_gen_273', factionId: 'shu', cityId: 'city_hanzhong', generalName: '魏延', portrait: '/assets/BASHU/shu_gen_273.webp', eliteName: '蜀汉中军精骑', eliteTier: 3 },
+        { generalId: 'shu_gen_273', factionId: 'shu', cityId: 'city_hanzhong', generalName: '魏延', portrait: '/assets/BASHU/shu_gen_273.webp', eliteName: '子午突骑', eliteTier: 2 },
         { generalId: 'shu_gen_274', factionId: 'shu', cityId: 'city_chengdu', generalName: '吴壹', portrait: '/assets/BASHU/shu_gen_274.webp', eliteName: '蜀汉征战锐卒', eliteTier: 4 },
         { generalId: 'shu_gen_286', factionId: 'shu', cityId: 'city_chengdu', generalName: '费祎', portrait: '/assets/BASHU/shu_gen_286.webp', eliteName: '蜀汉中军精骑', eliteTier: 3 },
         { generalId: 'shu_gen_291', factionId: 'shu', cityId: 'city_jianmenguan', generalName: '句安', portrait: '/assets/BASHU/shu_gen_291.webp', eliteName: '蜀汉征战锐卒', eliteTier: 4 },
@@ -2694,15 +2740,15 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'tubo_lunmangre', cityId: 'city_luoxie', generalName: '论莽热', portrait: '/assets/TIBET/tubo_lunmangre.webp', eliteName: '吐蕃骑兵', eliteTier: 4 },
 
 
-        { generalId: 'jiantang_sangjiejia', factionId: 'ganden', cityId: 'city_mufu', generalName: '桑杰嘉措', portrait: '/assets/TIBET/jiantang_sangjiejiacuo.webp', eliteName: '甘丹代本骑兵', eliteTier: 4 },
+        { generalId: 'jiantang_sangjiejia', factionId: 'ganden', cityId: 'city_luoxie', generalName: '桑杰嘉措', portrait: '/assets/TIBET/jiantang_sangjiejiacuo.webp', eliteName: '甘丹代本骑兵', eliteTier: 4 },
 
         { generalId: 'gongbu_gongbumangbuzhi', factionId: 'tubo', cityId: 'city_nichi', generalName: '工布莽布支', portrait: '/assets/TIBET/gongbu_gongbumangbuzhi.webp', eliteName: '吐蕃骑兵', eliteTier: 4 },
 
-        { generalId: 'spurgyal_dariniansai', factionId: 'tubo', cityId: 'city_jiamachikang', generalName: '达日年塞', portrait: '/assets/TIBET/spurgyal_dariniansai.webp', eliteName: '吐蕃骑兵', eliteTier: 4 },
+        { generalId: 'spurgyal_dariniansai', factionId: 'tubo', cityId: 'city_pibo', generalName: '达日年塞', portrait: '/assets/TIBET/spurgyal_dariniansai.webp', eliteName: '吐蕃骑兵', eliteTier: 4 },
 
         { generalId: 'gar_lunqinling', factionId: 'tubo', cityId: 'city_dafeichuan', generalName: '论钦陵', portrait: '/assets/TIBET/gar_lunqinling.webp', eliteName: '吐蕃大纛军', eliteTier: 1 },
 
-        { generalId: 'faqiang_niechizanpu', factionId: 'tubo', cityId: 'city_jiamachikang', generalName: '聂赤', portrait: '/assets/TIBET/faqiang_niechizanpu.webp', eliteName: '吐蕃骑兵', eliteTier: 4 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 yarlung 块
+        { generalId: 'faqiang_niechizanpu', factionId: 'tubo', cityId: 'city_pibo', generalName: '聂赤', portrait: '/assets/TIBET/faqiang_niechizanpu.webp', eliteName: '吐蕃骑兵', eliteTier: 4 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 yarlung 块
         { generalId: 'khyungpo_qiongbobangse', factionId: 'tubo', cityId: 'city_qiongbu', generalName: '琼波邦色', portrait: '/assets/TIBET/khyungpo_qiongbobangse.webp', eliteName: '琼波骑兵', eliteTier: 4 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 khyungpo 块
     
         { generalId: 'tubo_gen_464', factionId: 'tubo', cityId: 'city_fusicheng', generalName: '勃论赞刃', portrait: '/assets/TIBET/tubo_gen_464.webp', eliteName: '吐蕃征战锐卒', eliteTier: 4 },
@@ -2712,7 +2758,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'tubo_gen_486', factionId: 'tubo', cityId: 'city_qingtang', generalName: '铁刃悉诺罗', portrait: '/assets/TIBET/tubo_gen_486.webp', eliteName: '吐蕃征战锐卒', eliteTier: 4 },
         { generalId: 'tubo_gen_493', factionId: 'tubo', cityId: 'city_luoxie', generalName: '尚结息', portrait: '/assets/TIBET/tubo_gen_493.webp', eliteName: '吐蕃征战锐卒', eliteTier: 4 },
         { generalId: 'tubo_gen_494', factionId: 'tubo', cityId: 'city_qingtang', generalName: '尚悉结', portrait: '/assets/TIBET/tubo_gen_494.webp', eliteName: '吐蕃征战锐卒', eliteTier: 4 },
-        { generalId: 'tubo_gen_499', factionId: 'tubo', cityId: 'city_qingtang', generalName: '尚结赞', portrait: '/assets/TIBET/tubo_gen_499.webp', eliteName: '吐蕃中军精骑', eliteTier: 3 },
+        { generalId: 'tubo_gen_499', factionId: 'tubo', cityId: 'city_qingtang', generalName: '尚结赞', portrait: '/assets/TIBET/tubo_gen_499.webp', eliteName: '吐蕃重甲骑', eliteTier: 2 },
         { generalId: 'tubo_gen_500', factionId: 'tubo', cityId: 'city_wuwei', generalName: '尚绮心儿', portrait: '/assets/TIBET/tubo_gen_500.webp', eliteName: '吐蕃征战锐卒', eliteTier: 4 },
         { generalId: 'tubo_gen_503', factionId: 'tubo', cityId: 'city_dayan', generalName: '乞藏遮遮', portrait: '/assets/TIBET/tubo_gen_503.webp', eliteName: '吐蕃征战锐卒', eliteTier: 4 },
         { generalId: 'tubo_gen_525', factionId: 'tubo', cityId: 'city_ledou', generalName: '尚婢婢', portrait: '/assets/TIBET/tubo_gen_525.webp', eliteName: '吐蕃中军精骑', eliteTier: 3 },
@@ -2724,23 +2770,23 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'bfe_qutlugh_khwaja', factionId: 'menggu_d', cityId: 'city_almaliq', generalName: '忽都鲁火者', portrait: '/assets/MONGOL/bfe_qutlugh_khwaja.webp', eliteName: '弓月骑兵', eliteTier: 4 },   // 🔴 [2026-10-25 按史] 经典战敌将；察合台宗王，1303 攻德里不克；库无察合台汗国势力，以 menggu_d 蒙古代表；据点弓月城/阿力麻里（CENTRAL_ASIA）
         // 🔴 [2026-10-20 经典战规则] 却图汗＝喀尔喀蒙古却图汗（1637 青海湖被固始汗击败处死）；库无喀尔喀却图部势力，借蒙古（报告）；帝国时代喀尔喀军团；立绘留空
 
-        { generalId: 'menggu_d_chengjisihan', factionId: 'menggu_d', cityId: 'city_qudiaoalan', generalName: '成吉思汗', portrait: '/assets/MONGOL/menggu_d_chengjisihan.webp', eliteName: '怯薛军', eliteTier: 0 },
+        { generalId: 'menggu_d_chengjisihan', factionId: 'menggu_d', cityId: 'city_sangguer', generalName: '成吉思汗', portrait: '/assets/MONGOL/menggu_d_chengjisihan.webp', eliteName: '怯薛军', eliteTier: 0 },
 
         // 🔴 [2026-10-20 经典战规则] 蒙哥＝蒙古大汗（1259 攻钓鱼城，死于城下）→ 哈拉和林·蒙古；名将；封建×蒙古＝封建时代突厥军团；立绘留空
 
         { generalId: 'menggu_d_mongke', cityId: 'city_karakorum', generalName: '蒙哥', portrait: '/assets/MONGOL/menggu_d_mongke.webp', eliteName: '哈拉和林骑', eliteTier: 2 },
 
-        { generalId: 'mengwu_hebulehan', factionId: 'menggu_d', cityId: 'city_qudiaoalan', generalName: '合不勒', portrait: '/assets/MONGOL/mengwu_hebulehan.webp', eliteName: '乞颜部游牧骑', eliteTier: 4  },   // 按史：合不勒为蒙古部首位称汗者（12 世纪前期），无怯薛
+        { generalId: 'mengwu_hebulehan', factionId: 'menggu_d', cityId: 'city_sangguer', generalName: '合不勒', portrait: '/assets/MONGOL/mengwu_hebulehan.webp', eliteName: '乞颜部游牧骑', eliteTier: 4  },   // 按史：合不勒为蒙古部首位称汗者（12 世纪前期），无怯薛
 
-        { generalId: 'kiyad_yesugai', factionId: 'menggu_d', cityId: 'city_qudiaoalan', generalName: '也速该', portrait: '/assets/MONGOL/kiyad_yesugai.webp', eliteName: '乞颜部游牧骑', eliteTier: 4  },   // 按史：也速该为乞颜部首领、成吉思汗之父，卒时怯薛尚未成立
+        { generalId: 'kiyad_yesugai', factionId: 'menggu_d', cityId: 'city_sangguer', generalName: '也速该', portrait: '/assets/MONGOL/kiyad_yesugai.webp', eliteName: '乞颜部游牧骑', eliteTier: 4  },   // 按史：也速该为乞颜部首领、成吉思汗之父，卒时怯薛尚未成立
 
         { generalId: 'jalair_muhuali', factionId: 'menggu_d', cityId: 'city_kerulen', generalName: '木华黎', portrait: '/assets/MONGOL/jalair_muhuali.webp', eliteName: '探马赤军', eliteTier: 1  },   // 按史：木华黎受命经略中原，所统为探马赤军（《元史·木华黎传》）
 
-        { generalId: 'borjigin_tuolei', factionId: 'menggu_d', cityId: 'city_qudiaoalan', generalName: '拖雷', portrait: '/assets/MONGOL/borjigin_tuolei.webp', eliteName: '雪你惕铁骑', eliteTier: 1 },
+        { generalId: 'borjigin_tuolei', factionId: 'menggu_d', cityId: 'city_sangguer', generalName: '拖雷', portrait: '/assets/MONGOL/borjigin_tuolei.webp', eliteName: '雪你惕铁骑', eliteTier: 1 },
 
         { generalId: 'wuliangha_subutai', factionId: 'menggu_d', cityId: 'city_kulun', generalName: '速不台', portrait: '/assets/MONGOL/wuliangha_subutai.webp', eliteName: '兀良哈骑', eliteTier: 1  },   // 按史：速不台为兀良合（兀良哈）部人，本部部族千户骑兵（《元史·速不台传》）
 
-        { generalId: 'manghuti_weidaer', factionId: 'menggu_d', cityId: 'city_wulihong', generalName: '畏答儿', portrait: '/assets/MONGOL/manghuti_weidaer.webp', eliteName: '忙兀部突骑兵', eliteTier: 4  },   // 按史：畏答儿为忙兀（忙忽惕）部首领，本部部族兵（《元史·畏答儿传》）
+        { generalId: 'manghuti_weidaer', factionId: 'menggu_d', cityId: 'city_sangguer', generalName: '畏答儿', portrait: '/assets/MONGOL/manghuti_weidaer.webp', eliteName: '忙兀部突骑兵', eliteTier: 4  },   // 按史：畏答儿为忙兀（忙忽惕）部首领，本部部族兵（《元史·畏答儿传》）
 
         { generalId: 'ogodei_chuoermahan', factionId: 'menggu_d', cityId: 'city_karakorum', generalName: '绰儿马罕', portrait: '/assets/MONGOL/ogodei_chuoermahan.webp', eliteName: '雪你惕铁骑', eliteTier: 1  },   // 按史：绰儿马罕为雪你惕部人，西征统本部落军（《史集》）
 
@@ -2748,7 +2794,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'bfe_umar', factionId: 'yuan_d', cityId: 'city_hailing', generalName: '乌马儿', portrait: '/assets/XIANBEI/bfe_umar.webp', eliteName: '元军水师', eliteTier: 3 },   // 🔴 [2026-10-26 按史] 至元十三年（1276）以万户从阿术攻宋、受命守泰州（今江苏泰州＝海陵，江南文化）；原晋兴（邕州）是「无对应城取最近同文化城」兜底，非其驻扎地（《新元史·乌马儿传》）
         { generalId: 'bfe_chagatai', factionId: 'menggu_d', cityId: 'city_almaliq', generalName: '察合台', portrait: '/assets/MONGOL/bfe_chagatai.webp', eliteName: '伊犁千户骑', eliteTier: 2 },
 
-        { generalId: 'bulat_beiduanchaer', factionId: 'menggu_d', cityId: 'city_qudiaoalan', generalName: '孛端察儿', portrait: '/assets/MONGOL/bulat_beiduanchaer.webp', eliteName: '乞颜部游牧骑', eliteTier: 4  },   // 按史：孛端察儿为成吉思汗十世祖（约 10 世纪），怯薛 1204 年才建 ｜🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 mongol_ancient 块
+        { generalId: 'bulat_beiduanchaer', factionId: 'menggu_d', cityId: 'city_sangguer', generalName: '孛端察儿', portrait: '/assets/MONGOL/bulat_beiduanchaer.webp', eliteName: '乞颜部游牧骑', eliteTier: 4  },   // 按史：孛端察儿为成吉思汗十世祖（约 10 世纪），怯薛 1204 年才建 ｜🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 mongol_ancient 块
     
         { generalId: 'menggu_d_gen_620', factionId: 'menggu_d', cityId: 'city_xinghe', generalName: '石抹明安', portrait: '/assets/MONGOL/menggu_d_gen_620.webp', eliteName: '蒙古中军精骑', eliteTier: 3 },
         { generalId: 'menggu_d_gen_623', factionId: 'menggu_d', cityId: 'city_zhedi', generalName: '赤老温', portrait: '/assets/MONGOL/menggu_d_gen_623.webp', eliteName: '蒙古征战锐卒', eliteTier: 4 },
@@ -2788,11 +2834,11 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     ],
 
     yamato: [
-        // 🔴 [2026-10-25 主人令「加一个最知名的就可以了」] 平安时代最知名者＝坂上田村麻吕（征夷大将军，758–811）；
-        //    势力 大和（大和朝廷，封建时代）；据点 京都＝平安京（JAPAN 文化）；立绘按铁律留空；精锐「征夷军」T2。
-        { generalId: 'yamato_sakanouenotamuramaro', factionId: 'yamato', cityId: 'city_kyoto', generalName: '田村麻吕', portrait: '/assets/JAPAN/yamato_sakanouenotamuramaro.webp', eliteName: '坂上征夷师', eliteTier: 2 },
-    
         { generalId: 'yamato_gen_453', factionId: 'yamato', cityId: 'city_taizaifu', generalName: '阿倍比罗夫', portrait: '/assets/JAPAN/yamato_gen_453.webp', eliteName: '大和征战锐卒', eliteTier: 4 },
+    ],
+    riben: [
+        // 701年以后（坂上田村麻吕 758–811）从 yamato 改挂到日本（riben）
+        { generalId: 'yamato_sakanouenotamuramaro', factionId: 'riben', cityId: 'city_kyoto', generalName: '田村麻吕', portrait: '/assets/JAPAN/yamato_sakanouenotamuramaro.webp', eliteName: '坂上征夷师', eliteTier: 2 },
     ],
     ashikaga: [
         { generalId: 'ashikaga_zulizunshi', cityId: 'city_kyoto', generalName: '足利尊氏', portrait: '/assets/JAPAN/ashikaga_zulizunshi.webp', eliteName: '室町奉公众骑', eliteTier: 2 },
@@ -2828,7 +2874,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'bfe3_69', factionId: 'xiliangjun', cityId: 'city_guangchengguan', generalName: '华雄', portrait: '/assets/HEXI/bfe3_69.webp' , eliteName: '飞熊锐军', eliteTier: 3},
     
         { generalId: 'xiliangjun_gen_220', factionId: 'xiliangjun', cityId: 'city_luoyang', generalName: '牛辅', portrait: '/assets/HEXI/xiliangjun_gen_220.webp', eliteName: '西凉征战锐卒', eliteTier: 4 },
-        { generalId: 'xiliangjun_gen_221', factionId: 'xiliangjun', cityId: 'city_luoyang', generalName: '徐荣', portrait: '/assets/HEXI/xiliangjun_gen_221.webp', eliteName: '西凉中军精骑', eliteTier: 3 },
+        { generalId: 'xiliangjun_gen_221', factionId: 'xiliangjun', cityId: 'city_luoyang', generalName: '徐荣', portrait: '/assets/HEXI/xiliangjun_gen_221.webp', eliteName: '西凉铁骑', eliteTier: 1 },
         { generalId: 'xiliangjun_gen_222', factionId: 'xiliangjun', cityId: 'city_luoyang', generalName: '胡轸', portrait: '/assets/HEXI/xiliangjun_gen_222.webp', eliteName: '西凉征战锐卒', eliteTier: 4 },
         { generalId: 'xiliangjun_gen_223', factionId: 'xiliangjun', cityId: 'city_hanguguan', generalName: '李傕', portrait: '/assets/HEXI/xiliangjun_gen_223.webp', eliteName: '西凉征战锐卒', eliteTier: 4 },
         { generalId: 'xiliangjun_gen_224', factionId: 'xiliangjun', cityId: 'city_hanguguan', generalName: '郭汜', portrait: '/assets/HEXI/xiliangjun_gen_224.webp', eliteName: '西凉征战锐卒', eliteTier: 4 },
@@ -2863,7 +2909,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
         { generalId: 'huaiyang_zhouyafu', factionId: 'han_d', cityId: 'city_changan', generalName: '周亚夫', portrait: '/assets/CENTRAL/huaiyang_zhouyafu.webp', eliteName: '细柳营', eliteTier: 1 },
 
-        { generalId: 'ruzhou_sunjian', factionId: 'sunwu_d', cityId: 'city_changsha', generalName: '孙坚', portrait: '/assets/JIANGNAN/ruzhou_sunjian.webp', eliteName: '长沙破虏锐卒', eliteTier: 2 },
+        { generalId: 'ruzhou_sunjian', factionId: 'han_d', cityId: 'city_changsha', generalName: '孙坚', portrait: '/assets/JIANGNAN/ruzhou_sunjian.webp', eliteName: '长沙破虏锐卒', eliteTier: 2 },
 
         { generalId: 'xiayang_d_dengyu', factionId: 'han_d', cityId: 'city_luoyang', generalName: '邓禹', portrait: '/assets/CENTRAL/xiayang_d_dengyu.webp', eliteName: '云台关中精骑', eliteTier: 2 },
 
@@ -2909,7 +2955,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
         { generalId: 'ningkou_liling', factionId: 'han_d', cityId: 'city_zhangye', generalName: '李陵', portrait: '/assets/CENTRAL/ningkou_liling.webp', eliteName: '期门骑', eliteTier: 4 },
 
-        { generalId: 'xiyuduhu_banchao', factionId: 'han_d', cityId: 'city_taqian', generalName: '班超', portrait: '/assets/CENTRAL/xiyuduhu_banchao.webp', eliteName: '定远三十六骑', eliteTier: 2 },
+        { generalId: 'xiyuduhu_banchao', factionId: 'han_d', cityId: 'city_shule', generalName: '班超', portrait: '/assets/CENTRAL/xiyuduhu_banchao.webp', eliteName: '定远三十六骑', eliteTier: 2 },
         // 🔴 [2026-10-26 主人令「窦固是汉，是中原，怎么能放西域呢？河西也行呀」→「两人可以放到河西吗？」]
         //    窦固＝汉显亲侯、奉车都尉（扶风平陵人，《后汉书·窦融列传》附传）：屯凉州、永平十六年出酒泉塞、
         //    十七年出敦煌昆仑塞（击车师）——河西是他实打实的屯驻与出征集合地，故归汉国、据点放**敦煌**（河西 HEXI，通西域门户）。
@@ -2926,42 +2972,42 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
         { generalId: 'bfe3_18', factionId: 'zhao', cityId: 'city_jingxingguan', generalName: '陈馀', portrait: '/assets/WEI/bfe3_18.webp', eliteName: '赵边骑', eliteTier: 2 },
         { generalId: 'zhao_pangnuan', factionId: 'zhao', cityId: 'city_handan', generalName: '庞煖', portrait: '/assets/CENTRAL/zhao_pangnuan.webp', eliteName: '赵北边精骑', eliteTier: 3 },   // 赵将，前241率合纵攻秦于蕞（《史记·赵世家》）
-        { generalId: 'zhao_gerong', cityId: 'city_hejian', generalName: '葛荣', portrait: '/assets/WEI/zhao_gerong.webp', factionId: 'liuzhen', eliteName: '河北流民', eliteTier: 3 },
+        { generalId: 'zhao_gerong', cityId: 'city_hejian', generalName: '葛荣', portrait: '/assets/WEI/zhao_gerong.webp', factionId: 'liuzhen', eliteName: '葛荣义军', eliteTier: 3 },
         { generalId: 'wei_wuqi', factionId: 'wei', cityId: 'city_xiayangdu', generalName: '吴起', portrait: '/assets/WEI/wei_wuqi.webp' , legionName: '先秦军团', eliteName: '魏武卒', eliteTier: 0 },
         // 🔴 [2026-10-24 险要补将·镇守] 王梁＝东汉野王令，与河内太守缪逵「北守天井关」（《后汉书·王梁传》）；普将；精锐「野王戍卒」T4
         { generalId: 'tianjing_wangliang', generalName: '王梁', factionId: 'han_d', cityId: 'city_tianjinguan', portrait: '/assets/CENTRAL/han_d_wangliang.webp', eliteName: '野王戍卒', eliteTier: 4 },
         // 🔴 [2026-10-25 险要补将·镇守] 索班＝东汉西域长史，延光二年领兵出玉门关、镇守伊吾；普将；精锐「伊吾戍卒」T4
         { generalId: 'yumen_suoban', generalName: '索班', factionId: 'han_d', cityId: 'city_yumenguan', portrait: '/assets/CENTRAL/han_d_suoban.webp', eliteName: '伊吾戍卒', eliteTier: 4 },
         // 🔴 [2026-10-25 险要补将·镇守] 李息＝汉武帝元鼎六年与徐自为营筑阳关、玉门关，屯兵镇守丝路南道；普将；精锐「阳关戍卒」T4
-        { generalId: 'yangguan_lixi', generalName: '李息', factionId: 'han_d', cityId: 'city_yangguan', portrait: '/assets/CENTRAL/han_d_lixi.webp', eliteName: '阳关戍卒', eliteTier: 4 },
+        { generalId: 'yangguan_lixi', generalName: '李息', factionId: 'han_d', cityId: 'city_lintao', portrait: '/assets/CENTRAL/han_d_lixi.webp', eliteName: '阳关戍卒', eliteTier: 4 },
         { generalId: 'han_yanbaihu', factionId: 'han_d', cityId: 'city_kuaiji', generalName: '严白虎', portrait: '/assets/CENTRAL/han_yanbaihu.webp', eliteName: '江东豪强', eliteTier: 4 },
         { generalId: 'han_yuji', factionId: 'han_d', cityId: 'city_gusu', generalName: '于吉', portrait: '/assets/CENTRAL/han_yuji.webp', eliteName: '符水道众', eliteTier: 4 },
         { generalId: 'han_lubode', factionId: 'han_d', cityId: 'city_juyansai', generalName: '路博德', portrait: '/assets/CENTRAL/han_lubode.webp', eliteName: '居延戍卒', eliteTier: 4 },   // 汉伏波将军：元鼎六年与公孙贺出九原，筑遮虏障、屯守居延边塞（镇守遮虏障）
     
-        { generalId: 'han_d_gen_7', factionId: 'han_d', cityId: 'city_luntai', generalName: '甘延寿', portrait: '/assets/CENTRAL/han_d_gen_7.webp', eliteName: '刘汉中军精骑', eliteTier: 3 },
-        { generalId: 'han_d_gen_14', factionId: 'han_d', cityId: 'city_gaochangcheng', generalName: '班勇', portrait: '/assets/CENTRAL/han_d_gen_14.webp', eliteName: '刘汉中军精骑', eliteTier: 3 },
+        { generalId: 'han_d_gen_7', factionId: 'han_d', cityId: 'city_luntai', generalName: '甘延寿', portrait: '/assets/CENTRAL/han_d_gen_7.webp', eliteName: '西域义从', eliteTier: 2 },
+        { generalId: 'han_d_gen_14', factionId: 'han_d', cityId: 'city_gaochangcheng', generalName: '班勇', portrait: '/assets/CENTRAL/han_d_gen_14.webp', eliteName: '西域长史兵', eliteTier: 2 },
         { generalId: 'han_d_gen_15', factionId: 'han_d', cityId: 'city_yunwu', generalName: '马续', portrait: '/assets/CENTRAL/han_d_gen_15.webp', eliteName: '刘汉征战锐卒', eliteTier: 4 },
-        { generalId: 'han_d_gen_16', factionId: 'han_d', cityId: 'city_chilechuan', generalName: '张奂', portrait: '/assets/CENTRAL/han_d_gen_16.webp', eliteName: '刘汉中军精骑', eliteTier: 3 },
-        { generalId: 'han_d_gen_17', factionId: 'han_d', cityId: 'city_wuwei', generalName: '段颎', portrait: '/assets/CENTRAL/han_d_gen_17.webp', eliteName: '刘汉中军精骑', eliteTier: 3 },
-        { generalId: 'han_d_gen_48', factionId: 'han_d', cityId: 'city_changan', generalName: '柴武', portrait: '/assets/CENTRAL/han_d_gen_48.webp', eliteName: '刘汉中军精骑', eliteTier: 3 },
+        { generalId: 'han_d_gen_16', factionId: 'han_d', cityId: 'city_chilechuan', generalName: '张奂', portrait: '/assets/CENTRAL/han_d_gen_16.webp', eliteName: '边郡突骑', eliteTier: 2 },
+        { generalId: 'han_d_gen_17', factionId: 'han_d', cityId: 'city_wuwei', generalName: '段颎', portrait: '/assets/CENTRAL/han_d_gen_17.webp', eliteName: '凉州三明骑', eliteTier: 2 },
+        { generalId: 'han_d_gen_48', factionId: 'han_d', cityId: 'city_changan', generalName: '柴武', portrait: '/assets/CENTRAL/han_d_gen_48.webp', eliteName: '棘蒲锐士', eliteTier: 2 },
         { generalId: 'han_d_gen_49', factionId: 'han_d', cityId: 'city_changan', generalName: '樊哙', portrait: '/assets/CENTRAL/han_d_gen_49.webp', eliteName: '刘汉中军精骑', eliteTier: 3 },
         { generalId: 'han_d_gen_73', factionId: 'han_d', cityId: 'city_shengle', generalName: '公孙贺', portrait: '/assets/CENTRAL/han_d_gen_73.webp', eliteName: '刘汉征战锐卒', eliteTier: 4 },
-        { generalId: 'han_d_gen_74', factionId: 'han_d', cityId: 'city_dunhuang', generalName: '赵破奴', portrait: '/assets/CENTRAL/han_d_gen_74.webp', eliteName: '刘汉中军精骑', eliteTier: 3 },
-        { generalId: 'han_d_gen_75', factionId: 'han_d', cityId: 'city_hongzhou', generalName: '杨仆', portrait: '/assets/CENTRAL/han_d_gen_75.webp', eliteName: '刘汉中军精骑', eliteTier: 3 },
+        { generalId: 'han_d_gen_74', factionId: 'han_d', cityId: 'city_dunhuang', generalName: '赵破奴', portrait: '/assets/CENTRAL/han_d_gen_74.webp', eliteName: '楼兰轻骑', eliteTier: 2 },
+        { generalId: 'han_d_gen_75', factionId: 'han_d', cityId: 'city_hongzhou', generalName: '杨仆', portrait: '/assets/CENTRAL/han_d_gen_75.webp', eliteName: '楼船水师', eliteTier: 2 },
         { generalId: 'han_d_gen_78', factionId: 'han_d', cityId: 'city_kuaiji', generalName: '韩说', portrait: '/assets/CENTRAL/han_d_gen_78.webp', eliteName: '刘汉征战锐卒', eliteTier: 4 },
         { generalId: 'han_d_gen_79', factionId: 'han_d', cityId: 'city_hongzhou', generalName: '王温舒', portrait: '/assets/CENTRAL/han_d_gen_79.webp', eliteName: '刘汉征战锐卒', eliteTier: 4 },
         { generalId: 'han_d_gen_81', factionId: 'han_d', cityId: 'city_liaoyang', generalName: '荀彘', portrait: '/assets/CENTRAL/han_d_gen_81.webp', eliteName: '刘汉征战锐卒', eliteTier: 4 },
         { generalId: 'han_d_gen_82', factionId: 'han_d', cityId: 'city_dunhuang', generalName: '上官桀', portrait: '/assets/CENTRAL/han_d_gen_82.webp', eliteName: '刘汉征战锐卒', eliteTier: 4 },
         { generalId: 'han_d_gen_84', factionId: 'han_d', cityId: 'city_chigucheng', generalName: '常惠', portrait: '/assets/CENTRAL/han_d_gen_84.webp', eliteName: '刘汉中军丙营', eliteTier: 3 },
         { generalId: 'han_d_gen_86', factionId: 'han_d', cityId: 'city_luntai', generalName: '司马熹', portrait: '/assets/CENTRAL/han_d_gen_86.webp', eliteName: '刘汉征战锐卒', eliteTier: 4 },
-        { generalId: 'han_d_gen_88', factionId: 'han_d', cityId: 'city_loulan', generalName: '冯奉世', portrait: '/assets/CENTRAL/han_d_gen_88.webp', eliteName: '刘汉中军丙营', eliteTier: 3 },
+        { generalId: 'han_d_gen_88', factionId: 'han_d', cityId: 'city_loulan', generalName: '冯奉世', portrait: '/assets/CENTRAL/han_d_gen_88.webp', eliteName: '莎车义从', eliteTier: 2 },
         { generalId: 'han_d_gen_142', factionId: 'han_d', cityId: 'city_luoyang', generalName: '盖延', portrait: '/assets/CENTRAL/han_d_gen_142.webp', eliteName: '刘汉中军丙营', eliteTier: 3 },
-        { generalId: 'han_d_gen_144', factionId: 'han_d', cityId: 'city_luoyang', generalName: '冯异', portrait: '/assets/CENTRAL/han_d_gen_144.webp', eliteName: '刘汉中军丙营', eliteTier: 3 },
+        { generalId: 'han_d_gen_144', factionId: 'han_d', cityId: 'city_luoyang', generalName: '冯异', portrait: '/assets/CENTRAL/han_d_gen_144.webp', eliteName: '大树将营', eliteTier: 2 },
         { generalId: 'han_d_gen_145', factionId: 'han_d', cityId: 'city_luoyang', generalName: '祭遵', portrait: '/assets/CENTRAL/han_d_gen_145.webp', eliteName: '刘汉中军丙营', eliteTier: 3 },
         { generalId: 'han_d_gen_146', factionId: 'han_d', cityId: 'city_juyongguan', generalName: '耿舒', portrait: '/assets/CENTRAL/han_d_gen_146.webp', eliteName: '刘汉征战锐卒', eliteTier: 4 },
-        { generalId: 'han_d_gen_150', factionId: 'han_d', cityId: 'city_changan', generalName: '来歙', portrait: '/assets/CENTRAL/han_d_gen_150.webp', eliteName: '刘汉中军丙营', eliteTier: 3 },
-        { generalId: 'han_d_gen_153', factionId: 'han_d', cityId: 'city_ying', generalName: '岑彭', portrait: '/assets/CENTRAL/han_d_gen_153.webp', eliteName: '刘汉中军丙营', eliteTier: 3 },
-        { generalId: 'han_d_gen_156', factionId: 'han_d', cityId: 'city_yiling', generalName: '吴汉', portrait: '/assets/CENTRAL/han_d_gen_156.webp', eliteName: '刘汉中军丙营', eliteTier: 3 },
+        { generalId: 'han_d_gen_150', factionId: 'han_d', cityId: 'city_changan', generalName: '来歙', portrait: '/assets/CENTRAL/han_d_gen_150.webp', eliteName: '关西突骑', eliteTier: 2 },
+        { generalId: 'han_d_gen_153', factionId: 'han_d', cityId: 'city_ying', generalName: '岑彭', portrait: '/assets/CENTRAL/han_d_gen_153.webp', eliteName: '横江楼船', eliteTier: 2 },
+        { generalId: 'han_d_gen_156', factionId: 'han_d', cityId: 'city_yiling', generalName: '吴汉', portrait: '/assets/CENTRAL/han_d_gen_156.webp', eliteName: '大汉锐骑', eliteTier: 1 },
         { generalId: 'han_d_gen_157', factionId: 'han_d', cityId: 'city_yiling', generalName: '臧宫', portrait: '/assets/CENTRAL/han_d_gen_157.webp', eliteName: '刘汉中军丁营', eliteTier: 3 },
         { generalId: 'han_d_gen_158', factionId: 'han_d', cityId: 'city_datong', generalName: '张堪', portrait: '/assets/CENTRAL/han_d_gen_158.webp', eliteName: '刘汉征战锐卒', eliteTier: 4 },
         { generalId: 'han_d_gen_159', factionId: 'han_d', cityId: 'city_datong', generalName: '杜茂', portrait: '/assets/CENTRAL/han_d_gen_159.webp', eliteName: '刘汉镇军丙营', eliteTier: 4 },
@@ -2988,7 +3034,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'han_d_gen_205', factionId: 'han_d', cityId: 'city_xiaoguan', generalName: '田晏', portrait: '/assets/CENTRAL/han_d_gen_205.webp', eliteName: '刘汉镇军戊营', eliteTier: 4 },
         { generalId: 'han_d_gen_206', factionId: 'han_d', cityId: 'city_anding', generalName: '夏育', portrait: '/assets/CENTRAL/han_d_gen_206.webp', eliteName: '刘汉镇军戊营', eliteTier: 4 },
         { generalId: 'han_d_gen_207', factionId: 'han_d', cityId: 'city_yanmenguan', generalName: '臧旻', portrait: '/assets/CENTRAL/han_d_gen_207.webp', eliteName: '刘汉镇军戊营', eliteTier: 4 },
-        { generalId: 'han_d_gen_212', factionId: 'han_d', cityId: 'city_xinzheng', generalName: '朱儁', portrait: '/assets/CENTRAL/han_d_gen_212.webp', eliteName: '刘汉中军丁营', eliteTier: 3 },
+        { generalId: 'han_d_gen_212', factionId: 'han_d', cityId: 'city_xinzheng', generalName: '朱儁', portrait: '/assets/CENTRAL/han_d_gen_212.webp', eliteName: '平乱北军', eliteTier: 2 },
         { generalId: 'han_d_gen_214', factionId: 'han_d', cityId: 'city_changan', generalName: '张温', portrait: '/assets/CENTRAL/han_d_gen_214.webp', eliteName: '刘汉镇军戊营', eliteTier: 4 },
         { generalId: 'han_d_gen_219', factionId: 'han_d', cityId: 'city_tianshui', generalName: '傅燮', portrait: '/assets/CENTRAL/han_d_gen_219.webp', eliteName: '刘汉镇军戊营', eliteTier: 4 },
         { generalId: 'han_d_gen_247', factionId: 'han_d', cityId: 'city_chengdu', generalName: '张任', portrait: '/assets/CENTRAL/han_d_gen_247.webp', eliteName: '刘汉镇军戊营', eliteTier: 4 },
@@ -2999,11 +3045,11 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     wei: [
         { generalId: 'bfe2_gongzi_ang', cityId: 'city_hedong', generalName: '公子卬', portrait: '/assets/WEI/bfe2_gongzi_ang.webp', eliteName: '魏国甲士', eliteTier: 4 },
 
-        { generalId: 'liangshidu_longjia', factionId: 'wei', cityId: 'city_yinzhou', generalName: '龙贾', portrait: '/assets/WEI/liangshidu_longjia.webp', eliteName: '魏国甲士', eliteTier: 4 },
+        { generalId: 'liangshidu_longjia', factionId: 'wei', cityId: 'city_yinzhou', generalName: '龙贾', portrait: '/assets/WEI/liangshidu_longjia.webp', legionName: '先秦军团', eliteName: '魏国甲士', eliteTier: 4 },
 
         { generalId: 'guzhu_tianyu', factionId: 'caowei', cityId: 'city_feiru', generalName: '田豫', portrait: '/assets/WEI/guzhu_tianyu.webp', eliteName: '昌黎乌丸突骑', eliteTier: 2  },   // 按史：田豫持节护乌丸校尉、威震辽西；恢复旧档专属番号，乌桓突骑独归蹋顿（《三国志·田豫传》）
 
-        { generalId: 'cao_d_caocao', factionId: 'caowei', cityId: 'city_xuchang', generalName: '曹操', portrait: '/assets/WEI/cao_d_caocao.webp', eliteName: '虎豹骑', eliteTier: 1  },   // 按史：曹操亲军虎豹骑，「纯所督虎豹骑，皆天下骁锐」（《三国志·卷九·曹纯传》裴注《魏书》）
+        { generalId: 'cao_d_caocao', factionId: 'han_d', cityId: 'city_xuchang', generalName: '曹操', portrait: '/assets/WEI/cao_d_caocao.webp', eliteName: '虎豹骑', eliteTier: 1  },   // 按史：曹操亲军虎豹骑，「纯所督虎豹骑，皆天下骁锐」（《三国志·卷九·曹纯传》裴注《魏书》）
 
         { generalId: 'bfe_wu_yuanji', cityId: 'city_xuanhu', generalName: '吴元济', portrait: '/assets/CENTRAL/bfe_wu_yuanji.webp', factionId: 'huaixi', eliteName: '淮西骡子骑', eliteTier: 3  },   // 按史：淮西镇兵，铁城全歼高霞寓一路（《资治通鉴·卷二四〇》）
 
@@ -3016,7 +3062,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
         { generalId: 'huang_d_sunshuao', factionId: 'caowei', cityId: 'city_huangchuan', generalName: '贾逵', portrait: '/assets/WEI/huang_d_sunshuao.webp', eliteName: '豫州锐士', eliteTier: 4  },   // 按史：贾逵为豫州刺史，石亭多设旗鼓（《三国志·卷一五·贾逵传》）
 
-        { generalId: 'lelang_wangqi', factionId: 'caowei', cityId: 'city_xicheng', generalName: '王颀', portrait: '/assets/WEI/lelang_wangqi.webp', eliteName: '乐浪锐士', eliteTier: 4  },   // 按史：王颀以玄菟太守从毌丘俭征高句丽，据点在乐浪境，取郡兵建制（《三国志·卷二八·毌丘俭传》）
+        { generalId: 'lelang_wangqi', factionId: 'caowei', cityId: 'city_shenyang', generalName: '王颀', portrait: '/assets/WEI/lelang_wangqi.webp', eliteName: '乐浪锐士', eliteTier: 4  },   // 按史：王颀以玄菟太守从毌丘俭征高句丽，据点在乐浪境，取郡兵建制（《三国志·卷二八·毌丘俭传》）
 
         // 🔴 [2026-10-25 主人令「张郃、王经、强端（三国魏）、王衍（西晋）、项梁（秦末楚），请修复」]
         //    与战国魏／春秋晋／战国楚同名的势力编制指针是三级「先秦军团」，这三家后世武将不跟先秦指针，
@@ -3025,8 +3071,9 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'bfe_wangjing', factionId: 'caowei', cityId: 'city_lintao', generalName: '王经', portrait: '/assets/WEI/bfe_wangjing.webp', eliteName: '雍州戍兵', eliteTier: 4 },
         { generalId: 'wei_xuchu', factionId: 'caowei', cityId: 'city_qiaojun', generalName: '许褚', portrait: '/assets/WEI/wei_xuchu.webp', eliteName: '虎卫铁军', eliteTier: 3 },   // 谯国谯人，汉末率宗族数千家坚壁于谯，后为曹操宿卫（镇守谯县）
         { generalId: 'wei_yuanyi_shoujiang', factionId: 'wei', cityId: 'city_zhiguan', generalName: '魏垣邑守将', portrait: '/assets/WEI/wei_yuanyi_shoujiang.webp', eliteName: '魏国甲士', eliteTier: 4 },   // [2026-11-18 编年史补将] 泛指：前292年河东垣邑守将
-        { generalId: 'wei_mangmao', factionId: 'wei', cityId: 'city_bianliang', generalName: '芒卯', portrait: '/assets/WEI/wei_mangmao.webp', eliteName: '魏国甲士', eliteTier: 4 },   // [2026-11-18 编年史补将] 魏将，前273年华阳之战为白起所破
-        { generalId: 'wei_wangjia', factionId: 'wei', cityId: 'city_bianliang', generalName: '魏王假', portrait: '/assets/WEI/wei_wangjia.webp', eliteName: '魏国甲士', eliteTier: 4 },   // [2026-11-18 编年史补将] 魏国末代国君，前225年大梁破出降
+        { generalId: 'wei_mangmao', factionId: 'wei', cityId: 'city_bianliang', generalName: '芒卯', portrait: '/assets/WEI/wei_mangmao.webp', legionName: '先秦军团', eliteName: '魏国甲士', eliteTier: 4 },   // [2026-11-18 编年史补将] 魏将，前273年华阳之战为白起所破
+        { generalId: 'wei_wangjia', factionId: 'wei', cityId: 'city_bianliang', generalName: '魏王假', portrait: '/assets/WEI/wei_wangjia.webp', legionName: '先秦军团', eliteName: '魏国甲士', eliteTier: 4 },   // [2026-11-18 编年史补将] 魏国末代国君，前225年大梁破出降
+        { generalId: 'qin_gongsunyan', factionId: 'wei', cityId: 'city_bianliang', generalName: '公孙衍', portrait: '/assets/CENTRAL/qin_gongsunyan.webp', legionName: '先秦军团', eliteName: '魏国甲士', eliteTier: 4 },
     ],
 
     manzhou_d: [
@@ -3053,7 +3100,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
         { generalId: 'merkit_boyan', factionId: 'yuan_d', cityId: 'city_karakorum', generalName: '伯颜', portrait: '/assets/XIANBEI/merkit_boyan.webp', eliteName: '大元拔都儿骑', eliteTier: 1 },
 
-        { generalId: 'wuli_d_celeng', factionId: 'manzhou_d', cityId: 'city_zhabuhanjuntai', generalName: '策棱', portrait: '/assets/NORTHEAST/wuli_d_celeng.webp', eliteName: '超勇亲王骑', eliteTier: 1  },   // 按史：策棱（喀尔喀赛音诺颜部亲王）光显寺大捷破准噶尔（《清史稿·策棱传》）
+        { generalId: 'wuli_d_celeng', factionId: 'manzhou_d', cityId: 'city_karakorum', generalName: '策棱', portrait: '/assets/NORTHEAST/wuli_d_celeng.webp', eliteName: '超勇亲王骑', eliteTier: 1  },   // 按史：策棱（喀尔喀赛音诺颜部亲王）光显寺大捷破准噶尔（《清史稿·策棱传》）
 
         { generalId: 'xingan_hailancha', factionId: 'manzhou_d', cityId: 'city_shenyang', generalName: '海兰察', portrait: '/assets/NORTHEAST/xingan_hailancha.webp', eliteName: '索伦劲旅', eliteTier: 1 },
 
@@ -3073,15 +3120,16 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'bfe_zengguoquan', factionId: 'manzhou_d', cityId: 'city_changsha', generalName: '曾国荃', portrait: '/assets/NORTHEAST/bfe_zengguoquan.webp', eliteName: '湘军吉字营', eliteTier: 1 },
         { generalId: 'adao_d_mafushou', factionId: 'manzhou_d', cityId: 'city_kungang', generalName: '马福寿', portrait: '/assets/NORTHEAST/adao_d_mafushou.webp', eliteName: '昆岗军台营', eliteTier: 4 },   // [2026-10-31 键名订正：adao_d → manzhou_d]
     
-        { generalId: 'manzhou_d_gen_709', factionId: 'manzhou_d', cityId: 'city_bianliang', generalName: '多铎', portrait: '/assets/NORTHEAST/manzhou_d_duoduo.webp', eliteName: '大清中军精骑', eliteTier: 3 },   // 立绘入库（2026-11-26）：占位名 → 势力+武将 manzhou_d_duoduo.png
+        { generalId: 'manzhou_d_gen_709', factionId: 'manzhou_d', cityId: 'city_bianliang', generalName: '多铎', portrait: '/assets/NORTHEAST/manzhou_d_duoduo.webp', eliteName: '正白旗骑', eliteTier: 1 },   // 立绘入库（2026-11-26）：占位名 → 势力+武将 manzhou_d_duoduo.png
         { generalId: 'manzhou_d_gen_710', factionId: 'manzhou_d', cityId: 'city_lingqu', generalName: '孔有德', portrait: '/assets/NORTHEAST/manzhou_d_kongyoude.webp', eliteName: '大清征战锐卒', eliteTier: 4 },   // 立绘入库（2026-11-26）：manzhou_d_kongyoude.png
-        { generalId: 'manzhou_d_gen_726', factionId: 'manzhou_d', cityId: 'city_guihua', generalName: '费扬古', portrait: '/assets/NORTHEAST/manzhou_d_feiyanggu.webp', eliteName: '大清中军精骑', eliteTier: 3 },   // 立绘入库（2026-11-26）：manzhou_d_feiyanggu.png
+        { generalId: 'manzhou_d_gen_726', factionId: 'manzhou_d', cityId: 'city_guihua', generalName: '费扬古', portrait: '/assets/NORTHEAST/manzhou_d_feiyanggu.webp', eliteName: '昭莫多军', eliteTier: 1 },   // 立绘入库（2026-11-26）：manzhou_d_feiyanggu.png
         { generalId: 'manzhou_d_gen_733', factionId: 'manzhou_d', cityId: 'city_wuchang', generalName: '常大淳', portrait: '/assets/NORTHEAST/manzhou_d_changdachun.webp', eliteName: '大清征战锐卒', eliteTier: 4 },   // 立绘入库（2026-11-26）：manzhou_d_changdachun.png
         { generalId: 'manzhou_d_gen_735', factionId: 'manzhou_d', cityId: 'city_chaisang', generalName: '李续宾', portrait: '/assets/NORTHEAST/manzhou_d_lixubin.webp', eliteName: '大清中军精骑', eliteTier: 3 },   // 立绘入库（2026-11-26）：manzhou_d_lixubin.png
     ],
 
     xinluo: [
         { generalId: 'xinluo_jinyuxin', cityId: 'city_jincheng_silla', generalName: '金庾信', portrait: '/assets/KOREA/xinluo_jinyuxin.webp', eliteName: '花郎骑', eliteTier: 1 },
+        { generalId: 'xinluo_yisifu', factionId: 'xinluo', cityId: 'city_jincheng_silla', generalName: '异斯夫', portrait: '/assets/KOREA/xinluo_yisifu.webp', eliteName: '于山征伐军', eliteTier: 3 },   // 🔴 [2026-12-24 晋级赛补第五将] 512年服于山国、562年灭大伽倻
         { generalId: 'xinluo_gen_456', factionId: 'xinluo', cityId: 'city_jincheng_silla', generalName: '晓川', portrait: '/assets/KOREA/xinluo_gen_456.webp', eliteName: '新罗征战锐卒', eliteTier: 4 },
         { generalId: 'xinluo_gen_458', factionId: 'xinluo', cityId: 'city_jincheng_silla', generalName: '文训', portrait: '/assets/KOREA/xinluo_gen_458.webp', eliteName: '新罗征战锐卒', eliteTier: 4 },
         { generalId: 'xinluo_gen_459', factionId: 'xinluo', cityId: 'city_sabi', generalName: '施得', portrait: '/assets/KOREA/xinluo_gen_459.webp', eliteName: '新罗中军精骑', eliteTier: 3 },
@@ -3093,7 +3141,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'sailiugu_yaghi', factionId: 'seljuq', cityId: 'city_antiejiya', generalName: '雅吉西扬', portrait: '/assets/CENTRAL_ASIA/sailiugu_yaghi.webp', eliteName: '安条克突厥卫', eliteTier: 4 },
         { generalId: 'seljuq_sangjiaer', cityId: 'city_merv', generalName: '桑贾尔', portrait: '/assets/CENTRAL_ASIA/seljuq_sangjiaer.webp', eliteName: '呼罗珊古拉姆', eliteTier: 1 },
         // 🔴 [2026-10-20 主人令「遇到问题先看符合历史，下结论再动手」] 经典战回补安置按史实复核：穆斯林＝呼罗珊总督，驻木鹿（梅尔夫）；724 年渴水日之战是呼罗珊军，不是大马士革 → 放木鹿（seljuq，风格 SASANIAN）；仍挂本政权 womaya
-        { generalId: 'womaya_muslim', cityId: 'city_merv', factionId: 'womaya', generalName: '穆斯林·基拉比', portrait: '/assets/ORIE/womaya_muslim.webp', eliteName: '倭马亚骑手', eliteTier: 4 },
+        { generalId: 'womaya_muslim', cityId: 'city_merv', factionId: 'womaya', generalName: '穆斯林基拉比', portrait: '/assets/ORIE/womaya_muslim.webp', eliteName: '倭马亚骑手', eliteTier: 4 },
 
         { generalId: 'muer_mujier', factionId: 'seljuq', cityId: 'city_malulude', generalName: '穆吉尔', portrait: '/assets/CENTRAL_ASIA/muer_mujier.webp', eliteName: '加齐战士', eliteTier: 4 },
 
@@ -3217,7 +3265,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
         { generalId: 'huimo_gaoyanshou', factionId: 'gaogouli', cityId: 'city_wugucheng', generalName: '高延寿', portrait: '/assets/KOREA/huimo_gaoyanshou.webp', eliteName: '高句丽步骑兵', eliteTier: 4 },
 
-        { generalId: 'gaogouli_liuli', factionId: 'gaogouli', cityId: 'city_guoneicheng', generalName: '琉璃明王', portrait: '/assets/KOREA/gaogouli_liuli.webp', eliteName: '国内城戍卒', eliteTier: 4 },   // 🔴 [2026-10-25 新增] 类利，高句丽第二代王；公元 3 年迁都国内城（居住/镇守）；普将
+        { generalId: 'gaogouli_liuli', factionId: 'gaogouli', cityId: 'city_tongjiajiang', generalName: '琉璃明王', portrait: '/assets/KOREA/gaogouli_liuli.webp', eliteName: '国内城戍卒', eliteTier: 4 },   // 🔴 [2026-10-25 新增] 类利，高句丽第二代王；公元 3 年迁都国内城（居住/镇守）；普将
     
         { generalId: 'gaogouli_gen_284', factionId: 'gaogouli', cityId: 'city_guoneicheng', generalName: '高忧位居', portrait: '/assets/KOREA/gaogouli_gen_284.webp', eliteName: '高句征战锐卒', eliteTier: 4 },
         { generalId: 'gaogouli_gen_287', factionId: 'gaogouli', cityId: 'city_guoneicheng', generalName: '密友', portrait: '/assets/KOREA/gaogouli_gen_287.webp', eliteName: '高句征战锐卒', eliteTier: 4 },
@@ -3290,13 +3338,13 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'mohe_wanyanzonghan', factionId: 'dajin', cityId: 'city_huining', generalName: '完颜宗翰', portrait: '/assets/NORTHEAST/mohe_wanyanzonghan.webp', eliteName: '女真铁骑', eliteTier: 1 },
 
     
-        { generalId: 'dajin_gen_602', factionId: 'dajin', cityId: 'city_huining', generalName: '乌雅束', portrait: '/assets/NORTHEAST/dajin_wuyashu.webp', eliteName: '大金中军精骑', eliteTier: 3 },   // 立绘入库（2026-11-26）：dajin_wuyashu.png
-        { generalId: 'dajin_gen_607', factionId: 'dajin', cityId: 'city_changan', generalName: '完颜杲', portrait: '/assets/NORTHEAST/dajin_wanyangao.webp', eliteName: '大金中军精骑', eliteTier: 3 },   // 立绘入库（2026-11-26）：dajin_wanyangao.png
-        { generalId: 'dajin_gen_612', factionId: 'dajin', cityId: 'city_wendeng', generalName: '完颜郑家奴', portrait: '/assets/NORTHEAST/dajin_wanyanzhengjianu.webp', eliteName: '大金征战锐卒', eliteTier: 4 },   // 立绘入库（2026-11-26）：dajin_wanyanzhengjianu.png
-        { generalId: 'dajin_gen_613', factionId: 'dajin', cityId: 'city_shouxian', generalName: '完颜亮', portrait: '/assets/NORTHEAST/dajin_wanyanliang.webp', eliteName: '大金征战锐卒', eliteTier: 4 },   // 立绘入库（2026-11-26）：dajin_wanyanliang.png
+        { generalId: 'dajin_gen_602', factionId: 'dajin', cityId: 'city_huining', generalName: '乌雅束', portrait: '/assets/NORTHEAST/dajin_gen_602.webp', eliteName: '大金中军精骑', eliteTier: 3 },   // 立绘入库（2026-11-26）：dajin_wuyashu.png
+        { generalId: 'dajin_gen_607', factionId: 'dajin', cityId: 'city_changan', generalName: '完颜杲', portrait: '/assets/NORTHEAST/dajin_gen_607.webp', eliteName: '辽东猛安', eliteTier: 2 },   // 立绘入库（2026-11-26）：dajin_wanyangao.png
+        { generalId: 'dajin_gen_612', factionId: 'dajin', cityId: 'city_wendeng', generalName: '完颜郑家奴', portrait: '/assets/NORTHEAST/dajin_gen_612.webp', eliteName: '大金征战锐卒', eliteTier: 4 },   // 立绘入库（2026-11-26）：dajin_wanyanzhengjianu.png
+        { generalId: 'dajin_gen_613', factionId: 'dajin', cityId: 'city_shouxian', generalName: '完颜亮', portrait: '/assets/NORTHEAST/dajin_gen_613.webp', eliteName: '大金征战锐卒', eliteTier: 4 },   // 立绘入库（2026-11-26）：dajin_wanyanliang.png
         { generalId: 'dajin_gen_614', factionId: 'dajin', cityId: 'city_qufu', generalName: '张安国', portrait: '/assets/NORTHEAST/dajin_zhanganguo.webp', eliteName: '大金征战锐卒', eliteTier: 4 },   // 立绘入库（2026-11-26）：dajin_zhanganguo.png
-        { generalId: 'dajin_gen_615', factionId: 'dajin', cityId: 'city_bianliang', generalName: '纥石烈志宁', portrait: '/assets/NORTHEAST/dajin_heshiliezhining.webp', eliteName: '大金中军精骑', eliteTier: 3 },   // 立绘入库（2026-11-26）：dajin_heshiliezhining.png
-        { generalId: 'dajin_gen_621', factionId: 'dajin', cityId: 'city_beijing', generalName: '完颜承晖', portrait: '/assets/NORTHEAST/dajin_wanyanchenghui.webp', eliteName: '大金征战锐卒', eliteTier: 4 },   // 立绘入库（2026-11-26）：dajin_wanyanchenghui.png
+        { generalId: 'dajin_gen_615', factionId: 'dajin', cityId: 'city_bianliang', generalName: '纥石烈志宁', portrait: '/assets/NORTHEAST/dajin_heshiliezhining.webp', eliteName: '山东猛安', eliteTier: 2 },   // 立绘入库（2026-11-26）：dajin_heshiliezhining.png
+        { generalId: 'dajin_gen_621', factionId: 'dajin', cityId: 'city_beijing', generalName: '完颜承晖', portrait: '/assets/NORTHEAST/dajin_gen_621.webp', eliteName: '大金征战锐卒', eliteTier: 4 },   // 立绘入库（2026-11-26）：dajin_wanyanchenghui.png
         { generalId: 'dajin_gen_624', factionId: 'dajin', cityId: 'city_bianliang', generalName: '崔立', portrait: '/assets/NORTHEAST/dajin_cuili.webp', eliteName: '大金征战锐卒', eliteTier: 4 },   // 立绘入库（2026-11-26）：dajin_cuili.png
     ],
 
@@ -3305,10 +3353,10 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'xianbei_ruoluobaneng', factionId: 'xianbei', cityId: 'city_xinghe', generalName: '若罗拔能', portrait: '/assets/XIANBEI/xianbei_ruoluobaneng.webp', eliteName: '河西鲜卑重骑', eliteTier: 3 },
     
         { generalId: 'xianbei_gen_178', factionId: 'xianbei', cityId: 'city_chilechuan', generalName: '苏拔廆', portrait: '/assets/XIANBEI/xianbei_gen_178.webp', eliteName: '鲜卑征战锐卒', eliteTier: 4 },
-        { generalId: 'xianbei_gen_208', factionId: 'xianbei', cityId: 'city_xinghe', generalName: '檀石槐', portrait: '/assets/XIANBEI/xianbei_gen_208.webp', eliteName: '鲜卑中军精骑', eliteTier: 3 },
+        { generalId: 'xianbei_gen_208', factionId: 'xianbei', cityId: 'city_xinghe', generalName: '檀石槐', portrait: '/assets/XIANBEI/xianbei_gen_208.webp', eliteName: '鲜卑控弦', eliteTier: 1 },
         { generalId: 'xianbei_gen_217', factionId: 'xianbei', cityId: 'city_datong', generalName: '和连', portrait: '/assets/XIANBEI/xianbei_gen_217.webp', eliteName: '鲜卑征战锐卒', eliteTier: 4 },
         { generalId: 'xianbei_gen_288', factionId: 'xianbei', cityId: 'city_fuhan', generalName: '治无戴', portrait: '/assets/XIANBEI/xianbei_gen_288.webp', eliteName: '鲜卑征战锐卒', eliteTier: 4 },
-        { generalId: 'xianbei_gen_307', factionId: 'xianbei', cityId: 'city_wuwei', generalName: '秃发树机能', portrait: '/assets/XIANBEI/xianbei_gen_307.webp', eliteName: '鲜卑中军精骑', eliteTier: 3 },
+        { generalId: 'xianbei_gen_307', factionId: 'xianbei', cityId: 'city_wuwei', generalName: '秃发树机能', portrait: '/assets/XIANBEI/xianbei_gen_307.webp', eliteName: '凉州鲜卑骑', eliteTier: 2 },
         { generalId: 'xianbei_gen_312', factionId: 'xianbei', cityId: 'city_yunwu', generalName: '侯弹勃', portrait: '/assets/XIANBEI/xianbei_gen_312.webp', eliteName: '鲜卑征战锐卒', eliteTier: 4 },
         { generalId: 'xianbei_gen_313', factionId: 'xianbei', cityId: 'city_wuwei', generalName: '没骨能', portrait: '/assets/XIANBEI/xianbei_gen_313.webp', eliteName: '鲜卑征战锐卒', eliteTier: 4 },
         { generalId: 'xianbei_gen_345', factionId: 'xianbei', cityId: 'city_feiru', generalName: '段兰', portrait: '/assets/XIANBEI/xianbei_gen_345.webp', eliteName: '鲜卑征战锐卒', eliteTier: 4 },
@@ -3318,8 +3366,9 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     suolun: [
 
     { generalId: 'suolun_mabudai', factionId: 'suolun', cityId: 'city_bukui', generalName: '玛布岱', portrait: '/assets/NORTHEAST/suolun_mabudai.webp', eliteName: '卜奎戍兵', eliteTier: 4 },   // 🔴 [2026-11-01 空据点补将] 康熙三十年主持筑齐齐哈尔（卜奎）城
+    { generalId: 'suolun_guiguda', factionId: 'suolun', cityId: 'city_yeren_base', generalName: '桂古达尔', portrait: '/assets/NORTHEAST/suolun_guiguda.webp', eliteName: '达斡尔骑手', eliteTier: 4 },   // 🔴 [2026-12-24 晋级赛补第五将] 1651年守城抗哈巴罗夫
         { generalId: 'suolun_bomuboguoer', cityId: 'city_yakesa', generalName: '博穆博果尔', portrait: '/assets/NORTHEAST/suolun_bomuboguoer.webp', eliteName: '达斡尔骑手', eliteTier: 4 },
-        { generalId: 'dawoer_baerdaqi', factionId: 'suolun', cityId: 'city_moergen', generalName: '巴尔达齐', portrait: '/assets/NORTHEAST/dawoer_baerdaqi.webp', eliteName: '达斡尔骑手', eliteTier: 4 },
+        { generalId: 'dawoer_baerdaqi', factionId: 'suolun', cityId: 'city_yeren_base', generalName: '巴尔达齐', portrait: '/assets/NORTHEAST/dawoer_baerdaqi.webp', eliteName: '达斡尔骑手', eliteTier: 4 },
 
         { generalId: 'aola_menglielun', factionId: 'suolun', cityId: 'city_yakesa', generalName: '孟烈伦', portrait: '/assets/NORTHEAST/aola_menglielun.webp', eliteName: '达斡尔骑手', eliteTier: 4 },
 
@@ -3327,8 +3376,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
     dongxia: [
 
-        { generalId: 'dongxia_puxianwannu', cityId: 'city_longtanshancheng', generalName: '蒲鲜万奴', portrait: '/assets/NORTHEAST/dongxia_puxianwannu.webp', eliteName: '东夏骑手', eliteTier: 4 },
-        { generalId: 'dazhen_wanyantiege', factionId: 'dajin', cityId: 'city_xupin', generalName: '完颜铁哥', portrait: '/assets/NORTHEAST/dazhen_wanyantiege.webp', eliteName: '恤品路女真骑', eliteTier: 4 },
+        { generalId: 'dongxia_puxianwannu', cityId: 'city_xupin', generalName: '蒲鲜万奴', portrait: '/assets/NORTHEAST/dongxia_puxianwannu.webp', eliteName: '东夏骑手', eliteTier: 4 },
+        { generalId: 'dazhen_wanyantiege', factionId: 'dajin', cityId: 'city_shuangchengzi', generalName: '完颜铁哥', portrait: '/assets/NORTHEAST/dazhen_wanyantiege.webp', eliteName: '恤品路女真骑', eliteTier: 4 },
 
     ],
 
@@ -3344,7 +3393,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'gen_beg_arslan', cityId: 'city_chilechuan', generalName: '癿加思兰', portrait: '/assets/XIANBEI/gen_beg_arslan.webp', eliteName: '河套铁骑', eliteTier: 2 },   // 🔴 [2026-11-23 主人令「不要特指，用泛称」] 原「满都鲁铁骑」把蒙古大汗满都鲁的人名写进番号；《明史·卷三二七·鞑靼传》癿加思兰以鞑靼太师拥众入据河套（成化九年王越红盐池夜袭破其帐），据点即河套，改取驻地泛称「河套铁骑」
 
     
-        { generalId: 'dada_ming_gen_132', factionId: 'dada_ming', cityId: 'city_kerulen', generalName: '满都海哈屯', portrait: '/assets/XIANBEI/dada_ming_gen_132.webp', eliteName: '鞑靼中军精骑', eliteTier: 3 },
+        { generalId: 'dada_ming_gen_132', factionId: 'dada_ming', cityId: 'city_kerulen', generalName: '满都海哈屯', portrait: '/assets/XIANBEI/dada_ming_gen_132.webp', eliteName: '察哈尔骑兵', eliteTier: 2 },
         { generalId: 'dada_ming_gen_666', factionId: 'dada_ming', cityId: 'city_kerulen', generalName: '本雅失里', portrait: '/assets/XIANBEI/dada_ming_gen_666.webp', eliteName: '鞑靼征战锐卒', eliteTier: 4 },
     ],
 
@@ -3355,7 +3404,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     heishui: [
         { generalId: 'heishui_nishuli', cityId: 'city_lahasusu', generalName: '倪属利稽', portrait: '/assets/NORTHEAST/heishui_nishuli.webp', eliteName: '靺鞨骑手', eliteTier: 4 },
         // 🔴 [2026-11-09 主人令「对不上的可以新建势力」「势力对照年代，要用年份长的，知名度高的」] 从原势力挪入（武将本人年代落在原势力存续期之外）
-        { generalId: 'sushen_tudiji', factionId: 'heishui', cityId: 'city_dongkang', generalName: '突地稽', portrait: '/assets/NORTHEAST/sushen_tudiji.webp', eliteName: '肃慎骑手', eliteTier: 4 },
+        { generalId: 'sushen_tudiji', factionId: 'heishui', cityId: 'city_fuyu', generalName: '突地稽', portrait: '/assets/NORTHEAST/sushen_tudiji.webp', eliteName: '肃慎骑手', eliteTier: 4 },
     ],
 
     yeren_nvzhen: { generalId: 'yeren_nvzhen_boke', cityId: 'city_yeren_base', generalName: '博克', portrait: '/assets/NORTHEAST/yeren_nvzhen_boke.webp', eliteName: '萨哈连骑手', eliteTier: 4 },
@@ -3375,6 +3424,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     jilimi: [
 
         { generalId: 'jilimi_takuna', cityId: 'city_nanghar', generalName: '塔库纳', portrait: '/assets/NORTHEAST/jilimi_takuna.webp', eliteName: '吉里骑手', eliteTier: 4 },
+        { generalId: 'jilimi_yaerqi', factionId: 'jilimi', cityId: 'city_baizhu', generalName: '雅尔齐', portrait: '/assets/NORTHEAST/jilimi_yaerqi.webp', eliteName: '库页骑手', eliteTier: 4 },   // 🔴 [2026-12-24 晋级赛补第五将] 乾隆朝库页陶姓姓长，无战功记载
         { generalId: 'nifuhe_baerhudai', factionId: 'jilimi', cityId: 'city_pennuli', generalName: '巴尔虎代', portrait: '/assets/NORTHEAST/nifuhe_baerhudai.webp', eliteName: '吉里骑手', eliteTier: 4 },
 
         { generalId: 'kuye_kuye_qichayi', factionId: 'jilimi', cityId: 'city_baizhu', generalName: '齐查伊', portrait: '/assets/NORTHEAST/kuye_kuye_qichayi.webp', eliteName: '库页骑手', eliteTier: 4 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 kuye 块
@@ -3398,9 +3448,9 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'long2_weixiaokuan', factionId: 'yuwen', cityId: 'city_longzhou', generalName: '韦孝宽', portrait: '/assets/CENTRAL/long2_weixiaokuan.webp', eliteName: '玉壁百战锐师', eliteTier: 2 },
 
     
-        { generalId: 'yuwen_gen_24', factionId: 'yuwen', cityId: 'city_changan', generalName: '宇文邕', portrait: '/assets/CENTRAL/yuwen_gen_24.webp', eliteName: '宇文中军精骑', eliteTier: 3 },
-        { generalId: 'yuwen_gen_419', factionId: 'yuwen', cityId: 'city_changan', generalName: '于谨', portrait: '/assets/CENTRAL/yuwen_gen_419.webp', eliteName: '宇文中军精骑', eliteTier: 3 },
-        { generalId: 'yuwen_gen_426', factionId: 'yuwen', cityId: 'city_luoyang', generalName: '王轨', portrait: '/assets/CENTRAL/yuwen_gen_426.webp', eliteName: '宇文中军精骑', eliteTier: 3 },
+        { generalId: 'yuwen_gen_24', factionId: 'yuwen', cityId: 'city_changan', generalName: '宇文邕', portrait: '/assets/CENTRAL/yuwen_gen_24.webp', eliteName: '北周羽林', eliteTier: 1 },
+        { generalId: 'yuwen_gen_419', factionId: 'yuwen', cityId: 'city_changan', generalName: '于谨', portrait: '/assets/CENTRAL/yuwen_gen_419.webp', eliteName: '江陵劲旅', eliteTier: 2 },
+        { generalId: 'yuwen_gen_426', factionId: 'yuwen', cityId: 'city_luoyang', generalName: '王轨', portrait: '/assets/CENTRAL/yuwen_gen_426.webp', eliteName: '吕梁水师', eliteTier: 2 },
     ],
 
 // ── 草原区 2026-06-18 ──
@@ -3438,14 +3488,14 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         // （奥斯曼＝西喀喇汗末王，已移入 kala（喀喇汗国）块，见该势力条目）
 
     
-        { generalId: 'liao_d_gen_28', factionId: 'liao_d', cityId: 'city_linhuang', generalName: '耶律德光', portrait: '/assets/XIANBEI/liao_d_gen_28.webp', eliteName: '大辽中军精骑', eliteTier: 3 },
-        { generalId: 'liao_d_gen_31', factionId: 'liao_d', cityId: 'city_linhuang', generalName: '耶律隆绪', portrait: '/assets/XIANBEI/liao_d_gen_31.webp', eliteName: '大辽中军精骑', eliteTier: 3 },
+        { generalId: 'liao_d_gen_28', factionId: 'liao_d', cityId: 'city_linhuang', generalName: '耶律德光', portrait: '/assets/XIANBEI/liao_d_gen_28.webp', eliteName: '皮室精骑', eliteTier: 1 },
+        { generalId: 'liao_d_gen_31', factionId: 'liao_d', cityId: 'city_linhuang', generalName: '耶律隆绪', portrait: '/assets/XIANBEI/liao_d_gen_31.webp', eliteName: '南院铁骑', eliteTier: 2 },
         { generalId: 'liao_d_gen_546', factionId: 'liao_d', cityId: 'city_linhuang', generalName: '秃馁', portrait: '/assets/XIANBEI/liao_d_gen_546.webp', eliteName: '大辽征战锐卒', eliteTier: 4 },
         { generalId: 'liao_d_gen_570', factionId: 'liao_d', cityId: 'city_liaoyang', generalName: '萧逊宁', portrait: '/assets/XIANBEI/liao_d_gen_570.webp', eliteName: '大辽中军精骑', eliteTier: 3 },
         { generalId: 'liao_d_gen_577', factionId: 'liao_d', cityId: 'city_datong', generalName: '耶律宗真', portrait: '/assets/XIANBEI/liao_d_gen_577.webp', eliteName: '大辽征战锐卒', eliteTier: 4 },
         { generalId: 'liao_d_gen_578', factionId: 'liao_d', cityId: 'city_datong', generalName: '萧惠', portrait: '/assets/XIANBEI/liao_d_gen_578.webp', eliteName: '大辽征战锐卒', eliteTier: 4 },
         { generalId: 'liao_d_gen_603', factionId: 'liao_d', cityId: 'city_fuyu', generalName: '萧嗣先', portrait: '/assets/XIANBEI/liao_d_gen_603.webp', eliteName: '大辽征战锐卒', eliteTier: 4 },
-        { generalId: 'bfe_cb_liao_d_1', factionId: 'liao_d', cityId: 'city_linhuang', generalName: '萧绰', portrait: '/assets/XIANBEI/bfe_cb_liao_d_1.webp', eliteName: '大辽中军精骑', eliteTier: 3 },
+        { generalId: 'bfe_cb_liao_d_1', factionId: 'liao_d', cityId: 'city_linhuang', generalName: '萧绰', portrait: '/assets/XIANBEI/bfe_cb_liao_d_1.webp', eliteName: '大辽皮室军', eliteTier: 1 },
     ],
 
     kumoxi: [
@@ -3462,6 +3512,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 xiajiasi 块已并入 keerkezi
 
     xiongnu: [
+        { generalId: 'dingling_weilu', factionId: 'xiongnu', cityId: 'city_xiaoyenisei', generalName: '卫律', portrait: '/assets/MONGOL/dingling_weilu.webp', eliteName: '匈奴骑手', eliteTier: 4 },
+        { generalId: 'xiongnu_wujiang', factionId: 'xiongnu', cityId: 'city_shoujiangcheng', generalName: '匈奴武将', portrait: '/assets/MONGOL/xiongnu_wujiang.webp', eliteName: '匈奴骑手', eliteTier: 4 },   // 通用无名主将，史书未载匈奴将名的事件共用
         { generalId: 'xiongnu_hunxiewang', factionId: 'xiongnu', cityId: 'city_toumancheng', generalName: '浑邪王', portrait: '/assets/MONGOL/xiongnu_hunxiewang.webp', eliteName: '匈奴骑手', eliteTier: 4 },   // 🔴 [2026-10-25 按史] 经典战敌将；匈奴浑邪王，前121 河西败后降汉；据点姑臧（HEXI，浑邪王驻牧地）；王号即其名（本名未传，沿用项目口径）；用势力精锐鸣镝精骑
         { generalId: 'xiongnu_yizhixie', factionId: 'xiongnu', cityId: 'city_toumancheng', generalName: '伊稚斜单于', portrait: '/assets/MONGOL/xiongnu_yizhixie.webp', eliteName: '匈奴骑手', eliteTier: 4 },   // 🔴 [2026-10-25 按史] 经典战敌将；匈奴单于前126-前114，前119 漠北战败；据点头曼城（XIANBEI）；用势力精锐鸣镝精骑
 
@@ -3495,7 +3547,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'bfe_huyan_wang', factionId: 'xiongnu', cityId: 'city_toumancheng', generalName: '呼衍王', portrait: '/assets/MONGOL/bfe_huyan_wang.webp', eliteName: '北匈奴胡骑兵', eliteTier: 3 },
     
         { generalId: 'xiongnu_gen_42', factionId: 'xiongnu', cityId: 'city_canhe', generalName: '韩王信', portrait: '/assets/MONGOL/xiongnu_gen_42.webp', eliteName: '匈奴征战锐卒', eliteTier: 4 },
-        { generalId: 'xiongnu_gen_83', factionId: 'xiongnu', cityId: 'city_karakorum', generalName: '狐鹿姑单于', portrait: '/assets/MONGOL/xiongnu_gen_83.webp', eliteName: '匈奴中军精骑', eliteTier: 3 },
+        { generalId: 'xiongnu_gen_83', factionId: 'xiongnu', cityId: 'city_karakorum', generalName: '狐鹿姑单于', portrait: '/assets/MONGOL/xiongnu_gen_83.webp', eliteName: '单于庭骑', eliteTier: 2 },
         { generalId: 'xiongnu_gen_177', factionId: 'xiongnu', cityId: 'city_balikun', generalName: '於除鞬', portrait: '/assets/MONGOL/xiongnu_gen_177.webp', eliteName: '匈奴征战锐卒', eliteTier: 4 },
         { generalId: 'xiongnu_gen_180', factionId: 'xiongnu', cityId: 'city_meiji', generalName: '逢侯', portrait: '/assets/MONGOL/xiongnu_gen_180.webp', eliteName: '匈奴征战锐卒', eliteTier: 4 },
         { generalId: 'xiongnu_gen_183', factionId: 'xiongnu', cityId: 'city_guyangsai', generalName: '乌居战', portrait: '/assets/MONGOL/xiongnu_gen_183.webp', eliteName: '匈奴征战锐卒', eliteTier: 4 },
@@ -3560,10 +3612,10 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'bfe3_74', cityId: 'city_xinghe', generalName: '轲比能', portrait: '/assets/XIANBEI/bfe3_74.webp', factionId: 'xianbei' , eliteName: '鲜卑弓骑', eliteTier: 4 },
 
     
-        { generalId: 'yuan_d_gen_37', factionId: 'yuan_d', cityId: 'city_karakorum', generalName: '海山', portrait: '/assets/XIANBEI/yuan_d_gen_37.webp', eliteName: '大元中军精骑', eliteTier: 3 },
-        { generalId: 'yuan_d_gen_636', factionId: 'yuan_d', cityId: 'city_bianliang', generalName: '阿里海牙', portrait: '/assets/XIANBEI/yuan_d_gen_636.webp', eliteName: '大元中军精骑', eliteTier: 3 },
-        { generalId: 'yuan_d_gen_637', factionId: 'yuan_d', cityId: 'city_yangzhou', generalName: '阿术', portrait: '/assets/XIANBEI/yuan_d_gen_637.webp', eliteName: '大元中军精骑', eliteTier: 3 },
-        { generalId: 'yuan_d_gen_638', factionId: 'yuan_d', cityId: 'city_panyu', generalName: '张弘范', portrait: '/assets/XIANBEI/yuan_d_gen_638.webp', eliteName: '大元中军精骑', eliteTier: 3 },
+        { generalId: 'yuan_d_gen_37', factionId: 'yuan_d', cityId: 'city_karakorum', generalName: '海山', portrait: '/assets/XIANBEI/yuan_d_gen_37.webp', eliteName: '蒙古漠北骑', eliteTier: 2 },
+        { generalId: 'yuan_d_gen_636', factionId: 'yuan_d', cityId: 'city_bianliang', generalName: '阿里海牙', portrait: '/assets/XIANBEI/yuan_d_gen_636.webp', eliteName: '襄阳炮兵', eliteTier: 1 },
+        { generalId: 'yuan_d_gen_637', factionId: 'yuan_d', cityId: 'city_yangzhou', generalName: '阿术', portrait: '/assets/XIANBEI/yuan_d_gen_637.webp', eliteName: '江汉铁骑', eliteTier: 1 },
+        { generalId: 'yuan_d_gen_638', factionId: 'yuan_d', cityId: 'city_panyu', generalName: '张弘范', portrait: '/assets/XIANBEI/yuan_d_gen_638.webp', eliteName: '崖山元水师', eliteTier: 1 },
         { generalId: 'yuan_d_gen_655', factionId: 'yuan_d', cityId: 'city_beijing', generalName: '赫厮', portrait: '/assets/XIANBEI/yuan_d_gen_655.webp', eliteName: '大元征战锐卒', eliteTier: 4 },
         { generalId: 'yuan_d_gen_657', factionId: 'yuan_d', cityId: 'city_beijing', generalName: '妥懽贴睦尔', portrait: '/assets/XIANBEI/yuan_d_gen_657.webp', eliteName: '大元征战锐卒', eliteTier: 4 },
         { generalId: 'yuan_d_gen_660', factionId: 'yuan_d', cityId: 'city_tuodongcheng', generalName: '达里麻', portrait: '/assets/XIANBEI/yuan_d_gen_660.webp', eliteName: '大元征战锐卒', eliteTier: 4 },
@@ -3609,9 +3661,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     gaoche: [
 
         { generalId: 'gaoche_afuzhiluo', cityId: 'city_duluohe', generalName: '阿伏至罗', portrait: '/assets/MONGOL/gaoche_afuzhiluo.webp', eliteName: '高车骑兵', eliteTier: 3 },
-        { generalId: 'dingling_weilu', factionId: 'xiongnu', cityId: 'city_xiaoyenisei', generalName: '卫律', portrait: '/assets/MONGOL/dingling_weilu.webp', eliteName: '匈奴骑手', eliteTier: 4 },
 
-        { generalId: 'tiele_qibiheli', factionId: 'tang', cityId: 'city_yili', generalName: '契苾何力', portrait: '/assets/CENTRAL/tiele_qibiheli.webp', eliteName: '契苾铁勒骁骑', eliteTier: 2  },   // 按史：铁勒契苾部酋长，自选骁骑千余夜袭突沦川（《旧唐书·卷一〇九·契苾何力传》）
 
     
         { generalId: 'gaoche_shouling', factionId: 'gaoche', cityId: 'city_duluohe', generalName: '高车袁纥部大人', portrait: '/assets/MONGOL/gaoche_shouling.webp', eliteName: '高车卫戍锐卒', eliteTier: 4 },
@@ -3620,7 +3670,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     tujue: [
         { generalId: 'tujue_abo_dagan', factionId: 'tujue', cityId: 'city_hangai', generalName: '阿波达干', portrait: '/assets/MONGOL/tujue_abo_dagan.webp', eliteName: '附离骑', eliteTier: 4 },   // 🔴 [2026-10-25 按史] 经典战敌将；东突厥左厢十一部首领；「阿波达干」疑为名+官号，史书仅此一称；据点头曼城（XIANBEI）；用势力精锐附离亲卫
 
-        { generalId: 'tujue_ashinatumen', cityId: 'city_saiyinsanda', generalName: '阿史那土门', portrait: '/assets/MONGOL/tujue_ashinatumen.webp', eliteName: '突厥铁骑', eliteTier: 1 },
+        { generalId: 'tujue_ashinatumen', cityId: 'city_hangai', generalName: '阿史那土门', portrait: '/assets/MONGOL/tujue_ashinatumen.webp', eliteName: '突厥铁骑', eliteTier: 1 },
 
         // 🔴 [2026-10-20 经典战规则] 颉利可汗＝东突厥末代大可汗（630 阴山之战被李靖夜袭），于都斤山·突厥；普将；立绘留空
 
@@ -3628,9 +3678,9 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
         { generalId: 'tujue_wusumishi', cityId: 'city_hangai', generalName: '乌苏米施可汗', portrait: '/assets/MONGOL/tujue_wusumishi.webp', eliteName: '附离骑', eliteTier: 4 },
 
-        { generalId: 'pugu_ashinaguduolu', factionId: 'tujue', cityId: 'city_saiyinsanda', generalName: '骨咄禄', portrait: '/assets/MONGOL/pugu_ashinaguduolu.webp', eliteName: '突厥铁骑', eliteTier: 1 },
+        { generalId: 'pugu_ashinaguduolu', factionId: 'tujue', cityId: 'city_heishacheng', generalName: '骨咄禄', portrait: '/assets/MONGOL/pugu_ashinaguduolu.webp', eliteName: '突厥铁骑', eliteTier: 1 },
 
-        { generalId: 'heisha_d_houlihu', factionId: 'xiongnu', cityId: 'city_temermen', generalName: '呴犁湖', portrait: '/assets/MONGOL/heisha_d_houlihu.webp', eliteName: '匈奴骑手', eliteTier: 4 },
+        { generalId: 'heisha_d_houlihu', factionId: 'xiongnu', cityId: 'city_karakorum', generalName: '呴犁湖', portrait: '/assets/MONGOL/heisha_d_houlihu.webp', eliteName: '匈奴骑手', eliteTier: 4 },
 
         { generalId: 'bfe_ashina_duzhi', factionId: 'xijue', cityId: 'city_suiye', generalName: '阿史那都支', portrait: '/assets/CENTRAL_ASIA/bfe_ashina_duzhi.webp', eliteName: '十姓铁骑', eliteTier: 4 },
         // 🔴 [2026-11-03 主人令「同一个政权只许一个势力」] 原势力 ashina 并入：同一政权（延续/殖民地/汗族）并成一个势力
@@ -3640,13 +3690,13 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         // 🔴 [2026-11-05 主人令「颉利可汗归突厥、据点定燕然、删掉挂唐的重复条目」] 唯一身份：东突厥颉利可汗，据燕然山（bf_yanran，MONGOL 文化）；此前同一人还挂在 tang 数组下、且本条缺据点，今合并为一条
         { generalId: 'tujue_xielikehan', factionId: 'tujue', cityId: 'city_karakorum', generalName: '颉利可汗', portrait: '/assets/MONGOL/tujue_xielikehan.webp', eliteName: '附离骑', eliteTier: 4 },
     
-        { generalId: 'tujue_gen_23', factionId: 'tujue', cityId: 'city_suiye', generalName: '室点密', portrait: '/assets/MONGOL/tujue_gen_23.webp', eliteName: '突厥中军精骑', eliteTier: 3 },
+        { generalId: 'tujue_gen_23', factionId: 'tujue', cityId: 'city_talas', generalName: '室点密', portrait: '/assets/MONGOL/tujue_gen_23.webp', eliteName: '西突厥铁骑', eliteTier: 1 },
         { generalId: 'tujue_gen_428', factionId: 'tujue', cityId: 'city_karakorum', generalName: '阿史那摄图', portrait: '/assets/MONGOL/tujue_gen_428.webp', eliteName: '突厥征战锐卒', eliteTier: 4 },
-        { generalId: 'tujue_gen_432', factionId: 'tujue', cityId: 'city_suiye', generalName: '阿史那玷厥', portrait: '/assets/MONGOL/tujue_gen_432.webp', eliteName: '突厥中军精骑', eliteTier: 3 },
-        { generalId: 'tujue_gen_438', factionId: 'tujue', cityId: 'city_karakorum', generalName: '阿史那咄吉世', portrait: '/assets/MONGOL/tujue_gen_438.webp', eliteName: '突厥中军精骑', eliteTier: 3 },
+        { generalId: 'tujue_gen_432', factionId: 'tujue', cityId: 'city_talas', generalName: '阿史那玷厥', portrait: '/assets/MONGOL/tujue_gen_432.webp', eliteName: '达头设精骑', eliteTier: 2 },
+        { generalId: 'tujue_gen_438', factionId: 'tujue', cityId: 'city_karakorum', generalName: '阿史那咄吉世', portrait: '/assets/MONGOL/tujue_gen_438.webp', eliteName: '东突厥控弦', eliteTier: 2 },
         { generalId: 'tujue_gen_450', factionId: 'tujue', cityId: 'city_fuhai', generalName: '阿史那斛勃', portrait: '/assets/MONGOL/tujue_gen_450.webp', eliteName: '突厥征战锐卒', eliteTier: 4 },
         { generalId: 'tujue_gen_460', factionId: 'tujue', cityId: 'city_guihua', generalName: '阿史那泥熟匐', portrait: '/assets/MONGOL/tujue_gen_460.webp', eliteName: '突厥征战锐卒', eliteTier: 4 },
-        { generalId: 'tujue_gen_462', factionId: 'tujue', cityId: 'city_saiyinsanda', generalName: '默啜', portrait: '/assets/MONGOL/tujue_gen_462.webp', eliteName: '突厥中军精骑', eliteTier: 3 },
+        { generalId: 'tujue_gen_462', factionId: 'tujue', cityId: 'city_heishacheng', generalName: '默啜', portrait: '/assets/MONGOL/tujue_gen_462.webp', eliteName: '默啜精骑', eliteTier: 2 },
         { generalId: 'tujue_gen_476', factionId: 'tujue', cityId: 'city_hangai', generalName: '同俄特勤', portrait: '/assets/MONGOL/tujue_gen_476.webp', eliteName: '突厥征战锐卒', eliteTier: 4 },
     ],
 
@@ -3664,7 +3714,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'kaerka_abadaihan', cityId: 'city_duluohe', generalName: '阿巴岱', portrait: '/assets/MONGOL/kaerka_abadaihan.webp', eliteName: '喀尔喀骑手', eliteTier: 4 },
         { generalId: 'tushetu_tuxietuhan', factionId: 'kaerka', cityId: 'city_kulun', generalName: '衮布', portrait: '/assets/MONGOL/tushetu_tuxietuhan.webp', eliteName: '喀尔喀骑手', eliteTier: 4 },
 
-        { generalId: 'zhasaketu_zhasakesubadi', factionId: 'kaerka', cityId: 'city_wuliyasutai', generalName: '素巴第', portrait: '/assets/MONGOL/zhasaketu_zhasakesubadi.webp', eliteName: '喀尔喀骑手', eliteTier: 4 },
+        { generalId: 'zhasaketu_zhasakesubadi', factionId: 'kaerka', cityId: 'city_temermen', generalName: '素巴第', portrait: '/assets/MONGOL/zhasaketu_zhasakesubadi.webp', eliteName: '喀尔喀骑手', eliteTier: 4 },
 
         { generalId: 'tumengken_tumengken', factionId: 'kaerka', cityId: 'city_baidalik', generalName: '图蒙肯', portrait: '/assets/MONGOL/tumengken_tumengken.webp', eliteName: '喀尔喀骑手', eliteTier: 4 },
 
@@ -3679,17 +3729,17 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     ongut: { generalId: 'ongut_alawusi', cityId: 'city_jingzhou', generalName: '阿剌兀思', portrait: '/assets/XIANBEI/ongut_alawusi.webp', eliteName: '汪古骑手', eliteTier: 4 },
 
     rouran: [
-        { generalId: 'rouran_doulun', factionId: 'rouran', cityId: 'city_saierwusu', generalName: '豆仑可汗', portrait: '/assets/MONGOL/rouran_doulun.webp', eliteName: '柔然汗庭铁骑', eliteTier: 3 },
+        { generalId: 'rouran_doulun', factionId: 'rouran', cityId: 'city_yanran_stone', generalName: '豆仑可汗', portrait: '/assets/MONGOL/rouran_doulun.webp', eliteName: '柔然汗庭铁骑', eliteTier: 3 },
 
-        { generalId: 'rouran_shelun', cityId: 'city_saierwusu', generalName: '社仑', portrait: '/assets/MONGOL/rouran_shelun.webp', eliteName: '柔然骑手', eliteTier: 4 },
+        { generalId: 'rouran_shelun', cityId: 'city_yanran_stone', generalName: '社仑', portrait: '/assets/MONGOL/rouran_shelun.webp', eliteName: '柔然骑手', eliteTier: 4 },
 
         // 🔴 [2026-10-20 经典战规则] 阿那瓌＝柔然末代可汗（552 被突厥土门击败自杀）→ 赛尔乌苏·柔然；普将；立绘留空
 
         //    军团按「武将时代×据点文化」：MONGOL×封建＝封建时代突厥军团
 
-        { generalId: 'rouran_anagui', cityId: 'city_saierwusu', generalName: '阿那瓌', portrait: '/assets/MONGOL/rouran_anagui.webp', eliteName: '柔然骑手', eliteTier: 4 },
+        { generalId: 'rouran_anagui', cityId: 'city_yanran_stone', generalName: '阿那瓌', portrait: '/assets/MONGOL/rouran_anagui.webp', eliteName: '柔然骑手', eliteTier: 4 },
 
-        { generalId: 'yujiulu_yujiulv', factionId: 'rouran', cityId: 'city_ruoshui', generalName: '郁久闾大檀', portrait: '/assets/MONGOL/yujiulu_yujiulv.webp', eliteName: '柔然骑手', eliteTier: 4 },
+        { generalId: 'yujiulu_yujiulv', factionId: 'rouran', cityId: 'city_ruoshui', generalName: '郁久闾大檀', portrait: '/assets/XIANBEI/yujiulu_yujiulv.webp', eliteName: '柔然骑手', eliteTier: 4 },
 
     
         { generalId: 'rouran_gen_390', factionId: 'rouran', cityId: 'city_hanhai', generalName: '郁久闾吐贺真', portrait: '/assets/MONGOL/rouran_gen_390.webp', eliteName: '柔然征战锐卒', eliteTier: 4 },
@@ -3700,6 +3750,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     //    四闸：亲统决断无载／史载实胜无／格局分量小国之王／对阵有名无 → 普将。立绘留空。
     chagatai: [
         { generalId: 'chagatai_gouju', factionId: 'chagatai', cityId: 'city_bieshibali', generalName: '姑句', portrait: '/assets/WESTERN/chagatai_gouju.webp', eliteName: '车师锐骑', eliteTier: 4 },
+        { generalId: 'chagatai_chexie', factionId: 'chagatai', cityId: 'city_gaochangcheng', generalName: '车歇', portrait: '/assets/WESTERN/chagatai_chexie.webp', eliteName: '车师前部劲卒', eliteTier: 4 },   // 🔴 [2026-12-24 晋级赛补第五将] 车伊洛之子，留守抗沮渠安周
+        { generalId: 'chagatai_cheyiluo', factionId: 'chagatai', cityId: 'city_gaochangcheng', generalName: '车伊洛', portrait: '/assets/WESTERN/chagatai_cheyiluo.webp', eliteName: '车师前部劲卒', eliteTier: 4 },   // 🔴 [2026-12-24 晋级赛补第五将] 车师前部王，破沮渠无讳、焉耆东关七城
         { generalId: 'chagatai_gen_87', factionId: 'chagatai', cityId: 'city_tuokexun', generalName: '乌贵', portrait: '/assets/WESTERN/chagatai_gen_87.webp', eliteName: '车师征战锐卒', eliteTier: 4 },
         { generalId: 'chagatai_gen_190', factionId: 'chagatai', cityId: 'city_bieshibali', generalName: '军就', portrait: '/assets/WESTERN/chagatai_gen_190.webp', eliteName: '车师征战锐卒', eliteTier: 4 },
         { generalId: 'chagatai_shouling', factionId: 'chagatai', cityId: 'city_bieshibali', generalName: '车师主将', portrait: '/assets/WESTERN/chagatai_shouling.webp', eliteName: '车师卫戍锐卒', eliteTier: 4 },
@@ -3736,20 +3788,20 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
     xibo_d: { generalId: 'xibo_d_tubote', cityId: 'city_yili', generalName: '图伯特', portrait: '/assets/NORTHEAST/xibo_d_tubote.webp', eliteName: '锡伯骑兵', eliteTier: 4 },
 
-    zhadalan: { generalId: 'zhadalan_zhamuhe', eliteName: '十三翼', eliteTier: 3, cityId: 'city_wulihong', generalName: '札木合', portrait: '/assets/MONGOL/zhadalan_zhamuhe.webp' }, // 🔴 [2026-11-27 UU28] BB：bf_onon→乌利洪
+    zhadalan: { generalId: 'zhadalan_zhamuhe', eliteName: '十三翼', eliteTier: 3, cityId: 'city_sangguer', generalName: '札木合', portrait: '/assets/MONGOL/zhadalan_zhamuhe.webp' }, // 🔴 [2026-11-27 UU28] BB：bf_onon→乌利洪
 
     zhuerqi: { generalId: 'zhuerqi_sachabieqi', cityId: 'city_sangguer', generalName: '撒察别乞', portrait: '/assets/MONGOL/zhuerqi_sachabieqi.webp', eliteName: '主儿乞骑手', eliteTier: 4 },
 
     bayegu: { generalId: 'bayegu_qulishi', cityId: 'city_baidalik', generalName: '屈利失', portrait: '/assets/MONGOL/bayegu_qulishi.webp', eliteName: '拔野古骑手', eliteTier: 4 }, // 🔴 [2026-11-27 UU28] BB：bf_jiluoshan→拜达里克
 
     zubu: [
-        { generalId: 'zubu_mogusi', cityId: 'city_teerhunjuntai', generalName: '磨古斯', portrait: '/assets/MONGOL/zubu_mogusi.webp', eliteName: '阻卜骑手', eliteTier: 4 },
-        { generalId: 'zubu_shouling', factionId: 'zubu', cityId: 'city_teerhunjuntai', generalName: '阻卜鞑靼首领', portrait: '/assets/MONGOL/zubu_shouling.webp', eliteName: '阻卜卫戍锐卒', eliteTier: 4 },
+        { generalId: 'zubu_mogusi', cityId: 'city_hangai', generalName: '磨古斯', portrait: '/assets/MONGOL/zubu_mogusi.webp', eliteName: '阻卜骑手', eliteTier: 4 },
+        { generalId: 'zubu_shouling', factionId: 'zubu', cityId: 'city_hangai', generalName: '阻卜鞑靼首领', portrait: '/assets/MONGOL/zubu_shouling.webp', eliteName: '阻卜卫戍锐卒', eliteTier: 4 },
     ],
 
     wuzhumuqin: { generalId: 'wuzhumuqin_duoerji', cityId: 'city_wuliyasitai', generalName: '多尔济', portrait: '/assets/XIANBEI/wuzhumuqin_duoerji.webp', eliteName: '乌珠骑手', eliteTier: 4 },
 
-    baidi: { generalId: 'baidi_baidizi', cityId: 'city_jining', generalName: '白狄子', portrait: '/assets/XIANBEI/baidi_baidizi.webp', eliteName: '白狄骑手', eliteTier: 4 },
+    baidi: { generalId: 'baidi_baidizi', cityId: 'city_zhending', generalName: '白狄子', portrait: '/assets/XIANBEI/baidi_baidizi.webp', eliteName: '白狄骑手', eliteTier: 4 },
 
     shiwei: { generalId: 'shiwei_saihou', cityId: 'city_julunbo', generalName: '塞呴', portrait: '/assets/MONGOL/shiwei_saihou.webp', eliteName: '室韦骑手', eliteTier: 4 },
 
@@ -3821,6 +3873,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'keliya_fuduxin', factionId: 'yuchi', cityId: 'city_yutian2', generalName: '伏阇信', portrait: '/assets/WESTERN/keliya_fuduxin.webp', eliteName: '尉迟铁骑', eliteTier: 4 },
 
         { generalId: 'pisha_weichisheng', factionId: 'yuchi', cityId: 'city_yutian2', generalName: '尉迟胜', portrait: '/assets/WESTERN/pisha_weichisheng.webp', eliteName: '毗沙劲骑', eliteTier: 4 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 pisha 块
+        { generalId: 'yuchi_xiumoba', factionId: 'yuchi', cityId: 'city_yutian2', generalName: '休莫霸', portrait: '/assets/WESTERN/yuchi_xiumoba.webp', eliteName: '尉迟铁骑', eliteTier: 4 },   // 东汉永平年间起兵反莎车，广德之叔，见《后汉书·西域传·于阗》。
     ],
 
     // 🔴 [2026-11-07 主人令「建立一个喀喇汗国」] 喀喇汗国（840–1212）各家可汗按史归本势力：
@@ -3839,7 +3892,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
     wusun: [
         { generalId: 'wusun_liejiaomi', cityId: 'city_chigucheng', generalName: '猎骄靡', portrait: '/assets/WESTERN/wusun_liejiaomi.webp', eliteName: '乌孙骑兵', eliteTier: 4 },
-        { generalId: 'wusun_gen_85', factionId: 'wusun', cityId: 'city_chigucheng', generalName: '翁归靡', portrait: '/assets/WESTERN/wusun_gen_85.webp', eliteName: '乌孙中军精骑', eliteTier: 3 },
+        { generalId: 'wusun_gen_85', factionId: 'wusun', cityId: 'city_chigucheng', generalName: '翁归靡', portrait: '/assets/WESTERN/wusun_gen_85.webp', eliteName: '乌孙控弦骑', eliteTier: 2 },
     ],
 
     tujishi: [
@@ -3880,7 +3933,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'danmai_christian_iv', factionId: 'danmai', cityId: 'city_gebenhagen', generalName: '克里斯蒂安四世', portrait: '/assets/DANES/danmai_christian_iv.webp', eliteName: '丹麦长枪兵', eliteTier: 4 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 denmark_norway 块
         { generalId: 'danmai_abusalong', factionId: 'danmai', cityId: 'city_gebenhagen', generalName: '阿布萨隆', portrait: '/assets/DANES/danmai_abusalong.webp', eliteName: '丹麦十字舰队', eliteTier: 2 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 denmark_medieval 块
     
-        { generalId: 'danmai_gen_531', factionId: 'danmai', cityId: 'city_gebenhagen', generalName: '伊瓦尔', portrait: '/assets/DANES/danmai_gen_531.webp', eliteName: '丹麦中军精骑', eliteTier: 3 },
+        { generalId: 'danmai_gen_531', factionId: 'danmai', cityId: 'city_hedeby', generalName: '伊瓦尔', portrait: '/assets/DANES/danmai_gen_531.webp', eliteName: '维京异教军', eliteTier: 1 },
         { generalId: 'danmai_gen_534', factionId: 'danmai', cityId: 'city_oxford', generalName: '巴格塞格', portrait: '/assets/DANES/danmai_gen_534.webp', eliteName: '丹麦征战锐卒', eliteTier: 4 },
         { generalId: 'danmai_gen_536', factionId: 'danmai', cityId: 'city_bruges', generalName: '加拉蒙', portrait: '/assets/DANES/danmai_gen_536.webp', eliteName: '丹麦征战锐卒', eliteTier: 4 },
         { generalId: 'danmai_gen_589', factionId: 'danmai', cityId: 'city_gebenhagen', generalName: '斯韦恩二世', portrait: '/assets/DANES/danmai_gen_589.webp', eliteName: '丹麦征战锐卒', eliteTier: 4 },
@@ -3899,7 +3952,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
         { generalId: 'ruidian_si_biergeyaer', factionId: 'ruidian_si', cityId: 'city_sidedegelmo', generalName: '比尔格雅尔', portrait: '/assets/VIKINGS/ruidian_si_biergeyaer.webp', eliteName: '瑞典三冠卫', eliteTier: 4 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 sweden_medieval 块
     
-        { generalId: 'ruidian_si_gen_716', factionId: 'ruidian_si', cityId: 'city_shiqieqing', generalName: '沃尔德马·弗兰格尔', portrait: '/assets/VIKINGS/ruidian_si_gen_716.webp', eliteName: '瑞典征战锐卒', eliteTier: 4 },
+        { generalId: 'ruidian_si_gen_716', factionId: 'ruidian_si', cityId: 'city_shiqieqing', generalName: '沃尔德马弗兰格尔', portrait: '/assets/VIKINGS/ruidian_si_gen_716.webp', eliteName: '瑞典征战锐卒', eliteTier: 4 },
     ],
 
     kasidiliya: [
@@ -3925,7 +3978,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
         { generalId: 'kasidiliya_sancho', factionId: 'kasidiliya', cityId: 'city_madeli', generalName: '桑丘国王', portrait: '/assets/SPANISH/kasidiliya_sancho.webp', eliteName: '布尔戈斯枪骑', eliteTier: 3 },
 
-        { generalId: 'gen_fernan_gonzalez', factionId: 'kasidiliya', cityId: 'city_burgos', generalName: '费尔南·冈萨雷斯', portrait: '/assets/SPANISH/gen_fernan_gonzalez.webp', eliteName: '伯国骑士', eliteTier: 4 },   // 🔴 [2026-11-05 补将] 卡斯蒂利亚伯爵，以布尔戈斯为都，统一伯国并摆脱莱昂（10 世纪）；普将，待核实实名敌帅胜绩 ｜🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 castile_county 块
+        { generalId: 'gen_fernan_gonzalez', factionId: 'kasidiliya', cityId: 'city_burgos', generalName: '费尔南冈萨雷斯', portrait: '/assets/SPANISH/gen_fernan_gonzalez.webp', eliteName: '伯国骑士', eliteTier: 4 },   // 🔴 [2026-11-05 补将] 卡斯蒂利亚伯爵，以布尔戈斯为都，统一伯国并摆脱莱昂（10 世纪）；普将，待核实实名敌帅胜绩 ｜🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 castile_county 块
     ],
 
     teluoyi: [
@@ -3980,7 +4033,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
         // 公元前328年索格底亚那岩山守帅（当地大贵族起义领袖奥克夏特斯），立绘按铁律留空走回落、待主人亲自放图分配
 
-        { generalId: 'sogdian_aokexiate', cityId: 'city_varaksha', generalName: '奥克夏特斯', portrait: '/assets/CENTRAL_ASIA/sogdian_aokexiate.webp', eliteName: '瓦拉骑兵', eliteTier: 4 },
+        { generalId: 'sogdian_aokexiate', cityId: 'city_suogediyanayan', generalName: '奥克夏特斯', portrait: '/assets/CENTRAL_ASIA/sogdian_aokexiate.webp', eliteName: '瓦拉骑兵', eliteTier: 4 },
 
         { generalId: 'suogediyana_arimazes', factionId: 'sogdian', cityId: 'city_suogediyanayan', generalName: '阿里马泽斯', portrait: '/assets/CENTRAL_ASIA/suogediyana_alimazeshi.webp', eliteName: '索格骑兵', eliteTier: 4 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 suogediyana 块
         { generalId: 'julushi_catanes', factionId: 'sogdian', cityId: 'city_julushicheng', generalName: '卡塔涅斯', portrait: '/assets/CENTRAL_ASIA/julushi_kataniesi.webp', eliteName: '居鲁士骑兵', eliteTier: 4 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 julushi 块
@@ -3990,7 +4043,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     yanda: { generalId: 'yanda_touluoman', cityId: 'city_huoguocheng', generalName: '头罗曼', portrait: '/assets/CENTRAL_ASIA/yanda_touluoman.webp', eliteName: '阿尔洪骑兵', eliteTier: 4 },
 
     yada: [
-        { generalId: 'yada_ahexiong', cityId: 'city_xiwanjin', generalName: '阿赫雄', portrait: '/assets/CENTRAL_ASIA/yada_ahexiong.webp', eliteName: '嚈哒滑国铁骑', eliteTier: 2 },
+        { generalId: 'yada_ahexiong', cityId: 'city_lanshi', generalName: '阿赫雄', portrait: '/assets/CENTRAL_ASIA/yada_ahexiong.webp', eliteName: '嚈哒滑国铁骑', eliteTier: 2 },
         { generalId: 'yada_gen_421', factionId: 'yada', cityId: 'city_bukhara', generalName: '加特法尔', portrait: '/assets/CENTRAL_ASIA/yada_gen_421.webp', eliteName: '嚈哒征战锐卒', eliteTier: 4 },
     ],
 
@@ -4090,6 +4143,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     khoshut: [
         { generalId: 'khoshut_lhasang', factionId: 'khoshut', cityId: 'city_luoxie', generalName: '拉藏', portrait: '/assets/MONGOL/khoshut_lhasang.webp', eliteName: '和硕特骑兵', eliteTier: 4 },   // 🔴 [2026-10-25 按史] 经典战敌将；和硕特末代汗，1717 拉萨城破败死；名字只留本名（去「汗」头衔，同「固始汗」用本名先例）；据点逻些（TIBET）
         { generalId: 'khoshut_gushihan', cityId: 'city_fusicheng', generalName: '图鲁拜琥', portrait: '/assets/MONGOL/khoshut_gushihan.webp', eliteName: '固始汗护教骑', eliteTier: 2 },
+        { generalId: 'khoshut_ochirtu', factionId: 'khoshut', cityId: 'city_yili', generalName: '鄂齐尔图', portrait: '/assets/MONGOL/khoshut_ochirtu.webp', eliteName: '和硕特骑兵', eliteTier: 4 },   // 🔴 [2026-12-24 晋级赛补第五将] 和硕特车臣汗，与噶尔丹交战
         // 🔴 [2026-10-20 经典战规则] 罗卜藏丹津＝和硕特首领（1723 反清，1724 郭密败走）→ 当雄（khoshut 首城，TIBET）；帝国时代卫藏军团；立绘留空
         { generalId: 'gen_lobsang_danjin', cityId: 'city_dangxiong', generalName: '罗卜藏丹津', portrait: '/assets/MONGOL/gen_lobsang_danjin.webp', eliteName: '青海和硕特骑', eliteTier: 3 },
 
@@ -4157,6 +4211,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     dali: [
 
     { generalId: 'dali_gaoliangcheng', factionId: 'dali', cityId: 'city_weichu', generalName: '高量成', portrait: '/assets/BASHU/dali_gaoliangcheng.webp', eliteName: '威楚部曲', eliteTier: 3 },   // 🔴 [2026-11-01 空据点补将] 高氏封地威楚，住德江城，1150 退居威楚府
+    { generalId: 'dali_gaozhisheng', factionId: 'dali', cityId: 'city_weichu', generalName: '高智升', portrait: '/assets/BASHU/dali_gaozhisheng.webp', eliteName: '大理甲士', eliteTier: 4 },   // 🔴 [2026-12-24 晋级赛补第五将] 1063年讨灭杨允贤
         { generalId: 'dali_duansiping', cityId: 'city_dali_city', generalName: '段思平', portrait: '/assets/BASHU/dali_duansiping.webp', eliteName: '大理甲士', eliteTier: 4 },
         { generalId: 'baiman_gaoshengtai', factionId: 'dali', cityId: 'city_dali_city', generalName: '高升泰', portrait: '/assets/BASHU/baiman_gaoshengtai.webp', eliteName: '大理甲士', eliteTier: 4 },
 
@@ -4170,6 +4225,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         // 🔴 [2026-10-20 经典战规则] 莽应里＝东吁王（1593 廓沙拉败于纳黎萱）→ 凯图玛蒂（BURMESE）；帝国时代缅甸军团；立绘留空
         { generalId: 'gen_nanda_bayin', cityId: 'city_bago', generalName: '莽应里', portrait: '/assets/BURMESE/gen_nanda_bayin.webp', eliteName: '东吁金伞象师', eliteTier: 2 },
         { generalId: 'bfe_mingyiswa', factionId: 'dongxu', cityId: 'city_bago', generalName: '明耶苏瓦', portrait: '/assets/BURMESE/bfe_mingyiswa.webp', eliteName: '勃固象兵', eliteTier: 3 },
+        { generalId: 'dongxu_mingyi_nyo', factionId: 'dongxu', cityId: 'city_dongxu_old', generalName: '明吉瑜', portrait: '/assets/BURMESE/dongxu_mingyi_nyo.webp', eliteName: '东吁金伞象师', eliteTier: 2 },   // Mingyi Nyo，东吁奠基者，1510年建凯图玛蒂，拒守阿瓦进攻。
     ],
 
     meitai: { generalId: 'meitai_hagenba', cityId: 'city_kangla', generalName: '哈根巴', portrait: '/assets/BURMESE/meitai_hagenba.webp', eliteName: '曼尼普尔骑兵', eliteTier: 4 },  // 康格拉·曼尼普尔国王
@@ -4213,7 +4269,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'kunming_yi_lucheng', factionId: 'han_d', cityId: 'city_huichuan', generalName: '卤承', portrait: '/assets/CENTRAL/kunming_yi_lucheng.webp', eliteName: '白水关益州弩', eliteTier: 3 },
 
     
-        { generalId: 'nanzhao_gen_502', factionId: 'nanzhao', cityId: 'city_dali_city', generalName: '异牟寻', portrait: '/assets/BASHU/nanzhao_gen_502.webp', eliteName: '南诏中军精骑', eliteTier: 3 },
+        { generalId: 'nanzhao_gen_502', factionId: 'nanzhao', cityId: 'city_dali_city', generalName: '异牟寻', portrait: '/assets/BASHU/nanzhao_gen_502.webp', eliteName: '南诏逻苴子', eliteTier: 1 },
     ],
 
     dai: { generalId: 'dai_daoyingmeng', cityId: 'city_mengle', generalName: '刀应勐', portrait: '/assets/BURMESE/dai_daoyingmeng.webp', eliteName: '傣族象兵', eliteTier: 3 },
@@ -4231,23 +4287,25 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'gen_si_lunfa', cityId: 'city_mengmao', generalName: '思伦发', portrait: '/assets/BURMESE/gen_si_lunfa.webp', eliteName: '勐卯象兵', eliteTier: 3 },
 
     
-        { generalId: 'luchuan_gen_671', factionId: 'luchuan', cityId: 'city_guikushan', generalName: '思陆发', portrait: '/assets/BURMESE/luchuan_gen_671.webp', eliteName: '麓川征战锐卒', eliteTier: 4 },
+        { generalId: 'luchuan_gen_671', factionId: 'luchuan', cityId: 'city_mengmao', generalName: '思陆发', portrait: '/assets/BURMESE/luchuan_gen_671.webp', eliteName: '麓川征战锐卒', eliteTier: 4 },
     ],
 
     cuanshi: [
 
         { generalId: 'cuanshi_cuanlongyan', cityId: 'city_weixian2', generalName: '爨龙颜', portrait: '/assets/BASHU/cuanshi_cuanlongyan.webp', eliteName: '爨族弩士', eliteTier: 3 },
+        { generalId: 'cuanshi_acha', factionId: 'cuanshi', cityId: 'city_weixian2', generalName: '阿姹', portrait: '/assets/BASHU/cuanshi_acha.webp', eliteName: '爨族弩士', eliteTier: 3 },   // 🔴 [2026-12-24 晋级赛补第五将] 爨归王妻，走父部乞兵为夫报仇（新唐书作阿乇）
         { generalId: 'wuman_gaipin', factionId: 'cuanshi', cityId: 'city_wumeng', generalName: '盖聘', portrait: '/assets/BASHU/wuman_cuangui.webp', eliteName: '爨族弩士', eliteTier: 3 },
 
         { generalId: 'dian_cuanchongdao', factionId: 'cuanshi', cityId: 'city_tonghai', generalName: '爨崇道', portrait: '/assets/BASHU/dian_cuanchongdao.webp', eliteName: '爨族弩士', eliteTier: 3 },
 
-        { generalId: 'xinggu_cuanxi', factionId: 'cuanshi', cityId: 'city_luoxiong', generalName: '爨习', portrait: '/assets/BASHU/xinggu_cuanxi.webp', eliteName: '爨族弩士', eliteTier: 3 },
+        { generalId: 'xinggu_cuanxi', factionId: 'cuanshi', cityId: 'city_tuodongcheng', generalName: '爨习', portrait: '/assets/BASHU/xinggu_cuanxi.webp', eliteName: '爨族弩士', eliteTier: 3 },
 
     ],
 
     champa: [
 
         { generalId: 'champa_zhipenge', cityId: 'city_myson', generalName: '制蓬峨', portrait: '/assets/KHMER/champa_zhipenge.webp', eliteName: '占城破越象师', eliteTier: 2 },   // 精锐拆分（2026-11-07）：原与真腊阇耶跋摩共用「高棉战象」，占婆（占族）与真腊（高棉族）不同民族，不许共用同一番号
+        { generalId: 'champa_fanwen', factionId: 'champa', cityId: 'city_xianglin', generalName: '范文', portrait: '/assets/KHMER/champa_fanwen.webp', eliteName: '林邑重甲象兵', eliteTier: 3 },   // 🔴 [2026-12-24 晋级赛补第五将] 347年攻取日南
 
         // 🔴 [2026-10-20 经典战规则] 阇耶因陀罗跋摩四世＝占婆王（1181 洞里萨湖水战败于阇耶跋摩七世）→ 美山·占婆；普将；封建×高棉＝封建时代高棉军团；立绘留空
 
@@ -4317,7 +4375,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
     xiou: [
         { generalId: 'xiou_yixusong', cityId: 'city_bushan', generalName: '译吁宋', portrait: '/assets/HUGUANG/xiou_yixusong.webp', eliteName: '西瓯劲卒', eliteTier: 4 },
-        { generalId: 'bfe3_16', cityId: 'city_bushan', generalName: '桀骏', portrait: '/assets/HUGUANG/bfe3_16.webp', eliteName: '西瓯劲卒', eliteTier: 4 },
+        { generalId: 'bfe3_16', cityId: 'city_bushan', generalName: '桀骏', portrait: '/assets/HUGUANG/bfe3_16.webp', legionName: '先秦军团', eliteName: '西瓯劲卒', eliteTier: 4 },
         { generalId: 'xiou_qushuai', factionId: 'xiou', cityId: 'city_panyu', generalName: '百越渠帅', portrait: '/assets/HUGUANG/xiou_qushuai.webp', eliteName: '西瓯劲卒', eliteTier: 4 },   // [2026-11-18 编年史补将] 泛指：前214年岭南百越部族首领
     ],
 
@@ -4325,10 +4383,10 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
     chen: [
         { generalId: 'chen_chenbaxian', cityId: 'city_nanjing', generalName: '陈霸先', portrait: '/assets/JIANGNAN/chen_chenbaxian.webp', eliteName: '建康台城锐师', eliteTier: 1 },
-        { generalId: 'chen_gen_422', factionId: 'chen', cityId: 'city_nanjing', generalName: '吴明彻', portrait: '/assets/JIANGNAN/chen_gen_422.webp', eliteName: '陈国中军精骑', eliteTier: 3 },
+        { generalId: 'chen_gen_422', factionId: 'chen', cityId: 'city_nanjing', generalName: '吴明彻', portrait: '/assets/JIANGNAN/chen_gen_422.webp', eliteName: '南陈北伐军', eliteTier: 2 },
         { generalId: 'chen_gen_423', factionId: 'chen', cityId: 'city_nanjing', generalName: '樊毅', portrait: '/assets/JIANGNAN/chen_gen_423.webp', eliteName: '陈国征战锐卒', eliteTier: 4 },
         { generalId: 'chen_gen_427', factionId: 'chen', cityId: 'city_nanjing', generalName: '淳于量', portrait: '/assets/JIANGNAN/chen_gen_427.webp', eliteName: '陈国征战锐卒', eliteTier: 4 },
-        { generalId: 'chen_gen_431', factionId: 'chen', cityId: 'city_nanjing', generalName: '萧摩诃', portrait: '/assets/JIANGNAN/chen_gen_431.webp', eliteName: '陈国中军精骑', eliteTier: 3 },
+        { generalId: 'chen_gen_431', factionId: 'chen', cityId: 'city_nanjing', generalName: '萧摩诃', portrait: '/assets/JIANGNAN/chen_gen_431.webp', eliteName: '宿卫铁骑', eliteTier: 2 },
     ],
 
     luodian: [
@@ -4345,7 +4403,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
         { generalId: 'taiping_yangxiuqing', factionId: 'taiping', cityId: 'city_yongan', generalName: '杨秀清', portrait: '/assets/JIANGNAN/taiping_yangxiuqing.webp', eliteName: '天京东王亲卫', eliteTier: 3 },   // 1851 永安建制封东王、掌军政（居住永安）
     
-        { generalId: 'taiping_gen_734', factionId: 'taiping', cityId: 'city_wancheng', generalName: '陈玉成', portrait: '/assets/JIANGNAN/taiping_gen_734.webp', eliteName: '太平中军精骑', eliteTier: 3 },
+        { generalId: 'taiping_gen_734', factionId: 'taiping', cityId: 'city_wancheng', generalName: '陈玉成', portrait: '/assets/JIANGNAN/taiping_gen_734.webp', eliteName: '英王童子军', eliteTier: 2 },
         { generalId: 'taiping_gen_736', factionId: 'taiping', cityId: 'city_wancheng', generalName: '叶芸来', portrait: '/assets/JIANGNAN/taiping_gen_736.webp', eliteName: '太平中军精骑', eliteTier: 3 },
     ],
 
@@ -4392,6 +4450,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     chenghan: [
 
         { generalId: 'chenghan_lite', cityId: 'city_mianzhuguan', generalName: '李特', portrait: '/assets/BASHU/chenghan_lite.webp', eliteName: '巴氐义从', eliteTier: 3 },
+        { generalId: 'chenghan_lixiong', factionId: 'chenghan', cityId: 'city_chengdu', generalName: '李雄', portrait: '/assets/BASHU/chenghan_lixiong.webp', eliteName: '巴氐义从', eliteTier: 3 },   // 🔴 [2026-12-24 晋级赛补第五将] 304年逐罗尚取成都
         { generalId: 'liao_houhongyuan', factionId: 'chenghan', cityId: 'city_jiangyang', generalName: '侯弘远', portrait: '/assets/BASHU/liao_houhongyuan.webp', eliteName: '成汉弩士', eliteTier: 3 },
 
         { generalId: 'qingyi_fanchangsheng', factionId: 'chenghan', cityId: 'city_chengdu', generalName: '范长生', portrait: '/assets/BASHU/qingyi_fanchangsheng.webp', eliteName: '青城道众', eliteTier: 4 },
@@ -4462,17 +4521,17 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     dangxiang: [
 
         { generalId: 'dangxiang_liyuanhao', cityId: 'city_xingqingfu2', generalName: '李元昊', portrait: '/assets/HEXI/dangxiang_liyuanhao.webp', eliteName: '铁鹞子', eliteTier: 0 },
-        { generalId: 'yeli_yeliwangrong', factionId: 'dangxiang', cityId: 'city_keyimen', generalName: '野利旺荣', portrait: '/assets/HEXI/yeli_yeliwangrong.webp', eliteName: '六班直', eliteTier: 2 },
+        { generalId: 'yeli_yeliwangrong', factionId: 'dangxiang', cityId: 'city_xingqingfu2', generalName: '野利旺荣', portrait: '/assets/HEXI/yeli_yeliwangrong.webp', eliteName: '六班直', eliteTier: 2 },
 
         { generalId: 'yingli_jilasiyi', factionId: 'dangxiang', cityId: 'city_mingsha', generalName: '籍辣思义', portrait: '/assets/HEXI/yingli_jilasiyi.webp', eliteName: '擒生军', eliteTier: 4 },
 
-        { generalId: 'xiazhou_lijiqian', cityId: 'city_jingbianbao', generalName: '李继迁', portrait: '/assets/HEXI/xiazhou_lijiqian.webp', factionId: 'dangxiang', eliteName: '六班直', eliteTier: 2 },   // 按史：李继迁生于银州无定河畔（今陕西靖边境，库里靖边堡），由此起兵抗宋建夏（《宋史·夏国传》）；回乐专归唐朔方军，不与唐将混居,
+        { generalId: 'xiazhou_lijiqian', cityId: 'city_tongwancheng', generalName: '李继迁', portrait: '/assets/HEXI/xiazhou_lijiqian.webp', factionId: 'dangxiang', eliteName: '六班直', eliteTier: 2 },   // 按史：李继迁生于银州无定河畔（今陕西靖边境，库里靖边堡），由此起兵抗宋建夏（《宋史·夏国传》）；回乐专归唐朔方军，不与唐将混居,
 
     
         { generalId: 'dangxiang_gen_579', factionId: 'dangxiang', cityId: 'city_xingqingfu2', generalName: '没藏讹庞', portrait: '/assets/HEXI/dangxiang_gen_579.webp', eliteName: '大夏中军精骑', eliteTier: 3 },
-        { generalId: 'dangxiang_gen_596', factionId: 'dangxiang', cityId: 'city_xingqingfu2', generalName: '梁太后', portrait: '/assets/HEXI/dangxiang_gen_596.webp', eliteName: '大夏中军精骑', eliteTier: 3 },
+        { generalId: 'dangxiang_gen_596', factionId: 'dangxiang', cityId: 'city_xingqingfu2', generalName: '梁太后', portrait: '/assets/HEXI/dangxiang_gen_596.webp', eliteName: '西夏擒生军', eliteTier: 2 },
         { generalId: 'dangxiang_gen_597', factionId: 'dangxiang', cityId: 'city_xingqingfu2', generalName: '梁乙逋', portrait: '/assets/HEXI/dangxiang_gen_597.webp', eliteName: '大夏中军精骑', eliteTier: 3 },
-        { generalId: 'dangxiang_gen_601', factionId: 'dangxiang', cityId: 'city_xingqingfu2', generalName: '李察哥', portrait: '/assets/HEXI/dangxiang_gen_601.webp', eliteName: '大夏中军精骑', eliteTier: 3 },
+        { generalId: 'dangxiang_gen_601', factionId: 'dangxiang', cityId: 'city_xingqingfu2', generalName: '李察哥', portrait: '/assets/HEXI/dangxiang_gen_601.webp', eliteName: '铁鹞子骑', eliteTier: 1 },
         { generalId: 'dangxiang_gen_622', factionId: 'dangxiang', cityId: 'city_xingqingfu2', generalName: '李睍', portrait: '/assets/HEXI/dangxiang_gen_622.webp', eliteName: '大夏征战锐卒', eliteTier: 4 },
     ],
 
@@ -4496,19 +4555,38 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'bfe_ren_guang', eliteName: '信都郡材官', eliteTier: 3, cityId: 'city_xindu', generalName: '任光', portrait: '/assets/CENTRAL/bfe_ren_guang.webp', factionId: 'han_d' },
     ],
 
+    zhao_shi: [
+        { generalId: 'zhao_shi_kongqing', factionId: 'zhao_shi', cityId: 'city_linqiu', generalName: '孔青', portrait: '/assets/WEI/zhao_shi_kongqing.webp', legionName: '先秦军团', eliteName: '赵军锐士', eliteTier: 4 },
+        { generalId: 'zhao_shi_zhaoxiangzi', factionId: 'zhao_shi', cityId: 'city_taiyuan', generalName: '赵襄子', portrait: '/assets/WEI/zhao_shi_zhaoxiangzi.webp', legionName: '先秦军团', eliteName: '晋阳守军', eliteTier: 2 },
+    ],
+    wei_shi: [
+        { generalId: 'wei_leyang', factionId: 'wei_shi', cityId: 'city_hedong', generalName: '乐羊', portrait: '/assets/WEI/wei_leyang.webp', legionName: '先秦军团', eliteName: '魏军锐卒', eliteTier: 2 },
+    ],
     jin: [
+        { generalId: 'jin_zhiyao', factionId: 'jin', cityId: 'city_yuxian_sx', generalName: '知瑶', portrait: '/assets/WEI/jin_zhiyao.webp', legionName: '先秦军团', eliteName: '晋国甲士', eliteTier: 4 },
         { generalId: 'jin_xianzhen', cityId: 'city_quwo', generalName: '先轸', portrait: '/assets/WEI/jin_xianzhen.webp' , legionName: '先秦军团', eliteName: '晋三锐军', eliteTier: 1 },
+        { generalId: 'jin_xike', factionId: 'jin', cityId: 'city_quwo', generalName: '郤克', portrait: '/assets/WEI/jin_xike.webp', legionName: '先秦军团', eliteName: '郤氏戎车', eliteTier: 3 },   // 🔴 [2026-12-24 晋级赛补第五将] 前589年鞌之战统晋军大破齐军
         { generalId: 'bfe2_xun_linfu', cityId: 'city_quwo', generalName: '荀林父', portrait: '/assets/WEI/bfe2_xun_linfu.webp', eliteName: '晋中行氏车徒', eliteTier: 3 },
+        // 🔴 [2026-12-10 世界推演原子] evt_0002 栾盈之乱：栾盈挂曲沃（栾氏封邑）；士匄挂曲沃（绛并曲沃≤50km）
+        { generalId: 'jin_luan_ying', factionId: 'jin', cityId: 'city_quwo', generalName: '栾盈', portrait: '/assets/WEI/jin_luan_ying.webp', legionName: '先秦军团', eliteName: '曲沃甲士', eliteTier: 4 },
+        { generalId: 'jin_shi_gai', factionId: 'jin', cityId: 'city_quwo', generalName: '士匄', portrait: '/assets/WEI/jin_shi_gai.webp', legionName: '先秦军团', eliteName: '晋中军徒', eliteTier: 3 },
 
         { generalId: 'yangshe_yangshezhi', factionId: 'jin', cityId: 'city_tongdi', generalName: '羊舌职', portrait: '/assets/WEI/yangshe_yangshezhi.webp' , legionName: '先秦军团', eliteName: '晋国甲士', eliteTier: 4 },
 
         // 🔴 [2026-10-25 主人令] 西晋（与春秋晋同势力）非先秦武将：不跟「先秦军团」指针，按格位取古典军团
-        { generalId: 'bfe_wangyan', factionId: 'dongjin', cityId: 'city_luoyang', generalName: '王衍', portrait: '/assets/JIANGNAN/bfe_wangyan.webp', eliteName: '晋廷禁军', eliteTier: 4 },
+
     ],
 
     chimei: { generalId: 'chimei_fanchong', cityId: 'city_ju', generalName: '樊崇', portrait: '/assets/CENTRAL/chimei_fanchong.webp', eliteName: '赤眉骑兵', eliteTier: 4 },
 
+    song_guo: [
+        { generalId: 'song_guo_songwangyan', factionId: 'song_guo', cityId: 'city_shangqiu', generalName: '宋王偃', portrait: '/assets/CENTRAL/song_guo_songwangyan.webp', legionName: '先秦军团', eliteName: '宋国甲士', eliteTier: 4 },
+    ],
     qi: [   // 🔴 [2026-11-26] 田齐先秦武将一律手写先秦军团（势力指针本已是先秦；张步/公孙五楼/太史慈非先秦，不写）
+        { generalId: 'qi_hannie', factionId: 'qi', cityId: 'city_liaocheng', generalName: '韩聂', portrait: '/assets/CENTRAL/qi_hannie.webp', legionName: '先秦军团', eliteName: '齐国甲士', eliteTier: 4 },
+        { generalId: 'qi_wujiang', factionId: 'qi', cityId: 'city_linqing', generalName: '田齐武将', portrait: '/assets/CENTRAL/qi_wujiang.webp', legionName: '先秦军团', eliteName: '齐国甲士', eliteTier: 4 },
+        { generalId: 'qi_kuangzhang', factionId: 'qi', cityId: 'city_linqing', generalName: '匡章', portrait: '/assets/CENTRAL/qi_kuangzhang.webp', legionName: '先秦军团', eliteName: '齐技击', eliteTier: 2 },
+        { generalId: 'qi_shenfu', factionId: 'qi', cityId: 'city_qixuzhou', generalName: '申缚', portrait: '/assets/CENTRAL/qi_shenfu.webp', legionName: '先秦军团', eliteName: '齐国甲士', eliteTier: 4 },
         { generalId: 'qi_tianji', factionId: 'qi', cityId: 'city_linzi', generalName: '田忌', portrait: '/assets/CENTRAL/qi_tianji.webp', legionName: '先秦军团', eliteName: '齐技击', eliteTier: 2 },   // 🔴 [2026-10-25 按史] 经典战敌将；齐主将，前341 马陵之战；据点临淄（CENTRAL）；库已有孙膑为军师，敌将取主帅田忌（敌方主帅口径更硬）；用势力精锐齐之技击
         { generalId: 'bfe3_58', factionId: 'qi_zhangbu', cityId: 'city_linzi', generalName: '张步', portrait: '/assets/CENTRAL/bfe3_58.webp', eliteName: '齐地部曲', eliteTier: 4 },
 
@@ -4558,11 +4636,14 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     yun: { generalId: 'yun_wuli', cityId: 'city_lushi', generalName: '吾离', portrait: '/assets/HEXI/yun_wuli.webp' , legionName: '先秦军团', eliteName: '允戎骑兵', eliteTier: 4 },
 
     han: [
+        { generalId: 'bfe_cb_wei_1', factionId: 'han', cityId: 'city_zhiguan', generalName: '公孙喜', portrait: '/assets/WEI/bfe_cb_wei_1.webp', legionName: '先秦军团', eliteName: '韩国甲士', eliteTier: 4 },
+        { generalId: 'han_hanju', factionId: 'han', cityId: 'city_xinzheng', generalName: '韩举', portrait: '/assets/WEI/han_hanju.webp', eliteName: '韩国甲士', eliteTier: 4 },   // 🔴 [2026-12-24 晋级赛补第五将] 韩将，前325年领兵与齐魏交战
+        { generalId: 'han_wujiang', factionId: 'han', cityId: 'city_mianchi', generalName: '韩国武将', portrait: '/assets/CENTRAL/han_wujiang.webp', legionName: '先秦军团', eliteName: '韩国甲士', eliteTier: 4 },
         { generalId: 'han_baoyuan', cityId: 'city_xinzheng', generalName: '暴鸢', portrait: '/assets/CENTRAL/han_baoyuan.webp', eliteName: '韩国劲弩', eliteTier: 4 },
         { generalId: 'han_fengting', factionId: 'han', cityId: 'city_shangdang', generalName: '冯亭', portrait: '/assets/CENTRAL/han_fengting.webp', eliteName: '上党守军', eliteTier: 4 },   // 韩上党郡守：前262 秦取野王、上党道绝，他以郡献赵，引发长平之战（镇守上党）
         { generalId: 'han_xincheng_shoujiang', factionId: 'han', cityId: 'city_luoyang', generalName: '韩新城守将', portrait: '/assets/CENTRAL/han_xincheng_shoujiang.webp', eliteName: '上党守军', eliteTier: 4 },   // [2026-11-18 编年史补将] 泛指：前294年伊洛新城守将
         { generalId: 'han_nanyang_shoujiang', factionId: 'han', cityId: 'city_xinzheng', generalName: '韩南阳守将', portrait: '/assets/CENTRAL/han_nanyang_shoujiang.webp', eliteName: '上党守军', eliteTier: 4 },   // [2026-11-18 编年史补将] 泛指：前263年太行南阳守将
-        { generalId: 'han_wangan', factionId: 'han', cityId: 'city_xinzheng', generalName: '韩王安', portrait: '/assets/CENTRAL/han_wangan.webp', eliteName: '上党守军', eliteTier: 4 },   // [2026-11-18 编年史补将] 韩国末代国君，前230年国灭被俘
+        { generalId: 'han_wangan', factionId: 'han', cityId: 'city_xinzheng', generalName: '韩王安', portrait: '/assets/CENTRAL/han_wangan.webp', legionName: '先秦军团', eliteName: '上党守军', eliteTier: 4 },   // [2026-11-18 编年史补将] 韩国末代国君，前230年国灭被俘
     ],
 
     bailian: { generalId: 'bailian_wangconger', cityId: 'city_junzhou', generalName: '王聪儿', portrait: '/assets/HUGUANG/bailian_wangconger.webp', eliteName: '白莲义兵', eliteTier: 4 },
@@ -4595,6 +4676,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
     gongsun_d: [
         { generalId: 'gongsun_d_gongsundu', cityId: 'city_liaoyang', generalName: '公孙度', portrait: '/assets/WEI/gongsun_d_gongsundu.webp', eliteName: '襄平骑兵', eliteTier: 4 },
+        { generalId: 'gongsun_d_gongsunkang', factionId: 'gongsun_d', cityId: 'city_liaoyang', generalName: '公孙康', portrait: '/assets/WEI/gongsun_d_gongsunkang.webp', eliteName: '辽东襄平劲旅', eliteTier: 3 },   // 🔴 [2026-12-24 晋级赛补第五将] 建安年间出兵破高句丽
         { generalId: 'gen_yang_hao', factionId: 'ming_d', cityId: 'city_liaoyang', generalName: '杨镐', portrait: '/assets/WEI/gen_yang_hao.webp', eliteName: '明军铁骑', eliteTier: 3 },
         { generalId: 'liao_d_xiaopaiya', factionId: 'liao_d', cityId: 'city_linhuang', generalName: '萧排押', portrait: '/assets/XIANBEI/liao_d_xiaopaiya.webp', eliteName: '皮室军', eliteTier: 4 },
     
@@ -4612,9 +4694,9 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'liao_d_handewei', factionId: 'liao_d', cityId: 'city_datong', generalName: '韩德威', portrait: '/assets/XIANBEI/liao_d_handewei.webp', eliteName: '大辽骑兵', eliteTier: 4 },
         { generalId: 'bfe_yangyu', factionId: 'tuoba', cityId: 'city_luoyang', generalName: '杨昱', portrait: '/assets/WEI/bfe_yangyu.webp', eliteName: '荥阳戍卒', eliteTier: 4 },
     
-        { generalId: 'tuoba_gen_22', factionId: 'tuoba', cityId: 'city_datong', generalName: '拓跋焘', portrait: '/assets/WEI/tuoba_gen_22.webp', eliteName: '拓跋中军精骑', eliteTier: 3 },
-        { generalId: 'tuoba_gen_376', factionId: 'tuoba', cityId: 'city_anyang', generalName: '奚斤', portrait: '/assets/WEI/tuoba_gen_376.webp', eliteName: '拓跋中军精骑', eliteTier: 3 },
-        { generalId: 'tuoba_gen_380', factionId: 'tuoba', cityId: 'city_changan', generalName: '安颉', portrait: '/assets/WEI/tuoba_gen_380.webp', eliteName: '拓跋中军精骑', eliteTier: 3 },
+        { generalId: 'tuoba_gen_22', factionId: 'tuoba', cityId: 'city_datong', generalName: '拓跋焘', portrait: '/assets/WEI/tuoba_gen_22.webp', eliteName: '拓跋铁骑', eliteTier: 1 },
+        { generalId: 'tuoba_gen_376', factionId: 'tuoba', cityId: 'city_anyang', generalName: '奚斤', portrait: '/assets/WEI/tuoba_gen_376.webp', eliteName: '魏军羽林', eliteTier: 2 },
+        { generalId: 'tuoba_gen_380', factionId: 'tuoba', cityId: 'city_changan', generalName: '安颉', portrait: '/assets/WEI/tuoba_gen_380.webp', eliteName: '河洛铁骑', eliteTier: 2 },
         { generalId: 'tuoba_gen_383', factionId: 'tuoba', cityId: 'city_datong', generalName: '古弼', portrait: '/assets/WEI/tuoba_gen_383.webp', eliteName: '拓跋中军精骑', eliteTier: 3 },
         { generalId: 'tuoba_gen_386', factionId: 'tuoba', cityId: 'city_wuwei', generalName: '拓跋洁', portrait: '/assets/WEI/tuoba_gen_386.webp', eliteName: '拓跋征战锐卒', eliteTier: 4 },
         { generalId: 'tuoba_gen_389', factionId: 'tuoba', cityId: 'city_changan', generalName: '拓跋纥', portrait: '/assets/WEI/tuoba_gen_389.webp', eliteName: '拓跋征战锐卒', eliteTier: 4 },
@@ -4625,7 +4707,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'tuoba_gen_411', factionId: 'tuoba', cityId: 'city_zhongshan', generalName: '元融', portrait: '/assets/WEI/tuoba_gen_411.webp', eliteName: '拓跋征战锐卒', eliteTier: 4 },
         { generalId: 'tuoba_gen_412', factionId: 'tuoba', cityId: 'city_luoyang', generalName: '元昭', portrait: '/assets/WEI/tuoba_gen_412.webp', eliteName: '拓跋征战锐卒', eliteTier: 4 },
         { generalId: 'tuoba_gen_413', factionId: 'tuoba', cityId: 'city_longcheng', generalName: '侯莫陈悦', portrait: '/assets/WEI/tuoba_gen_413.webp', eliteName: '拓跋征战锐卒', eliteTier: 4 },
-        { generalId: 'bfe_cb_tuoba_1', factionId: 'tuoba', cityId: 'city_zhaoge', generalName: '叔孙建', portrait: '/assets/WEI/bfe_cb_tuoba_1.webp', eliteName: '拓跋中军精骑', eliteTier: 3 },
+        { generalId: 'bfe_cb_tuoba_1', factionId: 'tuoba', cityId: 'city_zhaoge', generalName: '叔孙建', portrait: '/assets/WEI/bfe_cb_tuoba_1.webp', eliteName: '北魏南征骑', eliteTier: 2 },
     ],
 
     gaoqi_d: [
@@ -4640,7 +4722,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
     
         { generalId: 'gaoqi_d_gen_414', factionId: 'gaoqi_d', cityId: 'city_anyang', generalName: '窦泰', portrait: '/assets/WEI/gaoqi_d_gen_414.webp', eliteName: '高齐征战锐卒', eliteTier: 4 },
-        { generalId: 'gaoqi_d_gen_415', factionId: 'gaoqi_d', cityId: 'city_anyang', generalName: '慕容绍宗', portrait: '/assets/WEI/gaoqi_d_gen_415.webp', eliteName: '高齐中军精骑', eliteTier: 3 },
+        { generalId: 'gaoqi_d_gen_415', factionId: 'gaoqi_d', cityId: 'city_anyang', generalName: '慕容绍宗', portrait: '/assets/WEI/gaoqi_d_gen_415.webp', eliteName: '高齐百保骑', eliteTier: 1 },
         { generalId: 'gaoqi_d_gen_424', factionId: 'gaoqi_d', cityId: 'city_taiyuan', generalName: '高纬', portrait: '/assets/WEI/gaoqi_d_gen_424.webp', eliteName: '高齐征战锐卒', eliteTier: 4 },
         { generalId: 'gaoqi_d_gen_425', factionId: 'gaoqi_d', cityId: 'city_anyang', generalName: '高延宗', portrait: '/assets/WEI/gaoqi_d_gen_425.webp', eliteName: '高齐中军精骑', eliteTier: 3 },
         { generalId: 'gaoqi_d_shouling', factionId: 'gaoqi_d', cityId: 'city_jingzhou2', generalName: '广陵北齐牙城守将', portrait: '/assets/WEI/gaoqi_d_shouling.webp', eliteName: '高齐卫戍锐卒', eliteTier: 4 },
@@ -4657,9 +4739,10 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     ],
 
     yan: [
-        { generalId: 'yan_leyi', cityId: 'city_beijing', generalName: '乐毅', portrait: '/assets/WEI/yan_leyi.webp', eliteName: '昌国下齐锐师', eliteTier: 1 },
-        { generalId: 'bfe_qijie', factionId: 'yan', cityId: 'city_fanyang', generalName: '骑劫', portrait: '/assets/WEI/bfe_qijie.webp', eliteName: '燕国锐士', eliteTier: 4 },
-        { generalId: 'bfe_lifu', factionId: 'yan', cityId: 'city_fanyang', generalName: '栗腹', portrait: '/assets/WEI/bfe_lifu.webp', eliteName: '燕甲锐士', eliteTier: 4 },
+        { generalId: 'yan_wujiang', factionId: 'yan', cityId: 'city_beijing', generalName: '燕国武将', portrait: '/assets/WEI/yan_wujiang.webp', legionName: '先秦军团', eliteName: '燕国锐士', eliteTier: 4 },
+        { generalId: 'yan_leyi', cityId: 'city_beijing', generalName: '乐毅', portrait: '/assets/WEI/yan_leyi.webp', legionName: '先秦军团', eliteName: '昌国下齐锐师', eliteTier: 1 },
+        { generalId: 'bfe_qijie', factionId: 'yan', cityId: 'city_fanyang', generalName: '骑劫', portrait: '/assets/WEI/bfe_qijie.webp', legionName: '先秦军团', eliteName: '燕国锐士', eliteTier: 4 },
+        { generalId: 'bfe_lifu', factionId: 'yan', cityId: 'city_fanyang', generalName: '栗腹', portrait: '/assets/WEI/bfe_lifu.webp', legionName: '先秦军团', eliteName: '燕甲锐士', eliteTier: 4 },
         { generalId: 'yan_taizidan', factionId: 'yan', cityId: 'city_beijing', generalName: '燕太子丹', portrait: '/assets/WEI/yan_taizidan.webp', eliteName: '燕甲锐士', eliteTier: 4 },   // [2026-11-18 编年史补将] 前226年易水抗秦败走衍水
         { generalId: 'yan_wangxi', factionId: 'yan', cityId: 'city_liaoyang', generalName: '燕王喜', portrait: '/assets/WEI/yan_wangxi.webp', eliteName: '燕甲锐士', eliteTier: 4 },   // [2026-11-18 编年史补将] 燕国末代国君，前222年襄平被俘
     ],
@@ -4668,23 +4751,24 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'bfe_dou_jiande', cityId: 'city_handan', generalName: '窦建德', portrait: '/assets/WEI/bfe_dou_jiande.webp', factionId: 'douxia', eliteName: '乐寿山东义军', eliteTier: 3 },   // 🔴 [2026-10-25] 补精锐：夏军为河北州郡戍兵（T4 存在之兵）
         { generalId: 'handong_liuheita', factionId: 'handong', cityId: 'city_handan', generalName: '刘黑闼', portrait: '/assets/WEI/handong_liuheita.webp', eliteName: '汉东守备', eliteTier: 4 },   // 2026-10-25 按史补：汉东王，622 洺水败于李世民，623 被俘杀
 
-        { generalId: 'zhao_lianpo', cityId: 'city_handan', generalName: '廉颇', portrait: '/assets/WEI/zhao_lianpo.webp', eliteName: '赵边骑', eliteTier: 2 },
+        { generalId: 'zhao_lianpo', cityId: 'city_handan', generalName: '廉颇', portrait: '/assets/WEI/zhao_lianpo.webp', legionName: '先秦军团', eliteName: '赵边骑', eliteTier: 2 },
 
         // 🔴 [2026-10-20 经典战规则] 葛荣＝六镇起义河北首领（528 滏口被尔朱荣所擒），称齐帝；据点邯郸（河北）；军团＝盗贼团伙（三级）；立绘留空
 
-        { generalId: 'lingqiu_zhaowuling', factionId: 'zhao', cityId: 'city_handan', generalName: '赵雍', portrait: '/assets/WEI/lingqiu_zhaowuling.webp', eliteName: '赵边骑', eliteTier: 2 },
+        { generalId: 'lingqiu_zhaowuling', factionId: 'zhao', cityId: 'city_handan', generalName: '赵雍', portrait: '/assets/WEI/lingqiu_zhaowuling.webp', legionName: '先秦军团', eliteName: '赵边骑', eliteTier: 2 },
 
         { generalId: 'wuzhou_limu', factionId: 'zhao', cityId: 'city_wuzhousai', generalName: '李牧', portrait: '/assets/CENTRAL/wuzhou_limu.webp', eliteName: '百金之士', eliteTier: 1 },
 
-        { generalId: 'liguo_zhaoshe', factionId: 'zhao', cityId: 'city_handan', generalName: '赵奢', portrait: '/assets/WEI/liguo_zhaoshe.webp', eliteName: '赵边骑', eliteTier: 2 },
+        { generalId: 'liguo_zhaoshe', factionId: 'zhao', cityId: 'city_handan', generalName: '赵奢', portrait: '/assets/WEI/liguo_zhaoshe.webp', legionName: '先秦军团', eliteName: '赵边骑', eliteTier: 2 },
 
         { generalId: 'zhanger', factionId: 'zhao', cityId: 'city_liyang', generalName: '张耳', portrait: '/assets/WEI/zhanger.webp', eliteName: '丛台绝剑', eliteTier: 2 },   // 🔴 [2026-10-25 新增] 前207 守巨鹿数月（项羽救赵解围）；赵相→常山王；普将；据点巨鹿 WEI 文化
-        { generalId: 'zhao_zhaokuo', factionId: 'zhao', cityId: 'city_handan', generalName: '赵括', portrait: '/assets/WEI/zhao_zhaokuo.webp', eliteName: '赵军锐士', eliteTier: 4 },   // 🔴 [2026-11-11 按史补将] 长平之战赵军主将，代廉颇出战，为白起所围，中箭而死（《史记·白起王翦列传》）；经典战当场敌将，普将，立绘留空
+        { generalId: 'zhao_zhaokuo', factionId: 'zhao', cityId: 'city_handan', generalName: '赵括', portrait: '/assets/WEI/zhao_zhaokuo.webp', legionName: '先秦军团', eliteName: '赵军锐士', eliteTier: 4 },   // 🔴 [2026-11-11 按史补将] 长平之战赵军主将，代廉颇出战，为白起所围，中箭而死（《史记·白起王翦列传》）；经典战当场敌将，普将，立绘留空
+        { generalId: 'zhao_zhaosheng', factionId: 'zhao', cityId: 'city_handan', generalName: '赵胜', portrait: '/assets/WEI/zhao_zhaosheng.webp', legionName: '先秦军团', eliteName: '赵军锐士', eliteTier: 4 },   // 平原君赵胜，前258—前257邯郸守城，率敢死士与魏楚援军夹击秦军（02第5389—5394行）
         { generalId: 'zhao_jiayan', factionId: 'zhao', cityId: 'city_handan', generalName: '贾偃', portrait: '/assets/WEI/zhao_jiayan.webp', eliteName: '赵军锐士', eliteTier: 4 },   // [2026-11-18 编年史补将] 赵将，前273年华阳之战败于白起沉卒河中
         { generalId: 'zhao_taiyuan_shoujiang', factionId: 'zhao', cityId: 'city_taiyuan', generalName: '赵太原守将', portrait: '/assets/WEI/zhao_taiyuan_shoujiang.webp', eliteName: '赵军锐士', eliteTier: 4 },   // [2026-11-18 编年史补将] 泛指：前248年蒙骜攻赵晋阳守将
         { generalId: 'zhao_zhangshui_shoujiang', factionId: 'zhao', cityId: 'city_anyang', generalName: '赵漳水守将', portrait: '/assets/WEI/zhao_zhangshui_shoujiang.webp', eliteName: '赵军锐士', eliteTier: 4 },   // [2026-11-18 编年史补将] 泛指：前236年邺与阏与守将
         { generalId: 'zhao_huzhe', factionId: 'zhao', cityId: 'city_handan', generalName: '扈辄', portrait: '/assets/WEI/zhao_huzhe.webp', eliteName: '赵军锐士', eliteTier: 4 },   // [2026-11-18 编年史补将/经典战转正] 赵将，前234年平阳之战败死于桓齮
-        { generalId: 'zhao_zhaocong', factionId: 'zhao', cityId: 'city_handan', generalName: '赵葱', portrait: '/assets/WEI/zhao_zhaocong.webp', eliteName: '赵军锐士', eliteTier: 4 },   // [2026-11-18 编年史补将/经典战转正] 赵代李牧为主将，前228年战死
+        { generalId: 'zhao_zhaocong', factionId: 'zhao', cityId: 'city_handan', generalName: '赵葱', portrait: '/assets/WEI/zhao_zhaocong.webp', legionName: '先秦军团', eliteName: '赵军锐士', eliteTier: 4 },   // [2026-11-18 编年史补将/经典战转正] 赵代李牧为主将，前228年战死
     ],
 
     yang_aner: [
@@ -4709,7 +4793,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'chu_sunfu', factionId: 'sunwu_d', cityId: 'city_luling', generalName: '孙辅', portrait: '/assets/JIANGNAN/chu_sunfu.webp', eliteName: '庐陵平南部曲', eliteTier: 4 },   // 🔴 [2026-11-01 补将] 据点=庐陵（空据点补将）；文化随据点＝JIANGNAN；史据见 docs
         { generalId: 'wu_taohuang', factionId: 'sunwu_d', cityId: 'city_cangwu', generalName: '陶璜', portrait: '/assets/JIANGNAN/wu_taohuang.webp', eliteName: '交州劲卒', eliteTier: 4 },   // 🔴 [2026-11-01 补将] 苍梧太守、后交州牧（《晋朝战争史》：苍梧太守丹阳陶璜等自荆州道逾岭以入交广）；文化随据点＝JIANGNAN
 
-        { generalId: 'sunwu_d_sunquan', cityId: 'city_wuchang', generalName: '孙权', portrait: '/assets/JIANGNAN/sunwu_d_sunquan.webp', eliteName: '解烦兵', eliteTier: 4 },
+        { generalId: 'sunwu_d_sunquan', factionId: 'sunwu_d', cityId: 'city_wuchang', generalName: '孙权', portrait: '/assets/JIANGNAN/sunwu_d_sunquan.webp', eliteName: '解烦兵', eliteTier: 4 },
 
         // 🔴 [2026-10-20 经典战规则] 陈友谅＝陈汉皇帝（1363 鄱阳湖战死，此前围洪都）→ 武昌（JIANGNAN）；天完起义余部，按动乱番号铁律挂盗贼团伙；立绘留空
 
@@ -4719,9 +4803,9 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'yidou_luxun', factionId: 'sunwu_d', cityId: 'city_yiling', generalName: '陆逊', portrait: '/assets/JIANGNAN/yidou_luxun.webp', eliteName: '江东艨艟水师', eliteTier: 1 },
         { generalId: 'yidou_qixin', factionId: 'chen', cityId: 'city_yiling', generalName: '戚昕', portrait: '/assets/JIANGNAN/yidou_qixin.webp' , eliteName: '南陈水师', eliteTier: 4 },   // 🔴 戚昕是南陈狼尾滩水军守将（原配「夷陵奇兵」是三国陆逊的）
 
-        { generalId: 'jiujiang_zhouyu', factionId: 'sunwu_d', cityId: 'city_chaisang', generalName: '周瑜', portrait: '/assets/JIANGNAN/jiujiang_zhouyu.webp', eliteName: '江东艨艟水师', eliteTier: 1 },
+        { generalId: 'jiujiang_zhouyu', factionId: 'jiangdong', cityId: 'city_chaisang', generalName: '周瑜', portrait: '/assets/JIANGNAN/jiujiang_zhouyu.webp', eliteName: '江东艨艟水师', eliteTier: 1 },
 
-        { generalId: 'wuwu_d_lvmeng', factionId: 'sunwu_d', cityId: 'city_jingkou', generalName: '吕蒙', portrait: '/assets/JIANGNAN/wuwu_d_lvmeng.webp', eliteName: '白衣渡江锐师', eliteTier: 2 },
+        { generalId: 'wuwu_d_lvmeng', factionId: 'jiangdong', cityId: 'city_jingkou', generalName: '吕蒙', portrait: '/assets/JIANGNAN/wuwu_d_lvmeng.webp', eliteName: '白衣渡江锐师', eliteTier: 2 },
 
         { generalId: 'yue_d_lusu', factionId: 'sunwu_d', cityId: 'city_baling', generalName: '鲁肃', portrait: '/assets/JIANGNAN/yue_d_lusu.webp', eliteName: '解烦兵', eliteTier: 4 },
 
@@ -4729,7 +4813,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     
         { generalId: 'sunwu_d_gen_243', factionId: 'sunwu_d', cityId: 'city_gusu', generalName: '凌统', portrait: '/assets/JIANGNAN/sunwu_d_gen_243.webp', eliteName: '孙吴征战锐卒', eliteTier: 4 },
         { generalId: 'sunwu_d_gen_244', factionId: 'sunwu_d', cityId: 'city_chaisang', generalName: '程普', portrait: '/assets/JIANGNAN/sunwu_d_gen_244.webp', eliteName: '孙吴中军精骑', eliteTier: 3 },
-        { generalId: 'sunwu_d_gen_256', factionId: 'sunwu_d', cityId: 'city_ying', generalName: '朱然', portrait: '/assets/JIANGNAN/sunwu_d_gen_256.webp', eliteName: '孙吴中军精骑', eliteTier: 3 },
+        { generalId: 'sunwu_d_gen_256', factionId: 'sunwu_d', cityId: 'city_ying', generalName: '朱然', portrait: '/assets/JIANGNAN/sunwu_d_gen_256.webp', eliteName: '江东宿卫', eliteTier: 2 },
         { generalId: 'sunwu_d_gen_257', factionId: 'sunwu_d', cityId: 'city_ying', generalName: '潘璋', portrait: '/assets/JIANGNAN/sunwu_d_gen_257.webp', eliteName: '孙吴征战锐卒', eliteTier: 4 },
         { generalId: 'sunwu_d_gen_258', factionId: 'sunwu_d', cityId: 'city_nanjing', generalName: '徐盛', portrait: '/assets/JIANGNAN/sunwu_d_gen_258.webp', eliteName: '孙吴征战锐卒', eliteTier: 4 },
         { generalId: 'sunwu_d_gen_263', factionId: 'sunwu_d', cityId: 'city_wuchang', generalName: '诸葛瑾', portrait: '/assets/JIANGNAN/sunwu_d_gen_263.webp', eliteName: '孙吴征战锐卒', eliteTier: 4 },
@@ -4739,10 +4823,11 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'sunwu_d_gen_317', factionId: 'sunwu_d', cityId: 'city_nanjing', generalName: '孙皓', portrait: '/assets/JIANGNAN/sunwu_d_gen_317.webp', eliteName: '孙吴征战锐卒', eliteTier: 4 },
         { generalId: 'sunwu_d_gen_318', factionId: 'sunwu_d', cityId: 'city_nanjing', generalName: '张悌', portrait: '/assets/JIANGNAN/sunwu_d_gen_318.webp', eliteName: '孙吴征战锐卒', eliteTier: 4 },
         { generalId: 'sunwu_d_gen_319', factionId: 'sunwu_d', cityId: 'city_nanjing', generalName: '沈莹', portrait: '/assets/JIANGNAN/sunwu_d_gen_319.webp', eliteName: '孙吴镇军丙营', eliteTier: 4 },
-        { generalId: 'bfe_cb_sunwu_d_1', factionId: 'sunwu_d', cityId: 'city_jiuzi', generalName: '朱桓', portrait: '/assets/JIANGNAN/bfe_cb_sunwu_d_1.webp', eliteName: '孙吴中军精骑', eliteTier: 3 },
+        { generalId: 'bfe_cb_sunwu_d_1', factionId: 'sunwu_d', cityId: 'city_jiuzi', generalName: '朱桓', portrait: '/assets/JIANGNAN/bfe_cb_sunwu_d_1.webp', eliteName: '东吴锐骑', eliteTier: 2 },
     ],
 
     yue: [
+        { generalId: 'yue_wuqiang', factionId: 'yue', cityId: 'city_gusu', generalName: '无强', portrait: '/assets/JIANGNAN/yue_wuqiang.webp', legionName: '先秦军团', eliteName: '越国甲士', eliteTier: 4 },
         { generalId: 'yue_goujian', cityId: 'city_kuaiji', generalName: '勾践', portrait: '/assets/JIANGNAN/yue_goujian.webp' , legionName: '先秦军团', eliteName: '越王君子营', eliteTier: 1 },
     ],
 
@@ -4759,16 +4844,27 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'huo_songlaosheng', factionId: 'sui', cityId: 'city_lingshiguan', generalName: '宋老生', portrait: '/assets/CENTRAL/huo_songlaosheng.webp', eliteName: '隋朝骁骑', eliteTier: 4 },
 
     
-        { generalId: 'sui_gen_429', factionId: 'sui', cityId: 'city_yangzhou', generalName: '贺若弼', portrait: '/assets/CENTRAL/sui_gen_429.webp', eliteName: '隋国中军精骑', eliteTier: 3 },
-        { generalId: 'sui_gen_430', factionId: 'sui', cityId: 'city_yangzhou', generalName: '韩擒虎', portrait: '/assets/CENTRAL/sui_gen_430.webp', eliteName: '隋国中军精骑', eliteTier: 3 },
-        { generalId: 'sui_gen_433', factionId: 'sui', cityId: 'city_shengle', generalName: '史万岁', portrait: '/assets/CENTRAL/sui_gen_433.webp', eliteName: '隋国中军精骑', eliteTier: 3 },
+        { generalId: 'sui_gen_429', factionId: 'sui', cityId: 'city_yangzhou', generalName: '贺若弼', portrait: '/assets/CENTRAL/sui_gen_429.webp', eliteName: '京口水师', eliteTier: 1 },
+        { generalId: 'sui_gen_430', factionId: 'sui', cityId: 'city_yangzhou', generalName: '韩擒虎', portrait: '/assets/CENTRAL/sui_gen_430.webp', eliteName: '采石精骑', eliteTier: 1 },
+        { generalId: 'sui_gen_433', factionId: 'sui', cityId: 'city_shengle', generalName: '史万岁', portrait: '/assets/CENTRAL/sui_gen_433.webp', eliteName: '隋北征铁骑', eliteTier: 1 },
         { generalId: 'sui_gen_435', factionId: 'sui', cityId: 'city_fanyang', generalName: '杨广', portrait: '/assets/CENTRAL/sui_gen_435.webp', eliteName: '隋国征战锐卒', eliteTier: 4 },
         { generalId: 'sui_gen_440', factionId: 'sui', cityId: 'city_luoyang', generalName: '刘长恭', portrait: '/assets/CENTRAL/sui_gen_440.webp', eliteName: '隋国征战锐卒', eliteTier: 4 },
     ],
 
     zhangshicheng: { generalId: 'zhangshicheng_zhangshicheng', cityId: 'city_yangzhou', generalName: '张士诚', portrait: '/assets/JIANGNAN/zhangshicheng_zhangshicheng.webp', eliteName: '张吴亲卫', eliteTier: 3 },
 
+    xu_guo: [
+        { generalId: 'xu_guo_zhangyu', factionId: 'xu_guo', cityId: 'city_sizhou', generalName: '章禹', portrait: '/assets/CENTRAL/xu_guo_zhangyu.webp', legionName: '先秦军团', eliteName: '徐国甲士', eliteTier: 4 },   // [2026-12-14 事件武将] 战争事件目录 1–13 号：前512 吴灭徐之战徐君
+    ],
+
     wu: [
+        { generalId: 'wu_xucheng', factionId: 'wu', cityId: 'city_gusu', generalName: '徐承', portrait: '/assets/JIANGNAN/wu_xucheng.webp', legionName: '先秦军团', eliteName: '姑苏楼船水师', eliteTier: 2 },   // 春秋补录
+        { generalId: 'wu_fugai', factionId: 'wu', cityId: 'city_shouxian', generalName: '夫概', portrait: '/assets/JIANGNAN/wu_fugai.webp', legionName: '先秦军团', eliteName: '吴国甲士', eliteTier: 4 },   // 春秋补录
+        { generalId: 'wu_wuwangliao', factionId: 'wu', cityId: 'city_qingliuguan', generalName: '吴王僚', portrait: '/assets/JIANGNAN/wu_wuwangliao.webp', legionName: '先秦军团', eliteName: '吴王中军', eliteTier: 4 },   // [2026-12-14 事件武将] 战争事件目录 1–13 号：前519 鸡父之战吴主将
+        { generalId: 'bfe_cb_wu_1', factionId: 'wu', cityId: 'city_jiuzi', generalName: '阖闾', portrait: '/assets/JIANGNAN/bfe_cb_wu_1.webp', legionName: '先秦军团', eliteName: '吴国锐士', eliteTier: 1 },   // [2026-12-14 事件武将] 战争事件目录 1–13 号：长岸、吴灭徐、柏举、清发水、槜李吴主将
+        { generalId: 'wu_taiziyou', factionId: 'wu', cityId: 'city_gusu', generalName: '太子友', portrait: '/assets/JIANGNAN/wu_taiziyou.webp', legionName: '先秦军团', eliteName: '吴国甲士', eliteTier: 4 },   // 前482年留守吴都，沿用吴国甲士
+        { generalId: 'wu_wujiang', factionId: 'wu', cityId: 'city_gusu', generalName: '吴国武将', portrait: '/assets/JIANGNAN/wu_wujiang.webp', legionName: '先秦军团', eliteName: '吴国甲士', eliteTier: 4 },   // [2026-12-14 事件武将] 战争事件目录 1–13 号：吴国无名主将通用（舒鸠、鹊岸、房钟）
+        { generalId: 'qing_shi_qingfeng', factionId: 'wu', cityId: 'city_yangzhou', generalName: '庆封', portrait: '/assets/JIANGNAN/qing_shi_qingfeng.webp', legionName: '先秦军团', eliteName: '齐国甲士', eliteTier: 4 },   // [2026-12-14 事件武将] 战争事件目录 1–13 号：前538 朱方之战守将（齐亡臣，吴封朱方）
 
         { generalId: 'wu_sunwu', cityId: 'city_gusu', generalName: '孙武', portrait: '/assets/JIANGNAN/wu_sunwu.webp' , legionName: '先秦军团', eliteName: '吴国锐士', eliteTier: 1 },
 
@@ -4792,7 +4888,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
     shuntian: { generalId: 'shuntian_linshuangwen', cityId: 'city_changhua_tw', generalName: '林爽文', portrait: '/assets/JIANGNAN/shuntian_linshuangwen.webp', eliteName: '彰化顺天义兵', eliteTier: 4 },
 
-    she_ethnic: { generalId: 'she_ethnic_leiwanxing', cityId: 'city_chimushan', generalName: '雷万兴', portrait: '/assets/JIANGNAN/she_ethnic_leiwanxing.webp', eliteName: '敕木山畲弩手', eliteTier: 4 },
+    she_ethnic: { generalId: 'she_ethnic_leiwanxing', cityId: 'city_zhangzhou', generalName: '雷万兴', portrait: '/assets/JIANGNAN/she_ethnic_leiwanxing.webp', eliteName: '敕木山畲弩手', eliteTier: 4 },
 
     kong_d: { generalId: 'kong_d_caogui', cityId: 'city_qufu', generalName: '曹刿', portrait: '/assets/CENTRAL/kong_d_caogui.webp' , legionName: '先秦军团', eliteName: '长勺鲁军甲士', eliteTier: 2 },
 
@@ -4811,19 +4907,20 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
     oirat_ming: [
 
-        { generalId: 'wala_yexian', cityId: 'city_saiyinsanda', generalName: '也先', portrait: '/assets/MONGOL/wala_yexian.webp', eliteName: '卫拉特铁骑', eliteTier: 1 },
+        { generalId: 'wala_yexian', cityId: 'city_wubusabo', generalName: '也先', portrait: '/assets/MONGOL/wala_yexian.webp', eliteName: '卫拉特铁骑', eliteTier: 1 },
+        { generalId: 'oirat_ming_boyan', factionId: 'oirat_ming', cityId: 'city_wubusabo', generalName: '伯颜帖木儿', portrait: '/assets/MONGOL/oirat_ming_boyan.webp', eliteName: '卫拉特骑兵', eliteTier: 3 },   // 🔴 [2026-12-24 晋级赛补第五将] 也先之弟，1449年从征
 
         // 🔴 [2026-11-08 主人令「可以建立武将。建马哈木」] 瓦剌（卫拉特）绰罗斯部首领、明封顺宁王；
         //    据点＝科布多（瓦剌本部，MONGOL 漠北草原文化，与也先／噶尔丹同一条文化链）；
         //    精锐＝「瓦剌骑兵」T1 与也先共用（同族同部，档位 1–2 人合规）；立绘留空，走势力／文化池回落。
         //    定级＝普将（四闸：亲统✓、格局✓、对阵有名✓，但「史载实胜」只破阿鲁台一路且记载不一，存疑列普将）。
-        { generalId: 'wala_mahamu', cityId: 'city_kobdo', generalName: '马哈木', portrait: '/assets/MONGOL/wala_mahamu.webp', eliteName: '绰罗斯重甲骑', eliteTier: 3 },
+        { generalId: 'wala_mahamu', cityId: 'city_wubusabo', generalName: '马哈木', portrait: '/assets/MONGOL/wala_mahamu.webp', eliteName: '绰罗斯重甲骑', eliteTier: 3 },
 
         { generalId: 'gen_furdan', factionId: 'manzhou_d', cityId: 'city_kobdo', generalName: '傅尔丹', portrait: '/assets/NORTHEAST/gen_furdan.webp', eliteName: '八旗骁骑', eliteTier: 3 },
 
-        { generalId: 'choros_tuohuan', factionId: 'oirat_ming', cityId: 'city_dzungar_basin', generalName: '脱欢', portrait: '/assets/MONGOL/choros_tuohuan.webp', eliteName: '卫拉特骑兵', eliteTier: 3 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 choros 块
+        { generalId: 'choros_tuohuan', factionId: 'oirat_ming', cityId: 'city_wubusabo', generalName: '脱欢', portrait: '/assets/MONGOL/choros_tuohuan.webp', eliteName: '卫拉特骑兵', eliteTier: 3 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 choros 块
     
-        { generalId: 'oirat_ming_gen_686', factionId: 'oirat_ming', cityId: 'city_kobdo', generalName: '克舍', portrait: '/assets/MONGOL/oirat_ming_gen_686.webp', eliteName: '卫拉征战锐卒', eliteTier: 4 },
+        { generalId: 'oirat_ming_gen_686', factionId: 'oirat_ming', cityId: 'city_wubusabo', generalName: '克舍', portrait: '/assets/MONGOL/oirat_ming_gen_686.webp', eliteName: '卫拉征战锐卒', eliteTier: 4 },
     ],
 
     yizhi: { generalId: 'yizhi_beigou', cityId: 'city_yuanzhishi', generalName: '难升米', portrait: '/assets/JAPAN/yizhi_beigou.webp', eliteName: '邪马台弓兵', eliteTier: 4 },
@@ -4889,7 +4986,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
     weitou: { generalId: 'weitou_douti', cityId: 'city_weitoucheng', generalName: '兜题', portrait: '/assets/WESTERN/weitou_douti.webp', eliteName: '尉头游骑', eliteTier: 4 },
 
-    yumi: { generalId: 'yumi_anguo', cityId: 'city_yumi', generalName: '安国', portrait: '/assets/WESTERN/yumi_anguo.webp', eliteName: '扜弥锐骑', eliteTier: 4 },
+    yumi: { generalId: 'yumi_anguo', cityId: 'city_yumi', generalName: '成国', portrait: '/assets/WESTERN/yumi_anguo.webp', eliteName: '扜弥锐骑', eliteTier: 4 },
 
     qiemo: { generalId: 'qiemo_anmoshenpan', cityId: 'city_qiemo', generalName: '安末深盘', portrait: '/assets/WESTERN/qiemo_anmoshenpan.webp', eliteName: '且末游骑', eliteTier: 4 },
 
@@ -4899,7 +4996,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
     weili: { generalId: 'weili_weilifan', cityId: 'city_weili', generalName: '尉犁泛', portrait: '/assets/WESTERN/weili_weilifan.webp', eliteName: '尉犁锐骑', eliteTier: 4 },
 
-    wensu: { generalId: 'wensu_guyi', cityId: 'city_dawushenkate', generalName: '姑翼', portrait: '/assets/WESTERN/wensu_guyi.webp', eliteName: '温宿骁骑', eliteTier: 4 },
+    wensu: { generalId: 'wensu_guyi', cityId: 'city_yiluolucheng', generalName: '姑翼', portrait: '/assets/WESTERN/wensu_guyi.webp', eliteName: '温宿骁骑', eliteTier: 4 },
 
     duerbote: [
 
@@ -4914,7 +5011,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
     xihai_d: [
 
-        { generalId: 'xihai_d_fulianchou', cityId: 'city_fusicheng', generalName: '伏连筹', portrait: '/assets/TIBET/xihai_d_fulianchou.webp', eliteName: '吐谷浑骑手', eliteTier: 4 },
+        { generalId: 'xihai_d_fulianchou', cityId: 'city_ledu', generalName: '伏连筹', portrait: '/assets/TIBET/xihai_d_fulianchou.webp', eliteName: '吐谷浑骑手', eliteTier: 4 },
+        { generalId: 'xihai_d_shuluogan', factionId: 'xihai_d', cityId: 'city_ledu', generalName: '树洛干', portrait: '/assets/TIBET/xihai_d_shuluogan.webp', eliteName: '吐谷浑骑手', eliteTier: 4 },   // 🔴 [2026-12-24 晋级赛补第五将] 吐谷浑首领，屡与西秦交战
         { generalId: 'xihai_d_fuyun', cityId: 'city_fusicheng', generalName: '伏允', eliteName: '吐谷浑精骑', eliteTier: 3, portrait: '/assets/TIBET/xihai_d_fuyun.webp' },   // 🔴 [2026-10-25 按史] 吐谷浑可汗，635 年突沦川牙帐被契苾何力袭破（《旧唐书·卷一〇九》）；作契苾何力经典战敌将（双身份）
         { generalId: 'tuyu_d_kualv', factionId: 'xihai_d', cityId: 'city_fusicheng', generalName: '夸吕', portrait: '/assets/TIBET/tuyu_d_kualv.webp', eliteName: '吐谷浑骑手', eliteTier: 4 },
 
@@ -4949,7 +5047,6 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
     xisi: [
 
-        { generalId: 'xisi_safaer', cityId: 'city_bosite', generalName: '萨法尔', portrait: '/assets/PERSIAN/xisi_safaer.webp', eliteName: '锡斯坦锐士', eliteTier: 2 },
 
         // 2026-10-20：萨法尔王朝创建者雅库布·伊本·莱斯（840–879）→ 锡斯坦（博斯特）；PERSIAN×封建＝德莱木军团
 
@@ -5069,8 +5166,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
         { generalId: 'bfe3_17', cityId: 'city_fushi', generalName: '王离', portrait: '/assets/CENTRAL/bfe3_17.webp', factionId: 'qin', eliteName: '上郡长城戍兵', eliteTier: 4 },
         { generalId: 'bfe2_pang_juan', factionId: 'wei', cityId: 'city_bianliang', generalName: '庞涓', portrait: '/assets/WEI/bfe2_pang_juan.webp', eliteName: '大梁苍头锐士', eliteTier: 2 },
-        { generalId: 'caoren', factionId: 'caowei', cityId: 'city_nanyang', generalName: '曹仁', portrait: '/assets/WEI/caoren.webp', eliteName: '征南铁骑', eliteTier: 1  },   // 按史：曹仁为魏征南将军驻宛城、守樊城拒关羽，「仁人马数千守城」沉白马盟誓（《三国志·卷九·曹仁传》）
-        { generalId: 'shang_weiwuji', factionId: 'wei', cityId: 'city_bianliang', generalName: '魏无忌', portrait: '/assets/WEI/shang_weiwuji.webp' , eliteName: '信陵破秦选锋', eliteTier: 2 },
+        { generalId: 'caoren', factionId: 'caowei', cityId: 'city_nanyang', generalName: '曹仁', portrait: '/assets/CENTRAL/caoren.webp', eliteName: '征南铁骑', eliteTier: 1  },   // 按史：曹仁为魏征南将军驻宛城、守樊城拒关羽，「仁人马数千守城」沉白马盟誓（《三国志·卷九·曹仁传》）
+        { generalId: 'shang_weiwuji', factionId: 'wei', cityId: 'city_bianliang', generalName: '魏无忌', portrait: '/assets/WEI/shang_weiwuji.webp', legionName: '先秦军团', eliteName: '信陵破秦选锋', eliteTier: 2 },
         // 🔴 [2026-10-24 险要补将·镇守] 张濡＝南宋独松关守将，德祐元年（1275）元军破关被执（《独松关之战》）；普将；精锐「独松戍卒」T4
         { generalId: 'dusong_zhangru', generalName: '张濡', factionId: 'song', cityId: 'city_dusong', portrait: '/assets/CENTRAL/song_zhangru.webp', eliteName: '独松戍卒', eliteTier: 4 },
         // 🔴 [2026-10-25 险要补将·镇守] 董先＝岳飞部将，绍兴年间屯守义阳三关（武胜关为三关之一）；普将；精锐「义阳戍卒」T4
@@ -5081,14 +5178,14 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'song_lixianzhong', factionId: 'song', cityId: 'city_xucheng', generalName: '李显忠', portrait: '/assets/CENTRAL/song_lixianzhong.webp', eliteName: '淮西锐军', eliteTier: 2 },   // 南宋 1163 符离之战宋军主将（统兵于此）
     
         { generalId: 'song_gen_32', factionId: 'song', cityId: 'city_fangqu', generalName: '高遵裕', portrait: '/assets/CENTRAL/song_gen_32.webp', eliteName: '赵宋征战锐卒', eliteTier: 4 },
-        { generalId: 'song_gen_33', factionId: 'song', cityId: 'city_fuhan', generalName: '王厚', portrait: '/assets/CENTRAL/song_gen_33.webp', eliteName: '赵宋中军精骑', eliteTier: 3 },
-        { generalId: 'song_gen_34', factionId: 'song', cityId: 'city_huixian', generalName: '吴璘', portrait: '/assets/CENTRAL/song_gen_34.webp', eliteName: '赵宋中军精骑', eliteTier: 3 },
-        { generalId: 'song_gen_35', factionId: 'song', cityId: 'city_jiuzi', generalName: '虞允文', portrait: '/assets/CENTRAL/song_gen_35.webp', eliteName: '赵宋中军精骑', eliteTier: 3 },
-        { generalId: 'song_gen_556', factionId: 'song', cityId: 'city_bianliang', generalName: '慕容延钊', portrait: '/assets/CENTRAL/song_gen_556.webp', eliteName: '赵宋中军精骑', eliteTier: 3 },
+        { generalId: 'song_gen_33', factionId: 'song', cityId: 'city_fuhan', generalName: '王厚', portrait: '/assets/CENTRAL/song_gen_33.webp', eliteName: '熙河劲旅', eliteTier: 2 },
+        { generalId: 'song_gen_34', factionId: 'song', cityId: 'city_huixian', generalName: '吴璘', portrait: '/assets/CENTRAL/song_gen_34.webp', eliteName: '川陕叠阵军', eliteTier: 1 },
+        { generalId: 'song_gen_35', factionId: 'song', cityId: 'city_jiuzi', generalName: '虞允文', portrait: '/assets/CENTRAL/song_gen_35.webp', eliteName: '采石水师', eliteTier: 1 },
+        { generalId: 'song_gen_556', factionId: 'song', cityId: 'city_bianliang', generalName: '慕容延钊', portrait: '/assets/CENTRAL/song_gen_556.webp', eliteName: '大宋禁军', eliteTier: 2 },
         { generalId: 'song_gen_558', factionId: 'song', cityId: 'city_ying', generalName: '刘光义', portrait: '/assets/CENTRAL/song_gen_558.webp', eliteName: '赵宋中军精骑', eliteTier: 3 },
-        { generalId: 'song_gen_560', factionId: 'song', cityId: 'city_changan', generalName: '王全斌', portrait: '/assets/CENTRAL/song_gen_560.webp', eliteName: '赵宋中军精骑', eliteTier: 3 },
-        { generalId: 'song_gen_562', factionId: 'song', cityId: 'city_chengdu', generalName: '曹彬', portrait: '/assets/CENTRAL/song_gen_562.webp', eliteName: '赵宋中军精骑', eliteTier: 3 },
-        { generalId: 'song_gen_564', factionId: 'song', cityId: 'city_lingqu', generalName: '潘美', portrait: '/assets/CENTRAL/song_gen_564.webp', eliteName: '赵宋中军精骑', eliteTier: 3 },
+        { generalId: 'song_gen_560', factionId: 'song', cityId: 'city_changan', generalName: '王全斌', portrait: '/assets/CENTRAL/song_gen_560.webp', eliteName: '征蜀劲旅', eliteTier: 2 },
+        { generalId: 'song_gen_562', factionId: 'song', cityId: 'city_chengdu', generalName: '曹彬', portrait: '/assets/CENTRAL/song_gen_562.webp', eliteName: '平南宋军', eliteTier: 1 },
+        { generalId: 'song_gen_564', factionId: 'song', cityId: 'city_lingqu', generalName: '潘美', portrait: '/assets/CENTRAL/song_gen_564.webp', eliteName: '北伐禁军', eliteTier: 2 },
         { generalId: 'song_gen_569', factionId: 'song', cityId: 'city_tongwancheng', generalName: '尹宪', portrait: '/assets/CENTRAL/song_gen_569.webp', eliteName: '赵宋征战锐卒', eliteTier: 4 },
         { generalId: 'song_gen_575', factionId: 'song', cityId: 'city_xiaoguan', generalName: '葛怀敏', portrait: '/assets/CENTRAL/song_gen_575.webp', eliteName: '赵宋征战锐卒', eliteTier: 4 },
         { generalId: 'song_gen_576', factionId: 'song', cityId: 'city_xiaoguan', generalName: '景泰', portrait: '/assets/CENTRAL/song_gen_576.webp', eliteName: '赵宋中军丙营', eliteTier: 3 },
@@ -5097,7 +5194,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'song_gen_604', factionId: 'song', cityId: 'city_hangzhou', generalName: '蔡遵', portrait: '/assets/CENTRAL/song_gen_604.webp', eliteName: '赵宋征战锐卒', eliteTier: 4 },
         { generalId: 'song_gen_605', factionId: 'song', cityId: 'city_qucheng', generalName: '张叔夜', portrait: '/assets/CENTRAL/song_gen_605.webp', eliteName: '赵宋中军丙营', eliteTier: 3 },
         { generalId: 'song_gen_610', factionId: 'song', cityId: 'city_xuchang', generalName: '岳云', portrait: '/assets/CENTRAL/song_gen_610.webp', eliteName: '赵宋中军丙营', eliteTier: 3 },
-        { generalId: 'song_gen_611', factionId: 'song', cityId: 'city_gusu', generalName: '李宝', portrait: '/assets/CENTRAL/song_gen_611.webp', eliteName: '赵宋中军丙营', eliteTier: 3 },
+        { generalId: 'song_gen_611', factionId: 'song', cityId: 'city_gusu', generalName: '李宝', portrait: '/assets/CENTRAL/song_gen_611.webp', eliteName: '唐岛水师', eliteTier: 1 },
         { generalId: 'song_gen_626', factionId: 'song', cityId: 'city_huaiyin', generalName: '赵葵', portrait: '/assets/CENTRAL/song_gen_626.webp', eliteName: '赵宋征战锐卒', eliteTier: 4 },
         { generalId: 'song_gen_634', factionId: 'song', cityId: 'city_wuchang', generalName: '贾似道', portrait: '/assets/CENTRAL/song_gen_634.webp', eliteName: '赵宋征战锐卒', eliteTier: 4 },
     ],
@@ -5112,7 +5209,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     funan: { generalId: 'funan_fanman', cityId: 'city_piyetuo', generalName: '范蔓', portrait: '/assets/KHMER/funan_fanman.webp', eliteName: '扶南步兵', eliteTier: 4 },
 
     lancang: [
-        { generalId: 'lancang_faang', cityId: 'city_langbolabang', generalName: '法昂', portrait: '/assets/KHMER/lancang_faang.webp', eliteName: '澜沧步兵', eliteTier: 4 },
+        { generalId: 'lancang_faang', cityId: 'city_angkor', generalName: '法昂', portrait: '/assets/KHMER/lancang_faang.webp', eliteName: '澜沧步兵', eliteTier: 4 },
         { generalId: 'basha_d_daogengmeng', factionId: 'lancang', cityId: 'city_shangding', generalName: '刀更孟', portrait: '/assets/KHMER/basha_d_daogengmeng.webp', eliteName: '巴沙步兵', eliteTier: 4 },   // 上丁·巴沙象兵 ｜🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 basha_d 块
         { generalId: 'liaozu_saitatila', factionId: 'lancang', cityId: 'city_wanxiang', generalName: '赛塔提腊', portrait: '/assets/KHMER/liaozu_saitatila.webp', eliteName: '寮族步兵', eliteTier: 4 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 liaozu 块
     ],
@@ -5141,6 +5238,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'yisatisi_yisatisi', factionId: 'yilihanguo_d', cityId: 'city_yazide', generalName: '伊萨提斯', portrait: '/assets/SASANIAN/yisatisi_yisatisi.webp' , eliteName: '亚兹德轻骑兵', eliteTier: 4},
 
         { generalId: 'asaibaijiang_xuliewu', factionId: 'yilihanguo_d', cityId: 'city_malagai', generalName: '旭烈兀', portrait: '/assets/SASANIAN/asaibaijiang_xuliewu.webp', eliteName: '伊利汗西征骑', eliteTier: 1 },
+        { generalId: 'yilihanguo_d_chupan', factionId: 'yilihanguo_d', cityId: 'city_dabulishi', generalName: '出班', portrait: '/assets/SASANIAN/yilihanguo_d_chupan.webp', eliteName: '大不里士重骑', eliteTier: 2 },   // 🔴 [2026-12-24 晋级赛补第五将] 伊利汗国大将，屡破来犯之敌
 
     ],
 
@@ -5162,6 +5260,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'gelujiya_erekle_ii', factionId: 'gelujiya', cityId: 'city_dibilisi', generalName: '埃雷克莱二世', portrait: '/assets/GEORGIANS/gelujiya_erekle_ii.webp', eliteName: '高加索卫队', eliteTier: 2 },
         { generalId: 'gelujiya_ivane', factionId: 'gelujiya', cityId: 'city_dibilisi', generalName: '伊万', portrait: '/assets/GEORGIANS/gelujiya_ivane.webp', eliteName: '第比利斯重骑', eliteTier: 3 },
         { generalId: 'gelujiya_zakare', factionId: 'gelujiya', cityId: 'city_dibilisi', generalName: '扎卡雷', portrait: '/assets/GEORGIANS/gelujiya_zakare.webp', eliteName: '格鲁吉亚骑兵', eliteTier: 4 },
+        { generalId: 'gelujiya_giorgi_iv', factionId: 'gelujiya', cityId: 'city_dibilisi', generalName: '吉奥尔吉四世', portrait: '/assets/GEORGIANS/gelujiya_giorgi_iv.webp', eliteName: '第比利斯重骑', eliteTier: 3 },   // Giorgi IV Lasha，1220年率格鲁吉亚军抵抗哲别、速不台。
     ],
 
     bendou: { generalId: 'bendou_alikesai', cityId: 'city_telabuzong', generalName: '阿历克塞', portrait: '/assets/BYZANTINE/bendou_alikesai.webp', eliteName: '特拉布宗弓兵', eliteTier: 4 },
@@ -5197,7 +5296,9 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
     luomu: [
         { generalId: 'luomu_jilijie', cityId: 'city_yikeniwumu', generalName: '基利杰', portrait: '/assets/TURKS/luomu_jilijie.webp', eliteName: '罗姆骑兵', eliteTier: 3 },
-        { generalId: 'luomu_gen_618', factionId: 'luomu', cityId: 'city_yikeniwumu', generalName: '阿尔斯兰二世', portrait: '/assets/TURKS/luomu_gen_618.webp', eliteName: '罗姆中军精骑', eliteTier: 3 },
+        { generalId: 'luomu_suleiman', factionId: 'luomu', cityId: 'city_yikeniwumu', generalName: '苏莱曼沙', portrait: '/assets/TURKS/luomu_suleiman.webp', eliteName: '罗姆古拉姆近卫', eliteTier: 3 },   // 🔴 [2026-12-24 晋级赛补第五将] 建罗姆苏丹国，1084年取安条克
+        { generalId: 'luomu_kayqubad', factionId: 'luomu', cityId: 'city_yikeniwumu', generalName: '凯库巴德', portrait: '/assets/TURKS/luomu_kayqubad.webp', eliteName: '罗姆古拉姆近卫', eliteTier: 3 },   // 🔴 [2026-12-24 晋级赛补第五将] 取阿拉亚、1230年破花剌子模
+        { generalId: 'luomu_gen_618', factionId: 'luomu', cityId: 'city_yikeniwumu', generalName: '阿尔斯兰二世', portrait: '/assets/TURKS/luomu_gen_618.webp', eliteName: '罗姆突骑', eliteTier: 2 },
         { generalId: 'luomu_kaykhusraw', factionId: 'luomu', cityId: 'city_erzincan', generalName: '凯霍斯鲁二世', portrait: '/assets/TURKS/luomu_kaykhusraw.webp', eliteName: '罗姆苏丹亲卫', eliteTier: 3 },   // 罗姆苏丹，1243年克塞山败于蒙古（志费尼《世界征服者史》）
   // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「基利杰·阿尔斯兰二世」
         { generalId: 'luomu_shouling', factionId: 'luomu', cityId: 'city_yikeniwumu', generalName: '罗姆主将', portrait: '/assets/TURKS/luomu_shouling.webp', eliteName: '罗姆卫戍锐卒', eliteTier: 4 },
@@ -5243,14 +5344,14 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     
         { generalId: 'osman_gen_672', factionId: 'osman', cityId: 'city_baba_vida', generalName: '梅齐德贝伊', portrait: '/assets/TURKS/osman_gen_672.webp', eliteName: '奥斯征战锐卒', eliteTier: 4 },
         { generalId: 'osman_gen_673', factionId: 'osman', cityId: 'city_sofia', generalName: '卡西姆帕夏', portrait: '/assets/TURKS/osman_gen_673.webp', eliteName: '奥斯征战锐卒', eliteTier: 4 },
-        { generalId: 'osman_gen_674', factionId: 'osman', cityId: 'city_aidiernei', generalName: '穆拉德二世', portrait: '/assets/TURKS/osman_gen_674.webp', eliteName: '奥斯中军精骑', eliteTier: 3 },
+        { generalId: 'osman_gen_674', factionId: 'osman', cityId: 'city_aidiernei', generalName: '穆拉德二世', portrait: '/assets/TURKS/osman_gen_674.webp', eliteName: '奥斯曼近卫', eliteTier: 1 },
         { generalId: 'osman_gen_679', factionId: 'osman', cityId: 'city_belgrade', generalName: '阿里贝伊', portrait: '/assets/TURKS/osman_gen_679.webp', eliteName: '奥斯征战锐卒', eliteTier: 4 },
-        { generalId: 'osman_gen_713', factionId: 'osman', cityId: 'city_budapeisi', generalName: '科普律吕·艾哈迈德', portrait: '/assets/TURKS/osman_gen_713.webp', eliteName: '奥斯中军精骑', eliteTier: 3 },
+        { generalId: 'osman_gen_713', factionId: 'osman', cityId: 'city_budapeisi', generalName: '科普律吕艾哈迈德', portrait: '/assets/TURKS/osman_gen_713.webp', eliteName: '威尼斯围城', eliteTier: 2 },
   // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「科普律吕·法齐尔·艾哈迈德帕夏」
         { generalId: 'osman_gen_714', factionId: 'osman', cityId: 'city_khotyn', generalName: '侯赛因帕夏', portrait: '/assets/TURKS/osman_gen_714.webp', eliteName: '奥斯征战锐卒', eliteTier: 4 },
-        { generalId: 'osman_gen_717', factionId: 'osman', cityId: 'city_belgrade', generalName: '萨里·苏莱曼帕夏', portrait: '/assets/TURKS/osman_gen_717.webp', eliteName: '奥斯征战锐卒', eliteTier: 4 },
+        { generalId: 'osman_gen_717', factionId: 'osman', cityId: 'city_belgrade', generalName: '萨里苏莱曼帕夏', portrait: '/assets/TURKS/osman_gen_717.webp', eliteName: '奥斯征战锐卒', eliteTier: 4 },
         { generalId: 'osman_gen_720', factionId: 'osman', cityId: 'city_belgrade', generalName: '易卜拉欣帕夏', portrait: '/assets/TURKS/osman_gen_720.webp', eliteName: '奥斯征战锐卒', eliteTier: 4 },
-        { generalId: 'osman_gen_722', factionId: 'osman', cityId: 'city_belgrade', generalName: '科普律吕·穆斯塔法', portrait: '/assets/TURKS/osman_gen_722.webp', eliteName: '奥斯中军精骑', eliteTier: 3 },
+        { generalId: 'osman_gen_722', factionId: 'osman', cityId: 'city_belgrade', generalName: '科普律吕穆斯塔法', portrait: '/assets/TURKS/osman_gen_722.webp', eliteName: '维也纳远征', eliteTier: 2 },
   // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「科普律吕·法齐尔·穆斯塔法帕夏」
     ],
 
@@ -5289,11 +5390,11 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
         { generalId: 'womaya_musa', factionId: 'womaya', cityId: 'city_damasikusi', generalName: '穆萨伊本奴萨尔', portrait: '/assets/ORIE/womaya_musa.webp', eliteName: '凯鲁万阿拉伯', eliteTier: 3 },
     
-        { generalId: 'womaya_gen_472', factionId: 'womaya', cityId: 'city_merv', generalName: '奥斯曼·马苏德', portrait: '/assets/ORIE/womaya_gen_472.webp', eliteName: '倭马征战锐卒', eliteTier: 4 },
+        { generalId: 'womaya_gen_472', factionId: 'womaya', cityId: 'city_merv', generalName: '奥斯曼马苏德', portrait: '/assets/ORIE/womaya_gen_472.webp', eliteName: '倭马征战锐卒', eliteTier: 4 },
   // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「奥斯曼·伊本·马苏德」
-        { generalId: 'womaya_gen_474', factionId: 'womaya', cityId: 'city_merv', generalName: '屈底波', portrait: '/assets/ORIE/womaya_gen_474.webp', eliteName: '倭马中军精骑', eliteTier: 3 },
+        { generalId: 'womaya_gen_474', factionId: 'womaya', cityId: 'city_merv', generalName: '屈底波', portrait: '/assets/ORIE/womaya_gen_474.webp', eliteName: '呼罗珊锐骑', eliteTier: 1 },
         { generalId: 'womaya_gen_489', factionId: 'womaya', cityId: 'city_merv', generalName: '朱奈德', portrait: '/assets/ORIE/womaya_gen_489.webp', eliteName: '倭马征战锐卒', eliteTier: 4 },
-        { generalId: 'womaya_gen_490', factionId: 'womaya', cityId: 'city_lanshi', generalName: '阿萨德', portrait: '/assets/ORIE/womaya_gen_490.webp', eliteName: '倭马中军精骑', eliteTier: 3 },
+        { generalId: 'womaya_gen_490', factionId: 'womaya', cityId: 'city_lanshi', generalName: '阿萨德', portrait: '/assets/ORIE/womaya_gen_490.webp', eliteName: '河中远征骑', eliteTier: 2 },
     ],
 
     xibolai: [
@@ -5334,7 +5435,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'gen_villaret', factionId: 'maerta_qishi', cityId: 'city_rhodes', generalName: '维拉雷', portrait: '/assets/LATIN/gen_villaret.webp', eliteName: '黑袍锐卫', eliteTier: 4 },
 
     
-        { generalId: 'maerta_qishi_gen_693', factionId: 'maerta_qishi', cityId: 'city_rhodes', generalName: '菲利普·德·维利耶', portrait: '/assets/LATIN/maerta_qishi_gen_693.webp', eliteName: '圣约中军精骑', eliteTier: 3 },
+        { generalId: 'maerta_qishi_gen_693', factionId: 'maerta_qishi', cityId: 'city_rhodes', generalName: '菲利普德维利耶', portrait: '/assets/LATIN/maerta_qishi_gen_693.webp', eliteName: '圣约中军精骑', eliteTier: 3 },
     ],
 
     aiji: [
@@ -5359,7 +5460,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'tuolemi_tuolemi', cityId: 'city_yalishanda', generalName: '托勒密一世', portrait: '/assets/MACEDONIAN/tuolemi_tuolemi.webp', eliteName: '托勒密王家军', eliteTier: 2 },
         { generalId: 'bfe3_19', cityId: 'city_yalishanda', generalName: '斯科帕斯', portrait: '/assets/MACEDONIAN/bfe3_19.webp', eliteName: '托勒密屯田矛兵', eliteTier: 4 },
 
-        { generalId: 'beileinisi_tuolemiershi', factionId: 'tuolemi', cityId: 'city_beileinisi', generalName: '托勒密二世', portrait: '/assets/MACEDONIAN/beileinisi_tuolemiershi.webp', eliteName: '托勒密屯田矛兵', eliteTier: 4 },
+        { generalId: 'beileinisi_tuolemiershi', factionId: 'tuolemi', cityId: 'city_yalishanda', generalName: '托勒密二世', portrait: '/assets/MACEDONIAN/beileinisi_tuolemiershi.webp', eliteName: '托勒密屯田矛兵', eliteTier: 4 },
 
         { generalId: 'maermajika_paraetos', factionId: 'maqidun', cityId: 'city_matelugang', generalName: '帕拉伊托斯', portrait: '/assets/MACEDONIAN/maermajika_paraetos.webp', eliteName: '马特鲁港戍兵', eliteTier: 4 },
 
@@ -5371,7 +5472,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
     jialedi: [
         { generalId: 'bfe2_yahdun_lim', cityId: 'city_anate', generalName: '亚赫敦林', portrait: '/assets/ORIE/bfe2_yahdun_lim.webp', factionId: 'mari_ancient', eliteName: '马里戍卒', eliteTier: 4 },   // 🔴 [2026-10-25] 补精锐：马里城邦戍兵（T4 存在之兵）
-        { generalId: 'bfe2_nidintu_bel', cityId: 'city_babilun', generalName: '尼丁图-贝尔', portrait: '/assets/ORIE/bfe2_nidintu_bel.webp', eliteName: '迦勒底步兵', eliteTier: 4 },
+        { generalId: 'bfe2_nidintu_bel', cityId: 'city_babilun', generalName: '尼丁图贝尔', portrait: '/assets/ORIE/bfe2_nidintu_bel.webp', eliteName: '迦勒底步兵', eliteTier: 4 },
         { generalId: 'bfe2_enlil_nadin_ahi', factionId: 'jiaxite', cityId: 'city_babilun', generalName: '恩利尔纳丁', portrait: '/assets/ORIE/bfe2_enlil_nadin_ahi.webp', eliteName: '加喜特步兵', eliteTier: 4 },
         { generalId: 'jialedi_nibujianisa', cityId: 'city_wuluke', generalName: '尼布甲尼撒', portrait: '/assets/ORIE/jialedi_nibujianisa.webp', eliteName: '新巴比伦战车', eliteTier: 2 },
         { generalId: 'bfe2_nabonidus', cityId: 'city_babilun', generalName: '那波尼德', portrait: '/assets/ORIE/bfe2_nabonidus.webp', eliteName: '迦勒底步兵', eliteTier: 4 },
@@ -5379,8 +5480,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
     paermila: [
         { generalId: 'paermila_zhinuobiya', cityId: 'city_tademoer', generalName: '芝诺比娅', portrait: '/assets/ORIE/paermila_zhinuobiya.webp', eliteName: '帕尔米拉弓骑', eliteTier: 3 },
-        { generalId: 'paermila_gen_296', factionId: 'paermila', cityId: 'city_tademoer', generalName: '奥登纳图斯', portrait: '/assets/ORIE/paermila_gen_296.webp', eliteName: '帕尔中军精骑', eliteTier: 3 },
-        { generalId: 'paermila_gen_301', factionId: 'paermila', cityId: 'city_tademoer', generalName: '扎拜', portrait: '/assets/ORIE/paermila_gen_301.webp', eliteName: '帕尔中军精骑', eliteTier: 3 },
+        { generalId: 'paermila_gen_296', factionId: 'paermila', cityId: 'city_tademoer', generalName: '奥登纳图斯', portrait: '/assets/ORIE/paermila_gen_296.webp', eliteName: '帕尔米拉骑', eliteTier: 1 },
+        { generalId: 'paermila_gen_301', factionId: 'paermila', cityId: 'city_tademoer', generalName: '扎拜', portrait: '/assets/ORIE/paermila_gen_301.webp', eliteName: '塔德莫尔骑', eliteTier: 2 },
         { generalId: 'paermila_gen_302', factionId: 'paermila', cityId: 'city_tademoer', generalName: '阿普萨尤斯', portrait: '/assets/ORIE/paermila_gen_302.webp', eliteName: '帕尔征战锐卒', eliteTier: 4 },
         { generalId: 'paermila_gen_303', factionId: 'paermila', cityId: 'city_yalishanda', generalName: '菲尔穆斯', portrait: '/assets/ORIE/paermila_gen_303.webp', eliteName: '帕尔征战锐卒', eliteTier: 4 },
     ],
@@ -5404,9 +5505,9 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'bfe_abdullah_ali', factionId: 'abasi', cityId: 'city_damasikusi', generalName: '阿卜杜拉', portrait: '/assets/ORIE/bfe_abdullah_ali.webp', eliteName: '大扎卜黑衣卫', eliteTier: 3 }, // 754 尼西比斯叛乱所部
         { generalId: 'abasi_imam', factionId: 'abasi', cityId: 'city_bageda', generalName: '伊玛目', portrait: '/assets/ORIE/abasi_imam.webp', eliteName: '巴格达卫兵', eliteTier: 4 },
     
-        { generalId: 'abasi_gen_491', factionId: 'abasi', cityId: 'city_samaerhan', generalName: '齐亚德·萨利赫', portrait: '/assets/ORIE/abasi_gen_491.webp', eliteName: '阿拔中军精骑', eliteTier: 3 },
+        { generalId: 'abasi_gen_491', factionId: 'abasi', cityId: 'city_samaerhan', generalName: '齐亚德萨利赫', portrait: '/assets/ORIE/abasi_gen_491.webp', eliteName: '怛罗斯黑衣', eliteTier: 1 },
   // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「齐亚德·伊本·萨利赫」
-        { generalId: 'abasi_gen_583', factionId: 'abasi', cityId: 'city_bageda', generalName: '伊本·穆斯利马', portrait: '/assets/ORIE/abasi_gen_583.webp', eliteName: '阿拔征战锐卒', eliteTier: 4 },
+        { generalId: 'abasi_gen_583', factionId: 'abasi', cityId: 'city_bageda', generalName: '伊本穆斯利马', portrait: '/assets/ORIE/abasi_gen_583.webp', eliteName: '阿拔征战锐卒', eliteTier: 4 },
     ],
 
     xikesuosi: [
@@ -5433,14 +5534,15 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         // 🔴 [2026-11-09 主人令「对不上的可以新建势力」「势力对照年代，要用年份长的，知名度高的」] 从原势力挪入（武将本人年代落在原势力存续期之外）
         { generalId: 'maidina_kuerdi', factionId: 'mamuluke', cityId: 'city_jida', generalName: '库尔迪', portrait: '/assets/ORIE/maidina_kuerdi.webp', eliteName: '吉达红海卫兵', eliteTier: 4 },
     
-        { generalId: 'mamuluke_gen_630', factionId: 'mamuluke', cityId: 'city_mengfeisi', generalName: '伊兹丁·艾伊巴克', portrait: '/assets/ORIE/mamuluke_gen_630.webp', eliteName: '马穆中军精骑', eliteTier: 3 },
-        { generalId: 'mamuluke_gen_688', factionId: 'mamuluke', cityId: 'city_alepo', generalName: '坎苏·古里', portrait: '/assets/ORIE/mamuluke_gen_688.webp', eliteName: '马穆征战锐卒', eliteTier: 4 },
+        { generalId: 'mamuluke_gen_630', factionId: 'mamuluke', cityId: 'city_mengfeisi', generalName: '伊兹丁艾伊巴克', portrait: '/assets/ORIE/mamuluke_gen_630.webp', eliteName: '马穆中军精骑', eliteTier: 3 },
+        { generalId: 'mamuluke_gen_688', factionId: 'mamuluke', cityId: 'city_alepo', generalName: '坎苏古里', portrait: '/assets/ORIE/mamuluke_gen_688.webp', eliteName: '马穆征战锐卒', eliteTier: 4 },
         { generalId: 'mamuluke_gen_689', factionId: 'mamuluke', cityId: 'city_mengfeisi', generalName: '图曼贝伊二世', portrait: '/assets/ORIE/mamuluke_gen_689.webp', eliteName: '马穆征战锐卒', eliteTier: 4 },
     ],
 
     midi: [
         // 🔴 [2026-11-13 主人授权补开篇武将] 编年史第一段第 1—3 棒
         { generalId: 'midi_astyages', factionId: 'midi', cityId: 'city_hamadan', generalName: '阿斯提阿格斯', portrait: '/assets/PERSIAN/midi_astyages.webp', eliteName: '米底步兵', eliteTier: 4 },   // 米底末王，前550 自埃克巴坦那亲征居鲁士，帕萨尔加德兵败被擒（那波尼德编年史；希罗多德 I.127–128）
+        { generalId: 'midi_cyaxares', factionId: 'midi', cityId: 'city_hamadan', generalName: '基亚克萨雷斯', portrait: '/assets/PERSIAN/midi_cyaxares.webp', eliteName: '米底王室矛兵', eliteTier: 3 },   // 🔴 [2026-12-24 晋级赛补第五将] 前612年攻陷尼尼微
         { generalId: 'midi_gaumata', factionId: 'midi', cityId: 'city_hamadan', generalName: '高墨达', portrait: '/assets/PERSIAN/midi_gaumata.webp', eliteName: '米底步兵', eliteTier: 4 },   // 米底祭司（玛哥斯），前522 冒称巴尔迪亚篡位，据米底锡卡亚乌瓦提什堡被大流士所诛（贝希斯敦铭文 §11–13）
         { generalId: 'midi_phraortes', factionId: 'midi', cityId: 'city_hamadan', generalName: '弗拉奥尔特斯', portrait: '/assets/PERSIAN/midi_phraortes.webp', eliteName: '米底步兵', eliteTier: 4 },   // 自称基亚克萨雷斯后裔起兵复米底，前521 昆杜鲁什败于大流士，于埃克巴坦那受刑（贝希斯敦铭文 §24–32）
 
@@ -5563,7 +5665,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'sashan_khosrow', factionId: 'sashan', cityId: 'city_nishabuer', generalName: '霍斯劳一世', portrait: '/assets/SASANIAN/sashan_khosrow.webp', eliteName: '阿努希尔骑', eliteTier: 1 },
         { generalId: 'sashan_shah', factionId: 'sashan', cityId: 'city_feiluzhabade', generalName: '沙阿王', portrait: '/assets/SASANIAN/sashan_shah.webp', eliteName: '波斯王卫', eliteTier: 4 },
     
-        { generalId: 'bfe_cb_sashan_2', factionId: 'sashan', cityId: 'city_babilun', generalName: '沙普尔二世', portrait: '/assets/SASANIAN/bfe_cb_sashan_2.webp', eliteName: '萨珊中军精骑', eliteTier: 3 },
+        { generalId: 'bfe_cb_sashan_2', factionId: 'sashan', cityId: 'city_babilun', generalName: '沙普尔二世', portrait: '/assets/SASANIAN/bfe_cb_sashan_2.webp', eliteName: '萨珊重甲骑', eliteTier: 1 },
     ],
 
     safawei_d: [
@@ -5571,6 +5673,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'xierwan_farukusha', factionId: 'safawei_d', cityId: 'city_baku', generalName: '法鲁克沙', portrait: '/assets/SASANIAN/xierwan_farukusha.webp', eliteName: '希尔万步兵', eliteTier: 4 },
 
         { generalId: 'safawei_d_abasi', cityId: 'city_yisifahan', generalName: '阿拔斯', portrait: '/assets/SASANIAN/safawei_d_abasi.webp', eliteName: '红头锐军', eliteTier: 1 },
+        { generalId: 'safawei_d_imamquli', factionId: 'safawei_d', cityId: 'city_bosibolisi', generalName: '伊玛目库里', portrait: '/assets/SASANIAN/safawei_d_imamquli.webp', eliteName: '法尔斯火枪兵', eliteTier: 3 },   // 🔴 [2026-12-24 晋级赛补第五将] 1622年收复霍尔木兹
         { generalId: 'yilihanguo_yisimeier', factionId: 'safawei_d', cityId: 'city_dabulishi', generalName: '伊斯玛仪一世', portrait: '/assets/SASANIAN/yilihanguo_yisimeier.webp', eliteName: '红头锐军', eliteTier: 1 },   // 按史订正（2026-10-25）：即萨法维沙阿伊斯梅尔一世（1487–1524），原条生卒 1305–1335 与「城堡时代伊儿军团」皆误，已删手写军团走势力时代×据点文化,
         { generalId: 'yilihanguo_kitbuqa', factionId: 'yilihanguo_d', cityId: 'city_zanzhan', generalName: '怯的不花', portrait: '/assets/SASANIAN/yilihanguo_kitbuqa.webp', eliteName: '蒙古精骑', eliteTier: 2 },   // 🔴 [2026-10-28 按史] 怯的不花是旭烈兀伊利汗国的先锋统帅；原挂萨法维（1487 年才建，晚 200 多年，错）。军团同合赞/旭烈兀＝城堡时代伊儿军团
 
@@ -5596,9 +5699,9 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'ayoubu_lulu', factionId: 'ayoubu', cityId: 'city_suez', generalName: '鲁鲁', portrait: '/assets/ORIE/ayoubu_lulu.webp', eliteName: '埃及红海舟师', eliteTier: 2 }, // 阿尤布埃及红海舰队提督，1183 年自苏伊士（库尔祖姆）出师破红海十字军，按出发点挂苏伊士
 
     
-        { generalId: 'ayoubu_gen_619', factionId: 'ayoubu', cityId: 'city_emesa', generalName: '穆罕默德·塔基丁', portrait: '/assets/ORIE/ayoubu_gen_619.webp', eliteName: '阿尤中军精骑', eliteTier: 3 },
+        { generalId: 'ayoubu_gen_619', factionId: 'ayoubu', cityId: 'city_emesa', generalName: '穆罕默德塔基丁', portrait: '/assets/ORIE/ayoubu_gen_619.webp', eliteName: '阿尤中军精骑', eliteTier: 3 },
   // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「穆罕默德·伊本·塔基丁」
-        { generalId: 'ayoubu_gen_629', factionId: 'ayoubu', cityId: 'city_damasikusi', generalName: '纳西尔·优素福', portrait: '/assets/ORIE/ayoubu_gen_629.webp', eliteName: '阿尤征战锐卒', eliteTier: 4 },
+        { generalId: 'ayoubu_gen_629', factionId: 'ayoubu', cityId: 'city_damasikusi', generalName: '纳西尔优素福', portrait: '/assets/ORIE/ayoubu_gen_629.webp', eliteName: '阿尤征战锐卒', eliteTier: 4 },
     ],
 
     // ── 2026-08-04 新增：鲍德温（埃德萨伯国首任伯爵，后为耶路撒冷国王）──
@@ -5640,6 +5743,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     aiaoniya: [
         // 🔴 [2026-11-13 主人授权补开篇武将] 编年史第一段第 3 棒（伊奥尼亚起义）
         { generalId: 'aiaoniya_charopinus', factionId: 'aiaoniya', cityId: 'city_miletus', generalName: '卡罗皮努斯', portrait: '/assets/GREECE/aiaoniya_charopinus.webp', eliteName: '爱奥尼步兵', eliteTier: 4 },   // 阿里斯塔哥拉斯之弟，前498 统米利都军自以弗所上溯奇袭撒狄（希罗多德 V.99–102）
+        { generalId: 'aiaoniya_hermophantus', factionId: 'aiaoniya', cityId: 'city_miletus', generalName: '赫尔蒙凡图斯', portrait: '/assets/GREECE/aiaoniya_hermophantus.webp', eliteName: '爱奥尼步兵', eliteTier: 4 },   // 🔴 [2026-12-24 晋级赛补第五将] 前498年领米利都军远征萨迪斯（希罗多德）
         { generalId: 'aiaoniya_dionysius', factionId: 'aiaoniya', cityId: 'city_kelazuomeinai', generalName: '狄奥尼修斯', portrait: '/assets/GREECE/aiaoniya_dionysius.webp', eliteName: '爱奥尼步兵', eliteTier: 4 },   // 福西亚人，前494 统伊奥尼亚联合舰队操练于拉德岛（希罗多德 VI.11–17）
 
         { generalId: 'aiaoniya_alisita', cityId: 'city_yifusuo', generalName: '阿里斯塔哥拉斯', portrait: '/assets/GREECE/aiaoniya_alisita.webp', eliteName: '爱奥尼步兵', eliteTier: 4 },
@@ -5674,9 +5778,9 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'kalan_suhela', factionId: 'sashan', cityId: 'city_feiluzhabade', generalName: '苏赫拉', portrait: '/assets/SASANIAN/kalan_suhela.webp', eliteName: '卡伦波斯矛兵', eliteTier: 4 },
 
     
-        { generalId: 'ansxi_gen_4', factionId: 'ansxi', cityId: 'city_nisa', generalName: '米特拉达梯一世', portrait: '/assets/SASANIAN/ansxi_gen_4.webp', eliteName: '安息中军精骑', eliteTier: 3 },
+        { generalId: 'ansxi_gen_4', factionId: 'ansxi', cityId: 'city_nisa', generalName: '米特拉达梯一世', portrait: '/assets/SASANIAN/ansxi_gen_4.webp', eliteName: '安息弓骑兵', eliteTier: 1 },
         { generalId: 'ansxi_gen_106', factionId: 'ansxi', cityId: 'city_bageda', generalName: '帕科鲁斯一世', portrait: '/assets/SASANIAN/ansxi_gen_106.webp', eliteName: '安息中军精骑', eliteTier: 3 },
-        { generalId: 'ansxi_gen_107', factionId: 'ansxi', cityId: 'city_bageda', generalName: '昆图斯·拉比埃努斯', portrait: '/assets/SASANIAN/ansxi_gen_107.webp', eliteName: '安息征战锐卒', eliteTier: 4 },
+        { generalId: 'ansxi_gen_107', factionId: 'ansxi', cityId: 'city_bageda', generalName: '昆图斯拉比埃努斯', portrait: '/assets/SASANIAN/ansxi_gen_107.webp', eliteName: '安息征战锐卒', eliteTier: 4 },
         { generalId: 'ansxi_gen_109', factionId: 'ansxi', cityId: 'city_antiejiya', generalName: '法尔纳帕特斯', portrait: '/assets/SASANIAN/ansxi_gen_109.webp', eliteName: '安息征战锐卒', eliteTier: 4 },
         { generalId: 'ansxi_gen_113', factionId: 'ansxi', cityId: 'city_hamadan', generalName: '弗拉特斯四世', portrait: '/assets/SASANIAN/ansxi_gen_113.webp', eliteName: '安息中军精骑', eliteTier: 3 },
         { generalId: 'ansxi_gen_167', factionId: 'ansxi', cityId: 'city_nixibisi', generalName: '沃洛吉斯一世', portrait: '/assets/SASANIAN/ansxi_gen_167.webp', eliteName: '安息中军精骑', eliteTier: 3 },
@@ -5692,6 +5796,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
     
         { generalId: 'xike_gen_732', factionId: 'xike', cityId: 'city_laheer', generalName: '阿塔里瓦拉', portrait: '/assets/PURU/xike_gen_732.webp', eliteName: '锡克中军精骑', eliteTier: 3 },
+        { generalId: 'xike_lal_singh', factionId: 'xike', cityId: 'city_laheer', generalName: '拉尔辛格', portrait: '/assets/PURU/xike_lal_singh.webp', eliteName: '拉合尔步兵', eliteTier: 4 },   // Lal Singh，1845年率拉合尔军渡萨特莱杰河，于穆德基迎战英军。
+        { generalId: 'xike_tej_singh', factionId: 'xike', cityId: 'city_laheer', generalName: '特吉辛格', portrait: '/assets/PURU/xike_tej_singh.webp', eliteName: '拉合尔步兵', eliteTier: 4 },   // Tej Singh，1845年锡克军统帅，进军费罗兹普尔，见英国国家陆军博物馆《第一次锡克战争》。
   // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「沙姆·辛格·阿塔里瓦拉」
     ],
 
@@ -5763,6 +5869,9 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'gen_shashanka', cityId: 'city_gaodacheng', generalName: '设赏迦', portrait: '/assets/BENGALIS/gen_shashanka.webp', factionId: 'gaoda', eliteName: '金耳铁甲象师', eliteTier: 2 },
 
         { generalId: 'varendra_devapala', factionId: 'boluo', cityId: 'city_gaodacheng', generalName: '提婆波罗', portrait: '/assets/BENGALIS/varendra_devapala.webp', eliteName: '波罗恒河象军', eliteTier: 2 },
+        { generalId: 'boluo_gopala', factionId: 'boluo', cityId: 'city_gaodacheng', generalName: '瞿波罗', portrait: '/assets/BENGALIS/boluo_gopala.webp', eliteName: '波罗恒河象军', eliteTier: 2 },   // Gopāla，八世纪中叶平定孟加拉割据，被拥立为波罗君主，见《孟加拉百科全书》。
+        { generalId: 'boluo_mahipala_ii', factionId: 'boluo', cityId: 'city_gaodacheng', generalName: '摩醯波罗二世', portrait: '/assets/BENGALIS/boluo_mahipala_ii.webp', eliteName: '波罗步兵', eliteTier: 4 },   // Mahīpāla II，率军抵御伐连陀罗叛乱，战死，年代从《孟加拉百科全书》。
+        { generalId: 'boluo_ramapala', factionId: 'boluo', cityId: 'city_gaodacheng', generalName: '罗摩波罗', portrait: '/assets/BENGALIS/boluo_ramapala.webp', eliteName: '波罗恒河象军', eliteTier: 2 },   // Rāmapāla，联合封臣，亲率军队击败毗摩，收复伐连陀罗。
 
     ],
 
@@ -5794,7 +5903,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
     gulaishi: { generalId: 'gulaishi_aibu', cityId: 'city_maijia', generalName: '艾布苏富扬', portrait: '/assets/ORIE/gulaishi_aibu.webp', eliteName: '古莱步兵', eliteTier: 4 },
 
-    xiemian: { generalId: 'xiemian_xiemianwang', cityId: 'city_xiemianjieer', generalName: '齐贝尔', portrait: '/assets/CUMAN/xiemian_xiemianwang.webp', eliteName: '萨维尔骑手', eliteTier: 4 },
+    xiemian: { generalId: 'xiemian_xiemianwang', cityId: 'city_daerban', generalName: '齐贝尔', portrait: '/assets/CUMAN/xiemian_xiemianwang.webp', eliteName: '萨维尔骑手', eliteTier: 4 },
 
     // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 yidier 块已并入 kesa
 
@@ -5812,6 +5921,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'gen_cuauhtemoc', cityId: 'city_tenochtitlan', generalName: '库奥特莫克', portrait: '/assets/AMERICA/aztec_kuaotemoke.webp', eliteName: '阿兹鹰卫', eliteTier: 4 },
         { generalId: 'aztec_itzcoatl', factionId: 'aztec', cityId: 'city_tenochtitlan', generalName: '伊兹科阿图', portrait: '/assets/AMERICA/aztec_itzcoatl.webp', eliteName: '墨西加战士', eliteTier: 4 },
         { generalId: 'aztec_gen_740', factionId: 'aztec', cityId: 'city_tenochtitlan', generalName: '马特拉钦卡', portrait: '/assets/AMERICA/aztec_gen_740.webp', eliteName: '阿兹特克禁军', eliteTier: 4 },
+        { generalId: 'aztec_ahuitzotl', factionId: 'aztec', cityId: 'city_tenochtitlan', generalName: '阿维特索特', portrait: '/assets/AMERICA/aztec_ahuitzotl.webp', eliteName: '墨西加战士', eliteTier: 4 },   // Ahuítzotl，1486年即位，自特诺奇提特兰多次出征，见《Aztec Warfare》。
+        { generalId: 'aztec_cuitlahuac', factionId: 'aztec', cityId: 'city_tenochtitlan', generalName: '奎特拉瓦克', portrait: '/assets/AMERICA/aztec_cuitlahuac.webp', eliteName: '阿兹特克虎卫', eliteTier: 3 },   // Cuitláhuac，1520年统领特诺奇提特兰抵抗军，西军在悲痛之夜撤离。
     ],
 
     inca: [
@@ -5836,7 +5947,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'gen_jasawchan', cityId: 'city_tikal', generalName: '亚斯纳昌', portrait: '/assets/MAYANS/gen_jasawchan.webp', eliteName: '玛雅战士', eliteTier: 4 },
         { generalId: 'gen_pakal', cityId: 'city_palenque', generalName: '帕卡尔', portrait: '/assets/MAYANS/gen_pakal.webp', eliteName: '帕伦克矛兵', eliteTier: 4 },
         // 🔴 [2026-11-15 按史补齐古典时代佩滕军团] 查克·托克·伊查克（Chak Tok Ich'aak I，蒂卡尔王朝第14任君主，约360–378在位，见蒂卡尔第39、31号石碑，378年1月率军抗击西亚赫卡克战死于蒂卡尔）
-        { generalId: 'maya_chak_tok_ichaak', factionId: 'maya', cityId: 'city_tikal', generalName: '查克·托克·伊查克', portrait: '/assets/MAYANS/maya_chak_tok_ichaak.webp', eliteName: '蒂卡尔黑曜卫士', eliteTier: 4 },
+        { generalId: 'maya_chak_tok_ichaak', factionId: 'maya', cityId: 'city_tikal', generalName: '查克托克伊查克', portrait: '/assets/MAYANS/maya_chak_tok_ichaak.webp', eliteName: '蒂卡尔黑曜卫士', eliteTier: 4 },
+        { generalId: 'maya_kan_bahlam_ii', factionId: 'maya', cityId: 'city_palenque', generalName: '坎巴兰二世', portrait: '/assets/MAYANS/maya_kan_bahlam_ii.webp', eliteName: '帕伦克矛兵', eliteTier: 4 },   // K’inich Kan Bahlam II，687年帕伦克攻托尼纳，见《The Rulers of Palenque》。
     ],
 
     mapuche: [
@@ -5845,12 +5957,17 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'gen_guacolda', factionId: 'mapuche', cityId: 'city_bideluoa', generalName: '瓜科尔达', portrait: '/assets/MAPUCHE/gen_guacolda.webp', eliteName: '马普切战士', eliteTier: 4 },
 
         { generalId: 'gen_galvarino', factionId: 'mapuche', cityId: 'city_kelipuli', generalName: '加尔瓦里诺', portrait: '/assets/MAPUCHE/gen_galvarino.webp' , legionName: '帝国时代安第斯游击军团', eliteName: '纳韦战士', eliteTier: 4 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 naweierbuta 块
+        { generalId: 'mapuche_caupolican', factionId: 'mapuche', cityId: 'city_tucapel', generalName: '考波利坎', portrait: '/assets/MAPUCHE/mapuche_caupolican.webp', eliteName: '马普切战士', eliteTier: 4 },   // Caupolicán，马普切托基，参加图卡佩尔抗西战争；早期统帅分工有异说。
+        { generalId: 'mapuche_pelantaro', factionId: 'mapuche', cityId: 'city_kelipuli', generalName: '佩兰塔罗', portrait: '/assets/MAPUCHE/mapuche_pelantaro.webp', eliteName: '普伦战士', eliteTier: 3 },   // Pelantaro，普伦一带的马普切将领，1598年库拉拉瓦伏击杀死西班牙总督。
     ],
 
     muisca: [
 
         { generalId: 'gen_saguamanchica', cityId: 'city_bacata', generalName: '萨瓜曼奇卡', portrait: '/assets/MUISCA/gen_saguamanchica.webp', eliteName: '穆伊斯卡矛兵', eliteTier: 4 },
         { generalId: 'gen_pacanchiq', factionId: 'muisca', cityId: 'city_hongsa', generalName: '帕坎奇克', portrait: '/assets/MUISCA/gen_pacanchiq.webp', eliteName: '穆伊斯卡矛兵', eliteTier: 4 },
+        { generalId: 'muisca_nemequene', factionId: 'muisca', cityId: 'city_bacata', generalName: '内梅克内', portrait: '/assets/MUISCA/muisca_nemequene.webp', eliteName: '穆伊斯卡矛兵', eliteTier: 4 },   // Nemequene，巴卡塔首领，进攻洪萨时负伤而死，见哥伦比亚共和国银行百科。
+        { generalId: 'muisca_tisquesusa', factionId: 'muisca', cityId: 'city_bacata', generalName: '蒂斯克苏萨', portrait: '/assets/MUISCA/muisca_tisquesusa.webp', eliteName: '穆伊斯卡矛兵', eliteTier: 4 },   // Tisquesusa，继承巴卡塔君位，抵抗西班牙征服，卒年从哥伦比亚共和国银行百科。
+        { generalId: 'muisca_sagipa', factionId: 'muisca', cityId: 'city_bacata', generalName: '萨吉帕', portrait: '/assets/MUISCA/muisca_sagipa.webp', eliteName: '穆伊斯卡矛兵', eliteTier: 4 },   // Sagipa，历任内梅克内、蒂斯克苏萨的将领，率巴卡塔军对阵洪萨，后继位。
 
     ],
 
@@ -5872,8 +5989,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'xishudongyin_lijiasipi', factionId: 'xibanya', cityId: 'city_cebu', generalName: '莱加斯皮', portrait: '/assets/SPANISH/xishudongyin_lijiasipi.webp', eliteName: '西班牙方阵', eliteTier: 2 },
         { generalId: 'gen_ignacio_loyola', factionId: 'xibanya', cityId: 'city_pamplona', generalName: '罗耀拉', portrait: '/assets/SPANISH/gen_ignacio_loyola.webp', eliteName: '堡垒守军', eliteTier: 4 },   // 🔴 [2026-11-05 补将] 1521 年潘普洛纳城堡守军军官，守城负伤；普将（城破）
         { generalId: 'xibanya_menacho', factionId: 'xibanya', cityId: 'city_badajoz', generalName: '梅纳乔', portrait: '/assets/SPANISH/xibanya_menacho.webp', eliteName: '西班牙守军', eliteTier: 4 },   // 🔴 [2026-11-05 补将] 1811 年巴达霍斯守将，守城战死；普将（城未守住）
-        { generalId: 'xibanya_hurtado_mendoza', factionId: 'xibanya', cityId: 'city_concepcion', generalName: '赫塔多·门多萨', portrait: '/assets/SPANISH/xibanya_hurtado_mendoza.webp', eliteName: '智利远征枪手', eliteTier: 3 },   // 🔴 [2026-11-05 补将] 智利总督，1557 年重建康塞普西翁并败劳塔罗余部（阿劳科战争）；普将
-        { generalId: 'xibanya_alvarado', factionId: 'xibanya', cityId: 'city_realejo', generalName: '阿尔瓦拉多', portrait: '/assets/SPANISH/xibanya_alvarado.webp', eliteName: '新西班牙铁骑', eliteTier: 3 },   // 🔴 [2026-11-05 补将] 危地马拉总督，雷亚尔港造船备远征舰队（1540）；普将（待核实实名敌帅胜绩）
+        { generalId: 'xibanya_hurtado_mendoza', factionId: 'xibanya', cityId: 'city_concepcion', generalName: '赫塔多门多萨', portrait: '/assets/SPANISH/xibanya_hurtado_mendoza.webp', eliteName: '智利远征枪手', eliteTier: 3 },   // 🔴 [2026-11-05 补将] 智利总督，1557 年重建康塞普西翁并败劳塔罗余部（阿劳科战争）；普将
+        { generalId: 'xibanya_alvarado', factionId: 'xibanya', cityId: 'city_tenochtitlan', generalName: '阿尔瓦拉多', portrait: '/assets/SPANISH/xibanya_alvarado.webp', eliteName: '新西班牙铁骑', eliteTier: 3 },   // 🔴 [2026-11-05 补将] 危地马拉总督，雷亚尔港造船备远征舰队（1540）；普将（待核实实名敌帅胜绩）
         { generalId: 'xibanya_sarmiento', factionId: 'xibanya', cityId: 'city_felipe', generalName: '萨米恩托', portrait: '/assets/SPANISH/xibanya_sarmiento.webp', eliteName: '殖民守军', eliteTier: 4 },   // 🔴 [2026-11-05 补将] 1584 年率殖民者在麦哲伦海峡建菲利普王城并任总督；普将（殖民地饿毙）
         // 弗朗西斯科·埃尔南德斯·德·科尔多瓦（Francisco Hernández de Córdoba，约1475—1526）：西班牙征服者，1524年率军开拓尼加拉瓜地峡、建格拉纳达与莱昂城并驻防（按史：奥维耶多《西印第安通史》；无大战役大捷 → 普将）
         { generalId: 'xibanya_cordoba', factionId: 'xibanya', cityId: 'city_nicaragua', generalName: '科尔多瓦', portrait: '/assets/SPANISH/xibanya_cordoba.webp', legionName: '帝国时代西班牙方阵军团', eliteName: '西班牙剑卫', eliteTier: 4 },
@@ -5898,8 +6015,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'xibanya_gen_741', factionId: 'xibanya', cityId: 'city_katachena', generalName: '马尔多纳多', portrait: '/assets/SPANISH/xibanya_gen_741.webp', legionName: '帝国时代西班牙征服军团', eliteName: '新格拉纳达军', eliteTier: 4 },
         { generalId: 'xibanya_gonzalo', factionId: 'xibanya', cityId: 'city_lima', generalName: '贡萨洛', portrait: '/assets/SPANISH/xibanya_gonzalo.webp', eliteName: '新西班牙铁骑', eliteTier: 3 },
     
-        { generalId: 'xibanya_gen_711', factionId: 'xibanya', cityId: 'city_bulusaier', generalName: '路易二世·德·波旁', portrait: '/assets/SPANISH/xibanya_gen_711.webp', eliteName: '西班中军精骑', eliteTier: 3 },
-        { generalId: 'xibanya_gen_712', factionId: 'xibanya', cityId: 'city_bruges', generalName: '胡安·何塞', portrait: '/assets/SPANISH/xibanya_gen_712.webp', eliteName: '西班征战锐卒', eliteTier: 4 },
+        { generalId: 'xibanya_gen_711', factionId: 'xibanya', cityId: 'city_bulusaier', generalName: '路易二世德波旁', portrait: '/assets/SPANISH/xibanya_gen_711.webp', eliteName: '孔代精骑兵', eliteTier: 1 },
+        { generalId: 'xibanya_gen_712', factionId: 'xibanya', cityId: 'city_bruges', generalName: '胡安何塞', portrait: '/assets/SPANISH/xibanya_gen_712.webp', eliteName: '西班征战锐卒', eliteTier: 4 },
     ],  // 利马·征服印加的西班牙征服者
 
     manding: [
@@ -5907,14 +6024,16 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'gen_sundjata', eliteName: '曼丁哥索发骑', eliteTier: 1, cityId: 'city_niani', generalName: '松迪亚塔', portrait: '/assets/AFRICA/manding_songdiyata.webp' },
         // 🔴 [2026-10-24 中城补将·镇守] 法尔巴·穆萨＝马里帝国廷巴克图太守（1353 年伊本·白图泰到廷巴克图时见到的守臣，见《伊本·白图泰游记》、英文维基 History of Timbuktu）；「法尔巴」为马里官称，按规矩只留本名「穆萨」；守土之臣、无胜绩 → 普将；城堡×非洲＝城堡时代马里军团；立绘留空
         { generalId: 'manding_musa', generalName: '穆萨', cityId: 'city_timbuktu', portrait: '/assets/AFRICA/manding_musa.webp', eliteName: '法拉里卫队', eliteTier: 4 },
+        { generalId: 'manding_sakura', factionId: 'manding', cityId: 'city_niani', generalName: '萨库拉', portrait: '/assets/AFRICA/manding_sakura.webp', eliteName: '曼丁哥索发骑', eliteTier: 1 },   // Sakura，松迪亚塔部将，掌权后征服加奥，见联合国教科文组织《非洲通史》第四卷。
+        { generalId: 'manding_mahmud_iv', factionId: 'manding', cityId: 'city_niani', generalName: '马哈茂德四世', portrait: '/assets/AFRICA/manding_mahmud_iv.webp', eliteName: '曼丁哥毒箭弓兵', eliteTier: 4 },   // 尼亚尼的曼萨马马杜，1599年亲率马里军征杰内，见Levtzion《古代加纳与马里》。
         // 🔴 [2026-11-03 主人令「同一个政权只许一个势力」] 原势力 taino 并入：同一政权（延续/殖民地/汗族）并成一个势力
         { generalId: 'gen_velazquez', factionId: 'xibanya', cityId: 'city_havana', generalName: '贝拉斯克斯', portrait: '/assets/SPANISH/taino_beilasikesi.webp' , legionName: '帝国时代西班牙征服军团', eliteName: '西班牙剑卫', eliteTier: 4 },
         // 🔴 [2026-11-03 主人令「同一个政权只许一个势力」] 原势力 foluolida 并入：同一政权（延续/殖民地/汗族）并成一个势力
         { generalId: 'foluolida_meinendeshi', factionId: 'xibanya', cityId: 'city_shengaogusiding', generalName: '梅嫩德斯', portrait: '/assets/SPANISH/foluolida_meinendeshi.webp' , legionName: '帝国时代西班牙征服军团', eliteName: '西班牙方阵', eliteTier: 2 },
         // 🔴 [2026-11-03 主人令「同一个政权只许一个势力」] 原势力 xinxibanya 并入：同一政权（延续/殖民地/汗族）并成一个势力
-        { generalId: 'gen_urdaneta', factionId: 'xibanya', cityId: 'city_acapulco', generalName: '乌尔达内塔', portrait: '/assets/SPANISH/gen_urdaneta.webp' , legionName: '帝国时代西班牙征服军团', eliteName: '西班牙剑卫', eliteTier: 4 },
+        { generalId: 'gen_urdaneta', factionId: 'xibanya', cityId: 'city_cebu', generalName: '乌尔达内塔', portrait: '/assets/SPANISH/gen_urdaneta.webp' , legionName: '帝国时代西班牙征服军团', eliteName: '西班牙剑卫', eliteTier: 4 },
         { generalId: 'xiyindu_batuoluome', factionId: 'xibanya', cityId: 'city_shengduomingge', generalName: '巴托洛梅', portrait: '/assets/SPANISH/xiyindu_batuoluome.webp', eliteName: '西班牙剑卫', eliteTier: 4 },
-        { generalId: 'gen_cortes', factionId: 'xibanya', cityId: 'city_veracruz', generalName: '科尔特斯', portrait: '/assets/SPANISH/tuotuonake_keertesi.webp' , legionName: '帝国时代西班牙征服军团', eliteName: '新西班牙剑盾', eliteTier: 2 },
+        { generalId: 'gen_cortes', factionId: 'xibanya', cityId: 'city_havana', generalName: '科尔特斯', portrait: '/assets/SPANISH/tuotuonake_keertesi.webp' , legionName: '帝国时代西班牙征服军团', eliteName: '新西班牙剑盾', eliteTier: 2 },
         // 🔴 [2026-11-04 主人令「武将文化必须史定、不许从据点反抄」＋「同人一个身份」] 莱加斯皮＝米格尔·洛佩斯·德·莱加斯皮（西班牙巴斯克，1502–1572）。原在此另挂一条普将条目并被贴成 MALAY（跟着宿务的 buildingStyle 走）。宿务是马来式高脚屋／木栅堡据点，据点文化 MALAY 本身没错，不许为迁就武将改据点文化；西班牙人按史判 SPANISH，故唯一身份并入塞维利亚的 xishudongyin_lijiasipi（SPANISH／名将／西班牙方阵 T2，1565 宿务建城、1571 马尼拉建城事迹照旧）。宿务按 2026-11-02「知名据点可以无镇守将」留空，不再配将。
         // 🔴 [2026-11-04 主人令「按历史修复」] 原势力「新格拉纳达（总督区）」已并入西班牙：三将随本家改挂 xibanya（据点巴拿马/卡塔赫纳/波多韦洛本来就是西属美洲城，城归属同步改为西班牙）
         { generalId: 'xingelana_dawila', factionId: 'xibanya', cityId: 'city_banama', generalName: '达维拉', portrait: '/assets/SPANISH/xingelana_dawila.webp' , legionName: '帝国时代西班牙征服军团', eliteName: '地峡铁卫', eliteTier: 4 },
@@ -5934,18 +6053,19 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
         { generalId: 'ethiopia_yekuno', factionId: 'ethiopia', cityId: 'city_aksum', generalName: '耶库诺阿姆拉克', portrait: '/assets/ETHIOPIANS/ethiopia_yekuno.webp', eliteName: '示巴卫队', eliteTier: 3 },
         { generalId: 'ethiopia_eleni', factionId: 'ethiopia', cityId: 'city_aksum', generalName: '埃莱妮', portrait: '/assets/ETHIOPIANS/ethiopia_eleni.webp', eliteName: '埃塞卫兵', eliteTier: 4 },
+        { generalId: 'ethiopia_iyasu_i', factionId: 'ethiopia', cityId: 'city_fasil_fort', generalName: '伊亚苏一世', portrait: '/assets/ETHIOPIANS/ethiopia_iyasu_i.webp', eliteName: '埃塞卫兵', eliteTier: 4 },   // Iyasu I，驻贡德尔，亲征埃纳雷亚等地，见《非洲基督教传记辞典》。
     ],
 
     zhagewei: [
         { generalId: 'zhagewei_gebulei', cityId: 'city_lalibeila', generalName: '拉利贝拉', portrait: '/assets/ETHIOPIANS/zhagewei_gebulei.webp', eliteName: '扎格维卫兵', eliteTier: 4 },
         // 🔴 [2026-11-09 主人令「对不上的可以新建势力」「势力对照年代，要用年份长的，知名度高的」] 从原势力挪入（武将本人年代落在原势力存续期之外）
-        { generalId: 'gen_gidajan', factionId: 'zhagewei', cityId: 'city_debuleidamo', generalName: '吉达扬', portrait: '/assets/ETHIOPIANS/gen_gidajan.webp', eliteName: '拉利贝拉卫兵', eliteTier: 4 },
+        { generalId: 'gen_gidajan', factionId: 'zhagewei', cityId: 'city_lalibeila', generalName: '吉达扬', portrait: '/assets/ETHIOPIANS/gen_gidajan.webp', eliteName: '拉利贝拉卫兵', eliteTier: 4 },
     ],
 
     adal: { generalId: 'adal_ghazi', generalName: '格拉尼', cityId: 'city_zeila', portrait: '/assets/ORIE/adal_ghazi.webp', eliteName: '阿达尔火枪卫', eliteTier: 2 },
 
     malacca: [
-        { generalId: 'gen_parameswara', cityId: 'city_malacca', generalName: '拜里米苏拉', portrait: '/assets/MALAY/gen_parameswara.webp', eliteName: '满剌加克力卫', eliteTier: 4 },
+        { generalId: 'gen_parameswara', cityId: 'city_danmaxi', generalName: '拜里米苏拉', portrait: '/assets/MALAY/gen_parameswara.webp', eliteName: '满剌加克力卫', eliteTier: 4 },
         { generalId: 'gen_sang_nila_utama', factionId: 'malacca', cityId: 'city_danmaxi', generalName: '桑尼拉乌他马', portrait: '/assets/MALAY/gen_sang_nila_utama.webp', eliteName: '马来刀盾兵', eliteTier: 4 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 malai 块
         { generalId: 'malacca_gen_739', factionId: 'malacca', cityId: 'city_malacca', generalName: '马哈茂德沙', portrait: '/assets/MALAY/malacca_gen_739.webp', eliteName: '满剌加卫军', eliteTier: 4 },
     ],
@@ -5976,7 +6096,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
     gurjara: [
 
-        { generalId: 'gen_mihirabhoja', cityId: 'city_ajiemier', generalName: '迷企罗波阇', portrait: '/assets/GURJARAS/gen_mihirabhoja.webp', eliteName: '瞿折罗骑兵', eliteTier: 4 },
+        { generalId: 'gen_mihirabhoja', cityId: 'city_qunvcheng', generalName: '迷企罗波阇', portrait: '/assets/GURJARAS/gen_mihirabhoja.webp', eliteName: '瞿折罗骑兵', eliteTier: 4 },
 
         // 🔴 [2026-10-20 经典战规则] 瓦萨拉贾＝瞿折罗-普腊蒂哈腊王（790 争曲女城，曾破波罗军）→ 帕坦·瞿折罗；名将；立绘留空
 
@@ -5985,6 +6105,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         // 🔴 [2026-10-20 经典战规则] 那加巴塔二世＝瞿折罗王（820 大破波罗军）→ 帕坦·瞿折罗；名将；立绘留空
 
         { generalId: 'gurjara_nagabhata_ii', cityId: 'city_qunvcheng', generalName: '那加巴塔二世', portrait: '/assets/GURJARAS/gurjara_nagabhata_ii.webp', eliteName: '曲女御象军', eliteTier: 1 },
+        { generalId: 'gurjara_mahendrapala_i', factionId: 'gurjara', cityId: 'city_qunvcheng', generalName: '摩醯因陀罗波罗一世', portrait: '/assets/GURJARAS/gurjara_mahendrapala_i.webp', eliteName: '瞿折罗骑兵', eliteTier: 4 },   // Mahendrapāla I，曲女城国王，统治扩至摩揭陀，见其在南比哈尔的敕铭。
+        { generalId: 'gurjara_rajyapala', factionId: 'gurjara', cityId: 'city_qunvcheng', generalName: '罗阇耶波罗', portrait: '/assets/GURJARAS/gurjara_rajyapala.webp', eliteName: '瞿折罗骑兵', eliteTier: 4 },   // Rājyapāla，1018年马哈茂德攻曲女城时弃守。
 
         // 🔴 [2026-10-20 主人令「遇到问题先看符合历史，下结论再动手」] 经典战回补安置按史实复核：毗摩一世＝索兰基（Chaulukya）王，都阿尼尔瓦达＝今帕坦；索姆纳特只是 1026 年被劫之地 → 放帕坦（gurjara，风格 GURJARAS）；仍挂本政权 suomunate
         { generalId: 'suomunate_bhima_i', cityId: 'city_patan', factionId: 'suomunate', generalName: '毗摩一世', portrait: '/assets/GURJARAS/suomunate_bhima_i.webp', eliteName: '索兰基骑兵', eliteTier: 4 },
@@ -6008,6 +6130,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         // 🔴 [2026-10-20 经典战规则] 摩哂陀五世＝僧伽罗王（993 朱罗攻陷阿努拉德普拉，被俘）→ 阿努拉德·僧伽罗；普将；封建×普鲁＝封建时代沙希军团；立绘留空
 
         { generalId: 'sengjialuo_mahinda_v', cityId: 'city_anulade', generalName: '摩哂陀五世', portrait: '/assets/INDIA/sengjialuo_mahinda_v.webp', eliteName: '僧伽罗步兵', eliteTier: 4 },
+        { generalId: 'sengjialuo_valagamba', factionId: 'sengjialuo', cityId: 'city_anulade', generalName: '瓦拉甘巴', portrait: '/assets/INDIA/sengjialuo_valagamba.webp', eliteName: '楞伽王家象军', eliteTier: 2 },   // Vaṭṭagāmaṇi Abhaya，前103年都城失守，流亡后率军击败达提迦复国，取《大史》传统年序。
+        { generalId: 'sengjialuo_sena_i', factionId: 'sengjialuo', cityId: 'city_anulade', generalName: '犀那一世', portrait: '/assets/INDIA/sengjialuo_sena_i.webp', eliteName: '僧伽罗步兵', eliteTier: 4 },   // Sena I，833–853年在位，潘地亚入侵时守阿努拉德。
 
     ],
 
@@ -6134,6 +6258,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     sijitai: [
         // 🔴 [2026-11-13 主人授权补开篇武将] 编年史第一段第 3 棒
         { generalId: 'sijitai_idanthyrsus', factionId: 'sijitai', cityId: 'city_asu', generalName: '伊达尔苏斯', portrait: '/assets/CUMAN/sijitai_idanthyrsus.webp', eliteName: '斯基泰骑兵', eliteTier: 3 },   // 斯基泰王，前513 坚壁清野、诱敌深入，迫大流士退过多瑙河（希罗多德 IV.120–142）
+        { generalId: 'sijitai_scopasis', factionId: 'sijitai', cityId: 'city_asu', generalName: '斯科帕西斯', portrait: '/assets/CUMAN/sijitai_scopasis.webp', eliteName: '斯基泰骑兵', eliteTier: 3 },   // 🔴 [2026-12-24 晋级赛补第五将] 前513年抗大流士时分领一军
 
         { generalId: 'sijitai_ateas', cityId: 'city_asu', generalName: '阿泰阿斯', portrait: '/assets/CUMAN/sijitai_ateas.webp', eliteName: '斯基泰骑兵', eliteTier: 3 },
 
@@ -6204,6 +6329,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
         { generalId: 'gen_john_comyn', cityId: 'city_scone', generalName: '科明', portrait: '/assets/CELTS/gen_john_comyn.webp' , eliteName: '苏格兰枪兵', eliteTier: 4},
         { generalId: 'gen_william_wallace', factionId: 'scotland', cityId: 'city_carlisle', generalName: '威廉华莱士', portrait: '/assets/CELTS/gen_william_wallace.webp', eliteName: '苏格兰长矛', eliteTier: 2 },
+        { generalId: 'scotland_douglas', factionId: 'scotland', cityId: 'city_aidingbao', generalName: '道格拉斯', portrait: '/assets/CELTS/scotland_douglas.webp', eliteName: '苏格兰长矛', eliteTier: 2 },   // 🔴 [2026-12-24 晋级赛补第五将] 班诺克本将领，屡破英军
 
         { generalId: 'scotland_johngraham', factionId: 'scotland', cityId: 'city_yinfeineisi', generalName: '格雷厄姆', portrait: '/assets/CELTS/scotland_johngraham.webp', eliteName: '高地战团', eliteTier: 2 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 scotland_stuart 块
         { generalId: 'scotland_hughmackay', factionId: 'scotland', cityId: 'city_aidingbao', generalName: '麦凯', portrait: '/assets/CELTS/scotland_hughmackay.webp', eliteName: '龙骑兵团', eliteTier: 4 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 scotland_stuart 块
@@ -6248,7 +6374,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'yingzhou_d2_licunxu', factionId: 'shatuo', cityId: 'city_zhangguojuncheng', generalName: '李存勖', portrait: '/assets/WEI/yingzhou_d2_licunxu.webp', eliteName: '从马直', eliteTier: 1 },
 
     
-        { generalId: 'shatuo_gen_542', factionId: 'shatuo', cityId: 'city_zhending', generalName: '李存审', portrait: '/assets/WEI/shatuo_gen_542.webp', eliteName: '沙陀中军精骑', eliteTier: 3 },
+        { generalId: 'shatuo_gen_542', factionId: 'shatuo', cityId: 'city_zhending', generalName: '李存审', portrait: '/assets/WEI/shatuo_gen_542.webp', eliteName: '晋阳鸦儿军', eliteTier: 1 },
     ],
     hou_han: [
         { generalId: 'houhan_lishouzhen', factionId: 'hou_han', cityId: 'city_tongguan', generalName: '李守贞', portrait: '/assets/WEI/houhan_lishouzhen.webp', eliteName: '河中护国牙骑', eliteTier: 4 },   // 🔴 [2026-10-25 按史] 经典战敌将；后汉叛将；948-949 为后汉内战，双方同属后汉，块内敌势力记 hou_han；据点潼关（CENTRAL，距河中 35km）；用势力精锐河东牙兵
@@ -6273,7 +6399,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'dai_d_shijingtang', factionId: 'hou_jin', cityId: 'city_taiyuan', generalName: '石敬瑭', portrait: '/assets/WEI/dai_d_shijingtang.webp', eliteName: '晋阳河东铁骑', eliteTier: 4 },
 
     
-        { generalId: 'hou_jin_gen_29', factionId: 'hou_jin', cityId: 'city_bianliang', generalName: '符彦卿', portrait: '/assets/WEI/hou_jin_gen_29.webp', eliteName: '石晋中军精骑', eliteTier: 3 },
+        { generalId: 'hou_jin_gen_29', factionId: 'hou_jin', cityId: 'city_bianliang', generalName: '符彦卿', portrait: '/assets/WEI/hou_jin_gen_29.webp', eliteName: '阳城铁骑兵', eliteTier: 1 },
+        { generalId: 'hou_jin_huangfuyu', factionId: 'hou_jin', cityId: 'city_bianliang', generalName: '皇甫遇', portrait: '/assets/WEI/hou_jin_huangfuyu.webp', eliteName: '阳城铁骑兵', eliteTier: 1 },   // 🔴 [2026-12-24 晋级赛补第五将] 945年阳城之战破契丹
         { generalId: 'hou_jin_gen_549', factionId: 'hou_jin', cityId: 'city_bianliang', generalName: '杜重威', portrait: '/assets/WEI/hou_jin_gen_549.webp', eliteName: '石晋征战锐卒', eliteTier: 4 },
         { generalId: 'hou_jin_gen_551', factionId: 'hou_jin', cityId: 'city_bianliang', generalName: '石重贵', portrait: '/assets/WEI/hou_jin_gen_551.webp', eliteName: '石晋征战锐卒', eliteTier: 4 },
     ],
@@ -6310,6 +6437,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     ],
     han_zhao: [
         { generalId: 'shizhou_liucong', factionId: 'han_zhao', cityId: 'city_linfen', generalName: '刘聪', portrait: '/assets/WEI/shizhou_liucong.webp', eliteName: '平阳匈奴铁骑', eliteTier: 2 },   // 🔴 [2026-11-05 主人令「算了，还是移回来吧，如果是河朔军团就合理了」] 移回临汾：临汾已改河朔文化（WEI），刘聪随据点取古典时代太行军团（＝河朔军团），此前显示「中原军团」是因为临汾当时是 CENTRAL
+        { generalId: 'han_zhao_huyanyan', factionId: 'han_zhao', cityId: 'city_linfen', generalName: '呼延晏', portrait: '/assets/WEI/han_zhao_huyanyan.webp', eliteName: '平阳匈奴铁骑', eliteTier: 2 },   // 🔴 [2026-12-24 晋级赛补第五将] 311年连胜晋军破洛阳
 
 
         { generalId: 'yao_liuyuan', factionId: 'han_zhao', cityId: 'city_linfen', generalName: '刘渊', portrait: '/assets/WEI/yao_liuyuan.webp', eliteName: '汉赵骑兵', eliteTier: 4 },
@@ -6317,6 +6445,30 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'han_zhao_liuyao', factionId: 'han_zhao', cityId: 'city_lishi', generalName: '刘曜', portrait: '/assets/WEI/han_zhao_liuyao.webp', eliteName: '平阳赤节骑', eliteTier: 1 },   // 刘渊族子，304 年随起兵于离石，后为前赵皇帝（居住离石）
     
         { generalId: 'han_zhao_gen_343', factionId: 'han_zhao', cityId: 'city_tianshui', generalName: '刘胤', portrait: '/assets/WEI/han_zhao_gen_343.webp', eliteName: '汉赵征战锐卒', eliteTier: 4 },
+    ],
+    xijin: [
+        { generalId: 'bfe_wangyan', factionId: 'xijin', cityId: 'city_luoyang', generalName: '王衍', portrait: '/assets/JIANGNAN/bfe_wangyan.webp', eliteName: '晋廷禁军', eliteTier: 4 },
+        { generalId: 'dongjin_simachi', factionId: 'xijin', cityId: 'city_luoyang', generalName: '司马炽', portrait: '/assets/JIANGNAN/dongjin_simachi.webp', eliteName: '洛阳宿卫', eliteTier: 4 },   // 🔴 [2026-11-11 按史补将] 晋怀帝，311 永嘉之乱洛阳城破为刘聪、刘曜所俘，313 遇害平阳（《晋书·孝怀帝纪》）；经典战当场敌将，普将，立绘留空
+        { generalId: 'bailong_suomai', factionId: 'xijin', cityId: 'city_sanlongsha', generalName: '索劢', portrait: '/assets/JIANGNAN/bailong_suomai.webp', eliteName: '白龙步兵', eliteTier: 4 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 bailong 块
+        { generalId: 'dongjin_gen_19', factionId: 'xijin', cityId: 'city_luoyang', generalName: '马隆', portrait: '/assets/JIANGNAN/dongjin_gen_19.webp', eliteName: '凉州偏箱军', eliteTier: 1 },
+        { generalId: 'dongjin_gen_308', factionId: 'xijin', cityId: 'city_changan', generalName: '胡烈', portrait: '/assets/JIANGNAN/dongjin_gen_308.webp', eliteName: '司马征战锐卒', eliteTier: 4 },
+        { generalId: 'dongjin_gen_309', factionId: 'xijin', cityId: 'city_wuwei', generalName: '苏愉', portrait: '/assets/JIANGNAN/dongjin_gen_309.webp', eliteName: '司马征战锐卒', eliteTier: 4 },
+        { generalId: 'dongjin_gen_310', factionId: 'xijin', cityId: 'city_changan', generalName: '司马骏', portrait: '/assets/JIANGNAN/dongjin_gen_310.webp', eliteName: '司马征战锐卒', eliteTier: 4 },
+        { generalId: 'dongjin_gen_311', factionId: 'xijin', cityId: 'city_wuwei', generalName: '文鸯', portrait: '/assets/JIANGNAN/dongjin_gen_311.webp', eliteName: '司马中军精骑', eliteTier: 3 },
+        { generalId: 'dongjin_gen_314', factionId: 'xijin', cityId: 'city_xiangyang', generalName: '杜预', portrait: '/assets/JIANGNAN/dongjin_gen_314.webp', eliteName: '荆州水师', eliteTier: 1 },
+        { generalId: 'dongjin_gen_315', factionId: 'xijin', cityId: 'city_chengdu', generalName: '王濬', portrait: '/assets/JIANGNAN/dongjin_gen_315.webp', eliteName: '楼船破吴军', eliteTier: 1 },
+        { generalId: 'dongjin_gen_316', factionId: 'xijin', cityId: 'city_shouxian', generalName: '王浑', portrait: '/assets/JIANGNAN/dongjin_gen_316.webp', eliteName: '司马征战锐卒', eliteTier: 4 },
+        { generalId: 'dongjin_gen_321', factionId: 'xijin', cityId: 'city_changan', generalName: '周处', portrait: '/assets/JIANGNAN/dongjin_gen_321.webp', eliteName: '司马征战锐卒', eliteTier: 4 },
+        { generalId: 'dongjin_gen_322', factionId: 'xijin', cityId: 'city_changan', generalName: '卢播', portrait: '/assets/JIANGNAN/dongjin_gen_322.webp', eliteName: '司马征战锐卒', eliteTier: 4 },
+        { generalId: 'dongjin_gen_323', factionId: 'xijin', cityId: 'city_changan', generalName: '解系', portrait: '/assets/JIANGNAN/dongjin_gen_323.webp', eliteName: '司马征战锐卒', eliteTier: 4 },
+        { generalId: 'dongjin_gen_324', factionId: 'xijin', cityId: 'city_luoyang', generalName: '孟观', portrait: '/assets/JIANGNAN/dongjin_gen_324.webp', eliteName: '关中宿卫骑', eliteTier: 2 },
+        { generalId: 'dongjin_gen_325', factionId: 'xijin', cityId: 'city_anyang', generalName: '司马颖', portrait: '/assets/JIANGNAN/dongjin_gen_325.webp', eliteName: '司马征战锐卒', eliteTier: 4 },
+        { generalId: 'dongjin_gen_328', factionId: 'xijin', cityId: 'city_luoyang', generalName: '司马乂', portrait: '/assets/JIANGNAN/dongjin_gen_328.webp', eliteName: '司马中军精骑', eliteTier: 3 },
+        { generalId: 'dongjin_gen_331', factionId: 'xijin', cityId: 'city_taiyuan', generalName: '司马腾', portrait: '/assets/JIANGNAN/dongjin_gen_331.webp', eliteName: '司马镇军丙营', eliteTier: 4 },
+        { generalId: 'dongjin_gen_332', factionId: 'xijin', cityId: 'city_luoyang', generalName: '祁弘', portrait: '/assets/JIANGNAN/dongjin_gen_332.webp', eliteName: '司马镇军丙营', eliteTier: 4 },
+        { generalId: 'dongjin_gen_335', factionId: 'xijin', cityId: 'city_changan', generalName: '曲允', portrait: '/assets/JIANGNAN/dongjin_gen_335.webp', eliteName: '司马镇军丙营', eliteTier: 4 },
+        { generalId: 'bfe_cb_dongjin_2', factionId: 'xijin', cityId: 'city_luoyang', generalName: '司马越', portrait: '/assets/JIANGNAN/bfe_cb_dongjin_2.webp', eliteName: '司马征战锐卒', eliteTier: 4 },
+        { generalId: 'bfe_cb_dongjin_4', factionId: 'xijin', cityId: 'city_changan', generalName: '司马邺', portrait: '/assets/JIANGNAN/bfe_cb_dongjin_4.webp', eliteName: '司马镇军丙营', eliteTier: 4 },
     ],
     dongjin: [
         { generalId: 'zhong_xiexuan', factionId: 'dongjin', cityId: 'city_shouxian', generalName: '谢玄', portrait: '/assets/JIANGNAN/zhong_xiexuan.webp', eliteName: '北府兵', eliteTier: 0 },
@@ -6326,43 +6478,43 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
 
         { generalId: 'danyang_huanwen', factionId: 'dongjin', cityId: 'city_jiuzi', generalName: '桓温', portrait: '/assets/JIANGNAN/danyang_huanwen.webp', eliteName: '荆江北伐锐师', eliteTier: 2 },
-        { generalId: 'dongjin_simachi', factionId: 'dongjin', cityId: 'city_luoyang', generalName: '司马炽', portrait: '/assets/JIANGNAN/dongjin_simachi.webp', eliteName: '洛阳宿卫', eliteTier: 4 },   // 🔴 [2026-11-11 按史补将] 晋怀帝，311 永嘉之乱洛阳城破为刘聪、刘曜所俘，313 遇害平阳（《晋书·孝怀帝纪》）；经典战当场敌将，普将，立绘留空
 
-        { generalId: 'bfe3_13', factionId: 'chuguo', cityId: 'city_shouxian', generalName: '项燕', portrait: '/assets/HUGUANG/bfe3_13.webp' , eliteName: '楚甲锐士', eliteTier: 1},
+
+        { generalId: 'bfe3_13', factionId: 'chuguo', cityId: 'city_shouxian', generalName: '项燕', portrait: '/assets/HUGUANG/bfe3_13.webp', legionName: '先秦军团', eliteName: '楚甲锐士', eliteTier: 1},
         { generalId: 'chuguo_fuchu', factionId: 'chuguo', cityId: 'city_shouxian', generalName: '楚王负刍', portrait: '/assets/HUGUANG/chuguo_fuchu.webp', eliteName: '楚国亲卫', eliteTier: 4 },   // [2026-11-26 编年史补将] 楚末代国君，前223年寿春破被俘（《史记·楚世家》《六国年表》）
         { generalId: 'yuan_d_manzihaiya', factionId: 'yuan_d', cityId: 'city_shangdu', generalName: '蛮子海牙', portrait: '/assets/XIANBEI/yuan_d_manzihaiya.webp', eliteName: '上都虎贲骑手', eliteTier: 4 },
 
-        { generalId: 'bailong_suomai', factionId: 'dongjin', cityId: 'city_sanlongsha', generalName: '索劢', portrait: '/assets/JIANGNAN/bailong_suomai.webp', eliteName: '白龙步兵', eliteTier: 4 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 bailong 块
-    
-        { generalId: 'dongjin_gen_19', factionId: 'dongjin', cityId: 'city_luoyang', generalName: '马隆', portrait: '/assets/JIANGNAN/dongjin_gen_19.webp', eliteName: '司马中军精骑', eliteTier: 3 },
-        { generalId: 'dongjin_gen_308', factionId: 'dongjin', cityId: 'city_changan', generalName: '胡烈', portrait: '/assets/JIANGNAN/dongjin_gen_308.webp', eliteName: '司马征战锐卒', eliteTier: 4 },
-        { generalId: 'dongjin_gen_309', factionId: 'dongjin', cityId: 'city_wuwei', generalName: '苏愉', portrait: '/assets/JIANGNAN/dongjin_gen_309.webp', eliteName: '司马征战锐卒', eliteTier: 4 },
-        { generalId: 'dongjin_gen_310', factionId: 'dongjin', cityId: 'city_changan', generalName: '司马骏', portrait: '/assets/JIANGNAN/dongjin_gen_310.webp', eliteName: '司马征战锐卒', eliteTier: 4 },
-        { generalId: 'dongjin_gen_311', factionId: 'dongjin', cityId: 'city_wuwei', generalName: '文鸯', portrait: '/assets/JIANGNAN/dongjin_gen_311.webp', eliteName: '司马中军精骑', eliteTier: 3 },
-        { generalId: 'dongjin_gen_314', factionId: 'dongjin', cityId: 'city_xiangyang', generalName: '杜预', portrait: '/assets/JIANGNAN/dongjin_gen_314.webp', eliteName: '司马中军精骑', eliteTier: 3 },
-        { generalId: 'dongjin_gen_315', factionId: 'dongjin', cityId: 'city_chengdu', generalName: '王濬', portrait: '/assets/JIANGNAN/dongjin_gen_315.webp', eliteName: '司马中军精骑', eliteTier: 3 },
-        { generalId: 'dongjin_gen_316', factionId: 'dongjin', cityId: 'city_shouxian', generalName: '王浑', portrait: '/assets/JIANGNAN/dongjin_gen_316.webp', eliteName: '司马征战锐卒', eliteTier: 4 },
-        { generalId: 'dongjin_gen_321', factionId: 'dongjin', cityId: 'city_changan', generalName: '周处', portrait: '/assets/JIANGNAN/dongjin_gen_321.webp', eliteName: '司马征战锐卒', eliteTier: 4 },
-        { generalId: 'dongjin_gen_322', factionId: 'dongjin', cityId: 'city_changan', generalName: '卢播', portrait: '/assets/JIANGNAN/dongjin_gen_322.webp', eliteName: '司马征战锐卒', eliteTier: 4 },
-        { generalId: 'dongjin_gen_323', factionId: 'dongjin', cityId: 'city_changan', generalName: '解系', portrait: '/assets/JIANGNAN/dongjin_gen_323.webp', eliteName: '司马征战锐卒', eliteTier: 4 },
-        { generalId: 'dongjin_gen_324', factionId: 'dongjin', cityId: 'city_luoyang', generalName: '孟观', portrait: '/assets/JIANGNAN/dongjin_gen_324.webp', eliteName: '司马中军精骑', eliteTier: 3 },
-        { generalId: 'dongjin_gen_325', factionId: 'dongjin', cityId: 'city_anyang', generalName: '司马颖', portrait: '/assets/JIANGNAN/dongjin_gen_325.webp', eliteName: '司马征战锐卒', eliteTier: 4 },
-        { generalId: 'dongjin_gen_328', factionId: 'dongjin', cityId: 'city_luoyang', generalName: '司马乂', portrait: '/assets/JIANGNAN/dongjin_gen_328.webp', eliteName: '司马中军精骑', eliteTier: 3 },
-        { generalId: 'dongjin_gen_331', factionId: 'dongjin', cityId: 'city_taiyuan', generalName: '司马腾', portrait: '/assets/JIANGNAN/dongjin_gen_331.webp', eliteName: '司马镇军丙营', eliteTier: 4 },
-        { generalId: 'dongjin_gen_332', factionId: 'dongjin', cityId: 'city_luoyang', generalName: '祁弘', portrait: '/assets/JIANGNAN/dongjin_gen_332.webp', eliteName: '司马镇军丙营', eliteTier: 4 },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         { generalId: 'dongjin_gen_334', factionId: 'dongjin', cityId: 'city_huojia', generalName: '裴整', portrait: '/assets/JIANGNAN/dongjin_gen_334.webp', eliteName: '司马镇军丙营', eliteTier: 4 },
-        { generalId: 'dongjin_gen_335', factionId: 'dongjin', cityId: 'city_changan', generalName: '曲允', portrait: '/assets/JIANGNAN/dongjin_gen_335.webp', eliteName: '司马镇军丙营', eliteTier: 4 },
+
         { generalId: 'dongjin_gen_339', factionId: 'dongjin', cityId: 'city_wudingzhou', generalName: '段匹磾', portrait: '/assets/JIANGNAN/dongjin_gen_339.webp', eliteName: '司马镇军丙营', eliteTier: 4 },
         { generalId: 'dongjin_gen_342', factionId: 'dongjin', cityId: 'city_yongqiu', generalName: '韩潜', portrait: '/assets/JIANGNAN/dongjin_gen_342.webp', eliteName: '司马镇军丙营', eliteTier: 4 },
         { generalId: 'dongjin_gen_355', factionId: 'dongjin', cityId: 'city_chengdu', generalName: '周仲孙', portrait: '/assets/JIANGNAN/dongjin_gen_355.webp', eliteName: '司马镇军丙营', eliteTier: 4 },
         { generalId: 'dongjin_gen_359', factionId: 'dongjin', cityId: 'city_xiangyang', generalName: '朱序', portrait: '/assets/JIANGNAN/dongjin_gen_359.webp', eliteName: '司马中军精骑', eliteTier: 3 },
         { generalId: 'dongjin_gen_367', factionId: 'dongjin', cityId: 'city_kuaiji', generalName: '王凝之', portrait: '/assets/JIANGNAN/dongjin_gen_367.webp', eliteName: '司马镇军丁营', eliteTier: 4 },
         { generalId: 'dongjin_gen_370', factionId: 'dongjin', cityId: 'city_ying', generalName: '刘毅', portrait: '/assets/JIANGNAN/dongjin_gen_370.webp', eliteName: '司马镇军丁营', eliteTier: 4 },
-        { generalId: 'dongjin_gen_371', factionId: 'dongjin', cityId: 'city_ying', generalName: '朱龄石', portrait: '/assets/JIANGNAN/dongjin_gen_371.webp', eliteName: '司马中军精骑', eliteTier: 3 },
+        { generalId: 'dongjin_gen_371', factionId: 'dongjin', cityId: 'city_ying', generalName: '朱龄石', portrait: '/assets/JIANGNAN/dongjin_gen_371.webp', eliteName: '益州水陆军', eliteTier: 2 },
         { generalId: 'dongjin_gen_373', factionId: 'dongjin', cityId: 'city_ying', generalName: '司马休之', portrait: '/assets/JIANGNAN/dongjin_gen_373.webp', eliteName: '司马镇军丁营', eliteTier: 4 },
         { generalId: 'dongjin_gen_375', factionId: 'dongjin', cityId: 'city_changan', generalName: '傅弘之', portrait: '/assets/JIANGNAN/dongjin_gen_375.webp', eliteName: '司马镇军丁营', eliteTier: 4 },
-        { generalId: 'bfe_cb_dongjin_2', factionId: 'dongjin', cityId: 'city_luoyang', generalName: '司马越', portrait: '/assets/JIANGNAN/bfe_cb_dongjin_2.webp', eliteName: '司马征战锐卒', eliteTier: 4 },
-        { generalId: 'bfe_cb_dongjin_4', factionId: 'dongjin', cityId: 'city_changan', generalName: '司马邺', portrait: '/assets/JIANGNAN/bfe_cb_dongjin_4.webp', eliteName: '司马镇军丙营', eliteTier: 4 },
+
+
         { generalId: 'bfe_cb_dongjin_5', factionId: 'dongjin', cityId: 'city_linzi', generalName: '曹嶷', portrait: '/assets/JIANGNAN/bfe_cb_dongjin_5.webp', eliteName: '司马镇军丙营', eliteTier: 4 },
     ],
     nan_liang: [
@@ -6375,7 +6527,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     
         { generalId: 'nan_liang_gen_402', factionId: 'nan_liang', cityId: 'city_wushengguan', generalName: '蔡道恭', portrait: '/assets/JIANGNAN/nan_liang_gen_402.webp', eliteName: '萧梁中军精骑', eliteTier: 3 },
         { generalId: 'nan_liang_gen_404', factionId: 'nan_liang', cityId: 'city_xuanhu', generalName: '白早生', portrait: '/assets/JIANGNAN/nan_liang_gen_404.webp', eliteName: '萧梁征战锐卒', eliteTier: 4 },
-        { generalId: 'nan_liang_gen_405', factionId: 'nan_liang', cityId: 'city_huaiyin', generalName: '马仙琕', portrait: '/assets/JIANGNAN/nan_liang_gen_405.webp', eliteName: '萧梁中军精骑', eliteTier: 3 },
+        { generalId: 'nan_liang_gen_405', factionId: 'nan_liang', cityId: 'city_huaiyin', generalName: '马仙琕', portrait: '/assets/JIANGNAN/nan_liang_gen_405.webp', eliteName: '萧梁北伐军', eliteTier: 2 },
         { generalId: 'nan_liang_gen_408', factionId: 'nan_liang', cityId: 'city_bengbu', generalName: '赵祖悦', portrait: '/assets/JIANGNAN/nan_liang_gen_408.webp', eliteName: '萧梁征战锐卒', eliteTier: 4 },
         { generalId: 'nan_liang_gen_416', factionId: 'nan_liang', cityId: 'city_nanjing', generalName: '萧渊明', portrait: '/assets/JIANGNAN/nan_liang_gen_416.webp', eliteName: '萧梁征战锐卒', eliteTier: 4 },
         { generalId: 'nan_liang_gen_418', factionId: 'nan_liang', cityId: 'city_chengdu', generalName: '萧撝', portrait: '/assets/JIANGNAN/nan_liang_gen_418.webp', eliteName: '萧梁征战锐卒', eliteTier: 4 },
@@ -6415,6 +6567,18 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
     ],
     chuguo: [
+        { generalId: 'chuguo_chuhuaiwangxionghuai', factionId: 'chuguo', cityId: 'city_yunyang', generalName: '熊槐', portrait: '/assets/HUGUANG/chuguo_chuhuaiwangxionghuai.webp', legionName: '先秦军团', eliteName: '楚国亲卫', eliteTier: 4 },
+        { generalId: 'chuguo_tangmei', factionId: 'chuguo', cityId: 'city_nanyang', generalName: '唐昧', portrait: '/assets/HUGUANG/chuguo_tangmei.webp', legionName: '先秦军团', eliteName: '楚射锐士', eliteTier: 3 },
+        { generalId: 'chuguo_wujiang', factionId: 'chuguo', cityId: 'city_junzhou', generalName: '楚国武将', portrait: '/assets/HUGUANG/chuguo_wujiang.webp', legionName: '先秦军团', eliteName: '楚军甲士', eliteTier: 4 },
+        { generalId: 'chuguo_qugai', factionId: 'chuguo', cityId: 'city_junzhou', generalName: '屈匄', portrait: '/assets/HUGUANG/chuguo_qugai.webp', legionName: '先秦军团', eliteName: '楚射锐士', eliteTier: 3 },
+        { generalId: 'chuguo_chuweiwang', factionId: 'chuguo', cityId: 'city_qiaojun', generalName: '楚威王', portrait: '/assets/HUGUANG/chuguo_chuweiwang.webp', legionName: '先秦军团', eliteName: '楚射锐士', eliteTier: 3 },
+        { generalId: 'chuguo_qujian', factionId: 'chuguo', cityId: 'city_hefei', generalName: '屈建', portrait: '/assets/HUGUANG/chuguo_qujian.webp', legionName: '先秦军团', eliteName: '楚射锐士', eliteTier: 3 },   // [2026-12-14 事件武将] 战争事件目录 1–13 号：前548 舒鸠之战楚将
+        { generalId: 'chuguo_qushen', factionId: 'chuguo', cityId: 'city_dingyuan', generalName: '屈申', portrait: '/assets/HUGUANG/chuguo_qushen.webp', legionName: '先秦军团', eliteName: '楚射锐士', eliteTier: 3 },   // [2026-12-14 事件武将] 战争事件目录 1–13 号：前538 朱方之战楚将
+        { generalId: 'chuguo_yuanqijiang', factionId: 'chuguo', cityId: 'city_jingkou', generalName: '薳启疆', portrait: '/assets/HUGUANG/chuguo_yuanqijiang.webp', legionName: '先秦军团', eliteName: '楚射锐士', eliteTier: 3 },   // [2026-12-14 事件武将] 战争事件目录 1–13 号：前537 鹊岸之战楚将
+        { generalId: 'chuguo_yuanba', factionId: 'chuguo', cityId: 'city_shouxian', generalName: '薳罢', portrait: '/assets/HUGUANG/chuguo_yuanba.webp', legionName: '先秦军团', eliteName: '楚国亲卫', eliteTier: 4 },   // [2026-12-14 事件武将] 战争事件目录 1–13 号：前536 房钟之战楚将
+        { generalId: 'chuguo_yanggai', factionId: 'chuguo', cityId: 'city_jingkou', generalName: '阳匄', portrait: '/assets/HUGUANG/chuguo_yanggai.webp', legionName: '先秦军团', eliteName: '楚国亲卫', eliteTier: 4 },   // [2026-12-14 事件武将] 战争事件目录 1–13 号：前525 长岸之战楚将
+        { generalId: 'chuguo_yuanyue', factionId: 'chuguo', cityId: 'city_huangchuan', generalName: '薳越', portrait: '/assets/HUGUANG/chuguo_yuanyue.webp', legionName: '先秦军团', eliteName: '楚国亲卫', eliteTier: 4 },   // [2026-12-14 事件武将] 战争事件目录 1–13 号：前519 鸡父之战楚将
+        { generalId: 'chuguo_yuanyan', factionId: 'chuguo', cityId: 'city_fankou', generalName: '薳延', portrait: '/assets/HUGUANG/chuguo_yuanyan.webp', legionName: '先秦军团', eliteName: '楚国亲卫', eliteTier: 4 },   // [2026-12-14 事件武将] 战争事件目录 1–13 号：前506 清发水之战楚将
         { generalId: 'yong_lujili', factionId: 'chuguo', cityId: 'city_shangyong', generalName: '庐戢黎', portrait: '/assets/HUGUANG/yong_lujili.webp' , legionName: '先秦军团', eliteName: '申息之师', eliteTier: 2 },
 
 
@@ -6427,12 +6591,12 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'mi_chu_xionglv', factionId: 'chuguo', cityId: 'city_ying', generalName: '熊旅', portrait: '/assets/HUGUANG/mi_chu_xionglv.webp' , legionName: '先秦军团', eliteName: '左广右广', eliteTier: 1 },
 
 
-        { generalId: 'bfe2_zi_chang', factionId: 'chuguo', cityId: 'city_ying', generalName: '子常', portrait: '/assets/HUGUANG/bfe2_zi_chang.webp', eliteName: '申息之师', eliteTier: 2 },
+        { generalId: 'bfe2_zi_chang', factionId: 'chuguo', cityId: 'city_ying', generalName: '囊瓦', portrait: '/assets/HUGUANG/bfe2_zi_chang.webp', eliteName: '申息之师', eliteTier: 2 },
         { generalId: 'bfe2_ziyu', factionId: 'chuguo', cityId: 'city_ying', generalName: '子玉', portrait: '/assets/HUGUANG/bfe2_ziyu.webp', eliteName: '申息之师', eliteTier: 2 },
 
         // 🔴 [2026-10-25 主人令] 秦末楚（与战国楚同势力）非先秦武将：不跟「先秦军团」指针，按格位取古典军团
-        { generalId: 'bfe_xiangliang', factionId: 'chuguo', cityId: 'city_pengcheng', generalName: '项梁', portrait: '/assets/HUGUANG/bfe_xiangliang.webp', eliteName: '吴中子弟', eliteTier: 3 },
-        { generalId: 'xichu_xiangyu', factionId: 'chuguo', cityId: 'city_pengcheng', generalName: '项羽', portrait: '/assets/HUGUANG/xichu_xiangyu.webp', eliteName: '江东子弟', eliteTier: 1 },   // [2026-10-31 主人令「项羽是楚」] 并入楚国
+        { generalId: 'bfe_xiangliang', factionId: 'chuguo', cityId: 'city_pengcheng', generalName: '项梁', portrait: '/assets/HUGUANG/bfe_xiangliang.webp', legionName: '先秦军团', eliteName: '吴中子弟', eliteTier: 3 },
+        { generalId: 'xichu_xiangyu', factionId: 'chuguo', cityId: 'city_pengcheng', generalName: '项羽', portrait: '/assets/HUGUANG/xichu_xiangyu.webp', legionName: '先秦军团', eliteName: '江东子弟', eliteTier: 1 },   // [2026-10-31 主人令「项羽是楚」] 并入楚国
         { generalId: 'chuguo_yangyouji', factionId: 'chuguo', cityId: 'city_yunmeng', generalName: '养由基', portrait: '/assets/HUGUANG/chuguo_yangyouji.webp', eliteName: '楚射锐士', eliteTier: 3 },   // 楚共王时大夫、神射手，「百步穿杨」；前575 鄢陵之战射晋将吕锜（居楚地云梦）
         { generalId: 'chuguo_doubobi', factionId: 'chuguo', cityId: 'city_shicheng', generalName: '斗伯比', portrait: '/assets/HUGUANG/chuguo_doubobi.webp', eliteName: '郊郢守军', eliteTier: 4 },   // 楚武王时令尹，佐楚开拓汉东；郊郢为楚别都（镇守）
         { generalId: 'chuguo_pandang', factionId: 'chuguo', cityId: 'city_yunmeng', generalName: '潘党', portrait: '/assets/HUGUANG/chuguo_pandang.webp', eliteName: '楚国亲卫', eliteTier: 4 },   // 楚大夫，前575 鄢陵之战与养由基同率楚军射士（居楚地）
@@ -6452,7 +6616,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'liusong_gen_391', factionId: 'liusong', cityId: 'city_nanjing', generalName: '王玄谟', portrait: '/assets/JIANGNAN/liusong_gen_391.webp', eliteName: '刘宋征战锐卒', eliteTier: 4 },
     ],
     nanqi: [
-        { generalId: 'shanyue_sunce', factionId: 'sunwu_d', cityId: 'city_kuaiji', generalName: '孙策', portrait: '/assets/JIANGNAN/shanyue_sunce.webp', eliteName: '丹阳兵', eliteTier: 1 },
+        { generalId: 'shanyue_sunce', factionId: 'jiangdong', cityId: 'city_kuaiji', generalName: '孙策', portrait: '/assets/JIANGNAN/shanyue_sunce.webp', eliteName: '丹阳兵', eliteTier: 1 },
 
     ],
     yangwu: [
@@ -6524,7 +6688,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'liangzhou_gen_218', factionId: 'liangzhou', cityId: 'city_lintao', generalName: '马腾', portrait: '/assets/HEXI/liangzhou_gen_218.webp', eliteName: '凉州征战锐卒', eliteTier: 4 },
     ],
     dangchang_guo: [
-        { generalId: 'dangchang_liangmiding', factionId: 'dangchang_guo', cityId: 'city_diezhou', generalName: '梁弥定', portrait: '/assets/TIBET/dangchang_liangmiding.webp', eliteName: '宕昌骑兵', eliteTier: 4 },
+        { generalId: 'dangchang_liangmiding', factionId: 'dangchang_guo', cityId: 'city_dangchang', generalName: '梁弥定', portrait: '/assets/TIBET/dangchang_liangmiding.webp', eliteName: '宕昌骑兵', eliteTier: 4 },
 
     ],
     sanada: [
@@ -6549,7 +6713,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'osumi_ganfujianxu', factionId: 'shimazu', cityId: 'city_akaogicheng', generalName: '肝付兼续', portrait: '/assets/JAPAN/osumi_ganfujianxu.webp', eliteName: '肝付足轻', eliteTier: 4 },
 
     
-        { generalId: 'shimazu_gen_707', factionId: 'shimazu', cityId: 'city_satsuma', generalName: '岛津义弘', portrait: '/assets/JAPAN/shimazu_gen_707.webp', eliteName: '岛津中军精骑', eliteTier: 3 },
+        { generalId: 'shimazu_gen_707', factionId: 'shimazu', cityId: 'city_satsuma', generalName: '岛津义弘', portrait: '/assets/JAPAN/shimazu_gen_707.webp', eliteName: '萨摩鬼岛津', eliteTier: 1 },
     ],
     mori: [
         { generalId: 'aki_maoliyuanjiu', factionId: 'mori', cityId: 'city_yoshida', generalName: '毛利元就', portrait: '/assets/JAPAN/aki_maoliyuanjiu.webp', eliteName: '安芸毛利水师', eliteTier: 2 },
@@ -6624,6 +6788,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     oda: [
         { generalId: 'oda_kukiyoshitaka', factionId: 'oda', cityId: 'city_toba', generalName: '九鬼嘉隆', portrait: '/assets/JAPAN/oda_kukiyoshitaka.webp', eliteName: '九鬼铁甲船', eliteTier: 2 },   // 🔴 [2026-11-05 补将] 志摩鸟羽城主，织田水军大将，木津川口铁甲船破毛利水军（1578）；先挂普将档
         { generalId: 'owari_zhitianxinchang', factionId: 'oda', cityId: 'city_atsuta', generalName: '织田信长', portrait: '/assets/JAPAN/owari_zhitianxinchang.webp', eliteName: '织田马廻众', eliteTier: 1 },   // 🔴 [2026-11-05 主人令「织田信长没有 cityId、没有文化，请修复」] 补势力/据点/精锐：织田家当主，据点取尾张宫宿（热田，city_atsuta，首战桶狭间即此城）；文化随据点＝JAPAN；精锐「织田马廻众」与势力远征精锐表 oda 同号同档（T1），即信长的母衣众·马廻亲卫（《信长公记》）
+        { generalId: 'oda_takigawa', factionId: 'oda', cityId: 'city_atsuta', generalName: '泷川一益', portrait: '/assets/JAPAN/oda_takigawa.webp', eliteName: '织田中军精骑', eliteTier: 3 },   // 🔴 [2026-12-24 晋级赛补第五将] 织田方面军大将
 
         { generalId: 'bfe_oda_nobuhide', factionId: 'oda', cityId: 'city_atsuta', generalName: '织田信秀', portrait: '/assets/JAPAN/bfe_oda_nobuhide.webp', eliteName: '织田足轻', eliteTier: 4 },
     
@@ -6642,7 +6807,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     ],
     daquyue: [
         { generalId: 'jing_dingbuling', eliteName: '丁朝禁卫', eliteTier: 4, factionId: 'daquyue', cityId: 'city_hoalu', generalName: '丁部领', portrait: '/assets/VIETNAMESE/jing_dingbuling.webp' },   // 按史：丁朝宫廷禁卫为常规宿卫建制，缺独立战略大捷记录，依 v3 定 T4（《大越史记全书·丁纪》）。
-        { generalId: 'bfe_ngo_nhat_khanh', factionId: 'shierShijun', cityId: 'city_hoalu', generalName: '吴日庆', portrait: '/assets/VIETNAMESE/bfe_ngo_nhat_khanh.webp' , eliteName: '交趾义勇军', eliteTier: 4},
+        { generalId: 'bfe_ngo_nhat_khanh', factionId: 'shierShijun', cityId: 'city_shenglong', generalName: '吴日庆', portrait: '/assets/VIETNAMESE/bfe_ngo_nhat_khanh.webp' , eliteName: '交趾义勇军', eliteTier: 4},
 
     ],
     yuenan: [
@@ -6674,7 +6839,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     gepids: [
         { generalId: 'gepids_cunimund', factionId: 'gepids', cityId: 'city_belgrade', generalName: '库尼蒙德', portrait: '/assets/GOTHS/gepids_cunimund.webp', eliteName: '革皮德骑手', eliteTier: 4 },   // 🔴 [2026-10-25 按史] 革皮德末王，567 为伦巴第阿尔博因与阿瓦尔所败身死（Paul the Deacon《伦巴第史》I.27）
     
-        { generalId: 'gepids_gen_394', factionId: 'gepids', cityId: 'city_marisia', generalName: '阿尔达里克', portrait: '/assets/GOTHS/gepids_gen_394.webp', eliteName: '革皮中军精骑', eliteTier: 3 },
+        { generalId: 'gepids_gen_394', factionId: 'gepids', cityId: 'city_marisia', generalName: '阿尔达里克', portrait: '/assets/GOTHS/gepids_gen_394.webp', eliteName: '格皮德锐骑', eliteTier: 2 },
     ],
     kalbids: [
         { generalId: 'kalbids_ibnhawwas', factionId: 'kalbids', cityId: 'city_palermo', generalName: '哈瓦斯', portrait: '/assets/SICILIANS/kalbids_ibnhawwas.webp', eliteName: '卡尔比德禁卫', eliteTier: 4 },   // 🔴 [2026-10-25 按史] 卡尔比德西西里埃米尔（巴勒莫），1063 切拉米为罗杰一世所败（Malaterra《西西里史》II.33）
@@ -6701,11 +6866,11 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'alans_gen_401', factionId: 'alans', cityId: 'city_clavenna', generalName: '贝奥尔戈尔', portrait: '/assets/HUNS/alans_gen_401.webp', eliteName: '阿兰征战锐卒', eliteTier: 4 },
     ],
     antioch_principality: [
-        { generalId: 'antioch_principality_gen_632', factionId: 'antioch_principality', cityId: 'city_antiejiya', generalName: '西蒙·曼塞尔', portrait: '/assets/FRANKS/antioch_principality_gen_632.webp', eliteName: '安条征战锐卒', eliteTier: 4 },
+        { generalId: 'antioch_principality_gen_632', factionId: 'antioch_principality', cityId: 'city_antiejiya', generalName: '西蒙曼塞尔', portrait: '/assets/FRANKS/antioch_principality_gen_632.webp', eliteName: '安条征战锐卒', eliteTier: 4 },
         { generalId: 'antioch_principality_shouling', factionId: 'antioch_principality', cityId: 'city_antiejiya', generalName: '老底嘉守备长官', portrait: '/assets/FRANKS/antioch_principality_shouling.webp', eliteName: '安条卫戍锐卒', eliteTier: 4 },
     ],
     antonians: [
-        { generalId: 'antonians_gen_5', factionId: 'antonians', cityId: 'city_luoma', generalName: '马克·安东尼', portrait: '/assets/ROMA/antonians_gen_5.webp', eliteName: '安东中军精骑', eliteTier: 3 },
+        { generalId: 'antonians_gen_5', factionId: 'antonians', cityId: 'city_luoma', generalName: '马克安东尼', portrait: '/assets/ROMA/antonians_gen_5.webp', eliteName: '罗马东方军', eliteTier: 2 },
         { generalId: 'antonians_gen_105', factionId: 'antonians', cityId: 'city_perusia', generalName: '安东尼乌斯', portrait: '/assets/ROMA/antonians_gen_105.webp', eliteName: '安东征战锐卒', eliteTier: 4 },
   // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「卢基乌斯·安东尼乌斯」
     ],
@@ -6743,13 +6908,13 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'bohemia_duchy_gen_511', factionId: 'bohemia_duchy', cityId: 'city_bulage', generalName: '莱乔', portrait: '/assets/BOHEMIANS/bohemia_duchy_gen_511.webp', eliteName: '波希征战锐卒', eliteTier: 4 },
     ],
     brionne: [
-        { generalId: 'brionne_gen_586', factionId: 'brionne', cityId: 'city_caen', generalName: '居伊·德·勃艮第', portrait: '/assets/FRANKS/brionne_gen_586.webp', eliteName: '布里征战锐卒', eliteTier: 4 },
+        { generalId: 'brionne_gen_586', factionId: 'brionne', cityId: 'city_caen', generalName: '居伊德勃艮第', portrait: '/assets/FRANKS/brionne_gen_586.webp', eliteName: '布里征战锐卒', eliteTier: 4 },
     ],
     bukhara_sogd: [
-        { generalId: 'bukhara_sogd_gen_475', factionId: 'bukhara_sogd', cityId: 'city_bukhara', generalName: '瓦尔丹·胡达', portrait: '/assets/CENTRAL_ASIA/bukhara_sogd_gen_475.webp', eliteName: '布哈征战锐卒', eliteTier: 4 },
+        { generalId: 'bukhara_sogd_gen_475', factionId: 'bukhara_sogd', cityId: 'city_bukhara', generalName: '瓦尔丹胡达', portrait: '/assets/CENTRAL_ASIA/bukhara_sogd_gen_475.webp', eliteName: '布哈征战锐卒', eliteTier: 4 },
     ],
     buliedian: [
-        { generalId: 'buliedian_gen_731', factionId: 'buliedian', cityId: 'city_firozpur', generalName: '休·高夫', portrait: '/assets/BRITONS/buliedian_gen_731.webp', eliteName: '大不中军精骑', eliteTier: 3 },
+        { generalId: 'buliedian_gen_731', factionId: 'buliedian', cityId: 'city_firozpur', generalName: '休高夫', portrait: '/assets/BRITONS/buliedian_gen_731.webp', eliteName: '高地红衫军', eliteTier: 1 },
     ],
     camunni: [
         { generalId: 'camunni_shouling', factionId: 'camunni', cityId: 'city_milan', generalName: '阿尔卑斯族长', portrait: '/assets/CELTS/camunni_shouling.webp', eliteName: '卡穆卫戍锐卒', eliteTier: 4 },
@@ -6761,18 +6926,18 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'cantabri_shouling', factionId: 'cantabri', cityId: 'city_vellica', generalName: '坎塔布里亚战酋', portrait: '/assets/CELTS/cantabri_shouling.webp', eliteName: '坎塔卫戍锐卒', eliteTier: 4 },
     ],
     caowei: [
-        { generalId: 'caowei_gen_18', factionId: 'caowei', cityId: 'city_liaoyang', generalName: '毌丘俭', portrait: '/assets/WEI/caowei_gen_18.webp', eliteName: '曹魏中军精骑', eliteTier: 3 },
+        { generalId: 'caowei_gen_18', factionId: 'caowei', cityId: 'city_liaoyang', generalName: '毌丘俭', portrait: '/assets/WEI/caowei_gen_18.webp', eliteName: '幽州征东骑', eliteTier: 2 },
         { generalId: 'caowei_gen_227', factionId: 'caowei', cityId: 'city_nanyang', generalName: '典韦', portrait: '/assets/WEI/caowei_gen_227.webp', eliteName: '曹魏征战锐卒', eliteTier: 4 },
-        { generalId: 'caowei_gen_234', factionId: 'caowei', cityId: 'city_xuchang', generalName: '徐晃', portrait: '/assets/WEI/caowei_gen_234.webp', eliteName: '曹魏中军精骑', eliteTier: 3 },
+        { generalId: 'caowei_gen_234', factionId: 'caowei', cityId: 'city_xuchang', generalName: '徐晃', portrait: '/assets/WEI/caowei_gen_234.webp', eliteName: '虎步锐骑', eliteTier: 1 },
         { generalId: 'caowei_gen_235', factionId: 'caowei', cityId: 'city_xuchang', generalName: '程昱', portrait: '/assets/WEI/caowei_gen_235.webp', eliteName: '曹魏征战锐卒', eliteTier: 4 },
         { generalId: 'caowei_gen_237', factionId: 'caowei', cityId: 'city_hefei', generalName: '李典', portrait: '/assets/WEI/caowei_gen_237.webp', eliteName: '曹魏征战锐卒', eliteTier: 4 },
         { generalId: 'caowei_gen_240', factionId: 'caowei', cityId: 'city_anyang', generalName: '曹纯', portrait: '/assets/WEI/caowei_gen_240.webp', eliteName: '曹魏中军精骑', eliteTier: 3 },
-        { generalId: 'caowei_gen_249', factionId: 'caowei', cityId: 'city_changan', generalName: '夏侯渊', portrait: '/assets/WEI/caowei_gen_249.webp', eliteName: '曹魏中军精骑', eliteTier: 3 },
+        { generalId: 'caowei_gen_249', factionId: 'caowei', cityId: 'city_changan', generalName: '夏侯渊', portrait: '/assets/WEI/caowei_gen_249.webp', eliteName: '雍凉轻骑兵', eliteTier: 1 },
         { generalId: 'caowei_gen_253', factionId: 'caowei', cityId: 'city_xiangyang', generalName: '庞德', portrait: '/assets/WEI/caowei_gen_253.webp', eliteName: '曹魏征战锐卒', eliteTier: 4 },
-        { generalId: 'caowei_gen_254', factionId: 'caowei', cityId: 'city_xiangyang', generalName: '夏侯尚', portrait: '/assets/WEI/caowei_gen_254.webp', eliteName: '曹魏征战锐卒', eliteTier: 4 },
-        { generalId: 'caowei_gen_261', factionId: 'caowei', cityId: 'city_luoyang', generalName: '曹真', portrait: '/assets/WEI/caowei_gen_261.webp', eliteName: '曹魏中军精骑', eliteTier: 3 },
+        { generalId: 'caowei_gen_254', factionId: 'caowei', cityId: 'city_xiangyang', generalName: '夏侯尚', portrait: '/assets/CENTRAL/caowei_gen_254.webp', eliteName: '曹魏征战锐卒', eliteTier: 4 },
+        { generalId: 'caowei_gen_261', factionId: 'caowei', cityId: 'city_luoyang', generalName: '曹真', portrait: '/assets/CENTRAL/caowei_gen_261.webp', eliteName: '关中守备军', eliteTier: 2 },
         { generalId: 'caowei_gen_269', factionId: 'caowei', cityId: 'city_xiangyang', generalName: '文聘', portrait: '/assets/WEI/caowei_gen_269.webp', eliteName: '曹魏中军精骑', eliteTier: 3 },
-        { generalId: 'caowei_gen_272', factionId: 'caowei', cityId: 'city_tianshui', generalName: '郭淮', portrait: '/assets/WEI/caowei_gen_272.webp', eliteName: '曹魏中军精骑', eliteTier: 3 },
+        { generalId: 'caowei_gen_272', factionId: 'caowei', cityId: 'city_tianshui', generalName: '郭淮', portrait: '/assets/WEI/caowei_gen_272.webp', eliteName: '陇右精锐军', eliteTier: 2 },
         { generalId: 'caowei_gen_275', factionId: 'caowei', cityId: 'city_tianshui', generalName: '费曜', portrait: '/assets/WEI/caowei_gen_275.webp', eliteName: '曹魏征战锐卒', eliteTier: 4 },
         { generalId: 'caowei_gen_278', factionId: 'caowei', cityId: 'city_luoyang', generalName: '牛金', portrait: '/assets/WEI/caowei_gen_278.webp', eliteName: '曹魏征战锐卒', eliteTier: 4 },
         { generalId: 'caowei_gen_279', factionId: 'caowei', cityId: 'city_luoyang', generalName: '胡遵', portrait: '/assets/WEI/caowei_gen_279.webp', eliteName: '曹魏镇军丙营', eliteTier: 4 },
@@ -6780,7 +6945,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'caowei_gen_283', factionId: 'caowei', cityId: 'city_xiangyang', generalName: '胡质', portrait: '/assets/WEI/caowei_gen_283.webp', eliteName: '曹魏镇军丙营', eliteTier: 4 },
         { generalId: 'caowei_gen_285', factionId: 'caowei', cityId: 'city_changan', generalName: '夏侯玄', portrait: '/assets/WEI/caowei_gen_285.webp', eliteName: '曹魏镇军丙营', eliteTier: 4 },
         { generalId: 'caowei_gen_289', factionId: 'caowei', cityId: 'city_tianshui', generalName: '夏侯霸', portrait: '/assets/WEI/caowei_gen_289.webp', eliteName: '曹魏镇军丙营', eliteTier: 4 },
-        { generalId: 'caowei_gen_290', factionId: 'caowei', cityId: 'city_tianshui', generalName: '陈泰', portrait: '/assets/WEI/caowei_gen_290.webp', eliteName: '曹魏中军精骑', eliteTier: 3 },
+        { generalId: 'caowei_gen_290', factionId: 'caowei', cityId: 'city_tianshui', generalName: '陈泰', portrait: '/assets/WEI/caowei_gen_290.webp', eliteName: '洮西突击骑', eliteTier: 2 },
         { generalId: 'caowei_shouling', factionId: 'caowei', cityId: 'city_liaoyang', generalName: '西安平守将', portrait: '/assets/WEI/caowei_shouling.webp', eliteName: '曹魏卫戍锐卒', eliteTier: 4 },
         { generalId: 'bfe_cb_caowei_1', factionId: 'caowei', cityId: 'city_xuchang', generalName: '夏侯惇', portrait: '/assets/WEI/bfe_cb_caowei_1.webp', eliteName: '曹魏征战锐卒', eliteTier: 4 },
         { generalId: 'bfe_cb_caowei_3', factionId: 'caowei', cityId: 'city_shouxian', generalName: '曹休', portrait: '/assets/WEI/bfe_cb_caowei_3.webp', eliteName: '曹魏征战锐卒', eliteTier: 4 },
@@ -6790,8 +6955,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'chengde_gen_550', factionId: 'chengde', cityId: 'city_zhending', generalName: '安重荣', portrait: '/assets/WEI/chengde_gen_550.webp', eliteName: '成德征战锐卒', eliteTier: 4 },
     ],
     chengdu_ying: [
-        { generalId: 'chengdu_ying_gen_327', factionId: 'chengdu_ying', cityId: 'city_anyang', generalName: '陆机', portrait: '/assets/CENTRAL/chengdu_ying_gen_327.webp', eliteName: '成都征战锐卒', eliteTier: 4 },
-        { generalId: 'chengdu_ying_gen_330', factionId: 'chengdu_ying', cityId: 'city_anyang', generalName: '石超', portrait: '/assets/CENTRAL/chengdu_ying_gen_330.webp', eliteName: '成都征战锐卒', eliteTier: 4 },
+        { generalId: 'chengdu_ying_gen_327', factionId: 'chengdu_ying', cityId: 'city_anyang', generalName: '陆机', portrait: '/assets/CENTRAL/chengdu_ying_gen_327.webp', eliteName: '颖征战锐卒', eliteTier: 4 },
+        { generalId: 'chengdu_ying_gen_330', factionId: 'chengdu_ying', cityId: 'city_anyang', generalName: '石超', portrait: '/assets/CENTRAL/chengdu_ying_gen_330.webp', eliteName: '颖征战锐卒', eliteTier: 4 },
     ],
     dai_chenxi: [
         { generalId: 'dai_chenxi_gen_44', factionId: 'dai_chenxi', cityId: 'city_zhending', generalName: '王黄', portrait: '/assets/WEI/dai_chenxi_gen_44.webp', eliteName: '代藩征战锐卒', eliteTier: 4 },
@@ -6835,7 +7000,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'friuli_gen_504', factionId: 'friuli', cityId: 'city_venice', generalName: '罗德高德', portrait: '/assets/LATIN/friuli_gen_504.webp', eliteName: '弗留征战锐卒', eliteTier: 4 },
     ],
     fuliu_jun: [
-        { generalId: 'fuliu_jun_gen_354', factionId: 'fuliu_jun', cityId: 'city_tongguan', generalName: '苻柳', portrait: '/assets/TIBET/fuliu_jun_gen_354.webp', eliteName: '蒲坂征战锐卒', eliteTier: 4 },
+        { generalId: 'fuliu_jun_gen_354', factionId: 'fuliu_jun', cityId: 'city_tongguan', generalName: '苻柳', portrait: '/assets/CENTRAL/fuliu_jun_gen_354.webp', eliteName: '蒲坂征战锐卒', eliteTier: 4 },
     ],
     fusong: [
         { generalId: 'fusong_gen_446', factionId: 'fusong', cityId: 'city_nanjing', generalName: '辅公祏', portrait: '/assets/JIANGNAN/fusong_gen_446.webp', eliteName: '辅宋征战锐卒', eliteTier: 4 },
@@ -6850,7 +7015,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'guanzhong_jun_gen_216', factionId: 'guanzhong_jun', cityId: 'city_lanzhou', generalName: '韩遂', portrait: '/assets/WEI/guanzhong_jun_gen_216.webp', eliteName: '关中征战锐卒', eliteTier: 4 },
     ],
     gwynedd: [
-        { generalId: 'gwynedd_gen_587', factionId: 'gwynedd', cityId: 'city_buyiersi', generalName: '格鲁菲德', portrait: '/assets/CELTS/gwynedd_gen_587.webp', eliteName: '圭内中军精骑', eliteTier: 3 },
+        { generalId: 'gwynedd_gen_587', factionId: 'gwynedd', cityId: 'city_kanafeng', generalName: '格鲁菲德', portrait: '/assets/CELTS/gwynedd_gen_587.webp', eliteName: '圭内德长弓', eliteTier: 2 },
     ],
     hafsids: [
         { generalId: 'hafsids_shouling', factionId: 'hafsids', cityId: 'city_jiataji', generalName: '突尼斯统帅', portrait: '/assets/BERBER/hafsids_shouling.webp', eliteName: '哈夫卫戍锐卒', eliteTier: 4 },
@@ -6867,7 +7032,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'hatra_gen_293', factionId: 'hatra', cityId: 'city_hatra', generalName: '萨纳特鲁克二世', portrait: '/assets/ORIE/hatra_gen_293.webp', eliteName: '哈特征战锐卒', eliteTier: 4 },
     ],
     hejian_yong: [
-        { generalId: 'hejian_yong_gen_333', factionId: 'hejian_yong', cityId: 'city_changan', generalName: '司马颙', portrait: '/assets/CENTRAL/hejian_yong_gen_333.webp', eliteName: '河间征战锐卒', eliteTier: 4 },
+        { generalId: 'hejian_yong_gen_333', factionId: 'hejian_yong', cityId: 'city_changan', generalName: '司马颙', portrait: '/assets/JIANGNAN/hejian_yong_gen_333.webp', eliteName: '颙征战锐卒', eliteTier: 4 },
     ],
     helin_hanting: [
         { generalId: 'helin_hanting_gen_635', factionId: 'helin_hanting', cityId: 'city_karakorum', generalName: '阿里不哥', portrait: '/assets/MONGOL/helin_hanting_gen_635.webp', eliteName: '和林征战锐卒', eliteTier: 4 },
@@ -6883,18 +7048,18 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'hou_shu_gen_561', factionId: 'hou_shu', cityId: 'city_chengdu', generalName: '王昭远', portrait: '/assets/BASHU/hou_shu_gen_561.webp', eliteName: '后蜀征战锐卒', eliteTier: 4 },
     ],
     hou_tang: [
-        { generalId: 'hou_tang_gen_545', factionId: 'hou_tang', cityId: 'city_zhending', generalName: '王晏球', portrait: '/assets/XIANBEI/hou_tang_gen_545.webp', eliteName: '后唐中军精骑', eliteTier: 3 },
+        { generalId: 'hou_tang_gen_545', factionId: 'hou_tang', cityId: 'city_zhending', generalName: '王晏球', portrait: '/assets/XIANBEI/hou_tang_gen_545.webp', eliteName: '天雄铁骑兵', eliteTier: 2 },
         { generalId: 'hou_tang_gen_548', factionId: 'hou_tang', cityId: 'city_luoyang', generalName: '张敬达', portrait: '/assets/XIANBEI/hou_tang_gen_548.webp', eliteName: '后唐征战锐卒', eliteTier: 4 },
     ],
     huainan: [
         { generalId: 'liu_yingbu', factionId: 'huainan', cityId: 'city_liuxian', generalName: '英布', portrait: '/assets/JIANGNAN/liu_yingbu.webp', eliteName: '九江当阳死士', eliteTier: 2 },
     ],
     jacquerie: [
-        { generalId: 'jacquerie_gen_652', factionId: 'jacquerie', cityId: 'city_beauvais', generalName: '纪尧姆·卡尔', portrait: '/assets/FRANKS/jacquerie_gen_652.webp', eliteName: '扎克征战锐卒', eliteTier: 4 },
+        { generalId: 'jacquerie_gen_652', factionId: 'jacquerie', cityId: 'city_beauvais', generalName: '纪尧姆卡尔', portrait: '/assets/FRANKS/jacquerie_gen_652.webp', eliteName: '扎克征战锐卒', eliteTier: 4 },
     ],
     jianwen: [
-        { generalId: 'jianwen_gen_661', factionId: 'jianwen', cityId: 'city_licheng', generalName: '盛庸', portrait: '/assets/JIANGNAN/jianwen_gen_661.webp', eliteName: '建文中军精骑', eliteTier: 3 },
-        { generalId: 'jianwen_gen_662', factionId: 'jianwen', cityId: 'city_xucheng', generalName: '平安', portrait: '/assets/JIANGNAN/jianwen_gen_662.webp', eliteName: '建文中军精骑', eliteTier: 3 },
+        { generalId: 'jianwen_gen_661', factionId: 'jianwen', cityId: 'city_licheng', generalName: '盛庸', portrait: '/assets/JIANGNAN/jianwen_gen_661.webp', eliteName: '东昌火器军', eliteTier: 2 },
+        { generalId: 'jianwen_gen_662', factionId: 'jianwen', cityId: 'city_xucheng', generalName: '平安', portrait: '/assets/JIANGNAN/jianwen_gen_662.webp', eliteName: '白沟河精骑', eliteTier: 2 },
         { generalId: 'gen_li_jinglong', factionId: 'jianwen', cityId: 'city_nanjing', generalName: '李景隆', portrait: '/assets/JIANGNAN/gen_li_jinglong.webp', eliteName: '金陵公府卫兵', eliteTier: 4 },
     ],
     jieyan: [
@@ -6914,19 +7079,19 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     ],
     kelimiya_han: [
         { generalId: 'kelimiya_han_gen_134', factionId: 'kelimiya_han', cityId: 'city_zhapoluore', generalName: '图盖贝伊', portrait: '/assets/CENTRAL_ASIA/kelimiya_han_gen_134.webp', eliteName: '克里中军精骑', eliteTier: 3 },
-        { generalId: 'kelimiya_han_gen_137', factionId: 'kelimiya_han', cityId: 'city_zhapoluore', generalName: '伊斯兰三世·格来', portrait: '/assets/CENTRAL_ASIA/kelimiya_han_gen_137.webp', eliteName: '克里征战锐卒', eliteTier: 4 },
-        { generalId: 'kelimiya_han_gen_723', factionId: 'kelimiya_han', cityId: 'city_heersongniesi', generalName: '卡普兰一世·格来', portrait: '/assets/CENTRAL_ASIA/kelimiya_han_gen_723.webp', eliteName: '克里征战锐卒', eliteTier: 4 },
+        { generalId: 'kelimiya_han_gen_137', factionId: 'kelimiya_han', cityId: 'city_zhapoluore', generalName: '伊斯兰三世格来', portrait: '/assets/CENTRAL_ASIA/kelimiya_han_gen_137.webp', eliteName: '克里征战锐卒', eliteTier: 4 },
+        { generalId: 'kelimiya_han_gen_723', factionId: 'kelimiya_han', cityId: 'city_heersongniesi', generalName: '卡普兰一世格来', portrait: '/assets/CENTRAL_ASIA/kelimiya_han_gen_723.webp', eliteName: '克里征战锐卒', eliteTier: 4 },
     ],
     lezhe: [
-        { generalId: 'lezhe_gen_676', factionId: 'lezhe', cityId: 'city_dyrrachium', generalName: '斯坎德培', portrait: '/assets/GREECE/lezhe_gen_676.webp', eliteName: '莱什中军精骑', eliteTier: 3 },
+        { generalId: 'lezhe_gen_676', factionId: 'lezhe', cityId: 'city_dyrrachium', generalName: '斯坎德培', portrait: '/assets/GREECE/lezhe_gen_676.webp', eliteName: '阿尔巴轻骑', eliteTier: 1 },
     ],
     liberators: [
-        { generalId: 'liberators_gen_103', factionId: 'liberators', cityId: 'city_sifaerde', generalName: '马库斯·布鲁图斯', portrait: '/assets/ROMA/liberators_gen_103.webp', eliteName: '共和征战锐卒', eliteTier: 4 },
-        { generalId: 'liberators_gen_104', factionId: 'liberators', cityId: 'city_sifaerde', generalName: '盖乌斯·卡西乌斯', portrait: '/assets/ROMA/liberators_gen_104.webp', eliteName: '共和中军精骑', eliteTier: 3 },
+        { generalId: 'liberators_gen_103', factionId: 'liberators', cityId: 'city_sifaerde', generalName: '马库斯布鲁图斯', portrait: '/assets/ROMA/liberators_gen_103.webp', eliteName: '共和征战锐卒', eliteTier: 4 },
+        { generalId: 'liberators_gen_104', factionId: 'liberators', cityId: 'city_sifaerde', generalName: '盖乌斯卡西乌斯', portrait: '/assets/ROMA/liberators_gen_104.webp', eliteName: '共和流亡骑', eliteTier: 2 },
     ],
     liege: [
-        { generalId: 'liege_gen_667', factionId: 'liege', cityId: 'city_yachen', generalName: '蒂埃里·德·佩尔韦', portrait: '/assets/BURGUNDIANS/liege_gen_667.webp', eliteName: '列日征战锐卒', eliteTier: 4 },
-        { generalId: 'liege_gen_681', factionId: 'liege', cityId: 'city_yachen', generalName: '扬·德·维尔德', portrait: '/assets/BURGUNDIANS/liege_gen_681.webp', eliteName: '列日征战锐卒', eliteTier: 4 },
+        { generalId: 'liege_gen_667', factionId: 'liege', cityId: 'city_yachen', generalName: '蒂埃里德佩尔韦', portrait: '/assets/BURGUNDIANS/liege_gen_667.webp', eliteName: '列日征战锐卒', eliteTier: 4 },
+        { generalId: 'liege_gen_681', factionId: 'liege', cityId: 'city_yachen', generalName: '扬德维尔德', portrait: '/assets/BURGUNDIANS/liege_gen_681.webp', eliteName: '列日征战锐卒', eliteTier: 4 },
     ],
     lihuaiguang_jun: [
         { generalId: 'lihuaiguang_jun_gen_498', factionId: 'lihuaiguang_jun', cityId: 'city_tongguan', generalName: '李怀光', portrait: '/assets/CENTRAL/lihuaiguang_jun_gen_498.webp', eliteName: '朔方征战锐卒', eliteTier: 4 },
@@ -6938,16 +7103,16 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'liu_qi_gen_608', factionId: 'liu_qi', cityId: 'city_xiangyang', generalName: '李成', portrait: '/assets/CENTRAL/liu_qi_gen_608.webp', eliteName: '刘齐征战锐卒', eliteTier: 4 },
     ],
     liugubu: [
-        { generalId: 'liugubu_gen_572', factionId: 'liugubu', cityId: 'city_wuwei', generalName: '潘罗支', portrait: '/assets/TIBET/liugubu_gen_572.webp', eliteName: '西凉中军丙营', eliteTier: 3 },
+        { generalId: 'liugubu_gen_572', factionId: 'liugubu', cityId: 'city_wuwei', generalName: '潘罗支', portrait: '/assets/TIBET/liugubu_gen_572.webp', eliteName: '六谷部铁骑', eliteTier: 2 },
     ],
     liuyong_liang: [
         { generalId: 'liuyong_liang_gen_143', factionId: 'liuyong_liang', cityId: 'city_shangqiu', generalName: '刘永', portrait: '/assets/CENTRAL/liuyong_liang_gen_143.webp', eliteName: '睢阳征战锐卒', eliteTier: 4 },
     ],
     liuzhen: [
-        { generalId: 'liuzhen_gen_409', factionId: 'liuzhen', cityId: 'city_guyangsai', generalName: '破六韩拔陵', portrait: '/assets/WEI/liuzhen_gen_409.webp', eliteName: '六镇中军精骑', eliteTier: 3 },
+        { generalId: 'liuzhen_gen_409', factionId: 'liuzhen', cityId: 'city_guyangsai', generalName: '破六韩拔陵', portrait: '/assets/WEI/liuzhen_gen_409.webp', eliteName: '六镇破军骑', eliteTier: 2 },
     ],
     lorraine: [
-        { generalId: 'lorraine_gen_685', factionId: 'lorraine', cityId: 'city_sitelasibao', generalName: '勒内二世', portrait: '/assets/FRANKS/lorraine_gen_685.webp', eliteName: '洛林中军精骑', eliteTier: 3 },
+        { generalId: 'lorraine_gen_685', factionId: 'lorraine', cityId: 'city_sitelasibao', generalName: '勒内二世', portrait: '/assets/FRANKS/lorraine_gen_685.webp', eliteName: '南锡重装骑', eliteTier: 2 },
     ],
     lulong: [
         { generalId: 'lulong_gen_538', factionId: 'lulong', cityId: 'city_beijing', generalName: '李匡筹', portrait: '/assets/WEI/lulong_gen_538.webp', eliteName: '卢龙征战锐卒', eliteTier: 4 },
@@ -6961,7 +7126,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'lvlin_gen_129', factionId: 'lvlin', cityId: 'city_jingling', generalName: '马武', portrait: '/assets/HUGUANG/lvlin_gen_129.webp', eliteName: '绿林中军精骑', eliteTier: 3 },
     ],
     malatya: [
-        { generalId: 'malatya_gen_530', factionId: 'malatya', cityId: 'city_melitene', generalName: '乌马尔·阿克塔', portrait: '/assets/ORIE/malatya_gen_530.webp', eliteName: '马拉中军精骑', eliteTier: 3 },
+        { generalId: 'malatya_gen_530', factionId: 'malatya', cityId: 'city_melitene', generalName: '乌马尔阿克塔', portrait: '/assets/ORIE/malatya_gen_530.webp', eliteName: '马拉中军精骑', eliteTier: 3 },
     ],
     murong_ren: [
         { generalId: 'murong_ren_gen_346', factionId: 'murong_ren', cityId: 'city_liaoyang', generalName: '慕容仁', portrait: '/assets/XIANBEI/murong_ren_gen_346.webp', eliteName: '平郭征战锐卒', eliteTier: 4 },
@@ -6972,26 +7137,26 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'nan_xiongnu_gen_184', factionId: 'nan_xiongnu', cityId: 'city_meiji', generalName: '单于檀', portrait: '/assets/MONGOL/nan_xiongnu_gen_184.webp', eliteName: '南匈征战锐卒', eliteTier: 4 },
     ],
     nikan_wailan: [
-        { generalId: 'haixi_nvzhen_gen_703', factionId: 'nikan_wailan', cityId: 'city_hetuala', generalName: '尼堪外兰', portrait: '/assets/NORTHEAST/haixi_nvzhen_nikanwailan.webp', eliteName: '海西征战锐卒', eliteTier: 4 },   // 立绘入库（2026-11-26）：haixi_nvzhen_nikanwailan.png
+        { generalId: 'haixi_nvzhen_gen_703', factionId: 'nikan_wailan', cityId: 'city_hetuala', generalName: '尼堪外兰', portrait: '/assets/NORTHEAST/haixi_nvzhen_gen_703.webp', eliteName: '海西征战锐卒', eliteTier: 4 },   // 立绘入库（2026-11-26）：haixi_nvzhen_nikanwailan.png
     ],
     nizari: [
-        { generalId: 'nizari_gen_631', factionId: 'nizari', cityId: 'city_alamut', generalName: '鲁克赖丁·库尔沙', portrait: '/assets/PERSIAN/nizari_gen_631.webp', eliteName: '木剌征战锐卒', eliteTier: 4 },
+        { generalId: 'nizari_gen_631', factionId: 'nizari', cityId: 'city_alamut', generalName: '鲁克赖丁库尔沙', portrait: '/assets/PERSIAN/nizari_gen_631.webp', eliteName: '木剌征战锐卒', eliteTier: 4 },
     ],
     normandy: [
         { generalId: 'gaolu_conqueror', factionId: 'normandy', cityId: 'city_calais', generalName: '征服者威廉', portrait: '/assets/FRANKS/gaolu_conqueror.webp', eliteName: '诺曼底重装骑', eliteTier: 1 },
     ],
     numidia: [
-        { generalId: 'numidia_gen_69', factionId: 'numidia', cityId: 'city_xibo', generalName: '马西尼萨', portrait: '/assets/BERBER/numidia_gen_69.webp', eliteName: '努米中军精骑', eliteTier: 3 },
+        { generalId: 'numidia_gen_69', factionId: 'numidia', cityId: 'city_xibo', generalName: '马西尼萨', portrait: '/assets/BERBER/numidia_gen_69.webp', eliteName: '努米底亚骑', eliteTier: 1 },
         { generalId: 'numidia_gen_97', factionId: 'numidia', cityId: 'city_xibo', generalName: '尤巴一世', portrait: '/assets/BERBER/numidia_gen_97.webp', eliteName: '努米征战锐卒', eliteTier: 4 },
     ],
     ogedei: [
-        { generalId: 'ogedei_gen_640', factionId: 'ogedei', cityId: 'city_almaliq', generalName: '海都', portrait: '/assets/MONGOL/ogedei_gen_640.webp', eliteName: '窝阔中军精骑', eliteTier: 3 },
+        { generalId: 'ogedei_gen_640', factionId: 'ogedei', cityId: 'city_almaliq', generalName: '海都', portrait: '/assets/MONGOL/ogedei_gen_640.webp', eliteName: '窝阔台精骑', eliteTier: 1 },
     ],
     pannonii: [
         { generalId: 'pannonii_shouling', factionId: 'pannonii', cityId: 'city_belgrade', generalName: '潘诺尼亚部族战酋', portrait: '/assets/MACEDONIAN/pannonii_shouling.webp', eliteName: '潘诺卫戍锐卒', eliteTier: 4 },
     ],
     paulicians: [
-        { generalId: 'paulicians_gen_529', factionId: 'paulicians', cityId: 'city_tephrike', generalName: '卡尔贝阿斯', portrait: '/assets/ARMENIANS/paulicians_gen_529.webp', eliteName: '保罗中军精骑', eliteTier: 3 },
+        { generalId: 'paulicians_gen_529', factionId: 'paulicians', cityId: 'city_tephrike', generalName: '卡尔贝阿斯', portrait: '/assets/ARMENIANS/paulicians_gen_529.webp', eliteName: '特夫里克骑', eliteTier: 2 },
     ],
     pinglu_wang: [
         { generalId: 'pinglu_wang_shouling', factionId: 'pinglu_wang', cityId: 'city_linzi', generalName: '青州牙将', portrait: '/assets/CENTRAL/pinglu_wang_shouling.webp', eliteName: '青州卫戍锐卒', eliteTier: 4 },
@@ -6999,11 +7164,11 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     pompeians: [
         { generalId: 'pompeians_gen_90', factionId: 'pompeians', cityId: 'city_zaragoza', generalName: '阿弗拉尼乌斯', portrait: '/assets/ROMA/pompeians_gen_90.webp', eliteName: '庞培征战锐卒', eliteTier: 4 },
   // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「卢基乌斯·阿弗拉尼乌斯」
-        { generalId: 'pompeians_gen_91', factionId: 'pompeians', cityId: 'city_zaragoza', generalName: '马库斯·佩特雷乌斯', portrait: '/assets/ROMA/pompeians_gen_91.webp', eliteName: '庞培征战锐卒', eliteTier: 4 },
-        { generalId: 'pompeians_gen_96', factionId: 'pompeians', cityId: 'city_jiataji', generalName: '梅特卢斯·西庇阿', portrait: '/assets/ROMA/pompeians_gen_96.webp', eliteName: '庞培征战锐卒', eliteTier: 4 },
-        { generalId: 'pompeians_gen_98', factionId: 'pompeians', cityId: 'city_cordoba', generalName: '小格奈乌斯·庞培', portrait: '/assets/ROMA/pompeians_gen_98.webp', eliteName: '庞培征战锐卒', eliteTier: 4 },
-        { generalId: 'pompeians_gen_99', factionId: 'pompeians', cityId: 'city_cordoba', generalName: '提图斯·拉比埃努斯', portrait: '/assets/ROMA/pompeians_gen_99.webp', eliteName: '庞培中军精骑', eliteTier: 3 },
-        { generalId: 'pompeians_gen_100', factionId: 'pompeians', cityId: 'city_cordoba', generalName: '塞克斯图斯·庞培', portrait: '/assets/ROMA/pompeians_gen_100.webp', eliteName: '庞培中军精骑', eliteTier: 3 },
+        { generalId: 'pompeians_gen_91', factionId: 'pompeians', cityId: 'city_zaragoza', generalName: '马库斯佩特雷乌斯', portrait: '/assets/ROMA/pompeians_gen_91.webp', eliteName: '庞培征战锐卒', eliteTier: 4 },
+        { generalId: 'pompeians_gen_96', factionId: 'pompeians', cityId: 'city_jiataji', generalName: '梅特卢斯西庇阿', portrait: '/assets/ROMA/pompeians_gen_96.webp', eliteName: '庞培征战锐卒', eliteTier: 4 },
+        { generalId: 'pompeians_gen_98', factionId: 'pompeians', cityId: 'city_cordoba', generalName: '小格奈乌斯庞培', portrait: '/assets/ROMA/pompeians_gen_98.webp', eliteName: '庞培征战锐卒', eliteTier: 4 },
+        { generalId: 'pompeians_gen_99', factionId: 'pompeians', cityId: 'city_cordoba', generalName: '提图斯拉比埃努斯', portrait: '/assets/ROMA/pompeians_gen_99.webp', eliteName: '高卢老兵骑', eliteTier: 2 },
+        { generalId: 'pompeians_gen_100', factionId: 'pompeians', cityId: 'city_cordoba', generalName: '塞克斯图斯庞培', portrait: '/assets/ROMA/pompeians_gen_100.webp', eliteName: '西西里舰队', eliteTier: 2 },
     ],
     qi_li: [
         { generalId: 'qi_li_shouling', factionId: 'qi_li', cityId: 'city_qishan', generalName: '凤翔牙将', portrait: '/assets/CENTRAL/qi_li_shouling.webp', eliteName: '岐国卫戍锐卒', eliteTier: 4 },
@@ -7012,7 +7177,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'qiaoshu_gen_372', factionId: 'qiaoshu', cityId: 'city_chengdu', generalName: '谯纵', portrait: '/assets/BASHU/qiaoshu_gen_372.webp', eliteName: '谯蜀征战锐卒', eliteTier: 4 },
     ],
     qidan_tang: [
-        { generalId: 'qidan_tang_gen_465', factionId: 'qidan_tang', cityId: 'city_chaoyang', generalName: '孙万荣', portrait: '/assets/XIANBEI/qidan_tang_gen_465.webp', eliteName: '契丹中军精骑', eliteTier: 3 },
+        { generalId: 'qidan_tang_gen_465', factionId: 'qidan_tang', cityId: 'city_chaoyang', generalName: '孙万荣', portrait: '/assets/XIANBEI/qidan_tang_gen_465.webp', eliteName: '松漠契丹骑', eliteTier: 2 },
         { generalId: 'qidan_tang_gen_482', factionId: 'qidan_tang', cityId: 'city_lulong_pass', generalName: '可突于', portrait: '/assets/XIANBEI/qidan_tang_gen_482.webp', eliteName: '契丹中军精骑', eliteTier: 3 },
         { generalId: 'qidan_tang_gen_484', factionId: 'qidan_tang', cityId: 'city_youbeiping', generalName: '泥礼', portrait: '/assets/XIANBEI/qidan_tang_gen_484.webp', eliteName: '契丹征战锐卒', eliteTier: 4 },
     ],
@@ -7026,7 +7191,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'raeti_shouling', factionId: 'raeti', cityId: 'city_clavenna', generalName: '雷蒂亚部族统领', portrait: '/assets/CELTS/raeti_shouling.webp', eliteName: '雷蒂卫戍锐卒', eliteTier: 4 },
     ],
     ricimer_jun: [
-        { generalId: 'ricimer_jun_gen_398', factionId: 'ricimer_jun', cityId: 'city_milan', generalName: '里西默尔', portrait: '/assets/ROMA/ricimer_jun_gen_398.webp', eliteName: '意大中军精骑', eliteTier: 3 },
+        { generalId: 'ricimer_jun_gen_398', factionId: 'ricimer_jun', cityId: 'city_milan', generalName: '里西默尔', portrait: '/assets/ROMA/ricimer_jun_gen_398.webp', eliteName: '西罗马禁卫', eliteTier: 2 },
     ],
     salian_franks: [
         { generalId: 'salian_franks_gen_393', factionId: 'salian_franks', cityId: 'city_lier', generalName: '克洛迪奥', portrait: '/assets/FRANKS/salian_franks_gen_393.webp', eliteName: '萨利征战锐卒', eliteTier: 4 },
@@ -7045,6 +7210,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     ],
     shuoning: [
         { generalId: 'shuoning_gen_148', factionId: 'shuoning', cityId: 'city_tianshui', generalName: '隗嚣', portrait: '/assets/CENTRAL/shuoning_gen_148.webp', eliteName: '朔宁征战锐卒', eliteTier: 4 },
+        { generalId: 'shuoning_gaojun', factionId: 'shuoning', cityId: 'city_xiaoguan', generalName: '高峻', portrait: '/assets/CENTRAL/shuoning_gaojun.webp', eliteName: '朔宁征战锐卒', eliteTier: 4 },   // 🔴 [2026-12-24 晋级赛补第五将] 隗嚣部将，拥兵据高平，耿弇围之一年不拔
         { generalId: 'shuoning_gen_149', factionId: 'shuoning', cityId: 'city_tianshui', generalName: '行巡', portrait: '/assets/CENTRAL/shuoning_gen_149.webp', eliteName: '朔宁征战锐卒', eliteTier: 4 },
         { generalId: 'shuoning_gen_151', factionId: 'shuoning', cityId: 'city_longxi', generalName: '隗纯', portrait: '/assets/CENTRAL/shuoning_gen_151.webp', eliteName: '朔宁征战锐卒', eliteTier: 4 },
         { generalId: 'shuoning_gen_152', factionId: 'shuoning', cityId: 'city_longxi', generalName: '王元', portrait: '/assets/CENTRAL/shuoning_gen_152.webp', eliteName: '朔宁征战锐卒', eliteTier: 4 },
@@ -7070,7 +7236,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'tbilisi_emirate_shouling', factionId: 'tbilisi_emirate', cityId: 'city_dibilisi', generalName: '第比利斯埃米尔', portrait: '/assets/ORIE/tbilisi_emirate_shouling.webp', eliteName: '第比卫戍锐卒', eliteTier: 4 },
     ],
     tirmidh_musa: [
-        { generalId: 'tirmidh_musa_gen_473', factionId: 'tirmidh_musa', cityId: 'city_tamid', generalName: '穆萨·阿卜杜拉', portrait: '/assets/PERSIAN/tirmidh_musa_gen_473.webp', eliteName: '怛蜜征战锐卒', eliteTier: 4 },
+        { generalId: 'tirmidh_musa_gen_473', factionId: 'tirmidh_musa', cityId: 'city_tamid', generalName: '穆萨阿卜杜拉', portrait: '/assets/PERSIAN/tirmidh_musa_gen_473.webp', eliteName: '怛蜜征战锐卒', eliteTier: 4 },
   // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「穆萨·伊本·阿卜杜拉」
     ],
     tongma: [
@@ -7086,7 +7252,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'veleti_gen_506', factionId: 'veleti', cityId: 'city_wolgast', generalName: '德拉戈维特', portrait: '/assets/SLAVIC/veleti_gen_506.webp', eliteName: '维莱征战锐卒', eliteTier: 4 },
     ],
     wagang: [
-        { generalId: 'wagang_gen_439', factionId: 'wagang', cityId: 'city_puyang', generalName: '李密', portrait: '/assets/CENTRAL/wagang_gen_439.webp', eliteName: '瓦岗中军精骑', eliteTier: 3 },
+        { generalId: 'wagang_gen_439', factionId: 'wagang', cityId: 'city_puyang', generalName: '李密', portrait: '/assets/CENTRAL/wagang_gen_439.webp', eliteName: '瓦岗蒲山营', eliteTier: 1 },
     ],
     wang_zheng: [
         { generalId: 'wang_zheng_shouling', factionId: 'wang_zheng', cityId: 'city_luoyang', generalName: '洛阳守将', portrait: '/assets/CENTRAL/wang_zheng_shouling.webp', eliteName: '王郑卫戍锐卒', eliteTier: 4 },
@@ -7101,7 +7267,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'wuping_gen_557', factionId: 'wuping', cityId: 'city_wuling', generalName: '周保权', portrait: '/assets/HUGUANG/wuping_gen_557.webp', eliteName: '武平征战锐卒', eliteTier: 4 },
     ],
     xiangzhou_jun: [
-        { generalId: 'xiangzhou_jun_gen_417', factionId: 'xiangzhou_jun', cityId: 'city_changan', generalName: '尉迟迥', portrait: '/assets/XIANBEI/xiangzhou_jun_gen_417.webp', eliteName: '相州中军精骑', eliteTier: 3 },
+        { generalId: 'xiangzhou_jun_gen_417', factionId: 'xiangzhou_jun', cityId: 'city_changan', generalName: '尉迟迥', portrait: '/assets/WEI/xiangzhou_jun_gen_417.webp', eliteName: '相州起兵军', eliteTier: 2 },
     ],
     xianlian_qiang: [
         { generalId: 'xianlian_qiang_shouling', factionId: 'xianlian_qiang', cityId: 'city_lintao', generalName: '当煎大豪', portrait: '/assets/TIBET/xianlian_qiang_shouling.webp', eliteName: '先零卫戍锐卒', eliteTier: 4 },
@@ -7128,7 +7294,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'yichang_gen_539', factionId: 'yichang', cityId: 'city_qingchi', generalName: '卢彦威', portrait: '/assets/WEI/yichang_gen_539.webp', eliteName: '义昌征战锐卒', eliteTier: 4 },
     ],
     yinaer_jun: [
-        { generalId: 'yinaer_jun_gen_584', factionId: 'yinaer_jun', cityId: 'city_hamadan', generalName: '易卜拉欣·伊纳尔', portrait: '/assets/TURKS/yinaer_jun_gen_584.webp', eliteName: '哈马征战锐卒', eliteTier: 4 },
+        { generalId: 'yinaer_jun_gen_584', factionId: 'yinaer_jun', cityId: 'city_hamadan', generalName: '易卜拉欣伊纳尔', portrait: '/assets/TURKS/yinaer_jun_gen_584.webp', eliteName: '哈马征战锐卒', eliteTier: 4 },
     ],
     yiwu_jun: [
         { generalId: 'yiwu_jun_gen_547', factionId: 'yiwu_jun', cityId: 'city_zhongshan', generalName: '王都', portrait: '/assets/WEI/yiwu_jun_gen_547.webp', eliteName: '义武征战锐卒', eliteTier: 4 },
@@ -7173,18 +7339,18 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'ziqing_gen_518', factionId: 'ziqing', cityId: 'city_dongping', generalName: '李师道', portrait: '/assets/CENTRAL/ziqing_gen_518.webp', eliteName: '淄青征战锐卒', eliteTier: 4 },
     ],
     zirids: [
-        { generalId: 'zirids_gen_585', factionId: 'zirids', cityId: 'city_palermo', generalName: '阿尤布·齐里', portrait: '/assets/BERBER/zirids_gen_585.webp', eliteName: '齐里征战锐卒', eliteTier: 4 },
+        { generalId: 'zirids_gen_585', factionId: 'zirids', cityId: 'city_palermo', generalName: '阿尤布齐里', portrait: '/assets/BERBER/zirids_gen_585.webp', eliteName: '齐里征战锐卒', eliteTier: 4 },
     ],
     maoyi: [
         { generalId: 'maoyi_gen_743', factionId: 'maoyi', cityId: 'city_honolulu', generalName: '卡拉尼库普莱', portrait: '/assets/MALAY/maoyi_gen_743.webp', eliteName: '茂宜长矛卫士', eliteTier: 4 },
     ],
     saadi_sultanate: [
         // 🔴 [2026-11-15 按史补齐帝国时代巴巴里军团] 艾哈迈德·曼苏尔（Ahmad al-Mansur，1549–1603，萨阿德苏丹国苏丹，1578年三王之战大败葡军即位、定都马拉喀什，1591年遣火枪军南征灭桑海）
-        { generalId: 'saadi_ahmad_mansur', factionId: 'saadi_sultanate', cityId: 'city_malajiashen', generalName: '艾哈迈德·曼苏尔', portrait: '/assets/BERBER/saadi_ahmad_mansur.webp', eliteName: '萨阿德火枪卫队', eliteTier: 2 },
+        { generalId: 'saadi_ahmad_mansur', factionId: 'saadi_sultanate', cityId: 'city_malajiashen', generalName: '艾哈迈德曼苏尔', portrait: '/assets/BERBER/saadi_ahmad_mansur.webp', eliteName: '萨阿德火枪卫队', eliteTier: 2 },
     ],
     belgian_states: [
         // 🔴 [2026-11-15 按史补齐帝国时代弗兰德斯军团] 扬·范德梅尔施（Jan André van der Mersch，1734–1792，布拉班特革命军总司令，1789年蒂伦豪特大捷克复布鲁塞尔促成比利时合众国独立）
-        { generalId: 'belgian_vandermersch', factionId: 'belgian_states', cityId: 'city_bulusaier', generalName: '扬·范德梅尔施', portrait: '/assets/BURGUNDIANS/belgian_vandermersch.webp', eliteName: '布拉班特爱国军', eliteTier: 3 },
+        { generalId: 'belgian_vandermersch', factionId: 'belgian_states', cityId: 'city_bulusaier', generalName: '扬范德梅尔施', portrait: '/assets/BURGUNDIANS/belgian_vandermersch.webp', eliteName: '布拉班特爱国军', eliteTier: 3 },
     ],
     morea_despotate: [
         // 🔴 [2026-11-15 按史补齐城堡时代摩里亚军团] 曼努埃尔·坎塔库泽努斯（Manuel Kantakouzenos，约1326–1380，首任摩里亚专制君主，1349–1380坐镇米斯特拉斯/斯巴达平定地方叛乱并屡挫突厥劫掠舰队）
@@ -7252,6 +7418,17 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'taifa_zaragoza_mutaman', factionId: 'taifa_zaragoza', cityId: 'city_zaragoza', generalName: '穆塔曼', portrait: '/assets/SPANISH/taifa_zaragoza_mutaman.webp', eliteName: '柏柏尔突骑', eliteTier: 1 },
     ],
 };
+
+// 事件补录只追加，不改手工武将。缺势力的档案只供按 ID 查询，不进入城市抽将。
+for (const entry of eventGenerals) {
+    const { generalId, generalName, cityId, factionId } = entry;
+    const table = FACTION_GENERALS as Record<string, FactionGeneralEntry>;
+    const key = factionId ?? '';
+    const block = table[key];
+    const portrait = entry.battlefield ? getBattlefieldCharacter(generalId)?.portrait ?? '' : '';
+    const general: FactionGeneral = { generalId, generalName, cityId, factionId, portrait, eliteTier: 4 };
+    table[key] = [...(block ? (Array.isArray(block) ? block : [block]) : []), general];
+}
 
 // [2026-10-26 主人令新增湖广] 只改迁入五省据点武将的旧二级手写军团；盗贼团伙、先秦及其他三级军团不动。
 const HUGUANG_LEGION_BY_OLD: Readonly<Record<string, string>> = {
@@ -7573,7 +7750,7 @@ function buildCityGeneralIndex(): Map<string, CityGeneralRef[]> {
         const list: FactionGeneral[] = Array.isArray(entry) ? [...entry] : [entry as FactionGeneral];
         for (const general of list) {
             const cityId = general.cityId;
-            if (!cityId) continue;
+            if (!cityId || !blockFactionId) continue;
             const arr = map.get(cityId) ?? [];
             arr.push({ general, blockFactionId });
             map.set(cityId, arr);
@@ -7680,17 +7857,36 @@ export function setCityOwnerProvider(fn: (cityId: string) => string | null): voi
 /** HMR 热更新 FACTION_GENERALS 后重建 cityId 索引 */
 export function invalidateCityGeneralIndex(): void { _cityGeneralIndex = null; }
 
+/** 建国分界只改变历史年份中的旗号，武将编号与原有立绘保持稳定。 */
+function generalFactionInYear(generalId: string, fallback: string | null | undefined): string | null {
+    const year = getCurrentStageYear();
+    const faction = eventFactionAt(generalId, year) ?? fallback ?? null;
+    if (year == null) return faction;
+    if (generalId === 'jin_zhiyao' && year >= -455 && year <= -453) return 'zhi_shi';
+    if (faction === 'wei' && year < -403) return 'wei_shi';
+    if (faction === 'zhao' && year < -403) return 'zhao_shi';
+    if ((faction === 'jiangdong' || faction === 'sunwu_d') && year < 222) {
+        if (year >= 197) return 'jiangdong';
+        return year >= 195 || (generalId === 'shanyue_sunce' && year === 194) ? 'zhongjia' : 'han_d';
+    }
+    if ((faction === 'caowei' && year < 220) || (faction === 'shu' && year < 221)) return 'han_d';
+    if ((faction === 'xijin' || faction === 'dongjin') && year < 317) {
+        return year < 265 ? 'caowei' : 'xijin';
+    }
+    return faction;
+}
+
 export function getFactionIdOfGeneral(generalId: string | null | undefined): string | null {
 
     if (!generalId) return null;
 
     const hit = getGeneralIdIndex().get(generalId);
 
-    if (hit) return hit.factionId;
+    if (hit) return generalFactionInYear(generalId, hit.general.factionId ?? hit.factionId);
 
     // 战场人物（窦建德 / 平知盛式的"只在场战上出现"的人）也有势力归属，同样答得出来
 
-    return getBattlefieldCharacter(generalId)?.factionId ?? null;
+    return generalFactionInYear(generalId, getBattlefieldCharacter(generalId)?.factionId);
 
 }
 
@@ -7712,7 +7908,8 @@ export function getGeneralOwnFactionId(generalId: string | null | undefined): st
 
     if (!generalId) return null;
 
-    return getGeneralIdIndex().get(generalId)?.general.factionId ?? null;
+    const hit = getGeneralIdIndex().get(generalId);
+    return generalFactionInYear(generalId, hit?.general.factionId);
 
 }
 
@@ -7774,7 +7971,7 @@ export function getGeneralRecordByGeneralId(
     return {
 
         ...hit.general,
-        factionId: hit.factionId,
+        factionId: generalFactionInYear(generalId, hit.general.factionId ?? hit.factionId) ?? undefined,
 
         generalName: stageGeneralName(generalId, hit.general.generalName, hit.general.cityId, hit.general.legionName),
 

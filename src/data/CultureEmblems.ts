@@ -1,12 +1,13 @@
-﻿/**
- * 🔴 [2026-11-10 主人令] 历史模式「文化徽章」——67 文化全数采用布料融合文化符号旗。
+﻿import { ALL_BRANCHES_MAP } from '../systems/CultureHierarchy';
+/**
+ * 🔴 [2026-11-10 主人令] 历史模式「文化徽章」——67 文化各一面文化旗。
  *
  * 口径：
- *   · 67 文化统一走 `public/culture-emblems/sprite/{file}.png`（4×6 帧、单帧 128×160；剥离底盘外框、去 UI 塑料高光、带迎风透视切变与 S10QZ 旗布褶皱光影融合）。
- *   · 与 `FACTION_EMBLEM`（势力专属纹章）分开登记：只在历史模式「该势力此刻无在场武将」或 3 字以上非单字国号在场势力兜底显示。
+ *   · 图案走 `public/culture-emblems/faction/{file}_{w|b}.png`（4×6 格、单格 128×160、透明底；深旗用 w、浅旗用 b），旗形和旗色在 `FlagShapes.ts`。
+ *   · 与 `FACTION_EMBLEM`（势力专属纹章）分开登记：只在历史模式「该势力此刻无在场武将」、汉字区外没有专属纹章、或汉字区内 3 字以上非单字国号时显示。
  */
 
-/** 67 个文化键 → `public/culture-emblems/sprite/{file}.png` 文件名（不含 `.png`） */
+/** 67 个文化键 → 图案文件名（不含 `_w.png` / `_b.png`） */
 export const CULTURE_EMBLEM: Readonly<Record<string, string>> = {
     // ── 东亚 / 内亚 ──────────────────────────────────────────────
     CENTRAL: 'chinese',          // 中原：华夏青铜九鼎（朱砂赤红旗）
@@ -92,6 +93,32 @@ export const CULTURE_TEXT_FLAG: Readonly<Record<string, string>> = {};
 export const CULTURE_EMBLEM_PENDING: readonly string[] = [];
 
 /** 该文化的符号文件名（无 → null，走单字旗兜底） */
+/**
+ * 晋级赛「文化队」的队号（武将不足五人的势力合在本文化名下出战）。它不是势力实体，只在取队名、队色、旗面时识别；
+ * 军团仍按将领本人的势力取。
+ */
+export const CULTURE_TEAM_PREFIX = 'culture_';
+
+export function cultureOfTeamId(factionId: string | null | undefined): string | null {
+    return factionId?.startsWith(CULTURE_TEAM_PREFIX) ? factionId.slice(CULTURE_TEAM_PREFIX.length) : null;
+}
+
+export function cultureTeamName(factionId: string | null | undefined): string | null {
+    const culture = cultureOfTeamId(factionId);
+    return culture && (ALL_BRANCHES_MAP[culture]?.label ?? culture).replace(/^[^\p{Script=Han}]+/u, '').split('（')[0];
+}
+
+/** 色相按黄金角错开、深浅分三档，相邻文化颜色拉得开 */
+export function cultureTeamColor(factionId: string): string {
+    const i = Math.max(0, Object.keys(CULTURE_EMBLEM).indexOf(cultureOfTeamId(factionId) ?? ''));
+    const h = (i * 137.508) % 360, s = 0.55, l = [0.34, 0.46, 0.58][i % 3];
+    const channel = (n: number) => {
+        const k = (n + h / 30) % 12;
+        return Math.round(255 * (l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0');
+    };
+    return `#${channel(0)}${channel(8)}${channel(4)}`;
+}
+
 export function getCultureEmblemFile(buildingStyle: string | null | undefined): string | null {
     if (!buildingStyle) return null;
     return CULTURE_EMBLEM[buildingStyle] ?? null;

@@ -16,14 +16,16 @@ import { audioManager } from '../audio/AudioManager';
  */
 
 export interface PerfSnapshot {
+    /** 真实画面帧率 = 1000 ÷ 平均帧间隔（两帧开头之间的时间，含浏览器排版绘制与等待） */
     fps: number;
-    frameTime: number;          // 当前帧总耗时 (ms)
-    avgFrameTime: number;       // 滚动平均帧耗时 (ms)
-    maxFrameTime: number;       // 滚动最大帧耗时 (ms)
-    frameP95: number;           // 滚动窗口 P95 帧耗时
-    frameP99: number;           // 滚动窗口 P99 帧耗时
-    slowFrameRatio: number;     // >16ms 占比 (0~1)
-    hitchFrameRatio: number;    // >50ms 占比 (0~1)
+    frameTime: number;          // 上一帧主循环自身耗时 (ms)，不含浏览器那部分
+    avgWorkTime: number;        // 滚动平均主循环自身耗时 (ms)
+    avgFrameTime: number;       // 滚动平均帧间隔 (ms)
+    maxFrameTime: number;       // 会话最大帧间隔 (ms)
+    frameP95: number;           // 滚动窗口 P95 帧间隔
+    frameP99: number;           // 滚动窗口 P99 帧间隔
+    slowFrameRatio: number;     // 帧间隔 >20ms（不足 50 帧）占比 (0~1)
+    hitchFrameRatio: number;    // 帧间隔 >50ms 占比 (0~1)
 
     aiTime: number;
     combatTime: number;
@@ -47,9 +49,9 @@ export interface PerfSnapshot {
     cameraTimePeak: number;
     unaccountedTimePeak: number;
     renderTimePeak: number;
-    /** 近 60 帧内主循环 >50ms 的次数（滚动窗口，会升降） */
+    /** 近 60 帧内帧间隔 >50ms 的次数（滚动窗口，会升降） */
     hitchCount: number;
-    /** 近 60 帧内主循环 >16ms 的次数（滚动窗口，会升降） */
+    /** 近 60 帧内帧间隔 >20ms 的次数（滚动窗口，会升降） */
     microHitchCount: number;
     /** 会话内「近60帧计数」出现过的最大值（只升不降） */
     hitchCountPeak: number;
@@ -94,13 +96,19 @@ export class PerformanceMonitor {
 
     // FPS / 帧时间滚动统计
     private readonly SAMPLE_SIZE = 60;          // 滚动 60 帧
+    /**
+     * 🔴 [2026-12-22 主人「先检查下，这个测试卡顿的程序对吗」] 存的是**帧间隔**，不是主循环耗时。
+     *    原来拿主循环耗时倒推帧率：浏览器排版绘制、等刷新全没算，晋级赛一场显示 54 帧、实际只有二十几帧。
+     */
     private frameTimes: number[] = [];
+    /** 主循环自身耗时，与 frameTimes 同样滚动 60 帧 */
+    private workTimes: number[] = [];
     /** 单帧 >50ms 的次数（滚动 60 帧内）— 严重卡顿 */
     private hitchFrames = 0;
-    /** 单帧 >16ms 的次数 — 可感知微顿 */
+    /** 单帧 >20ms 的次数 — 不足 50 帧（60Hz 屏正常间隔就有 16.7ms，阈值不能定 16） */
     private microHitchFrames = 0;
     private static readonly HITCH_THRESHOLD_MS = 50;
-    private static readonly MICRO_HITCH_THRESHOLD_MS = 16;
+    private static readonly MICRO_HITCH_THRESHOLD_MS = 20;
     private static readonly CONSOLE_HITCH_MS = 20;
     /** F12 自动打印尖峰分解（见 GameConfig.LOG.PERFORMANCE_CONSOLE） */
     private hitchConsoleEnabled = GameConfig.LOG.PERFORMANCE_CONSOLE;
@@ -128,6 +136,9 @@ export class PerformanceMonitor {
     private bootLongTaskMax = 0;
     /** 短窗口平均（EMA，偏灵敏，避免“太平均”） */
     private sessionAvg: Record<string, number> = {};
+    /** 各项短均最近一次更新的时刻：停跑的系统（战斗时的军团、历史事件）不再把旧数当现状显示 */
+    private sessionAvgAt: Record<string, number> = {};
+    private static readonly AVG_STALE_MS = 5000;
     private static readonly AVG_ALPHA = 0.32;
 
     // ── 频率统计（2026-06-12）：区分「偶发尖峰」vs「持续拖累」──
@@ -137,6 +148,7 @@ export class PerformanceMonitor {
     private recentAsync: Array<[string, number, number]> = [];
     /** >50ms 慢帧归因快照：那一帧各系统耗时 + 邻近异步事件（按 key 聚合 [key, 总ms, 次数]） */
     private slowFrames: Array<{
+        at: number;
         elapsed: number;
         breakdown: Array<[string, number]>;
         asyncTail: Array<[string, number, number]>;
@@ -292,35 +304,46 @@ export class PerformanceMonitor {
         // 不再跑（startTimer/endTimer 不调用），timerResults['ai'] 就停在最后一次的值（实测残留
         // 3660ms 假值），把慢帧归因表污染成「AI 3660ms」、unaccountedTime 被压成 0。
         // 帧头清空后，getMainLoopTimes 只读到本帧真正 endTimer 过的系统，未跑的读 0。
+        if (this.currentFrameStart > 0) this.recordFrameGap(now - this.currentFrameStart);   // 要在清空上一帧分项之前
         this.timerResults = {};
         this.currentFrameStart = now;
+    }
+
+    /** 战术场面上报本帧推演、绘制各用多久（都含在「战斗」里） */
+    public noteBattleSplit(stepMs: number, renderMs: number): void {
+        this.timerResults['battleStep'] = stepMs;
+        this.timerResults['battleRender'] = renderMs;
+        this.bumpSessionPeak('battleStep', stepMs);
+        this.bumpSessionPeak('battleRender', renderMs);
+        this.bumpSessionAvg('battleStep', stepMs);
+        this.bumpSessionAvg('battleRender', renderMs);
+    }
+
+    /** 记一帧的真实间隔（上一帧开头 → 这一帧开头） */
+    private recordFrameGap(gap: number): void {
+        if (gap > 5000) return;   // 切标签/休眠，不是卡顿
+        this.frameTimes.push(gap);
+        if (gap > PerformanceMonitor.HITCH_THRESHOLD_MS) this.hitchFrames++;
+        if (gap > PerformanceMonitor.MICRO_HITCH_THRESHOLD_MS) this.microHitchFrames++;
+        if (this.frameTimes.length > this.SAMPLE_SIZE) {
+            const dropped = this.frameTimes.shift()!;
+            if (dropped > PerformanceMonitor.HITCH_THRESHOLD_MS) this.hitchFrames--;
+            if (dropped > PerformanceMonitor.MICRO_HITCH_THRESHOLD_MS) this.microHitchFrames--;
+        }
+        this.bumpSessionPeak('hitchWindow', this.hitchFrames);
+        this.bumpSessionPeak('microHitchWindow', this.microHitchFrames);
+        this.bumpSessionPeak('frame', gap);
+        if (gap >= PerformanceMonitor.HITCH_THRESHOLD_MS) this.recordSlowFrame(gap);
     }
 
     /** 结束帧计时 — 在 gameLoop 最后调用，计算该帧总耗时 */
     public endFrame(): void {
         const elapsed = performance.now() - this.currentFrameStart;
         if (import.meta.env.DEV) perfDoctor.note('主循环:整帧', elapsed, 'src/app/GameAppLoop.ts:tickGameAppFrame');
-        this.frameTimes.push(elapsed);
-        if (elapsed > PerformanceMonitor.HITCH_THRESHOLD_MS) {
-            this.hitchFrames++;
-        }
-        if (elapsed > PerformanceMonitor.MICRO_HITCH_THRESHOLD_MS) {
-            this.microHitchFrames++;
-        }
-        if (this.frameTimes.length > this.SAMPLE_SIZE) {
-            const dropped = this.frameTimes.shift();
-            if (dropped !== undefined && dropped > PerformanceMonitor.HITCH_THRESHOLD_MS) {
-                this.hitchFrames = Math.max(0, this.hitchFrames - 1);
-            }
-            if (dropped !== undefined && dropped > PerformanceMonitor.MICRO_HITCH_THRESHOLD_MS) {
-                this.microHitchFrames = Math.max(0, this.microHitchFrames - 1);
-            }
-        }
-        this.bumpSessionPeak('hitchWindow', this.hitchFrames);
-        this.bumpSessionPeak('microHitchWindow', this.microHitchFrames);
+        this.workTimes.push(elapsed);
+        if (this.workTimes.length > this.SAMPLE_SIZE) this.workTimes.shift();
         this.frameCount++;
-        this.bumpSessionPeak('frame', elapsed);
-        this.recordFrameMetrics(elapsed);
+        this.recordFrameMetrics();
         if (this.hitchConsoleEnabled && elapsed >= PerformanceMonitor.CONSOLE_HITCH_MS) {
             this.maybeLogHitchToConsole(elapsed);
         }
@@ -362,10 +385,12 @@ export class PerformanceMonitor {
     public resetPeaks(): void {
         this.sessionPeaks = {};
         this.sessionAvg = {};
+        this.sessionAvgAt = {};
         this.lastNonZeroCounts = {};
         this.hitchFrames = 0;
         this.microHitchFrames = 0;
         this.frameTimes = [];
+        this.workTimes = [];
         this.lastMainFrameEnd = 0;
         this.lastCanvasFrameEnd = 0;
         // 频率/慢帧归因同步清零
@@ -515,7 +540,7 @@ export class PerformanceMonitor {
 
     private emptySnapshot(): PerfSnapshot {
         return {
-            fps: 0, frameTime: 0, avgFrameTime: 0, maxFrameTime: 0, frameP95: 0, frameP99: 0, slowFrameRatio: 0, hitchFrameRatio: 0,
+            fps: 0, frameTime: 0, avgWorkTime: 0, avgFrameTime: 0, maxFrameTime: 0, frameP95: 0, frameP99: 0, slowFrameRatio: 0, hitchFrameRatio: 0,
             aiTime: 0, combatTime: 0, recruitmentTime: 0, historicalEventTime: 0,
             legionTime: 0, calendarTime: 0, combatUITime: 0, cameraTime: 0,
             unaccountedTime: 0, renderTime: 0,
@@ -875,8 +900,11 @@ ${content.innerText}`;
             <div style="margin-bottom:4px;font-size:11px;color:#9aa;">
                 P95 <span style="color:#ddd;">${s.frameP95.toFixed(1)}ms</span> ·
                 P99 <span style="color:#ddd;">${s.frameP99.toFixed(1)}ms</span> ·
-                慢帧&gt;16ms <span style="color:${s.slowFrameRatio >= 0.25 ? '#FF9800' : '#bbb'};">${(s.slowFrameRatio * 100).toFixed(0)}%</span> ·
+                不足50帧 <span style="color:${s.slowFrameRatio >= 0.25 ? '#FF9800' : '#bbb'};">${(s.slowFrameRatio * 100).toFixed(0)}%</span> ·
                 重卡&gt;50ms <span style="color:${s.hitchFrameRatio >= 0.08 ? '#f44336' : '#bbb'};">${(s.hitchFrameRatio * 100).toFixed(0)}%</span>
+            </div>
+            <div style="margin-bottom:4px;font-size:11px;color:#9aa;">
+                每帧 ${s.avgFrameTime.toFixed(1)}ms = 程序 <span style="color:#ddd;">${s.avgWorkTime.toFixed(1)}</span> + 浏览器绘制与等待 <span style="color:#ddd;">${Math.max(0, s.avgFrameTime - s.avgWorkTime).toFixed(1)}</span>
             </div>`;
 
         const html = `
@@ -899,7 +927,7 @@ ${content.innerText}`;
                 </tr>
                 ${this.buildMetricTable(s)}
             </table>
-            <div style="color:#666;font-size:10px;margin-top:4px;">最高=开页峰值 · 短均=仅有活动时更新 · 次/秒=近1秒频率(橙=>3/s持续拖累) · resetPeaks()清零</div>
+            <div style="color:#666;font-size:10px;margin-top:4px;">最高=开页以来的峰值，含启动 · 短均=眼下，停跑 5 秒显示 · · 次/秒=近1秒频率(橙=>3/s持续拖累) · resetPeaks()清零</div>
             <div style="color:#555;font-size:9px;margin-top:2px;">旗号三行=异步任务累计耗时，非每帧；游玩中应看主循环空档/LongTask</div>
             <div style="border-top:1px solid #333; margin:6px 0 4px 0;"></div>
             <div style="color:#888;font-size:10px;margin-bottom:4px;font-weight:bold;">DOM / 实体</div>
@@ -950,7 +978,7 @@ ${content.innerText}`;
         const accounted =
             aiTime + combatTime + recruitmentTime + historicalEventTime + legionTime +
             calendarTime + combatUITime + cameraTime + renderTime;
-        const frameTime = this.frameTimes.length > 0 ? this.frameTimes[this.frameTimes.length - 1] : 0;
+        const frameTime = this.workTimes.length > 0 ? this.workTimes[this.workTimes.length - 1] : 0;
         const unaccountedTime = Math.max(0, frameTime - accounted);
         return {
             aiTime, combatTime, recruitmentTime, historicalEventTime, legionTime,
@@ -958,39 +986,45 @@ ${content.innerText}`;
         };
     }
 
-    private recordFrameMetrics(frameTime: number): void {
+    /** 慢帧归因（间隔 >50ms）：快照这一帧各系统耗时 + 邻近 200ms 内的异步事件（旗号/占城/寻路） */
+    private recordSlowFrame(gap: number): void {
         const t = this.getMainLoopTimes();
         const renderTime = this.counts['renderDrawMs'] ?? 0;
-
-        // 慢帧归因（>50ms）：快照这一帧各系统耗时 + 邻近 200ms 内的异步事件（旗号/占城/寻路）
-        if (frameTime >= PerformanceMonitor.HITCH_THRESHOLD_MS) {
-            const breakdown = ([
-                ['AI', t.aiTime], ['战斗', t.combatTime], ['战斗UI', t.combatUITime],
-                ['镜头跟随', t.cameraTime],
-                ['历史事件', t.historicalEventTime], ['军团逻辑', t.legionTime],
-                ['征兵', t.recruitmentTime], ['日历', t.calendarTime],
-                ['画布绘制', renderTime], ['主循环未计入', t.unaccountedTime],
-            ] as Array<[string, number]>)
-                .filter(([, v]) => v >= 0.5)
-                .sort((a, b) => b[1] - a[1]);
-            const now = performance.now();
-            // 邻近 200ms 异步事件按 key 聚合（[总ms, 次数]），滤掉 <0.5ms 噪音（如 cityLabel 0ms 刷屏）
-            const agg = new Map<string, { ms: number; n: number }>();
-            for (const [k, d, ts] of this.recentAsync) {
-                if (now - ts > 200) continue;
-                const e = agg.get(k) ?? { ms: 0, n: 0 };
-                e.ms += d; e.n++;
-                agg.set(k, e);
-            }
-            const asyncTail = [...agg.entries()]
-                .map(([k, e]) => [k, e.ms, e.n] as [string, number, number])
-                .filter(([, ms]) => ms >= 0.5)
-                .sort((a, b) => b[1] - a[1]);
-            this.slowFrames.unshift({ elapsed: frameTime, breakdown, asyncTail });
-            if (this.slowFrames.length > PerformanceMonitor.SLOW_FRAME_HISTORY) {
-                this.slowFrames.length = PerformanceMonitor.SLOW_FRAME_HISTORY;
-            }
+        const work = this.workTimes[this.workTimes.length - 1] ?? 0;
+        const step = this.timerResults['battleStep'] ?? 0, draw = this.timerResults['battleRender'] ?? 0;
+        const breakdown = ([
+            ['AI', t.aiTime], ['战斗推演', step], ['战斗绘制', draw],
+            [step + draw > 0 ? '战斗其他' : '战斗', Math.max(0, t.combatTime - step - draw)], ['战斗UI', t.combatUITime],
+            ['浏览器绘制与等待', Math.max(0, gap - work)],
+            ['镜头跟随', t.cameraTime],
+            ['历史事件', t.historicalEventTime], ['军团逻辑', t.legionTime],
+            ['征兵', t.recruitmentTime], ['日历', t.calendarTime],
+            ['画布绘制', renderTime], ['主循环未计入', t.unaccountedTime],
+        ] as Array<[string, number]>)
+            .filter(([, v]) => v >= 0.5)
+            .sort((a, b) => b[1] - a[1]);
+        const now = performance.now();
+        // 邻近 200ms 异步事件按 key 聚合（[总ms, 次数]），滤掉 <0.5ms 噪音（如 cityLabel 0ms 刷屏）
+        const agg = new Map<string, { ms: number; n: number }>();
+        for (const [k, d, ts] of this.recentAsync) {
+            if (now - ts > 200) continue;
+            const e = agg.get(k) ?? { ms: 0, n: 0 };
+            e.ms += d; e.n++;
+            agg.set(k, e);
         }
+        const asyncTail = [...agg.entries()]
+            .map(([k, e]) => [k, e.ms, e.n] as [string, number, number])
+            .filter(([, ms]) => ms >= 0.5)
+            .sort((a, b) => b[1] - a[1]);
+        this.slowFrames.unshift({ at: now, elapsed: gap, breakdown, asyncTail });
+        if (this.slowFrames.length > PerformanceMonitor.SLOW_FRAME_HISTORY) {
+            this.slowFrames.length = PerformanceMonitor.SLOW_FRAME_HISTORY;
+        }
+    }
+
+    private recordFrameMetrics(): void {
+        const t = this.getMainLoopTimes();
+        const renderTime = this.counts['renderDrawMs'] ?? 0;
 
         this.bumpSessionPeak('ai', t.aiTime);
         this.bumpSessionPeak('combat', t.combatTime);
@@ -1033,6 +1067,7 @@ ${content.innerText}`;
         if (!isFinite(value) || value < 0) return;
         // 空闲帧不写入 0，避免短均几秒就被 EMA 拉到 0.00（看不清尖峰）
         if (value < 0.05) return;
+        this.sessionAvgAt[key] = performance.now();
         const prev = this.sessionAvg[key];
         if (prev === undefined) {
             this.sessionAvg[key] = value;
@@ -1040,6 +1075,12 @@ ${content.innerText}`;
         }
         const a = PerformanceMonitor.AVG_ALPHA;
         this.sessionAvg[key] = prev * (1 - a) + value * a;
+    }
+
+    /** 眼下的短均：停跑超过 5 秒的系统返回 0 */
+    private recentAvg(key: string): number {
+        const at = this.sessionAvgAt[key];
+        return at !== undefined && performance.now() - at < PerformanceMonitor.AVG_STALE_MS ? this.sessionAvg[key] ?? 0 : 0;
     }
 
     private maybeLogHitchToConsole(frameMs: number): void {
@@ -1113,41 +1154,43 @@ ${content.innerText}`;
         return `<tr>
             <td style="${PerformanceMonitor.PERF_LABEL_CELL}">${label}</td>
             <td style="${PerformanceMonitor.PERF_NUM_CELL}${style}">${this.formatPerfMs(maxMs)}</td>
-            <td style="${PerformanceMonitor.PERF_NUM_CELL}${avgStyle}">${this.formatPerfMs(avgMs)}</td>
+            <td style="${PerformanceMonitor.PERF_NUM_CELL}${avgStyle}">${avgMs < 0.05 ? '·' : this.formatPerfMs(avgMs)}</td>
             ${freqCell}
         </tr>`;
     }
 
     private buildMetricTable(s: PerfSnapshot): string {
         const rows = [
-            this.metricRowMax('AI', s.aiTimePeak, this.sessionAvg['ai'] ?? 0, 3),
-            this.metricRowMax('寻路计算', this.sessionPeak('pathfinding'), this.sessionAvg['pathfinding'] ?? 0, 8, false, 'pathfinding'),
-            this.metricRowMax('道路编辑寻路', this.sessionPeak('vectorPathfinding'), this.sessionAvg['vectorPathfinding'] ?? 0, 12, true, 'vectorPathfinding'),
-            this.metricRowMax('领土BFS', this.sessionPeak('territoryBFS'), this.sessionAvg['territoryBFS'] ?? 0, 20, true, 'territoryBFS'),
-            this.metricRowMax('领土BFS(增量)', this.sessionPeak('territoryBFSIncremental'), this.sessionAvg['territoryBFSIncremental'] ?? 0, 12, true, 'territoryBFSIncremental'),
-            this.metricRowMax('领土BFS(全量)', this.sessionPeak('territoryBFSFull'), this.sessionAvg['territoryBFSFull'] ?? 0, 25, true, 'territoryBFSFull'),
-            this.metricRowMax('战斗', s.combatTimePeak, this.sessionAvg['combat'] ?? 0, 5),
-            this.metricRowMax('征兵', s.recruitmentTimePeak, this.sessionAvg['recruitment'] ?? 0, 3),
-            this.metricRowMax('历史事件', s.historicalEventTimePeak, this.sessionAvg['historicalEvent'] ?? 0, 2),
-            this.metricRowMax('军团逻辑', s.legionTimePeak, this.sessionAvg['legion'] ?? 0, 5),
-            this.metricRowMax('日历', s.calendarTimePeak, this.sessionAvg['calendar'] ?? 0, 3),
-            this.metricRowMax('└时间update', this.sessionPeak('timeUpdate'), this.sessionAvg['timeUpdate'] ?? 0, 10, true, 'timeUpdate'),
-            this.metricRowMax('└城updateYear', this.sessionPeak('cityUpdateYear'), this.sessionAvg['cityUpdateYear'] ?? 0, 10, true, 'cityUpdateYear'),
-            this.metricRowMax('复国(季)', this.sessionPeak('rebellion'), this.sessionAvg['rebellion'] ?? 0, 15, true, 'rebellion'),
-            this.metricRowMax('据点变更', this.sessionPeak('cityFactionChange'), this.sessionAvg['cityFactionChange'] ?? 0, 20, true, 'cityFactionChange'),
-            this.metricRowMax('据点标签', this.sessionPeak('cityLabel'), this.sessionAvg['cityLabel'] ?? 0, 5, false, 'cityLabel'),
-            this.metricRowMax('战斗UI', s.combatUITimePeak, this.sessionAvg['combatUI'] ?? 0, 3),
-            this.metricRowMax('镜头跟随', s.cameraTimePeak, this.sessionAvg['camera'] ?? 0, 5),
-            this.metricRowMax('主循环未计入', s.unaccountedTimePeak, this.sessionAvg['unaccounted'] ?? 0, 8, true),
-            this.metricRowMax('画布绘制', s.renderTimePeak, this.sessionAvg['renderDrawMs'] ?? 0, 8),
-            this.metricRowMax('主循环空档', this.sessionPeak('mainGap'), this.sessionAvg['mainGap'] ?? 0, 50, true, 'mainGap'),
-            this.metricRowMax('画布空档', this.sessionPeak('canvasGap'), this.sessionAvg['canvasGap'] ?? 0, 50, true, 'canvasGap'),
-            this.metricRowMax('领土重绘', this.sessionPeak('territoryRender'), this.sessionAvg['territoryRender'] ?? 0, 50, true, 'territoryRender'),
-            this.metricRowMax('季末募兵', this.sessionPeak('recruitSeason'), this.sessionAvg['recruitSeason'] ?? 0, 50, true, 'recruitSeason'),
-            this.metricRowMax('旗号(启动)', this.sessionPeak('flagLoadBoot'), this.sessionAvg['flagLoadBoot'] ?? 0, 50, true, 'flagLoadBoot'),
-            this.metricRowMax('旗号(后台)', this.sessionPeak('flagLoadBg'), this.sessionAvg['flagLoadBg'] ?? 0, 50, true, 'flagLoadBg'),
-            this.metricRowMax('旗号(按需)', this.sessionPeak('flagLoadOnDemand'), this.sessionAvg['flagLoadOnDemand'] ?? 0, 50, true, 'flagLoadOnDemand'),
-            this.metricRowMax('LongTask', this.sessionPeak('longTask'), this.sessionAvg['longTask'] ?? 0, 50, true, 'longTask'),
+            this.metricRowMax('AI', s.aiTimePeak, this.recentAvg('ai'), 3),
+            this.metricRowMax('寻路计算', this.sessionPeak('pathfinding'), this.recentAvg('pathfinding'), 8, false, 'pathfinding'),
+            this.metricRowMax('道路编辑寻路', this.sessionPeak('vectorPathfinding'), this.recentAvg('vectorPathfinding'), 12, true, 'vectorPathfinding'),
+            this.metricRowMax('领土BFS', this.sessionPeak('territoryBFS'), this.recentAvg('territoryBFS'), 20, true, 'territoryBFS'),
+            this.metricRowMax('领土BFS(增量)', this.sessionPeak('territoryBFSIncremental'), this.recentAvg('territoryBFSIncremental'), 12, true, 'territoryBFSIncremental'),
+            this.metricRowMax('领土BFS(全量)', this.sessionPeak('territoryBFSFull'), this.recentAvg('territoryBFSFull'), 25, true, 'territoryBFSFull'),
+            this.metricRowMax('战斗', s.combatTimePeak, this.recentAvg('combat'), 5),
+            this.metricRowMax('└推演', this.sessionPeak('battleStep'), this.recentAvg('battleStep'), 8),
+            this.metricRowMax('└绘制', this.sessionPeak('battleRender'), this.recentAvg('battleRender'), 8),
+            this.metricRowMax('征兵', s.recruitmentTimePeak, this.recentAvg('recruitment'), 3),
+            this.metricRowMax('历史事件', s.historicalEventTimePeak, this.recentAvg('historicalEvent'), 2),
+            this.metricRowMax('军团逻辑', s.legionTimePeak, this.recentAvg('legion'), 5),
+            this.metricRowMax('日历', s.calendarTimePeak, this.recentAvg('calendar'), 3),
+            this.metricRowMax('└时间update', this.sessionPeak('timeUpdate'), this.recentAvg('timeUpdate'), 10, true, 'timeUpdate'),
+            this.metricRowMax('└城updateYear', this.sessionPeak('cityUpdateYear'), this.recentAvg('cityUpdateYear'), 10, true, 'cityUpdateYear'),
+            this.metricRowMax('复国(季)', this.sessionPeak('rebellion'), this.recentAvg('rebellion'), 15, true, 'rebellion'),
+            this.metricRowMax('据点变更', this.sessionPeak('cityFactionChange'), this.recentAvg('cityFactionChange'), 20, true, 'cityFactionChange'),
+            this.metricRowMax('据点标签', this.sessionPeak('cityLabel'), this.recentAvg('cityLabel'), 5, false, 'cityLabel'),
+            this.metricRowMax('战斗UI', s.combatUITimePeak, this.recentAvg('combatUI'), 3),
+            this.metricRowMax('镜头跟随', s.cameraTimePeak, this.recentAvg('camera'), 5),
+            this.metricRowMax('主循环未计入', s.unaccountedTimePeak, this.recentAvg('unaccounted'), 8, true),
+            this.metricRowMax('画布绘制', s.renderTimePeak, this.recentAvg('renderDrawMs'), 8),
+            this.metricRowMax('主循环空档', this.sessionPeak('mainGap'), this.recentAvg('mainGap'), 50, true, 'mainGap'),
+            this.metricRowMax('画布空档', this.sessionPeak('canvasGap'), this.recentAvg('canvasGap'), 50, true, 'canvasGap'),
+            this.metricRowMax('领土重绘', this.sessionPeak('territoryRender'), this.recentAvg('territoryRender'), 50, true, 'territoryRender'),
+            this.metricRowMax('季末募兵', this.sessionPeak('recruitSeason'), this.recentAvg('recruitSeason'), 50, true, 'recruitSeason'),
+            this.metricRowMax('旗号(启动)', this.sessionPeak('flagLoadBoot'), this.recentAvg('flagLoadBoot'), 50, true, 'flagLoadBoot'),
+            this.metricRowMax('旗号(后台)', this.sessionPeak('flagLoadBg'), this.recentAvg('flagLoadBg'), 50, true, 'flagLoadBg'),
+            this.metricRowMax('旗号(按需)', this.sessionPeak('flagLoadOnDemand'), this.recentAvg('flagLoadOnDemand'), 50, true, 'flagLoadOnDemand'),
+            this.metricRowMax('LongTask', this.sessionPeak('longTask'), this.recentAvg('longTask'), 50, true, 'longTask'),
         ].filter(Boolean);
         if (rows.length === 0) {
             return '<tr><td colspan="4" style="color:#666;font-size:11px;">暂无耗时记录</td></tr>';
@@ -1164,7 +1207,7 @@ ${content.innerText}`;
     private buildStutterLine(s: PerfSnapshot): string {
         const parts: string[] = [];
         if (s.microHitchCountPeak > 0) {
-            let t = `微卡&gt;16ms：最高 ${s.microHitchCountPeak} 次`;
+            let t = `掉帧&gt;20ms：最高 ${s.microHitchCountPeak} 次`;
             if (s.microHitchCount > 0) t += ` <span style="color:#666;">(现 ${s.microHitchCount})</span>`;
             parts.push(`<span style="color:#FF9800;">${t}</span>`);
         }
@@ -1174,7 +1217,7 @@ ${content.innerText}`;
             parts.push(`<span style="color:#f44336;">${t}</span>`);
         }
         if (parts.length === 0) {
-            return '<div style="font-size:11px;color:#666;margin-bottom:6px;">微卡/重卡：暂无</div>';
+            return '<div style="font-size:11px;color:#666;margin-bottom:6px;">掉帧/重卡：暂无</div>';
         }
         return `<div style="margin-bottom:6px;font-size:11px;">${parts.join(' · ')}<span style="color:#666;"> /60帧窗</span></div>`;
     }
@@ -1195,6 +1238,7 @@ ${content.innerText}`;
             : '—';
 
         // 逐条列出最近慢帧（最新在上）
+        const now = performance.now();
         const rows = this.slowFrames
             .map((sf, i) => {
                 const top = sf.breakdown
@@ -1209,6 +1253,7 @@ ${content.innerText}`;
                     : '';
                 return `<div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
                     <span style="color:#888;">#${i + 1}</span>
+                    <span style="color:#888;">${Math.round((now - sf.at) / 1000)}秒前</span>
                     <b style="color:#ff8a80;">${sf.elapsed.toFixed(0)}ms</b>
                     <span style="color:#ffcdd2;"> ${top || '主循环外'}</span>${asyncPart}
                 </div>`;
@@ -1251,7 +1296,10 @@ ${content.innerText}`;
         const { polygonCount, markerCount, labelCount, paneCount } = this.domCountCache;
 
         // 计算 FPS 和帧统计
-        const frameTime = this.frameTimes.length > 0 ? this.frameTimes[this.frameTimes.length - 1] : 0;
+        const frameTime = this.workTimes.length > 0 ? this.workTimes[this.workTimes.length - 1] : 0;
+        const avgWorkTime = this.workTimes.length > 0
+            ? this.workTimes.reduce((a, b) => a + b, 0) / this.workTimes.length
+            : 0;
         const avgFrameTime = this.frameTimes.length > 0
             ? this.frameTimes.reduce((a, b) => a + b, 0) / this.frameTimes.length
             : 0;
@@ -1276,7 +1324,7 @@ ${content.innerText}`;
         const renderTime = this.counts['renderDrawMs'] ?? 0;
 
         const s: PerfSnapshot = {
-            fps, frameTime, avgFrameTime, maxFrameTime, frameP95, frameP99, slowFrameRatio, hitchFrameRatio,
+            fps, frameTime, avgWorkTime, avgFrameTime, maxFrameTime, frameP95, frameP99, slowFrameRatio, hitchFrameRatio,
             aiTime: t.aiTime,
             combatTime: t.combatTime,
             recruitmentTime: t.recruitmentTime,

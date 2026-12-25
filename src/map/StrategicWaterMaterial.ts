@@ -69,15 +69,12 @@ export interface WaterTileMask {
     id: number; width: number; height: number; x: number; y: number; z: number;
     mask: Uint8Array;
     /**
-     * 🔴 2026-10-21：本地地形瓦片（512px）2×2 降采样得到的逐像素「水体覆盖率」0/64/128/192/256。
-     *    比 ESRI 256px 二值掩膜细一倍且自带抗锯齿；有它时岸线形状以它为准（与底图完全对齐）。
-     */
-    coverage?: Uint8Array | null;
-    /**
      * 逐像素水深权重 0..1（0 = 浅/湖/河，1 = 深海）。由 RiverWorker 从**同一张粗级（z6）高程**双线性采样得出，
      * 全图每块用同一份数据、同一种算法 → 块与块之间天然连续，没有「这块深、那块浅」的方块。取不到为 null → 平色。
      */
     depthT?: Float32Array | null;
+    /** 写实水面（PaintedWater）用的外扩水深与岸坡；undefined = 还没算好 */
+    fields?: { depth: Uint16Array; relief: Uint8Array } | null;
     /** 上次渲染时已就绪的 8 邻域位掩码，用于缓存重绑时检测是否有新邻块补齐 */
     renderedNeighborMask?: number;
 }
@@ -87,6 +84,36 @@ export interface StrategicWaterResult {
     waves: Float32Array;
     /** 开阔水面的固定地理坐标细纹：x、y、随机相位、长度、方向。 */
     ripples: Float32Array;
+}
+
+/**
+ * 开阔水面细纹按世界坐标取样，跨瓦片连续，也不会随屏幕拖动打滑。
+ * open＝该点离岸够远；近岸留给浅滩与碎浪自己的层次，内陆窄河不会进入这里。
+ */
+export function sampleRipples(tile: WaterTileMask, open: (sx: number, sy: number) => boolean): number[] {
+    const ripplePoints: number[] = [];
+    const RIPPLE_GRID = 18;
+    const hash = (gx: number, gy: number, salt: number): number => {
+        const v = Math.sin(gx * 127.1 + gy * 311.7 + salt * 74.7) * 43758.5453;
+        return v - Math.floor(v);
+    };
+    const { width: w, height: h } = tile;
+    const worldX0 = tile.x * w, worldY0 = tile.y * h;
+    for (let wy = Math.ceil(worldY0 / RIPPLE_GRID) * RIPPLE_GRID; wy < worldY0 + h; wy += RIPPLE_GRID) {
+        const sy = wy - worldY0;
+        for (let wx = Math.ceil(worldX0 / RIPPLE_GRID) * RIPPLE_GRID; wx < worldX0 + w; wx += RIPPLE_GRID) {
+            const sx = wx - worldX0;
+            if (!open(sx, sy)) continue;
+            const gx = Math.floor(wx / RIPPLE_GRID), gy = Math.floor(wy / RIPPLE_GRID);
+            if (hash(gx, gy, 0) > 0.56) continue;
+            const phase = hash(gx, gy, 1);
+            const jx = hash(gx, gy, 2), jy = hash(gx, gy, 3);
+            const length = 6 + hash(gx, gy, 4) * 9;
+            const angle = -0.20 + (hash(gx, gy, 5) - 0.5) * 0.38;
+            ripplePoints.push(sx + (jx - 0.5) * 9, sy + (jy - 0.5) * 9, phase, length, angle);
+        }
+    }
+    return ripplePoints;
 }
 
 /** 邻接瓦片只提供真实水域掩膜，不改变海陆判定。 */
@@ -167,28 +194,12 @@ export function renderStrategicWater(
             }
         };
         const f1 = new Float32Array(pw * ph);
-        if (tile.coverage) {
-            // 优先：本地 512px 覆盖率（细一倍、自带抗锯齿）直接铺进外扩区，只需一遍轻平滑
-            for (let y = -pad; y < h + pad; y++) for (let x = -pad; x < w + pad; x++) {
-                const tx = Math.floor(x / w), ty = Math.floor(y / h);
-                const nx = ((tile.x + tx) % worldWidth + worldWidth) % worldWidth;
-                const neighbor = tx === 0 && ty === 0 ? tile : tiles.get(`${tile.z}/${nx}/${tile.y + ty}`);
-                const px = ((y % h + h) % h) * w + ((x % w + w) % w);
-                const raw = neighbor?.coverage ? neighbor.coverage[px] : (neighbor ? neighbor.mask[px] * 255 : mask[px] * 255);
-                cov[(y + pad) * pw + x + pad] = raw / 255;
-            }
-            blur3(cov, f1);
-            blur3(f1, cov);      // 两遍 3×3：把 2×2 降采样的 1/4 台阶彻底抹平
-
-        } else {
-            const f0 = new Float32Array(pw * ph);
-            for (let i = 0; i < f0.length; i++) f0[i] = water[i];
-            blur3(f0, f1);
-            blur3(f1, cov);
-            blur3(cov, f1);
-            blur3(f1, cov);      // 四遍 ≈ 半径 4px：粗栅格的直角台阶化成圆钝的岸线
-        }
-
+        const f0 = new Float32Array(pw * ph);
+        for (let i = 0; i < f0.length; i++) f0[i] = water[i];
+        blur3(f0, f1);
+        blur3(f1, cov);
+        blur3(cov, f1);
+        blur3(f1, cov);      // 四遍 ≈ 半径 4px：粗栅格的直角台阶化成圆钝的岸线
     } else {
         // 🔴 [2026-10-21 修「大海上出现方块」] 整块都是水（外海、大湖心）时 hasLand 为 false，
         //    覆盖率数组一路是 0 → 岸线 alpha 全算成 0 → 整块瓦片透明，露出下面那层底图，
@@ -356,32 +367,10 @@ export function renderStrategicWater(
         }
     }
 
-    // 开阔水面细纹按世界坐标取样，跨瓦片连续，也不会随屏幕拖动打滑。
-    // 离岸 20px 内不取，保留浅滩与近岸碎浪自己的层次；内陆窄河不会进入这里。
-    const ripplePoints: number[] = [];
-    const RIPPLE_GRID = 18;
-    const hash = (gx: number, gy: number, salt: number): number => {
-        const v = Math.sin(gx * 127.1 + gy * 311.7 + salt * 74.7) * 43758.5453;
-        return v - Math.floor(v);
-    };
-    const worldX0 = tile.x * w, worldY0 = tile.y * h;
-    for (let wy = Math.ceil(worldY0 / RIPPLE_GRID) * RIPPLE_GRID; wy < worldY0 + h; wy += RIPPLE_GRID) {
-        const sy = wy - worldY0;
-        for (let wx = Math.ceil(worldX0 / RIPPLE_GRID) * RIPPLE_GRID; wx < worldX0 + w; wx += RIPPLE_GRID) {
-            const sx = wx - worldX0;
-            const i = (sy + pad) * pw + sx + pad;
-            const dist = distance[i];
-            if (dist < 20 || cov[i] < 0.92) continue;
-            const gx = Math.floor(wx / RIPPLE_GRID), gy = Math.floor(wy / RIPPLE_GRID);
-            const keep = hash(gx, gy, 0);
-            if (keep > 0.56) continue;
-            const phase = hash(gx, gy, 1);
-            const jx = hash(gx, gy, 2), jy = hash(gx, gy, 3);
-            const length = 6 + hash(gx, gy, 4) * 9;
-            const angle = -0.20 + (hash(gx, gy, 5) - 0.5) * 0.38;
-            ripplePoints.push(sx + (jx - 0.5) * 9, sy + (jy - 0.5) * 9, phase, length, angle);
-        }
-    }
+    const ripplePoints = sampleRipples(tile, (sx, sy) => {
+        const i = (sy + pad) * pw + sx + pad;
+        return distance[i] >= 20 && cov[i] >= 0.92;
+    });
     return {
         data: out,
         waves: new Float32Array(wavePoints),

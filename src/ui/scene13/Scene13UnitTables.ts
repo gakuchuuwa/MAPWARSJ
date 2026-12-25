@@ -1,7 +1,7 @@
 import type { FormationMode } from '../../types/CultureFormations';
 import { commanderRowOf } from '../../types/LegionRowOrder';
 import type { RegionType } from '../../systems/RegionSystem';
-import type { WarType } from '../../data/WarTypes';
+import { WAR_TYPES, type WarType } from '../../data/WarTypes';
 import { popCostOf } from '../../data/UnitPopCost';
 import type { WarBank } from './Scene13Types';
 
@@ -706,10 +706,10 @@ export const FACTION_BUILDING_STYLE: Readonly<Record<string, string>> = {
     aqimeinide: 'PERSIAN', ansxi: 'PERSIAN', sashan: 'PERSIAN', ailan: 'PERSIAN',
     // ── 东欧 / 日耳曼东部：哥特 / 匈人 / 条顿 / 维京（原 EAST 风格已拆）──
     donggete: 'WEST', xigete: 'WEST', xiongren: 'CEAS', xiongnu: 'CEAS',
-    tiaodun_qishi: 'WEST', danmai: 'WEST', ruidian_si: 'WEST', ruidian_yota: 'WEST',
-    nuosi: 'WEST', weijing_york: 'WEST', luosi: 'SLAV',
+    tiaodun_qishi: 'WEST', danmai: 'WEST', ruidian_si: 'WEST', 
+    weijing_york: 'WEST', luosi: 'SLAV',
     // ── 南亚（PURU）：与 INDI 分开，给南印度/恒河诸国 ──
-    zhuluo: 'PURU', pangzha: 'PURU', kongque: 'PURU', mojietuo: 'PURU',
+    zhuluo: 'PURU', xike: 'PURU', kongque: 'PURU', mojietuo: 'PURU',
 };
 
 /** 攻城战守方（大城）建筑池，与战略大城一致：城镇中心/市场/大学必有，其余 AGE3 随机取 6。 */
@@ -837,6 +837,23 @@ export function marchSpacingOf(key: string): number {
     let v = _marchSpacingCache.get(key);
     if (v === undefined) { v = marchSpacingOfRaw(key); _marchSpacingCache.set(key, v); }
     return v;
+}
+/**
+ * 🔴 [2026-12-07 主人令「战斗的时候，双方拥挤在一起，步兵可以插缝，拥挤，骑兵不行」] 交战推挤用的兵种类（列阵不用它）：
+ *   large＝象、车、攻城（pop≥2 或半径≥14）；cav＝骑兵（class 为 cav 或 DE 护甲类含 8，弓骑兵也算）；
+ *   ranged＝步行远程；foot＝步行近战。只看兵种数据，不看名字。
+ */
+export type SpacingClass = 'foot' | 'ranged' | 'cav' | 'large';
+const _spacingClassCache = new Map<string, SpacingClass>();
+export function spacingClassOf(key: string): SpacingClass {
+    let c = _spacingClassCache.get(key);
+    if (c) return c;
+    const t = WAR_TYPES[key];
+    c = popCostOf(key) >= 2 || isElephantOrChariotUnitKey(key) || (UNIT_RADIUS[key] ?? 8) >= 14 ? 'large'
+        : t && (t.cls === 'cav' || t.armorTags?.includes(8)) ? 'cav'
+            : t?.cls === 'ranged' ? 'ranged' : 'foot';
+    _spacingClassCache.set(key, c);
+    return c;
 }
 function marchSpacingOfRaw(key: string): number {
     // 🔴 [2026-11-03 主人令「46太大了，你是不是没有改前后，只改了左右？」]

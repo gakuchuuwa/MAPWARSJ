@@ -64,6 +64,7 @@ import { BGM_TITLES } from './bgmTitles';
 
 import { BGM_DURATIONS } from './bgmDurations';
 import bgmManifest from 'virtual:bgm-manifest';
+import { SHOT_LEVELS, TournamentAudio, tournamentBattleGain, type TournamentShot } from './TournamentAudio';
 
 
 
@@ -898,7 +899,7 @@ const DUCK = {
 
 
     // 🔴 [2026-11-12 主人定] 仅「战事两段播报」（战略段/战术段）时压背景音乐到 0.45（约 -7dB，人声高出音乐约 11dB）；
-    //    武将技、战报等其余播报不压（见 setBriefingBgmDuck）。行军/战斗/音效几路仍为 1。
+    //    晋级赛走下方解说档，其余模式的武将技、战报不压音乐。
     bgmUnderSpeech: 0.45,
 
 
@@ -937,7 +938,9 @@ const DUCK = {
 
     // 🔴 [2026-11-20 主人定] 陆战 land_contact / 海战 naval_battle_loop：播报重叠时压到 0.35（不停轨）
     battleAmbienceUnderSpeech: 0.35,
-
+    // 晋级赛音乐只小幅起伏，较长的解说空档才把旋律带回来。
+    bgmInCommentary: 0.62,
+    bgmUnderCommentary: 0.46,
     // 🔴 [2026-11-25 主人令「天气的音效的音量有点大，会影响播报」] 天气循环音与雷声：播报重叠时同步压到 0.40（不停轨）
     weatherUnderSpeech: 0.40,
 
@@ -1012,6 +1015,7 @@ const FADE = {
 
 
     duck: 600,
+    commentaryRelease: 2000,
 
 
 
@@ -4482,6 +4486,18 @@ const BGM_REGION_GAIN: Record<string, number> = {
     CC_TRIBAL_DRUMS: 0.380,       // -12.6 LUFS
     CC_THOR_VICTORY: 0.269,       // -9.6 LUFS
 
+    // ── 2026-12-09 新增：Suno 文化战曲（按风格标签归夹，补偿到 -21 LUFS）──
+    iron_drum_rhythm: 0.427,       // -13.6 LUFS · 日韩铁鼓
+    iron_shield_west: 0.427,       // -13.6 LUFS · 西欧铁盾
+    iron_shield_slavic: 0.427,     // -13.6 LUFS · 斯拉夫铁盾
+    berserkers_roll: 0.427,        // -13.6 LUFS · 维京狂战士
+    thunder_caucasus: 0.427,       // -13.6 LUFS · 高加索雷鸣
+    thunder_frontier: 0.457,       // -14.2 LUFS · 西域吐蕃边雷
+    killing_fields: 0.462,         // -14.3 LUFS · 印度战鼓
+    desionary_charge: 0.462,       // -14.3 LUFS · 西亚沙漠骑战
+    steppe_thunder_charge: 0.422,  // -13.5 LUFS · 草原雷霆冲锋
+    iron_clashing: 0.437,          // -13.8 LUFS · 罗马铁鸣
+
 };
 
 
@@ -5512,6 +5528,8 @@ export class AudioManager {
 
 
     private speechDucking = false;
+    /** 进入晋级赛签表时启用，离开时释放。 */
+    private commentaryMix: TournamentAudio | null = null;
     /** 战事两段播报进行中（含念完后 1.5 秒延迟），背景音乐压到 DUCK.bgmUnderSpeech */
     private briefingBgmDuck = false;
 
@@ -5776,7 +5794,7 @@ export class AudioManager {
 
 
 
-    private activeOneShots = new Map<HTMLAudioElement, { def: SoundDefinition; key: SoundKey }>();
+    private activeOneShots = new Map<HTMLAudioElement, { def: SoundDefinition; key: SoundKey; volumeScale: number }>();
 
 
 
@@ -6790,6 +6808,7 @@ export class AudioManager {
 
 
     public unlock(): void {
+        if (this.settings.enabled) this.commentaryMix?.unlock(this.settings.masterVolume);
 
 
 
@@ -7331,7 +7350,7 @@ export class AudioManager {
 
 
 
-    public play(key: SoundKey, opts?: { fadeInMs?: number; volumeScale?: number }): boolean {
+    public play(key: SoundKey, opts?: { fadeInMs?: number; volumeScale?: number; pan?: number }): boolean {
 
 
 
@@ -7438,6 +7457,13 @@ export class AudioManager {
 
 
             audio.volume = fadeInMs > 0 ? 0 : targetVol;
+            // 两句之间的新一发也从当前渐变进度接入，防止齐射中间突然冒出一声满音量。
+            const releaseAt = this.commentaryMix?.releaseAt;
+            if (!fadeInMs && definition.category === 'battle' && releaseAt !== undefined
+                && performance.now() - releaseAt < FADE.commentaryRelease) {
+                audio.volume = targetVol * tournamentBattleGain(key, true) / tournamentBattleGain(key, false);
+                this.setVolume(audio, targetVol, FADE.commentaryRelease, undefined, releaseAt);
+            }
 
 
 
@@ -7485,101 +7511,19 @@ export class AudioManager {
 
 
 
-            this.activeOneShots.set(audio, { def: definition, key });
-
-
-
-
-
-
-
-            audio.addEventListener('ended', () => {
-
-
-
-
-
-
-
+            this.activeOneShots.set(audio, { def: definition, key, volumeScale });
+            const release = this.commentaryMix?.connect(audio, opts?.pan);
+            const finish = () => {
+                release?.();
                 this.cancelVolumeRamp(audio);
-
-
-
-
-
-
-
                 this.activeOneShots.delete(audio);
-
-
-
-
-
-
-
-            }, { once: true });
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+            };
+            audio.addEventListener('ended', finish, { once: true });
+            audio.addEventListener('error', finish, { once: true });
             void audio.play().catch((error) => {
-
-
-
-
-
-
-
-                this.cancelVolumeRamp(audio);
-
-
-
-
-
-
-
-                this.activeOneShots.delete(audio);
-
-
-
-
-
-
-
+                finish();
                 this.warnMissingOnce(key, error);
-
-
-
-
-
-
-
             });
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
             if (fadeInMs > 0) {
 
@@ -7638,6 +7582,7 @@ export class AudioManager {
 
 
             if (key.startsWith('skill_')) {
+                const mix = this.commentaryMix;
 
 
 
@@ -7653,7 +7598,7 @@ export class AudioManager {
 
 
 
-                    if (loaded && this.settings.enabled && (!this.gamePaused || inScene13)) playFromBase(loaded);
+                    if (loaded && mix === this.commentaryMix && this.settings.enabled && (!this.gamePaused || inScene13)) playFromBase(loaded);
 
 
 
@@ -8633,6 +8578,10 @@ export class AudioManager {
 
 
         this.settings.enabled = enabled;
+        if (this.commentaryMix) {
+            if (enabled && this.unlocked) this.commentaryMix.unlock(this.settings.masterVolume);
+            if (!enabled) this.stopOneShots();
+        }
 
 
 
@@ -8809,6 +8758,7 @@ export class AudioManager {
 
 
         this.settings.masterVolume = clamp01(volume);
+        this.commentaryMix?.setMasterVolume(this.settings.masterVolume);
 
 
 
@@ -8928,6 +8878,30 @@ export class AudioManager {
 
 
 
+    /** 晋级赛从签表到赛后共用同一份混音，语音关闭时仍保留战场方位。 */
+    public setCommentaryMix(active: boolean): void {
+        if (!!this.commentaryMix === active) return;
+        if (this.commentaryMix) {
+            this.stopOneShots();
+            this.commentaryMix.dispose();
+        }
+        this.commentaryMix = active ? new TournamentAudio() : null;
+        if (this.unlocked && this.settings.enabled) this.commentaryMix?.unlock(this.settings.masterVolume);
+        this.refreshLoopVolumes(1000);
+    }
+
+    /** 晋级赛镜头远近变了：音乐和战场声跟着缓变。解说正在念就只记下，念完恢复时一并生效。 */
+    public setCommentaryShot(shot: TournamentShot): void {
+        if (!this.commentaryMix || this.commentaryMix.shot === shot) return;
+        this.commentaryMix.shot = shot;
+        if (!this.speechDucking) this.refreshLoopVolumes(FADE.commentaryRelease);
+    }
+
+    public prepareSpeechAudio(audio: HTMLAudioElement | SpeechSynthesisUtterance): (() => void) | undefined {
+        audio.volume = this.commentaryMix ? this.getSpeechVolume() : Math.max(0.05, this.getSpeechVolume());
+        if (audio instanceof HTMLAudioElement) return this.commentaryMix?.connect(audio, 'voice');
+    }
+
     /** 播报开始/结束：开始时压低音效 + 音乐，结束恢复（优先级闪避） */
 
 
@@ -8968,7 +8942,9 @@ export class AudioManager {
 
 
 
-        const fadeDuration = active ? 600 : 1000;
+        // 直播首字前尽快让位，句间短停顿只走到缓升曲线的开头。
+        if (this.commentaryMix) this.commentaryMix.releaseAt = active ? undefined : performance.now();
+        const fadeDuration = this.commentaryMix ? (active ? 125 : FADE.commentaryRelease) : (active ? 600 : 1000);
 
 
 
@@ -9224,6 +9200,7 @@ export class AudioManager {
 
 
         const file = this.currentBgmSrc.split('/').pop() ?? this.currentBgmSrc;
+        const gain = this.bgmGain(folder);
 
 
 
@@ -9263,7 +9240,7 @@ export class AudioManager {
 
 
 
-            gain: BGM_REGION_GAIN[folder] ?? 1.0,
+            gain: gain ?? 1.0,
 
 
 
@@ -9271,7 +9248,7 @@ export class AudioManager {
 
 
 
-            inGainTable: Object.prototype.hasOwnProperty.call(BGM_REGION_GAIN, folder),
+            inGainTable: gain !== undefined,
 
 
 
@@ -10287,6 +10264,14 @@ export class AudioManager {
 
 
 
+    private stopOneShots(): void {
+        for (const audio of this.activeOneShots.keys()) {
+            audio.pause();
+            this.cancelVolumeRamp(audio);
+        }
+        this.activeOneShots.clear();
+    }
+
     /** 游戏暂停/恢复：暂停时停掉所有非 bgm 音效和循环音，恢复时重启循环音 */
 
 
@@ -10367,54 +10352,7 @@ export class AudioManager {
 
 
 
-            // 停掉所有在播的一次性音效（一次性事件不恢复，直接丢弃）
-
-
-
-
-
-
-
-            for (const audio of this.activeOneShots.keys()) {
-
-
-
-
-
-
-
-                audio.pause();
-
-
-
-
-
-
-
-                this.cancelVolumeRamp(audio);
-
-
-
-
-
-
-
-            }
-
-
-
-
-
-
-
-            this.activeOneShots.clear();
-
-
-
-
-
-
-
+            this.stopOneShots();
         } else {
 
 
@@ -11756,6 +11694,13 @@ export class AudioManager {
         );
     }
 
+    private bgmGain(folder: string): number | undefined {
+        // 两首希腊曲未入旧表，直播单独按实测 -17.2 / -17.1 LUFS 补至同池的 -21 LUFS。
+        if (this.commentaryMix && folder === 'hellenic_epic') return 0.646;
+        if (this.commentaryMix && folder === 'hellenic_theme') return 0.638;
+        return BGM_REGION_GAIN[folder];
+    }
+
     /** 播放某文化区/势力夹 BGM；单曲不循环，放完在全部有效曲目中洗牌轮播。
 
 
@@ -12020,7 +11965,7 @@ export class AudioManager {
 
 
 
-            const regionGain = BGM_REGION_GAIN[folder] ?? 1.0;
+            const regionGain = this.bgmGain(folder) ?? 1.0;
 
 
 
@@ -12660,7 +12605,7 @@ export class AudioManager {
 
 
 
-            this.setVolume(audio, this.resolveVolume(entry.def, entry.key), durationMs);
+            this.setVolume(audio, this.resolveVolume(entry.def, entry.key) * entry.volumeScale, durationMs);
 
 
 
@@ -12708,7 +12653,7 @@ export class AudioManager {
 
 
 
-                const regionGain = BGM_REGION_GAIN[this.currentBgmFolder] ?? 1.0;
+                const regionGain = this.bgmGain(this.currentBgmFolder) ?? 1.0;
 
 
 
@@ -13021,6 +12966,7 @@ export class AudioManager {
 
 
         onDone?: () => void,
+        startedAt?: number,
 
 
 
@@ -13132,103 +13078,21 @@ export class AudioManager {
 
 
 
-        const t0 = performance.now();
-
-
-
-
-
-
-
-        const id = setInterval(() => {
-
-
-
-
-
-
-
+        const t0 = startedAt ?? performance.now();
+        const update = () => {
             const p = Math.min(1, (performance.now() - t0) / durationMs);
-
-
-
-
-
-
-
             const eased = p * p * (3 - 2 * p); // smoothstep
-
-
-
-
-
-
-
             audio.volume = clamp01(start + (clamped - start) * eased);
-
-
-
-
-
-
-
             if (p >= 1) {
-
-
-
-
-
-
-
                 clearInterval(id);
-
-
-
-
-
-
-
                 this.volumeRamps.delete(audio);
-
-
-
-
-
-
-
                 audio.volume = clamped;
-
-
-
-
-
-
-
                 onDone?.();
-
-
-
-
-
-
-
             }
-
-
-
-
-
-
-
-        }, 25);
-
-
-
-
-
-
-
+        };
+        const id = setInterval(update, 25);
         this.volumeRamps.set(audio, id);
+        if (startedAt !== undefined) update();
 
 
 
@@ -13332,7 +13196,7 @@ export class AudioManager {
 
 
 
-        if (key === 'land_contact') {
+        if (!this.commentaryMix && key === 'land_contact') {
 
 
 
@@ -13367,7 +13231,7 @@ export class AudioManager {
 
 
 
-        if (key && key.startsWith('skill_')) {
+        if (!this.commentaryMix && key && key.startsWith('skill_')) {
 
             // 🔴 [2026-11-22 败战计先降 ×0.85；2026-11-25 主人令降低敌战计并按推荐将其余四计统一微降]
             //    战术六计释放音效原与播报 1:1（×1.0）且不走 speechDucking，容易与战术播报抢话；
@@ -13454,54 +13318,6 @@ export class AudioManager {
 
 
 
-     * 优先级闪避（ducking）：播报/音效同层互斥，音乐打底。
-
-
-
-
-
-
-
-     * - 音乐(bgm)：播报中压到 bgmUnderSpeech；仅音效循环(行军/战斗)时压到 bgmUnderSfx。
-
-
-
-
-
-
-
-     * - 音效(ui/battle/feed)：播报中静音（同层互斥：要么响播报，要么响音效）。
-
-
-
-
-
-
-
-     * - 播报本身走 SpeechAnnouncer(TTS)，不在此压低。
-
-
-
-
-
-
-
-     */
-
-
-
-
-
-
-
-    /**
-
-
-
-
-
-
-
      * 🔴 [2026-09-16 主人报障「这个背景音乐的音量很小」]
 
 
@@ -13550,6 +13366,9 @@ export class AudioManager {
 
 
 
+        if (this.commentaryMix) {
+            return { factor: this.speechDucking ? DUCK.bgmUnderCommentary : DUCK.bgmInCommentary * SHOT_LEVELS[this.commentaryMix.shot][0], reason: '晋级赛解说' };
+        }
         if (this.briefingBgmDuck) return { factor: DUCK.bgmUnderSpeech, reason: '战事播报' };
         if (this.speechDucking) return { factor: 1, reason: '播报' };
 
@@ -13664,109 +13483,8 @@ export class AudioManager {
 
 
     private duckFactor(category: AudioCategory, key?: SoundKey): number {
-
-
-
-
-
-
-
-        if (category === 'bgm') {
-
-
-
-
-
-
-
-            if (this.briefingBgmDuck) return DUCK.bgmUnderSpeech;
-            if (this.speechDucking) return 1;   // 其余播报（武将技/战报）不压音乐
-
-
-
-
-
-
-
-            if (this.wantedLoops.has('battle_loop') || this.wantedLoops.has('naval_battle_loop')) return DUCK.bgmUnderSfx;   // 战斗：0.30 原样
-
-
-
-
-
-
-
-            // 🔴 [2026-08-19] land_contact（13 接触音景）必须在这里登记，否则它循环起来时
-
-
-
-
-
-
-
-            //    BGM 一点都不会被压 —— 本表只认列出来的 key，新增循环音不登记就是「静默失效」。
-
-
-
-
-
-
-
-            if (this.wantedLoops.has('land_contact')) return DUCK.bgmUnderBattleAmbience;  // 13 接触音景：0.85（少压一点，2026-09-02 由 0.60 上调）
-
-
-
-
-
-
-
-            if (this.wantedLoops.has('march_loop') || this.wantedLoops.has('cavalry_march_loop')
-
-
-
-
-
-
-
-                || this.wantedLoops.has('player_march_loop') || this.wantedLoops.has('naval_march_loop')) {
-
-
-
-
-
-
-
-                return DUCK.bgmUnderMarch;                                        // 行军：0.50（GAKU 2026-08-04）
-
-
-
-
-
-
-
-            }
-
-
-
-
-
-
-
-            return 1;
-
-
-
-
-
-
-
-        }
-
-
-
-
-
-
+        if (category === 'bgm') return this.getBgmDuckInfo().factor;
+        if (this.commentaryMix && category === 'battle' && key) return tournamentBattleGain(key, this.speechDucking) * (this.speechDucking ? 1 : SHOT_LEVELS[this.commentaryMix.shot][1]);
 
         // 🔴 [2026-11-20 主人定] 陆战/海战接触音景播报重叠时压到 0.35（不停轨）
 
@@ -13785,7 +13503,7 @@ export class AudioManager {
 
 
 
-        // 音效层：ui / battle / feed——播报时静音，播报结束后恢复
+        // 其他模式维持原有静态音量。
 
 
 
@@ -13833,7 +13551,8 @@ export class AudioManager {
 
 
 
-        if (!this.bgmAudio) return;
+        // 晋级赛的音乐只跟解说和设置走。战况轮询每 400ms 同步暂停状态，不能重启正在进行的渐变。
+        if (!this.bgmAudio || this.commentaryMix) return;
 
 
 
@@ -13865,7 +13584,7 @@ export class AudioManager {
 
 
 
-            const regionGain = BGM_REGION_GAIN[this.currentBgmFolder] ?? 1.0;
+            const regionGain = this.bgmGain(this.currentBgmFolder) ?? 1.0;
 
 
 

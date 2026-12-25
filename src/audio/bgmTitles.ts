@@ -137,4 +137,15 @@ export const BGM_TITLES: Record<string, string> = {
     CC_EPIC_JUNGLE: 'CC0 丛林史诗战 Epic Jungle',
     CC_TRIBAL_DRUMS: 'CC0 部落战鼓 Tribal Drums',
     CC_THOR_VICTORY: 'CC0 雷神之胜 Thor Victory',
+    // ── 2026-12-09 新增 ──
+    iron_drum_rhythm: '日韩 铁鼓',
+    iron_shield_west: '西欧 铁盾',
+    iron_shield_slavic: '斯拉夫 铁盾',
+    berserkers_roll: '维京 狂战士',
+    thunder_caucasus: '高加索 雷鸣',
+    thunder_frontier: '西域吐蕃 边雷',
+    killing_fields: '印度 战鼓',
+    desionary_charge: '西亚 沙漠骑战',
+    steppe_thunder_charge: '草原 雷霆冲锋',
+    iron_clashing: '罗马 铁鸣',
 };

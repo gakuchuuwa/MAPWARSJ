@@ -2,11 +2,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT = 'C:\\MAPWARSJ';
+const ROOT = 'D:\\MAPWARSJ';
 const OUT = path.join(ROOT, 'tools\\chronicle\\audit');
 const gen = JSON.parse(fs.readFileSync(path.join(OUT, 'mainline_parsed.json'), 'utf8'));
 const cities = JSON.parse(fs.readFileSync(path.join(OUT, 'cities_parsed.json'), 'utf8'));
-const { CHRONICLE_SCRIPT } = await import('file:///C:/MAPWARSJ/src/data/chronicle/ChronicleDirectorScript.ts');
+const { CHRONICLE_SCRIPT } = await import('file:///D:/MAPWARSJ/src/data/chronicle/ChronicleDirectorScript.ts');
 
 const DELIV = path.join(ROOT, '剧本模式\\99_GG任务与交付');
 const troopFiles = [1, 2, 3].map(i => path.join(DELIV, `GG交付_主线史实兵力_第${i}批_2026-11-15.json`));

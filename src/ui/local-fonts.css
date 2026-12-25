@@ -1,0 +1,38 @@
+/**
+ * 本地自带字体映射（替代 fonts.googleapis.com，避免中国大陆访问卡顿或连接超时）。
+ * 优先命中本机已安装的思源宋体/宋体/Georgia/Consolas，零外部网络请求。
+ */
+@font-face {
+    font-family: 'Noto Serif SC';
+    font-style: normal;
+    font-weight: 400 900;
+    font-display: swap;
+    src: local('Noto Serif SC'),
+         local('Source Han Serif SC'),
+         local('Songti SC'),
+         local('STSong'),
+         local('SimSun'),
+         local('NSimSun');
+}
+
+@font-face {
+    font-family: 'Cinzel';
+    font-style: normal;
+    font-weight: 400 900;
+    font-display: swap;
+    src: local('Cinzel'),
+         local('Georgia'),
+         local('Times New Roman');
+}
+
+@font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: local('JetBrains Mono'),
+         local('Cascadia Mono'),
+         local('Consolas'),
+         local('SFMono-Regular'),
+         local('Menlo');
+}

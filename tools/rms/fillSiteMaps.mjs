@@ -11,7 +11,7 @@
  *   node tools/rms/fillSiteMaps.mjs city_a city_b       # 指定据点
  *   加 --redo-offset 时，水网格离据点 >0.5 km 的旧图也重做
  * 据点挪过位置（图里记的坐标与据点表差 >0.5 km）一律重做。
- * 新增据点自动出图：tools/siteMapWatcher.mjs 随 npm run dev 启动，据点表一改就调本脚本 --all。
+ * 新增据点出图：2026-12-11 起 npm run dev 不再带看门程序，新增或挪动据点后手动跑本脚本 --all（或单独开 tools/siteMapWatcher.mjs 自动跟改动）。
  */
 import fs from 'node:fs';
 import path from 'node:path';

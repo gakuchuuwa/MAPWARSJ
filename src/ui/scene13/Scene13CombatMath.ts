@@ -78,6 +78,11 @@ export const CHASE_RING = 45;
 export const STALL_GUARD_ENFORCE = false;
 
 export const MELEE_QUIET_SEC = 2.5;
+/** 🔴 [2026-12-07] 远程对射音景：RANGED_STORM_WINDOW 秒内常规远程放箭 ≥ RANGED_STORM_SHOTS 次、且无近战接触 ⇒ 播 arrow_storm；
+ *  两次至少隔 RANGED_STORM_EVERY 秒（素材 10 秒，取 8 让它大致首尾相接） */
+export const RANGED_STORM_WINDOW = 2;
+export const RANGED_STORM_SHOTS = 10;
+export const RANGED_STORM_EVERY = 8;
 /**
  * 🔴 [2026-10-25 主人令「战术模式中，降低武将释放技能的次数」] 战术模式武将技集气槽**基准满槽秒数**
  * （普将 × 无精锐 = 集气倍率 ×1.00 时）：原 **45 秒** → 现 **90 秒**（释放频率减半）。
@@ -90,6 +95,13 @@ export const NO_KILL_SEC = 60;
 export const HARD_STOP_SEC = 600;
 /** 🔴 [2026-10-12 主人令] 一场战斗最长 5 分钟，到点未分胜负攻方输 */
 export const BATTLE_LIMIT_SEC = 540;   // 🔴 [2026-10-21 主人令] 战斗时间改为 9 分钟
+export const TOURNAMENT_LIMIT_SEC = 900;   // 🔴 [2026-12-21 主人令「把9分改为15分」] 晋级赛一场 15 分钟（一方五将五万兵）
+/** 🔴 [2026-12-22 主人令「开局是第一批，如果到3分钟必出第二批。6分钟必出第三批。9分钟必出第四批。12分必须第五批」] 晋级赛每满这么多秒，至少出到下一批（场上不足触发线照旧提前出） */
+export const TOURNAMENT_WAVE_FORCE_SEC = 180;
+/** 🔴 [2026-12-22 主人「变攻城武器的士兵改为，距离城门的距离，离城门近的变攻城武器，优先打门」] 晋级赛士兵离敌方要塞城门这么近（px，门面等效距离，见 bldDist2）才可变攻城器械 */
+export const TOURNAMENT_SIEGE_CONVERT_R = 150;
+/** 晋级赛同一方两次变出自爆兵至少隔多久（战斗秒，与倒计时同一口径） */
+export const TOURNAMENT_BLAST_GAP_SEC = 30;
 /** 🔴 [2026-10-15 主人令「现在的建筑被击毁的又太快了，我觉得应该给每个建筑一个基础被摧毁保底时间」] */
 export const BLD_MIN_DESTROY_BASE = 4;
 export const BLD_MIN_DESTROY_PER_SIDE = 2;
@@ -167,6 +179,25 @@ export const SPRITE_TROOPS = 10;
 /** 一波对应兵力（与 SIDE_CAP × SPRITE_TROOPS 对齐） */
 export const WAVE_TROOPS = 10000;
 /**
+ * 晋级赛六计数值（2026-12-22 主人「按建议改」）：一万对一万时，每一计约拉开两千人的差距。
+ * 别的模式照旧用 Scene13WarLayer 的 SKILL_* 与一成。胜战计两边相同，不在这里。
+ */
+export const TOURNAMENT_SIX = {
+    /** 攻：伤害、攻速各乘这么多 */
+    frenzy: 1.6,
+    /** 混：混乱中受伤倍率。🔴 [2026-12-23 主人「混战计时间有点短，刚放就没了」] 时长与攻、胜一样 10 秒（实际约 6 秒），倍率由 2.5 降到这么多，威力不变 */
+    panicTaken: 1.5,
+    /** 敌增兵、败减兵、并夺兵各占基数几成；不论名将普将，至少是一万兵的这么多 */
+    share: { dizhan: 0.2, baizhan: 0.2, bingzhan: 0.1 },
+} as const;
+/** 晋级赛观众一个兵符出的一队兵 */
+export const VIEWER_TROOPS = 500;
+/**
+ * 🔴 [2026-12-24 主人「只要人数多，100队也行呀。为什么要限制呢」] 观众兵不限队数，也不跟武将走。
+ * 这里只管同屏：本方场上（含武将的兵）到这么多兵模就先排队，倒下一批补一批，免得画面卡死；排队的照样算兵力。
+ */
+export const VIEWER_FIELD_CAP = 1500;
+/**
  * 🔴 [2026-11-11 主人定「前期大部分是尸体，后期大部分是逃跑」「应该看比例」] 取代 08-22 的固定 40% 留尸。
  * 🔴 [2026-11-16 调整] 避免中后期叠传染后几乎全逃无尸（原 10%-40% 压到 5%），按真实战场溃败与追杀比例调为：
  *   0–25% → 85%；25–50% 线性降到 45%；50–70% 再降到 30%；之后 30%。
@@ -217,12 +248,21 @@ export const SPREAD_CAP = GANG_CAP + 1;
 export const SEP_DIST = 17;
 /**
  * 🔴 [2026-11-19 主人定] 推挤最小间距 = 两兵半径之和 + PAD（碰撞半径仍按 DE 不动，只给观感余量减叠模）：
- *   · 步骑互推 PAD=6（步兵中心距 16→22，贴近列阵 MARCH_SP=24）
+ *   · 步骑互推 PAD=6
  *   · 任一方为大体型（象/车/攻城，pop≥2 或半径≥14）→ PAD=2（避免战线被撑稀）
+ *   · 交战中（两人任一有目标）骑兵、象兵、车兵改用 SEP_PAD_CAVALRY（2026-12-07）
  * 交战仍乘 SEP_FIGHT；混乱时仍乘 1.85。
  */
 export const SEP_PAD_FOOT = 6;
 export const SEP_PAD_LARGE = 2;
+/**
+ * 🔴 [2026-12-07 主人令「战斗的时候，双方拥挤在一起，步兵可以插缝，拥挤，骑兵不行」，定 A 方案「步兵不动……骑兵、象兵、车兵在打起来时把余量加大，比如加到 12」]
+ * 只在**交战时**（两人任一有目标）生效，列阵、行军、站定照旧；两人互推取两人里**较大**的余量：
+ *   · 步兵、远程：照旧 6（步兵对步兵中心距 8+8+6=22）
+ *   · 骑兵、象兵、车兵（及攻城器械）：12 ⇒ 骑兵离步兵至少 30、离骑兵至少 32；
+ *     步兵之间的缝只有 22，骑兵挤不进去，只能沿阵线往两边铺开
+ */
+export const SEP_PAD_CAVALRY = 12;
 /** 判定推挤用「大体型」的半径门槛（骑兵档 10 以下走步骑 PAD） */
 export const SEP_LARGE_RADIUS = 14;
 export const ZORDER_EPS = 4;
@@ -236,10 +276,20 @@ export const STUCK_IDLE_SEC = 0.3;
 export const NET_STUCK_WINDOW = 0.25;
 export const SLIDE_RATE = 0.8;
 export const SLIDE_W = 0.4;
+/** 远程兵绕行（Scene13WarLayer.rangedArcDir）：从正前方往外一档一档找空当的偏角、往前看多远（px，人与人的间距之外）、绕不通歇几秒 */
+export const RANGED_ARC_OFFS = [20, 40, 60, 80, 100, 120].map((d) => d * Math.PI / 180);
+export const RANGED_ARC_LOOK = 26;
+export const RANGED_ARC_REST = 3;
 /** 野战涉水绕行（Scene13WarLayer.wadeDir）：探测距离≈1 格、离目标 3 格内不绕、候选偏转角 */
 export const WADE_PROBE = 100;
 export const WADE_MIN_DIST = 290;
 export const WADE_OFFSETS = [0, Math.PI / 6, -Math.PI / 6, Math.PI / 3, -Math.PI / 3, Math.PI / 2, -Math.PI / 2];
+/** 涉水交战（Scene13WarLayer.waterDmgMul）：岸上打水里 / 水里打岸上的伤害倍率 */
+export const WATER_FOE_WET_DMG = 1.25;
+export const WATER_SELF_WET_DMG = 0.75;
+/** 冬季冷水（特雷比亚河之战式失温）：每秒掉本兵种满血的 1%，最多掉到 30%，冷水本身不致死 */
+export const WINTER_WATER_BLEED = 0.01;
+export const WINTER_WATER_FLOOR = 0.3;
 export const KEEP_TARGET_HP = 0.5;
 /**
  * 🔴 [2026-11-23 主人令「弓骑兵能改成一边移动一边攻击吗？要设定一个移动限制吗」] 骑射（边走边射）的几把尺，
@@ -250,7 +300,7 @@ export const KEEP_TARGET_HP = 0.5;
  *   · RIDE_SHOT_HOLD_SEC：跑不动（撞墙、被挤住）就原地站射这么久再试，防止贴着障碍「原地跑」。
  */
 export const RIDE_SHOT_GAP = 2 * DE_TILE_PX;
-export const RIDE_SHOT_RUN_MAX = 8 * DE_TILE_PX;
+export const RIDE_SHOT_RUN_MAX = 20 * DE_TILE_PX;   // 2026-12-07 主人令 8→20 格（追兵也在跟，每次约跑 5 格才甩开，实测约撤 4～5 次）
 export const RIDE_SHOT_HOLD_SEC = 1.5;
 export const ATTRITION_START_SEC = 60;
 export const ATTRITION_RAMP_SEC = 45;
@@ -274,6 +324,12 @@ export function isRangedWeapon(t: WarType): boolean {
     return t.rng > 65;
 }
 
+/** 远程范围伤的落点半径（格），取自 DE 本体 empires2_x2_p1.dat 的 blast_width；表里没有的（弩炮战象、喷火车，DE 是直线穿透）按半格 */
+export const DE_BLAST_TILES: Record<string, number> = {
+    mangonel: 1, antiquity_mangonel: 1, onager: 1.25, antiquity_onager: 1.25, siege_onager: 1.5, antiquity_siege_onager: 1.5,
+    bombard_cannon: 0.5, houfnice: 0.7, rocket_cart: 1, heavy_rocket_cart: 1.25,
+};
+
 /** 这一击该乘的围殴倍率：近战 = gangMul，远程 = 1 */
 export function gangMulBy(shooter: WarType, victim: WarMan | WarBuilding): number {
     return isRangedWeapon(shooter) ? 1 : gangMul(victim);
@@ -294,6 +350,15 @@ export function isPikeBraceType(t: WarType | null | undefined): boolean {
 export function isCavalryType(t: WarType | null | undefined): boolean {
     if (!t) return false;
     return t.cls === 'cav' || t.armorTags?.includes(8) === true;
+}
+/**
+ * 🔴 [2026-12-24 主人「这是战争，是不是应该有点激情，尤其是骑兵」] 骑兵冲锋：近战骑兵盯上敌兵、还没贴上时撒开跑，移速 × 这么多
+ * （约为步兵两倍，合战马奔驰）。列阵行军、归队不冲；水里、林里、沼地跑不起来。用法见 Scene13WarLayer.chargeMul。
+ */
+export const CAVALRY_CHARGE_MOVE = 1.5;
+/** 会冲锋的：近战骑兵。战象、步战的英雄也挂着骑兵类，按表里移速（48 = DE 1.2 格/秒，最慢的斥候）排除 */
+export function canCharge(t: WarType | null | undefined): boolean {
+    return !!t && isCavalryType(t) && !isRangedWeapon(t) && t.spd >= 48;
 }
 /** 8 向朝向 → 方位角（度）。与 dir8() 的映射互逆：dir1=E(0°) dir0=NE(45°) dir7=N(90°) dir5=W(180°) …。导出=供离线自检 */
 export function faceAngleDeg(dir: number): number {

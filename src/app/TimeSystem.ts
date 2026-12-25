@@ -47,7 +47,7 @@ export class TimeSystem {
      */
     private static readonly MAX_SEASON_CATCHUP_PER_UPDATE = 4;
 
-    /** 🔴 [2026-11-13 编年史] 冻结历法：游戏照常走，季节与年份只由编年史跳年改变 */
+    /** 历法冻结钩子（编年史 2026-12-10 起改为不冻结，由日历驱动出征） */
     private calendarFrozen: () => boolean = () => false;
     public setCalendarFreezeProvider(fn: () => boolean): void {
         this.calendarFrozen = fn;

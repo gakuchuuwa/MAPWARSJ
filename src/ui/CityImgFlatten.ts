@@ -15,13 +15,74 @@
  */
 import type L from 'leaflet';
 
-const PANE_SELECTOR = '.leaflet-city-pane, .leaflet-monument-pane, .leaflet-battlefield-pane';
+const PANE_SELECTOR = '.leaflet-city-pane, .leaflet-cityGround-pane, .leaflet-monument-pane, .leaflet-battlefield-pane';
 const DONE = 'data-flat';
+const RETRY_ATTR = 'data-img-retry';
+const MAX_IMG_RETRIES = 8;
+const MAX_CONCURRENT_RETRIES = 6;
 
 let started = false;
 let enabled = true;
 let queue: HTMLImageElement[] = [];
 let scheduled = false;
+
+const retryQueue: HTMLImageElement[] = [];
+let activeRetries = 0;
+let retryPumpTimer: number | null = null;
+
+function scheduleRetryPump(delayMs = 80): void {
+    if (retryPumpTimer !== null) return;
+    retryPumpTimer = window.setTimeout(() => {
+        retryPumpTimer = null;
+        pumpRetries();
+    }, delayMs);
+}
+
+function pumpRetries(): void {
+    while (activeRetries < MAX_CONCURRENT_RETRIES && retryQueue.length > 0) {
+        const img = retryQueue.shift()!;
+        if (!img.isConnected) continue;
+        const origSrc = img.getAttribute('data-orig-src') || img.getAttribute('src') || '';
+        if (!origSrc || origSrc.startsWith('data:')) continue;
+        const attempt = Number(img.getAttribute(RETRY_ATTR) || '0');
+        if (attempt >= MAX_IMG_RETRIES) continue;
+        img.setAttribute(RETRY_ATTR, String(attempt + 1));
+        activeRetries++;
+        // 必须 removeAttribute 再重设原 URL（切勿设 '' 以免误请求 HTML 页）；优先命中同款贴图已完成的内存/HTTP 缓存
+        img.removeAttribute('src');
+        img.src = origSrc;
+    }
+    if (retryQueue.length > 0 && activeRetries < MAX_CONCURRENT_RETRIES) {
+        scheduleRetryPump(120);
+    }
+}
+
+function onCityImgError(img: HTMLImageElement): void {
+    const rawSrc = img.getAttribute('data-orig-src') || img.getAttribute('src') || '';
+    if (!rawSrc || rawSrc.startsWith('data:') || !rawSrc.includes('/SUCAI_')) return;
+    if (!img.hasAttribute('data-orig-src')) img.setAttribute('data-orig-src', rawSrc);
+    const attempt = Number(img.getAttribute(RETRY_ATTR) || '0');
+    // 立即隐藏浏览器破图占位白框，避免画面上出现白色图标圈
+    img.style.visibility = 'hidden';
+    if (attempt >= MAX_IMG_RETRIES) return;
+    const delayMs = Math.min(4000, 350 * (attempt + 1));
+    window.setTimeout(() => {
+        if (!img.isConnected || (img.complete && img.naturalWidth > 0)) return;
+        retryQueue.push(img);
+        pumpRetries();
+    }, delayMs);
+}
+
+function onCityImgSettled(img: HTMLImageElement): void {
+    if (img.hasAttribute(RETRY_ATTR)) {
+        if (activeRetries > 0) activeRetries--;
+        if (retryQueue.length > 0) scheduleRetryPump(40);
+    }
+    if (img.complete && img.naturalWidth > 0) {
+        if (img.style.visibility === 'hidden') img.style.visibility = '';
+        img.removeAttribute(RETRY_ATTR);
+    }
+}
 
 function flush(): void {
     scheduled = false;
@@ -60,15 +121,26 @@ export function startCityImgFlatten(map: L.Map): void {
     started = true;
     const root = map.getPane('mapPane');
     if (!root) return;
-    // load 不冒泡，用捕获阶段在地图根上统一接
+    // load / error 不冒泡，用捕获阶段在地图根上统一接
     root.addEventListener('load', (ev) => {
-        if (!enabled) return;
         const el = ev.target;
-        if (el instanceof HTMLImageElement && el.closest(PANE_SELECTOR)) enqueue(el);
+        if (!(el instanceof HTMLImageElement) || !el.closest(PANE_SELECTOR)) return;
+        onCityImgSettled(el);
+        if (enabled) enqueue(el);
+    }, true);
+    root.addEventListener('error', (ev) => {
+        const el = ev.target;
+        if (!(el instanceof HTMLImageElement) || !el.closest(PANE_SELECTOR)) return;
+        if (el.hasAttribute(RETRY_ATTR) && activeRetries > 0) activeRetries--;
+        onCityImgError(el);
+        if (retryQueue.length > 0) scheduleRetryPump(120);
     }, true);
     const sweep = (): void => {
         for (const el of root.querySelectorAll<HTMLImageElement>(PANE_SELECTOR.split(', ').map((s) => `${s} img`).join(', '))) {
-            if (!el.hasAttribute(DONE)) enqueue(el);
+            if (!el.hasAttribute(DONE)) {
+                if (el.complete && el.naturalWidth === 0) onCityImgError(el);
+                else enqueue(el);
+            }
         }
     };
     sweep();

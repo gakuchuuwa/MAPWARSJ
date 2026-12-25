@@ -419,7 +419,7 @@ async function buildFromZoom13() {
                     if (hRand < 0.30) pushObj('REEDS', gx, gy);
                 } else {
                     sTerrain[idx] = dw < 1.25 ? 108 : 2;
-                    if (hRand < 0.04) pushObj('ROCK_MOSSY', gx, gy);
+                    if (hRand < 0.008) pushObj('ROCK_MOSSY', gx, gy);
                 }
                 continue;
             }
@@ -439,14 +439,14 @@ async function buildFromZoom13() {
                 sTerrain[idx] = 40;
                 sLayer[idx] = 40;
                 if (!nearSummitPeak && gx > 3 && gx < N - 3 && gy > 3 && gy < N - 3 && protectWeightAt(gx, gy) > 0.6) {
-                    if (hRand < 0.068) {
+                    if (hRand < 0.009) {
                         const mountainRocks = e >= 9
                             ? ['ROCK1', 'ROCK2', 'ROCK_LIMESTONE', 'ROCK_MOSSY']
                             : ['ROCK1', 'ROCK2', 'ROCK_MOSSY'];
                         pushObj(mountainRocks[(gx * 7 + gy * 3) % mountainRocks.length], gx, gy);
-                    } else if (sl >= 0.72 && hRand > 0.986) {
+                    } else if (sl >= 0.72 && hRand > 0.9975) {
                         pushObj('MINE_STONE', gx, gy);
-                    } else if (e >= 11 && hRand > 0.970 && hRand <= 0.986) {
+                    } else if (e >= 11 && hRand > 0.985 && hRand <= 0.9975) {
                         pushObj('DEAD_TREE', gx, gy);
                     }
                 }
@@ -471,7 +471,7 @@ async function buildFromZoom13() {
                         const alpineTrees = ['SPRUCE', 'ASIAN_PINE', 'ASIAN_PINE', 'GREEN_OAK'];
                         pushObj(alpineTrees[(gx * 3 + gy) % alpineTrees.length], gx, gy);
                     } else if (hRand < 0.72) {
-                        pushObj(hRand < 0.68 ? 'FERNPATCH' : 'ROCK_MOSSY', gx, gy);
+                        pushObj(hRand < 0.71 ? 'FERNPATCH' : 'ROCK_MOSSY', gx, gy);
                     }
                 } else {
                     sTerrain[idx] = nPatch2 > 0.12 ? 104 : 10; // Autumn Forest / Oak Forest
@@ -511,7 +511,7 @@ async function buildFromZoom13() {
                         ? ['FERNPATCH', 'SHRUB_GREEN', 'WEED', 'GRASS_GREEN']
                         : ['FLOWER', 'SHRUB_GREEN', 'BUSH_GREEN', 'WEED', 'GRASS_GREEN'];
                     pushObj(flora[(gx * 7 + gy * 13) % flora.length], gx, gy);
-                } else if (e >= 2 && hRand >= 0.078 && hRand < 0.092) {
+                } else if (e >= 3 && hRand >= 0.078 && hRand < 0.080) {
                     const fieldRocks = ['ROCK1', 'ROCK2', 'ROCK_MOSSY'];
                     pushObj(fieldRocks[(gx + gy * 5) % fieldRocks.length], gx, gy);
                 }

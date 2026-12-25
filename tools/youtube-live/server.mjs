@@ -708,6 +708,12 @@ export function createHttpServer(service) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
     const service = new YouTubeLiveService();
     const server = createHttpServer(service);
+    // 直播版和开发版可能同时开着：弹幕服务只留先开的那份，后来的安静退出（代码 0，不触发自动重启）
+    server.on('error', (error) => {
+        if (error.code !== 'EADDRINUSE') throw error;
+        console.log('[YouTube] 弹幕服务已经有一份在跑，直接共用。');
+        process.exit(0);
+    });
     server.listen(PORT, '127.0.0.1', () => {
         console.log(`[YouTube] 单平台直播服务已启动（免配额模式）：http://127.0.0.1:${PORT}`);
         service.start();

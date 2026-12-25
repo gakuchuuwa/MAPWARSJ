@@ -17,7 +17,8 @@ import { getCityEliteLegionName, getFactionEliteConfig, getGeneralEliteConfig } 
 import { getFactionGeneral, getFactionIdOfGeneral, getGeneralRecordByGeneralId } from '../data/FactionGenerals';
 import { getFactionCultureAt } from '../data/FactionCulture';
 import { FACTIONS } from '../data/factions';
-import { GameConfig } from '../config/GameConfig';
+import { GameConfig, PLAYER_SPEED_TIERS } from '../config/GameConfig';
+import { GameTime } from '../app/GameTime';
 import { getGeneralProfile } from '../data/general-skills/profiles';
 import { ALL_BRANCHES_MAP, CULTURE_62_GROUPS, LAYER3_CUSTOM_GROUPS, resolveCityHierarchy } from '../systems/CultureHierarchy';
 import { resolveGeneralPortraitPath } from '../config/portrait_defaults';
@@ -58,6 +59,7 @@ import {
     type GeneralFirstBattle,
 } from '../data/GeneralFirstBattles';
 import { advanceChronicle, chronicleBattleFor, consumeChronicleBridge, currentChronicleEvent, getChronicleEventByBattleId, isChronicleActive, isChronicleBattleId, resolveChronicleLeadFactionId, seekChronicleToYear, setChronicleCityOwner, startChronicle, stopChronicle } from '../data/chronicle/ChronicleDirector';
+import { isWorldSimArmy, stopWorldSim } from '../data/chronicle/ChronicleWorldSim';
 import { cancelChronicleOpening, consumeChronicleOpeningPrologue, isChronicleOpeningBlocking } from '../data/chronicle/ChronicleOpening';
 import { toChineseNumeral, type ChronicleMainlineEvent } from '../data/chronicle/ChronicleTypes';
 import { getFirstBattleStrategicParagraphs } from '../data/GeneralFirstBattleStrategicBackgrounds';
@@ -163,6 +165,10 @@ export interface PlayerQuest {
         enemyLegionName?: string;
         enemyPortrait?: string;
         engaged?: boolean;
+        /** 🔴 [2026-12-10] 编年史战略交战进行中（不进 Scene13） */
+        strategicWarActive?: boolean;
+        /** 战略交战结束的游戏秒时间戳（TimeSystem.getElapsedGameSeconds） */
+        strategicWarEndsAt?: number;
     };
 }
 
@@ -307,10 +313,18 @@ export interface PlayerQuestDeps {
      *    GameApp 照旧传，不传也不影响。
      */
     getYear?: () => number;
+    /** 当前季节（春0 夏1 秋2 冬3） */
+    getSeason?: () => 0 | 1 | 2 | 3;
+    /** 累计游戏秒（暂停冻结、倍速加速） */
+    getElapsedGameSeconds?: () => number;
+    /** 距下一季剩余游戏秒 */
+    getTimeToNextSeason?: () => number;
     /** 🔴 [2026-11-13 编年史] 跳到某年（据点归属、在场武将按史重算） */
     jumpToYear?: (year: number) => void;
     /** 编年史跳场时同步季节（春0 夏1 秋2 冬3） */
     setSeason?: (season: 0 | 1 | 2 | 3) => void;
+    /** 🔴 [2026-12-10] 切回历史模式时启动全库世界推演 */
+    startHistoricalWorldSim?: () => void;
     /**
      * 🔴 [2026-09-14 主人定] 战场玩法的接口（只用得着这三个，不整个 import 管理器免得绕成循环依赖）。
      */
@@ -432,10 +446,12 @@ export class PlayerQuestSystem {
                 if (plan !== 'centenarian') {
                     cancelChronicleOpening();
                     stopChronicle();
+                    stopWorldSim();
                     this.chronicleNarrativeSeq++;
                     this.chronicleNarrating = false;
                     this.chronicleLast = null;
                     this.chronicleOccupy = null;
+                    this.chronicleAwaitingCalendar = false;
                     this.narrativeBriefing.reset();
                     this.chronicleMeetCityId = null;
                     this.awaitingPlayerLegionId = null;
@@ -455,6 +471,7 @@ export class PlayerQuestSystem {
                         this.deps.setSeason?.(ev.season);
                         this.announceChronicleChapter(ev);
                     }
+                    this.deps.startHistoricalWorldSim?.();
                 }
             }
         });
@@ -1567,7 +1584,7 @@ export class PlayerQuestSystem {
         // 🔴 [2026-11-03 主人令「北魏和拓跋魏合并」] 同一势力只许一个名字：按敌势力 id 取现行势力名，
         //    经典战表里抄的 enemyFactionName（北魏/北宋/唐朝…旧称）只在势力不存在时兜底
         const enemyFactionName = FACTIONS.find((f) => f.id === fb.enemyFactionId)?.name ?? fb.enemyFactionName;
-        const enemyDisplayName = existingEnemyGen?.generalName ?? `${enemyFactionName}军`;
+        const enemyDisplayName = existingEnemyGen?.generalName ?? (enemyFactionName.endsWith('军') ? enemyFactionName : `${enemyFactionName}军`);
         // 兜底势力 `panshu` 没有武将/军团，军团名按敌将或敌势力泛称拼，不再叫「盗贼团伙军团」
         // （旧「叛军用动乱番号」口径已由 2026-10-24「叛军和义军完全是两回事」＋ 2026-10-25 删起义势力作废）。
         const enemyLegionName = existingEnemyGen
@@ -1802,9 +1819,30 @@ export class PlayerQuestSystem {
         }
         host.setTargetCity(null);
         host.setOnArriveCallback(() => this.onHostReachFirstBattle());
+        // 🔴 [2026-12-10] 编年史脚本行军：压缩速度，争取在当季内抵达，避免日历空转
+        const chronId = routed.classicBattleId ?? (classic ? battleIdOf(classic) : undefined);
+        if (isChronicleBattleId(chronId)) this.applyChronicleMarchCompress(host, marchPath);
         host.moveAlongPath(
             marchPath.slice(1).map((p) => ({ lat: p.lat, lng: p.lng, sea: p.sea })),
         );
+    }
+
+    /** 编年史宿主行军按当季剩余时间压缩速度（不改乱斗行军） */
+    private applyChronicleMarchCompress(
+        host: Army,
+        marchPath: Array<{ lat: number; lng: number }>,
+    ): void {
+        if (marchPath.length < 2) return;
+        let pathDeg = 0;
+        for (let i = 1; i < marchPath.length; i++) {
+            pathDeg += getEuclideanDistance(marchPath[i - 1], marchPath[i]);
+        }
+        const baseSpeed = PLAYER_SPEED_TIERS.UNIFIED_MARCH_SPEED;
+        const rem = Math.max(3, this.deps.getTimeToNextSeason?.() ?? GameTime.SEASON_DURATION);
+        const needSec = baseSpeed > 0 ? pathDeg / baseSpeed : rem;
+        const mult = Math.min(80, Math.max(1, needSec / rem));
+        host.setSpeedMultiplier(mult);
+        gameLog('expedition', `[编年史] 行军压缩 ×${mult.toFixed(1)}（路径 ${pathDeg.toFixed(2)}° / 预算 ${rem.toFixed(1)}s）`);
     }
 
     /** 按途经点 + 末段 leg 拼一整条史载行军折线（军团与玩家同路跟进共用） */
@@ -1932,16 +1970,131 @@ export class PlayerQuestSystem {
         }
     }
 
+    /**
+     * 🔴 [2026-12-10 主人定] 编年史战略交战：双方列阵，按 warDurationSeasons（默认 1 季）计时，
+     * 不进 Scene13、不触发真实攻城/野战接战。
+     */
+    private beginChronicleStrategicWar(q: PlayerQuest, host: Army): void {
+        const fbState = q.firstBattle;
+        if (!fbState || fbState.strategicWarActive) return;
+        host.setSpeedMultiplier(1);
+        host.scriptMarchExempt = true;
+        host.stopMovement(false);
+        if (host.getIsInCombat()) this.deps.legionManager.disconnectArmyFromCombat?.(host.id);
+
+        // 攻城：按史把被攻城挂给敌方守军数字，便于战略层对峙观感
+        if (fbState.battleType === 'siege' && fbState.role === 'attacker' && fbState.targetCityId) {
+            const targetCity = this.deps.cityManager.getCity(fbState.targetCityId);
+            if (targetCity) {
+                const prevEnemyCityFactionId = targetCity.factionId;
+                const nextEnemyTroops = Math.max(targetCity.troops || 0, fbState.enemyTroops);
+                this.deps.cityManager.updateCity(
+                    targetCity.id,
+                    { factionId: fbState.enemyFactionId, troops: nextEnemyTroops },
+                    { skipCaptureLog: true },
+                );
+                const updated = this.deps.cityManager.getCity(targetCity.id) ?? targetCity;
+                if (fbState.enemyGeneralId) {
+                    (updated as { _firstBattleDefenderGeneralId?: string })._firstBattleDefenderGeneralId = fbState.enemyGeneralId;
+                }
+                (updated as { _firstBattleLockedForHero?: boolean })._firstBattleLockedForHero = true;
+                (updated as { _firstBattlePrevFactionId?: string })._firstBattlePrevFactionId = prevEnemyCityFactionId;
+                host.setTargetCity(updated);
+                host.isSiegeAttacker = true;
+                host.siegeTargetCityId = updated.id;
+            }
+        }
+
+        const enemyArmy = fbState.enemyArmyId ? this.deps.legionManager.getLegionById(fbState.enemyArmyId) : undefined;
+        if (enemyArmy && !enemyArmy.isDestroyed) {
+            enemyArmy.scriptMarchExempt = true;
+            enemyArmy.stopMovement(false);
+            if (enemyArmy.getIsInCombat()) this.deps.legionManager.disconnectArmyFromCombat?.(enemyArmy.id);
+            enemyArmy.setSpeedMultiplier(1);
+        }
+        this.applyFirstBattleStandbyCombatPose(host, enemyArmy, fbState);
+
+        const ev = getChronicleEventByBattleId(fbState.battleId);
+        const seasons = Math.max(1, Math.floor(ev?.warDurationSeasons ?? 1));
+        const now = this.deps.getElapsedGameSeconds?.() ?? 0;
+        fbState.strategicWarActive = true;
+        fbState.strategicWarEndsAt = now + seasons * GameTime.SEASON_DURATION;
+        fbState.engaged = true;
+        gameLog(
+            'expedition',
+            `[编年史] 战略交战开始【${fbState.battleName}】时长 ${seasons} 季（${seasons * GameTime.SEASON_DURATION}s）`,
+        );
+        this.emitChange();
+    }
+
+    /** 战略交战到时：按史载收场推进，不按本场玩家/AI 胜负 */
+    private resolveChronicleStrategicWar(q: PlayerQuest, host: Army): void {
+        const fbState = q.firstBattle;
+        if (!fbState) return;
+        fbState.strategicWarActive = false;
+        host.setSpeedMultiplier(1);
+        if (!host.getIsInCombat()) {
+            host.isSiegeAttacker = false;
+            host.siegeTargetCityId = null;
+            host.setVisualCombatPose(false);
+        }
+        const enemyArmy = fbState.enemyArmyId ? this.deps.legionManager.getLegionById(fbState.enemyArmyId) : undefined;
+        if (enemyArmy && !enemyArmy.isDestroyed) {
+            enemyArmy.setSpeedMultiplier(1);
+            enemyArmy.isSiegeAttacker = false;
+            enemyArmy.siegeTargetCityId = null;
+            enemyArmy.setVisualCombatPose(false);
+            this.deps.legionManager.disconnectArmyFromCombat?.(enemyArmy.id);
+            enemyArmy.disband();
+        }
+        if (fbState.targetCityId) this.deps.cityManager.stopSiegeStandbyVolley?.(fbState.targetCityId);
+        gameLog('expedition', `[编年史] 战略交战结束【${fbState.battleName}】→ 按史结算推进`);
+        // 编年史：胜负只影响积分观感，归属一律走 chronicleAfterBattle；此处按「史载完成」走大捷收场链
+        this.completeFirstBattleAndContinueCampaign(q, host);
+    }
+
     private onHostReachFirstBattle(): void {
         const q = this.quest;
         if (!q || q.kind !== 'first_battle' || !q.firstBattle) return;
         const host = this.deps.legionManager.getLegionById(q.legionId);
         if (!host || host.isDestroyed) return;
         const fbState = q.firstBattle;
-        if (fbState.engaged) return;
+        if (fbState.engaged || fbState.strategicWarActive) return;
         // 野战敌军尚未刷出且军团仍在沿折线行军时，等军团走完当前路径自然抵达（onArrive），不在距目标 0.2° 时提前截停；
         // 一旦军团已走完路径停下（!host.isMarching()），直接就地刷敌开战，禁止因船只最小转弯半径掠过末点略大于 0.06° 而反复重发寻路绕圈。
         if (fbState.battleType === 'field' && fbState.enemySpawnPending && host.isMarching()) {
+            return;
+        }
+        // 🔴 [2026-12-10 主人定] 编年史：到站即战略交战，不等玩家、不进 Scene13
+        if (isChronicleBattleId(fbState.battleId)) {
+            if (host.isMarching()) return;
+            if (!this.isHostAtChronicleBattlefield(host, fbState)) {
+                const distNow = getEuclideanDistance(host.getPosition(), { lat: fbState.targetLat, lng: fbState.targetLng });
+                if (distNow > 0.2) {
+                    host.scriptMarchExempt = false;
+                    if (!host.getIsInCombat()) host.setVisualCombatPose(false);
+                    this.marchHostToFirstBattle(host, { lat: fbState.targetLat, lng: fbState.targetLng });
+                    return;
+                }
+                host.setPosition(fbState.targetLat, fbState.targetLng);
+            }
+            this.awaitingPlayerLegionId = null;
+            this.awaitingArriveNotified = false;
+            this.awaitingBattlefieldNotified = false;
+            this.chronicleHeadingBattlefield = false;
+            this.chronicleFollowMode = null;
+            this.chronicleFollowStopKey = null;
+            if (fbState.battleId) marchTimeRecorder.arrive(fbState.battleId, host.getPosition());
+            if (fbState.battleType === 'field' && fbState.enemySpawnPending) {
+                this.spawnFirstBattleFieldEnemy(q, host);
+                const spawnedEnemy = fbState.enemyArmyId ? this.deps.legionManager.getLegionById(fbState.enemyArmyId) : undefined;
+                if (spawnedEnemy) spawnedEnemy.scriptMarchExempt = true;
+            }
+            this.classicBriefing.forceComplete();
+            speechAnnouncer.stopBriefing();
+            this.classicBriefingWaitSinceMs = null;
+            this.classicBriefingWaitBudgetMs = null;
+            this.beginChronicleStrategicWar(q, host);
             return;
         }
         if (this.awaitingPlayerLegionId === host.id) {
@@ -2466,6 +2619,15 @@ export class PlayerQuestSystem {
             return;
         }
 
+        // 🔴 [2026-12-10] 编年史战略交战：按时长结算，不进战术层
+        if (isChronicleBattleId(fbState.battleId) && fbState.strategicWarActive) {
+            const now = this.deps.getElapsedGameSeconds?.() ?? 0;
+            if (now >= (fbState.strategicWarEndsAt ?? 0)) {
+                this.resolveChronicleStrategicWar(q, host);
+            }
+            return;
+        }
+
         if (host.getIsInCombat()) {
             if (host.scriptMarchExempt) {
                 this.deps.legionManager.disconnectArmyFromCombat?.(host.id);
@@ -2568,12 +2730,14 @@ export class PlayerQuestSystem {
         this.pendingClassicChain = null;
         this.deps.notify(`⚔️ ${q.generalName}续战【${fb.battleName}】，全军开拔`);
         gameLog('expedition', `[玩家] 经典战连战：${q.generalName} 同一支军团开拔【${fb.battleName}】`);
+        const chronicle = isChronicleBattleId(battleIdOf(fb));
         this.startFirstBattle(
             city,
             { generalId: q.generalId, generalName: q.generalName, portrait: rec?.portrait ?? '' },
             fb,
             host,
-            { metAtFront: false, chained: true, ...(spawnPos ? { spawnPos } : {}) },   // 连战：不瞬移，从脚下/上一战场走过去（守城也一样）
+            // 编年史连战：detached 不等玩家；非编年史仍随军开拔
+            { metAtFront: false, chained: true, ...(spawnPos ? { spawnPos } : {}), ...(chronicle ? { detached: true } : {}) },
         );
     }
 
@@ -3199,8 +3363,8 @@ export class PlayerQuestSystem {
                 const isSiegeDef = fb.battleType === 'siege' && fb.role === 'defender';
                 this.deps.notify(
                     isSiegeDef
-                        ? `⚔️ ${g.generalName}已于【${q.targetCityName}】列阵御敌；你正赶往会合`
-                        : `🐎 ${g.generalName}已率军开拔；你沿途追迎跟进，路上遇军即入伍`,
+                        ? `⚔️ ${g.generalName}已于【${q.targetCityName}】列阵（可追上入伍，也可旁观）`
+                        : `🐎 ${g.generalName}已率军开拔（可追上入伍，也可旁观；主线按时间推进）`,
                 );
                 gameLog(
                     'expedition',
@@ -3395,14 +3559,12 @@ export class PlayerQuestSystem {
         }
         const cityPos = { lat: city.latitude, lng: city.longitude };
         if (o.narrative) this.narrativeBriefing.updatePosition(host.getPosition());
-        const joined = !o.narrative || this.chaseNarrativeHost(o, host);
+        // 玩家可追着入伍，但不挡收场（2026-12-10 战略自动推演）
+        if (o.narrative) this.chaseNarrativeHost(o, host);
         const arrived = o.narrative?.arrivedAtMs != null || getEuclideanDistance(host.getPosition(), cityPos) <= 0.2;
-        if (arrived && joined) {
-            this.settleChronicleOccupy(host);
-            return true;
-        }
-        if (arrived) {   // 换将叙事场军团先到：停在抵达据点等乱入者会合（同战斗场会合前不开战）
+        if (arrived) {
             if (host.isMarching()) host.stopMovement(false);
+            this.settleChronicleOccupy(host);
             return true;
         }
         if (host.getIsInCombat()) this.deps.legionManager.disconnectArmyFromCombat?.(host.id);
@@ -3442,6 +3604,7 @@ export class PlayerQuestSystem {
         host.lastPath = marchPath.map((p) => ({ lat: p.lat, lng: p.lng, sea: (p as { sea?: boolean }).sea }));
         host.setTargetCity(null);
         host.setOnArriveCallback(() => { /* 抵达由 tickChronicleOccupy 按距离判定 */ });
+        this.applyChronicleMarchCompress(host, marchPath);
         host.moveAlongPath(marchPath.slice(1).map((p) => ({ lat: p.lat, lng: p.lng, sea: (p as { sea?: boolean }).sea })));
         o.started = true;
         gameLog('expedition', `[编年史] ${host.name} 战后进占：开赴【${city.name}】`);
@@ -3469,16 +3632,27 @@ export class PlayerQuestSystem {
     /** chronicleProceed 跳年后把本场其余处理挪到下一帧：序号防过期、标志让 tick 空过 */
     private chronicleProceedSeq = 0;
     private chronicleProceedDeferred = false;
+    /** 🔴 [2026-12-10] 日历未到下一场年季：tick 里等到点再 chronicleProceed */
+    private chronicleAwaitingCalendar = false;
 
-    /** 处理当前场：先跳年（跳年那帧到此为止，下一帧再续）；叙事念完再推进；战斗按随行主将续战或辞别离营 */
+    /** 当前日历年季是否已到（或超过）该场事件年季 */
+    private chronicleCalendarDue(ev: { year: number; season: 0 | 1 | 2 | 3 }): boolean {
+        const y = this.deps.getYear?.();
+        const s = this.deps.getSeason?.();
+        if (y == null) return true;
+        const nowKey = y * 4 + (s ?? 0);
+        const dueKey = ev.year * 4 + ev.season;
+        return nowKey >= dueKey;
+    }
+
+    /** 处理当前场：日历到点才出征；叙事念完再推进；战斗按随行主将续战或辞别离营（不等玩家） */
     private chronicleProceed(): void {
-        const seq = ++this.chronicleProceedSeq;
         this.chronicleProceedDeferred = false;
         const ev = currentChronicleEvent();
         const last = this.chronicleLast;
         const host = last?.hostId ? this.deps.legionManager.getLegionById(last.hostId) : null;
         if (!ev) {
-            // 主线演完：历法自动恢复（冻结只认 isChronicleActive），回到普通历史模式玩法
+            this.chronicleAwaitingCalendar = false;
             this.chronicleLast = null;
             if (this.deps.hero.isAttached() && !this.quest) this.deps.hero.detach({ keepMerit: true });
             if (host && !host.isDestroyed) {
@@ -3488,35 +3662,19 @@ export class PlayerQuestSystem {
             this.findNextGeneralNow();
             return;
         }
-        const nowYear = this.deps.getYear?.();
-        if (nowYear != null && nowYear < ev.year && this.deps.jumpToYear) {
-            // 🔴 [2026-12-02 主人报「战术结束切回战略有时会卡」] 跳年（改归属、换旗、城型）与下一场开拔
-            //    （起兵、新军团首帧染色）原在同一帧，实测合计 200ms+。本帧只跳年，下一帧再接着处理这一场；
-            //    其间 tick 整拍跳过，不让找将/赶路逻辑在空档里插进来。期间若有别处再推进主线，以后来的为准。
-            this.deps.jumpToYear(ev.year);
-        }
-        const jumped = nowYear != null && nowYear < ev.year && (this.deps.getYear?.() ?? nowYear) >= ev.year;
-        if (jumped) {   // 跳不过去（非历史模式等）就照旧同一帧往下走，免得每帧重跳
-            this.chronicleProceedDeferred = true;
-            const resume = () => {
-                if (seq !== this.chronicleProceedSeq || !this.chronicleProceedDeferred) return;
-                this.chronicleProceed();
-            };
-            if (typeof document !== 'undefined' && !document.hidden && typeof requestAnimationFrame === 'function') {
-                requestAnimationFrame(resume);
-            } else {
-                setTimeout(resume, 0);
-            }
+        // 🔴 [2026-12-10 主人定] 日历驱动：未到年季则等候，不再 jumpToYear 当主时钟
+        if (!this.chronicleCalendarDue(ev)) {
+            this.chronicleAwaitingCalendar = true;
+            gameLog('expedition', `[编年史] 等候日历到 ${ev.year} 年季${ev.season} 再开【${ev.title}】`);
             return;
         }
-        this.deps.setSeason?.(ev.season);
+        this.chronicleAwaitingCalendar = false;
         this.announceChronicleChapter(ev);
         if (ev.kind === 'narrative') {
             if (!ev.chronicleOccupyAfter) {
                 this.playChronicleNarrative(ev);
                 return;
             }
-            // 🔴 [2026-12-02] 叙事场必须行军：起不了兵就报错停住，不退回原地念稿
             if (!this.launchChronicleNarrativeMarch(ev, last, host ?? null)) {
                 console.error(`[编年史] 叙事【${ev.title}】起不了兵（缺抵达据点／出发据点／武将记录），主线停在这一场`);
                 gameLog('expedition', `[编年史] ❌ 叙事【${ev.title}】起不了兵，主线停住`);
@@ -3525,21 +3683,17 @@ export class PlayerQuestSystem {
         }
         const city = last ? (this.resolveChronicleFromCity(last.q.cityId) ?? this.generalHomeCity(last.q.generalId)) : null;
         this.chronicleLast = null;
-        // 🔴 [2026-11-27 定稿 R3.1] 同将连战绝不断开：不论年差／回朝，一律 startClassicChain；restart／yearGapRestart 已废除
-        if (last && last.q.generalId === ev.leadGeneralId && city && ev.battle && last.wasFollowing) {
+        // 🔴 [2026-11-27 定稿 R3.1] 同将连战绝不断开；战略自动推演不要求玩家曾跟随
+        if (last && last.q.generalId === ev.leadGeneralId && city && ev.battle) {
             if (host && !host.isDestroyed && host.getTroops() > 0) {
-                if (!this.deps.hero.isAttached()) {
-                    this.recordJoinAndAttach(last.q.factionId, host, last.q.generalId, city);
-                }
                 this.startClassicChain(last.q, host, ev.battle, city);
                 return;
             }
-            // 上一战虽战败损军，只要下一场随行主将仍是同一人，自上一战场原地重整起兵续行
             this.startClassicChain(last.q, null, ev.battle, city, last.lastPos);
             return;
         }
-        // 🔴 [2026-11-26] fromPrevField: true＝换将也从上一个战场出发；旧军团原地渐隐，新军团在上一战场坐标起兵
-        if (last && ev.fromPrevField && ev.battle && last.wasFollowing) {
+        // 🔴 [2026-11-26] fromPrevField：换将也从上一个战场出发（不等玩家入伍）
+        if (last && ev.fromPrevField && ev.battle) {
             const departTo = getClassicBattleById(last.q.firstBattle?.battleId)?.chronicleDepartTo;
             if (this.deps.hero.isAttached()) this.deps.hero.detach({ keepMerit: true });
             if (host && !host.isDestroyed) this.departChronicleHost(host, departTo);
@@ -3556,7 +3710,7 @@ export class PlayerQuestSystem {
                     { generalId: ev.leadGeneralId, generalName: rec.generalName, portrait: rec.portrait ?? '' },
                     ev.battle,
                     null,
-                    { metAtFront: false, chained: true, spawnPos: last.lastPos },
+                    { metAtFront: false, chained: true, spawnPos: last.lastPos, detached: true },
                 );
                 return;
             }
@@ -3564,11 +3718,10 @@ export class PlayerQuestSystem {
             this.findNextGeneralNow();
             return;
         }
-        // 换人：辞别离营，旧军团班师（原地 5 秒后渐隐解散），去找下一位随行主将
         const departTo = getClassicBattleById(last?.q.firstBattle?.battleId)?.chronicleDepartTo;
         if (this.deps.hero.isAttached()) this.deps.hero.detach({ keepMerit: true });
         if (host && !host.isDestroyed) this.departChronicleHost(host, departTo);
-        gameLog('expedition', `[编年史] 下一场【${ev.title}】随行主将 ${ev.leadGeneralId} → 前往会合`);
+        gameLog('expedition', `[编年史] 下一场【${ev.title}】随行主将 ${ev.leadGeneralId} → 自动起兵`);
         this.findNextGeneralNow();
     }
 
@@ -3609,10 +3762,9 @@ export class PlayerQuestSystem {
         if (sameHost) {
             q = last!.q;
             host = lastHost!;
-            if (!this.deps.hero.isAttached()) {
-                const meet = this.resolveChronicleFromCity(q.cityId) ?? this.generalHomeCity(q.generalId);
-                if (meet) this.recordJoinAndAttach(q.factionId, host, q.generalId, meet);
-            }
+            // 🔴 [2026-12-10] 时间推演：不强制入伍，玩家自行加入/离开
+            this.quest = q;
+            this.awaitingPlayerLegionId = host.id;
         } else {
             const raised = this.raiseChronicleNarrativeHost(ev, city, lastHost);
             if (!raised) return false;
@@ -3676,10 +3828,7 @@ export class PlayerQuestSystem {
         host.setTroops(troops);
         applyLegionCultureComposition(host, host.cultureRegion ?? undefined);
         host.chronicleKeep = true;
-        // 乱入者正在出发据点就原地入伍；否则军团先行开拔，乱入者从后面追（chaseNarrativeHost）
-        if (getEuclideanDistance(this.deps.hero.getPosition(), { lat: from.latitude, lng: from.longitude }) <= PLAYER_CITY_ARRIVE_DIST) {
-            this.recordJoinAndAttach(factionId, host, g.generalId, from);
-        }
+        // 🔴 [2026-12-10] 时间推演：军团先行；玩家靠近可自行入伍，不强制
         const q: PlayerQuest = {
             kind: 'first_battle',
             cityId: from.id,
@@ -3692,7 +3841,14 @@ export class PlayerQuestSystem {
             targetCityId: dest.id,
             targetCityName: dest.name,
         };
-        this.chronicleLast = { q, hostId: host.id, lastPos: { ...host.getPosition() }, wasFollowing: true };
+        this.quest = q;
+        this.awaitingPlayerLegionId = host.id;
+        this.chronicleLast = {
+            q,
+            hostId: host.id,
+            lastPos: { ...host.getPosition() },
+            wasFollowing: this.deps.hero.isAttached(),
+        };
         gameLog('expedition', `[编年史] 叙事【${ev.title}】换将 ${g.generalName}：于【${from.name}】起兵先行开拔`);
         return { q, host };
     }
@@ -4145,7 +4301,9 @@ export class PlayerQuestSystem {
             const bfMatch = s.match(/^⚔(.+)$/);
             if (bfMatch) {
                 const bfName = bfMatch[1].trim();
-                const bf = BATTLEFIELDS.find((b) => b.name === bfName);
+                // 战场点只写地名（2026-12-13 主人定），旧路表里的「XX之战/XX战役」去后缀再认
+                const bfBase = bfName.replace(/(之战|战役|会战|之役)$/, '');
+                const bf = BATTLEFIELDS.find((b) => b.name === bfName || b.name === bfBase);
                 if (bf) return { latitude: bf.lat, longitude: bf.lng, name: bf.name };
                 return undefined;
             }
@@ -4227,6 +4385,7 @@ export class PlayerQuestSystem {
         if (this.tickChronicleOccupy()) return;
         this.tickClassicBriefing();
         this.tickPendingClassicChain();
+        // 🔴 [2026-12-10] 全库世界推演由 ChronicleWorldSim 按日历驱动；此处不再跑「跟一个随行主将」任务链
         if (this.deps.isScene13Active?.()) {
             if (this.quest?.kind === 'first_battle') {
                 this.tickFirstBattle(this.quest);
@@ -4393,16 +4552,8 @@ export class PlayerQuestSystem {
         const g = queued?.general ?? this.pickCityGeneralForPlayer(city.id, { requireInCity: false, preferUnvisited: true });
         this.headingTargetGeneralId = g?.generalId ?? null;
         this.rememberVisit(city, g?.generalId);
-        // 🔴 [2026-11-20 编年史] 攻城战、野战：军团开拔，玩家追上一站跟进（路上遇军即入伍）；守城战军团就位列阵，玩家赶赴被守之城会合
+        // 🔴 [2026-12-10] 全库世界推演不走「寻随行主将起兵」；玩家自由活动，史实由 ChronicleWorldSim 推进
         if (isChronicleActive() && queued) {
-            if (this.chronicleMeetCityId === city.id) return;
-            this.chaseCityId = null;
-            if (this.launchChronicleLegion(city, queued.general)) return;
-            const pendFb = this.hasPendingFirstBattle(queued.general.generalId);
-            if (pendFb && isChronicleBattleId(battleIdOf(pendFb))) {
-                marchTimeRecorder.beginSeek(battleIdOf(pendFb), pendFb.battleName, city.name, this.deps.hero.getPosition());
-            }
-            this.deps.hero.travelToCity(city.id, false, { allowNoGeneral: true });
             return;
         }
         // 🔴 [2026-09-09 主人定「找武将：认人不认城，如果武将出征，就直接去找出征的武将」]
@@ -4708,7 +4859,25 @@ export class PlayerQuestSystem {
         // 编年史／经典战已开拔的军团：追上即入伍，随军走完剩下的路
         // 🔴 [2026-11-19] 不单认 awaitingPlayerLegionId：只要本场 first_battle 任务军团就是这支，
         //    追上就入伍。否则 awaiting 被清掉后会落到下面「停军弹窗」分支，对话暂停 → 船队卡死。
-        if (this.chronicleOccupy?.narrative) return;   // 换将叙事场由 chaseNarrativeHost 会合入伍
+        // 🔴 [2026-12-10] 世界推演军团：追上即可入伍，随时可离，不挡史实推演
+        if (isWorldSimArmy(army) && !hero.isAttached()) {
+            hero.cancelTravel();
+            const fid = army.getFactionId();
+            this.recordJoinAndAttach(fid, army, army.generalId ?? null, null);
+            this.deps.notify(`🐎 加入【${army.name}】（可随时离队；史实按时间继续）`);
+            gameLog('expedition', `[世界推演] 玩家加入 ${army.name}`);
+            this.emitChange();
+            return;
+        }
+        const occupy = this.chronicleOccupy;
+        if (occupy && army.id === occupy.hostId && !hero.isAttached()) {
+            hero.cancelTravel();
+            this.recordJoinAndAttach(occupy.q.factionId, army, occupy.q.generalId, this.deps.cityManager.getCity(occupy.q.cityId) ?? null);
+            this.deps.notify(`🐎 加入${occupy.q.generalName}军中（可随时离队，史实按时间继续）`);
+            gameLog('expedition', `[编年史] 玩家加入进占／叙事军团 ${army.name}`);
+            this.emitChange();
+            return;
+        }
         const aq = this.quest;
         if (aq && aq.kind === 'first_battle' && army.id === aq.legionId && !hero.isAttached()) {
             const joinPlayerPos = hero.getPosition();
@@ -4721,7 +4890,7 @@ export class PlayerQuestSystem {
             this.chaseCityId = null;
             this.recordJoinAndAttach(aq.factionId, army, aq.generalId, this.deps.cityManager.getCity(aq.cityId) ?? null);
             marchTimeRecorder.onPlayerJoin(aq.firstBattle?.battleId, army.getPosition(), joinPlayerPos);
-            this.deps.notify(`🐎 于军中会合${aq.generalName}，随军奔赴【${aq.targetCityName}】`);
+            this.deps.notify(`🐎 加入${aq.generalName}军中（可随时离队，主线按时间继续）`);
             gameLog('expedition', `[编年史] 玩家与 ${army.name} 会合入伍`);
             this.emitChange();
             return;
@@ -5247,11 +5416,28 @@ export class PlayerQuestSystem {
         const hero = this.deps.hero;
         if (!hero.isAttached() && !this.quest && !this.awaitingPlayerLegionId) return;
         const q = this.quest;
-        // 编年史／经典战／武将史实战役行军中玩家主动离队：只解绑玩家，军团继续按剧本路线进发，绝不交回普通 AI 返城
+        // 🔴 [2026-12-10] 世界／编年史时间推演：主动离队只解绑玩家，史实军团照旧行动
+        if (!opts?.forceAbort && hero.isAttached()) {
+            const hostNow = hero.getHostLegion() ?? null;
+            if (hostNow && isWorldSimArmy(hostNow)) {
+                hero.detach({ keepMerit: opts?.keepMerit });
+                this.deps.notify('离队（史实按时间继续，可再追上入伍）');
+                this.emitChange();
+                return;
+            }
+        }
+        if (!opts?.forceAbort && this.chronicleOccupy && hero.isAttached()) {
+            const occHost = this.deps.legionManager.getLegionById(this.chronicleOccupy.hostId);
+            this.awaitingPlayerLegionId = occHost && !occHost.isDestroyed ? occHost.id : null;
+            hero.detach({ keepMerit: opts?.keepMerit });
+            this.deps.notify('离队（史实按时间继续，可再追上入伍）');
+            this.emitChange();
+            return;
+        }
         if (!opts?.forceAbort && q?.kind === 'first_battle') {
             const host = this.deps.legionManager.getLegionById(q.legionId);
             if (host && !host.isDestroyed) {
-                const isChronicle = q.kind === 'first_battle' && isChronicleBattleId(q.firstBattle?.battleId);
+                const isChronicle = isChronicleBattleId(q.firstBattle?.battleId) || isChronicleActive();
                 this.awaitingPlayerLegionId = isChronicle ? host.id : null;
                 this.awaitingArriveNotified = false;
                 this.awaitingBattlefieldNotified = false;
@@ -5259,13 +5445,17 @@ export class PlayerQuestSystem {
                 this.chronicleFollowMode = null;
                 this.chronicleFollowStopKey = null;
                 if (hero.isAttached()) {
-                    hero.detach();
+                    hero.detach({ keepMerit: opts?.keepMerit });
                 } else {
                     hero.cancelChase();
                     hero.cancelTravel();
                 }
                 const targetName = q.targetCityName || '目标';
-                this.deps.notify(`离队（军团继续按剧本路线进发【${targetName}】）`);
+                this.deps.notify(
+                    isChronicle
+                        ? `离队（主线按时间进发【${targetName}】，可再追上入伍）`
+                        : `离队（军团继续按剧本路线进发【${targetName}】）`,
+                );
                 this.emitChange();
                 return;
             }

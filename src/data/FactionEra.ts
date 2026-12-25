@@ -3,8 +3,7 @@
  *
  * 🔴🔴 [2026-11-09 主人令「按大部分年份改」——取代下面所有「分段」说法] **每个势力只有一个时代＝它存续年份大部分落在哪个时代**
  *    （按 FactionLifeYears 的起止年对四时代年段取重叠最长者；存续年不全的保留原时代）。势力底下所有武将都跟着这个时代走。
- *    武将本人年代与势力时代对不上 → 另建一个那个时代公认的政权／民族势力，把他挂过去（主人「对不上的可以新建势力」），
- *    不许再在一个势力里按年份拆段。例：李继迁属西夏（1038–1227）＝城堡时代。
+ *    🔴 [2026-12-24 主人「时代只对应势力。和武将无关」] 武将本人哪年不影响时代，不为此另建势力；也不许在一个势力里按年份拆段。例：李继迁属西夏（1038–1227）＝城堡时代。
  *
  * 🔴 2026-10-25 主人令：「武将有生卒登场年，势力有时代」「按史分年段」「这样能保证一个势力的人，都是一个军团」。
  *    · 时代归**势力**：一个势力在其同一段里只有一个时代 → 全势力的人走同一格（时代 × 据点文化）＝一支军团。
@@ -39,12 +38,52 @@ export interface FactionEraSegment {
 }
 
 export const FACTION_ERA: Readonly<Record<string, readonly FactionEraSegment[]>> = {
+    // [2026-12-22] 补登漏掉的势力：存续期都在 476 年以前（FactionLifeYears）
+    'baiyue': [{ from: -9999, era: 'antiquity' }],
+    'buyang_jun': [{ from: -9999, era: 'antiquity' }],
+    'cai_guo': [{ from: -9999, era: 'antiquity' }],
+    'cao_guo': [{ from: -9999, era: 'antiquity' }],
+    'chen_gui': [{ from: -9999, era: 'antiquity' }],
+    'chenjing_jun': [{ from: -9999, era: 'antiquity' }],
+    'dai_chenyu': [{ from: -9999, era: 'antiquity' }],
+    'dai_zhaojia': [{ from: -9999, era: 'antiquity' }],
+    'dali_rong': [{ from: -9999, era: 'antiquity' }],
+    'dengfeng_jun': [{ from: -9999, era: 'antiquity' }],
+    'fan_shi': [{ from: -9999, era: 'antiquity' }],
+    'fei_yi': [{ from: -9999, era: 'antiquity' }],
+    'gumo': [{ from: -9999, era: 'antiquity' }],
+    'hua_shi': [{ from: -9999, era: 'antiquity' }],
+    'hulan_jun': [{ from: -9999, era: 'antiquity' }],
+    'ju_guo': [{ from: -9999, era: 'antiquity' }],
+    'lianglong_jun': [{ from: -9999, era: 'antiquity' }],
+    'liubei_jun': [{ from: -9999, era: 'antiquity' }],
+    'lizhong_man': [{ from: -9999, era: 'antiquity' }],
+    'lufang_han': [{ from: -9999, era: 'antiquity' }],
+    'pangmeng_jun': [{ from: -9999, era: 'antiquity' }],
+    'qi_guo_chunqiu': [{ from: -9999, era: 'antiquity' }],
+    'qinfeng_chu': [{ from: -9999, era: 'antiquity' }],
+    'song_guo': [{ from: -9999, era: 'antiquity' }],
+    'suling_jun': [{ from: -9999, era: 'antiquity' }],
+    'tan_guo': [{ from: -9999, era: 'antiquity' }],
+    'wei_shi': [{ from: -9999, era: 'antiquity' }],
+    'wuzhong': [{ from: -9999, era: 'antiquity' }],
+    'xiwei': [{ from: -9999, era: 'antiquity' }],
+    'xuchang_yijun': [{ from: -9999, era: 'antiquity' }],
+    'yang_hu': [{ from: -9999, era: 'antiquity' }],
+    'yizhou_yi': [{ from: -9999, era: 'antiquity' }],
+    'zhangying_jun': [{ from: -9999, era: 'antiquity' }],
+    'zhao_liusui': [{ from: -9999, era: 'antiquity' }],
+    'zhao_shi': [{ from: -9999, era: 'antiquity' }],
+    'zheng_guo': [{ from: -9999, era: 'antiquity' }],
+    'zhenggong_jun': [{ from: -9999, era: 'antiquity' }],
+    'zhonghang_shi': [{ from: -9999, era: 'antiquity' }],
+    'zhuda_jun': [{ from: -9999, era: 'antiquity' }],
     'barakzai_afghan': [{ from: -9999, era: 'imperial' }], // 巴拉克宰（经典战导入）
     'zand_dynasty': [{ from: -9999, era: 'imperial' }], // 赞德（经典战导入）
     'aizu_ashina': [{ from: -9999, era: 'castle' }], // 芦名家（经典战导入）
-    'aq_qoyunlu': [{ from: -9999, era: 'imperial' }], // 白羊土库曼（经典战导入）
+    'aq_qoyunlu': [{ from: -9999, era: 'castle' }], // 白羊土库曼（经典战导入）
     'bulidi': [{ from: -9999, era: 'castle' }], // 布里迪埃米尔国（经典战导入）
-    'tahirid': [{ from: -9999, era: 'castle' }], // 塔希尔埃米尔国（经典战导入）
+    'tahirid': [{ from: -9999, era: 'feudal' }], // 塔希尔埃米尔国（经典战导入）
     'heruli': [{ from: -9999, era: 'feudal' }], // 赫鲁利（经典战导入）
     'huanchu': [{ from: -9999, era: 'antiquity' }], // 桓楚（经典战导入）
     'gallic_empire': [{ from: -9999, era: 'antiquity' }], // 高卢帝国（经典战导入）
@@ -139,7 +178,8 @@ export const FACTION_ERA: Readonly<Record<string, readonly FactionEraSegment[]>>
     'aquidan': [{ from: -9999, era: 'feudal' }, { from: 1050, era: 'castle' }], // 阿奎丹｜存续 602–1453：封建→1050起城堡（2026-11-11 GG第五轮·长时代按年代分段）
     'arakan': [{ from: -9999, era: 'imperial' }], // 阿拉干
     'ashikaga': [{ from: -9999, era: 'castle' }], // 室町
-    'yamato': [{ from: -9999, era: 'antiquity' }, { from: 476, era: 'feudal' }], // 大和｜存续 250–1185：古典→476起封建（2026-11-11 GG第五轮·长时代按年代分段）
+    'yamato': [{ from: -9999, era: 'antiquity' }, { from: 476, era: 'feudal' }], // 大和｜存续 250–700：古典→476起封建
+    'riben': [{ from: -9999, era: 'feudal' }], // 日本｜存续 701–1185：封建
     'asikanani': [{ from: -9999, era: 'castle' }, { from: 1500, era: 'imperial' }], // 勃兰登堡藩侯国｜存续 1036–1806：城堡→1500起帝国（2026-11-11 GG第五轮·长时代按年代分段）
     'aswaka': [{ from: -9999, era: 'antiquity' }], // 阿斯瓦卡
     'ava': [{ from: -9999, era: 'castle' }], // 阿瓦王国
@@ -273,6 +313,7 @@ export const FACTION_ERA: Readonly<Record<string, readonly FactionEraSegment[]>>
     // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 'cheshihou' 已删（并入 shanshan）
     'chimei': [{ from: -9999, era: 'antiquity' }], // 赤眉
 'zhangchu': [{ from: -9999, era: 'antiquity' }], // 张楚
+'wei_jiu': [{ from: -9999, era: 'antiquity' }], // 魏王咎
 'desheng': [{ from: -9999, era: 'castle' }], // 德胜（1465）
     // 🔴 [2026-11-05 按A执行] 'wuzhou_yijun'（婺州义军）已并入隋国，时代随本家
     // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 'choros' 已删（并入 oirat_ming）
@@ -304,6 +345,13 @@ export const FACTION_ERA: Readonly<Record<string, readonly FactionEraSegment[]>>
     'dixiang': [{ from: -9999, era: 'antiquity' }], // 新国
     // 🔴 [2026-11-10 主人令「删除这个势力」] 'dong'（囊谦土司）已删，时代登记删除
     'donggete': [{ from: -9999, era: 'feudal' }], // 东哥特 🔴[2026-11-09 主人令「按大部分年份改」原 [{ from: -9999, era: 'antiquity' }] → feudal｜存续 493–553 大部分年份]
+    'jiangdong': [{ from: -9999, era: 'antiquity' }],
+    'xijin': [{ from: -9999, era: 'antiquity' }],
+    'franks_tribes': [{ from: -9999, era: 'antiquity' }],
+    'burgundian_tribes': [{ from: -9999, era: 'antiquity' }],
+    'nanzhong_yijun': [{ from: -9999, era: 'antiquity' }],
+    'jiuzhen_yijun': [{ from: -9999, era: 'antiquity' }],
+    'jiaozhi_yijun': [{ from: -9999, era: 'antiquity' }],
     'dongjin': [{ from: -9999, era: 'antiquity' }], // 东晋
     'dongxia': [{ from: -9999, era: 'castle' }], // 东夏
     'dongxu': [{ from: -9999, era: 'imperial' }], // 东吁
@@ -331,7 +379,7 @@ export const FACTION_ERA: Readonly<Record<string, readonly FactionEraSegment[]>>
     'fuyu': [{ from: -9999, era: 'antiquity' }], // 夫余
     'galangdiba': [{ from: -9999, era: 'imperial' }], // 波密
     'gaochang': [{ from: -9999, era: 'feudal' }], // 麴氏
-    'gaoche': [{ from: -9999, era: 'feudal' }], // 高车（敕勒）450–505，多数年在 476 后 → 封建（2026-11-03 主人定）
+    'gaoche': [{ from: -9999, era: 'feudal' }], // 高车国（487 阿伏至罗建国–541）全在封建；此前的部族期不算国祚
     'gaogouli': [{ from: -9999, era: 'antiquity' }, { from: 476, era: 'feudal' }], // 高句丽｜存续 -37–668：古典→476起封建（2026-11-11 GG第五轮·长时代按年代分段）
     'gaoqi_d': [{ from: -9999, era: 'feudal' }], // 北齐
     'gar_kham': [{ from: -9999, era: 'imperial' }], // 德司
@@ -349,7 +397,7 @@ export const FACTION_ERA: Readonly<Record<string, readonly FactionEraSegment[]>>
     'guanche': [{ from: -9999, era: 'antiquity' }, { from: 476, era: 'feudal' }, { from: 1050, era: 'castle' }], // 关切人｜存续 -1000–1496：古典→476起封建→1050起城堡（2026-11-11 GG第五轮·长时代按年代分段）
     'guishuang': [{ from: -9999, era: 'antiquity' }], // 贵霜
     'guiyi': [{ from: -9999, era: 'feudal' }], // 归义
-    'gujarat': [{ from: -9999, era: 'imperial' }], // 古吉拉特苏丹国（1394–1592；全库唯一武将穆扎法尔三世 1548–1593 活跃于 1572–1592 抗莫卧儿火器战争＝帝国时代古吉拉特军团）
+    'gujarat': [{ from: -9999, era: 'castle' }], // 古吉拉特苏丹国（1394–1592）：城堡 106 年 > 帝国 92 年 → 城堡（时代看势力大部分年份）
     'gulaishi': [{ from: -9999, era: 'feudal' }], // 古莱什部落
     'gurkha': [{ from: -9999, era: 'imperial' }], // 廓喀
     'habusibao': [{ from: -9999, era: 'castle' }, { from: 1500, era: 'imperial' }], // 哈布斯堡｜存续 1273–1804：城堡→1500起帝国（2026-11-11 GG第五轮·长时代按年代分段）
@@ -388,7 +436,7 @@ export const FACTION_ERA: Readonly<Record<string, readonly FactionEraSegment[]>>
     'huluo': [{ from: -9999, era: 'castle' }], // 古尔
     // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 'huohengsuolun' 已删（并入 asikanani）
     'iga_d': [{ from: -9999, era: 'imperial' }], // 伊贺
-    'imagawa': [{ from: -9999, era: 'imperial' }], // 今川
+    'imagawa': [{ from: -9999, era: 'castle' }], // 今川家（1338–1569）：城堡 162 年 > 帝国 69 年 → 城堡（时代看势力大部分年份）
     'jialatai': [{ from: -9999, era: 'antiquity' }], // 加拉太
     'jialedi': [{ from: -9999, era: 'antiquity' }], // 迦勒底
     'jiashi_d': [{ from: -9999, era: 'antiquity' }], // 迦尸国
@@ -880,6 +928,22 @@ export const FACTION_ERA: Readonly<Record<string, readonly FactionEraSegment[]>>
     'scaliger': [{ from: -9999, era: 'castle' }], // 斯卡利杰里家族
     'mantinea': [{ from: -9999, era: 'antiquity' }], // 曼丁尼亚
     'phokis': [{ from: -9999, era: 'antiquity' }], // 福基斯
+    'etruria': [{ from: -9999, era: 'antiquity' }],
+    'xu_guo': [{ from: -9999, era: 'antiquity' }], // 徐国（-1046–-512）
+    'wei_guo': [{ from: -9999, era: 'antiquity' }], // 卫国（-1040–-209）
+    'vitalien': [{ from: -9999, era: 'castle' }], // 粮食兄弟会（1394–1440）
+    'gaekwad': [{ from: -9999, era: 'imperial' }], // 盖克瓦德（1721–1949）
+    'chen_nan': [{ from: -9999, era: 'feudal' }], // 南陈（557–589）
+    'zhou_wang': [{ from: -9999, era: 'antiquity' }], // 周王室（-1046–-256）
+    'luan_shi': [{ from: -9999, era: 'antiquity' }], // 栾氏（-632–-550）
+    'zhi_shi': [{ from: -9999, era: 'antiquity' }], // 智氏（-597–-453）
+    'dongzhou_guo': [{ from: -9999, era: 'antiquity' }], // 东周国（-367–-249）
+    'gija_joseon': [{ from: -9999, era: 'antiquity' }], // 箕氏朝鲜（-550–-195）
+    'han_xin': [{ from: -9999, era: 'antiquity' }], // 韩王信国（-205–-196）
+    'dongxian_jun': [{ from: -9999, era: 'antiquity' }], // 海西（24–30）
+    'kunming_yi': [{ from: -9999, era: 'antiquity' }], // 昆明夷（-200–225）
+    'liuyao_jun': [{ from: -9999, era: 'antiquity' }], // 刘繇军（194–198）
+    'yizhou_mu': [{ from: -9999, era: 'antiquity' }], // 益州（188–214）
     'wuguobu': [{ from: -9999, era: 'feudal' }], // 五国部｜存续 960–1125：封建（2026-11-11 GG第五轮·长时代按年代分段）
     'balti': [{ from: -9999, era: 'castle' }, { from: 1500, era: 'imperial' }], // 巴尔蒂｜存续 1190–1840：城堡→1500起帝国（2026-11-11 GG第五轮·长时代按年代分段）
     // 🔴 [2026-11-05 按A执行] 'qingyuan_yijun'（清远义军）已并入大元，时代随本家
@@ -968,7 +1032,7 @@ export const FACTION_ERA: Readonly<Record<string, readonly FactionEraSegment[]>>
     'hansong': [{ from: -9999, era: 'castle' }],
     'xuzhou_hongjin': [{ from: -9999, era: 'castle' }],
     'dayu_ho': [{ from: -9999, era: 'castle' }],
-    'yongxiebu': [{ from: -9999, era: 'castle' }],
+    'yongxiebu': [{ from: -9999, era: 'imperial' }], // 永谢布部（1479–1533）：帝国 33 年 > 城堡 21 年 → 帝国（时代看势力大部分年份）
     'asai': [{ from: -9999, era: 'imperial' }],
     'akechi': [{ from: -9999, era: 'imperial' }],
     'bobai_jun': [{ from: -9999, era: 'imperial' }],
@@ -992,7 +1056,7 @@ export const FACTION_ERA: Readonly<Record<string, readonly FactionEraSegment[]>>
     'salian_franks': [{ from: -9999, era: 'antiquity' }],
     'ricimer_jun': [{ from: -9999, era: 'antiquity' }],
     'alans': [{ from: -9999, era: 'antiquity' }],
-    'soissons': [{ from: -9999, era: 'feudal' }],
+    'soissons': [{ from: -9999, era: 'antiquity' }],
     'tirmidh_musa': [{ from: -9999, era: 'feudal' }],
     'bukhara_sogd': [{ from: -9999, era: 'feudal' }],
     'shuman_guo': [{ from: -9999, era: 'feudal' }],
@@ -1009,7 +1073,7 @@ export const FACTION_ERA: Readonly<Record<string, readonly FactionEraSegment[]>>
     'basasiri_jun': [{ from: -9999, era: 'castle' }],
     'yinaer_jun': [{ from: -9999, era: 'castle' }],
     'normandy': [{ from: -9999, era: 'castle' }],
-    'brionne': [{ from: -9999, era: 'castle' }],
+    'brionne': [{ from: -9999, era: 'feudal' }], // 布里奥讷伯国（1040–1050）：100% 落在封建（时代看势力大部分年份）
     'gwynedd': [{ from: -9999, era: 'feudal' }, { from: 1050, era: 'castle' }],
     'antioch_principality': [{ from: -9999, era: 'castle' }],
     'nizari': [{ from: -9999, era: 'castle' }],

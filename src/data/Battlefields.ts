@@ -35,8 +35,10 @@ import { CITIES_V2 } from './cities_v2';
 export interface BattlefieldData {
     /** 🔴 战场 id（**不是** `city_*`，不进据点表）：`bf_` + 拼音 */
     id: string;
-    /** 战场地名（一个地名而已） */
+    /** 战场地名（一个地名而已）。🔴 2026-12-13 主人定：只写地名 XX，不带「之战／战役／会战」，不写描述 */
     name: string;
+    /** 打完后标牌显示的战役名（史书通行叫法，如 垓下之战、马拉松之战、图尔战役）；不填则按地名补后缀 */
+    battleName?: string;
     /** 真实坐标。🔴 **必须与该场剧本 `fieldBattleData.location` 一字不差** */
     lat: number;
     lng: number;
@@ -111,6 +113,17 @@ export interface BattlefieldData {
 export type BattlefieldFrontDir = 'N' | 'NE' | 'E' | 'SE' | 'S' | 'SW' | 'W' | 'NW';
 
 export const BATTLEFIELDS: BattlefieldData[] = [
+    { id: 'bf_jianping280', name: '建平', lat: 31.05, lng: 109.88, scriptYear: 280, note: '建平之战。历代 05晋朝战争史.txt 第1683—1694行。推算（规则①）：巫山县一带，取近似点，最近据点 city_baidicheng2 约 29 km。' },
+    { id: 'bf_yanganguan', name: '阳安关', lat: 33.05, lng: 106.15, scriptYear: 263, note: '阳安关之战。历代 04三国战争史.txt 第7596—7614行。推算（规则①）：勉县西阳平关，取近似点，最近据点 city_lueyang 约 31 km。' },
+    { id: 'bf_qiangchuan', name: '强川口', lat: 33.9878, lng: 103.9882, scriptYear: 263, note: '强川口之战。历代 04三国战争史.txt 第7574—7583行。推算（规则①）：历代04第7580—7583行罗达西北白龙江汇口，取近似点，最近据点 city_diezhou 约 46 km。' },
+    { id: 'bf_yangyuan', name: '阳渊', lat: 32.3, lng: 116.1, scriptYear: 257, note: '阳渊之战。历代 04三国战争史.txt 第6993—6995行。推算（规则①）：历代04第6995—6996行霍丘西，取近似点，最近据点 city_shunchang 约 72 km。' },
+    { id: 'bf_qushan', name: '麹山', lat: 34.8085, lng: 104.2892, scriptYear: 249, note: '曲城之战。通史 07三国军事史.txt 第1906行。推算（规则①）：麹山沿库，取近似点，最近据点 city_longxi 约 49 km。' },
+    { id: 'bf_liaosui', name: '辽隧', lat: 41.05, lng: 122.65, scriptYear: 237, note: '辽隧之战。通史 07三国军事史.txt 第2124行。推算（规则①）：辽隧沿库，取近似点，最近据点 city_anshicheng 约 29 km。' },
+    { id: 'bf_wuzhangyuan', name: '五丈原', lat: 34.27, lng: 107.63, scriptYear: 234, note: '五丈原之战。通史 07三国军事史.txt 第1853—1862行。推算（规则①）：岐山五丈原，取近似点，最近据点 city_qishan 约 29 km。' },
+    { id: 'bf_lucheng231', name: '卤城', lat: 34.2435, lng: 105.3657, scriptYear: 231, note: '卤城之战。通史 07三国军事史.txt 第1843—1845行。推算（规则①）：卤城沿库，取近似点，最近据点 city_tianshui 约 37 km。' },
+    { id: 'bf_shiyang226', name: '石阳', lat: 30.87, lng: 114.1, scriptYear: 226, note: '石阳之战。通史 07三国军事史.txt 第1988、1222行。推算（规则①）：历代04第6465—6466行黄陂西南，取近似点，最近据点 city_yunmeng 约 37 km。' },
+    { id: 'bf_beishui', name: '卑水', lat: 28.15, lng: 103.02, scriptYear: 225, note: '卑水之战。通史 07三国军事史.txt 第1776—1777行。推算（规则①）：通史07第1777行美姑、昭觉之间，取近似点，最近据点 city_yuegui 约 45 km。' },
+    { id: 'bf_dongkou222', name: '洞口', lat: 31.8, lng: 118.42, scriptYear: 222, note: '洞口之战。通史 07三国军事史.txt 第2097行。推算（规则①）：历代04第5344行和县江边，取近似点，最近据点 city_jiuzi 约 28 km。' },
     // ── 公元前335年 海姆斯山战役（马其顿 vs 自治色雷斯人） ── 🔴 [2026-09-25 主人「甲，批准」]
     {
         id: 'bf_haimusishan',
@@ -234,7 +247,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     //   若要改用主人表坐标，须连这两条路的端点一起挪 —— 道路属禁区，等主人点头再动。
     {
         id: 'bf_kalka',
-        name: '迦勒迦河战役',
+        name: '迦勒迦河', battleName: '迦勒迦河战役',
         lat: 47.27,
         lng: 37.55,
         scriptYear: 1223,
@@ -269,8 +282,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     //   🔴 2026-10-26 主人令「地图上的战役据点重复的合并」：12 组单人／合作同役各只留一个战场点；
     //      波伦提亚因既有道路连接 bf_coop10_1 而保留该 id，其余保留单人关 id。道路一概不动。
     //      因此本段实际新增 56 条（55 处单人与历史战役＋1 处限时活动）。
-    //   命名：战场名 + 战役（如 瓜达莱特河战役），与「高加米拉战役」同一写法；
-    //         `getBattlefieldBattleTitle` 对以「战役」结尾的名字原样返回，不会再叠一个「战役」。
+    //   命名：🔴 2026-12-13 起 name 只写地名（瓜达莱特河），战役名写 battleName（瓜达莱特河战役）。
     //   id：`bf_` + DE 关卡 id；同役合并后只保留其中一个 id。
     //   🔴 本批只落「点」：未配 `HistoricalEventScript` 剧本事件、未新画路，既有道路不改。
     //      未配事件前，点击这些战场会提示「还没有配战役数据」，与既有 bf_kalka / bf_jieqiao /
@@ -280,7 +292,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     // ── 一、单人战役与历史战役（56 处；其中 kcam3_1 已并入 bf_kalka，本段 55 条） ──
     {
         id: 'bf_acam1_1',
-        name: '瓜达莱特河战役',
+        name: '瓜达莱特河', battleName: '瓜达莱特河战役',
         lat: 36.6389,
         lng: -6.0953,
         scriptYear: 711,
@@ -288,7 +300,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_acam1_5',
-        name: '加龙河战役',
+        name: '加龙河', battleName: '加龙河战役',
         lat: 44.8378,
         lng: -0.5792,
         scriptYear: 732,
@@ -296,7 +308,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_acam2_4',
-        name: '基里纳战役',
+        name: '基里纳', battleName: '基里纳战役',
         lat: 12.3167,
         lng: -8.15,
         scriptYear: 1235,
@@ -304,7 +316,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_acam3_1',
-        name: '托罗战役',
+        name: '托罗', battleName: '托罗战役',
         lat: 41.5222,
         lng: -5.3944,
         scriptYear: -151,
@@ -312,7 +324,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_cam2_3',
-        name: '帕提战役',
+        name: '帕提', battleName: '帕提战役',
         lat: 48.0486,
         lng: 1.6961,
         scriptYear: 463,
@@ -320,7 +332,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_cam2_6',
-        name: '卡斯蒂永战役',
+        name: '卡斯蒂永', battleName: '卡斯蒂永战役',
         lat: 44.8539,
         lng: -0.0433,
         scriptYear: 1453,
@@ -328,7 +340,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_cam3_6',
-        name: '雅法战役',
+        name: '雅法', battleName: '雅法战役',
         lat: 32.0536,
         lng: 34.7553,
         scriptYear: 1177,
@@ -336,7 +348,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_cam4_1',
-        name: '十三翼战役',
+        name: '答兰版朱思', battleName: '十三翼战役',
         lat: 49.0333,
         lng: 110.5833,
         scriptYear: 1206,
@@ -344,7 +356,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_cam4_2',
-        name: '七河战役',
+        name: '七河', battleName: '七河战役',
         lat: 42.8667,
         lng: 75.3167,
         scriptYear: 739,
@@ -352,7 +364,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_cam4_6',
-        name: '萨约河战役',
+        name: '萨约河', battleName: '萨约河战役',
         lat: 47.9547,
         lng: 20.9419,
         scriptYear: 1241,
@@ -360,7 +372,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_cam5_4',
-        name: '莱尼亚诺战役',
+        name: '莱尼亚诺', battleName: '莱尼亚诺战役',
         lat: 45.5967,
         lng: 8.9167,
         scriptYear: 1176,
@@ -368,7 +380,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_eecam1_4',
-        name: '蓝水战役',
+        name: '蓝水', battleName: '蓝水战役',
         lat: 48.6667,
         lng: 30.8333,
         scriptYear: 1362,
@@ -376,7 +388,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_eecam2_4',
-        name: '沃尔斯克拉河战役',
+        name: '沃尔斯克拉河', battleName: '沃尔斯克拉河战役',
         lat: 48.9,
         lng: 34.3,
         scriptYear: 1399,
@@ -384,7 +396,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_eecam2_6',
-        name: '格伦瓦德战役',
+        name: '格伦瓦德', battleName: '格伦瓦德战役',
         lat: 53.4844,
         lng: 20.1242,
         scriptYear: 1410,
@@ -392,7 +404,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_eecam3_1',
-        name: '苏多梅日战役',
+        name: '苏多梅日', battleName: '苏多梅日战役',
         lat: 49.2433,
         lng: 14.0628,
         scriptYear: 1420,
@@ -400,7 +412,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_eecam3_3',
-        name: '内布维迪战役',
+        name: '内布维迪', battleName: '内布维迪战役',
         lat: 49.9722,
         lng: 15.2222,
         scriptYear: 1422,
@@ -408,7 +420,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_eecam3_4',
-        name: '马列绍夫战役',
+        name: '马列绍夫', battleName: '马列绍夫战役',
         lat: 49.9142,
         lng: 15.2217,
         scriptYear: 1424,
@@ -416,7 +428,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_eecam3_6',
-        name: '多马日利采战役',
+        name: '多马日利采', battleName: '多马日利采战役',
         lat: 49.4406,
         lng: 12.9297,
         scriptYear: 1431,
@@ -424,7 +436,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_coop10_1',
-        name: '波伦提亚战役',
+        name: '波伦提亚', battleName: '波伦提亚战役',
         lat: 44.668,
         lng: 7.868,
         scriptYear: 402,
@@ -432,7 +444,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_fcam5_2',
-        name: '亚瓦尔潘帕战役',
+        name: '亚瓦尔潘帕', battleName: '亚瓦尔潘帕战役',
         lat: -13.6333,
         lng: -73.3833,
         scriptYear: 1440,
@@ -440,7 +452,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_fcam6_3',
-        name: '塔莱因战役',
+        name: '塔莱因', battleName: '塔莱因战役',
         lat: 29.7915,
         lng: 76.9695,
         scriptYear: 1191,
@@ -448,7 +460,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_fcam7_1',
-        name: '图尔战役',
+        name: '图尔', battleName: '图尔战役',
         lat: 47.0456,
         lng: 0.5567,
         scriptYear: 732,
@@ -456,7 +468,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_fcam7_3',
-        name: '黑斯廷斯战役',
+        name: '黑斯廷斯', battleName: '黑斯廷斯战役',
         lat: 50.9147,
         lng: 0.4878,
         scriptYear: 1066,
@@ -466,7 +478,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_fcam7_4',
-        name: '曼齐刻尔特战役',
+        name: '曼齐刻尔特', battleName: '曼齐刻尔特战役',
         lat: 39.1444,
         lng: 42.5417,
         scriptYear: 1071,
@@ -474,7 +486,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_fcam7_5',
-        name: '阿金库尔战役',
+        name: '阿金库尔', battleName: '阿金库尔战役',
         lat: 50.4633,
         lng: 2.1422,
         scriptYear: 1415,
@@ -482,7 +494,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_fcam7_7',
-        name: '山崎战役',
+        name: '山崎', battleName: '山崎战役',
         lat: 34.8925,
         lng: 135.6811,
         scriptYear: 1582,
@@ -490,7 +502,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_fcam7_12',
-        name: '阿尔帕德战役',
+        name: '阿尔帕德', battleName: '阿尔帕德战役',
         lat: 48.7833,
         lng: 23.1667,
         scriptYear: 895,
@@ -498,7 +510,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_fcam7_13',
-        name: '俱利伽罗战役',
+        name: '俱利伽罗', battleName: '俱利伽罗战役',
         lat: 36.6667,
         lng: 136.8,
         scriptYear: 1183,
@@ -506,7 +518,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_fcam7_15',
-        name: '巴菲乌斯战役',
+        name: '巴菲乌斯', battleName: '巴菲乌斯战役',
         lat: 40.7167,
         lng: 29.5167,
         scriptYear: 1302,
@@ -514,7 +526,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_fcam7_16',
-        name: '鄱阳湖战役',
+        name: '鄱阳湖', battleName: '鄱阳湖战役',
         lat: 29.0833,
         lng: 116.2833,
         scriptYear: 1363,
@@ -522,7 +534,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_incam1_4',
-        name: '帕尼帕特战役',
+        name: '帕尼帕特', battleName: '帕尼帕特战役',
         lat: 29.3909,
         lng: 76.9635,
         scriptYear: 1526,
@@ -530,7 +542,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_incam1_5',
-        name: '卡努瓦战役',
+        name: '卡努瓦', battleName: '卡努瓦战役',
         lat: 27.0267,
         lng: 77.5317,
         scriptYear: 1527,
@@ -538,7 +550,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_kcam1_3',
-        name: '昆杜尔察河战役',
+        name: '昆杜尔察河', battleName: '昆杜尔察河战役',
         lat: 53.4833,
         lng: 50.4167,
         scriptYear: 1391,
@@ -546,7 +558,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_kcam1_6',
-        name: '安卡拉战役',
+        name: '安卡拉', battleName: '安卡拉战役',
         lat: 40.1281,
         lng: 32.995,
         scriptYear: 1402,
@@ -554,7 +566,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_kcam2_4',
-        name: '德维尼亚战役',
+        name: '德维尼亚', battleName: '德维尼亚战役',
         lat: 43.2208,
         lng: 27.5694,
         scriptYear: 1279,
@@ -564,7 +576,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     //     本段不另立；见文件上方 bf_kalka 的长注释。）
     {
         id: 'bf_kcam3_2',
-        name: '第聂伯河战役',
+        name: '第聂伯河', battleName: '第聂伯河战役',
         lat: 48.45,
         lng: 35.0333,
         scriptYear: 1238,
@@ -572,7 +584,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_rcam1_4',
-        name: '布巴特战役',
+        name: '布巴特', battleName: '布巴特战役',
         lat: -7.55,
         lng: 112.3833,
         scriptYear: 1357,
@@ -580,7 +592,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_rcam4_4',
-        name: '崒洞战役',
+        name: '崒洞', battleName: '崒洞战役',
         lat: 20.9167,
         lng: 105.7,
         scriptYear: 1407,
@@ -588,7 +600,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_wecam1_1',
-        name: '伊夫舍姆战役',
+        name: '伊夫舍姆', battleName: '伊夫舍姆战役',
         lat: 52.0964,
         lng: -1.9472,
         scriptYear: 1265,
@@ -596,7 +608,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_wecam1_3',
-        name: '邓巴战役',
+        name: '邓巴', battleName: '邓巴战役',
         lat: 55.9833,
         lng: -2.5167,
         scriptYear: 1296,
@@ -604,7 +616,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_wecam1_4',
-        name: '福尔柯克战役',
+        name: '福尔柯克', battleName: '福尔柯克战役',
         lat: 55.9989,
         lng: -3.7844,
         scriptYear: 1298,
@@ -612,7 +624,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_wecam2_1',
-        name: '鲁斯贝克战役',
+        name: '鲁斯贝克', battleName: '鲁斯贝克战役',
         lat: 50.8931,
         lng: 3.0442,
         scriptYear: 1382,
@@ -620,7 +632,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_wecam2_5',
-        name: '格朗松战役',
+        name: '格朗松', battleName: '格朗松战役',
         lat: 46.8111,
         lng: 6.6444,
         scriptYear: 1476,
@@ -628,7 +640,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_wecam3_1',
-        name: '西维塔特战役',
+        name: '西维塔特', battleName: '西维塔特战役',
         lat: 41.7667,
         lng: 15.3167,
         scriptYear: 1053,
@@ -636,7 +648,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_xcam1_4',
-        name: '沙隆战役',
+        name: '沙隆', battleName: '沙隆战役',
         lat: 48.9567,
         lng: 4.3644,
         scriptYear: 274,
@@ -644,7 +656,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_xcam2_2',
-        name: '阿尔梅纳尔战役',
+        name: '阿尔梅纳尔', battleName: '阿尔梅纳尔战役',
         lat: 41.7451,
         lng: 0.3894,
         scriptYear: 1081,
@@ -652,7 +664,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_xcam2_5',
-        name: '夸尔特战役',
+        name: '夸尔特', battleName: '夸尔特战役',
         lat: 39.4833,
         lng: -0.4333,
         scriptYear: 1094,
@@ -660,7 +672,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_xcam3_4',
-        name: '悲痛之夜战役',
+        name: '特拉科潘堤道', battleName: '悲痛之夜战役',
         lat: 19.4389,
         lng: -99.1764,
         scriptYear: 1520,
@@ -668,7 +680,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_xcam3_5',
-        name: '特斯科科湖战役',
+        name: '特斯科科湖', battleName: '特斯科科湖战役',
         lat: 19.4326,
         lng: -99.1332,
         scriptYear: 1521,
@@ -678,7 +690,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     // ── 二、六月限时活动（1 处） ──
     {
         id: 'bf_dcam0_1',
-        name: '呼伦贝尔战役',
+        name: '呼伦贝尔', battleName: '呼伦贝尔战役',
         lat: 49.2167,
         lng: 119.7333,
         scriptYear: 1201,
@@ -822,7 +834,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     // ── 编年史主线野战战场 · 第 1 批（20 处，前 547—前 71 年；距所有据点均 > 50 km，不画路） ──
     {
         id: 'bf_puteriya',
-        name: '普特里亚之战',
+        name: '普特里亚', battleName: '普特里亚之战',
         lat: 39.846,
         lng: 35.333,
         scriptYear: -547,
@@ -830,7 +842,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_sifaketeliya',
-        name: '斯法克特里亚战役',
+        name: '斯法克特里亚', battleName: '斯法克特里亚战役',
         lat: 36.913,
         lng: 21.697,
         scriptYear: -425,
@@ -838,7 +850,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_kunuosikefalai',
-        name: '库诺斯克法莱之战',
+        name: '库诺斯克法莱', battleName: '库诺斯克法莱之战',
         lat: 39.5447,
         lng: 22.5283,
         scriptYear: -364,
@@ -856,7 +868,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
 
     {
         id: 'bf_fanhonghua_yuanye',
-        name: '番红花原野会战',
+        name: '番红花原野', battleName: '番红花原野会战',
         lat: 39.18,
         lng: 22.76,
         scriptYear: -352,
@@ -864,7 +876,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_aerdiyayi',
-        name: '阿尔迪亚伊战役',
+        name: '阿尔迪亚伊', battleName: '阿尔迪亚伊战役',
         lat: 41.28,
         lng: 20.18,
         scriptYear: -345,
@@ -872,7 +884,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_duonaohe_sijitai',
-        name: '多瑙河破斯基泰之战',
+        name: '多布罗加', battleName: '多瑙河破斯基泰之战',
         lat: 44.18,
         lng: 28.63,
         scriptYear: -339,
@@ -880,7 +892,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_aotaiyatai',
-        name: '奥塔里亚泰战役',
+        name: '奥塔里亚泰', battleName: '奥塔里亚泰战役',
         lat: 42.2174,
         lng: 20.722,
         scriptYear: -337,
@@ -888,7 +900,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_jiabienai',
-        name: '伽比埃奈会战',
+        name: '伽比埃奈', battleName: '伽比埃奈会战',
         lat: 31.777,
         lng: 51.802,
         scriptYear: -316,
@@ -896,15 +908,47 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_weishui',
-        name: '潍水之战',
+        name: '潍水', battleName: '潍水之战',
         lat: 36.42,
         lng: 119.41,
         scriptYear: -204,
         note: '编年史 evt_0374 潍水之战（前204，汉韩信 vs 齐楚联军龙且）。距最近据点黔陬 50.72km。不画路。',
     },
     {
+        id: 'bf_jifu',
+        name: '鸡父', battleName: '鸡父之战',
+        lat: 32.168,
+        lng: 115.655,
+        scriptYear: -519,
+        note: '编年史 evt_0035 鸡父之战（前519，吴王僚破楚与顿胡沈蔡陈许联军）。距最近据点弋阳 57km。史书首见：左传昭公二十三年。CC 2026-12-13 按「离据点超过 50 km 可建、战场也是据点」建。不画路。',
+    },
+    {
+        id: 'bf_baiju',
+        name: '柏举', battleName: '柏举之战',
+        lat: 31.173,
+        lng: 115.009,
+        scriptYear: -506,
+        note: '编年史 evt_0048 柏举之战（前506，吴阖闾、孙武、伍员破楚囊瓦）。距最近据点樊口 87km。史书首见：左传定公四年。CC 2026-12-13 按「离据点超过 50 km 可建、战场也是据点」建。不画路。',
+    },
+    {
+        id: 'bf_qingfashui',
+        name: '清发水', battleName: '清发水之战',
+        lat: 31.26,
+        lng: 113.69,
+        scriptYear: -506,
+        note: '前506年清发水之战。02《战国秦朝战争史》第1448—1452行记安陆与云梦附近，沿用事件表估位，距云梦约27.3公里。',
+    },
+    {
+        id: 'bf_danyang',
+        name: '丹阳', battleName: '丹阳之战',
+        lat: 33.02,
+        lng: 111.49,
+        scriptYear: -312,
+        note: '编年史 evt_0252 丹阳之战（前312，秦魏章大破楚屈匄）。距最近据点武当 53km。史书首见：史记楚世家。CC 2026-12-13 按「离据点超过 50 km 可建、战场也是据点」建。不画路。',
+    },
+    {
         id: 'bf_gaixia',
-        name: '垓下之战',
+        name: '垓下', battleName: '垓下之战',
         lat: 33.328,
         lng: 117.614,
         scriptYear: -202,
@@ -912,7 +956,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_magenixiya',
-        name: '马格尼西亚会战',
+        name: '马格尼西亚', battleName: '马格尼西亚会战',
         lat: 38.613,
         lng: 27.426,
         scriptYear: -190,
@@ -920,7 +964,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_aibula',
-        name: '埃布拉会战',
+        name: '埃布拉', battleName: '埃布拉会战',
         lat: 39.96,
         lng: -4.83,
         scriptYear: -181,
@@ -928,7 +972,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_manliyanusi',
-        name: '曼利亚努斯山隘战役',
+        name: '曼利亚努斯山隘', battleName: '曼利亚努斯山隘战役',
         lat: 41.35,
         lng: -1.64,
         scriptYear: -180,
@@ -936,7 +980,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_aoluosikepa',
-        name: '奥罗斯科帕战役',
+        name: '奥罗斯科帕', battleName: '奥罗斯科帕战役',
         lat: 36.45,
         lng: 9.25,
         scriptYear: -150,
@@ -944,7 +988,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_telibola',
-        name: '特里博拉山谷战役',
+        name: '特里博拉山谷', battleName: '特里博拉山谷战役',
         lat: 36.65,
         lng: -5.15,
         scriptYear: -147,
@@ -960,7 +1004,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_youguliting',
-        name: '右谷蠡王庭之战',
+        name: '右谷蠡王庭', battleName: '右谷蠡王庭之战',
         lat: 46.8,
         lng: 91.8,
         scriptYear: -71,
@@ -970,7 +1014,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     // ── 编年史主线野战战场 · 第 2 批（63 处，前 45—1771 年；距所有据点均 > 50 km，不画路） ──
     {
         id: 'bf_muda',
-        name: '穆达会战',
+        name: '穆达', battleName: '穆达会战',
         lat: 37.35,
         lng: -5.22,
         scriptYear: -45,
@@ -978,7 +1022,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_qiliqiya_shanmen',
-        name: '奇里乞亚山门之战',
+        name: '奇里乞亚山门', battleName: '奇里乞亚山门之战',
         lat: 37.319,
         lng: 34.789,
         scriptYear: -39,
@@ -986,7 +1030,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_jiyabulusi',
-        name: '基亚布鲁斯河之战',
+        name: '基亚布鲁斯河', battleName: '基亚布鲁斯河之战',
         lat: 43.806,
         lng: 23.524,
         scriptYear: -29,
@@ -994,7 +1038,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_kamonika',
-        name: '卡莫尼卡河谷战役',
+        name: '卡莫尼卡河谷', battleName: '卡莫尼卡河谷战役',
         lat: 45.943,
         lng: 10.273,
         scriptYear: -20,
@@ -1002,7 +1046,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_leidiya_bodeng',
-        name: '雷蒂亚战役',
+        name: '雷蒂亚', battleName: '雷蒂亚战役',
         lat: 47.503,
         lng: 9.747,
         scriptYear: -15,
@@ -1010,7 +1054,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_aerbaluo',
-        name: '阿尔巴洛峡谷战役',
+        name: '阿尔巴洛峡谷', battleName: '阿尔巴洛峡谷战役',
         lat: 51.621,
         lng: 7.632,
         scriptYear: -11,
@@ -1018,7 +1062,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_woerkaiya',
-        name: '沃尔凯亚沼泽会战',
+        name: '沃尔凯亚沼泽', battleName: '沃尔凯亚沼泽会战',
         lat: 45.288,
         lng: 18.805,
         scriptYear: 7,
@@ -1026,7 +1070,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_tiaodunbao',
-        name: '条顿堡森林战役',
+        name: '条顿堡森林', battleName: '条顿堡森林战役',
         lat: 52.407,
         lng: 8.13,
         scriptYear: 9,
@@ -1034,7 +1078,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_yidisitawisu',
-        name: '伊迪斯塔维索平原会战',
+        name: '伊迪斯塔维索平原', battleName: '伊迪斯塔维索平原会战',
         lat: 52.215,
         lng: 9.011,
         scriptYear: 16,
@@ -1042,7 +1086,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_yinshan_beiyuan',
-        name: '漠南破北庭之战',
+        name: '左贤王庭', battleName: '漠南破北庭之战',
         lat: 42.35,
         lng: 107.8,
         scriptYear: 49,
@@ -1050,7 +1094,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_puleihai_beisai',
-        name: '蒲类海北塞之战',
+        name: '蒲类海北塞', battleName: '蒲类海北塞之战',
         lat: 44.2576,
         lng: 93.3554,
         scriptYear: 93,
@@ -1058,7 +1102,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_zhuoxieshan',
-        name: '涿邪山之战',
+        name: '涿邪山', battleName: '涿邪山之战',
         lat: 44.2493,
         lng: 101.9713,
         scriptYear: 94,
@@ -1066,7 +1110,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_jishishan',
-        name: '积石山之战',
+        name: '积石山', battleName: '积石山之战',
         lat: 35.753,
         lng: 102.0744,
         scriptYear: 160,
@@ -1074,7 +1118,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_beidi_saiwai',
-        name: '北地塞外之战',
+        name: '北地塞外', battleName: '北地塞外之战',
         lat: 38.7886,
         lng: 107.4362,
         scriptYear: 174,
@@ -1082,7 +1126,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_tanhanshan_nan',
-        name: '塞外三路征鲜卑之战',
+        name: '弹汗山南', battleName: '塞外三路征鲜卑之战',
         lat: 41.7252,
         lng: 113.7012,
         scriptYear: 177,
@@ -1090,7 +1134,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_cangting',
-        name: '仓亭之战',
+        name: '仓亭', battleName: '仓亭之战',
         lat: 35.98,
         lng: 115.65,
         scriptYear: 201,
@@ -1098,7 +1142,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_wanhudui',
-        name: '万斛堆之战',
+        name: '万斛堆', battleName: '万斛堆之战',
         lat: 36.52,
         lng: 105.85,
         scriptYear: 270,
@@ -1106,7 +1150,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_canhebei',
-        name: '参合陂之战',
+        name: '参合陂', battleName: '参合陂之战',
         lat: 40.48,
         lng: 112.56,
         scriptYear: 395,
@@ -1114,7 +1158,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_neidaao',
-        name: '内达奥河之战',
+        name: '内达奥河', battleName: '内达奥河之战',
         lat: 45.12,
         lng: 19.22,
         scriptYear: 454,
@@ -1122,7 +1166,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_chengfengling',
-        name: '青海承风岭之战',
+        name: '青海承风岭', battleName: '青海承风岭之战',
         lat: 36.68,
         lng: 100.85,
         scriptYear: 678,
@@ -1130,7 +1174,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_dushan',
-        name: '都山之战',
+        name: '都山', battleName: '都山之战',
         lat: 40.42,
         lng: 118.6,
         scriptYear: 733,
@@ -1138,7 +1182,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_qinghaihu_yuhai',
-        name: '青海湖破吐蕃会战',
+        name: '青海湖', battleName: '青海湖破吐蕃会战',
         lat: 36.9862,
         lng: 100.6144,
         scriptYear: 694,
@@ -1146,7 +1190,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_saheneishan',
-        name: '萨河内山之战',
+        name: '萨河内山', battleName: '萨河内山之战',
         lat: 42.5,
         lng: 109.5,
         scriptYear: 745,
@@ -1154,7 +1198,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_yisaikehu',
-        name: '伊塞克湖之战',
+        name: '伊塞克湖', battleName: '伊塞克湖之战',
         lat: 42.6,
         lng: 78.1,
         scriptYear: 689,
@@ -1162,7 +1206,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_daluosi',
-        name: '怛罗斯之战',
+        name: '怛罗斯', battleName: '怛罗斯之战',
         lat: 42.52,
         lng: 72.24,
         scriptYear: 751,
@@ -1170,7 +1214,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_hazehe',
-        name: '哈泽河之战',
+        name: '哈泽河', battleName: '哈泽河之战',
         lat: 52.279,
         lng: 8.047,
         scriptYear: 783,
@@ -1178,7 +1222,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_buertudizuosi',
-        name: '布尔图迪佐斯战役',
+        name: '布尔图迪佐斯', battleName: '布尔图迪佐斯战役',
         lat: 41.432,
         lng: 27.093,
         scriptYear: 814,
@@ -1186,7 +1230,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_aidingdun',
-        name: '埃丁顿战役',
+        name: '埃丁顿', battleName: '埃丁顿战役',
         lat: 51.278,
         lng: -2.105,
         scriptYear: 878,
@@ -1194,7 +1238,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_liangtianbei',
-        name: '梁田陂之战',
+        name: '梁田陂', battleName: '梁田陂之战',
         lat: 34.502,
         lng: 109.512,
         scriptYear: 883,
@@ -1202,7 +1246,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_liyade',
-        name: '里亚德之战',
+        name: '里亚德', battleName: '里亚德之战',
         lat: 51.35,
         lng: 11.99,
         scriptYear: 933,
@@ -1210,7 +1254,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_guizhou',
-        name: '龟州之战',
+        name: '龟州', battleName: '龟州之战',
         lat: 39.981,
         lng: 125.253,
         scriptYear: 1019,
@@ -1218,7 +1262,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_dingchuanzhai',
-        name: '定川寨之战',
+        name: '定川寨', battleName: '定川寨之战',
         lat: 36.185,
         lng: 106.095,
         scriptYear: 168,
@@ -1226,7 +1270,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_dandannakan',
-        name: '丹丹纳坎之战',
+        name: '丹丹纳坎', battleName: '丹丹纳坎之战',
         lat: 37.392,
         lng: 61.348,
         scriptYear: 1040,
@@ -1234,7 +1278,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_hubudagang',
-        name: '护步达冈之战',
+        name: '护步达冈', battleName: '护步达冈之战',
         lat: 45.12,
         lng: 126.55,
         scriptYear: 1115,
@@ -1242,7 +1286,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_hamajiao',
-        name: '哈马角之战',
+        name: '哈马角', battleName: '哈马角之战',
         lat: 35.215,
         lng: 36.762,
         scriptYear: 1175,
@@ -1250,7 +1294,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_wolizhahe',
-        name: '斡里札河之战',
+        name: '斡里札河', battleName: '斡里札河之战',
         lat: 49.35,
         lng: 114.82,
         scriptYear: 1196,
@@ -1258,7 +1302,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_kanmulianhe',
-        name: '刊木连河之战',
+        name: '刊木连河', battleName: '刊木连河之战',
         lat: 50.12,
         lng: 119.38,
         scriptYear: 1201,
@@ -1266,7 +1310,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_ximutunaoer',
-        name: '昔木土脑儿之战',
+        name: '昔木土脑儿', battleName: '昔木土脑儿之战',
         lat: 46.6737,
         lng: 113.302,
         scriptYear: 1261,
@@ -1274,7 +1318,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_moerlai',
-        name: '莫尔莱战役',
+        name: '莫尔莱', battleName: '莫尔莱战役',
         lat: 48.578,
         lng: -3.828,
         scriptYear: 1342,
@@ -1282,7 +1326,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_aobeiluoshi',
-        name: '奥贝罗什战役',
+        name: '奥贝罗什', battleName: '奥贝罗什战役',
         lat: 45.1911,
         lng: 0.7334,
         scriptYear: 1345,
@@ -1290,7 +1334,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_lünalongre',
-        name: '吕纳隆热战役',
+        name: '吕纳隆热', battleName: '吕纳隆热战役',
         lat: 46.048,
         lng: 0.145,
         scriptYear: 1349,
@@ -1298,7 +1342,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_puwajie',
-        name: '普瓦捷会战',
+        name: '普瓦捷', battleName: '普瓦捷会战',
         lat: 46.533,
         lng: 0.404,
         scriptYear: 1356,
@@ -1306,7 +1350,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_kulikowo',
-        name: '库利科沃之战',
+        name: '库利科沃', battleName: '库利科沃之战',
         lat: 53.619,
         lng: 38.67,
         scriptYear: 1380,
@@ -1314,7 +1358,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_dierci_kesuowo',
-        name: '第二次科索沃之战',
+        name: '科索沃', battleName: '第二次科索沃之战',
         lat: 42.633,
         lng: 21.117,
         scriptYear: 1448,
@@ -1322,7 +1366,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_wasiluyi',
-        name: '瓦斯卢伊之战',
+        name: '瓦斯卢伊', battleName: '瓦斯卢伊之战',
         lat: 46.633,
         lng: 27.733,
         scriptYear: 1475,
@@ -1330,7 +1374,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_kalabahe',
-        name: '卡拉巴赫之战',
+        name: '卡拉巴赫', battleName: '卡拉巴赫之战',
         lat: 39.9599,
         lng: 46.9433,
         scriptYear: 1469,
@@ -1338,7 +1382,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_hongyanchi',
-        name: '红盐池之战',
+        name: '红盐池', battleName: '红盐池之战',
         lat: 38.6071,
         lng: 108.8014,
         scriptYear: 1473,
@@ -1346,7 +1390,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_shaluer',
-        name: '沙鲁尔之战',
+        name: '沙鲁尔', battleName: '沙鲁尔之战',
         lat: 39.553,
         lng: 44.98,
         scriptYear: 1501,
@@ -1354,7 +1398,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_kahamaka',
-        name: '卡哈马卡之战',
+        name: '卡哈马卡', battleName: '卡哈马卡之战',
         lat: -7.157,
         lng: -78.517,
         scriptYear: 1532,
@@ -1362,7 +1406,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_aobieerting',
-        name: '奥别尔廷之战',
+        name: '奥别尔廷', battleName: '奥别尔廷之战',
         lat: 48.7813,
         lng: 25.2769,
         scriptYear: 1531,
@@ -1370,7 +1414,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_keersun',
-        name: '科尔孙之战',
+        name: '科尔孙', battleName: '科尔孙之战',
         lat: 49.436,
         lng: 31.17,
         scriptYear: 1648,
@@ -1378,7 +1422,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_zibolifu',
-        name: '兹博里夫之战',
+        name: '兹博里夫', battleName: '兹博里夫之战',
         lat: 49.695,
         lng: 25.134,
         scriptYear: 1649,
@@ -1386,7 +1430,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_bielesiteqike',
-        name: '别列斯特奇科会战',
+        name: '别列斯特奇科', battleName: '别列斯特奇科会战',
         lat: 50.4218,
         lng: 25.7248,
         scriptYear: 1651,
@@ -1394,7 +1438,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_shenggeda',
-        name: '圣哥达会战',
+        name: '圣哥达', battleName: '圣哥达会战',
         lat: 47.0844,
         lng: 15.971,
         scriptYear: 1664,
@@ -1402,7 +1446,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_salaihate',
-        name: '萨莱哈特之战',
+        name: '萨莱哈特', battleName: '萨莱哈特之战',
         lat: 26.182,
         lng: 91.674,
         scriptYear: 1671,
@@ -1410,7 +1454,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_chaidamu',
-        name: '青海柴达木之战',
+        name: '青海柴达木', battleName: '青海柴达木之战',
         lat: 36.9491,
         lng: 95.3887,
         scriptYear: 1724,
@@ -1418,7 +1462,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_hetongbo',
-        name: '和通泊之战',
+        name: '和通泊', battleName: '和通泊之战',
         lat: 48.4948,
         lng: 88.5883,
         scriptYear: 1731,
@@ -1426,7 +1470,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_gedengshan',
-        name: '格登山之战',
+        name: '格登山', battleName: '格登山之战',
         lat: 43.165,
         lng: 80.32,
         scriptYear: 1755,
@@ -1434,7 +1478,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_manjie_xiaomengyu',
-        name: '蛮结小猛育之战',
+        name: '蛮结小猛育', battleName: '蛮结小猛育之战',
         lat: 22.615,
         lng: 97.432,
         scriptYear: 1768,
@@ -1442,7 +1486,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_tuerhute_donggui',
-        name: '土尔扈特东归战役',
+        name: '巴尔喀什湖西', battleName: '土尔扈特东归战役',
         lat: 46.1424,
         lng: 73.0962,
         scriptYear: 1771,
@@ -1452,7 +1496,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     // ── 第一幕补齐：> 25 km 著名独立战场（2026-11-22 主人定 25 km 口径） ──
     {
         id: 'bf_pasaerjiade',
-        name: '帕萨尔加德之战',
+        name: '帕萨尔加德', battleName: '帕萨尔加德之战',
         lat: 30.194,
         lng: 53.167,
         scriptYear: -550,
@@ -1460,7 +1504,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_ebisi',
-        name: '俄庇斯河岸会战',
+        name: '俄庇斯河岸', battleName: '俄庇斯河岸会战',
         lat: 33.18,
         lng: 44.7,
         scriptYear: -539,
@@ -1468,7 +1512,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_malasong',
-        name: '马拉松之战',
+        name: '马拉松', battleName: '马拉松之战',
         lat: 38.12,
         lng: 23.97,
         scriptYear: -490,
@@ -1478,7 +1522,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_wenquanguan',
-        name: '温泉关之战',
+        name: '温泉关', battleName: '温泉关之战',
         lat: 38.797,
         lng: 22.537,
         scriptYear: -480,
@@ -1486,7 +1530,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_youbeiya',
-        name: '优卑亚战役',
+        name: '优卑亚', battleName: '优卑亚战役',
         lat: 38.4633,
         lng: 23.5947,
         scriptYear: -446,
@@ -1494,7 +1538,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_kunakesa',
-        name: '库纳克萨战役',
+        name: '库纳克萨', battleName: '库纳克萨战役',
         lat: 33.32,
         lng: 44.07,
         scriptYear: -401,
@@ -1502,7 +1546,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_kentelitesi',
-        name: '亚美尼亚高原战役',
+        name: '亚美尼亚高原', battleName: '亚美尼亚高原战役',
         lat: 38.0,
         lng: 41.9,
         scriptYear: -400,
@@ -1510,7 +1554,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_ailigong',
-        name: '埃里贡河谷会战',
+        name: '埃里贡河谷', battleName: '埃里贡河谷会战',
         lat: 40.9491,
         lng: 21.4007,
         scriptYear: -358,
@@ -1518,7 +1562,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_kaluoniya',
-        name: '喀罗尼亚会战',
+        name: '喀罗尼亚', battleName: '喀罗尼亚会战',
         lat: 38.495,
         lng: 22.842,
         scriptYear: -338,
@@ -1526,7 +1570,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_changping',
-        name: '长平之战',
+        name: '长平', battleName: '长平之战',
         lat: 35.84,
         lng: 112.92,
         scriptYear: -260,
@@ -1536,7 +1580,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_dongyang',
-        name: '东阳之战',
+        name: '东阳', battleName: '东阳之战',
         lat: 36.75,
         lng: 114.95,
         scriptYear: -228,
@@ -1544,7 +1588,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_yishui',
-        name: '易水之战',
+        name: '易水', battleName: '易水之战',
         lat: 39.346,
         lng: 115.534,
         scriptYear: -227,
@@ -1552,7 +1596,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_yunzhong_300',
-        name: '云中之战',
+        name: '云中', battleName: '云中之战',
         lat: 40.511,
         lng: 111.332,
         scriptYear: -300,
@@ -1560,7 +1604,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_chengfu',
-        name: '城父之战',
+        name: '城父', battleName: '城父之战',
         lat: 33.636,
         lng: 115.978,
         scriptYear: -225,
@@ -1568,16 +1612,16 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_quyi',
-        name: '曲逆之战',
+        name: '权', battleName: '权之战',
         lat: 38.84,
         lng: 115.13,
-        scriptYear: -197,
-        note: '编年史 evt_0384 汉平陈豨·曲逆之战（汉高帝十一年冬，游戏排前197年冬。刘邦在邯郸督师，郭蒙与齐将出击。《史记·高祖本纪》《汉书·高帝纪》）。曲逆为中山国邑（今河北顺平）。距现有据点最近约 30.5 km，超过 25 km，沿用既有独立战场与道路。',
+        scriptYear: -296,
+        note: '2026-12-14 主人令「优先早事件」：本点改为前296年权之战（燕齐战于权，今河北完县西北，《战国军事史》），距此约8km；id 保留 bf_quyi 因道路已连。后来的曲逆之战沿用本点。原注：编年史 evt_0384 汉平陈豨·曲逆之战（汉高帝十一年冬，游戏排前197年冬。刘邦在邯郸督师，郭蒙与齐将出击。《史记·高祖本纪》《汉书·高帝纪》）。曲逆为中山国邑（今河北顺平）。距现有据点最近约 30.5 km，超过 25 km，沿用既有独立战场与道路。',
     },
     // ── 2026-11-26 UU 九幕 v3：补入场战场（不画路，待主人手画）；莫希挂 bf_cam4_6、第三次帕尼帕特挂 bf_incam1_4（同地旧点已有路，CC 删重复新点）──
     {
         id: 'bf_xijihe',
-        name: '锡季河之战',
+        name: '锡季河', battleName: '锡季河之战',
         lat: 57.9465,
         lng: 38.2201,
         scriptYear: 1238,
@@ -1608,8 +1652,8 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         name: '燕然山',
         lat: 46.276728,
         lng: 102.801819,
-        scriptYear: 89,
-        note: 'UU16：由无人之地据点改战场点；坐标照旧。 scriptYear=89。',
+        scriptYear: -90,
+        note: 'UU16：由无人之地据点改战场点；坐标照旧。CC 2026-12-13：史书首见是前90年李广利燕然山之战（汉书），scriptYear 由 89 改 -90。',
     },
     // ── UU16 无人之地改战场：稽落山 ──
     {
@@ -1790,6 +1834,188 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         lng: 102.631531,
         scriptYear: -119,
         note: 'UU16：由无人之地据点改战场点；坐标照旧。 scriptYear=-119（推算）。 青岭为匈奴牙帐所在，汉军首次深入单于牙帐区域是前119年漠北决战；−129无据',
+    },
+    {
+        id: 'bf_heyunbei',
+        name: '河云北',
+        lat: 49.0,
+        lng: 93.2,
+        scriptYear: 90,
+        note: '编年史 new_3_0005 河云北之战（90，南匈奴师子 vs 北匈奴）。吉尔吉斯湖西南，距最近据点乌布萨泊约 135 km。不画路。',
+    },
+    {
+        id: 'bf_pingxiang',
+        name: '平襄',
+        lat: 35.3736,
+        lng: 105.0275,
+        scriptYear: 108,
+        note: '编年史 evt_0709 平襄先零羌大破任尚之战（108，先零 vs 汉）。距最近据点襄武约 60 km。不画路。',
+    },
+    {
+        id: 'bf_yanjin',
+        name: '延津',
+        lat: 35.15,
+        lng: 114.19,
+        scriptYear: 200,
+        note: '编年史 evt_0809a 延津之战（200，文丑 vs 曹操）。今河南延津，距最近据点开封约 40 km。不画路。',
+    },
+    {
+        id: 'bf_wuchao',
+        name: '乌巢',
+        lat: 35.04,
+        lng: 114.42,
+        scriptYear: 200,
+        note: '编年史 evt_0810a 乌巢之战（200，曹操夜袭淳于琼）。封丘西乌巢泽，距最近据点开封约 29 km。不画路。',
+    },
+    {
+        id: 'bf_licheng',
+        name: '离城',
+        battleName: '舒鸠之战',
+        lat: 31.57,
+        lng: 117.07,
+        scriptYear: -548,
+        note: '舒鸠之战（前548，楚攻、吴守，野战）。历代 02战国秦朝战争史.txt 第641行：楚军与吴救兵遇于离城，今安徽舒城县西北三十五里；坐标按此估算。距最近城据点合肥约 31.7 km（>25 km），25 km 内无其他战场。不画路。',
+    },
+    {
+        id: 'bf_zuili',
+        name: '槜李', battleName: '槜李之战',
+        lat: 30.52,
+        lng: 120.48,
+        scriptYear: -496,
+        note: '槜李之战（前496）。今浙江嘉兴县西南七十里（坐标估算）；吴乘丧伐越，越御吴于槜李。出处：史料/01秦朝/02战国秦朝战争史.txt。距嘉兴约37km>25km、25km内无其他据点。不画路。',
+    },
+    {
+        id: 'bf_fujiao',
+        name: '夫椒', battleName: '夫椒之战',
+        lat: 31.15,
+        lng: 120.25,
+        scriptYear: -494,
+        note: '夫椒之战（前494）。今江苏吴县西八十里太湖中；越攻吴，舟师交战（海战属野战）。出处：史料/01秦朝/02战国秦朝战争史.txt。距最近城据点>25km、25km内无其他战场（2026-12-14 主人令添加）。不画路。',
+    },
+    {
+        id: 'bf_langya_sea', name: '琅邪', battleName: '吴舟师攻齐之战',
+        lat: 35.764625, lng: 119.803134, scriptYear: -485,
+        note: '《左传》哀公十年记自海入齐，战场标记取原估位在游戏路线上的交战点，距石臼岛约44.6公里。',
+    },
+    {
+        id: 'bf_diaoyin',
+        name: '雕阴', battleName: '雕阴之战',
+        lat: 36.1,
+        lng: 109.37,
+        scriptYear: -330,
+        note: '雕阴之战（前330）。今陕西鄜县北。出处：史料/01秦朝/03战国军事史.txt。距最近城据点>25km、25km内无其他战场（2026-12-14 主人令添加）。不画路。',
+    },
+    {
+        id: 'bf_jiameng',
+        name: '葭萌', battleName: '葭萌之战',
+        lat: 32.32,
+        lng: 105.95,
+        scriptYear: -316,
+        note: '葭萌之战（前316）。今四川剑阁县东北；秦灭蜀。出处：史料/01秦朝/02战国秦朝战争史.txt。距最近城据点>25km、25km内无其他战场（2026-12-14 主人令添加）。不画路。',
+    },
+    {
+        id: 'bf_lantian',
+        name: '蓝田', battleName: '蓝田之战',
+        lat: 34.15,
+        lng: 109.32,
+        scriptYear: -312,
+        note: '蓝田之战（前312）。今陕西蓝田县。出处：史料/01秦朝/03战国军事史.txt。距最近城据点>25km、25km内无其他战场（2026-12-14 主人令添加）。不画路。',
+    },
+    {
+        id: 'bf_chuisha',
+        name: '垂沙', battleName: '垂沙之战',
+        lat: 32.68,
+        lng: 112.75,
+        scriptYear: -301,
+        note: '垂沙之战（前301）。今河南唐河县西。出处：史料/01秦朝/03战国军事史.txt。距最近城据点>25km、25km内无其他战场（2026-12-14 主人令添加）。不画路。',
+    },
+    {
+        id: 'bf_hao',
+        name: '鄗', battleName: '鄗之战',
+        lat: 37.53,
+        lng: 114.69,
+        scriptYear: -251,
+        note: '鄗之战（前251）。今河北柏乡北；燕攻赵。出处：史料/01秦朝/02战国秦朝战争史.txt。距最近城据点>25km、25km内无其他战场（2026-12-14 主人令添加）。不画路。',
+    },
+    {
+        id: 'bf_hewai',
+        name: '河外', battleName: '河外之战',
+        lat: 34.75,
+        lng: 113.65,
+        scriptYear: -247,
+        note: '河外之战（前247）。魏河外（黄河以南）；坐标估算。出处：史料/01秦朝/02战国秦朝战争史.txt。距最近城据点>25km、25km内无其他战场（2026-12-14 主人令添加）。不画路。',
+    },
+    {
+        id: 'bf_henandi',
+        name: '河南地', battleName: '河南地之战',
+        lat: 39.6,
+        lng: 109.8,
+        scriptYear: -215,
+        note: '河南地之战（前215）。今内蒙古伊克昭盟一带；蒙恬北击匈奴；坐标估算。出处：史料/01秦朝/02战国秦朝战争史.txt。距最近城据点>25km、25km内无其他战场（2026-12-14 主人令添加）。不画路。',
+    },
+    {
+        id: 'bf_donga',
+        name: '东阿', battleName: '东阿之战',
+        lat: 36.2,
+        lng: 116.1,
+        scriptYear: -208,
+        note: '东阿之战（前208）。今山东谷城县之阿城镇。出处：史料/01秦朝/02战国秦朝战争史.txt。距最近城据点>25km、25km内无其他战场（2026-12-14 主人令添加）。不画路。',
+    },
+    {
+        id: 'bf_luhunrong',
+        name: '陆浑',
+        lat: 34.2,
+        lng: 112.1,
+        scriptYear: -525,
+        note: '编年史 evt_0027 晋灭陆浑之战（-525）。陆浑戎居地，今河南嵩县东北，距最近据点洛阳约 57 km。不画路（CC 12-13）。',
+    },
+    {
+        id: 'bf_yiqu',
+        name: '义渠',
+        lat: 35.55,
+        lng: 107.92,
+        scriptYear: -444,
+        note: '编年史 evt_0114 义渠之战（-444）。义渠国都，今甘肃宁县西北，距最近据点合水约 51 km。不画路（CC 12-13）。',
+    },
+    {
+        id: 'bf_guiling',
+        name: '桂陵',
+        lat: 35.25,
+        lng: 114.62,
+        scriptYear: -353,
+        note: '编年史 evt_0205 桂陵之战（-353）。桂陵，今河南长垣西北，距最近据点朝歌约 56 km。不画路（CC 12-13）。',
+    },
+    {
+        id: 'bf_yuechengling',
+        name: '越城岭',
+        lat: 25.85,
+        lng: 110.75,
+        scriptYear: -218,
+        note: '编年史 evt_0352 越城岭之战（-218）。越城岭，今广西兴安、全州之间，距最近据点始安约 79 km。不画路（CC 12-13）。',
+    },
+    {
+        id: 'bf_lintao',
+        name: '临洮',
+        lat: 34.4332,
+        lng: 104.0706,
+        scriptYear: 97,
+        note: '编年史 evt_0698 临洮之战（97）。临洮，今甘肃岷县，距最近据点襄武约 84 km。不画路（CC 12-13）。',
+    },
+    {
+        id: 'bf_bowang',
+        name: '博望',
+        lat: 33.16,
+        lng: 112.78,
+        scriptYear: 202,
+        note: '编年史 evt_0812 博望坡之战（202，刘备设伏夏侯惇）。今方城博望，距最近据点宛城约 33 km。不画路。',
+    },
+    {
+        id: 'bf_dingjunshan',
+        name: '定军山',
+        lat: 33.058,
+        lng: 106.666,
+        scriptYear: 219,
+        note: '编年史 evt_0831 定军山之战（219，黄忠斩夏侯渊）。汉中定军山，距最近据点南郑约 33 km。不画路。',
     },
 ];
 
@@ -1993,7 +2219,8 @@ const BATTLE_ZHIZHAN_IDS = new Set<string>([
 ]);
 
 /** 战略地图标牌 / 任务标题用的战役名（绝不出现「战场」二字） */
-export function battlefieldBattleName(bf: { id: string; name: string }): string {
+export function battlefieldBattleName(bf: { id: string; name: string; battleName?: string }): string {
+    if (bf.battleName) return bf.battleName;
     const name = String(bf?.name ?? '').trim();
     if (!name) return '历史战役';
     if (/(之战|战役|之役|围城战|会战)$/.test(name)) return name;

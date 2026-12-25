@@ -34,7 +34,7 @@ import { roadRegistry } from '../roads/RoadRegistry';
 import { RebellionSystem } from '../systems/RebellionSystem';
 import { initializeTradeTrafficLayer } from '../map/TradeTrafficLayer'; // [2026-08-31] 战略地图商贸交通层
 import { initializeAnimalAmbientLayer } from '../map/AnimalAmbientLayer'; // [2026-08-31] 战略地图野生动物生态层
-import { initializeCityLifeAmbientLayer, setCityLifePresenceFilter } from '../map/CityLifeAmbientLayer'; // [2026-10-26] 战略地图 67 文化据点民生生态层
+import { initializeCityLifeAmbientLayer, setCityLifePresenceFilter } from '../map/CityLifeAmbientLayer'; // 据点民生层：港口、炉火 ZOOM 9 起，生产方式 ZOOM 11 起
 
 // [NEW] Visual Renderers
 import { GameUIManager } from './GameUIManager';
@@ -52,10 +52,10 @@ import { Army } from '../legion/Army';
 import { setDefeatCooldownTimeSource } from '../legion/DefeatCooldown';
 import { PerformanceMonitor } from '../debug/PerformanceMonitor'; // [PERF]
 import { CameraFollowUI } from '../ui/CameraFollowUI'; // [NEW] 军团跟随视角
-import { ZoomController } from './ZoomController'; // 自动缩放控制
 import { GarrisonCityZoom } from './GarrisonCityZoom'; // 停驻放大据点
 import { ZoomPerfProbe } from '../debug/ZoomPerfProbe'; // 缩放卡顿自动采样（仅 DEV）
 import { StreamModeToggle } from '../ui/StreamModeToggle'; // 直播模式（隐藏开发 UI）
+import { CinemaMode } from '../ui/CinemaMode'; // 纯净电影摄影模式（?cinema=1 或 H 键）
 import { initUnattendedStream, isQuickBattleMode } from './UnattendedStream'; // 无人值守直播（?stream=1）
 import { GameSaveManager } from './GameSaveManager'; // 世界存档（跨天续摊）
 // [2026-09-05 玩家] 乱入者：单骑 / 据点任务 / 面板 / 战术模式操控
@@ -76,12 +76,16 @@ import { wireGameAppCombatUiHooks, wireGeneralSkillCombat } from './boot/GameApp
 import { handleGameAppCityEditorSave, loadGameAppCityData } from './boot/GameAppCityLoader';
 import { setupGameAppMapListeners } from './boot/GameAppMapListeners';
 import { syncCityFoundedTypes } from '../events/cityFoundedTypeSync';
+import { paintedEraStage } from '../map/paintedCities';
 import { refreshEraFactionDisplays, isFactionIdle } from '../data/eraFactionDisplay';
 import { syncCentenarianGeneralOwners, resetCentenarianGeneralOwnersForYearJump } from '../events/centenarianGeneralOwnersSync';
 import { setCentenarianYearProvider, setActiveLegionGeneralChecker, setGameModeProvider, setFirstBattleStatusProvider, isGeneralOnStage, getGameMode } from '../data/generalOnStage';
 import { getGeneralFirstBattle, isFirstBattleDoneForBattle } from '../data/GeneralFirstBattles';
 import { getCityAnchoredGenerals } from '../data/CityGeneralBridge';
-import { chronicleOwnershipAt, firstChronicleEvent, isChronicleActive, onChronicleEventConcluded, startChronicle } from '../data/chronicle/ChronicleDirector';
+import { chronicleOwnershipAt, firstChronicleEvent, isChronicleActive, onChronicleEventConcluded, startChronicle, stopChronicle } from '../data/chronicle/ChronicleDirector';
+import { loadWorldMarchLandMask } from '../data/chronicle/WorldMarchRoutes';
+import { onWorldSimSeason, seekWorldSimToYear, startWorldSim, stopWorldSim, tickWorldSim } from '../data/chronicle/ChronicleWorldSim';
+import { installChangping, isChangpingDemo, previewChangpingMap } from '../ui/ChangpingViewer';
 import { cityExistsInYear } from '../events/cityInYear';
 import { armChronicleOpening, releaseChronicleOpeningBootHold } from '../data/chronicle/ChronicleOpening';
 import { setWonderGateYearProvider } from '../data/wonderFoundedYears';
@@ -93,6 +97,7 @@ import { syncMeleeRandomOwners } from '../events/meleeRandomOwners';
 import { clearAllFieldDefeats } from '../legion/FieldDefeatRecord';
 import { setCityOwnerProvider, getFactionIdOfGeneral } from '../data/FactionGenerals';
 import { isBlankRebelFaction } from '../data/RebelFaction';
+import { setBattleLook, battleLookOn } from '../ui/scene13/Scene13BattleLook';
 import { ViewerLivePanel } from '../live/ViewerLivePanel';
 import { YouTubeOfficialBridge } from '../live/YouTubeOfficialBridge';
 import {
@@ -110,8 +115,7 @@ import {
 export { STARTING_CAPITALS } from '../data/StartingCapitals';
 
 /** 编年史开局「离主将据点约 200 公里」的兜底距离（路网找不到远城时用）
- *  ⚠️ [2026-11-14 主人令「把人物起始位置设计到君士坦丁堡」] 历史模式开局已固定出生在君士坦丁堡
- *  （`PLAYER_START_CITY_ID`），下面这两条「按赶路时长挑城」的口径不再是开局路径。 */
+ * 历史模式优先使用 PLAYER_START_CITY_ID。 */
 const CHRONICLE_SPAWN_DIST_DEG = 1.8;
 /** 🔴 [2026-11-13 主人令「人物起始位置和第一个人物地点放远一点」「30 秒左右移动到武将处」] 开局沿陆路约走这么多秒才到第一位主将 */
 const CHRONICLE_SPAWN_TRAVEL_SEC = 30;
@@ -161,7 +165,7 @@ export class GameApp {
     public brawlFeedPanel!: BrawlFeedPanel; // 军情播报经 window.game 调用
     public roadRenderer!: SimpleVectorRoadRenderer;
     public cameraFollowUI!: CameraFollowUI; // [NEW] 军团跟随视角
-    public zoomController!: ZoomController; // 自动缩放（规则见 ZoomController 文件头）
+    public autoFollowEnabled = true;
     public garrisonCityZoom!: GarrisonCityZoom; // 跟拍军团停驻据点时放大据点（见 GarrisonCityZoom 文件头）
     public tacticalModeEnabled: boolean = true; // 是否进入战术模式（zoom13 微观战斗），调试面板开关
     public audioManager: AudioManager = audioManager;
@@ -203,6 +207,7 @@ export class GameApp {
         try {
             gameLog('startup', 'Game starting...');
             this.perfMonitor.markBootPhase('GameApp.start');
+            const bootFlagAssets = CityAssetManager.prepareBootPlaceholderFlags();
 
             // 开发期整页刷新闸门：必须在 boot **最前面**上报，不能等 boot 走完。
             // [2026-08-10 修·双重启根因] 原挂在 boot 末尾（约 11s 后才发出首次 fresh 上报），
@@ -253,7 +258,7 @@ export class GameApp {
 
             // [OPTIMIZATION-STARTUP] 先出地图+山体，再 await 旗号占位（避免长时间纯黑屏）
             // 开局先加载历史模式出生点一带，避免默认视口的瓦片占用 Worker 和下载连接。
-            const openingCity = import.meta.env.DEV ? CITIES.find((city) => city.id === PLAYER_START_CITY_ID) : undefined;
+            const openingCity = CITIES.find((city) => city.id === PLAYER_START_CITY_ID);
             this.map = new GameMap('map', openingCity
                 ? [openingCity.lat + PLAYER_START_OFFSET.lat, openingCity.lng + PLAYER_START_OFFSET.lng]
                 : undefined);
@@ -273,7 +278,7 @@ export class GameApp {
 
             setLoadingMessage('正在整理旗号…');
             setLoadingProgress(15);
-            await CityAssetManager.seedBootPlaceholderFlags(activeFactions);
+            await CityAssetManager.seedBootPlaceholderFlags(activeFactions, bootFlagAssets);
 
             // 军团贴图延后到首帧之后，避免与旗号 chromaKey 抢主线程
             const tUnitPreload = performance.now();
@@ -298,7 +303,8 @@ export class GameApp {
             // Managers & Systems
             // this.contactEngine ... moved down
             this.timeSystem = new TimeSystem();
-            this.timeSystem.setCalendarFreezeProvider(() => isChronicleActive());
+            // 🔴 [2026-12-10 主人定] 编年史改为日历驱动（15 秒一季 / 1 分钟一年），不再冻结历法
+            this.timeSystem.setCalendarFreezeProvider(() => false);
             // 战败冷却时间源：游戏秒（暂停冻结、倍速加速）
             setDefeatCooldownTimeSource(() => this.timeSystem.getElapsedGameSeconds());
 
@@ -310,11 +316,15 @@ export class GameApp {
                 }
                 // 🔴 [2026-10-20 主人定] 历史模式跨年：不在世武将的势力名字/旗号换当时代的军团名
                 this.syncEraFactionDisplays();
+                this.map.getMacroInfluenceLayer()?.refresh(true);
             });
             this.timeSystem.onSeasonChange((season, year) => {
                 if (this.gameTimeHUD) {
                     this.gameTimeHUD.updateTime(year, season);
                 }
+                // 🔴 [2026-12-10] 全库战略世界推演：到季开火
+                onWorldSimSeason(season as 0 | 1 | 2 | 3, year);
+                this.map.getMacroInfluenceLayer()?.refresh();
             });
             // [FIX] Initial sync for roads (e.g. hide Qin Direct Road in -236)
             this.map.updateTime(this.timeSystem.getYear());
@@ -351,11 +361,6 @@ export class GameApp {
             //    在战场里重画一套必然会与据点走样。
             this.map.getBattlefieldLayer()?.setTerritorySystem(this.cityManager.getTerritorySystem());
             loadGameAppCityData(this);
-            // 叛军旗：画据点前只 await 兜底 1 面，其余 52 面 3s 后后台补满。见 AGENTS.md §10.3
-            // 阶段名别再写「52面」——这一相只装 1 面，历史上多次被误读成「叛军旗在干活」，
-            // 实际它慢是因为 await 续点被别的长任务插队背锅。
-            await CityAssetManager.preloadRebelFlagsForBoot();
-            this.perfMonitor.markBootPhase('叛军旗兜底1面');
             await CityAssetManager.onBootMapReady();
             this.perfMonitor.markBootPhase('视口势力旗染色');
             this.cityManager.bindViewportCitySync();
@@ -389,7 +394,7 @@ export class GameApp {
                     : 'none',
             );
             // 🔴 [2026-11-24 主人定·据点显示规则] 历史模式（编年史主线）按当年游戏年份过 cityExistsInYear：
-            //    据点从「建城年（史书首次提到）与挂此据点武将最早登场年」中更早的那年起才显示，之前整座不画（连名字）。
+            //    据点到了起始年（建城年表）才显示，之前整座不画（连名字）。主人 12-13 定只此一条。
             //    按年份缓存：渲染每帧都会问，逐城查武将登场年太费。
             let visYear = NaN;
             const visCache = new Map<string, boolean>();
@@ -426,10 +431,17 @@ export class GameApp {
             });
             // 🔴 [2026-09-30 主人令「给每个特殊建筑添加一个建好的年代」] 奇观建成年代闸门：按当前年份重画
             this.map.getMonumentLayer()?.syncFoundedYear();
+            // 战场在年份闸门注入前已画过一次（闸门为空＝全显示），注入后按当前年份重画，否则开局未打的战场全露出来
+            this.map.getBattlefieldLayer()?.renderBattlefields();
             this.cityManager.setOnYearOrEditorChange(() => {
                 this.syncCityFoundedTypes();
                 // 历史模式跨年 / 编辑器切换 → 特殊建筑与战场按新建成年份重画
                 this.map.getMonumentLayer()?.syncFoundedYear();
+                this.map.getBattlefieldLayer()?.renderBattlefields();
+            });
+            window.addEventListener('painted-cities-changed', () => {
+                this.cityManager.refreshCityVisibility();
+                this.map.getMonumentLayer()?.refresh();
                 this.map.getBattlefieldLayer()?.renderBattlefields();
             });
             onBattlefieldFought(() => {
@@ -494,23 +506,36 @@ export class GameApp {
 
             this.gameTimeHUD = new GameTimeHUD();
             this.gameTimeHUD.init();
+            // 战略主图宏观势力晕染层（Zoom 5–8）：直接复用 WorldAtlasInfluence，同底图一镜到底
+            this.map.getMacroInfluenceLayer()?.setCityReader(() => (this.cityManager?.getCities() ?? [])
+                .filter((c) => this.cityManager.isCityRenderable(c))
+                .map((c) => {
+                    const idle = isFactionIdle(c.factionId);
+                    return {
+                        id: c.id, lat: c.latitude, lng: c.longitude, type: c.type, name: c.name,
+                        faction: !idle ? this.cityManager.getFactionName(c.factionId) : undefined,
+                        factionId: idle ? undefined : c.factionId,
+                        color: idle ? '#999999' : (HISTORICAL_FACTION_COLORS[c.factionId] ?? this.factionManager?.getFactionColor(c.factionId) ?? '#999999'),
+                    };
+                }));
             // 右上角世界小地图（2026-10-04 主人定）：玩家位置 + 镜头范围框 + 走过的路线，战术模式里隐藏
             // 🔴 [2026-10-05 主人令] 新增两条：① 小地图上加「🧭 线路开关」按钮；② 玩家换军团 → 清空旧轨迹并重新显示线路
             this.worldMiniMap = new WorldMiniMap(
                 this.map.getLeafletMap(),
                 () => this.playerHero?.getPosition() ?? null,
-                () => this.scene13War?.isActive?.() === true || this.battleScene?.isActive?.() === true,
+                () => this.scene13War?.isActive?.() === true || this.battleScene?.isActive?.() === true || this.navalWar?.isActive?.() === true,
                 () => this.cameraFollowUI?.parkCamera(),
                 () => this.playerHero?.getHostLegionId() ?? null,
                 // 🔴 [2026-10-08 主人「小地图是不是可以添加上势力色」] 可见据点 + 当前所属势力的势力色（固定色优先，再读 FactionManager，与旗号染色同口径）
                 // 🔴 [2026-11-24 主人「小地图要保留。只是战略地图不显示」] 历史模式下小地图照旧显示全部据点，不按建城年隐藏
-                () => (this.cityManager?.getCities() ?? [])
-                    .filter((c) => isChronicleActive() || this.cityManager.isCityVisible(c))
+                (atlas = false) => (this.cityManager?.getCities() ?? [])
+                    .filter((c) => atlas ? this.cityManager.isCityRenderable(c) : isChronicleActive() || this.cityManager.isCityVisible(c))
                     .map((c) => {
                         // 🔴 [2026-11-13 主人令] 历史模式：势力此刻无在场武将 → 小地图不涂势力色（与据点旗同口径）
                         const idle = isFactionIdle(c.factionId);
                         return {
-                            id: c.id, lat: c.latitude, lng: c.longitude, type: c.type,
+                            id: c.id, lat: c.latitude, lng: c.longitude, type: c.type, name: c.name,
+                            faction: atlas && !idle ? this.cityManager.getFactionName(c.factionId) : undefined,
                             factionId: idle ? undefined : c.factionId,
                             color: idle ? '#999999' : (HISTORICAL_FACTION_COLORS[c.factionId] ?? this.factionManager?.getFactionColor(c.factionId) ?? '#999999'),
                         };
@@ -521,6 +546,19 @@ export class GameApp {
                     const fid = this.playerHero?.factionId ?? (this.playerHero?.getHostLegion() as any)?.factionId;
                     if (!fid) return null;
                     return HISTORICAL_FACTION_COLORS[fid] ?? this.factionManager?.getFactionColor(fid) ?? null;
+                },
+                {
+                    read: () => ({
+                        year: this.timeSystem.getYear(), season: this.timeSystem.getSeason(),
+                        historical: getGameMode() === 'centenarian',
+                        paused: this.timeSystem.isGamePaused(), speed: this.timeSystem.getSpeed(),
+                    }),
+                    togglePlayback: () => this.gameTimeHUD.togglePlayback(),
+                    toggleSpeed: () => {
+                        this.timeSystem.setSpeed(this.timeSystem.getSpeed() >= 10 ? 1 : 10);
+                        this.playerHUD?.refresh(true);
+                    },
+                    color: id => HISTORICAL_FACTION_COLORS[id] ?? this.factionManager.getFactionColor(id),
                 },
             );
 
@@ -835,39 +873,12 @@ export class GameApp {
             this.cameraFollowUI.update();
 
             // [2026-09-05 玩家] 玩家登场：镜头改为永远跟玩家
+            await loadWorldMarchLandMask().catch(error => console.warn('[世界推演] 海陆掩膜不可用', error));
             this.setupPlayer(legionManager);
 
             StreamModeToggle.init();
+            CinemaMode.init();
             // 🔴 [2026-11-14 主人定「改为一个声音，只用一套默认模式」] 声线切换按钮已停用：全程只有云健一个音色，无可切换
-
-            // 自动缩放（2026-09-01 主人重定，权威说明在 ZoomController 文件头）：
-            //   跟随新军团（首次 / 战败换人）→ 8；战略地图上一开打就按形态切 —— 海战（舰队 vs
-            //   舰队）10、陆地战（含攻城战，一律算陆战）9；战术层 13 期间冻结；战斗结束不再切。
-            this.zoomController = new ZoomController(this.map, () => {
-                const id = this.cameraFollowUI.getFollowedArmyId();
-                if (!id) return null;
-                // [2026-09-05 玩家·二修] 玩家独行时返回**玩家本体**（原来返回 null）。
-                //   返回 null 等于把 ZoomController 的所有规则一起关掉 —— 包括规则 5
-                //   「行军 15 秒 → 陆 9 / 海 10」，主人实测「玩家行军 15 秒 ZOOM 不变」就是它。
-                //   「玩家不许自动缩放」这条只针对**规则 1（跟随新目标 → 8）**，
-                //   现在由下面第四个回调（跟随玩家时为 true）单独关掉，规则 5 照常生效。
-                //   玩家入伍后 getFollowedArmyId 返回所在军团 id，走下面一行取军团，行为不变。
-                if (this.playerHero && id === this.playerHero.id) return this.playerHero.army;
-                return legionManager.getLegionById(id) ?? null;
-            }, () => {
-                // 是否在战斗中：战术模式（zoom13 微观战斗）+ 战略地图区域战（跟随军团参战）
-                if (this.battleScene?.isActive?.()) return true;
-                const followedId = this.cameraFollowUI.getFollowedArmyId();
-                if (!followedId) return false;
-                return this.combatSystem.getActiveBattleFields().some((bf) => !bf.isOver && bf.hasParticipant(followedId));
-            }, () => {
-                // 战术层（13 独立画布）激活期间不参与规则 5：13 自己管镜头
-                return !!this.battleScene?.isActive?.();
-            }, () => {
-                // 跟随玩家时（独行 或 入伍随军都算）：规则 1「跟随新目标 → 8」不缩放，
-                // 镜头交给玩家。⚠️ 只关规则 1 —— 规则 5「行军 15 秒 → 9/10」仍要生效。
-                return this.cameraFollowUI.isFollowingPlayer();
-            });
 
             this.garrisonCityZoom = new GarrisonCityZoom(this.cityManager);
 
@@ -878,7 +889,7 @@ export class GameApp {
             // 世界存档（跨天续摊）：存/读由人主动点，刷新绝不自动读档；自动存档每 10 分钟覆盖当天档。
             this.saveManager = new GameSaveManager(this);
             new SaveLoadUI(this.saveManager).init();
-            this.saveManager.startAutoSave();
+            if (!isChangpingDemo && !previewChangpingMap) this.saveManager.startAutoSave();
             this.map.getLeafletMap().on('dragstart', () => {
                 // [2026-06-23 Fix] 不要自动取消，允许玩家拥有弹性拖拽体验
                 // if (this.cameraFollowUI?.isFollowing()) {
@@ -888,7 +899,8 @@ export class GameApp {
 
             this.exposeGlobals();
 
-            initUnattendedStream(this, this.gameTimeHUD);
+            installChangping(this, () => this.gameTimeHUD.togglePlayback(), id => this.worldMiniMap?.openAtlas(id));
+            if (!isChangpingDemo && !previewChangpingMap) initUnattendedStream(this, this.gameTimeHUD);
 
             setInterval(() => {
                 this.uiManager.update();
@@ -924,10 +936,14 @@ export class GameApp {
      * 按当前年份同步据点城级（剧本模式取事件年份，历史模式取日历年份）。
      * 显示规则（2026-11-24 主人定）：据点从建城年起才在战略地图上显示，之前整座不画（见 chronicleCityVisible）。
      */
+    private paintedStage: number | undefined;
     private syncCityFoundedTypes(): void {
         const mode = this.playerHero?.autoPlan ?? 'centenarian';
         const year = mode === 'centenarian' ? (this.timeSystem?.getYear() ?? null) : null;
-        if (syncCityFoundedTypes(this.cityManager, mode, year)) {
+        // 自己画的据点有早晚两套样貌，跨过某文化换样貌的年份也要重画（只重建样貌变了的那些）
+        const stage = paintedEraStage(year), turned = this.paintedStage !== undefined && this.paintedStage !== stage;
+        this.paintedStage = stage;
+        if (syncCityFoundedTypes(this.cityManager, mode, year) || turned) {
             this.cityManager.refreshCityVisibility();
         }
         syncCityEraDisplayNames(this.cityManager, mode, year);
@@ -958,9 +974,7 @@ export class GameApp {
         const changed = refreshEraFactionDisplays(year);
         const changedSet = new Set(changed);
         const territory = this.cityManager.getTerritorySystem();
-        // 🔴 [2026-11-20 主人「历史模式没有叛军」] 模式切换时无主据点的旗面口径会变
-        //   （乱斗＝叛军随机原素材 `.flag-rebel-*`；历史＝不挂势力色的文化旗帜兜底 `.flag-faction-*`），
-        //   已渲染的 marker 只在换模式时轻量重挂一次 class，跨年不重扫。
+        // 换模式时无主据点轻量重挂一次旗面，跨年不重扫。
         if (this.lastFlagMode !== mode) {
             this.lastFlagMode = mode;
             for (const city of this.cityManager.getCities()) {
@@ -978,7 +992,8 @@ export class GameApp {
     //  🔴 [2026-11-05 主人「直播控将选势力这套模式没必要上传到 mapwar.vercel.app」]
     //     线上构建（PROD）不建弹幕控将三件套；本地开发照旧。
     //     🔴 [2026-12-04] 乱入者已恢复进线上（setupPlayer），否则编年史无法推进。
-    public readonly live: ViewerLive | null = import.meta.env.PROD ? null : new ViewerLive(this);
+    //     🔴 [2026-12-25] 本机的晋级赛直播版（tools/live-server，mode=live）也是打包版，但要接弹幕，照建。
+    public readonly live: ViewerLive | null = import.meta.env.PROD && import.meta.env.MODE !== 'live' ? null : new ViewerLive(this);
     /** 🔴 [2026-10-27] YouTube 单平台：官方聊天流、Super Chat 与持久账务。 */
     private readonly liveLink: YouTubeOfficialBridge | null = this.live ? new YouTubeOfficialBridge(this.live) : null;
     private readonly livePanel: ViewerLivePanel | null = this.live && this.liveLink ? new ViewerLivePanel(this.live, this.liveLink) : null;
@@ -992,7 +1007,7 @@ export class GameApp {
      * 武将登场、时代名旗号、大中城降级、特殊建筑建成年代全部按新年份重算。返回实际跳到的年份。
      */
     private applyChronicleCityOwnership(year: number): void {
-        for (const [cityId, factionId] of chronicleOwnershipAt(year)) {
+        for (const [cityId, factionId] of chronicleOwnershipAt(year, this.timeSystem.getSeason())) {
             if (this.cityManager.getCity(cityId)?.factionId !== factionId) {
                 this.cityManager.updateCity(cityId, { factionId }, { skipCaptureLog: true });
             }
@@ -1021,6 +1036,7 @@ export class GameApp {
         this.cityManager.refreshCityVisibility();
         this.map.getBattlefieldLayer()?.renderBattlefields();
         this.historicalEventManager?.getLegionManager()?.refreshCultureFormations();
+        seekWorldSimToYear(year, this.timeSystem.getSeason() as 0 | 1 | 2 | 3);
         return year;
     }
 
@@ -1039,13 +1055,27 @@ export class GameApp {
         const eurasia = isCentenarianStart ? allCities.filter((c) => c.longitude >= -30) : allCities;
         const spawnCandidates = withGeneral.length > 0 ? withGeneral : (eurasia.length > 0 ? eurasia : allCities);
         // 🔴 [2026-10-24 主人「不要设定情节，都删除」] 开局随机挑一座有武将在场的据点（探马开局的图什帕醒来已删）
-        // 🔴 [2026-11-13 主人令「玩家开局出现在居鲁士附近」] 历史模式：出生在编年史第一事件主将的据点城外（约 65 公里）
-        // 🔴 [2026-11-14 主人令「把人物起始位置设计到君士坦丁堡」→「改到阿纳达一带，有点远了」]
-        //    出生据点改为固定阿达纳（见 PLAYER_START_CITY_ID）；chronicleStart（首场出场据点）只留「行军目标／日志」，不再决定出生在哪。
+        // 历史模式优先使用固定出生点，首场事件仍用于确定行军目标。
         if (isCentenarianStart) {
             startChronicle();
-            if (!isQuickBattleMode()) armChronicleOpening(this.timeSystem.isGamePaused());
+            // 🔴 [2026-12-10] 开局对齐首场年季，日历从此自然推进
+            const openEv = firstChronicleEvent();
+            if (openEv) {
+                if (this.timeSystem.getYear() < openEv.year) this.jumpToYear(openEv.year);
+                this.timeSystem.setSeason(openEv.season as Season);
+            }
+            if (!isQuickBattleMode() && !isChangpingDemo) armChronicleOpening(this.timeSystem.isGamePaused());
             this.applyChronicleCityOwnership(this.timeSystem.getYear());
+            // 🔴 [2026-12-10] 全库时间推演：与玩家无关，到季各方按史行动
+            startWorldSim({
+                legionManager,
+                cityManager: this.cityManager,
+                restoreOwner: (id, factionId) => this.cityManager.updateCity(id, { factionId }, { skipCaptureLog: true }),
+                getYear: () => this.timeSystem.getYear(),
+                getSeason: () => this.timeSystem.getSeason() as 0 | 1 | 2 | 3,
+                getElapsedGameSeconds: () => this.timeSystem.getElapsedGameSeconds(),
+                getTimeToNextSeason: () => this.timeSystem.getTimeToNextSeason(),
+            });
         }
         const chronicleFirst = isCentenarianStart ? firstChronicleEvent() : undefined;
         const chronicleLeadId = chronicleFirst?.leadGeneralId;
@@ -1062,8 +1092,7 @@ export class GameApp {
         let spawnPos = { lat: startCity.latitude, lng: startCity.longitude };
         // 编年史开局：沿陆路找一座「走到第一位主将约 CHRONICLE_SPAWN_TRAVEL_SEC 秒」的城，出生在它城外
         //    玩家单骑速度＝统一行军速度 × 骑兵平原倍率 × 单骑倍率（度／秒）；路程按道路坐标的经纬度长度累计
-        // 🔴 [2026-11-14 主人令「把人物起始位置设计到君士坦丁堡」] 历史模式开局已固定君士坦丁堡，
-        //    「30 秒路程外那座城」的选法不再用于开局（本段保留给仍按赶路时长选城的非历史模式场景）。
+        // 找不到固定出生点时才按赶路时长选城。
         const farSpawn = (!fixedStartCity && chronicleStart && roadRegistry.isInitialized()) ? (() => {
             const targetDeg = CHRONICLE_SPAWN_TRAVEL_SEC * PLAYER_SPEED_TIERS.UNIFIED_MARCH_SPEED * MOVEMENT_MATRIX.CAVALRY.plain * PLAYER_HERO_SPEED_MULT;
             const adj = roadRegistry.getAdjacencyList();
@@ -1101,14 +1130,12 @@ export class GameApp {
         const candidateEdges = landEdges.length > 0 ? landEdges : (edges?.filter((e) => e.coordinates && e.coordinates.length > 1) ?? []);
 
         if (fixedStartCity) {
-            // 🔴 [2026-11-25 主人令「开局，你把玩家放到君士坦丁堡，不要总是找不到路」] 直接落在君士坦丁堡据点本身
-            //    （`PLAYER_START_OFFSET` 为 0,0，避免海峡东岸偏移触发 `straightCrossesSea` 导致入路失败）。
-            //    出生点与开局镜头同源：后文 `setView` 用的就是这个 `spawnPos`。
+            // 人物与开局镜头共用 spawnPos。
             spawnPos = {
                 lat: startCity.latitude + PLAYER_START_OFFSET.lat,
                 lng: startCity.longitude + PLAYER_START_OFFSET.lng,
             };
-            gameLog('expedition', `[编年史] 开局出生于【${startCity.name}】，东出安纳托利亚奔赴首战`);
+            gameLog('expedition', `[编年史] 开局出生于【${startCity.name}】`);
         } else if (farSpawn) {
             spawnPos = { lat: farSpawn.latitude + PLAYER_CITY_ARRIVE_DIST + 0.02, lng: farSpawn.longitude };
         } else if (candidateEdges.length > 0) {
@@ -1206,8 +1233,24 @@ export class GameApp {
             feed: this.brawlFeedPanel,
             // 自动模式去接"当年剧本任务"用（主人 2026-09-11 定：-334 年必须去找亚历山大）
             getYear: () => this.timeSystem.getYear(),
+            getSeason: () => this.timeSystem.getSeason() as 0 | 1 | 2 | 3,
+            getElapsedGameSeconds: () => this.timeSystem.getElapsedGameSeconds(),
+            getTimeToNextSeason: () => this.timeSystem.getTimeToNextSeason(),
             jumpToYear: (year) => { this.jumpToYear(year); },
             setSeason: (season) => { this.timeSystem.setSeason(season as Season); },
+            startHistoricalWorldSim: () => {
+                const lm = this.historicalEventManager?.getLegionManager();
+                if (!lm || !this.cityManager || !this.timeSystem) return;
+                startWorldSim({
+                    legionManager: lm,
+                    cityManager: this.cityManager,
+                    restoreOwner: (id, factionId) => this.cityManager.updateCity(id, { factionId }, { skipCaptureLog: true }),
+                    getYear: () => this.timeSystem.getYear(),
+                    getSeason: () => this.timeSystem.getSeason() as 0 | 1 | 2 | 3,
+                    getElapsedGameSeconds: () => this.timeSystem.getElapsedGameSeconds(),
+                    getTimeToNextSeason: () => this.timeSystem.getTimeToNextSeason(),
+                });
+            },
             // 🔴 [2026-09-14] 战场玩法：点击战场 → 选边 → 开打（规则全在 HistoricalEventManager 里）
             battlefields: {
                 checkReady: (bfId, pos, ignoreArmyId) => this.historicalEventManager.checkBattlefieldReady(bfId, pos, ignoreArmyId),
@@ -1313,11 +1356,9 @@ export class GameApp {
             // 🔴 [2026-11-19] 顶栏缩放条此前只包了 Scene13PlayerApi，没接到 scene13War，滑条/+/- 无效
             getTacticalZoom: () => this.scene13War.tacticalZoom,
             setTacticalZoomKeepCenter: (z: number) => { this.scene13War.setTacticalZoomKeepCenter(z); },
-            getZoomBounds: () => {
-                const w = this.scene13War;
-                const min = w.deCampaignMapId ? 0.15 : (w.useGroundGL ? 0.45 : 1.0);
-                return { min, max: 2.5 };
-            },
+            getZoomBounds: () => ({ min: this.scene13War.tacticalMinZoom, max: 2.5 }),
+            getBattleLook: () => battleLookOn(),
+            setBattleLook: (on: boolean) => { setBattleLook(on); },
         };
         this.playerScene13Control = new PlayerScene13Control(hero, tacticalPlayerApi, {
             hasViewerRename: () => this.live?.hasActiveViewerRename() ?? false,
@@ -1368,7 +1409,7 @@ export class GameApp {
         // 不在此处 followPlayer：镜头默认自由，主角移动时才跟随（PlayerHero 的 followCamera/releaseCamera）
         const lMap = this.map.getLeafletMap();
         lMap.setView([spawnPos.lat, spawnPos.lng], lMap.getZoom(), { animate: false });
-        gameLog('startup', `👤 [玩家] ${hero.name}随机登场于【${startCity.name}】(${startCity.id}) 城外 [${spawnPos.lat.toFixed(2)}, ${spawnPos.lng.toFixed(2)}]`);
+        gameLog('startup', `👤 [玩家] ${hero.name}登场于【${startCity.name}】(${startCity.id}) [${spawnPos.lat.toFixed(2)}, ${spawnPos.lng.toFixed(2)}]`);
     }
 
     /** 历史模式：军情面板打开并切到「军情」页（战术模式进出由面板自己收起/恢复） */
@@ -1398,7 +1439,7 @@ if (import.meta.hot) {
     import.meta.hot.accept(['../data/cities_v2.ts'], ([mod]: any[]) => {
         const game = (window as any).game as GameApp | undefined;
         if (!game?.cityManager || !mod?.CITIES_V2) return;
-        const fresh: Array<{ id: string; name: string; factionId: string; lat: number; lng: number; type: string; troops?: number; region?: string; mirror?: boolean; startYear?: number; endYear?: number }> = mod.CITIES_V2;
+        const fresh: Array<{ id: string; name: string; factionId: string; lat: number; lng: number; type: string; troops?: number; region?: string; mirror?: boolean }> = mod.CITIES_V2;
         const existing = game.cityManager.getCities();
         const existingMap = new Map(existing.map(c => [c.id, c]));
         let updated = 0, added = 0;

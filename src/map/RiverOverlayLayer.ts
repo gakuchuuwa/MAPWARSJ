@@ -1,5 +1,9 @@
 import L from 'leaflet';
 import { gameLog } from '../utils/GameLogger';
+import { displaySeasonBlend } from './seasonBlend';
+import { openCanalBits } from '../world/environment/riverCatalog';
+import type { RiverLinesMessage } from './paintedRivers';
+import type { PaintedWaterMessage } from '../workers/RiverWorker';
 
 /**
  * RiverOverlayLayer - 基于 Canvas 的河流滤镜图层
@@ -14,13 +18,23 @@ interface RiverWorkerResponse {
     data: Uint8ClampedArray;
     waves?: Float32Array | null;
     ripples?: Float32Array | null;
+    winter?: Uint8ClampedArray | null;
     cacheKey?: string;
 }
 
 interface WaterTileCacheEntry {
     imgData: ImageData;
+    /** 封冻版；本块冬天不结冰时为 null */
+    winter: ImageData | null;
     waves: Float32Array | null;
     ripples: Float32Array | null;
+    /** 换季淡入淡出用的画布，第一次换季才建 */
+    layers?: [HTMLCanvasElement, HTMLCanvasElement];
+}
+
+export interface RiverOverlayOptions extends L.GridLayerOptions {
+    /** 写实江河湖海（src/map/PaintedWater.ts）：河流中心线也由本层画 */
+    painted?: boolean;
 }
 
 const WATER_TILE_CACHE_MAX = 240;
@@ -30,7 +44,7 @@ export class RiverOverlayLayer extends L.GridLayer {
 
     private worker: Worker;
     private msgIdCounter: number = 0;
-    private pendingTiles: Map<number, { ctx: CanvasRenderingContext2D, tile: HTMLElement, done: L.DoneCallback, completed: boolean, cacheKey: string }> = new Map();
+    private pendingTiles: Map<number, { ctx: CanvasRenderingContext2D, tile: HTMLElement, coords: L.Coords, done: L.DoneCallback, completed: boolean, cacheKey: string }> = new Map();
     /** LRU 缓存已算好的水面瓦片像素与浪花点，平移/缩放回看瞬时上屏 */
     private tileCache: Map<string, WaterTileCacheEntry> = new Map();
     /** 瓦片 putImageData 逐帧预算队列：跟拍跨越瓦片边界时 6~12 块瓦片同时到达，分摊到每帧 ≤2.5ms 避免单帧卡顿 */
@@ -56,7 +70,16 @@ export class RiverOverlayLayer extends L.GridLayer {
         }
     }
 
-    constructor(options?: L.GridLayerOptions) {
+    /** 写实水面开关 */
+    private painted: boolean;
+    private canalBits = openCanalBits(0);
+    /** 南北半球各自的封冻程度 0~1（北半球日历冬、南半球日历夏） */
+    private iceNorth = 0;
+    private iceSouth = 0;
+    private paintedTimer: number | null = null;
+    private iceRaf = 0;
+
+    constructor(options?: RiverOverlayOptions) {
         super({
             tileSize: 256,
             // 🔴 [2026-09-18] 与底图同口径：跟拍平移时 50ms 补一次瓦片，别让边缘留空（默认 200ms）
@@ -72,6 +95,11 @@ export class RiverOverlayLayer extends L.GridLayer {
         this.worker = new Worker(new URL('../workers/RiverWorker.ts', import.meta.url), { type: 'module' });
 
         this.worker.onmessage = this.handleWorkerMessage.bind(this);
+        this.painted = options?.painted === true;
+        if (this.painted) this.sendPaintedState();
+        this.syncIce();
+        this.on('add', this.startPaintedWatch);
+        this.on('remove', this.stopPaintedWatch);
         this.on('tileunload', (event: L.TileEvent) => {
             for (const [id, task] of this.pendingTiles) {
                 if (task.tile !== event.tile) continue;
@@ -85,6 +113,92 @@ export class RiverOverlayLayer extends L.GridLayer {
         this.esriUrl = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}';
     }
 
+    /** 河流中心线（只读）；null = 加载失败，Worker 不再等待 */
+    public setRiverLines(lines: RiverLinesMessage['lines']): void {
+        const msg: RiverLinesMessage = { type: 'riverLines', lines };
+        this.worker.postMessage(msg);
+    }
+
+    public setPainted(on: boolean): void {
+        if (this.painted === on) return;
+        this.painted = on;
+        this.rebuildPainted();
+    }
+
+    private sendPaintedState(): void {
+        const msg: PaintedWaterMessage = { type: 'paintedWater', on: this.painted, canalBits: this.canalBits };
+        this.worker.postMessage(msg);
+    }
+
+    /** 画法或通水运河变了：旧瓦片全部作废重出 */
+    private rebuildPainted(): void {
+        this.sendPaintedState();
+        this.tileCache.clear();
+        if ((this as any)._map) this.redraw();
+    }
+
+    private startPaintedWatch = (): void => {
+        this.paintedTimer ??= window.setInterval(() => {
+            if (!this.painted || (this as any)._map?.getContainer()?.style?.visibility === 'hidden') return;
+            const year = (window as any).game?.timeSystem?.getYear?.();
+            if (typeof year === 'number') {
+                const bits = openCanalBits(year);
+                if (bits !== this.canalBits) { this.canalBits = bits; this.rebuildPainted(); }
+            }
+            if (this.syncIce()) this.repaintIce();
+        }, 180);
+    };
+
+    private stopPaintedWatch = (): void => {
+        if (this.paintedTimer !== null) { window.clearInterval(this.paintedTimer); this.paintedTimer = null; }
+        if (this.iceRaf) { cancelAnimationFrame(this.iceRaf); this.iceRaf = 0; }
+    };
+
+    /** 按当前季节更新封冻程度，有变化返回 true */
+    private syncIce(): boolean {
+        const { season, next, blend } = displaySeasonBlend();
+        const weight = (cold: number): number => (season === cold ? 1 - blend : 0) + (next === cold ? blend : 0);
+        const n = weight(3), s = weight(1);
+        if (Math.abs(n - this.iceNorth) < 0.004 && Math.abs(s - this.iceSouth) < 0.004) return false;
+        this.iceNorth = n; this.iceSouth = s;
+        return true;
+    }
+
+    /** 换季时只重绘屏上会结冰的瓦片；过渡期内逐帧淡入淡出 */
+    private repaintIce = (): void => {
+        this.iceRaf = 0;
+        const tiles = (this as any)._tiles as Record<string, { el?: HTMLCanvasElement; coords: L.Coords }> | undefined;
+        let any = false;
+        for (const key in tiles) {
+            const { el, coords } = tiles[key], entry = (el as any)?._waterEntry as WaterTileCacheEntry | undefined;
+            const ctx = entry?.winter && el?.isConnected ? el.getContext('2d') : null;
+            if (!ctx || !el) continue;
+            this.paintEntry(ctx, el, entry!, coords);
+            any = true;
+        }
+        if (any && (this.iceNorth % 1 > 0 || this.iceSouth % 1 > 0)) this.iceRaf = requestAnimationFrame(() => { this.syncIce(); this.repaintIce(); });
+    };
+
+    private paintEntry(ctx: CanvasRenderingContext2D, tile: HTMLElement, entry: WaterTileCacheEntry, coords: { y: number; z: number }): void {
+        const ice = !entry.winter ? 0 : (coords.y + 0.5) / 2 ** coords.z < 0.5 ? this.iceNorth : this.iceSouth;
+        (tile as any)._waterEntry = entry;
+        // 封冻的岸边不再推碎浪
+        (tile as any)._coastalWaves = ice > 0.5 ? null : entry.waves;
+        (tile as any)._seaRipples = entry.ripples;
+        if (ice <= 0.002 || ice >= 0.998) { ctx.putImageData(ice >= 0.998 ? entry.winter! : entry.imgData, 0, 0); return; }
+        entry.layers ??= [entry.imgData, entry.winter!].map(img => {
+            const c = document.createElement('canvas');
+            c.width = c.height = 256;
+            c.getContext('2d')!.putImageData(img, 0, 0);
+            return c;
+        }) as [HTMLCanvasElement, HTMLCanvasElement];
+        ctx.clearRect(0, 0, 256, 256);
+        ctx.drawImage(entry.layers[0], 0, 0);
+        ctx.globalAlpha = ice;
+        ctx.drawImage(entry.layers[1], 0, 0);
+        ctx.globalAlpha = 1;
+    }
+
     private cachePut(key: string, entry: WaterTileCacheEntry): void {
         this.tileCache.delete(key);
         this.tileCache.set(key, entry);
@@ -96,39 +210,28 @@ export class RiverOverlayLayer extends L.GridLayer {
     }
 
     private handleWorkerMessage(e: MessageEvent<RiverWorkerResponse>) {
-        const { id, data, waves, ripples, cacheKey: respCacheKey } = e.data;
+        const { id, data, waves, ripples, winter, cacheKey: respCacheKey } = e.data;
         const task = this.pendingTiles.get(id);
-
-        if (!task) {
-            if (respCacheKey && this.tileCache.has(respCacheKey)) {
-                // 瓦片已滑出视口卸载，但邻块补齐后重绘出了完整边缘：同步刷新缓存，防止回看时复现硬边
-                const activeWaves = waves && waves.length > 0 ? waves : null;
-                const activeRipples = ripples && ripples.length > 0 ? ripples : null;
-                const imgData = new ImageData(data as any, 256, 256);
-                this.cachePut(respCacheKey, { imgData, waves: activeWaves, ripples: activeRipples });
+        // 瓦片已滑出视口卸载、但邻块补齐后重绘出了完整边缘：只刷新缓存，防止回看时复现硬边
+        const key = task?.cacheKey ?? (respCacheKey && this.tileCache.has(respCacheKey) ? respCacheKey : null);
+        if (!key) return;
+        const entry: WaterTileCacheEntry = {
+            imgData: new ImageData(data as any, 256, 256),
+            winter: winter ? new ImageData(winter as any, 256, 256) : null,
+            waves: waves && waves.length > 0 ? waves : null,
+            ripples: ripples && ripples.length > 0 ? ripples : null,
+        };
+        this.cachePut(key, entry);
+        if (!task) return;
+        const { ctx, tile, coords, done } = task;
+        this.enqueueTileCommit(() => {
+            if (!this.pendingTiles.has(id)) return;
+            this.paintEntry(ctx, tile, entry, coords);
+            if (!task.completed) {
+                task.completed = true;
+                done(undefined, tile);
             }
-            return;
-        }
-        if (task) {
-            const { ctx, tile, done, cacheKey } = task;
-            const activeWaves = waves && waves.length > 0 ? waves : null;
-            const activeRipples = ripples && ripples.length > 0 ? ripples : null;
-            (tile as any)._coastalWaves = activeWaves;
-            (tile as any)._seaRipples = activeRipples;
-
-            // Create ImageData
-            // [FIX] Cast to any to avoid strict "ArrayBufferLike vs ArrayBuffer" TS error
-            const imgData = new ImageData(data as any, 256, 256);
-            this.cachePut(cacheKey, { imgData, waves: activeWaves, ripples: activeRipples });
-            this.enqueueTileCommit(() => {
-                if (!this.pendingTiles.has(id)) return;
-                ctx.putImageData(imgData, 0, 0);
-                if (!task.completed) {
-                    task.completed = true;
-                    done(undefined, tile);
-                }
-            });
-        }
+        });
     }
 
     /** 获取当前加载到 DOM 中、带海岸浪潮或开阔水面细纹的瓦片。 */
@@ -273,14 +376,12 @@ export class RiverOverlayLayer extends L.GridLayer {
         if (cached) {
             this.tileCache.delete(cacheKey);
             this.tileCache.set(cacheKey, cached);
-            (tile as any)._coastalWaves = cached.waves;
-            (tile as any)._seaRipples = cached.ripples;
             const reqId = this.msgIdCounter++;
-            this.pendingTiles.set(reqId, { ctx, tile, done, completed: true, cacheKey });
+            this.pendingTiles.set(reqId, { ctx, tile, coords, done, completed: true, cacheKey });
             this.worker.postMessage({ rebindId: reqId, x: coords.x, y: coords.y, z: coords.z });
             this.enqueueTileCommit(() => {
                 if (!this.pendingTiles.has(reqId)) return;
-                ctx.putImageData(cached.imgData, 0, 0);
+                this.paintEntry(ctx, tile, cached, coords);
                 done(undefined, tile);
             });
             return tile;
@@ -324,7 +425,7 @@ export class RiverOverlayLayer extends L.GridLayer {
                 const reqId = this.msgIdCounter++;
 
                 // Store callback info
-                this.pendingTiles.set(reqId, { ctx, tile, done, completed: false, cacheKey });
+                this.pendingTiles.set(reqId, { ctx, tile, coords, done, completed: false, cacheKey });
 
                 // Send to worker with bitmap transfer
                 this.worker.postMessage({
@@ -342,7 +443,14 @@ export class RiverOverlayLayer extends L.GridLayer {
             }
         };
 
+        let retries = 0;
         esriImg.onerror = () => {
+            if (unloaded) return;
+            // 写实水面里河也画在本层，掩膜偶尔拉不到不能让这一格的河断掉：退避重试三次
+            if (this.painted && retries < 3) {
+                window.setTimeout(() => { if (!unloaded) esriImg.src = `${esriTileUrl}?r=${retries}`; }, 1200 * ++retries);
+                return;
+            }
             this.off('tileunload', onUnload);
             if (!cached) done(undefined, tile);
         };

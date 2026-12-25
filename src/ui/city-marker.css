@@ -2,20 +2,57 @@
 
 .city-image-container {
     position: relative;
-    /* [PERF] 缩放由父级 cityPane 的 --city-scale 变量驱动，
-       避免 updateCityScales 每帧对 600+ marker 逐个写 transform */
-    transform: scale(var(--city-scale, 1));
+    transform: scale(1);
     transform-origin: 50% 50%;
 }
 
-/* 🔴 [2026-10-09 主人令「旗帜不要被建筑遮挡」（旗面＋旗杆一起）]
-   据点旗已从据点 marker（cityPane 610）挪到城名所在的 labelsPane（660）——
-   奇观 marker 在 monumentPane 615，原先整面旗被奇观塔压住（富春·顺化皇城实拍）。
-   host 的 left/top/transform-origin 由 TerritorySystem.renderSingleCity 内联写死（逐像素复刻原位置），
-   这里只管两件事：① 缩放变量在 labelsPane 上也有一份（updateCityScales 写）；
-   ② zoom ≤ 7 宏观视图不插旗 —— 与据点层同一个闸门（否则会只剩一面浮旗、城没了）。 */
-.leaflet-labels-pane.hide-city-flags .city-flag-host {
-    display: none;
+/* 据点旗单独一层（cityFlagPane 618）：奇观(615)挡不住旗，旗也不盖军团(620)和武将名。
+   位置由 TerritorySystem.renderSingleCity 内联写死；--flag-up＝旗杆底在城心以北多少像素。
+   据点放大时旗跟着北墙往上挪（倍数 −1），节奏与据点放大、缩回一致。 */
+.city-flag-host {
+    transition: translate 5s cubic-bezier(0.25, 0.8, 0.35, 1);
+}
+.city-flag-host.city-under-siege {
+    transition: translate 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.city-flag-host.city-garrisoned {
+    transition: translate 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.city-flag-host.city-icon--size-big:is(.city-under-siege, .city-garrisoned) {
+    translate: 0 calc(var(--flag-up, 0px) * -1.275555556);
+}
+.city-flag-host.city-icon--size-medium:is(.city-under-siege, .city-garrisoned) {
+    translate: 0 calc(var(--flag-up, 0px) * -1.482424242);
+}
+.city-flag-host.city-icon--size-small:is(.city-under-siege, .city-garrisoned) {
+    translate: 0 calc(var(--flag-up, 0px) * -1.730666667);
+}
+.city-flag-host.city-icon--size-stockade:is(.city-under-siege, .city-garrisoned) {
+    translate: 0 calc(var(--flag-up, 0px) * -2.413333333);
+}
+
+/* 摆进自己画的据点里的奇观：跟着据点一起放大、缩回，倍数同据点 */
+.monument-in-city .monument-art {
+    transform-origin: center center;
+    transition: transform 5s cubic-bezier(0.25, 0.8, 0.35, 1);
+}
+.monument-in-city.city-under-siege .monument-art {
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.monument-in-city.city-garrisoned .monument-art {
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.monument-in-city.city-icon--size-big:is(.city-under-siege, .city-garrisoned) .monument-art {
+    transform: scale(2.275555556);
+}
+.monument-in-city.city-icon--size-medium:is(.city-under-siege, .city-garrisoned) .monument-art {
+    transform: scale(2.482424242);
+}
+.monument-in-city.city-icon--size-small:is(.city-under-siege, .city-garrisoned) .monument-art {
+    transform: scale(2.730666667);
+}
+.monument-in-city.city-icon--size-stockade:is(.city-under-siege, .city-garrisoned) .monument-art {
+    transform: scale(3.413333333);
 }
 
 .city-image-container .city-building-stack {
@@ -40,6 +77,10 @@
 }
 
 .city-ground-icon .city-image-container .city-building-stack {
+    filter: none;
+}
+/* 自己画的据点图里已经带了投影 */
+.city-image-container .city-building-stack.painted-stack {
     filter: none;
 }
 
@@ -88,9 +129,7 @@
         -1px 1px 0 rgba(46, 74, 95, 0.34);
 }
 
-/* 跟拍攻城放大（平时大/中/小底宽不动）：zoom10 时屏幕宽 = 原图1024×0.4，各城型同一视觉尺寸。
-   公式：base × stackScale × paneScale(1.5@z10) = 1024×0.4
-   → big 140 → ≈1.9505；中 120 → ≈2.2756；小/关 100 → ≈2.7307
+/* 各城型跟拍攻城时固定为 9 级宽度（1024 × 0.4 / 1.5）。
    放大挂 .city-building-stack；原点中心；须与 getSiegeCityBuildingStackScale / 外推半宽同步。 */
 .city-image-container.city-under-siege .city-building-stack {
     transform-origin: center center;
@@ -129,24 +168,6 @@
 }
 .city-image-container.city-icon--size-stockade.city-garrisoned .city-building-stack {
     transform: scale(3.413333333);
-}
-
-/* [2026-08-10 13 战斗场景城图 6 折] 攻守编队对垒 + 守军锚点在城图边缘，13 城图放大到原图 0.6
-   （0.4 基准 ×1.5 = 0.6）。class 由 TerritorySystem.updateCityScales 在 zoom≥13 时对攻城放大中的
-   据点动态加/摘（marker 重建时 renderSingleCity/全量重绘补回）。配合 --city-scale(3.0@z13) pane 缩放：
-   13 屏幕宽 = base × scale×1.5 × 3.0 = 1024×0.6×2 = 1228.8px，与 getSiegeCityScreenWidthPx /
-   守军锚点 / 攻方外推几何一致。非 13 无此 class → 逐像素不变。 */
-.city-image-container.city-icon--size-big.city-under-siege.scene13-zoom .city-building-stack {
-    transform: scale(3.413333333);
-}
-.city-image-container.city-icon--size-medium.city-under-siege.scene13-zoom .city-building-stack {
-    transform: scale(3.723636364);
-}
-.city-image-container.city-icon--size-small.city-under-siege.scene13-zoom .city-building-stack {
-    transform: scale(4.096);
-}
-.city-image-container.city-icon--size-stockade.city-under-siege.scene13-zoom .city-building-stack {
-    transform: scale(5.12);   /* 1024×0.6/(80×1.5) */
 }
 
 /* 攻城态建筑描边加强 + 地面投影 */

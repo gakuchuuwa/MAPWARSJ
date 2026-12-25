@@ -17,7 +17,7 @@
 ### 残留引用检查（可复跑）
 
 ```powershell
-cd C:\MAPWARSJ
+cd D:\MAPWARSJ
 rg -n -uu "scratch/war_sim\.mjs" src tools scratch scripts package.json
 ```
 

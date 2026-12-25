@@ -340,15 +340,12 @@ export class VectorRoadEditor implements IEditor {
             });
         }
         this.renderJunctionMarkers();
-        // 道路线宽随地图缩放（Leaflet weight 固定像素，需手动按 zoom 等比缩放）
-        this.map.on('zoomend', this.onZoomEnd);
         // 路网一改（增删路、拖点落位）就丢弃吸附包围盒缓存 —— 光看 features.length 挡不住
         // 「条数没变但某条路的形状变了」，那会让吸附漏掉已经移开的路。
         if (!this.snapCacheHooked) {
             this.snapCacheHooked = true;
             roadRegistry.onRoadsUpdated(() => this.invalidateSnapBboxCache());
         }
-        this.applyZoomWeight();
         // === 关键: 等图构建完再允许城市选择 ===
         this.loadGeoJSONGraph().then(() => {
             this.enableCitySelection();
@@ -421,25 +418,6 @@ export class VectorRoadEditor implements IEditor {
         if (pane) pane.style.display = visible ? '' : 'none';
     }
 
-    // === 道路线宽随地图缩放 ===
-    /** 基准 zoom：线宽在此 zoom 取原始值；地图缩放时线宽等比缩放，跟着地图一起变大变小。 */
-    private static readonly WEIGHT_REF_ZOOM = 8;
-
-    private onZoomEnd = (): void => { this.applyZoomWeight(); };
-
-    /** 地图缩放后重算道路线宽：Leaflet 的 weight 是固定屏幕像素、不随 zoom 变，手动按 2^(z−ref) 等比缩放。 */
-    private applyZoomWeight(): void {
-        const k = Math.pow(2, this.map.getZoom() - VectorRoadEditor.WEIGHT_REF_ZOOM);
-        if (this.referenceLayer) this.referenceLayer.setStyle({ weight: 2.0 * k });
-        if (this.radialNetworkLayer) {
-            this.radialNetworkLayer.eachLayer((l) => {
-                const p = l as L.Polyline;
-                if (p.setStyle) p.setStyle({ weight: 2.5 * k });
-            });
-        }
-        for (const p of this.editPolylines.values()) p.setStyle({ weight: 4 * k });
-    }
-
     private async autoShowRadialNetwork(): Promise<void> {
         if (this.radialNetworkLayer) return;
         try {
@@ -467,7 +445,7 @@ export class VectorRoadEditor implements IEditor {
             const polyline = L.polyline(latLngs, {
                 pane: 'bfs-radial-pane',
                 color: '#fdd835',
-                weight: 2.5,
+                weight: 5,
                 opacity: 0.9,
                 interactive: false,
             });
@@ -489,7 +467,6 @@ export class VectorRoadEditor implements IEditor {
         this.setAddJunctionMode(false);
         if (this.jnLayer) { this.map.removeLayer(this.jnLayer); this.jnLayer = null; }
         if (this.flashMarker) { this.map.removeLayer(this.flashMarker); this.flashMarker = null; }
-        this.map.off('zoomend', this.onZoomEnd);
         this.clearEditLayers();
         this.removeReferenceLayer();
         // [Phase B] 清理 Layer 4 (BFS 辐射)
@@ -3776,12 +3753,12 @@ export class VectorRoadEditor implements IEditor {
         if (this.referenceLayer) return;
 
         // [Phase B v2] Layer 3 (底层) = 原始 NE 17559
-        // 改为白色细线 — 用户反馈深蓝灰看不清; 2026-05-29 加粗到 weight 2.0
+        // 沿用 9 级的白色参考线宽。
         this.referenceLayer = L.geoJSON(geojson, {
             pane: 'ne-original-pane',
             style: () => ({
                 color: '#ffffff',  // 纯白
-                weight: 2.0,
+                weight: 4,
                 opacity: 0.85,
             })
         });
@@ -3816,7 +3793,7 @@ export class VectorRoadEditor implements IEditor {
 
         const polyline = L.polyline(latLngs, {
             pane: 'manual-roads-pane',  // [BUGFIX 2026-05-29] 加 pane, 之前漏了 → 开关 🟠手画 失效
-            color: '#ff9800', weight: 4, opacity: 1.0, interactive: true
+            color: '#ff9800', weight: 8, opacity: 1.0, interactive: true
         }).addTo(this.map);
 
         polyline.on('click', (e: L.LeafletMouseEvent) => {
@@ -4593,7 +4570,7 @@ export class VectorRoadEditor implements IEditor {
 
         // 高亮线
         const polyline = this.editPolylines.get(roadId);
-        if (polyline) polyline.setStyle({ color: '#ff9800', weight: 4, opacity: 1 });
+        if (polyline) polyline.setStyle({ color: '#ff9800', weight: 8, opacity: 1 });
     }
 
     private makeDraggable(marker: L.CircleMarker, roadId: string, pointIndex: number): void {
@@ -7204,7 +7181,7 @@ export class VectorRoadEditor implements IEditor {
         this.midMarkers.delete(roadId);
 
         const polyline = this.editPolylines.get(roadId);
-        if (polyline) polyline.setStyle({ color: '#ff9800', weight: 4, opacity: 1.0 });
+        if (polyline) polyline.setStyle({ color: '#ff9800', weight: 8, opacity: 1.0 });
     }
 
     private clearEditLayers(): void {

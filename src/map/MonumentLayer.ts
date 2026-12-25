@@ -7,6 +7,9 @@ import { CITIES_V2 } from '../data/cities_v2';
 import { deHashString } from '../systems/cityWallShared';
 import { DE_SPRITE_BOX_W } from '../systems/battlefield/deSpriteSizes';
 import { STRATEGIC_WONDER_SCALE } from './strategicSpriteScale';
+import { paintedCityLook } from './paintedCities';
+import { cityTypeInYear } from '../data/cityTypeByEra';
+import { getCityMarkerSizeClass } from '../config/city-marker-tokens';
 
 /** 奇观 monument 数据（原 MonumentData 类型内联，野外奇观已全部转城内奇观挂靠据点） */
 interface MonumentData {
@@ -38,6 +41,9 @@ const WONDER_GROUND_TOP: Record<string, number> = {
  */
 const OVERLAP_MIN_DEG = 0.45;
 
+/** 摆进据点里的奇观最宽占城墙直径的几成：看得清，又留得出四周的街屋 */
+const IN_CITY_SPAN = 0.6;
+
 interface PlacedMonument extends MonumentData {
     /** marker 实际摆放坐标（重叠时可能相对真实坐标外推） */
     renderLat: number;
@@ -48,6 +54,8 @@ export class MonumentLayer {
     private map: L.Map;
     private layerGroup: L.LayerGroup;
     private markers: Map<string, L.Marker> = new Map();
+    /** 每个已画奇观的摆法签名（城外原尺寸 / 城内按哪一档城收小），城级或开关变了就重建 */
+    private markerFit: Map<string, string> = new Map();
     private browseMonuments: PlacedMonument[] = [];
     private initialized = false;
     private labelLayoutScheduled = false;
@@ -74,17 +82,7 @@ export class MonumentLayer {
             }
         });
 
-        // [2026-08-27 主人要求「名胜随地图缩放」]：与据点 cityPane 同一线性公式（9=1.0/10=1.5/11=2.0…）
-        this.map.on('zoomend', () => this.updateScale());
-        this.updateScale();
-    }
-
-    /** 名胜随缩放：公式与 TerritorySystem.updateCityScales 一致（1.0 + (zoom-9)*0.5，下限 0） */
-    private updateScale(): void {
-        const zoom = this.map.getZoom();
-        const scale = Math.max(0, 1.0 + (zoom - 9) * 0.5);
-        const pane = this.map.getPane('monumentPane');
-        if (pane) pane.style.setProperty('--monument-scale', String(scale));
+        this.map.on('zoomend', () => this.scheduleLabelLayout());
         this.scheduleLabelLayout();
     }
 
@@ -199,11 +197,69 @@ export class MonumentLayer {
 
         // 2. 添加新出现的奇观（已存在的保持不动，避免重复渐显或闪烁）
         for (const [id, mon] of visibleMonuments) {
-            if (this.markers.has(id)) continue;
-            const marker = this.createMonumentMarker(mon, false);
-            this.markers.set(id, marker);
+            const fit = this.inCityFit(mon), fitKey = fit ? `${fit.sizeClass}|${fit.span}` : '';
+            const old = this.markers.get(id);
+            if (old && this.markerFit.get(id) === fitKey) continue;
+            if (old) this.layerGroup.removeLayer(old);
+            this.markers.set(id, fit ? this.createInCityMarker(mon, fit) : this.createMonumentMarker(mon, false));
+            this.markerFit.set(id, fitKey);
         }
         this.scheduleLabelLayout();
+    }
+
+    /**
+     * 奇观落在自己画的据点里（离城心不到半座城）时按城墙直径收小、摆在城心；
+     * 离得远的、关掉「写实据点」时，仍按原尺寸独立摆放。
+     */
+    private inCityFit(mon: PlacedMonument): { sizeClass: string; span: number; labelTop: number } | null {
+        const c = CITIES_V2.find((x) => x.id === mon.cityId);
+        if (!c) return null;
+        const year = getWonderGateYear();
+        const type = c.type === 'pass' || year === null ? c.type : cityTypeInYear(c.id, year) ?? c.type;
+        const look = paintedCityLook({ id: c.id, type, lat: c.lat, lng: c.lng, buildingStyle: c.buildingStyle });
+        if (!look) return null;
+        const a = this.map.project([c.lat, c.lng], 9), b = this.map.project([mon.renderLat, mon.renderLng], 9);
+        if (Math.hypot(a.x - b.x, a.y - b.y) > look.span / 2) return null;
+        return { sizeClass: getCityMarkerSizeClass(type), span: look.span, labelTop: look.southEdge + 22 };
+    }
+
+    private createInCityMarker(mon: PlacedMonument, fit: { sizeClass: string; span: number; labelTop: number }): L.Marker {
+        const w = Math.round(Math.min((DE_SPRITE_BOX_W[mon.assetKey] ?? 480) * STRATEGIC_WONDER_SCALE, fit.span * IN_CITY_SPAN));
+        const mirror = (deHashString(mon.id + '|mirror') & 1) === 1;
+        const html = `
+            <div class="wilderness-monument-container monument-in-city ${fit.sizeClass}" data-city="${mon.cityId}" style="position: relative; width: ${w}px; height: ${w}px; cursor: pointer;">
+                <div class="monument-art" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                    <img src="${mon.asset}" style="width: ${w}px; height: auto; max-width: none; flex: none;${mirror ? ' transform: scaleX(-1);' : ''} filter: drop-shadow(0 2px 3px rgba(0,0,0,0.5));" />
+                </div>
+                ${this.labelHtml(mon.name, `top: ${w / 2 + fit.labelTop}px;`)}
+            </div>`;
+        // 立在城心（同城有第二座时按错开后的位置），城放大时跟着据点一起放大
+        return L.marker([mon.renderLat, mon.renderLng], {
+            icon: L.divIcon({ className: 'monument-icon', html, iconSize: [w, w], iconAnchor: [w / 2, w / 2] }),
+            interactive: true,
+            pane: 'monumentPane',
+        }).addTo(this.layerGroup);
+    }
+
+    private labelHtml(name: string, position: string): string {
+        return `<div class="monument-label" style="
+                    position: absolute;
+                    ${position}
+                    left: 50%;
+                    transform: translateX(-50%);
+                    white-space: nowrap;
+                    background: linear-gradient(180deg, rgba(20, 24, 30, 0.95) 0%, rgba(10, 12, 16, 0.98) 100%);
+                    border: 1px solid rgba(212, 175, 55, 0.85);
+                    border-radius: 3px;
+                    padding: 1px 5px;
+                    color: #f7e6a1;
+                    font-size: 11px;
+                    font-weight: bold;
+                    text-shadow: 0 1px 2px rgba(0,0,0,0.9);
+                    box-shadow: 0 2px 4px rgba(0,0,0,0.6);
+                    z-index: 3;
+                    pointer-events: none;
+                ">${name}</div>`;
     }
 
     private createMonumentMarker(mon: PlacedMonument, fadeIn = false): L.Marker {
@@ -246,7 +302,7 @@ export class MonumentLayer {
                 align-items: center;
                 justify-content: center;
                 cursor: pointer;
-                transform: scale(var(--monument-scale, 1));
+                transform: scale(1);
                 transform-origin: 50% 50%;
             ">
                 <!-- 2.5D 自然羽化底座 -->
@@ -274,26 +330,7 @@ export class MonumentLayer {
                     transition: transform 0.2s ease;
                 " onmouseover="this.style.transform='translateX(-50%) scale(1.08)${mirror ? ' scaleX(-1)' : ''}'" onmouseout="this.style.transform='translateX(-50%) scale(1.0)${mirror ? ' scaleX(-1)' : ''}'" />
                 <!-- 金色名胜标牌（🔴 2026-09-14 修复据点名与特殊建筑名重叠：下移至 -32px，形成清晰双行排版） -->
-                <div class="monument-label" style="
-                    position: absolute;
-                    bottom: -32px;
-                    left: 50%;
-                    transform: translateX(-50%);
-                    white-space: nowrap;
-                    background: linear-gradient(180deg, rgba(20, 24, 30, 0.95) 0%, rgba(10, 12, 16, 0.98) 100%);
-                    border: 1px solid rgba(212, 175, 55, 0.85);
-                    border-radius: 3px;
-                    padding: 1px 5px;
-                    color: #f7e6a1;
-                    font-size: 11px;
-                    font-weight: bold;
-                    text-shadow: 0 1px 2px rgba(0,0,0,0.9);
-                    box-shadow: 0 2px 4px rgba(0,0,0,0.6);
-                    z-index: 3;
-                    pointer-events: none;
-                ">
-                    ${mon.name}
-                </div>
+                ${this.labelHtml(mon.name, 'bottom: -32px;')}
             </div>
         `;
 
@@ -412,7 +449,6 @@ export class MonumentLayer {
     private relayoutLabels(): void {
         const pane = this.map.getPane('monumentPane');
         if (!pane || pane.style.display === 'none') return;
-        const scale = Math.max(0.01, parseFloat(pane.style.getPropertyValue('--monument-scale') || '') || 1);
         interface LabelBox { el: HTMLElement; w: number; h: number; x: number; y: number }
         const boxes: LabelBox[] = [];
         for (const marker of this.markers.values()) {
@@ -457,17 +493,17 @@ export class MonumentLayer {
             }
             placed.push({ el: b.el, w: b.w, h: b.h, x: b.x + dx, y: b.y + dy });
             if (found && (dx !== 0 || dy !== 0)) {
-                b.el.style.transform = 'translate(calc(-50% + ' + (dx / scale).toFixed(1) + 'px), ' + (dy / scale).toFixed(1) + 'px)';
+                b.el.style.transform = 'translate(calc(-50% + ' + dx.toFixed(1) + 'px), ' + dy.toFixed(1) + 'px)';
             }
         }
     }
 
-    public focusMonument(index: number, zoom = 10): { index: number; total: number; name: string } | null {
+    public focusMonument(index: number): { index: number; total: number; name: string } | null {
         const total = this.browseMonuments.length;
         if (total === 0) return null;
         const normalizedIndex = ((index % total) + total) % total;
         const monument = this.browseMonuments[normalizedIndex];
-        this.map.setView([monument.renderLat, monument.renderLng], zoom, { animate: false });
+        this.map.panTo([monument.renderLat, monument.renderLng], { animate: false });
         return { index: normalizedIndex, total, name: monument.name };
     }
 }

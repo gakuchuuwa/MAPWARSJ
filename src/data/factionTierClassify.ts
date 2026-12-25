@@ -1,5 +1,5 @@
 /**
- * 势力六级分档规则（运行时 + 导出 JSON 共用）
+ * 势力六级分档规则：只给 tier:export / tier:check 审计脚本用，和旗形无关（旗形只看文化，见 FlagShapes.ts）
  *
  * 1 仅 TIER1_REGIME 单字正式国号（秦汉唐，非姓氏）
  * 2 民族  3 二字国号（含西秦）  4/5 家族州郡  6 起义
@@ -12,15 +12,6 @@ import familyStateAudit from '../../scratch/family_state_audit.json' with { type
 import countySeatAudit from '../../scratch/county_seat_audit.json' with { type: 'json' };
 
 export type FactionTier = 1 | 2 | 3 | 4 | 5 | 6;
-
-export const FACTION_FLAG_TEMPLATE_BY_TIER: Readonly<Record<FactionTier, number>> = {
-    1: 7,
-    2: 43,
-    3: 14,
-    4: 46,
-    5: 9,
-    6: 8,
-};
 
 const TIER6_UPRISING = new Set([
     'wazhai', 'red_turban', 'xushouhui', 'yang_aner', 'chimei',

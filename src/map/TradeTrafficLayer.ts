@@ -625,7 +625,12 @@ export class TradeTrafficLayer {
         // 🔴 [2026-08-31] 战术模式（scene13）下战略地图被整屏盖住，这层每帧重画是白烧。
         //    原实现 rAF 无条件永久运行。视口 0×0（面板隐藏）时同样跳过。
         if ((window as any).game?.scene13War?.isActive?.() === true
-            || this.map.getSize().x === 0) {
+            || this.map.getSize().x === 0
+            || this.map.getZoom() < 9) {
+            if (this.canvasDirty && this.map.getZoom() < 9) {
+                this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+                this.canvasDirty = false;
+            }
             requestAnimationFrame(this.tick.bind(this));
             return;
         }
@@ -702,8 +707,7 @@ export class TradeTrafficLayer {
         this.canvasDirty = this.caravans.length > 0;
         if (this.caravans.length === 0) return;
 
-        const zoom = this.map.getZoom();
-        const scale = Math.pow(2, zoom - 9) * SCALE_BASE;
+        const scale = SCALE_BASE;
         /** 本帧待画的精灵：位置先全部算完 —— **先画水迹、后画船体**，浪花才垫在船底下 */
         const pending: Array<{
             sheet: HTMLImageElement; frame: number; fw: number; fh: number;

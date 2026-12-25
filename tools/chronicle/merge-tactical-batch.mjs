@@ -9,7 +9,7 @@ import { execFileSync } from 'node:child_process';
 
 const [sheetPath, delPath, fixPath] = process.argv.slice(2).filter((a) => a !== '--dry');
 const DRY = process.argv.includes('--dry');
-const R = 'C:/MAPWARSJ/剧本模式/';
+const R = 'D:/MAPWARSJ/剧本模式/';
 const LIB = R + '01_事件与故事/战争事件编年史_全二十四卷_前550至1870年_2526场纯史实引擎全库.json';
 const FINAL = R + '02_播报文案/战争编年史_主线61章_定稿_2026-11-17.json';
 const sheet = JSON.parse(fs.readFileSync(sheetPath, 'utf8')).events;

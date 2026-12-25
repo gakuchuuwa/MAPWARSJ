@@ -1,6 +1,6 @@
 /**
  * 真实地理战场图看门程序（2026-10-13 主人令「以后添加了新的据点，可以自动生成」）。
- * 随 npm run dev 启动：
+ * 2026-12-11 主人令不再随 npm run dev 启动；要用时单独 node tools/siteMapWatcher.mjs：
  *   · 启动 1 分钟后查一遍，缺图／挪过位置的据点自动补图；
  *   · 之后 src/data/cities_v2.ts 一改，静候 30 秒（编辑器连续保存只算一次）再查一遍。
  * 实际干活的是 tools/rms/fillSiteMaps.mjs --all（已有图且坐标没变的据点直接跳过，正常情况几秒就结束）。

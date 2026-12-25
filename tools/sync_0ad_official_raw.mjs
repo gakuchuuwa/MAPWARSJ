@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import https from 'node:https';
 
-const ROOT_DIR = 'C:\\MAPWARSJ';
+const ROOT_DIR = 'D:\\MAPWARSJ';
 const OUTPUT_BASE = path.join(ROOT_DIR, 'public', 'SUCAI', '0AD_OFFICIAL_RAW');
 
 if (!fs.existsSync(OUTPUT_BASE)) fs.mkdirSync(OUTPUT_BASE, { recursive: true });

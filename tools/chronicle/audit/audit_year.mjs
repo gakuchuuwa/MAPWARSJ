@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-const SRC='C:\\MAPWARSJ\\src\\data\\cities_v2.ts';
+const SRC='D:\\MAPWARSJ\\src\\data\\cities_v2.ts';
 const src=fs.readFileSync(SRC,'utf8');
 const cities={};
 const pat=/\{\s*(?:[^{}]*?)\bid:\s*'(city_[^']+)'(?:[^{}]*?)\}/gs;
@@ -10,7 +10,7 @@ for(const m of src.matchAll(pat)){
   cities[cid]={name:nm[1],lat:num('lat'),lng:num('lng'),startYear:num('startYear'),endYear:num('endYear'),isPort:/isPort:\s*true/.test(block),tier:num('tier')};
 }
 console.log('cities',Object.keys(cities).length);
-const gen=JSON.parse(fs.readFileSync('C:\\MAPWARSJ\\tools\\chronicle\\audit\\mainline_parsed.json','utf8'));
+const gen=JSON.parse(fs.readFileSync('D:\\MAPWARSJ\\tools\\chronicle\\audit\\mainline_parsed.json','utf8'));
 let fromNotExist=[], tgtNotExist=[];
 gen.forEach((e,i)=>{
   const b=e.battle, y=e.year;
@@ -24,4 +24,4 @@ console.log('=== from 城当年未建 ('+fromNotExist.length+') ===');
 fromNotExist.forEach(r=>console.log(r.join(' | ')));
 console.log('=== 被攻/被守城当年未建 ('+tgtNotExist.length+') ===');
 tgtNotExist.slice(0,40).forEach(r=>console.log(r.join(' | ')));
-fs.writeFileSync('C:\\MAPWARSJ\\tools\\chronicle\\audit\\cities_year.json',JSON.stringify(cities),'utf8');
+fs.writeFileSync('D:\\MAPWARSJ\\tools\\chronicle\\audit\\cities_year.json',JSON.stringify(cities),'utf8');

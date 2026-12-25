@@ -77,16 +77,7 @@ export class GameTimeHUD {
 
         if (this.runBtn) {
             this.runBtn.setAttribute('aria-label', '播放');
-            this.runBtn.addEventListener('click', () => {
-                const game = (window as any).game;
-                if (game?.historicalEventManager) {
-                    const isPlaying = game.historicalEventManager.togglePlayback();
-                    if (isPlaying) {
-                        game.recruitmentSystem?.runInitialSpawn();
-                    }
-                    this.setPlayingState(isPlaying);
-                }
-            });
+            this.runBtn.addEventListener('click', () => this.togglePlayback());
         }
 
         const perfBtn = document.getElementById('perf-toggle-btn');
@@ -134,6 +125,15 @@ export class GameTimeHUD {
         const seasonLabel = SEASON_LABELS[season] ?? SEASON_LABELS[0];
         this.yearEl.textContent = formatBcYearChinese(year);
         this.seasonEl.textContent = seasonLabel;
+    }
+
+    /** 战略面板与世界地图共用原有播放入口。 */
+    togglePlayback(): void {
+        const game = (window as any).game;
+        if (!game?.historicalEventManager) return;
+        const isPlaying = game.historicalEventManager.togglePlayback();
+        if (isPlaying) game.recruitmentSystem?.runInitialSpawn();
+        this.setPlayingState(isPlaying);
     }
 
     /** 同步播放/暂停按钮文案 */

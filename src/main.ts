@@ -1,5 +1,6 @@
 import 'leaflet/dist/leaflet.css';
 import '../style.css';
+import './ui/local-fonts.css';
 import './ui/map-hud-theme.css';
 import { GameApp } from './app/GameApp';
 import {
@@ -9,6 +10,7 @@ import {
 } from './app/boot/GameAppBootUtils';
 import { registerMapwarWebMcpTools } from './webmcp/registerMapwarTools';
 import { startQuickBattleMode } from './quickbattle/QuickBattle';
+import { startChangpingScene } from './ui/ChangpingScene';
 
 if (import.meta.env.DEV) {
     import('./debug/perfEarly');
@@ -69,6 +71,12 @@ window.addEventListener('unhandledrejection', (event) => {
 
 document.addEventListener('DOMContentLoaded', () => {
     try {
+        // 战术演示在独立文档内只创建 Scene13，无 GameApp、存档、军团或世界计时器。
+        if (window.frameElement && new URLSearchParams(location.search).get('scene') === 'changping') {
+            startChangpingScene();
+            return;
+        }
+        const quickBattleRequested = new URLSearchParams(location.search).has('quickbattle');
         const app = new GameApp();
         (window as any).gameApp = app;
         void app.start()
@@ -76,7 +84,7 @@ document.addEventListener('DOMContentLoaded', () => {
             .catch(showBootError);
         // 即时战斗：`/?quickbattle=1`（quick-battle.html 跳过来），单独开一场战术模式对战
         //    静态 import：与游戏本体共用同一份模块实例（动态 import 在热更新后可能拿到另一份）
-        if (new URLSearchParams(location.search).has('quickbattle')) startQuickBattleMode(app);
+        if (quickBattleRequested) startQuickBattleMode(app);
     } catch (err) {
         showBootError(err);
     }

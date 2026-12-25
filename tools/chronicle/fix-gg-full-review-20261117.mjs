@@ -12,8 +12,8 @@
 import fs from 'node:fs';
 import { loadDeliveries, resolved } from './check-gg-full-review.mjs';
 
-const OUT = 'C:/MAPWARSJ/tools/chronicle/fix-gg-full-review-20261117.json';
-const LIB = 'C:/MAPWARSJ/剧本模式/01_事件与故事/战争事件编年史_全二十四卷_前550至1870年_2526场纯史实引擎全库.json';
+const OUT = 'D:/MAPWARSJ/tools/chronicle/fix-gg-full-review-20261117.json';
+const LIB = 'D:/MAPWARSJ/剧本模式/01_事件与故事/战争事件编年史_全二十四卷_前550至1870年_2526场纯史实引擎全库.json';
 const libTac = Object.fromEntries(JSON.parse(fs.readFileSync(LIB, 'utf8')).events.map((e) => [e['事件ID'], e['战术播报']]));
 
 // 1. 整场退回原文（GG 删掉的是真实的渡海/水师，原文字数与用词本就合规）

@@ -1,6 +1,6 @@
 import L from 'leaflet';
 import { BATTLEFIELDS, battlefieldSamePointCityId, battlefieldBattleName, type BattlefieldData } from '../data/Battlefields';
-import { isBattlefieldFought, onBattlefieldFought } from '../events/battlefieldState';
+import { battlefieldVisible, isBattlefieldFought, onBattlefieldFought } from '../events/battlefieldState';
 import { getWonderGateYear } from '../data/wonderFoundedYears';
 import { bfLayout, renderBattlefieldBoxHtml, randomizeBattlefieldSeed, BF_REF_W, BF_REF_H } from './battlefieldMorphology';
 import { deHashString } from '../systems/cityWallShared';
@@ -32,7 +32,7 @@ const BASE_ART_W = 160;
  * 🔴 [2026-11-09 主人令「战略地图上战场这个据点，在人物上层，请参考其他据点，大中小城看看是如何设计的」]
  *
  * 战场照**据点（大中小城）**的层法分两半，美术在人物之下、名字在人物之上：
- *   据点城墙建筑 `cityPane` **610** ＋ 城名/旗 `labelsPane` **660**，军团 `unitsPane` **620** 夹在中间
+ *   据点城墙建筑 `cityPane` **610** ＋ 城名 `labelsPane` **660**，军团 `unitsPane` **620** 夹在中间
  *   → 战场美术 `battlefieldPane` **617**（据点 610 < 奇观 615 < 战场 617 < **军团 620**）
  *   → 战场名标牌 `battlefieldLabelPane` **658**（军团之上、城名 660 之下）
  * 原来整块战场都在 640，军团/玩家走过去被战场美术和名字一起压住。
@@ -55,7 +55,7 @@ interface BattlefieldLabelEl {
     /** 战场真实坐标（避让挪位只在显示层做，不写回数据） */
     lat: number;
     lng: number;
-    /** 战场美术盒高（px，未缩放）：标牌竖直落点按它 × `--battlefield-scale` 算 */
+    /** 战场美术盒高（屏幕像素）。 */
     canvasH: number;
 }
 
@@ -128,7 +128,6 @@ export class BattlefieldLayer {
         // 【打完了才叫战场】战斗结束时重绘：把刚打完的战场的形态亮出来
         onBattlefieldFought(() => this.renderBattlefields());
 
-        // 随地图缩放，公式与据点（TerritorySystem.updateCityScales）和奇观一致：1.0 + (zoom-9)*0.5
         // 🔴 [2026-11-09] 标牌是裸 DOM（不是 marker），Leaflet 不会替它跟视图：
         //    `setView`（含同倍率平移）会重置 map pane 并派发 `viewreset`，此时必须自己重算一次图层坐标，
         //    否则标牌留在旧位置（实测：平移 2400px 后标牌没跟过去）。
@@ -136,35 +135,17 @@ export class BattlefieldLayer {
         this.updateScale();
     }
 
-    /** 战场随缩放：与奇观 --monument-scale 同一线性公式 */
+    /** 缩放只更新战场标牌的投影位置。 */
     private updateScale(): void {
-        const zoom = this.map.getZoom();
-        const scale = Math.max(0, 1.0 + (zoom - 9) * 0.5);
-        this.map.getPane(BATTLEFIELD_PANE)?.style.setProperty('--battlefield-scale', String(scale));
         // 标牌是裸 DOM（不走 marker 自动跟缩放）：图层坐标要自己重算一遍；
         // 它不跟缩放，但竖直落点要落在**缩放后**的美术下沿 ⇒ 再排一次
         for (const id of this.labels.keys()) this.positionLabel(id);
         this.scheduleLabelLayout();
     }
 
-    /** 当前战场美术缩放（美术盒内的 `--battlefield-scale`，标牌落点换算共用） */
-    private battlefieldScale(): number {
-        const raw = this.map.getPane(BATTLEFIELD_PANE)?.style.getPropertyValue('--battlefield-scale') || '';
-        return Math.max(0.01, parseFloat(raw) || 1);
-    }
-
-    /**
-     * 标牌默认位：**marker 坐标点 → 标牌上沿**的屏幕偏移（px）。
-     *
-     * 改动前标牌在美术容器里 `bottom:-18px`，跟 `--battlefield-scale` 一起放大；
-     * 现在搬进独立 pane（和城名一样**文字不缩放**），落点改按缩放后的美术下沿换算：
-     *   dy = (canvasH/2 + 3) × scale − 9
-     * · +3 ＝ 原 `bottom:-18px` 减去标牌自身约 15px 高的一半；
-     * · −9 ＝ 图标盒比美术高 `LABEL_H`(18) 的居中偏移（美术中心比 marker 点高 9px）。
-     * `scale = 1` 时即旧几何 (canvasH − 12) / 2。
-     */
+    /** 战场标牌相对锚点的 9 级屏幕偏移。 */
     private labelBaseY(canvasH: number): number {
-        return Math.round((canvasH / 2 + 3) * this.battlefieldScale() - 9);
+        return Math.round(canvasH / 2 - 6);
     }
 
     /**
@@ -184,7 +165,8 @@ export class BattlefieldLayer {
         //      而不是一堆残骸。样式全走据点同一套组装（TerritorySystem.buildSiegeCastleStackHtml），
         //      没有第二套画法 —— 以后据点样式改了，战场的砦一起变。
         if (bf.siegeCastleType && this.territorySystem) {
-            return this.mirrorBattlefieldArt(bf, this.territorySystem.buildSiegeCastleStackHtml(bf.id, bf.siegeCastleType, null), true);
+            const art = this.territorySystem.buildSiegeCastleStackHtml(bf.id, bf.siegeCastleType, null);
+            return art.includes('painted-city') ? art : this.mirrorBattlefieldArt(bf, art, true); // 自己画的图光影方向画死，不翻
         }
         return this.mirrorBattlefieldArt(bf, renderBattlefieldBoxHtml(BASE_ART_W, bf.id), false);
     }
@@ -220,10 +202,8 @@ export class BattlefieldLayer {
         const visibleBfs = new Map<string, BattlefieldData>();
         const gateYear = getWonderGateYear();
         for (const bf of BATTLEFIELDS) {
-            // 🔴 [2026-11-10 主人令「战场要等年份发生后才能显示出来」]
-            //    与奇观/据点建城年同一口径：有年代闸门时（历史模式＝日历年份，剧本模式＝事件年份），
-            //    未到发生年份（scriptYear > gateYear）且尚未打过的战场不显示；乱斗与编辑器模式 gateYear 为 null 全显示。
-            if (gateYear !== null && bf.scriptYear > gateYear && !isBattlefieldFought(bf.id)) continue;
+            // 历史模式当年结算后才显示地名，过了发生年则按年代显示。
+            if (!battlefieldVisible(bf.id, bf.scriptYear, gateYear)) continue;
             // 🔴 [2026-11-08 主人令「50KM以内的战场，和据点属于同一个点，不用设计。之前就是这个判定，不要重复。」]
             if (battlefieldSamePointCityId(bf.id)) continue;
             if (this.visibilityFilter && !this.visibilityFilter(bf.id)) continue;
@@ -415,7 +395,7 @@ export class BattlefieldLayer {
                 position: relative;
                 width: ${canvasW.toFixed(0)}px;
                 height: ${canvasH.toFixed(0)}px;
-                transform: scale(var(--battlefield-scale, 1));
+                transform: scale(1);
                 transform-origin: 50% 50%;
                 pointer-events: auto;
                 cursor: pointer;
@@ -463,8 +443,7 @@ export class BattlefieldLayer {
      * 一次性量出各自**屏幕矩形** → 按 `BATTLEFIELDS` 顺序逐个落位：
      *   默认位空着就原位；被已落位的标牌压住就依次试「下一行 → 上一行 → 右一列 → 左一列 → 外圈」
      *   这些候选位，取第一个不压任何已落位标牌的；全被占（现实中不会）才退回默认位。
-     * [2026-11-09] 标牌已搬进独立 pane（`battlefieldLabelPane`），**文字不再跟 `--battlefield-scale` 缩放**
-     *   （与城名同一口径），所以位移量就是屏幕像素，不用再除 scale。
+     * 标牌的位移量使用屏幕像素。
      *
      * 触发：战场重绘（新出现 / 打完改名字与形态）、缩放结束（美术下沿变了）、图层重新显示。
      * 平移不触发：所有标牌跟着地图一起移，相对位置不变。

@@ -1,6 +1,6 @@
 <div align="center">
 
-# MAPWAR · 历史大乱斗
+# MAPWAR
 
 **A browser-based history war sandbox: 2,400 years of real battles, played out on a real-world map.**
 

@@ -11,7 +11,7 @@ const RIVER_BED_SHADOW_COLOR = `rgb(${VECTOR_RIVER_BASE.map(v => Math.round(v * 
 const VECTOR_RIVER_TONE_COLOR = `rgb(${STRATEGIC_WATER_PALETTE.shallowReef.join(',')})`;
 
 /**
- * VectorRiverLayer
+ * VectorRiverLayer —— 旧画法，只在侧栏关掉「写实江河湖海」时使用；默认由水面层（PaintedWater.ts）把河流与湖海画成一片
  * 
  * 使用 GeoJSON 矢量数据渲染真实的河流层。
  * 数据源: Natural Earth Rivers + Lake Centerlines (1:10m)

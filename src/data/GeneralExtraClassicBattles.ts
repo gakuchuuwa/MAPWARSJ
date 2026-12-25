@@ -3588,14 +3588,14 @@ export const GENERAL_EXTRA_CLASSIC_BATTLES: Readonly<Record<string, readonly Gen
             "targetLat": 34.55,
             "targetLng": 112.47,
             "myTroops": 15000,
-            "enemyFactionId": "wei",
-            "enemyFactionName": "魏国",
+            "enemyFactionId": "han",
+            "enemyFactionName": "韩国",
             "enemyGeneralId": "bfe_cb_wei_1",
             "enemyTroops": 15000,
             "introLines": [
                 {
                     "speaker": "general",
-                    "text": "韩魏联军屯于伊阙互存观望，某欲设疑牵韩而先碎公孙喜魏阵，壮士可愿同往？"
+                    "text": "韩魏联军屯于伊阙互存观望，某欲设疑牵韩而先破魏阵，壮士可愿同往？"
                 },
                 {
                     "speaker": "player",

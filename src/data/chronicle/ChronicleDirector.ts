@@ -1,9 +1,9 @@
+import { ownerAt, annualRow, ownershipCities } from './WorldOwnership';
 /**
  * 编年史导演层（2026-11-13）：历史模式下按主线逐场推演。
  * 只管「演到第几场、这一场跟谁、打哪一仗、念哪两段」；走路、会面、开战、播报全部交给现有经典战管线。
  * 总方针见 `docs/02-design/systems/编年史自动推进-设计方案-2026-11-12.md` 〇节。
  */
-import { GameConfig } from '../../config/GameConfig';
 import type { GeneralFirstBattle } from '../GeneralFirstBattles';
 import { getFactionIdOfGeneral } from '../FactionGenerals';
 import { getGameMode } from '../generalOnStage';
@@ -64,17 +64,16 @@ export function routeClaimHolds(
 }
 
 /** 编年史推演中某年各据点的史实归属（历年归属表 ＋ 战事改写）；不在推演中返回空 */
-export function chronicleOwnershipAt(year: number): ReadonlyMap<string, string> {
+export function chronicleOwnershipAt(year: number, season = 0): ReadonlyMap<string, string> {
     const out = new Map<string, string>();
     if (!isChronicleActive()) return out;
     const tableYear = new Map<string, number>();
     // 🔴 [2026-12-03 主人定换旗三种：军团路过、战后变旗、年代变旗] 年代归属只看年份，不压到哪一场打完；路过与战后由下面 cityOwners 改写
-    for (const [cityId, rows] of Object.entries(CHRONICLE_CITY_OWNERSHIP)) {
-        let hit: readonly [number, string] | undefined;
-        for (const row of rows) {
-            if (row[0] < year || (row === rows[0] && row[0] === year && year <= GameConfig.TIME.TIMELINE_START_YEAR)) hit = row;
-        }
-        if (hit) { out.set(cityId, hit[1]); tableYear.set(cityId, hit[0]); }
+    for (const cityId of ownershipCities) {
+        const row = annualRow(cityId, year);
+        if (row) tableYear.set(cityId, row[0]);
+        const owner = ownerAt(cityId, year, season);
+        if (owner) out.set(cityId, owner);
     }
     for (const [cityId, o] of cityOwners) {
         if (o.route) {
@@ -110,9 +109,12 @@ export function startChronicle(): void {
     briefedBridgeBattleIds.clear();
 }
 
-/** 编年史正在推演（历史模式、已开演、主线未演完） */
+/**
+ * 编年史／世界推演进行中（历史模式且已开演）。
+ * 🔴 [2026-12-10] 全库时间推演不以主线 index 演完为结束；切走历史模式才 stop。
+ */
 export function isChronicleActive(): boolean {
-    return active && getGameMode() === 'centenarian' && index < CHRONICLE_MAINLINE.length;
+    return active && getGameMode() === 'centenarian';
 }
 
 export function currentChronicleEvent(): ChronicleMainlineEvent | null {

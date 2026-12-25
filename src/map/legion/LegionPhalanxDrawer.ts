@@ -1,11 +1,12 @@
 import { AssetLoader } from '../../core/AssetLoader';
+import { fetchSpriteMeta } from '../../assets/spriteMeta';
 import { perfDoctor } from '../../debug/PerfDoctor';
 import type { NavalFormationMode } from '../../types/CultureFormations';
 import { FACTION_COMPOSITIONS } from '../../data/FactionCompositions';
 import { SPRITE_PATHS } from '../../config/GameConfig';
 import {LegionPhalanxStateManager} from './LegionPhalanxState';
 import { LegionType } from '../../types/UnitTypes';
-import { SpriteTinter } from '../../systems/tinting/SpriteTinter';
+import { SpriteTinter, type TintedSprite } from '../../systems/tinting/SpriteTinter';
 import {getCompositionTier, expandCompositionSlots} from '../../types/LegionComposition';
 import { WAR_TYPES } from '../../data/WarTypes';
 import type { FormationMode } from '../../types/CultureFormations';
@@ -567,32 +568,47 @@ export class LegionPhalanxDrawer {
     /** AoE2 DE 元数据缓存（目录 → dyn，键 = cacheEntry 字段名） */
     private static dynMetaCache: Map<string, Record<string, { frames: number; dirs: Record<string, { fw: number; fh: number; hx: number; hy: number }> }>> = new Map();
 
-    /** 读 AoE2 DE 素材的 `_meta.json`（帧数 + 每方向 box 尺寸/hotspot 偏移），映射到 cacheEntry 字段名。 */
+    /**
+     * 读 AoE2 DE 素材的 `_meta.json`（帧数 + 每方向 box 尺寸/hotspot 偏移），映射到 cacheEntry 字段名。
+     * null = 这个目录没有帧框表；重试后仍读不到会抛错（见 fetchSpriteMeta）。
+     */
     private static async loadDynMeta(dir: string): Promise<Record<string, { frames: number; dirs16?: boolean; dirs: Record<string, { fw: number; fh: number; hx: number; hy: number }> }> | null> {
         const cached = this.dynMetaCache.get(dir);
         if (cached) return cached;
-        try {
-            const res = await fetch(`${dir}_meta.json`);
-            if (!res.ok) return null;
-            const meta: any = await res.json();
-            const dyn: Record<string, { frames: number; dirs16?: boolean; dirs: Record<string, { fw: number; fh: number; hx: number; hy: number }> }> = {};
-            // 🔴 [2026-08-20] DE 战船等素材是 **16 向**（_meta.json 顶层 dirs16:true，键 0..15），
-            //    而 UnitAssets 只采样偶数向（0,2,..,14）当作游戏的 8 向。元数据必须按 direction*2 查，
-            //    否则 fw/fh/hotspot 全取错 → 战船被竖直切掉一半（主人实锤）。标志位在此保留，勿再丢。
-            const dirs16 = meta.dirs16 === true;
-            // _meta.json 的 action 键 → cacheEntry 字段名；DAMAGE/SHOOT/CHARGE 复用 attack。
-            const map: Record<string, string[]> = {
-                idle: ['IDLE'], move: ['MOVE'], attack: ['ATTACK', 'DAMAGE', 'SHOOT', 'CHARGE'], death: ['DEATH'],
-            };
-            for (const [act, slots] of Object.entries(map)) {
-                if (!meta[act]) continue;
-                for (const slot of slots) {
-                    dyn[slot] = { frames: meta[act].frames, dirs16, dirs: meta[act].dirs };
-                }
+        const meta: any = await fetchSpriteMeta(dir);
+        if (!meta) return null;
+        const dyn: Record<string, { frames: number; dirs16?: boolean; dirs: Record<string, { fw: number; fh: number; hx: number; hy: number }> }> = {};
+        // 🔴 [2026-08-20] DE 战船等素材是 **16 向**（_meta.json 顶层 dirs16:true，键 0..15），
+        //    而 UnitAssets 只采样偶数向（0,2,..,14）当作游戏的 8 向。元数据必须按 direction*2 查，
+        //    否则 fw/fh/hotspot 全取错 → 战船被竖直切掉一半（主人实锤）。标志位在此保留，勿再丢。
+        const dirs16 = meta.dirs16 === true;
+        // _meta.json 的 action 键 → cacheEntry 字段名；DAMAGE/SHOOT/CHARGE 复用 attack。
+        const map: Record<string, string[]> = {
+            idle: ['IDLE'], move: ['MOVE'], attack: ['ATTACK', 'DAMAGE', 'SHOOT', 'CHARGE'], death: ['DEATH'],
+        };
+        for (const [act, slots] of Object.entries(map)) {
+            if (!meta[act]) continue;
+            for (const slot of slots) {
+                dyn[slot] = { frames: meta[act].frames, dirs16, dirs: meta[act].dirs };
             }
-            this.dynMetaCache.set(dir, dyn);
-            return dyn;
-        } catch { return null; }
+        }
+        this.dynMetaCache.set(dir, dyn);
+        return dyn;
+    }
+
+    /**
+     * 染色器借了同兵种另一张图顶上时（SpriteTinter.borrowedSheetOf），返回**那张图自己的**帧数、朝向和帧框；没借返回 null。
+     * 所有画兵模、战船的地方切图前都要问一声，借来的图不能按原动作的格子切。
+     */
+    public static borrowedFrame(
+        raw: HTMLImageElement, tinted: TintedSprite,
+    ): { frames: number; dir: number; box: { fw: number; fh: number; hx: number; hy: number } } | null {
+        const from = SpriteTinter.borrowedSheetOf(raw, tinted);
+        const m = from ? /(\/SUCAI[^/]*\/[^/]+\/)(idle|move|attack|death)_(\d+)\.png/.exec(from) : null;
+        if (!m) return null;
+        const entry = this.dynMetaCache.get(m[1])?.[m[2].toUpperCase()];
+        const box = entry?.dirs[m[3]];
+        return entry && box ? { frames: entry.frames, dir: Number(m[3]), box } : null;
     }
 
     /**
@@ -778,17 +794,22 @@ export class LegionPhalanxDrawer {
          * ② 万一还是拿不到（别处释放/加载失败），就地重拉一次，绝不留空洞。
          */
         const pendingRelease = new Set<string>();
+        /** 当前兵种重试后仍没下载到的图 */
+        let missing: string[] = [];
         const loadBatch = async (sourcePaths: readonly string[], targetArray: HTMLImageElement[]) => {
             await AssetLoader.preloadImages([...sourcePaths]);
             for (let i = 0; i < sourcePaths.length; i += PROC_BATCH) {
                 const slice = sourcePaths.slice(i, i + PROC_BATCH);
                 await Promise.all(slice.map(async (path, batchIdx) => {
                     let img = AssetLoader.getImage(path);
-                    if (!img) {
-                        // 兜底：被并发任务释放掉了 → 重拉（HTTP 缓存命中，基本无成本）
+                    // 被并发任务释放掉了 → 立刻重拉（HTTP 缓存命中，基本无成本）；没下载到 → 隔一会儿再拉
+                    for (const wait of [0, 300, 1000, 3000]) {
+                        if (img) break;
+                        if (wait) await new Promise<void>((r) => setTimeout(r, wait));
                         await AssetLoader.preloadImages([path]);
                         img = AssetLoader.getImage(path);
                     }
+                    if (!img) missing.push(path);
                     if (img) {
                         const skipChroma = await this.isChromaFreeDir(path.substring(0, path.lastIndexOf('/') + 1));
                         const processed = await this.processImage(img, skipChroma);
@@ -838,14 +859,17 @@ export class LegionPhalanxDrawer {
                 } : undefined,
             };
             // 🔴 AoE2 DE 动态帧框：读 `_meta.json`（帧数 + 每方向 box 尺寸/hotspot 偏移），渲染走 hotspot 对齐。
-            //    所有 /SUCAI/ 素材目录自动加载 _meta.json（内部有 dynMetaCache 缓存，404 会缓存 null），杜绝白名单漏配切碎贴图。
+            //    所有 /SUCAI/ 素材目录自动加载 _meta.json（内部有 dynMetaCache 缓存；没有帧框表返回 null，没读到则抛错重试），杜绝白名单漏配切碎贴图。
             const _firstUrl: string = (config.MOVE?.[0] ?? config.ATTACK?.[0] ?? config.IDLE?.[0] ?? config.DEATH?.[0] ?? '') as string;
             // 🔴 [2026-11-16 主人报「海贼倭寇的船没有船帆，是不是没有解析好」] 商船模转战船的素材在 /SUCAI_TRADE/（运输船、柯克货船），
             //    原来只认 /SUCAI/ → 帧框读不到 → drawNaval / 海战场面都走老式整图画法，而叠帆只在 DE 帧框那条路上做，
             //    于是 NavalSails 里登记了帆的这两型船从来没挂上帆。只放开「登记了帆的 SUCAI_TRADE 船」，商队车、商船不动。
             const _isDeDir = typeof _firstUrl === 'string'
                 && (_firstUrl.includes('/SUCAI/') || (_firstUrl.includes('/SUCAI_TRADE/') && needsSail(key)));
-            if (_isDeDir) {
+            // 🔴 [2026-12-24 主人报「帕加马军团士兵兵模显示有问题」] 帧框表或图片没下载到的兵种**不进缓存**，
+            //    下一帧绘制再催一次。原来照样存进去：没有帧框就按正方形切，整局都是半个人、孤零零的矛尖。
+            missing = [];
+            if (_isDeDir) try {
                 const _dir = _firstUrl.substring(0, _firstUrl.lastIndexOf('/') + 1);
                 const dyn = await LegionPhalanxDrawer.loadDynMeta(_dir);
                 if (dyn) {
@@ -864,6 +888,9 @@ export class LegionPhalanxDrawer {
                     (cacheEntry as any).dyn = mergedDyn;
                     LegionPhalanxDrawer.aliasBorrowedCombatActionDyn(config, cacheEntry);
                 }
+            } catch (e) {
+                console.warn(`[LegionPhalanxDrawer] ${key} 帧框表没读到，稍后重试`, e);
+                continue;
             }
             const jobs = [
                 loadBatch(config.MOVE, cacheEntry.MOVE),
@@ -897,6 +924,10 @@ export class LegionPhalanxDrawer {
             // 所有动作组都处理完了，这批原图才真的没人要（见 pendingRelease 上方说明）
             for (const p of pendingRelease) AssetLoader.release(p);
             pendingRelease.clear();
+            if (missing.length > 0) {
+                console.warn(`[LegionPhalanxDrawer] ${key} 有 ${missing.length} 张图没下载到，稍后重试`, missing[0]);
+                continue;
+            }
 
             // 🔴 [2026-09-27 治愈时好时灰] 预加载该兵种主动作 .pc.png 遮罩，确保大地图军团渲染时遮罩 100% 就绪。
             //    [2026-11-03] 不再把 draw 从不读取的 SECONDARY/TERTIARY 塞进遮罩缓存（避免挤爆 maskCache 引发淘汰抖动）。
@@ -941,10 +972,10 @@ export class LegionPhalanxDrawer {
      */
     //  [2026-08-31] 1200 → 2000MB。当时的理由是「稳态 1134MB 卡在预算边缘 → 反复淘汰又重载」，
     //     ⚠️ 但那个因果**没有测过**（当时还没有 churn 计数器），别当定论引用。
-    //     同日改成按需加载后，这个缓存开机只占 5.9MB、打完一场战术也只有 139MB，
-    //     离 2000MB 预算极远，`evicts/reAdds` 全 0 —— 这个数现在实际上已经不起作用了。
-    //     真正的收益来自 EAGER_BOOT_UNIT_IDS（开机不再全量预载），不是这里的预算。
-    private static readonly SPRITE_BUDGET_BYTES = 2000 * 1024 * 1024;
+    //  🔴 [2026-12-24 晋级赛连打十几场后成片停顿 100 毫秒] 即时战斗每场换两支新军团，每场多攒约 140MB 且几乎不再用，
+    //     攒到 2GB 时各图片缓存合计近 6GB，整页开始停顿，刷新即好（案例 S）。即时战斗页只留最近几场的 600MB。
+    public static readonly SPRITE_BUDGET_BYTES =
+        (new URLSearchParams(globalThis.location?.search ?? '').has('quickbattle') ? 600 : 2000) * 1024 * 1024;
     /** 这么久没被画过才允许淘汰（秒）——防止刚切走镜头就把兵种顶掉、切回来又要重载 */
     //  有了 ensureUnitTypeLoading 按需补载，淘汰不再意味着「永远回不来」。
     //  但 20 秒太短：镜头在军团间来回切，兵种反复进出视野 → 淘汰-重载-再抠绿的死循环。
@@ -1082,7 +1113,7 @@ export class LegionPhalanxDrawer {
         const m = /\/SUCAI\/([^/]+)\/$/.exec(dir);
         const job = !m || this.CHROMA_KEEP_DE_DIRS.has(m[1])
             ? Promise.resolve(false)
-            : this.loadDynMeta(dir).then((dyn) => dyn !== null, () => false);
+            : this.loadDynMeta(dir).then((dyn) => dyn !== null, () => { this.chromaFreeDirCache.delete(dir); return false; });
         this.chromaFreeDirCache.set(dir, job);
         return job;
     }
@@ -1782,14 +1813,16 @@ export class LegionPhalanxDrawer {
             // Fallback to IDLE if specific action missing
             if (!rawSprite && effState !== 'IDLE') {
                 rawSprite = currentSet.IDLE[effDir] || currentSet.IDLE[0];
+                animState = 'IDLE';   // 帧框跟着图走（下同）
             }
 
             // [2026-08-09 消失修复·兜底] 素材未加载完(complete=false / naturalWidth=0)时
             // 退待命帧再试一次——原 1033 兜底只处理「空」，漏掉「加载中」→ 整格消失（主人实锤）。
             // 加载完成自动恢复攻击帧，观众几乎察觉不到。
             if (!rawSprite || !rawSprite.complete || rawSprite.naturalWidth === 0) {
-                rawSprite = currentSet.IDLE[direction] || currentSet.IDLE[0];
+                rawSprite = currentSet.IDLE[effDir] || currentSet.IDLE[0];
                 if (!rawSprite || !rawSprite.complete || rawSprite.naturalWidth === 0) continue;
+                animState = 'IDLE';
             }
 
             // D. Tinting (Apply Tint)
@@ -1805,8 +1838,9 @@ export class LegionPhalanxDrawer {
             //    错方向的 box（东/西向 120×64 vs 南向 40×112），帧切片 sx=fr*frameW 错位、跨帧切到邻帧内容，
             //    靠旗/身体被切碎、尸体贴图错乱（主人实锤「尸体贴图都不正确」）。
             const dynSpriteDir = animState === 'DEATH' ? (slot.deathDirection ?? direction) : effDir;
-            const dynDir = this.metaDirFor(dynEntry, dynSpriteDir);
-            const spriteTotalFrames = dynEntry ? dynEntry.frames : this.getFrameCount(tintedSprite);
+            const borrowed = this.borrowedFrame(rawSprite, tintedSprite);
+            const dynDir = borrowed?.box ?? this.metaDirFor(dynEntry, dynSpriteDir);
+            const spriteTotalFrames = borrowed?.frames ?? (dynEntry ? dynEntry.frames : this.getFrameCount(tintedSprite));
             let currentFrameIndex = 0;
 
             if (slot.state === 'ALIVE') {
@@ -2789,6 +2823,8 @@ export class LegionPhalanxDrawer {
 
             const activeDynEntry = (currentSet as any).dyn?.[spriteAnimState] ?? td.dynEntry;
             const activeTotalFrames = activeDynEntry?.frames ?? this.getFrameCount(tintedSprite);
+            const borrowed = this.borrowedFrame(rawSprite, tintedSprite);
+            const hullDir = borrowed?.dir ?? shipDir;   // 帆跟船体同一个朝向
 
             // 船帆（DE 独立素材）：按 DE .dat 的真实图层栈（多桅前后层）+ 各自热点与纵向偏移 oy 叠画，缩放系数与船体完全同源。
             const buildSails = (sScale: number): { img: CanvasImageSource; ox: number; oy: number; w: number; h: number }[] | undefined => {
@@ -2798,8 +2834,8 @@ export class LegionPhalanxDrawer {
                 const out: { img: CanvasImageSource; ox: number; oy: number; w: number; h: number }[] = [];
                 for (const dl of dls) {
                     if (!dl.part) continue;
-                    const sm = dl.part.dirs[String(shipDir)];
-                    const simg = dl.part.imgs[shipDir];
+                    const sm = dl.part.dirs[String(hullDir)];
+                    const simg = dl.part.imgs[hullDir];
                     if (!sm || !simg || !simg.complete || simg.naturalWidth === 0) continue;
                     out.push({
                         img: simg as CanvasImageSource,
@@ -2814,7 +2850,7 @@ export class LegionPhalanxDrawer {
 
             if (td.dyn) {
                 // DE：hotspot 对齐。帧框按该船自己的朝向查；缺该向元数据 → 回落旗舰向（typeDraws 已确认存在）
-                const dd = this.metaDirFor(activeDynEntry, shipDir, true) ?? this.metaDirFor(activeDynEntry, direction, true)!;
+                const dd = borrowed?.box ?? this.metaDirFor(activeDynEntry, shipDir, true) ?? this.metaDirFor(activeDynEntry, direction, true)!;
                 // 🔴🔴 [2026-09-02 实测否决] 这里**绝不能**按 refLen 把每向缩放归一化。
                 //    16 向 fw/fh 不一致不是 SLD 提取的 bug，是 DE 的等距前缩：实测 fw 随方向
                 //    走平滑余弦、fh 走互补正弦、且严格 16 向对称（GALLEY fw 100/124/128/124/100/64/52/68…）。
@@ -2824,7 +2860,7 @@ export class LegionPhalanxDrawer {
                 ships.push({
                     ax: dx, ay: dy, ox: -dd.hx * td.s!, oy: -dd.hy * td.s!, r: pos.r,
                     img: tintedSprite,
-                    sx: currentFrameIndex * dd.fw, sy: 0, sw: dd.fw, sh: dd.fh,
+                    sx: (borrowed ? currentFrameIndex % borrowed.frames : currentFrameIndex) * dd.fw, sy: 0, sw: dd.fw, sh: dd.fh,
                     w: dd.fw * td.s!, h: dd.fh * td.s!,
                     alpha: shipAlpha, rot: shipRot, bobY, roll, sinkY,
                     sail: buildSails(td.s!),
@@ -3052,7 +3088,7 @@ if (import.meta.env.DEV) {
         // [2026-08-31] 已经有字节预算 + LRU 淘汰了，登记信息要跟上，
         // 否则报告里一直误报 cache-unbounded/critical，把真问题淹掉。
         limitKind: 'bytes',
-        limitValue: 2000 * 1024 * 1024,
+        limitValue: LegionPhalanxDrawer.SPRITE_BUDGET_BYTES,
         churn: () => LegionPhalanxDrawer.debugChurn(),
     });
     perfDoctor.registerCache({

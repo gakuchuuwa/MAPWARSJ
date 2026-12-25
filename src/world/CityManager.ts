@@ -13,7 +13,7 @@ import { TerritorySystem } from '../systems/TerritorySystem';
 import { CityAssetManager } from '../assets/CityAssetManager';
 import { PerformanceMonitor } from '../debug/PerformanceMonitor';
 import { gameLog } from '../utils/GameLogger';
-import { isMacroMapZoom, isRegionBoundaryZoom } from '../config/StrategicView';
+import { isMacroMapZoom } from '../config/StrategicView';
 import { getSiegeCityBuildingStackScale } from '../config/city-marker-tokens';
 import { getFollowedArmyId } from '../utils/MapFloatingText';
 
@@ -101,22 +101,20 @@ export class CityManager {
     }
 
     /**
-     * zoom = 6：文化区界线，无势力色、无据点；zoom 7：仅势力色；zoom 8：据点 + 势力色。
-     * 宏观档均隐藏军队/道路/河流。zoom ≥ 9 恢复 chk-faction 对应的势力层开关。
+     * zoom ≤ 7：宏观总览（由 MacroInfluenceLayer 绘制柔边势力晕染 + 大国号 + 重点据点），隐藏旧六边形色块与微观层。
+     * zoom = 8：过渡层（势力晕染淡出，据点与军团淡入）。
+     * zoom ≥ 9：恢复 chk-faction 对应的势力层开关。
      */
     private applyStrategicMapView(zoom: number): void {
         this.territorySystem.applyZoomLayerVisibility(zoom);
 
         if (isMacroMapZoom(zoom)) {
             this.siegeEffectRenderer.stopAll();
-            const showTerritory = !isRegionBoundaryZoom(zoom);
-            this.territorySystem.toggleTerritoryLayer(showTerritory);
-            if (showTerritory && this.territorySystem.getPolygonCount() === 0 && this.cities.length > 0) {
-                void this.renderTerritoryOnly();
-            }
+            this.territorySystem.toggleTerritoryLayer(false);
         } else {
             this.territorySystem.toggleTerritoryLayer(this.territoryLayerVisible);
         }
+        this.map.getMacroInfluenceLayer()?.refresh();
     }
 
     // Proxy Methods for TerritorySystem
@@ -148,17 +146,6 @@ export class CityManager {
     /** 按当前缩放同步战略视图（启动或外部改 zoom 后调用） */
     public syncStrategicMapView(): void {
         this.applyStrategicMapView(this.map.getLeafletMap().getZoom());
-    }
-
-    /** 叛军 52 面旗加载完成后，刷新已渲染 panshu 叛军据点的 flag-rebel-* class */
-    public refreshPanjunRebelFlagMarkers(): void {
-        CityAssetManager.resetRebelFlagAssignments();
-        for (const city of this.cities) {
-            // 🔴 [2026-10-24] panshu 叛军也走 `.flag-rebel-*`（无字旗），补满 52 面后同样要换上各自的旗
-            if (city.factionId !== 'panjun' && !CityAssetManager.isBlankRebelFlagFaction(city.factionId)) continue;
-            if (!this.territorySystem.hasCityMarker(city.id)) continue;
-            this.territorySystem.patchCityMarkerFaction(city);
-        }
     }
 
     /** 旗号汉字变更后：清文字缓存并 patch 该势力所有据点 overlay */
@@ -243,33 +230,7 @@ export class CityManager {
 
         if (this.visibilityFilter && !this.visibilityFilter(city)) return false;
 
-        // 2. Default: Visible if no dates defined
-        if (city.startYear === undefined && city.endYear === undefined) return true;
-
-        // 3. Check Start Year - [DISABLED] Show all strongholds as requested
-        // if (city.startYear !== undefined && this.currentYear < city.startYear) {
-        //     console.log(`[DEBUG] City ${city.name} HIDDEN: Year ${this.currentYear} < startYear ${city.startYear}`);
-        //     return false;
-        // }
-
-        // 4. Check End Year
-        if (city.endYear !== undefined && this.currentYear > city.endYear) {
-            console.log(`[DEBUG] City ${city.name} HIDDEN: Year ${this.currentYear} > endYear ${city.endYear}`);
-            return false;
-        }
-
         return true;
-    }
-
-    public isCityGhost(city: City): boolean {
-        // Only makes sense in Editor Mode: "Ghost" if it WOULD be hidden normally
-        if (!this.isEditorMode) return false;
-
-        // Check normal visibility rules
-        if (city.startYear !== undefined && this.currentYear < city.startYear) return true;
-        if (city.endYear !== undefined && this.currentYear > city.endYear) return true;
-
-        return false;
     }
 
     // CRUD & Logic
@@ -380,7 +341,6 @@ export class CityManager {
         const visibleCities = this.cities.filter((city) => this.isCityRenderable(city));
         await this.territorySystem.updateIncremental(
             cityIds,
-            (city) => this.isCityGhost(city),
             oldFactions,
             visibleCities
         );
@@ -449,12 +409,12 @@ export class CityManager {
     /** 启动优先：仅当前视口据点；不拖图则不画远处 */
     public async renderCitiesOnly(): Promise<void> {
         const viewportCities = this.getCitiesInMapViewport();
-        await this.territorySystem.renderCitiesOnly(viewportCities, (city) => this.isCityGhost(city));
+        await this.territorySystem.renderCitiesOnly(viewportCities);
     }
 
     private async syncViewportCities(): Promise<void> {
         const viewportCities = this.getCitiesInMapViewport();
-        await this.territorySystem.appendCityMarkers(viewportCities, (city) => this.isCityGhost(city));
+        await this.territorySystem.appendCityMarkers(viewportCities);
         CityAssetManager.notifyMapInteraction();
     }
 
@@ -462,7 +422,7 @@ export class CityManager {
     public async renderTerritoryOnly(): Promise<void> {
         const t0 = performance.now();
         const visibleCities = this.cities.filter((city) => this.isCityVisible(city));
-        await this.territorySystem.updateTerritoryOnly(visibleCities, (city) => this.isCityGhost(city));
+        await this.territorySystem.updateTerritoryOnly(visibleCities);
         const elapsed = performance.now() - t0;
         const perf = PerformanceMonitor.getInstance();
         perf.noteAsyncWork('territoryRender', elapsed);
@@ -490,7 +450,7 @@ export class CityManager {
         // NOTE: TerritorySystem needs modification to handle opacity based on date.
         // I will assume TerritorySystem draws them opaque for now, will fix opacity in next step.
 
-        await this.territorySystem.update(visibleCities, (city) => this.isCityGhost(city));
+        await this.territorySystem.update(visibleCities);
         const elapsed = performance.now() - t0;
         const perf = PerformanceMonitor.getInstance();
         perf.noteAsyncWork('territoryRender', elapsed);

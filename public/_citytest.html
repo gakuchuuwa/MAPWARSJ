@@ -3907,8 +3907,7 @@ refresh();
     });
 
     fillGroupSelect(groups);
-    /* 素材库下拉：本页只挂「建筑（SUCAI_BUILDING）」一库（8 个非建筑库 2026-09-16 按主人指令
-       从本页移除显示；数据仍在 asset_libraries_catalog.json，未删）。 */
+    /* 素材库下拉只收录建筑素材。 */
     if (el.library) {
       el.library.innerHTML = '';
       var libAll = document.createElement('option');
@@ -3968,6 +3967,7 @@ refresh();
       chip.addEventListener('click', function () {
         var p = chip.dataset.prefix;
         resetFilterInputs();
+        if (el.library) el.library.value = 'SUCAI_BUILDING';
         el.prefix.value = p;
         highlightActiveBoardItem(chip);
         applyFilters();
@@ -4021,6 +4021,7 @@ refresh();
     if (el.cardCastles64) {
       el.cardCastles64.addEventListener('click', function() {
         resetFilterInputs();
+        if (el.library) el.library.value = 'SUCAI_BUILDING';
         el.usage.value = 'castle';
         highlightActiveBoardItem(el.cardCastles64);
         applyFilters();
@@ -4031,6 +4032,7 @@ refresh();
     if (el.cardWonders61) {
       el.cardWonders61.addEventListener('click', function() {
         resetFilterInputs();
+        if (el.library) el.library.value = 'SUCAI_BUILDING';
         el.usage.value = 'wonder';
         highlightActiveBoardItem(el.cardWonders61);
         applyFilters();
@@ -4211,29 +4213,40 @@ refresh();
      * 2026-09-12 那次「放到程序中，好好分类」把其余 8 个库（SUCAI 兵种 / ANIMAL / BATTLEFIELD /
      * FX / NATURE / RESOURCE / TERRAIN / TRADE，共 818 条）合并进了本页；按主人指令**在本页不再显示**
      * （主人原话：「不要删除素材，只是不要在这里显示」—— 数据与素材目录一个字节没动）。
-     * 本页现在只读 `/data/de_buildings_catalog.json`，行结构与筛选器/大图弹窗不变。
-     * `library` / `libraryLabel` 字段保留（供「素材库」下拉开合，本页只有建筑这一库）。 */
-    fetch('/data/de_buildings_catalog.json').then(function (r) {
+     * Rome at War 的建筑预览沿用同样的行结构、筛选器和大图弹窗。 */
+    var baseCatalog = fetch('/data/de_buildings_catalog.json').then(function (r) {
       if (!r.ok) { throw new Error('建筑清单 HTTP ' + r.status); }
       return r.json();
-    })
-      .then(function (bldg) {
+    });
+    var modCatalog = fetch('/rome-at-war/buildings.json').then(function (r) {
+      if (!r.ok) { throw new Error('Rome at War 建筑清单 HTTP ' + r.status); }
+      return r.json();
+    });
+    Promise.all([baseCatalog, modCatalog]).then(function ([bldg, modRows]) {
         catalogMeta = bldg;
         rows = (bldg.rows || []).map(function (r) {
           r.library = 'SUCAI_BUILDING';
           r.libraryLabel = '建筑（SUCAI_BUILDING）';
           return r;
-        });
+        }).concat(modRows.map(function (r) {
+          return { ...r, library: 'rome-at-war', libraryLabel: 'Rome at War' };
+        }));
         el.count.textContent = '(' + rows.length + ')';
         buildFilters();
         renderStyleChips();
         bindBoardEvents();
+        if (el.library && new URLSearchParams(location.search).get('source') === 'rome-at-war') {
+          el.library.value = 'rome-at-war';
+        }
         applyFilters();
       })
       .catch(function (err) {
         el.stats.textContent = '清单加载失败：' + err.message
           + '（先跑 node scratch/build_de_buildings_catalog.mjs 生成）';
       });
+  }
+  if (new URLSearchParams(location.search).get('source') === 'rome-at-war') {
+    document.querySelector('.view-btn[data-view="buildings"]').click();
   }
 })();
 

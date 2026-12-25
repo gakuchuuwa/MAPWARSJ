@@ -9,18 +9,18 @@
  *
  * ⚠ 规范 (来自 cities.ts 顶部注释 + AGENTS.md §4.4):
  *   - 单字势力 (如秦、汉、唐): 用单字
- *   - 复姓/双字势力 (如 hongbang 鸿庞, daxia 大夏, gongsun_d 公孙):
+ *   - 复姓/双字势力 (如 hongbang 鸿庞, gongsun_d 公孙):
  *     **必须**用完整双字。系统底层 DynamicFlagTextGenerator 原生支持双字垂直排版，
- *     **绝对不允许简化为单字**（如把鸿庞简写为"庞"、大夏简写为"大"）。
+ *     **绝对不允许简化为单字**（如把鸿庞简写为"庞"）。
  *   - **政权（优先级 2）**：旗号 = 史籍**正式国号**（如 大理、大清、大周、百济、黎）。
  *     禁止自造截字（后百）、地名代国号（兰）、姓代国号（甄）、后缀国/族/人（黎国）。
  *   - 🔴 **中国旗号一字优先（2026-10-26 主人令「中国旗号能用一个字的就用一个字，但是要符合历史」）**：
  *     中国政权的旗号一律写**史籍正式国号**；**国号本为一字的就写一字**（东晋→晋、后晋→晋、
  *     南唐→唐、南汉/成汉/后汉/汉赵→汉、孙吴/杨吴→吴、刘宋→宋、萧齐/高齐→齐、冉魏→魏、
  *     后秦→秦、后赵→赵、后周/武周→周、南梁/后梁→梁、马楚/荆楚→楚、前蜀→蜀、成家/成汉→成、
- *     隋→隋）；**没有通行一字简称的两字国号仍写两字**（大顺、大西、大周、大夏、大燕、大理、南越、吴越、
- *     南诏、天完…不许为凑一字丢「大」或截字；已按通行简称写单字的 明/清/元/金 保持）。**同一国号按史可重旗**（晋国/东晋/后晋 都写「晋」），
- *     靠势力色＋旗形区分，不再强求全局唯一。非中国政权仍守全局唯一。
+ *     隋→隋）；**没有通行一字简称的两字国号仍写两字**（大顺、大西、大周、大燕、大理、南越、吴越、
+ *     南诏、天完…不许为凑一字丢「大」或截字；已按通行简称写单字的 明/清/元/金/夏（党项大夏、赫连夏）保持）。**同一国号按史可重旗**（晋国/东晋/后晋 都写「晋」），
+ *     靠势力色区分，不再强求全局唯一。非中国政权仍守全局唯一。
  *   🔴 **越南政权同理（2026-11-04 主人令「越南的很多势力的旗号只用一个越字，用颜色区分，理由是他们是汉字区」）**：
  *     瞿越（大瞿越）/大越/越南三朝国号本字都是「越」→ 旗号统一「越」；与阮福映同场内战的西山写「西山」（主人：「用西太泛指」）。
  */
@@ -32,7 +32,7 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
     'bulidi': '布迪', // 布里迪埃米尔国
     'tahirid': '塔氏', // 塔希尔埃米尔国
     'heruli': '赫鲁', // 赫鲁利
-    'huanchu': '桓楚', // 桓楚
+    'huanchu': '楚', // 桓楚
     'gallic_empire': '高卢', // 高卢帝国
     'jingzhou': '荆', // 荆州
     'libiya': '利比', // 利比亚
@@ -279,11 +279,11 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
 'chen': '陈',
 'sui': '隋',
     'tang': '唐',
-    'da_qin': '秦',   // 🔴 [2026-10-28] 大秦（朱泚）｜国号秦，一字旗；与前秦、后秦同国号重旗（按史允许）
+    'da_qin': '大秦',   // 🔴 [2026-10-28] 大秦（朱泚）｜国号秦，一字旗；与前秦、后秦同国号重旗（按史允许）
     'min': '闽',
 'shatuo': '沙陀',
 'bohai': '渤海',
-'dangxiang': '夏',  // 🔴 [2026-11-03 主人令「按建议改」] 「大」是尊称，旗号写国号字
+'dangxiang': '夏',  // 🔴 [2026-12-23 主人令「把旗帜改为一个夏字」] 势力名仍叫大夏
 'menggu_d': '蒙古',
 'manzhou_d': '清',
 'ming_d': '明',
@@ -345,7 +345,7 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
 'sunwu_d': '吴',
 
     // ── 2026-05-25 新增：隋朝核对追加势力 ──
-'linshihong': '干越',
+'linshihong': '楚',
 'xijue': '十箭',
 
     // ── 2026-05-25 新增：唐朝核对追加势力 ──
@@ -372,14 +372,14 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
 'huarazim': '花剌',
     'pagan': '缅',
     'champa': '占婆',
-'dongxia': '东夏',
+'dongxia': '大真', // 《元史·太祖纪》记自立国号大真
 'chagatai': '车师',
 'kereyid': '克烈',
     'naiman': '乃蛮',
     'tatar': '塔塔',
 'ongut': '汪古',
 'xushouhui': '天完',
-    'zhangshicheng': '周',  // 🔴 [2026-11-03 主人令「按建议改」] 「大」是尊称，旗号写国号字
+    'zhangshicheng': '大周',  // 🔴 [2026-11-03 主人令「按建议改」] 「大」是尊称，旗号写国号字
 
     // ── 2026-05-25 明朝势力 ──
     'dengmaoqi': '铲平',
@@ -399,7 +399,7 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
     // ── 2026-05-25 明清之际势力（28个）──
     'dashun': '大顺',
 'daxi_ming': '大西',
-'chenghan': '成',
+'chenghan': '大成',
     // 🔴 [2026-11-09 主人令] 隆武（南明，朱聿键）国号仍是「明」，隆武只是年号 → 旗号写国号「明」
     'longwu': '明',
     // 🔴 [2026-11-09 主人令] 鲁监（鲁王朱以海监国，奉明正朔）→ 旗号写国号「明」（原「婺」是地名简称，无依据）
@@ -411,7 +411,8 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
 'shuntian': '顺天',   // 🔴 [2026-11-09 主人令「哪有顺这个旗号，有历史出处吗」] 林爽文只有年号「顺天」、没有国号 → 旗号照年号全写「顺天」，不截首字（旧值「顺」无出处）
 'bailian': '白莲',
 'chimei': '赤眉',
-        'zhangchu': '张楚',   // 张楚·陈胜
+        'zhangchu': '楚',   // 张楚·陈胜
+        'wei_jiu': '魏',   // 魏王咎
         'desheng': '汉',   // 🔴 [2026-11-09 主人令] 刘通称汉王（《明史·刘通传》），国号汉；德胜只是年号 → 旗号写国号「汉」
         // 🔴 [2026-11-05 按A执行] 'wuzhou_yijun' 已并入隋国，旗号登记删除
     'gurkha': '廓喀',
@@ -425,6 +426,7 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
     'tuoming': '清真',
     'ashikaga': '室町',
     'yamato': '大和',   // 大和朝廷（平安）
+    'riben': '日本',   // 701大宝律令定国号（奈良·平安）
     // ── 2026-05-26 新增：大金、大元 ──
 'dajin': '金',
 'yuan_d': '元',
@@ -466,7 +468,7 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
     'hantawadi': '汉达',
     'pyu': '骠',
     'mon': '孟族',
-    // 🔴 [2026-11-09 主人令] 明郑旗号改为「明」（与大明同国号同字重旗，靠势力色＋旗形区分）
+    // 🔴 [2026-11-09 主人令] 明郑旗号改为「明」（与大明同国号同字重旗，靠势力色区分）
     'ming_zheng': '明',
     'xiou': '西瓯',
     'paiwan': '排湾',
@@ -581,7 +583,7 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
     'yezongliu': '处',
     'qianhui': '回',   // 🔴 [2026-10-28] 势力改名「回军→回民」，旗号用简称单字「回」（库里无重）
     'miaomin': '苗',
-    'zhongxiang': '鼎',
+    'zhongxiang': '楚',
     'yang_bozhou': '播',  // 🔴 [2026-11-03] 地名播州，不用姓
     'she': '奢安',
     'tan_d': '土家',
@@ -668,7 +670,7 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
   fanyanna: '梵衍',
     'kepantuo': '渴盘',
 'yangguan': '凉',   // 🔴 [2026-10-28 主人令「势力名字用东南西北上下的，旗帜用一个国号字」] 西凉国号「凉」（史称西凉）→ 凉
-'xiliangjun': '董',   // 🔴 [2026-11-03 主人令「就叫西凉军，旗号董」] 董卓集团无国号无称号，旗号用董
+'xiliangjun': '凉',   // 🔴 [2026-12-21 主人令「西凉军的旗号改为凉」] 汉末西凉军旗号改用单字「凉」
     // ── 2026-06-19 新增：马尔吉亚纳·乌古斯 ──
     xierhe: '锡尔',
     // ── Phase 1 Missing Flags ──
@@ -839,7 +841,7 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
 'yuan_shao': '冀',  // 🔴 [2026-11-03] 地盘冀州，不用姓
 'hou_jin': '晋',
 'hou_zhao': '赵',
-'da_yan': '燕',  // 🔴 [2026-11-03 主人令「按建议改」] 「大」是尊称，旗号写国号字
+'da_yan': '大燕',  // 🔴 [2026-11-03 主人令「按建议改」] 「大」是尊称，旗号写国号字
 'hou_liang': '梁',
 'han_zhao': '汉',
 'dongjin': '晋',
@@ -848,7 +850,7 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
 'yiqu': '义渠',
 'hou_zhou': '周',
 'lvbu': '徐',
-'chengjia': '成',
+'chengjia': '成家',
 'qianshu': '蜀',
 'chuguo': '楚',
 'liusong': '宋',
@@ -858,13 +860,13 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
 'machu': '楚',
 'nanhan': '汉',
 'nanping': '南平',  // 2026-11-21 南平（荆南高氏）；「平」「荆」已占用，取完整专名
-'dachanghe': '和',  // 2026-11-21 大长和；剥「大…」取国号字「和」
+'dachanghe': '长和', // 《云南志略》载大长和，旗字取两字  // 2026-11-21 大长和；剥「大…」取国号字「和」
 'taifa_sevilla': '塞维',
 'taifa_zaragoza': '萨戈',  // 「萨拉」已被萨拉卡那加拉占用；取萨拉戈萨专名「萨戈」
 'shensheng': '神罗',  // 神圣罗马帝国通行二字简称（非汉族区二字；非截「神圣」）
 'fangguozhen': '浙东',
 'liang_shuofang': '梁',  // 🔴 [2026-11-04] 势力改「鸣凤」（萧铣政权，国号梁），旗号仍写国号字「梁」
-'liangshidu': '梁',      // 🔴 [2026-11-04 主人令「按历史修复」] 梁师都政权（国号梁、年号永隆）单立一家，与萧铣同国号，按 10-28「同一国号同字重旗」也写「梁」，靠势力色＋旗形区分
+'liangshidu': '梁',      // 🔴 [2026-11-04 主人令「按历史修复」] 梁师都政权（国号梁、年号永隆）单立一家，与萧铣同国号，按 10-28「同一国号同字重旗」也写「梁」，靠势力色区分
 'qianliang': '凉',  // 🔴 [2026-11-03 主人令「前凉旗号应该用凉，和其他凉用颜色区分」] 国号「凉」，与阳关、凉州同字重旗，靠势力色区分
 'liangzhou': '凉',
 'dangchang_guo': '宕昌',
@@ -938,6 +940,7 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
     'scaliger': '斯卡',   // 斯卡利杰里家族
     'mantinea': '丁尼',   // 曼丁尼亚
     'phokis': '福基',   // 福基斯
+    'etruria': '伊特',
     'wuguobu': '五部',   // 五国部（旗号不含「国」）
     'balti': '巴尔',   // 巴尔蒂
     // 🔴 [2026-11-05 按A执行] 'qingyuan_yijun' 已并入大元，旗号登记删除
@@ -976,9 +979,9 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
   tongma: '铜马',
   wanglang_han: '汉',
   liuyong_liang: '梁',
-  yan_pengchong: '渔阳',
+  yan_pengchong: '燕',
   shuoning: '朔宁',
-  zhangfeng_jun: '涿郡',
+  zhangfeng_jun: '无上',
   dou_hexi: '河西',
   canlang_qiang: '参狼',
   zhong_qiang: '钟羌',
@@ -990,14 +993,14 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
   hanning: '汉宁',
   qiwanyian_jun: '氐羌',
   zhaowang_lun: '赵王',
-  chengdu_ying: '成都',
-  hejian_yong: '河间',
+  chengdu_ying: '成都',     // 🔴 [2026-12-07 主人定] 成都王司马颖据邺（安阳），旗写「成都」会被看成四川势力、又与 304 年成都的李雄同号 ⇒ 旗用本人名「颖」
+  hejian_yong: '河间',     // 🔴 [2026-12-07 主人定] 河间王司马颙据长安，旗写「河间」（河北地名）会看错 ⇒ 旗用本人名「颙」
   jinzhun_jun: '汉',
   fanya_jun: '谯坞',
   shilang_jun: '河东',
   murong_ren: '平郭',
   duanqi: '齐',
-  fuliu_jun: '蒲坂',
+  fuliu_jun: '晋公',
   hou_liang_lv: '凉',
   zhaiwei: '魏',
   sunen_jun: '天师',
@@ -1006,15 +1009,15 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
   gaiwu_jun: '天台',
   xiangzhou_jun: '蜀公',
   bingzhou_jun: '汉王',
-  yangxuangan_jun: '黎阳',
+  yangxuangan_jun: '楚公',
   wagang: '魏',
   xue_qin: '秦',
-  yuwen_xu: '宇文',
-  wang_zheng: '王郑',
+  yuwen_xu: '许',
+  wang_zheng: '郑',
   dingyang: '定杨',
   fusong: '宋',
   qidan_tang: '契丹',
-  lihuaiguang_jun: '河中',
+  lihuaiguang_jun: '朔方',
   ziqing: '淄青',
   chengde: '成德',
   henghai: '横海',
@@ -1025,18 +1028,18 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
   jieyan: '燕',
   yichang: '义昌',
   pinglu_wang: '平卢',
-  qi_li: '凤翔',
+  qi_li: '岐',
   hou_tang: '唐',
   yiwu_jun: '义武',
   hou_shu: '蜀',
-  lishouzhen_jun: '秦王',
+  lishouzhen_jun: '秦',
   wuping: '武平',
-  xingguo_jun: '西川',
+  xingguo_jun: '兴军', // 《续资治通鉴长编》载兴国军，旗字据军号取两字
   liugubu: '六谷',
   songjiang_jun: '梁山',
   liu_qi: '齐',
   helin_hanting: '和林',
-  ogedei: '海都',
+  ogedei: '窝阔',
   dongdao_zongwang: '东道',
   shangdu_jun: '上都',
   hansong: '宋',
@@ -1099,11 +1102,182 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
   tbilisi_emirate: '第比',
   hafsids: '哈夫',
   lorraine: '洛林',
-  nan_xiongnu: '南匈',
+  nan_xiongnu: '匈奴',
   yudan_xiongnu: '于单',
   shifa_rouran: '示发',
   maoyi: '茂宜',
+  // 2026-12-13 主人「旗号不可以是XX国」：第一段中国新增势力补旗号（史籍国号，一字优先；同国号按史可重旗）
+  song_guo: '宋', xu_guo: '徐', wei_guo: '卫', zhi_shi: '智', wei_shi: '魏', zhao_shi: '赵',
+  dai_zhaojia: '代', dai_chenyu: '代', zhao_liusui: '赵', han_xin: '韩',
+  xijin: '晋', xiwei: '魏', chen_nan: '陈', vitalien: '粮', chen_gui: '陈', dongzhou_guo: '周', zhou_wang: '周',
+  gaekwad: '盖',
+    // 先秦诸国、卿族及汉代地方军，史料见 FactionLifeYears 对应条目。
+    'cai_guo': '蔡',
+    'ju_guo': '莒',
+    'cao_guo': '曹',
+    'qi_guo_chunqiu': '杞',
+    'tan_guo': '郯',
+    'zheng_guo': '郑',
+    'luan_shi': '栾',
+    'wuzhong': '无终',
+    'baiyue': '百越',
+    'hua_shi': '华',
+    'yang_hu': '阳',
+    'fei_yi': '费',
+    'fan_shi': '范',
+    'zhonghang_shi': '中行',
+    'gumo': '姑墨',
+    'zhenggong_jun': '山君',
+    'suling_jun': '铁徒', // 据史载军众、活动地或主将姓氏推定
+    'qinfeng_chu': '楚黎',
+    'dongxian_jun': '海西',
+    'lufang_han': '汉',
+    'dengfeng_jun': '淯阳', // 据史载军众、活动地或主将姓氏推定
+    'pangmeng_jun': '庞', // 据史载军众、活动地或主将姓氏推定
+    'zhangying_jun': '广陵', // 据史载军众、活动地或主将姓氏推定
+    'chenjing_jun': '陈留', // 据史载军众、活动地或主将姓氏推定
+    'zhuda_jun': '居风',
+    'buyang_jun': '长零', // 据史载军众、活动地或主将姓氏推定
+    'hulan_jun': '桂阳', // 据史载军众、活动地或主将姓氏推定
+    'xuchang_yijun': '阳明',
+    'lianglong_jun': '乌浒',
+    'yizhou_mu': '益',
+    'liuyao_jun': '刘', // 据史载军众、活动地或主将姓氏推定
+    'liubei_jun': '汉',
+    'nanzhong_yijun': '南中',
+    'jiuzhen_yijun': '九真',
+    'jiaozhi_yijun': '吕',
+    'jiangdong': '江东',
 };
+
+// 依改号年份从新到旧登记；非历史模式沿用静态旗号。
+export let HISTORICAL_FACTION_FLAG_TEXT: Readonly<Record<string, readonly (readonly [number, string])[]>> = {
+    // 《晋书·李特、李雄载记》《华阳国志》：六郡流民、成都王、大成、汉。
+    chenghan: [[338, '汉'], [306, '大成'], [304, '成都'], [-Infinity, '六郡']],
+    // 《三国志·公孙度传》：辽东割据期间，公孙渊于 237 年自立为燕王。
+    gongsun_d: [[237, '燕']],
+    // 《资治通鉴》卷 183：林士弘承元兴王操师乞之众，616 年称帝，国号楚。
+    linshihong: [[616, '楚'], [-Infinity, '元兴']],
+    // 《史记·高祖本纪》《项羽本纪》沛公起兵，前206年封汉王
+    han_d: [[-206, '汉'], [-Infinity, '沛']],
+    // 《史记·黥布列传》前206年九江王，前203年汉改封淮南王
+    huainan: [[-203, '淮南'], [-Infinity, '九江']],
+    // 《汉书·西域传》前77年立尉屠耆，更名鄯善
+    shanshan: [[-77, '鄯善'], [-Infinity, '楼兰']],
+    // 《汉书·王莽传》9年代汉建新，之前仍奉汉号
+    dixiang: [[9, '新'], [-Infinity, '汉']],
+    // 《后汉书·公孙述传》自署辅汉将军，继称蜀王，25年号成家
+    chengjia: [[25, '成家'], [24, '蜀'], [-Infinity, '辅汉']],
+    // 《后汉书·隗嚣传》起称西州上将军，约30年受朔宁王；起兵旗字据军职拟写
+    shuoning: [[30, '朔宁'], [-Infinity, '西军']],
+    // 《后汉书·光武帝纪》建武三年自立为燕王
+    yan_pengchong: [[27, '燕'], [-Infinity, '渔阳']],
+    // 《三国志·袁术传》《后汉书·袁术传》197年僭号，之前据袁氏领军推定
+    zhongjia: [[197, '仲家'], [-Infinity, '袁']],
+    // 《晋书·刘元海、刘曜载记》刘渊领匈奴左部、304年称汉王，刘曜319年改赵
+    han_zhao: [[319, '赵'], [304, '汉'], [-Infinity, '左部']],
+    // 《晋书·慕容廆、慕容皝载记》慕容部，337年称燕王
+    murong: [[337, '燕'], [-Infinity, '慕容']],
+    // 《晋书·苻洪、苻健载记》蒲洪改姓苻，351年苻健称秦天王
+    fushi: [[351, '秦'], [350, '苻'], [-Infinity, '蒲']],
+    // 《晋书·姚弋仲、姚苌载记》384年姚苌称万年秦王，此前依集团姓氏拟写
+    hou_qin: [[384, '秦'], [-Infinity, '姚']],
+    // 《晋书·赫连勃勃载记》《魏书·铁弗刘虎传》铁弗部，407年建夏
+    helian: [[407, '夏'], [-Infinity, '铁弗']],
+    // 《晋书·秃发乌孤载记》秃发部，397年称西平王，后称武威王；从立国年起取凉
+    tufa_d: [[397, '凉'], [-Infinity, '秃发']],
+    // 《晋书·赵王伦传》301年篡晋，所用国号仍为晋
+    zhaowang_lun: [[301, '晋'], [-Infinity, '赵王']],
+    // 《宋书·武帝纪》刘裕代晋前为晋将、权臣；420年受禅建宋
+    liusong: [[420, '宋'], [-Infinity, '晋']],
+    // 《北齐书·神武帝纪》《文宣帝纪》高氏自魏起，550年高洋代魏
+    gaoqi_d: [[550, '齐'], [-Infinity, '魏']],
+    // 《周书·文帝纪》《孝闵帝纪》宇文氏执魏政，557年建周
+    yuwen: [[557, '周'], [-Infinity, '魏']],
+    // 《陈书·高祖纪》陈霸先原奉梁，557年禅代
+    chen: [[557, '陈'], [-Infinity, '梁']],
+    // 《旧唐书·李密传》翟让起兵于瓦岗，617年李密称魏公
+    wagang: [[617, '魏'], [-Infinity, '瓦岗']],
+    // 《旧唐书·窦建德传》长乐王、夏王；早期以根据地高鸡泊推定
+    douxia: [[618, '夏'], [617, '长乐'], [-Infinity, '高鸡']],
+    // 《新唐书·南诏传》《资治通鉴》《读史方舆纪要》与《南诏图传》；738年前取蒙舍，晚期封民起年据舜化贞继位推定
+    nanzhao: [[897, '封民'], [877, '鹤拓'], [859, '大礼'], [794, '南诏'], [738, '大蒙'], [-Infinity, '蒙舍']],
+    // 《新唐书》《旧唐书·渤海传》震一作振，713年受封渤海郡王，早期取粟末部名
+    bohai: [[713, '渤海'], [698, '震'], [-Infinity, '粟末']],
+    // 《安禄山事迹》755年自范阳起兵，756年建大燕
+    da_yan: [[756, '大燕'], [-Infinity, '范阳']],
+    // 《旧唐书·朱泚传》《奉天录》783年称大秦，784年改大汉
+    da_qin: [[784, '大汉'], [-Infinity, '大秦']],
+    // 《旧唐书·黄巢传》《资治通鉴》878年号冲天大将军，881年即位号大齐；起兵阶段按部众首领拟写
+    huangwang: [[881, '大齐'], [878, '冲天'], [-Infinity, '黄军']],
+    // 据中国社科院所载契丹汉文铭刻，938–982辽、契丹并用，游戏统一取辽
+    liao_d: [[1066, '辽'], [983, '契丹'], [938, '辽'], [-Infinity, '契丹']],
+    // 《旧五代史·梁太祖纪》朱温由宣武军节度使进封梁王，907年称帝
+    hou_liang: [[901, '梁'], [-Infinity, '宣武']],
+    // 《旧五代史·李茂贞传》凤翔镇、907年开岐王府、924年进封秦王
+    qi_li: [[924, '秦'], [907, '岐'], [-Infinity, '凤翔']],
+    // 《旧五代史·王建传》《资治通鉴》903年封蜀王，917年改汉，918年复蜀；早期以西川军镇为旗
+    qianshu: [[918, '蜀'], [917, '汉'], [903, '蜀'], [-Infinity, '西川']],
+    // 《新五代史·南汉世家》刘氏先领岭南、清海军；917年建大越，918年改汉
+    nanhan: [[918, '汉'], [917, '大越'], [905, '清海'], [-Infinity, '岭南']],
+    // 《新五代史·南唐世家》徐氏先执吴政，937年代吴，939年复李姓改唐
+    nantang: [[939, '唐'], [937, '大齐'], [-Infinity, '吴']],
+    // 《新五代史·闽世家》《福建通志》；闽、殷并立时以王延政一系标旗，早期闽军据活动地推定
+    min: [[945, '闽'], [943, '殷'], [909, '闽'], [896, '威武'], [-Infinity, '闽军']],
+    // 云南省民族宗教事务委员会《高升泰》：1094年代段氏号大中，1096年还位
+    dali: [[1096, '大理'], [1094, '大中']],
+    // 《金史·世纪》《太祖纪》完颜部发展至1115年建金
+    dajin: [[1115, '金'], [-Infinity, '完颜']],
+    // 《宋史纪事本末》卷31及地方史研究；南天异说取1048，长其亦作长生
+    nongzhigao: [[1052, '大南'], [1048, '南天'], [1041, '大历'], [-Infinity, '长生']],
+    // 《元史·世祖纪》1271年建号大元，之前用蒙古
+    yuan_d: [[1271, '元'], [-Infinity, '蒙古']],
+    // 《明史·韩林儿传》红巾起兵，1355年韩林儿立号宋
+    hansong: [[1355, '宋'], [-Infinity, '红巾']],
+    // 《明史·张士诚传》1354年大周，1363年自称吴王；白驹为起兵处，早期拟写
+    zhangshicheng: [[1363, '吴'], [1354, '大周'], [-Infinity, '白驹']],
+    // 《明史·太祖本纪》起初奉韩宋，1364年称吴王，1368年建大明
+    ming_d: [[1368, '明'], [1364, '吴'], [-Infinity, '宋']],
+    // 《清太祖实录》建州女真至1616年建金；旗字据建州卫缩写
+    houjin: [[1616, '金'], [-Infinity, '建卫']],
+    // 《清太宗实录》1636年改国号为大清；本条目此前阶段用金
+    manzhou_d: [[1636, '清'], [-Infinity, '金']],
+    // 《明史·李自成传》闯王，1643年新顺王，1644年建大顺
+    dashun: [[1644, '大顺'], [1643, '新顺'], [-Infinity, '闯']],
+    // 《明史·张献忠传》八大王、武昌大西王、成都国号大西
+    daxi_ming: [[1644, '大西'], [1643, '西王'], [-Infinity, '八王']],
+    // 《太平天日》与拜上帝会史料，1851年起义建国，之前据团体称呼拟写
+    taiping: [[1851, '太平'], [-Infinity, '上帝']],
+    // 《魏书·序纪》拓跋部；315年猗卢封代王
+    daiguo: [[315, '代'], [-Infinity, '拓跋']],
+    // 《资治通鉴》唐天祐元年更命魏博曰天雄军
+    tianxiong: [[904, '天雄'], [-Infinity, '魏博']],
+    // 《后汉书·刘玄传》绿林诸部推刘玄为帝后奉汉
+    lvlin: [[23, '汉']],
+    // 《后汉书·刘盆子传》赤眉拥立汉宗室刘盆子；据其复汉名义取汉
+    chimei: [[25, '汉']],
+    // 《资治通鉴》卷233取贞元四年，唐会要及旧唐书纪年有异
+    huihu: [[788, '回鹘'], [-Infinity, '回纥']],
+    // 敦煌文书研究：张承奉立西汉金山国，败于回鹘改称敦煌，914年曹议金复归义；以909、911为推定界线
+    guiyi: [[914, '归义'], [911, '敦煌'], [909, '金山'], [-Infinity, '归义']],
+    // 《旧五代史·晋高祖纪》石敬瑭自河东起兵，936年称帝
+    hou_jin: [[936, '晋'], [-Infinity, '河东']],
+    // 《旧五代史·汉高祖纪》《新五代史·汉本纪》先镇河东，947年称帝定号汉
+    hou_han: [[947, '汉'], [-Infinity, '河东']],
+    // 《旧五代史·周太祖纪》郭威由后汉大臣于951年代汉建周
+    hou_zhou: [[951, '周'], [-Infinity, '汉']],
+    // 《宋史·太祖纪》赵匡胤先仕后周，960年受禅建宋
+    song: [[960, '宋'], [-Infinity, '周']],
+    // 《宋史·夏国传》党项李氏原据定难军，1038年李元昊称帝、国号大夏；旗面只写「夏」（2026-12-23 主人令）
+    dangxiang: [[1038, '夏'], [-Infinity, '定难']],
+    // 《明史·陈友谅传》《国初群雄事略》陈友谅弑徐寿辉后建汉；本库两段共用天完势力条目
+    xushouhui: [[1360, '汉']],
+};
+
+export function getFactionFlagTextAt(factionId: string, year: number | null): string | undefined {
+    const datedText = year === null ? undefined : HISTORICAL_FACTION_FLAG_TEXT[factionId]?.find(([from]) => year >= from)?.[1];
+    return datedText ?? SANDBOX_DISPLAY_NAMES[factionId];
+}
 
 // @ts-ignore
 if (import.meta.hot) {
@@ -1113,6 +1287,7 @@ if (import.meta.hot) {
         const target = SANDBOX_DISPLAY_NAMES as Record<string, string>;
         for (const key of Object.keys(target)) delete target[key];
         Object.assign(target, newModule.SANDBOX_DISPLAY_NAMES);
+        HISTORICAL_FACTION_FLAG_TEXT = newModule.HISTORICAL_FACTION_FLAG_TEXT;
         console.log(`[HMR] SandboxDisplayNames → ${Object.keys(target).length} 条旗号已热更新`);
         window.dispatchEvent(new Event('hmr:flag-data'));
     });

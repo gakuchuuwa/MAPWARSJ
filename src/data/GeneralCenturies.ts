@@ -14,6 +14,43 @@
  * 校验：node scripts/audit_general_centuries.cjs
  */
 export const GENERAL_CENTURIES: Record<string, number> = {
+    'buni_hanno': -3,  // 汉诺
+    'manzheboyi_gitarja': 14,  // 吉塔尔贾
+    'manzheboyi_mpu_nala': 14,  // 纳拉
+    'seleisi_rhoemetalces_ii': 1,  // 罗伊梅塔尔克斯二世
+    'yuchi_xiumoba': 1,  // 休莫霸
+    'sengjialuo_valagamba': -2,  // 瓦拉甘巴
+    'sengjialuo_sena_i': 9,  // 犀那一世
+    'xiongren_ruga': 5,  // 鲁加
+    'xiongren_octar': 5,  // 奥克塔尔
+    'hussites_hynek_krusina': 15,  // 希内克·克鲁希纳
+    'hussites_zelivsky': 15,  // 扬·热利夫斯基
+    'hussites_capek': 15,  // 扬·恰佩克
+    'aztec_ahuitzotl': 15,  // 阿维特索特
+    'aztec_cuitlahuac': 16,  // 奎特拉瓦克
+    'maya_kan_bahlam_ii': 7,  // 坎巴兰二世
+    'manding_sakura': 13,  // 萨库拉
+    'manding_mahmud_iv': 16,  // 马哈茂德四世
+    'xike_lal_singh': 19,  // 拉尔·辛格
+    'xike_tej_singh': 19,  // 特吉·辛格
+    'gurjara_mahendrapala_i': 9,  // 摩醯因陀罗波罗一世
+    'gurjara_rajyapala': 11,  // 罗阇耶波罗
+    'gelujiya_giorgi_iv': 13,  // 吉奥尔吉四世
+    'boluo_gopala': 8,  // 瞿波罗
+    'boluo_mahipala_ii': 11,  // 摩醯波罗二世
+    'boluo_ramapala': 11,  // 罗摩波罗
+    'dongxu_mingyi_nyo': 16,  // 明吉瑜
+    'ethiopia_iyasu_i': 18,  // 伊亚苏一世
+    'cilicia_armenia_kostandin_i': 11,  // 科斯坦丁一世
+    'cilicia_armenia_thoros_i': 12,  // 托罗斯一世
+    'tamoyue_guaixara': 16,  // 瓜伊沙拉
+    'tamoyue_pindobucu': 16,  // 平多布苏
+    'tamoyue_paranapucu': 16,  // 帕拉纳普苏
+    'mapuche_caupolican': 16,  // 考波利坎
+    'mapuche_pelantaro': 16,  // 佩兰塔罗
+    'muisca_nemequene': 16,  // 内梅克内
+    'muisca_tisquesusa': 16,  // 蒂斯克苏萨
+    'muisca_sagipa': 16,  // 萨吉帕
     // ── 2026-10-25 归位/新增势力补世纪 ──
     'luoma_diguo_leo_ix': 11,     // 利奥九世 · 教皇（1049–1054，奇维塔泰之战）
     'bfe2_rezin': -8,             // 利汛 · 亚兰（大马士革）王（前 8 世纪，前 732 亡）
@@ -127,6 +164,7 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'tuva_qinggunzabu': 18,                              // 青滚杂卜 · tuva · 唐努
     'wala_mahamu': 15,
     'wala_yexian': 15,                                   // 也先 · wala · 博尔巴任
+    'oirat_ming_boyan': 15,  // 伯颜帖木儿
     'wugu_d_tugelile': 11,                               // 图格里勒 · wugu_d · 毡的
     'wuhuan_tadun': 3,                                  // 蹋顿 · wuhuan · 白狼山
     'wuli_d_celeng': 18,                                 // 策棱 · wuli_d · 扎布汗
@@ -182,7 +220,9 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'jiaodong_tiandan': -3,                              // 田单 · jiaodong · 即墨
     'jibei_wangkuang': 2,                               // 王匡 · jibei · 奉高
     'jin_xianzhen': -7,                                  // 先轸 · jin · 曲沃
+    'jin_xike': -7,  // 郤克
     'jinan_tiexuan': 14,                                 // 铁铉 · jinan · 历下
+    'jianwen_xuhuizu': 14,  // 徐辉祖
     'jingzhou_gs_huangfusong': 2,                       // 皇甫嵩 · jingzhou_gs · 安定
     'jiyuan_huluguang': 6,                              // 斛律光 · gaoqi_d · 晋阳
     'kong_d_caogui': -7,                                 // 曹刿 · kong_d · 曲阜
@@ -283,6 +323,7 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'keliya_fuduxin': 7,                                // 伏阇信 · keliya · 阿什库尔
     'khon_basiba': 13,                                   // 八思巴 · khon · 萨迦
     'khoshut_gushihan': 17,                              // 图鲁拜琥 · khoshut · 当雄
+    'khoshut_ochirtu': 17,  // 鄂齐尔图
     'khyungpo_qiongbobangse': 7,                        // 琼波邦色 · khyungpo · 丁青宗
     'kongsa_kongsayiduo': 18,                            // 孔萨益多 · kongsa · 甘孜
     'ladakh_senggelangjie': 17,                          // 僧格朗杰 · ladakh · 列城
@@ -309,6 +350,7 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'xianlingqiang_dianling': 2,                        // 滇零 · xianlingqiang · 允吾
     'xiaobolu_meijinmang': 8,                           // 没谨忙 · xiaobolu · 菩提城
     'xihai_d_fulianchou': 6,                            // 伏连筹 · xihai_d · 伏俟城
+    'xihai_d_shuluogan': 5,  // 树洛干
     'xihai_d_fuyun': 7,                            // 伏允 · xihai_d · 伏俟城
     'xining_yangyingju': 18,                             // 杨应琚 · xining · 马海台
     'xiutu_jinridi': -1,                                 // 金日磾 · xiutu · 大斗拔谷
@@ -375,6 +417,65 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'yiyang_d_mengzongzheng': 13,                        // 孟宗政 · yiyang_d · 武胜关
     'yue_d_lusu': 3,                                    // 鲁肃 · yue_d · 巴陵
     'yue_goujian': -5,                                   // 勾践 · yue · 会稽
+    'chuguo_qujian': -6,   // 屈建 · chuguo
+    'chuguo_qushen': -6,   // 屈申 · chuguo
+    'chuguo_yuanqijiang': -6,   // 薳启疆 · chuguo
+    'chuguo_yuanba': -6,   // 薳罢 · chuguo
+    'chuguo_yanggai': -6,   // 阳匄 · chuguo
+    'chuguo_yuanyue': -6,   // 薳越 · chuguo
+    'chuguo_yuanyan': -6,   // 薳延 · chuguo
+    'wu_wuwangliao': -6,   // 吴王僚 · wu
+    'bfe_cb_wu_1': -6,   // 阖闾 · wu
+    'bfe2_zi_chang': -6,   // 囊瓦，前506年柏举之战
+    'wu_fuchai': -5,   // 夫差，前494年夫椒之战
+    'jin_zhiyao': -5,   // 知瑶
+    'zhao_shi_zhaoxiangzi': -5,   // 赵襄子
+    'qin_wujiang': -5,   // 秦国武将
+    'wei_leyang': -5,   // 乐羊
+    'zhongshan_wujiang': -5,   // 中山国武将
+    'jiangqi_tianbu': -5,   // 田布
+    'chuguo_chuhuaiwangxionghuai': -3,   // 熊槐
+    'qi_wujiang': -4,   // 田齐武将
+    'bfe_cb_wei_1': -3,   // 公孙喜
+    'han_hanju': -4,  // 韩举
+    'qi_hannie': -3,   // 韩聂
+    'song_guo_songwangyan': -3,   // 宋王偃
+    'bfe3_7': -3,   // 胡阳
+    'bfe3_9': -3,   // 王龁
+    'qin_mengao': -3,   // 蒙骜
+    'zhao_zhaosheng': -3,   // 赵胜
+    'qin_teng': -3,   // 腾
+    'qin_wangben': -3,   // 王贲
+    'bfe3_13': -3,   // 项燕
+    'bfe3_14': -3,   // 屠睢
+    'bfe3_16': -3,   // 桀骏
+    'zhangchu_zhanghe': -3,   // 张贺
+    'wei_jiu_weijiu': -3,   // 魏咎
+    'xiongnu_wujiang': -3,   // 匈奴武将
+    'chuguo_qugai': -4,   // 屈匄
+    'qin_weizhang': -4,   // 魏章
+    'chuguo_wujiang': -4,   // 楚国武将
+    'qin_ganmao': -4,   // 甘茂
+    'han_wujiang': -4,   // 韩国武将
+    'yue_wuqiang': -4,   // 无强
+    'chuguo_tangmei': -4,   // 唐昧
+    'chuguo_chuweiwang': -4,   // 楚威王
+    'qi_shenfu': -4,   // 申缚
+    'qin_gongsunyan': -4,   // 公孙衍
+    'qi_kuangzhang': -4,   // 匡章
+    'yan_wujiang': -4,   // 燕国武将
+    'bfe3_2': -4,   // 芦子霸王
+    'zhao_shi_kongqing': -5,   // 孔青
+    'bfe2_pang_juan': -4,   // 庞涓
+    'wu_fugai': -6,   // 夫概
+    'wu_xucheng': -5,   // 徐承
+    'qin_zipu': -6,   // 子蒲
+    'jiangqi_wujiang': -5,   // 姜齐武将
+    'wu_taiziyou': -5,   // 太子友 · wu
+    'wu_wujiang': -6,   // 吴国武将 · wu
+    'qing_shi_qingfeng': -6,   // 庆封 · wu
+    'xu_guo_zhangyu': -6,   // 章禹 · xu_guo
+    'bfe_cb_qi_1': -5,   // 国书 · jiangqi
     'zaoyang_d_menggong': 13,                            // 孟珙 · zaoyang_d · 枣阳
     'zhangshicheng_zhangshicheng': 14,                   // 张士诚 · zhangshicheng · 延陵
     'zizhou_wangjian': 10,                               // 王建 · zizhou · 梓州
@@ -384,6 +485,7 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'buyi_d_weichaoyuan': 18,                            // 韦朝元 · buyi_d · 罗博
     'cen_d_cenmeng': 16,                                 // 岑猛 · cen_d · 凌云
     'champa_zhipenge': 14,                               // 制蓬峨 · champa · 美山
+    'champa_fanwen': 4,  // 范文
     'chaozhou_d_mafa': 13,                               // 马发 · chaozhou_d · 海阳
     'chen_chenbaxian': 6,                               // 陈霸先 · chen · 清远
     'chen2_zhaofan': 3,                                 // 赵范 · chen2 · 桂阳
@@ -459,6 +561,7 @@ export const GENERAL_CENTURIES: Record<string, number> = {
   'xuliya_shoujiang': -4,                              // 马泽乌斯 · xuliya · 塔普萨库斯
   'meisuobudamiya_shoujiang': -4,                      // 萨宾 · meisuobudamiya · 尼西比斯
     'asaibaijiang_xuliewu': 13,                          // 旭烈兀 · asaibaijiang · 马拉盖
+    'yilihanguo_d_chupan': 14,  // 出班
     'babuer_babuer': 16,                                 // 巴布尔 · babuer · 喀布尔
     'badakhshan_yaerbeige': 17,                          // 雅尔贝格 · badakhshan · 法扎巴德
     'baha_gaiwamu': 15,                                  // 盖瓦姆 · baha · 泰巴德
@@ -490,12 +593,15 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'qiepantuo_luozhentan': 8,                          // 罗真檀 · qiepantuo · 护密城
     'saerbadaer_lazhake': 14,                            // 拉扎克 · saerbadaer · 白哈格
     'safawei_d_abasi': 16,                               // 阿拔斯 · safawei_d · 伊斯法罕
+    'safawei_d_imamquli': 17,  // 伊玛目库里
     'saman_yisimayi': 9,                                // 伊斯玛仪 · saman · 阿母城
     'seljuq_sangjiaer': 12,                              // 桑贾尔 · seljuq · 木鹿
     'sogdian_dewasitiqi': 8,                            // 德瓦什提奇 · sogdian · 瓦拉赫沙
     'sogdian_aokexiate': -4,                             // 奥克夏特斯 · sogdian · 索格底亚那岩山（公元前328年岩山之战守帅）
     'tiemuer_tiemuer': 14,                               // 帖木儿 · tiemuer · 撒马尔罕
     'wulaertu_ajishenti': 5,                             // 瓦尔丹 · wulaertu · 埃里温
+    'armenia_arsacid_mushegh': 4,  // 穆舍格
+    'armenia_arsacid_vasak': 4,  // 瓦萨克
     'wulaertu_ashot3': 10,                               // 阿硕特三世 · wulaertu · 阿尼（953–977 在位）
     'xierwan_farukusha': 18,                             // 法鲁克沙 · xierwan · 巴库（1685-1719）
     'xisi_yakubusafaer': 9,                             // 雅库布 · xisi · 博斯特
@@ -516,6 +622,7 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'erzhu_erzhurong': 6,                               // 尔朱荣 · erzhu · 秀容川
     'gaoqi_d_gaohuan': 6,                               // 高欢 · gaoqi_d · 蓨城
     'gongsun_d_gongsundu': 2,                           // 公孙度 · gongsun_d · 襄平
+    'gongsun_d_gongsunkang': 3,  // 公孙康
     'guzhu_tianyu': 3,                                  // 田豫 · guzhu · 肥如
     'hejian_gongsunzan': 2,                             // 公孙瓒 · hejian · 文安
     'heng1_yangye': 10,                                  // 杨业 · heng1 · 雁门关
@@ -535,6 +642,7 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'shanrong_lanyu': 14,                                // 蓝玉 · shanrong · 无终
     'shizhao_d_shihu': 4,                               // 石虎 · shizhao_d · 邢台
     'shizhou_liucong': 4,                               // 刘聪 · shizhou · 离石
+    'han_zhao_huyanyan': 4,  // 呼延晏
     'ssangseong_lizichun': 14,                           // 李子春 · ssangseong · 铁岭关
     'tuoba_tuobagui': 4,                                // 拓跋珪 · tuoba · 大同
     'weihaiwei_sudingfang': 7,                          // 苏定方 · weihaiwei · 文登
@@ -565,6 +673,7 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'bandun_fanmu': -3,                                  // 范目 · bandun · 汉昌
     'boren_ada': 16,                                     // 阿大 · boren · 珙县
     'chenghan_lite': 4,                                 // 李特 · chenghan · 鹿头关
+    'chenghan_lixiong': 4,  // 李雄
     'chenzhou_d_zhanghao': 8,                           // 张镐 · chenzhou_d · 沅陵
     'cong_puhu': 3,                                     // 朴胡 · cong · 宕渠
     'dangchang_liangmiding': 6,                         // 梁弥定 · dangchang · 迭部
@@ -586,6 +695,11 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'qianzhong_wubayue': 18,                             // 吴八月 · qianzhong · 芷江
     'qingqiang_jiangwei': 3,                            // 姜维 · qingqiang · 汶山城
     'qingyi_fanchangsheng': 4,                          // 范长生 · qingyi · 严道
+    'aiaoniya_hermophantus': -6,  // 赫尔蒙凡图斯
+    'yili_teuta': -3,  // 图塔
+    'jiaohuangguo_cesare': 15,  // 切萨雷
+    'sijitai_scopasis': -6,  // 斯科帕西斯
+    'midi_cyaxares': -7,  // 基亚克萨雷斯
     'qiong_rengui': 1,                                  // 任贵 · qiong · 邛都
     'qiuchi_yangnandang': 5,                            // 杨难当 · qiuchi · 上禄
     'ran_d_ranshouzhong': 14,                            // 冉守忠 · ran_d · 秀山
@@ -593,6 +707,7 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'shu_liubei': 3,                                    // 刘备 · shu · 成都
     'shuixi_anbangyan': 17,                              // 安邦彦 · shuixi · 毕节
     'sou_gaodingyuan': 3,                               // 高定元 · sou · 乐山
+    'sou_weiqu': 3,  // 隗渠
     'tan_d_qinhou': 14,                                  // 覃垕 · tan_d · 慈利
     'tujia_d_qinliangyu': 17,                            // 秦良玉 · tujia_d · 石柱
     'wanzhou_shangguankui': 13,                          // 上官夔 · wanzhou · 南浦
@@ -673,6 +788,7 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'boluo_damoboluo': 8,                               // 达磨波罗 · boluo · 高达城
     'chenla_duyebamo': 12,                               // 阇耶跋摩 · chenla · 吴哥
     'cuanshi_cuanlongyan': 5,                           // 爨龙颜 · cuanshi · 曲靖
+    'cuanshi_acha': 8,  // 阿姹
     'dai_daoyingmeng': 15,                               // 刀应勐 · dai · 勐泐城
     'dali_duansiping': 8,                               // 段思平 · dali · 羊苴咩
     'dangzhou_qiangduan': 3,                            // 强端 · dangzhou · 阴平
@@ -811,6 +927,7 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'gen_grigory_donets': 17,                            // 多涅茨 · siluoboda · 哈尔科夫
     'bosi_puluosi_liukong': -4,                           // 琉孔一世 · bosi_puluosi · 潘提卡彭
     'gen_haci_giray': 15,                                // 哈吉格来 · kelimiya · 卡法
+    'kelimiya_han_devlet': 16,  // 德夫莱特
     'gen_jogaila': 15,                                   // 雅盖沃 · bolan · 华沙
     'gen_krum': 9,                                      // 克鲁姆 · saierdika · 索非亚
     'baojialiya_aseni': 12,                              // 阿森一世 · baojialiya · 特尔诺沃
@@ -831,6 +948,7 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'gen_simeon_great': 10,                              // 西美昂 · seleisi · 普罗夫迪夫
     'gen_stefan_dusan': 14,                              // 斯蒂芬杜尚 · saierweiya · 贝尔格莱德
     'gen_stephen_great': 15,                             // 斯蒂芬 · moerdaweiya · 雅西
+    'moerdaweiya_ioan': 16,  // 约安三世
     'gen_tvrtko': 14,                                    // 特夫尔特科 · bosiniya · 萨拉热窝
     'gen_vlad_impaler': 15,                              // 弗拉德三世 · walajiyia · 特尔戈维
     'gen_vladimir_monomakh': 12,                         // 莫诺马赫 · peilieya_gongguo · 佩列斯拉夫
@@ -848,6 +966,8 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'bailong_suomai': 4,                                // 索劢 · bailong · 三陇沙
     'chagatai_genggong': 1,                             // 耿恭 · han_d · 玉门关
     'chagatai_gouju': 1,                                // 姑句 · chagatai · 务涂城（元始中＝1 世纪）
+    'chagatai_chexie': 5,  // 车歇
+    'chagatai_cheyiluo': 5,  // 车伊洛
     'dayuan_wugua': -2,                                  // 毋寡 · dayuan · 贵山城
     'dayuzi_yinalechihei': 13,                           // 亦纳勒赤黑 · dayuzi · 讹答剌
     'duerbote_duerbote_taiji': 17,                       // 博贝 · duerbote · 托克逊
@@ -883,7 +1003,7 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'yiduhu_baershu': 13,                                // 巴尔术 · yiduhu · 高昌
     'yiwu_hanshen': 15,                                  // 罕慎 · yiwu · 哈密卫
     'yuchi_weichiyao': 8,                               // 尉迟曜 · yuchi · 于阗
-    'yumi_anguo': 2,                                    // 安国 · yumi · 阿赫雅尔
+    'yumi_anguo': 2,                                    // 成国 · yumi · 阿赫雅尔
     'zhaowu_timuermieli': 13,                            // 帖木儿灭里 · zhaowu · 忽毡
     'zhuxie_zhuxiechixin': 9,                           // 朱邪赤心 · zhuxie · 大石城
 
@@ -893,10 +1013,10 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'bohai_dazuorong': 7,                               // 大祚荣 · bohai · 龙泉府
     'dajin_wanyanaguda': 12,                             // 完颜阿骨打 · dajin · 会宁府
     'dawoer_baerdaqi': 17,                               // 巴尔达齐 · dawoer · 莫尔根
-    'dazhen_wanyantiege': 12,                            // 完颜铁哥 · dazhen · 恤品
+    'dazhen_wanyantiege': 12,                            // 完颜铁哥 · dazhen · 双城子（恤品路）
     'dongdan_yelvbei': 10,                               // 耶律倍 · dongdan · 敖东城
     'dongping_langtan': 17,                              // 郎坦 · dongping · 锡尔喀
-    'dongxia_puxianwannu': 13,                           // 蒲鲜万奴 · dongxia · 龙潭山
+    'dongxia_puxianwannu': 13,                           // 蒲鲜万奴 · dongxia · 珲春（东夏南京）
     'elunchunzu_gaishan': 17,                            // 盖山 · elunchunzu · 呼玛
     'ewenki_gentemuer': 17,                              // 根特木尔 · ewenki · 尼布楚
     'fuyu_weichoutai': 2,                               // 尉仇台 · fuyu · 黄龙府
@@ -911,6 +1031,7 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'keerqin_aoba': 17,                                  // 奥巴 · keerqin · 达尔罕
     'manzhou_d_duoergun': 17,                            // 多尔衮 · manzhou_d · 沈阳
     'manzhou_nuerhachi': 17,                             // 努尔哈赤 · manzhou · 萨尔浒
+    'houjin_eyidu': 17,  // 额亦都
     'mao_wenlong_maowenlong': 17,                        // 毛文龙 · mao_wenlong · 皮岛
     'maomingan_suoetu': 17,                              // 索额图 · maomingan · 格尔必齐
     'mohe_wanyanzonghan': 12,                            // 完颜宗翰 · mohe · 勃利
@@ -996,6 +1117,8 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'jialedi_nibujianisa': -6,                           // 尼布甲尼撒 · jialedi · 巴比伦
     'ldiya_keluoyisi': -6,                               // 克罗伊斯 · ldiya · 斯法尔德
     'luomu_jilijie': 11,                                 // 基利杰 · luomu · 伊科尼乌姆
+    'luomu_suleiman': 11,  // 苏莱曼沙
+    'luomu_kayqubad': 13,  // 凯库巴德
     'osman_mehmed_ii': 15,                              // 穆罕默德二世 · osman · 布尔萨（1453 攻陷君士坦丁堡）
     'maidina_halide': 7,                                // 哈立德 · maidina · 麦地那
     'emesene_xierkuhe': 12,                             // 希尔库赫 · emesene · 埃梅萨（今霍姆斯；1169 卒）
@@ -1043,6 +1166,7 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'osumi_ganfujianxu': 16,                             // 肝付兼续 · osumi · 赤尾木城
     'otomo_d_lihuadaoxue': 16,                           // 立花道雪 · otomo_d · 府内
     'owari_zhitianxinchang': 16,                         // 织田信长 · owari · 热田城
+    'oda_takigawa': 16,  // 泷川一益
     'sagami_beitiaoshikang': 16,                         // 北条氏康 · sagami · 箱根关
     'sanada_d_zhentianxingcun': 17,                      // 真田幸村 · sanada_d · 上田城
     'satsuma_daojinjiajiu': 16,                          // 岛津家久 · satsuma · 鹿儿岛城
@@ -1100,7 +1224,8 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'piketai_calgacus': 1,                    // 卡尔加库斯 · piketai · 斯昆
     'gen_otto_great': 10,                                // 奥托一世 · rierman · 美因茨
     'pelianci_hengli2': 11,
-    'gen_stortebeker': 14,                               // 克劳斯 · hansa · 汉堡
+    'gen_stortebeker': 14,                               // 克劳斯 · vitalien · 维斯比
+    'gaekwad_damaji': 18,                               // 达马吉 · gaekwad · 帕坦
     'gen_swatopluk': 9,                                 // 斯瓦托 · molaweiya · 奥尔穆茨
     'gen_tassilo_iii': 8,                               // 塔西洛三世 · bafaliya · 雷根斯堡
     'gen_ulrich_augsburg': 10,                           // 乌尔里希 · shiwaben · 奥格斯堡
@@ -1108,6 +1233,7 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'gen_willem_juliette': 13,                           // 威廉一世 · didi · 布鲁日
     'gen_william_silent': 16,                            // 威廉奥兰治 · nidelan · 海牙
     'gen_william_wallace': 13,                           // 华莱士 · kanbuliya · 卡莱尔
+    'scotland_douglas': 14,  // 道格拉斯
     'scotland_johngraham': 17,               // 格雷厄姆 · scotland · 因弗内斯
     'scotland_hughmackay': 17,               // 麦凯 · scotland · 爱丁堡
     'gen_winkelried': 14,                                   // 温克尔里德 · ruishi · 巴塞尔（1386年森帕赫战役）
@@ -1138,6 +1264,7 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'woju_yinguan': 12,                                  // 尹瓘 · woju · 咸兴
     'xingliao_dayanlin': 11,                             // 大延琳 · xingliao · 龙湾
     'xinluo_jinyuxin': 7,                               // 金庾信 · xinluo · 金城
+    'xinluo_yisifu': 6,  // 异斯夫
     'xuantu_yuangaisuwen': 7,                           // 渊盖苏文 · xuantu · 国内城
     'zhen_zhenxuan': 10,                                 // 甄萱 · zhen · 完山
 
@@ -1147,6 +1274,7 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'eluoke_amuhaer': 18,                                // 阿穆哈尔 · eluoke · 诺托罗
     'feiyaka_cemutehe': 17,                              // 策穆特赫 · feiyaka · 普禄
     'jilimi_takuna': 13,                                 // 塔库纳 · jilimi · 囊哈儿
+    'jilimi_yaerqi': 18,  // 雅尔齐
     'kakizaki_liqiqingguang': 16,                        // 蛎崎庆广 · kakizaki · 胜山馆
     'kuye_kuye_qichayi': 18,                             // 齐查伊 · kuye · 白主
     'nuergan_kangwang': 15,                              // 康旺 · nuergan · 特林
@@ -1250,7 +1378,6 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'gen_parameswara':                   15,    // 拜里米苏拉 · malacca · 马六甲苏丹国开国君主（约1400年成名）
     'pandiya_jiatawaerman':              13,    // 贾塔瓦尔曼 · pandiya · 潘地亚王朝复兴雄主（1251-1268在位）
     'gen_sundjata':                      13,    // 松迪亚塔 · manding · 马里帝国开国狮父（1235年吉里纳之战）
-    'xisi_safaer':                       12,    // 萨法尔 · xisi · 奇里乞亚亚美尼亚王国将领（12世纪）
     'aolisha_anatabamo':                 12,    // 阿纳塔跋摩 · aolisha · 东恒伽王朝国王建造太阳神庙（12世纪）
     'gen_jasawchan':                     8,     // 亚斯纳昌 · maya · 玛雅蒂卡尔第二十任君主打败卡拉克穆尔（682-734在位，8世纪）
     'gen_pakal':                         7,     // 帕卡尔 · maya · 帕伦克大帝（603-683，7世纪）
@@ -1263,6 +1390,7 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'xibanya_aerwa': 16,                     // 阿尔瓦公爵 · xibanya · 布鲁塞尔（米尔贝格 1547）
     'wende_johnfriedrich': 16,               // 约翰腓特烈 · wende · 马格德堡
     'wende_hengist': 5,                      // 亨吉斯特 · wende · 马格德堡
+    'old_saxons_hessi': 8,  // 赫西
     'wende_heinrich_loewe': 12,              // 狮子亨利 · wende · 不伦瑞克
     'gen_cuauhtemoc':                    16,    // 库奥特莫克 · aztec · 阿兹特克抵抗西班牙末代君主（1520-1521成名）
     'gen_lautaro':                       16,    // 劳塔罗 · mapuche · 马普切抗西班牙反殖民统帅（1553年图卡佩尔战役）
@@ -1389,6 +1517,7 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'qin_hengyi': -3,
     'dajin_wanyaneke': 13,
     'kuman_tugorkan': 11,
+    'kuman_oleshky_boniak': 11,  // 博尼亚克
     'baizanting_diaofeilusi': 9,
     'zhelouqi_puliteweilajie': 12,
     'baojian_herman': 13,
@@ -1588,6 +1717,7 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'moerdaweiya_lupu': 17,   // 卢普
     'putaoya_meineisaisi': 15,   // 梅内塞斯
     'suolun_mabudai': 17,   // 玛布岱
+    'suolun_guiguda': 17,  // 桂古达尔
     'manzhou_d_sabusu': 17,   // 萨布素
     'joseon_shenla': 16,   // 申砬
     'joseon_liyi': 16,   // 李镒
@@ -1601,6 +1731,7 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'tang_changhe': 7,   // 常何
     'tang_ligaoqian': 7,   // 李高迁
     'dali_gaoliangcheng': 12,   // 高量成
+    'dali_gaozhisheng': 11,  // 高智升
     'tang_chendaci': 8,   // 陈大慈
     'shu_wangsi': 3,   // 王嗣
     'tang_xianyushuming': 8,   // 鲜于叔明
@@ -1619,6 +1750,8 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'naxos_lgedamisi': -6,   // 吕格达米斯
     'phokis_feiluomoluosi': -4,   // 菲洛墨洛斯
     'phokis_aonuomakusi': -4,   // 奥诺马库斯
+    'etruria_porsena': -6,
+    'etruria_tolumnius': -5,
     'wuguobu_hunchang': 11,   // 浑敞
     'jienei_keyikongboluo': 13,   // 科伊孔博罗
     'balti_alixieerhan': 17,   // 阿里谢尔汗
@@ -2019,6 +2152,7 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'hou_han_gen_553': 10,
     'hou_han_gen_568': 10,
     'hou_jin_gen_29': 10,
+    'hou_jin_huangfuyu': 10,  // 皇甫遇
     'hou_jin_gen_549': 10,
     'hou_jin_gen_551': 10,
     'hou_liang_gen_540': 10,
@@ -2267,6 +2401,7 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'shule_gen_173': 1,
     'shuman_guo_shouling': 8,
     'shuoning_gen_148': 1,
+    'shuoning_gaojun': 1,  // 高峻
     'shuoning_gen_149': 1,
     'shuoning_gen_151': 1,
     'shuoning_gen_152': 1,

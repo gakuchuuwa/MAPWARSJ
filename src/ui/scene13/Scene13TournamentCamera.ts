@@ -1,0 +1,330 @@
+import type { TournamentShot } from '../../audio/TournamentAudio';
+import type { Scene13WarLayer } from '../Scene13WarLayer';
+import type { WarCorpse, WarMan, WarSpawn } from './Scene13Types';
+
+type Point = { x: number; y: number };
+type CloseUp = 'skill' | 'breach' | 'last';
+type Side = 0 | 1;
+type Watching = 'melee' | 'ranged' | 'siege' | 'march';
+
+/** 🔴 [2026-12-23 主人定] 放计拉远、中圈城门被毁拉近、最后一个兵战死特写。平时一律 100% */
+const ZOOM: Record<CloseUp, number> = { skill: 0.8, breach: 1.4, last: 1.8 };
+/** 开局远景停几秒 */
+const OPEN_SEC = 3;
+/** 🔴 [2026-12-23 主人「拉近，拉远，都要慢慢来，最后都回到100」] 推拉最快每秒变约三成半，起步收尾都放缓 */
+const ZOOM_RATE = 0.35;
+/** 一处交战至少多少个兵在动手；场上人少时按人少的一方降 */
+const BATTLE_MEN = 20;
+/** 隔多远以内算近战：贴身 65 加最大的体型半径，留一点余量 */
+const MELEE_DIST = 120;
+/** 别处热闹到眼前的几倍才换过去，且眼前至少看了多久（秒） */
+const LIVELIER = 1.5, MIN_WATCH = 18;
+/** 两处都打得大（另一处不少于眼前一半），各看多久（秒） */
+const TURN_SEC = 30;
+/** 画面中间的人不到最密处几成就挪过去，两次挪动至少隔多久（秒）；不到三成算空了，两秒就挪 */
+const LIVELY = 0.6, EMPTY = 0.3, STILL_SEC = 10;
+
+function within<T extends Point>(points: readonly T[], at: Point, w: number, h: number): T[] {
+    return points.filter(p => Math.abs(p.x - at.x) < w / 2 && Math.abs(p.y - at.y) < h / 2);
+}
+
+function centroid(points: readonly Point[]): Point {
+    return { x: points.reduce((s, p) => s + p.x, 0) / points.length, y: points.reduce((s, p) => s + p.y, 0) / points.length };
+}
+
+/** 画面正中（半宽半高）有几个 */
+function core(points: readonly Point[], at: Point, w: number, h: number): number {
+    return within(points, at, w / 2, h / 2).length;
+}
+
+/** 这一屏里最密的一团。不取整屏平均，免得两团人分在两边、画面对着中间空地 */
+function heart(points: readonly Point[], at: Point, w: number, h: number): Point {
+    const here = within(points, at, w, h);
+    let best = here[0], top = 0;
+    for (let i = 0; i < here.length; i += Math.ceil(here.length / 30)) {
+        const n = core(here, here[i], w, h);
+        if (n > top) { top = n; best = here[i]; }
+    }
+    return centroid(within(here, best, w / 2, h / 2));
+}
+
+/** 真的在动手：近战在砍、远程在射。看见敌人还在走的不算 */
+function fighting(m: WarMan): boolean {
+    return !!m.st && !!m.foe && m.foe.hp > 0;
+}
+
+/** 计入胜负的兵，与判负同一口径：器械和阵亡过的乱入者、维序者不算 */
+function countsAsTroop(m: WarMan): boolean {
+    return m.hp > 0 && !m.siegeW && m.pop > 0;
+}
+
+/**
+ * 每局一台导播镜头。只读战场，所有时长均按观众看到的秒数计算。
+ * 🔴 [2026-12-23 主人「看的是交战」] 锁一块战场，不锁人：先近战，再对射，再攻城，同一等里哪一屏动手的兵最多就看哪里，
+ * 乱入者、维序者、主将都只算一个兵；没人交战跟大部队。
+ * 平时 100%，只平移；开局、放计拉远，中圈城门被毁、最后一个兵拉近，看完都慢慢回到 100%，只有最后一个兵以特写收场。
+ */
+export class TournamentCamera {
+    /** 平时看的地方。看放计、破门时不动它，看完好拉回来 */
+    private target?: Point;
+    /** 刚看完放计或破门的地方 */
+    private leaving?: Point;
+    /** 眼下看的是近战、对射、攻城，还是行军 */
+    private watching: Watching = 'march';
+    /** 这一处看了多久 */
+    private since = 0;
+    /** 画面停了多久没动 */
+    private still = 0;
+    /** 这一处停手多久了 */
+    private quiet = 0;
+    private sampleIn = 0;
+    private close?: Point & { kind: CloseUp; left: number; units?: WarMan[] };
+    /** 赶上放计、还没看成的破门，放计看完就补 */
+    private later?: TournamentCamera['close'];
+    private finishing = false;
+    private panSpeed = 0;
+    private zoomSpeed = 0;
+    /** 开局远景还剩多久 */
+    private opening = OPEN_SEC;
+    /** 开局两军一样远时先看哪一方，每场随机 */
+    private readonly lead: Side = Math.random() < 0.5 ? 0 : 1;
+
+    /** 供混音联动：远景、破门、放计还是平常 */
+    get shot(): TournamentShot {
+        if (this.finishing) return 'mid';
+        if (!this.close) return this.opening > 0 ? 'wide' : 'mid';
+        return this.close.kind === 'breach' ? 'breach' : 'close';
+    }
+
+    /**
+     * 🔴 [2026-12-23 主人「武将技能释放的时候，怎么不运镜呀」] 每放一计都平移过去看；两计挨得近，头一计看满三秒就转过去。
+     * 破门一座城只有一次（中圈城门第一次被毁，见 Scene13WarLayer.collapseOneWall），遇上放计就先让放计、看完再补；最后一个兵打断一切。units 给出就跟着这些人走。
+     */
+    focus(kind: CloseUp, at: Point, seconds: number, units?: WarMan[]): void {
+        if (this.finishing) return;
+        const now = this.close, next = { x: at.x, y: at.y, kind, left: seconds, units };
+        if (kind === 'last') this.later = undefined;
+        else if (now && kind === 'breach') { this.later = next; return; }
+        else if (now?.kind === 'breach') { if (now.left > 2) this.later = now; }
+        else if (now && !(now.kind === 'skill' && now.left <= 1.5)) return;
+        this.close = next;
+        this.sampleIn = 0;
+    }
+
+    /** 放计看哪些中计的兵：眼前画面里就有十个以上，便在眼前看，不飞去另一边 */
+    nearby(units: WarMan[], w: number, h: number): WarMan[] {
+        const here = this.target ? within(units, this.target, w, h) : [];
+        return here.length >= 10 ? here : units;
+    }
+
+    /** 手动转场时丢掉已经错过的镜头，恢复时从当前画面平滑接回。 */
+    release(): void {
+        this.close = this.later = this.leaving = undefined;
+        this.sampleIn = this.panSpeed = this.zoomSpeed = this.opening = 0;
+    }
+
+    /** 每秒取景五次，平移每帧推进一次，不随推演倍速重复。 */
+    update(view: Scene13WarLayer, dt: number, ending: boolean, controlled: WarMan | null): void {
+        const cv = view.canvas, match = view.tournament;
+        if (!cv?.width || !cv.height || !match) return;
+        const w = cv.width, h = cv.height, first = !this.target;
+        this.since += dt;
+        this.still += dt;
+        if (ending && !this.finishing) {
+            // 收场停在最后倒下的兵那里。自爆的不留尸体，看他炸开的地方
+            const fallen = this.lastFallen(view) ?? (this.close?.kind === 'last' ? this.close : undefined);
+            this.release();
+            this.finishing = true;
+            // 🔴 [2026-12-23 主人「最后以特写收场」] 一直停在特写到退场，不拉回
+            if (fallen) this.close = { x: fallen.x, y: fallen.y, kind: 'last', left: Infinity };
+        }
+        if (this.close && (this.close.left -= dt) <= 0) {
+            // 🔴 [2026-12-23 主人「释放武将技后，镜头不拉回呀？放武将技的地方都没人了」] 看完马上重新判断：那里还热闹才留，否则拉回
+            this.leaving = { x: this.close.x, y: this.close.y };
+            this.close = this.later;
+            this.later = undefined;
+            this.sampleIn = 0;
+        }
+        this.opening -= dt;
+        this.sampleIn -= dt;
+        if (controlled && !ending) {
+            this.go(controlled, 'march', w, h);
+            this.sampleIn = 0;
+        } else if (first || (!this.finishing && this.sampleIn <= 0)) {
+            this.watchLast(view.men, match.pools);
+            this.look(view.men, { x: view.worldCX, y: view.worldCY }, w, h);
+            this.sampleIn = 0.2;
+        }
+        const target = this.frame(view), z = view.tacticalZoom;
+        const x = view.worldCX - view.tacticalPanX / z, y = view.worldCY - view.tacticalPanY / z;
+        const dx = target.x - x, dy = target.y - view.elevationLiftAt(target.x, target.y) - 32 - y;
+        const distance = Math.hypot(dx, dy) * z, quick = !!this.close || this.finishing;
+        const speed = Math.min(w * (quick ? 1 : 0.55), distance * (quick ? 2.8 : 1.2));
+        this.panSpeed += (speed - this.panSpeed) * (1 - Math.exp(-9 * dt));
+        const step = first || !distance ? 1 : Math.min(1, this.panSpeed * dt / distance);
+        const off = Math.log(target.zoom / z);
+        this.zoomSpeed += (Math.max(-ZOOM_RATE, Math.min(ZOOM_RATE, off * 1.5)) - this.zoomSpeed) * (1 - Math.exp(-6 * dt));
+        const zoom = first || Math.abs(off) < 0.002 ? target.zoom : Math.max(view.tacticalMinZoom, z * Math.exp(this.zoomSpeed * dt));
+        view.tacticalZoom = zoom;
+        view.tacticalPanX = (view.worldCX - x - dx * step) * zoom;
+        view.tacticalPanY = (view.worldCY - y - dy * step) * zoom;
+    }
+
+    /** 这一刻画面该对着哪里、多大 */
+    private frame(view: Scene13WarLayer): Point & { zoom: number } {
+        if (this.close) return { x: this.close.x, y: this.close.y, zoom: ZOOM[this.close.kind] };
+        if (this.opening > 0) return { x: view.worldCX, y: view.worldCY, zoom: view.tacticalMinZoom };
+        return { x: this.target!.x, y: this.target!.y, zoom: 1 };
+    }
+
+    /** 换个地方看。挪出半屏以上，或行军变成开打，才算另一处，重新计时 */
+    private go(at: Point, watching: Watching, w: number, h: number): void {
+        const from = this.target;
+        if (!from || watching !== this.watching || Math.abs(at.x - from.x) > w / 2 || Math.abs(at.y - from.y) > h / 2) this.since = 0;
+        this.target = { x: at.x, y: at.y };
+        this.watching = watching;
+        this.still = this.quiet = 0;
+    }
+
+    /** 决定看哪里：近战、对射、攻城依次找，都没有就跟大部队。 */
+    private look(men: readonly WarMan[], center: Point, w: number, h: number): void {
+        if (this.close) {
+            const alive = this.close.units?.filter(m => m.hp > 0);
+            if (alive?.length) Object.assign(this.close, centroid(alive));
+            return;
+        }
+        const field = [0, 0];
+        const close = new Set<WarMan>(), all = new Set<WarMan>(), siege: Point[] = [];
+        for (const m of men) {
+            if (m.hp <= 0) continue;
+            if (!m.siegeW) field[m.f]++;
+            if (!fighting(m)) continue;
+            const foe = m.foe!;
+            // 砍门拆屋取兵与目标的中点，远程射城门也能同时看到门
+            if ('sprite' in foe) { siege.push({ x: (m.x + foe.x) / 2, y: (m.y + foe.y) / 2 }); continue; }
+            all.add(m).add(foe);
+            if (Math.hypot(m.x - foe.x, m.y - foe.y) <= MELEE_DIST) close.add(m).add(foe);
+        }
+        const need = Math.max(2, Math.min(BATTLE_MEN, field[0], field[1]));
+        /** 这一屏有几个人在打；不成交战为 0。双方都得有人，一群人射一个人不算 */
+        const clash = (points: readonly WarMan[]) => (at: Point, enough = need) => {
+            const here = within(points, at, w, h), mine = here.filter(m => m.f === 0).length;
+            return here.length >= enough && Math.min(mine, here.length - mine) >= Math.max(1, enough * 0.2) ? here.length : 0;
+        };
+        const melee = [...close], ranged = [...all];
+        // 🔴 [2026-12-23 主人「镜头是不是应该一直回归战斗的地方，优先近战。其次远程。」] 从上往下找，上一等有就不看下一等
+        const ranks: { kind: Watching; points: readonly Point[]; score: (at: Point, enough?: number) => number; enough: number }[] = [
+            { kind: 'melee', points: melee, score: clash(melee), enough: need / 2 },
+            { kind: 'ranged', points: ranged, score: clash(ranged), enough: need / 2 },
+            { kind: 'siege', points: siege, enough: 3, score: (at, enough = Math.min(5, siege.length)) => {
+                const n = within(siege, at, w, h).length;
+                return n >= enough ? n : 0;
+            } },
+        ];
+
+        const now = this.target, spot = this.leaving, rank = ranks.findIndex(r => r.kind === this.watching);
+        this.leaving = undefined;
+        if (now && rank >= 0) {
+            const { points, score, enough } = ranks[rank];
+            // 眼前打到剩一半人还算没打完，免得在门槛上下来回换
+            const here = score(now, enough);
+            if (here > 0) {
+                this.quiet = 0;
+                if (this.since >= 5) for (const r of ranks.slice(0, rank)) {
+                    const better = this.pick(r.points, r.score, w, h);
+                    if (better) return this.go(better, r.kind, w, h);
+                }
+                if (this.since >= MIN_WATCH) {
+                    const away = points.filter(p => Math.abs(p.x - now.x) > w / 2 || Math.abs(p.y - now.y) > h / 2);
+                    const other = this.pick(away, score, w, h);
+                    const apart = other && (Math.abs(other.x - now.x) > w * 0.8 || Math.abs(other.y - now.y) > h * 0.8);
+                    if (apart && score(other) >= here * (this.since >= TURN_SEC ? 0.5 : LIVELIER)) return this.go(other, this.watching, w, h);
+                }
+                const mid = heart(points, now, w, h), most = core(points, mid, w, h);
+                if (spot) {
+                    const same = Math.abs(spot.x - now.x) < w / 2 && Math.abs(spot.y - now.y) < h / 2;
+                    return this.go(same && core(points, spot, w, h) >= most * LIVELY ? spot : mid, this.watching, w, h);
+                }
+                const left = core(points, now, w, h) / most;
+                if (left < LIVELY && this.still >= (left < EMPTY ? 2 : STILL_SEC)) this.go(mid, this.watching, w, h);
+                return;
+            }
+            if (!spot && (this.quiet += 0.2) < 1.5) return;   // 刀起刀落之间的空档不算打完
+        }
+        for (const r of ranks) {
+            const at = this.pick(r.points, r.score, w, h);
+            if (at) return this.go(at, r.kind, w, h);
+        }
+        this.go(this.mainBody(men, w, h) ?? now ?? center, 'march', w, h);
+    }
+
+    /** 挑分数最高的一屏；相差不到两成就挑离当前画面近的。 */
+    private pick(points: readonly Point[], score: (at: Point) => number, w: number, h: number): Point | undefined {
+        const found: { at: Point; n: number }[] = [];
+        for (let i = 0; i < points.length; i += Math.ceil(points.length / 40)) {
+            const n = score(points[i]);
+            if (n > 0) found.push({ at: points[i], n });
+        }
+        if (!found.length) return undefined;
+        const top = Math.max(...found.map(p => p.n)), from = this.target;
+        const far = (p: Point) => from ? Math.hypot(p.x - from.x, p.y - from.y) : 0;
+        const best = found.filter(p => p.n >= top * 0.8).reduce((p, q) => far(q.at) < far(p.at) || (far(q.at) === far(p.at) && q.n > p.n) ? q : p);
+        return heart(points, best.at, w, h);
+    }
+
+    /** 大部队：正在走的兵里，人最多、离敌人最近的一队。站岗的不看；正跟着的一队没被甩开一半就不换。 */
+    private mainBody(men: readonly WarMan[], w: number, h: number): Point | undefined {
+        const alive = men.filter(m => m.hp > 0 && !m.siegeW);
+        const walking = alive.filter(m => !m.idlePose && !m.guardPost);
+        const crowd = walking.length >= 5 ? walking : alive;
+        let best: Point | undefined, top = 0;
+        for (const f of [0, 1] as const) {
+            const own = crowd.filter(m => m.f === f), foes = alive.filter(m => m.f !== f);
+            const worth = (group: readonly Point[]) => {
+                const at = centroid(group), every = Math.ceil(foes.length / 60);
+                let near = Infinity;
+                for (let i = 0; i < foes.length; i += every) near = Math.min(near, Math.hypot(foes[i].x - at.x, foes[i].y - at.y));
+                return group.length * (foes.length ? 2000 / (2000 + near) : 1) * (f === this.lead ? 1.1 : 1);
+            };
+            const spots: { at: Point; bonus: number }[] = this.target && this.watching === 'march' ? [{ at: this.target, bonus: 1.5 }] : [];
+            for (let i = 0; i < own.length; i += Math.ceil(own.length / 20)) spots.push({ at: own[i], bonus: 1 });
+            for (const { at, bonus } of spots) {
+                const group = within(own, at, w, h);
+                if (!group.length) continue;
+                const n = worth(group) * bonus;
+                if (n > top) { top = n; best = centroid(group); }
+            }
+        }
+        return best;
+    }
+
+    /** 一方再无后援、只剩三个兵以内：盯住正在交手的一个，直到他倒下。没人打他时不看，免得对着躲在城里的兵空等。 */
+    private watchLast(men: readonly WarMan[], pools: readonly WarSpawn[]): void {
+        for (const f of [0, 1] as const) {
+            if (pools.some(p => p.f === f && p.pool > 0)) continue;
+            const left = men.filter(m => m.f === f && countsAsTroop(m));
+            if (!left.length || left.length > 3) continue;
+            const engaged = left.filter(m => fighting(m) || men.some(o => o.foe === m && fighting(o)));
+            if (!engaged.length) continue;
+            const now = this.close?.kind === 'last' ? this.close.units?.[0] : undefined;
+            const from = this.target ?? engaged[0];
+            const far = (m: WarMan) => (m.x - from.x) ** 2 + (m.y - from.y) ** 2;
+            const pick = now && engaged.includes(now) ? now : engaged.reduce((p, m) => far(m) < far(p) ? m : p);
+            this.focus('last', pick, 3, [pick]);
+            return;
+        }
+    }
+
+    /** 刚被打光的一方，最后倒下的那个兵。到时限按兵力判胜、或末尾几个兵被夺走时没有。 */
+    private lastFallen(view: Scene13WarLayer): Point | undefined {
+        const from = this.target;
+        let best: WarCorpse | undefined;
+        for (const c of view.corpses) {
+            if (c.t > 1 || view.men.some(m => m.f === c.f && countsAsTroop(m))) continue;
+            const nearer = !best || c.t < best.t - 0.05
+                || (c.t < best.t + 0.05 && !!from && Math.hypot(c.x - from.x, c.y - from.y) < Math.hypot(best.x - from.x, best.y - from.y));
+            if (nearer) best = c;
+        }
+        return best;
+    }
+}

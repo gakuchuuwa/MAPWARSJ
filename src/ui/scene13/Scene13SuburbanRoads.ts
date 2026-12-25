@@ -1,15 +1,9 @@
-/**
- * 战术模式（Scene13）城郊连续护城河门桥 + 蜿蜒残破石路（Road / Broken Road）与村落支路生成烘焙器：
- *   1. 按守方建筑风格与城门材质，选配 AoE2 DE 原版跨护城河实体石拱桥 / 原木栈桥（DECAMP:*）。
- *   2. 沿城门向外铺设自然微弯的主干官道，遇正对攻方大营的通途可顺势延至敌营外沿，遇天然水岸则收束止步。
- *   3. 为城郊落地的附郭农庄磨坊、关厢集市、名胜古刹、前哨军营、伐木场、采矿场与船坞生成斜向平滑分叉的残破乡道。
- *   4. 底层由 WebGL carveFoundation 刻出当地泥土路肩，上层按世界坐标平铺 DE 原版 rd1/rd2/sr2/rd5 碎石贴图并叠合
- *      masks/road_broken / road_gravel 碎石齿状蒙版，按高程抬升逐块烘焙成无接缝的「碎石板镶泥边」离线图块。
- */
+/** 城门桥梁、城郊道路中心线和沿路选址。路面由统一的战术地表绘制。 */
 import type { Scene13WarLayer } from '../Scene13WarLayer';
 import type { Scene13GroundLayerGL } from './Scene13GroundLayerGL';
 import { TAC_TILE_W, TAC_TILE_H } from './Scene13GroundLayerGL';
 import { markDeCampaignSpriteHighPriority } from './Scene13DeCampaignLoader';
+import { TACTICAL_ROAD_CORE_RADIUS } from './Scene13StrategicRoads';
 
 export type BridgeFamily = 'medieval_stone' | 'asian_stone' | 'roman_stone' | 'wood';
 export type BridgeAxis = 'i' | 'j';
@@ -39,10 +33,7 @@ export interface GateDescriptor {
 export interface RoadPoint {
     x: number;
     y: number;
-    dist: number;
     u: number;
-    halfW: number;
-    brokenness: number;
     overMoat: boolean;
     dirX: number;
     dirY: number;
@@ -60,34 +51,10 @@ export interface RoadCurve {
 }
 
 export interface SuburbanRoadTarget {
-    kind: 'hamlet' | 'dock' | 'lumber' | 'mine' | 'outpost' | 'trade' | 'shrine';
+    kind: 'hamlet' | 'lumber' | 'mine' | 'outpost' | 'trade' | 'shrine';
     x: number;
     y: number;
 }
-
-export interface SuburbanRoadChunk {
-    cv: HTMLCanvasElement;
-    x: number;
-    y: number;
-    w: number;
-    h: number;
-}
-
-export interface RoadPavingStyle {
-    mode: 'none' | 'cobble' | 'mossy' | 'gravel';
-    primaryUrl: string;
-    secondaryUrl: string;
-    maskUrl: string;
-    blendUrl: string;
-    dirtMaskUrl: string;
-    winterFrost: number;
-    aridSandTint: number;
-    baseBrokenness: number;
-}
-
-const ROAD_TILE_SIZE = 512;
-const CHUNK_W = 192;
-const CHUNK_H = 96;
 
 /** 中立桥件三段组合表：按 [A(SW↙→NE↗), B(NW↖→SE↘)] 的 [近端, 中段, 远端] 精灵键排列 */
 export const GAIA_BRIDGE_SEQUENCES: Readonly<Record<BridgeFamily, {
@@ -136,7 +103,6 @@ export function resolveMoatBridgeProfile(opts: {
     } else {
         family = 'medieval_stone';
     }
-
     if (opts.moatW >= 3) {
         return {
             family,
@@ -192,102 +158,6 @@ export function bridgePieceSequence(
     return sign > 0 ? seq.bNwToSe : [seq.bNwToSe[2], seq.bNwToSe[1], seq.bNwToSe[0]];
 }
 
-/** 按气候、城型与建筑文化选配 DE 道路干净无缝贴图与蒙版（绝不触碰带水印 o_rd* / o_sr*） */
-export function resolveRoadPavingStyle(opts: {
-    cityType: string;
-    isWallLessYurt: boolean;
-    isSnow: boolean;
-    isArid: boolean;
-    isHumidForest?: boolean;
-    deStyle: string;
-    cultStyle: string;
-}): RoadPavingStyle {
-    if (opts.isWallLessYurt) {
-        return {
-            mode: 'none',
-            primaryUrl: '',
-            secondaryUrl: '',
-            maskUrl: '',
-            blendUrl: '',
-            dirtMaskUrl: '',
-            winterFrost: 0,
-            aridSandTint: 0,
-            baseBrokenness: 1,
-        };
-    }
-    const isLushSubtropical = opts.isHumidForest
-        || opts.deStyle === 'SEAS' || opts.deStyle === 'PURU' || opts.deStyle === 'INDI'
-        || opts.deStyle === 'MESO' || opts.deStyle === 'ANDE'
-        || /^(JIANGNAN|HUGUANG|BASHU|LINGNAN|VIETNAMESE|KHMER|MALAY|CHAMPA|JAVANESE|SIAMESE|MON|BENGALIS|DIANQIAN)$/.test(opts.cultStyle);
-
-    // 城寨（古典夯土/木栅）：以夯土路基为主，仅门前零星散落 DE 78 Road, Gravel 碎石
-    if (opts.cityType === 'stockade') {
-        return {
-            mode: 'gravel',
-            primaryUrl: '/SUCAI_TERRAIN/rd5.png',
-            secondaryUrl: '/SUCAI_TERRAIN/rd5.png',
-            maskUrl: '/SUCAI_TERRAIN/masks/road_gravel.png',
-            blendUrl: '/SUCAI_TERRAIN/blends/roadland.png',
-            dirtMaskUrl: '/SUCAI_TERRAIN/masks/dirt.png',
-            winterFrost: opts.isSnow ? 0.24 : 0,
-            aridSandTint: opts.isArid ? 0.34 : 0,
-            baseBrokenness: 0.62,
-        };
-    }
-    // 干旱荒漠/中东（如巴比伦，对齐 DE dcam0_4 / eecam3_6）：禁用冷灰欧式 rd1，采用 25 Road, Broken + 78 Road, Gravel 暖沙风化石块嵌土
-    if (opts.isArid) {
-        return {
-            mode: 'gravel',
-            primaryUrl: '/SUCAI_TERRAIN/rd2.png',
-            secondaryUrl: '/SUCAI_TERRAIN/rd5.png',
-            maskUrl: '/SUCAI_TERRAIN/masks/road_broken.png',
-            blendUrl: '/SUCAI_TERRAIN/blends/roadland.png',
-            dirtMaskUrl: '/SUCAI_TERRAIN/masks/dirt.png',
-            winterFrost: 0,
-            aridSandTint: 0.34,
-            baseBrokenness: opts.cityType === 'big_city' ? 0.34 : 0.42,
-        };
-    }
-    if (opts.isSnow || opts.cityType === 'pass') {
-        return {
-            mode: 'gravel',
-            primaryUrl: '/SUCAI_TERRAIN/rd2.png',
-            secondaryUrl: '/SUCAI_TERRAIN/rd5.png',
-            maskUrl: '/SUCAI_TERRAIN/masks/road_broken.png',
-            blendUrl: '/SUCAI_TERRAIN/blends/roadland.png',
-            dirtMaskUrl: '/SUCAI_TERRAIN/masks/dirt.png',
-            winterFrost: opts.isSnow ? 0.26 : 0,
-            aridSandTint: 0,
-            baseBrokenness: opts.isSnow ? 0.34 : 0.28,
-        };
-    }
-    if (isLushSubtropical) {
-        return {
-            mode: 'mossy',
-            primaryUrl: '/SUCAI_TERRAIN/rd2.png',
-            secondaryUrl: '/SUCAI_TERRAIN/sr2.png',
-            maskUrl: '/SUCAI_TERRAIN/masks/road_broken.png',
-            blendUrl: '/SUCAI_TERRAIN/blends/roadland.png',
-            dirtMaskUrl: '/SUCAI_TERRAIN/masks/dirt.png',
-            winterFrost: 0,
-            aridSandTint: 0,
-            baseBrokenness: opts.cityType === 'small_city' ? 0.32 : (opts.cityType === 'medium_city' ? 0.24 : 0.18),
-        };
-    }
-    return {
-        mode: 'cobble',
-        primaryUrl: '/SUCAI_TERRAIN/rd1.png',
-        secondaryUrl: '/SUCAI_TERRAIN/rd2.png',
-        maskUrl: '/SUCAI_TERRAIN/masks/road_broken.png',
-        blendUrl: '/SUCAI_TERRAIN/blends/roadland.png',
-        dirtMaskUrl: '/SUCAI_TERRAIN/masks/dirt.png',
-        winterFrost: 0,
-        aridSandTint: 0,
-        baseBrokenness: opts.cityType === 'big_city' ? 0.16 : (opts.cityType === 'medium_city' ? 0.22 : 0.30),
-    };
-}
-
-/** 从守方 wallGates 提取城门描述：险要双圈优先取外圈每边代表门，避免内墙穿线和同边双干道并行 */
 export function selectPrimaryOuterGates(
     wallGates: ReadonlyArray<{ f: number; key: string; x: number; y: number; rubbleAsset?: string; sprite?: { asset: string } }>,
     cx: number,
@@ -455,10 +325,9 @@ export function buildCurvedGateTrunkRoads(opts: {
     inMoat: ((x: number, y: number) => boolean) | null;
     W: number;
     H: number;
-    baseBrokenness: number;
 }): RoadCurve[] {
-    const { gates, cityType, moatOn, ringLm, hash, cx, cy, atkCen, gl, inMoat, W, H, baseBrokenness } = opts;
-    if (gates.length === 0 || cityType === 'stockade') return [];
+    const { gates, cityType, moatOn, ringLm, hash, cx, cy, atkCen, gl, inMoat, W, H } = opts;
+    if (gates.length === 0) return [];
 
     const unitGroundPx = Math.hypot(TAC_TILE_W / 2, TAC_TILE_H); // 1 格对应地平面像素 (≈67.88px)
     const postBridgeTiles = cityType === 'big_city'
@@ -516,25 +385,6 @@ export function buildCurvedGateTrunkRoads(opts: {
         const amp1 = (68 + seed * 42) * curveSign;
         const amp2 = 28 * Math.sin(phase * 1.7);
 
-        const baseHalfW = cityType === 'big_city'
-            ? 86
-            : cityType === 'medium_city'
-                ? 78
-                : cityType === 'pass'
-                    ? 76
-                    : cityType === 'small_city'
-                        ? 70
-                        : 58;
-        const endHalfW = cityType === 'big_city'
-            ? 54
-            : cityType === 'medium_city'
-                ? 48
-                : cityType === 'pass'
-                    ? 46
-                    : cityType === 'small_city'
-                        ? 44
-                        : 36;
-
         // 计算面向攻方营前汇聚点，平滑向敌方来向转弯靠拢
         let atkDriftMax = 0;
         if (reachesAtkApproach && atkCen) {
@@ -585,18 +435,10 @@ export function buildCurvedGateTrunkRoads(opts: {
                 if (moatNow || wDens >= 0.18) break;
             }
 
-            const halfW = gDist < 0
-                ? baseHalfW * 1.04
-                : baseHalfW * (1 - u) + endHalfW * u;
-            const brokenness = Math.min(0.88, baseBrokenness + 0.48 * Math.pow(u, 1.05));
-
             pts.push({
                 x: px,
                 y: py,
-                dist: Math.max(0, gDist),
                 u,
-                halfW,
-                brokenness,
                 overMoat,
                 dirX: ux,
                 dirY: uy,
@@ -634,7 +476,6 @@ export function buildSuburbanBranchRoads(opts: {
         outpost: 3,
         lumber: 4,
         mine: 5,
-        dock: 6,
     };
     const sortedTargets = [...targets].sort((a, b) => priority[a.kind] - priority[b.kind]);
     const allCurves: RoadCurve[] = [...trunkCurves];
@@ -727,17 +568,10 @@ export function buildSuburbanBranchRoads(opts: {
                     blocked = true;
                     break;
                 }
-                const wStart = Math.min(bestAnchor.halfW * 0.85, 56);
-                const wEnd = tgt.kind === 'hamlet' || tgt.kind === 'trade' ? 42 : 36;
-                const halfW = wStart * (1 - t) + wEnd * t;
-                const brokenness = Math.min(0.86, Math.max(bestAnchor.brokenness, 0.36) + 0.32 * t);
                 candidate.push({
                     x,
                     y,
-                    dist: t * spanG,
                     u: t,
-                    halfW,
-                    brokenness,
                     overMoat: false,
                     dirX: 0,
                     dirY: 0,
@@ -767,7 +601,6 @@ export function distanceToRoadNetworkGround(
     maxCheckMarginPx = 220,
 ): { distPx: number; halfW: number } {
     let bestD = Infinity;
-    let bestHW = 0;
     const yG = y * 2;
     for (const cv of curves) {
         if (x < cv.minX - maxCheckMarginPx || x > cv.maxX + maxCheckMarginPx || y < cv.minY - maxCheckMarginPx || y > cv.maxY + maxCheckMarginPx) {
@@ -784,14 +617,12 @@ export function distanceToRoadNetworkGround(
             const t = Math.max(0, Math.min(1, ((x - ax) * vx + (yG - ay) * vy) / len2));
             const px = ax + vx * t, py = ay + vy * t;
             const d = Math.hypot(x - px, yG - py);
-            const hw = a.halfW + (b.halfW - a.halfW) * t;
             if (d < bestD) {
                 bestD = d;
-                bestHW = hw;
             }
         }
     }
-    return { distPx: bestD, halfW: bestHW };
+    return { distPx: bestD, halfW: TACTICAL_ROAD_CORE_RADIUS * TAC_TILE_W };
 }
 
 /** 判点是否落在路网净空带内（给树林剔除、城郊选址与大山避让使用） */
@@ -804,439 +635,4 @@ export function isPointOnRoadNetwork(
     if (curves.length === 0) return false;
     const res = distanceToRoadNetworkGround(curves, x, y, extraPadPx + 96);
     return res.distPx <= res.halfW + extraPadPx;
-}
-
-/** 为主干道外段与乡间支路清出路面树林，并在地表底层刻出泥土路基镶边（preserveWater=true 绝不侵水） */
-export function carveRoadNetworkOnGround(
-    curves: readonly RoadCurve[],
-    gl: Pick<Scene13GroundLayerGL, 'carveFoundation'>,
-    W: number,
-    H: number,
-    clearTreesAt: (x: number, y: number, radPx: number) => void,
-): void {
-    for (const cv of curves) {
-        const isTrunk = cv.kind === 'trunk';
-        const pts = cv.points;
-        for (let i = 0; i < pts.length; i++) {
-            const p = pts[i];
-            if (p.overMoat) continue;
-            // 每隔 1 个采样点刻 1 次（步距 ~26-52px），保持连续平滑土边又不冗余耗时
-            if (i % 2 === 1 && i < pts.length - 1) continue;
-            const radCells = isTrunk ? (2.10 - 0.55 * p.u) : (1.42 - 0.32 * p.u);
-            const str = isTrunk ? (0.90 - 0.36 * p.u * p.u) : (0.78 - 0.30 * p.u);
-            gl.carveFoundation(p.x, p.y, W, H, radCells, str, true);
-            clearTreesAt(p.x, p.y, isTrunk ? 118 : 88);
-        }
-    }
-}
-
-interface LoadedTilePixels {
-    w: number;
-    h: number;
-    data: Uint8ClampedArray;
-}
-
-const tilePixelCache = new Map<string, Promise<LoadedTilePixels | null>>();
-
-function loadTilePixels(url: string): Promise<LoadedTilePixels | null> {
-    if (!url || typeof document === 'undefined' || typeof Image === 'undefined') {
-        return Promise.resolve(null);
-    }
-    let p = tilePixelCache.get(url);
-    if (!p) {
-        p = new Promise<LoadedTilePixels | null>((resolve) => {
-            const im = new Image();
-            im.onload = () => {
-                const w = im.naturalWidth || ROAD_TILE_SIZE;
-                const h = im.naturalHeight || ROAD_TILE_SIZE;
-                const cv = document.createElement('canvas');
-                cv.width = w;
-                cv.height = h;
-                const ctx = cv.getContext('2d');
-                if (!ctx) { resolve(null); return; }
-                ctx.drawImage(im, 0, 0, w, h);
-                resolve({ w, h, data: ctx.getImageData(0, 0, w, h).data });
-            };
-            im.onerror = () => resolve(null);
-            im.src = url;
-        });
-        tilePixelCache.set(url, p);
-    }
-    return p;
-}
-
-interface SegRecord {
-    ax: number;
-    ayG: number;
-    bx: number;
-    byG: number;
-    vx: number;
-    vy: number;
-    len2: number;
-    halfWA: number;
-    halfWB: number;
-    maxHW: number;
-    brkA: number;
-    brkB: number;
-    fadeA: number;
-    fadeB: number;
-    minDrawX: number;
-    maxDrawX: number;
-    minDrawY: number;
-    maxDrawY: number;
-}
-
-interface RoadTileCell {
-    weight: number;
-    brk: number;
-    u: number;
-    fade: number;
-}
-
-function packIsoKey(gi: number, gj: number): number {
-    return (((gi + 32768) & 0xffff) << 16) | ((gj + 32768) & 0xffff);
-}
-
-function tileHash01(gi: number, gj: number): number {
-    let h = Math.imul(gi, 0x9e3779b1) ^ Math.imul(gj, 0x85ebca77) ^ 0x27d4eb2d;
-    h = Math.imul(h ^ (h >>> 15), 0x85ebca6b);
-    h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35);
-    return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
-}
-
-/**
- * 按 AoE2 DE 96×48 菱形格 + blends/roadland.png + 1:1 masks/road_broken.png + masks/dirt.png 双层侵蚀管线，
- * 将城门官道碎石簇离线烘焙为 192×96 屏幕分块（与山坡 terrainLiftAt 严丝合缝且零硬边）。
- * 乡间支路（branch）仅在底层刻出夯土小径，只在与官道分叉口（u<=0.12）保留 1 格碎石过渡。
- */
-export async function bakeSuburbanRoadChunks(
-    curves: readonly RoadCurve[],
-    style: RoadPavingStyle,
-    elevationLiftAt: (x: number, y: number) => number,
-    isStillValid: () => boolean,
-): Promise<SuburbanRoadChunk[]> {
-    if (curves.length === 0 || style.mode === 'none' || typeof document === 'undefined') {
-        return [];
-    }
-
-    const [priTile, secTile, mskTile, blendTile, dirtTile] = await Promise.all([
-        loadTilePixels(style.primaryUrl),
-        loadTilePixels(style.secondaryUrl),
-        loadTilePixels(style.maskUrl),
-        loadTilePixels(style.blendUrl),
-        loadTilePixels(style.dirtMaskUrl),
-    ]);
-    if (!isStillValid() || !priTile || !secTile || !mskTile) return [];
-
-    // 整理参与铺石的线段：主干官道（trunk, u<=0.88）与支路分叉口（branch, u<=0.12），其余乡道纯走 WebGL 夯土路基
-    const segs: SegRecord[] = [];
-    for (const cv of curves) {
-        const isBranch = cv.kind === 'branch';
-        const maxU = isBranch ? 0.12 : 0.88;
-        const pts = cv.points;
-        for (let i = 0; i < pts.length - 1; i++) {
-            const a = pts[i], b = pts[i + 1];
-            if (a.overMoat && b.overMoat) continue;
-            if (a.u > maxU) continue;
-            const ax = a.x, ayG = a.y * 2;
-            const bx = b.x, byG = b.y * 2;
-            const vx = bx - ax, vy = byG - ayG;
-            const maxHW = Math.max(a.halfW, b.halfW) + 56;
-            const liftA = elevationLiftAt(a.x, a.y);
-            const liftB = elevationLiftAt(b.x, b.y);
-            const padY = Math.ceil(maxHW * 0.5) + 56;
-            const fadeStart = isBranch ? 0.04 : 0.62;
-            const fadeSpan = Math.max(0.06, maxU - fadeStart);
-            segs.push({
-                ax, ayG, bx, byG, vx, vy,
-                len2: vx * vx + vy * vy || 1,
-                halfWA: a.halfW,
-                halfWB: b.halfW,
-                maxHW,
-                brkA: a.brokenness,
-                brkB: b.brokenness,
-                fadeA: a.u > fadeStart ? Math.max(0, 1 - (a.u - fadeStart) / fadeSpan) : 1,
-                fadeB: b.u > fadeStart ? Math.max(0, 1 - (b.u - fadeStart) / fadeSpan) : 1,
-                minDrawX: Math.min(a.x, b.x) - maxHW,
-                maxDrawX: Math.max(a.x, b.x) + maxHW,
-                minDrawY: Math.min(a.y - liftA, b.y - liftB) - padY,
-                maxDrawY: Math.max(a.y - liftA, b.y - liftB) + padY,
-            });
-        }
-    }
-    if (segs.length === 0) return [];
-
-    // 1. 将官道投射到 DE 96×48 等距菱形格网 (gi, gj)，生成遵循 DE (25,6)/(6,25) 间断铺石规律的离散路格表
-    const tileMap = new Map<number, RoadTileCell>();
-    for (const s of segs) {
-        const minX = Math.min(s.ax, s.bx) - s.maxHW;
-        const maxX = Math.max(s.ax, s.bx) + s.maxHW;
-        const minYG = Math.min(s.ayG, s.byG) - s.maxHW;
-        const maxYG = Math.max(s.ayG, s.byG) + s.maxHW;
-        const giMin = Math.floor((minX + minYG) / 96) - 1;
-        const giMax = Math.ceil((maxX + maxYG) / 96) + 1;
-        const gjMin = Math.floor((minYG - maxX) / 96) - 1;
-        const gjMax = Math.ceil((maxYG - minX) / 96) + 1;
-
-        for (let gj = gjMin; gj <= gjMax; gj++) {
-            for (let gi = giMin; gi <= giMax; gi++) {
-                // 等距菱形格 (gi, gj) 中心在地平面 (wx, wyG) 下的精确坐标
-                const cx = (gi - gj) * 48;
-                const cyG = (gi + gj + 1) * 48;
-                const t = Math.max(0, Math.min(1, ((cx - s.ax) * s.vx + (cyG - s.ayG) * s.vy) / s.len2));
-                const px = s.ax + s.vx * t;
-                const py = s.ayG + s.vy * t;
-                const d = Math.hypot(cx - px, cyG - py);
-                const hw = s.halfWA + (s.halfWB - s.halfWA) * t;
-                if (d > hw * 1.02) continue;
-
-                const fade = s.fadeA + (s.fadeB - s.fadeA) * t;
-                if (fade <= 0.02) continue;
-                const brk = s.brkA + (s.brkB - s.brkA) * t;
-                const uApprox = Math.max(0, Math.min(1, (brk - style.baseBrokenness) / 0.48));
-                const hTile = tileHash01(gi, gj);
-
-                // 对齐 DE 战役地图（dcam0_4 / fcam1_4）：门前桥头连续满铺，中后段路肩格交错退缩并间断露出纯土格
-                let tileW = 1.0;
-                if (uApprox >= 0.52) {
-                    const dropProb = (uApprox - 0.46) * 1.38 + (d > hw * 0.56 ? 0.28 : 0);
-                    if (hTile < dropProb) continue;
-                    tileW = 0.68 + 0.24 * (1 - uApprox);
-                } else if (uApprox >= 0.18) {
-                    if (d > hw * 0.62 && hTile < 0.42) continue;
-                    tileW = 0.84 + 0.16 * (1 - uApprox);
-                }
-
-                const key = packIsoKey(gi, gj);
-                const prev = tileMap.get(key);
-                if (!prev || tileW * fade > prev.weight * prev.fade) {
-                    tileMap.set(key, { weight: tileW, brk, u: uApprox, fade });
-                }
-            }
-        }
-    }
-    if (tileMap.size === 0) return [];
-
-    // 将线段挂入相交的 192×96 分块桶
-    const chunkMap = new Map<string, { gx: number; gy: number; list: SegRecord[] }>();
-    for (const s of segs) {
-        const cx0 = Math.floor(s.minDrawX / CHUNK_W);
-        const cx1 = Math.floor(s.maxDrawX / CHUNK_W);
-        const cy0 = Math.floor(s.minDrawY / CHUNK_H);
-        const cy1 = Math.floor(s.maxDrawY / CHUNK_H);
-        for (let cy = cy0; cy <= cy1; cy++) {
-            for (let cx = cx0; cx <= cx1; cx++) {
-                const k = `${cx},${cy}`;
-                let entry = chunkMap.get(k);
-                if (!entry) {
-                    entry = { gx: cx, gy: cy, list: [] };
-                    chunkMap.set(k, entry);
-                }
-                entry.list.push(s);
-            }
-        }
-    }
-
-    const priData = priTile.data;
-    const secData = secTile.data;
-    const mskData = mskTile.data;
-    const blendData = blendTile ? blendTile.data : null;
-    const dirtData = dirtTile ? dirtTile.data : null;
-    const frost = style.winterFrost;
-    const sandTint = style.aridSandTint;
-    const isCobbleMode = style.mode === 'cobble';
-    const chunks: SuburbanRoadChunk[] = [];
-    const blockSize = 4;
-
-    // DE groundLayer 等距格边界 SHAPE_W=0.367 双线性平滑采样
-    const sampleIsoTileField = (
-        wx: number,
-        wyG: number,
-    ): { env: number; brk: number; u: number; fade: number } => {
-        const gU = (wx + wyG) / 96 - 0.5;
-        const gV = (wyG - wx) / 96 - 0.5;
-        const i0 = Math.floor(gU);
-        const j0 = Math.floor(gV);
-        const c00 = tileMap.get(packIsoKey(i0, j0));
-        const c10 = tileMap.get(packIsoKey(i0 + 1, j0));
-        const c01 = tileMap.get(packIsoKey(i0, j0 + 1));
-        const c11 = tileMap.get(packIsoKey(i0 + 1, j0 + 1));
-        if (!c00 && !c10 && !c01 && !c11) {
-            return { env: 0, brk: 0, u: 0, fade: 0 };
-        }
-        const fu = gU - i0;
-        const fv = gV - j0;
-        const tU = Math.max(0, Math.min(1, (fu - 0.133) / 0.734));
-        const tV = Math.max(0, Math.min(1, (fv - 0.133) / 0.734));
-        const su = tU * tU * (3 - 2 * tU);
-        const sv = tV * tV * (3 - 2 * tV);
-
-        const w00 = (1 - su) * (1 - sv);
-        const w10 = su * (1 - sv);
-        const w01 = (1 - su) * sv;
-        const w11 = su * sv;
-
-        let env = 0;
-        let brkSum = 0;
-        let uSum = 0;
-        let fadeSum = 0;
-        let wActive = 0;
-        if (c00) {
-            env += c00.weight * w00;
-            brkSum += c00.brk * w00;
-            uSum += c00.u * w00;
-            fadeSum += c00.fade * w00;
-            wActive += w00;
-        }
-        if (c10) {
-            env += c10.weight * w10;
-            brkSum += c10.brk * w10;
-            uSum += c10.u * w10;
-            fadeSum += c10.fade * w10;
-            wActive += w10;
-        }
-        if (c01) {
-            env += c01.weight * w01;
-            brkSum += c01.brk * w01;
-            uSum += c01.u * w01;
-            fadeSum += c01.fade * w01;
-            wActive += w01;
-        }
-        if (c11) {
-            env += c11.weight * w11;
-            brkSum += c11.brk * w11;
-            uSum += c11.u * w11;
-            fadeSum += c11.fade * w11;
-            wActive += w11;
-        }
-        if (wActive <= 0.001) return { env: 0, brk: 0, u: 0, fade: 0 };
-        const invW = 1 / wActive;
-        return {
-            env,
-            brk: brkSum * invW,
-            u: uSum * invW,
-            fade: fadeSum * invW,
-        };
-    };
-
-    let sliceDeadline = performance.now() + 4;
-    for (const bucket of chunkMap.values()) {
-        if (!isStillValid()) return [];
-        if (performance.now() >= sliceDeadline) {
-            await new Promise<void>((r) => window.setTimeout(r, 0));
-            if (!isStillValid()) return [];
-            sliceDeadline = performance.now() + 4;
-        }
-        const x0 = bucket.gx * CHUNK_W;
-        const y0 = bucket.gy * CHUNK_H;
-        const cv = document.createElement('canvas');
-        cv.width = CHUNK_W;
-        cv.height = CHUNK_H;
-        const ctx = cv.getContext('2d');
-        if (!ctx) continue;
-
-        const imgData = ctx.createImageData(CHUNK_W, CHUNK_H);
-        const out = imgData.data;
-        let hasAnyPixel = false;
-
-        for (let by = 0; by < CHUNK_H; by += blockSize) {
-            for (let bx = 0; bx < CHUNK_W; bx += blockSize) {
-                const cX = x0 + bx + 2;
-                const cYDraw = y0 + by + 2;
-                const yBlk1 = cYDraw + elevationLiftAt(cX, cYDraw);
-                const yBlk = cYDraw + elevationLiftAt(cX, yBlk1);
-                const blkSample = sampleIsoTileField(cX, yBlk * 2);
-                if (blkSample.env <= 0.01 || blkSample.fade <= 0.02) continue;
-
-                const yEnd = Math.min(CHUNK_H, by + blockSize);
-                const xEnd = Math.min(CHUNK_W, bx + blockSize);
-
-                for (let py = by; py < yEnd; py++) {
-                    const drawY = y0 + py;
-                    for (let px = bx; px < xEnd; px++) {
-                        const worldX = x0 + px;
-                        const yApprox = drawY + elevationLiftAt(worldX, yBlk);
-                        const worldY = drawY + elevationLiftAt(worldX, yApprox);
-                        const hit = sampleIsoTileField(worldX, worldY * 2);
-                        if (hit.env <= 0.03 || hit.fade <= 0.02) continue;
-
-                        // 🔴 严格 1:1 零偏移对齐：rd1/rd2/sr2/rd5 与 masks/road_broken、blends/roadland 同享 (tx, ty) 坐标！
-                        //    绝不加随机 UV 偏移，确保蒙版白区 100% 落在完整鹅卵石块上，黑区精准抠除 rd2 烤死橙泥底色。
-                        const iwx = Math.round(worldX) | 0;
-                        const iwy = Math.round(worldY) | 0;
-                        const tx = iwx & 511;
-                        const ty = iwy & 511;
-                        const tidx = (ty * 512 + tx) * 4;
-
-                        const maskVal = mskData[tidx] / 255;
-                        const blendVal = blendData ? (blendData[tidx] / 255) : maskVal;
-
-                        // 仅温带石板路紧贴城门桥头的核心格允许完整石板连片；其余全段在 maskVal<0.18 泥缝处 100% 透明露出 WebGL 真实泥沙底图
-                        const intactCore = (isCobbleMode && hit.u < 0.16 && hit.env > 0.78 && hit.brk < 0.24)
-                            ? Math.min(1, (0.16 - hit.u) * 8) * Math.min(1, (hit.env - 0.78) * 4.5)
-                            : 0;
-                        if (intactCore <= 0.01 && maskVal < 0.18) continue;
-
-                        // DE layer=6 Dirt 泥土覆层双尺度蒙版（masks/dirt.png），模拟沙土自然掩埋部分石板簇
-                        let dirtPatch = 0.42;
-                        if (dirtData) {
-                            const d2x = ((iwx >> 1) + 173) & 511;
-                            const d2y = ((iwy >> 1) + 281) & 511;
-                            const d2idx = (d2y * 512 + d2x) * 4;
-                            dirtPatch = (dirtData[tidx] * 0.55 + dirtData[d2idx] * 0.45) / 255;
-                        }
-
-                        const effMask = intactCore > 0 ? (maskVal + (1 - maskVal) * intactCore * 0.84) : maskVal;
-                        const stoneHeight = effMask * (0.74 + 0.26 * blendVal);
-                        const borderCut = Math.max(0, (0.86 - hit.env) / 0.86);
-                        const dirtCut = Math.max(0, hit.brk - 0.16) * Math.max(0, dirtPatch - 0.30) * 1.05;
-                        const threshold = 0.20 + borderCut * 0.76 + dirtCut * 0.52;
-                        const stoneScore = stoneHeight - threshold;
-                        if (stoneScore <= 0) continue;
-
-                        const mortarFeather = Math.min(1, stoneScore * 5.0);
-                        const maxOpacity = sandTint > 0 ? 0.86 : 0.94;
-                        const a = mortarFeather * hit.fade * maxOpacity;
-                        if (a <= 0.03) continue;
-
-                        const brkMix = Math.max(0, Math.min(1, hit.brk));
-                        const invMix = 1 - brkMix;
-                        let r = priData[tidx] * invMix + secData[tidx] * brkMix;
-                        let g = priData[tidx + 1] * invMix + secData[tidx + 1] * brkMix;
-                        let b = priData[tidx + 2] * invMix + secData[tidx + 2] * brkMix;
-
-                        if (sandTint > 0) {
-                            r = r * (1 - sandTint) + 196 * sandTint;
-                            g = g * (1 - sandTint) + 168 * sandTint;
-                            b = b * (1 - sandTint) + 126 * sandTint;
-                        }
-                        if (frost > 0) {
-                            r = r * (1 - frost) + 216 * frost;
-                            g = g * (1 - frost) + 224 * frost;
-                            b = b * (1 - frost) + 230 * frost;
-                        }
-                        // 石块灰缝边缘微压暗 8%，增强石块嵌入泥土的立体感
-                        const rimShade = 0.92 + 0.08 * mortarFeather;
-                        r *= rimShade;
-                        g *= rimShade;
-                        b *= rimShade;
-
-                        const oIdx = (py * CHUNK_W + px) * 4;
-                        out[oIdx] = r;
-                        out[oIdx + 1] = g;
-                        out[oIdx + 2] = b;
-                        out[oIdx + 3] = Math.round(a * 255);
-                        hasAnyPixel = true;
-                    }
-                }
-            }
-        }
-
-        if (hasAnyPixel) {
-            ctx.putImageData(imgData, 0, 0);
-            chunks.push({ cv, x: x0, y: y0, w: CHUNK_W, h: CHUNK_H });
-        }
-    }
-
-    return chunks;
 }

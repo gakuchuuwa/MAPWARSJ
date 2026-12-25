@@ -1,3 +1,4 @@
+import { cultureOfTeamId, cultureTeamColor, cultureTeamName } from '../data/CultureEmblems';
 import {
     HISTORICAL_FACTION_COLORS,
     RANDOM_PALETTE_BLACK_LIGHTNESS_MAX,
@@ -17,20 +18,18 @@ import { Faction } from '../types/core';
 import { BLANK_REBEL_FACTION_ID } from '../data/RebelFaction';
 /**
  * ═══════════════════════════════════════════════════════════════════
- * 【正规势力色系统】— 与叛军旗面系统无关，勿混用叛军逻辑
+ * 【势力色】
  * ═══════════════════════════════════════════════════════════════════
  *
- * 每个正规 factionId（非叛军 panshu）在开局 assignSpatialColors 后得到唯一 hex：
+ * 每个 factionId 在开局 assignSpatialColors 后得到唯一 hex：
  *   · 势力色 / 领土色  → FactionManager.getFactionColor()
- *   · 旗帜色           → 同上，CityAssetManager chromaKey 模板旗时染色
+ *   · 旗帜色           → 同上，CityAssetManager 染布旗时用
  *   · 军队色           → 同上，FactionTintSystem 读同一 hex 染兵种贴图
  *
  * 来源：HistoricalFactionColors 固定色优先，其余每局 HSL 随机 + 邻邦避撞色。
  * factions.ts 不写 color 字段。
  *
- * 叛军（panshu，特殊势力）不在此系统内：无 getFactionColor、无领土色块、无军队染色。
- * 叛军仅见 CityAssetManager + RebelFlagConstants（52 面随机旗素材）。
- * （旧占位势力 panjun「起义」已于 2026-10-25 删除，不在任何势力表内。）
+ * 无主据点（panshu）不是势力：无势力色、无领土色块；旗用本据点文化的文化旗（CityAssetManager.cityFlagClass）。
  * ═══════════════════════════════════════════════════════════════════
  */
 
@@ -59,7 +58,7 @@ export class FactionManager {
     /**
      * 势力色来源：HistoricalFactionColors 固定色优先；其余每局随机 HSL。
      * 同一 hex 供旗帜染色、军队染色、领土色块读取；factions.ts 不含显示色。
-     * 不含叛军（panshu 走 RebelFlagConstants + getProcessedRebelFlagIndex，无势力色）。
+     * 不含无主据点（panshu，无势力色）。
      */
     public addFaction(faction: Faction): void {
         this.factions.set(faction.id, { ...faction, color: '#999999' });
@@ -428,6 +427,7 @@ export class FactionManager {
     }
 
     public getFactionColor(id: string): string {
+        if (cultureOfTeamId(id)) return cultureTeamColor(id);
         const faction = this.factions.get(id);
         return faction?.color ?? '#999999';
     }
@@ -436,6 +436,8 @@ export class FactionManager {
         // 🔴 [2026-11-13 主人令「当然要显示势力本名，一切按历史」] 不再用时代泛称顶替势力名
         // 🔴 [2026-11-20 主人令「把叛军删除，不设置叛军势力」] 无主据点（panshu）不是势力，只显示「无主」
         if (id === BLANK_REBEL_FACTION_ID) return '无主';
+        const team = cultureTeamName(id);
+        if (team) return team;
         const faction = this.factions.get(id);
         return faction ? faction.name : '未知势力';
     }

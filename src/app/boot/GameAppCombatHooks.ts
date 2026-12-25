@@ -1,5 +1,6 @@
 import { gameLog } from '../../utils/GameLogger';
 import type { GameApp } from '../GameApp';
+import type { TournamentBattle } from '../../quickbattle/Tournament';
 import type { LegionManager } from '../../legion/LegionManager';
 import type { CityType } from '../../types/core';
 import { getGlobalUnitRenderer } from '../../map/UnitRenderer';
@@ -666,12 +667,14 @@ function startScene13War(
     // 🔴 [2026-11-18 主人令「改为分三批，兵力上限改为 3 万」] 陆战上限现为 3 万（TACTICAL_TROOPS_MAX）。
     // 🔴 [2026-12-04 主人令「只改这场会战，兵力就一波」] 即时战斗标了一波上场的史实战役（坎尼）：兵力按史实原数，不夹 3 万
     const oneWave = [attacker, defender].some((u) => u.getEntity?.()?.oneWaveTroops === true);
-    const tac = oneWave
+    const tournament = attacker.getEntity?.()?.__quickBattleTournament as TournamentBattle | undefined;
+    const tac = oneWave || tournament
         ? { attacker: Math.max(1, Math.round(attacker.troops)), defender: Math.max(1, Math.round(defender.troops)) }
         : tacticalTroops(attacker.troops, defender.troops, historicalWinner);
     const backToReal = (sv: number, tacN: number, real: number) =>
         Math.max(0, Math.round(real * Math.max(0, Math.min(1, sv / Math.max(1, tacN)))));
-    app.scene13War.onDecision = (winner, survivors) => {
+    app.scene13War.onDecision = (winner, survivors, interrupted) => {
+        if (!interrupted) tournament?.onDecision(winner, survivors);
         (app as any).live?.onTacticalBattleDecision?.(winner);
         onDecision(winner, {
             attacker: backToReal(survivors.attacker, tac.attacker, attacker.troops),
@@ -689,6 +692,10 @@ function startScene13War(
         attackerTroops: tac.attacker,
         defenderTroops: tac.defender,
         oneWave,
+        tournamentLineups: tournament?.lineups,
+        tournamentNames: tournament?.names,
+        tournamentCultures: tournament?.cultures,
+        tournamentGrounds: tournament?.grounds,
         attackerBonus: bonus?.attacker,
         defenderBonus: bonus?.defender,
         // [2026-09-19] 双方史实精锐番号传递给战术演出及 CombatUI 战术布局展示
@@ -717,13 +724,13 @@ function startScene13War(
         // [2026-08-31 主人定] 跟随军团在守方侧 → 攻守两侧左右对调
         followedOnDefenderSide,
         // [2026-09-12] 剧本战斗标题（fieldBattleData.title），战斗面板大标题直接用它
-        title,
+        title: tournament?.title ?? title,
         battleYear: classicFb?.battleYear ?? null,
         battleEventId: classicBattleId,
         // 🔴 [2026-10-02 主人定] 战役战斗过程播报（进入战术模式后，等行军播报结束完毕才能播放）
         battleBriefing: resolvedBattleBriefing,
         classicBattle: !!classicHeroGeneralId,
-        historicalWinner,
+        historicalWinner: tournament ? null : historicalWinner,
         weatherKind: classicFb?.weatherKind ?? null,
         forceClearWeather: Boolean(classicBattleId?.startsWith('chron:') && !classicFb?.weatherKind),
         isNightBattle: classicFb?.isNightBattle === true,

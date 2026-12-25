@@ -1,14 +1,16 @@
+import { STRATEGIC_MAX_ZOOM } from '../config/StrategicView';
+import { isOpenOcean } from '../world/land-sea/openOcean';
 import L from 'leaflet';
 import { perfDoctor } from '../debug/PerfDoctor';
 import { LandSeaSystem } from '../world/land-sea/LandSeaSystem';
 import { getFollowedArmyId } from '../utils/MapFloatingText';
-import { strategicActorScale } from './strategicSpriteScale';
+import { STRATEGIC_ACTOR_SCALE } from './strategicSpriteScale';
 import { AmbientFrameGate } from './AmbientFrameGate';
 import { FAUNA_AREA_RATIO, WILD_LAND_PER_SQ_DEG } from '../world/environment/animalCatalog';
 
 /**
  * 战略地图「海洋生物」层（2026-09-17 优化升级）：
- * 1. 视口海面自然生态：玩家在 zoom 8~10 浏览开阔海域时，偶发海豚跃水、鲸鱼喷水或海龟游弋；
+ * 1. 视口海面自然生态：玩家在 zoom 9~13 浏览开阔海域时，偶发海豚跃水、鲸鱼喷水或海龟游弋；
  * 2. 海军跟拍互动：跟拍海上舰队时，优先在舰队周边海域生成伴航海洋生物；
  * 3. 彻底修复 Canvas 平移漂移与每帧误杀 Bug，绝对经纬度固定，持续 16~26 秒后平滑自然消失。
  */
@@ -28,7 +30,6 @@ const MAX_CREATURES_CAP = 12;          // 封顶防满屏（zoom 9 全海面约 
 const SEA_FRACTION_SAMPLE_MS = 1_000;  // 水面比例每 1.0 秒重算一次（4×4 采样）
 const FPS = 15;
 const MIN_ZOOM = 8;
-const MAX_ZOOM = 10;
 
 interface CreatureAsset {
     url: string;
@@ -62,12 +63,7 @@ type CreatureKind =
     | 'SNAPPER_FISH'
     | 'SHORE_FISH';
 
-/**
- * 🔴 2026-10-31 主人令「陆海空动物的显示比例统一，大小对齐 DE」：海洋生物原先是「固定屏幕像素」
- *   （海豚 104px、不随缩放），于是 zoom 9 时比黄牛大 3 倍、zoom 10 世界翻倍它却不变。
- *   现在与陆地动物同一 DE 基准：**素材原尺寸 × strategicSpriteScale**（zoom 9 基准 0.7 ×2^(zoom-9)），
- *   锚点同比例换算，鲸／海豚／海龟／鱼与陆地动物的相对大小回到 DE 原样。
- */
+/** 海洋生物与陆地动物共享 9 级显示比例。 */
 const ASSETS: Record<CreatureKind, CreatureAsset> = {
     // 硬编码来自 _meta.json（DE 水下潜游层 + 水上破水层 + 白色跃水浪花/涟漪合成，加载时再 fetch 覆盖一次）
     DOLPHIN:     { url: '/SUCAI_RESOURCE/DOLPHIN/frames.png',     frames: 104, cols: 26, boxW: 126, boxH: 102, anchorX: 96,  anchorY: 55 },
@@ -103,7 +99,7 @@ const ASSETS: Record<CreatureKind, CreatureAsset> = {
 
 /**
  * 🔴 [2026-11-09 主人令「海中鲸鱼大一点」] 单个物种的**模型放大倍数**（只放大点名的这一种，
- * 其余海豚／海龟／鱼群仍按 `strategicActorScale` 的 0.60 基准；倍数作用于帧框与锚点，锚点比例不变）。
+ * 其余海豚／海龟／鱼群仍按 `STRATEGIC_ACTOR_SCALE` 的 0.60 基准；倍数作用于帧框与锚点，锚点比例不变）。
  */
 const CREATURE_SIZE_MULT: Partial<Record<CreatureKind, number>> = {
     WHALE: 1.4,
@@ -137,9 +133,9 @@ const MARINE_SPAWN_RADIUS_DEG = 0.08;
 
 /**
  * 🔴 [2026-11-01 主人令「战略地图上，爱琴海是浅海区，还是深海区？这里有鲸鱼吗，如果没有的话，也不能有海怪。」]
- * 与 StrategicWaterMaterial.ts 的「离岸/离岛 26px（≈60~70km）以内压为浅海区（effD <= 0.50）」严格对齐：
+ * 画面上的海水深浅由水面层按真实水深画，这里单独判定生物：
  *   鲸鱼（WHALE）与海怪（NESSIE）只允许出现在真正的远岸深海区（水深 ≥ 200m，且周围 0.28°/0.55° 两圈八方无岛屿与浅滩）；
- *   爱琴海等群岛密布的浅海区（离岸/离岛均在 60km 内，战略图渲染为浅海浅蓝）无鲸鱼，也绝不刷海怪，统一换为海豚。
+ *   爱琴海等群岛密布的浅海区（离岸/离岛均在 60km 内）无鲸鱼，也绝不刷海怪，统一换为海豚。
  */
 const DEEP_SEA_RING_RADII_DEG = [0.28, 0.55] as const;
 const DEEP_SEA_DIRS: ReadonlyArray< readonly [number, number]> = [
@@ -165,22 +161,7 @@ export function canSpawnDeepSeaWhaleOrNessie(lat: number, lng: number): boolean 
     return true;
 }
 
-/**
- * 🔴 [2026-10-13 主人令] 海洋生物（海豚/抹香鲸/海龟）只在大洋与边缘海生成：
- *    排除里海（Caspian Basin）、死海（Dead Sea）等海拔在 0 以下但与大洋不相通的内陆封闭咸水盆地。
- */
-export function isOpenOcean(lat: number, lng: number): boolean {
-    // 里海盆地（36.5°N~47.5°N, 46.5°E~55.0°E）：内陆咸水湖，无鲸鱼/海豚/海龟
-    if (lat >= 36.5 && lat <= 47.5 && lng >= 46.5 && lng <= 55.0) return false;
-    // 死海（31.0°N~31.9°N, 35.2°E~35.7°E）：极咸内陆湖
-    if (lat >= 31.0 && lat <= 31.9 && lng >= 35.2 && lng <= 35.7) return false;
-    // 其余海拔在 0 以下、水体掩膜又是水、但不通大洋的内陆湖（同样会被 isSeaAt 误判成海）：
-    if (lat >= 32.6 && lat <= 33.0 && lng >= 35.4 && lng <= 35.7) return false;       // 加利利海（−210m）
-    if (lat >= 33.0 && lat <= 33.6 && lng >= -116.2 && lng <= -115.6) return false;   // 索尔顿湖（−70m，美国加州）
-    if (lat >= 11.4 && lat <= 11.9 && lng >= 42.2 && lng <= 42.6) return false;       // 阿萨勒湖（−155m，吉布提）
-    if (lat >= 18.3 && lat <= 18.7 && lng >= -71.9 && lng <= -71.4) return false;     // 恩里基略湖（−40m，多米尼加）
-    return true;
-}
+export { isOpenOcean };
 
 export class MarineLifeLayer extends L.Layer {
     private map: L.Map | null = null;
@@ -314,7 +295,7 @@ export class MarineLifeLayer extends L.Layer {
     private tickBody(now: number): void {
         if (!this.map || !this.ctx) return;
         const zoom = this.map.getZoom();
-        if (zoom < MIN_ZOOM || zoom > MAX_ZOOM) {
+        if (zoom < MIN_ZOOM || zoom > STRATEGIC_MAX_ZOOM) {
             this.render(now);
             return;
         }
@@ -496,8 +477,7 @@ export class MarineLifeLayer extends L.Layer {
 
         const bounds = this.map.getBounds();
         // 🔴 [2026-11-02 主人令「既然陆地动物是0.6，那么所有陆地，空中，海洋动物都应该是0.6」]
-        //    海洋生物与陆地动物、飞鸟完全统一使用 strategicActorScale（基准 0.60），随地图缩放
-        const spriteScale = strategicActorScale(this.map.getZoom());
+        const spriteScale = STRATEGIC_ACTOR_SCALE;
         for (const c of this.creatures) {
             // 视口粗筛（留 0.1° 边距防边缘截断）
             if (c.lat < bounds.getSouth() - 0.1 || c.lat > bounds.getNorth() + 0.1 ||

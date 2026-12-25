@@ -1,0 +1,4113 @@
+[
+  {
+    "cityId": "city_jingkou",
+    "name": "濡须口",
+    "oldFoundedYear": 200,
+    "earliestEventYear": -548,
+    "earliestEventId": "evt_0004",
+    "earliestEventName": "巢门攻城战",
+    "newFoundedYear": -615,
+    "reason": "《左传·文公十二年》记楚围巢。参《春秋地名考略》卷十四，巢为庐江六县东的居巢，约在今巢湖市一带，落在濡须口据点北面的 50 km 范围内。",
+    "cityNameByEraNeedsUpdate": false,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方史载",
+    "historicalPlace": "巢",
+    "sourceUrl": "https://zh.wikisource.org/zh-hans/春秋地名考略_(四庫全書本)/卷14",
+    "eventSource": "春秋左氏传·襄公二十五年；史记·吴太伯世家",
+    "earliestEventReferences": [
+      "所在据点"
+    ],
+    "coordinates": {
+      "lat": 31.58,
+      "lng": 117.92,
+      "region": "JIANGNAN"
+    },
+    "oldFoundedYearComment": "约200三国吴魏濡须水口城（濡须口）",
+    "cityNameByEraFirstEntry": null,
+    "cityNameByEraReview": "无独立年代名行，查询会使用固定显示名。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -550,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -550,
+        "toYear": 199
+      },
+      "firstRawRow": [
+        -550,
+        "chuguo"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_taiyuan",
+    "name": "晋阳",
+    "oldFoundedYear": -497,
+    "earliestEventYear": -541,
+    "earliestEventId": "evt_0012",
+    "earliestEventName": "太原毁车崇卒破狄之战",
+    "newFoundedYear": -541,
+    "reason": "《左传·昭公元年》载晋荀吴败狄于大卤，传中亦称太原。晋阳之名见《左传·定公十三年》前497年，应保留该地名的独立起年。",
+    "cityNameByEraNeedsUpdate": true,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方史载",
+    "historicalPlace": "太原",
+    "sourceUrl": "https://www.clc86.com/regions/140100/",
+    "eventSource": "春秋左氏传·昭公元年；史记·晋世家",
+    "earliestEventReferences": [
+      "所在据点",
+      "攻方.出征据点",
+      "攻方.去向",
+      "守方.出征据点"
+    ],
+    "coordinates": {
+      "lat": 37.87,
+      "lng": 112.55,
+      "region": "NORTH"
+    },
+    "oldFoundedYearComment": "公元前497年赵简子命家臣董安于营建晋阳城（中文维基 晋阳／太原）",
+    "cityNameByEraFirstEntry": [
+      -497,
+      "晋阳"
+    ],
+    "cityNameByEraReview": "新可见的早期区间会使用固定显示名。核对同期称呼；现存名称的起年须按其自身史载确定。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -541,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -541,
+        "toYear": -498
+      },
+      "firstRawRow": [
+        -550,
+        "jin"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_yangzhou",
+    "name": "广陵",
+    "oldFoundedYear": -486,
+    "earliestEventYear": -538,
+    "earliestEventId": "evt_0015",
+    "earliestEventName": "朱方拔城诛庆封之战",
+    "newFoundedYear": -545,
+    "reason": "《左传·襄公二十八年》记吴予庆封朱方。丹徒东南的朱方在扬州据点约50 km边缘，采用事件对朱方的地望归并，精确落址待核。邗城与广陵另行纪年。",
+    "cityNameByEraNeedsUpdate": true,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方年代或地望待复核",
+    "historicalPlace": "朱方",
+    "sourceUrl": "https://www.shidianguji.com/book/NLG312001067817/chapter/1la93k11m0zz6",
+    "eventSource": "历代 02战国秦朝战争史.txt 第659—666行",
+    "earliestEventReferences": [
+      "所在据点"
+    ],
+    "coordinates": {
+      "lat": 32.393,
+      "lng": 119.42,
+      "region": "JIANGNAN"
+    },
+    "oldFoundedYearComment": "扬州：公元前486年吴王夫差筑邗城（邗沟起点）—— 约公元前120年汉置广陵国是名字年代",
+    "cityNameByEraFirstEntry": [
+      -486,
+      "广陵"
+    ],
+    "cityNameByEraReview": "新可见的早期区间会使用固定显示名。核对同期称呼；现存名称的起年须按其自身史载确定。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -545,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -545,
+        "toYear": -487
+      },
+      "firstRawRow": [
+        -550,
+        "wu"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_xuanhu",
+    "name": "悬瓠",
+    "oldFoundedYear": -202,
+    "earliestEventYear": -531,
+    "earliestEventId": "evt_0020",
+    "earliestEventName": "上蔡围灭蔡国之战",
+    "newFoundedYear": -1045,
+    "reason": "《史记·管蔡世家》载周武王克商后封蔡叔于蔡，《汉书·地理志》以汝南上蔡为古蔡国，离据点约三十余公里。前1045为西周初封的估年。",
+    "cityNameByEraNeedsUpdate": true,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方年代或地望待复核",
+    "historicalPlace": "上蔡",
+    "sourceUrl": "https://www.shidianguji.com/book/NGJ892412000001405224374/chapter/1lwwlxwf0tp23",
+    "eventSource": "春秋左氏传·昭公十一年；史记·管蔡世家",
+    "earliestEventReferences": [
+      "所在据点"
+    ],
+    "coordinates": {
+      "lat": 33.01,
+      "lng": 114.36,
+      "region": "CENTRAL"
+    },
+    "oldFoundedYearComment": "两汉汝南郡治平舆／安城一带，后北魏悬瓠（《汉书·地理志》《魏书》）",
+    "cityNameByEraFirstEntry": [
+      -202,
+      "悬瓠"
+    ],
+    "cityNameByEraReview": "新可见的早期区间会使用固定显示名。核对同期称呼；现存名称的起年须按其自身史载确定。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -550,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -550,
+        "toYear": -203
+      },
+      "firstRawRow": [
+        -550,
+        "cai_guo"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_fangzi",
+    "name": "房子",
+    "oldFoundedYear": -400,
+    "earliestEventYear": -530,
+    "earliestEventId": "evt_0022",
+    "earliestEventName": "假道鲜虞袭昔阳灭肥之战",
+    "newFoundedYear": -530,
+    "reason": "《左传·昭公十二年》战场在肥累，距房子约56 km，出征点是事件推算。赵县、栾城一带在半径内，栾氏故邑的具体受封年待核；先列前530的兼容值。",
+    "cityNameByEraNeedsUpdate": false,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "事件兼容暂定值",
+    "historicalPlace": null,
+    "sourceUrl": "https://ctext.org/wiki.pl?chapter=917359&if=gb&remap=gb",
+    "eventSource": "春秋左氏传·昭公十二年",
+    "earliestEventReferences": [
+      "攻方.出征据点",
+      "攻方.去向"
+    ],
+    "coordinates": {
+      "lat": 37.65,
+      "lng": 114.43,
+      "region": "NORTH"
+    },
+    "oldFoundedYearComment": "房子",
+    "cityNameByEraFirstEntry": null,
+    "cityNameByEraReview": "无独立年代名行，查询会使用固定显示名。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -530,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -530,
+        "toYear": -401
+      },
+      "firstRawRow": [
+        -550,
+        "jin"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_zhending",
+    "name": "真定",
+    "oldFoundedYear": -400,
+    "earliestEventYear": -530,
+    "earliestEventId": "evt_0022",
+    "earliestEventName": "假道鲜虞袭昔阳灭肥之战",
+    "newFoundedYear": -530,
+    "reason": "《左传·昭公十二年》载晋假道鲜虞、入昔阳而灭肥。今藁城肥累一带距据点约25 km。东垣前550的库内起年尚缺可与此相提并论的定年引文。",
+    "cityNameByEraNeedsUpdate": true,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方史载",
+    "historicalPlace": "肥累",
+    "sourceUrl": null,
+    "eventSource": "春秋左氏传·昭公十二年",
+    "earliestEventReferences": [
+      "所在据点",
+      "守方.去向"
+    ],
+    "coordinates": {
+      "lat": 38.130241,
+      "lng": 114.590149,
+      "region": "NORTH"
+    },
+    "oldFoundedYearComment": "真定（今正定）：战国中山国东垣邑，约前 4 世纪（中文维基 正定：战国属中山国、有东垣邑）—— 前 196 汉改真定县是名字年代；精确建城年无载，**合理推定**",
+    "cityNameByEraFirstEntry": [
+      -550,
+      "东垣"
+    ],
+    "cityNameByEraReview": "首条地名起年早于本案采用的最早地方纪年，需复核原名称断代或补足更早史据。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -530,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -530,
+        "toYear": -401
+      },
+      "firstRawRow": [
+        -550,
+        "baidi"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": [
+        {
+          "fromYear": -415,
+          "toYear": -415,
+          "kind": "beforeFactionStart",
+          "owner": "zhongshan",
+          "factionBoundaryYear": -414
+        },
+        {
+          "fromYear": -404,
+          "toYear": -404,
+          "kind": "beforeFactionStart",
+          "owner": "wei",
+          "factionBoundaryYear": -403
+        }
+      ]
+    }
+  },
+  {
+    "cityId": "city_hanguguan",
+    "name": "函谷关",
+    "oldFoundedYear": -361,
+    "earliestEventYear": -525,
+    "earliestEventId": "evt_0027",
+    "earliestEventName": "陆浑关奇袭灭戎之战",
+    "newFoundedYear": -655,
+    "reason": "《左传·僖公五年》载晋取虢、虢公奔京师，虢都上阳在今三门峡，距秦函谷关坐标约四十公里；前361可保留作函谷关关名起年。",
+    "cityNameByEraNeedsUpdate": true,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方史载",
+    "historicalPlace": "虢",
+    "sourceUrl": null,
+    "eventSource": "春秋左氏传·昭公十七年",
+    "earliestEventReferences": [
+      "攻方.出征据点",
+      "攻方.去向"
+    ],
+    "coordinates": {
+      "lat": 34.615131,
+      "lng": 110.915222,
+      "region": "CENTRAL"
+    },
+    "oldFoundedYearComment": "函谷关：公元前361年秦国筑关为东界（英文维基 Hangu Pass），公元前330年增筑；秦崤函之固",
+    "cityNameByEraFirstEntry": [
+      -361,
+      "函谷关"
+    ],
+    "cityNameByEraReview": "新可见的早期区间会使用固定显示名。核对同期称呼；现存名称的起年须按其自身史载确定。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -550,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -550,
+        "toYear": -362
+      },
+      "firstRawRow": [
+        -550,
+        "jin"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_shijiudao",
+    "name": "石臼岛",
+    "oldFoundedYear": 1161,
+    "earliestEventYear": -523,
+    "earliestEventId": "evt_0029",
+    "earliestEventName": "齐师夜攀攻克纪鄣之战",
+    "newFoundedYear": -523,
+    "reason": "《左传·昭公十九年》载莒子奔纪鄣。杜预系于东海赣榆，通常以今岚山南、柘汪一带理解，距据点约三四十公里。纪亡后南迁建鄣的前690说缺同址定年。",
+    "cityNameByEraNeedsUpdate": false,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方史载",
+    "historicalPlace": "纪鄣",
+    "sourceUrl": "https://ctext.org/wiki.pl?chapter=169453&if=en&remap=gb",
+    "eventSource": "春秋左氏传·昭公十九年",
+    "earliestEventReferences": [
+      "所在据点",
+      "战后易主.据点"
+    ],
+    "coordinates": {
+      "lat": 35.42,
+      "lng": 119.55,
+      "region": "CENTRAL"
+    },
+    "oldFoundedYearComment": "石臼岛",
+    "cityNameByEraFirstEntry": null,
+    "cityNameByEraReview": "无独立年代名行，查询会使用固定显示名。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -523,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -523,
+        "toYear": 280
+      },
+      "firstRawRow": [
+        -550,
+        "ju_guo"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": [
+        {
+          "fromYear": 219,
+          "toYear": 219,
+          "kind": "beforeFactionStart",
+          "owner": "caowei",
+          "factionBoundaryYear": 220
+        }
+      ]
+    }
+  },
+  {
+    "cityId": "city_huangchuan",
+    "name": "弋阳",
+    "oldFoundedYear": -202,
+    "earliestEventYear": -519,
+    "earliestEventId": "evt_0035",
+    "earliestEventName": "鸡父破七国联军之战",
+    "newFoundedYear": -704,
+    "reason": "《左传·桓公八年》已载黄国，潢川隆古黄国故城距据点约十余公里。前648楚灭黄是此后直接确认故国的纪年。",
+    "cityNameByEraNeedsUpdate": false,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方史载",
+    "historicalPlace": "黄",
+    "sourceUrl": null,
+    "eventSource": "历代 02战国秦朝战争史.txt 第815—900行；通史《春秋军事史》抽取文本第1780—1783行（目录页码不可用，正文写前519年七月二十九日）",
+    "earliestEventReferences": [
+      "守方.出征据点",
+      "守方.去向"
+    ],
+    "coordinates": {
+      "lat": 32.131,
+      "lng": 115.051,
+      "region": "JIANGNAN"
+    },
+    "oldFoundedYearComment": "汉置弋阳县（潢川，弋阳侯国地）",
+    "cityNameByEraFirstEntry": null,
+    "cityNameByEraReview": "无独立年代名行，查询会使用固定显示名。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -550,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -550,
+        "toYear": -203
+      },
+      "firstRawRow": [
+        -550,
+        "chuguo"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_zhiguan",
+    "name": "轵关",
+    "oldFoundedYear": -400,
+    "earliestEventYear": -516,
+    "earliestEventId": "evt_0038",
+    "earliestEventName": "洛邑王城勤王破王子朝之战",
+    "newFoundedYear": -635,
+    "reason": "《左传·僖公二十五年》载周襄王赐晋文公原、温等地。济源原城与轵关据点在同一 50 km 范围，前635早于轵关的战国纪年。",
+    "cityNameByEraNeedsUpdate": false,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方史载",
+    "historicalPlace": "原",
+    "sourceUrl": "https://www.jyzx.gov.cn/wszl/t301538.html",
+    "eventSource": "春秋左氏传·昭公二十六年；史记·周本纪",
+    "earliestEventReferences": [
+      "攻方.出征据点",
+      "攻方.去向"
+    ],
+    "coordinates": {
+      "lat": 35.15,
+      "lng": 112.3,
+      "region": "CENTRAL"
+    },
+    "oldFoundedYearComment": "轵关：太行八陉第一陉，战国时期已形成军事通道、轵邑为韩国国都（约前400）；春秋时轵国为东周畿内领地（守将斛律光是北齐武将，不填年代会误藏于公元前334年地图）",
+    "cityNameByEraFirstEntry": null,
+    "cityNameByEraReview": "无独立年代名行，查询会使用固定显示名。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -550,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -550,
+        "toYear": -401
+      },
+      "firstRawRow": [
+        -550,
+        "jin"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_sizhou",
+    "name": "泗州",
+    "oldFoundedYear": 580,
+    "earliestEventYear": -512,
+    "earliestEventId": "evt_0042",
+    "earliestEventName": "壅水灌灭徐国之战",
+    "newFoundedYear": -538,
+    "reason": "《左传·昭公四年》已记执徐子，春秋晚期徐国核心系泗洪、泗县一带，早期都址有异说。《左传·昭公三十年》前512记吴灭徐，是位置和当地活动联系更直接的下限。",
+    "cityNameByEraNeedsUpdate": true,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方年代或地望待复核",
+    "historicalPlace": "徐",
+    "sourceUrl": "https://www.xzqh.org/html/show/js/5613.html",
+    "eventSource": "历代 02战国秦朝战争史.txt 第1330—1335行",
+    "earliestEventReferences": [
+      "所在据点",
+      "战后易主.据点"
+    ],
+    "coordinates": {
+      "lat": 33.52,
+      "lng": 118.25,
+      "region": "CENTRAL"
+    },
+    "oldFoundedYearComment": "泗州",
+    "cityNameByEraFirstEntry": [
+      580,
+      "泗州"
+    ],
+    "cityNameByEraReview": "新可见的早期区间会使用固定显示名。核对同期称呼；现存名称的起年须按其自身史载确定。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -538,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -538,
+        "toYear": 280
+      },
+      "firstRawRow": [
+        -550,
+        "xu_guo"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": [
+        {
+          "fromYear": 219,
+          "toYear": 219,
+          "kind": "beforeFactionStart",
+          "owner": "caowei",
+          "factionBoundaryYear": 220
+        }
+      ]
+    }
+  },
+  {
+    "cityId": "city_datong2",
+    "name": "大通",
+    "oldFoundedYear": 600,
+    "earliestEventYear": -506,
+    "earliestEventId": "evt_0048",
+    "earliestEventName": "柏举决战",
+    "newFoundedYear": -537,
+    "reason": "《左传·昭公五年》载楚吴战于鹊岸。《读史方舆纪要》以古鹊岸系于铜陵西南鹊头一带，距大通在半径内；柏举前506出征点是推算。",
+    "cityNameByEraNeedsUpdate": true,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方史载",
+    "historicalPlace": "鹊岸",
+    "sourceUrl": "https://ctext.org/wiki.pl?chapter=306312&if=gb&remap=gb",
+    "eventSource": "历代 02战国秦朝战争史.txt 第1395—1447行",
+    "earliestEventReferences": [
+      "攻方.出征据点",
+      "攻方.去向"
+    ],
+    "coordinates": {
+      "lat": 30.8188,
+      "lng": 117.7762,
+      "region": "JIANGNAN"
+    },
+    "oldFoundedYearComment": "唐置大通镇（铜陵）",
+    "cityNameByEraFirstEntry": [
+      600,
+      "大通"
+    ],
+    "cityNameByEraReview": "新可见的早期区间会使用固定显示名。核对同期称呼；现存名称的起年须按其自身史载确定。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -537,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -537,
+        "toYear": 280
+      },
+      "firstRawRow": [
+        -550,
+        "wu"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": [
+        {
+          "fromYear": 221,
+          "toYear": 221,
+          "kind": "beforeFactionStart",
+          "owner": "sunwu_d",
+          "factionBoundaryYear": 222
+        }
+      ]
+    }
+  },
+  {
+    "cityId": "city_fankou",
+    "name": "樊口",
+    "oldFoundedYear": 208,
+    "earliestEventYear": -506,
+    "earliestEventId": "evt_0048",
+    "earliestEventName": "柏举决战",
+    "newFoundedYear": -880,
+    "reason": "《史记·楚世家》载熊渠封中子红为鄂王。鄂城西山与大冶金牛两说均可关联樊口 50 km 范围；前880为西周熊渠活动的约年。",
+    "cityNameByEraNeedsUpdate": false,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方年代或地望待复核",
+    "historicalPlace": "鄂",
+    "sourceUrl": "https://www.ezhou.gov.cn/zjez/ezrw/ezss/202011/t20201119_370909.html",
+    "eventSource": "历代 02战国秦朝战争史.txt 第1395—1447行",
+    "earliestEventReferences": [
+      "守方.出征据点",
+      "守方.去向"
+    ],
+    "coordinates": {
+      "lat": 30.4,
+      "lng": 114.88,
+      "region": "JIANGNAN"
+    },
+    "oldFoundedYearComment": "建安十三年孙吴樊口水军要塞",
+    "cityNameByEraFirstEntry": null,
+    "cityNameByEraReview": "无独立年代名行，查询会使用固定显示名。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -550,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -550,
+        "toYear": 207
+      },
+      "firstRawRow": [
+        -550,
+        "chuguo"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_jingling",
+    "name": "竟陵",
+    "oldFoundedYear": -400,
+    "earliestEventYear": -506,
+    "earliestEventId": "evt_0049b",
+    "earliestEventName": "雍澨之战",
+    "newFoundedYear": -506,
+    "reason": "《左传·定公四年》记吴败楚于雍澨，依事件采用的今京山、天门之间定位约40 km。地望有异说，秦拔竟陵为更晚的直接邑名记载。",
+    "cityNameByEraNeedsUpdate": false,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方史载",
+    "historicalPlace": "雍澨",
+    "sourceUrl": null,
+    "eventSource": "历代 02战国秦朝战争史.txt 第1456—1462行",
+    "earliestEventReferences": [
+      "所在据点"
+    ],
+    "coordinates": {
+      "lat": 30.662,
+      "lng": 113.166,
+      "region": "JIANGNAN"
+    },
+    "oldFoundedYearComment": "战国楚竟陵邑（白起拔郢前先拔竟陵；《史记·白起传》）",
+    "cityNameByEraFirstEntry": null,
+    "cityNameByEraReview": "无独立年代名行，查询会使用固定显示名。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -506,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -506,
+        "toYear": -401
+      },
+      "firstRawRow": [
+        -550,
+        "chuguo"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_weinan",
+    "name": "渭南",
+    "oldFoundedYear": -350,
+    "earliestEventYear": -505,
+    "earliestEventId": "evt_0050",
+    "earliestEventName": "沂之战",
+    "newFoundedYear": -687,
+    "reason": "《史记·秦本纪》秦武公十一年初县杜、郑。渭南华州郑县故地约二十公里；按首县郑通行系年前687定。",
+    "cityNameByEraNeedsUpdate": false,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方史载",
+    "historicalPlace": "郑",
+    "sourceUrl": "https://www.chinakongzi.org/content/2741_25242.html",
+    "eventSource": "历代 02战国秦朝战争史.txt 第1480—1489行",
+    "earliestEventReferences": [
+      "守方.出征据点",
+      "守方.去向"
+    ],
+    "coordinates": {
+      "lat": 34.5,
+      "lng": 109.51,
+      "region": "CENTRAL"
+    },
+    "oldFoundedYearComment": "渭南",
+    "cityNameByEraFirstEntry": null,
+    "cityNameByEraReview": "无独立年代名行，查询会使用固定显示名。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -550,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -550,
+        "toYear": -351
+      },
+      "firstRawRow": [
+        -550,
+        "qin"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_zaoyang",
+    "name": "枣阳",
+    "oldFoundedYear": -202,
+    "earliestEventYear": -505,
+    "earliestEventId": "evt_0050",
+    "earliestEventName": "沂之战",
+    "newFoundedYear": -505,
+    "reason": "《左传·定公五年》载吴夫概、秦楚战于沂。采用事件给出的枣阳北部沂地定位，地望仍待复核；汉蔡阳县与后世枣阳另行纪年。",
+    "cityNameByEraNeedsUpdate": true,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方史载",
+    "historicalPlace": "沂",
+    "sourceUrl": null,
+    "eventSource": "历代 02战国秦朝战争史.txt 第1480—1489行",
+    "earliestEventReferences": [
+      "所在据点"
+    ],
+    "coordinates": {
+      "lat": 32.13,
+      "lng": 112.75,
+      "region": "SONG"
+    },
+    "oldFoundedYearComment": "汉置蔡阳县（枣阳）",
+    "cityNameByEraFirstEntry": [
+      -202,
+      "枣阳"
+    ],
+    "cityNameByEraReview": "新可见的早期区间会使用固定显示名。核对同期称呼；现存名称的起年须按其自身史载确定。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -505,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -505,
+        "toYear": -203
+      },
+      "firstRawRow": [
+        -550,
+        "chuguo"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_qingshiguan",
+    "name": "青石关",
+    "oldFoundedYear": -500,
+    "earliestEventYear": -503,
+    "earliestEventId": "evt_0052",
+    "earliestEventName": "曲阜西鄙伏车御齐之战",
+    "newFoundedYear": -697,
+    "reason": "《左传·桓公十五年》载齐、鲁会于嬴，莱芜嬴城故址（城子县一带）在青石关 50 km 内。青石关的关名留待可靠的独立纪年。",
+    "cityNameByEraNeedsUpdate": false,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方史载",
+    "historicalPlace": "嬴",
+    "sourceUrl": "https://shandong-chorography.org/database/bc/section/11/article/271/",
+    "eventSource": "春秋左氏传·定公七年；史记·鲁周公世家",
+    "earliestEventReferences": [
+      "攻方.去向"
+    ],
+    "coordinates": {
+      "lat": 36.246502,
+      "lng": 117.715759,
+      "region": "CENTRAL"
+    },
+    "oldFoundedYearComment": "约战国齐筑青石关（齐鲁古道）",
+    "cityNameByEraFirstEntry": null,
+    "cityNameByEraReview": "无独立年代名行，查询会使用固定显示名。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -550,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -550,
+        "toYear": -501
+      },
+      "firstRawRow": [
+        -550,
+        "jiangqi"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_boyang",
+    "name": "奉高",
+    "oldFoundedYear": -110,
+    "earliestEventYear": -501,
+    "earliestEventId": "evt_0054",
+    "earliestEventName": "阳关焚门突围战",
+    "newFoundedYear": -594,
+    "reason": "《左传·宣公十五年》载齐归我汶阳之田，今泰安南、肥城一带汶阳地近奉高；定公九年阳关为据点附近另一个已定年的城名。",
+    "cityNameByEraNeedsUpdate": false,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方史载",
+    "historicalPlace": "汶阳",
+    "sourceUrl": "https://shandong-chorography.org/database/b9/section/3/article/11/",
+    "eventSource": "春秋左氏传·定公九年；史记·孔子世家",
+    "earliestEventReferences": [
+      "所在据点",
+      "守方.出征据点"
+    ],
+    "coordinates": {
+      "lat": 36.15,
+      "lng": 117.05,
+      "region": "CENTRAL"
+    },
+    "oldFoundedYearComment": "前110汉武帝元封元年置泰山郡治奉高",
+    "cityNameByEraFirstEntry": null,
+    "cityNameByEraReview": "无独立年代名行，查询会使用固定显示名。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -550,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -550,
+        "toYear": -111
+      },
+      "firstRawRow": [
+        -550,
+        "kong_d"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_langya",
+    "name": "琅琊",
+    "oldFoundedYear": -473,
+    "earliestEventYear": -498,
+    "earliestEventId": "evt_0057",
+    "earliestEventName": "鲁堕三都曲阜平叛战",
+    "newFoundedYear": -659,
+    "reason": "《左传·闵公二年》载鲁赐季友汶阳之田及费。费故城在今费县一带，距库内琅琊坐标约四十余公里；前498费人袭鲁的出征点同样以费邑代理。",
+    "cityNameByEraNeedsUpdate": true,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方史载",
+    "historicalPlace": "费",
+    "sourceUrl": null,
+    "eventSource": "春秋左氏传·定公十二年；史记·孔子世家",
+    "earliestEventReferences": [
+      "攻方.出征据点"
+    ],
+    "coordinates": {
+      "lat": 35.077231,
+      "lng": 118.363953,
+      "region": "CENTRAL"
+    },
+    "oldFoundedYearComment": "前473越王勾践灭吴后迁都琅琊（春秋齐琅琊邑）",
+    "cityNameByEraFirstEntry": [
+      -473,
+      "琅邪"
+    ],
+    "cityNameByEraReview": "新可见的早期区间会使用固定显示名。核对同期称呼；现存名称的起年须按其自身史载确定。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -550,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -550,
+        "toYear": -474
+      },
+      "firstRawRow": [
+        -550,
+        "zhou"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_jiaxing",
+    "name": "嘉兴",
+    "oldFoundedYear": -221,
+    "earliestEventYear": -496,
+    "earliestEventId": "evt_0061",
+    "earliestEventName": "槜李之战",
+    "newFoundedYear": -496,
+    "reason": "《左传·定公十四年》明载吴、越战于槜李，通行同定于嘉兴附近。前510的檇李末期纪年与会师地说法另待核；秦由拳名称保持独立。",
+    "cityNameByEraNeedsUpdate": true,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方史载",
+    "historicalPlace": "槜李",
+    "sourceUrl": null,
+    "eventSource": "历代 02战国秦朝战争史.txt 第1604—1613行",
+    "earliestEventReferences": [
+      "所在据点",
+      "守方.去向"
+    ],
+    "coordinates": {
+      "lat": 30.75,
+      "lng": 120.76,
+      "region": "JIANGNAN"
+    },
+    "oldFoundedYearComment": "秦置由拳县（嘉兴）",
+    "cityNameByEraFirstEntry": [
+      -221,
+      "由拳"
+    ],
+    "cityNameByEraReview": "新可见的早期区间会使用固定显示名。核对同期称呼；现存名称的起年须按其自身史载确定。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -496,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -496,
+        "toYear": -222
+      },
+      "firstRawRow": [
+        -550,
+        "wu"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_hangzhou",
+    "name": "杭州",
+    "oldFoundedYear": -221,
+    "earliestEventYear": -494,
+    "earliestEventId": "evt_0064",
+    "earliestEventName": "夫椒之战",
+    "newFoundedYear": -494,
+    "reason": "《越绝书·记地传》关于固陵等钱塘江岸防御点的地望，可与萧山西部一带对应。前494按夫椒败后吴越战事阶段作区域估年，夫椒战场与表中杭州去向另须区分。",
+    "cityNameByEraNeedsUpdate": true,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方年代或地望待复核",
+    "historicalPlace": "固陵",
+    "sourceUrl": "https://nichibun.repo.nii.ac.jp/record/2900/files/kosh_021__185__179_189__185_195.pdf",
+    "eventSource": "历代 02战国秦朝战争史.txt 第1736—1756行",
+    "earliestEventReferences": [
+      "攻方.去向"
+    ],
+    "coordinates": {
+      "lat": 30.25,
+      "lng": 120.16,
+      "region": "JIANGNAN"
+    },
+    "oldFoundedYearComment": "杭州，公元前221年秦设钱塘县",
+    "cityNameByEraFirstEntry": [
+      -221,
+      "钱塘"
+    ],
+    "cityNameByEraReview": "新可见的早期区间会使用固定显示名。核对同期称呼；现存名称的起年须按其自身史载确定。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -494,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -494,
+        "toYear": -222
+      },
+      "firstRawRow": [
+        -550,
+        "yue"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_xiapi",
+    "name": "下邳",
+    "oldFoundedYear": -356,
+    "earliestEventYear": -485,
+    "earliestEventId": "evt_0076",
+    "earliestEventName": "吴舟师攻齐海战",
+    "newFoundedYear": -512,
+    "reason": "《左传·昭公三十年》记吴执钟吾子、遂灭徐。《江南通志》以司吾故城在宿迁县北，近本点半径边缘；徐国故地到古邳的范围是候选，需对照不同定位。",
+    "cityNameByEraNeedsUpdate": true,
+    "newGapExposed": true,
+    "exposedRange": [
+      {
+        "fromYear": -512,
+        "toYear": -512,
+        "kind": "panshu",
+        "owner": "panshu",
+        "factionBoundaryYear": null
+      }
+    ],
+    "suggestedOwnerEntries": [
+      {
+        "fromYear": -512,
+        "toYear": -512,
+        "chronicleYear": -513,
+        "factionId": "xu_guo",
+        "status": "candidate",
+        "reason": "《左传·昭公三十年》所载徐亡当年，补徐作为吴灭徐前的区域候选；下邳与徐、钟吾地望仍待核。"
+      }
+    ],
+    "evidenceStatus": "地方年代或地望待复核",
+    "historicalPlace": "徐",
+    "sourceUrl": "https://www.shidianguji.com/book/NA04561/chapter/1mgqtf161fei2",
+    "eventSource": "春秋左氏传·哀公十年；史记·吴太伯世家",
+    "earliestEventReferences": [
+      "攻方.去向"
+    ],
+    "coordinates": {
+      "lat": 33.888642,
+      "lng": 117.877808,
+      "region": "CENTRAL"
+    },
+    "oldFoundedYearComment": "下邳：推定：前356 年齐威王封邹忌为成侯于下邳，其时下邳已为城（中文维基《下邳》；《史记·田敬仲完世家》）；徐国故都、邳国故地说均无确年。低置信。",
+    "cityNameByEraFirstEntry": [
+      -356,
+      "下邳"
+    ],
+    "cityNameByEraReview": "新可见的早期区间会使用固定显示名。核对同期称呼；现存名称的起年须按其自身史载确定。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -512,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -512,
+        "toYear": -357
+      },
+      "firstRawRow": [
+        -550,
+        "panshu"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_shayuan",
+    "name": "同州",
+    "oldFoundedYear": -300,
+    "earliestEventYear": -461,
+    "earliestEventId": "evt_0099",
+    "earliestEventName": "秦伐大荔夺王城之战",
+    "newFoundedYear": -461,
+    "reason": "《史记·秦本纪》载秦厉共公十六年伐大荔、取其王城，今大荔境内。较早芮国都有朝邑、韩城等异说，暂不用作确定纪年。",
+    "cityNameByEraNeedsUpdate": true,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方史载",
+    "historicalPlace": "大荔",
+    "sourceUrl": "https://www.chinakongzi.org/content/2741_25242.html",
+    "eventSource": "史记·秦本纪；史记·六国年表；后汉书·西羌传",
+    "earliestEventReferences": [
+      "所在据点"
+    ],
+    "coordinates": {
+      "lat": 35.0032,
+      "lng": 109.9319,
+      "region": "CENTRAL"
+    },
+    "oldFoundedYearComment": "同州／冯翊故城（推算）；UU22／BB：不得拿537战役年当建城年",
+    "cityNameByEraFirstEntry": [
+      -300,
+      "冯翊"
+    ],
+    "cityNameByEraReview": "新可见的早期区间会使用固定显示名。核对同期称呼；现存名称的起年须按其自身史载确定。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -461,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -461,
+        "toYear": -301
+      },
+      "firstRawRow": [
+        -550,
+        "dali_rong"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_qiaojun",
+    "name": "谯县",
+    "oldFoundedYear": -225,
+    "earliestEventYear": -445,
+    "earliestEventId": "evt_0113",
+    "earliestEventName": "楚灭杞淳于攻城战",
+    "newFoundedYear": -533,
+    "reason": "《左传·昭公九年》记楚迁许于夷、实城父，杜预注称其地在谯县东南，今亳州城父镇距本点约三十公里。前445出征点本身是远距推算。",
+    "cityNameByEraNeedsUpdate": false,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方史载",
+    "historicalPlace": "城父",
+    "sourceUrl": "https://www.shidianguji.com/book/NA02676/chapter/1ktib8ia4jlme",
+    "eventSource": "史记·楚世家；史记·陈杞世家；史记·六国年表",
+    "earliestEventReferences": [
+      "攻方.出征据点",
+      "攻方.去向"
+    ],
+    "coordinates": {
+      "lat": 33.88,
+      "lng": 115.77,
+      "region": "CENTRAL"
+    },
+    "oldFoundedYearComment": "按 evt_0344 城父之战（前225）为这一带史书首次提到",
+    "cityNameByEraFirstEntry": null,
+    "cityNameByEraReview": "无独立年代名行，查询会使用固定显示名。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -533,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -533,
+        "toYear": -226
+      },
+      "firstRawRow": [
+        -550,
+        "zhou"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_longzhou",
+    "name": "汧源",
+    "oldFoundedYear": -350,
+    "earliestEventYear": -444,
+    "earliestEventId": "evt_0114",
+    "earliestEventName": "秦伐义渠虏王之战",
+    "newFoundedYear": -762,
+    "reason": "《史记·秦本纪》秦文公三年东猎，四年至汧渭之会而营邑，约前762，所指陇县、千河流域在附近。",
+    "cityNameByEraNeedsUpdate": false,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方史载",
+    "historicalPlace": "汧",
+    "sourceUrl": "https://www.chinakongzi.org/content/2741_25242.html",
+    "eventSource": "史记·秦本纪；史记·匈奴列传；后汉书·西羌传",
+    "earliestEventReferences": [
+      "攻方.出征据点",
+      "攻方.去向"
+    ],
+    "coordinates": {
+      "lat": 34.89,
+      "lng": 106.86,
+      "region": "CENTRAL"
+    },
+    "oldFoundedYearComment": "约战国秦置汧县（陇县）",
+    "cityNameByEraFirstEntry": null,
+    "cityNameByEraReview": "无独立年代名行，查询会使用固定显示名。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -550,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -550,
+        "toYear": -351
+      },
+      "firstRawRow": [
+        -550,
+        "qin"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_xingqing",
+    "name": "合水",
+    "oldFoundedYear": 620,
+    "earliestEventYear": -444,
+    "earliestEventId": "evt_0114",
+    "earliestEventName": "秦伐义渠虏王之战",
+    "newFoundedYear": -444,
+    "reason": "《史记·秦本纪》秦厉共公三十三年载伐义渠、虏其王。庆阳义渠核心区可关联合水周边，王庭确址有异说，前444采用库定战事纪年；周人北豳年代及具体落址均难精确。",
+    "cityNameByEraNeedsUpdate": true,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "区域代理年份",
+    "historicalPlace": "义渠",
+    "sourceUrl": null,
+    "eventSource": "史记·秦本纪；史记·匈奴列传；后汉书·西羌传",
+    "earliestEventReferences": [
+      "所在据点",
+      "守方.出征据点"
+    ],
+    "coordinates": {
+      "lat": 36.01,
+      "lng": 107.87,
+      "region": "SONG"
+    },
+    "oldFoundedYearComment": "唐初置合水县（庆阳）",
+    "cityNameByEraFirstEntry": [
+      620,
+      "合水"
+    ],
+    "cityNameByEraReview": "新可见的早期区间会使用固定显示名。核对同期称呼；现存名称的起年须按其自身史载确定。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -444,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -444,
+        "toYear": 280
+      },
+      "firstRawRow": [
+        -550,
+        "yiqu"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_tongguan",
+    "name": "潼关",
+    "oldFoundedYear": 211,
+    "earliestEventYear": -389,
+    "earliestEventId": "evt_0170",
+    "earliestEventName": "阴晋武卒破秦大捷",
+    "newFoundedYear": -614,
+    "reason": "《左传·文公十三年》记晋遣詹嘉处瑕以守桃林之塞。桃林塞跨今潼关至灵宝间，前389阴晋是事件表的另一确年地名。",
+    "cityNameByEraNeedsUpdate": true,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方史载",
+    "historicalPlace": "桃林塞",
+    "sourceUrl": "https://www.shidianguji.com/mid-page/7580486887292207113",
+    "eventSource": "史记·六国年表；史记·孙子吴起列传；吴子·励士；吕氏春秋",
+    "earliestEventReferences": [
+      "所在据点"
+    ],
+    "coordinates": {
+      "lat": 34.54,
+      "lng": 110.29,
+      "region": "MING"
+    },
+    "oldFoundedYearComment": "211潼关之战首见于史（汉末置关）",
+    "cityNameByEraFirstEntry": [
+      211,
+      "潼关"
+    ],
+    "cityNameByEraReview": "新可见的早期区间会使用固定显示名。核对同期称呼；现存名称的起年须按其自身史载确定。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -550,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -550,
+        "toYear": 210
+      },
+      "firstRawRow": [
+        -550,
+        "jin"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_hanzhong",
+    "name": "南郑",
+    "oldFoundedYear": -312,
+    "earliestEventYear": -387,
+    "earliestEventId": "evt_0172",
+    "earliestEventName": "蜀师东出攻取秦南郑之战",
+    "newFoundedYear": -451,
+    "reason": "《史记·秦本纪》秦厉共公二十六年初县南郑（前451）。《史记·周本纪》的褒国叙事关联褒谷但具体地点及年代仍依传统地望，本案优先采用直接县名纪年。",
+    "cityNameByEraNeedsUpdate": true,
+    "newGapExposed": true,
+    "exposedRange": [
+      {
+        "fromYear": -451,
+        "toYear": -451,
+        "kind": "panshu",
+        "owner": "panshu",
+        "factionBoundaryYear": null
+      }
+    ],
+    "suggestedOwnerEntries": [
+      {
+        "fromYear": -451,
+        "toYear": -451,
+        "chronicleYear": -452,
+        "factionId": "qin",
+        "status": "supported",
+        "reason": "《史记·秦本纪》秦厉共公二十六年初县南郑；现有前451秦条次年才生效。"
+      }
+    ],
+    "evidenceStatus": "地方史载",
+    "historicalPlace": "南郑",
+    "sourceUrl": "https://www.chinakongzi.org/content/2741_25242.html",
+    "eventSource": "史记·秦本纪；史记·六国年表；华阳国志·蜀志",
+    "earliestEventReferences": [
+      "所在据点",
+      "战后易主.据点"
+    ],
+    "coordinates": {
+      "lat": 33.07,
+      "lng": 107.02,
+      "region": "CENTRAL"
+    },
+    "oldFoundedYearComment": "前312秦惠王置汉中郡（南郑）",
+    "cityNameByEraFirstEntry": [
+      -550,
+      "南郑"
+    ],
+    "cityNameByEraReview": "首条地名起年早于本案采用的最早地方纪年，需复核原名称断代或补足更早史据。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -451,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -451,
+        "toYear": -313
+      },
+      "firstRawRow": [
+        -550,
+        "panshu"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_tanggu",
+    "name": "傥谷",
+    "oldFoundedYear": 220,
+    "earliestEventYear": -387,
+    "earliestEventId": "evt_0172",
+    "earliestEventName": "蜀师东出攻取秦南郑之战",
+    "newFoundedYear": -387,
+    "reason": "南郑失守见《史记·秦本纪》，但据点在傥骆道山中，距战场约103 km，退往傥谷属推算。暂列事件兼容值，复核傥谷北段文献和挂点。",
+    "cityNameByEraNeedsUpdate": false,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "事件兼容暂定值",
+    "historicalPlace": null,
+    "sourceUrl": "https://qinshuroads.org/docs/PDF/Zhou_Zhongqing_TLD_Paper_En_Ch.pdf#page=18",
+    "eventSource": "史记·秦本纪；史记·六国年表；华阳国志·蜀志",
+    "earliestEventReferences": [
+      "守方.去向"
+    ],
+    "coordinates": {
+      "lat": 33.82,
+      "lng": 107.68,
+      "region": "CENTRAL"
+    },
+    "oldFoundedYearComment": "三国秦岭傥谷关垒",
+    "cityNameByEraFirstEntry": null,
+    "cityNameByEraReview": "无独立年代名行，查询会使用固定显示名。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -387,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -387,
+        "toYear": 219
+      },
+      "firstRawRow": [
+        -550,
+        "qin"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": [
+        {
+          "fromYear": 219,
+          "toYear": 219,
+          "kind": "beforeFactionStart",
+          "owner": "caowei",
+          "factionBoundaryYear": 220
+        }
+      ]
+    }
+  },
+  {
+    "cityId": "city_yongqiu",
+    "name": "雍丘",
+    "oldFoundedYear": -221,
+    "earliestEventYear": -353,
+    "earliestEventId": "evt_0205",
+    "earliestEventName": "桂陵之战",
+    "newFoundedYear": -1045,
+    "reason": "《史记·陈杞世家》载周武王封东楼公于杞，《汉书·地理志》以雍丘为故杞国。前1045表示西周初封约年，具体年及首都地望待考。",
+    "cityNameByEraNeedsUpdate": false,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方年代或地望待复核",
+    "historicalPlace": "杞",
+    "sourceUrl": null,
+    "eventSource": "历代 02战国秦朝战争史.txt 第3064—3126行",
+    "earliestEventReferences": [
+      "守方.去向"
+    ],
+    "coordinates": {
+      "lat": 34.55,
+      "lng": 114.78,
+      "region": "CENTRAL"
+    },
+    "oldFoundedYearComment": "秦置雍丘县（杞县）",
+    "cityNameByEraFirstEntry": null,
+    "cityNameByEraReview": "无独立年代名行，查询会使用固定显示名。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -550,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -550,
+        "toYear": -222
+      },
+      "firstRawRow": [
+        -550,
+        "zhou"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_fushi",
+    "name": "肤施",
+    "oldFoundedYear": -300,
+    "earliestEventYear": -351,
+    "earliestEventId": "evt_0207",
+    "earliestEventName": "固阳攻城战",
+    "newFoundedYear": -351,
+    "reason": "《史记·秦本纪》孝公十一年载卫鞅围固阳、降之。采用事件将固阳系于今延安的解释，固阳地望与秦上郡治肤施的关系须复核。",
+    "cityNameByEraNeedsUpdate": false,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方史载",
+    "historicalPlace": "固阳",
+    "sourceUrl": "https://www.chinakongzi.org/content/2741_25242.html",
+    "eventSource": "史记·秦本纪；史记·商君列传；史记·六国年表",
+    "earliestEventReferences": [
+      "所在据点"
+    ],
+    "coordinates": {
+      "lat": 36.59,
+      "lng": 109.48,
+      "region": "SONG"
+    },
+    "oldFoundedYearComment": "战国秦置上郡肤施（延安）",
+    "cityNameByEraFirstEntry": null,
+    "cityNameByEraReview": "无独立年代名行，查询会使用固定显示名。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -351,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -351,
+        "toYear": -301
+      },
+      "firstRawRow": [
+        -550,
+        "baidi"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_jianmenguan",
+    "name": "剑门关",
+    "oldFoundedYear": 700,
+    "earliestEventYear": -316,
+    "earliestEventId": "evt_0247",
+    "earliestEventName": "葭萌灭蜀之战",
+    "newFoundedYear": -316,
+    "reason": "《华阳国志·蜀志》记苴侯邑葭萌及秦伐蜀；《史记·秦本纪》系于秦惠文王后元九年。昭化葭萌故城距剑门关约二三十公里，前316可定。",
+    "cityNameByEraNeedsUpdate": false,
+    "newGapExposed": true,
+    "exposedRange": [
+      {
+        "fromYear": -316,
+        "toYear": -316,
+        "kind": "panshu",
+        "owner": "panshu",
+        "factionBoundaryYear": null
+      }
+    ],
+    "suggestedOwnerEntries": [
+      {
+        "fromYear": -316,
+        "toYear": -316,
+        "chronicleYear": -317,
+        "factionId": "gushu",
+        "status": "candidate",
+        "reason": "《华阳国志·蜀志》记苴侯据葭萌。库内无苴专用势力，暂用古蜀区域候选并注明苴侯与蜀王的对立，保留秦灭蜀的生效边界。"
+      }
+    ],
+    "evidenceStatus": "地方史载",
+    "historicalPlace": "葭萌",
+    "sourceUrl": null,
+    "eventSource": "历代 02战国秦朝战争史.txt 第3847—3878行",
+    "earliestEventReferences": [
+      "所在据点"
+    ],
+    "coordinates": {
+      "lat": 32.28,
+      "lng": 105.53,
+      "region": "BASHU"
+    },
+    "oldFoundedYearComment": "BB第3幕：唐置关；212年白水关之战改挂白水关",
+    "cityNameByEraFirstEntry": null,
+    "cityNameByEraReview": "无独立年代名行，查询会使用固定显示名。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -316,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -316,
+        "toYear": 280
+      },
+      "firstRawRow": [
+        -550,
+        "panshu"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": [
+        {
+          "fromYear": 220,
+          "toYear": 220,
+          "kind": "beforeFactionStart",
+          "owner": "shu",
+          "factionBoundaryYear": 221
+        }
+      ]
+    }
+  },
+  {
+    "cityId": "city_junzhou",
+    "name": "武当",
+    "oldFoundedYear": -202,
+    "earliestEventYear": -312,
+    "earliestEventId": "evt_0252",
+    "earliestEventName": "丹阳之战",
+    "newFoundedYear": -611,
+    "reason": "《左传·文公十六年》载麇人参与伐楚、楚灭庸。麇国故地通常系于丹江口、郧阳汉水沿岸，今均州周围有落址异说。 ",
+    "cityNameByEraNeedsUpdate": false,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方史载",
+    "historicalPlace": "麇",
+    "sourceUrl": null,
+    "eventSource": "通史 03战国军事史.txt 第1719—1721行；史记·楚世家",
+    "earliestEventReferences": [
+      "攻方.出征据点",
+      "攻方.去向"
+    ],
+    "coordinates": {
+      "lat": 32.5417,
+      "lng": 111.5133,
+      "region": "CENTRAL"
+    },
+    "oldFoundedYearComment": "汉置武当县（丹江口）",
+    "cityNameByEraFirstEntry": null,
+    "cityNameByEraReview": "无独立年代名行，查询会使用固定显示名。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -550,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -550,
+        "toYear": -203
+      },
+      "firstRawRow": [
+        -550,
+        "chuguo"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_shengle",
+    "name": "盛乐",
+    "oldFoundedYear": -201,
+    "earliestEventYear": -300,
+    "earliestEventId": "evt_0266",
+    "earliestEventName": "云中之战",
+    "newFoundedYear": -306,
+    "reason": "《史记·赵世家》记赵武灵王北略中山、遂之代，北至无穷，西至河，继取胡地至云中、九原。以胡服骑射后赵经营云中约前306定区域年代；成乐县名保留汉代起年。",
+    "cityNameByEraNeedsUpdate": true,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方年代或地望待复核",
+    "historicalPlace": "云中",
+    "sourceUrl": null,
+    "eventSource": "史记·赵世家；史记·匈奴列传；战国策·赵策",
+    "earliestEventReferences": [
+      "所在据点",
+      "守方.出征据点",
+      "守方.去向"
+    ],
+    "coordinates": {
+      "lat": 40.38,
+      "lng": 111.82,
+      "region": "STEPPE"
+    },
+    "oldFoundedYearComment": "UU25b／AA：西汉定襄郡治成乐县（同址）；258拓跋改称盛乐",
+    "cityNameByEraFirstEntry": [
+      -201,
+      "成乐"
+    ],
+    "cityNameByEraReview": "新可见的早期区间会使用固定显示名。核对同期称呼；现存名称的起年须按其自身史载确定。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -306,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -306,
+        "toYear": -202
+      },
+      "firstRawRow": [
+        -550,
+        "panshu"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_yunyang",
+    "name": "郧阳",
+    "oldFoundedYear": -100,
+    "earliestEventYear": -299,
+    "earliestEventId": "evt_0267",
+    "earliestEventName": "武关丹水攻楚战",
+    "newFoundedYear": -611,
+    "reason": "《左传·文公十六年》载麇、庸诸国与楚交兵。地望传统以麇在郧阳汉水附近；前299仅为事件所填退向。",
+    "cityNameByEraNeedsUpdate": false,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方史载",
+    "historicalPlace": "麇",
+    "sourceUrl": null,
+    "eventSource": "史记·秦本纪；史记·楚世家；史记·屈原贾生列传",
+    "earliestEventReferences": [
+      "守方.去向"
+    ],
+    "coordinates": {
+      "lat": 32.8127,
+      "lng": 110.8122,
+      "region": "MING"
+    },
+    "oldFoundedYearComment": "约汉钖县故地（后郧阳；《汉书·地理志》）",
+    "cityNameByEraFirstEntry": null,
+    "cityNameByEraReview": "无独立年代名行，查询会使用固定显示名。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -550,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -550,
+        "toYear": -101
+      },
+      "firstRawRow": [
+        -550,
+        "chuguo"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_linqing",
+    "name": "临清",
+    "oldFoundedYear": -200,
+    "earliestEventYear": -298,
+    "earliestEventId": "evt_0268",
+    "earliestEventName": "函谷关三国合纵战",
+    "newFoundedYear": -589,
+    "reason": "《左传·成公二年》有聊、摄。古聊城与摄地在聊城、茌平一带，较近的聊城故址接近本点 50 km 边界。前298出征为远距推算，勿当地方证据。",
+    "cityNameByEraNeedsUpdate": true,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方年代或地望待复核",
+    "historicalPlace": "聊摄",
+    "sourceUrl": "https://mzt.shandong.gov.cn/art/2020/3/27/art_92441_8971777.html",
+    "eventSource": "战国策·齐策；史记·孟尝君列传；史记·田敬仲完世家；资治通鉴·周纪",
+    "earliestEventReferences": [
+      "攻方.出征据点",
+      "攻方.去向"
+    ],
+    "coordinates": {
+      "lat": 36.84,
+      "lng": 115.7,
+      "region": "NORTH"
+    },
+    "oldFoundedYearComment": "临清",
+    "cityNameByEraFirstEntry": [
+      -200,
+      "清渊"
+    ],
+    "cityNameByEraReview": "新可见的早期区间会使用固定显示名。核对同期称呼；现存名称的起年须按其自身史载确定。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -550,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -550,
+        "toYear": -201
+      },
+      "firstRawRow": [
+        -550,
+        "jiangqi"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_hejian",
+    "name": "乐成",
+    "oldFoundedYear": -202,
+    "earliestEventYear": -251,
+    "earliestEventId": "evt_0317",
+    "earliestEventName": "鄗之战",
+    "newFoundedYear": -251,
+    "reason": "《史记·赵世家》燕赵之战所见鄗不在本点 50 km 内，乐成为表中推算去向。武垣故地可定位在附近，战国早期地方定年未坐实，先列兼容值。",
+    "cityNameByEraNeedsUpdate": true,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "事件兼容暂定值",
+    "historicalPlace": null,
+    "sourceUrl": null,
+    "eventSource": "历代 02战国秦朝战争史.txt 第5462—5469行",
+    "earliestEventReferences": [
+      "攻方.去向"
+    ],
+    "coordinates": {
+      "lat": 38.18,
+      "lng": 116.12,
+      "region": "NORTH"
+    },
+    "oldFoundedYearComment": "汉置乐成县（献县）",
+    "cityNameByEraFirstEntry": [
+      -202,
+      "乐成"
+    ],
+    "cityNameByEraReview": "新可见的早期区间会使用固定显示名。核对同期称呼；现存名称的起年须按其自身史载确定。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -251,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -251,
+        "toYear": -203
+      },
+      "firstRawRow": [
+        -550,
+        "yan"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_niuchuan",
+    "name": "牛川",
+    "oldFoundedYear": 386,
+    "earliestEventYear": -244,
+    "earliestEventId": "evt_0324",
+    "earliestEventName": "赵破匈奴雁门之战",
+    "newFoundedYear": -244,
+    "reason": "《史记·廉颇蔺相如列传》载李牧破匈奴，年代为表定前244；牛川取阴山草原的匈奴出征代理，距离主战场约106 km，本点活动未获同年证实。",
+    "cityNameByEraNeedsUpdate": true,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "区域代理年份",
+    "historicalPlace": null,
+    "sourceUrl": null,
+    "eventSource": "史记·廉颇蔺相如列传；资治通鉴·秦纪",
+    "earliestEventReferences": [
+      "攻方.出征据点",
+      "攻方.去向"
+    ],
+    "coordinates": {
+      "lat": 40.95,
+      "lng": 112.4,
+      "region": "STEPPE"
+    },
+    "oldFoundedYearComment": "牛川",
+    "cityNameByEraFirstEntry": [
+      386,
+      "牛川"
+    ],
+    "cityNameByEraReview": "新可见的早期区间会使用固定显示名。核对同期称呼；现存名称的起年须按其自身史载确定。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -244,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -244,
+        "toYear": 280
+      },
+      "firstRawRow": [
+        -550,
+        "panshu"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_baoding",
+    "name": "保定",
+    "oldFoundedYear": 945,
+    "earliestEventYear": -242,
+    "earliestEventId": "evt_0326",
+    "earliestEventName": "庞暖破燕斩剧辛之战",
+    "newFoundedYear": -247,
+    "reason": "《史记·赵世家》载赵孝成王十九年与燕易土。龙兑在今满城附近，汾门在徐水西北，均在库内保定点的50 km范围内；早于前242战事。",
+    "cityNameByEraNeedsUpdate": true,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方史载",
+    "historicalPlace": "龙兑、汾门",
+    "sourceUrl": "https://www.lsdlyj.com.cn/CN/article/downloadArticleFile.do?attachType=PDF&id=47888#page=6",
+    "eventSource": "史记·燕召公世家；史记·赵世家",
+    "earliestEventReferences": [
+      "所在据点"
+    ],
+    "coordinates": {
+      "lat": 38.87,
+      "lng": 115.48,
+      "region": "NORTH"
+    },
+    "oldFoundedYearComment": "按 evt_1586 阳城之战（945）为这一带史书首次提到",
+    "cityNameByEraFirstEntry": [
+      945,
+      "清苑"
+    ],
+    "cityNameByEraReview": "新可见的早期区间会使用固定显示名。核对同期称呼；现存名称的起年须按其自身史载确定。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -247,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -247,
+        "toYear": 280
+      },
+      "firstRawRow": [
+        -550,
+        "yan"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_mengcheng",
+    "name": "蒙城",
+    "oldFoundedYear": -150,
+    "earliestEventYear": -224,
+    "earliestEventId": "evt_0345",
+    "earliestEventName": "涡河之战",
+    "newFoundedYear": -224,
+    "reason": "《史记·白起王翦列传》及《秦始皇本纪》对照秦楚末战。蒙城邻近亳州城父，事件据通史将涡河战定位在蒙城；庄周蒙邑定位有争议，未以前369作无条件定年。",
+    "cityNameByEraNeedsUpdate": false,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方史载",
+    "historicalPlace": "城父",
+    "sourceUrl": null,
+    "eventSource": "历代 02战国秦朝战争史.txt 第6307—6318行",
+    "earliestEventReferences": [
+      "所在据点"
+    ],
+    "coordinates": {
+      "lat": 33.27,
+      "lng": 116.56,
+      "region": "CENTRAL"
+    },
+    "oldFoundedYearComment": "西汉置山桑县（蒙城）",
+    "cityNameByEraFirstEntry": null,
+    "cityNameByEraReview": "无独立年代名行，查询会使用固定显示名。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -224,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -224,
+        "toYear": -151
+      },
+      "firstRawRow": [
+        -550,
+        "zhou"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_wuling",
+    "name": "常德",
+    "oldFoundedYear": -202,
+    "earliestEventYear": -218,
+    "earliestEventId": "evt_0352",
+    "earliestEventName": "越城岭之战",
+    "newFoundedYear": -277,
+    "reason": "《史记·秦本纪》昭襄王三十年蜀守若伐楚取巫郡及江南为黔中郡。常德一带纳入秦黔中范围的解释见地方沿革；前277为区域建置，临沅县名须有独立史据。",
+    "cityNameByEraNeedsUpdate": true,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方年代或地望待复核",
+    "historicalPlace": "黔中",
+    "sourceUrl": "https://www.hunantoday.cn/news/xhn/202208/16198104.html",
+    "eventSource": "淮南子·人间训；史记·平津侯主父列传",
+    "earliestEventReferences": [
+      "攻方.出征据点",
+      "攻方.去向"
+    ],
+    "coordinates": {
+      "lat": 29.03,
+      "lng": 111.69,
+      "region": "JIANGNAN"
+    },
+    "oldFoundedYearComment": "汉置临沅县（常德）",
+    "cityNameByEraFirstEntry": [
+      -202,
+      "临沅"
+    ],
+    "cityNameByEraReview": "新可见的早期区间会使用固定显示名。核对同期称呼；现存名称的起年须按其自身史载确定。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -277,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -277,
+        "toYear": -203
+      },
+      "firstRawRow": [
+        -550,
+        "chuguo"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_guiyang",
+    "name": "桂阳",
+    "oldFoundedYear": -202,
+    "earliestEventYear": -214,
+    "earliestEventId": "evt_0359",
+    "earliestEventName": "秦平定岭南番禺之战",
+    "newFoundedYear": -221,
+    "reason": "地方沿革以秦始皇二十六年设郴县，《汉书·地理志》确载桂阳郡治郴县。郴县故地距库内桂阳坐标约三十公里，番禺事件出征点则是远距推算。",
+    "cityNameByEraNeedsUpdate": false,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方史载",
+    "historicalPlace": "郴",
+    "sourceUrl": "https://e.czxww.cn/html/att/202511/16/496a2264-921a-4528-b6ed-23556fc13737.pdf#page=1",
+    "eventSource": "史记·秦始皇本纪；史记·南越列传",
+    "earliestEventReferences": [
+      "攻方.出征据点",
+      "攻方.去向"
+    ],
+    "coordinates": {
+      "lat": 25.78,
+      "lng": 113,
+      "region": "JIANGNAN"
+    },
+    "oldFoundedYearComment": "西汉高祖置桂阳郡治郴县（《汉书·地理志》）",
+    "cityNameByEraFirstEntry": null,
+    "cityNameByEraReview": "无独立年代名行，查询会使用固定显示名。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -221,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -221,
+        "toYear": -203
+      },
+      "firstRawRow": [
+        -550,
+        "panshu"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_shoujiangcheng",
+    "name": "受降城",
+    "oldFoundedYear": -104,
+    "earliestEventYear": -214,
+    "earliestEventId": "evt_0357",
+    "earliestEventName": "蒙恬北击匈奴高阙河套之战",
+    "newFoundedYear": -214,
+    "reason": "《史记·蒙恬列传》与《匈奴列传》记秦驱逐匈奴、取河南地。事件将据点用作匈奴漠南—漠北出征代理，前214为代理年；汉公孙敖筑受降城仍从前104算。",
+    "cityNameByEraNeedsUpdate": false,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "区域代理年份",
+    "historicalPlace": null,
+    "sourceUrl": null,
+    "eventSource": "历代 02战国秦朝战争史.txt 第6815—6843行",
+    "earliestEventReferences": [
+      "守方.出征据点",
+      "守方.去向"
+    ],
+    "coordinates": {
+      "lat": 42.1,
+      "lng": 107.1,
+      "region": "STEPPE"
+    },
+    "oldFoundedYearComment": "前104汉公孙敖筑受降城",
+    "cityNameByEraFirstEntry": null,
+    "cityNameByEraReview": "无独立年代名行，查询会使用固定显示名。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -214,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -214,
+        "toYear": -105
+      },
+      "firstRawRow": [
+        -550,
+        "panshu"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_fengtian",
+    "name": "奉天",
+    "oldFoundedYear": 684,
+    "earliestEventYear": -206,
+    "earliestEventId": "evt_0371",
+    "earliestEventName": "还定三秦陈仓之战",
+    "newFoundedYear": -206,
+    "reason": "《史记·曹相国世家》载曹参攻好畤。今乾县东的好畤故地在50 km内，前206取还定三秦纪年，奉天名保留唐代。",
+    "cityNameByEraNeedsUpdate": false,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方年代或地望待复核",
+    "historicalPlace": "好畤",
+    "sourceUrl": "https://lishiwenhua.snnu.edu.cn/info/1759/10861.htm",
+    "eventSource": "史记·高祖本纪；史记·淮阴侯列传；史记·曹相国世家",
+    "earliestEventReferences": [
+      "守方.出征据点",
+      "守方.去向"
+    ],
+    "coordinates": {
+      "lat": 34.53,
+      "lng": 108.24,
+      "region": "CENTRAL"
+    },
+    "oldFoundedYearComment": "BB第3幕：唐文明元年置奉天县",
+    "cityNameByEraFirstEntry": null,
+    "cityNameByEraReview": "无独立年代名行，查询会使用固定显示名。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -206,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -206,
+        "toYear": 280
+      },
+      "firstRawRow": [
+        -550,
+        "qin"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": [
+        {
+          "fromYear": 219,
+          "toYear": 219,
+          "kind": "beforeFactionStart",
+          "owner": "caowei",
+          "factionBoundaryYear": 220
+        }
+      ]
+    }
+  },
+  {
+    "cityId": "city_lingju",
+    "name": "令居",
+    "oldFoundedYear": -121,
+    "earliestEventYear": -166,
+    "earliestEventId": "evt_0417",
+    "earliestEventName": "朝那萧关破塞之战",
+    "newFoundedYear": -166,
+    "reason": "《汉书·匈奴传》记前166匈奴入朝那、萧关。永登令居距战场约299 km，系事件的河西出征代理；有直接地名的汉置令居塞仍从前121起。",
+    "cityNameByEraNeedsUpdate": false,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "区域代理年份",
+    "historicalPlace": null,
+    "sourceUrl": "https://www11.ihp.sinica.edu.tw/storage/w2_file/4019ZaKWdZe.pdf#page=27",
+    "eventSource": "通史 05西汉军事史.txt 第1253—1256行",
+    "earliestEventReferences": [
+      "攻方.出征据点",
+      "攻方.去向"
+    ],
+    "coordinates": {
+      "lat": 36.73,
+      "lng": 103.26,
+      "region": "HEXI"
+    },
+    "oldFoundedYearComment": "前121霍去病河西受降后汉置令居塞",
+    "cityNameByEraFirstEntry": null,
+    "cityNameByEraReview": "无独立年代名行，查询会使用固定显示名。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -166,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -166,
+        "toYear": -122
+      },
+      "firstRawRow": [
+        -550,
+        "panshu"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_dunhuang",
+    "name": "敦煌",
+    "oldFoundedYear": -111,
+    "earliestEventYear": -162,
+    "earliestEventId": "evt_0422",
+    "earliestEventName": "祁连再破月氏与大月氏西迁之战",
+    "newFoundedYear": -176,
+    "reason": "《史记·大宛列传》将月氏故地系于敦煌、祁连间；《汉书·匈奴传》载前176冒顿致汉书称已破月氏。取该信纪年的活动范围作为区域上限，前111为设敦煌郡。",
+    "cityNameByEraNeedsUpdate": false,
+    "newGapExposed": true,
+    "exposedRange": [
+      {
+        "fromYear": -176,
+        "toYear": -146,
+        "kind": "panshu",
+        "owner": "panshu",
+        "factionBoundaryYear": null
+      }
+    ],
+    "suggestedOwnerEntries": [
+      {
+        "fromYear": -176,
+        "toYear": -163,
+        "chronicleYear": -177,
+        "factionId": "dayueshi",
+        "status": "candidate",
+        "reason": "《史记·大宛列传》所记敦煌、祁连间月氏故地；前176—前163的连续控制仍是区域推定。"
+      },
+      {
+        "fromYear": -162,
+        "toYear": -146,
+        "chronicleYear": -163,
+        "factionId": "xiongnu",
+        "status": "candidate",
+        "reason": "依事件表前162再破月氏和西迁纪年，拟从前162接匈奴，连到现有前146匈奴条生效前。"
+      }
+    ],
+    "evidenceStatus": "地方年代或地望待复核",
+    "historicalPlace": "敦煌",
+    "sourceUrl": null,
+    "eventSource": "史记·大宛列传；史记·匈奴列传；汉书·张骞李广利传",
+    "earliestEventReferences": [
+      "所在据点"
+    ],
+    "coordinates": {
+      "lat": 40.14,
+      "lng": 94.66,
+      "region": "HEXI"
+    },
+    "oldFoundedYearComment": "敦煌，公元前111年汉武帝设敦煌郡",
+    "cityNameByEraFirstEntry": null,
+    "cityNameByEraReview": "无独立年代名行，查询会使用固定显示名。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -176,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -176,
+        "toYear": -112
+      },
+      "firstRawRow": [
+        -550,
+        "panshu"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": [
+        {
+          "fromYear": -176,
+          "toYear": -147,
+          "kind": "panshu",
+          "owner": "panshu",
+          "factionBoundaryYear": null
+        }
+      ]
+    }
+  },
+  {
+    "cityId": "city_heishacheng",
+    "name": "黑沙牙帐",
+    "oldFoundedYear": 650,
+    "earliestEventYear": -162,
+    "earliestEventId": "evt_0422",
+    "earliestEventName": "祁连再破月氏与大月氏西迁之战",
+    "newFoundedYear": -162,
+    "reason": "《史记·匈奴列传》《汉书·张骞李广利传》载匈奴攻月氏。黑沙牙帐仅作匈奴出征代理，离敦煌约407 km，史料没有在本点记前162年设牙帐。",
+    "cityNameByEraNeedsUpdate": false,
+    "newGapExposed": true,
+    "exposedRange": [
+      {
+        "fromYear": 217,
+        "toYear": 279,
+        "kind": "panshu",
+        "owner": "panshu",
+        "factionBoundaryYear": null
+      }
+    ],
+    "suggestedOwnerEntries": [
+      {
+        "fromYear": 217,
+        "toYear": 279,
+        "chronicleYear": 216,
+        "factionId": "xianbei",
+        "status": "candidate",
+        "reason": "候选沿用本城稍后鲜卑条及漠北相邻节点的鲜卑归属。217年点位控制缺直接史据，合并前查西部鲜卑。"
+      }
+    ],
+    "evidenceStatus": "区域代理年份",
+    "historicalPlace": null,
+    "sourceUrl": null,
+    "eventSource": "史记·大宛列传；史记·匈奴列传；汉书·张骞李广利传",
+    "earliestEventReferences": [
+      "攻方.出征据点",
+      "攻方.去向"
+    ],
+    "coordinates": {
+      "lat": 43.5,
+      "lng": 96.6,
+      "region": "TURKS"
+    },
+    "oldFoundedYearComment": "约650回鹘黑沙城牙帐（突厥时期首见于记载）",
+    "cityNameByEraFirstEntry": null,
+    "cityNameByEraReview": "无独立年代名行，查询会使用固定显示名。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -162,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -162,
+        "toYear": 280
+      },
+      "firstRawRow": [
+        -550,
+        "panshu"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": [
+        {
+          "fromYear": 216,
+          "toYear": 278,
+          "kind": "panshu",
+          "owner": "panshu",
+          "factionBoundaryYear": null
+        }
+      ]
+    }
+  },
+  {
+    "cityId": "city_jinchangcheng",
+    "name": "晋昌",
+    "oldFoundedYear": -121,
+    "earliestEventYear": -162,
+    "earliestEventId": "evt_0422",
+    "earliestEventName": "祁连再破月氏与大月氏西迁之战",
+    "newFoundedYear": -176,
+    "reason": "《史记·大宛列传》以敦煌、祁连间为月氏故地；瓜州冥安在敦煌以东的走廊内。以冒顿前176年书的月氏活动定区域保守上限，冥安建置后记。",
+    "cityNameByEraNeedsUpdate": true,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方年代或地望待复核",
+    "historicalPlace": "月氏故地",
+    "sourceUrl": null,
+    "eventSource": "史记·大宛列传；史记·匈奴列传；汉书·张骞李广利传",
+    "earliestEventReferences": [
+      "守方.出征据点"
+    ],
+    "coordinates": {
+      "lat": 40.5346,
+      "lng": 95.820007,
+      "region": "HEXI"
+    },
+    "oldFoundedYearComment": "BB第3幕：汉置冥安，唐改晋昌",
+    "cityNameByEraFirstEntry": [
+      -121,
+      "冥安"
+    ],
+    "cityNameByEraReview": "新可见的早期区间会使用固定显示名。核对同期称呼；现存名称的起年须按其自身史载确定。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -176,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -176,
+        "toYear": -122
+      },
+      "firstRawRow": [
+        -550,
+        "panshu"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_karakorum",
+    "name": "哈拉和林",
+    "oldFoundedYear": 751,
+    "earliestEventYear": -129,
+    "earliestEventId": "evt_0456",
+    "earliestEventName": "龙城之战",
+    "newFoundedYear": -129,
+    "reason": "《史记·匈奴列传》载卫青前129出上谷至龙城。龙城地望未定，此点是鄂尔浑流域匈奴活动代理；不把匈奴龙城与哈拉和林视为同址。",
+    "cityNameByEraNeedsUpdate": true,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "区域代理年份",
+    "historicalPlace": null,
+    "sourceUrl": null,
+    "eventSource": "通史 05西汉军事史.txt 第1504行",
+    "earliestEventReferences": [
+      "守方.出征据点",
+      "守方.去向"
+    ],
+    "coordinates": {
+      "lat": 47.137441,
+      "lng": 103.035278,
+      "region": "STEPPE"
+    },
+    "oldFoundedYearComment": "751 回鹘建窝鲁朵八里（43km 同鄂尔浑王庭区），1220 成吉思汗兴哈拉和林",
+    "cityNameByEraFirstEntry": [
+      751,
+      "窝鲁朵八里"
+    ],
+    "cityNameByEraReview": "新可见的早期区间会使用固定显示名。核对同期称呼；现存名称的起年须按其自身史载确定。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -129,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -129,
+        "toYear": 280
+      },
+      "firstRawRow": [
+        -550,
+        "panshu"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_guihua",
+    "name": "归化城",
+    "oldFoundedYear": 1572,
+    "earliestEventYear": -123,
+    "earliestEventId": "evt_0462",
+    "earliestEventName": "漠南之战",
+    "newFoundedYear": -306,
+    "reason": "《史记·赵世家》记赵武灵王拓地至云中、九原。呼和浩特西南托克托云中郡治距本点可能超过 50 km，故前306仅作为所属赵云中活动区的近似起年；丰州与归化城保留独立年代。",
+    "cityNameByEraNeedsUpdate": true,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方年代或地望待复核",
+    "historicalPlace": "云中",
+    "sourceUrl": "https://www.chinanews.com/cul/2014/10-13/6672260.shtml",
+    "eventSource": "通史 05西汉军事史.txt 第1530—1532行",
+    "earliestEventReferences": [
+      "所在据点"
+    ],
+    "coordinates": {
+      "lat": 40.84,
+      "lng": 111.68,
+      "region": "STEPPE_IMPERIAL"
+    },
+    "oldFoundedYearComment": null,
+    "cityNameByEraFirstEntry": [
+      598,
+      "丰州"
+    ],
+    "cityNameByEraReview": "新可见的早期区间会使用固定显示名。核对同期称呼；现存名称的起年须按其自身史载确定。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -306,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -306,
+        "toYear": 280
+      },
+      "firstRawRow": [
+        -550,
+        "panshu"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_lanzhou",
+    "name": "皋兰",
+    "oldFoundedYear": -81,
+    "earliestEventYear": -121,
+    "earliestEventId": "evt_0464",
+    "earliestEventName": "第一次河西之战",
+    "newFoundedYear": -214,
+    "reason": "《史记·秦始皇本纪》三十三年记自榆中并河以东至阴山。秦榆中有河套说和兰州以东说；按后一地望采用前214为候选，前81为金城郡建置。",
+    "cityNameByEraNeedsUpdate": true,
+    "newGapExposed": true,
+    "exposedRange": [
+      {
+        "fromYear": -214,
+        "toYear": -214,
+        "kind": "panshu",
+        "owner": "panshu",
+        "factionBoundaryYear": null
+      }
+    ],
+    "suggestedOwnerEntries": [
+      {
+        "fromYear": -214,
+        "toYear": -214,
+        "chronicleYear": -215,
+        "factionId": "qin",
+        "status": "candidate",
+        "reason": "《史记·秦始皇本纪》蒙恬经略所见榆中，据兰州东面地望说，将秦条补到建城当年生效。"
+      }
+    ],
+    "evidenceStatus": "地方年代或地望待复核",
+    "historicalPlace": "榆中",
+    "sourceUrl": "https://www.gsdfszw.org.cn/gssz_58/dyl_69/lzs_224/dwssjjsz/201707/P020170705349378056208.pdf#page=39",
+    "eventSource": "通史 05西汉军事史.txt 第1544—1545行",
+    "earliestEventReferences": [
+      "攻方.出征据点",
+      "攻方.去向"
+    ],
+    "coordinates": {
+      "lat": 36.062422,
+      "lng": 103.765869,
+      "region": "HEXI"
+    },
+    "oldFoundedYearComment": "皋兰（兰州），公元前81年汉昭帝始元六年置金城郡",
+    "cityNameByEraFirstEntry": [
+      -81,
+      "金城"
+    ],
+    "cityNameByEraReview": "新可见的早期区间会使用固定显示名。核对同期称呼；现存名称的起年须按其自身史载确定。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -214,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -214,
+        "toYear": -82
+      },
+      "firstRawRow": [
+        -550,
+        "panshu"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_sangguer",
+    "name": "温都尔汗",
+    "oldFoundedYear": 1650,
+    "earliestEventYear": -119,
+    "earliestEventId": "evt_0468",
+    "earliestEventName": "漠北东路封狼居胥之战",
+    "newFoundedYear": -119,
+    "reason": "《史记·匈奴列传》载霍去病封狼居胥。狼居胥有肯特山等说，温都尔汗仅作漠北东路匈奴代理，沿克鲁伦河的据点名保留后世起年。",
+    "cityNameByEraNeedsUpdate": true,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "区域代理年份",
+    "historicalPlace": null,
+    "sourceUrl": null,
+    "eventSource": "通史 05西汉军事史.txt 第1576行",
+    "earliestEventReferences": [
+      "守方.出征据点",
+      "守方.去向"
+    ],
+    "coordinates": {
+      "lat": 47.262466,
+      "lng": 110.717468,
+      "region": "STEPPE"
+    },
+    "oldFoundedYearComment": "约17世纪中叶清车臣部温都尔汗（克鲁伦岸）",
+    "cityNameByEraFirstEntry": [
+      1650,
+      "温都尔汗"
+    ],
+    "cityNameByEraReview": "新可见的早期区间会使用固定显示名。核对同期称呼；现存名称的起年须按其自身史载确定。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -119,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -119,
+        "toYear": 280
+      },
+      "firstRawRow": [
+        -550,
+        "panshu"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_loulan",
+    "name": "扜泥城",
+    "oldFoundedYear": -108,
+    "earliestEventYear": -109,
+    "earliestEventId": "evt_0479",
+    "earliestEventName": "罗布泊奇袭破楼兰之战",
+    "newFoundedYear": -176,
+    "reason": "《汉书·匈奴传》载冒顿前176年致汉书已列楼兰。该年证明罗布泊楼兰政体见载；不把它当作扜泥都城的始建年。",
+    "cityNameByEraNeedsUpdate": false,
+    "newGapExposed": true,
+    "exposedRange": [
+      {
+        "fromYear": -176,
+        "toYear": -176,
+        "kind": "panshu",
+        "owner": "panshu",
+        "factionBoundaryYear": null
+      }
+    ],
+    "suggestedOwnerEntries": [
+      {
+        "fromYear": -176,
+        "toYear": -176,
+        "chronicleYear": -177,
+        "factionId": "shanshan",
+        "status": "supported",
+        "reason": "《汉书·匈奴传》冒顿致书已称楼兰；库内楼兰与鄯善使用同一势力 ID。"
+      }
+    ],
+    "evidenceStatus": "地方史载",
+    "historicalPlace": "楼兰",
+    "sourceUrl": null,
+    "eventSource": "通史 05西汉军事史.txt 第1769—1774行",
+    "earliestEventReferences": [
+      "所在据点"
+    ],
+    "coordinates": {
+      "lat": 40.5158,
+      "lng": 89.92,
+      "region": "WESTERN"
+    },
+    "oldFoundedYearComment": "按 evt_0479 罗布泊奇袭破楼兰之战（前108）为这一带史书首次提到",
+    "cityNameByEraFirstEntry": null,
+    "cityNameByEraReview": "无独立年代名行，查询会使用固定显示名。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -176,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -176,
+        "toYear": -109
+      },
+      "firstRawRow": [
+        -550,
+        "panshu"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_duluohe",
+    "name": "推河堡",
+    "oldFoundedYear": 1731,
+    "earliestEventYear": -99,
+    "earliestEventId": "evt_0491",
+    "earliestEventName": "浚稽山之战",
+    "newFoundedYear": -99,
+    "reason": "《汉书·李广苏建传》载李陵至浚稽山。推河堡仅代表该场在漠北的匈奴出征方向，浚稽山位置存在异说，前99为代理年。",
+    "cityNameByEraNeedsUpdate": false,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "区域代理年份",
+    "historicalPlace": null,
+    "sourceUrl": null,
+    "eventSource": "通史 05西汉军事史.txt 第1616—1619行",
+    "earliestEventReferences": [
+      "守方.出征据点",
+      "守方.去向"
+    ],
+    "coordinates": {
+      "lat": 45.826868,
+      "lng": 101.878967,
+      "region": "STEPPE_IMPERIAL"
+    },
+    "oldFoundedYearComment": "1731清雍正年间置推河戍所",
+    "cityNameByEraFirstEntry": null,
+    "cityNameByEraReview": "无独立年代名行，查询会使用固定显示名。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -99,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -99,
+        "toYear": 280
+      },
+      "firstRawRow": [
+        -550,
+        "panshu"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_kulun",
+    "name": "库伦",
+    "oldFoundedYear": 1639,
+    "earliestEventYear": -97,
+    "earliestEventId": "evt_0493",
+    "earliestEventName": "余吾水会战",
+    "newFoundedYear": -97,
+    "reason": "《汉书·武帝纪》《匈奴传》载李广利与单于战于余吾水。余吾水有土拉河等说，库伦先采用前97的草原战事代理年。",
+    "cityNameByEraNeedsUpdate": true,
+    "newGapExposed": true,
+    "exposedRange": [
+      {
+        "fromYear": -97,
+        "toYear": 58,
+        "kind": "panshu",
+        "owner": "panshu",
+        "factionBoundaryYear": null
+      }
+    ],
+    "suggestedOwnerEntries": [
+      {
+        "fromYear": -97,
+        "toYear": 58,
+        "chronicleYear": -98,
+        "factionId": "xiongnu",
+        "status": "candidate",
+        "reason": "《汉书·匈奴传》写余吾水附近匈奴活动。按土拉河地望及库内同区草原点归属延续到现存匈奴条生效前；其间点位控制为区域推定。"
+      }
+    ],
+    "evidenceStatus": "区域代理年份",
+    "historicalPlace": null,
+    "sourceUrl": null,
+    "eventSource": "通史 05西汉军事史.txt 第1622行",
+    "earliestEventReferences": [
+      "所在据点"
+    ],
+    "coordinates": {
+      "lat": 47.92,
+      "lng": 106.84,
+      "region": "STEPPE_IMPERIAL"
+    },
+    "oldFoundedYearComment": null,
+    "cityNameByEraFirstEntry": [
+      1639,
+      "库伦"
+    ],
+    "cityNameByEraReview": "新可见的早期区间会使用固定显示名。核对同期称呼；现存名称的起年须按其自身史载确定。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -97,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -97,
+        "toYear": 280
+      },
+      "firstRawRow": [
+        -550,
+        "panshu"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": [
+        {
+          "fromYear": -97,
+          "toYear": 57,
+          "kind": "panshu",
+          "owner": "panshu",
+          "factionBoundaryYear": null
+        }
+      ]
+    }
+  },
+  {
+    "cityId": "city_puding",
+    "name": "普定",
+    "oldFoundedYear": 1300,
+    "earliestEventYear": -27,
+    "earliestEventId": "evt_0569",
+    "earliestEventName": "牂牁平灭夜郎之战",
+    "newFoundedYear": -135,
+    "reason": "《史记·西南夷列传》载唐蒙建元六年通夜郎；普定在安顺夜郎活动区域，具体且同亭的落址与本点对应待考。前135作政体活动约年。",
+    "cityNameByEraNeedsUpdate": true,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方年代或地望待复核",
+    "historicalPlace": "夜郎",
+    "sourceUrl": null,
+    "eventSource": "汉书·西南夷两粤朝鲜传；汉书·天文志；资治通鉴·汉纪二十四",
+    "earliestEventReferences": [
+      "所在据点"
+    ],
+    "coordinates": {
+      "lat": 26.25,
+      "lng": 105.93,
+      "region": "BASHU"
+    },
+    "oldFoundedYearComment": "约1300元置普定路（安顺）",
+    "cityNameByEraFirstEntry": [
+      1300,
+      "普定"
+    ],
+    "cityNameByEraReview": "新可见的早期区间会使用固定显示名。核对同期称呼；现存名称的起年须按其自身史载确定。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -135,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -135,
+        "toYear": 280
+      },
+      "firstRawRow": [
+        -550,
+        "panshu"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_weixian2",
+    "name": "曲靖",
+    "oldFoundedYear": 1300,
+    "earliestEventYear": -27,
+    "earliestEventId": "evt_0569",
+    "earliestEventName": "牂牁平灭夜郎之战",
+    "newFoundedYear": -109,
+    "reason": "《史记·西南夷列传》载元封二年设益州郡，《汉书·地理志》列味县。曲靖味县故址在据点周边，把前109作为汉接管及行政建置的可核上限。",
+    "cityNameByEraNeedsUpdate": true,
+    "newGapExposed": true,
+    "exposedRange": [
+      {
+        "fromYear": -109,
+        "toYear": -109,
+        "kind": "panshu",
+        "owner": "panshu",
+        "factionBoundaryYear": null
+      }
+    ],
+    "suggestedOwnerEntries": [
+      {
+        "fromYear": -109,
+        "toYear": -109,
+        "chronicleYear": -110,
+        "factionId": "han_d",
+        "status": "supported",
+        "reason": "《史记·西南夷列传》元封二年置益州郡，《汉书·地理志》载味县。"
+      }
+    ],
+    "evidenceStatus": "地方史载",
+    "historicalPlace": "味",
+    "sourceUrl": null,
+    "eventSource": "汉书·西南夷两粤朝鲜传；汉书·天文志；资治通鉴·汉纪二十四",
+    "earliestEventReferences": [
+      "攻方.出征据点",
+      "攻方.去向"
+    ],
+    "coordinates": {
+      "lat": 25.49,
+      "lng": 103.79,
+      "region": "BASHU"
+    },
+    "oldFoundedYearComment": "约1300元置曲靖路",
+    "cityNameByEraFirstEntry": [
+      1300,
+      "曲靖"
+    ],
+    "cityNameByEraReview": "新可见的早期区间会使用固定显示名。核对同期称呼；现存名称的起年须按其自身史载确定。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -109,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -109,
+        "toYear": 280
+      },
+      "firstRawRow": [
+        -550,
+        "panshu"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": [
+        {
+          "fromYear": 220,
+          "toYear": 220,
+          "kind": "beforeFactionStart",
+          "owner": "shu",
+          "factionBoundaryYear": 221
+        }
+      ]
+    }
+  },
+  {
+    "cityId": "city_mianzhuguan",
+    "name": "鹿头关",
+    "oldFoundedYear": 700,
+    "earliestEventYear": -18,
+    "earliestEventId": "evt_0577",
+    "earliestEventName": "广汉郑躬攻城起事战",
+    "newFoundedYear": -201,
+    "reason": "《汉书·地理志》载高帝六年置广汉郡并列绵竹县；汉绵竹故城在德阳黄许一带，距鹿头关很近。取前201为县名年代的行政建置估值，前18为直接见绵竹县名的事件。",
+    "cityNameByEraNeedsUpdate": false,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方年代或地望待复核",
+    "historicalPlace": "绵竹",
+    "sourceUrl": null,
+    "eventSource": "汉书·成帝纪；资治通鉴·汉纪二十四",
+    "earliestEventReferences": [
+      "所在据点",
+      "攻方.出征据点",
+      "攻方.去向",
+      "守方.去向"
+    ],
+    "coordinates": {
+      "lat": 31.32549,
+      "lng": 104.172363,
+      "region": "BASHU"
+    },
+    "oldFoundedYearComment": "唐置鹿头关（白马关）",
+    "cityNameByEraFirstEntry": null,
+    "cityNameByEraReview": "无独立年代名行，查询会使用固定显示名。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -201,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -201,
+        "toYear": 280
+      },
+      "firstRawRow": [
+        -550,
+        "panshu"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": [
+        {
+          "fromYear": 220,
+          "toYear": 220,
+          "kind": "beforeFactionStart",
+          "owner": "shu",
+          "factionBoundaryYear": 221
+        }
+      ]
+    }
+  },
+  {
+    "cityId": "city_fuyu",
+    "name": "黄龙府",
+    "oldFoundedYear": 346,
+    "earliestEventYear": -6,
+    "earliestEventId": "evt_0589",
+    "earliestEventName": "扶余带素侵高句丽卒本之战",
+    "newFoundedYear": -6,
+    "reason": "《三国史记·高句丽本纪》琉璃明王十四年记扶余来侵。事件用农安代理早期扶余王城，早期王城通常系于吉林市附近，超出本点50 km；前6仅为代理年。",
+    "cityNameByEraNeedsUpdate": true,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "区域代理年份",
+    "historicalPlace": null,
+    "sourceUrl": "https://dfz.jl.gov.cn/zsjl/201904/t20190404_5769006.html",
+    "eventSource": "三国史记·高句丽本纪·琉璃明王十四年",
+    "earliestEventReferences": [
+      "攻方.出征据点",
+      "攻方.去向"
+    ],
+    "coordinates": {
+      "lat": 44.4278,
+      "lng": 125.1758,
+      "region": "NORTHEAST"
+    },
+    "oldFoundedYearComment": "黄龙府（夫余），约前 2 世纪夫余建国（公元前108年已立国） 🔴 [2026-10-19 复核] 346 年夫余为避高句丽迁都，后期王城一般认为在今农安（中文维基《农安县》）；旧值 -200 为夫余建国、且前期王城在吉林市，非本地。",
+    "cityNameByEraFirstEntry": [
+      346,
+      "扶余府"
+    ],
+    "cityNameByEraReview": "新可见的早期区间会使用固定显示名。核对同期称呼；现存名称的起年须按其自身史载确定。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -6,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -6,
+        "toYear": 280
+      },
+      "firstRawRow": [
+        -550,
+        "hui"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_tongjiajiang",
+    "name": "浑江",
+    "oldFoundedYear": 244,
+    "earliestEventYear": -6,
+    "earliestEventId": "evt_0589",
+    "earliestEventName": "扶余带素侵高句丽卒本之战",
+    "newFoundedYear": -37,
+    "reason": "《三国史记·高句丽本纪》记朱蒙前37年至卒本川建国，通常关联桓仁五女山附近。点位与卒本具体落址待对照，前6为同一记述体系的较晚战事年。",
+    "cityNameByEraNeedsUpdate": false,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方年代或地望待复核",
+    "historicalPlace": "卒本",
+    "sourceUrl": null,
+    "eventSource": "三国史记·高句丽本纪·琉璃明王十四年",
+    "earliestEventReferences": [
+      "所在据点",
+      "守方.去向"
+    ],
+    "coordinates": {
+      "lat": 41.2681,
+      "lng": 125.3625,
+      "region": "JURCHEN"
+    },
+    "oldFoundedYearComment": "按 evt_0859 沸流水之战（244）为这一带史书首次提到",
+    "cityNameByEraFirstEntry": null,
+    "cityNameByEraReview": "无独立年代名行，查询会使用固定显示名。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -37,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -37,
+        "toYear": 243
+      },
+      "firstRawRow": [
+        -550,
+        "hui"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_gubeikou",
+    "name": "古北口",
+    "oldFoundedYear": 900,
+    "earliestEventYear": 28,
+    "earliestEventId": "evt_0623",
+    "earliestEventName": "雍奴之战",
+    "newFoundedYear": -284,
+    "reason": "《史记·匈奴列传》记燕将秦开破东胡后置渔阳等郡。古渔阳城在密云统军庄一带，约近50 km边缘；前284是燕昭王时期的近似纪年。",
+    "cityNameByEraNeedsUpdate": true,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方年代或地望待复核",
+    "historicalPlace": "渔阳",
+    "sourceUrl": "https://www.bjmy.gov.cn/stmy/zjmy/mysz/202203/t20220322_97479.html",
+    "eventSource": "通史 06东汉军事史.txt 第440行",
+    "earliestEventReferences": [
+      "守方.出征据点",
+      "守方.去向"
+    ],
+    "coordinates": {
+      "lat": 40.69,
+      "lng": 117.16,
+      "region": "NORTH"
+    },
+    "oldFoundedYearComment": "五代辽金时期已成古北口关塞",
+    "cityNameByEraFirstEntry": [
+      900,
+      "古北口"
+    ],
+    "cityNameByEraReview": "新可见的早期区间会使用固定显示名。核对同期称呼；现存名称的起年须按其自身史载确定。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -284,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -284,
+        "toYear": 280
+      },
+      "firstRawRow": [
+        -550,
+        "yan"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_baling",
+    "name": "巴陵",
+    "oldFoundedYear": 210,
+    "earliestEventYear": 49,
+    "earliestEventId": "evt_0646",
+    "earliestEventName": "壶头山之战",
+    "newFoundedYear": -219,
+    "reason": "《史记·秦始皇本纪》记始皇二十八年浮江至湘山祠。岳阳地方文史将所述湘山系于君山，距本点十余公里，地望取君山说。",
+    "cityNameByEraNeedsUpdate": true,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方史载",
+    "historicalPlace": "洞庭",
+    "sourceUrl": "https://www.yueyang.gov.cn/yyskl/uploadfiles/202209/20220902143449768.pdf#page=108",
+    "eventSource": "通史 06东汉军事史.txt 第1980—1991行",
+    "earliestEventReferences": [
+      "攻方.出征据点"
+    ],
+    "coordinates": {
+      "lat": 29.35,
+      "lng": 113.13,
+      "region": "JIANGNAN"
+    },
+    "oldFoundedYearComment": "约建安末鲁肃屯巴丘筑城（《三国志·鲁肃传》）",
+    "cityNameByEraFirstEntry": [
+      210,
+      "巴陵"
+    ],
+    "cityNameByEraReview": "新可见的早期区间会使用固定显示名。核对同期称呼；现存名称的起年须按其自身史载确定。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -219,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -219,
+        "toYear": 209
+      },
+      "firstRawRow": [
+        -550,
+        "chuguo"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_kuozhou",
+    "name": "廓州",
+    "oldFoundedYear": 557,
+    "earliestEventYear": 57,
+    "earliestEventId": "evt_0654",
+    "earliestEventName": "允街与允吾烧当羌破军战",
+    "newFoundedYear": 56,
+    "reason": "《后汉书·西羌传》记建武中滇良夺居大小榆谷。57年烧当攻允吾，表以今贵德所在榆谷一带代其出征地，以建武终年56为有界的保守估值，谷地控制起年待考。",
+    "cityNameByEraNeedsUpdate": true,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方年代或地望待复核",
+    "historicalPlace": "榆谷",
+    "sourceUrl": "https://guji.95cx.com/shu/dushifangyujiyao/78",
+    "eventSource": "历代 03汉朝战争史.txt 第8838行；通史 06东汉军事史.txt 第2221行",
+    "earliestEventReferences": [
+      "攻方.出征据点",
+      "攻方.去向"
+    ],
+    "coordinates": {
+      "lat": 36.05,
+      "lng": 101.88,
+      "region": "HEXI"
+    },
+    "oldFoundedYearComment": "廓州",
+    "cityNameByEraFirstEntry": [
+      557,
+      "廓州"
+    ],
+    "cityNameByEraReview": "新可见的早期区间会使用固定显示名。核对同期称呼；现存名称的起年须按其自身史载确定。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": 56,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": 56,
+        "toYear": 280
+      },
+      "firstRawRow": [
+        -550,
+        "panshu"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_baoshan",
+    "name": "永昌",
+    "oldFoundedYear": 1000,
+    "earliestEventYear": 77,
+    "earliestEventId": "evt_0680",
+    "earliestEventName": "博南山讨灭哀牢王类牢之战",
+    "newFoundedYear": 69,
+    "reason": "《后汉书·南蛮西南夷列传》记永平十二年哀牢归附，设哀牢、博南两县，并旧有六县为永昌郡，保山在其核心区域。",
+    "cityNameByEraNeedsUpdate": true,
+    "newGapExposed": true,
+    "exposedRange": [
+      {
+        "fromYear": 69,
+        "toYear": 69,
+        "kind": "panshu",
+        "owner": "panshu",
+        "factionBoundaryYear": null
+      }
+    ],
+    "suggestedOwnerEntries": [
+      {
+        "fromYear": 69,
+        "toYear": 69,
+        "chronicleYear": 68,
+        "factionId": "han_d",
+        "status": "supported",
+        "reason": "《后汉书·南蛮西南夷列传》永平十二年置永昌郡；缺口仅为设郡当年。"
+      }
+    ],
+    "evidenceStatus": "地方史载",
+    "historicalPlace": "永昌",
+    "sourceUrl": "https://www.ynxc.gov.cn/html/2026/whxdfocus_0127/3031858.html",
+    "eventSource": "通史 06东汉军事史.txt 第1303行",
+    "earliestEventReferences": [
+      "所在据点",
+      "攻方.出征据点",
+      "攻方.去向",
+      "守方.出征据点"
+    ],
+    "coordinates": {
+      "lat": 25.11,
+      "lng": 99.16,
+      "region": "BASHU"
+    },
+    "oldFoundedYearComment": "宋代已见云南永昌（保山）",
+    "cityNameByEraFirstEntry": [
+      1000,
+      "永昌"
+    ],
+    "cityNameByEraReview": "新可见的早期区间会使用固定显示名。核对同期称呼；现存名称的起年须按其自身史载确定。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": 69,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": 69,
+        "toYear": 280
+      },
+      "firstRawRow": [
+        -550,
+        "panshu"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": [
+        {
+          "fromYear": 220,
+          "toYear": 220,
+          "kind": "beforeFactionStart",
+          "owner": "shu",
+          "factionBoundaryYear": 221
+        }
+      ]
+    }
+  },
+  {
+    "cityId": "city_baidalik",
+    "name": "拜达里克",
+    "oldFoundedYear": 1200,
+    "earliestEventYear": 89,
+    "earliestEventId": "evt_0691",
+    "earliestEventName": "稽落山之战",
+    "newFoundedYear": 89,
+    "reason": "《后汉书·窦融列传》载窦宪破北匈奴于稽落山；拜达里克为北匈奴出征代理，距表定战场约135 km。",
+    "cityNameByEraNeedsUpdate": false,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "区域代理年份",
+    "historicalPlace": null,
+    "sourceUrl": "https://changxianyi.com/guji/houhanshu/ws-jizhuan-001-050-20261022/volume-025/",
+    "eventSource": "通史 06东汉军事史.txt 第1913—1916行；历代 03汉朝战争史.txt 第9235—9242行",
+    "earliestEventReferences": [
+      "守方.出征据点"
+    ],
+    "coordinates": {
+      "lat": 46.189304,
+      "lng": 99.159851,
+      "region": "STEPPE_IMPERIAL"
+    },
+    "oldFoundedYearComment": "约13世纪初扎布汗河拜达里克牧地",
+    "cityNameByEraFirstEntry": null,
+    "cityNameByEraReview": "无独立年代名行，查询会使用固定显示名。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": 89,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": 89,
+        "toYear": 280
+      },
+      "firstRawRow": [
+        -550,
+        "panshu"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_wubusabo",
+    "name": "乌布萨泊",
+    "oldFoundedYear": 600,
+    "earliestEventYear": 90,
+    "earliestEventId": "new_3_0005",
+    "earliestEventName": "河云北之战",
+    "newFoundedYear": 90,
+    "reason": "《后汉书·南匈奴列传》记九十年在河云北破北单于。此点为大湖盆地出征代理，距表定战场约135 km。",
+    "cityNameByEraNeedsUpdate": false,
+    "newGapExposed": true,
+    "exposedRange": [
+      {
+        "fromYear": 217,
+        "toYear": 280,
+        "kind": "panshu",
+        "owner": "panshu",
+        "factionBoundaryYear": null
+      }
+    ],
+    "suggestedOwnerEntries": [
+      {
+        "fromYear": 217,
+        "toYear": 280,
+        "chronicleYear": 216,
+        "factionId": "xianbei",
+        "status": "candidate",
+        "reason": "北匈奴西迁后，参考《后汉书·鲜卑传》鲜卑入据匈奴故地；乌布苏湖点位是否被西部鲜卑实际控制需查证。"
+      }
+    ],
+    "evidenceStatus": "区域代理年份",
+    "historicalPlace": null,
+    "sourceUrl": null,
+    "eventSource": "通史 06东汉军事史.txt 第1923—1926行",
+    "earliestEventReferences": [
+      "守方.出征据点"
+    ],
+    "coordinates": {
+      "lat": 49.9762,
+      "lng": 92.0929,
+      "region": "STEPPE_FEUDAL"
+    },
+    "oldFoundedYearComment": "约公元600年突厥—黠戛斯时期乌布苏湖（乌布萨泊）大湖盆地游牧营盘（早于唐会昌阿热南控，《新唐书·黠戛斯传》；按规则估算）",
+    "cityNameByEraFirstEntry": null,
+    "cityNameByEraReview": "无独立年代名行，查询会使用固定显示名。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": 90,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": 90,
+        "toYear": 280
+      },
+      "firstRawRow": [
+        -550,
+        "panshu"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": [
+        {
+          "fromYear": 216,
+          "toYear": 280,
+          "kind": "panshu",
+          "owner": "panshu",
+          "factionBoundaryYear": null
+        }
+      ]
+    }
+  },
+  {
+    "cityId": "city_fuhai",
+    "name": "福海",
+    "oldFoundedYear": 1200,
+    "earliestEventYear": 91,
+    "earliestEventId": "evt_0693",
+    "earliestEventName": "金微山之战",
+    "newFoundedYear": 91,
+    "reason": "《后汉书·和帝纪》《窦融列传》载耿夔破北匈奴于金微山，福海是北匈奴一侧的区域出征代理，距表定战场约97 km。",
+    "cityNameByEraNeedsUpdate": false,
+    "newGapExposed": true,
+    "exposedRange": [
+      {
+        "fromYear": 217,
+        "toYear": 280,
+        "kind": "panshu",
+        "owner": "panshu",
+        "factionBoundaryYear": null
+      }
+    ],
+    "suggestedOwnerEntries": [
+      {
+        "fromYear": 217,
+        "toYear": 280,
+        "chronicleYear": 216,
+        "factionId": "xianbei",
+        "status": "candidate",
+        "reason": "《后汉书·鲜卑传》记鲜卑进入匈奴故地，可列阿尔泰西南一线的候选控制者，福海点位的连续控制仍须核实。"
+      }
+    ],
+    "evidenceStatus": "区域代理年份",
+    "historicalPlace": null,
+    "sourceUrl": "https://www.chaziku.com/guwen/houhanshu/5465.html",
+    "eventSource": "通史 06东汉军事史.txt 第1926—1927行",
+    "earliestEventReferences": [
+      "守方.出征据点"
+    ],
+    "coordinates": {
+      "lat": 47.03645,
+      "lng": 87.352295,
+      "region": "STEPPE"
+    },
+    "oldFoundedYearComment": "约13世纪初乃蛮故地乌伦古湖（福海）",
+    "cityNameByEraFirstEntry": null,
+    "cityNameByEraReview": "无独立年代名行，查询会使用固定显示名。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": 91,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": 91,
+        "toYear": 280
+      },
+      "firstRawRow": [
+        -550,
+        "panshu"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": [
+        {
+          "fromYear": 216,
+          "toYear": 280,
+          "kind": "panshu",
+          "owner": "panshu",
+          "factionBoundaryYear": null
+        }
+      ]
+    }
+  },
+  {
+    "cityId": "city_shangdu_nm",
+    "name": "商都",
+    "oldFoundedYear": 1260,
+    "earliestEventYear": 94,
+    "earliestEventId": "evt_0696",
+    "earliestEventName": "涿邪山鲜卑击破逢侯之战",
+    "newFoundedYear": 94,
+    "reason": "《后汉书·南匈奴列传》载逢侯之乱，鲜卑击逢侯于涿邪山。商都仅作漠南鲜卑代理；涿邪山与本点的对应未获确认。",
+    "cityNameByEraNeedsUpdate": false,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "区域代理年份",
+    "historicalPlace": null,
+    "sourceUrl": null,
+    "eventSource": "通史 06东汉军事史.txt 第1932行",
+    "earliestEventReferences": [
+      "攻方.出征据点"
+    ],
+    "coordinates": {
+      "lat": 41.56,
+      "lng": 113.56,
+      "region": "STEPPE"
+    },
+    "oldFoundedYearComment": "商都",
+    "cityNameByEraFirstEntry": null,
+    "cityNameByEraReview": "无独立年代名行，查询会使用固定显示名。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": 94,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": 94,
+        "toYear": 280
+      },
+      "firstRawRow": [
+        -550,
+        "panshu"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_piantouguan",
+    "name": "偏头关",
+    "oldFoundedYear": 1390,
+    "earliestEventYear": 96,
+    "earliestEventId": "evt_0697",
+    "earliestEventName": "固阳之战",
+    "newFoundedYear": 96,
+    "reason": "《后汉书·南匈奴列传》载乌居战降，固阳塞与偏关距离远。本点是事件中汉军出征及去向代理，前推为96仅供兼容。",
+    "cityNameByEraNeedsUpdate": false,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "区域代理年份",
+    "historicalPlace": null,
+    "sourceUrl": null,
+    "eventSource": null,
+    "earliestEventReferences": [
+      "攻方.出征据点",
+      "攻方.去向"
+    ],
+    "coordinates": {
+      "lat": 39.43,
+      "lng": 111.5,
+      "region": "MING"
+    },
+    "oldFoundedYearComment": "BB第3幕：明洪武十三年置关",
+    "cityNameByEraFirstEntry": null,
+    "cityNameByEraReview": "无独立年代名行，查询会使用固定显示名。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": 96,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": 96,
+        "toYear": 280
+      },
+      "firstRawRow": [
+        -550,
+        "baidi"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_lingzhou",
+    "name": "回乐",
+    "oldFoundedYear": 186,
+    "earliestEventYear": 117,
+    "earliestEventId": "evt_0720",
+    "earliestEventName": "富平河曲决战平定先零大乱",
+    "newFoundedYear": -127,
+    "reason": "《史记·匈奴列传》载元朔二年汉复取河南地，《汉书·地理志》列北地郡富平县。以宁夏吴忠、灵武附近的富平故地取前127区域年代，县置年有异说。",
+    "cityNameByEraNeedsUpdate": true,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方年代或地望待复核",
+    "historicalPlace": "富平",
+    "sourceUrl": null,
+    "eventSource": "通史 06东汉军事史.txt 第2074行",
+    "earliestEventReferences": [
+      "所在据点",
+      "攻方.出征据点",
+      "攻方.去向"
+    ],
+    "coordinates": {
+      "lat": 37.998341,
+      "lng": 106.295471,
+      "region": "HEXI"
+    },
+    "oldFoundedYearComment": "按 evt_0788 廉县之战（186）为这一带史书首次提到",
+    "cityNameByEraFirstEntry": [
+      186,
+      "回乐"
+    ],
+    "cityNameByEraReview": "新可见的早期区间会使用固定显示名。核对同期称呼；现存名称的起年须按其自身史载确定。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -127,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -127,
+        "toYear": 185
+      },
+      "firstRawRow": [
+        -550,
+        "yiqu"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_ledu",
+    "name": "浇河",
+    "oldFoundedYear": 450,
+    "earliestEventYear": 126,
+    "earliestEventId": "evt_0729",
+    "earliestEventName": "临洮首阳山大破钟羌之战",
+    "newFoundedYear": -61,
+    "reason": "《汉书·赵充国传》记神爵元年平羌、进驻河关区域。贵德与汉河关地望相关，县治有多说；126年的钟羌出发点为区域代理。",
+    "cityNameByEraNeedsUpdate": true,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方年代或地望待复核",
+    "historicalPlace": "河关",
+    "sourceUrl": null,
+    "eventSource": "通史 06东汉军事史.txt 第2082行",
+    "earliestEventReferences": [
+      "守方.出征据点"
+    ],
+    "coordinates": {
+      "lat": 35.7264,
+      "lng": 101.2061,
+      "region": "HEXI"
+    },
+    "oldFoundedYearComment": "约5世纪吐谷浑据浇河城（贵德，原汉宣帝神爵年破羌地）",
+    "cityNameByEraFirstEntry": [
+      450,
+      "浇河"
+    ],
+    "cityNameByEraReview": "新可见的早期区间会使用固定显示名。核对同期称呼；现存名称的起年须按其自身史载确定。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -61,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -61,
+        "toYear": 280
+      },
+      "firstRawRow": [
+        -550,
+        "panshu"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_xidu",
+    "name": "蓝山",
+    "oldFoundedYear": 1418,
+    "earliestEventYear": 157,
+    "earliestEventId": "evt_0759",
+    "earliestEventName": "九真朱达反叛攻杀县令与倪式阵亡战",
+    "newFoundedYear": -111,
+    "reason": "《汉书·地理志》九真郡为元鼎六年开，辖居风。《后汉书·孝桓帝纪》载157年朱达起事。前111为清化区域建置，居风县治距本点的定位仍待核。",
+    "cityNameByEraNeedsUpdate": false,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方年代或地望待复核",
+    "historicalPlace": "九真",
+    "sourceUrl": null,
+    "eventSource": null,
+    "earliestEventReferences": [
+      "所在据点",
+      "攻方.出征据点"
+    ],
+    "coordinates": {
+      "lat": 19.8,
+      "lng": 105.7833,
+      "region": "VIETNAMESE"
+    },
+    "oldFoundedYearComment": "1418黎利蓝山起义",
+    "cityNameByEraFirstEntry": null,
+    "cityNameByEraReview": "无独立年代名行，查询会使用固定显示名。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -111,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -111,
+        "toYear": 280
+      },
+      "firstRawRow": [
+        -550,
+        "panshu"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_wuchang",
+    "name": "武昌",
+    "oldFoundedYear": 223,
+    "earliestEventYear": 199,
+    "earliestEventId": "evt_0808",
+    "earliestEventName": "沙羡之战",
+    "newFoundedYear": -223,
+    "reason": "《汉书·地理志》列江夏郡沙羡，沙羡有武汉江夏、金口等地望，距库内武昌不足50 km。前223取秦灭楚之后的秦代设置估年，199年战事直接见该县。鄂县与沙羡需分别辨名。",
+    "cityNameByEraNeedsUpdate": true,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方年代或地望待复核",
+    "historicalPlace": "沙羡",
+    "sourceUrl": null,
+    "eventSource": "通史 07三国军事史.txt 第1102行",
+    "earliestEventReferences": [
+      "所在据点",
+      "守方.出征据点",
+      "守方.去向"
+    ],
+    "coordinates": {
+      "lat": 30.53,
+      "lng": 114.32,
+      "region": "JIANGNAN"
+    },
+    "oldFoundedYearComment": "BB第3幕：夏口城223筑；199称鄂县（年代名）",
+    "cityNameByEraFirstEntry": [
+      -199,
+      "鄂县"
+    ],
+    "cityNameByEraReview": "新可见的早期区间会使用固定显示名。核对同期称呼；现存名称的起年须按其自身史载确定。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -223,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -223,
+        "toYear": 222
+      },
+      "firstRawRow": [
+        -550,
+        "chuguo"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": [
+        {
+          "fromYear": 221,
+          "toYear": 221,
+          "kind": "beforeFactionStart",
+          "owner": "sunwu_d",
+          "factionBoundaryYear": 222
+        }
+      ]
+    }
+  },
+  {
+    "cityId": "city_jilishan",
+    "name": "蒺藜山",
+    "oldFoundedYear": 1100,
+    "earliestEventYear": 207,
+    "earliestEventId": "evt_0817",
+    "earliestEventName": "白狼山之战",
+    "newFoundedYear": 207,
+    "reason": "《三国志·魏书·武帝纪》《乌丸鲜卑东夷传》载平乌桓于白狼山。蒺藜山是事件给乌桓配置的方向代理，从207回填不代表史书当年已有该山地名。",
+    "cityNameByEraNeedsUpdate": false,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "区域代理年份",
+    "historicalPlace": null,
+    "sourceUrl": null,
+    "eventSource": "通史 07三国军事史.txt 第1027行",
+    "earliestEventReferences": [
+      "守方.出征据点"
+    ],
+    "coordinates": {
+      "lat": 42.25,
+      "lng": 121.8,
+      "region": "JURCHEN"
+    },
+    "oldFoundedYearComment": "约12世纪初辽蒺藜山（懿州近地）",
+    "cityNameByEraFirstEntry": null,
+    "cityNameByEraReview": "无独立年代名行，查询会使用固定显示名。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": 207,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": 207,
+        "toYear": 280
+      },
+      "firstRawRow": [
+        -550,
+        "panshu"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_qingliuguan",
+    "name": "清流关",
+    "oldFoundedYear": 956,
+    "earliestEventYear": 222,
+    "earliestEventId": "evt_0837b",
+    "earliestEventName": "洞口之战",
+    "newFoundedYear": -221,
+    "reason": "《汉书·地理志》九江郡全椒县，旧志以全椒县起秦。滁州清流关距全椒县城约二三十公里；前221为沿革约年，222年洞口出征点为模型推算。",
+    "cityNameByEraNeedsUpdate": true,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方年代或地望待复核",
+    "historicalPlace": "全椒",
+    "sourceUrl": null,
+    "eventSource": "通史 07三国军事史.txt 第2097行",
+    "earliestEventReferences": [
+      "攻方.出征据点",
+      "攻方.去向"
+    ],
+    "coordinates": {
+      "lat": 32.28,
+      "lng": 118.25,
+      "region": "JIANGNAN"
+    },
+    "oldFoundedYearComment": "按 evt_1597 清流关之战（956）为这一带史书首次提到",
+    "cityNameByEraFirstEntry": [
+      956,
+      "清流关"
+    ],
+    "cityNameByEraReview": "新可见的早期区间会使用固定显示名。核对同期称呼；现存名称的起年须按其自身史载确定。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -221,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -221,
+        "toYear": 280
+      },
+      "firstRawRow": [
+        -550,
+        "wu"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": [
+        {
+          "fromYear": 219,
+          "toYear": 219,
+          "kind": "beforeFactionStart",
+          "owner": "caowei",
+          "factionBoundaryYear": 220
+        }
+      ]
+    }
+  },
+  {
+    "cityId": "city_xinghe",
+    "name": "兴和城",
+    "oldFoundedYear": 552,
+    "earliestEventYear": 233,
+    "earliestEventId": "evt_0848",
+    "earliestEventName": "马城之战",
+    "newFoundedYear": 233,
+    "reason": "《三国志·魏书·乌丸鲜卑东夷传》载鲜卑与魏在马城相战，表定233。兴和是约58 km的出征代理，马城故址与本点的距离接近或超过上限。",
+    "cityNameByEraNeedsUpdate": true,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "区域代理年份",
+    "historicalPlace": null,
+    "sourceUrl": null,
+    "eventSource": "通史 07三国军事史.txt；历代 04三国战争史.txt",
+    "earliestEventReferences": [
+      "攻方.出征据点",
+      "攻方.去向"
+    ],
+    "coordinates": {
+      "lat": 41.15,
+      "lng": 114.7,
+      "region": "STEPPE"
+    },
+    "oldFoundedYearComment": "按 evt_1173 怀荒之战（552）为这一带史书首次提到",
+    "cityNameByEraFirstEntry": [
+      552,
+      "兴和城"
+    ],
+    "cityNameByEraReview": "新可见的早期区间会使用固定显示名。核对同期称呼；现存名称的起年须按其自身史载确定。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": 233,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": 233,
+        "toYear": 280
+      },
+      "firstRawRow": [
+        -550,
+        "panshu"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_jicheng",
+    "name": "棘城",
+    "oldFoundedYear": 283,
+    "earliestEventYear": 237,
+    "earliestEventId": "evt_0850",
+    "earliestEventName": "辽隧之战",
+    "newFoundedYear": -202,
+    "reason": "《汉书·地理志》辽西郡宾徒县有义县一带考订，取汉初沿革约年，不能当棘城建城年；《晋书·慕容廆载记》记慕容氏后徙棘城，位置亦有义县、锦州等说。",
+    "cityNameByEraNeedsUpdate": true,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方年代或地望待复核",
+    "historicalPlace": "宾徒",
+    "sourceUrl": "https://sitereports.nabunken.go.jp/files/attach/38/38475/72494_1_%E6%9D%B1%E3%82%A2%E3%82%B8%E3%82%A2%E8%80%83%E5%8F%A4%E5%AD%A6%E8%AB%96%E5%8F%A2.pdf#page=100",
+    "eventSource": "通史 07三国军事史.txt 第2124行",
+    "earliestEventReferences": [
+      "攻方.出征据点",
+      "攻方.去向"
+    ],
+    "coordinates": {
+      "lat": 41.58,
+      "lng": 121.055,
+      "region": "NORTHEAST"
+    },
+    "oldFoundedYearComment": "约283慕容氏居棘城（前燕早期都城）",
+    "cityNameByEraFirstEntry": [
+      283,
+      "棘城"
+    ],
+    "cityNameByEraReview": "新可见的早期区间会使用固定显示名。核对同期称呼；现存名称的起年须按其自身史载确定。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -202,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -202,
+        "toYear": 280
+      },
+      "firstRawRow": [
+        -550,
+        "panshu"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": [
+        {
+          "fromYear": 219,
+          "toYear": 219,
+          "kind": "beforeFactionStart",
+          "owner": "caowei",
+          "factionBoundaryYear": 220
+        }
+      ]
+    }
+  },
+  {
+    "cityId": "city_salhu",
+    "name": "萨尔浒",
+    "oldFoundedYear": 667,
+    "earliestEventYear": 244,
+    "earliestEventId": "evt_0859",
+    "earliestEventName": "沸流水之战",
+    "newFoundedYear": -82,
+    "reason": "《汉书·地理志》《三国志·魏书·乌丸鲜卑东夷传》载玄菟迁徙。昭帝时西迁新宾一带为一说，后在抚顺一带。取前82作西迁阶段约年，244年的出征实为距战场约127 km的代理。",
+    "cityNameByEraNeedsUpdate": true,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "地方年代或地望待复核",
+    "historicalPlace": "玄菟",
+    "sourceUrl": "https://www.people.com.cn/n1/2018/0511/c419564-29982703.html",
+    "eventSource": "通史 07三国军事史.txt；历代 04三国战争史.txt",
+    "earliestEventReferences": [
+      "攻方.出征据点",
+      "攻方.去向"
+    ],
+    "coordinates": {
+      "lat": 41.841,
+      "lng": 124.046,
+      "region": "MANCHU"
+    },
+    "oldFoundedYearComment": "按 evt_1298 新城围城战（667）为这一带史书首次提到",
+    "cityNameByEraFirstEntry": [
+      667,
+      "萨尔浒"
+    ],
+    "cityNameByEraReview": "新可见的早期区间会使用固定显示名。核对同期称呼；现存名称的起年须按其自身史载确定。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": -82,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": -82,
+        "toYear": 280
+      },
+      "firstRawRow": [
+        -550,
+        "panshu"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  },
+  {
+    "cityId": "city_haiyuan",
+    "name": "海原",
+    "oldFoundedYear": 1098,
+    "earliestEventYear": 270,
+    "earliestEventId": "evt_0884",
+    "earliestEventName": "万斛堆之战",
+    "newFoundedYear": 270,
+    "reason": "万斛堆的研究定位偏秦州西部，库内采用海原，50 km关系存疑。邻近汉代县址亦有异说，270仅作为兼容值，优先复核现有事件坐标。",
+    "cityNameByEraNeedsUpdate": false,
+    "newGapExposed": false,
+    "exposedRange": null,
+    "evidenceStatus": "事件兼容暂定值",
+    "historicalPlace": null,
+    "sourceUrl": "https://spc.jst.go.jp/cad/literatures/download/15361#page=4",
+    "eventSource": "历代 05晋朝战争史.txt 第1207—1209行",
+    "earliestEventReferences": [
+      "所在据点"
+    ],
+    "coordinates": {
+      "lat": 36.45,
+      "lng": 105.75,
+      "region": "HEXI"
+    },
+    "oldFoundedYearComment": "海原＝西夏天都山西安州（元符元年宋取之，《宋史·地理志》）；UU22／BB",
+    "cityNameByEraFirstEntry": null,
+    "cityNameByEraReview": "无独立年代名行，查询会使用固定显示名。",
+    "ownershipAudit": {
+      "auditRange": {
+        "fromYear": 270,
+        "toYear": 280
+      },
+      "newlyVisibleRange": {
+        "fromYear": 270,
+        "toYear": 280
+      },
+      "firstRawRow": [
+        -550,
+        "yiqu"
+      ],
+      "effectiveYearRule": "年表记录于次年春生效；开局前550年首行例外。按年表映射及势力存续起止年（均含）审计，战后结算覆盖另由运行时处理。",
+      "preexistingAnomalies": [],
+      "rowYearInclusiveAnomalies": []
+    }
+  }
+]

@@ -1,4 +1,8 @@
-/** 城内奇观：名城 -> DE 奇观（用于战略城市与战术模式 zoom13 的城市地标）。
+import { getWonderGateYear, isWonderFounded } from './wonderFoundedYears';
+import { CITIES_V2 } from './cities_v2';
+import { WONDER_COORD } from './WonderCoords';
+
+/** 据点挂靠的 DE 奇观（战略坐标与战术城墙内外分别判定）。
  *  映射以建筑和据点的实际关联为先，不为追求素材零闲置而强行错配。
  *     `npx tsx tools/audit-wonder-coverage.mts` 校验。
  *  2026-08-24 全部 42 条按历史逐条核查后定稿 40 条（撤 6 / 加 4）：
@@ -283,4 +287,46 @@ export const CITY_WONDER_EXTRA: Record<string, ExtraWonder[]> = {
  */
 export function hasCityWonder(cityId: string): boolean {
     return cityId in CITY_WONDER || cityId in CITY_WONDER_EXTRA;
+}
+
+/** 战术画面挂靠的史址例外。null 表示项目缺少同址据点，保留战略坐标。 */
+const TACTICAL_WONDER_SITES: Partial<Record<string, string | null>> = {
+    MESO_WONDER_INCAS: 'city_machu_picchu', // 马丘比丘拴日石
+    ASIA_WONDER_JAPANESE: null, // 奈良东大寺，不在京都（UNESCO 870）
+    SLAV_WONDER_LITHUANIANS: null, // 特拉凯湖堡，不在维尔纽斯
+    WEST_WONDER_BRITONS: null, // 奇切斯特大教堂，不在温彻斯特
+    WEST_CASTLE_AGE3: null, // 罗切斯特堡，不在伦敦
+};
+
+const tacticalWonderSites = new Map<string, Array<{ asset: string; lat?: number; lng?: number }>>();
+const registeredWonderSites = [
+    ...Object.entries(CITY_WONDER).map(([cityId, asset]) => ({ cityId, asset, ...WONDER_COORD[asset] })),
+    ...Object.entries(CITY_WONDER_EXTRA).flatMap(([cityId, wonders]) => wonders.map(({ asset, lat, lng }) => (
+        { cityId, asset, lat: lat ?? WONDER_COORD[asset]?.lat, lng: lng ?? WONDER_COORD[asset]?.lng }
+    ))),
+];
+export const CITY_WONDER_ASSETS: ReadonlySet<string> = new Set(registeredWonderSites.map(({ asset }) => asset));
+const cityById = new Map(CITIES_V2.map((city) => [city.id, city]));
+for (const { cityId, asset, lat, lng } of registeredWonderSites) {
+    const site = TACTICAL_WONDER_SITES[asset];
+    if (site === null) continue;
+    const owner = cityById.get(site ?? cityId);
+    if (!owner) continue;
+    if (lat != null && lng != null) {
+        const rad = Math.PI / 180;
+        const deltaLng = ((lng - owner.lng + 540) % 360) - 180;
+        const distance = 6371 * 2 * Math.asin(Math.sqrt(
+            Math.sin((lat - owner.lat) * rad / 2) ** 2
+            + Math.cos(lat * rad) * Math.cos(owner.lat * rad) * Math.sin(deltaLng * rad / 2) ** 2,
+        ));
+        if (distance > 50) continue; // 据点所代表的历史区域之外，不能借近似建筑风格挂靠。
+    }
+    const list = tacticalWonderSites.get(owner.id) ?? [];
+    if (!list.some((item) => item.asset === asset)) list.push({ asset, lat, lng });
+    tacticalWonderSites.set(owner.id, list);
+}
+
+/** 战术奇观仅作城外景观，建成年份照旧。 */
+export function tacticalCityWonders(cityId: string, year: number | null = getWonderGateYear()) {
+    return (tacticalWonderSites.get(cityId) ?? []).filter(({ asset }) => isWonderFounded(asset, year));
 }

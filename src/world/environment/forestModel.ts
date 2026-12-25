@@ -103,12 +103,47 @@ export function landClearingAt(lat: number, lng: number, year: number, elev: num
     return 1 - (1 - used) * (1 - cityClearingAt(lat, lng, elev));
 }
 
+/**
+ * 筑栅可取的木料 0–1（城寨／营地栅栏选材用）：max(这一年实际覆盖, 天然潜在 × 0.5)。
+ * 木料是从周边林地砍来的，开垦只清掉城边那一圈，所以不能只看当年覆盖（实测黑斯廷斯 1066 覆盖 0.33、条顿堡 9 年 0.19，
+ * 而两处都是林区）。掩膜未载入返回 null。
+ */
+export function timberAvailabilityAt(lat: number, lng: number, year: number): number | null {
+    const potential = forestPotentialAt(lat, lng);
+    if (potential === null) return null;
+    return Math.max(forestCoverAt(lat, lng, year) ?? 0, potential * 0.5);
+}
+
 /** 实际森林程度 0–1 = 潜在 × (1 − 开垦)；掩膜未载入返回 null */
 export function forestCoverAt(lat: number, lng: number, year: number, elev: number | null = null): number | null {
     const potential = forestPotentialAt(lat, lng);
     if (potential === null) return null;
     if (potential <= 0) return 0;
     return potential * (1 - landClearingAt(lat, lng, year, elev));
+}
+
+/** 林线高度（米）：高过它不长树 */
+export function treeLineAt(lat: number, lng?: number): number {
+    const absLat = Math.abs(lat);
+    if (lng !== undefined) {
+        // 青藏高原、横断山脉、祁连山、贺兰山（25°~40.5°N, 74°~107°E）
+        if (lng >= 74 && lng <= 107 && absLat >= 25 && absLat <= 40.5) {
+            return 4100;
+        }
+        // 天山山脉与帕米尔北缘（40.5°~45.2°N, 70°~96°E）：雪岭云杉林线约 2850~2900m
+        if (lng >= 70 && lng <= 96 && absLat > 40.5 && absLat <= 45.2) {
+            return 2900;
+        }
+        // 阿尔泰山、杭爱山、肯特山等内陆大陆性山脉（45.2°~52.5°N, 84°~115°E）：林线约 2450m
+        if (lng >= 84 && lng <= 115 && absLat > 45.2 && absLat <= 52.5) {
+            return 2450;
+        }
+    }
+    if (absLat < 30) return 3800;
+    if (absLat < 44) return 2600;
+    if (absLat < 54) return 2150; // 阿尔卑斯山、欧洲高地
+    if (absLat < 64) return 1400;
+    return 600;
 }
 
 /** 战略图「成片森林」门槛：实际森林程度低于此值的显示为开阔农耕 / 草地（农林混杂不画成林海） */

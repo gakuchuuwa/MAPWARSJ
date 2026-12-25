@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 
-$outDir = 'C:\MAPWARSJ\public\SUCAI\STRONGHOLD_RESOURCES'
+$outDir = 'D:\MAPWARSJ\public\SUCAI\STRONGHOLD_RESOURCES'
 if (-not (Test-Path $outDir)) {
     New-Item -ItemType Directory -Force -Path $outDir | Out-Null
 }

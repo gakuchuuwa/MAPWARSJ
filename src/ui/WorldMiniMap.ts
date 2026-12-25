@@ -1,4 +1,6 @@
 import L from 'leaflet';
+import { WorldAtlas, type AtlasCity } from './WorldAtlas';
+import type { AtlasClock } from './WorldAtlasTimeline';
 import { GridSystem } from '../systems/GridSystem';
 import { HISTORICAL_FACTION_COLORS } from '../data/HistoricalFactionColors';
 import { isBlankRebelFaction } from '../data/RebelFaction';
@@ -113,6 +115,7 @@ export function computeContrastColor(hex: string): string {
 }
 
 export class WorldMiniMap {
+    private atlas?: WorldAtlas;
     private root: HTMLDivElement;
     private body: HTMLDivElement;
     private levelEl: HTMLSpanElement;
@@ -218,19 +221,20 @@ export class WorldMiniMap {
          * 🔴 [2026-10-09 主人令] 增加 type（城型定圈）与 factionId（势力归属）供小地图独立圈地。
          * 不传时不画（与加此参数前行为一致）。
          */
-        private readonly getCityMarks?: () => { id: string; lat: number; lng: number; color: string; type?: CityType; factionId?: string }[],
+        private readonly getCityMarks?: (atlas?: boolean) => AtlasCity[],
         /**
          * 🔴 [2026-10-29 主人令「势力色和行军路线色为反差色」]
          * 当前宿主军团/玩家所在势力颜色（用于动态计算行军路线的反差色，避免红势力与红路线重叠看不清）。
          */
         private readonly getHostFactionColor?: () => string | null,
+        private readonly clock?: AtlasClock,
     ) {
         this.injectStyle();
         this.root = document.createElement('div');
         this.root.className = 'world-minimap';
         this.root.innerHTML = `
             <div class="wm-head">
-                <span class="wm-title">🌍 世界</span>
+                <button type="button" class="wm-title" aria-haspopup="dialog" title="打开世界地图">世界地图 ↗</button>
                 <span class="wm-zoom">
                     <button class="wm-btn wm-minus" title="缩小">−</button>
                     <span class="wm-level"></span>
@@ -249,6 +253,7 @@ export class WorldMiniMap {
         this.toggleBtn = this.root.querySelector('.wm-toggle') as HTMLButtonElement;
         this.trailBtn = this.root.querySelector('.wm-trail') as HTMLButtonElement;
         this.colorBtn = this.root.querySelector('.wm-color') as HTMLButtonElement;
+        this.root.querySelector('.wm-title')!.addEventListener('click', () => this.openAtlas());
 
         this.mini = L.map(this.body, {
             zoomControl: false,
@@ -520,8 +525,19 @@ export class WorldMiniMap {
         this.mini.setView([c.lat, c.lng], zoom, { animate: false });
     }
 
+    openAtlas(eventId?: string): void {
+        if (this.isTactical()) return;
+        this.atlas ??= new WorldAtlas(this.mainMap, BASE_URL, this.releaseCamera,
+            () => this.getCityMarks?.(true) ?? [], this.getPlayerPos, this.clock);
+        this.atlas.open(eventId);
+    }
+
     private tick(): void {
         const hide = this.isTactical();
+        if (this.atlas?.isOpen) {
+            if (hide) this.atlas.close();
+            else this.atlas.refresh();
+        }
         if (hide) {
             if (!this.wasHidden) {
                 this.wasHidden = true;
@@ -841,6 +857,7 @@ export class WorldMiniMap {
     }
 
     public destroy(): void {
+        this.atlas?.destroy();
         window.clearInterval(this.timer);
         for (const poly of this.territoryPolygons.values()) poly.remove();
         this.territoryPolygons.clear();
@@ -876,7 +893,11 @@ export class WorldMiniMap {
                 display: flex; align-items: center; gap: 6px; height: 24px; padding: 0 6px;
                 font-size: 12px; font-weight: 700;
             }
-            .world-minimap .wm-title { flex: 1; color: #f5d77a; }
+            .world-minimap .wm-title {
+                flex: 1; white-space: nowrap; color: #ffe1a3; cursor: pointer; font: inherit;
+                padding: 0 6px; height: 20px; background: #46331c; border: 1px solid #9b753c; border-radius: 3px;
+            }
+            .world-minimap .wm-title:hover { background: #725022; color: #fff6db; }
             .world-minimap .wm-zoom { display: flex; align-items: center; gap: 4px; }
             .world-minimap .wm-level { min-width: 20px; text-align: center; color: #f5e6c8; }
             .world-minimap .wm-btn {

@@ -13,7 +13,7 @@
 """
 import json, os, re, sys, collections
 
-ROOT = r'C:\MAPWARSJ'
+ROOT = r'D:\MAPWARSJ'
 DEFAULT_XLSX = os.path.join(ROOT, 'docs', '战争编年史（纯史实重写）', '战争编年史_双段播报总表_2026-11-12.xlsx')
 INDEX = os.path.join(ROOT, 'scratch', '_chr', 'index.json')
 OVERRIDES = os.path.join(ROOT, 'tools', 'chronicle', 'overrides.json')

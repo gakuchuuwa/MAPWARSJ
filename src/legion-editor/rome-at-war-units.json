@@ -1,0 +1,848 @@
+{
+  "civilizations": [
+    {
+      "id": "armenians",
+      "name": "亚美尼亚"
+    },
+    {
+      "id": "athenians",
+      "name": "雅典"
+    },
+    {
+      "id": "iceni",
+      "name": "不列颠人"
+    },
+    {
+      "id": "carthaginians",
+      "name": "迦太基"
+    },
+    {
+      "id": "cretans",
+      "name": "克里特"
+    },
+    {
+      "id": "dacians",
+      "name": "达契亚"
+    },
+    {
+      "id": "egyptians",
+      "name": "埃及"
+    },
+    {
+      "id": "gauls",
+      "name": "高卢"
+    },
+    {
+      "id": "germani",
+      "name": "日耳曼人"
+    },
+    {
+      "id": "goths",
+      "name": "哥特人"
+    },
+    {
+      "id": "huns",
+      "name": "匈人"
+    },
+    {
+      "id": "iberians",
+      "name": "伊比利亚人"
+    },
+    {
+      "id": "illyrians",
+      "name": "伊利里亚人"
+    },
+    {
+      "id": "judeans",
+      "name": "犹地亚"
+    },
+    {
+      "id": "macedonians",
+      "name": "马其顿"
+    },
+    {
+      "id": "nubians",
+      "name": "努比亚"
+    },
+    {
+      "id": "numidians",
+      "name": "努米底亚"
+    },
+    {
+      "id": "parthians",
+      "name": "帕提亚"
+    },
+    {
+      "id": "persians",
+      "name": "波斯"
+    },
+    {
+      "id": "phoenicians",
+      "name": "腓尼基"
+    },
+    {
+      "id": "picts",
+      "name": "皮克特人"
+    },
+    {
+      "id": "pontus",
+      "name": "本都"
+    },
+    {
+      "id": "roman-empire",
+      "name": "罗马帝国"
+    },
+    {
+      "id": "roman-republic",
+      "name": "罗马共和国"
+    },
+    {
+      "id": "scythians",
+      "name": "斯基泰人"
+    },
+    {
+      "id": "seleucids",
+      "name": "塞琉古"
+    },
+    {
+      "id": "spartans",
+      "name": "斯巴达"
+    },
+    {
+      "id": "syracusans",
+      "name": "叙拉古"
+    },
+    {
+      "id": "thracians",
+      "name": "色雷斯"
+    },
+    {
+      "id": "nanda",
+      "name": "难陀"
+    },
+    {
+      "id": "mauryans",
+      "name": "孔雀"
+    },
+    {
+      "id": "kushan",
+      "name": "贵霜"
+    },
+    {
+      "id": "gupta",
+      "name": "笈多"
+    },
+    {
+      "id": "han",
+      "name": "汉"
+    }
+  ],
+  "units": [
+    {
+      "id": "amazigh",
+      "name": "阿马齐格骑兵",
+      "category": "cavalry",
+      "source": "u_cav_amazigh_idleA_x2.smx",
+      "img": "/rome-at-war/units/amazigh.webp",
+      "civilizationIds": [
+        "carthaginians",
+        "numidians"
+      ]
+    },
+    {
+      "id": "amazigh_raider",
+      "name": "阿马齐格突袭骑兵",
+      "category": "cavalry",
+      "source": "u_cav_amazigh_raider_idleA_x2.smx",
+      "img": "/rome-at-war/units/amazigh_raider.webp",
+      "civilizationIds": [
+        "numidians"
+      ]
+    },
+    {
+      "id": "ambaxtoi",
+      "name": "高卢扈从",
+      "category": "infantry",
+      "source": "u_inf_ambaxtoi_idleA_x2.smx",
+      "img": "/rome-at-war/units/ambaxtoi.webp",
+      "civilizationIds": [
+        "gauls"
+      ]
+    },
+    {
+      "id": "argyraspides",
+      "name": "银盾兵",
+      "category": "infantry",
+      "source": "u_inf_argyraspides_idleA_x2.smx",
+      "img": "/rome-at-war/units/argyraspides.webp",
+      "civilizationIds": [
+        "macedonians"
+      ]
+    },
+    {
+      "id": "auxiliary_cavalry",
+      "name": "辅助骑兵",
+      "category": "cavalry",
+      "source": "u_cav_auxiliary_cavalry_idleA_x2.sld",
+      "img": "/rome-at-war/units/auxiliary_cavalry.webp",
+      "civilizationIds": [
+        "armenians",
+        "carthaginians",
+        "dacians",
+        "gauls",
+        "germani",
+        "goths",
+        "huns",
+        "iberians",
+        "numidians",
+        "parthians",
+        "persians",
+        "picts",
+        "pontus",
+        "roman-empire",
+        "scythians",
+        "thracians"
+      ]
+    },
+    {
+      "id": "ayrudzi_melee",
+      "name": "亚美尼亚骑兵（近战）",
+      "category": "cavalry",
+      "source": "u_cav_ayrudzi_melee_idleA_x2.smx",
+      "img": "/rome-at-war/units/ayrudzi_melee.webp",
+      "civilizationIds": [
+        "armenians"
+      ]
+    },
+    {
+      "id": "ayrudzi_ranged",
+      "name": "亚美尼亚骑兵（远程）",
+      "category": "cavalry",
+      "source": "u_cav_ayrudzi_ranged_idleA_x2.smx",
+      "img": "/rome-at-war/units/ayrudzi_ranged.webp",
+      "civilizationIds": []
+    },
+    {
+      "id": "balearic_slinger",
+      "name": "巴利阿里投石兵",
+      "category": "ranged",
+      "source": "u_arc_balearic_slinger_idleA_x2.sld",
+      "img": "/rome-at-war/units/balearic_slinger.webp",
+      "civilizationIds": [
+        "carthaginians",
+        "phoenicians"
+      ]
+    },
+    {
+      "id": "barbarian_auxiliary_spearman",
+      "name": "蛮族辅助矛兵",
+      "category": "infantry",
+      "source": "u_inf_barbarian_auxiliary_spearman_idleA_x2.smx",
+      "img": "/rome-at-war/units/barbarian_auxiliary_spearman.webp",
+      "civilizationIds": [
+        "gauls",
+        "germani",
+        "goths",
+        "huns",
+        "iberians",
+        "picts",
+        "scythians"
+      ]
+    },
+    {
+      "id": "barbarian_short_swordsman",
+      "name": "蛮族短剑兵",
+      "category": "infantry",
+      "source": "u_inf_barbarian_short_swordsman_idleA_x2.sld",
+      "img": "/rome-at-war/units/barbarian_short_swordsman.webp",
+      "civilizationIds": [
+        "iceni",
+        "gauls",
+        "germani",
+        "goths",
+        "huns",
+        "iberians",
+        "picts",
+        "scythians"
+      ]
+    },
+    {
+      "id": "bowman",
+      "name": "弓箭手",
+      "category": "ranged",
+      "source": "u_arc_bowman_idleA_x2.sld",
+      "img": "/rome-at-war/units/bowman.webp",
+      "civilizationIds": [
+        "armenians",
+        "athenians",
+        "iceni",
+        "carthaginians",
+        "cretans",
+        "dacians",
+        "egyptians",
+        "gauls",
+        "germani",
+        "goths",
+        "huns",
+        "iberians",
+        "illyrians",
+        "judeans",
+        "macedonians",
+        "nubians",
+        "numidians",
+        "parthians",
+        "persians",
+        "phoenicians",
+        "picts",
+        "pontus",
+        "roman-empire",
+        "roman-republic",
+        "scythians",
+        "seleucids",
+        "spartans",
+        "syracusans",
+        "thracians",
+        "nanda",
+        "mauryans",
+        "kushan",
+        "gupta",
+        "han"
+      ]
+    },
+    {
+      "id": "caetratus",
+      "name": "伊比利亚小盾兵",
+      "category": "infantry",
+      "source": "u_inf_caetratus_idleA_x2.smx",
+      "img": "/rome-at-war/units/caetratus.webp",
+      "civilizationIds": [
+        "iberians"
+      ]
+    },
+    {
+      "id": "catapult",
+      "name": "投石机",
+      "category": "siege",
+      "source": "u_sie_catapult_idleA_x1.sld",
+      "img": "/rome-at-war/units/catapult.webp",
+      "civilizationIds": [
+        "athenians",
+        "carthaginians",
+        "dacians",
+        "gauls",
+        "illyrians",
+        "macedonians",
+        "numidians",
+        "parthians",
+        "phoenicians",
+        "roman-empire",
+        "roman-republic",
+        "seleucids",
+        "syracusans",
+        "kushan",
+        "gupta",
+        "han"
+      ]
+    },
+    {
+      "id": "chariot",
+      "name": "战车",
+      "category": "cavalry",
+      "source": "u_cav_chariot_idleA_x2.sld",
+      "img": "/rome-at-war/units/chariot.webp",
+      "civilizationIds": [
+        "egyptians",
+        "nubians",
+        "persians",
+        "pontus",
+        "seleucids"
+      ]
+    },
+    {
+      "id": "chariot_archer",
+      "name": "战车弓手",
+      "category": "cavalry",
+      "source": "u_cav_chariot_archer_idleA_x2.sld",
+      "img": "/rome-at-war/units/chariot_archer.webp",
+      "civilizationIds": [
+        "egyptians",
+        "nubians"
+      ]
+    },
+    {
+      "id": "composite_bowman",
+      "name": "复合弓手",
+      "category": "ranged",
+      "source": "u_arc_composite_bowman_idleA_x2.sld",
+      "img": "/rome-at-war/units/composite_bowman.webp",
+      "civilizationIds": [
+        "armenians",
+        "athenians",
+        "iceni",
+        "carthaginians",
+        "cretans",
+        "egyptians",
+        "illyrians",
+        "judeans",
+        "macedonians",
+        "nubians",
+        "persians",
+        "phoenicians",
+        "roman-republic",
+        "scythians",
+        "mauryans",
+        "gupta"
+      ]
+    },
+    {
+      "id": "construction_palintonon",
+      "name": "帕林托农弩炮（组装）",
+      "category": "siege",
+      "source": "u_sie_construction_palintonon_x1.smx",
+      "img": "/rome-at-war/units/construction_palintonon.webp",
+      "civilizationIds": []
+    },
+    {
+      "id": "elite_chariot",
+      "name": "精锐战车",
+      "category": "cavalry",
+      "source": "u_cav_elite_chariot_idleA_x2.sld",
+      "img": "/rome-at-war/units/elite_chariot.webp",
+      "civilizationIds": [
+        "egyptians",
+        "nubians",
+        "persians",
+        "pontus"
+      ]
+    },
+    {
+      "id": "greek_broad_swordsman",
+      "name": "希腊阔剑兵",
+      "category": "infantry",
+      "source": "u_inf_greek_broad_swordsman_idleA_x2.sld",
+      "img": "/rome-at-war/units/greek_broad_swordsman.webp",
+      "civilizationIds": [
+        "armenians",
+        "athenians",
+        "carthaginians",
+        "cretans",
+        "dacians",
+        "egyptians",
+        "illyrians",
+        "judeans",
+        "macedonians",
+        "nubians",
+        "numidians",
+        "parthians",
+        "persians",
+        "phoenicians",
+        "pontus",
+        "roman-empire",
+        "roman-republic",
+        "seleucids",
+        "spartans",
+        "syracusans",
+        "thracians"
+      ]
+    },
+    {
+      "id": "greek_cavalryman",
+      "name": "希腊骑兵",
+      "category": "cavalry",
+      "source": "u_cav_greek_cavalryman_idleA_x2.sld",
+      "img": "/rome-at-war/units/greek_cavalryman.webp",
+      "civilizationIds": [
+        "athenians",
+        "carthaginians",
+        "cretans",
+        "dacians",
+        "illyrians",
+        "judeans",
+        "macedonians",
+        "numidians",
+        "phoenicians",
+        "pontus",
+        "roman-empire",
+        "roman-republic",
+        "seleucids",
+        "spartans",
+        "syracusans",
+        "thracians"
+      ]
+    },
+    {
+      "id": "greek_champion",
+      "name": "希腊冠军剑士",
+      "category": "infantry",
+      "source": "u_inf_greek_champion_idleA_x2.sld",
+      "img": "/rome-at-war/units/greek_champion.webp",
+      "civilizationIds": [
+        "athenians",
+        "cretans",
+        "dacians",
+        "illyrians",
+        "phoenicians",
+        "spartans",
+        "thracians"
+      ]
+    },
+    {
+      "id": "greek_heavy_cavalryman",
+      "name": "希腊重骑兵",
+      "category": "cavalry",
+      "source": "u_cav_greek_heavy_cavalryman_idleA_x2.sld",
+      "img": "/rome-at-war/units/greek_heavy_cavalryman.webp",
+      "civilizationIds": [
+        "carthaginians",
+        "cretans",
+        "dacians",
+        "illyrians",
+        "judeans",
+        "macedonians",
+        "numidians",
+        "phoenicians",
+        "pontus",
+        "roman-empire",
+        "roman-republic",
+        "seleucids",
+        "spartans",
+        "syracusans",
+        "thracians"
+      ]
+    },
+    {
+      "id": "greek_imperial_cavalryman",
+      "name": "希腊帝国骑兵",
+      "category": "cavalry",
+      "source": "u_cav_greek_imperial_cavalryman_idleA_x2.sld",
+      "img": "/rome-at-war/units/greek_imperial_cavalryman.webp",
+      "civilizationIds": [
+        "carthaginians",
+        "macedonians",
+        "roman-republic",
+        "seleucids"
+      ]
+    },
+    {
+      "id": "greek_long_swordsman",
+      "name": "希腊长剑兵",
+      "category": "infantry",
+      "source": "u_inf_greek_long_swordsman_idleA_x2.sld",
+      "img": "/rome-at-war/units/greek_long_swordsman.webp",
+      "civilizationIds": [
+        "athenians",
+        "carthaginians",
+        "cretans",
+        "dacians",
+        "illyrians",
+        "judeans",
+        "macedonians",
+        "phoenicians",
+        "pontus",
+        "roman-empire",
+        "roman-republic",
+        "seleucids",
+        "spartans",
+        "syracusans",
+        "thracians"
+      ]
+    },
+    {
+      "id": "greek_short_swordsman",
+      "name": "希腊短剑兵",
+      "category": "infantry",
+      "source": "u_inf_greek_short_swordsman_idleA_x2.sld",
+      "img": "/rome-at-war/units/greek_short_swordsman.webp",
+      "civilizationIds": [
+        "athenians",
+        "carthaginians",
+        "cretans",
+        "dacians",
+        "illyrians",
+        "judeans",
+        "macedonians",
+        "phoenicians",
+        "pontus",
+        "roman-empire",
+        "roman-republic",
+        "seleucids",
+        "spartans",
+        "syracusans",
+        "thracians",
+        "nanda",
+        "mauryans",
+        "kushan",
+        "gupta",
+        "han"
+      ]
+    },
+    {
+      "id": "hippeus",
+      "name": "希腊骑士（步战）",
+      "category": "infantry",
+      "source": "u_inf_hippeus_idleA_x2.smx",
+      "img": "/rome-at-war/units/hippeus.webp",
+      "civilizationIds": [
+        "spartans"
+      ]
+    },
+    {
+      "id": "hoplite",
+      "name": "希腊重装步兵",
+      "category": "infantry",
+      "source": "u_inf_hoplite_idleA_x2.sld",
+      "img": "/rome-at-war/units/hoplite.webp",
+      "civilizationIds": [
+        "athenians",
+        "carthaginians",
+        "cretans",
+        "dacians",
+        "illyrians",
+        "judeans",
+        "macedonians",
+        "phoenicians",
+        "pontus",
+        "seleucids",
+        "spartans",
+        "syracusans",
+        "thracians",
+        "kushan"
+      ]
+    },
+    {
+      "id": "immortal",
+      "name": "波斯不死军",
+      "category": "infantry",
+      "source": "u_inf_immortal_idleA_x2.smx",
+      "img": "/rome-at-war/units/immortal.webp",
+      "civilizationIds": [
+        "macedonians",
+        "persians"
+      ]
+    },
+    {
+      "id": "improved_bowman",
+      "name": "强化弓箭手",
+      "category": "ranged",
+      "source": "u_arc_improved_bowman_idleA_x2.sld",
+      "img": "/rome-at-war/units/improved_bowman.webp",
+      "civilizationIds": [
+        "armenians",
+        "athenians",
+        "iceni",
+        "carthaginians",
+        "cretans",
+        "dacians",
+        "egyptians",
+        "gauls",
+        "germani",
+        "goths",
+        "huns",
+        "illyrians",
+        "judeans",
+        "macedonians",
+        "nubians",
+        "numidians",
+        "parthians",
+        "persians",
+        "phoenicians",
+        "picts",
+        "pontus",
+        "roman-empire",
+        "roman-republic",
+        "scythians",
+        "seleucids",
+        "spartans",
+        "syracusans",
+        "thracians",
+        "nanda",
+        "mauryans",
+        "kushan",
+        "gupta",
+        "han"
+      ]
+    },
+    {
+      "id": "legionary_melee",
+      "name": "罗马军团步兵（近战）",
+      "category": "infantry",
+      "source": "u_inf_legionary_melee_idleA_x2.smx",
+      "img": "/rome-at-war/units/legionary_melee.webp",
+      "civilizationIds": []
+    },
+    {
+      "id": "legionary_ranged",
+      "name": "罗马军团步兵（投枪）",
+      "category": "infantry",
+      "source": "u_inf_legionary_ranged_idleA_x2.smx",
+      "img": "/rome-at-war/units/legionary_ranged.webp",
+      "civilizationIds": [
+        "armenians",
+        "gauls",
+        "roman-empire",
+        "roman-republic"
+      ]
+    },
+    {
+      "id": "medjay_warrior",
+      "name": "麦德贾武士",
+      "category": "infantry",
+      "source": "u_inf_medjay_warrior_idleA_x2.smx",
+      "img": "/rome-at-war/units/medjay_warrior.webp",
+      "civilizationIds": [
+        "egyptians",
+        "macedonians"
+      ]
+    },
+    {
+      "id": "oxybeles",
+      "name": "扭力弩炮",
+      "category": "siege",
+      "source": "u_sie_oxybeles_idleA_x2.smx",
+      "img": "/rome-at-war/units/oxybeles.webp",
+      "civilizationIds": [
+        "syracusans"
+      ]
+    },
+    {
+      "id": "packed_palintonon",
+      "name": "帕林托农弩炮（折叠）",
+      "category": "siege",
+      "source": "u_sie_packed_palintonon_idleA_x1.smx",
+      "img": "/rome-at-war/units/packed_palintonon.webp",
+      "civilizationIds": [
+        "armenians",
+        "athenians",
+        "iceni",
+        "carthaginians",
+        "cretans",
+        "dacians",
+        "egyptians",
+        "gauls",
+        "germani",
+        "goths",
+        "huns",
+        "iberians",
+        "illyrians",
+        "judeans",
+        "macedonians",
+        "nubians",
+        "numidians",
+        "parthians",
+        "persians",
+        "phoenicians",
+        "picts",
+        "pontus",
+        "roman-empire",
+        "roman-republic",
+        "scythians",
+        "seleucids",
+        "spartans",
+        "syracusans",
+        "thracians",
+        "nanda",
+        "mauryans",
+        "kushan",
+        "gupta",
+        "han"
+      ]
+    },
+    {
+      "id": "persian_short_swordsman",
+      "name": "波斯短剑兵",
+      "category": "infantry",
+      "source": "u_inf_persian_short_swordsman_idleA_x2.sld",
+      "img": "/rome-at-war/units/persian_short_swordsman.webp",
+      "civilizationIds": [
+        "armenians",
+        "egyptians",
+        "nubians",
+        "numidians",
+        "parthians",
+        "persians"
+      ]
+    },
+    {
+      "id": "praetorian_guard",
+      "name": "罗马禁卫军",
+      "category": "infantry",
+      "source": "u_inf_praetorian_guard_idleA_x2.smx",
+      "img": "/rome-at-war/units/praetorian_guard.webp",
+      "civilizationIds": [
+        "roman-republic"
+      ]
+    },
+    {
+      "id": "praetorian_prefect",
+      "name": "罗马禁卫长官",
+      "category": "cavalry",
+      "source": "u_cav_praetorian_prefect_idleA_x2.smx",
+      "img": "/rome-at-war/units/praetorian_prefect.webp",
+      "civilizationIds": [
+        "roman-empire"
+      ]
+    },
+    {
+      "id": "rking_west",
+      "name": "罗马君主",
+      "category": "hero",
+      "source": "u_Rking_west_idleA_x2.smx",
+      "img": "/rome-at-war/units/rking_west.webp",
+      "civilizationIds": []
+    },
+    {
+      "id": "roman_auxiliary_spearman",
+      "name": "罗马辅助矛兵",
+      "category": "infantry",
+      "source": "u_inf_roman_auxiliary_spearman_idleA_x2.smx",
+      "img": "/rome-at-war/units/roman_auxiliary_spearman.webp",
+      "civilizationIds": [
+        "armenians",
+        "roman-empire",
+        "roman-republic"
+      ]
+    },
+    {
+      "id": "roman_champion",
+      "name": "罗马冠军剑士",
+      "category": "infantry",
+      "source": "u_inf_roman_champion_idleA_x2.smx",
+      "img": "/rome-at-war/units/roman_champion.webp",
+      "civilizationIds": [
+        "carthaginians",
+        "roman-empire",
+        "roman-republic"
+      ]
+    },
+    {
+      "id": "roman_elite_skirmisher",
+      "name": "罗马精锐投矛兵",
+      "category": "ranged",
+      "source": "u_arc_roman_elite_skirmisher_idleA_x2.smx",
+      "img": "/rome-at-war/units/roman_elite_skirmisher.webp",
+      "civilizationIds": [
+        "roman-empire",
+        "roman-republic"
+      ]
+    },
+    {
+      "id": "taxiarch",
+      "name": "雅典步兵指挥官",
+      "category": "infantry",
+      "source": "u_inf_taxiarch_idleA_x2.smx",
+      "img": "/rome-at-war/units/taxiarch.webp",
+      "civilizationIds": [
+        "athenians",
+        "macedonians"
+      ]
+    },
+    {
+      "id": "unpacked_palintonon",
+      "name": "帕林托农弩炮（展开）",
+      "category": "siege",
+      "source": "u_sie_unpacked_palintonon_idleA_x1.smx",
+      "img": "/rome-at-war/units/unpacked_palintonon.webp",
+      "civilizationIds": []
+    }
+  ]
+}

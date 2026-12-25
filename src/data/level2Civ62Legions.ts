@@ -61,7 +61,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         slots: [
             { type: 'elite_hoplite', count: 3 },
             { type: 'elite_strategos', count: 4 },
-            { type: 'cretan_archer', count: 2 },
+            { type: 'priestess', count: 2 },
         ],
     },
     {
@@ -132,7 +132,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         castleId: 'FRAN_CASTLE_AGE3', castleName: '法兰克 卢瓦尔河双圆塔石堡',
         formationMode: 'balance_yoke',
         shipId: 'GALLEY',
-        commanderUnit: 'hero_lorddegraville',
+        commanderUnit: 'hero_theodoricthegoth',
         slots: [
             { type: 'longswordsman', count: 4 },
             { type: 'knight', count: 2 },
@@ -345,10 +345,10 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         castleId: 'CHIN_CASTLE_AGE3', castleName: '中原 北方华北汉唐城楼',
         formationMode: 'balance_yoke',
         shipId: 'LOU_CHUAN',
-        commanderUnit: 'hero_guanyu',
+        commanderUnit: 'hero_sunce',
         slots: [
             { type: 'elite_fire_lancer', count: 4 },
-            { type: 'hei_kuang_heavy', count: 2 },
+            { type: 'hei_kuang', count: 2 },
             { type: 'elite_chukonu', count: 3 },
         ],
     },
@@ -362,7 +362,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         castleId: 'CHIN_CASTLE_AGE3', castleName: '中原 北方华北汉唐城楼',
         formationMode: 'echelon',
         shipId: 'DRAGON_SHIP',
-        commanderUnit: 'hero_guanyu',
+        commanderUnit: 'hero_lubu',
         slots: [
             { type: 'elite_fire_lancer', count: 4 },
             { type: 'elite_fire_archer', count: 3 },
@@ -604,7 +604,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         slots: [
             { type: 'tiger_rider', count: 2 },
             { type: 'chukonu', count: 4 },
-            { type: 'xianbei_raider', count: 3 },
+            { type: 'antiquity_heavy_cavalry_archer', count: 3 },
         ],
     },
     // ── 河西 · 封建时代 · 封建时代河西军团　（本次新建）────────────────
@@ -677,7 +677,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         slots: [
             { type: 'antiquity_spearman', count: 4 },
             { type: 'antiquity_skirmisher', count: 3 },
-            { type: 'xianbei_raider', count: 2 },
+            { type: 'kipchak', count: 2 },
         ],
     },
     // ── 白山黑水 · 封建时代 · 封建时代渤海军团　（本次新建）────────────────
@@ -692,7 +692,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         shipId: 'GALLEY',
         commanderUnit: 'hero_subotai',
         slots: [
-            { type: 'jian_swordman_unshielded', count: 4 },
+            { type: 'liao_dao', count: 4 },
             { type: 'hei_kuang_heavy', count: 2 },
             { type: 'recurve_bowman', count: 3 },
         ],
@@ -705,13 +705,13 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         name: '城堡时代女真军团', civ: '白山黑水', age: 'castle', deStyle: 'ASIA', region: 'NORTHEAST' as RegionType,
         buildingStyle: 'NORTHEAST',
         castleId: 'JURC_CASTLE_AGE3', castleName: '东北 会宁府上京双檐角楼',
-        formationMode: 'triangle',
+        formationMode: 'balance_yoke',
         shipId: 'LOU_CHUAN',
         commanderUnit: 'hero_kotyankhan',
         slots: [
-            { type: 'steppe_lancer', count: 2 },
-            { type: 'elite_iron_pagoda', count: 3 },
-            { type: 'kipchak', count: 4 },
+            { type: 'elite_liao_dao', count: 4 },
+            { type: 'elite_iron_pagoda', count: 2 },
+            { type: 'kipchak', count: 3 },
         ],
     },
     // ── 白山黑水 · 帝国时代 · 帝国时代八旗军团　（三级升二级）────────────────
@@ -722,13 +722,13 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         name: '帝国时代八旗军团', civ: '白山黑水', age: 'imperial', deStyle: 'ASIA', region: 'NORTHEAST' as RegionType,
         buildingStyle: 'NORTHEAST',
         castleId: 'JURC_CASTLE_AGE3', castleName: '东北 会宁府上京双檐角楼',
-        formationMode: 'triangle',
+        formationMode: 'crane_wing',
         shipId: 'GALLEON',
         commanderUnit: 'hero_tamerlane',
         slots: [
-            { type: 'elite_steppe_lancer', count: 2 },
-            { type: 'iron_pagoda', count: 3 },
-            { type: 'cav_archer_heavy', count: 4 },
+            { type: 'iron_pagoda', count: 2 },
+            { type: 'elite_fire_archer', count: 4 },
+            { type: 'cav_archer_heavy', count: 3 },
         ],
     },
 
@@ -974,7 +974,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         shipId: 'CANNON_GALLEON',
         commanderUnit: 'hero_siegfried',
         slots: [
-            { type: 'champion', count: 4 },
+            { type: 'elite_teutonic_knight', count: 4 },
             { type: 'paladin', count: 3 },
             { type: 'hand_cannoneer', count: 2 },
         ],
@@ -1345,7 +1345,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         shipId: 'HEAVY_LEMBOS',
         commanderUnit: 'hero_alaric',   // 🔴 [2026-10-19 主人令「古典军团的必须套用古典时代的英雄和精英兵」] 原 hero_ataulf（主将队须为古典时代的英雄或精英兵）
         slots: [
-            { type: 'huskarl', count: 4 },
+            { type: 'rhomphaia_warrior', count: 4 },
             { type: 'shock_cavalry', count: 2 },
             { type: 'bowman', count: 3 },
         ],
@@ -1363,43 +1363,10 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         commanderUnit: 'hero_ataulf',
         slots: [
             { type: 'elite_huskarl', count: 4 },
-            { type: 'light_cavalry', count: 2 },
+            { type: 'knight', count: 2 },
             { type: 'elite_skirmisher', count: 3 },
         ],
     },
-    // ── 哥特 · 城堡时代 · 城堡时代伊比利亚军团　（本次新建）────────────────
-    //    评级：（未标评级）｜核心兵种：重步兵、远程（重弩）为主
-    //    描述正文（主人原文，一字未改）：（曼古普卡勒崖城；克里米亚喀斯特悬崖城堡主楼、绝壁洞穴修道院防御网；依山雕凿石堡连环重弩防御、高耸石壁双手斩马重斧、孤守抗击异教围攻死士）
-    //    英雄队（第 10 队·主将队）：hero_alaric / hero_ataulf　— 按 248 主将表取，不进三排兵种编制
-    {
-        name: '城堡时代伊比利亚军团', civ: '哥特', age: 'castle', deStyle: 'WEST', region: 'GOTHS' as RegionType,
-        buildingStyle: 'GOTHS',
-        castleId: 'GOTH_CASTLE_AGE3', castleName: '哥特 早期蛮族石砌据点',
-        formationMode: 'balance_yoke',
-        shipId: 'WAR_GALLEY',
-        commanderUnit: 'hero_theodoricthegoth',
-        slots: [
-            { type: 'huskarl', count: 4 },
-            { type: 'cavalier', count: 2 },
-            { type: 'cav_archer_heavy', count: 3 },
-        ],
-    },
-    // ── 哥特 · 帝国时代 · 帝国时代伊比利亚军团 🔴 [2026-11-09 主人令「67 个文化×4 个时代，除非此时代没有政权和武将，不然就要补上」]（托莱多等哥特风格据点的帝国时代：西班牙帝国）
-    //    🔴 2026-11-09 主人定编制：冠军剑士4｜标枪轻骑3｜火枪手2（echelon），主将队 斯福尔扎
-    {
-        name: '帝国时代伊比利亚军团', civ: '哥特', age: 'imperial', deStyle: 'WEST', region: 'GOTHS' as RegionType,
-        buildingStyle: 'GOTHS',
-        castleId: 'GOTH_CASTLE_AGE3', castleName: '哥特 早期蛮族石砌据点',
-        formationMode: 'echelon',
-        shipId: 'WAR_GALLEY',
-        commanderUnit: 'hero_sforza',
-        slots: [
-            { type: 'champion', count: 4 },
-            { type: 'genitour', count: 3 },
-            { type: 'hand_cannoneer', count: 2 },
-        ],
-    },
-
     // ═══════════════════════════════════════════════════════════════════
     // 萨克森　四时代二级军团（古典 / 封建 / 城堡 / 帝国）—— 2026-10-16 主人令建立（第二批·西欧与北欧）
     // ═══════════════════════════════════════════════════════════════════
@@ -1486,21 +1453,6 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
             { type: 'varangian_guard', count: 4 },
             { type: 'throwing_axeman', count: 3 },
             { type: 'elite_varangian_jarl', count: 2 },
-        ],
-    },
-    // ── 诺夫哥罗德 · 帝国时代 · 帝国时代北境长斧军团　（2026-10-25 恢复：阿普拉克辛 为带名将）────────────────
-    // 🔴 [2026-10-26 主人令「看样子，不要看名字」「请修复」] 1500 年后西北罗斯：主将维京斧兵样→东欧暗甲金盾骑将样；维京骑将→东欧斧盾重骑
-    {
-        name: '帝国时代北境长斧军团', civ: '瓦良格', age: 'imperial', deStyle: 'WEST', region: 'VARANGIANS' as RegionType,
-        buildingStyle: 'VARANGIANS',
-        castleId: 'VARA_CASTLE_AGE3', castleName: '瓦良格 诺斯山形屋顶要塞',
-        formationMode: 'echelon',
-        shipId: 'CATAPULT_GALLEON',
-        commanderUnit: 'hero_vladdracula',
-        slots: [
-            { type: 'elite_varangian_guard', count: 4 },
-            { type: 'boyar', count: 3 },
-            { type: 'hand_cannoneer', count: 2 },
         ],
     },
     // ═══════════════════════════════════════════════════════════════════
@@ -1597,24 +1549,6 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
 
     // ═══════════════════════════════════════════════════════════════════
     // 拜占庭　四时代二级军团（古典 / 封建 / 城堡 / 帝国）—— 2026-10-16 主人令建立（第三批·东南欧＋东北欧）
-    // ── 拜占庭 · 帝国时代 · 帝国时代伊斯坦布尔军团　（2026-10-25 恢复：科贾·穆萨帕夏 为带名将）────────────────
-    //    🔴 [2026-10-26 主人令「名字、编制、主将全不对，如果样子也不对的话，请替换」] 1500 年后博斯普鲁斯已是奥斯曼伊斯坦布尔：
-    //       原名「帝国时代东正教军团」；按兵模样子换：火枪手(西欧火枪手样)→奥斯曼皇家亲兵(白袍高帽火枪)、
-    //       欧洲重装长枪兵(西欧雇佣长枪样)→穆斯林东方剑士(黄袍尖盔圆盾)、骑士高级(西欧板甲骑士样)→萨瓦尔(弯刀圆盾披甲马)、
-    //       主将巴西琉斯(拜占庭步兵样)→冷酷者塞利姆(兵模 SAVAR，奥斯曼骑将样)。
-    {
-        name: '帝国时代伊斯坦布尔军团', civ: '拜占庭', age: 'imperial', deStyle: 'EAST', region: 'BYZANTINE' as RegionType,
-        buildingStyle: 'BYZANTINE',
-        castleId: 'BYZA_CASTLE_AGE3', castleName: '拜占庭 君士坦丁堡石砌要塞',
-        formationMode: 'echelon',
-        shipId: 'GALLEON',
-        commanderUnit: 'hero_selimthegrim',
-        slots: [
-            { type: 'eastern_swordsman', count: 4 },
-            { type: 'savar', count: 3 },
-            { type: 'royal_janissary', count: 2 },
-        ],
-    },
     // ═══════════════════════════════════════════════════════════════════
     // ── 拜占庭 · 古典时代 · 古典时代东罗马军团　（本次新建）────────────────
     //    评级：（未标评级）｜核心兵种：重步兵为主
@@ -1873,7 +1807,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         castleId: 'POLE_CASTLE_AGE3', castleName: '波兰 马尔堡红砖条顿古堡',
         formationMode: 'echelon',
         shipId: 'GALLEON',
-        commanderUnit: 'hero_vytautasthegreat',
+        commanderUnit: 'hero_zawiszatheblack',
         slots: [
             { type: 'obuch', count: 4 },
             { type: 'winged_hussar', count: 3 },
@@ -1954,26 +1888,6 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
     // ═══════════════════════════════════════════════════════════════════
     // 马扎尔　四时代二级军团（古典 / 封建 / 城堡 / 帝国）—— 2026-10-16 主人令建立（第三批·东南欧＋东北欧）
     // ═══════════════════════════════════════════════════════════════════
-    // ── 马扎尔 · 古典时代 · 古典时代潘诺尼亚巡境军团　（本次新建）────────────────
-    //    评级：（未标评级）｜核心兵种：重步兵为主
-    //    描述正文（主人原文，一字未改）：（阿昆库姆/布达佩斯；阿昆库姆露天剧场、多瑙河石砌界墙哨堡；罗马边境重装标枪步兵、重型卵形盾防御方阵、多瑙河浅滩巡逻水陆大阵）
-    //    英雄队（第 10 队·主将队）：hero_attila / hero_cumanchief / hero_belaiv　— 按 248 主将表取，不进三排兵种编制
-    {
-        name: '古典时代潘诺尼亚巡境军团', civ: '马扎尔', age: 'antiquity', deStyle: 'SLAV', region: 'MAGYAR' as RegionType,
-        buildingStyle: 'MAGYAR',
-        castleId: 'MAGY_CASTLE_AGE3', castleName: '马扎尔 布达佩斯多瑙河石堡',
-        formationMode: 'triangle',
-        // 🔴 [2026-10-26 主人令「未被套用的船只套给符合历史的军团」] DEMO_RAFT → ELITE_LEMBOS（希腊旗舰伦博斯重装）：
-        //    伦博斯（lembus）与其后身利伯尼亚快船源出伊利里亚—亚得里亚海域，罗马潘诺尼亚舰队（Classis Pannonica）
-        //    在多瑙河巡防即以此类快船为主力，正合本军团「多瑙河浅滩巡逻水陆大阵」。爆破筏仍有 30 余支军团使用。
-        shipId: 'ELITE_LEMBOS',
-        commanderUnit: 'hero_dmitryofmoscow',   // 🔴 [2026-10-19 主人令「古典军团的必须套用古典时代的英雄和精英兵」] 原 hero_attila（主将队须为古典时代的英雄或精英兵）
-        slots: [
-            { type: 'antiquity_light_cavalry', count: 2 },
-            { type: 'lancer', count: 3 },
-            { type: 'antiquity_cavalry_archer', count: 4 },
-        ],
-    },
     // ── 马扎尔 · 封建时代 · 封建时代马扎尔军团　（本次新建）────────────────
     //    评级：（未标评级）｜核心兵种：骑射为主
     //    描述正文（主人原文，一字未改）：（埃斯泰尔戈姆、塞克什白堡；埃斯泰尔戈姆早期皇家石堡罗曼式拱门、阿尔帕德帐幕营地；双曲复合角弓风暴、大马士革弯刀轻骑穿插、平定潘诺尼亚掠夺大阵）
@@ -1984,7 +1898,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         castleId: 'MAGY_CASTLE_AGE3', castleName: '马扎尔 布达佩斯多瑙河石堡',
         formationMode: 'crane_wing',
         shipId: 'DEMO_RAFT',
-        commanderUnit: 'hero_attila',
+        commanderUnit: 'hero_robertguiscard',
         slots: [
             { type: 'raider', count: 2 },
             { type: 'recurve_bowman', count: 4 },
@@ -2157,24 +2071,6 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
     // ═══════════════════════════════════════════════════════════════════
     // 保加利亚　四时代二级军团（古典 / 封建 / 城堡 / 帝国）—— 2026-10-16 主人令建立（第三批·东南欧＋东北欧）
     // ═══════════════════════════════════════════════════════════════════
-    // ── 保加利亚 · 古典时代 · 古典时代巴尔干军团　（本次新建）────────────────
-    //    评级：（未标评级）｜核心兵种：步兵为主
-    //    描述正文（主人原文，一字未改）：（普罗夫迪夫、赛尔迪卡/索非亚；普罗夫迪夫罗马大剧场、大理石列柱广场与石槽排水渠；恐怖双手双刃逆刃长刀（Rhomphaia）、月牙形轻木小盾（Pelte）、多瑙河南岸山地伏击撕裂方阵）
-    //    英雄队（第 10 队·主将队）：hero_ivaylo / hero_ivaylofoot / hero_tsarkonstantin　— 按 248 主将表取，不进三排兵种编制
-    // 🔴 [2026-10-26 主人令「确保所有兵模都被套用在二级、三级军团」·按兵模样子] 色雷斯长刃斩手（古典色雷斯弯刃圆盾样）改用普通款，精锐款仍在古典色雷斯军团
-    {
-        name: '古典时代巴尔干军团', civ: '保加利亚', age: 'antiquity', deStyle: 'SLAV', region: 'BULGARIANS' as RegionType,
-        buildingStyle: 'BULGARIANS',
-        castleId: 'BULG_CASTLE_AGE3', castleName: '保加利亚 普雷斯拉夫圆顶城堡',
-        formationMode: 'balance_yoke',
-        shipId: 'BIREME',
-        commanderUnit: 'hero_macedonian_commander',   // 🔴 [2026-10-19 主人令「古典军团的必须套用古典时代的英雄和精英兵」] 原 hero_ivaylofoot（主将队须为古典时代的英雄或精英兵）
-        slots: [
-            { type: 'rhomphaia_warrior', count: 4 },
-            { type: 'elite_peltast', count: 2 },
-            { type: 'thracian_peltast', count: 3 },
-        ],
-    },
     // ── 保加利亚 · 封建时代 · 封建时代保加利亚军团　（本次新建）────────────────
     //    评级：【精锐】｜核心兵种：重骑兵、骑射为主
     //    描述正文（主人原文，一字未改）：（普利斯卡、普利斯拉夫；普利斯卡大罗曼式石砖巴西利卡、圆顶黄金教堂遗址、双层巨石坚固城墙；波亚尔（Bolyar）贵族人马具装重锁甲骑兵、双曲复合角弓风暴、普利斯卡山谷大破拜占庭铁血战阵）
@@ -2241,7 +2137,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         castleId: 'MEDI_CASTLE_AGE3', castleName: '地中海/意大利 威尼斯总督红顶宫',
         formationMode: 'balance_yoke',
         shipId: 'ONAGER_SHIP',
-        commanderUnit: 'envoy',
+        commanderUnit: 'hero_aristides',
         slots: [
             { type: 'levy', count: 4 },
             { type: 'equites', count: 2 },
@@ -2548,7 +2444,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         castleId: 'PORT_CASTLE_AGE3', castleName: '葡萄牙 贝伦塔大西洋海堡',
         formationMode: 'balance_yoke',
         shipId: 'HERO_VASCODAGAMA',
-        commanderUnit: 'hero_elcidcampeador',
+        commanderUnit: 'hero_johnthefearless',
         // 🔴 [2026-10-16 主人令·撤回] 「相邻时代军团 2 档」是我自造规则，无效 → 2 档恢复欧洲游侠高级。
         //    风琴炮基础档改放新建三级军团「帝国时代葡萄牙风琴军团」3 档。
         slots: [
@@ -2637,21 +2533,6 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
 
     // ═══════════════════════════════════════════════════════════════════
     // 匈人　四时代二级军团（古典）—— 2026-10-16 主人令建立（第四批·地中海＋中东＋中亚＋印度）
-    // ── 匈人 · 城堡时代 · 城堡时代匈牙利军团　（2026-10-25 恢复：匈雅提 为带名将，据点由贝尔格莱德改塞格德·匈人文化区）────────────────
-    // 🔴 [2026-10-26 主人令「看样子，不要看名字」「请修复」] 主将草原弯刀骑兵样→西欧骑士样（匈牙利王国）
-    {
-        name: '城堡时代匈牙利军团', civ: '匈人', age: 'castle', deStyle: 'CEAS', region: 'HUNS' as RegionType,
-        buildingStyle: 'HUNS',
-        castleId: 'HUNS_CASTLE_AGE3', castleName: '匈人 蒂萨河草原土垒营堡',
-        formationMode: 'triangle',
-        shipId: 'WAR_GALLEY',
-        commanderUnit: 'hero_zawiszatheblack',
-        slots: [
-            { type: 'hussar', count: 2 },
-            { type: 'knight', count: 3 },
-            { type: 'cav_archer_heavy', count: 4 },
-        ],
-    },
     // ═══════════════════════════════════════════════════════════════════
     // ── 匈人 · 封建时代 · 封建时代潘诺尼亚军团　（本次新建）────────────────
     //    评级：（未标评级）｜核心兵种：骑射、步骑混编
@@ -2667,22 +2548,6 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
             { type: 'tarkan', count: 2 },
             { type: 'cav_archer', count: 3 },
             { type: 'cav_archer_heavy', count: 4 },
-        ],
-    },
-    // ── 匈人 · 帝国时代 · 帝国时代多瑙河军团　（本次新建）────────────────
-    //    评级：（未标评级）｜核心兵种：火枪、重步兵、骑兵
-    //    描述正文（按史＋依据）：（布达、塞格德；奥斯曼—哈布斯堡边防要塞；火绳枪齐射、重装步兵冲击、骑兵侧击）
-    {
-        name: '帝国时代多瑙河军团', civ: '匈人', age: 'imperial', deStyle: 'CEAS', region: 'HUNS' as RegionType,
-        buildingStyle: 'HUNS',
-        castleId: 'HUNS_CASTLE_AGE3', castleName: '匈奴/匈人 简易木石混合要塞',
-        formationMode: 'echelon',
-        shipId: 'GALLEON',
-        commanderUnit: 'hero_tristan',
-                slots: [
-            { type: 'heavy_pikeman', count: 4 },
-            { type: 'magyar_huszar', count: 3 },
-            { type: 'hand_cannoneer', count: 2 },
         ],
     },
     // ── 匈人 · 古典时代 · 古典时代匈人军团　（本次新建）────────────────
@@ -4160,7 +4025,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         castleId: 'PERSIAN_CASTLE_AGE3', castleName: '阿契美尼德 波斯波利斯万国门石台',
         formationMode: 'balance_yoke',
         shipId: 'WAR_GALLEY',
-        commanderUnit: 'hero_shahismail',
+        commanderUnit: 'hero_selimthegrim',
         slots: [
             { type: 'ghulam', count: 4 },
             { type: 'imperial_cavalry', count: 2 },
@@ -4214,19 +4079,6 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
     //    描述正文（主人原文，一字未改）：（雅典卫城、底比斯；雅典卫城山门法兰克巨石高耸要塞角楼、卫城条石方砖防卫石堞；全套欧式重型骑士板条锁甲、双手阔刃破甲重剑、十字军山巅卫城居高临下封锁大阵）
     //    英雄队（第 10 队·主将队）：hero_aristagoras / hero_aristides / hero_themistocles_hoplite　— 按 248 主将表取，不进三排兵种编制
     {
-        name: '封建时代阿提卡军团', civ: '雅典', age: 'feudal', deStyle: 'GREEK', region: 'ATHENIANS' as RegionType,
-        buildingStyle: 'ATHENIANS',
-        castleId: 'ATHENIANS_CASTLE_AGE3', castleName: '雅典 卫城多立克柱廊卫堡',
-        formationMode: 'fish_scale',
-        shipId: 'BIREME',
-        commanderUnit: 'hero_aristides',
-        slots: [
-            { type: 'sacred_band', count: 3 },
-            { type: 'strategos', count: 4 },
-            { type: 'priestess', count: 2 },
-        ],
-    },
-    {
         name: '城堡时代雅典公国军团', civ: '雅典', age: 'castle', deStyle: 'GREEK', region: 'ATHENIANS' as RegionType,
         buildingStyle: 'ATHENIANS',
         castleId: 'ATHENIANS_CASTLE_AGE3', castleName: '雅典 卫城多立克柱廊卫堡',
@@ -4242,21 +4094,6 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
 
     // ═══════════════════════════════════════════════════════════════════
     // 斯巴达　四时代二级军团（古典 / 封建 / 城堡 / 帝国）—— 2026-10-16 主人令建立（第七批·希腊＋色雷斯＋三级自建风格）
-    // ── 斯巴达 · 封建时代 · 封建时代拉科尼亚军团　（2026-10-25 恢复：巴希尔 为带名将）────────────────
-    // 🔴 [2026-10-26 主人令「看样子，不要看名字」「请修复」] 476–1050 拜占庭伯罗奔尼撒：主将古典希腊骑兵样→晚期罗马重骑样；古典斯巴达兵→长矛兵、具装重骑
-    {
-        name: '封建时代拉科尼亚军团', civ: '斯巴达', age: 'feudal', deStyle: 'GREEK', region: 'SPARTANS' as RegionType,
-        buildingStyle: 'SPARTANS',
-        castleId: 'SPARTANS_CASTLE_AGE3', castleName: '斯巴达 泰格特斯山青石重垒',
-        formationMode: 'balance_yoke',
-        shipId: 'DROMON',
-        commanderUnit: 'hero_belisarius',
-        slots: [
-            { type: 'spearman', count: 4 },
-            { type: 'cataphract', count: 2 },
-            { type: 'recurve_bowman', count: 3 },
-        ],
-    },
     // ═══════════════════════════════════════════════════════════════════
     // ── 斯巴达 · 古典时代 · 古典时代斯巴达军团　（同名已在二级（重复→替换保留））────────────────
     //    评级：【精锐】｜核心兵种：重步兵为主
@@ -4299,21 +4136,6 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
 
     // ═══════════════════════════════════════════════════════════════════
     // 马其顿　四时代二级军团（古典 / 封建 / 城堡 / 帝国）—— 2026-10-16 主人令建立（第七批·希腊＋色雷斯＋三级自建风格）
-    // ── 马其顿 · 封建时代 · 封建时代拜占庭马其顿军团　（2026-10-25 恢复：彼得德良 为带名将）────────────────
-    // 🔴 [2026-10-26 主人令「看样子，不要看名字」「请修复」] 476–1050：超长萨里萨方阵兵、希腊化骑兵→中世纪盾矛步兵、具装重骑
-    {
-        name: '封建时代塞萨洛尼基军团', civ: '马其顿', age: 'feudal', deStyle: 'GREEK', region: 'MACEDONIAN' as RegionType,
-        buildingStyle: 'MACEDONIAN',
-        castleId: 'MACEDONIAN_CASTLE_AGE3', castleName: '马其顿 佩拉要塞重石堡',
-        formationMode: 'balance_yoke',
-        shipId: 'DROMON',
-        commanderUnit: 'hero_theblackprince',
-        slots: [
-            { type: 'elite_guardsman', count: 4 },
-            { type: 'cataphract', count: 2 },
-            { type: 'recurve_bowman', count: 3 },
-        ],
-    },
     // ── 马其顿 · 城堡时代 · 城堡时代瓦尔达尔军团　（2026-10-25 恢复：杜尚 为带名将）────────────────
     // 🔴 [2026-10-26 主人令「看样子，不要看名字」「请修复」] 主将 PALADIN 西欧板甲骑士样→拜占庭圆盾长矛步兵样
     {
@@ -4329,20 +4151,6 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
             { type: 'composite_bowman', count: 3 },
         ],
     },
-    // ── 马其顿 · 帝国时代 · 帝国时代马其顿军团　（2026-10-25 恢复：代尔切夫 为带名将）────────────────
-    {
-        name: '帝国时代塞拉尼克军团', civ: '马其顿', age: 'imperial', deStyle: 'GREEK', region: 'MACEDONIAN' as RegionType,
-        buildingStyle: 'MACEDONIAN',
-        castleId: 'MACEDONIAN_CASTLE_AGE3', castleName: '马其顿 佩拉要塞重石堡',
-        formationMode: 'echelon',
-        shipId: 'GALLEON',
-        commanderUnit: 'hero_mustafapasha',
-                slots: [
-            { type: 'halberdier', count: 4 },
-            { type: 'cav_archer_heavy', count: 3 },
-            { type: 'janissary', count: 2 },
-        ],
-    },
     // ═══════════════════════════════════════════════════════════════════
     // ── 马其顿 · 古典时代 · 古典时代马其顿军团　（同名已在二级（重复→替换保留））────────────────
     //    评级：【精锐】｜核心兵种：长枪步兵、重骑兵为主
@@ -4352,50 +4160,6 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
 
     // ═══════════════════════════════════════════════════════════════════
     // 色雷斯　四时代二级军团（古典 / 封建 / 城堡 / 帝国）—— 2026-10-16 主人令建立（第七批·希腊＋色雷斯＋三级自建风格）
-    // ── 色雷斯 · 封建时代 · 封建时代阿德里安堡军团　（2026-10-25 恢复：维塔利安 为带名将）────────────────
-    // 🔴 [2026-10-26 主人令「看样子，不要看名字」「请修复」] 476–1050 拜占庭色雷斯：主将古典色雷斯骑将样→晚期罗马重骑样；古典弯刃斩手/轻盾投矛→中世纪盾矛步兵、锁甲弓手、具装重骑
-    {
-        name: '封建时代阿德里安堡军团', civ: '色雷斯', age: 'feudal', deStyle: 'GREEK', region: 'THRACIAN' as RegionType,
-        buildingStyle: 'THRACIAN',
-        castleId: 'THRACE_CASTLE_AGE3', castleName: '色雷斯 阿德里安堡要塞',
-        formationMode: 'balance_yoke',
-        shipId: 'DROMON',
-        commanderUnit: 'hero_robertguiscard',
-        slots: [
-            { type: 'elite_guardsman', count: 4 },
-            { type: 'cataphract', count: 2 },
-            { type: 'laminated_bowman', count: 3 },
-        ],
-    },
-    // ── 色雷斯 · 城堡时代 · 城堡时代罗多彼军团　（2026-10-25 恢复：布拉纳斯 为带名将）────────────────
-    // 🔴 [2026-10-26 主人令「看样子，不要看名字」「请修复」] 主将 PALADIN 西欧板甲骑士样→拜占庭圆盾长矛步兵样
-    {
-        name: '城堡时代罗多彼军团', civ: '色雷斯', age: 'castle', deStyle: 'GREEK', region: 'THRACIAN' as RegionType,
-        buildingStyle: 'THRACIAN',
-        castleId: 'THRACE_CASTLE_AGE3', castleName: '色雷斯 阿德里安堡要塞',
-        formationMode: 'balance_yoke',
-        shipId: 'WAR_GALLEY',
-        commanderUnit: 'hero_basileus',
-                slots: [
-            { type: 'obuch', count: 4 },
-            { type: 'konnik', count: 2 },
-            { type: 'gastraphetes', count: 3 },
-        ],
-    },
-    // ── 色雷斯 · 帝国时代 · 帝国时代鲁米利亚军团　（2026-10-25 恢复：卡拉·费兹 为带名将）────────────────
-    {
-        name: '帝国时代鲁米利亚军团', civ: '色雷斯', age: 'imperial', deStyle: 'GREEK', region: 'THRACIAN' as RegionType,
-        buildingStyle: 'THRACIAN',
-        castleId: 'THRACE_CASTLE_AGE3', castleName: '色雷斯 阿德里安堡要塞',
-        formationMode: 'balance_yoke',
-        shipId: 'GALLEON',
-        commanderUnit: 'hero_johnthefearless',
-                slots: [
-            { type: 'elite_rhomphaia_warrior', count: 4 },
-            { type: 'savar', count: 2 },
-            { type: 'recurve_bowman', count: 3 },
-        ],
-    },
     // ═══════════════════════════════════════════════════════════════════
     // ── 色雷斯 · 古典时代 · 古典时代色雷斯军团　（同名已在二级（重复→替换保留））────────────────
     //    评级：【精锐】｜核心兵种：轻步兵、远程（标枪）为主
@@ -4564,8 +4328,8 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         commanderUnit: 'hero_ibrahimlodi',   // 🔴 [2026-10-19 主人令「古典军团的必须套用古典时代的英雄和精英兵」] 原 hero_kotyankhan（主将队须为古典时代的英雄或精英兵）
         slots: [
             { type: 'elite_tiger_cavalry', count: 2 },
-            { type: 'antiquity_cavalry_archer', count: 3 },
-            { type: 'xianbei_raider', count: 4 },
+            { type: 'xianbei_raider', count: 3 },
+            { type: 'antiquity_cavalry_archer', count: 4 },
         ],
     },
     // ── 漠南 · 封建时代 · 封建时代漠南军团　（本次新建）────────────────
@@ -4622,20 +4386,6 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
 
     // ═══════════════════════════════════════════════════════════════════
     // 爱奥尼亚　四时代二级军团（古典 / 封建 / 城堡 / 帝国）—— 2026-10-16 主人令建立（第七批·希腊＋色雷斯＋三级自建风格）
-    // ── 爱奥尼亚 · 封建时代 · 封建时代爱琴军团　（2026-10-25 恢复：阿加利阿诺斯 为带名将）────────────────
-    {
-        name: '封建时代爱琴军团', civ: '希腊', age: 'feudal', deStyle: 'GREEK', region: 'GREECE' as RegionType,
-        buildingStyle: 'GREECE',
-        castleId: 'GREEK_CASTLE_AGE3', castleName: '爱奥尼亚 希腊古典通用要塞',
-        formationMode: 'balance_yoke',
-        shipId: 'DROMON',
-        commanderUnit: 'hero_basileus',
-        slots: [
-            { type: 'ekdromos', count: 4 },
-            { type: 'greek_noble_cavalry', count: 2 },
-            { type: 'recurve_bowman', count: 3 },
-        ],
-    },
     // ═══════════════════════════════════════════════════════════════════
     // ── 爱奥尼亚 · 古典时代 · 古典时代爱奥尼亚军团　（本次新建）────────────────
     //    评级：【精锐】｜核心兵种：重步兵、骑兵为主
@@ -4682,8 +4432,8 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         shipId: 'FAST_FIRE_SHIP',
         commanderUnit: 'hero_mordred',
         slots: [
-            { type: 'heavy_pikeman', count: 4 },
-            { type: 'cataphract', count: 2 },
+            { type: 'ekdromos', count: 4 },
+            { type: 'greek_noble_cavalry', count: 2 },
             { type: 'recurve_bowman', count: 3 },
         ],
     },

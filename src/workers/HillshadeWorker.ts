@@ -7,6 +7,9 @@ import { buildWaterMask, isDefectGrayTile } from '../world/land-sea/WaterMask';
 import { createTerrainMaterial, getMaterialBytes, type TerrainMaterial, type TerrainRuleTexture } from '../map/StrategicTerrainMaterial';
 import type { RiverSegmentsMessage } from '../map/RiverStripData';
 import { STRATEGIC_WATER_PALETTE } from '../map/StrategicWaterMaterial';
+import { eraseModernReservoirs, loadModernReservoirs } from '../map/modernReservoirs';
+import { fieldWeight, paintFieldTile, type FieldTile } from '../map/PaintedFields';
+import { loadPaintedAssets, PAINTED_PAD, preparePaintedTile, setPaintedRoadSegments, stampPaintedTrees, type PaintedTile, type RoadSegmentsMessage } from '../map/PaintedTerrain';
 import { NILE_ALLUVIAL_POLYGONS, NILE_VALLEY_EXP_BOUNDS, type NileAlluvialPolygon } from '../data/HistoricalRegions';
 import {
     applyFourSeasonsToPixelFast,
@@ -109,14 +112,17 @@ async function loadDemFloat32(z: number, x: number, y: number): Promise<Float32A
         //    开局一次派几十块瓦片、每块再取 8 块邻块，网络一挤就有请求撞上 4 秒超时；
         //    缺一块邻块整块瓦片就退回旧版光照，且被图层缓存，地图上留下一块边界笔直的「平」方块
         //    （实测马其顿 zoom 9：953 次请求中断 4 次，对应 4 处方块，scratch/terrain_ab/verify_game.mjs）。
-        let resp: Response;
-        try {
-            resp = await fetch(url, { mode: 'cors', signal: AbortSignal.timeout(4000) });
-        } catch (err) {
-            if ((err as Error)?.name !== 'TimeoutError') throw err;
-            resp = await fetch(url, { mode: 'cors', signal: AbortSignal.timeout(10000) });
+        let resp: Response | null = null;
+        const timeouts = [5000, 9000, 12000];
+        for (let attempt = 0; attempt < timeouts.length; attempt++) {
+            try {
+                resp = await fetch(url, { mode: 'cors', signal: AbortSignal.timeout(timeouts[attempt]) });
+                if (resp.ok || resp.status < 500) break;
+            } catch (err) {
+                if (attempt === timeouts.length - 1 || (err as Error)?.name !== 'TimeoutError') throw err;
+            }
         }
-        if (!resp.ok) return null;
+        if (!resp || !resp.ok) return null;
         const blob = await resp.blob();
         const bitmap = await createImageBitmap(blob);
         const canvas = new OffscreenCanvas(256, 256);
@@ -236,6 +242,10 @@ export interface HillshadeRequest {
     terraceExp?: boolean;
     /** 文明6风格暖金斜阳+冷蓝幽谷+高饱和色温试验 */
     civ6LightExp?: boolean;
+    /** 写实山林地貌（src/map/PaintedTerrain.ts），只在浮雕瓦片上生效 */
+    paintedTerrain?: boolean;
+    /** 森林按哪一年的开垦算（负数 = 公元前） */
+    forestYear?: number;
     modeVersion?: number;
 }
 
@@ -458,7 +468,15 @@ async function synthesizeDemFromCoarser(z: number, x: number, y: number): Promis
             break;
         }
     }
-    // 2. 若内存无父级，则拉取 COARSE_Z(6) 粗高程（1 块覆盖 z=9 的 64 块瓦片，极易命中且体积小）
+    // 2. 若内存无父级，优先拉取近邻父级 (z-2) 保留地形轮廓，最后再退回 COARSE_Z(6)
+    if (!ancDem) {
+        const tryMidZ = Math.max(COARSE_Z, z - 2);
+        if (tryMidZ > COARSE_Z) {
+            const ms = 2 ** (z - tryMidZ);
+            ancDem = await fetchDemFloat32(tryMidZ, Math.floor(normX / ms), Math.floor(y / ms));
+            if (ancDem) ancZ = tryMidZ;
+        }
+    }
     if (!ancDem) {
         const s = 2 ** (z - COARSE_Z);
         const ax = Math.floor(normX / s);
@@ -498,7 +516,7 @@ async function synthesizeDemFromCoarser(z: number, x: number, y: number): Promis
 const PAD = 12;
 const PAD_W = 256 + 2 * PAD;
 
-async function getPaddedDem(src: Uint8ClampedArray, coords: { z: number; x: number; y: number }, centerDem?: Float32Array, skipNetworkNeighbors: boolean = false): Promise<Float32Array | null> {
+async function getPaddedDem(src: Uint8ClampedArray, coords: { z: number; x: number; y: number }, centerDem?: Float32Array, skipNetworkNeighbors: boolean = false, pad: number = PAD): Promise<Float32Array | null> {
     let center = centerDem;
     if (!center) {
         center = new Float32Array(256 * 256);
@@ -514,16 +532,17 @@ async function getPaddedDem(src: Uint8ClampedArray, coords: { z: number; x: numb
         })));
     }
     // 即使个别邻块网络超时，内部 250×250 像素仍用本瓦片真实高程走 3D 浮雕光照（缺失邻块仅在外扩 3px 处钳制本瓦片边缘），彻底消除 256×256 方块断层。
-    const padded = new Float32Array(PAD_W * PAD_W);
-    for (let y = -PAD; y < 256 + PAD; y++) for (let x = -PAD; x < 256 + PAD; x++) {
+    const padW = 256 + 2 * pad;
+    const padded = new Float32Array(padW * padW);
+    for (let y = -pad; y < 256 + pad; y++) for (let x = -pad; x < 256 + pad; x++) {
         const dx = Math.floor(x / 256), dy = Math.floor(y / 256);
         const tile = tiles.get(`${dx}/${dy}`);
         if (tile) {
-            padded[(y + PAD) * PAD_W + x + PAD] = tile[((y + 256) % 256) * 256 + (x + 256) % 256];
+            padded[(y + pad) * padW + x + pad] = tile[((y + 256) % 256) * 256 + (x + 256) % 256];
         } else {
             const cx = Math.max(0, Math.min(255, x));
             const cy = Math.max(0, Math.min(255, y));
-            padded[(y + PAD) * PAD_W + x + PAD] = center[cy * 256 + cx];
+            padded[(y + pad) * padW + x + pad] = center[cy * 256 + cx];
         }
     }
     return padded;
@@ -953,6 +972,50 @@ function isCaspianCoord(coords: { z: number; x: number; y: number }): boolean {
     return false;
 }
 
+/** 写实山林地貌：平原提鲜、田草成片、林下底色、田野、陡崖露石。四季颜色在 SEASON_RGB12 里，积雪在这之后才盖 */
+function paintGroundTones(t: PaintedTile, p: number, x: number, y: number, aridity: number, sandiness: number, fields: FieldTile | null, greenStrip: number): void {
+    const f = t.regionForest[(y + t.margin) * t.rw + x + t.margin];
+    const lush = (1 - sandiness) * (1 - 0.6 * aridity);
+    const gold = t.gold[p] * lush, grain = t.grain[p], cliff = t.cliff[p] * (1 - 0.5 * f);
+    const sat = 1.05 + 0.13 * lush, floorW = Math.min(1, f) * (t.z <= 7 ? 0.95 : t.z === 8 ? 0.82 : 0.72);
+    const u = (x + 0.5) / 256, v = (y + 0.5) / 256;
+    const c0 = (1 - u) * (1 - v), c1 = u * (1 - v), c2 = (1 - u) * v, c3 = u * v;
+    // 干旱处只在河谷绿带、三角洲与绿洲城边种
+    const fieldW = fields ? fieldWeight(fields, p, 1 - rampWorker(aridity, 0.45, 0.75) * (1 - Math.min(1, greenStrip * 2.2))) * (t.z <= 7 ? 0.52 : t.z === 8 ? 0.68 : 0.78) : 0;
+    for (let s = 0; s < 4; s++) {
+        const o = s * 3;
+        let r = SEASON_RGB12[o], g = SEASON_RGB12[o + 1], b = SEASON_RGB12[o + 2];
+        const l = r * 0.299 + g * 0.587 + b * 0.114;
+        r = l + (r - l) * sat; g = l + (g - l) * sat; b = l + (b - l) * sat;
+        // 青绿、翠绿往橄榄绿靠，像庄稼地和草场，不像荧光草坪
+        const olive = Math.max(0, Math.min(1, (g - r) / 34)) * 0.56;
+        r += (l * 0.98 - r) * olive; g += (l * 1.07 - g) * olive; b += (l * 0.64 - b) * olive;
+        r += 5 * lush + 22 * gold; g += lush + 5 * gold; b -= 9 * lush + 6 * gold;
+        r *= grain; g *= grain; b *= grain;
+        if (floorW > 0.01) {
+            const fl = t.floor, i0 = s * 3, i1 = 12 + s * 3, i2 = 24 + s * 3, i3 = 36 + s * 3;
+            r += (fl[i0] * c0 + fl[i1] * c1 + fl[i2] * c2 + fl[i3] * c3 - r) * floorW;
+            g += (fl[i0 + 1] * c0 + fl[i1 + 1] * c1 + fl[i2 + 1] * c2 + fl[i3 + 1] * c3 - g) * floorW;
+            b += (fl[i0 + 2] * c0 + fl[i1 + 2] * c1 + fl[i2 + 2] * c2 + fl[i3 + 2] * c3 - b) * floorW;
+        }
+        if (fieldW > 0 && fields) {
+            const q = p * 12 + o;
+            r += (fields.rgb[q] * grain - r) * fieldW; g += (fields.rgb[q + 1] * grain - g) * fieldW; b += (fields.rgb[q + 2] * grain - b) * fieldW;
+        }
+        if (cliff > 0) { r += (178 * grain - r) * cliff; g += (160 * grain - g) * cliff; b += (128 * grain - b) * cliff; }
+        SEASON_RGB12[o] = r; SEASON_RGB12[o + 1] = g; SEASON_RGB12[o + 2] = b;
+    }
+}
+
+/** 田野：水面、林子不种 */
+function paintTileFields(t: PaintedTile, year: number, water: Uint8Array | null): FieldTile | null {
+    return paintFieldTile(t.z, t.x, t.y, year, (x, y) => t.rough[y * 256 + x], (p) => {
+        if (water && water[p] !== 0) return 0;
+        const f = t.regionForest[((p >> 8) + t.margin) * t.rw + (p & 255) + t.margin];
+        return f > 0.3 ? 0 : 1 - f / 0.3;
+    });
+}
+
 function renderHillshade(
     data: Uint8ClampedArray,
     req: HillshadeRequest,
@@ -966,6 +1029,8 @@ function renderHillshade(
     summerOutput: Uint8ClampedArray<ArrayBuffer> | null = null,
     autumnOutput: Uint8ClampedArray<ArrayBuffer> | null = null,
     seasonDiff?: { summer: boolean; autumn: boolean; winter: boolean },
+    painted: PaintedTile | null = null,
+    fields: FieldTile | null = null,
 ): Uint8ClampedArray<ArrayBuffer> {
     // LUT 在调用前由 initLUTs() 建好；取成局部常量，让类型收窄在本函数内成立
     initLUTs();
@@ -1025,8 +1090,8 @@ function renderHillshade(
         };
     }) : [];
 
-    // [NILE-PREP] 尼罗河谷与三角洲冲积黑土壤土层试验判定 (ZOOM 9 专用试验范围)
-    const isNileExp = !!(req.valleyReliefExp && req.coords?.z === 9 && tileBounds && !(
+    // [NILE-PREP] 尼罗河谷与三角洲冲积平原：写实地貌各级都铺良田，旧地貌只在 ZOOM 9 铺黑土壤土
+    const isNileExp = !!((painted || (req.valleyReliefExp && req.coords?.z === 9)) && tileBounds && !(
         tileBounds.south > NILE_VALLEY_EXP_BOUNDS.north ||
         tileBounds.north < NILE_VALLEY_EXP_BOUNDS.south ||
         tileBounds.east < NILE_VALLEY_EXP_BOUNDS.west ||
@@ -1167,7 +1232,7 @@ function renderHillshade(
                  *   （DOM 上相邻瓦片间隙实测全 0），是这里算出来的。
                  *
                  * 解法：本文件**早就有** getPaddedDem()，会取周围 8 块瓦片拼成带 PAD=3 外扩的高程数组，
-                 *   只是一直只服务于浮雕路径。zoom 7~12 且 experimentalRelief（默认开）时它本来就已经算好，
+                 *   只是一直只服务于浮雕路径。zoom 7~13 且 experimentalRelief（默认开）时它本来就已经算好，
                  *   所以这里改用它是**零额外开销**，不多发一个 DEM 请求。
                  *
                  * ⚠️ 只有边缘像素的取值会变：内部像素在两条路径下数值完全相同
@@ -1269,22 +1334,47 @@ function renderHillshade(
                     const slope3Sq = dzdx3 * dzdx3 + dzdy3 * dzdy3;
                     const slopeMag = Math.max(Math.sqrt(slope1Sq), Math.sqrt(slope3Sq));
 
-                    // 微地形细节门控（真实坡度与起伏驱动，消除低海拔丘陵断崖的一刀切磨皮模糊）：
-                    // 1. 高海拔自然全细节（>400m 的中山与高山）
+                    // 高倍层（zoom 11–13）自适应平原去噪：
+                    // zoom 13 下单像素仅 ~16m，卫星 DEM 在平地上的 ±1–2m 树冠/雷达噪点会触发假坡度与假曲率（满屏搓衣板砂纸纹）。
+                    // 复用现有 PAD=12 外扩缓冲区计算跨度 ±6px（约 200m）的平滑宏坡度；平缓冲积平原大幅压制高频微噪点，真山脊保留锐利立体感。
+                    const hiZoomT = Math.max(0, Math.min(1, (zoom - 10) / 3));
+                    let effDzdx1 = dzdx1, effDzdy1 = dzdy1;
+                    let effDzdx3 = dzdx3, effDzdy3 = dzdy3;
+                    let plainCalm = 1.0;
+                    const isWater = waterMask !== null && waterMask[yM + x] !== 0;
+
+                    if (hiZoomT > 0 && !isWater) {
+                        const invMeters36 = 1 / (36 * meters);
+                        const row2 = 2 * PAD_W;
+                        const macDx = (
+                            (paddedDem[idxP - row2 + 6] + paddedDem[idxP + 6] + paddedDem[idxP + row2 + 6]) -
+                            (paddedDem[idxP - row2 - 6] + paddedDem[idxP - 6] + paddedDem[idxP + row2 - 6])
+                        ) * invMeters36;
+                        const macDy = (
+                            (paddedDem[idxP + 6 * PAD_W - 2] + paddedDem[idxP + 6 * PAD_W] + paddedDem[idxP + 6 * PAD_W + 2]) -
+                            (paddedDem[idxP - 6 * PAD_W - 2] + paddedDem[idxP - 6 * PAD_W] + paddedDem[idxP - 6 * PAD_W + 2])
+                        ) * invMeters36;
+                        const macroSlopeMag = Math.sqrt(macDx * macDx + macDy * macDy);
+                        // 真山坡（>0.075）全保留；平缓冲积平原（<0.022）压至平滑低坡
+                        const realHillT = rampWorker(macroSlopeMag, 0.022, 0.075);
+                        const lowPlainMask = 1.0 - rampWorker(zC, 220, 480);
+                        const smoothAmt = hiZoomT * (1.0 - realHillT) * (0.68 + 0.32 * lowPlainMask);
+                        // 高倍层把细频/中频梯度平滑拉向 200m 宏坡度，消除砂纸噪点但保留真实河岸与坡脚
+                        effDzdx1 = dzdx1 * (1.0 - smoothAmt * 0.92) + macDx * (smoothAmt * 0.92);
+                        effDzdy1 = dzdy1 * (1.0 - smoothAmt * 0.92) + macDy * (smoothAmt * 0.92);
+                        effDzdx3 = dzdx3 * (1.0 - smoothAmt * 0.78) + macDx * (smoothAmt * 0.78);
+                        effDzdy3 = dzdy3 * (1.0 - smoothAmt * 0.78) + macDy * (smoothAmt * 0.78);
+                        plainCalm = 1.0 - smoothAmt * 0.88;
+                    }
+
+                    // 微地形细节门控（真实坡度与起伏驱动，高倍层引入宏坡度门控消除平原砂纸纹）
                     const elevWeight = Math.max(0, Math.min(1, (zC - 220) / 230));
-                    // 2. 真实坡度/起伏度贡献：平原（slopeMag < 0.008, |lap| < 0.6m）为 0；
-                    //    海峡两岸低矮丘陵/断崖（加里波利半岛、特洛伊台地等 slopeMag 0.012~0.035 或 |lap| 0.6~2.6m）平滑激活至 1.0
                     const slopeWeight = Math.max(0, Math.min(1, (slopeMag - 0.008) / 0.022));
                     const lapWeight = Math.max(0, Math.min(1, (Math.abs(lap) - 0.6) / 1.8));
                     const reliefWeight = Math.max(slopeWeight, lapWeight);
-                    // 🔴 [2026-09-30] 海面只用 3 像素粗尺度坡度：水深数据在瓦片交界处有轻微断层（红海实测交界两侧差 13.4m、
-                    //    瓦片内部相邻列 8.4m），1 像素细尺度坡度把它放大成一条直缝（光照开 3.04 个亮度级、关 0.15）。
-                    //    改后交界台阶 0.19；海底大尺度起伏照旧由 3 像素坡度表现。验收：scratch/terrain_ab/seam_probe.mts
-                    const fineWeight = (waterMask !== null && waterMask[yM + x] !== 0) ? 0 : Math.max(elevWeight, reliefWeight);
+                    // 🔴 [2026-09-30] 海面只用 3 像素粗尺度坡度，避免红海交界直缝
+                    const fineWeight = isWater ? 0 : Math.max(elevWeight, reliefWeight) * plainCalm;
 
-                    let effDzdx1 = dzdx1, effDzdy1 = dzdy1;
-                    let effDzdx3 = dzdx3, effDzdy3 = dzdy3;
-                    const isWater = waterMask !== null && waterMask[yM + x] !== 0;
                     if (isWater) {
                         effDzdx1 = Math.max(-0.035, Math.min(0.035, dzdx1 * 0.4));
                         effDzdy1 = Math.max(-0.035, Math.min(0.035, dzdy1 * 0.4));
@@ -1320,6 +1410,14 @@ function renderHillshade(
                     expShade = Math.max(minShade, Math.min(1.44, expShade));
 
                     shadeFactor = 1 + (expShade - 1) * params.opacity;
+                }
+                // 写实山林地貌：山势光影整个换成四档尺度＋投影的那一套（水面不换）
+                const paintedOn = painted !== null && !(waterMask !== null && waterMask[yM + x] !== 0);
+                if (paintedOn) {
+                    // 林子少的山、戈壁、雪峰没有树遮着，保留原来的细沟细脊叠在大山势上
+                    const o = (y + painted.margin) * painted.rw + x + painted.margin;
+                    const fineW = 0.62 * (1 - 0.75 * Math.min(1, painted.regionForest[o]));
+                    shadeFactor = painted.regionShade[o] * (1 + (shadeFactor - 1) * fineW);
                 }
                 // 7 层高地：档内只留 30% 原山影，台地光影由 DE 坡面光照、坡脚暗影与台地投影给出
                 const terraceOn = terrace !== null && zC > 0 && !(waterMask !== null && waterMask[yM + x] !== 0);
@@ -1357,7 +1455,8 @@ function renderHillshade(
                             colorZ = -15;
                         }
                     }
-                } else if (zC < 0) {
+                } else if (zC < 0 || (waterMask !== null && zC < LAND_BELOW_SEA_COLOR_ELEV)) {
+                    // 掩膜说是陆地、高程却贴着 0 米（伊势湾、长江口这类三角洲）：同样按低地上色，否则撒一片海平面的灰点
                     colorZ = LAND_BELOW_SEA_COLOR_ELEV;
                 }
 
@@ -1581,7 +1680,8 @@ function renderHillshade(
                     const rockT = Math.max(slopeT, mountRock, alpineRock);
                     if (rockT > 0 && sampleTex(texRck, p)) {
                         const rockMax = 0.62 + 0.24 * Math.max(0, Math.min(1, (zC - 1000) / 1600));
-                        const w = rockT * rockT * (3 - 2 * rockT) * rockMax * snowFade;
+                        // 写实山林地貌：天然长林的山不露大片岩石，陡崖另外画（painted.cliff）
+                        const w = rockT * rockT * (3 - 2 * rockT) * rockMax * snowFade * (paintedOn ? 1 - painted.wooded[p] * 0.95 : 1);
                         nonVegRockBeach = w;
                         const grey = TX[0] * 0.299 + TX[1] * 0.587 + TX[2] * 0.114;
                         // 冷灰褐岩石基底（保留微弱冷橄榄灰调，使山林树木自然融于山体，不死黑脱节）
@@ -1627,7 +1727,7 @@ function renderHillshade(
                     r += (wr - r) * 0.55; g += (wg - g) * 0.55; b += (wb - b) * 0.55;
                 }
 
-                // [NILE-ALLUVIAL] 尼罗河谷与三角洲冲积黑土壤土层试验 (ZOOM 9 专用)
+                // [NILE-ALLUVIAL] 尼罗河谷与三角洲冲积平原
                 if (isNileExp) {
                     const isWater = waterMask !== null && waterMask[yM + x] !== 0;
                     if (!isWater) {
@@ -1645,14 +1745,20 @@ function renderHillshade(
                             }
 
                             let edgeWeight = 1.0;
-                            if (poly.edgeFadeDeg && poly.edgeFadeDeg > 0) {
+                            const edgeFade = poly.edgeFadeDeg ?? (painted ? 0.04 : 0);
+                            if (edgeFade > 0) {
                                 const d = distToPolygonBoundary(rowLat, pixelLng, poly.points);
-                                if (d < poly.edgeFadeDeg) {
-                                    const t = d / poly.edgeFadeDeg;
+                                if (d < edgeFade) {
+                                    const t = d / edgeFade;
                                     edgeWeight = t * t * (3.0 - 2.0 * t);
                                 }
                             }
 
+                            if (painted && matTapA) {   // 写实地貌：泛滥平原是连片良田，与沿河绿带同一套草地
+                                const gw = 0.62 * elevWeight * edgeWeight * snowFade, pt = matPatch![p];
+                                if (gw > riverGreenW && mix2(texGr2, 1 - pt, texGrs, pt, p)) { riverGreenW = gw; riverGreenR = TX[0]; riverGreenG = TX[1]; riverGreenB = TX[2]; }
+                                break;
+                            }
                             const w = poly.blendStrength * elevWeight * edgeWeight;
                             const iw = 1.0 - w;
                             r = r * iw + poly.color[0] * w;
@@ -1790,7 +1896,7 @@ function renderHillshade(
                     }
 
                     // 🔴 [2026-11-10 军事沙盘做减法（定型版）：不改底图自然地理色彩，只按真实坡度做「走廊柔和去饱和」与「陡坡冷岩浮雕」]
-                    if (isLand) {
+                    if (isLand && !paintedOn) {
                         const snowKeep = Math.min(snowFade, 1 - Math.min(1, extraWinterSnowW * 0.85));
                         const flatW = 1.0 - rampWorker(slopeGrad, 0.010, 0.034);
                         const corridorW = flatW * snowKeep;
@@ -1823,7 +1929,12 @@ function renderHillshade(
                     let sOutB = sb * shadeFactor;
 
                     // 瑞士制图学天光散射（Imhof relief fill：保留深谷冷蓝灰散射通透感，消除焦黑斑块）
-                    if (!isWater && zC > 0 && shadeFactor < 0.95) {
+                    if (paintedOn) {
+                        const dk = Math.max(0, 0.75 - shadeFactor);
+                        sOutR += (52 - sOutR) * dk * 0.16;
+                        sOutG += (70 - sOutG) * dk * 0.20;
+                        sOutB += (92 - sOutB) * dk * 0.30;
+                    } else if (!isWater && zC > 0 && shadeFactor < 0.95) {
                         const shadowDepth = (0.95 - shadeFactor) / 0.95;
                         const elevSky = Math.min(1.0, 0.62 + Math.max(0, zC) * 0.00015 + extraWinterSnowW * 0.18);
                         const skyW = shadowDepth * shadowDepth * (0.25 + extraWinterSnowW * 0.02) * elevSky;
@@ -1833,7 +1944,7 @@ function renderHillshade(
                     }
 
                     // 山川坡面光影加强（严格按真实坡度 slopeRelief 与山体高度分级驱动，平原低丘温和、崇山峻岭深邃）
-                    if (isLand) {
+                    if (isLand && !paintedOn) {
                         const slopeRelief = Math.max(0, Math.min(1, (slopeGrad - 0.022) / 0.220));
                         const mountScale = 0.35 + 0.65 * rampWorker(colorZ, 180, 720);
                         const reliefGain = 1 + 0.24 * slopeRelief * mountScale;
@@ -1996,6 +2107,7 @@ function renderHillshade(
                     SEASON_RGB12[6] = preSnowR; SEASON_RGB12[7] = preSnowG; SEASON_RGB12[8] = preSnowB;
                     SEASON_RGB12[9] = preSnowR; SEASON_RGB12[10] = preSnowG; SEASON_RGB12[11] = preSnowB;
                 }
+                if (paintedOn && isLand) paintGroundTones(painted, p, x, y, aridity, sandiness, fields, riverGreenW);
                 // ── 日历春 0（北半球春芽嫩绿 · 南半球秋草金黄 · 地中海春润青翠 · 萨瓦纳旱末微黄） ──
                 const spR = SEASON_RGB12[0], spG = SEASON_RGB12[1], spB = SEASON_RGB12[2];
                 shadeAndWriteSeason(spR, spG, spB, 0, rowSnowline, output);
@@ -2009,6 +2121,7 @@ function renderHillshade(
                         applyLocalWinterSnowAndIce(suR, suG, suB, shWinterW);
                         suR = WINTER_OUT5[0]; suG = WINTER_OUT5[1]; suB = WINTER_OUT5[2];
                         suSnowW = WINTER_OUT5[3]; suSnowline = WINTER_OUT5[4];
+                        if (paintedOn) painted.snowSummer[p] = suSnowW * 255;
                     }
                     if (Math.abs(suR - spR) < 0.25 && Math.abs(suG - spG) < 0.25 && Math.abs(suB - spB) < 0.25 && suSnowW <= 0.002) {
                         summerOutput[idx] = output[idx];
@@ -2056,6 +2169,7 @@ function renderHillshade(
                         applyLocalWinterSnowAndIce(wiR, wiG, wiB, nhWinterW);
                         wiR = WINTER_OUT5[0]; wiG = WINTER_OUT5[1]; wiB = WINTER_OUT5[2];
                         wiSnowW = WINTER_OUT5[3]; wiSnowline = WINTER_OUT5[4];
+                        if (paintedOn) painted.snowWinter[p] = wiSnowW * 255;
                     }
                     if (Math.abs(wiR - spR) < 0.25 && Math.abs(wiG - spG) < 0.25 && Math.abs(wiB - spB) < 0.25 && wiSnowW <= 0.002) {
                         winterOutput[idx] = output[idx];
@@ -2210,7 +2324,8 @@ async function fetchWaterMask(
     }
 }
 
-self.onmessage = async (e: MessageEvent<HillshadeRequest | RiverSegmentsMessage>) => {
+self.onmessage = async (e: MessageEvent<HillshadeRequest | RiverSegmentsMessage | RoadSegmentsMessage>) => {
+    if ((e.data as RoadSegmentsMessage).type === 'roads') { setPaintedRoadSegments((e.data as RoadSegmentsMessage).segs); return; }
     if ((e.data as RiverSegmentsMessage).type === 'rivers') { setRiverSegments((e.data as RiverSegmentsMessage).segs); return; }
     const req = e.data as HillshadeRequest;
     try {
@@ -2259,11 +2374,18 @@ self.onmessage = async (e: MessageEvent<HillshadeRequest | RiverSegmentsMessage>
         const maskPending = needMask
             ? fetchWaterMask(req.waterMaskUrl, req.width, req.height, req.waterMaskSub)
             : Promise.resolve(null);
-        const paddedDemPending = req.experimentalRelief && req.coords && req.coords.z >= 7 && req.coords.z <= 12
+        const paddedDemPending = req.experimentalRelief && req.coords
             ? getPaddedDem(src, req.coords, centerDem ?? undefined, usedCoarseFallback)
             : Promise.resolve(null);
 
-        const [mask, paddedDem] = await Promise.all([maskPending, paddedDemPending]);
+        const wantPainted = !!(req.paintedTerrain && req.experimentalRelief && req.coords && req.params.useElevationColor && req.width === 256 && req.height === 256);
+        const widePending = wantPainted
+            ? getPaddedDem(src, req.coords!, centerDem ?? undefined, usedCoarseFallback, PAINTED_PAD)
+            : Promise.resolve(null);
+
+        const [mask, paddedDem, wideDem] = await Promise.all([maskPending, paddedDemPending, widePending, wantPainted ? loadPaintedAssets() : undefined, needMask ? loadModernReservoirs() : undefined]);
+        // 现代水库抹回陆地，与水面层（PaintedWater）同一口径；否则水面层不画水的地方会露出水色地面
+        if (mask && req.coords && !req.waterMaskSub) eraseModernReservoirs(mask, req.width, req.height, req.coords.z, req.coords.x * req.width, req.coords.y * req.height);
 
         // 整格都是水：海面只由水面层（RiverOverlayLayer）画，晕渲不再算一遍，
         // 只铺水面层的深海底色，水面层没跟上时也不会露出另一种海色拼成直缝。
@@ -2316,10 +2438,18 @@ self.onmessage = async (e: MessageEvent<HillshadeRequest | RiverSegmentsMessage>
         const autumnOutput = useSeasonalColor ? new Uint8ClampedArray(req.width * req.height * 4) : null;
         const winterOutput = useSeasonalColor ? new Uint8ClampedArray(req.width * req.height * 4) : null;
         const seasonDiff = { summer: false, autumn: false, winter: false };
+        const painted = wideDem && req.coords
+            ? preparePaintedTile(wideDem, req.coords.z, req.coords.x, req.coords.y, req.forestYear ?? 0, req.params)
+            : null;
+        const fields = painted ? paintTileFields(painted, req.forestYear ?? 0, mask) : null;
         const output = renderHillshade(
             src, req, mask, material, paddedDem, parentDem, caspianDem, riverStrip,
-            winterOutput, summerOutput, autumnOutput, seasonDiff,
+            winterOutput, summerOutput, autumnOutput, seasonDiff, painted, fields,
         );
+        if (painted && stampPaintedTrees(painted, [output, summerOutput, autumnOutput, winterOutput], mask) > 0) {
+            // 树按季换装：地面颜色四季相同的瓦片，也要各留一张
+            seasonDiff.summer = seasonDiff.autumn = seasonDiff.winter = true;
+        }
         const renderMs = performance.now() - renderStart;
         const bitmap = await createImageBitmap(new ImageData(output, req.width, req.height));
         const summerBitmap = (summerOutput && seasonDiff.summer)

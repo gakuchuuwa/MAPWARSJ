@@ -11,11 +11,11 @@ import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { loadDeliveries, resolved } from './check-gg-full-review.mjs';
 const DRY = process.argv.includes('--dry');
-const R = 'C:/MAPWARSJ/剧本模式/';
+const R = 'D:/MAPWARSJ/剧本模式/';
 const LIB = R + '01_事件与故事/战争事件编年史_全二十四卷_前550至1870年_2526场纯史实引擎全库.json';
 const FINAL = R + '02_播报文案/战争编年史_主线61章_定稿_2026-11-17.json';
 const base = JSON.parse(fs.readFileSync(R + '99_GG任务与交付/待查主线1022场故事与行军全面检查底表_2026-11-17.json', 'utf8')).events;
-const ccFix = JSON.parse(fs.readFileSync('C:/MAPWARSJ/tools/chronicle/fix-gg-full-review-20261117.json', 'utf8'));
+const ccFix = JSON.parse(fs.readFileSync('D:/MAPWARSJ/tools/chronicle/fix-gg-full-review-20261117.json', 'utf8'));
 const rows = Object.fromEntries(loadDeliveries().map((r) => [r.eventId, r]));
 
 const libRaw = fs.readFileSync(LIB, 'utf8');

@@ -18,7 +18,7 @@ from pathlib import Path
 from PIL import Image
 
 PROGRAM_DIR = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE")
-DEST_DIR = Path(r"C:\MAPWARSJ\public\de-techtree\ui")
+DEST_DIR = Path(r"D:\MAPWARSJ\public\de-techtree\ui")
 
 DEST_DIR.mkdir(parents=True, exist_ok=True)
 

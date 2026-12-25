@@ -1,0 +1,337 @@
+/**
+ * 晋级赛自动运镜自检：喂假坐标，只核镜头，不跑战斗。
+ * 用法：npm run -s tournament:camera-check
+ */
+import { TournamentCamera } from '../src/ui/scene13/Scene13TournamentCamera';
+
+const bad: string[] = [];
+const ok = (cond: boolean, what: string) => { console.log(`${cond ? '合格' : '不合格'}  ${what}`); if (!cond) bad.push(what); };
+const CX = 1280, CY = 720, W = 2560, H = 1440;
+/** 全部场次：平时不是 100% 的帧数；推拉最快一秒变多少（对数） */
+let zoomOff = 0, zoomFast = 0;
+
+/** 默认跳过开局远景，直接看平时 */
+function stage(open = false) {
+    const view: any = {
+        canvas: { width: W, height: H }, worldCX: CX, worldCY: CY, tacticalZoom: 1, tacticalMinZoom: 0.25, tacticalPanX: 0, tacticalPanY: 0,
+        men: [], tournament: { pools: [{ f: 0, pool: 1 }, { f: 1, pool: 1 }] }, corpses: [], elevationLiftAt: () => 0,
+    };
+    const cam = new TournamentCamera();
+    if (!open) cam.release();
+    let calm = 0;
+    const at = () => ({ x: CX - view.tacticalPanX / view.tacticalZoom, y: CY - view.tacticalPanY / view.tacticalZoom, z: view.tacticalZoom as number });
+    const run = (sec: number, each?: () => void, ending = false, fps = 60) => {
+        for (let i = 0; i < sec * fps; i++) {
+            each?.();
+            const z = view.tacticalZoom, first = !(cam as any).target;
+            cam.update(view, 1 / fps, ending, null);
+            if (!first) zoomFast = Math.max(zoomFast, Math.abs(Math.log(view.tacticalZoom / z)) * fps);
+            calm = cam.shot === 'mid' && !ending ? calm + 1 / fps : 0;
+            if (calm > 7 && view.tacticalZoom !== 1 ) zoomOff++;
+        }
+        return at();
+    };
+    return { view, cam, at, run };
+}
+/** 一团兵：side 方 n 人散在 (x,y) 四周，不在动手 */
+function clump(side: 0 | 1, n: number, x: number, y: number, r: number): any[] {
+    return Array.from({ length: n }, (_, i) => {
+        const a = i * 2.4, d = r * Math.sqrt((i + 0.5) / n);
+        return { f: side, key: 'none', hp: 1, pop: 1, x: x + Math.cos(a) * d, y: y + Math.sin(a) * d * 0.6, st: 0, foe: null };
+    });
+}
+/** 两军厮杀，各 n 人捉对 */
+function fight(x: number, y: number, r: number, n = 60): any[] {
+    const a = clump(0, n, x, y, r), b = clump(1, n, x + 40, y, r);
+    a.forEach((m, i) => { m.st = b[i].st = 1; m.foe = b[i]; b[i].foe = m; });
+    return [...a, ...b];
+}
+/** 两军对射，各 n 人，隔 400 像素 */
+function volley(x: number, y: number, r: number, n: number): any[] {
+    const a = clump(0, n, x - 200, y, r), b = clump(1, n, x + 200, y, r);
+    a.forEach((m, i) => { m.st = b[i].st = 1; m.foe = b[i]; b[i].foe = m; });
+    return [...a, ...b];
+}
+/** n 个兵砍门拆屋 */
+const wreck = (side: 0 | 1, x: number, y: number, r: number, n: number) => clump(side, n, x, y, r).map(m => Object.assign(m, { st: 1, foe: { x: m.x, y: m.y, hp: 1, sprite: {} } }));
+const near = (s: ReturnType<typeof stage>, x: number, y: number) => Math.hypot(s.at().x - x, s.at().y - y + 32);
+
+{ // 开局：没人交战，跟一方大部队走，直到接战
+    const s = stage(true);
+    const L = clump(0, 200, CX - 2600, CY, 400), R = clump(1, 200, CX + 2600, CY, 400);
+    const hero = Object.assign(clump(0, 1, CX - 2600, CY + 1900, 1)[0], { hero: true });
+    s.view.men = [hero, ...L, ...R];
+    s.cam.update(s.view, 0, false, null);
+    const open = s.at(), held = s.run(2.8);
+    ok(open.z === 0.25 && held.z === 0.25 && near(s, CX, CY) < 1, '开局第一帧就是全场远景 25%，停三秒');
+    s.run(2.5);
+    const half = s.at().z;
+    s.run(5);
+    const side = s.at().x < CX ? L : R;
+    ok(half > 0.35 && half < 0.8 && s.at().z === 1 && near(s, side === L ? CX - 2600 : CX + 2600, CY) < 150, '慢慢推到 100%，落在一方大部队，不看单独的乱入者');
+    let lost = 0;
+    s.run(14, () => {
+        for (const m of L) m.x += 120 / 60;
+        for (const m of R) m.x -= 120 / 60;
+        const mid = side.reduce((t, m) => t + m.x, 0) / side.length;
+        if (Math.abs(s.at().x - mid) > 500) lost++;
+    });
+    ok(!lost, '行军一直跟着同一队，不来回换边');
+}
+{ // 混战抖动
+    const s = stage();
+    s.view.men = fight(CX, CY, 600);
+    s.run(6);
+    let still = 0, prev = s.at(), n = 0;
+    s.run(60, () => {
+        const c = s.at();
+        n++;
+        if (Math.hypot(c.x - prev.x, c.y - prev.y) < 0.3) still++;
+        prev = c;
+        for (const m of s.view.men) if (Math.random() < 0.02) m.st = m.st ? 0 : 1;
+    });
+    ok(still / n > 0.95, `士兵不停出手收手一分钟，镜头静止 ${Math.round(still / n * 100)}%`);
+}
+{ // 一整场乱仗：战线漂移、宽窄变化；双方名将各约 31 秒放一计，一分半破一次门。去看放计、看完拉回是该动的，平时自己挪的另外数
+    const s = stage(), MIN = 8, next = [20, 33];
+    let t = 0, n = 0, moving = false, stillFor = 9, moves = 0, own = 0, still = 0, seen = 0, casts = 0, shown = 0, watch = 0, after = 9;
+    let fx = CX, fy = CY, spot = { x: 0, y: 0 }, prev = s.at();
+    s.run(MIN * 60, () => {
+        const c = s.at();
+        n++; t += 1 / 60;
+        after = s.cam.shot === 'mid' ? after + 1 / 60 : 0;
+        if (Math.hypot(c.x - prev.x, c.y - prev.y) < 0.5) { still++; stillFor += 1 / 60; if (stillFor > 0.5) moving = false; } else { if (!moving) { moves++; if (after > 1) own++; } moving = true; stillFor = 0; }
+        if (s.view.men.filter((m: any) => Math.abs(m.x - c.x) < W / 2 / c.z && Math.abs(m.y - c.y) < H / 2 / c.z).length >= s.view.men.length * 0.25) seen++;
+        prev = c;
+        if (n % 12 === 1) {
+            fx = CX + Math.sin(t / 23) * 1500 + (Math.random() - 0.5) * 300; fy = CY + Math.sin(t / 17) * 700 + (Math.random() - 0.5) * 200;
+            s.view.men = fight(fx, fy, 700 + 500 * Math.sin(t / 11) + Math.random() * 200);
+        }
+        if (watch > 0 && (watch -= 1 / 60) <= 0 && Math.hypot(c.x - spot.x, c.y - spot.y + 32) < 200) shown++;
+        for (const f of [0, 1]) if (t > next[f] && t > next[1 - f] - 31 + 3.4) {
+            next[f] = t + 31;
+            spot = { x: fx + (Math.random() - 0.5) * 1000, y: fy + (Math.random() - 0.5) * 500 };
+            s.cam.focus('skill', spot, 4.5);
+            casts++; watch = 2.5;
+        }
+        if (n === 5400) s.cam.focus('breach', { x: fx + 600, y: fy }, 5.2);
+    });
+    ok(shown >= casts * 0.9, `放计 ${casts} 次，${shown} 次在 2.5 秒内平移到落点`);
+    ok(own / MIN <= 4 && seen / n > 0.95,
+        `乱仗 ${MIN} 分钟：平时每分钟自己挪 ${(own / MIN).toFixed(1)} 次，连放计带拉回共 ${(moves / MIN).toFixed(1)} 次，静止 ${Math.round(still / n * 100)}%，画面里看得到四分之一以上的兵 ${Math.round(seen / n * 100)}%`);
+}
+{ // 怎么算交战
+    const lone = stage();
+    const hero = Object.assign(clump(0, 1, CX - 3000, CY, 1)[0], { hero: true, st: 1 });
+    const archers = clump(1, 30, CX - 2700, CY, 100).map(m => Object.assign(m, { st: 2, foe: hero }));
+    hero.foe = archers[0];
+    lone.view.men = [...fight(CX + 900, CY, 400, 20), hero, ...archers];
+    lone.run(8);
+    let gone = 0;
+    lone.run(60, () => { if (near(lone, CX + 900, CY) > 600) gone++; });
+    ok(!gone, '乱入者独自出城，三十个弓手射他一个，镜头仍看二十对二十的厮杀');
+
+    const chase = stage();
+    const far = clump(0, 200, CX - 2500, CY, 500), foes = clump(1, 200, CX - 2200, CY, 500);
+    far.forEach((m, i) => { m.foe = foes[i]; foes[i].foe = m; });
+    chase.view.men = [...far, ...foes, ...fight(CX + 2000, CY, 300, 15)];
+    chase.run(6);
+    ok(near(chase, CX + 2000, CY) < 300, '四百人只看见敌人还在走，三十人已经动手，看动手的');
+
+    const mix = stage();
+    mix.view.men = [...volley(CX - 2200, CY, 300, 100), ...fight(CX + 2200, CY, 300, 25)];
+    mix.run(8);
+    let away = 0;
+    mix.run(60, () => { if (near(mix, CX + 2200, CY) > 400) away++; });
+    ok(!away, '两百人对射、五十人肉搏，一直看肉搏');
+    mix.view.men = mix.view.men.slice(0, 200);
+    mix.run(8);
+    const shoot = near(mix, CX - 2200, CY) < 400;
+    mix.view.men.push(...fight(CX + 2200, CY, 300, 25));
+    mix.run(10);
+    ok(shoot && near(mix, CX + 2200, CY) < 400, '肉搏打完去看对射，别处又肉搏起来就回去');
+
+    const raze = stage();
+    raze.view.men = [...wreck(0, CX - 2200, CY, 400, 200), ...fight(CX + 2200, CY, 400, 30)];
+    raze.run(8);
+    let off = 0;
+    raze.run(60, () => { if (raze.at().x < CX) off++; });
+    ok(!off, '两百人拆屋、六十人厮杀，一直看厮杀');
+
+    const gate = stage();
+    gate.view.men = [...wreck(0, CX - 2200, CY, 300, 60), ...clump(1, 100, CX + 2000, CY, 300)];
+    gate.run(6);
+    const atGate = near(gate, CX - 2200, CY) < 300;
+    gate.view.men.push(...fight(CX + 1500, CY, 300, 20));
+    gate.run(8);
+    ok(atGate && near(gate, CX + 1500, CY) < 300, '没人厮杀时看砍城门，别处一打起来就过去');
+}
+{ // 两处同时大打：先看人多的，各看三十秒轮流；一处热闹得多就提前过去
+    const s = stage(), L = CX - 3300, R = CX + 3300;
+    s.view.men = [...fight(L, CY, 400, 80), ...fight(R, CY, 400, 60)];
+    s.run(3);
+    ok(near(s, L, CY) < 200, '两城同时交手，先看人多的左边');
+    let right = 0, visits = 0, onR = false;
+    s.run(120, () => {
+        const r = near(s, R, CY) < 500;
+        if (r !== onR && (r || near(s, L, CY) < 500)) { visits++; onR = r; }
+        if (r) right += 1 / 60;
+    });
+    ok(visits >= 3 && visits <= 4 && right > 40 && right < 75, `两分钟换边 ${visits} 次，右边看了 ${Math.round(right)} 秒`);
+    const both = [...clump(0, 40, L, CY, 300), ...clump(0, 90, R, CY, 300)];
+    const q = stage();
+    q.view.men = fight(L, CY, 400, 40);
+    q.run(5);
+    ok(q.cam.nearby(both, W, H).length === 40 && q.cam.nearby(both.slice(35), W, H).length === 95, '两处都中计，看眼前这一处；眼前不足十个才去别处');
+    q.view.men.push(...fight(R, CY, 400, 100));
+    const early = q.run(10).x < CX;
+    q.run(9);
+    ok(early && near(q, R, CY) < 400, '别处热闹一倍半以上：看满十八秒才过去');
+}
+{ // 战线慢慢移动：偏出四分之一才跟，不丢
+    const s = stage();
+    s.view.men = fight(CX, CY, 400);
+    s.run(5);
+    let worst = 0;
+    s.run(60, () => { for (const m of s.view.men) m.x += 40 / 60; worst = Math.max(worst, Math.abs(s.at().x - s.view.men.reduce((t: number, m: any) => t + m.x, 0) / 120)); });
+    ok(worst < W * 0.4, `战线一分钟移了 2400 像素，离画面中心最远 ${Math.round(worst)} 像素`);
+}
+{ // 一处打完：别处还在打就过去，留几个散兵拖着也照样换；都打完就跟大队走
+    for (const stragglers of [0, 3]) {
+        const s = stage();
+        const A = fight(CX - 1900, CY - 600, 400, 70), B = fight(CX + 1900, CY + 600, 400, 60);
+        s.view.men = [...A, ...B];
+        s.run(10);
+        const from = s.at().x;
+        s.view.men = [...A.slice(0, stragglers), ...A.slice(70, 70 + stragglers), ...B];
+        let wait = 0;
+        s.run(12, () => { if (Math.abs(s.at().x - CX - 1900) > 640) wait += 1 / 60; });
+        ok(from < CX && wait < 5, `左边打完${stragglers ? `剩 ${stragglers} 对散兵` : ''}，${wait.toFixed(1)} 秒后镜头已在右边战场`);
+    }
+    const s = stage();
+    const guards = clump(1, 150, CX + 3400, CY, 400).map(m => ({ ...m, idlePose: true })), army = fight(CX - 1500, CY, 500, 120);
+    const won = army.slice(0, 120);
+    s.view.men = [...army, ...guards];
+    s.run(10);
+    s.view.men = [...won, ...guards];
+    for (const m of won) { m.foe = null; m.st = 0; }
+    let out = 0;
+    s.run(35, () => { for (const m of won) m.x += 110 / 60; if (won.filter(m => Math.abs(m.x - s.at().x) < W / 2).length < 100) out++; });
+    ok(!out, '打完后大队走了 3800 像素，一直在画面里，不去看站岗的');
+}
+{ // 放计、破门
+    const s = stage(), spot = { x: CX + 700, y: CY + 300 }, other = { x: CX - 300, y: CY };
+    s.view.men = fight(CX, CY, 900);
+    s.run(8);
+    s.cam.focus('skill', spot, 4.5);
+    let reach = 0;
+    s.run(4.4, () => { if (near(s, spot.x, spot.y) > 60) reach += 1 / 60; });
+    const far0 = s.at().z;
+    ok(reach > 0.5 && reach < 2.6 && s.cam.shot === 'close', `放计平移 ${reach.toFixed(1)} 秒到位，其余时间停在落点`);
+    s.run(5);
+    ok(far0 < 0.82 && far0 > 0.79 && s.at().z > 0.99, `放计拉远到 ${Math.round(far0 * 100)}%，看完回到 ${Math.round(s.at().z * 100)}%`);
+    ok(near(s, CX, CY) < 250, `放计处在战场边上：看完拉回主战场，离中心 ${Math.round(near(s, CX, CY))} 像素`);
+    const v = stage(), gone = { x: CX + 1500, y: CY - 300 };
+    v.view.men = [...fight(CX, CY, 400), ...fight(CX + 1150, CY, 60, 8)];
+    v.run(8);
+    v.cam.focus('skill', gone, 4.5);
+    v.run(4.6);
+    let empty = 0;
+    v.run(6, () => { if (near(v, CX, CY) > 400) empty += 1 / 60; });
+    ok(empty < 2.5, `放计处没人了、画面边上还有十来个人在打：${empty.toFixed(1)} 秒拉回主战场`);
+    const u = stage(), hot = { x: CX + 150, y: CY };
+    u.view.men = fight(CX, CY, 400);
+    u.run(8);
+    u.cam.focus('skill', hot, 4.5);
+    u.run(4.6);
+    const stay = u.at();
+    ok(Math.abs(u.run(8).x - stay.x) < 5, '放计处就在激战中心：看完不再挪动');
+    const far = stage();
+    far.view.men = [...fight(CX - 3000, CY, 400, 80), ...fight(CX + 3000, CY, 400, 40)];
+    far.run(3);
+    far.cam.focus('skill', { x: CX + 3000, y: CY }, 4.5);
+    far.run(4.4);
+    const there = near(far, CX + 3000, CY) < 200;
+    far.run(6);
+    ok(there && near(far, CX - 3000, CY) < 300, '另一座城放计：过去看完，拉回原来的战场');
+    s.cam.focus('skill', spot, 4.5);
+    s.run(3.4);
+    s.cam.focus('skill', other, 4.5);
+    s.run(2.5);
+    ok(s.cam.shot === 'close' && near(s, other.x, other.y) < 80, '对面紧接着放计，镜头转过去');
+    s.run(9);
+    s.cam.focus('breach', spot, 5.2);
+    const inn = s.run(5).z;
+    s.run(6);
+    ok(inn > 1.35 && s.at().z < 1.01, `破门拉近到 ${Math.round(inn * 100)}%，看完回到 ${Math.round(s.at().z * 100)}%`);
+    s.run(62);
+    s.cam.focus('breach', spot, 5.2);
+    s.run(1);
+    s.cam.focus('skill', other, 4.5);
+    ok(s.cam.shot === 'close' && s.run(4.4).z < 0.9, '看破门时有人放计，马上转去看放计、拉远');
+    s.run(3);
+    ok(s.cam.shot === 'breach' && near(s, spot.x, spot.y) < 80 && s.at().z > 1.2, '放计看完，回来把破门看完');
+    s.run(12);
+    s.cam.focus('skill', other, 4.5);
+    s.run(1);
+    s.cam.focus('breach', spot, 5.2);
+    const wait = s.cam.shot === 'close';
+    s.run(3.6 + 4);
+    ok(wait && s.cam.shot === 'breach' && near(s, spot.x, spot.y) < 80, '正看放计时破门：先看完放计，再过去看破门');
+    s.run(12);
+    const t = stage(), raid = clump(0, 40, CX + 1300, CY - 900, 150);
+    t.view.men = [...fight(CX, CY, 500), ...raid];
+    t.run(8);
+    t.cam.focus('skill', { x: CX + 1300, y: CY - 900 }, 4.5, raid);
+    t.run(4.4, () => { for (const m of raid) { m.x -= 170 / 60; m.y += 120 / 60; } });
+    ok(near(t, raid.reduce((q, m) => q + m.x / 40, 0), raid.reduce((q, m) => q + m.y / 40, 0)) < 200, '伏兵杀出，镜头跟着他们冲');
+}
+{ // 最后一个兵
+    const s = stage();
+    s.view.men = fight(CX, CY, 500);
+    s.run(8);
+    const win = s.view.men.filter((m: any) => m.f === 0), last = clump(1, 1, CX + 800, CY + 300, 1)[0];
+    last.st = 1; last.foe = win[0]; win.forEach((m: any) => { m.foe = null; m.st = 0; }); win[0].foe = last; win[0].st = 1;
+    s.view.men = [...win, last];
+    s.view.tournament.pools = [{ f: 0, pool: 0 }, { f: 1, pool: 1 }];
+    s.run(0.5);
+    ok(s.cam.shot === 'mid', '后面还有援军，只剩一个兵也不盯');
+    s.view.tournament.pools[1].pool = 0;
+    s.run(4);
+    ok(near(s, last.x, last.y) < 60 && s.at().z > 1.7, `再无后援，镜头移到最后一个兵，拉近到 ${Math.round(s.at().z * 100)}%`);
+    const rescue = clump(1, 50, CX + 3000, CY, 40);
+    s.view.men = [...win, last, ...rescue];
+    s.run(3.2);
+    ok(s.cam.shot === 'mid', '观众援军赶到，三秒内放开最后一个兵');
+    s.run(5);
+    ok(s.at().z === 1, '随后拉回 100%，不一直停在特写');
+    s.view.men = [...win, last];
+    s.run(4);
+    last.hp = 0;
+    s.view.men = win;
+    s.view.corpses = [{ x: CX - 900, y: CY, f: 0, t: 0 }, { x: last.x, y: last.y, f: 1, t: 0 }];
+    s.run(5, undefined, true);
+    ok(near(s, last.x, last.y) < 60 && s.at().z > 1.79, `他倒下后一直停在特写 ${Math.round(s.at().z * 100)}%，直到退场`);
+    const t = stage();
+    t.view.men = fight(CX, CY, 500);
+    t.run(8);
+    t.view.men = t.view.men.filter((m: any) => m.f === 1);
+    t.view.corpses = Array.from({ length: 40 }, (_, i) => ({ x: CX - 600 + i, y: CY, f: 0, t: 0.02 }));
+    const end = t.run(4, undefined, true);
+    ok(Math.abs(end.x - CX + 580) < 60 && end.z > 1.7, '一计清场没有预兆，也以最后倒下的兵特写收场');
+}
+{ // 手动缩放后平滑回到 100%；帧率
+    ok(zoomOff === 0, '以上所有场面，看完都回到 100%，平时一直是 100%');
+    ok(zoomFast <= 0.351, `推拉最快每秒变 ${Math.round((Math.exp(zoomFast) - 1) * 100)}%，没有猛推猛拉`);
+    const s = stage();
+    s.view.men = fight(CX, CY, 500);
+    s.run(8);
+    s.view.tacticalZoom = 0.5;
+    s.view.tacticalPanX *= 0.5; s.view.tacticalPanY *= 0.5;
+    s.cam.release();
+    ok(s.run(6).z === 1, '手动缩放过后慢慢回到 100%');
+    const [p, q] = [30, 60].map(fps => { const t = stage(); t.view.men = fight(CX + 900, CY, 300); t.run(3, undefined, false, fps); t.cam.focus('breach', { x: CX - 500, y: CY }, 5); return t.run(1, undefined, false, fps); });
+    ok(Math.abs(p.x - q.x) < 40, '30 帧与 60 帧走位一致');
+}
+console.log(bad.length ? `不合格 ${bad.length} 项` : '全部合格');
+process.exit(bad.length ? 1 : 0);

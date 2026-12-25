@@ -1,0 +1,29 @@
+import data from './EventGenerals.generated.json';
+
+// 只记录事件可证的在场区间，不把首末战年份当成出生和死亡年份。
+export interface EventGeneral {
+    generalId: string;
+    generalName: string;
+    factionId?: string;
+    cityId?: string;
+    from: number;
+    to: number;
+    generic?: boolean;
+    battlefield?: boolean;
+    changes?: { year: number; factionId: string }[];
+}
+
+export const eventGenerals: readonly EventGeneral[] = data;
+export const eventGeneralById = new Map(eventGenerals.map(g => [g.generalId, g]));
+
+export function eventFactionAt(id: string, year: number | null): string | undefined {
+    const entry = eventGeneralById.get(id);
+    let faction = entry?.factionId;
+    if (year != null && entry?.changes) {
+        for (const change of entry.changes) {
+            if (change.year > year) break;
+            faction = change.factionId;
+        }
+    }
+    return faction;
+}

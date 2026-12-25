@@ -201,30 +201,49 @@ create_terrain SLOPE_BLEND_TOP {
 
 ---
 
-## 6. 我们的对齐状态（2026-08-24 全量实现后）
+## 6. 我们的对齐状态（6.1 于 2026-12-22 按现行代码重写，6.2、6.3 仍是 2026-08-24 的记录）
 
 > 主人原话：「多层叠加、地形间距、clumping_factor，这些做了吗，这是 DE 的机制吗，
 > 是的话为什么不做，我不是说了全做吗，还有哪些没有做？**全做**。」
 
-### 6.1 `<TERRAIN_GENERATION>` —— 已全部实现
+### 6.1 `<TERRAIN_GENERATION>`
+
+> 2026-12-22 主人：「地图的生成模式一定要学习DE」「我希望地图一定要多样性，多学习DE的地图」。只做晋级赛。
+
+**`terrain_mask` 的意思（已核实）**：1＝把杂地按它自己的遮罩叠在原地面上，透出底色；2＝反过来，把杂地垫在原地面底下。
+依据是 DE 本体的 `TerrainSolidLayer_ps.so` 反汇编与官方 RMS 说明：
+`颜色 ＝ 主地面 ×（1 − 遮罩）＋ 杂地 × 遮罩`，三张图同一套贴图坐标。每种地面用自己的遮罩，
+对应表在 `resolveDeOverlayMaskName`，图在 `public/SUCAI_TERRAIN/masks/`。
+
+**晋级赛的铺法**：`src/ui/scene13/Scene13DeGroundMix.ts`
 
 | DE 机制 | 我们的实现 |
 |---|---|
-| `create_terrain` | `buildGroundVariation` 的斑块 |
-| `number_of_clumps` 512 | **75 片**（按面积比 9.8:1 换算 ≈ 52，取 75 把覆盖率提上来） |
-| `land_percent` 100 | 实测覆盖 **45.3%**（28.6% → 45.3%）。DE 是分层铺满，最上层盖住下层；我们底图仍是主色，变体交错透出 |
-| **`base_terrain` 多层叠加** | ✅ 斑块**按层排序后分批推入**——`patches` 按数组序渲染，层 0 全推完再推层 1，才形成叠加关系。随机顺序只是混在一起、没有叠加 |
-| **`spacing_to_other_terrain_types`** | ✅ `farEnoughFrom()` 菱形邻域判定，按层 2/2/1/1（DE 中位 2）。同一贴图不互斥（DE 同理） |
-| **`clumping_factor`** | ✅ **正值一整团 / 负值拆成 2~3 个碎片散开**（DE 用 -10 给 `POWDER_LIGHT` 粉末状散布）。按层 15/15/-10/-10 |
-| **`set_flat_terrain_only`** | ✅ `isFlat()` 判四邻高差；攻城战的主色层只铺平地（城郊是碾平的） |
-| **`spacing_to_specific_terrain`** | ✅ 同 `farEnoughFrom`，按贴图名判 |
-| `height_limits` | ✅ 贴图绑高度带，种子只落在自己那一带 |
-| `set_avoid_player_start_areas` | ✅ `inArmyCorridor` + `keepClear` |
-| `beach_terrain` | ✅ `buildCoastline` 三带 |
-| `color_correction` | ✅ mood 调色 |
-| `number_of_tiles` | ✅ 等价于 land_percent，我们用片数×片大小 |
-| `set_scale_by_size/groups` | ➖ 不适用：DE 随地图尺寸缩放，我们固定一屏 |
-| `terrain_mask` | ⚪ **语义未确认**（1821 次 `mask 1` / 474 次 `mask 2`，查不到 1 和 2 分别代表什么）。**不猜**——见 AGENTS.md「别看注释」 |
+| `create_terrain`、`base_terrain` 逐层铺 | `BLEND_RECIPES`（全部叠层透底，如 Arabia）与 `LAYER_RECIPES`（四季 B/C/E/F 层，如 Mediterranean），数值照抄脚本 |
+| `land_percent`、`number_of_clumps`、`clumping_factor` | `growClumps`：各团轮流吞代价最低的邻格，代价＝随机 0–99 − 系数 × 同团邻格数；团数按 120×120 格换算 |
+| 主地面配哪几种杂地 | `BLEND_MIX`、`LAYER_MIX`，由脚本从 DE 的随机图脚本抽出 |
+| `terrain_mask 1` | `Scene13GroundLayerGL.ensurePaintBlends` 载入时把两张贴图合成一张 |
+
+与 DE 不同的地方，都是有意的：雪地、沙漠不配嫩绿草；草地、雪地不配橙土；没下雪的地面不配雪；
+Arabia 第一层系数 80 会长成方块，改用 30；团块边缘压薄，免得露出直线直角。
+
+黄土 `ds2`、热带林地 `fo2` 在 DE 掺配脚本里不当主地面，搭配另取（2026-12-25）：黄土取脚本里与它同场的杂地，加上 DE 战役图里黄土最多的五张实测；
+热带林地取脚本里它与丛林草同场的搭配，主次对调。江南、江淮、湖广、东北、孟加拉、斯拉夫的草地只抽掺污泥 `gr4` 的搭配（`isMudGroundAt`）。
+
+战场布局在 `Scene13TournamentGround.ts`，16 种，其中四湖、黑森林、双河、沼泽、环形山口、绿洲照 DE 同名图的骨架做。
+
+- 河湖、山丘、树林两边各长各的，不许左右镜像（2026-12-25 主人）。公平靠两边水面、林地、高地总量一样多，自检允许差 25% 以内。
+- 岸线磨圆，不许有尖角；露不出水面的小坑填平；河不许被出兵口净空切断。
+- 山坡山脚不许沿格子出直线（2026-12-25 主人）：水边坡地按离岸线的真实距离起坡，陡坡用接近正圆的距离限到每格 2.4 级，四周山脚参差着落到要塞跟前。
+- 要塞里每栋建筑只在脚下垫一块碎石地，比占地宽不到一格；不许爬坡，不许铺到城门口（2026-12-25 主人）。范围算法 `fortPadRect`。
+- 要塞里的建筑按格位表摆（2026-12-25 主人「改布局」「看着整体布局顺眼就行，放什么建筑都行」）：门道空着，民居挨着成排，中层四角是市场、寺院、攻城厂和一组民居，下层四角是军营和民居街，磨坊全城一座，箭塔可以多放，不为压火力减建筑。每场整体随机转向。格位表 `src/systems/tournamentFortLayout.ts`，自检 `check-tournament-ground-mix`、`check-tournament-sally`、`check-tournament-siege-route`。
+- 浅滩、浅塘一律是看得见底的浅水：水位 0.56，底下铺湿砾石，涉水 ×0.68；深水 ×0.35。冰面上不铺。
+
+晋级赛选主场：从守方自己的据点里抽两座，用本届出现较少的那类地面（`Scene13TournamentVenue.ts`）。
+
+别的战术模式没有掺配，仍由着色器在三张同色系地面之间过渡（`Scene13DeGround.ts`、`groundVariationFor`）。
+
+自检：`npx tsx --import ./tools/sim-preload.mjs tools/check-tournament-ground-mix.mts`
 
 ### 6.2 `<OBJECTS_GENERATION>` —— 已全部实现
 
@@ -257,9 +276,7 @@ create_terrain SLOPE_BLEND_TOP {
 | `<LAND_GENERATION>` | ➖ 我们的陆海由真实地理查表决定，不随机生成 |
 | `<CONNECTION_GENERATION>` | ➖ 城门前石路由 `Scene13WarLayer.addGateFoundation` 负责，机制不同 |
 
-**结论：DE 的机制里，凡是适用于「一屏定格战斗演出」的，现已全部实现。
-标 ➖ 的是 DE 的多玩家/随机地图专有概念，我们的形态用不上；
-标 ⚪ 的只有 `terrain_mask` 一项，因为查不到语义、不猜。**
+标 ➖ 的是 DE 的多玩家、随机地图专有概念，我们的形态用不上。
 
 ## 7. 复现统计的脚本
 

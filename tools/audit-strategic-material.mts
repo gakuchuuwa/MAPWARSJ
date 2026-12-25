@@ -1,3 +1,4 @@
+import * as seasonalGround from '../src/world/environment/seasonalGround';
 import assert from 'node:assert/strict';
 import { performance } from 'node:perf_hooks';
 import { readFileSync, existsSync } from 'node:fs';
@@ -90,9 +91,9 @@ for (let i = 0; i < 100; i++) blendMaterialGrid(grid.slice(0, 25), 5, 256, 256, 
 console.log(`材质混合 CPU: ${((performance.now() - start) / 100).toFixed(2)} ms/256px 瓦片（Node，非浏览器帧耗时）`);
 
 // 执行实际 Worker 的纯像素渲染函数；隔离网络、消息监听，不复制渲染算法。
-const source = readFileSync('src/workers/HillshadeWorker.ts', 'utf8').replace(/^import .*;\r?\n/gm, '');
+const source = readFileSync('src/workers/HillshadeWorker.ts', 'utf8').replace(/^import [\s\S]*?;\r?\n/gm, '');
 const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
-const render = runInNewContext(js + '\nrenderHillshade;', { exports: {}, self: {}, Uint8ClampedArray, Float32Array, NILE_ALLUVIAL_POLYGONS, NILE_VALLEY_EXP_BOUNDS });
+const render = runInNewContext(js + '\nrenderHillshade;', { exports: {}, self: {}, Uint8ClampedArray, Float32Array, NILE_ALLUVIAL_POLYGONS, NILE_VALLEY_EXP_BOUNDS, ...seasonalGround });
 const req = { width: 5, height: 5, params: { azimuth: 305, altitude: 45, zFactor: 27, opacity: 1, useElevationColor: true } };
 // 5×5 测试瓦片的材质：气候层 + 指定的规则贴图（128px 纯色）
 const solid = (v: number) => Uint8ClampedArray.from({ length: 128 * 128 * 4 }, (_, i) => i % 4 === 3 ? 255 : v);

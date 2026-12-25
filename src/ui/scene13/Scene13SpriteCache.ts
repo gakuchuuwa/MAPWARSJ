@@ -210,3 +210,21 @@ export function gunpowderTrailSprite(): HTMLCanvasElement {
     }
     return GUNPOWDER_TRAIL_SPRITE;
 }
+
+// ── 火枪/火铳枪口硝烟柔边贴图（预渲染复用，避免齐射时每帧新建 radialGradient）──
+let GUN_SMOKE_SPRITE: HTMLCanvasElement | null = null;
+export function gunSmokeSprite(): HTMLCanvasElement {
+    if (!GUN_SMOKE_SPRITE) {
+        const c = document.createElement('canvas');
+        c.width = 32; c.height = 32;
+        const g = c.getContext('2d')!;
+        const grad = g.createRadialGradient(16, 16, 2, 16, 16, 16);
+        grad.addColorStop(0, 'rgba(242, 244, 248, 0.92)');
+        grad.addColorStop(0.45, 'rgba(224, 228, 236, 0.55)');
+        grad.addColorStop(1, 'rgba(210, 215, 224, 0)');
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 32, 32);
+        GUN_SMOKE_SPRITE = c;
+    }
+    return GUN_SMOKE_SPRITE;
+}

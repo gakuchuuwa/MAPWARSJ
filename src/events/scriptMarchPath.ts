@@ -112,14 +112,15 @@ function roadBBox(coords: [number, number][]): [number, number, number, number] 
     return bb;
 }
 
-function endsOfNearestRoad(to: P): P[] {
+type RoadEdge = ReturnType<typeof roadRegistry.getAdjacencyList> extends Map<string, (infer E)[]> ? E : never;
+export function nearestRoadSegment(to: P, accept?: (edge: RoadEdge, point: P) => boolean) {
     let bestKm = Infinity;
-    let ends: P[] = [];
+    let best: { edge: RoadEdge; index: number; point: P; km: number } | undefined;
     // 与 segNearest 同一度量（经度×cos(终点纬度)）：外包框离终点都不比当前最优近 → 整条路跳过。
     // 2026-12-01：原来每次全路网逐段扫，单次 100～190ms，历史模式出发、播报前那一下卡顿就是它。
     const cos = Math.cos(to.lat * Math.PI / 180);
     for (const edges of roadRegistry.getAdjacencyList().values()) {
-        for (const e of edges as Array<{ coordinates: [number, number][] }>) {
+        for (const e of edges) {
             const coords = e.coordinates;
             if (!coords || coords.length < 2) continue;
             const bb = roadBBox(coords);
@@ -130,17 +131,20 @@ function endsOfNearestRoad(to: P): P[] {
                 const a = { lat: coords[i][1], lng: coords[i][0] };
                 const b = { lat: coords[i + 1][1], lng: coords[i + 1][0] };
                 const n = segNearest(to, a, b);
-                if (n.km < bestKm) {
+                if (n.km < bestKm && (!accept || accept(e, n.pt))) {
                     bestKm = n.km;
-                    ends = [
-                        { lat: coords[0][1], lng: coords[0][0] },
-                        { lat: coords[coords.length - 1][1], lng: coords[coords.length - 1][0] },
-                    ];
+                    best = { edge: e, index: i, point: n.pt, km: n.km };
                 }
             }
         }
     }
-    return ends;
+    return best;
+}
+
+function endsOfNearestRoad(to: P): P[] {
+    const coords = nearestRoadSegment(to)?.edge.coordinates;
+    if (!coords) return [];
+    return [coords[0], coords[coords.length - 1]].map(([lng, lat]) => ({ lat, lng }));
 }
 
 /** 绕到「离终点最近那条路」的远端，再在这条路上离终点最近的点下路（末段只剩几公里） */
@@ -169,13 +173,13 @@ function tryLeaveRoadNearTarget(from: P, to: P): P[] | null {
  *    判据：沿线约每 2 公里采一次海陆（LandSeaSystem.isSeaAt）；瓦片没到时 isSeaAt 回 false（当陆），
  *    只会少挡、不会误挡，与改前行为一致。
  */
-function straightCrossesSea(a: P, b: P): boolean {
+export function straightCrossesSea(a: P, b: P, isSea = (p: P) => LandSeaSystem.isSeaAt(p)): boolean {
     const km = lenDeg([a, b]) * 111;
     const n = Math.max(1, Math.ceil(km / 2));
     let sea = 0;
     for (let i = 1; i < n; i++) {
         const t = i / n;
-        if (LandSeaSystem.isSeaAt({ lat: a.lat + (b.lat - a.lat) * t, lng: a.lng + (b.lng - a.lng) * t })) {
+        if (isSea({ lat: a.lat + (b.lat - a.lat) * t, lng: a.lng + (b.lng - a.lng) * t })) {
             if (++sea >= 2) return true;   // 连一个像素的河口都算就太严：至少两个采样点落海
         }
     }

@@ -32,6 +32,11 @@ const ARCHER_CAVALRY: Readonly<Record<string, string>> = {
     elite_scythian_horse_archer: '斯基泰骑射手高级',
     camel_archer: '柏柏尔骆驼弓骑（DE Camel Archer，骑乘射弓）',
     elite_camel_archer: '柏柏尔骆驼弓骑精锐',
+    // 2026-12-07 补登：看 attack_2 帧图都是骑马拉弓（可汗为连发箭）
+    xianbei_raider: '鲜卑掠骑兵',
+    antiquity_cavalry_archer: '古典骑射手',
+    antiquity_heavy_cavalry_archer: '古典骑射手高级',
+    khan: '蒙古可汗特殊',
 };
 
 interface Row { key: string; name: string; cls: string; spd: number; dmg: string }
@@ -65,7 +70,7 @@ if (uses !== 1) {
 } else console.log('  ✅ 唯一开关，改这张表就等于改放风筝资格');
 
 // ② 带 kite 的必须全在白名单里
-const rows = kiteRows(SRC);
+const rows = kiteRows(readFileSync('src/data/WarTypes.ts', 'utf8'));   // 兵种表已从 WarLayer 挪到 WarTypes
 console.log(`\n带 kite 的兵种 ${rows.length} 个：`);
 const bad = rows.filter((r) => !(r.key in ARCHER_CAVALRY));
 for (const r of rows.filter((r) => r.key in ARCHER_CAVALRY).sort((a, b) => a.key.localeCompare(b.key))) {
@@ -82,7 +87,8 @@ if (missing.length) { console.log(`\n🔴 白名单里这些已经没有 kite �
 
 // ④ 白名单自身的合理性：必须跑得掉（象/攻城那种 spd 40 的放不了风筝）
 for (const r of rows.filter((r) => r.key in ARCHER_CAVALRY)) {
-    if (r.spd < 100) { console.log(`\n🔴 ${r.key} spd=${r.spd} 太慢，追兵 130 追得上，风筝不成立`); fail++; }
+    // 现行速度单位：步兵 36–40、骑兵 54、弓骑 56；比步兵快才跑得掉（追兵更快时游戏里本来就不跑）
+    if (r.spd < 50) { console.log(`\n🔴 ${r.key} spd=${r.spd} 太慢，连步兵都甩不开，风筝不成立`); fail++; }
     if (r.dmg !== 'pierce') { console.log(`\n🔴 ${r.key} dmgType=${r.dmg} —— 弓骑应是 pierce（melee 说明是投刀/撞击类）`); fail++; }
 }
 

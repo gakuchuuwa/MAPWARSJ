@@ -1,13 +1,14 @@
 import L from 'leaflet';
 import { GameConfig } from '../config/GameConfig';
 
-import { TILE_CONFIG, tileToLatLng } from './TileMapConfig';
+import { TILE_CONFIG } from './TileMapConfig';
 import { HillshadeLayer } from './HillshadeLayer';
 import { RiverOverlayLayer } from './RiverOverlayLayer';
 import { CoastalWaveLayer } from './CoastalWaveLayer';
 import { VectorRiverLayer } from './VectorRiverLayer';
 import { setStrategicRiverProximityData } from './StrategicRiverProximity';
 import { buildRiverSegments } from './RiverStripData';
+import { buildRiverLines } from './paintedRivers';
 import { StrategicGridLayer } from './StrategicGridLayer';
 import { CityCaptureRenderer } from './CityCaptureRenderer';
 import { MonumentLayer } from './MonumentLayer';
@@ -19,8 +20,10 @@ import { MarineLifeLayer, registerMarineLifeLayer } from './MarineLifeLayer';
 import { WeatherLayer } from './WeatherLayer';
 import { setAnimalAmbientLayerVisible, setLandAnimalVisible, setFlyingAnimalVisible } from './AnimalAmbientLayer';
 import { setTradeTrafficLayerVisible } from './TradeTrafficLayer';
-import { isMacroMapZoom } from '../config/StrategicView';
+import { isMacroMapZoom, STRATEGIC_MAX_ZOOM, STRATEGIC_MIN_ZOOM } from '../config/StrategicView';
+import { MacroInfluenceLayer } from './MacroInfluenceLayer';
 import { gameLog } from '../utils/GameLogger';
+import { isPaintedCitiesEnabled, setPaintedCitiesEnabled } from './paintedCities';
 
 /**
  * [PERF 2026-08-29 主人授权] viewBox 式缩放优化：Leaflet 在 zoomend 对渲染器里每条 path 做
@@ -80,9 +83,6 @@ function installTileSeamFix(): void {
 export class GameMap {
     private map: L.Map;
     private containerId: string;
-    private currentTileLayer: L.TileLayer | null = null;
-    private zoom11TileLayer: L.TileLayer | null = null; // [NEW] Track 2nd layer
-    private currentSourceKey: string = 'LOCAL';
     private hillshadeLayer: HillshadeLayer | null = null;
     private riverLayer: RiverOverlayLayer | null = null;
     private coastalWaveLayer: CoastalWaveLayer | null = null;
@@ -93,6 +93,7 @@ export class GameMap {
     private vegetationLayer: VegetationLayer | null = null;
     private marineLifeLayer: MarineLifeLayer | null = null;
     private weatherLayer: WeatherLayer | null = null;
+    private macroInfluenceLayer: MacroInfluenceLayer | null = null;
     private cityCaptureRenderer: CityCaptureRenderer | null = null;
     private searchCoordMarker: L.Marker | null = null;
     private isVectorRiverEnabled: boolean = true; // [FIX] Track explicit enabled state
@@ -125,17 +126,13 @@ export class GameMap {
 
         const { lat, lng } = TILE_CONFIG.MAP_CENTER;
 
-        const { xMin, xMax, yMin, yMax } = TILE_CONFIG.COVERAGE_BOUNDS[9];
-        const southWest = tileToLatLng(xMin, yMax, 9);
-        const northEast = tileToLatLng(xMax, yMin, 9);
-
         // 初始化
         this.map = L.map(containerId, {
             center: initialCenter ?? [lat, lng],
             zoom: 9, // 🔴 [2026-09-24 主人定] 开局一律 ZOOM9（原 8）
-            minZoom: 9,
-            // 🔴 [2026-11-16 主人令「把 ZOOM10 删掉，以后不用了，海战已经换了」] 战略地图锁死 zoom 9
-            maxZoom: 9,
+            minZoom: STRATEGIC_MIN_ZOOM,
+            // Read native terrain tiles through the highest strategic zoom.
+            maxZoom: STRATEGIC_MAX_ZOOM,
             zoomSnap: 1,
             zoomDelta: 1,
             zoomControl: false,
@@ -208,9 +205,7 @@ export class GameMap {
 
         // 缩放控件已并入左下 #game-time-hud（GameTimeHUD）
 
-        // 默认加载源
-        const initialSource = (TILE_CONFIG as any).ACTIVE_SOURCE || 'LOCAL';
-        this.setMapSource(initialSource);
+        this.applyMapPaneStyle();
 
         setTimeout(() => {
             this.map.invalidateSize();
@@ -238,6 +233,7 @@ export class GameMap {
         this.marineLifeLayer = new MarineLifeLayer().addTo(this.map);
         registerMarineLifeLayer(this.marineLifeLayer);
         this.weatherLayer = new WeatherLayer().addTo(this.map);
+        this.macroInfluenceLayer = new MacroInfluenceLayer(this.map);
 
         if (import.meta.env.DEV) {
             this.addStyleControl();
@@ -246,7 +242,7 @@ export class GameMap {
         }
 
         // 默认开启河流和山体（本地开发时同步侧栏勾选状态）
-        if (import.meta.env.DEV && this.currentSourceKey === 'LOCAL') {
+        if (import.meta.env.DEV) {
             this.applyDefaultMapVisuals(true);
         }
 
@@ -270,6 +266,10 @@ export class GameMap {
         return this.battlefieldLayer;
     }
 
+    public getMacroInfluenceLayer(): MacroInfluenceLayer | null {
+        return this.macroInfluenceLayer;
+    }
+
     /** 线上部署：无右侧 Leaflet 面板，仍启用与开发版相同的默认图层 */
     private applyProductionMapDefaults(): void {
         this.applyDefaultMapVisuals(false);
@@ -279,8 +279,6 @@ export class GameMap {
 
     /** 河流/山体/海拔着色/美术滤镜（与侧栏默认勾选一致） */
     private applyDefaultMapVisuals(syncSidebarCheckboxes: boolean): void {
-        if (this.currentSourceKey !== 'LOCAL') return;
-
         this.toggleRiver(true);
         this.toggleHillshade(true);
         // 🔴 [2026-08-31 修「战略地图植被一直不显示」] 原来这里写死 false，
@@ -324,11 +322,12 @@ export class GameMap {
     }
 
     private getZFactor(zoom: number): number {
+        if (zoom <= 6) return 10.0;
         if (zoom <= 7) return 15.0;
-        // 战略视图统一强度，保留山脊起伏并避免跨级重复重建瓦片。
+        // 战略中景保留山脊起伏；z12–13 抑制过高夸张倍率，防止放大平原卫星高程雷达噪点
         else if (zoom <= 11) return 33.0;
-        else if (zoom <= 12) return 45.0;
-        else return 50.0;
+        else if (zoom <= 12) return 29.0;
+        else return 25.0;
     }
 
     private getAltitude(zoom: number): number {
@@ -384,78 +383,17 @@ export class GameMap {
     }
 
 
-    public setMapSource(sourceKey: string) {
-        if (this.currentTileLayer) {
-            this.map.removeLayer(this.currentTileLayer);
-            this.currentTileLayer = null;
-        }
-        // Remove old zoom11 layer if it exists (legacy cleanup)
-        if (this.zoom11TileLayer) {
-            this.map.removeLayer(this.zoom11TileLayer);
-            this.zoom11TileLayer = null;
-        }
-
-        const sourceConfig = (TILE_CONFIG as any).SOURCES[sourceKey];
-        if (!sourceConfig) return;
-
-        let tileUrl = sourceConfig.url;
-        const layerOptions = {
-            tileSize: 512, // Default to 512 for our local tiles
-            ...sourceConfig.options
-        };
-
-        if (sourceKey === 'LOCAL') {
-            this.currentSourceKey = sourceKey;
-
-            // 加载本地 Google Terrain 512px 瓦片（仅 ZOOM 9 和 10 海战运行）
-            // 瓦片缺失时透明兜底，不显示裂图，由 HillshadeLayer 补位
-            const terrainPath = 'Google Terrain Maps without labels  roads and POI  512px';
-            this.currentTileLayer = L.tileLayer(
-                `/{z}dixingtu/${terrainPath}/{x}/{y}.jpg`,
-                {
-                    // 文件为 512px 高清图，但 x/y 按标准 256px 网格编号。
-                    // 显示尺寸若设为 512，会使请求坐标减半，命中不存在的文件。
-                    tileSize: 256,
-                    minZoom: 9,
-                    maxZoom: 9,
-                    minNativeZoom: 9,
-                    maxNativeZoom: 9,
-                    keepBuffer: 4,            // [OPTIMIZATION] 缓存上下左右 4 级瓦片，消除频繁切换与飞行的白块
-                    updateWhenZooming: false, // [OPTIMIZATION] 缩放动画中保留上一层级瓦片不立刻释放，维持连续性
-                    // 🔴 [2026-09-18 主人报障「移动时屏幕边部出现没刷新的边缘」]
-                    //    Leaflet 的 updateInterval 默认 200ms —— 跟拍连续平移时，瓦片请求每 200ms 才补一次，
-                    //    这 200ms 里新露出来的那一条还没有瓦片，会透出 #map 底色，看起来像「边缘没刷新」。
-                    //    压到 50ms：请求跟着镜头走，露边时间缩到 1/4。
-                    //    ⚠️ 别改成 0 —— 每帧都跑一次 _update 会在 fps 低的时候雪上加霜。
-                    updateInterval: 50,
-                    errorTileUrl: 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7',
-                }
-            );
-            this.currentTileLayer.addTo(this.map);
-        } else {
-            this.currentSourceKey = sourceKey;
-            this.currentTileLayer = L.tileLayer(tileUrl, layerOptions);
-            this.currentTileLayer.addTo(this.map);
-        }
-
-        // 保持之前的滤镜：LOCAL 源恢复默认古卷滤镜；其他源（ESRI 晕渲）不用滤镜。
+    /** 战略地图没有底图瓦片：画面全由 HillshadeLayer（在线高程）+ 水面层生成。这里只给瓦片层上古卷滤镜、排层序。 */
+    private applyMapPaneStyle() {
         const tilesPane = document.querySelector('.leaflet-tile-pane') as HTMLElement;
         if (tilesPane) {
-            tilesPane.style.filter = sourceKey === 'LOCAL' ? 'sepia(8%) saturate(104%) contrast(104%) brightness(98%)' : 'none';
+            tilesPane.style.filter = 'sepia(8%) saturate(104%) contrast(104%) brightness(98%)';
         }
 
-        // 保持河流和地形的顺序
-        // 1. Base Map (Added above)
-        // 2. Hillshade (zIndex 2)
-        // 3. River (zIndex 4)
-
-        // 如果地形层已存在，不用动，它有 zIndex 控制
-        // 如果河流层已存在，bringToFront 确保它在最上面
         if (this.riverLayer) {
             this.riverLayer.bringToFront();
         }
 
-        // [FIX] 确保 HillshadeLayer 在底图之上（防止被新加载的 TileLayer 覆盖）
         if (this.hillshadeLayer && this.map.hasLayer(this.hillshadeLayer)) {
             this.hillshadeLayer.bringToFront();
         }
@@ -482,6 +420,63 @@ export class GameMap {
         try { return localStorage.getItem('mapwar.civ6LightExp.enabled') === 'true'; }
         catch { return false; }
     })();
+
+    // 🏞️ 写实山林地貌（src/map/PaintedTerrain.ts）：默认开，存过 'false' 才关
+    private isPaintedTerrainEnabled = (() => {
+        try { return localStorage.getItem('mapwar.paintedTerrain.enabled') !== 'false'; }
+        catch { return true; }
+    })();
+
+    public setPaintedTerrain(enabled: boolean): void {
+        this.isPaintedTerrainEnabled = enabled;
+        try { localStorage.setItem('mapwar.paintedTerrain.enabled', String(enabled)); }
+        catch { /* 存储不可用时仍正常切换当前画面。 */ }
+        this.hillshadeLayer?.setPaintedTerrain(enabled);
+        this.syncPaintedForest();
+    }
+
+    // 🌊 写实江河湖海（src/map/PaintedWater.ts）：默认开，存过 'false' 才关
+    private isPaintedWaterEnabled = (() => {
+        try { return localStorage.getItem('mapwar.paintedWater.enabled') !== 'false'; }
+        catch { return true; }
+    })();
+
+    /** 🏯 写实据点（src/map/paintedCities.ts）：默认开；切换后由 GameApp 重画据点、奇观、战场 */
+    public setPaintedCities(enabled: boolean): void {
+        setPaintedCitiesEnabled(enabled);
+        window.dispatchEvent(new CustomEvent('painted-cities-changed'));
+    }
+
+    public setPaintedWater(enabled: boolean): void {
+        this.isPaintedWaterEnabled = enabled;
+        try { localStorage.setItem('mapwar.paintedWater.enabled', String(enabled)); }
+        catch { /* 存储不可用时仍正常切换当前画面。 */ }
+        if (!this.riverLayer || !this.isVectorRiverEnabled) return;
+        this.riverLayer.setPainted(enabled);
+        this.syncRiverLines();
+    }
+
+    /** 河流中心线交给谁画：写实水面开着给水面层，关着给旧的矢量层 */
+    private syncRiverLines(): void {
+        const layer = this.riverLayer;
+        if (this.isPaintedWaterEnabled && this.vectorRiverLayer && this.map.hasLayer(this.vectorRiverLayer)) this.map.removeLayer(this.vectorRiverLayer);
+        this.loadRiverData()
+            .then(data => {
+                if (this.isPaintedWaterEnabled) { layer?.setRiverLines(this.riverLinesCache ??= buildRiverLines(data)); return; }
+                this.vectorRiverLayer ??= new VectorRiverLayer(data, { pane: 'vectorRiverPane' });
+                this.updateRiverVisibility();
+            })
+            .catch(err => {
+                layer?.setRiverLines(null);
+                console.error('[GameMap] Failed to load vector rivers:', err);
+            });
+    }
+
+    /** 地面在铺树时，植被层不再叠一层大树；山体图层或浮雕关掉时地面没有树，植被层照旧画 */
+    private syncPaintedForest(): void {
+        const groundOn = !!this.hillshadeLayer && this.map.hasLayer(this.hillshadeLayer);
+        this.vegetationLayer?.setPaintedForest(this.isPaintedTerrainEnabled && this.isExperimentalReliefEnabled && groundOn);
+    }
 
     public setTerraceExp(enabled: boolean): void {
         this.isTerraceExpEnabled = enabled;
@@ -573,6 +568,7 @@ export class GameMap {
             }
         }
         this.hillshadeLayer?.setExperimentalRelief(enabled);
+        this.syncPaintedForest();
     }
 
     public toggleHillshade(enable: boolean) {
@@ -588,6 +584,7 @@ export class GameMap {
                     valleyReliefExp: this.isValleyReliefExpEnabled,
                     terraceExp: this.isTerraceExpEnabled,
                     civ6LightExp: this.isCiv6LightExpEnabled,
+                    paintedTerrain: this.isPaintedTerrainEnabled,
                 });
                 // 沙漠河流绿带要河流线段：已加载就直接给，没加载就触发一次（加载完会自动转交）
                 if (this.riverSegmentsCache) this.hillshadeLayer.setRiverSegments(this.riverSegmentsCache);
@@ -601,6 +598,7 @@ export class GameMap {
                 this.map.removeLayer(this.hillshadeLayer);
             }
         }
+        this.syncPaintedForest();
     }
 
     public toggleTree(enable: boolean) {
@@ -609,14 +607,14 @@ export class GameMap {
 
     /**
      * Centralized visibility logic for Vector River Layer
-     * Strictly controls Zoom 9 visibility.
+     * Keep rivers visible throughout the strategic zoom range.
      */
     private updateRiverVisibility = () => {
         // Safety checks
-        if (!this.vectorRiverLayer || !this.isVectorRiverEnabled) return;
+        if (!this.vectorRiverLayer || !this.isVectorRiverEnabled || this.isPaintedWaterEnabled) return;
 
         const zoom = Math.floor(this.map.getZoom());
-        const shouldShow = !isMacroMapZoom(zoom) && zoom >= 8 && zoom <= 12;
+        const shouldShow = !isMacroMapZoom(zoom) && zoom >= 8 && zoom <= STRATEGIC_MAX_ZOOM;
 
         if (shouldShow) {
             if (!this.map.hasLayer(this.vectorRiverLayer)) {
@@ -647,6 +645,7 @@ export class GameMap {
      */
     private riverDataPromise: Promise<any> | null = null;
     private riverSegmentsCache: Float32Array | null = null;
+    private riverLinesCache: ReturnType<typeof buildRiverLines> | null = null;
     private loadRiverData(): Promise<any> {
         return this.riverDataPromise ??= fetch(`${import.meta.env.BASE_URL || '/'}data/ne_10m_rivers_lake_centerlines.geojson`)
             .then(res => {
@@ -701,28 +700,13 @@ export class GameMap {
             // cullTo 自带「还在上次范围内就直接返回」，所以平移时绝大多数 moveend 是零成本。
             this.map.on('moveend', this.updateRiverVisibility);
 
-            // 1. ESRI 猜色水域层：河道宽、条数少，与下方矢量层互补
-            //    （2026-07-19 主人明确要求两套河流都保留，勿再停用）
-            this.riverLayer = new RiverOverlayLayer();
+            // 影像水域（河道宽、条数少）与河流中心线（条数多、线细）两套都用：
+            // 写实水面里由水面层合成一片水体；关掉写实水面时，中心线仍由旧矢量层另画。
+            this.riverLayer = new RiverOverlayLayer({ painted: this.isPaintedWaterEnabled });
             this.riverLayer.addTo(this.map);
             this.coastalWaveLayer = new CoastalWaveLayer(this.riverLayer);
             this.coastalWaveLayer.addTo(this.map);
-
-            // 2. Load Vector Layer (Authentic Data)：河流条数多、线细
-            if (!this.vectorRiverLayer) {
-                this.loadRiverData()
-                    .then(data => {
-                        if (this.vectorRiverLayer) return;
-                        this.vectorRiverLayer = new VectorRiverLayer(data, { pane: 'vectorRiverPane' });
-
-                        // [FIX] Initial Visibility Check
-                        this.updateRiverVisibility();
-                    })
-                    .catch(err => console.error('[GameMap] Failed to load vector rivers:', err));
-            } else {
-                // [FIX] Initial Visibility Check for existing layer
-                this.updateRiverVisibility();
-            }
+            this.syncRiverLines();
         }
     }
 
@@ -799,7 +783,7 @@ export class GameMap {
                         <div id="city-search-dropdown" style="display:none;position:absolute;left:0;top:100%;width:100%;max-height:160px;overflow-y:auto;background:rgba(255,255,255,0.96);border:1px solid rgba(125,111,90,0.5);border-radius:4px;box-shadow:0 4px 12px rgba(0,0,0,0.18);z-index:1000;margin-top:2px;"></div>
                     </div>
                     <div style="display:flex;gap:6px;margin-top:4px;">
-                        <button id="btn-city-search" style="flex:1;padding:6px;cursor:pointer;background:transparent;color:#1d3326;border:1px solid rgba(125,111,90,0.5);border-radius:4px;font-weight:bold;font-family:inherit;transition:all 0.2s;">🔍 定位据点 (ZOOM 9)</button>
+                        <button id="btn-city-search" style="flex:1;padding:6px;cursor:pointer;background:transparent;color:#1d3326;border:1px solid rgba(125,111,90,0.5);border-radius:4px;font-weight:bold;font-family:inherit;transition:all 0.2s;">🔍 定位据点</button>
                     </div>
                     <div id="city-search-result" style="font-size:11px;color:#5c3e21;background:rgba(255,255,255,0.6);border-left:3px solid #1b5e20;padding:4px 6px;border-radius:3px;line-height:1.4;display:none;margin-top:4px;"></div>
 
@@ -808,7 +792,7 @@ export class GameMap {
                     <div style="font-weight:bold;margin-bottom:2px;font-size:12px;color:#666;">📍 坐标搜索</div>
                     <input type="text" id="inp-coord-search" placeholder="lat, lng（如 37.2833, 34.7833）" style="padding:6px;border:1px solid rgba(125,111,90,0.5);border-radius:4px;font-family:inherit;font-size:12px;color:#1d3326;background:rgba(255,255,255,0.6);width:100%;box-sizing:border-box;">
                     <div style="display:flex;gap:6px;margin-top:4px;">
-                        <button id="btn-coord-search" style="flex:1;padding:6px;cursor:pointer;background:transparent;color:#1d3326;border:1px solid rgba(125,111,90,0.5);border-radius:4px;font-weight:bold;font-family:inherit;transition:all 0.2s;">🔍 查看 (ZOOM 9)</button>
+                        <button id="btn-coord-search" style="flex:1;padding:6px;cursor:pointer;background:transparent;color:#1d3326;border:1px solid rgba(125,111,90,0.5);border-radius:4px;font-weight:bold;font-family:inherit;transition:all 0.2s;">🔍 查看</button>
                         <button id="btn-coord-search-clear" style="padding:6px 10px;cursor:pointer;background:transparent;color:#8d231b;border:1px solid rgba(141,35,27,0.4);border-radius:4px;font-size:12px;font-family:inherit;transition:all 0.2s;display:none;" title="清除地图上的搜索标记">❌ 清除</button>
                     </div>
                     <div id="coord-search-result" style="font-size:11px;color:#5c3e21;background:rgba(255,255,255,0.6);border-left:3px solid #8d231b;padding:4px 6px;border-radius:3px;line-height:1.4;display:none;margin-top:4px;"></div>
@@ -849,6 +833,21 @@ export class GameMap {
                     <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:#a9742a;margin-top:2px;margin-bottom:8px;">
                         <input type="checkbox" id="chk-desert-coloring" checked> 
                         <b>🏜️ 沙漠涂色</b>
+                    </label>
+
+                    <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:#3f6b2a;margin-top:2px;margin-bottom:8px;" title="大山势光影＋成片树林＋田草色块；关掉就是原来的地面">
+                        <input type="checkbox" id="chk-painted-terrain"${this.isPaintedTerrainEnabled ? ' checked' : ''}> 
+                        <b>🏞️ 写实山林地貌</b>
+                    </label>
+
+                    <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:#1f6f8b;margin-top:2px;margin-bottom:8px;" title="河道、湖泊、海岸合成一片水面：清浊分色、浅滩随岸坡、冬天封冻；关掉就是原来的水面">
+                        <input type="checkbox" id="chk-painted-water"${this.isPaintedWaterEnabled ? ' checked' : ''}> 
+                        <b>🌊 写实江河湖海</b>
+                    </label>
+
+                    <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:#8a4b2a;margin-top:2px;margin-bottom:8px;" title="据点换成略微倾斜的俯视画法，67 种文化各有自己的城形、屋顶和地标；关掉就是原来的据点">
+                        <input type="checkbox" id="chk-painted-cities"${isPaintedCitiesEnabled() ? ' checked' : ''}> 
+                        <b>🏯 写实据点</b>
                     </label>
 
                     <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:#6d5a3a;margin-top:2px;margin-bottom:8px;">
@@ -942,8 +941,8 @@ export class GameMap {
                     <div id="wonder-viewer-label" style="display:none;text-align:center;font-size:11px;color:#6a1b9a;line-height:1.3;"></div>
 
                     <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:#e65100;margin-top:4px;">
-                        <input type="checkbox" id="chk-auto-zoom" checked> 
-                        <b>🔍 自动缩放</b>
+                        <input type="checkbox" id="chk-auto-follow" checked>
+                        <b>自动跟拍</b>
                     </label>
                     <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:#e65100;margin-top:4px;">
                         <input type="checkbox" id="chk-tactical-mode" checked> 
@@ -986,7 +985,6 @@ export class GameMap {
             const toggleIcon = document.getElementById('control-panel-toggle-icon');
             const debugPanelStorageKey = 'mapwar.debugPanel.options';
             let savedDebugPanelState: {
-                sourceKey?: string;
                 collapsed?: boolean;
                 /** 🔴 2026-10-31 主人令「陆地动物开关默认打开」：旧存档（旧版本默认是关）不拿它覆盖新的默认值 */
                 animalDefaultOn?: boolean;
@@ -1004,12 +1002,11 @@ export class GameMap {
                 if (!panelContent) return;
                 const inputs: Record<string, string | boolean> = {};
                 panelContent.querySelectorAll<HTMLInputElement>('input[id]').forEach((input) => {
-                    if (input.id === 'chk-terrain-relief-experiment' || input.id === 'chk-valley-relief-experiment' || input.id === 'chk-civ6-light') return;
+                    if (input.id === 'chk-terrain-relief-experiment' || input.id === 'chk-valley-relief-experiment' || input.id === 'chk-civ6-light' || input.id === 'chk-painted-terrain') return;
                     inputs[input.id] = input.type === 'checkbox' ? input.checked : input.value;
                 });
                 try {
                     localStorage.setItem(debugPanelStorageKey, JSON.stringify({
-                        sourceKey: this.currentSourceKey,
                         collapsed: panelContent.style.display === 'none',
                         animalDefaultOn: true,
                         inputs,
@@ -1039,7 +1036,7 @@ export class GameMap {
             const chkHillshade = document.getElementById('chk-hillshade') as HTMLInputElement;
             const chkRiver = document.getElementById('chk-river') as HTMLInputElement;
 
-            // 📍 坐标搜索：输入 lat, lng 跳转到 ZOOM 9 并标记定位（带波纹高亮、最近据点与距离提示）
+            // 📍 坐标搜索：平移到输入的经纬度并标记定位
             // ── 据点搜索功能 ──
             const btnCitySearch = document.getElementById('btn-city-search');
             const inpCitySearch = document.getElementById('inp-city-search') as HTMLInputElement | null;
@@ -1063,7 +1060,7 @@ export class GameMap {
                 const typeText = typeMap[city.type] ?? city.type;
 
                 // 纯净飞行定位：直接将镜头平移至目标据点，绝不向地图添加任何标记或图标
-                this.map.flyTo([city.lat, city.lng], 9, { duration: 1.0 });
+                this.map.panTo([city.lat, city.lng], { duration: 1.0 });
 
                 if (citySearchResult) {
                     citySearchResult.style.display = 'block';
@@ -1268,11 +1265,7 @@ export class GameMap {
                         }
                     });
 
-                    // 6. 移动至 ZOOM 9 并自动弹出信息窗口
-                    const targetZoom = 9; // 🔴 主人指定：移动至 ZOOM 9
-                    this.map.flyTo([lat, lng], targetZoom, { duration: 1.0 });
-
-                    // 飞行完成后打开弹窗
+                    // 先监听 moveend，远距离平移可能同步完成。
                     let popupOpened = false;
                     const openMarkerPopup = () => {
                         if (popupOpened) return;
@@ -1282,6 +1275,7 @@ export class GameMap {
                         }
                     };
                     this.map.once('moveend', openMarkerPopup);
+                    this.map.panTo([lat, lng], { duration: 1.0 });
                     setTimeout(openMarkerPopup, 1100);
 
                     // 7. 更新面板状态与显示清除按钮
@@ -1326,7 +1320,16 @@ export class GameMap {
                 });
             }
 
-            // 7 层高地试验开关（DE 台地光照，Zoom7–12 浮雕瓦片）
+            // 🏞️ 写实山林地貌开关
+            document.getElementById('chk-painted-terrain')?.addEventListener('change', (e: any) => this.setPaintedTerrain(e.target.checked));
+
+            // 🌊 写实江河湖海开关
+            document.getElementById('chk-painted-water')?.addEventListener('change', (e: any) => this.setPaintedWater(e.target.checked));
+
+            // 🏯 写实据点开关
+            document.getElementById('chk-painted-cities')?.addEventListener('change', (e: any) => this.setPaintedCities(e.target.checked));
+
+            // 7 层高地试验开关（DE 台地光照，Zoom7–13 浮雕瓦片）
             const chkTerrace = document.getElementById('chk-terrace7') as HTMLInputElement;
             if (chkTerrace) {
                 chkTerrace.addEventListener('change', (e: any) => {
@@ -1507,7 +1510,7 @@ export class GameMap {
                 const focusWonder = (delta: number) => {
                     if (!viewing) return;
                     wonderIndex += delta;
-                    const focused = this.monumentLayer?.focusMonument(wonderIndex, 10);
+                    const focused = this.monumentLayer?.focusMonument(wonderIndex);
                     if (!focused) return;
                     wonderIndex = focused.index;
                     if (label) {
@@ -1536,15 +1539,11 @@ export class GameMap {
                 nextBtn?.addEventListener('click', () => focusWonder(1));
             }
 
-            const chkAutoZoom = document.getElementById('chk-auto-zoom') as HTMLInputElement;
-            if (chkAutoZoom) {
-                chkAutoZoom.addEventListener('change', (e: any) => {
-                    const game = (window as any).game;
-                    if (game?.zoomController) {
-                        game.zoomController.enabled = !!e.target.checked;
-                    }
-                });
-            }
+            const chkAutoFollow = document.getElementById('chk-auto-follow') as HTMLInputElement;
+            chkAutoFollow?.addEventListener('change', () => {
+                const game = (window as any).game;
+                if (game) game.autoFollowEnabled = chkAutoFollow.checked;
+            });
 
             const chkTacticalMode = document.getElementById('chk-tactical-mode') as HTMLInputElement;
             if (chkTacticalMode) {
@@ -1647,7 +1646,7 @@ export class GameMap {
                 });
             }
 
-            this.setMapSource('LOCAL');
+            this.applyMapPaneStyle();
 
             const savedInputs = savedDebugPanelState?.inputs;
             if (savedInputs && panelContent) {

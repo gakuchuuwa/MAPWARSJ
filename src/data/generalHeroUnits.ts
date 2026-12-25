@@ -12,6 +12,22 @@
  * 🔴 剧本模式：每个主角武将的主将队兵种在事件编辑器里**必选**（事件字段 commanderUnit），按素材样貌选、不看兵名。
  */
 import { WAR_TYPES } from './WarTypes';
+import { isFemaleGeneral } from './GeneralFemale';
+
+/** 陆战可用女性英雄兵模集合（排除船形 hero_artemisia）：所有女武将主将队必须落在此集合内 */
+export const FEMALE_HERO_UNIT_KEYS: ReadonlySet<string> = new Set([
+    'hero_tamar',
+    'hero_joanofarc',
+    'hero_joanthemaid',
+    'hero_jacquelineofhainaut',
+    'hero_jadwiga',
+    'hero_youngjadwiga',
+    'hero_princessyodit',
+    'hero_yodit',
+    'hero_qutlugh',
+    'hero_sanyogita',
+    'hero_guacolda',
+]);
 
 /**
  * 🔴 [2026-11-01 主人令「阿尔特米西亚是船，却跑到了战术地图上。英雄应该使用自己的兵模，但是船不行呀，船只能用在海战。」]
@@ -292,6 +308,29 @@ export const GENERAL_HERO_UNITS: Readonly<Record<string, string>> = {
     gaolu_jeannehachette: 'hero_joanthemaid',   // 让娜阿谢：1472 博韦守城、斧劈云梯
     ethiopia_eleni: 'hero_princessyodit',   // 埃莱妮：埃塞摄政太后
     bolan_maria: 'hero_youngjadwiga',   // 玛丽亚：安茹家匈牙利女王、波兰王位继承人
+
+    // 🔴 [2026-12-22 主人令「女武将的主将队，是否都是女的，不是请修复」]
+    // 🔴 [2026-12-24 主人令「女武将兵模使用平均，多用雅德维加、骑马贞德，且符合兵模样子」]
+    //    其余未配专属兵模的女武将按外观/定位均匀绑定女性英雄兵模，禁止回落军团男性主将
+    shang_fuhao: 'hero_joanofarc',           // 妇好（商朝亲征女统帅 · 披风重骑冲阵女将）
+    bfe_boudica: 'hero_joanofarc',           // 布狄卡（爱西尼女王 · 披风骑马冲锋女将）
+    sijitai_tomyris: 'hero_qutlugh',         // 托米丽司（马萨革泰女王 · 草原骑射女将）
+    paermila_zhinuobiya: 'hero_tamar',       // 芝诺比娅（帕尔米拉女王 · 近东持矛骑马女王）
+    gen_artemisia: 'hero_jadwiga',           // 阿尔特米西亚（卡里亚女王 · 原 hero_artemisia 为战船禁上陆战，改法杖骑马女王）
+    tuolemi_gen_94: 'hero_jadwiga',          // 克娄巴特拉七世（托勒密埃及女王 · 法杖骑马女王）
+    kushi_amanilunnasi: 'hero_yodit',        // 阿玛尼伦纳斯（库施女王 · 东非女战士英雄）
+    gen_eleanor: 'hero_jacquelineofhainaut', // 埃莱奥诺拉（阿博雷亚女君主 · 欧洲贵族女君主）
+    dada_ming_gen_132: 'hero_qutlugh',       // 满都海哈屯（鞑靼中兴女主 · 蒙古骑射女将）
+    wuzhou_d_wuzetian: 'hero_jadwiga',       // 武则天（武周女皇 · 法杖骑马女王）
+    bfe_cb_liao_d_1: 'hero_qutlugh',         // 萧绰（辽朝承天太后 · 草原骑射女将）
+    dangxiang_gen_596: 'hero_jadwiga',       // 梁太后（西夏摄政太后 · 法杖骑马女王）
+    luoyue_zhengce: 'hero_sanyogita',        // 征侧（骆越女王 · 东方长袍女王）
+    xian_d_xianfuren: 'hero_joanofarc',      // 冼英（高凉冼夫人 · 披风重骑冲阵女将）
+    zhuang_d_washifuren: 'hero_joanofarc',   // 瓦氏（壮族瓦氏夫人 · 披风重骑冲阵女将）
+    luodian_shexiang: 'hero_sanyogita',      // 奢香（水西彝族女土司 · 东方长袍女领主）
+    tujia_d_qinliangyu: 'hero_joanofarc',    // 秦良玉（明末女将 · 披风重骑冲阵女将）
+    bailian_wangconger: 'hero_qutlugh',      // 王聪儿（白莲教女帅 · 游击骑射女将）
+    toyotomi_asai_chacha: 'hero_sanyogita',  // 浅井茶茶（大坂城淀殿 · 东方长袍女城主）
 };
 
 /**
@@ -301,12 +340,18 @@ export const GENERAL_HERO_UNITS: Readonly<Record<string, string>> = {
  *    （例：古典时代巴蜀军团默认 hero_zhugeliang，刘备出阵仍该用 hero_liubei）。
  * 🔴 [2026-10-18 主人令「你把英雄的军团套上他本人的兵模不就可以了。也就不需要英雄随机池了」]
  *    军团 commanderUnit 只给**没有专属英雄的武将**兜底，不再走 248 英雄随机池。
+ * 🔴 [2026-12-22] 女武将兜底护栏：凡 isFemaleGeneral 命中者，主将队严禁落回男性兵模。
  */
 export function commanderUnitOf(generalId: string | null | undefined, expandedSlots: readonly string[], ctx?: { factionId?: string | null; seedKey?: string; legionCommanderUnit?: string | null }): string | null {
     const rawHero = generalId ? GENERAL_HERO_UNITS[generalId] : undefined;
     const hero = rawHero && !isShipUnitKey(rawHero) ? rawHero : undefined;
     const rawLegionCmd = ctx?.legionCommanderUnit ? ctx.legionCommanderUnit : null;
     const legionCmd = rawLegionCmd && !isShipUnitKey(rawLegionCmd) ? rawLegionCmd : null;
+    if (generalId && isFemaleGeneral(generalId)) {
+        if (hero && FEMALE_HERO_UNIT_KEYS.has(hero)) return hero;
+        if (legionCmd && FEMALE_HERO_UNIT_KEYS.has(legionCmd)) return legionCmd;
+        return 'hero_tamar';
+    }
     const fallbackSlot = expandedSlots.find((k) => !isShipUnitKey(k)) ?? null;
     return hero ?? legionCmd ?? fallbackSlot;
 }

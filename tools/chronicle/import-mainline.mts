@@ -1280,20 +1280,31 @@ const hardGateWarns: string[] = [];  // 第30轮硬门禁 WARN 账本
 {
     const normName = (s: string) => (s ?? '').replace(/[\s·・\-—–_'’"“”()（）\[\]【】]/g, '');
     const seenNames = new Map<string, string>();
+    const nameById = new Map<string, string>();
+    // 2026-12-18 CC：史上确有的同名异人（核过原依据），不算重名
+    const HOMONYMS = new Set([
+        'bfe_liu_shang|han_d_liushang',       // 刘尚：建武武威将军（卒于47）与永元征西将军（97）
+        'dixiang_wangkuang|jibei_wangkuang',  // 王匡：新莽太师、绿林首领、东汉末河内太守，三人
+        'jibei_wangkuang|lvlin_wangkuang',
+        'dixiang_wangkuang|lvlin_wangkuang',
+    ]);
+    const isHomonym = (a: string, b: string) => HOMONYMS.has([a, b].sort().join('|'));
     for (const [fk, e] of Object.entries(FACTION_GENERALS)) {
         for (const g of (Array.isArray(e) ? e : [e]) as { generalId: string; generalName?: string; cityId: string }[]) {
             if (generals.has(g.generalId)) errors.push(`武将 ID 重复：${g.generalId}`);
             generals.set(g.generalId, g.cityId);
+            nameById.set(g.generalId, g.generalName ?? '');
             const nn = normName(g.generalName ?? '');
             if (nn) {
                 const prev = seenNames.get(nn);
-                if (prev && prev !== g.generalId) errors.push(`人物重名：「${g.generalName}」(${g.generalId}@${fk}) 与 ${prev}`);
+                if (prev && prev !== g.generalId && !isHomonym(prev, g.generalId)) errors.push(`人物重名：「${g.generalName}」(${g.generalId}@${fk}) 与 ${prev}`);
                 else seenNames.set(nn, `${g.generalId}`);
             }
         }
     }
     for (const c of Object.values(BATTLEFIELD_CHARACTERS)) {
-        if (generals.has(c.generalId)) errors.push(`战场人物与据点武将 ID 重复：${c.generalId}（${c.generalName}）`);
+        // 同一人物沿用经典战 ID（import-event-generals 的 battleIds）不算重复，只报 ID 相同而名字不同
+        if (generals.has(c.generalId) && normName(nameById.get(c.generalId) ?? '') !== normName(c.generalName ?? '')) errors.push(`战场人物与据点武将 ID 重复：${c.generalId}（${c.generalName}）`);
         const nn = normName(c.generalName ?? '');
         if (nn) {
             const prev = seenNames.get(nn);
@@ -1531,6 +1542,9 @@ for (const s of orderedScript) {
         ...(wtag?.weather ? { weatherKind: wtag.weather } : {}),
         ...(wtag?.isNight ? { isNightBattle: true } : {}),
         ...(s.fromPrevField ? { fromPrevField: true as const } : {}),
+        ...(typeof s.warDurationSeasons === 'number' && s.warDurationSeasons > 0
+            ? { warDurationSeasons: Math.floor(s.warDurationSeasons) }
+            : {}),
     };
     // 🔴 [2026-11-27 R2.3] leadFactionId：须在库；同将易帜禁止 fromPrevField
     // 🔴 [2026-11-27 第30轮] 闸1：废 //易帜 注释通行证 → leadFactionRegistry 强制登记
@@ -1612,7 +1626,7 @@ for (const s of orderedScript) {
         //    胜方史实兵力 > 败方 → 各按史实后夹取（温泉关：波斯 3 万 对 希腊 7 千）；
         //    胜方 ≤ 败方（以少胜多／相等）→ 双方都取胜方兵力后夹取（桶狭间：史实 3 千 → 双方保底 5 千）。
         const clampTroops = (n: number) => Math.min(TROOPS, Math.max(TROOPS_MIN, Math.round(n)));
-        const winnerTroopsRaw = s.troops ?? TROOPS;
+        const winnerTroopsRaw = s.troops ?? 10000; // 🔴 [2026-12-11 主人令「推算不出按1万算」]
         const winnerTroops = clampTroops(winnerTroopsRaw);
         let loserTroops = winnerTroops;
         if (s.loserTroops != null && s.winner && s.winner !== 'draw') {

@@ -6,11 +6,11 @@
  * 交付里同一场若另有 CC 修正，读 tools/chronicle/fix-gg-full-review-20261117.json（eventId → 覆盖 fix 的字段），查的是修正后的结果。
  */
 import fs from 'node:fs';
-const R = 'C:/MAPWARSJ/剧本模式/';
+const R = 'D:/MAPWARSJ/剧本模式/';
 const DIR = R + '99_GG任务与交付/';
 const base = Object.fromEntries(JSON.parse(fs.readFileSync(DIR + '待查主线1022场故事与行军全面检查底表_2026-11-17.json', 'utf8')).events.map((e) => [e.eventId, e]));
 const nodes = new Set(fs.readFileSync(R + '06_据点与建城年/路网节点表_据点与战场_含港口_2026-11-17.csv', 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/).slice(1).map((l) => l.split(',')[1]).filter(Boolean));
-const FIX_FILE = 'C:/MAPWARSJ/tools/chronicle/fix-gg-full-review-20261117.json';
+const FIX_FILE = 'D:/MAPWARSJ/tools/chronicle/fix-gg-full-review-20261117.json';
 const ccFix = fs.existsSync(FIX_FILE) ? JSON.parse(fs.readFileSync(FIX_FILE, 'utf8')) : {};
 const acts = process.argv.slice(2).map(Number).filter(Boolean);
 const len = (s) => Array.from(s ?? '').length;

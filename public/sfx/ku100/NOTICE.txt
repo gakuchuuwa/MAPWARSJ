@@ -1,0 +1,18 @@
+front-60.wav
+
+Source: Benjamin Bernschütz, TH Köln
+Spherical Far-Field HRIR Compilation of the Neumann KU100
+https://doi.org/10.5281/zenodo.3928297
+https://sofacoustics.org/data/database/thk/HRIR_CIRC360.sofa
+Original SOFA file MD5: 058fcf99ac72c2ab94b2eed514b90bdf
+
+The SOFA file identifies the data as CC BY-SA 3.0. This adapted HRIR
+recording is distributed under the same license.
+https://creativecommons.org/licenses/by-sa/3.0/
+
+Adaptation for MAPWARSJ: selected 13 horizontal measurements in screen
+order from left to right (SOFA azimuth +60 to -60 degrees in 10 degree
+steps, radius 3.25 m). Each stereo pair retains both 128-sample responses
+and their relative timing. Both ears have the same 0.78 gain. Each pair
+is padded with 48 leading and 304 trailing zero samples to allow sample
+rate conversion, then stored as 48 kHz, 24-bit PCM in a 10 ms block.

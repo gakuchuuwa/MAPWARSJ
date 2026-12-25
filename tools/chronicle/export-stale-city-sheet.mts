@@ -24,7 +24,8 @@ const km = (a: number, b: number, c: number, d: number) => {
 };
 const rew = new Map<string, { y: number; f: string; ev: string; t: string }[]>();
 for (const ev of CHRONICLE_MAINLINE) {
-    const b = ev.battle!;
+    const b = ev.battle;
+    if (!b) continue;   // 主线里有不打仗的事件
     for (const c of [...(b.chronicleCity ? [b.chronicleCity] : []), ...(b.chronicleCitiesAfter ?? [])]) {
         if (!rew.has(c.cityId)) rew.set(c.cityId, []);
         rew.get(c.cityId)!.push({ y: ev.year, f: c.after, ev: ev.id, t: ev.title });

@@ -148,7 +148,7 @@ export const PASS_SHAPES: Readonly<Record<string, PassShape>> = {
     city_wuyun: 'square', // 乌云（方形）
     city_xianxia: 'rect', // 仙霞关（矩形）
     city_xiaoguan: 'rect', // 萧关（矩形）
-    city_xupin: 'square', // 恤品（方形）
+    city_xupin: 'square', // 珲春（方形）
     city_yangguan: 'rect', // 阳关（矩形）
     city_yangjigan: 'rect', // 养吉干（矩形）
     city_yangshanguan: 'rect', // 阳山关（矩形）

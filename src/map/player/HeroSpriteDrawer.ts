@@ -60,8 +60,9 @@ export class HeroSpriteDrawer {
         }
         const img = factionId ? SpriteTinter.getTintedSprite(raw, factionId) : raw;
         const dynEntry = assets.dyn?.[setName];
-        const dynDir = dynEntry?.dirs?.[String(d)];
-        const frames = dynEntry ? dynEntry.frames : Math.max(1, Math.round(raw.naturalWidth / raw.naturalHeight));
+        const borrowed = LegionPhalanxDrawer.borrowedFrame(raw, img);
+        const dynDir = borrowed?.box ?? dynEntry?.dirs?.[String(d)];
+        const frames = borrowed ? borrowed.frames : dynEntry ? dynEntry.frames : Math.max(1, Math.round(raw.naturalWidth / raw.naturalHeight));
         const moveClass = moveClassForHeroKey(key);
         // 🔴 [2026-09-10 主人反馈] 400ms 偏快出现快进感。
         //    调整至适中自然节奏：原 1000ms 慢滑步，400ms 过快，收拢至 680ms（每秒约 1.47 轮自然奔驰步频）；

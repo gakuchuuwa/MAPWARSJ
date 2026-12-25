@@ -1,10 +1,11 @@
+import { STRATEGIC_MAX_ZOOM } from '../config/StrategicView';
 import L from 'leaflet';
 import { perfDoctor } from '../debug/PerfDoctor';
 import { drawableOf, releaseDrawable } from './DecodedSprite';
 import type { GameMap } from './GameMap';
 import { LandSeaSystem } from '../world/land-sea';
 import { CITIES_V2 } from '../data/cities_v2';
-import { strategicActorScale } from './strategicSpriteScale';
+import { STRATEGIC_ACTOR_SCALE } from './strategicSpriteScale';
 import { FAUNA_AREA_RATIO, WILD_LAND_PER_SQ_DEG, animalHerdSize, animalNeedsCoast, animalNeedsRiver, wildPoolAt } from '../world/environment/animalCatalog';
 import { ENV_ZONE_FAUNA_DENSITY, envZoneAt } from '../world/environment/envZones';
 import { collectHumanPresence } from './strategicPresence';
@@ -147,10 +148,7 @@ interface BirdAgent {
 const CELL_DEG = 0.5;               // 撒点网格尺寸（度）
 const LAND_DENSITY = 0.09;          // 陆地格出现动物的概率（🔴 2026-10-31 主人令「陆地动物有点多。分散些」：配合下面的哈希修正，线上实测一屏从 12~17 只降到 4~8 只；再稀就 0.06）
 const BIRD_DENSITY = 0.08;          // 格出现飞鸟的概率（稀疏点缀，视野内偶见 1~2 只翱翔，不喧宾夺主）
-/** 🔴 2026-10-31 主人令「陆海空动物的显示比例统一，大小对齐 DE」：野生动物与飞鸟改用与军团/家畜同一 DE 基准
- *  （strategicSpriteScale，zoom 9 基准 0.7 ×2^(zoom-9)），不再单独写 0.6，否则同一只鹿在野外比猎人身旁大 25%。 */
-const ANIMAL_MIN_ZOOM = 9;          // 🔴 [2026-09-01 主人定] 动物只在 9 和 10 这两级显示
-const ANIMAL_MAX_ZOOM = 10;
+const ANIMAL_MIN_ZOOM = 9;
 // 🔴 [2026-08-31 修「攻城战只显示攻城武器」] 必须低于 UNITS_LOW(580)。
 //    580 是攻城战里**画在城池背后**的那批士兵所在的层；本层原值压在它之上，
 //    等于把攻城方的士兵整个涂掉，只剩画在主层(UNITS=620)的攻城器械还看得见。
@@ -1215,7 +1213,8 @@ export class AnimalAmbientLayer {
         const h = ne.lat - sw.lat, w = ne.lng - sw.lng;
         const edge = Math.floor(Math.random() * 4);   // 0 南 1 北 2 西 3 东
         const u = Math.random(), v = Math.random();
-        const out = BIRD_ENTRY_OUTSIDE_DEG, far = BIRD_EXIT_BEYOND_DEG;
+        const viewScale = this.map.getZoomScale(9);
+        const out = BIRD_ENTRY_OUTSIDE_DEG * viewScale, far = BIRD_EXIT_BEYOND_DEG * viewScale;
         const [lat, lng, tLat, tLng] =
             edge === 0 ? [sw.lat - out, sw.lng + u * w, ne.lat + far, sw.lng + v * w]
             : edge === 1 ? [ne.lat + out, sw.lng + u * w, sw.lat - far, sw.lng + v * w]
@@ -1237,8 +1236,8 @@ export class AnimalAmbientLayer {
         for (let k = 0; k < size; k++) {
             const row = Math.ceil(k / 2);
             const side = k % 2 === 1 ? 1 : -1;
-            const back = row * BIRD_FLOCK_SPACING_DEG;
-            const across = k === 0 ? 0 : side * row * BIRD_FLOCK_SPACING_DEG * 0.8;
+            const back = row * BIRD_FLOCK_SPACING_DEG * viewScale;
+            const across = k === 0 ? 0 : side * row * BIRD_FLOCK_SPACING_DEG * viewScale * 0.8;
             const dLat = -Math.sin(angle) * back + Math.cos(angle) * across;
             const dLng = -Math.cos(angle) * back - Math.sin(angle) * across;
             this.birds.push({
@@ -1277,7 +1276,8 @@ export class AnimalAmbientLayer {
             }
         }
 
-        const speedDeg = 0.09; // 战略巡航速度（度/秒，约 70~100 屏幕像素/秒）
+        const viewScale = this.map.getZoomScale(9);
+        const speedDeg = 0.09 * viewScale; // 保持 9 级巡航屏速，振翅和滑翔计时不变
         for (let i = this.birds.length - 1; i >= 0; i--) {
             const b = this.birds[i];
             b.timer -= dt;
@@ -1289,7 +1289,7 @@ export class AnimalAmbientLayer {
 
             // 飞鸟渐隐判定：不可见状态、或已飞出视口外缓冲带时触发渐隐
             // （缓冲带要大于「起飞点在边外 + 整群队尾」的距离，否则队尾一出生就被判离开）
-            const margin = BIRD_LEAVE_MARGIN_DEG;
+            const margin = BIRD_LEAVE_MARGIN_DEG * viewScale;
             const nearEdge = b.lat < sw.lat - margin || b.lat > ne.lat + margin || b.lng < sw.lng - margin || b.lng > ne.lng + margin;
             if (!this.birdsVisible || nearEdge) {
                 b.fadingOut = true;
@@ -1310,7 +1310,7 @@ export class AnimalAmbientLayer {
             const dLng = b.targetLng - b.lng;
             const dist = Math.hypot(dLat, dLng);
 
-            if (dist < 0.05) {
+            if (dist < 0.05 * viewScale) {
                 // 到达目标（已在屏幕外）仍沿原方向直飞，不在屏幕里转向打转；离开缓冲带后由上面渐隐移除
                 const back = Math.hypot(b.targetLat - b.lat + 1e-9, b.targetLng - b.lng);
                 b.targetLat = b.lat + (b.targetLat - b.lat) / back * 2;
@@ -1355,14 +1355,11 @@ export class AnimalAmbientLayer {
 
     /**
      * 本帧要不要整层跳过（不重算、不重画，只清一次屏）。
-     * 🔴 [2026-09-01 主人定] 动物只在 **zoom 9 / 10** 两层出现：
-     *    8 是全局俯瞰（动物变成满屏小点），11+ 已是战场尺度，都不该有野生动物。
-     *    在这里拦掉而不是只藏画布 —— 顺带省掉 recomputeEntries + draw 的每帧开销。
      */
     private isHiddenNow(): boolean {
         if (this.isObscured()) return true;
         const z = Math.round(this.map.getZoom());
-        return z < ANIMAL_MIN_ZOOM || z > ANIMAL_MAX_ZOOM;
+        return z < ANIMAL_MIN_ZOOM || z > STRATEGIC_MAX_ZOOM;
     }
 
     /** 战略地图此刻是否被战术演出盖住（或视口尺寸为 0） */
@@ -1379,8 +1376,7 @@ export class AnimalAmbientLayer {
         const birdCtx = this.birdCtx;
         birdCtx.clearRect(0, 0, this.birdCanvas.width, this.birdCanvas.height);
 
-        const zoom = this.map.getZoom();
-        const scale = strategicActorScale(zoom);
+        const scale = STRATEGIC_ACTOR_SCALE;
         const m = 40; // 屏幕裁剪余量
 
         // 1. 绘制陆地动物（吃草／走动／逃跑三态，位置随行为实时变化，渐显/渐隐）

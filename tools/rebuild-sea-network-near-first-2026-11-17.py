@@ -15,7 +15,7 @@
   5. 补连通：仍断开的海区，用现有线里最短的一条接上；没有就生成最短的一条。
 """
 import sys, json, math, heapq
-sys.path.insert(0, 'C:/MAPWARSJ/tools')
+sys.path.insert(0, 'D:/MAPWARSJ/tools')
 import sea_route_core as core
 
 INP, OUT_TS, REPORT = sys.argv[1], sys.argv[2], sys.argv[3]

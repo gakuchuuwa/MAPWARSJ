@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 
-const ROOT_DIR = 'C:\\MAPWARSJ';
+const ROOT_DIR = 'D:\\MAPWARSJ';
 const IBERIA_DIR = path.join(ROOT_DIR, 'public', 'SUCAI', '0AD_UNITS', '14_IBERIA');
 const BRAIN_DIR = 'C:\\Users\\GAKU\\.gemini\\antigravity\\brain\\aaecd821-6182-4491-b68a-d4cf687c5cfa';
 

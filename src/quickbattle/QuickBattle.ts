@@ -9,7 +9,7 @@
  * 做法：不另起一套战术层，而是**在游戏本体里直接开一场仗**——
  *   起双方军团（与经典战同一口径：武将本据点起兵、精锐、文化编制）→ 摆到战场 → 走引擎原有的
  *   野战接战 / triggerSiege 攻城入口 → GameAppCombatHooks 判定进战术模式。
- *   所以战术画面、技能、面板、结算全是游戏原样，一行战术代码不碰。
+ *   文明晋级赛（64 个文明各出一队，每队代表本文明一个势力）沿用野战，每方五将依次增援，签表只接收战术层实际判决。
  *
  * 入口：`/?quickbattle=1`（或 `/quick-battle.html`，它只是跳转到这里）。
  * 本模式下：AI 寻敌、募兵、玩家乱入者全部停掉，地图上只有这一仗的两支军团。
@@ -23,11 +23,13 @@ import {
     getFactionGeneral,
     getFactionGeneralsResolved,
     getGeneralRecordByGeneralId,
+    getRawGeneralByGeneralId,
     type FactionGeneral,
 } from '../data/FactionGenerals';
 import { getAllBattlefieldCharacters } from '../data/BattlefieldCharacters';
 import { getCityAnchoredGeneral } from '../data/CityGeneralBridge';
 import { getGeneralProfile } from '../data/general-skills/profiles';
+import { isFemaleGeneral } from '../data/GeneralFemale';
 import {
     getCityEliteLegionName,
     getGeneralEliteConfig,
@@ -43,7 +45,26 @@ import {
 } from '../data/GeneralFirstBattleBackgrounds';
 import { CHRONICLE_MAINLINE } from '../data/chronicle/ChronicleMainline.generated';
 import { findNavalBattleParam, type NavalBattleParam } from '../data/NavalBattleParams.generated';
-import { applyLegionCultureComposition } from '../types/CultureFormations';
+import { applyLegionCultureComposition, resolveGeneralLegionName } from '../types/CultureFormations';
+import { ALL_BRANCHES_MAP, toCulture66 } from '../systems/CultureHierarchy';
+import { resolveCityCulture66, resolveFactionCulture66 } from '../systems/CultureRegion';
+import { resolveNearestCityBuildingStyle } from '../ui/scene13/Scene13EnvironmentGenerator';
+import { getGeneralCulture } from '../data/GeneralCulture';
+import { getFactionCultureAt } from '../data/FactionCulture';
+import { getGeneralEraYear } from '../data/FactionEra';
+import { getGeneralBirthYear, getGeneralDeathYear } from '../data/GeneralLifeYears';
+import { WAVE_TROOPS } from '../ui/scene13/Scene13CombatMath';
+import {
+    GENERAL_COUNT, LEGACY_TOURNAMENT_KEYS, ROUNDS, TEAM_COUNT, TOURNAMENT_KEY, Tournament,
+    type FactionPool, type TournamentBattle, type TournamentTeam,
+} from './Tournament';
+import './Tournament.css';
+import { TournamentCommentary, teamTales, type CommentMatch } from './TournamentCommentary';
+import { TOURNAMENT_FACTION_HISTORY } from './TournamentFacts';
+import { cultureOfTeamId, cultureTeamName } from '../data/CultureEmblems';
+import { factionSpanSummary } from '../ui/WorldAtlasHistory';
+import { speechAnnouncer } from '../audio/SpeechAnnouncer';
+import { audioManager } from '../audio/AudioManager';
 import { CULTURE_NAMES, getCityRegion, type RegionType } from '../systems/RegionSystem';
 import { setEraTimeGateProvider } from '../systems/MilitaryTechState';
 import { setStrategicSkillsOffProvider } from '../combat/GeneralSkillCombat';
@@ -58,8 +79,15 @@ import {
 import { refreshEraFactionDisplays } from '../data/eraFactionDisplay';
 import { setWonderGateYearProvider } from '../data/wonderFoundedYears';
 import {
+    CULTURE66_PORTRAIT_POOLS,
+    portraitAssetExists,
     resolveGeneralPortraitPath,
+    resolvePortraitSourceFacing,
+    shouldMirrorPortraitForSide,
 } from '../config/portrait_defaults';
+import { applyPortraitAdjustToElement } from '../config/PortraitAdjust';
+import { COMBAT_UI_SCALE } from '../config/combat-ui-tokens';
+import { DEFAULT_PORTRAIT_ADJUST, type PortraitAdjustData } from '../data/portrait_adjust';
 
 // ───────────────────────────── 数据 ─────────────────────────────
 
@@ -90,7 +118,7 @@ const QUICK_NAVAL_SPOTS: { label: string; lat: number; lng: number }[] = [
     { label: '阿拉伯海面', lat: 16.0, lng: 64.0 },
     { label: '日本海中部海面', lat: 39.0, lng: 134.5 },
 ];
-type PanelMode = 'classic' | 'random';
+type PanelMode = 'classic' | 'random' | 'tournament';
 type ClassicKindFilter = 'all' | FirstBattleKind | 'naval';
 
 const CITY_TYPE_LABEL: Record<string, string> = {
@@ -374,6 +402,7 @@ interface ClassicBattleEntry {
 }
 
 interface ActiveBattle {
+    tournament?: TournamentBattle;
     kind: BattleKind;
     attacker: Army;
     defender: Army | null;
@@ -409,43 +438,403 @@ interface LastBattleSpec {
     naval?: boolean;
 }
 
-/** 盖住战略地图的深色底：即时战斗里只看得到选人面板和战术画面 */
+interface BackdropSide {
+    role: 'att' | 'def';
+    factionName: string;
+    generalName: string;
+    portrait: string;
+    eliteLabel?: string;
+    troops: number;
+    lineup?: ReadonlyArray<{ generalName: string; portrait: string }>;
+}
+
+interface BackdropMatchup {
+    badge: string;
+    badgeTone?: 'tournament' | 'classic' | 'siege' | 'naval' | 'field';
+    title: string;
+    subtitle?: string;
+    kindLabel: string;
+    brief: string;
+    /** 晋级赛：左右两家的小史，代替 brief */
+    histories?: { name: string; text: string }[];
+    att: BackdropSide;
+    def: BackdropSide;
+}
+
+const BACKDROP_CSS = `
+#quick-battle-backdrop{position:fixed;inset:0;z-index:20040;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  overflow:hidden;background:#0c0906;color:#f3e6cc;font-family:'Noto Serif SC',serif;padding:28px;box-sizing:border-box}
+#quick-battle-backdrop .qbb-bg{position:absolute;inset:-4%;background:url('/SUCAI_BACKGROUND/battlefield_full_scene.png') center/cover no-repeat;
+  filter:brightness(.36) contrast(1.12) saturate(.88);transform:scale(1.03);animation:qbb-kenburns 22s ease-in-out infinite alternate;pointer-events:none}
+#quick-battle-backdrop .qbb-vignette{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 42%,rgba(38,28,16,.38) 0%,rgba(12,9,6,.82) 66%,rgba(6,5,3,.96) 100%),
+  linear-gradient(180deg,rgba(8,6,4,.68) 0%,rgba(8,6,4,.15) 35%,rgba(8,6,4,.75) 100%)}
+#quick-battle-backdrop.qbb-idle .qbb-stage{display:none}
+
+#quick-battle-backdrop .qbb-stage{position:relative;z-index:2;width:min(1080px,94vw);display:flex;flex-direction:column;align-items:center;gap:18px;
+  animation:qbb-fadein .35s ease-out}
+
+/* 直播开场封面卡 */
+#quick-battle-backdrop .qbb-cover{width:min(820px,92vw);padding:38px 42px 32px;border-radius:16px;text-align:center;
+  background:linear-gradient(180deg,rgba(26,20,13,.88) 0%,rgba(13,10,7,.92) 100%);
+  border:1px solid rgba(212,172,94,.52);border-top:2px solid #f0cb78;
+  box-shadow:0 24px 72px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,236,184,.18);backdrop-filter:blur(8px)}
+#quick-battle-backdrop .qbb-live-pill{display:inline-flex;align-items:center;gap:8px;padding:4px 14px;border-radius:999px;
+  background:rgba(180,38,28,.24);border:1px solid rgba(242,102,88,.62);color:#ffd8d0;font-size:12.5px;font-weight:700;letter-spacing:2px}
+#quick-battle-backdrop .qbb-live-dot{width:8px;height:8px;border-radius:50%;background:#ff4d42;box-shadow:0 0 10px #ff4d42;animation:qbb-pulse 1.5s infinite}
+#quick-battle-backdrop .qbb-cover-title{margin:16px 0 8px;font-size:clamp(26px,3.2vw,38px);font-weight:900;letter-spacing:5px;
+  background:linear-gradient(180deg,#fff3cf 0%,#e5bc66 65%,#b88934 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 4px 24px rgba(0,0,0,.55)}
+#quick-battle-backdrop .qbb-cover-sub{font-size:15px;color:#d6c6a5;letter-spacing:1.5px;margin-bottom:22px}
+#quick-battle-backdrop .qbb-pills{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+#quick-battle-backdrop .qbb-pill{padding:7px 15px;border-radius:8px;background:rgba(255,232,176,.07);border:1px solid rgba(212,172,94,.32);
+  color:#f0dcb0;font-size:13.5px;letter-spacing:.8px}
+
+/* 对战预告卡 (VS Splash) */
+#quick-battle-backdrop .qbb-match{width:100%;padding:26px 32px 24px;border-radius:16px;
+  background:linear-gradient(180deg,rgba(24,19,13,.88) 0%,rgba(12,9,6,.94) 100%);
+  border:1px solid rgba(212,172,94,.52);border-top:2px solid #f0cb78;
+  box-shadow:0 26px 76px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,236,184,.16);backdrop-filter:blur(8px)}
+#quick-battle-backdrop .qbb-match-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
+  padding-bottom:14px;margin-bottom:20px;border-bottom:1px solid rgba(212,172,94,.26)}
+#quick-battle-backdrop .qbb-match-head-left{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+#quick-battle-backdrop .qbb-badge{padding:4px 12px;border-radius:6px;font-size:13px;font-weight:700;letter-spacing:1px;
+  background:#5c4218;color:#ffebb8;border:1px solid #d9b05c}
+#quick-battle-backdrop .qbb-badge-tournament{background:linear-gradient(180deg,#8c5b16,#5c3a0b);color:#fff0c2;border-color:#f2c96b}
+#quick-battle-backdrop .qbb-badge-classic{background:#6b341b;color:#ffdcc4;border-color:#d48455}
+#quick-battle-backdrop .qbb-badge-siege{background:#6e2820;color:#ffd4cc;border-color:#d46a5a}
+#quick-battle-backdrop .qbb-badge-naval{background:#1b4666;color:#cceaff;border-color:#53a8de}
+#quick-battle-backdrop .qbb-badge-field{background:#284d31;color:#d6f5dc;border-color:#68a878}
+#quick-battle-backdrop .qbb-match-title{font-size:clamp(20px,2.2vw,26px);font-weight:800;color:#fae09e;letter-spacing:2px}
+#quick-battle-backdrop .qbb-match-sub{font-size:13.5px;color:#b8a888;letter-spacing:1px}
+
+#quick-battle-backdrop .qbb-vs-grid{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;margin-bottom:18px}
+#quick-battle-backdrop .qbb-side{border-radius:12px;padding:18px 20px;position:relative;overflow:hidden;min-width:0}
+#quick-battle-backdrop .qbb-side-att{background:linear-gradient(135deg,rgba(112,34,26,.42),rgba(20,15,11,.76));
+  border:1px solid rgba(232,110,88,.48)}
+#quick-battle-backdrop .qbb-side-def{background:linear-gradient(225deg,rgba(28,58,102,.44),rgba(20,15,11,.76));
+  border:1px solid rgba(102,164,232,.48)}
+#quick-battle-backdrop .qbb-side-tag{font-size:12px;font-weight:700;letter-spacing:2px;margin-bottom:10px;opacity:.92}
+#quick-battle-backdrop .qbb-side-att .qbb-side-tag{color:#ff9e8a}
+#quick-battle-backdrop .qbb-side-def .qbb-side-tag{color:#8ec8ff;text-align:right}
+
+#quick-battle-backdrop .qbb-duel-row{display:flex;align-items:center;gap:16px}
+#quick-battle-backdrop .qbb-side-def .qbb-duel-row{flex-direction:row-reverse;text-align:right}
+#quick-battle-backdrop .qbb-avatar{width:96px;height:120px;flex-shrink:0;border-radius:8px;overflow:hidden;
+  border:1.5px solid rgba(218,178,98,.75);background:#17120c;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 22px rgba(0,0,0,.62)}
+#quick-battle-backdrop .qbb-avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+#quick-battle-backdrop .qbb-avatar-fallback{font-size:32px;color:#c9a65b;opacity:.75}
+#quick-battle-backdrop .qbb-side-info{flex:1;min-width:0}
+#quick-battle-backdrop .qbb-gen-name{font-size:24px;font-weight:800;color:#fff5dc;letter-spacing:1.5px;margin-bottom:4px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#quick-battle-backdrop .qbb-fac-name{font-size:15px;color:#e5c785;font-weight:600;margin-bottom:8px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#quick-battle-backdrop .qbb-meta-row{display:flex;flex-wrap:wrap;gap:6px}
+#quick-battle-backdrop .qbb-side-def .qbb-meta-row{justify-content:flex-end}
+#quick-battle-backdrop .qbb-chip{font-size:12.5px;padding:3px 9px;border-radius:5px;background:rgba(0,0,0,.45);
+  border:1px solid rgba(212,172,94,.28);color:#dfd0b0}
+#quick-battle-backdrop .qbb-chip b{color:#ffeaad}
+
+/* 5v5 晋级赛阵容行 */
+#quick-battle-backdrop .qbb-team-name{font-size:22px;font-weight:800;color:#fff4da;letter-spacing:1.5px;margin-bottom:12px}
+#quick-battle-backdrop .qbb-side-def .qbb-team-name{text-align:right}
+#quick-battle-backdrop .qbb-lineup{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+#quick-battle-backdrop .qbb-mini{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
+#quick-battle-backdrop .qbb-mini-pic{width:100%;aspect-ratio:4/5;border-radius:6px;overflow:hidden;
+  border:1px solid rgba(212,172,94,.55);background:#17120c;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 12px rgba(0,0,0,.5)}
+#quick-battle-backdrop .qbb-mini-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+#quick-battle-backdrop .qbb-mini-name{font-size:12px;color:#eadcc0;width:100%;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+#quick-battle-backdrop .qbb-vs-mid{display:flex;flex-direction:column;align-items:center;gap:8px}
+#quick-battle-backdrop .qbb-vs-orb{width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 30%,#6b4e1e,#1e150a);border:2px solid #ecc56c;color:#fff0bc;
+  font-size:22px;font-weight:900;letter-spacing:2px;box-shadow:0 0 28px rgba(236,197,108,.42)}
+#quick-battle-backdrop .qbb-vs-kind{font-size:12.5px;color:#d6be8a;letter-spacing:1.5px;white-space:nowrap}
+
+#quick-battle-backdrop .qbb-brief{padding:11px 16px;border-radius:8px;background:rgba(0,0,0,.38);
+  border-left:3px solid #ddb25a;font-size:14px;line-height:1.68;color:#e6dac2;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#quick-battle-backdrop .qbb-history{display:grid;grid-template-columns:1fr 1fr;gap:28px;font-size:17px;line-height:1.75}
+#quick-battle-backdrop .qbb-history b{margin-right:.8em;color:#ff9e8a}
+#quick-battle-backdrop .qbb-history div+div b{color:#8ec8ff}
+
+/* 底部载入进度条 */
+#quick-battle-backdrop .qbb-footer{width:min(560px,88vw);display:flex;flex-direction:column;align-items:center;gap:10px}
+#quick-battle-backdrop .qbb-bar{width:100%;height:5px;border-radius:999px;background:rgba(255,232,175,.14);overflow:hidden;position:relative}
+#quick-battle-backdrop .qbb-bar-fill{position:absolute;inset:0 auto 0 0;width:42%;border-radius:999px;
+  background:linear-gradient(90deg,transparent,#e6bd64,#fff0bf,#e6bd64,transparent);animation:qbb-slide 1.6s ease-in-out infinite}
+#quick-battle-backdrop .qbb-status{font-size:16px;font-weight:600;color:#f3d48a;letter-spacing:2.5px;text-align:center;
+  text-shadow:0 2px 10px rgba(0,0,0,.8)}
+
+@keyframes qbb-kenburns{0%{transform:scale(1.02) translate(0,0)}100%{transform:scale(1.1) translate(-1.2%,-1%)}}
+@keyframes qbb-slide{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+@keyframes qbb-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.85)}}
+@keyframes qbb-fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+`;
+
+/** 盖住战略地图的深色底：即时战斗里承担开场封面、对战预告与战术载入过渡画面 */
 class Backdrop {
     readonly el: HTMLDivElement;
+    private readonly stage: HTMLDivElement;
+    private readonly coverBox: HTMLDivElement;
+    private readonly matchBox: HTMLDivElement;
     private readonly msg: HTMLDivElement;
-    private readonly detail: HTMLDivElement;
+    private lastText = '';
+    private hasMatchup = false;
+
     constructor() {
+        if (!document.getElementById('qb-backdrop-style')) {
+            const st = document.createElement('style');
+            st.id = 'qb-backdrop-style';
+            st.textContent = BACKDROP_CSS;
+            document.head.appendChild(st);
+        }
+
         this.el = document.createElement('div');
         this.el.id = 'quick-battle-backdrop';
-        // z-index 在战术画布（400）与各 HUD 之上、即时战斗面板（20050）之下；打仗时整块隐藏
-        this.el.style.cssText = 'position:fixed;inset:0;z-index:20040;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;'
-            + 'background:radial-gradient(ellipse at center,#2a2216 0%,#0d0b08 70%);padding:24px;';
-        this.detail = document.createElement('div');
-        this.detail.style.cssText = 'max-width:760px;width:92vw;display:none';
+        this.el.className = 'qbb-idle';
+
+        const bg = document.createElement('div');
+        bg.className = 'qbb-bg';
+        const vignette = document.createElement('div');
+        vignette.className = 'qbb-vignette';
+
+        this.stage = document.createElement('div');
+        this.stage.className = 'qbb-stage';
+
+        this.coverBox = document.createElement('div');
+        this.coverBox.className = 'qbb-cover';
+        this.coverBox.innerHTML = `
+            <div class="qbb-live-pill"><span class="qbb-live-dot"></span>LIVE · MAPWAR 即时战术演武</div>
+            <div class="qbb-cover-title">万国名将 · 全自动实时推演</div>
+            <div class="qbb-cover-sub">跨越古今三千年 · 64 文明同台竞技 · 精锐方阵与史实战役实时交锋</div>
+            <div class="qbb-pills">
+                <span class="qbb-pill">🏆 64 文明 5v5 淘汰晋级赛</span>
+                <span class="qbb-pill">📜 史实经典名将战役还原</span>
+                <span class="qbb-pill">⚔️ 真实兵种克制与阵型推进</span>
+            </div>
+        `;
+
+        this.matchBox = document.createElement('div');
+        this.matchBox.className = 'qbb-match';
+        this.matchBox.style.display = 'none';
+
+        const footer = document.createElement('div');
+        footer.className = 'qbb-footer';
+        const bar = document.createElement('div');
+        bar.className = 'qbb-bar';
+        const fill = document.createElement('div');
+        fill.className = 'qbb-bar-fill';
+        bar.appendChild(fill);
         this.msg = document.createElement('div');
-        this.msg.style.cssText = 'color:#f3d48a;font:600 20px "Noto Serif SC",serif;letter-spacing:2px;text-align:center;padding:0 24px';
-        this.el.append(this.detail, this.msg);
+        this.msg.className = 'qbb-status';
+        footer.append(bar, this.msg);
+
+        this.stage.append(this.coverBox, this.matchBox, footer);
+        this.el.append(bg, vignette, this.stage);
         document.body.appendChild(this.el);
     }
+
     show(v: boolean): void {
         const d = v ? 'flex' : 'none';
         if (this.el.style.display !== d) this.el.style.display = d;
     }
-    say(text: string): void { this.msg.textContent = text; }
-    setBattleBriefCard(html: string | null): void {
-        if (!html) {
-            this.detail.style.display = 'none';
-            this.detail.innerHTML = '';
+
+    say(text: string): void {
+        if (text === this.lastText) return;
+        this.lastText = text;
+        this.msg.textContent = text;
+        this.syncVisibility();
+    }
+
+    setMatchup(data: BackdropMatchup): void {
+        this.hasMatchup = true;
+        this.matchBox.replaceChildren(this.buildMatchContent(data));
+        this.syncVisibility();
+    }
+
+    clearMatchup(): void {
+        if (!this.hasMatchup) return;
+        this.hasMatchup = false;
+        this.matchBox.replaceChildren();
+        this.syncVisibility();
+    }
+
+    private syncVisibility(): void {
+        const active = this.hasMatchup || this.lastText.length > 0;
+        this.el.classList.toggle('qbb-idle', !active);
+        this.coverBox.style.display = this.hasMatchup ? 'none' : '';
+        this.matchBox.style.display = this.hasMatchup ? '' : 'none';
+    }
+
+    private buildPortraitImg(src: string, alt: string, role: BackdropSide['role'], fallbackIcon = '⚔'): HTMLElement {
+        const wrap = document.createElement('div');
+        if (src) {
+            const img = document.createElement('img');
+            img.src = src;
+            img.alt = alt;
+            if (shouldMirrorPortraitForSide(role === 'att' ? 'attacker' : 'defender', resolvePortraitSourceFacing(undefined, src))) img.style.transform = 'scaleX(-1)';
+            img.onerror = () => {
+                img.remove();
+                const fb = document.createElement('span');
+                fb.className = 'qbb-avatar-fallback';
+                fb.textContent = fallbackIcon;
+                wrap.appendChild(fb);
+            };
+            wrap.appendChild(img);
         } else {
-            this.detail.innerHTML = html;
-            this.detail.style.display = 'block';
+            const fb = document.createElement('span');
+            fb.className = 'qbb-avatar-fallback';
+            fb.textContent = fallbackIcon;
+            wrap.appendChild(fb);
         }
+        return wrap;
+    }
+
+    private buildSideCard(side: BackdropSide): HTMLElement {
+        const box = document.createElement('div');
+        box.className = `qbb-side qbb-side-${side.role}`;
+
+        const tag = document.createElement('div');
+        tag.className = 'qbb-side-tag';
+        tag.textContent = side.role === 'att' ? '攻方 · ATTACKER' : '守方 · DEFENDER';
+        box.appendChild(tag);
+
+        if (side.lineup && side.lineup.length > 0) {
+            const teamName = document.createElement('div');
+            teamName.className = 'qbb-team-name';
+            teamName.textContent = side.factionName;
+            box.appendChild(teamName);
+
+            const grid = document.createElement('div');
+            grid.className = 'qbb-lineup';
+            for (const g of side.lineup.slice(0, 5)) {
+                const cell = document.createElement('div');
+                cell.className = 'qbb-mini';
+                const pic = this.buildPortraitImg(g.portrait, g.generalName, side.role);
+                pic.className = 'qbb-mini-pic';
+                const nm = document.createElement('div');
+                nm.className = 'qbb-mini-name';
+                nm.textContent = g.generalName;
+                cell.append(pic, nm);
+                grid.appendChild(cell);
+            }
+            box.appendChild(grid);
+        } else {
+            const row = document.createElement('div');
+            row.className = 'qbb-duel-row';
+
+            const avatar = this.buildPortraitImg(side.portrait, side.generalName, side.role);
+            avatar.className = 'qbb-avatar';
+
+            const info = document.createElement('div');
+            info.className = 'qbb-side-info';
+
+            const nameEl = document.createElement('div');
+            nameEl.className = 'qbb-gen-name';
+            nameEl.textContent = side.generalName;
+
+            const facEl = document.createElement('div');
+            facEl.className = 'qbb-fac-name';
+            facEl.textContent = side.factionName;
+
+            const meta = document.createElement('div');
+            meta.className = 'qbb-meta-row';
+
+            const troopsChip = document.createElement('span');
+            troopsChip.className = 'qbb-chip';
+            troopsChip.innerHTML = `兵力 <b>${side.troops.toLocaleString()}</b>`;
+            meta.appendChild(troopsChip);
+
+            if (side.eliteLabel) {
+                const eliteChip = document.createElement('span');
+                eliteChip.className = 'qbb-chip';
+                eliteChip.textContent = side.eliteLabel;
+                meta.appendChild(eliteChip);
+            }
+
+            info.append(nameEl, facEl, meta);
+            row.append(avatar, info);
+            box.appendChild(row);
+        }
+
+        return box;
+    }
+
+    private buildMatchContent(data: BackdropMatchup): DocumentFragment {
+        const frag = document.createDocumentFragment();
+
+        const top = document.createElement('div');
+        top.className = 'qbb-match-top';
+
+        const left = document.createElement('div');
+        left.className = 'qbb-match-head-left';
+
+        const badge = document.createElement('span');
+        badge.className = `qbb-badge${data.badgeTone ? ` qbb-badge-${data.badgeTone}` : ''}`;
+        badge.textContent = data.badge;
+
+        const title = document.createElement('span');
+        title.className = 'qbb-match-title';
+        title.textContent = data.title;
+        left.append(badge, title);
+
+        if (data.subtitle) {
+            const sub = document.createElement('span');
+            sub.className = 'qbb-match-sub';
+            sub.textContent = data.subtitle;
+            left.appendChild(sub);
+        }
+
+        const live = document.createElement('span');
+        live.className = 'qbb-live-pill';
+        live.innerHTML = '<span class="qbb-live-dot"></span>LIVE 演武载入中';
+
+        top.append(left, live);
+
+        const vsGrid = document.createElement('div');
+        vsGrid.className = 'qbb-vs-grid';
+
+        const mid = document.createElement('div');
+        mid.className = 'qbb-vs-mid';
+        const orb = document.createElement('div');
+        orb.className = 'qbb-vs-orb';
+        orb.textContent = 'VS';
+        const kind = document.createElement('div');
+        kind.className = 'qbb-vs-kind';
+        kind.textContent = data.kindLabel;
+        mid.append(orb, kind);
+
+        vsGrid.append(this.buildSideCard(data.att), mid, this.buildSideCard(data.def));
+
+        const brief = document.createElement('div');
+        brief.className = 'qbb-brief';
+        if (data.histories) {
+            brief.classList.add('qbb-history');
+            for (const h of data.histories) {
+                const box = document.createElement('div'), name = document.createElement('b');
+                name.textContent = h.name;
+                box.append(name, h.text);
+                brief.appendChild(box);
+            }
+        } else brief.textContent = data.brief;
+
+        frag.append(top, vsGrid, brief);
+        return frag;
     }
 }
 
 /** 战术模式开关（调试面板 chk-tactical-mode）：GameAppCombatHooks.tacticalModeOn 每次开战都读它 */
 function tacticalCheckbox(): HTMLInputElement | null {
     return document.getElementById('chk-tactical-mode') as HTMLInputElement | null;
+}
+
+/** 双方以 mid 为中点沿 ang（0＝东，逆时针）对峙：攻方在 ang 一侧、守方在对侧，各离中点 d 度 */
+function pairAt(mid: { lat: number; lng: number }, ang: number, d: number) {
+    const dx = Math.cos(ang) * d, dy = Math.sin(ang) * d;
+    return { att: { lat: mid.lat + dy, lng: mid.lng + dx }, def: { lat: mid.lat - dy, lng: mid.lng - dx } };
 }
 
 class QuickBattle {
@@ -457,7 +846,19 @@ class QuickBattle {
 
     private panel!: HTMLDivElement;
     private status!: HTMLDivElement;
-    private mode: PanelMode = 'classic';
+    private mode: PanelMode = 'tournament';
+    private tournament: Tournament | null = null;
+    private tournamentPanel!: HTMLElement;
+    private tournamentPhotoObserver: ResizeObserver | null = null;
+    private tournamentAdjustFetchedAt = 0;
+    private redrawBtn!: HTMLButtonElement;
+    private tournamentSaved = false;
+    /** 晋级赛解说：签表页一直讲到分出胜负。声音没解锁（还没点过页面）就先不开口 */
+    private readonly commentary = new TournamentCommentary({
+        ready: () => audioManager.isUnlocked() && speechAnnouncer.canCommentate(),
+        speak: (text, tone, done) => speechAnnouncer.speakCommentary(text, tone, done),
+        prefetch: (text, tone) => speechAnnouncer.prefetchCommentary(text, tone),
+    });
     private classicFilter: ClassicKindFilter = 'all';
     private classicYearInput!: HTMLInputElement;
     private classicYearQuery: YearQuery | null = null;
@@ -468,7 +869,7 @@ class QuickBattle {
     private customControlsWrap!: HTMLDivElement;
     private classicControlsWrap!: HTMLDivElement;
     private vsBadgeEl!: HTMLDivElement;
-    private autoNextEnabled = false;
+    private autoNextEnabled = true;
     private autoNextChk: HTMLInputElement | null = null;
 
     private attFaction!: SearchSelect;
@@ -518,7 +919,7 @@ class QuickBattle {
                 fb.targetCityId,
             ) ?? {
                 generalId: '',
-                generalName: `${FACTIONS.find((f) => f.id === fallbackFacId)?.name ?? fb.enemyFactionName ?? this.fname(fallbackFacId)}军`,
+                generalName: ((n: string) => (n.endsWith('军') ? n : `${n}军`))(FACTIONS.find((f) => f.id === fallbackFacId)?.name ?? fb.enemyFactionName ?? this.fname(fallbackFacId)),
                 factionId: fallbackFacId,
                 cityId: fb.targetCityId,
                 portrait: '',
@@ -625,13 +1026,9 @@ class QuickBattle {
         this.captureErrors();
         this.buildPanel();
         this.setLobbyVisible(true);
+        this.backdrop.clearMatchup();
         this.backdrop.say('');
-        // 默认按年代顺序从第一场史实战役开始
-        this.pickNextClassic();
-        this.say(`已载入 ${this.classics.length} 场史实战役。可按年份、战型或关键词检索，选好后点击「开始战斗」。`);
-        if (this.autoNextEnabled) this.startCountdown();
-        // 🔴 [2026-11-07] 下注窗口就在选人阶段开着（回到选择画面即开窗，开战封盘）
-        this.app.live?.beginBetRound?.();
+        this.openTournament(false);
         setInterval(() => this.watch(), 400);
         // 遮罩跟着战术画面走：选人、等进场、战术素材载入中、收场都盖住战略地图；战术画面开始淡入才撤。
         setInterval(() => {
@@ -699,7 +1096,7 @@ class QuickBattle {
     }
 
     private fname(id: string): string {
-        return this.factionName.get(id) ?? this.app.cityManager.getFactionName(id) ?? id;
+        return cultureTeamName(id) ?? this.factionName.get(id) ?? this.app.cityManager.getFactionName(id) ?? id;
     }
 
     /** 只留这一仗：停 AI 寻敌、募兵、玩家乱入者与任务跟踪；全年代武将与据点城级全部解锁 */
@@ -757,7 +1154,7 @@ class QuickBattle {
         p.id = 'quick-battle-panel';
         this.panel = p;
 
-        // 1. 顶部标题与模式切换栏（史实战役 vs 随机战役）
+        // 1. 顶部标题与模式切换栏
         const header = document.createElement('div');
         header.className = 'qb-header';
         header.innerHTML = `<div class="qb-title-wrap"><div class="qb-title">MAPWAR · 即时战斗</div><div class="qb-subtitle">跨时代历史战术沙盘对战</div></div>`;
@@ -776,7 +1173,12 @@ class QuickBattle {
         btnRandom.textContent = '🎲 随机战役';
         btnRandom.addEventListener('click', () => this.setMode('random'));
 
-        modeTabs.append(btnClassic, btnRandom);
+        const btnTournament = document.createElement('button');
+        btnTournament.type = 'button';
+        btnTournament.dataset.mode = 'tournament';
+        btnTournament.textContent = '🏆 文明晋级赛';
+        btnTournament.addEventListener('click', () => this.setMode('tournament'));
+        modeTabs.append(btnTournament, btnClassic, btnRandom);
         header.appendChild(modeTabs);
 
         // 2. 史实战役专属筛选栏（战型过滤 + 年份查找 + 战役搜索下拉）
@@ -978,22 +1380,35 @@ class QuickBattle {
         replayBtn.addEventListener('click', () => this.replayLastBattle());
         this.replayBtn = replayBtn;
 
-        leftActions.append(randOneBtn, replayBtn);
+        this.tournamentPanel = document.createElement('section');
+        this.tournamentPanel.className = 'qb-tournament';
+        this.redrawBtn = document.createElement('button');
+        this.redrawBtn.type = 'button';
+        this.redrawBtn.className = 'qb-redraw';
+        this.redrawBtn.textContent = '重新抽签';
+        this.redrawBtn.addEventListener('click', () => {
+            if (!this.active) this.openTournament(true);
+        });
+        leftActions.append(randOneBtn, replayBtn, this.redrawBtn);
 
         const rightActions = document.createElement('div');
         rightActions.className = 'qb-actions-group';
 
         const autoLabel = document.createElement('label');
         autoLabel.className = 'qb-auto-toggle';
-        autoLabel.title = '勾选后，选人界面将在 30 秒后自动开战并连续播放';
+        autoLabel.title = '勾选后，选人界面倒数完自动开战并连续播放';
         const autoChk = document.createElement('input');
         autoChk.type = 'checkbox';
         autoChk.checked = this.autoNextEnabled;
         autoChk.addEventListener('change', () => {
             this.autoNextEnabled = autoChk.checked;
+            if (this.mode === 'tournament') {
+                this.startCountdown();
+                return;
+            }
             if (this.autoNextEnabled && !this.active) {
                 this.startCountdown();
-                this.say(`已开启自动连播：${QuickBattle.AUTO_NEXT_SEC} 秒后自动开战。`);
+                this.say('已开启自动连播，倒数完自动开战。');
             } else {
                 this.stopCountdown();
                 this.say('已关闭自动连播，可自由挑选战役后手动开战。');
@@ -1001,7 +1416,7 @@ class QuickBattle {
         });
         this.autoNextChk = autoChk;
         const autoText = document.createElement('span');
-        autoText.textContent = `自动连播（${QuickBattle.AUTO_NEXT_SEC}秒）`;
+        autoText.textContent = '自动连播';
         autoLabel.append(autoChk, autoText);
 
         const go = document.createElement('button');
@@ -1017,7 +1432,23 @@ class QuickBattle {
         this.status = document.createElement('div');
         this.status.className = 'qb-status';
 
-        p.append(header, this.classicControlsWrap, this.metaCard, this.customControlsWrap, actions, this.status);
+        // 大厅里直播面板是藏起来的（见 PANEL_CSS 的 qb-lobby-open），押注情况在这一条给观众看
+        this.betStrip = document.createElement('div');
+        this.betStrip.className = 'qb-bet-strip';
+        this.betStrip.hidden = true;
+        // 战场上的观众提示条：顶栏下面一行字，左右各对着自己那一队，中间亮回执；不接鼠标，不挡战场
+        this.troopStrip = document.createElement('div');
+        this.troopStrip.id = 'qb-troop-strip';
+        this.troopStrip.hidden = true;
+        this.troopStrip.append(...['qb-ts-att', 'qb-ts-note', 'qb-ts-def'].map((cls) => {
+            const span = document.createElement('span');
+            span.className = cls;
+            return span;
+        }));
+        document.body.appendChild(this.troopStrip);
+        window.setInterval(() => { this.paintBetStrip(); this.paintTroopStrip(); }, 500);
+
+        p.append(header, this.classicControlsWrap, this.metaCard, this.customControlsWrap, this.tournamentPanel, this.betStrip, actions, this.status);
         document.body.appendChild(p);
         this.syncModeTabs();
         this.syncClassicFilterButtons();
@@ -1064,10 +1495,24 @@ class QuickBattle {
     }
 
     private setMode(m: PanelMode): void {
+        if (this.active || this.mode === m) return;
+        const changingTournament = m === 'tournament' || this.mode === 'tournament';
         this.mode = m;
         this.syncModeTabs();
+        if (changingTournament) {
+            this.stopCountdown();
+            if (m === 'tournament') {
+                this.openTournament(false);
+                return;
+            }
+            this.app.live?.refundBetRound?.();
+            this.app.live?.beginBetRound?.();
+            this.startCountdown();
+        }
+        this.say('');
         if (m === 'classic' && !this.classicSel.get()) {
             this.pickNextClassic();
+            this.say(`已载入 ${this.classics.length} 场史实战役。可按年份、战型或关键词检索，选好后点击「开始战斗」。`);
         } else if (m === 'random' && !this.attGeneral.get() && !this.defGeneral.get()) {
             this.pickRandomCustomPreview();
         } else {
@@ -1076,6 +1521,16 @@ class QuickBattle {
     }
 
     private syncModeTabs(): void {
+        const cup = this.mode === 'tournament';
+        audioManager.setCommentaryMix(cup);
+        // 离开晋级赛：解说收声；弹幕口令改回乱入者／维序者（晋级赛里由 renderTournament 交两队势力名）
+        if (!cup) {
+            this.app.live?.setDuelTeams?.(null);
+            this.commentary.stop();
+        }
+        this.panel.classList.toggle('qb-tournament-open', cup);
+        if (this.goBtn) this.goBtn.disabled = cup && (!this.tournament || !!this.tournament.champion);
+        if (this.autoNextChk) this.autoNextChk.disabled = cup && !this.tournament;   // 夺冠后仍可取消，留住冠军画面
         this.panel.querySelectorAll<HTMLButtonElement>('.qb-mode-tabs button')
             .forEach((b) => b.classList.toggle('qb-on', b.dataset.mode === this.mode));
         this.classicControlsWrap.style.display = this.mode === 'classic' ? '' : 'none';
@@ -1271,6 +1726,7 @@ class QuickBattle {
 
     /** 刷新面板上的「时间、地点、背景介绍」与「攻守双方武将立绘」 */
     private refreshPreview(): void {
+        if (this.mode === 'tournament') return;
         if (this.mode === 'classic') {
             const key = this.classicSel.get();
             const entry = (key ? this.classicByKey.get(key) : undefined) ?? this.classics[0];
@@ -1336,10 +1792,10 @@ class QuickBattle {
         const cityObj = this.citySel.get() ? this.app.cityManager.getCity(this.citySel.get()!) : undefined;
         const regKey = this.regionSel.get() as RegionType | null;
         const placeStr = this.kind === 'naval' ? '随机开阔海面' : this.kind === 'siege'
-            ? (cityObj ? `${cityObj.name}（${formatCoord(cityObj.latitude, cityObj.longitude)}）` : '随机据点')
+            ? (cityObj ? `${cityObj.name}（${formatCoord(cityObj.latitude, cityObj.longitude)}）` : '守方文化据点')
             : this.kind === 'field'
-                ? (regKey ? `${CULTURE_NAMES[regKey] ?? regKey}（区域野战）` : '随机地域野外战场')
-                : (cityObj ? `据点：${cityObj.name}` : regKey ? `地域：${CULTURE_NAMES[regKey] ?? regKey}` : '随机战场（据点或野外）');
+                ? (regKey ? `${CULTURE_NAMES[regKey] ?? regKey}（区域野战）` : '守方文化野外战场')
+                : (cityObj ? `据点：${cityObj.name}` : regKey ? `地域：${CULTURE_NAMES[regKey] ?? regKey}` : '守方文化战场（据点或野外）');
 
         const attDesc = attG ? `${this.fname(attG.factionId)}·${attG.generalName}` : (attFacId ? `${this.fname(attFacId)}随机武将` : '随机武将');
         const defDesc = defG ? `${this.fname(defG.factionId)}·${defG.generalName}` : (defFacId ? `${this.fname(defFacId)}随机武将` : '随机武将');
@@ -1353,50 +1809,6 @@ class QuickBattle {
             </div>
             <div class="qb-meta-bg">
                 <span class="qb-meta-bg-label">📖 对战说明：</span>当前攻方为 <b>${escapeHtml(attDesc)}</b>，守方为 <b>${escapeHtml(defDesc)}</b>。未指定项将在开战时自动随机抽取；也可切回上方「📜 史实战役（${this.classics.length} 场）」按年份查找真实历史战役。
-            </div>
-        `;
-    }
-
-    /** 构造载入遮罩上的战役简报卡（含时间、地点、背景介绍、双方武将信息；不显示未调用缩放数据的小立绘） */
-    private buildBackdropBriefHtml(a: ActiveBattle): string {
-        const c = a.classic;
-        const kindLabel = c ? c.kindLabel : (a.kind === 'siege' ? '攻城战' : '野战');
-        const battleTitle = c ? c.fb.battleName : `${a.placeName}之战`;
-        const yearText = c ? c.yearText : '跨时代乱斗';
-        const placeText = c ? c.placeText : a.placeName;
-        const bgText = c
-            ? c.background
-            : `${this.fname(a.att.factionId)}名将${a.att.general.generalName}率军 ${a.att.troops.toLocaleString()} 人，与${this.fname(a.def.factionId)}名将${a.def.general.generalName}（${a.def.troops.toLocaleString()} 人）于${a.placeName}展开战术决战。`;
-        const attFac = a.att.displayFactionName ?? this.fname(a.att.factionId);
-        const defFac = a.def.displayFactionName ?? this.fname(a.def.factionId);
-        return `
-            <div class="qb-loading-card">
-                <div class="qb-loading-top">
-                    <span class="qb-meta-badge">${escapeHtml(kindLabel)}</span>
-                    <span class="qb-loading-title">${escapeHtml(battleTitle)}</span>
-                </div>
-                <div class="qb-loading-sub">
-                    <span>🕒 时间：<b>${escapeHtml(yearText)}</b></span>
-                    <span>📍 地点：<b>${escapeHtml(placeText)}</b></span>
-                </div>
-                <div class="qb-loading-vs">
-                    <div class="qb-loading-hero qb-lh-att">
-                        <div>
-                            <div class="qb-lh-role">⚔ 攻方 · ${escapeHtml(attFac)}</div>
-                            <div class="qb-lh-name">${escapeHtml(a.att.general.generalName)}</div>
-                            <div class="qb-lh-meta">${escapeHtml(a.att.general.eliteLabel)} · ${a.att.troops.toLocaleString()} 人</div>
-                        </div>
-                    </div>
-                    <div class="qb-loading-vs-tag">VS</div>
-                    <div class="qb-loading-hero qb-lh-def">
-                        <div>
-                            <div class="qb-lh-role">🛡 守方 · ${escapeHtml(defFac)}</div>
-                            <div class="qb-lh-name">${escapeHtml(a.def.general.generalName)}</div>
-                            <div class="qb-lh-meta">${escapeHtml(a.def.general.eliteLabel)} · ${a.def.troops.toLocaleString()} 人</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="qb-loading-bg">📖 <b>背景介绍：</b>${escapeHtml(bgText)}</div>
             </div>
         `;
     }
@@ -1446,23 +1858,72 @@ class QuickBattle {
         return rand(pool) ?? null;
     }
 
-    // ── 循环播放：打完回选择画面，30 秒后自动再开一局 ──
+    // ── 循环播放：打完回选择画面，倒数几秒后自动再开一局 ──
 
-    private static readonly AUTO_NEXT_SEC = 30;
+    private static readonly AUTO_NEXT_SEC = 15;
+    /** 夺冠后留给解说讲完冠军一路战绩，再抽下一届 */
+    private static readonly NEW_CUP_SEC = 50;
+    /** 五十秒到了回顾还没念完（将名长、中间插了观众回执），最多再等这么久 */
+    private static readonly NEW_CUP_WAIT_SEC = 20;
     private static readonly ROUND_LIMIT_MS = 300_000;
+    /** 晋级赛战斗连续这么多次巡查没往前走（400 毫秒一次，约一分钟）就算卡死 */
+    private static readonly FROZEN_LOOKS = 150;
+    /** 上一次卡死的是本届第几场：同一场再卡就按剩余兵力判，不无限重赛 */
+    private frozenMatch: TournamentBattle['title'] | null = null;
     private goBtn: HTMLButtonElement | null = null;
     private countdownTimer: number | null = null;
+    /** 自动开战还剩几秒（押注条用）；没在倒数为 null */
+    private countdownLeft: number | null = null;
+    private betStrip!: HTMLDivElement;
+    private troopStrip!: HTMLDivElement;
+
+    /** 开打以后的观众提示条：发几助哪队、各有几队、刚才谁发了什么 */
+    private paintTroopStrip(): void {
+        const a = this.active, live = this.app.live;
+        const board = a?.tournament && !a.tournament.result && a.visibleAt && live?.chatOn() ? live.troopBoard() : null;
+        this.troopStrip.hidden = !board;
+        if (!board) return;
+        const side = (f: 0 | 1): string => `发 ${f + 1} 助${board.names[f]}${board.counts[f] ? ` · 已有 ${board.counts[f]} 队` : ''}`;
+        [side(0), board.notice, side(1)].forEach((text, i) => {
+            const span = this.troopStrip.children[i];
+            if (span.textContent !== text) span.textContent = text;
+        });
+    }
+
+    private paintBetStrip(): void {
+        const hidden = this.panel.classList.contains('qb-hidden');
+        const troops = hidden ? null : this.app.live?.troopBoard();
+        if (troops) {
+            const camp = (f: 0 | 1) => `发 ${f + 1} 助${troops.names[f]} · ${troops.counts[f]} 队`;
+            const text = (troops.notice || (this.app.live?.chatOn() ? `聊天室里　${camp(0)}　｜　${camp(1)}` : '弹幕没接上，开战后按 F9 填本场直播网址'))
+                + (this.countdownLeft !== null ? `　·　${this.countdownLeft} 秒后开战` : '');
+            this.betStrip.hidden = false;
+            if (this.betStrip.textContent !== text) this.betStrip.textContent = text;
+            return;
+        }
+        const board = hidden ? null : this.app.live?.betBoard();
+        this.betStrip.hidden = !board;
+        if (!board) return;
+        const [n1, n2] = board.names, [a, d, t] = board.stakes;
+        const text = `押注中　${n1} ${a} 分 ｜ ${n2} ${d} 分 ｜ 平局 ${t} 分`
+            + `　·　${this.countdownLeft !== null ? `${this.countdownLeft} 秒后开战，` : ''}押到开战见血为止`
+            + `　·　弹幕发「押1 5」押${n1}五分，「押平 5」押平局`;
+        if (this.betStrip.textContent !== text) this.betStrip.textContent = text;
+    }
 
     private startCountdown(): void {
         this.stopCountdown();
-        if (!this.autoNextEnabled) return;
-        let left = QuickBattle.AUTO_NEXT_SEC;
-        const paint = () => { if (this.goBtn) this.goBtn.textContent = `⚔ 开始战斗（${left}秒）`; };
+        const newCup = this.mode === 'tournament' && !!this.tournament?.champion;
+        if (!this.autoNextEnabled || (this.goBtn?.disabled && !newCup)) return;
+        let left = newCup ? QuickBattle.NEW_CUP_SEC : QuickBattle.AUTO_NEXT_SEC;
+        const paint = () => { this.countdownLeft = left; if (this.goBtn) this.goBtn.textContent = `⚔ ${newCup ? '新一届抽签' : '开始战斗'}（${left}秒）`; };
         paint();
         this.countdownTimer = window.setInterval(() => {
             left--;
             if (left > 0) { paint(); return; }
+            if (newCup && left > -QuickBattle.NEW_CUP_WAIT_SEC && this.commentary.recapping && audioManager.isUnlocked() && speechAnnouncer.isEnabled()) return;
             this.stopCountdown();
+            if (newCup) { this.openTournament(true); return; }
             this.launch();
             if (!this.active && this.autoNextEnabled) this.startCountdown();
         }, 1000);
@@ -1471,6 +1932,7 @@ class QuickBattle {
     private stopCountdown(): void {
         if (this.countdownTimer !== null) window.clearInterval(this.countdownTimer);
         this.countdownTimer = null;
+        this.countdownLeft = null;
         if (this.goBtn) this.goBtn.textContent = '⚔ 开始战斗';
     }
 
@@ -1479,7 +1941,9 @@ class QuickBattle {
         if (this.active) { this.say('上一仗还没打完。', true); return; }
         if (!appReady(this.app)) { this.say('游戏还在加载，稍等。', true); return; }
         try {
-            if (this.mode === 'classic') {
+            if (this.mode === 'tournament') {
+                this.launchTournament();
+            } else if (this.mode === 'classic') {
                 this.launchClassicInner();
             } else {
                 this.launchRandomInner();
@@ -1526,7 +1990,6 @@ class QuickBattle {
                 this.refreshPreview();
             }
 
-            this.app.live?.sealBetRound?.();
             this.clearWorldLegions();
             const switchedOn = this.forceTacticalOn();
             const cm = this.app.cityManager;
@@ -1584,15 +2047,16 @@ class QuickBattle {
         const { fb, att, def } = entry;
         const cm = this.app.cityManager;
 
-        this.app.live?.sealBetRound?.();
         this.clearWorldLegions();
         const switchedOn = this.forceTacticalOn();
 
         if (entry.kind === 'naval' && entry.navalParam) {
             const np = entry.navalParam;
+            const water = { lat: np.waterLat, lng: np.waterLng };
+            const rotated = pairAt(water, this.approachAngle(att, water, fb.targetCityId), 0.02);
+            const onLand = TerrainSpeedSystem.isLandAt(rotated.att) || TerrainSpeedSystem.isLandAt(rotated.def);
             const spot = {
-                att: { lat: np.waterLat, lng: np.waterLng - 0.02 },
-                def: { lat: np.waterLat, lng: np.waterLng + 0.02 },
+                ...(onLand ? pairAt(water, Math.PI, 0.02) : rotated), // 转过去碰到岸就照旧东西摆
                 label: `${fb.battleName}（${np.waterName}）`,
             };
             this.startField(att, def, entry, spot, true);
@@ -1607,6 +2071,337 @@ class QuickBattle {
         if (switchedOn) {
             console.info('[即时战斗] 调试面板的「战术模式」开关原来是关的，本页已临时打开（不改存档设置）');
         }
+    }
+
+    /** 每个文明下各势力的合格武将（同一势力跨文化时按武将所处年代的文化分条）。抽签时每个文明抽一个势力组队（见 Tournament.draw）。 */
+    private tournamentCandidates(): FactionPool[] {
+        const teams = new Map<string, FactionPool>();
+        for (const { generalId: id, generalName, factionId, cityId } of this.generals) {
+            if (!cityId || !this.app.cityManager.getCity(cityId) || factionId === 'panshu' || !this.factionName.has(factionId)) continue;
+            // 史载失名的守将等仍在史实战役中使用，不占晋级赛实名席位。
+            if (/(?:守将|统帅|守帅|督帅|统领|主将|武将|领主|盟主|首领|守丞|守城弩手|入塞骑将|渠帅)$/.test(generalName)) continue;
+            const culture = getFactionCultureAt(factionId, getGeneralEraYear(id));
+            const key = culture && ALL_BRANCHES_MAP[culture]?.key;
+            if (!key || getGeneralCulture(id) !== culture || !getGeneralProfile(id) ||
+                !getGeneralEliteConfig(id) || !resolveGeneralLegionName(factionId, id) ||
+                getGeneralBirthYear(id) == null || getGeneralDeathYear(id) == null) continue;
+            const pair = key + '/' + factionId;
+            if (!teams.has(pair)) teams.set(pair, { culture: key, factionId, generalIds: [] });
+            const pool = teams.get(pair)!;
+            if (!pool.generalIds.includes(id)) pool.generalIds.push(id);
+        }
+        return [...teams.values()];
+    }
+
+    private saveTournament(): void {
+        try {
+            localStorage.setItem(TOURNAMENT_KEY, this.tournament!.serialize());
+            this.tournamentSaved = true;
+        } catch {
+            this.tournamentSaved = false;
+        }
+    }
+
+    private openTournament(redraw: boolean): void {
+        this.app.live?.refundBetRound?.();
+        if (redraw || !this.tournament) {
+            const candidates = this.tournamentCandidates();
+            let raw: string | null = null;
+            if (!redraw) {
+                try { raw = localStorage.getItem(TOURNAMENT_KEY); } catch { /* 禁用本机存储时仍可在当前页比赛 */ }
+            }
+            try {
+                const isFamous = (id: string) => getGeneralProfile(id)?.tier === 'famous';
+                const life = (id: string) => [getGeneralBirthYear(id)!, getGeneralDeathYear(id)!] as const;
+                this.tournament = raw ? Tournament.restore(raw, candidates, isFamous, isFemaleGeneral, life)
+                    : Tournament.draw(candidates, isFamous, isFemaleGeneral, life);
+                if (!this.tournament) throw new Error('本机签表与当前名单不符，原记录已保留。请重新抽签。');
+                this.saveTournament();
+                // 旧抽法（不分名将）的签表不再续用
+                if (this.tournamentSaved) try { LEGACY_TOURNAMENT_KEYS.forEach(k => localStorage.removeItem(k)); } catch { /* 同上 */ }
+            } catch (e) {
+                this.say(e instanceof Error ? e.message : String(e), true);
+                return;
+            }
+        }
+        this.renderTournament();
+        if (!this.tournament.champion) {
+            this.app.live?.beginBetRound?.();
+            this.commentary.pre(this.commentMatch(), this.autoNextEnabled ? QuickBattle.AUTO_NEXT_SEC : undefined);
+        }
+        this.startCountdown();
+    }
+
+    /** 下一场的对阵资料，交给解说 */
+    private commentMatch(): CommentMatch {
+        const cup = this.tournament!, index = cup.played, { att, def } = cup.match(index);
+        const team = (t: TournamentTeam) => ({
+            factionId: t.factionId,
+            name: this.teamName(t),
+            generals: this.tournamentLineup(t, index).map(g => ({
+                id: g.generalId, name: g.generalName,
+                // 文化队里人人都是本文化的，不另报「前来助阵」
+                from: cultureOfTeamId(t.factionId) || g.factionId === t.factionId ? undefined : this.fname(g.factionId),
+            })),
+            beaten: Array.from({ length: index }, (_, i) => cup.match(i)).filter(m => m.winner === t)
+                .map(m => this.teamName(m.att === t ? m.def : m.att)),
+        });
+        return {
+            no: index + 1, size: cup.round.size, teams: [team(att), team(def)], closest: cup.closest,
+            opensRound: index === TEAM_COUNT - cup.round.size,
+            field: Array.from({ length: cup.round.size / 2 }, (_, i) => cup.match(TEAM_COUNT - cup.round.size + i)).flatMap(m => [this.teamName(m.att), this.teamName(m.def)]),
+        };
+    }
+
+    /** 队名＝势力名 */
+    private teamName(team: TournamentTeam): string {
+        return this.fname(team.factionId);
+    }
+
+    /** 参赛队所属文明名（从 ALL_BRANCHES_MAP 取简名，与战场地域标签口径一致） */
+    private teamCultureName(team: TournamentTeam): string {
+        if (cultureOfTeamId(team.factionId)) return '文化队';
+        return (ALL_BRANCHES_MAP[team.culture]?.label ?? team.culture)
+            .replace(/^[^\p{Script=Han}]+/u, '')
+            .split('（')[0];
+    }
+
+    /** 专图不动。缺图时，从本队所属文化的现有图库里优先选取本队尚未使用的图。 */
+    private tournamentLineup(team: TournamentTeam, matchIndex: number): GeneralItem[] {
+        const roster = this.tournament!.lineup(team, matchIndex).map(id => this.generalById.get(id)!);
+        const dedicated = roster.filter(g => portraitAssetExists(getRawGeneralByGeneralId(g.generalId)?.general.portrait));
+        const used = new Set(dedicated.map(g => g.portrait));
+        const pool = CULTURE66_PORTRAIT_POOLS[team.culture];
+        return roster.map(g => {
+            if (dedicated.includes(g)) return g;
+            const portrait = !used.has(g.portrait) ? g.portrait : pool.find(path => !used.has(path)) ?? g.portrait;
+            used.add(portrait);
+            return { ...g, portrait };
+        });
+    }
+
+    private renderTournament(draw = false): void {
+        const cup = this.tournament!;
+        const ended = !!cup.champion;
+        const index = ended ? cup.played - 1 : cup.played;
+        const { att, def, winner } = cup.match(index);
+        // 弹幕「发 1／发 2」按这一场两队势力名播报（1＝攻方，开战后固定在画面左边）
+        this.app.live?.setDuelTeams?.(ended ? null : [this.teamName(att), this.teamName(def)]);
+        const label = (t: TournamentTeam) => escapeHtml(this.teamName(t));
+        const civLabel = (t: TournamentTeam) => escapeHtml(this.teamCultureName(t));
+        const teamCard = (team: TournamentTeam, side: 'att' | 'def') => {
+            const lineup = this.tournamentLineup(team, index).map((g, i) => {
+                const famous = getGeneralProfile(g.generalId)?.tier === 'famous';
+                const mirror = shouldMirrorPortraitForSide(
+                    side === 'att' ? 'attacker' : 'defender',
+                    resolvePortraitSourceFacing(undefined, g.portrait),
+                );
+                return `<li title="${escapeHtml(this.fname(g.factionId) + ' · ' + g.generalName + ' · ' + g.eliteLabel)}">
+                    <div class="qt-photo">
+                        <div class="qt-scale">
+                            <div class="qt-wrap"${mirror ? ' style="transform:scaleX(-1)"' : ''}>
+                                <div class="qt-clip"><img src="${escapeHtml(g.portrait)}" data-portrait-path="${escapeHtml(g.portrait)}" alt="${escapeHtml(g.generalName)}"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="qt-name"><span class="qt-order">${i + 1}</span><span>${escapeHtml(g.generalName)}</span>${famous ? '<em class="qt-famous">名将</em>' : ''}</div></li>`;
+            }).join('');
+            const n = side === 'att' ? 1 : 2;
+            const civ = civLabel(team);
+            return `<article class="qb-side qb-${side}">
+                <div class="qt-team-head">${ended ? '' : `<b class="qt-num">${n}</b>`}<strong>${label(team)}</strong><em class="qt-civ" title="所属文明：${civ}">${civ}</em><span>${ended ? (team === winner ? '冠军' : '亚军') : '五将 · 50,000 兵'}</span></div>
+                ${ended ? '' : `<div class="qt-cmd">弹幕发 <b>${n}</b>，出一队兵助阵</div>`}
+                <ol>${lineup}</ol></article>`;
+        };
+
+        const previous = cup.played > 0 ? cup.match(cup.played - 1) : null;
+        const next = cup.match(index + 1);
+        const recent = previous && !ended
+            ? `上场晋级 <b>${label(previous.winner)}</b>`
+            : '64 个文明 · 单场淘汰';
+        const following = !ended && next.att && next.def
+            ? `下场　${label(next.att)} <i>对</i> ${label(next.def)}`
+            : (ended ? '本届完赛' : '五将依次领兵 · 每将一万');
+        const title = ended ? `冠军　${label(cup.champion!)}` : `${cup.round.name}　·　第 ${index + 1} 场`;
+
+        // 比武大会双半区进阶树：64强→32强→16强→八强→半决赛 从左右两侧向中央决赛与冠军宝座汇聚
+        const curRoundSize = ended ? 2 : cup.round.size;
+        const matchNode = (n: number, tier: string, isFinal = false) => {
+            const m = cup.match(n);
+            const isCur = !ended && n === cup.played;
+            const isDone = !!m.winner;
+            const fullName = (team: TournamentTeam) => `${this.teamName(team)}（${this.teamCultureName(team)}）`;
+            const row = (team: TournamentTeam | undefined) => {
+                if (!team) return `<div class="qt-slot qt-tbd"><span>待定</span></div>`;
+                const won = isDone && team === m.winner;
+                const lost = isDone && team !== m.winner;
+                const text = label(team);
+                return `<div class="qt-slot${won ? ' qt-won' : ''}${lost ? ' qt-lost' : ''}" title="${escapeHtml(fullName(team))}"><span>${text}</span></div>`;
+            };
+            const tip = m.att && m.def
+                ? `第 ${n + 1} 场：${fullName(m.att)} 对 ${fullName(m.def)}${m.winner ? `（${this.teamName(m.winner)} 胜）` : isCur ? '（本场对决）' : ''}`
+                : `第 ${n + 1} 场（待定）`;
+            return `<div class="qt-node qt-tier-${tier}${isCur ? ' qt-current' : ''}${isDone ? ' qt-done' : ''}${isFinal ? ' qt-final-node' : ''}" title="${escapeHtml(tip)}">
+                <b class="qt-mno">${n + 1}</b>
+                ${row(m.att)}${row(m.def)}
+            </div>`;
+        };
+        const buildHalfCol = (roundIdx: number, side: 'left' | 'right') => {
+            const size = ROUNDS[roundIdx].size; // 64, 32, 16, 8, 4
+            const halfCount = size / 4;         // 16, 8, 4, 2, 1
+            const base = TEAM_COUNT - size + (side === 'left' ? 0 : halfCount);
+            const tier = String(size);
+            if (halfCount === 1) {
+                const m = cup.match(base);
+                const lit = !!m.winner;
+                return `<div class="qt-col qt-col-${side} qt-col-r${tier} qt-col-semi">
+                    <div class="qt-semi-cell">
+                        ${matchNode(base, tier)}
+                        <span class="qt-semi-wire${lit ? ' qt-lit' : ''}"></span>
+                    </div>
+                </div>`;
+            }
+            const pairs: string[] = [];
+            for (let p = 0; p < halfCount; p += 2) {
+                const nTop = base + p;
+                const nBot = base + p + 1;
+                const topLit = !!cup.match(nTop).winner;
+                const botLit = !!cup.match(nBot).winner;
+                const trunkLit = topLit || botLit;
+                pairs.push(`<div class="qt-pair-cell">
+                    <div class="qt-branch">${matchNode(nTop, tier)}</div>
+                    <div class="qt-branch">${matchNode(nBot, tier)}</div>
+                    <span class="qt-arm qt-arm-top${topLit ? ' qt-lit' : ''}"></span>
+                    <span class="qt-arm qt-arm-bot${botLit ? ' qt-lit' : ''}"></span>
+                    <span class="qt-trunk${trunkLit ? ' qt-lit' : ''}"></span>
+                </div>`);
+            }
+            return `<div class="qt-col qt-col-${side} qt-col-r${tier}">${pairs.join('')}</div>`;
+        };
+        const roundHeaders = [
+            { size: 64, text: '64进32' },
+            { size: 32, text: '32进16' },
+            { size: 16, text: '16强' },
+            { size: 8, text: '八强' },
+            { size: 4, text: '半决赛' },
+            { size: 2, text: '🏆 总决赛' },
+            { size: 4, text: '半决赛' },
+            { size: 8, text: '八强' },
+            { size: 16, text: '16强' },
+            { size: 32, text: '32进16' },
+            { size: 64, text: '64进32' },
+        ].map(h => `<div class="qt-rh${h.size === curRoundSize ? ' qt-rh-on' : ''}${h.size === 2 ? ' qt-rh-final' : ''}">${h.text}</div>`).join('');
+
+        const finalIdx = TEAM_COUNT - 2; // match 62
+        const champText = cup.champion ? label(cup.champion) : '待登顶';
+        const bracketHtml = `
+            <div class="qt-bracket-wrap">
+                <div class="qt-bracket-head">${roundHeaders}</div>
+                <div class="qt-bracket-grid">
+                    ${[0, 1, 2, 3, 4].map(r => buildHalfCol(r, 'left')).join('')}
+                    <div class="qt-col qt-col-center">
+                        <div class="qt-champion-box${cup.champion ? ' qt-champ-crowned' : ''}">
+                            <div class="qt-champ-crown">🏆 总冠军</div>
+                            <div class="qt-champ-name">${champText}</div>
+                        </div>
+                        <span class="qt-champ-stem${cup.champion ? ' qt-lit' : ''}"></span>
+                        ${matchNode(finalIdx, '2', true)}
+                        <div class="qt-progress-tag">已赛 ${cup.played} / ${TEAM_COUNT - 1}</div>
+                    </div>
+                    ${[4, 3, 2, 1, 0].map(r => buildHalfCol(r, 'right')).join('')}
+                </div>
+            </div>`;
+
+        this.tournamentPanel.innerHTML = `
+            <div class="qt-heading"><div>${recent}</div><h2>${title}</h2><div>${following}</div></div>
+            <div class="qt-pair">${teamCard(att, 'att')}<span class="qb-vs-badge">VS</span>${teamCard(def, 'def')}</div>
+            ${bracketHtml}`;
+        this.applyTournamentLobbyPortraits();
+        this.refreshTournamentLobbyAdjust();
+        this.redrawBtn.textContent = ended ? '新一届抽签' : '重新抽签';
+        this.syncModeTabs();
+        const status = draw ? '本场战平，原阵容重赛。' : '';
+        this.say(status + (this.tournamentSaved ? '签表与赛果已存至本机' : '浏览器无法保存签表，关闭此页将丢失进度'), !this.tournamentSaved);
+    }
+
+    private applyTournamentLobbyPortraits(): void {
+        const clipHeight = Math.round(550 * COMBAT_UI_SCALE);
+        const applyAll = () => {
+            for (const photo of this.tournamentPanel.querySelectorAll<HTMLElement>('.qt-photo')) {
+                const h = photo.clientHeight;
+                if (h > 0) {
+                    const scale = Math.max(0.16, Math.min(0.6, h / clipHeight)).toFixed(4);
+                    if (photo.dataset.qtScale !== scale) {
+                        photo.dataset.qtScale = scale;
+                        photo.style.setProperty('--qt-scale', scale);
+                    }
+                }
+                const img = photo.querySelector<HTMLImageElement>('img[data-portrait-path]');
+                const path = img?.dataset.portraitPath;
+                if (img && path) applyPortraitAdjustToElement(img, path, DEFAULT_PORTRAIT_ADJUST);
+            }
+        };
+        applyAll();
+        requestAnimationFrame(applyAll);
+        if (!this.tournamentPhotoObserver && typeof ResizeObserver !== 'undefined') {
+            this.tournamentPhotoObserver = new ResizeObserver(applyAll);
+            this.tournamentPhotoObserver.observe(this.tournamentPanel);
+        }
+    }
+
+    private refreshTournamentLobbyAdjust(): void {
+        if (!import.meta.env.DEV) return;
+        const now = Date.now();
+        if (now - this.tournamentAdjustFetchedAt < 5000) return;
+        this.tournamentAdjustFetchedAt = now;
+        void fetch('/api/portrait-adjust')
+            .then(res => (res.ok ? (res.json() as Promise<PortraitAdjustData>) : null))
+            .then(disk => {
+                if (!disk) return;
+                if (disk.folders) DEFAULT_PORTRAIT_ADJUST.folders = { ...DEFAULT_PORTRAIT_ADJUST.folders, ...disk.folders };
+                if (disk.images) DEFAULT_PORTRAIT_ADJUST.images = { ...DEFAULT_PORTRAIT_ADJUST.images, ...disk.images };
+                if (disk.folderGuides) DEFAULT_PORTRAIT_ADJUST.folderGuides = { ...DEFAULT_PORTRAIT_ADJUST.folderGuides, ...disk.folderGuides };
+                this.applyTournamentLobbyPortraits();
+            })
+            .catch(() => { /* 无 dev API 时沿用内置调校 */ });
+    }
+
+    private launchTournament(): void {
+        const cup = this.tournament;
+        if (!cup || cup.champion) return;
+        const { att, def } = cup.match(cup.played);
+        const lineups: [GeneralItem[], GeneralItem[]] = [this.tournamentLineup(att, cup.played), this.tournamentLineup(def, cup.played)];
+        const side = (team: TournamentTeam, lineup: GeneralItem[]): Side => ({
+            factionId: team.factionId, displayFactionName: this.teamName(team),
+            general: this.generalById.get(lineup[0].generalId)!,
+            troops: GENERAL_COUNT * WAVE_TROOPS,
+        });
+        this.clearWorldLegions();
+        this.forceTacticalOn();
+        const match: TournamentBattle = {
+            title: `${cup.round.name.replaceAll(' ', '')} · 第${cup.played + 1}场`,
+            names: [this.teamName(att), this.teamName(def)],
+            cultures: [att.culture, def.culture],
+            lineups,
+            grounds: {
+                seen: cup.grounds.slice(0, cup.played),
+                note: ((no) => (kind: string) => {
+                    for (let i = cup.grounds.length; i < no; i++) cup.grounds.push('');   // 续用旧签表：前面没记的场次留空
+                    cup.grounds[no] = kind;
+                    if (this.tournament === cup) this.saveTournament();
+                })(cup.played),
+            },
+            onDecision: (result, survivors) => {
+                if (this.active?.tournament !== match || match.result) return;
+                match.result = result;
+                this.commentary.post(result === 'draw' ? 'draw' : result === 'attacker' ? 0 : 1, [survivors.attacker, survivors.defender]);
+                const winner = result === 'attacker' ? att : def;
+                if (result !== 'draw' && cup.advance(winner.factionId, survivors[result])) {
+                    this.saveTournament();
+                }
+            },
+        };
+        this.startField(side(att, lineups[0]), side(def, lineups[1]), undefined, undefined, false, match, def.culture);
     }
 
     /** 启动一场自由 / 随机战斗 */
@@ -1626,7 +2421,20 @@ class QuickBattle {
         let city: City | undefined;
         if (kind === 'siege') {
             const cid = this.citySel.get();
-            city = cid ? cm.getCity(cid) : rand(cm.getCities().filter((c) => c.factionId !== attFactionId)) ?? rand(cm.getCities());
+            if (cid) {
+                city = cm.getCity(cid);
+            } else {
+                const pickedDefG = this.defGeneral.get() ? this.pickGeneral(null, this.defGeneral.get(), {}) : null;
+                const targetDefFac = defFac ?? pickedDefG?.factionId ?? null;
+                const targetDefCulture = pickedDefG
+                    ? toCulture66(getGeneralCulture(pickedDefG.generalId) ?? getFactionCultureAt(pickedDefG.factionId, getGeneralEraYear(pickedDefG.generalId)) ?? resolveFactionCulture66(pickedDefG.factionId))
+                    : (targetDefFac ? resolveFactionCulture66(targetDefFac) : null);
+                const nonAtt = cm.getCities().filter((c) => c.factionId !== attFactionId);
+                const defCultureCities = targetDefCulture
+                    ? nonAtt.filter((c) => resolveCityCulture66(c) === targetDefCulture)
+                    : [];
+                city = rand(defCultureCities) ?? rand(nonAtt) ?? rand(cm.getCities());
+            }
             if (!city) { this.say('找不到据点。', true); return; }
         }
 
@@ -1666,7 +2474,6 @@ class QuickBattle {
         const att: Side = { factionId: attFactionId, general: attG, troops: equalTroops };
         const def: Side = { factionId: defFactionId, general: defG, troops: equalTroops };
 
-        this.app.live?.sealBetRound?.();
         this.clearWorldLegions();
         const switchedOn = this.forceTacticalOn();
         if (kind === 'siege') this.startSiege(att, def, city!);
@@ -1677,14 +2484,33 @@ class QuickBattle {
         }
     }
 
-    /** 与经典战起兵同一口径：武将本据点起兵（定文化编制）、精锐番号、立绘；再摆到战场 */
-    private raiseLegion(side: Side, pos: { lat: number; lng: number }, fallbackCityId?: string): Army {
+    private homeCityOf(side: Side, fallbackCityId?: string): City | undefined {
         const cm = this.app.cityManager;
-        const lm = this.app.historicalEventManager.getLegionManager();
         const g = side.general;
-        const home = (g.cityId ? cm.getCity(g.cityId) : undefined)
+        return (g.cityId ? cm.getCity(g.cityId) : undefined)
             ?? cm.getCitiesByFaction(side.factionId)[0]
             ?? (fallbackCityId ? cm.getCity(fallbackCityId) : undefined);
+    }
+
+    /**
+     * 🔴 [2026-12-07 主人「攻守双方永远都是左右对峙吗？改成真实的方位，或者随机」]
+     *    战术层按双方战略坐标的真实方位出兵，原来这里一律攻西守东 ⇒ 画面永远左右。
+     *    经典战：攻方从自己本据点方向杀来（战场→攻方本据点的方位角）；随机战或本据点就在战场边上：随机方位。
+     */
+    private approachAngle(att: Side | null, at: { lat: number; lng: number }, fallbackCityId?: string): number {
+        const home = att ? this.homeCityOf(att, fallbackCityId) : undefined;
+        if (home) {
+            const dy = home.latitude - at.lat, dx = home.longitude - at.lng;
+            if (Math.hypot(dx, dy) > 0.05) return Math.atan2(dy, dx);
+        }
+        return Math.random() * Math.PI * 2;
+    }
+
+    /** 与经典战起兵同一口径：武将本据点起兵（定文化编制）、精锐番号、立绘；再摆到战场 */
+    private raiseLegion(side: Side, pos: { lat: number; lng: number }, fallbackCityId?: string): Army {
+        const lm = this.app.historicalEventManager.getLegionManager();
+        const g = side.general;
+        const home = this.homeCityOf(side, fallbackCityId);
         const name = getCityEliteLegionName(home?.id ?? g.cityId, g.generalId) ?? `${g.generalName}部`;
         const army = lm.createLegion(pos, side.troops, side.factionId, name, undefined, undefined, home?.id, g.generalId, true);
         if (!army) throw new Error(`${g.generalName} 起兵失败`);
@@ -1750,9 +2576,10 @@ class QuickBattle {
         const target = cm.getCity(city.id)!;
         (target as City & { _firstBattleDefenderGeneralId?: string })._firstBattleDefenderGeneralId = def.general.generalId;
 
-        // 攻方摆在城西 → 战术画面里攻方在左
+        // 攻方摆在来向一侧（经典战＝攻方本据点方向，随机战＝随机），战术画面里攻方从这一侧进场
         const ring = Math.min(0.08, GameConfig.SIEGE.COMBAT_RADIUS * 0.6);
-        const attacker = this.raiseLegion(att, { lat: target.latitude, lng: target.longitude - ring }, target.id);
+        const sAng = this.approachAngle(classic ? att : null, { lat: target.latitude, lng: target.longitude }, target.id);
+        const attacker = this.raiseLegion(att, { lat: target.latitude + Math.sin(sAng) * ring, lng: target.longitude + Math.cos(sAng) * ring }, target.id);
         const tag = attacker as Army & Record<string, unknown>;
         tag.isFirstBattleHero = true;               // 攻城不并入第三方军团
         tag.firstBattleRole = 'attacker';
@@ -1799,12 +2626,25 @@ class QuickBattle {
         fixedSpot?: { att: { lat: number; lng: number }; def: { lat: number; lng: number }; label: string },
         /** 海战：双方舰队都放在海上（→ 海战场面） */
         naval = false,
+        tournament?: TournamentBattle,
+        defCultureOverride?: string,
     ): void {
         this.applyHistoricalMatchRules(classic);
-        const regionKey = (this.regionSel.get() as RegionType | null) ?? null;
+        const regionKey = tournament ? null : (this.regionSel.get() as RegionType | null) ?? null;
+        const defCulture = defCultureOverride ?? (
+            !classic && !regionKey
+                ? toCulture66(
+                    getGeneralCulture(def.general.generalId)
+                    ?? getFactionCultureAt(def.factionId, getGeneralEraYear(def.general.generalId))
+                    ?? resolveFactionCulture66(def.factionId),
+                )
+                : null
+        );
         const spot = fixedSpot ?? (classic
-            ? this.resolveClassicFieldSpot(classic)
-            : this.pickFieldSpot(regionKey));
+            ? this.resolveClassicFieldSpot(classic, att)
+            : defCulture
+                ? (this.pickCultureFieldSpot(defCulture, def.factionId, def.general.cityId) ?? (tournament ? null : this.pickFieldSpot(regionKey)))
+                : this.pickFieldSpot(regionKey));
         if (!spot) throw new Error('该地域找不到可用的陆地战场');
         const fallbackCityId = classic?.fb.targetCityId;
         const attacker = this.raiseLegion(att, spot.att, fallbackCityId);
@@ -1819,7 +2659,8 @@ class QuickBattle {
                 if (r) r.isOnSea = true;
             }
         }
-        at.isFirstBattleHero = true;
+        at.isFirstBattleHero = !tournament;
+        if (tournament) at.__quickBattleTournament = tournament;
         at.firstBattleRole = 'attacker';
         at.forceFirstBattleField = true;            // 靠近据点也打野战，不转攻城
         if (classic && ONE_WAVE_CLASSIC_KEYS.has(classic.key)) at.oneWaveTroops = dt.oneWaveTroops = true;
@@ -1835,9 +2676,9 @@ class QuickBattle {
         } else {
             at.__quickBattleRandom = true;
             dt.__quickBattleRandom = true;
-            this.lastRandomPairKey = `${att.general.generalId}|${def.general.generalId}`;
+            if (!tournament) this.lastRandomPairKey = `${att.general.generalId}|${def.general.generalId}`;
         }
-        this.lastBattleSpec = {
+        if (!tournament) this.lastBattleSpec = {
             mode: classic ? 'classic' : 'random',
             kind: 'field',
             att: { ...att },
@@ -1849,7 +2690,7 @@ class QuickBattle {
         this.syncReplayButton();
 
         this.active = {
-            kind: 'field', attacker, defender, city: null, att, def,
+            kind: 'field', attacker, defender, city: null, att, def, tournament,
             placeName: spot.label,
             classic,
             phase: 'engaging', startedAt: performance.now(),
@@ -1862,8 +2703,9 @@ class QuickBattle {
     }
 
     /** 经典战役野战坐标：按史实 targetLat/targetLng 落位；若恰贴海面则就近微调至陆地内侧以免误出海上图 */
-    private resolveClassicFieldSpot(classic: ClassicBattleEntry): { att: { lat: number; lng: number }; def: { lat: number; lng: number }; label: string } {
+    private resolveClassicFieldSpot(classic: ClassicBattleEntry, attSide: Side): { att: { lat: number; lng: number }; def: { lat: number; lng: number }; label: string } {
         const { fb } = classic;
+        const ang = this.approachAngle(attSide, { lat: fb.targetLat, lng: fb.targetLng }, fb.targetCityId);
         const isLand = (p: { lat: number; lng: number }) => TerrainSpeedSystem.isLandAt(p);
         const RING_DIST = [0, 0.005, 0.015, 0.035, 0.08, 0.14, 0.20, 0.25];
         const seaNear = (p: { lat: number; lng: number }): boolean => {
@@ -1882,17 +2724,12 @@ class QuickBattle {
         //    坎尼离海岸约 10 km，原来被挪进内陆二三十公里，战术层按中心 15 km 找烘焙战场图就套不上 site_bf_kanni。
         const bf = findBattlefieldOfGeneralEvent(fb.battleYear, { lat: fb.targetLat, lng: fb.targetLng });
         if (bf) {
-            return {
-                att: { lat: bf.lat, lng: bf.lng - 0.03 },
-                def: { lat: bf.lat, lng: bf.lng + 0.03 },
-                label: `${fb.battleName}（${bf.name}）`,
-            };
+            return { ...pairAt(bf, ang, 0.03), label: `${fb.battleName}（${bf.name}）` };
         }
 
         let mid = { lat: fb.targetLat, lng: fb.targetLng };
         const checkSpot = (m: { lat: number; lng: number }) => {
-            const a = { lat: m.lat, lng: m.lng - 0.03 };
-            const b = { lat: m.lat, lng: m.lng + 0.03 };
+            const { att: a, def: b } = pairAt(m, ang, 0.03);
             return isLand(a) && isLand(b) && !seaNear(m);
         };
 
@@ -1916,25 +2753,106 @@ class QuickBattle {
             if (found) mid = found;
         }
 
-        return {
-            att: { lat: mid.lat, lng: mid.lng - 0.03 },
-            def: { lat: mid.lat, lng: mid.lng + 0.03 },
-            label: `${fb.battleName}（${fb.targetName}）`,
-        };
+        return { ...pairAt(mid, ang, 0.03), label: `${fb.battleName}（${fb.targetName}）` };
     }
 
-    /** 野战战场：该地域随机一座据点附近的陆地；攻方在西、守方在东（战术画面左右） */
+    /** 野战战场：该地域随机一座据点附近的陆地；双方随机方位对峙 */
     /** 海战：随机一处开阔海面，东西两侧各放一支舰队（两点都须是水） */
     private pickNavalSpot(): { att: { lat: number; lng: number }; def: { lat: number; lng: number }; label: string } {
         const isLand = (p: { lat: number; lng: number }) => TerrainSpeedSystem.isLandAt(p);
         const pool = [...QUICK_NAVAL_SPOTS].sort(() => Math.random() - 0.5);
         for (const sp of pool) {
+            for (let k = 0; k < 4; k++) { // 随机方位；四次都碰到陆地再走下面东西向兜底
+                const { att: a, def: b } = pairAt(sp, Math.random() * Math.PI * 2, 0.03);
+                if (!isLand(a) && !isLand(b)) return { att: a, def: b, label: sp.label };
+            }
             const a = { lat: sp.lat, lng: sp.lng - 0.03 };
             const b = { lat: sp.lat, lng: sp.lng + 0.03 };
             if (!isLand(a) && !isLand(b)) return { att: a, def: b, label: sp.label };
         }
         const sp = pool[0];
         return { att: { lat: sp.lat, lng: sp.lng - 0.03 }, def: { lat: sp.lat, lng: sp.lng + 0.03 }, label: sp.label };
+    }
+
+    /** 按守方 67 文化挑选本土陆地野战场点，确保真实地理气候、DE 地貌主题与当地建筑风格均为守方文化 */
+    private pickCultureFieldSpot(
+        culture66: string,
+        defFactionId?: string,
+        preferredCityId?: string,
+    ): { att: { lat: number; lng: number }; def: { lat: number; lng: number }; label: string } | null {
+        const cm = this.app.cityManager;
+        const allCities = cm.getCities();
+        const cultureCities = allCities.filter((c) => resolveCityCulture66(c) === culture66);
+        if (!cultureCities.length) return null;
+
+        const ownCities = cultureCities.filter((c) =>
+            (defFactionId && c.factionId === defFactionId) || (preferredCityId && c.id === preferredCityId),
+        );
+        const pools = ownCities.length ? [ownCities, cultureCities] : [cultureCities];
+        const cultureName = (ALL_BRANCHES_MAP[culture66]?.label ?? culture66)
+            .replace(/^[^\p{Script=Han}]+/u, '')
+            .split('（')[0];
+
+        const isLand = (p: { lat: number; lng: number }) => TerrainSpeedSystem.isLandAt(p);
+        const seaWithin = (p: { lat: number; lng: number }, rings: readonly number[]): boolean => {
+            for (const d of rings) {
+                for (let k = 0; k < 8; k++) {
+                    const ang = (k * Math.PI) / 4;
+                    if (!isLand({ lat: p.lat + d * Math.cos(ang), lng: p.lng + d * Math.sin(ang) })) return true;
+                    if (d === 0) break;
+                }
+            }
+            return false;
+        };
+        const matchesStyle = (p: { lat: number; lng: number }): boolean => {
+            const nearestStyle = resolveNearestCityBuildingStyle(p.lat, p.lng);
+            return !!nearestStyle && toCulture66(nearestStyle) === culture66;
+        };
+
+        const FULL_SEA_RINGS = [0, 0.005, 0.015, 0.035, 0.08, 0.14, 0.20, 0.25];
+        const COASTAL_SEA_RINGS = [0, 0.005, 0.015, 0.035, 0.08];
+        const tiers: Array<{ minGap: number; span: number; seaRings: readonly number[] | null; tries: number }> = [
+            { minGap: 0.45, span: 0.45, seaRings: FULL_SEA_RINGS, tries: 100 },
+            { minGap: 0.30, span: 0.35, seaRings: FULL_SEA_RINGS, tries: 100 },
+            { minGap: 0.18, span: 0.28, seaRings: COASTAL_SEA_RINGS, tries: 120 },
+            { minGap: 0.08, span: 0.20, seaRings: null, tries: 120 },
+            { minGap: 0.02, span: 0.12, seaRings: null, tries: 120 },
+        ];
+
+        for (const pool of pools) {
+            for (const tier of tiers) {
+                for (let tries = 0; tries < tier.tries; tries++) {
+                    const c = rand(pool);
+                    if (!c) break;
+                    const ang = Math.random() * Math.PI * 2;
+                    const d = tier.minGap + Math.random() * tier.span;
+                    const mid = { lat: c.latitude + Math.sin(ang) * d, lng: c.longitude + Math.cos(ang) * d };
+                    const { att: a, def: b } = pairAt(mid, Math.random() * Math.PI * 2, 0.03);
+                    if (!isLand(a) || !isLand(b)) continue;
+                    if (tier.seaRings && seaWithin(mid, tier.seaRings)) continue;
+                    if (!matchesStyle(mid)) continue;
+                    const near = cm.getNearestCity(null, { latitude: mid.lat, longitude: mid.lng });
+                    if (near && Math.hypot(near.latitude - mid.lat, near.longitude - mid.lng) < tier.minGap) continue;
+                    return { att: a, def: b, label: `${c.name}一带野外（${cultureName}）` };
+                }
+            }
+        }
+
+        // 兜底：狭小岛屿/窄带取据点周边陆地对阵点（野战标志已设，不转攻城）
+        for (const pool of pools) {
+            for (const c of pool) {
+                const center = { lat: c.latitude, lng: c.longitude };
+                for (let k = 0; k < 16; k++) {
+                    const { att: a, def: b } = pairAt(center, (k * Math.PI) / 8, 0.015);
+                    if (isLand(a) && isLand(b)) {
+                        return { att: a, def: b, label: `${c.name}一带野外（${cultureName}）` };
+                    }
+                }
+            }
+        }
+        const fallback = rand(cultureCities)!;
+        const { att: a, def: b } = pairAt({ lat: fallback.latitude, lng: fallback.longitude }, Math.random() * Math.PI * 2, 0.015);
+        return { att: a, def: b, label: `${fallback.name}一带野外（${cultureName}）` };
     }
 
     private pickFieldSpot(region: RegionType | null): { att: { lat: number; lng: number }; def: { lat: number; lng: number }; label: string } | null {
@@ -1961,8 +2879,7 @@ class QuickBattle {
                 const ang = Math.random() * Math.PI * 2;
                 const d = minGap + Math.random() * 0.6;
                 const mid = { lat: c.latitude + Math.sin(ang) * d, lng: c.longitude + Math.cos(ang) * d };
-                const a = { lat: mid.lat, lng: mid.lng - 0.03 };
-                const b = { lat: mid.lat, lng: mid.lng + 0.03 };
+                const { att: a, def: b } = pairAt(mid, Math.random() * Math.PI * 2, 0.03);
                 if (!isLand(a) || !isLand(b) || seaNear(mid)) continue;
                 const near = cm.getNearestCity(null, { latitude: mid.lat, longitude: mid.lng });
                 if (near && Math.hypot(near.latitude - mid.lat, near.longitude - mid.lng) < minGap) continue;
@@ -1982,7 +2899,7 @@ class QuickBattle {
         try { this.app.audioManager?.setGamePaused?.(false); } catch { /* ignore */ }
         try { this.app.combatUI?.setPortraitMinimized?.(false); } catch { /* ignore */ }
         try { this.app.cameraFollowUI?.setFollow(army.id, army.name); } catch { /* 镜头失败不影响开战 */ }
-        try { this.app.map.getLeafletMap().setView([at.lat, at.lng], 9, { animate: false }); } catch { /* 同上 */ }
+        try { this.app.map.getLeafletMap().panTo([at.lat, at.lng], { animate: false }); } catch { /* 同上 */ }
     }
 
     private releaseHero(): void {
@@ -1994,13 +2911,65 @@ class QuickBattle {
     private announce(): void {
         const a = this.active!;
         const c = a.classic;
-        const kindLabel = c ? c.kindLabel : (a.kind === 'siege' ? '攻城战' : '野战');
-        const attFac = a.att.displayFactionName ?? this.fname(a.att.factionId);
-        const defFac = a.def.displayFactionName ?? this.fname(a.def.factionId);
+        const t = a.tournament;
+        const kindLabel = t ? '5v5 晋级赛' : (c ? c.kindLabel : (a.kind === 'siege' ? '攻城战' : '野战'));
+        const attFac = t ? t.names[0] : (a.att.displayFactionName ?? this.fname(a.att.factionId));
+        const defFac = t ? t.names[1] : (a.def.displayFactionName ?? this.fname(a.def.factionId));
         this.say(`${kindLabel}·${a.placeName}：${attFac} ${a.att.general.generalName}（${a.att.troops}）vs ${defFac} ${a.def.general.generalName}（${a.def.troops}）`);
         this.setLobbyVisible(false);
-        this.backdrop.setBattleBriefCard(this.buildBackdropBriefHtml(a));
+        const badge = t
+            ? `🏆 ${t.title}`
+            : c
+                ? `📜 史实战役${c.yearText ? ` · ${c.yearText}` : ''}`
+                : a.kind === 'siege'
+                    ? '🏰 即时攻城'
+                    : '⚔️ 自由野战';
+        const badgeTone: BackdropMatchup['badgeTone'] = t
+            ? 'tournament'
+            : c
+                ? (c.kind === 'naval' ? 'naval' : 'classic')
+                : (a.kind === 'siege' ? 'siege' : 'field');
+        const title = t
+            ? `${attFac} vs ${defFac}`
+            : (c?.fb.battleName ?? `${attFac} 大战 ${defFac}`);
+        const subtitle = c?.placeText ? `战场：${c.placeText}` : (a.placeName ? `战场：${a.placeName}` : undefined);
+        const brief = t
+            ? ''
+            : (c?.background
+                ? `【史实背景】${c.background}`
+                : `【实时战术推演】${attFac} ${a.att.general.generalName}（${a.att.troops.toLocaleString()}）迎战 ${defFac} ${a.def.general.generalName}（${a.def.troops.toLocaleString()}），10 队方阵即将列阵交锋。`);
+        this.backdrop.setMatchup({
+            badge,
+            badgeTone,
+            title,
+            subtitle,
+            kindLabel,
+            brief,
+            // 没写小史的势力，先写它存续的年份
+            histories: t ? this.commentMatch().teams.map(x => ({
+                name: x.name, text: [...TOURNAMENT_FACTION_HISTORY[x.factionId] ? [] : [factionSpanSummary(x.factionId)], ...teamTales(x)].filter(Boolean).map(s => `${s}。`).join(''),
+            })) : undefined,
+            att: {
+                role: 'att',
+                factionName: attFac,
+                generalName: a.att.general.generalName,
+                portrait: a.att.general.portrait,
+                eliteLabel: a.att.general.eliteLabel,
+                troops: a.att.troops,
+                lineup: t?.lineups[0],
+            },
+            def: {
+                role: 'def',
+                factionName: defFac,
+                generalName: a.def.general.generalName,
+                portrait: a.def.general.portrait,
+                eliteLabel: a.def.general.eliteLabel,
+                troops: a.def.troops,
+                lineup: t?.lineups[1],
+            },
+        });
         this.backdrop.say('正在进入战术模式…');
+        if (t) this.commentary.loading();
     }
 
     /** 本场在引擎里的战场（区域战优先，其次 1v1） */
@@ -2052,6 +3021,10 @@ class QuickBattle {
 
     private watch(): void {
         const a = this.active;
+        const live = a?.tournament && a.visibleAt ? this.app.scene13War?.getTournamentLive() : null;
+        this.commentary.chatOn = this.app.live?.chatOn() ?? false;
+        if (live) this.commentary.live(live);
+        this.commentary.tick();
         if (!a) {
             this.clearWorldLegions();
             return;
@@ -2089,11 +3062,12 @@ class QuickBattle {
             return;
         }
         if (!this.warActive()) { this.finish(true); return; }
+        if (a.tournament && this.battleStillRunning(a) && this.endIfFrozen(a, a.tournament)) return;
         if (!a.visibleAt && this.app.scene13War?.entryFadePending !== true) {
             a.visibleAt = performance.now();
             this.report('visible', a, { afterMs: Math.round(a.visibleAt - a.startedAt) });
         }
-        if (!a.timedOut && a.visibleAt && this.battleStillRunning(a)
+        if (!a.tournament && !a.timedOut && a.visibleAt && this.battleStillRunning(a)
             && performance.now() - a.visibleAt > QuickBattle.ROUND_LIMIT_MS) {
             this.endByTimeLimit(a);
             return;
@@ -2109,6 +3083,26 @@ class QuickBattle {
                 try { this.app.battleScene?.exit(); } catch { /* 同上 */ }
             }
         }
+    }
+
+    /**
+     * 🔴 [2026-12-22 主人「15分钟为了不卡战斗，万一我睡着了。卡了怎么办」] 15 分钟时限在推演的最后一步才判，推演一直报错或停摆就永远等不到。
+     *    约一分钟没往前走：第一次重赛这一场，同一场再卡按剩余兵力判；再等一分钟还没收掉就强行关场重来。
+     */
+    private endIfFrozen(a: ActiveBattle, match: TournamentBattle): boolean {
+        const looks = this.app.combatUI?.isCorrectorOpen?.() ? 0 : this.app.scene13War?.frozenLooks() ?? 0;
+        if (looks === QuickBattle.FROZEN_LOOKS) {
+            const again = this.frozenMatch === match.title;
+            this.frozenMatch = match.title;
+            this.report('frozen', a, { again });
+            this.app.scene13War?.endFrozenBattle(again);
+        } else if (looks >= QuickBattle.FROZEN_LOOKS * 2) {
+            try { this.app.scene13War?.stop('晋级赛卡死'); } catch { /* 收场失败也要退出 */ }
+            try { this.app.battleScene?.exit(); } catch { /* 同上 */ }
+            this.finish(false);
+            return true;
+        }
+        return false;
     }
 
     /** 开打了却没进战术画面：逐条查是哪一关没过 */
@@ -2159,7 +3153,7 @@ class QuickBattle {
         this.say(this.autoNextEnabled
             ? `本局时间到（${Math.round(QuickBattle.ROUND_LIMIT_MS / 60_000)} 分钟）未分胜负，算和。${QuickBattle.AUTO_NEXT_SEC} 秒后自动开下一局。`
             : `本局时间到（${Math.round(QuickBattle.ROUND_LIMIT_MS / 60_000)} 分钟）未分胜负，算和。可重新选战后点击「开始战斗」。`);
-        this.backdrop.setBattleBriefCard(null);
+        this.backdrop.clearMatchup();
         this.backdrop.say('');
         this.setLobbyVisible(true);
         this.app.live?.beginBetRound?.();
@@ -2171,7 +3165,11 @@ class QuickBattle {
         if (!a) return;
         const prevClassicKey = a.classic?.key;
         let result = '';
-        if (fought) {
+        if (a.tournament) {
+            result = a.tournament.result ?? '';
+            fought = !!result;
+            if (fought) this.app.live?.settleBetRound?.(result === 'attacker' ? 'att' : result === 'defender' ? 'def' : 'draw');
+        } else if (fought) {
             const attAlive = !a.attacker.isDestroyed && a.attacker.getTroops() > 0;
             if (a.kind === 'siege') {
                 const owner = this.app.cityManager.getCity(a.city!.id)?.factionId;
@@ -2185,20 +3183,24 @@ class QuickBattle {
         }
         if (fought) this.report('finished', a, { result });
         this.cleanup();
-        if (this.mode === 'classic') {
+        if (a.tournament) {
+            if (a.phase === 'fighting') this.renderTournament(result === 'draw');
+        } else if (this.mode === 'classic') {
             this.pickNextClassic(prevClassicKey);
         } else {
             this.pickRandomCustomPreview();
         }
-        if (fought) {
+        if (fought && !a.tournament) {
             this.say(this.autoNextEnabled
                 ? `上一仗结果：${result}。${QuickBattle.AUTO_NEXT_SEC} 秒后自动开下一局。`
                 : `上一仗结果：${result}。可继续挑选中意的战役或直接开始下一局。`);
         }
-        this.backdrop.setBattleBriefCard(null);
+        this.backdrop.clearMatchup();
         this.backdrop.say('');
         this.setLobbyVisible(true);
         if (!fought) this.app.live?.refundBetRound?.();
+        if (a.tournament && this.tournament?.champion) { this.startCountdown(); return; }
+        if (a.tournament) this.commentary.pre(this.commentMatch(), this.autoNextEnabled ? QuickBattle.AUTO_NEXT_SEC : undefined);
         this.app.live?.beginBetRound?.();
         if (this.autoNextEnabled) this.startCountdown();
     }
@@ -2318,24 +3320,11 @@ body.qb-lobby-open #army-panel-drawer-btn{display:none!important}
 #quick-battle-panel .qb-actions .qb-go:hover{background:linear-gradient(180deg,#c94131,#94271b);border-color:#ffb094}
 #quick-battle-panel .qb-auto-toggle{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:#cbb88f;cursor:pointer;user-select:none;padding:4px 8px;border-radius:6px;background:rgba(255,255,255,.04);border:1px solid rgba(176,141,74,.24)}
 #quick-battle-panel .qb-auto-toggle input{accent-color:#d8af56;width:15px;height:15px;cursor:pointer;margin:0}
+#quick-battle-panel .qb-bet-strip{margin-top:14px;padding:8px 14px;border:1px solid #d8b360;border-radius:8px;background:rgba(216,179,96,.12);color:#ffe3a3;font-size:18px;font-weight:700;line-height:1.5;text-align:center}
+#quick-battle-panel .qb-bet-strip[hidden]{display:none}
 #quick-battle-panel .qb-status{margin-top:10px;text-align:center;font-size:13.5px;color:#cdbf9f;min-height:18px}
 #quick-battle-panel .qb-status.qb-warn{color:#ffb366}
 
-#quick-battle-backdrop .qb-loading-card{background:rgba(20,17,12,.94);border:1px solid #b08d4a;border-radius:10px;padding:18px 22px;color:#eadfc8;font-family:'Noto Serif SC',serif;box-shadow:0 10px 36px rgba(0,0,0,.65)}
-#quick-battle-backdrop .qb-loading-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-#quick-battle-backdrop .qb-loading-title{font-size:22px;font-weight:700;color:#f3d48a;letter-spacing:2px}
-#quick-battle-backdrop .qb-loading-sub{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:#d4c39e;margin-bottom:14px}
-#quick-battle-backdrop .qb-loading-sub b{color:#fff3d1}
-#quick-battle-backdrop .qb-loading-vs{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}
-#quick-battle-backdrop .qb-loading-hero{flex:1;display:flex;align-items:center;gap:12px;background:rgba(0,0,0,.4);border:1px solid rgba(176,141,74,.32);border-radius:8px;padding:10px}
-#quick-battle-backdrop .qb-loading-hero img{width:64px;height:80px;object-fit:cover;border-radius:5px;border:1px solid #b8934b;background:#1a1610;flex-shrink:0}
-#quick-battle-backdrop .qb-lh-role{font-size:12px;color:#bfa97a}
-#quick-battle-backdrop .qb-lh-att .qb-lh-role{color:#ff9b8a}
-#quick-battle-backdrop .qb-lh-def .qb-lh-role{color:#8ac4ff}
-#quick-battle-backdrop .qb-lh-name{font-size:18px;font-weight:700;color:#fff2d6;margin:2px 0}
-#quick-battle-backdrop .qb-lh-meta{font-size:12px;color:#c9ba9b}
-#quick-battle-backdrop .qb-loading-vs-tag{font-size:20px;font-weight:800;color:#e0b458;padding:0 4px}
-#quick-battle-backdrop .qb-loading-bg{font-size:14px;line-height:1.65;color:#e8dec8;background:rgba(0,0,0,.32);padding:10px 12px;border-radius:6px;border-left:3px solid #c9a050}
 `;
 
 function appReady(app: GameApp): boolean {

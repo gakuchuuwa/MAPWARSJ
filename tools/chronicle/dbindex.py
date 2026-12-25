@@ -7,7 +7,7 @@
 """
 import json, re, os
 
-ROOT = r'C:\MAPWARSJ'
+ROOT = r'D:\MAPWARSJ'
 SCALARS = ['generalId', 'battleId', 'battleName', 'battleYear', 'battleMonth', 'battleType', 'role',
            'targetName', 'targetCityId', 'rewardCityId', 'targetLat', 'targetLng', 'myTroops',
            'enemyTroops', 'enemyFactionId', 'enemyFactionName', 'enemyGeneralId']

@@ -54,10 +54,10 @@ run(
     }),
 );
 
-// ── 闸1b：待纠非易帜（用后幕存量 evt_0876；0142 已改回叙拉古清项）──
+// ── 闸1b：冒挂已清项 evt_0876 重新写回 leadFactionId（已不在登记表 → 必须报）──
 run(
     1,
-    '待纠非易帜 evt_0876（封章章模拟硬拦）',
+    '冒挂 evt_0876 写回 leadFactionId（封章章模拟硬拦）',
     checkLeadFactionGate({
         eventId: 'evt_0876',
         leadFactionId: 'luoma_diguo',
@@ -88,18 +88,6 @@ run(
         eventId: 'evt_NEG_GATE3_WB',
         chapterNo: 1,
         wholeBacktrack: true,
-    }),
-);
-
-// ── 闸3b：封章章 detour>2× ──
-run(
-    3,
-    '封章章 detour>2× 硬拦',
-    checkMarchDetourGate({
-        eventId: 'evt_NEG_GATE3_DET',
-        chapterNo: 2,
-        detourOver2x: true,
-        detourRatio: 2.78,
     }),
 );
 

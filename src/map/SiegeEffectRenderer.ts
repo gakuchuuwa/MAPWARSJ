@@ -428,7 +428,7 @@ export class SiegeEffectRenderer {
         const dy = target.lat - city.lat;
         const len = Math.hypot(dx, dy) || 1;
         // 发射点：跟拍放大场按放大城墙外推；非跟拍 = 1
-        const visualZoom = cityVisualZoom > 0 ? cityVisualZoom : 1;
+        const visualZoom = (cityVisualZoom > 0 ? cityVisualZoom : 1) * this.map.getLeafletMap().getZoomScale(9);
         return L.latLng(
             city.lat + (dy / len) * SiegeEffectRenderer.WALL_INSET * visualZoom + SiegeEffectRenderer.LAUNCH_HEIGHT * visualZoom,
             city.lng + (dx / len) * SiegeEffectRenderer.WALL_INSET * visualZoom
@@ -502,8 +502,7 @@ export class SiegeEffectRenderer {
         cityType: string,
         patch: FirePatch
     ): L.LatLngBounds {
-        const zoom = this.map.getLeafletMap().getZoom();
-        const scaleFactor = Math.pow(2, Math.min(zoom, 10) - zoom);
+        const scaleFactor = this.map.getLeafletMap().getZoomScale(9);
         const base = this.getBaseHalfSize(cityType);
 
         const halfW = base.halfWidth * scaleFactor * patch.sizeScale;

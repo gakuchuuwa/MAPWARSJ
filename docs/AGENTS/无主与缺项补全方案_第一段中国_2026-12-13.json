@@ -1,0 +1,1015 @@
+[
+  {
+    "cityId": "city_aowei",
+    "name": "媪围",
+    "gapRange": "前111春～58冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -112,
+        "han_d"
+      ],
+      [
+        9,
+        "dixiang"
+      ],
+      [
+        23,
+        "dou_hexi"
+      ],
+      [
+        36,
+        "han_d"
+      ]
+    ],
+    "source": "《汉书·武帝纪》元鼎六年(前111)分武威、酒泉置张掖、敦煌，《地理志》武威郡有媪围；新莽改制；23—36 窦融据河西五郡（《后汉书·窦融传》），36 平陇蜀后归汉，与表氏/番禾同口径。"
+  },
+  {
+    "cityId": "city_balikun",
+    "name": "巴里坤",
+    "gapRange": "217春～280冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        216,
+        "chagatai"
+      ]
+    ],
+    "removeYears": [
+      216
+    ],
+    "source": "《后汉书·西域传》蒲类国、车师后国在蒲类海一带；《三国志·魏书·乌丸鲜卑东夷传》裴注引《魏略·西戎传》车师后部。匈奴(xiongnu)止于216，其后蒲类海属车师系诸部，沿用同区乌贪訾离 [220 chagatai] 口径；此项替换原 [216 panshu]。"
+  },
+  {
+    "cityId": "city_bayanwula",
+    "name": "巴彦乌拉",
+    "gapRange": "前300春～144冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -301,
+        "wuhuan"
+      ],
+      [
+        -210,
+        "xiongnu"
+      ],
+      [
+        90,
+        "xianbei"
+      ]
+    ],
+    "source": "《史记·匈奴列传》东胡/乌桓：前209冒顿破东胡，东胡余众退保乌桓山；《后汉书·鲜卑传》永元中(89—91)北匈奴西迁、鲜卑据其地；144 年起沿用原 [144 xianbei]。"
+  },
+  {
+    "cityId": "city_bengbu",
+    "name": "钟离",
+    "gapRange": "前550春～前327冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -550,
+        "chuguo"
+      ],
+      [
+        -519,
+        "wu"
+      ],
+      [
+        -473,
+        "chuguo"
+      ]
+    ],
+    "source": "《史记·吴太伯世家》王僚九年(前518)公子光伐楚拔居巢、钟离；《史记·越王句践世家》越灭吴后「以淮上地与楚」(前473)；其后至前327沿用楚，原 [-327 chuguo] 接续。前550—前519 钟离为楚边邑（《吴世家》「楚边邑钟离」）。"
+  },
+  {
+    "cityId": "city_changze",
+    "name": "长泽",
+    "gapRange": "前127春～58冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -128,
+        "han_d"
+      ],
+      [
+        9,
+        "dixiang"
+      ],
+      [
+        23,
+        "gengshi"
+      ],
+      [
+        25,
+        "lufang_han"
+      ],
+      [
+        40,
+        "han_d"
+      ]
+    ],
+    "source": "《汉书·武帝纪》《地理志》朔方郡属河南地新置；新莽改制（《汉书·王莽传》）；更始后卢芳据五原、朔方诸郡（《后汉书·卢芳传》，建武十六年降）；建武十六年后复属汉，与同区鸡鹿塞/临戎/长泽同一链，沿用 city_chilechuan 的 [25 lufang_han][40 han_d] 口径。"
+  },
+  {
+    "cityId": "city_chaoyang",
+    "name": "朝阳",
+    "gapRange": "前300春～前300冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -301,
+        "yan"
+      ]
+    ],
+    "source": "《史记·匈奴列传》燕将秦开却东胡千余里，置上谷、渔阳、右北平、辽西、辽东郡(约前300)；建城年前300。"
+  },
+  {
+    "cityId": "city_chengdu",
+    "name": "成都",
+    "gapRange": "前550春～前401冬",
+    "action": "keep_panshu",
+    "addOrReplaceEntries": [],
+    "source": "前550—前401 成都属蜀国(开明氏)，但 factions.ts 中古蜀(gushu)存续起前400，其余势力均不辖成都；若写 gushu 会在前550—前401 引入「未建立」异常。保留无主；建议由主人把 gushu.start 前提至开明氏迁都成都之年后，再补 [-550,gushu]。"
+  },
+  {
+    "cityId": "city_dangchang",
+    "name": "阴平",
+    "gapRange": "前202春～26冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -203,
+        "han_d"
+      ],
+      [
+        9,
+        "dixiang"
+      ],
+      [
+        23,
+        "shuoning"
+      ]
+    ],
+    "source": "《史记·西南夷列传》白马氐；《汉书·武帝纪》元鼎六年(前111)置武都郡；汉初阴平道在汉中、陇西南界，暂挂 han_d(推定)；24—26 同武都城口径属隗嚣朔宁(23—34)，接原 [26 baima_di]。"
+  },
+  {
+    "cityId": "city_dongqiemi",
+    "name": "东且弥",
+    "gapRange": "前100春～前100冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -101,
+        "xiongnu"
+      ]
+    ],
+    "source": "《汉书·西域传》东且弥国属车师后国一带，前60日逐王降汉前属匈奴僮仆都尉；原 [-100 xiongnu] 前补一年。"
+  },
+  {
+    "cityId": "city_ganquanyi",
+    "name": "武都",
+    "gapRange": "前202春～前111冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -203,
+        "han_d"
+      ]
+    ],
+    "source": "《汉书·地理志》武都郡元鼎六年(前111)置，其前为汉中、陇西南界氐地，汉初暂挂 han_d(推定)，接原 [-111 han_d]。"
+  },
+  {
+    "cityId": "city_gongzhubao",
+    "name": "公主堡",
+    "gapRange": "前50春～280冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -51,
+        "han_d"
+      ],
+      [
+        22,
+        "shache"
+      ],
+      [
+        73,
+        "han_d"
+      ],
+      [
+        99,
+        "kepantuo"
+      ]
+    ],
+    "source": "《汉书·西域传》蒲犁国属西域都护；西域绝后莎车王贤称雄（《后汉书·西域传》莎车），蒲犁西邻莎车(推定)；班超74年复西域；渴盘陀(kepantuo,100—)为蒲犁后身（《魏书·西域传》渴槃陀）。"
+  },
+  {
+    "cityId": "city_guangnan",
+    "name": "广南",
+    "gapRange": "10春～280冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        9,
+        "dixiang"
+      ],
+      [
+        23,
+        "han_d"
+      ],
+      [
+        188,
+        "yizhou_mu"
+      ],
+      [
+        214,
+        "liubei_jun"
+      ],
+      [
+        220,
+        "shu"
+      ],
+      [
+        223,
+        "nanzhong_yijun"
+      ],
+      [
+        225,
+        "shu"
+      ],
+      [
+        263,
+        "caowei"
+      ],
+      [
+        265,
+        "xijin"
+      ]
+    ],
+    "removeYears": [
+      9
+    ],
+    "source": "《汉书·王莽传》始建国中句町王降为侯；《后汉书·西南夷传》牂牁郡句町县；《三国志·蜀书·后主传》建兴三年(225)平南中，置兴古郡，句町、宛温入兴古；沿用同区滇池/且兰三国链。此项替换原 [9 panshu]。"
+  },
+  {
+    "cityId": "city_hengpuguan",
+    "name": "横浦关",
+    "gapRange": "前111春～144冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -112,
+        "han_d"
+      ]
+    ],
+    "source": "《史记·南越列传》元鼎五年(前112)杨仆出豫章下横浦，六年平南越；其后属桂阳/南海郡；接原 [144 han_d]。"
+  },
+  {
+    "cityId": "city_hepancheng",
+    "name": "石头城",
+    "gapRange": "前60春～280冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -61,
+        "han_d"
+      ],
+      [
+        22,
+        "shache"
+      ],
+      [
+        73,
+        "han_d"
+      ],
+      [
+        99,
+        "kepantuo"
+      ]
+    ],
+    "source": "同公主堡：蒲犁属西域都护(前60置)→莎车(推定)→班超复西域→渴盘陀；《汉书·西域传》《后汉书·西域传》《魏书·西域传》。"
+  },
+  {
+    "cityId": "city_hepu",
+    "name": "海门",
+    "gapRange": "前111春～42冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -112,
+        "han_d"
+      ]
+    ],
+    "source": "《汉书·武帝纪》元鼎六年(前111)平南越，置合浦等九郡；接原 [42 han_d]。"
+  },
+  {
+    "cityId": "city_huashan",
+    "name": "花山",
+    "gapRange": "前500春～前218冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -501,
+        "baiyue"
+      ],
+      [
+        -301,
+        "luoyue"
+      ]
+    ],
+    "source": "《史记·南越列传》骆越属百越；前500—前301 左江无独立政权记载，挂泛称百越(baiyue,前550—前111)；骆越(luoyue)存续起前300，接原 [-218 luoyue]。"
+  },
+  {
+    "cityId": "city_huashicheng",
+    "name": "华氏城",
+    "gapRange": "前490春～280冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -491,
+        "mojietuo"
+      ],
+      [
+        -322,
+        "kongque"
+      ],
+      [
+        -186,
+        "shunga"
+      ],
+      [
+        -73,
+        "panshu"
+      ]
+    ],
+    "residualGap": "前72—280 保留无主",
+    "source": "《大唐西域记》卷八、《长阿含·游行经》阿阇世筑波吒厘村城(约前490)属摩揭陀；前322 月护王取华氏城建孔雀；前185 弗沙密多罗篡位建巽伽；前73 巽伽亡后至 280 无 factions.ts 内政权可按史载归属（甘婆、萨塔瓦哈那、贵霜辖地均存争议），暂保无主，故最后写 [-73 panshu] 防巽伽「已灭亡」异常。"
+  },
+  {
+    "cityId": "city_jianchang",
+    "name": "邛都",
+    "gapRange": "前111春～26冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -112,
+        "han_d"
+      ],
+      [
+        9,
+        "dixiang"
+      ],
+      [
+        15,
+        "qiong"
+      ]
+    ],
+    "source": "《史记·西南夷列传》元鼎六年以邛都为越嶲郡；《后汉书·西南夷传》王莽时益州夷叛，邛谷王任贵自立(邛谷 qiong 起16)，接原 [26 qiong]。"
+  },
+  {
+    "cityId": "city_jilusai",
+    "name": "鸡鹿塞",
+    "gapRange": "前102春～58冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -103,
+        "han_d"
+      ],
+      [
+        9,
+        "dixiang"
+      ],
+      [
+        23,
+        "gengshi"
+      ],
+      [
+        25,
+        "lufang_han"
+      ],
+      [
+        40,
+        "han_d"
+      ]
+    ],
+    "source": "《汉书·武帝纪》《地理志》朔方郡属河南地新置；新莽改制（《汉书·王莽传》）；更始后卢芳据五原、朔方诸郡（《后汉书·卢芳传》，建武十六年降）；建武十六年后复属汉，与同区鸡鹿塞/临戎/长泽同一链，沿用 city_chilechuan 的 [25 lufang_han][40 han_d] 口径。《汉书·地理志》朔方郡窳浑县有道西北出鸡鹿塞，太初三年(前102)筑塞。"
+  },
+  {
+    "cityId": "city_keliyashankou",
+    "name": "阿什库尔",
+    "gapRange": "前100春～280冬",
+    "action": "keep_panshu",
+    "addOrReplaceEntries": [],
+    "source": "西昆仑高寒无人山口（35.45°N,81.1°E），汉魏文献无任何国家辖治记载；最近的婼羌(ruoqiang)位于罗布泊以南，于阗、皮山、西夜均在山北，套用任何一方都属无据，保留无主。"
+  },
+  {
+    "cityId": "city_liaoyang",
+    "name": "襄平",
+    "gapRange": "前300春～前300冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -301,
+        "yan"
+      ]
+    ],
+    "source": "《史记·匈奴列传》燕置辽东郡（治襄平），约前300；建城年前300。"
+  },
+  {
+    "cityId": "city_linrong",
+    "name": "临戎",
+    "gapRange": "前127春～58冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -128,
+        "han_d"
+      ],
+      [
+        9,
+        "dixiang"
+      ],
+      [
+        23,
+        "gengshi"
+      ],
+      [
+        25,
+        "lufang_han"
+      ],
+      [
+        40,
+        "han_d"
+      ]
+    ],
+    "source": "《汉书·武帝纪》《地理志》朔方郡属河南地新置；新莽改制（《汉书·王莽传》）；更始后卢芳据五原、朔方诸郡（《后汉书·卢芳传》，建武十六年降）；建武十六年后复属汉，与同区鸡鹿塞/临戎/长泽同一链，沿用 city_chilechuan 的 [25 lufang_han][40 han_d] 口径。《汉书·地理志》朔方郡临戎；元朔二年(前127)取河南地置朔方。"
+  },
+  {
+    "cityId": "city_lintao",
+    "name": "狄道",
+    "gapRange": "前279春～前218冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -280,
+        "qin"
+      ]
+    ],
+    "source": "《史记·秦本纪》昭襄王三十五年(前272)灭义渠置陇西郡，狄道为陇西郡治；建城年前279按本库口径，接原 [-218 qin]。"
+  },
+  {
+    "cityId": "city_longchuan",
+    "name": "龙川",
+    "gapRange": "前214春～前214冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -215,
+        "qin"
+      ]
+    ],
+    "source": "《史记·南越列传》秦三十三年(前214)略取陆梁地置桂林、南海、象郡，尉佗为龙川令。"
+  },
+  {
+    "cityId": "city_luling",
+    "name": "庐陵",
+    "gapRange": "前202春～144冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -203,
+        "huainan"
+      ],
+      [
+        -196,
+        "han_d"
+      ]
+    ],
+    "source": "《史记·黥布列传》立布为淮南王，九江、庐江、衡山、豫章郡皆属；前196英布反、前195死(huainan 止前195)；庐陵为豫章郡属县，其后属汉，接原 [144 han_d]。"
+  },
+  {
+    "cityId": "city_maozhou",
+    "name": "汶山城",
+    "gapRange": "前202春～280冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -112,
+        "han_d"
+      ],
+      [
+        9,
+        "dixiang"
+      ],
+      [
+        23,
+        "chengjia"
+      ],
+      [
+        36,
+        "han_d"
+      ],
+      [
+        188,
+        "yizhou_mu"
+      ],
+      [
+        214,
+        "liubei_jun"
+      ],
+      [
+        220,
+        "shu"
+      ],
+      [
+        263,
+        "caowei"
+      ],
+      [
+        265,
+        "xijin"
+      ]
+    ],
+    "residualGap": "前202—前112 保留无主",
+    "source": "《史记·西南夷列传》冉駹地元鼎六年(前111)置汶山郡；新莽改制；公孙述据益州(成家23—36)；建武十二年平蜀；188 刘焉牧益州，214 刘备取益州，221 蜀汉，263 魏取蜀，265 晋，沿用成都链。前202—前112 冉駹地汉未设治，factions.ts 无对应政权，保留无主。"
+  },
+  {
+    "cityId": "city_meiji",
+    "name": "美稷",
+    "gapRange": "前125春～前125冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -126,
+        "han_d"
+      ]
+    ],
+    "source": "《汉书·地理志》西河郡美稷县；元朔四年(前125)置西河郡。原首项 [-125 han_d] 次年春才生效，前移一年。"
+  },
+  {
+    "cityId": "city_naomaohu",
+    "name": "淖毛湖",
+    "gapRange": "217春～279冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        216,
+        "chagatai"
+      ]
+    ],
+    "removeYears": [
+      216
+    ],
+    "source": "《后汉书·西域传》伊吾卢属车师后部/敦煌北；《魏略·西戎传》车师后部。匈奴止于216，其后伊吾卢属车师系；接原 [279 xianbei]。此项替换原 [216 panshu]。"
+  },
+  {
+    "cityId": "city_piandaoshui",
+    "name": "偏刀水",
+    "gapRange": "200春～280冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        199,
+        "yizhou_mu"
+      ],
+      [
+        214,
+        "liubei_jun"
+      ],
+      [
+        220,
+        "shu"
+      ],
+      [
+        223,
+        "nanzhong_yijun"
+      ],
+      [
+        225,
+        "shu"
+      ],
+      [
+        263,
+        "caowei"
+      ],
+      [
+        265,
+        "xijin"
+      ]
+    ],
+    "source": "《三国志·蜀书·后主传》建兴三年南征，牂牁太守朱褒叛(223)平于225；偏刀水在牂牁郡北部，属益州，沿用滇池链。"
+  },
+  {
+    "cityId": "city_pishan",
+    "name": "固玛",
+    "gapRange": "前126春～前104冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -127,
+        "pishan"
+      ]
+    ],
+    "source": "《汉书·西域传》皮山国，西域三十六国之一自有王；原 [-104 pishan] 前补。"
+  },
+  {
+    "cityId": "city_qielancheng",
+    "name": "且兰",
+    "gapRange": "前475春～前218冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -301,
+        "yelang"
+      ]
+    ],
+    "residualGap": "前475—前301 保留无主",
+    "source": "《史记·西南夷列传》夜郎旁小邑多君，且兰君；夜郎(yelang)存续起前300，故仅补前300—前218；前475—前301 无对应政权，保留无主。"
+  },
+  {
+    "cityId": "city_qingyuan",
+    "name": "清远",
+    "gapRange": "前221春～前146冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -222,
+        "baiyue"
+      ],
+      [
+        -215,
+        "qin"
+      ],
+      [
+        -207,
+        "nanyue"
+      ]
+    ],
+    "source": "《史记·秦始皇本纪》三十三年(前214)略取陆梁置南海郡；前221—前215 属百越；《南越列传》任嚣、赵佗据南海，前206 称南越(nanyue 起前206)；接原 [-146 nanyue]。"
+  },
+  {
+    "cityId": "city_qionglong",
+    "name": "穹窿银",
+    "gapRange": "前500春～前327冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -401,
+        "xiangxiong"
+      ]
+    ],
+    "residualGap": "前500—前401 保留无主",
+    "source": "《旧唐书·吐蕃传》《大唐西域记》象雄(羊同)；象雄(xiangxiong)存续起前400，故仅补前400—前327，接原 [-327 xiangxiong]；前500—前401 保留无主。"
+  },
+  {
+    "cityId": "city_qiuchi",
+    "name": "上禄",
+    "gapRange": "前202春～26冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -203,
+        "han_d"
+      ],
+      [
+        9,
+        "dixiang"
+      ],
+      [
+        23,
+        "shuoning"
+      ]
+    ],
+    "source": "《汉书·地理志》武都郡上禄，元鼎六年(前111)置郡；汉初暂挂 han_d(推定)；24—26 同武都城口径属隗嚣朔宁，接原 [26 baima_di]。"
+  },
+  {
+    "cityId": "city_shache",
+    "name": "渠莎",
+    "gapRange": "前126春～前104冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -127,
+        "shache"
+      ]
+    ],
+    "source": "《汉书·西域传》莎车国自有王；原 [-104 shache] 前补。"
+  },
+  {
+    "cityId": "city_shenyang",
+    "name": "沈阳",
+    "gapRange": "前300春～前247冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -301,
+        "yan"
+      ]
+    ],
+    "source": "燕置辽东郡，辽东郡地；接原 [-247 yan]。《史记·匈奴列传》。"
+  },
+  {
+    "cityId": "city_shule",
+    "name": "盘橐",
+    "gapRange": "前126春～前104冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -127,
+        "shule"
+      ]
+    ],
+    "source": "《汉书·西域传》疏勒国治疏勒城，自有王；原 [-104 shule] 前补。"
+  },
+  {
+    "cityId": "city_sunzhong",
+    "name": "损中",
+    "gapRange": "前100春～280冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -101,
+        "shule"
+      ]
+    ],
+    "source": "《汉书·西域传》疏勒国有损中城；《后汉书·西域传》疏勒；全程属疏勒(shule 前200—800)。"
+  },
+  {
+    "cityId": "city_toumancheng",
+    "name": "头曼城",
+    "gapRange": "前300春～前247冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -301,
+        "xiongnu"
+      ]
+    ],
+    "source": "《史记·匈奴列传》阴山以北为匈奴地，头曼单于居此；原 [-247 xiongnu] 前补(匈奴 xiongnu 起前318)。"
+  },
+  {
+    "cityId": "city_tuodongcheng",
+    "name": "滇池",
+    "gapRange": "前330春～前109冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -331,
+        "dianguo"
+      ]
+    ],
+    "source": "《史记·西南夷列传》庄蹻王滇，元封二年(前109)降汉置益州郡；dianguo 前330—前109。"
+  },
+  {
+    "cityId": "city_wanwen",
+    "name": "宛温",
+    "gapRange": "前111春～280冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -112,
+        "yelang"
+      ],
+      [
+        -27,
+        "han_d"
+      ],
+      [
+        9,
+        "dixiang"
+      ],
+      [
+        23,
+        "han_d"
+      ],
+      [
+        188,
+        "yizhou_mu"
+      ],
+      [
+        214,
+        "liubei_jun"
+      ],
+      [
+        220,
+        "shu"
+      ],
+      [
+        223,
+        "nanzhong_yijun"
+      ],
+      [
+        225,
+        "shu"
+      ],
+      [
+        263,
+        "caowei"
+      ],
+      [
+        265,
+        "xijin"
+      ]
+    ],
+    "source": "《汉书·地理志》牂牁郡宛温；成帝河平二年(前27)夜郎王兴反被诛；《三国志·蜀书·后主传》建兴三年置兴古郡，治宛温；沿用且兰链。"
+  },
+  {
+    "cityId": "city_wosedecheng",
+    "name": "握瑟德",
+    "gapRange": "前100春～280冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -101,
+        "shule"
+      ]
+    ],
+    "source": "《汉书·西域传》疏勒国东界；握瑟德(今巴楚一带，唐据史德)汉魏属疏勒(推定)，shule 前200—800。"
+  },
+  {
+    "cityId": "city_wutanzili",
+    "name": "乌贪訾离",
+    "gapRange": "前100春～前100冬; 217春～220冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -101,
+        "xiongnu"
+      ],
+      [
+        216,
+        "chagatai"
+      ]
+    ],
+    "removeYears": [
+      216
+    ],
+    "source": "《汉书·西域传》乌贪訾离国属车师后国、匈奴僮仆都尉；216 后与同区车师系。第二段替换原 [216 panshu]，接原 [220 chagatai]。"
+  },
+  {
+    "cityId": "city_wuzhong",
+    "name": "无终",
+    "gapRange": "前550春～前327冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -550,
+        "wuzhong"
+      ],
+      [
+        -541,
+        "yan"
+      ]
+    ],
+    "source": "《左传》襄公四年魏绛和戎、昭公元年(前541)晋荀吴败无终；无终(wuzhong)前569—前541；其后并入燕(《史记·匈奴列传》燕北山戎)，接原 [-327 yan]。"
+  },
+  {
+    "cityId": "city_xingxingxia",
+    "name": "五峰燧",
+    "gapRange": "217春～245冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        216,
+        "han_d"
+      ],
+      [
+        220,
+        "caowei"
+      ]
+    ],
+    "removeYears": [
+      216
+    ],
+    "source": "《三国志·魏书·文帝纪》黄初二年(221)；五峰燧属敦煌郡北境；献帝年间 han_d，220 后魏；接原 [245 caowei]。此项替换原 [216 panshu]。"
+  },
+  {
+    "cityId": "city_xiye",
+    "name": "叶城",
+    "gapRange": "前126春～前104冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -127,
+        "xiye"
+      ]
+    ],
+    "source": "《汉书·西域传》西夜国自有王；原 [-104 xiye] 前补。"
+  },
+  {
+    "cityId": "city_yiluolucheng",
+    "name": "伊逻卢",
+    "gapRange": "前177春～前146冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -178,
+        "qiuci"
+      ]
+    ],
+    "source": "《汉书·西域传》龟兹国，伊逻卢在龟兹北；龟兹 qiuci 前200—790，接原 [-146 qiuci]。"
+  },
+  {
+    "cityId": "city_yixian",
+    "name": "黟寨",
+    "gapRange": "前221春～144冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -222,
+        "qin"
+      ],
+      [
+        -207,
+        "chuguo"
+      ],
+      [
+        -203,
+        "han_d"
+      ],
+      [
+        -196,
+        "wu_han"
+      ],
+      [
+        -154,
+        "han_d"
+      ]
+    ],
+    "source": "《史记·秦始皇本纪》二十六年置鄣郡；《项羽本纪》项羽自立西楚霸王，王九郡；《吴王濞列传》刘濞王三郡五十三城(含鄣郡)，吴楚七国之乱(前154)平。接原 [144 han_d]。"
+  },
+  {
+    "cityId": "city_youbeiping",
+    "name": "右北平",
+    "gapRange": "前300春～前300冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -301,
+        "yan"
+      ]
+    ],
+    "source": "《史记·匈奴列传》燕置右北平郡(约前300)。原首项 [-300 yan] 次年春才生效，前移一年。"
+  },
+  {
+    "cityId": "city_yuegui",
+    "name": "越嶲",
+    "gapRange": "前111春～26冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -112,
+        "han_d"
+      ],
+      [
+        9,
+        "dixiang"
+      ],
+      [
+        15,
+        "qiong"
+      ]
+    ],
+    "source": "《史记·西南夷列传》元鼎六年置越嶲郡；邛谷王任贵自立(16)，接原 [26 qiong]。"
+  },
+  {
+    "cityId": "city_yunwu",
+    "name": "允吾",
+    "gapRange": "前111春～前81冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -112,
+        "han_d"
+      ]
+    ],
+    "source": "《汉书·武帝纪》元鼎六年(前111)汉兵至河湟置令居塞；《地理志》金城郡允吾，昭帝始元六年(前81)置郡，接原 [-81 han_d]。"
+  },
+  {
+    "cityId": "city_zuli",
+    "name": "祖厉",
+    "gapRange": "前114春～58冬",
+    "action": "patch",
+    "addOrReplaceEntries": [
+      [
+        -115,
+        "han_d"
+      ],
+      [
+        9,
+        "dixiang"
+      ],
+      [
+        23,
+        "shuoning"
+      ],
+      [
+        34,
+        "han_d"
+      ]
+    ],
+    "source": "《汉书·武帝纪》元鼎三年(前114)置安定郡，祖厉属安定；新莽改制；23—34 隗嚣朔宁；34 平陇，接原 [58 han_d]。"
+  }
+]

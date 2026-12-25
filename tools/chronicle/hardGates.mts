@@ -120,6 +120,8 @@ export function checkFlagClaimBriefingGate(input: {
     const lead = input.leadFactionId;
     const sealed = isSealedChapter(input.chapterNo);
     // 命中「共举／挂旗」且跨势 leadFaction → 封章 ERROR／未封章 WARN（后幕存量记账）
+    // 登记表已核为「易帜直属」的跨势旗号是史实，不算冒挂
+    if (lead && arch && lead !== arch && LEAD_FACTION_BY_EVENT.get(input.eventId)?.coalitionKind === '易帜直属') return hits;
     if (lead && arch && lead !== arch) {
         hits.push({
             gate: 2,
@@ -162,7 +164,7 @@ export function checkMarchDetourGate(input: {
     return hits;
 }
 
-/** 闸4：守城非 relief 且 from≠目标 */
+/** 闸4：守城（非野战）非 relief 且 from≠目标 */
 export function checkDefendRemoteFromGate(input: {
     eventId: string;
     role?: string;
@@ -175,7 +177,8 @@ export function checkDefendRemoteFromGate(input: {
     if (input.role !== 'defender') return hits;
     if (input.relief) return hits;
     const cat = input.battleCategory;
-    const siegeLike = cat === '攻城' || cat === '守城' || !!input.targetCityId;
+    // 野战是守方出城迎敌：from 是出兵的城，本就≠战场旁的目标城，不算守城远距
+    const siegeLike = cat === '攻城' || cat === '守城' || (!!input.targetCityId && cat !== '野战');
     if (!siegeLike) return hits;
     if (!input.from || !input.targetCityId) return hits;
     if (input.from === input.targetCityId) return hits;

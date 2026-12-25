@@ -112,6 +112,8 @@ public/SUCAI_BUILDING/**/frames.pc.png
 # 依据：线上只保留战略层（GameAppCombatHooks.tacticalModeOn 在 PROD 恒为 false），且线上只构建 index.html。
 # ① 战术地图数据：只有 Scene13WarLayer（战术）与战场编辑器读 /battlefields/。337MB / 1202 个。
 public/battlefields
+# 别人做的模组素材，只有本机军团编辑器用（99MB）
+public/rome-at-war
 # ② DE 科技树：只有 de-wiki 页与军团编辑器读；游戏里只用到 icons/（unitIcons.ts，经军团面板）。约 97MB。
 public/de-techtree/*
 !public/de-techtree/icons

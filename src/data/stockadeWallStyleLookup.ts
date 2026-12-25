@@ -9,6 +9,14 @@
  */
 import { STOCKADE_WALL_STYLES, type StockadeWallStyle } from './stockadeWallStyles';
 import { STOCKADE_SHAPE_KEYS, STOCKADE_FENCE_SETS, getStockadeFenceSetByStyle, resolveStockadeShapeByFence, deHashString, type StockadeFenceKey } from '../systems/cityWallShared';
+import { timberAvailabilityAt } from '../world/environment/forestModel';
+import { getWonderGateYear } from './wonderFoundedYears';
+
+/** 城寨栅栏按年代、当地木料挑选的上下文；战略地图与战术攻城战对同一座城必须传同样的参数，才画同一套。 */
+export function stockadeFenceCtx(cityId: string, lat?: number | null, lng?: number | null, year: number | null = getWonderGateYear()) {
+    const timber = lat != null && lng != null ? timberAvailabilityAt(lat, lng, year ?? 0) : null;
+    return { seed: cityId, year, timber };
+}
 
 export const STOCKADE_SHAPE_ORDER = ['square', 'round', 'octagon', 'rect', 'oval', 'trapezoid'] as const;
 export type StockadeShapeName = typeof STOCKADE_SHAPE_ORDER[number];
@@ -39,10 +47,11 @@ export function resolveStockadeFenceKey(
     explicitShape?: string | null,
     explicitFence?: StockadeFenceKey | null,
     buildingStyle?: string | null,
+    fenceCtx?: ReturnType<typeof stockadeFenceCtx>,
 ): StockadeFenceKey {
     const builtin = (explicitFence && STOCKADE_FENCE_SETS[explicitFence])
         ? STOCKADE_FENCE_SETS[explicitFence]
-        : getStockadeFenceSetByStyle(buildingStyle || deStyle);
+        : getStockadeFenceSetByStyle(buildingStyle || deStyle, fenceCtx);
     const keys = STOCKADE_SHAPE_KEYS as readonly string[];
     const baseIdx = explicitShape && keys.includes(explicitShape) ? keys.indexOf(explicitShape) : deHashString(cityId + '|stockade_wall_shape') % 6;
     const shapeIdx = keys.indexOf(resolveStockadeShapeByFence(keys[baseIdx] as any, builtin.key));

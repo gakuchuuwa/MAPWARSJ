@@ -4094,28 +4094,6 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         ],
     },
 
-    // #206 萨法尔 (840 ~ 900) — 公元867年赫拉特之战
-    xisi_safaer: {
-        generalId: 'xisi_safaer',
-        battleName: '赫拉特之战',
-        battleYear: 867,
-        battleType: 'field',
-        rewardCityId: 'city_helate_city',
-        role: 'attacker',
-        targetName: '赫拉特郊外',
-        targetCityId: 'city_helate_city',
-        targetLat: 34.34,
-        targetLng: 62.19,
-        myTroops: 16700,
-        enemyFactionId: 'tahirid',   // 🔴 [2026-10-25 按史] 敌将势力对齐
-        enemyFactionName: '塔希尔埃米尔国',
-        enemyGeneralId: 'bfe_cb_tahirid_2',   // 🔴 [2026-10-20 经典战规则] 867 希拉特守方是塔希尔王朝塔希尔
-        enemyTroops: 20000,
-        introLines: [
-            { speaker: 'general', text: '塔希尔总督苛政害民，阿拔斯走狗何足挂齿！锡斯坦铜匠之子举义旗，勇士，持战斧随萨法尔纵马奔驰，收复赫拉特！' },
-            { speaker: 'player', text: '愿随萨法尔将军共赴赫拉特之战，大破塔希尔王朝敌军！' },
-        ],
-    },
 
 
     // #208 阿尔弗雷德 (849 ~ 899) — 公元878年埃丁顿战役
@@ -4602,12 +4580,12 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 23.85,
         myTroops: 17100,
         enemyFactionId: 'baojialiya',
-        enemyFactionName: '保加利亚第一帝国',
+        enemyFactionName: '多瑙保加利亚',
         enemyGeneralId: 'duonaobaojia_samuel',   // 🔴 [2026-10-20 经典战规则] 1014 克雷迪昂保加利亚沙皇萨穆伊尔（原势力误填埃多尼亚）
         enemyTroops: 20000,
         introLines: [
             { speaker: 'general', text: '萨穆埃尔据险筑木石长城阻我罗马军团，某已密遣偏师翻越险峰绕其后背！斩杀者罗马的勇士，夹攻敌寨全歼蛮敌！' },
-            { speaker: 'player', text: '愿随巴西尔二世将军共赴克雷迪昂战役，大破保加利亚第一王国敌军！' },
+            { speaker: 'player', text: '愿随巴西尔二世将军共赴克雷迪昂战役，大破多瑙保加利亚敌军！' },
         ],
     },
 
@@ -8754,7 +8732,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 27.915,
         myTroops: 20000,
         enemyFactionId: 'baojialiya',   // 🔴 [2026-10-28 按史] 917 阿海洛敌军是西美昂的保加利亚第一帝国；原写「色雷斯」地名（错）
-        enemyFactionName: '保加利亚第一帝国',
+        enemyFactionName: '多瑙保加利亚',
         enemyGeneralId: 'gen_simeon_great',
         enemyTroops: 16000,
         introLines: [

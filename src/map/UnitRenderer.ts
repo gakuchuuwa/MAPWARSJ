@@ -107,6 +107,10 @@ export class UnitRenderer implements IAnimatedUnit {
         return this.unit.name;
     }
 
+    public get worldSimGeneralName(): string | undefined {
+        return (this.unit as { worldSimGeneralName?: string }).worldSimGeneralName;
+    }
+
     public get generalId(): string | undefined {
         return (this.unit as any).generalId;
     }

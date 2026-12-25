@@ -177,6 +177,11 @@ export interface ChronicleMainlineEvent {
     chronicleOccupyAfter?: { cityId: string; after: string };
     /** 🔴 [2026-12-02] 这一场收场即该势力灭亡，此后它的据点一律归文化（见 ChronicleDirector.chronicleOwnershipAt） */
     factionEndsAfter?: string;
+    /**
+     * 🔴 [2026-12-10 主人定] 战略层战争时长（季数）。有史载跨季围城等则填；缺省＝1 季（15 游戏秒）。
+     * 计时从战略交战开始起，满时长按史载胜负结算占城，不进战术 Scene13。
+     */
+    warDurationSeasons?: number;
 }
 
 /** 章幕序号转中文数字（1–99）：1→一、10→十、21→二十一 */

@@ -1,6 +1,6 @@
 import fs from 'node:fs';
-const gen=JSON.parse(fs.readFileSync('C:\\MAPWARSJ\\tools\\chronicle\\audit\\mainline_parsed.json','utf8'));
-const DELIV='C:\\MAPWARSJ\\剧本模式\\99_GG任务与交付';
+const gen=JSON.parse(fs.readFileSync('D:\\MAPWARSJ\\tools\\chronicle\\audit\\mainline_parsed.json','utf8'));
+const DELIV='D:\\MAPWARSJ\\剧本模式\\99_GG任务与交付';
 const t=[1,2,3].flatMap(i=>JSON.parse(fs.readFileSync(DELIV+'\\GG交付_主线史实兵力_第'+i+'批_2026-11-15.json','utf8')));
 const g=new Map(gen.map((e,i)=>[e.id,{e,seq:i+1}]));
 const parse=txt=>{

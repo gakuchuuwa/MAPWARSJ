@@ -17,7 +17,8 @@ import { DE_TERRAIN_MANIFEST, DE_TERRAIN_BLEND, type DeTerrainManifestItem } fro
 import type { Scene13GroundTiles } from './Scene13EnvironmentGenerator';
 import type { PassRingHalfExtents } from '../../systems/cityWallShared';
 import { passValleyDirAngle, type PassValleyDir } from './Scene13Types';
-import { resolveTacticalSeasonalGroundUniforms, type CalendarSeason4 } from '../../world/environment/seasonalGround';
+import { CLOUD_DRIFT, CLOUD_SIZE, cloudSunMap } from './Scene13BattleLook';
+import { resolveTacticalSeasonalGroundUniforms, type CalendarSeason4, type TacticalSeasonalGroundUniforms } from '../../world/environment/seasonalGround';
 
 export const DE_TILE_W = 96, DE_TILE_H = 48, DE_ELEV_H = 24;
 export const MAX_TAC_ELEV = 16;
@@ -147,6 +148,9 @@ uniform sampler2D uWaterTex;
 uniform sampler2D uMoatWaterTex;
 uniform sampler2D uDirtTex;
 uniform sampler2D uDryTex;
+// uPaintTex 每格 R＝图集槽号、G＝水地形、B＝渡口、A＝覆盖度；uPaintAtlas 4×4 张 DE 地形 512px 贴图
+uniform sampler2D uPaintTex;
+uniform sampler2D uPaintAtlas;
 uniform float uMapSize;
 uniform float uTime;
 uniform float uIsIce;
@@ -159,6 +163,11 @@ uniform vec4 uSeasonGold;
 uniform float uSeasonDryBias;
 uniform vec3 uNightMultiply;
 uniform vec4 uNightScreen;
+uniform vec4 uLook; // 战场美化：x=力度（0＝关，夜战减半），yz=1/画布宽高，w=阴天程度（1＝没有阳光光斑）
+uniform vec2 uFort; // 竞赛图要塞：x=中心离地图中线几格（0＝没有要塞），y=山脚离中心几格
+uniform float uWet; // 地面湿到几成：0＝干，1＝湿透积水
+uniform sampler2D uMudTex;   // 每格踩成泥的程度
+uniform sampler2D uCloudTex; // 云影图，见 Scene13BattleLook.cloudSunMap
 
 // 2D Simplex Noise (Ashima Arts)
 vec3 permute(vec3 x) { return mod(((x*34.0)+1.0)*x, 289.0); }
@@ -182,6 +191,11 @@ float snoise(vec2 v){
   g.x  = a0.x  * x0.x  + h.x  * x0.y;
   g.yz = a0.yz * x12.xz + h.yz * x12.yw;
   return 130.0 * dot(m, g);
+}
+
+vec3 paintAtlasAt(float slot, vec2 uv) {
+  vec2 cr = vec2(mod(slot, 4.0), floor(slot / 4.0));
+  return texture2D(uPaintAtlas, (cr + clamp(uv, 0.002, 0.998)) / 4.0).rgb;
 }
 
 // ── 地面多材质交界平滑渐变算子（平滑渐变为主 + 轻度蒙版肌理过渡，消除生硬切边与512格线） ──
@@ -286,10 +300,37 @@ void main() {
   vec3 wetSandCol = colSand * vec3(0.76, 0.70, 0.60);
   vec3 riverbedCol = colSand * vec3(0.85, 0.81, 0.72);
   landCol = mix(landCol, wetSandCol, wetShore * uWetShoreStrength);
+
+  // 8. 地图编辑器手绘 DE 地形：相邻四格按距离加权混合，边缘加低频扰动咬合
+  vec2 pc = vGUV - 0.5;
+  vec2 pi0 = floor(pc), pf = pc - pi0;
+  vec3 paintSum = vec3(0.0);
+  float paintCov = 0.0, paintWet = 0.0, paintFord = 0.0, paintTrack = 0.0;
+  for (int k = 0; k < 4; k++) {
+    vec2 o = vec2(mod(float(k), 2.0), floor(float(k) / 2.0));
+    vec4 ps = texture2D(uPaintTex, (pi0 + o + 0.5) / uMapSize);
+    float w = mix(1.0 - pf.x, pf.x, o.x) * mix(1.0 - pf.y, pf.y, o.y) * ps.a;
+    if (w > 0.0) {
+      paintSum += w * paintAtlasAt(floor(ps.r * 255.0 + 0.5), texUV);
+      paintCov += w;
+      paintWet += w * ps.g;
+      paintFord += w * ps.g * ps.b;
+      paintTrack += w * (1.0 - ps.g) * ps.b;
+    }
+  }
+  vec3 paintCol = paintSum / max(paintCov, 0.0001);
+  float paintWetMix = paintWet / max(paintCov, 0.0001);
+  float paintTrackMix = paintTrack / max(paintCov, 0.0001);
+  float paintAmt = smoothstep(0.22, 0.78, paintCov + (n1 * 0.12 + n2 * 0.08 + microGrain * 0.05) * step(0.001, paintCov) * step(paintCov, 0.999));
+  vec3 trackCol = mix(paintCol * vec3(0.62, 0.56, 0.44), colDirt * 0.76, 0.38);
+  vec3 landPaintCol = mix(paintCol, trackCol, paintTrackMix * 0.92);
+  landCol = mix(landCol, landPaintCol, paintAmt * (1.0 - paintWetMix));
   
   // ── 水体与冬季冰面渲染（保留气候水体贴图本色 + 深浅渐变 + 冰面静止质感） ──
   vec3 waterCol;
-  float waterDepthMix = smoothstep(0.42, 0.72, wPerturb);
+  float fordAmount = smoothstep(0.14, 0.80, paintFord);
+  float waterDepthMix = smoothstep(0.42, 0.72, wPerturb) * (1.0 - fordAmount * 0.32);
+  isDeepWater *= 1.0 - fordAmount * 0.65;
   if (uIsIce > 0.5) {
     // 冬季封冻冰面：静止无流动波浪，保留 ic2/ice 冰层纹理与岸边霜雪柔和过渡
     vec3 iceTex1 = texture2D(uWaterTex, texUV).rgb;
@@ -306,9 +347,9 @@ void main() {
     // 🔴 [2026-10-21 主人令「淡水一种，海水一种」] 护城河格（field.b 标记）改采淡水色贴图 uMoatWaterTex；其余水格用本图主水色 uWaterTex
     float moatMark = smoothstep(0.02, 0.09, field.b);
 
-    // 2. DE 三层法线波浪扰动（normal0 主涌 + normal1 交叉次波 + normal_detail 微波，彻底取代旧版 sin*cos 圆斑点阵）
+    // 2. DE 三层法线波浪扰动（normal0 主涌 + normal1 交叉次波 + normal_detail 微波，统一顺风向从左向右推进）
     float phaseWarp = n1 * 0.90 + n2 * 0.48;
-    float p0 = dot(isoP, vec2(3.1, 5.2)) + phaseWarp + uTime * 1.25;
+    float p0 = dot(isoP, vec2(3.1, 5.2)) + phaseWarp - uTime * 1.25;
     float p1 = dot(isoP, vec2(4.4, -3.9)) - phaseWarp * 0.82 - uTime * 0.95;
     float p2 = dot(isoP, vec2(-6.2, 7.4)) + nMicro1 * 0.85 + uTime * 1.75;
     vec2 waveGrad = vec2(3.1, 5.2) * cos(p0) * 0.46
@@ -318,16 +359,16 @@ void main() {
     float waveAmp = mix(0.030, 0.052, isDeepWater) * (1.0 - moatMark * 0.35);
     vec3 waterNormal = normalize(vec3(-waveGrad.x * waveAmp, -waveGrad.y * waveAmp, 1.0));
 
-    // 3. 双层对向流动水纹采样（叠加法线微扰动，呈现自然流动的细密水波）
+    // 3. 双层顺风同向（从左向右）微差交叉流动水纹采样，叠加法线微扰动呈现自然细密水波
     vec2 navalWarp = uIsNaval > 0.5 ? vec2(n1 * 0.32 + n2 * 0.16, n2 * 0.26 - n1 * 0.14) : vec2(0.0);
-    vec2 wuv1 = fract(baseWaterUV * 0.96 + vec2(uTime * 0.016, uTime * 0.008) + waterNormal.xy * 0.055 + navalWarp);
-    vec2 wuv2 = fract(baseWaterUV * 1.24 + vec2(-uTime * 0.011, uTime * 0.013) - waterNormal.xy * 0.045 - navalWarp * 0.7);
+    vec2 wuv1 = fract(baseWaterUV * 0.96 + vec2(-uTime * 0.016, -uTime * 0.005) + waterNormal.xy * 0.055 + navalWarp);
+    vec2 wuv2 = fract(baseWaterUV * 1.24 + vec2(-uTime * 0.011, uTime * 0.006) - waterNormal.xy * 0.045 - navalWarp * 0.7);
     vec3 wave1 = mix(texture2D(uWaterTex, wuv1).rgb, texture2D(uMoatWaterTex, wuv1).rgb, moatMark);
     vec3 wave2 = mix(texture2D(uWaterTex, wuv2).rgb, texture2D(uMoatWaterTex, wuv2).rgb, moatMark);
     vec3 rawWater = (wave1 + wave2) * 0.5;
     if (uIsNaval > 0.5) {
       // 海战外海：混入旋转错开的大尺度远景波纹打破 512px 平铺重复感，并沉降为深邃海蓝与大洋深浅明暗起伏
-      vec2 wuvFar = fract(vec2(baseWaterUV.x * 0.41 - baseWaterUV.y * 0.19, baseWaterUV.x * 0.19 + baseWaterUV.y * 0.41) + vec2(uTime * 0.006, -uTime * 0.005) - navalWarp * 0.55);
+      vec2 wuvFar = fract(vec2(baseWaterUV.x * 0.41 - baseWaterUV.y * 0.19, baseWaterUV.x * 0.19 + baseWaterUV.y * 0.41) + vec2(-uTime * 0.006, -uTime * 0.003) - navalWarp * 0.55);
       vec3 waveFar = texture2D(uWaterTex, wuvFar).rgb;
       rawWater = mix(rawWater, waveFar, 0.42);
     }
@@ -346,7 +387,8 @@ void main() {
     // 4. 浅滩水下河床折射与通透度层次（DE 风格：近岸浅滩清澈见底并随水波微折射沙床，向外海逐渐深沉）
     vec2 refractUV = fract(texUV + waterNormal.xy * (0.042 * (1.0 - waterDepthMix)));
     vec3 refractedBed = texture2D(uSandTex, refractUV).rgb * vec3(0.85, 0.81, 0.72);
-    vec3 shallowTintedBed = mix(refractedBed, shallowBody, 0.36);
+    refractedBed = mix(refractedBed, paintCol * vec3(0.74, 0.78, 0.76), fordAmount * 0.72);
+    vec3 shallowTintedBed = mix(refractedBed, shallowBody, mix(0.36, 0.52, fordAmount));
     waterCol = mix(shallowTintedBed, waterBody, waterDepthMix);
 
     // 5. DE water_def.json 阳光漫反射明暗、天光菲涅尔反射与狭长波峰高光（sun_direction = [0.7, -0.68, 0.45]）
@@ -365,9 +407,9 @@ void main() {
     float shimmer = (specSheen + specGlint) * (1.0 - isDeepWater * 0.30);
     waterCol += vec3(0.95, 0.97, 1.0) * shimmer;
 
-    // 战术近景可读性：用沿流向拉伸的噪声形成断续细波，避免两组正弦波交叉出规则斜格亮点。
+    // 战术近景可读性：用沿顺风流向（从左向右，-uTime）拉伸的噪声形成断续细波，与风向、旗帜、漂尸严格一致。
     // 波峰只取较窄的一段并限制亮度；浅水更柔和，避免大块亮斑或水面发光。
-    vec2 rippleUV = isoP * vec2(2.2, 8.6) + vec2(uTime * 0.14, -uTime * 0.09);
+    vec2 rippleUV = isoP * vec2(2.2, 8.6) + vec2(-uTime * 0.14, -uTime * 0.03);
     float rippleNoise = snoise(rippleUV + vec2(phaseWarp * 0.35, phaseWarp * 0.18));
     float rippleCrest = smoothstep(0.38, 0.76, rippleNoise);
     float rippleTrough = smoothstep(0.38, 0.76, -rippleNoise);
@@ -380,19 +422,34 @@ void main() {
     waterCol = mix(waterCol, vec3(0.58, 0.76, 0.72) + vec3(0.90, 0.95, 1.0) * shimmer, moatMark * uMoatTintStrength);
 
     // 6. 岸边动态拍岸涌浪与碎浪泡沫（DE 标志性动态浪花，随潮汐向沙滩推涌，带颗粒泡沫消散）
-    float waveTide = sin(uTime * 1.45 + (isoP.x * 0.8 + isoP.y * 1.4) * 0.35 + n1 * 0.8) * 0.020;
+    float waveTide = sin(-uTime * 1.45 + (isoP.x * 0.8 + isoP.y * 1.4) * 0.35 + n1 * 0.8) * 0.020;
     float waveFront = 0.435 + waveTide;
     float surgeDist = abs(wPerturb - waveFront);
     float waveSurge = 1.0 - smoothstep(0.004, 0.030, surgeDist);
-    float foamNoise = snoise(isoP * 3.6 + vec2(uTime * 0.25, -uTime * 0.14)) * 0.65 + nMicro2 * 0.35;
+    float foamNoise = snoise(isoP * 3.6 + vec2(-uTime * 0.25, -uTime * 0.06)) * 0.65 + nMicro2 * 0.35;
     float shoreFoam = waveSurge * smoothstep(-0.15, 0.55, foamNoise);
     float shoreLine = smoothstep(0.42, 0.45, wPerturb) * (1.0 - smoothstep(0.45, 0.48, wPerturb)) * clamp(0.32 + 0.30 * foamNoise, 0.0, 0.75);
     float totalFoam = clamp(shoreFoam + shoreLine, 0.0, 1.0);
     waterCol = mix(waterCol, vec3(0.95, 0.98, 1.0), totalFoam * 0.68);
+    waterCol = mix(waterCol, paintCol * (0.91 + 0.18 * ndotl) + vec3(0.95, 0.97, 1.0) * shimmer, paintAmt * paintWetMix * 0.65 * (1.0 - fordAmount));
   }
   
+  // 🔴 [2026-12-23 主人「最上内层的高地不明显」「改，就按这三条做」] 竞赛图要塞的坡只有一格宽，照山丘那套明暗会晕开到整座台面。
+  //    要塞的 vLight、vSlope 由 fortShade 单独算好：vSlope 台面 0、坡腰 1；这里只把坡面换成土石，草皮在坡沿参差盖下来。
+  float fortIn = 0.0;
+  if (uFort.x > 0.0) {
+    vec2 fd = abs(vec2(abs(vGUV.x - uMapSize * 0.5) - uFort.x, vGUV.y - uMapSize * 0.5));
+    fortIn = 1.0 - smoothstep(uFort.y, uFort.y + 1.5, fd.x + fd.y);
+    if (fortIn > 0.0) {
+      float fortFace = smoothstep(0.10, 0.90, vSlope + (n2 * 0.9 + nMicro1 * 0.5) * vSlope * (1.0 - vSlope));
+      float fortGully = snoise(vec2((fd.x - fd.y) * 1.7, vSlope * 0.35));   // 顺坡往下的冲沟
+      vec3 fortEarth = mix(colDirt, colDry, 0.20) * vec3(0.94, 0.87, 0.79) * (1.0 + microGrain * 0.10 + fortGully * 0.10);
+      landCol = mix(landCol, fortEarth, fortFace * 0.88 * fortIn);
+    }
+  }
+
   // ── DE 高地斜坡立体边坡土石肌理与坡脚体积暗部（台地长草、斜坡透出裸土碎石肌理） ──
-  if ((vSlope > 0.012 || vElev > 0.02) && isWater < 0.25) {
+  if ((vSlope > 0.012 || vElev > 0.02) && isWater < 0.25 && fortIn < 1.0) {
     float flatBaseLight = 1.0 + min(0.07, vElev * 0.022);
     float slopeDiff = abs(vLight - flatBaseLight);
     // 🔴 [2026-10-31 主人报「有的贴图之间出现直线，直角，应该是圆滑、渐变的边缘」]
@@ -405,11 +462,11 @@ void main() {
     float slopeEdge = 1.0 - deBlendMask(1.0 - smoothstep(0.08, 0.76, isSlopeFace), maskGrass, 0.38);
     // 斜坡面自然透出粗粝边坡土石肌理（泥土与旱草碎石交织），使高地四周坡面拥有坚实立体感
     vec3 slopeEarth = mix(colDirt, colDry, 0.35) * (0.95 + microGrain * 0.07);
-    landCol = mix(landCol, slopeEarth, slopeEdge * 0.58);
+    landCol = mix(landCol, slopeEarth, slopeEdge * 0.58 * (1.0 - fortIn));
 
     // 坡脚柔和体积暗部（衬托高地从平原拔地而起，无等高线细圈）
     float footAO = smoothstep(0.02, 0.22, vElev) * (1.0 - smoothstep(0.22, 0.62, vElev));
-    landCol *= (1.0 - footAO * 0.13);
+    landCol *= (1.0 - footAO * 0.13 * (1.0 - fortIn));
   }
 
   // 最终合成与高程坡度光照（原版 DE 自然地形光照）
@@ -417,6 +474,40 @@ void main() {
   finalCol = finalCol * uNightMultiply;
   vec3 screenCol = uNightScreen.rgb * uNightScreen.a;
   finalCol = finalCol + screenCol - finalCol * screenCol;
+  // 战场美化：云影与阳光的明暗光斑、踩出来的泥地、雨天的积水、四角收暗；关着时逐像素原样
+  if (uLook.x > 0.0) {
+    float lookLum = dot(finalCol, vec3(0.299, 0.587, 0.114));
+    // 明暗两色：暗处一律偏冷的灰绿、亮处偏暖，好跟暖色的兵拉开。暗处不许压过七成：兵模本身就暗，地再暗就分不出来
+    float lookWarm = smoothstep(-0.02, 0.12, (finalCol.r + finalCol.g) * 0.5 - finalCol.b);
+    float lookGreen = smoothstep(-0.03, 0.04, finalCol.g - finalCol.r);
+    vec3 lookShade = mix(vec3(0.70, 0.76, 0.84), mix(vec3(0.68, 0.72, 0.68), vec3(0.64, 0.74, 0.66), lookGreen), lookWarm);
+    vec3 lookLit = mix(vec3(1.02, 1.00, 0.96), mix(vec3(1.08, 1.01, 0.86), vec3(1.10, 1.03, 0.78), lookGreen), lookWarm);
+    float lookSun = texture2D(uCloudTex, fract(vGUV / uMapSize - vec2(uTime * ${(CLOUD_DRIFT / TW).toFixed(4)} / uMapSize, 0.0))).r;
+    lookSun = mix(lookSun, 0.45, uLook.w);
+    vec3 lookCol = mix(finalCol, vec3(lookLum), 0.14) * mix(lookShade, lookLit, lookSun);
+    // 泥地：噪声打散边缘，没踩过的格子恒为 0；沙地本就是土色，只浅浅压一层
+    float lookMud = texture2D(uMudTex, fieldUV).r * (1.0 + 0.32 * n2 + 0.22 * nMicro1);
+    lookMud = smoothstep(0.22, 0.70, lookMud) * (1.0 - isWater) * mix(0.66, 0.42, lookWarm * (1.0 - lookGreen));
+    lookCol = mix(lookCol, min(lookLum, 0.5) * vec3(0.98, 0.82, 0.62) * mix(0.78, 1.00, lookSun), lookMud);
+    // 雨天：地面湿透发深；平地的低洼处、路上、踩烂的地方积水，水面映着灰白的天，雨点落下起一圈圈细纹
+    if (uWet > 0.0) {
+      float wetLand = uWet * (1.0 - isWater);
+      float wetLow = tn3 * 0.42 + n2 * 0.38 + nMicro1 * 0.10 + dirtMix * 0.24 + lookMud * 0.40;
+      float puddle = smoothstep(0.32, 0.43, wetLow) * (1.0 - smoothstep(0.02, 0.10, vSlope)) * wetLand;
+      lookCol *= 1.0 - 0.17 * wetLand;
+      vec2 dropP = vGUV * 4.5;
+      vec2 dropCell = floor(dropP);
+      float dropSeed = fract(sin(dot(dropCell, vec2(12.9898, 78.233))) * 437.585);
+      float dropAge = fract(uTime * 0.8 + dropSeed);
+      float dropDist = length(dropP - dropCell - 0.5);
+      float dropRing = (1.0 - smoothstep(0.0, 0.07, abs(dropDist - dropAge * 0.42))) * (1.0 - dropAge);
+      vec3 puddleCol = mix(lookCol * 0.62, vec3(0.50, 0.55, 0.59), 0.50 + 0.12 * nMicro2) + vec3(0.13) * dropRing;
+      lookCol = mix(lookCol, puddleCol, puddle * 0.80);
+    }
+    vec2 lookEdge = gl_FragCoord.xy * uLook.yz * 2.0 - 1.0;
+    lookCol *= 1.0 - 0.28 * smoothstep(0.62, 1.25, length(lookEdge));
+    finalCol = mix(finalCol, lookCol, uLook.x);
+  }
   gl_FragColor = vec4(clamp(finalCol, 0.0, 1.0), 1.0);
 }`;
 
@@ -734,9 +825,30 @@ export class Scene13GroundLayerGL {
   private readonly offX: number;
 
   private fieldTex: WebGLTexture | null = null;
+  /** 地图编辑器手绘地形（见着色器第 8 步）；没画过也建全零贴图，保证采样器有图 */
+  private paintPixels: Uint8Array | null = null;
+  private paintTex: WebGLTexture | null = null;
+  private paintDirty = false;
+  private paintAtlasTex: WebGLTexture | null = null;
+  private paintAtlasCanvas: HTMLCanvasElement | null = null;
+  /** 槽号 → DE 地形 id（最多 16 种） */
+  public readonly paintSlots: Array<number | string> = [];
+  private paintSlotLoading = new Map<number | string, Promise<number>>();
   private fieldPixels: Uint8Array | null = null;
   private fieldDirty = false;
-  private elevDirty = false;
+  private elevStale = false;
+  private get elevDirty(): boolean { return this.elevStale; }
+  /** 高程或水面一改，细分高程网格就作废，免得兵和树站在旧坡面上 */
+  private set elevDirty(v: boolean) { this.elevStale = v; if (v) this.fineElev = this.softCorner = null; }
+  /** 每格细分 FINE 段的圆滑高程（rebuildBuffers 建网时算好）；兵、树、建筑取的就是画出来的那个面 */
+  private fineElev: Float32Array | null = null;
+  /** 不许磨圆的角点（1＝照原高度直线连）：整平过的地基、竞赛图要塞的台阶；水面另外自动避开 */
+  public hardCorner: Uint8Array | null = null;
+  /** 竞赛图左右两座菱形要塞：center=中心离地图中线几格，foot=山脚离中心几格，step=每道坡高几级，elev=横竖离中心 dx、dy 格处的高度 */
+  public fort: { center: number; foot: number; step: number; elev(dx: number, dy: number): number } | null = null;
+  /** 每个角点磨圆几成：0＝照原样（hardCorner 或挨着水），1＝磨圆；用到时才算 */
+  private softCorner: Float32Array | null = null;
+  private indexBuf: WebGLBuffer | null = null;
   private grassTex: WebGLTexture | null = null;
   private sandTex: WebGLTexture | null = null;
   private forestTex: WebGLTexture | null = null;
@@ -750,6 +862,29 @@ export class Scene13GroundLayerGL {
   public setSeasonalGroundProfile(lat: number, lng: number, isSnowGround: boolean, calendarSeason?: CalendarSeason4): void {
     this.seasonProfile = { lat, lng, isSnowGround, calendarSeason };
   }
+  /** 当前季节给地面染的色；没设季节档案返回 null */
+  private seasonUniforms(): TacticalSeasonalGroundUniforms | null {
+    if (!this.seasonProfile) return null;
+    const ts = (window as any).game?.timeSystem;
+    const fixedSeason = this.seasonProfile.calendarSeason;
+    const calSeason = fixedSeason ?? (((ts?.getSeason?.() ?? 0) & 3) as CalendarSeason4);
+    const ttr = fixedSeason === undefined && typeof ts?.getTimeToNextSeason === 'function' ? ts.getTimeToNextSeason() : 999;
+    let seasonBlend = 0;
+    if (ttr <= 5.0) {
+      const p = Math.max(0, Math.min(1, (5.0 - ttr) / 5.0));
+      seasonBlend = p * p * (3 - 2 * p);
+    }
+    const nextCalSeason = (((calSeason + 1) & 3) as CalendarSeason4);
+    return resolveTacticalSeasonalGroundUniforms(
+      this.seasonProfile.lat,
+      this.seasonProfile.lng,
+      calSeason,
+      nextCalSeason,
+      seasonBlend,
+      this.seasonProfile.isSnowGround || this.isIce,
+    );
+  }
+
   /** 夜战压色（0~1 RGB）；与 2D 精灵 TimeOfDay multiply 同步，null = 不乘 */
   private nightMultiply01: [number, number, number] | null = null;
   /** 夜战月光冷色提亮（0~1 RGBA）；与 2D 精灵 TimeOfDay screen 同步，null = 不提亮 */
@@ -764,6 +899,53 @@ export class Scene13GroundLayerGL {
     this.nightMultiply01 = mul01;
     this.nightScreen01 = screen01;
   }
+  /** 战场美化的力度：0＝关（见 Scene13BattleLook） */
+  public look = 0;
+  /** 地面湿到几成 0～1，只在开着美化时用 */
+  public wet = 0;
+  /** 阴天程度 0～1：雨雪风沙天没有阳光光斑 */
+  public overcast = 0;
+  private mudPixels: Uint8Array | null = null;
+  private mudDirty = false;
+  private mudTex: WebGLTexture | null = null;
+  private cloudTex: WebGLTexture | null = null;
+  /** 有人在这里厮杀：所在格又烂了一点（255 踩满） */
+  public trampleMud(screenX: number, screenY: number, W: number, H: number, amount: number): void {
+    const c = this.screenToCell(screenX, screenY, W, H);
+    if (!c) return;
+    const px = this.mudPixels ??= new Uint8Array(this.N * this.N);
+    const i = Math.floor(c.gy) * this.N + Math.floor(c.gx);
+    px[i] = Math.min(255, px[i] + amount);
+    this.mudDirty = true;
+  }
+
+  private bindLookTextures(): void {
+    const gl = this.gl;
+    // 没开时两个采样器指到恒有图的 8 号单元，免得浏览器报「单元没绑贴图」
+    gl.uniform1i(this.loc.uMudTex as WebGLUniformLocation, this.look ? 10 : 8);
+    gl.uniform1i(this.loc.uCloudTex as WebGLUniformLocation, this.look ? 11 : 8);
+    if (!this.look) return;
+    const bind = (unit: number, tex: WebGLTexture | null, size: number, px: Uint8Array | null): WebGLTexture | null => {
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      const t = tex ?? gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, t);
+      if (!px) return t;
+      gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, size, size, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, px);
+      gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, unit === 11 ? gl.REPEAT : gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, unit === 11 ? gl.REPEAT : gl.CLAMP_TO_EDGE);
+      return t;
+    };
+    const mud = this.mudPixels ??= new Uint8Array(this.N * this.N);
+    this.mudTex = bind(10, this.mudTex, this.N, !this.mudTex || this.mudDirty ? mud : null);
+    this.mudDirty = false;
+    this.cloudTex = bind(11, this.cloudTex, CLOUD_SIZE, this.cloudTex ? null : cloudSunMap());
+  }
+  /** 地面是雪或冰（战尘据此扬雪粉） */
+  public get snowGround(): boolean { return this.isIce || !!this.seasonProfile?.isSnowGround; }
   public static civLightEnabled = false;
   public civLight = false;
   public setCivLight(_on: boolean): void {
@@ -786,7 +968,7 @@ export class Scene13GroundLayerGL {
 
   private cam = { x: 0, y: 0, zoom: 1 };
   private buf: WebGLBuffer | null = null;
-  private vertCount = 0;
+  private indexCount = 0;
 
   constructor(
     canvas: HTMLCanvasElement,
@@ -980,6 +1162,11 @@ export class Scene13GroundLayerGL {
       uSeasonDryBias: U('uSeasonDryBias'),
       uNightMultiply: U('uNightMultiply'),
       uNightScreen: U('uNightScreen'),
+      uLook: U('uLook'),
+      uWet: U('uWet'),
+      uFort: U('uFort'),
+      uMudTex: U('uMudTex'),
+      uCloudTex: U('uCloudTex'),
       uFieldTex: U('uFieldTex'),
       uGrassTex: U('uGrassTex'),
       uSandTex: U('uSandTex'),
@@ -988,6 +1175,8 @@ export class Scene13GroundLayerGL {
       uMoatWaterTex: U('uMoatWaterTex'),
       uDirtTex: U('uDirtTex'),
       uDryTex: U('uDryTex'),
+      uPaintTex: U('uPaintTex'),
+      uPaintAtlas: U('uPaintAtlas'),
     };
 
     // 1. 构建高精度势能场纹理（水体 / 沙滩 / 森林底土 / 泥土斑块）
@@ -1225,7 +1414,49 @@ export class Scene13GroundLayerGL {
         this.cornerElev[gy * V_SIZE + gx] = baseE * dryMask;
       }
     }
+    // 对有起伏的高地角点做轻量各向同性高斯平滑，消除四邻域扩散与梯级约束带来的棱角与折面
+    this.smoothElevatedCorners(2);
     this.updateCornerLight();
+  }
+
+  /** 对高地角点高程做各向同性高斯平滑（跳过水体与纯平零高程区域），消除尖锐折棱。 */
+  private smoothElevatedCorners(passes = 2, locked?: Uint8Array): void {
+    const N = this.N;
+    const V = N + 1;
+    const waterAt = (x: number, y: number) => {
+      const cx = Math.min(N - 1, Math.max(0, Math.floor(x)));
+      const cy = Math.min(N - 1, Math.max(0, Math.floor(y)));
+      return this.smoothWater ? (this.smoothWater[cy * N + cx] ?? 0) : 0;
+    };
+    const isWet = (gx: number, gy: number) =>
+      Math.max(waterAt(gx, gy), waterAt(gx - 1, gy), waterAt(gx + 1, gy), waterAt(gx, gy - 1), waterAt(gx, gy + 1)) >= 0.12;
+
+    const prev = new Float32Array(V * V);
+    for (let pass = 0; pass < passes; pass++) {
+      prev.set(this.cornerElev);
+      for (let gy = 1; gy < N; gy++) {
+        const row = gy * V;
+        for (let gx = 1; gx < N; gx++) {
+          const idx = row + gx;
+          if (locked && locked[idx]) continue;
+          if (isWet(gx, gy)) continue;
+          const c = prev[idx];
+          const n = prev[idx - V];
+          const s = prev[idx + V];
+          const w = prev[idx - 1];
+          const e = prev[idx + 1];
+          const nw = prev[idx - V - 1];
+          const ne = prev[idx - V + 1];
+          const sw = prev[idx + V - 1];
+          const se = prev[idx + V + 1];
+          // 纯平 0 级地面不向外扩散起伏
+          if (c <= 0.001 && n <= 0.001 && s <= 0.001 && w <= 0.001 && e <= 0.001 && nw <= 0.001 && ne <= 0.001 && sw <= 0.001 && se <= 0.001) {
+            continue;
+          }
+          this.cornerElev[idx] = (c * 4 + (n + s + w + e) * 2 + (nw + ne + sw + se)) / 16;
+        }
+      }
+    }
   }
 
   private updateCornerLight(): void {
@@ -1246,20 +1477,11 @@ export class Scene13GroundLayerGL {
         const dhy = (hD - hU) / (gy > 0 && gy < N ? 2 : 1);
         const slopeMag = this.cornerSlope[idx];
 
-        // 🔴 [REA逆向 AoE2DE_s.exe 0x1410416E0 + 0x14185CC10：DE 360° 完整坡面折面光照]
-        // 向阳坡提亮（+28%）、背阳坡压暗（-31%）、侧向坡微暗（-10%），保证高地四周一圈都有清晰边坡体积感；
-        // 🔴 [2026-10-31 主人令「应该是圆滑、渐变的边缘」] 坡面明暗按**平滑坡势**连续加权：
-        //    平地/平顶权重 0（保持原来的清晰锁边），坡面权重 1；两者之间是渐变，不再出现一格一亮一格的硬色块。
+        // 连续平滑坡面光照（tanh 消除 ±0.01 分支跳变引起的亮暗脊线硬折痕）
         const slopeTowardSun = (dhx - dhy) * 0.72 + (dhx + dhy) * 0.24;
         const crossSlope = Math.abs(dhx + dhy);
-        let slopeLight = 1.0;
-        if (slopeTowardSun > 0.01) {
-          slopeLight = 1.0 + Math.min(0.34, slopeTowardSun * 0.78);
-        } else if (slopeTowardSun < -0.01) {
-          slopeLight = 1.0 + Math.max(-0.36, slopeTowardSun * 0.84);
-        } else {
-          slopeLight = 1.0 - Math.min(0.14, crossSlope * 0.28);
-        }
+        const crossFade = 1.0 - Math.min(1.0, Math.abs(slopeTowardSun) * 2.5);
+        const slopeLight = 1.0 + 0.34 * Math.tanh(slopeTowardSun * 2.2) - Math.min(0.10, crossSlope * 0.18) * crossFade;
         const sw = smooth01((slopeMag - 0.015) / 0.075);
         const flatLight = 1.0;
         const light = flatLight + (slopeLight - flatLight) * sw;
@@ -1268,31 +1490,35 @@ export class Scene13GroundLayerGL {
       }
     }
 
-    // 坡面内部再做一遍柔和过渡（只在坡面加权，平顶/平地保持锁定）；坡面临界处权重连续，故不会留下硬边
-    for (let gy = 0; gy <= N; gy++) {
-      for (let gx = 0; gx <= N; gx++) {
-        const idx = gy * V_SIZE + gx;
-        const sw = smooth01((this.cornerSlope[idx] - 0.012) / 0.07);
-        if (sw <= 0.001) {
-          this.cornerLight[idx] = rawLight[idx];
-          continue;
-        }
-        let sum = rawLight[idx] * 5, totalW = 5;
-        for (let dy = -1; dy <= 1; dy++) {
-          const ny = gy + dy;
-          if (ny < 0 || ny > N) continue;
-          for (let dx = -1; dx <= 1; dx++) {
-            if (dx === 0 && dy === 0) continue;
-            const nx = gx + dx;
-            if (nx < 0 || nx > N) continue;
-            const nIdx = ny * V_SIZE + nx;
-            const w = (dx === 0 || dy === 0) ? 1.5 : 0.75;
-            sum += rawLight[nIdx] * w;
-            totalW += w;
+    // 坡面明暗做 2 遍连续加权柔和过渡，彻底消除高地脊线上的三角形明暗硬边
+    const srcLight = new Float32Array(rawLight);
+    for (let pass = 0; pass < 2; pass++) {
+      if (pass > 0) srcLight.set(this.cornerLight);
+      for (let gy = 0; gy <= N; gy++) {
+        for (let gx = 0; gx <= N; gx++) {
+          const idx = gy * V_SIZE + gx;
+          const sw = smooth01((this.cornerSlope[idx] - 0.012) / 0.07);
+          if (sw <= 0.001) {
+            this.cornerLight[idx] = srcLight[idx];
+            continue;
           }
+          let sum = srcLight[idx] * 4, totalW = 4;
+          for (let dy = -1; dy <= 1; dy++) {
+            const ny = gy + dy;
+            if (ny < 0 || ny > N) continue;
+            for (let dx = -1; dx <= 1; dx++) {
+              if (dx === 0 && dy === 0) continue;
+              const nx = gx + dx;
+              if (nx < 0 || nx > N) continue;
+              const nIdx = ny * V_SIZE + nx;
+              const w = (dx === 0 || dy === 0) ? 2.0 : 1.0;
+              sum += srcLight[nIdx] * w;
+              totalW += w;
+            }
+          }
+          const blurred = sum / totalW;
+          this.cornerLight[idx] = srcLight[idx] + (blurred - srcLight[idx]) * sw;
         }
-        const blurred = sum / totalW;
-        this.cornerLight[idx] = rawLight[idx] + (blurred - rawLight[idx]) * sw;
       }
     }
   }
@@ -1366,25 +1592,8 @@ export class Scene13GroundLayerGL {
       this.data.header?.bakedRiverBanks || siteId === 'bf_changping' || siteId === 'evt_0273' || siteId === 'evt_0342' ? 0.12 : 0.72);
     gl.uniform1f(this.loc.uMoatTintStrength as WebGLUniformLocation, this.data.header?.floodedOutskirts ? 0 : 0.55);
     gl.uniform2f(this.loc.uNoiseOff as WebGLUniformLocation, this.noiseOff[0], this.noiseOff[1]);
-    if (this.seasonProfile) {
-      const ts = (window as any).game?.timeSystem;
-      const fixedSeason = this.seasonProfile.calendarSeason;
-      const calSeason = fixedSeason ?? (((ts?.getSeason?.() ?? 0) & 3) as CalendarSeason4);
-      const ttr = fixedSeason === undefined && typeof ts?.getTimeToNextSeason === 'function' ? ts.getTimeToNextSeason() : 999;
-      let seasonBlend = 0;
-      if (ttr <= 5.0) {
-        const p = Math.max(0, Math.min(1, (5.0 - ttr) / 5.0));
-        seasonBlend = p * p * (3 - 2 * p);
-      }
-      const nextCalSeason = (((calSeason + 1) & 3) as CalendarSeason4);
-      const su = resolveTacticalSeasonalGroundUniforms(
-        this.seasonProfile.lat,
-        this.seasonProfile.lng,
-        calSeason,
-        nextCalSeason,
-        seasonBlend,
-        this.seasonProfile.isSnowGround || this.isIce,
-      );
+    const su = this.seasonUniforms();
+    if (su) {
       gl.uniform3f(this.loc.uSeasonTint as WebGLUniformLocation, su.tint[0], su.tint[1], su.tint[2]);
       gl.uniform4f(this.loc.uSeasonGold as WebGLUniformLocation, su.gold[0], su.gold[1], su.gold[2], su.gold[3]);
       gl.uniform1f(this.loc.uSeasonDryBias as WebGLUniformLocation, su.dryBias);
@@ -1403,6 +1612,9 @@ export class Scene13GroundLayerGL {
         nm ? nm[2] : 1.0,
       );
     }
+    gl.uniform4f(this.loc.uLook as WebGLUniformLocation, this.look, 1 / w, 1 / h, this.overcast);
+    gl.uniform1f(this.loc.uWet as WebGLUniformLocation, this.wet);
+    gl.uniform2f(this.loc.uFort as WebGLUniformLocation, this.fort?.center ?? 0, this.fort?.foot ?? 0);
     if (this.loc.uNightScreen) {
       const ns = this.nightScreen01;
       gl.uniform4f(
@@ -1456,6 +1668,15 @@ export class Scene13GroundLayerGL {
       gl.uniform1i(this.loc.uDryTex as WebGLUniformLocation, 6);
     }
 
+    this.ensurePaintTextures();
+    gl.activeTexture(gl.TEXTURE8);
+    gl.bindTexture(gl.TEXTURE_2D, this.paintTex);
+    gl.uniform1i(this.loc.uPaintTex as WebGLUniformLocation, 8);
+    gl.activeTexture(gl.TEXTURE9);
+    gl.bindTexture(gl.TEXTURE_2D, this.paintAtlasTex);
+    gl.uniform1i(this.loc.uPaintAtlas as WebGLUniformLocation, 9);
+    this.bindLookTextures();
+
     gl.enableVertexAttribArray(this.loc.aPos as number);
     gl.enableVertexAttribArray(this.loc.aGUV as number);
     gl.enableVertexAttribArray(this.loc.aLight as number);
@@ -1467,87 +1688,130 @@ export class Scene13GroundLayerGL {
       this.elevDirty = false;
     }
 
-    if (this.buf && this.vertCount > 0) {
+    if (this.buf) {
       gl.bindBuffer(gl.ARRAY_BUFFER, this.buf);
       gl.vertexAttribPointer(this.loc.aPos as number, 2, gl.FLOAT, false, STRIDE, 0);
       gl.vertexAttribPointer(this.loc.aGUV as number, 2, gl.FLOAT, false, STRIDE, 8);
       gl.vertexAttribPointer(this.loc.aLight as number, 1, gl.FLOAT, false, STRIDE, 16);
       gl.vertexAttribPointer(this.loc.aElev as number, 1, gl.FLOAT, false, STRIDE, 20);
       gl.vertexAttribPointer(this.loc.aSlope as number, 1, gl.FLOAT, false, STRIDE, 24);
-      gl.drawArrays(gl.TRIANGLES, 0, this.vertCount);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, this.indexBuf);
+      gl.drawElements(gl.TRIANGLE_STRIP, this.indexCount, gl.UNSIGNED_INT, 0);
     }
   }
 
-  private rebuildBuffers(): void {
-    const gl = this.gl;
-    const N = this.N;
-    const V_SIZE = N + 1;
-    const TRI_A = [0, 1, 2, 0, 2, 3];
-    const TRI_B = [0, 1, 3, 1, 2, 3];
-    const centerY = TAC_MAP_HALF_H;
-
-    const verts: number[] = [];
-
-    for (let y = 0; y < N; y++) {
-      for (let x = 0; x < N; x++) {
-        const i0 = y * V_SIZE + x;
-        const i1 = y * V_SIZE + (x + 1);
-        const i2 = (y + 1) * V_SIZE + (x + 1);
-        const i3 = (y + 1) * V_SIZE + x;
-
-        const cElev = [this.cornerElev[i0], this.cornerElev[i1], this.cornerElev[i2], this.cornerElev[i3]];
-        const cLight = [this.cornerLight[i0], this.cornerLight[i1], this.cornerLight[i2], this.cornerLight[i3]];
-        const guv = [
-          [x, y],
-          [x + 1, y],
-          [x + 1, y + 1],
-          [x, y + 1]
-        ];
-
-        const tri = Math.abs(cElev[0] - cElev[2]) <= Math.abs(cElev[1] - cElev[3]) ? TRI_A : TRI_B;
-        for (const t of tri) {
-          const gx = guv[t][0], gy = guv[t][1];
-          const vIdx = (gy) * V_SIZE + gx;
-          verts.push(
-            this.offX + (gx - N * 0.5) * TW,
-            centerY + (gy - N * 0.5) * TH - (cElev[t] * DE_ELEV_H),
-            gx,
-            gy,
-            cLight[t],
-            cElev[t],
-            // 🔴 逐角平滑坡势场（旧做法是单格常数 tileSlope，会让土石肌理整格翻色 ⇒ 直线/直角）
-            this.cornerSlope[vIdx] ?? 0
-          );
-        }
-      }
+  private softCorners(): Float32Array {
+    if (this.softCorner) return this.softCorner;
+    const N = this.N, V = N + 1, w = this.smoothWater, soft = new Float32Array(V * V);
+    for (let y = 0; y <= N; y++) for (let x = 0; x <= N; x++) {
+      const x0 = Math.max(0, x - 1), x1 = Math.min(N - 1, x), r0 = Math.max(0, y - 1) * N, r1 = Math.min(N - 1, y) * N;
+      const wet = Math.max(w[r0 + x0], w[r0 + x1], w[r1 + x0], w[r1 + x1]) > 0.01;   // 水面必须平
+      soft[y * V + x] = wet || this.hardCorner?.[y * V + x] ? 0 : 1;
     }
-
-    if (this.buf) gl.deleteBuffer(this.buf);
-    const f = new Float32Array(verts);
-    this.buf = gl.createBuffer()!;
-    gl.bindBuffer(gl.ARRAY_BUFFER, this.buf);
-    gl.bufferData(gl.ARRAY_BUFFER, f, gl.STATIC_DRAW);
-    this.vertCount = f.length / FLOATS_PER_VERT;
+    return this.softCorner = soft;
   }
 
   /**
-   * 从屏幕逻辑坐标 (screenX, screenY) 查询新地图高程抬升量（像素）
-   * 采用四角双线性插值，每级高程对应 16 像素抬升。
+   * 角点网格在任意一点的值。🔴 [2026-12-23 主人「高地上，有的有三角棱角，请圆滑」]
+   * 原来一格只用两个三角形直线连，陡坡背面自己挡住自己，山脊线就是一段段直线加尖角。
+   * 改用三次 B 样条曲面（周围 4×4 个角点加权，处处平顺、不会冲高）；不许磨的角点附近渐变回四角直线插值。
+   */
+  private surfaceAt(grid: Float32Array, gx: number, gy: number): number {
+    const N = this.N, V = N + 1, soft = this.softCorners();
+    const x0 = Math.min(N - 1, Math.floor(gx)), y0 = Math.min(N - 1, Math.floor(gy));
+    const t = gx - x0, u = gy - y0, t1 = 1 - t, u1 = 1 - u, a = y0 * V + x0, b = a + V;
+    const flat = (grid[a] * t1 + grid[a + 1] * t) * u1 + (grid[b] * t1 + grid[b + 1] * t) * u;
+    const k = (soft[a] * t1 + soft[a + 1] * t) * u1 + (soft[b] * t1 + soft[b + 1] * t) * u;
+    if (k <= 0) return flat;
+    const w0 = t1 * t1 * t1 / 6, w3 = t * t * t / 6, w1 = (3 * t * t * t - 6 * t * t + 4) / 6, w2 = 1 - w0 - w1 - w3;
+    const v0 = u1 * u1 * u1 / 6, v3 = u * u * u / 6, v1 = (3 * u * u * u - 6 * u * u + 4) / 6, v2 = 1 - v0 - v1 - v3;
+    // 地图最外缘没有邻居，拿边上的角点顶
+    const l = x0 > 0 ? -1 : 0, r = x0 < N - 1 ? 2 : 1, p = y0 > 0 ? a - V : a, q = y0 < N - 1 ? b + V : b;
+    const smooth = (grid[p + l] * w0 + grid[p] * w1 + grid[p + 1] * w2 + grid[p + r] * w3) * v0
+      + (grid[a + l] * w0 + grid[a] * w1 + grid[a + 1] * w2 + grid[a + r] * w3) * v1
+      + (grid[b + l] * w0 + grid[b] * w1 + grid[b + 1] * w2 + grid[b + r] * w3) * v2
+      + (grid[q + l] * w0 + grid[q] * w1 + grid[q + 1] * w2 + grid[q + r] * w3) * v3;
+    return flat + (smooth - flat) * k;
+  }
+
+  /** 任意一点的地面高程。要塞台阶照公式算，坡边才平顺（按格子四角连会成锯齿）；山脚外一格内接回四周地面 */
+  private elevSurfaceAt(gx: number, gy: number): number {
+    const f = this.fort, dx = f ? Math.abs(gx - this.N / 2) - f.center : 0, dy = gy - this.N / 2, r = Math.abs(dx) + Math.abs(dy);
+    if (!f || r >= f.foot + 1) return this.surfaceAt(this.cornerElev, gx, gy);
+    if (r <= f.foot) return f.elev(dx, dy);
+    return this.surfaceAt(this.cornerElev, gx, gy) * (r - f.foot);
+  }
+
+  /**
+   * 要塞一点的 [明暗, 坡面几成, 在要塞里几成]：左面受光右面背光，绕过圆角慢慢转；离台面越远越像坡，坡沿坡脚都是渐变。
+   * 朝北的背坡在画面上只露一丝，露土会像描边，当台面画。
+   */
+  private fortShade(gx: number, gy: number, e: number): [number, number, number] | null {
+    const f = this.fort;
+    if (!f) return null;
+    const side = gx < this.N / 2 ? -1 : 1, dx = gx - this.N / 2 - side * f.center, dy = gy - this.N / 2, r = Math.abs(dx) + Math.abs(dy);
+    if (r >= f.foot + 1.5) return null;
+    const ex = f.elev(dx - 0.2, dy) - f.elev(dx + 0.2, dy), ey = f.elev(dx, dy - 0.2) - f.elev(dx, dy + 0.2), len = Math.hypot(ex, ey) || 1;
+    const face = smooth01(Math.abs(e - f.step * Math.round(e / f.step)) / 0.8) * smooth01(ey / len + 0.5);
+    const deck = 1 + Math.min(0.1, e * 0.025), lit = 1.14 - 0.50 * smooth01((ex / len + 0.75) / 1.5);
+    return [deck + (lit - deck) * face, face, 1 - smooth01((r - f.foot) / 1.5)];
+  }
+
+  /** 每格细分几段：100% 视野下一段宽约 24 像素，山脊线看不出折线 */
+  private static readonly FINE = 4;
+
+  private rebuildBuffers(): void {
+    const gl = this.gl;
+    const N = this.N, S = Scene13GroundLayerGL.FINE, FV = N * S + 1;
+    const elev = new Float32Array(FV * FV), f = new Float32Array(FV * FV * FLOATS_PER_VERT);
+    for (let y = 0, o = 0, n = 0; y < FV; y++) for (let x = 0; x < FV; x++, o++) {
+      const gx = x / S, gy = y / S, e = elev[o] = this.elevSurfaceAt(gx, gy);
+      f[n++] = this.offX + (gx - N * 0.5) * TW;
+      f[n++] = TAC_MAP_HALF_H + (gy - N * 0.5) * TH - e * DE_ELEV_H;
+      f[n++] = gx;
+      f[n++] = gy;
+      const light = this.surfaceAt(this.cornerLight, gx, gy), slope = this.surfaceAt(this.cornerSlope, gx, gy), fort = this.fortShade(gx, gy, e);
+      f[n++] = fort ? light + (fort[0] - light) * fort[2] : light;
+      f[n++] = e;
+      f[n++] = fort ? slope + (fort[1] - slope) * fort[2] : slope;
+    }
+    this.fineElev = elev;
+
+    if (this.buf) gl.deleteBuffer(this.buf);
+    this.buf = gl.createBuffer()!;
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.buf);
+    gl.bufferData(gl.ARRAY_BUFFER, f, gl.STATIC_DRAW);
+    if (this.indexBuf) return;
+
+    // 连法不随高程变，只建一次：由北到南一行一条带（南坡盖住北坡），行与行之间重复首尾两点断开
+    gl.getExtension('OES_element_index_uint');   // 顶点超过 65535 个，要 32 位索引
+    const idx = new Uint32Array(N * S * (FV * 2 + 2));
+    let n = 0;
+    for (let y = 0; y < N * S; y++) {
+      idx[n++] = y * FV;
+      for (let x = 0; x < FV; x++) { idx[n++] = y * FV + x; idx[n++] = (y + 1) * FV + x; }
+      idx[n++] = (y + 2) * FV - 1;
+    }
+    this.indexCount = n;
+    this.indexBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, this.indexBuf);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
+  }
+
+  /**
+   * 从屏幕逻辑坐标 (screenX, screenY) 查询地面抬升量（像素），与画出来的坡面是同一个面。
+   * 建网之后查细分网格；生成地形途中还没建网，直接按同一条公式现算。
    */
   public elevationLiftAt(screenX: number, screenY: number, W: number, H: number): number {
     const N = this.N;
     const gx = (screenX - W / 2) / TW + N * 0.5;
     const gy = (screenY - H / 2) / TH + N * 0.5;
-    const V_SIZE = N + 1;
     if (gx < 0 || gy < 0 || gx >= N || gy >= N) return 0;
-    const x0 = Math.floor(gx), y0 = Math.floor(gy);
-    const x1 = Math.min(N, x0 + 1), y1 = Math.min(N, y0 + 1);
-    const tx = gx - x0, ty = gy - y0;
-    const e00 = this.cornerElev[y0 * V_SIZE + x0];
-    const e10 = this.cornerElev[y0 * V_SIZE + x1];
-    const e01 = this.cornerElev[y1 * V_SIZE + x0];
-    const e11 = this.cornerElev[y1 * V_SIZE + x1];
-    const elev = (e00 * (1 - tx) + e10 * tx) * (1 - ty) + (e01 * (1 - tx) + e11 * tx) * ty;
+    const e = this.fineElev;
+    if (!e) return this.elevSurfaceAt(gx, gy) * DE_ELEV_H;
+    const S = Scene13GroundLayerGL.FINE, FV = N * S + 1;
+    const x0 = Math.floor(gx * S), y0 = Math.floor(gy * S), tx = gx * S - x0, ty = gy * S - y0, o = y0 * FV + x0;
+    const elev = (e[o] * (1 - tx) + e[o + 1] * tx) * (1 - ty) + (e[o + FV] * (1 - tx) + e[o + FV + 1] * tx) * ty;
     return elev * DE_ELEV_H;
   }
 
@@ -1662,10 +1926,11 @@ export class Scene13GroundLayerGL {
     const tid = this.data?.terrain?.[cellIdx];
     const tName = String(DE_TERRAIN_MANIFEST[tid]?.name ?? '');
 
-    // 1. 水体判定（战术模式无深水，水体均为浅水）
+    // 1. 水体保留原减速，浅滩渡口单独算涉水速度。
     //    🔴 [2026-11-26 主人令「加宽河流并降低移动速度，让河流起到降低速度的作用」] 原 11-18 ×0.6 → ×0.35（减65%）
     if (wVal >= 0.45) {
-      return 0.35;
+      const pp = this.paintPixels;
+      return pp && pp[i00 * 4 + 1] >= 128 && pp[i00 * 4 + 2] >= 128 && pp[i00 * 4 + 3] >= 64 ? 0.68 : 0.35;
     }
 
     // 2. 陆上沼泽 / 泥潭（仍按 10-29 减20% → ×0.8；11-18 只改了水面）
@@ -1731,6 +1996,7 @@ export class Scene13GroundLayerGL {
     const N = this.N;
     const r = radiusCells;
     const pad = 2.8;
+    if (!preserveWater) this.elevDirty = true;   // 排干了水，岸边的坡面跟着重算
     const x0 = Math.max(0, Math.floor(c.gx - r - pad)), x1 = Math.min(N - 1, Math.ceil(c.gx + r + pad));
     const y0 = Math.max(0, Math.floor(c.gy - r - pad)), y1 = Math.min(N - 1, Math.ceil(c.gy + r + pad));
     for (let y = y0; y <= y1; y++) {
@@ -1758,6 +2024,64 @@ export class Scene13GroundLayerGL {
         }
       }
     }
+    this.fieldDirty = true;
+  }
+
+  /**
+   * 🔴 [2026-12-07 主人「营地生成在河中了，请确保底图保底」「最好让营地附近的高地平整」]
+   * 野战营盘整地：以营心为中心、半轴 halfX×halfY 格的菱形（与栅栏同形）内排干水、清林沙，
+   * 高程拉平到菱形内陆地格的平均高度（全是水则取菱形内最高处），外缘 2 格缓坡。
+   * 不受 bakedRiverBanks 保水限制：营地压在河上时以营地为准。改完调 flushFoundation。
+   * keepWater＝true（单栋建筑脚下整地用）：水格不动高程也不排干，只平陆地，免得把建筑旁的河岸削断。
+   */
+  public levelCampGround(screenX: number, screenY: number, W: number, H: number, halfX: number, halfY: number, keepWater = false, raise = 0): void {
+    const c = this.screenToCell(screenX, screenY, W, H);
+    const px = this.fieldPixels;
+    if (!c || !px || !this.fieldTex) return;
+    const N = this.N, V = N + 1, slope = 2, hard = this.hardCorner ??= new Uint8Array(V * V);
+    const diamond = (x: number, y: number) => Math.abs(x - c.gx) / halfX + Math.abs(y - c.gy) / halfY;
+    const x0 = Math.max(0, Math.floor(c.gx - halfX - slope - 1)), x1 = Math.min(N, Math.ceil(c.gx + halfX + slope + 1));
+    const y0 = Math.max(0, Math.floor(c.gy - halfY - slope - 1)), y1 = Math.min(N, Math.ceil(c.gy + halfY + slope + 1));
+    let sum = 0, max = -Infinity;
+    const land: number[] = [];
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+      if (diamond(x, y) > 1) continue;
+      const e = this.cornerElev[y * V + x];
+      max = Math.max(max, e);
+      const wi = Math.min(y, N - 1) * N + Math.min(x, N - 1);
+      if (this.smoothWater[wi] < 0.2) { sum += e; land.push(e); }
+    }
+    if (max === -Infinity) return;
+    // raise>0（野战营寨）：营址取这片地偏高的一侧（陆地高程第 75 百分位），再整体垫高 raise 级，营盘略高于四周
+    let level = land.length ? sum / land.length : max;
+    if (raise > 0) {
+      if (land.length) { land.sort((a, b) => a - b); level = land[Math.floor((land.length - 1) * 0.75)]; }
+      level += raise;
+    }
+    // 菱形外缘的缓坡宽度按半轴折算成 diamond 单位（取短轴，保证两方向都至少 slope 格）
+    const band = slope / Math.min(halfX, halfY);
+    const fade = (dx: number, dy: number): number => {
+      const s = Math.min(1, Math.max(0, (diamond(dx, dy) - 1) / band));
+      return s * s * (3 - 2 * s);
+    };
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+      const vi = y * V + x;
+      if (keepWater && this.smoothWater[Math.min(y, N - 1) * N + Math.min(x, N - 1)] >= 0.2) continue;
+      const s = fade(x, y);
+      this.cornerElev[vi] = level + (this.cornerElev[vi] - level) * s;            // 顶点
+      if (s === 0) hard[vi] = 1;
+      if (keepWater || x >= N || y >= N) continue;
+      const t = fade(x + 0.5, y + 0.5);                                            // 格心
+      if (t >= 1) continue;
+      const i = y * N + x;
+      if (this.moatCells.has(i)) continue;
+      this.smoothWater[i] *= t;
+      this.smoothForest[i] *= t;
+      px[i * 4 + 0] = Math.round(px[i * 4 + 0] * t);
+      px[i * 4 + 1] = Math.round(px[i * 4 + 1] * t);
+      px[i * 4 + 2] = Math.round(px[i * 4 + 2] * t);
+    }
+    this.elevDirty = true;
     this.fieldDirty = true;
   }
 
@@ -1869,7 +2193,7 @@ export class Scene13GroundLayerGL {
         px[ni * 4 + 2] = Math.min(px[ni * 4 + 2], 40);
       }
     }
-    this.fieldDirty = true;
+    this.elevDirty = this.fieldDirty = true;
     return touched;
   }
 
@@ -1898,6 +2222,7 @@ export class Scene13GroundLayerGL {
     // 窄河（只有一两个地面格宽）被两遍模糊冲到 0.5 以下，着色器会当成没水：河心格直接取高值，河岸仍由模糊过渡
     for (let k = 0; k < cells.length; k++) sw[cells[k]] = Math.max(sw[cells[k]], 0.85);
     this.smoothWater.set(sw);   // 原地覆盖（smoothWater 是只读引用，别处已持有）
+    this.elevDirty = true;
     for (let i = 0; i < N * N; i++) {
       const w = sw[i];
       px[i * 4 + 0] = Math.round(Math.min(1, Math.max(0, w)) * 255);
@@ -1916,7 +2241,7 @@ export class Scene13GroundLayerGL {
   public flattenFoundation(screenX: number, screenY: number, W: number, H: number, radiusCells: number, level: number): void {
     const c = this.screenToCell(screenX, screenY, W, H);
     if (!c) return;
-    const V = this.N + 1;
+    const V = this.N + 1, hard = this.hardCorner ??= new Uint8Array(V * V);
     const r = radiusCells;
     const slopeW = 1.5;
     const x0 = Math.max(0, Math.floor(c.gx - r - slopeW - 1)), x1 = Math.min(this.N, Math.ceil(c.gx + r + slopeW + 1));
@@ -1928,6 +2253,7 @@ export class Scene13GroundLayerGL {
         if (s >= 1) continue;
         const t = s * s * (3 - 2 * s); // Smoothstep 缓坡过渡：圈内 0（整平）→ 外缘 1（原样）
         const i = y * V + x;
+        if (s === 0) hard[i] = 1;
         this.cornerElev[i] = level + (this.cornerElev[i] - level) * t;
       }
     }
@@ -2128,17 +2454,123 @@ export class Scene13GroundLayerGL {
       return (seed >>> 0) / 4294967296;
     };
 
+    const prevElev = Float32Array.from(this.cornerElev);
     const cx = c.gx, cy = c.gy;
     const rFlat = flatCells;
 
-    // 🔴 [彻底根除固定底图残留] 大城坐落开阔平原，全图基底高程统一重置为 0 级！
+    // 城防与护城河内圈整平为 0 级，外围生成 DE 平顶丘陵后与战略真实地理高程统一融合
     this.cornerElev.fill(0);
 
     // 2. 城防与护城河外缓冲带（rFlat 已含护城河 + 2.8 格平地缓冲）保持 0 级平地，外围生成 DE 平顶丘陵（1–7 级）
     this.generateDeElevationGrid(cx, cy, rFlat, 7.0, rnd, 'big_city');
+    this.mergeRealGeoOutsideSettlement(prevElev, (x, y) => Math.hypot(x - cx, y - cy) - rFlat, 5.5);
 
     this.updateCornerLight();
     this.elevDirty = true;
+  }
+
+  /**
+   * 统一地形融合（全据点单一口径）：
+   * 内圈（distOutside <= 0）严格锁定城防/护城河/关隘台地/木栅地基；
+   * 过渡带（0..blendW）与外圈（> blendW）将程序生成的 DE 丘陵与战略真实地理高程（0–16 级）平滑融合，
+   * 并执行邻域梯级约束（|Δelev| <= 1.05）消除断崖破面与水面抬升。
+   */
+  private mergeRealGeoOutsideSettlement(
+    prevElev: Float32Array,
+    distOutside: (x: number, y: number) => number,
+    blendW = 5.5,
+    corridorCap?: (x: number, y: number) => number | null
+  ): void {
+    const N = this.N;
+    const V = N + 1;
+    let realMax = 0;
+    for (let y = 0; y <= N; y++) {
+      for (let x = 0; x <= N; x++) {
+        if (distOutside(x, y) > blendW) {
+          const h = prevElev[y * V + x];
+          if (h > realMax) realMax = h;
+        }
+      }
+    }
+    if (realMax < 0.25) return;
+
+    const locked = new Uint8Array(V * V);
+    const isCornerWet = (x: number, y: number): boolean => {
+      for (let dy = -1; dy <= 0; dy++) {
+        for (let dx = -1; dx <= 0; dx++) {
+          const gx = x + dx, gy = y + dy;
+          if (gx >= 0 && gx < N && gy >= 0 && gy < N && (this.smoothWater[gy * N + gx] ?? 0) >= 0.16) {
+            return true;
+          }
+        }
+      }
+      return false;
+    };
+
+    const hasStrongRealRelief = realMax >= 6.0;
+    // 平原缓冲小些（~3.2 格）、丘陵中等（~5.5 格）、山地缓冲更大（7.2~12.5 格），让高山有舒展的山脚缓坡过渡
+    const effectiveBlendW = realMax < 3.5
+      ? Math.min(blendW, 3.2)
+      : realMax < 7.0
+        ? Math.max(blendW, 5.5)
+        : Math.min(12.5, Math.max(blendW, 7.2 + (realMax - 7.0) * 0.6));
+    for (let y = 0; y <= N; y++) {
+      for (let x = 0; x <= N; x++) {
+        const idx = y * V + x;
+        const d = distOutside(x, y);
+        if (d <= 0) {
+          locked[idx] = 1;
+          continue;
+        }
+        const procH = this.cornerElev[idx];
+        if (isCornerWet(x, y)) {
+          this.cornerElev[idx] = 0;
+          locked[idx] = 1;
+          continue;
+        }
+        let realH = prevElev[idx];
+        if (corridorCap) {
+          const cap = corridorCap(x, y);
+          if (cap !== null && realH > cap) realH = cap;
+        }
+        const s = Math.min(1, d / Math.max(1, effectiveBlendW));
+        const w = s * s * (3 - 2 * s);
+        const procPart = hasStrongRealRelief
+          ? (realH < 1.8 ? procH * 0.65 : procH * 0.25)
+          : procH;
+        const outerTarget = Math.max(realH, procPart);
+        this.cornerElev[idx] = procH * (1 - w) + outerTarget * w;
+      }
+    }
+
+    // 随最大高差动态调整四邻域梯级约束轮次（6~14 轮，只调非内圈顶点），保证平原紧凑、山地宽缓无断崖
+    const relaxPasses = Math.min(14, Math.max(6, Math.ceil(realMax)));
+    for (let pass = 0; pass < relaxPasses; pass++) {
+      for (let y = 1; y < N; y++) {
+        for (let x = 1; x < N; x++) {
+          const idx = y * V + x;
+          if (locked[idx]) continue;
+          const h = this.cornerElev[idx];
+          const minN = Math.min(
+            this.cornerElev[idx - 1],
+            this.cornerElev[idx + 1],
+            this.cornerElev[idx - V],
+            this.cornerElev[idx + V]
+          );
+          const maxN = Math.max(
+            this.cornerElev[idx - 1],
+            this.cornerElev[idx + 1],
+            this.cornerElev[idx - V],
+            this.cornerElev[idx + V]
+          );
+          if (h > minN + 1.05) this.cornerElev[idx] = minN + 1.05;
+          else if (h < maxN - 1.05) this.cornerElev[idx] = maxN - 1.05;
+        }
+      }
+    }
+
+    // 梯级约束后对外围非锁定高地做各向同性高斯平滑，消除四邻域夹逼形成的棱角与直脊
+    this.smoothElevatedCorners(3, locked);
   }
 
   /**
@@ -2204,8 +2636,8 @@ export class Scene13GroundLayerGL {
     const isWet = (gx: number, gy: number) =>
       gx >= 0 && gx < N && gy >= 0 && gy < N && (this.smoothWater[gy * N + gx] ?? 0) >= 0.16;
 
-    // 🔴 [2026-11-04 主人令「可以改为8个朝向随机凹地吗，每张图不一样」＋「你把险要改为二层了？我以前的险要是三层」]
-    // 1. 8 个朝向随机凹地：顺谷主轴角 θ = passValleyDirAngle(roadDir) + 每图微幅自然偏角；
+    // 🔴 [2026-12-08 主人令「该改就改」] 关隘就卡在要道上：有战略陆路时山谷对准道路（passValleyAxisFromRoads），只有没有路的关隘才按 8 朝向随机；险要保持三层（2026-11-04 主人「你把险要改为二层了？我以前的险要是三层」）。
+    // 1. 凹地顺谷主轴角 θ = passValleyDirAngle(roadDir) + 每图微幅自然偏角；
     //    在 (u, v) 旋转坐标系下，u 为顺谷轴（+u 为谷口微敞端、-u 为谷底收束端，确保 8 朝向正反各异），v 为横谷轴（两侧凸起山脉）；
     // 2. 两翼凸起严格恢复三层阶梯高台（Tier 1: 3 级基座 -> Tier 2: 5 级中层高台 -> Tier 3: 7 级顶层主峰），
     //    每层之间留足 3.2~4.0 格宽平顶台阶，彻底杜绝 clean_elevation 坡度约束削平第三层。
@@ -2273,85 +2705,98 @@ export class Scene13GroundLayerGL {
       }
     }
 
-    // ── 第二阶段 & 第三阶段：沿 8 朝向山脊错落叠置二层（Level 5）与三层（Level 7）独立突出峰台，增强山体块面层次 ──
-    interface RotMound { u: number; v: number; ru: number; rv: number; targetH: number; }
+    // ── 第二阶段：在两翼高地上撒布「高地上叠高地」立体子山头、弯曲短脊与山间凹鞍，彻底打破 7 级死平大桌面 ──
+    interface RotMound {
+      u: number;
+      v: number;
+      ru: number;
+      rv: number;
+      ang: number;
+      deltaH: number;     // >0 为向上叠高地（+2..+6 级），<0 为向下切凹鞍（-2..-3 级）
+      flatRatio: number;  // 平顶比例（0.45..0.68）
+      asym: number;       // 坡肩不对称系数
+    }
     const rotMounds: RotMound[] = [];
-    const uStepsL = [-40, -24, -8, 8, 24, 40];
-    const uStepsR = [-36, -20, -4, 12, 28, 44];
 
-    for (const uBase of uStepsL) {
-      const u0 = uBase + (rnd() - 0.5) * 5.0;
-      const v0 = -(halfCorridor + 6.2 + rnd() * 2.5);
-      const ru = 8.5 + rnd() * 3.5;
-      const rv = 4.8 + rnd() * 2.0;
-      rotMounds.push({ u: u0, v: v0, ru, rv, targetH: 5 });
-      rotMounds.push({
-        u: u0 + (rnd() - 0.5) * 2.0,
-        v: v0 - (2.6 + rnd() * 1.2),
-        ru: Math.max(4.5, ru - 2.5),
-        rv: Math.max(3.2, rv - 1.2),
-        targetH: 7,
-      });
-    }
-
-    for (const uBase of uStepsR) {
-      const u0 = uBase + (rnd() - 0.5) * 5.0;
-      const v0 = halfCorridor + 6.2 + rnd() * 2.5;
-      const ru = 8.5 + rnd() * 3.5;
-      const rv = 4.8 + rnd() * 2.0;
-      rotMounds.push({ u: u0, v: v0, ru, rv, targetH: 5 });
-      rotMounds.push({
-        u: u0 + (rnd() - 0.5) * 2.0,
-        v: v0 + (2.6 + rnd() * 1.2),
-        ru: Math.max(4.5, ru - 2.5),
-        rv: Math.max(3.2, rv - 1.2),
-        targetH: 7,
-      });
-    }
-
-    // 关城两翼近侧前哨台（首屏视野内清晰展现高台叠高台）
-    for (const su of [-16, 16]) {
-      for (const sv of [-1, 1]) {
-        rotMounds.push({
-          u: su + (rnd() - 0.5) * 3.0,
-          v: sv * (halfCorridor + 4.2),
-          ru: 6.0,
-          rv: 3.8,
-          targetH: 5,
-        });
-        rotMounds.push({
-          u: su + (rnd() - 0.5) * 2.0,
-          v: sv * (halfCorridor + 7.4),
-          ru: 4.5,
-          rv: 3.0,
-          targetH: 7,
-        });
+    // 1) 沿两翼高地纵深多层分布（近翼 + 中翼 + 远翼），保证整片高地顶面层峦叠嶂、无大块死平地
+    const depthBands = [
+      { vOffMin: 4.5, vOffMax: 10.5, countPerSide: 7, ruMin: 5.5, ruMax: 10.0, rvMin: 3.5, rvMax: 6.2, boostMin: 2, boostMax: 4 },
+      { vOffMin: 11.0, vOffMax: 24.0, countPerSide: 9, ruMin: 6.5, ruMax: 13.0, rvMin: 4.5, rvMax: 8.5, boostMin: 2, boostMax: 5 },
+      { vOffMin: 24.0, vOffMax: 46.0, countPerSide: 8, ruMin: 7.5, ruMax: 15.0, rvMin: 5.5, rvMax: 10.5, boostMin: 2, boostMax: 6 },
+    ];
+    for (const side of [-1, 1]) {
+      for (const band of depthBands) {
+        for (let k = 0; k < band.countPerSide; k++) {
+          const uBase = -52 + ((k + 0.5) / band.countPerSide) * 104 + (rnd() - 0.5) * 9.0;
+          const vAbs = halfCorridor + band.vOffMin + rnd() * (band.vOffMax - band.vOffMin);
+          const v0 = side * vAbs;
+          const ru = band.ruMin + rnd() * (band.ruMax - band.ruMin);
+          const rv = band.rvMin + rnd() * (band.rvMax - band.rvMin);
+          const ang = (rnd() - 0.5) * 0.9;
+          const isSaddle = k % 4 === 3; // 约 1/4 切出山间凹鞍，把大片台地切成连绵群山
+          const deltaH = isSaddle
+            ? -(2 + Math.floor(rnd() * 2)) // -2 或 -3 级
+            : band.boostMin + Math.floor(rnd() * (band.boostMax - band.boostMin + 1));
+          rotMounds.push({
+            u: uBase,
+            v: v0,
+            ru,
+            rv,
+            ang,
+            deltaH,
+            // 山地外翼坡肩更舒展（平顶比更小、坡缓冲更宽），高低不等随机分布
+            flatRatio: 0.34 + rnd() * 0.24,
+            asym: 0.68 + rnd() * 0.64,
+          });
+          // 大山头上再叠一层更高的小峰顶（高地上叠高地再叠峰）
+          if (!isSaddle && deltaH >= 3 && rnd() < 0.65) {
+            rotMounds.push({
+              u: uBase + (rnd() - 0.5) * ru * 0.35,
+              v: v0 + side * (1.2 + rnd() * 2.2),
+              ru: Math.max(3.8, ru * (0.46 + rnd() * 0.18)),
+              rv: Math.max(3.0, rv * (0.46 + rnd() * 0.18)),
+              ang: ang + (rnd() - 0.5) * 0.4,
+              deltaH: 2 + Math.floor(rnd() * 3),
+              flatRatio: 0.32 + rnd() * 0.20,
+              asym: 0.72 + rnd() * 0.56,
+            });
+          }
+        }
       }
     }
 
     for (let gy = 0; gy < N; gy++) {
       for (let gx = 0; gx < N; gx++) {
         if (inPassProtect(gx, gy) || isWet(gx, gy)) continue;
-        if (tileElev[gy * N + gx] < 3) continue;
+        const baseH = tileElev[gy * N + gx];
+        if (baseH < 2) continue;
         const dx = gx - cgx, dy = gy - cgy;
         const u = dx * cosT + dy * sinT;
         const uDamp = Math.min(1.0, Math.max(0.0, (Math.abs(u) - 10.0) / 16.0));
         const v = (-dx * sinT + dy * cosT) - bendAmp * Math.sin(u * 0.05 + p0) * uDamp;
+        let upDelta = 0;
+        let downDelta = 0;
         for (const m of rotMounds) {
-          const du = u - m.u, dv = v - m.v;
-          if (Math.abs(du) > m.ru || Math.abs(dv) > m.rv) continue;
-          const d = Math.hypot(du / m.ru, dv / m.rv);
-          if (d > 1.0) continue;
-          const baseH = m.targetH === 7 ? 5 : 3;
-          let h = m.targetH;
-          if (d > 0.72) {
-            const t = (d - 0.72) / 0.28;
-            h = Math.round(m.targetH - t * (m.targetH - baseH));
+          const du0 = u - m.u, dv0 = v - m.v;
+          const maxR = Math.max(m.ru, m.rv) * 1.35;
+          if (Math.abs(du0) > maxR || Math.abs(dv0) > maxR) continue;
+          const ca = Math.cos(m.ang), sa = Math.sin(m.ang);
+          const du = du0 * ca + dv0 * sa;
+          const dv = -du0 * sa + dv0 * ca;
+          const asymRu = du >= 0 ? m.ru * m.asym : m.ru / m.asym;
+          const d = Math.hypot(du / asymRu, dv / m.rv);
+          if (d >= 1.0) continue;
+          let f = 1.0;
+          if (d > m.flatRatio) {
+            const s = (d - m.flatRatio) / (1.0 - m.flatRatio);
+            f = 1.0 - s * s * (3 - 2 * s);
           }
-          if (h > tileElev[gy * N + gx]) {
-            tileElev[gy * N + gx] = h;
-          }
+          const dh = m.deltaH * f;
+          if (dh > upDelta) upDelta = dh;
+          else if (dh < downDelta) downDelta = dh;
         }
+        const netH = Math.round(baseH + upDelta + downDelta);
+        tileElev[gy * N + gx] = Math.max(2, Math.min(15, netH));
       }
     }
 
@@ -2361,7 +2806,7 @@ export class Scene13GroundLayerGL {
       [-1, -1], [1, -1], [-1, 1], [1, 1],
     ];
 
-    // DE clean_elevation：1) 填平窄沟 2) 削去尖脊 3) 强制 8 邻域落差 <= 1
+    // DE clean_elevation：1) 填平窄沟 2) 削去尖脊 3) 强制 8 邻域落差 <= 1（上限放开至 15 级）
     for (let pass = 0; pass < 2; pass++) {
       for (let y = 2; y < N - 2; y++) {
         for (let x = 2; x < N - 2; x++) {
@@ -2371,7 +2816,7 @@ export class Scene13GroundLayerGL {
           const hN = tileElev[(y - 1) * N + x], hS = tileElev[(y + 1) * N + x];
           const hW = tileElev[y * N + (x - 1)], hE = tileElev[y * N + (x + 1)];
           if ((hN > h && hS > h) || (hW > h && hE > h)) {
-            tileElev[idx] = Math.min(7, h + 1);
+            tileElev[idx] = Math.min(15, h + 1);
           }
         }
       }
@@ -2389,7 +2834,7 @@ export class Scene13GroundLayerGL {
       }
     }
 
-    for (let pass = 0; pass < 6; pass++) {
+    for (let pass = 0; pass < 14; pass++) {
       let changed = false;
       for (let y = 1; y < N - 1; y++) {
         for (let x = 1; x < N - 1; x++) {
@@ -2456,20 +2901,19 @@ export class Scene13GroundLayerGL {
       }
     }
 
-    // 仅对斜坡折角做 1 遍轻量圆角（0.68 / 0.32）
-    const prev = new Float32Array(hillCorners);
-    for (let gy = 1; gy < N; gy++) {
-      for (let gx = 1; gx < N; gx++) {
-        const idx = gy * V + gx;
-        if (isFlatCorner[idx]) continue;
-        const self = prev[idx];
-        const avg4 = 0.25 * (
-          prev[(gy - 1) * V + gx] +
-          prev[(gy + 1) * V + gx] +
-          prev[gy * V + (gx - 1)] +
-          prev[gy * V + (gx + 1)]
-        );
-        hillCorners[idx] = self * 0.76 + avg4 * 0.24;
+    // 对高地丘陵做 3 遍各向同性高斯平滑（仅保护 0 级平地外圈与水体，不再锁死台地折角），消除棱角使山包圆润自然
+    const prev = new Float32Array(V * V);
+    for (let pass = 0; pass < 3; pass++) {
+      prev.set(hillCorners);
+      for (let gy = 1; gy < N; gy++) {
+        for (let gx = 1; gx < N; gx++) {
+          const idx = gy * V + gx;
+          if (isFlatCorner[idx] && prev[idx] <= 0.001) continue;
+          const c = prev[idx];
+          const n = prev[idx - V], s = prev[idx + V], w = prev[idx - 1], e = prev[idx + 1];
+          const nw = prev[idx - V - 1], ne = prev[idx - V + 1], sw = prev[idx + V - 1], se = prev[idx + V + 1];
+          hillCorners[idx] = (c * 4 + (n + s + w + e) * 2 + (nw + ne + sw + se)) / 16;
+        }
       }
     }
 
@@ -2959,20 +3403,19 @@ export class Scene13GroundLayerGL {
       }
     }
 
-    // 仅对斜坡折角做 1 遍轻量圆角柔化（0.68 / 0.32），既消除 90° 硬锯齿，又保留 DE 鲜明的平顶台地边界
-    const prev = new Float32Array(hillCorners);
-    for (let gy = 1; gy < N; gy++) {
-      for (let gx = 1; gx < N; gx++) {
-        const idx = gy * V + gx;
-        if (isFlatCorner[idx]) continue;
-        const self = prev[idx];
-        const avg4 = 0.25 * (
-          prev[(gy - 1) * V + gx] +
-          prev[(gy + 1) * V + gx] +
-          prev[gy * V + (gx - 1)] +
-          prev[gy * V + (gx + 1)]
-        );
-        hillCorners[idx] = self * 0.76 + avg4 * 0.24;
+    // 对高地丘陵做 3 遍各向同性高斯平滑（仅保护 0 级平地与水体，不再锁死台地折角），消除棱角使高地轮廓圆滑自然
+    const prev = new Float32Array(V * V);
+    for (let pass = 0; pass < 3; pass++) {
+      prev.set(hillCorners);
+      for (let gy = 1; gy < N; gy++) {
+        for (let gx = 1; gx < N; gx++) {
+          const idx = gy * V + gx;
+          if (isFlatCorner[idx] && prev[idx] <= 0.001) continue;
+          const c = prev[idx];
+          const n = prev[idx - V], s = prev[idx + V], w = prev[idx - 1], e = prev[idx + 1];
+          const nw = prev[idx - V - 1], ne = prev[idx - V + 1], sw = prev[idx + V - 1], se = prev[idx + V + 1];
+          hillCorners[idx] = (c * 4 + (n + s + w + e) * 2 + (nw + ne + sw + se)) / 16;
+        }
       }
     }
 
@@ -3014,17 +3457,19 @@ export class Scene13GroundLayerGL {
       return (seed >>> 0) / 4294967296;
     };
 
+    const prevElev = Float32Array.from(this.cornerElev);
     const cx = c.gx, cy = c.gy;
     const rFlat = flatCells;
     const isMedium = cityType === 'medium_city';
 
-    // 1. 城池及护城河周围统一整平为 0 级平地
+    // 1. 城池及护城河周围统一整平为 0 级平地，外围与战略真实地理高程统一融合
     this.cornerElev.fill(0);
 
     // 2. rFlat 已含护城河及河外 2.8 格平地缓冲；在 rFlat - 0.4 以外生成 DE 平顶丘陵（1–7 级）
     const rProt = Math.max(8.5, rFlat - 0.4);
     const maxH = isMedium ? 7.0 : 6.0;
     this.generateDeElevationGrid(cx, cy, rProt, maxH, rnd, cityType);
+    this.mergeRealGeoOutsideSettlement(prevElev, (x, y) => Math.hypot(x - cx, y - cy) - rProt, 5.5);
 
     this.updateCornerLight();
     this.elevDirty = true;
@@ -3053,11 +3498,12 @@ export class Scene13GroundLayerGL {
      *  'plateau'＝整块矩形高台（整座外圈城正好坐在同一块平顶高台上，内外圈同高、城堡也在同一高地上）。 */
     terrain: 'mound' | 'flat' | 'plateau' = 'mound',
     /** 🔴 [2026-10-21 主人令「把道路添加一个南北走向的」]
-     *  🔴 [2026-11-04 主人令「可以改为8个朝向随机凹地吗，每张图不一样」] 8 朝向随机凹地 */
+     *  🔴 [2026-12-08 主人令「该改就改」] 关隘就卡在要道上：有战略陆路时山谷对准道路（passValleyAxisFromRoads），只有没有路的关隘才按 8 朝向随机 */
     roadDir: PassValleyDir = 'e',
   ): { castleLevel: number; innerLevel: number; outerLevel: number } {
     const c = this.screenToCell(screenX, screenY, W, H);
     if (!c) return { castleLevel: 5, innerLevel: 3, outerLevel: 2 };
+    const prevElev = Float32Array.from(this.cornerElev);
     this.applySeedNoiseOffset(seedStr);
 
     const N = this.N;
@@ -3093,6 +3539,7 @@ export class Scene13GroundLayerGL {
       }
       this.cornerElev.fill(0);
       this.generateDeElevationGrid(cgx, cgy, protectR, 5.0, rnd, 'pass');
+      this.mergeRealGeoOutsideSettlement(prevElev, (x, y) => Math.hypot(x - cgx, y - cgy) - protectR, 5.5);
       this.updateCornerLight();
       this.elevDirty = true;
       return { castleLevel: 0, innerLevel: 0, outerLevel: 0 };
@@ -3157,6 +3604,22 @@ export class Scene13GroundLayerGL {
         }
       }
       this.generatePassGorgeTerrain(c.gx, c.gy, wallCenterI, wallCenterJ, outerHalfI, outerHalfJ, rnd, roadDir);
+      const pTheta = passValleyDirAngle(roadDir);
+      const pCos = Math.cos(pTheta), pSin = Math.sin(pTheta);
+      const pHalfCorr = Math.max(6.5, (outerHalfI + outerHalfJ) * 0.35);
+      const pCgx = c.gx + (wallCenterI - wallCenterJ) * 0.5;
+      const pCgy = c.gy + (wallCenterI + wallCenterJ) * 0.5;
+      this.mergeRealGeoOutsideSettlement(
+        prevElev,
+        (x, y) => {
+          const ddx = x - c.gx, ddy = y - c.gy;
+          const di = (ddx + ddy) - wallCenterI;
+          const dj = (ddy - ddx) - wallCenterJ;
+          return Math.max(Math.abs(di) - (hI + PAD + slopeW * 0.5), Math.abs(dj) - (hJ + PAD + slopeW * 0.5));
+        },
+        5.5,
+        (x, y) => Math.abs(-(x - pCgx) * pSin + (y - pCgy) * pCos) < pHalfCorr ? 2.5 : null
+      );
       this.updateCornerLight();
       this.elevDirty = true;
       return { castleLevel: plateauLevel, innerLevel: plateauLevel, outerLevel: plateauLevel };
@@ -3225,6 +3688,22 @@ export class Scene13GroundLayerGL {
         }
       }
       this.generatePassGorgeTerrain(c.gx, c.gy, wallCenterI, wallCenterJ, outerHalfI, outerHalfJ, rnd, roadDir);
+      const rTheta = passValleyDirAngle(roadDir);
+      const rCos = Math.cos(rTheta), rSin = Math.sin(rTheta);
+      const rHalfCorr = Math.max(6.5, (outerHalfI + outerHalfJ) * 0.35);
+      const rCgx = c.gx + (wallCenterI - wallCenterJ) * 0.5;
+      const rCgy = c.gy + (wallCenterI + wallCenterJ) * 0.5;
+      this.mergeRealGeoOutsideSettlement(
+        prevElev,
+        (x, y) => {
+          const ddx = x - c.gx, ddy = y - c.gy;
+          const di = (ddx + ddy) - wallCenterI;
+          const dj = (ddy - ddx) - wallCenterJ;
+          return Math.max(Math.abs(di) - (outerHalfI + PAD + outerSlopeW * 0.5), Math.abs(dj) - (outerHalfJ + PAD + outerSlopeW * 0.5));
+        },
+        5.5,
+        (x, y) => Math.abs(-(x - rCgx) * rSin + (y - rCgy) * rCos) < rHalfCorr ? 2.5 : null
+      );
       this.updateCornerLight();
       this.elevDirty = true;
       return { castleLevel, innerLevel, outerLevel };
@@ -3311,8 +3790,17 @@ export class Scene13GroundLayerGL {
       }
     }
 
-    // 4. 外围城墙外围：外围丘陵推远到 R3 + 5.5 之外生成，且最高不超过 outerLevel - 0.5（彻底杜绝堵门与高程倒挂）
+    // 4. 外围城墙外围：先构筑两翼峡谷轮廓，再与战略真实地理高程统一融合
     this.generatePassGorgeTerrain(cx, cy, 0.5, 0.5, R3, R3, rnd, roadDir);
+    const sTheta = passValleyDirAngle(roadDir);
+    const sCos = Math.cos(sTheta), sSin = Math.sin(sTheta);
+    const sHalfCorr = Math.max(6.5, R3 * 0.55);
+    this.mergeRealGeoOutsideSettlement(
+      prevElev,
+      (x, y) => (Math.abs(x - cx) + Math.abs(y - cy)) - (R3 + 2.2),
+      5.5,
+      (x, y) => Math.abs(-(x - cx) * sSin + (y - cy) * sCos) < sHalfCorr ? 2.5 : null
+    );
 
     // 6. 重新计算等轴浮雕坡面光照并标记脏标记
     this.updateCornerLight();
@@ -3339,6 +3827,7 @@ export class Scene13GroundLayerGL {
   ): { centerLevel: number; villageLevel: number; fenceLevel: number } {
     const c = this.screenToCell(screenX, screenY, W, H);
     if (!c) return { centerLevel: 5, villageLevel: 4, fenceLevel: 3 };
+    const prevElev = Float32Array.from(this.cornerElev);
     this.applySeedNoiseOffset(seedStr);
     // 🔴 [2026-10-15 主人报「这个地形也是中间椭圆菱形」] 实测布尔根：木栅 56 件在 |dx|+|dy|=8~9 的菱形上，
     //    台地却是写死半径（R3≈9）且山脊/多瓣两型纵向压扁 ⇒ 同一圈木栅脚下 0~5.19 级。
@@ -3521,8 +4010,10 @@ export class Scene13GroundLayerGL {
       }
     }
 
-    // 4. 外围原野：DE 真实团块元胞生长（中心高四周低，全随机分布）
-    this.generateDeElevationGrid(cx, cy, hasFence ? fenceMax + FENCE_PAD + FENCE_SLOPE + 0.5 : R3 + 3.0, 5.0, rnd, 'stockade');
+    // 4. 外围原野：DE 真实团块元胞生长并与战略真实地理高程统一融合
+    const stockadeProtR = hasFence ? fenceMax + FENCE_PAD + FENCE_SLOPE + 0.5 : R3 + 3.0;
+    this.generateDeElevationGrid(cx, cy, stockadeProtR, 5.0, rnd, 'stockade');
+    this.mergeRealGeoOutsideSettlement(prevElev, (x, y) => Math.hypot(x - cx, y - cy) - stockadeProtR, 5.5);
 
     // 5. 重新计算等轴浮雕坡面光照并标记脏标记
     this.updateCornerLight();
@@ -3967,6 +4458,128 @@ export class Scene13GroundLayerGL {
     return maxE;
   }
 
+  /** 地图编辑器直接读写：场纹理每格 RGBA＝水/沙/林/泥，角点高程 (N+1)²；改完 markEdited 再 flushFoundation */
+  public editorBuffers(): { N: number; field: Uint8Array | null; elev: Float32Array; water: Float32Array; forest: Float32Array; paint: Uint8Array } {
+    this.ensurePaintTextures();
+    return { N: this.N, field: this.fieldPixels, elev: this.cornerElev, water: this.smoothWater, forest: this.smoothForest, paint: this.paintPixels! };
+  }
+
+  public markEdited(elev: boolean): void {
+    this.fieldDirty = true;
+    this.paintDirty = true;
+    if (elev) this.elevDirty = true;
+  }
+
+  private ensurePaintTextures(): void {
+    if (this.paintTex) return;
+    const gl = this.gl, N = this.N;
+    this.paintPixels = new Uint8Array(N * N * 4);
+    this.paintTex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, this.paintTex);
+    // 槽号不能插值：逐格取，着色器里自己做四格加权
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, N, N, 0, gl.RGBA, gl.UNSIGNED_BYTE, this.paintPixels);
+    this.paintAtlasTex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, this.paintAtlasTex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+  }
+
+  /** 给一种 DE 地形占一个图集槽（贴图 /SUCAI_TERRAIN/<name_2 去 g_>.png）；返回槽号，满 16 种或没贴图返回 -1 */
+  public ensurePaintTerrain(terrainId: number): Promise<number> {
+    return this.ensurePaintSlot(terrainId, String(DE_TERRAIN_MANIFEST[terrainId]?.name_2 ?? '').replace(/^g_/, ''));
+  }
+
+  /** 同上，按贴图名直接占槽（田地 fm1/rc3/pm1 等）；槽键记成 'tile:<名>'。读 1024 精度版 hd/<名>.webp，镜头放大时垄沟不糊 */
+  public ensurePaintTile(file: string): Promise<number> {
+    return this.ensurePaintSlot('tile:' + file, 'hd/' + file + '.webp');
+  }
+
+  private ensurePaintSlot(key: number | string, file: string): Promise<number> {
+    const hit = this.paintSlots.indexOf(key);
+    if (hit >= 0) return Promise.resolve(hit);
+    const pending = this.paintSlotLoading.get(key);
+    if (pending) return pending;
+    const job = (async () => {
+      // hd/ 新加的图在 Vite 开发服务重启前读不到（public 清单启动时登记），读不到就退回同名 512 版
+      const img = !file ? null : file.startsWith('hd/')
+        ? (await loadImg('/SUCAI_TERRAIN/' + file)) ?? (await loadImg('/SUCAI_TERRAIN/' + file.slice(3).replace(/\.webp$/, '.png')))
+        : await loadImg('/SUCAI_TERRAIN/' + file + '.png');
+      if (!img || this.paintSlots.length >= 16) return -1;
+      this.ensurePaintTextures();
+      const slot = this.paintSlots.length;
+      this.paintSlots.push(key);
+      this.drawPaintSlot(slot, img);
+      this.uploadPaintAtlas();
+      return slot;
+    })();
+    this.paintSlotLoading.set(key, job);
+    job.finally(() => this.paintSlotLoading.delete(key));
+    return job;
+  }
+
+  private drawPaintSlot(slot: number, img: CanvasImageSource): void {
+    if (!this.paintAtlasCanvas) {
+      this.paintAtlasCanvas = document.createElement('canvas');
+      // 4×4 槽、每槽 1024：田地用 1024 原图，其余 512 贴图放大画进去（采样仍按每 512 屏幕像素铺一张）。
+      // shortcut: 不建 mipmap，镜头缩到 0.5 以下田垄会闪；真闪了再上 EXT_shader_texture_lod 按梯度取层
+      this.paintAtlasCanvas.width = this.paintAtlasCanvas.height = 4096;
+    }
+    this.paintAtlasCanvas.getContext('2d')!.drawImage(img, (slot % 4) * 1024, Math.floor(slot / 4) * 1024, 1024, 1024);
+  }
+
+  private uploadPaintAtlas(): void {
+    const gl = this.gl;
+    gl.bindTexture(gl.TEXTURE_2D, this.paintAtlasTex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, this.paintAtlasCanvas!);
+  }
+
+  /**
+   * DE 叠层地面（terrain_mask）：颜色＝下层×(1−遮罩)＋上层×遮罩，三张图同一套坐标（DE 本体 TerrainSolidLayer_ps 反汇编核实），
+   * 所以载入时直接合成一张图占一个槽，运行时不多花。遮罩用上层地面在 DE 里登记的那张；季节色与主地面同一公式。
+   * 返回各图槽号，取不到图或槽满为 -1。
+   */
+  public async ensurePaintBlends(blends: readonly { under: string; over: string | null }[]): Promise<number[]> {
+    const pack = async (tile: string) => {
+      const mask = resolveDeOverlayMaskName(tile, 'dirt');
+      const [img, maskImg] = await Promise.all([loadImg('/SUCAI_TERRAIN/' + tile + '.png'), loadImg('/SUCAI_TERRAIN/masks/' + mask)]);
+      return img && maskImg ? packTileRgbaWithMask(img, maskImg, `${tile}|${mask}`) : null;
+    };
+    const packs = await Promise.all(blends.map((b) => Promise.all([pack(b.under), b.over ? pack(b.over) : null])));
+    this.ensurePaintTextures();
+    const su = this.seasonUniforms();
+    const slots = packs.map(([under, over], n) => {
+      if (!under || (blends[n].over && (!over || over.pixels.length !== under.pixels.length)) || this.paintSlots.length >= 16) return -1;
+      const ctx = getMaskPackCtx(under.width, under.height);
+      if (!ctx) return -1;
+      const out = ctx.createImageData(under.width, under.height), px = out.data, u = under.pixels, o = over?.pixels;
+      for (let i = 0; i < px.length; i += 4) {
+        const m = o ? o[i + 3] / 255 : 0;
+        let r = u[i], g = u[i + 1], b = u[i + 2];
+        if (o) { r += (o[i] - r) * m; g += (o[i + 1] - g) * m; b += (o[i + 2] - b) * m; }
+        if (su) {
+          const k = 255 * Math.min(1.38, Math.max(0.55, ((r * 0.299 + g * 0.587 + b * 0.114) / 255) * 2.15)), a = su.gold[3];
+          r = r * su.tint[0] * (1 - a) + su.gold[0] * k * a;
+          g = g * su.tint[1] * (1 - a) + su.gold[1] * k * a;
+          b = b * su.tint[2] * (1 - a) + su.gold[2] * k * a;
+        }
+        px[i] = r; px[i + 1] = g; px[i + 2] = b; px[i + 3] = 255;
+      }
+      ctx.putImageData(out, 0, 0);
+      const slot = this.paintSlots.push(`blend:${blends[n].under}|${blends[n].over}`) - 1;
+      this.drawPaintSlot(slot, ctx.canvas);
+      return slot;
+    });
+    if (slots.some((slot) => slot >= 0)) this.uploadPaintAtlas();
+    return slots;
+  }
+
   /** 地基改动攒够后一次上传（carveFoundation / flattenFoundation 之后调用一次） */
   public flushFoundation(): void {
     if (this.elevDirty) {
@@ -3975,6 +4588,11 @@ export class Scene13GroundLayerGL {
       this.buf = null;                 // render() 里按新高程重建顶点
       this.elevDirty = false;
     }
+    if (this.paintDirty && this.paintTex && this.paintPixels) {
+      this.gl.bindTexture(this.gl.TEXTURE_2D, this.paintTex);
+      this.gl.texImage2D(this.gl.TEXTURE_2D, 0, this.gl.RGBA, this.N, this.N, 0, this.gl.RGBA, this.gl.UNSIGNED_BYTE, this.paintPixels);
+    }
+    this.paintDirty = false;
     if (!this.fieldDirty || !this.fieldPixels || !this.fieldTex) return;
     const gl = this.gl;
     gl.bindTexture(gl.TEXTURE_2D, this.fieldTex);
@@ -4001,6 +4619,7 @@ export class Scene13GroundLayerGL {
   public destroy(): void {
     const gl = this.gl;
     if (this.buf) gl.deleteBuffer(this.buf);
+    if (this.indexBuf) gl.deleteBuffer(this.indexBuf);
     if (this.fieldTex) gl.deleteTexture(this.fieldTex);
     if (this.grassTex) gl.deleteTexture(this.grassTex);
     if (this.sandTex) gl.deleteTexture(this.sandTex);
@@ -4009,6 +4628,10 @@ export class Scene13GroundLayerGL {
     if (this.moatWaterTex) gl.deleteTexture(this.moatWaterTex);
     if (this.dirtTex) gl.deleteTexture(this.dirtTex);
     if (this.dryTex) gl.deleteTexture(this.dryTex);
+    if (this.paintTex) gl.deleteTexture(this.paintTex);
+    if (this.paintAtlasTex) gl.deleteTexture(this.paintAtlasTex);
+    if (this.mudTex) gl.deleteTexture(this.mudTex);
+    if (this.cloudTex) gl.deleteTexture(this.cloudTex);
     // 程序不删：按上下文缓存给下一场复用（见 getProgram）
   }
 

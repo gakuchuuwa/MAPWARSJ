@@ -3,7 +3,7 @@
 """解析 cities_v2.ts 取 cityId/name/lat/lng/isPort。"""
 import json, re, os
 
-ROOT = r"C:\MAPWARSJ"
+ROOT = r"D:\MAPWARSJ"
 SRC = os.path.join(ROOT, r"src\data\cities_v2.ts")
 OUT = os.path.join(ROOT, r"tools\chronicle\audit\cities_parsed.json")
 

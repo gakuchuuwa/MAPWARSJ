@@ -204,7 +204,20 @@ function resolveRawFieldTile(siegeCode: number, fieldCode: number, lat: number, 
 }
 
 /**
- * 以 16 种一级建筑风格为基础底座 + 66 种二/三级子风格与局部地理气候微调底图。
+ * 这一带的草地里露不露污泥（黑土、水稻土）：气候图是污泥的地方，加上孟加拉。
+ * 江南、湖广、江淮、东北、孟加拉、斯拉夫的主底图都是草地，污泥只当杂地掺进去（2026-12-25 主人「请改」）。
+ */
+export function isMudGroundAt(lat: number, lng: number, buildingStyle?: string): boolean {
+    return buildingStyle?.toUpperCase() === 'BENGALIS' || queryBaseTile({ lat, lng, isSiege: false, isWinter: false }) === 'gr4';
+}
+
+/**
+ * 按据点文化微调底图。
+ *
+ * 🔴 [2026-12-25 主人「请改」] **野战地面以当地气候为准**，这里只纠正气候图明显不对的地方
+ *    （日本、华北、巴蜀不是干草原；中亚、西域的沙地收成戈壁或绿洲土等），别的一律原样返回。
+ *    不许再写「某文化一律用某一张」：印加、穆伊斯卡、东南亚、海外据点都因此铺错过地。
+ *    攻城那张是城下踩出来的裸土，仍按文化定。
  */
 export function refineBaseTileWithBuildingStyle(
     rawTile: string,
@@ -222,7 +235,14 @@ export function refineBaseTileWithBuildingStyle(
 
     const sub = buildingStyle.toUpperCase();
     const base16 = STYLE_TO_BASE16[sub] ?? sub;
+    // 湖广（荆襄、鄂东、湘西）照当地气候；水稻土上长满草，主底图用湿润草地 grs
+    if (sub === 'HUGUANG') return !isSiege && rawTile === 'gr4' ? 'grs' : rawTile;
     const isAridRaw = rawTile === 'pal' || rawTile === 'des' || rawTile === 'ds5' || rawTile === 'qs' || rawTile === 'pal1';
+    /** 沙漠原样保留；流沙不当整场主底图，换砂质沙漠 */
+    const desertTile = rawTile === 'qs' ? 'pal' : rawTile;
+    /** 热带雨林与丛林草地：欧洲、阿拉伯人在美洲、非洲、印度洋的据点落在这里，照当地铺 */
+    const isTropicalRaw = rawTile === 'gr6' || rawTile === 'fo2';
+    if (isTropicalRaw && /^(WEST|EAST|SLAV|MEDI|GREEK|ORIE)$/.test(base16)) return isSiege ? 'ds4' : rawTile;
 
     switch (base16) {
         case 'ASIA': {
@@ -246,68 +266,74 @@ export function refineBaseTileWithBuildingStyle(
                 return isAridRaw ? 'ds5' : 'gr7';
             }
             if (sub === 'NORTHEAST') {
-                // 东北黑土与寒温带针阔林海（gr4 黑土 / underbrush_leaves 针叶林地，与关内温带绿草 gr2 区分）
+                // 白山黑水：温带草地、林地、针叶林地、干草原照当地气候；黑土上长满草，主底图用 gr2，gr4 只当杂地
                 if (isSiege) return 'gr4';
-                return (rawTile === 'gr4' || rawTile === 'underbrush_leaves') ? rawTile : 'gr4';
+                return (rawTile === 'gr4' || isAridRaw) ? 'gr2' : rawTile;
             }
             if (sub === 'JAPAN' || sub === 'KOREA') {
-                // 日本 / 朝鲜：温带湿润绿草 gr2 / grs
+                // 日本 / 朝鲜：温带湿润绿草 gr2 / grs；琉球是亚热带，照当地
                 if (isSiege) return 'ds3';
-                return (rawTile === 'grs' || rawTile === 'gr2' || rawTile === 'for') ? rawTile : 'gr2';
+                return (rawTile === 'grs' || rawTile === 'gr2' || rawTile === 'for' || rawTile === 'underbrush_leaves' || isTropicalRaw) ? rawTile : 'gr2';
             }
             if (sub === 'JIANGNAN') {
-                // 江南水乡（lat >= 27.5）黑泥水田 gr4/grs；岭南闽浙台（lat < 27.5）亚热带丛林草 gr6/gr2
+                // 江南水乡（lat >= 27.5）湿润草地 grs，水田的黑泥 gr4 只当杂地；岭南闽浙台（lat < 27.5）亚热带丛林草 gr6/gr2
                 if (lat >= 27.5) {
                     if (isSiege) return 'gr4';
-                    return (rawTile === 'gr4' || rawTile === 'grs' || rawTile === 'qs2' || rawTile === 'sh4') ? rawTile : 'gr4';
+                    return (rawTile === 'gr2' || rawTile === 'for' || rawTile === 'qs2' || rawTile === 'sh4') ? rawTile : 'grs';
                 }
                 if (isSiege) return 'ds4';
                 return (rawTile === 'gr6' || rawTile === 'fo2' || rawTile === 'grs') ? rawTile : 'gr6';
             }
             if (sub === 'BASHU') {
-                // 秦岭/陇南关隘（lat >= 32.5）用温带半干草/黄土 gr3/ds2；巴蜀盆地与云贵用盆地红壤/绿草 ds4/gr2
+                // 秦岭/陇南关隘（lat >= 32.5）用温带草地 gr2/gr3、黄土 ds2；巴蜀盆地与云贵用绿草 gr2、红壤 ds4
                 if (lat >= 32.5) {
                     if (isSiege) return 'ds2';
-                    return (rawTile === 'ds2' || rawTile === 'gr3' || rawTile === 'for') ? rawTile : 'gr3';
+                    return (rawTile === 'ds2' || rawTile === 'gr3' || rawTile === 'gr2' || rawTile === 'for') ? rawTile : 'gr3';
                 }
                 if (isSiege) return 'ds4';
                 return (rawTile === 'gr2' || rawTile === 'grs' || rawTile === 'gr6' || rawTile === 'fo2' || rawTile === 'ds4') ? rawTile : 'gr2';
             }
             // CENTRAL / WEI（中原、关中、陇右、华北）：黄土高原段用 ds2，中原华北与关中平原用温带草地 gr2/gr3 + 攻城 ds3
-            const inLoessPlateau = lng < 111.5 && lat >= 34.2 && (rawTile === 'ds2' || rawTile === 'gr7' || isAridRaw || lng < 107.2);
+            const inLoessPlateau = lng < 111.5 && lat >= 34.2 && lat <= 42 && (rawTile === 'ds2' || rawTile === 'gr7' || isAridRaw || lng < 107.2);
             if (inLoessPlateau) return 'ds2';
+            if (isAridRaw) return isSiege ? 'ds2' : desertTile;   // 漠北的博尔巴任
             if (isSiege) return 'ds3';
-            return (rawTile === 'gr2' || rawTile === 'gr3' || rawTile === 'grs' || rawTile === 'gr4') ? rawTile : 'gr2';
+            // 淮河以南是水田，用湿润草地 grs；淮北、南阳盆地北缘用温带绿草 gr2。气候图上的污泥 gr4 只当杂地
+            if (rawTile === 'gr4') return lat < 33 ? 'grs' : 'gr2';
+            return (rawTile === 'gr2' || rawTile === 'gr3' || rawTile === 'grs') ? rawTile : 'gr2';
         }
 
         case 'CEAS': {
             if (sub === 'WESTERN') {
-                // 西域（塔里木/吐鲁番/天山/帕米尔）：与东亚彻底区分 —— 盆地沙海用 des，罗布泊盐壳用 pal1，天山/昆仑戈壁绿洲一律用戈壁沙砾 ds5，攻城用极旱沙土 des
+                // 西域：塔里木、吐鲁番盆地沙海里的绿洲用 des，罗布泊盐壳用 pal1；七河、热海、大宛是干草原 gr7，帕米尔是高山砾石；其余戈壁 ds5。攻城用极旱沙土 des
                 if (rawTile === 'pal1') return isSiege ? 'des' : 'pal1';
                 if (isSiege) return 'des';
                 if (rawTile === 'pal' || rawTile === 'des' || rawTile === 'qs') return 'des';
-                return 'ds5';
+                return (rawTile === 'gr7' || rawTile === 'gravel_default') ? rawTile : 'ds5';
             }
             if (sub === 'CUMAN' || sub === 'TURKS' || sub === 'HUNS') {
-                // 钦察-哈萨克大草原：干草原 gr7 / 草原泥地 gr5
+                // 钦察-哈萨克大草原：干草原 gr7；西缘（多瑙河、安纳托利亚）半干草地 gr3
                 if (isSiege) return 'gr5';
-                return isAridRaw ? 'ds5' : 'gr7';
+                return isAridRaw ? 'ds5' : rawTile === 'gr3' ? 'gr3' : 'gr7';
             }
-            // CENTRAL_ASIA（河中/呼罗珊/七河/阿富汗）：沙漠用 des/ds5，绿洲与河谷草原用 ds2/gr7
+            // CENTRAL_ASIA（河中/呼罗珊/七河/阿富汗）：沙漠用 des/ds5，绿洲与河谷草原用 ds2/gr7/gr3；喀山在林带，照当地
             if (isAridRaw) return isSiege ? 'des' : 'ds5';
             if (isSiege) return 'ds2';
-            return (rawTile === 'ds2' || rawTile === 'gr7') ? rawTile : 'gr7';
+            return (rawTile === 'ds2' || rawTile === 'gr7' || rawTile === 'gr3' || rawTile === 'underbrush_leaves') ? rawTile : 'gr7';
         }
 
         case 'PURU': {
             if (sub === 'TIBET') {
-                // 青藏高原吐蕃：与东亚彻底区分 —— 野战与攻城一律用青藏高山砾石冻土 gravel_default（仅柴达木盐泽保留 pal1）
+                // 吐蕃：高原面用高山砾石 gravel_default；柴达木是戈壁 ds5 与盐壳 pal1；
+                // 青海湖南的草原、藏东南与喜马拉雅南坡的低谷（墨脱、廷布、加德满都、迭部）照当地。攻城一律砾石
                 if (rawTile === 'pal1') return 'pal1';
-                return 'gravel_default';
+                if (isSiege) return 'gravel_default';
+                if (isAridRaw) return 'ds5';
+                return (rawTile === 'gr7' || rawTile === 'gr3' || rawTile === 'grs' || rawTile === 'ds4' || rawTile === 'underbrush_leaves') ? rawTile : 'gravel_default';
             }
-            // PURU（五河流域旁遮普 / 健驮逻）：半干旱冲积平原 ds2 / gr3
+            // PURU：旁遮普、健驮逻是干草原 gr7 / 黄土 ds2，信德、马克兰是沙漠，照当地
             if (isSiege) return 'ds2';
-            return (rawTile === 'ds2' || rawTile === 'gr3' || rawTile === 'gr5' || rawTile === 'ds4') ? rawTile : 'ds2';
+            return desertTile;
         }
 
         case 'ORIE': {
@@ -317,7 +343,7 @@ export function refineBaseTileWithBuildingStyle(
             //   避免被 18km 粗网格的 gr7 拖成偏绿温带草坪，野战用砂质沙原 pal、攻城用沙土 des；
             // - 黎凡特内陆及美索不达米亚半干旱干原（耶路撒冷/大马士革/亚述/哈特拉等，排除黎巴嫩—叙利亚北岸地中海绿岸）收敛为 DE 中东干沙土 ds2，
             //   同样避免 gr7→gr3 偏绿草坪。
-            const isSinaiGazaSand = lat <= 31.65 && lng >= 31.5 && lng <= 35.1;
+            const isSinaiGazaSand = lat >= 29.0 && lat <= 31.65 && lng >= 31.5 && lng <= 35.1;
             if (isSinaiGazaSand) {
                 return isSiege ? 'des' : 'pal';
             }
@@ -327,7 +353,8 @@ export function refineBaseTileWithBuildingStyle(
             if (rawTile === 'gr7' && lng >= 34.0 && lng <= 48.0 && lat <= 37.0 && !isLevantWetCoast) {
                 return 'ds2';
             }
-            return (rawTile === 'ds2' || rawTile === 'gr7' || rawTile === 'gr3') ? rawTile : 'ds2';
+            // gr5：索马里海岸与也门高地
+            return (rawTile === 'ds2' || rawTile === 'gr7' || rawTile === 'gr3' || rawTile === 'gr5') ? rawTile : 'ds2';
         }
 
         case 'PERSIAN': {
@@ -344,44 +371,56 @@ export function refineBaseTileWithBuildingStyle(
 
         case 'INDI': {
             if (sub === 'BENGALIS') {
-                return isSiege ? 'gr4' : ((rawTile === 'sh4' || rawTile === 'qs2' || rawTile === 'gr4') ? rawTile : 'gr4');
+                // 孟加拉、阿萨姆：丛林草 gr6，水田的污泥 gr4 只当杂地；河口沼泽照当地
+                if (isSiege) return 'gr4';
+                return (rawTile === 'ds4' || rawTile === 'gr4') ? 'gr6' : rawTile;
             }
             if (sub === 'GURJARAS') {
-                return isSiege ? 'ds2' : (isAridRaw ? 'ds5' : 'ds2');
+                return isSiege ? 'ds2' : (isAridRaw ? 'ds5' : rawTile);
             }
             if (isSiege) return 'ds4';
-            return (rawTile === 'ds4' || rawTile === 'gr5' || rawTile === 'gr6') ? rawTile : 'ds4';
+            // 恒河中游是冲积平原，不是红土：气候图把华氏城、瓦拉纳西一带也算成了红土
+            if (rawTile === 'ds4' && lat >= 24.6 && lng >= 79 && lng <= 89) return 'gr2';
+            // 德干高原内陆才是红土；马拉巴尔、孔坎、羯陵伽海岸是热带林地，照当地
+            if (rawTile === 'fo2' && lat >= 11 && lat <= 20 && lng >= 75.5 && lng <= 80) return 'ds4';
+            return rawTile === 'for' ? 'gr2' : desertTile;
         }
 
         case 'SEAS': {
-            // 东南亚（越南/缅甸/高棉/马来）：与东亚温带草 gr2/ds3 彻底区分 —— 野战一律用热带深绿丛林草地 gr6，攻城一律用热带红壤 ds4
+            // 东南亚：雨林 fo2 与丛林草地 gr6 照当地；缅甸中部干燥带（蒲甘、因瓦）是稀树草原 gr5；
+            // 滇缅、越北的红壤山地长满草木，用 gr6。攻城一律用热带红壤 ds4
             if (isSiege) return 'ds4';
-            return 'gr6';
+            return rawTile === 'ds4' || rawTile === 'gr4' ? 'gr6' : rawTile;
         }
 
         case 'WEST': {
-            // 西欧（含不列颠/法兰克/日耳曼/北欧）：温带海洋性深绿草地 gr2 / grs / gr3
+            // 西欧与北欧：温带绿草 gr2 / grs / gr3、林地 for；普罗旺斯、黎凡特、开普敦是地中海干草 gr7，魁北克、拉多加是针叶林地
             if (isSiege) return 'ds3';
-            return (rawTile === 'grs' || rawTile === 'gr2' || rawTile === 'gr3' || rawTile === 'for') ? rawTile : 'gr2';
+            return (isAridRaw || rawTile === 'ds2' || rawTile === 'gr4') ? 'gr2' : rawTile;
         }
 
         case 'EAST': {
             // 东南欧（拜占庭/亚美尼亚/格鲁吉亚）：温带半干草地 gr3 / gr2
             if (isSiege) return 'ds3';
-            return (rawTile === 'gr3' || rawTile === 'gr2' || rawTile === 'gr7' || rawTile === 'for') ? rawTile : 'gr3';
+            return (rawTile === 'gr3' || rawTile === 'gr2' || rawTile === 'grs' || rawTile === 'gr7' || rawTile === 'for') ? rawTile : 'gr3';
         }
 
         case 'SLAV': {
-            // 东北欧（斯拉夫/波兰/立陶宛/波西米亚/保加利亚/马扎尔）：黑土 gr4 与半干草林 gr3
+            // 东北欧（斯拉夫/波兰/立陶宛/波西米亚/保加利亚/马扎尔）：半干草林 gr3；干草原 gr7 只在多瑙河下游与乌拉尔以东。
+            // 黑土上长满草，gr4 只当杂地：北纬 50 度以北、顿河以西是林地草原相间，用绿草 gr2；以南以东用半干草地 gr3
             if (isSiege) return rawTile === 'gr4' ? 'gr4' : 'ds3';
-            return (rawTile === 'gr4' || rawTile === 'gr3' || rawTile === 'gr2' || rawTile === 'for' || rawTile === 'underbrush_leaves') ? rawTile : 'gr3';
+            if (rawTile === 'gr7' && (lat < 45 || lng >= 45)) return 'gr7';
+            if (rawTile === 'gr4') return lat >= 50 && lng < 42 ? 'gr2' : 'gr3';
+            return (rawTile === 'gr3' || rawTile === 'gr2' || rawTile === 'grs' || rawTile === 'for' || rawTile === 'underbrush_leaves') ? rawTile : 'gr3';
         }
 
         case 'MEDI':
         case 'GREEK': {
-            // 地中海 & 希腊：地中海夏旱草地 gr7 / gr3 / ds2
+            // 地中海 & 希腊：本土多是夏旱草地 gr7 / gr3 / ds2；埃及、秘鲁、非洲、巴西的海外据点照当地。
+            // 高卢、波河平原、多瑙河的林地早已开垦成田，用温带绿草 gr2；污泥（拉普拉塔、顿河口）用半干草地 gr3
             if (isSiege) return 'ds2';
-            return (rawTile === 'gr7' || rawTile === 'gr3' || rawTile === 'ds2' || rawTile === 'gr2') ? rawTile : 'gr7';
+            if (rawTile === 'for') return Math.abs(lat) >= 42 ? 'gr2' : 'gr7';
+            return rawTile === 'gr4' ? 'gr3' : desertTile;
         }
 
         case 'THRACIAN': {
@@ -396,27 +435,35 @@ export function refineBaseTileWithBuildingStyle(
                 if (lat < 26.0 || isAridRaw) return isSiege ? 'des' : 'pal';
                 return isSiege ? 'ds2' : ((rawTile === 'ds2' || rawTile === 'gr7' || rawTile === 'gr3') ? rawTile : 'ds2');
             }
-            // 撒哈拉以南非洲（埃塞俄比亚/西非/东非）：萨凡纳稀树草原 gr5 或丛林草 gr6
+            // 撒哈拉以南非洲（埃塞俄比亚/西非/东非）：萨凡纳稀树草原 gr5 或丛林草 gr6；廷巴克图、麦罗埃在沙漠里
             if (isSiege) return rawTile === 'gr6' ? 'ds4' : 'gr5';
+            if (isAridRaw) return desertTile;
             return (rawTile === 'gr5' || rawTile === 'gr6' || rawTile === 'fo2' || rawTile === 'gr7') ? rawTile : 'gr5';
         }
 
         case 'MESO': {
-            // 中美：墨西哥高原用 ds3/gr7，玛雅/加勒比热带用 gr6
+            // 中美：玛雅低地是雨林 fo2 / 丛林草 gr6；墨西哥高原与北美照当地
             if (sub === 'MAYANS' || lat < 18.5) {
-                return isSiege ? 'ds4' : 'gr6';
+                return isSiege ? 'ds4' : rawTile === 'fo2' ? 'fo2' : 'gr6';
             }
             if (isSiege) return 'ds3';
-            return (rawTile === 'ds3' || rawTile === 'gr7' || rawTile === 'gr3' || rawTile === 'gr6') ? rawTile : 'ds3';
+            return rawTile === 'for' ? 'gr2' : desertTile;
         }
 
         case 'ANDE': {
             if (sub === 'TUPI') {
-                return isSiege ? 'ds4' : 'gr6';
+                return isSiege ? 'ds4' : rawTile === 'fo2' ? 'fo2' : 'gr6';   // 大西洋沿岸雨林
             }
-            // 安第斯山脉（印加/穆伊斯卡/马普切）：山地黄土 ds2 与高山草地 gr3
             if (isSiege) return 'ds2';
-            return (rawTile === 'ds2' || rawTile === 'gr3' || rawTile === 'gr7' || rawTile === 'gr2') ? rawTile : 'ds2';
+            // 巴塔哥尼亚是砾石荒漠，不是沙漠
+            if (sub === 'MAPUCHE') return isAridRaw ? 'ds5' : rawTile;
+            if (sub === 'INCA') {
+                // 高原面（库斯科、的的喀喀湖）是黄草 gr7，不是砾石；高山谷地（昆卡、安达瓦伊拉斯）是草地，只有东坡马丘比丘一带才是云雾林
+                if (rawTile === 'gravel_default') return 'gr7';
+                if (rawTile === 'gr6' && lng < -73) return 'gr2';
+            }
+            // 波哥大高原湿草地、加勒比岸丛林、秘鲁海岸沙漠、阿塔卡马盐漠都照当地
+            return desertTile;
         }
 
         default:

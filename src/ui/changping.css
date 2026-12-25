@@ -1,0 +1,38 @@
+.cp-bar, .cp-stage {
+    color: #fff0d2; background: #201e18f5; font: 14px/1.5 "Microsoft YaHei", sans-serif;
+    --cp-gold: #f0ce88; --cp-rule: 1px solid #907545;
+}
+.cp-bar {
+    position: fixed; z-index: 10260; left: 50%; transform: translateX(-50%); bottom: 6vh;
+    border: var(--cp-rule); border-radius: 8px; padding: 10px 15px;
+    box-shadow: 0 6px 30px #100f0bbb; width: max-content; max-width: calc(100vw - 56px);
+}
+.cp-bar:not([hidden]), .cp-stage header, .cp-stage footer, .cp-controls {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+.cp-bar strong, .cp-stage strong {
+    color: var(--cp-gold); font: bold 19px "Noto Serif SC", SimSun, serif; letter-spacing: 1px;
+}
+.cp-phase { display: block; font-size: 12px; margin-top: 3px; }
+.cp-bar button, .cp-stage button {
+    font: inherit; cursor: pointer; padding: 6px 12px; border: var(--cp-rule);
+    background: #352d21; color: #ffedce; border-radius: 4px;
+}
+.cp-bar .cp-watch, .cp-stage .cp-back { color: #241808; background: #ebc47b; font-weight: 600; }
+.cp-bar button:hover, .cp-stage button:hover { filter: brightness(1.2); }
+.cp-stage button:disabled { opacity: .5; cursor: default; }
+.cp-stage { padding: 0; border: 0; margin: 0; inset: 0; height: 100%; width: 100%; max-height: none; max-width: none; }
+.cp-stage[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.cp-stage header, .cp-stage footer { background: #211f1a; padding: 9px 18px; border-bottom: var(--cp-rule); }
+.cp-stage footer { border: 0; border-top: var(--cp-rule); justify-content: space-between; }
+.cp-live { margin-left: auto; font-variant-numeric: tabular-nums; }
+.cp-status { font-variant-numeric: tabular-nums; color: var(--cp-gold); }
+.cp-stage .cp-field { overflow: hidden; background: #1b1c16; }
+.cp-field iframe { border: 0; width: 100%; height: 100%; display: block; }
+@media (max-width: 840px) {
+    .cp-bar, .cp-stage { font-size: 12px; }
+    .cp-bar:not([hidden]), .cp-stage header, .cp-stage footer, .cp-controls { gap: 6px; }
+    .cp-stage header, .cp-stage footer { padding: 6px 10px; }
+    .cp-stage button, .cp-bar button { padding: 5px 8px; }
+    .cp-stage .cp-teams { width: 100%; }
+}

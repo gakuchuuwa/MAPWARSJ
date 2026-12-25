@@ -20,8 +20,9 @@ export function relocateTemplateWater(
     seedBase: string,
     lat: number | undefined,
     lng: number | undefined,
+    tournament = false,
 ): any {
-    if (!mapData || !mapData.terrain || (kind !== 'river' && kind !== 'lake')) return mapData;
+    if (!mapData || !mapData.terrain || (kind !== 'river' && kind !== 'lake' && !(tournament && kind === 'sea'))) return mapData;
     const w = mapData.width, h = mapData.height;
     const terrain: number[] = Array.from(mapData.terrain as ArrayLike<number>);
     const isWaterId = (tid: number): boolean => {
@@ -58,10 +59,14 @@ export function relocateTemplateWater(
         if (speed && smp.s !== undefined) speed[k] = smp.s;
     };
 
-    // ① 抹掉模板水与沙岸
+    // ① 抹掉模板水与沙岸（同时记下原水体南北重心，供晋级赛海岸沿真实南北侧展开）
     const oldWet = new Uint8Array(w * h);
+    let oldWaterSySum = 0, oldWaterN = 0;
     for (let k = 0; k < w * h; k++) {
-        if (isWaterId(terrain[k]) || isShoreId(terrain[k])) { oldWet[k] = 1; setCell(k, landId, landS); }
+        if (isWaterId(terrain[k]) || isShoreId(terrain[k])) {
+            if (isWaterId(terrain[k])) { oldWaterSySum += k % w; oldWaterN++; }
+            oldWet[k] = 1; setCell(k, landId, landS);
+        }
     }
 
     // ② 城的尺度（地面格）与种子
@@ -92,8 +97,12 @@ export function relocateTemplateWater(
             if (rnd() < 0.5) { nx = -nx; ny = -ny; }
             how = '无河道数据，随机方向';
         }
+        // 比赛仍用本图的河宽、河曲和岸滩。河道沿出兵扇区外缘走，绕过两座山堡。
+        if (tournament) {
+            tx = 1; ty = 0; nx = 0; ny = ny < 0 ? -1 : 1;
+        }
         const baseHalf = 2.4 + rnd() * 2.2;
-        const D = cityR + 5.2 + baseHalf, AMP = 1.5, WAVE = 2 * Math.PI / (24 + rnd() * 12), PH = rnd() * Math.PI * 2;
+        const D = tournament ? cT - 6 : cityR + 5.2 + baseHalf, AMP = 1.5, WAVE = 2 * Math.PI / (24 + rnd() * 12), PH = rnd() * Math.PI * 2;
         const wFreq1 = 2 * Math.PI / (26 + rnd() * 18);
         const wAmp1 = 0.65 + rnd() * 0.55;
         const wPh1 = rnd() * Math.PI * 2;
@@ -106,16 +115,33 @@ export function relocateTemplateWater(
         field = (sx, sy) => {
             const dx = sx - cS, dy = sy - cT;
             const along = dx * tx + dy * ty, across = dx * nx + dy * ny;
-            const center = D + AMP * Math.sin(along * WAVE + PH);
+            const bend = tournament ? 0.25 * Math.max(0, Math.abs(dx) - 22) ** 1.25 : 0;
+            const center = D - bend + AMP * Math.sin(along * WAVE + PH);
             const shared = wAmp1 * Math.sin(along * wFreq1 + wPh1);
             const halfPos = Math.max(1.8, Math.min(5.5, baseHalf + shared + wAmpP * Math.sin(along * wFreqP + wPhP)));
             const halfNeg = Math.max(1.8, Math.min(5.5, baseHalf + shared + wAmpN * Math.sin(along * wFreqN + wPhN)));
             const off = across - center;
             return off >= 0 ? off - halfPos : -off - halfNeg;
         };
+    } else if (tournament && kind === 'sea') {
+        // 晋级赛海岸：沿真实海向对应的北侧或南侧外缘展开自然海湾，中段避开五批扇区、两侧在双要塞外侧退成宽阔海域。
+        const avgSy = oldWaterN > 0 ? oldWaterSySum / oldWaterN : cT;
+        const ny = Math.abs(avgSy - cT) > 3 ? (avgSy < cT ? -1 : 1) : (rnd() < 0.5 ? -1 : 1);
+        const WAVE = 2 * Math.PI / (34 + rnd() * 16), PH = rnd() * Math.PI * 2;
+        const wFreq1 = 2 * Math.PI / (17 + rnd() * 10), wPh1 = rnd() * Math.PI * 2;
+        const baseD = cT - 9.5;
+        field = (sx, sy) => {
+            const dx = sx - cS, dy = sy - cT;
+            const across = dy * ny;
+            const bay = 0.24 * Math.max(0, Math.abs(dx) - 22) ** 1.25;
+            const coast = baseD - bay + 1.8 * Math.sin(dx * WAVE + PH) + 0.85 * Math.sin(dx * wFreq1 + wPh1);
+            return coast - across;
+        };
+        how = ny < 0 ? '晋级赛北岸海湾' : '晋级赛南岸海湾';
     } else {
         const a = rnd() * Math.PI * 2, R = 6, D = cityR + 14;
-        const lx = cS + Math.cos(a) * D, ly = cT + Math.sin(a) * D;
+        const lx = tournament ? cS + (rnd() < 0.5 ? -1 : 1) * (30 + rnd() * 14) : cS + Math.cos(a) * D;
+        const ly = tournament ? cT + (rnd() < 0.5 ? -1 : 1) * (37 + rnd() * 9) : cT + Math.sin(a) * D;
         const k1 = 2 + Math.floor(rnd() * 3), p1 = rnd() * Math.PI * 2, p2 = rnd() * Math.PI * 2;
         field = (sx, sy) => {
             const dx = sx - lx, dy = sy - ly, th = Math.atan2(dy, dx);
@@ -142,7 +168,7 @@ export function relocateTemplateWater(
         const idx = oy * w + ox;
         return !oldWet[idx] && !newWet[idx];
     });
-    console.info(`[Scene13WarLayer] 🏞 ${kind === 'river' ? '河' : '湖'}已从模板东北角移到城边（${how}）`);
+    console.info(`[Scene13WarLayer] 🏞 ${kind === 'sea' ? '海岸' : kind === 'river' ? '河' : '湖'}已从模板东北角移到城边（${how}）`);
     return { ...mapData, terrain, passable: passable ?? mapData.passable, speed: speed ?? mapData.speed, objects };
 }
 
@@ -338,6 +364,12 @@ export function clampMapWaterRatio(mapData: any, maxRatio: number = 0.25): any {
  * 自适应校正战术地图水体方位，使海岸线朝向与真实地理（＝战略地图）一致。
  */
 const ORIENTED_MAP_CACHE = new WeakMap<object, Map<string, any>>();
+const SEA_ORIENTATION_TRANSFORMS = new WeakMap<object, (x: number, y: number) => [number, number]>();
+
+/** 地图以图心做了对称时，同源的地理图层也要使用这次变换。 */
+export function mapSeaOrientationTransform(mapData: object) {
+    return SEA_ORIENTATION_TRANSFORMS.get(mapData);
+}
 
 export async function adaptMapDataSeaOrientation(
     mapData: any,
@@ -464,7 +496,7 @@ export async function adaptMapDataSeaOrientation(
         return no;
     });
     console.info(`[Scene13WarLayer] 🌊 真实海向 (${ux.toFixed(2)}, ${uy.toFixed(2)})，地图水向已按「${best.name}」校正（一致度 ${bestDot.toFixed(2)}）`);
-    return finish({
+    const oriented = {
         ...mapData,
         terrain: remap(mapData.terrain),
         layer: remap(mapData.layer),
@@ -472,7 +504,9 @@ export async function adaptMapDataSeaOrientation(
         passable: remap(mapData.passable),
         speed: remap(mapData.speed),
         objects: newObjs,
-    });
+    };
+    SEA_ORIENTATION_TRANSFORMS.set(oriented, best.f);
+    return finish(oriented);
 }
 
 /**

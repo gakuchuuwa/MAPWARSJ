@@ -298,8 +298,9 @@ function main(): void {
     const hardErrorCount = duplicateProfileKeys.length
         + keyMismatches.length
         + missingProfiles.length
-        + incompleteSlots.length
         + missingSkillRefs.length;
+    // 12-14 主人令：只留当事技、本人专属技，其余槽清空，战术模式从三十六计里抽 —— 空槽不是错
+    console.log(`  六槽有空的在册将: ${incompleteSlots.length}（空槽由三十六计补，不算错）`);
     console.log('\n【硬错误】');
     const printErrors = (label: string, errors: string[]): void => {
         console.log(`  ${errors.length === 0 ? '✅' : '❌'} ${label}: ${errors.length}`);
@@ -308,7 +309,6 @@ function main(): void {
     printErrors('重复 profile 键', duplicateProfileKeys);
     printErrors('profile 键与 generalId 不同', keyMismatches);
     printErrors('在册将缺 profile', missingProfiles);
-    printErrors('在册将六槽不全', incompleteSlots);
     printErrors('六槽引用不存在技能', missingSkillRefs);
 
     console.log(hardErrorCount === 0

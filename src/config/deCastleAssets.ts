@@ -39,17 +39,10 @@ export const FACTION_CASTLE: Readonly<Record<string, string>> = {
     boootiya: 'GREEK_CASTLE_AGE3',         // 波奥蒂亚（底比斯）
     yipilusi: 'GREEK_CASTLE_AGE3',         // 伊庇鲁斯
     kelite: 'BYZA_CASTLE_AGE3',            // 克里特（拜占庭名将福卡斯收复克里特海防要塞，配拜占庭专属城堡）
-    luodesi: 'GREEK_CASTLE_AGE3',          // 多德卡尼斯（罗得岛）
-    bitiniya: 'THRACIANS_CASTLE_AGE3',     // 比提尼亚（色雷斯人在小亚建的王国）
-    gaolu_luoma: 'ROMA_CASTLE_AGE3',       // 高卢罗曼
-    disidelusi: 'ROMA_CASTLE_AGE3',        // 蒂斯德鲁斯（杰姆圆形竞技斗兽要塞城）
     // ── 不列颠凯尔特系：皮克特(苏格兰) / 盖尔(爱尔兰) / 坎布里亚(威尔士) ──
     piketai: 'CELT_CASTLE_AGE3',
-    gaer: 'CELT_CASTLE_AGE3',
     mangsite: 'CELT_CASTLE_AGE3',
-    kanbuliya: 'CELT_CASTLE_AGE3',
     // ── 北欧维京系 ──
-    nuosi: 'VIKI_CASTLE_AGE3',             // 诺斯
     weijing_york: 'VIKI_CASTLE_AGE3',      // 约维克（维京统治下的约克）
     /*
      * 🔴 [2026-08-26 更正] PURU 是一整套**南亚风格集**（45 件）：兵营是层叠飞檐的南亚建筑、
@@ -58,18 +51,16 @@ export const FACTION_CASTLE: Readonly<Record<string, string>> = {
      * 三个 _UP 是同一座堡的防御工事强化态；本作无城堡升级机制，分给南亚诸势力。
      */
     zhuluo: 'PURU_CASTLE_AGE3',                       // 朱罗（南印度·泰米尔，达罗毗荼；用 PURU 达罗毗荼本套城堡）
-    pangzha: 'PURU_CASTLE_AGE3_ATTACKUP',             // 旁遮普
+    xike: 'PURU_CASTLE_AGE3_ATTACKUP',             // 锡克帝国（旁遮普）
     kongque: 'PURU_CASTLE_AGE3_BOTHUP',               // 孔雀帝国
     mojietuo: 'PURU_CASTLE_AGE3_DEFENSEUP',           // 摩揭陀王国
     // ── 孟加拉：波罗帝国(Pala)统治孟加拉-比哈尔，都城高达(Gauda)即孟加拉古称 ──
     boluo: 'BENG_CASTLE_AGE3',             // 波罗帝国
     sumo: 'BENG_CASTLE_AGE3',              // 苏摩国（耽摩栗底，恒河三角洲）
-    varendra: 'BENG_CASTLE_AGE3',          // 伐连陀（索玛普利要塞·提婆波罗）
     luosi: 'EAST_CASTLE_AGE3',             // 罗斯（东欧风格集，DE 里罗斯就是这套）
     // ── 波斯三代：阿契美尼德有自己那张，安息/萨珊分用另两张 ──
     ailan: 'PERSIAN_CASTLE_AGE3',          // 埃兰（波斯前身，两河东南）
     aqimeinide: 'PERSIAN_CASTLE_ACHAEMENIDS_AGE3',
-    xiaofulijiya: 'PERSIAN_CASTLE_ACHAEMENIDS_AGE3', // 小弗里吉亚（达斯基利翁要塞·阿尔西提斯波斯总督）
     ansxi: 'PERS_CASTLE_AGE3',             // 安息帝国（帕提亚）
     sashan: 'PERS_CASTLE_AGE3',            // 萨珊
     // ── 突厥系 / 中亚 ──
@@ -83,28 +74,21 @@ export const FACTION_CASTLE: Readonly<Record<string, string>> = {
     baojialiya: 'BULG_CASTLE_AGE3',        // 保加利亚
     walajiyia: 'POENARI_CASTLE',           // 瓦拉几亚（波耶纳里山堡·穿刺公弗拉德三世）
     mazhaer: 'MAGY_CASTLE_AGE3',           // 匈牙利（马扎尔）
-    xiongyati: 'MAGY_CASTLE_AGE3',          // 匈雅提（马扎尔·科文城堡）
     litaowan: 'LITH_CASTLE_AGE3',          // 立陶宛
     bolan: 'POLE_CASTLE_AGE3',             // 波兰
-    piyasite: 'POLE_CASTLE_AGE3',          // 皮雅斯特（波兰·克拉科夫）
     boximiya: 'BOHE_CASTLE_AGE3',          // 波西米亚
-    qincha: 'CUMA_CASTLE_AGE3',            // 钦察（库曼）
     jinzhang: 'CUMA_CASTLE_AGE3',          // 金帐汗国（萨莱·库曼）
     xiongren: 'HUNS_CASTLE_AGE3',          // 匈人
     xiongnu: 'HUNS_CASTLE_AGE3',           // 匈奴
     // ── 西欧 ──
     donggete: 'GOTH_CASTLE_AGE3',          // 东哥特
     xigete: 'GOTH_CASTLE_AGE3',            // 西哥特
-    pelianci: 'EAST_CASTLE_AGE3',          // 条顿（拉赫修院；DE 条顿无专属城堡，用中欧风格集=罗切斯特城堡）
     danmai: 'VIKI_CASTLE_AGE3',            // 丹麦
     ruidian_si: 'VIKI_CASTLE_AGE3',        // 瑞典
-    ruidian_yota: 'VIKI_CASTLE_AGE3',      // 约塔（瑞典哥特兰）
     falanji: 'FRAN_CASTLE_AGE3',           // 法兰克
     gaolu: 'FRAN_CASTLE_AGE3',             // 法兰西（高卢）
-    bogendi: 'BURG_CASTLE_AGE3',           // 勃艮第
     bogendigongguo: 'BURG_CASTLE_AGE3',    // 勃艮第公国（蒙特罗要塞·无畏的约翰）
     xixiliwangguo: 'SICI_CASTLE_AGE3',     // 西西里王国
-    xilagu: 'SICI_CASTLE_AGE3',            // 叙拉古（在西西里）
     kasidiliya: 'SPAN_CASTLE_AGE3',        // 卡斯蒂利亚
     xibanya: 'SPAN_CASTLE_AGE3',           // 西班牙
     putaoya: 'PORT_CASTLE_AGE3',           // 葡萄牙
@@ -115,7 +99,6 @@ export const FACTION_CASTLE: Readonly<Record<string, string>> = {
     wuzhou_d: 'CHIN_CASTLE_AGE3',          // 武周（神都洛阳·汉唐华夏都城）
     // ── 三国：DE 罗马复兴带了蜀/吴/魏三张 ──
     shu: 'SHU_CASTLE_AGE3',
-    lizhou_d: 'SHU_CASTLE_AGE3',          // 蜀汉大将廖化（剑门关）
     wu: 'WU_CASTLE_AGE3',
     sunwu_d: 'WU_CASTLE_AGE3',             // 孙吴
     wei: 'WEI_CASTLE_AGE3',
@@ -127,20 +110,13 @@ export const FACTION_CASTLE: Readonly<Record<string, string>> = {
     baiji: 'KORE_CASTLE_AGE3',
     goryeo: 'KORE_CASTLE_AGE3',
     joseon: 'KORE_CASTLE_AGE3',
-    jurchen: 'JURC_CASTLE_AGE3',
-    manzhou: 'JURC_CASTLE_AGE3',
     dajin: 'JURC_CASTLE_AGE3',
-    qidan: 'KHIT_CASTLE_AGE3',
     liao_d: 'KHIT_CASTLE_AGE3',
     xingliao: 'KHIT_CASTLE_AGE3',
     menggu_d: 'MONG_CASTLE_AGE3',
     yuan_d: 'MONG_CASTLE_AGE3',
-    da_yuan: 'MONG_CASTLE_AGE3',
-    borjigin: 'MONG_CASTLE_AGE3',
     // ── 东南亚 / 南亚 ──
-    zhancheng: 'VIET_CASTLE_AGE3',         // 占城
     dayue: 'VIET_CASTLE_AGE3',             // 大越
-    jing: 'VIET_CASTLE_AGE3',              // 京族（华闾万胜王丁部领）
     champa: 'SEAS_CASTLE_AGE3',            // 占婆（美山关隘·制蓬峨）
     pagan: 'BURM_CASTLE_AGE3',             // 缅国（蒲甘）
     hantawadi: 'BURM_CASTLE_AGE3',         // 汉达瓦底
@@ -155,15 +131,12 @@ export const FACTION_CASTLE: Readonly<Record<string, string>> = {
     xiangxiong: 'TIBET_CASTLE_AGE3',       // 象雄
     ladakh: 'TIBET_CASTLE_AGE3',           // 拉达克
     supi: 'TIBET_CASTLE_AGE3',             // 苏毗
-    spurgyal: 'TIBET_CASTLE_AGE3',         // 悉补野
     tsangpa: 'TIBET_CASTLE_AGE3',          // 藏巴汗
-    gandenpozhang: 'TIBET_CASTLE_AGE3',    // 甘丹颇章
     lang_clan: 'TIBET_CASTLE_AGE3',        // 帕木竹巴/朗氏
     karmapa: 'TIBET_CASTLE_AGE3',          // 噶玛巴
     // ── 西域 ──
     gaochang: 'WESTERN_CASTLE_AGE3',       // 高昌
     qiuci: 'WESTERN_CASTLE_AGE3',          // 龟兹
-    yutian: 'WESTERN_CASTLE_AGE3',         // 于阗
     shule: 'WESTERN_CASTLE_AGE3',          // 疏勒
     yanqi: 'WESTERN_CASTLE_AGE3',          // 焉耆
     shanshan: 'WESTERN_CASTLE_AGE3',       // 鄯善
@@ -174,25 +147,16 @@ export const FACTION_CASTLE: Readonly<Record<string, string>> = {
     //    旧手绘图已删，这十家滇黔政权改挂巴蜀支系 DE 城楼（大理/乌蒙/胜境关等据点 buildingStyle 本来也是 BASHU）
     nanzhao: 'SHU_CASTLE_AGE3',            // 南诏
     dali: 'SHU_CASTLE_AGE3',               // 大理
-    baiman: 'SHU_CASTLE_AGE3',             // 白蛮（大中国/高升泰）
-    dian: 'SHU_CASTLE_AGE3',               // 滇国
     ailao: 'SHU_CASTLE_AGE3',              // 哀牢
-    mu_lijiang: 'SHU_CASTLE_AGE3',         // 丽江木氏土司
     luchuan: 'SHU_CASTLE_AGE3',            // 麓川平缅
     kunming_yi: 'SHU_CASTLE_AGE3',         // 昆明夷
-    wuman: 'SHU_CASTLE_AGE3',              // 乌蛮（乌蒙山盖聘）
-    zangke: 'SHU_CASTLE_AGE3',             // 牂牁（胜境关谢龙羽）
     // ── 岭南 ──
     // 🔴 [2026-11-10 同上] 旧手绘图 LINGNAN_CASTLE_AGE3 已删，这八家改挂江南支系 DE 城楼
     //    （番禺/冶城/阳山关等据点 buildingStyle 为 JIANGNAN；湟溪关属 HUGUANG，由据点自己的 buildingStyle 决定）
     nanyue: 'WU_CASTLE_AGE3',              // 南越国
     minyue: 'WU_CASTLE_AGE3',              // 闽越国
     nanhan: 'WU_CASTLE_AGE3',              // 南汉
-    yingzhou: 'WU_CASTLE_AGE3',            // 英州（湟溪关·南汉开国皇帝刘龑）
-    min_wang: 'WU_CASTLE_AGE3',            // 闽国
-    li_clan: 'WU_CASTLE_AGE3',             // 俚人/洗夫人
     ming_zheng: 'WU_CASTLE_AGE3',          // 明郑（台湾/金门）
-    quanzhou: 'WU_CASTLE_AGE3',            // 泉州水师
     // ── 美洲 ──
     inca: 'INCA_CASTLE_AGE3',
     maya: 'MAYA_CASTLE_AGE3',
@@ -201,19 +165,11 @@ export const FACTION_CASTLE: Readonly<Record<string, string>> = {
     tupi: 'TUPI_CASTLE_AGE3',
     mallabhum: 'BENG_CASTLE_AGE3',
     vidin_tsardom: 'BULG_CASTLE_AGE3',
-    gondarine: 'ETHI_CASTLE_AGE3',
-    valois_angouleme: 'FRAN_CASTLE_AGE3',
     samtskhe: 'GEOR_CASTLE_AGE3',
     tomara_gwalior: 'GURJ_CASTLE_AGE3',
-    tawantinsuyu: 'INCA_CASTLE_AGE3',
     qutb_shahi: 'INDI_CASTLE_AGE3',
     minangkabau: 'MALA_CASTLE_AGE3',
     tutul_xiu: 'MAYA_CASTLE_AGE3',
-    kerman_bam: 'PERS_CASTLE_AGE3',
-    lesser_poland: 'POLE_CASTLE_AGE3',
-    braganza_house: 'PORT_CASTLE_AGE3',
-    trastamara: 'SPAN_CASTLE_AGE3',
-    naxos_ancient: 'MACEDONIAN_CASTLE_AGE3',
 };
 
 /**

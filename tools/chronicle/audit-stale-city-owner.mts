@@ -18,7 +18,8 @@ const cName = new Map((CITIES_V2 as { id: string; name: string }[]).map((c) => [
 const fName = new Map(FACTIONS.map((f) => [f.id, f.name]));
 const rew = new Map<string, { y: number; f: string; ev: string }[]>();
 for (const ev of CHRONICLE_MAINLINE) {
-    const b = ev.battle!;
+    const b = ev.battle;
+    if (!b) continue;   // 主线里有不打仗的事件
     for (const c of [...(b.chronicleCity ? [b.chronicleCity] : []), ...(b.chronicleCitiesAfter ?? [])]) {
         if (!rew.has(c.cityId)) rew.set(c.cityId, []);
         rew.get(c.cityId)!.push({ y: ev.year, f: c.after, ev: ev.id });

@@ -9,6 +9,7 @@
  */
 import type { GameApp } from '../app/GameApp';
 import type { TacticalSixSet } from '../data/TacticalSkillCatalog';
+import type { ViewerTroop } from '../ui/scene13/Scene13Types';
 import { speechAnnouncer } from '../audio/SpeechAnnouncer';
 import {
     blockLiveName,
@@ -94,6 +95,39 @@ function normalizeCommand(text: string): string {
     return text.normalize('NFKC').trim().replace(/[勝敵並併敗戰選號莊閒註]/g, (c) => TRAD_TO_SIMP[c] ?? c);
 }
 
+/** 队名和助阵话里常见的繁体字，两行逐字对应 */
+const TROOP_TRAD = '國漢遼東羅馬蘭爾維亞奧齊趙韓陳劉吳衛魯寧涼閩鮮順龜茲孫貴黃贊盧納華聖騎團條薩倫達貝賽諾寶劍烏蘇滿離發幫贏勝選衝沖軍隊號鐵兒臺龍萬豐鄭馮閻張楊蔣羣貢圖門麗鶻';
+const TROOP_SIMP = '国汉辽东罗马兰尔维亚奥齐赵韩陈刘吴卫鲁宁凉闽鲜顺龟兹孙贵黄赞卢纳华圣骑团条萨伦达贝赛诺宝剑乌苏满离发帮赢胜选冲冲军队号铁儿台龙万丰郑冯阎张杨蒋群贡图门丽鹘';
+const TROOP_CHEER = /^(?:国|军|队|方|号)?[\s\p{P}]*(?:加油|冲|必胜|必赢|威武|无敌|最强|出兵|助阵|go)/iu;
+/** 队名开头认得出几个字：全名，或去掉「帝国」「汗国」这类后缀仍有两个字的简称 */
+function troopNameLen(text: string, team: string): number {
+    const core = team.replace(/(?:共和国|苏丹国|公国|王国|汗国|帝国|王朝|联盟|国)$/, '');
+    return text.startsWith(team) ? team.length : core.length > 1 && text.startsWith(core) ? core.length : 0;
+}
+/**
+ * 晋级赛弹幕给哪队出兵：认「1」「111」「1 加油」「发 1」「支持蜀汉」「蜀汉加油」。
+ * 出错要白花一个兵符、本场还不能改投，所以问句、贬义、带别的数字、拿不准的都不认。
+ */
+export function parseTroopCommand(word: string, teams: readonly [string, string]): '1' | '2' | null {
+    const text = word.replace(/:[\w-]+:/g, ' ').replace(/./gsu, c => TROOP_SIMP[TROOP_TRAD.indexOf(c)] ?? c).replace(/^["'“”‘’「」『』【】\s]+/, '');
+    if (text === '一' || text === '二') return text === '一' ? '1' : '2';
+    if (/[?吗呢谁啥怎哪几输败不没别弱菜]|什么|垃圾/.test(teams.reduce((t, name) => t.replace(name, ''), text))) return null;
+    const verb = text.match(/^我?们?(?:支持|支援|助阵|助战|助|帮|挺|站|选|投|发|给)\s*/)?.[0] ?? '', rest = text.slice(verb.length);
+    const digit = rest.match(/^([12])(?:\s*\1)*/);
+    if (digit) {
+        const tail = rest.slice(digit[0].length).replace(/\s6{2,}|6{3,}/g, '');
+        const ok = !/\d/.test(tail) && (!/\p{L}/u.test(tail) || TROOP_CHEER.test(tail) || troopNameLen(tail.trimStart(), teams[digit[1] === '1' ? 0 : 1]) > 0);
+        return ok ? digit[1] as '1' | '2' : null;
+    }
+    const [a, b] = teams.map(team => {
+        const n = troopNameLen(rest, team), after = rest.slice(n);
+        // 单字队名后面须断开，免得「支持夏天」当成助夏
+        const called = verb && !/^[发给]/.test(verb) && (n > 1 || /^[国军队朝]?(?!\p{L})/u.test(after));
+        return n && (called || TROOP_CHEER.test(after)) ? n : 0;
+    });
+    return a === b ? null : a > b ? '1' : '2';
+}
+
 /** 玩家改名竞拍口令：名 新名字 / 名 新名字 5 / 改名 新名字 10（省略积分时默认在当前最高价上 +1） */
 export function parseRenameCommand(word: string): { rawName: string; bid: number | null } | null {
     const m = word.match(/^(?:改名|名)\s*([^\d\s]+?)\s*([1-9]\d*)?$/);
@@ -134,16 +168,12 @@ function quickBattleModeOn(): boolean {
 }
 
 /**
- * 🔴 [2026-11-07 主人令「添加一个下注积分，走百家乐的模式。和释放积分分开。一局定个时间，时间内战斗不结束，算和」]
- *    下注是**第二本账**（筹码 chips），与放计用的积分（orders）完全分开：放计不能花筹码，下注不能花积分。
- *    三门下注照百家乐：押攻方（庄）1 赔 0.95、押守方（闲）1 赔 1、押和 1 赔 8；
- *    开和局时押庄/押闲的本金原数退回（百家乐的和局规则），只有押和的收 8 倍。
- */
-/**
  * 🔴 [2026-11-07 主人定·战术模式「乱入者 VS 维序者」统一积分押注]
  *    统一只用「积分」（orders）一本账：观众赢下押注的积分可直接用于战术模式放六计，或带回战略模式竞拍（选目标/封侯/立国）。
  *    不显眼展示「庄/闲/和」，界面与播报统一使用「乱入者 / 维序者 / 平局」；
  *    底层赔率沿用百家乐数学：押乱入者 1 赔 0.95、押维序者 1 赔 1、押平局 1 赔 8（平局时退还乱入者与维序者本金）。
+ * 🔴 [2026-12-22 主人令「弹幕发 2，出一队兵助阵」] 晋级赛（setDuelTeams 传入两队势力名时）不收押注、不收放计，
+ *    只用兵符出兵：1＝攻方＝画面左边那队，2＝守方。规则见 TOKEN_CAP。
  */
 export type BetSide = 'att' | 'def' | 'draw';
 export const BET_BANKER_MULT = 0.95;
@@ -153,9 +183,18 @@ export const BET_TIE_MULT = 8;
 export const BET_MAX_PER_BATTLE = 20;
 /** 每局开窗时把快输光的人（<3分）补足到 3 积分 */
 export const BET_START_CHIPS = 3;
-export const BET_NEWCOMER_CHIPS = 10;
-export const BET_CHIP_CAP = ORDER_CAP;
+/**
+ * 晋级赛兵符（与积分分开的一本账）：发 1／发 2 花一个，给那队出一队五百人。
+ * 每天第一次说话补到 TOKEN_CAP；在场每 TOKEN_PRESENCE_MS 补一个，点赞订阅也补，都到 TOKEN_CAP 为止。
+ * 出的那队赢了兵符归还，输了收走，没来得及上阵不收 ⇒ 赢了也不会变多，不通胀。
+ */
+export const TOKEN_CAP = 10;
+const TOKEN_PRESENCE_MS = 10 * 60_000;
+/** 每人每场最多出几队。🔴 [2026-12-24 主人「比的就是观众多了支持谁」] 两边各收多少队不设上限，只管一个人别顶一群人 */
+const TROOPS_PER_VIEWER = 3;
 export const BET_SIDE_NAMES: Readonly<Record<BetSide, string>> = { att: '乱入者', def: '维序者', draw: '平局' };
+/** 快速对决开战后最多再押多少秒（战斗计时含开场 9 秒列阵）；有人阵亡就提前截止 */
+export const DUEL_BET_CLOSE_SEC = 30;
 
 /** 下注口令：押1 5 / 押乱 5 / 押2 5 / 押维 5 / 押平 3（不写数目＝1） */
 export function parseBetCommand(word: string): { side: BetSide; amount: number } | null {
@@ -368,6 +407,7 @@ export interface LiveCommandRecord {
     viewer: string;
     commandType:
         | 'skill_six'
+        | 'troop'
         | 'rename'
         | 'join_choice'
         | 'bet'
@@ -412,8 +452,8 @@ export interface ViewerLedger {
     joinHighestBid?: number;
     joinLastLabel?: string;
     experimentalSupport?: ExperimentalSupportStats;
-    /** 下注筹码（第二本账，与 orders 分开）：每局开窗补足、赢下的留着 */
-    chips?: Record<string, { name: string; n: number }>;
+    /** 晋级赛兵符（第二本账，与 orders 分开）：n 含本场已出、还没分胜负的；day＝最近一次补满是哪天 */
+    chips?: Record<string, { name: string; n: number; day?: string }>;
 }
 
 export interface ViewerCastResult {
@@ -485,9 +525,19 @@ export class ViewerLive {
     private lastFreeCastAtBySide: [number, number] = [0, 0];
     /** 本页是不是即时战斗观战局（构造时看一次 URL，免得每 tick 解析） */
     private readonly duel = quickBattleModeOn();
-    // ── 下注（百家乐式，第二本账）──
-    private chips = new Map<string, { name: string; n: number }>();
-    /** 本局下注窗口是否还开着（选人画面那 30 秒开着，开战封盘） */
+    /**
+     * 晋级赛本场两队势力名（1 号＝攻方，在左；2 号＝守方，在右），由 QuickBattle 设；非晋级赛为 null。
+     * 有队名时：口令、面板、语音一律用队名，不用乱入者／维序者；只收出兵，不收押注和放计。
+     */
+    private teams: [string, string] | null = null;
+    /** 晋级赛本场观众出的兵，按报名先后；每场开窗清空 */
+    private troops: ViewerTroop[] = [];
+    /** 画面提示条上轮着亮的观众回执；until 为 0 是还没亮过 */
+    private troopNotices: { text: string; until: number }[] = [];
+    /** 晋级赛兵符（见 TOKEN_CAP） */
+    private chips = new Map<string, { name: string; n: number; day: string }>();
+    // ── 下注（用积分）──
+    /** 本局下注窗口是否还开着（战术模式：开局 9 秒列阵期；快速对决：选人画面起，到开战后第一人阵亡或满 DUEL_BET_CLOSE_SEC 秒） */
     private betOpen = false;
     /** 本局三门的注额合计，仅用于播报与面板 */
     private betStakes: [number, number, number] = [0, 0, 0];
@@ -623,6 +673,17 @@ export class ViewerLive {
             this.onPayment(id, name, PRICE_PER_CAST, '测试打赏');
         }
 
+        // 晋级赛只收出兵：发 1／发 2 或给队伍加油就出一队兵，不收押注和放计
+        if (this.teams) {
+            this.topUpTokens(id, name);
+            const choice = parseTroopCommand(word, this.teams);
+            if (choice) return this.handleTroop(id, name, choice, eventId, pubMs);
+            if (word === '兵符' || word === '积分' || word === '查分') return this.tellTroop(`${name} 还有 ${this.tokensLeft(id)} 个兵符`);
+            if (SIX_BY_WORD[word] || SIX_BY_WORD[word.match(/^[12]\s*(\S+)$/)?.[1] ?? ''] || /^(?:押|下注|买)/.test(word)) {
+                return this.tellTroop(`${name}：这里不放计、不押分，${this.campHint()}`);
+            }
+        }
+
         // 0. 查自己的积分（统一只用积分一本账）
         if (word === '积分' || word === '查分') {
             this.notifyViewerVoice(id, `${name}，你现有${acc.n}积分`);
@@ -635,8 +696,9 @@ export class ViewerLive {
             return this.handleBetCommand(id, name, betCmd.side, betCmd.amount, eventId, pubMs);
         }
         if (/^(?:押|下注|买)\s*\S*$/.test(word)) {
+            const c1 = this.campLabel('1'), c2 = this.campLabel('2');
             this.notifyViewerVoice(id, `${name}，押注写法「押1 5」「押2 5」「押平 2」`);
-            return this.note(`${name}：押注写法「押1 5」（乱入者）/「押2 5」（维序者）/「押平 2」（单场上限 ${BET_MAX_PER_BATTLE} 分）`);
+            return this.note(`${name}：押注写法「押1 5」（${c1}）/「押2 5」（${c2}）/「押平 2」（单场上限 ${BET_MAX_PER_BATTLE} 分）`);
         }
 
         // 🔴 [2026-11-13 主人令] 历史推演只受理战术放计（可定输赢，不改势力走势）；其余控将口令只在乱斗受理
@@ -679,7 +741,7 @@ export class ViewerLive {
         } else if (/^(?:投|选)?\s*(1|2|乱入者|乱入|乱|维序者|维序|维)$/.test(word)) {
             const choice: '1' | '2' = /^(?:投|选)?\s*(?:1|乱)/.test(word) ? '1' : '2';
             this.setViewerCampChoice(id, choice);
-            const repLabel = choice === '1' ? '乱入者' : '维序者';
+            const repLabel = this.campLabel(choice);
             // 打仗时：加入阵营的同时随机放一计（积分不够、排队等都交给 request 照常处理）
             if (this.battleOn() && !meta?.staleForBattle) {
                 const randWord = SIX_WORDS[Math.floor(Math.random() * SIX_WORDS.length)];
@@ -848,7 +910,7 @@ export class ViewerLive {
         if (nextMilestone <= this.viewerPeakMilestone || nextMilestone <= 0) return;
         this.viewerPeakMilestone = nextMilestone;
         const k = this.grantPresent(1);
-        this.note(`本场在线人数突破 ${nextMilestone}（新高 ${total}）！在场 ${k} 人各 +1 积分`);
+        this.note(`本场在线人数突破 ${nextMilestone}（新高 ${total}）！在场 ${k} 人各 +1 ${this.pointName()}`);
     }
 
     public onLikeTotal(total: number): void {
@@ -870,8 +932,8 @@ export class ViewerLive {
         this.subMax = total;
         const each = Math.min(d, GOAL_BONUS_MAX) * SUB_BONUS;
         const k = this.grantPresent(each);
-        this.note(`订阅涨到 ${total}！在场 ${k} 人各 +${each} 积分`);
-        speechAnnouncer.announceViewerThanks(`感谢新入营的将士，在场每人加${CN_NUM[each] ?? each}积分`);
+        this.note(`订阅涨到 ${total}！在场 ${k} 人各 +${each} ${this.pointName()}`);
+        speechAnnouncer.announceViewerThanks(`感谢新入营的将士，在场每人加${CN_NUM[each] ?? each}${this.teams ? '个兵符' : '积分'}`);
     }
 
     public resetGoals(): void {
@@ -1004,11 +1066,14 @@ export class ViewerLive {
             coerceCandidates: { index: number; factionId: string; factionName: string; cities: number; troops: number }[];
             activePool: { factionName: string; totalPoints: number; targetPoints: number } | null;
         };
-        /** 战术模式 9 秒选阵/押注状态（乱入者 VS 维序者 / 平局） */
+        /** 战术模式 9 秒选阵/押注状态（乱入者 VS 维序者 / 平局）；teams＝晋级赛两队势力名（有它就不设押平） */
         bet: {
             open: boolean;
             remainSec: number;
             stakes: [number, number, number];
+            teams: [string, string] | null;
+            /** 晋级赛两边本场各出了几队观众兵 */
+            troops: [number, number];
         };
         _marshalDummy?: {
             _unused?: number;
@@ -1136,6 +1201,8 @@ export class ViewerLive {
                 open: this.betOpen,
                 remainSec: deployRem,
                 stakes: [...this.betStakes] as [number, number, number],
+                teams: this.teams ? [this.teams[0], this.teams[1]] : null,
+                troops: this.troopCounts(),
             },
             _marshalDummy: {
                 _unused: 0,
@@ -1150,9 +1217,10 @@ export class ViewerLive {
     private greetFirstJoin(uid: string, name: string, choice: '1' | '2', sixWord?: string): void {
         if (this.greetedThisSession.has(uid)) return;
         this.greetedThisSession.add(uid);
-        const camp = choice === '1' ? '乱入者' : '维序者';
+        const camp = this.campLabel(choice);
+        const join = this.teams ? '助阵' : '加入';
         const plot = sixWord ? SIX_FULL_NAME[sixWord.slice(0, 1)] : undefined;
-        speechAnnouncer.announceViewerNotice(plot ? `欢迎${name}加入${camp}，施展${plot}` : `欢迎${name}加入${camp}`);
+        speechAnnouncer.announceViewerNotice(plot ? `欢迎${name}${join}${camp}，施展${plot}` : `欢迎${name}${join}${camp}`);
     }
 
     private notifyViewerVoice(uid: string, text: string, force = false): void {
@@ -2471,10 +2539,30 @@ export class ViewerLive {
         const pSide: 0 | 1 = this.playerSideInBattle() ?? 0;
         return choice === '1' ? pSide : ((1 - pSide) as 0 | 1);
     }
-    /** 本场战术模式的 0(攻方) / 1(守方) 对应的是乱入者还是维序者 */
+    /** 本场战术模式的 0(攻方) / 1(守方) 对应的是乱入者还是维序者（晋级赛为两队势力名） */
     private repNameOfSide(side: 0 | 1): string {
         const pSide: 0 | 1 = this.playerSideInBattle() ?? 0;
-        return side === pSide ? '乱入者' : '维序者';
+        return this.campLabel(side === pSide ? '1' : '2');
+    }
+    /** 阵营名：晋级赛用本场两队势力名，其余用乱入者／维序者 */
+    private campLabel(choice: '1' | '2'): string {
+        if (this.teams) return this.teams[choice === '1' ? 0 : 1];
+        return choice === '1' ? '乱入者' : '维序者';
+    }
+    private betLabel(side: BetSide): string {
+        if (this.teams && side !== 'draw') return this.teams[side === 'att' ? 0 : 1];
+        return BET_SIDE_NAMES[side];
+    }
+    /** 晋级赛把下一场两队势力名交过来；离开晋级赛或打完冠军传 null */
+    public setDuelTeams(names: readonly [string, string] | null): void {
+        const next: [string, string] | null = names ? [names[0], names[1]] : null;
+        if (next?.[0] === this.teams?.[0] && next?.[1] === this.teams?.[1]) return;
+        this.teams = next;
+        this.resetTroops();
+    }
+    /** 新观众进场念的一句口令 */
+    public campHint(): string {
+        return this.teams ? `发 1 给${this.teams[0]}出兵，发 2 给${this.teams[1]}出兵` : '发 1 加入乱入者，发 2 加入维序者';
     }
     private playerSixBlockReason(_six: TacticalSixSet): string | null {
         if (!this.battleOn()) return '现在没在打仗，等下一仗';
@@ -2513,7 +2601,7 @@ export class ViewerLive {
         this.lastChatEarnAt.set(id, Date.now());
         const bonus = isNew ? NEWCOMER_BONUS : RETURN_BONUS;
         this.addGift(id, name, bonus);   // 礼包不计每日上限：新人进门就能玩
-        this.note(isNew ? `欢迎 ${name} 入营，送 ${bonus} 积分` : `${name} 今日回营，送 ${bonus} 积分`);
+        if (!this.teams) this.note(isNew ? `欢迎 ${name} 入营，送 ${bonus} 积分` : `${name} 今日回营，送 ${bonus} 积分`);
         this.save();
     }
     /** 礼包加分：绕开每日上限（首次来 / 每天回来），但库存照样封在 ORDER_CAP */
@@ -2522,17 +2610,18 @@ export class ViewerLive {
         const before = a.n;
         a.n = Math.max(a.n, Math.min(ORDER_CAP, a.n + n));
         a.lastEarn = Date.now();
-        if (before < ORDERS_PER_CAST && a.n >= ORDERS_PER_CAST) this.note(`${name} 有 ${a.n} 积分，可以放计了`);
+        if (!this.teams && before < ORDERS_PER_CAST && a.n >= ORDERS_PER_CAST) this.note(`${name} 有 ${a.n} 积分，可以放计了`);
         this.fulfillWanted(id, name);
     }
     /** 在场发分：每 PRESENCE_PAY_MS 一次，只在唯一记账页发（别的页面拿到的是账本副本） */
     private payPresence(): void {
         const now = Date.now();
-        if (now - this.lastPresencePayAt < PRESENCE_PAY_MS) return;
+        const gap = this.teams ? TOKEN_PRESENCE_MS : PRESENCE_PAY_MS;
+        if (now - this.lastPresencePayAt < gap) return;
         this.lastPresencePayAt = now;
         if (!this.isAccountingPage() || this.presentIds().length === 0) return;
         const k = this.grantPresent(PRESENCE_PAY);
-        this.note(`在场 ${k} 人各 +${PRESENCE_PAY} 积分（每 ${PRESENCE_PAY_MS / 60_000} 分钟）`);
+        this.note(`在场 ${k} 人各 +${PRESENCE_PAY} ${this.pointName()}（每 ${gap / 60_000} 分钟）`);
     }
     /**
      * 观众所属阵营（持久化在 `this.sides`：1＝乱入者，0 或未设置＝维序者）：
@@ -2546,12 +2635,125 @@ export class ViewerLive {
         this.save();
     }
 
+    // ── 晋级赛出兵 ──
+    private pointName(): string { return this.teams ? '兵符' : '积分'; }
+    private tokenAcct(id: string, name: string): { name: string; n: number; day: string } {
+        let c = this.chips.get(id);
+        if (!c) this.chips.set(id, c = { name, n: 0, day: '' });
+        c.name = name;
+        return c;
+    }
+    /** 每天第一次说话：不够 TOKEN_CAP 的补到 TOKEN_CAP，不累加 */
+    private topUpTokens(id: string, name: string): void {
+        const c = this.tokenAcct(id, name), t = this.today();
+        if (c.day === t) return;
+        c.day = t;
+        c.n = TOKEN_CAP;
+        this.note(`${name} 领到 ${TOKEN_CAP} 个兵符，${this.campHint()}`);
+        this.save();
+    }
+    private addTokens(id: string, name: string, n: number): void {
+        const c = this.tokenAcct(id, name);
+        c.n = Math.min(TOKEN_CAP, c.n + n);
+    }
+    /** 手上还能用的兵符＝总数减去本场已经出的 */
+    private tokensLeft(id: string): number {
+        return Math.max(0, (this.chips.get(id)?.n ?? 0) - this.troops.filter(t => t.uid === id).length);
+    }
+    private troopCounts(): [number, number] {
+        const n: [number, number] = [0, 0];
+        for (const t of this.troops) n[t.side]++;
+        return n;
+    }
+    private resetTroops(): void {
+        this.troops = [];
+    }
+    /** 弹幕收得到吗。本页模拟的弹幕也算 */
+    public chatOn(): boolean {
+        return this.platformStatus.includes('已连接') || this.troops.length > 0 || this.troopNotices.length > 0;
+    }
+    /** 本方还没上阵的，按报名先后 */
+    private troopsWaiting(side: 0 | 1): ViewerTroop[] {
+        return this.troops.filter(t => t.side === side && !t.deployed);
+    }
+    /** 大厅和战场上的观众提示条用；不是晋级赛返回 null */
+    public troopBoard(): { names: [string, string]; counts: [number, number]; notice: string } | null {
+        if (!this.teams) return null;
+        const now = Date.now();
+        while (this.troopNotices[0]?.until && this.troopNotices[0].until <= now) this.troopNotices.shift();
+        const top = this.troopNotices[0];
+        if (top && !top.until) top.until = now + (this.troopNotices.length > 1 ? 2500 : 6000);
+        return { names: [this.teams[0], this.teams[1]], counts: this.troopCounts(), notice: top?.text ?? '' };
+    }
+    /** 回执除了进底栏，也在画面提示条上亮一下，发弹幕的人看得见 */
+    private tellTroop(text: string): string {
+        this.troopNotices.push({ text, until: 0 });
+        if (this.troopNotices.length > 6) this.troopNotices.shift();
+        return this.note(text);
+    }
+
+    private handleTroop(id: string, name: string, choice: '1' | '2', eventId: string, pubMs: number): string {
+        const side: 0 | 1 = choice === '1' ? 0 : 1;
+        const team = this.campLabel(choice), now = Date.now();
+        const mine = this.troops.filter(t => t.uid === id), battle = this.app.scene13War?.getTournamentLive?.();
+        const why = this.lastBattleEndedAtMs > 0 && pubMs < this.lastBattleEndedAtMs ? '上一场已经打完，这一场请重新发'
+            : battle?.over ? '这一场刚打完，等下一场再发'
+            : mine.some(t => t.side !== side) ? `本场已经给${this.campLabel(choice === '1' ? '2' : '1')}出过兵，不能两边都出`
+                : mine.length >= TROOPS_PER_VIEWER ? `每人每场最多出 ${TROOPS_PER_VIEWER} 队`
+                    : this.tokensLeft(id) <= 0 ? '兵符用完了，在场每 10 分钟补一个' : '';
+        if (why) {
+            this.recordCmd(eventId, id, name, 'troop', team, 1, pubMs, now, 'rejected', why);
+            return this.tellTroop(`${name}：${why}`);
+        }
+        const ahead = this.troopsWaiting(side).length;
+        const when = !battle ? '开战就上阵' : ahead ? `前面还有 ${ahead} 队，依次上阵` : '即刻上阵';
+        this.troops.push({ uid: id, viewer: name, side, deployed: false, kills: 0 });
+        this.recordCmd(eventId, id, name, 'troop', team, 1, pubMs, now, 'queued');
+        this.greetFirstJoin(id, name, choice);
+        return this.tellTroop(`${name} 领兵五百助${team}，${when}，还剩 ${this.tokensLeft(id)} 个兵符`);
+    }
+
+    /** 战场来领观众兵：站得下几队领几队，领走就算上阵 */
+    private takeTroops(side: 0 | 1, max: number): ViewerTroop[] {
+        const go = this.troopsWaiting(side).slice(0, max);
+        for (const t of go) t.deployed = true;
+        if (go.length && this.teams) this.note(`${go.slice(0, 3).map(t => t.viewer).join('、')}${go.length > 3 ? ` 等 ${go.length} 队` : ''} 的兵已为【${this.teams[side]}】上阵`);
+        return go;
+    }
+
+    /** 分出胜负：输的那队收走已上阵的兵符；赢的、没上阵的、重赛的都还在手上 */
+    private settleTroops(winner: 0 | 1 | null): void {
+        const out = this.troops.filter(t => t.deployed);
+        if (winner !== null) {
+            for (const t of out) {
+                if (t.side === winner) continue;
+                const c = this.tokenAcct(t.uid, t.viewer);
+                c.n = Math.max(0, c.n - 1);
+            }
+        }
+        if (out.length && this.teams) {
+            const best = out.reduce((a, b) => (b.kills > a.kills ? b : a));
+            this.tellTroop((winner === null ? '本场重赛，兵符全部归还' : `${this.teams[winner]}胜，助阵的兵符归还`)
+                + (best.kills > 0 ? `，${best.viewer} 的兵斩敌最多，${best.kills} 人` : ''));
+        }
+        this.resetTroops();
+        this.save();
+    }
+
     // ── 押注（统一只用「积分」orders 一本账：乱入者 VS 维序者 / 平局） ──
     /**
      * 每局开窗（进入战术模式开场 9 秒选阵/押注窗口，或快速对决选人期）：清掉上一局注单。
      * 🔴 [2026-11-07 主人定·统一积分一本账] 只给在场积分不足 3 分的人保底补足到 3 积分，有余粮的老观众不补，杜绝刷分通胀。
      */
     public beginBetRound(): void {
+        if (this.teams) {
+            this.betOpen = false;
+            this.resetTroops();
+            const w = this.app.scene13War;
+            if (w) w.viewerTroopSource = { waiting: f => this.troopsWaiting(f).length, take: (f, max) => this.takeTroops(f, max) };
+            this.note(`⚔️ ${this.teams[0]} VS ${this.teams[1]}（${this.campHint()}）`);
+            return;
+        }
         this.betOpen = true;
         this.betStakes = [0, 0, 0];
         this.bets.clear();
@@ -2562,33 +2764,41 @@ export class ViewerLive {
             }
         }
         this.save();
-        this.note(`⚔️ 乱入者 VS 维序者（发「1」助乱入者、「2」助维序者，每发一次随机放一计；9秒押注：发「押1 分」「押2 分」「押平 分」）`);
+        const c1 = this.campLabel('1'), c2 = this.campLabel('2');
+        this.note(`⚔️ ${c1} VS ${c2}（发「1」助${c1}、「2」助${c2}，每发一次随机放一计；${this.duel ? '押注到开战见血为止' : '9秒押注'}：发「押1 分」「押2 分」「押平 分」）`);
     }
 
-    /** 9 秒倒计时结束，开战封盘：之后不再接注，进入交战放计阶段 */
+    /** 封盘（战术模式 9 秒列阵结束；快速对决见 tick）：之后不再接注，进入交战放计阶段 */
     public sealBetRound(): void {
         if (!this.betOpen) return;
         this.betOpen = false;
         const [a, d, t] = this.betStakes;
         this.save();
         if (a + d + t <= 0) return;
-        this.note(`押注截止：乱入者 ${a} / 维序者 ${d} / 平局 ${t} 积分，发「1」「2」或六字（攻 胜 敌 混 并 败）放计助阵！`);
-        speechAnnouncer.announceViewerNotice(`押注截止，乱入者${a}分，维序者${d}分，平局${t}分`);
+        const c1 = this.campLabel('1'), c2 = this.campLabel('2');
+        this.note(`押注截止：${c1} ${a} / ${c2} ${d} / 平局 ${t} 积分，发「1」「2」或六字（攻 胜 敌 混 并 败）放计助阵！`);
+        speechAnnouncer.announceViewerNotice(`押注截止，${c1}${a}分，${c2}${d}分，平局${t}分`);
     }
 
     /** 下注窗口是否开着（面板用） */
     public isBetOpen(): boolean { return this.betOpen; }
     public getBetStakes(): [number, number, number] { return [...this.betStakes] as [number, number, number]; }
+    /** 即时战斗大厅押注条用：下注开着时给两边名字与注额；没开返回 null */
+    public betBoard(): { names: [string, string]; stakes: [number, number, number] } | null {
+        if (!this.betOpen) return null;
+        return { names: [this.campLabel('1'), this.campLabel('2')], stakes: this.getBetStakes() };
+    }
 
     private handleBetCommand(
         id: string, name: string, side: BetSide, amount: number, eventId: string, pubMs: number,
     ): string {
         const now = Date.now();
-        const sideName = BET_SIDE_NAMES[side];
+        const sideName = this.betLabel(side);
+        const closedWhen = this.duel ? '本场' : '开局9秒';
         if (!this.betOpen) {
             this.recordCmd(eventId, id, name, 'bet', `${sideName}${amount}`, amount, pubMs, now, 'rejected', '已封盘');
-            this.notifyViewerVoice(id, `${name}，开局9秒押注已截止，请发六字放计或等下一仗`);
-            return this.note(`${name}：开局9秒押注已截止，当前可发 攻 胜 敌 混 并 败（1分）助阵`);
+            this.notifyViewerVoice(id, `${name}，${closedWhen}押注已截止，请发六字放计或等下一仗`);
+            return this.note(`${name}：${closedWhen}押注已截止，当前可发 攻 胜 敌 混 并 败（1分）助阵`);
         }
         const list = this.bets.get(id) ?? [];
         const myStaked = list.reduce((sum, b) => sum + b.amount, 0);
@@ -2604,8 +2814,7 @@ export class ViewerLive {
             this.notifyViewerVoice(id, `${name}，可用积分${avail}，不够押${amount}分`);
             return this.note(`${name}：押【${sideName}】需 ${amount} 积分，现有可用 ${avail} 积分`);
         }
-        if (side === 'att') this.sides.set(id, 1);
-        else if (side === 'def') this.sides.set(id, 0);
+        if (side !== 'draw') this.setViewerCampChoice(id, side === 'att' ? '1' : '2');
         a.n -= amount;
         list.push({ name, side, amount });
         this.bets.set(id, list);
@@ -2640,6 +2849,10 @@ export class ViewerLive {
      * 平局时：押乱入者与押维序者的本金全额退回，押平局按 1 赔 8 派彩（含退本金）。
      */
     public settleBetRound(result: BetSide): void {
+        if (this.teams) {
+            this.settleTroops(result === 'att' ? 0 : result === 'def' ? 1 : null);
+            return;
+        }
         const stakes = this.betStakes[0] + this.betStakes[1] + this.betStakes[2];
         let winners = 0;
         let payout = 0;
@@ -2660,18 +2873,21 @@ export class ViewerLive {
             winners++;
             payout += back;
         }
-        const label = BET_SIDE_NAMES[result];
+        const label = this.betLabel(result);
         this.bets.clear();
         this.betStakes = [0, 0, 0];
         this.betOpen = false;
         this.save();
         if (stakes <= 0) return;
         this.note(`战局揭晓【${label}】：${winners} 人中注，共赢回 ${payout} 积分`);
-        speechAnnouncer.announceViewerNotice(`战局揭晓，${label}获胜，${winners}人赢得积分`);
+        speechAnnouncer.announceViewerNotice(result === 'draw'
+            ? `战局揭晓，双方战平，${winners}人赢得积分`
+            : `战局揭晓，${label}获胜，${winners}人赢得积分`);
     }
 
     /** 这一局中途退出未分胜负：注单原数退回积分，不算输赢 */
     public refundBetRound(): void {
+        this.resetTroops();   // 没分胜负：兵符一个不收
         let back = 0;
         for (const [id, list] of this.bets) {
             const total = list.reduce((s, b) => s + b.amount, 0);
@@ -2714,7 +2930,10 @@ export class ViewerLive {
     }
     private grantPresent(n: number): number {
         const ids = this.presentIds();
-        for (const [id, name] of ids) this.addOrders(id, name, n, true);
+        for (const [id, name] of ids) {
+            if (this.teams) this.addTokens(id, name, n);
+            else this.addOrders(id, name, n, true);
+        }
         this.save();
         return ids.length;
     }
@@ -2735,12 +2954,12 @@ export class ViewerLive {
         if (fires <= 0) return;
         const each = Math.min(fires, GOAL_BONUS_MAX);
         const k = this.grantPresent(each);
-        this.note(`点赞新增 ${step} 个！在场 ${k} 人各 +${each} 积分`);
+        this.note(`点赞新增 ${step} 个！在场 ${k} 人各 +${each} ${this.pointName()}`);
     }
 
     private fulfillWanted(id: string, name: string): void {
         const word = this.wanted.get(id);
-        if (!word || !this.battleOn()) return;
+        if (!word || this.teams || !this.battleOn()) return;
         if (this.playerSixBlockReason(SIX_BY_WORD[word]) || !this.canAffordSix(id)) return;
         this.wanted.delete(id);
         this.request(id, name, word, `wanted:${++this.commandSeq}`, Date.now());
@@ -2760,7 +2979,7 @@ export class ViewerLive {
         const choice = this.viewerCampChoice(id);
         if (unsubscribed) this.sides.set(id, 0);
         const side: 0 | 1 = this.repSideOfChoice(choice);
-        const repLabel = choice === '1' ? '乱入者' : '维序者';
+        const repLabel = this.campLabel(choice);
         const a = this.acct(id, name);
         const avail = a.n - this.reservedOrders(id);
         if (unsubscribed) this.notifyViewerVoice(id, `${name}，默认属维序者，发 投1 可成为乱入者`);
@@ -2826,13 +3045,18 @@ export class ViewerLive {
         if (!this.duel && this.betOpen && (this.war()?.getDeployRemainingSec?.() ?? 0) <= 0) {
             this.sealBetRound();
         }
+        // 快速对决：选人画面就开盘，开战后到第一个人阵亡或开战满 DUEL_BET_CLOSE_SEC 秒才封盘——直播画面比现场慢十几秒，开战即封等于观众看不到押注窗口
+        if (this.duel && this.betOpen) {
+            const s = this.war()?.getBetCloseInfo?.();
+            if (!s || s.blooded || s.sec >= DUEL_BET_CLOSE_SEC) this.sealBetRound();
+        }
         this.tickCastQueue();
     }
     /**
      * 六计队列出队（乱入者与维序者两边各排各的队、各自 2 秒一计）。
      */
     private tickCastQueue(): void {
-        if (this.queue.length === 0) return;
+        if (this.teams || this.queue.length === 0) return;   // 晋级赛不放计：别的模式留下的排队收场时照退
         const lanes: (0 | 1)[] = [0, 1];
         for (const lane of lanes) {
             const idx = this.queue.findIndex((q) => q.side === lane);
@@ -2893,7 +3117,7 @@ export class ViewerLive {
         this.wanted.clear();
         // 🔴 [2026-11-07 主人令「不要通胀」] 战术战奖励加了 10 分钟冷却：
         //    即时战斗每局 3～5 分钟，原来「每局结束在场各 +1」＝每局白送一分，一天能送出几百。
-        if (foughtMs >= TACTICAL_BATTLE_REWARD_MIN_MS && this.isAccountingPage()
+        if (!this.teams && foughtMs >= TACTICAL_BATTLE_REWARD_MIN_MS && this.isAccountingPage()
             && now - this.lastTacticalRewardAt >= TACTICAL_REWARD_GAP_MS) {
             this.lastTacticalRewardAt = now;
             const k = this.grantPresent(1);
@@ -2964,8 +3188,8 @@ export class ViewerLive {
             joinLastLabel: this.joinLastLabel,
             experimentalSupport: { ...this.experimentalSupport },
             chips: Object.fromEntries([...this.chips]
-                .filter(([, c]) => c.n > 0)
-                .map(([id, c]) => [id, { name: c.name, n: c.n }])),
+                .filter(([, c]) => c.n > 0 || c.day)
+                .map(([id, c]) => [id, { name: c.name, n: c.n, day: c.day }])),
         };
     }
 
@@ -3055,12 +3279,13 @@ export class ViewerLive {
             Array.isArray(x) && typeof x[0] === 'string' && typeof x[1] === 'string'
             && !!SIX_BY_WORD[x[1]],
         ));
-        // 下注筹码（第二本账）：跨页/刷新保留；注单只在本局有效，不进账本
+        // 兵符：跨页/刷新保留；本场出的兵不进账本（n 本来就含它们，刷新等于原数还）
         this.chips.clear();
         for (const [id, c] of Object.entries(ledger.chips ?? {})) {
             const n = Number(c?.n);
-            if (Number.isFinite(n) && n > 0) {
-                this.chips.set(id, { name: String(c?.name || '观众'), n: Math.min(BET_CHIP_CAP, Math.floor(n)) });
+            const day = typeof c?.day === 'string' ? c.day : '';
+            if (Number.isFinite(n) && (n > 0 || day)) {
+                this.chips.set(id, { name: String(c?.name || '观众'), n: Math.min(TOKEN_CAP, Math.max(0, Math.floor(n))), day });
             }
         }
         const topRename = this.renameHistory[this.renameHistory.length - 1];

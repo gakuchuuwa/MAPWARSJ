@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-const c=JSON.parse(fs.readFileSync('C:\\MAPWARSJ\\tools\\chronicle\\audit\\cities_year.json','utf8'));
+const c=JSON.parse(fs.readFileSync('D:\\MAPWARSJ\\tools\\chronicle\\audit\\cities_year.json','utf8'));
 const ids=['city_samos','city_qingtang','city_linhuang','city_nishabuer','city_dabulishi','city_junshitandingbao','city_aidiernei','city_karakorum','city_xuchang','city_nanyang','city_fanyang','city_liaoyang','city_pengcheng','city_jiankang','city_jinling','city_linzi','city_beijing','city_changan','city_luoyang','city_huixian','city_ziwu','city_fengtian','city_lingzhou','city_songzhou','city_fusicheng','city_woluduocheng','city_kaesong','city_kuaiji','city_wuchang','city_shangdu','city_taiyuan','city_merv','city_ailiwen','city_belgrade','city_dyrrachium','city_madras','city_guayaquil','city_tenochtitlan','city_honolulu','city_fuzhou','city_zhuluo','city_qingjingsi','city_chengdu','city_dajianlu','city_hamiwei','city_eyangling','city_ledou','city_miletus','city_lycia','city_susa','city_babilun','city_hamadan','city_tianshui','city_xingtai','city_anyang','city_jicheng','city_pingguo','city_jiasa','city_mansoura','city_yangzhou','city_huaiyin'];
 for(const id of ids){ const v=c[id]; console.log(id.padEnd(26), v? v.name+' ('+v.lat+','+v.lng+')' : '—— 不存在'); }
 // 中文名查询

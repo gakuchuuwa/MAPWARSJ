@@ -888,6 +888,8 @@ export function populateDeCampaignObjects(
         // 7. 其它城内/营地建筑（城镇中心、兵营、靶场、马厩、攻城厂、市场、修道院、大学、奇观、民居、蒙古包、军帐、哨站）
         const bldInfo = classifyDeBuilding(uid, unitCode);
         if (bldInfo) {
+            // 战术奇观由真实据点挂靠决定，原图通用奇观不登记为作战建筑。
+            if (bldInfo.kind === 'WONDER') continue;
             markDeCampaignSpriteHighPriority(spriteKey);
             layer.ensureNatureAsset(assetKey);
             const bldSp: DecorSprite = {
@@ -897,7 +899,7 @@ export function populateDeCampaignObjects(
                 y: pos.y,
                 flip: false,
                 layer: 'world',
-                z: bldInfo.kind === 'WONDER' ? 2 : 1,
+                z: 1,
                 obstructionContactSec: 0,
                 obstructionTouched: false,
                 obstructionDisabled: true,

@@ -30,13 +30,6 @@ export const SPRITE_PATHS = {
         'seljuq_sangjiaer': '/assets/CENTRAL_ASIA/seljuq_sangjiaer.webp',
         'zaoyang_d_menggong': '/assets/CENTRAL/zaoyang_d_menggong.webp',
     },
-    PHALANX: {
-        FLAG: {
-            POLE: '/SUCAI/S10QZ/1-1.png',
-            BODY: '/SUCAI/S10QZ/7-1.png', // 
-            TEXT: '/SUCAI/S10QZ/59-1.png', // 59-1 Text
-        }
-    },
     // [NEW] Granular Unit Asset Configuration
     // Allows defining sprites for specific unit types (e.g. 'huaxia_infantry', 'roman_legion')
     UNIT_ASSETS: {

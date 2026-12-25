@@ -732,7 +732,11 @@ export class Army implements IBattleUnit {
 
     private debugFrameCount: number = 0;
 
+    public worldSimEventId?: string;
+
     public update(deltaTime: number): void {
+        // 事件军团由世界时钟按本帧实际行军秒数推进，避免重复计步。
+        if (this.worldSimEventId) return;
         if (this.isDestroyed) return;
 
         // 开局集结期：全军在都城列阵待命，不移动（见 DeployGate）。
@@ -818,6 +822,16 @@ export class Army implements IBattleUnit {
             return;
         }
 
+        this.advancePath(moveDist);
+    }
+
+    public advanceWorldMarch(seconds: number, finish: boolean): void {
+        if (this.hasArrived || seconds <= 0) return;
+        this.lastPosition = { lat: this.position.lat, lng: this.position.lng };
+        this.advancePath(seconds * PLAYER_SPEED_TIERS.UNIFIED_MARCH_SPEED + (finish ? 1e-9 : 0));
+    }
+
+    private advancePath(moveDist: number): void {
         let remainingDist = moveDist;
 
         // [VECTOR MOVEMENT] Consume path points until distance exhausted
@@ -842,6 +856,7 @@ export class Army implements IBattleUnit {
                     this.destination = this.pathQueue.shift()!;
                 } else {
                     // Path finished!
+                    this.syncSpatialRegistry();
                     this.hasArrived = true;
                     this.updateMarkerPosition();
 

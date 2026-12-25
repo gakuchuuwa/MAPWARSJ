@@ -1,4 +1,5 @@
 import L from 'leaflet';
+import { STRATEGIC_MAX_ZOOM } from '../config/StrategicView';
 import { perfDoctor } from '../debug/PerfDoctor';
 import { audioManager, type SoundKey } from '../audio/AudioManager';
 import { LandSeaSystem } from '../world/land-sea/LandSeaSystem';
@@ -27,10 +28,9 @@ import {
  */
 const PANE = 'weatherPane';
 const MIN_ZOOM = 6;
-const MAX_ZOOM = 12;
 const FRAME_MS = 1000 / 30;
-const FADE_IN_MS = 3_200;
-const FADE_OUT_MS = 3_800;
+const FADE_IN_MS = 4_000;
+const FADE_OUT_MS = 5_000;
 /** 🔴 [2026-11-04 主人令「一次按一分钟，然后停5分钟」] 一团天气结束后晴多久才来下一团：5 分钟 ± 40 秒（真实秒）。
  *  原为「上一团生成后 32~44 秒」，而一团本身就下 24~48 秒 ⇒ 约八成时间都有天气、一段接一段。 */
 const WEATHER_GAP_MS = 300_000;
@@ -51,6 +51,7 @@ interface WeatherCell {
     vLng: number;
     windAngle: number;
     spawnedAt: number;
+    fadeInMs?: number;
     expiresAt: number;
     nextLightningAt: number;
     lightningEndAt: number;
@@ -301,9 +302,9 @@ export class WeatherLayer extends L.Layer {
     }
 
     private cellTimeAlpha(cell: WeatherCell, now: number): number {
-        const fadeIn = Math.min(1, Math.max(0, (now - cell.spawnedAt) / FADE_IN_MS));
+        const fadeIn = Math.min(1, Math.max(0, (now - cell.spawnedAt) / (cell.fadeInMs ?? FADE_IN_MS)));
         const fadeOut = Math.min(1, Math.max(0, (cell.expiresAt - now) / FADE_OUT_MS));
-        return fadeIn * fadeOut;
+        return fadeIn * fadeIn * (3 - 2 * fadeIn) * fadeOut * fadeOut * (3 - 2 * fadeOut);
     }
 
     private cellStrengthAt(
@@ -318,7 +319,7 @@ export class WeatherLayer extends L.Layer {
         if (timeA <= 0.001) return 0;
         // 🔴 [2026-11-02 优化] 雨雪分界线阻断：降雪与暴风雪气团绝不侵入亚热带/南方温暖视口（史载天气 cell.lockedKind 豁免，严格遵循历史第一）
         if (
-            !cell.lockedKind &&
+            !cell.lockedKind && cell.mismatchSince === undefined &&
             !isSnowGround &&
             (cell.kind === 'SNOW' || cell.kind === 'BLIZZARD') &&
             !canSustainSnowAt(lat, lng, this.getCalendarSeason(), elevM)
@@ -392,7 +393,7 @@ export class WeatherLayer extends L.Layer {
     private stepCells(now: number, dt: number): void {
         if (!this.map) return;
         const zoom = this.map.getZoom();
-        if (zoom < MIN_ZOOM || zoom > MAX_ZOOM) return;
+        if (zoom < MIN_ZOOM || zoom > STRATEGIC_MAX_ZOOM) return;
 
         const bounds = this.map.getBounds();
         const keepBounds = bounds.pad(1.5);
@@ -422,9 +423,10 @@ export class WeatherLayer extends L.Layer {
                 });
                 if (coerced !== c.kind) {
                     isCompatible = false;
-                    if (c.mismatchSince === undefined) {
-                        c.mismatchSince = now;
-                    } else if (now - c.mismatchSince >= WEATHER_MISMATCH_GRACE_MS) {
+                    c.mismatchSince ??= now;
+                    const snowBlocked = (c.kind === 'SNOW' || c.kind === 'BLIZZARD')
+                        && !canSustainSnowAt(center.lat, center.lng, calendarSeason, centerElevM);
+                    if (snowBlocked || now - c.mismatchSince >= WEATHER_MISMATCH_GRACE_MS) {
                         const nextExpire = now + FADE_OUT_MS;
                         if (c.expiresAt > nextExpire) {
                             // 🔴 [2026-11-30] 跟拍行军跨气候带：旧天气淡出、当地天气淡入接着下完这一分钟（原来直接散掉，一团只剩几秒）
@@ -436,7 +438,8 @@ export class WeatherLayer extends L.Layer {
                                     kind: coerced,
                                     lat: center.lat,
                                     lng: center.lng,
-                                    spawnedAt: now - FADE_IN_MS * 0.5,   // 半程起淡入，交接时不露出一两秒晴天
+                                    spawnedAt: now,
+                                    fadeInMs: FADE_OUT_MS,
                                     nextLightningAt: now + 2_200 + Math.random() * 3_500,
                                     lightningEndAt: 0,
                                     mismatchSince: undefined,
@@ -466,7 +469,7 @@ export class WeatherLayer extends L.Layer {
                     c.lat += (targetLat - c.lat) * pull;
                     c.lng += (targetLng - c.lng) * pull;
                 }
-            } else if (!keepBounds.contains([c.lat, c.lng])) {
+            } else if (distFromView >= c.radiusDeg && !keepBounds.contains([c.lat, c.lng])) {
                 // 大跨度切镜头导致气团提前离场：缩短下次生成等待，避免刚露面几秒就干等 5 分钟
                 this.nextSpawnAllowedAt = Math.min(this.nextSpawnAllowedAt, now + 45_000);
                 return false;
@@ -548,7 +551,6 @@ export class WeatherLayer extends L.Layer {
         const spread = opts?.warmStart ? 0.12 : 0.35;
         const offsetLat = (Math.random() - 0.5) * spread;
         const offsetLng = (Math.random() - 0.5) * spread * 1.25;
-        const spawnedAt = opts?.warmStart ? now - FADE_IN_MS * 0.72 : now;
 
         const cell: WeatherCell = {
             id: this.nextCellId++,
@@ -559,7 +561,7 @@ export class WeatherLayer extends L.Layer {
             vLat: Math.sin(driftDir) * spec.driftDegPerSec,
             vLng: Math.cos(driftDir) * spec.driftDegPerSec,
             windAngle,
-            spawnedAt,
+            spawnedAt: now,
             expiresAt: now + dur,
             nextLightningAt: now + 2_200 + Math.random() * 3_500,
             lightningEndAt: 0,
@@ -741,6 +743,12 @@ export class WeatherLayer extends L.Layer {
         let bestCell: WeatherCell | null = null;
         let bestStrength = 0;
         for (const cell of this.cells) {
+            // 强制天气刚生成时强度为零，复用正在淡入的气团。
+            if (q.forceKind && cell.lockedKind && cell.kind === q.forceKind && now - cell.spawnedAt < FADE_IN_MS) {
+                bestCell = cell;
+                bestStrength = this.cellStrengthAt(cell, q.lat, q.lng, now, elevM, q.isSnowGround);
+                break;
+            }
             const s = this.cellStrengthAt(cell, q.lat, q.lng, now, elevM, q.isSnowGround);
             if (s > bestStrength) {
                 bestStrength = s;
@@ -749,7 +757,7 @@ export class WeatherLayer extends L.Layer {
         }
 
         if (q.forceKind) {
-            if (!bestCell || bestStrength <= 0.12 || bestCell.kind !== q.forceKind) {
+            if (!bestCell || bestCell.kind !== q.forceKind) {
                 if (bestCell && bestStrength > 0.12) {
                     bestCell.kind = q.forceKind;
                     bestCell.lockedKind = true;
@@ -763,7 +771,7 @@ export class WeatherLayer extends L.Layer {
                         warmStart: true,
                         forceKind: q.forceKind,
                     });
-                    bestStrength = Math.max(0.75, this.cellStrengthAt(bestCell, q.lat, q.lng, now, elevM, q.isSnowGround));
+                    bestStrength = 0;
                 }
             } else {
                 bestCell.lockedKind = true;
@@ -799,7 +807,7 @@ export class WeatherLayer extends L.Layer {
         const cw = this.canvas.width;
         const ch = this.canvas.height;
         const zoom = this.map.getZoom();
-        if (zoom < MIN_ZOOM || zoom > MAX_ZOOM || this.cells.length === 0) {
+        if (zoom < MIN_ZOOM || zoom > STRATEGIC_MAX_ZOOM || this.cells.length === 0) {
             // 空画布：清过一次之后就不再每帧挪画布、清屏
             if (this.canvasDirty) {
                 g.clearRect(0, 0, cw, ch);
@@ -814,25 +822,28 @@ export class WeatherLayer extends L.Layer {
 
         const center = this.map.getCenter();
         const centerElevM = LandSeaSystem.getSampler().getElevationSync(center.lat, center.lng);
-        // 选取当前视口中心主导的天气气团
-        let bestCell: WeatherCell | null = null;
-        let bestStrength = 0;
+        // 交替时同时绘制新旧气团，声音只同步一次，避免每帧反复切换音轨。
+        let strongest = 0;
+        let dominant: WeatherCell | null = null;
         for (const cell of this.cells) {
             const s = this.cellStrengthAt(cell, center.lat, center.lng, now, centerElevM);
-            if (s > bestStrength) {
-                bestStrength = s;
-                bestCell = cell;
+            if (s > strongest) {
+                strongest = s;
+                dominant = cell;
             }
         }
-        if (!bestCell || bestStrength <= 0.01) {
+        if (!dominant || strongest <= 0.001) {
             audioManager.syncWeatherAudio(null, 0);
             return;
         }
-
-        const cellPt = this.map.latLngToContainerPoint([bestCell.lat, bestCell.lng]);
-        const edgePt = this.map.latLngToContainerPoint([bestCell.lat + bestCell.radiusDeg, bestCell.lng]);
-        const radiusPx = Math.max(Math.min(cw, ch) * 0.75, Math.abs(edgePt.y - cellPt.y));
-        this.drawCellAndSyncAudio(g, bestCell, bestStrength, cellPt.x, cellPt.y, radiusPx, cw, ch, now);
+        for (const cell of this.cells) {
+            const strength = cell === dominant ? strongest : this.cellStrengthAt(cell, center.lat, center.lng, now, centerElevM);
+            if (strength <= 0.001) continue;
+            const pt = this.map.latLngToContainerPoint([cell.lat, cell.lng]);
+            const edge = this.map.latLngToContainerPoint([cell.lat + cell.radiusDeg, cell.lng]);
+            const radius = Math.max(Math.min(cw, ch) * 0.75, Math.abs(edge.y - pt.y));
+            this.drawCellAndSyncAudio(g, cell, strength, pt.x, pt.y, radius, cw, ch, now, false, cell === dominant);
+        }
     }
 
     private drawCellAndSyncAudio(
@@ -846,6 +857,7 @@ export class WeatherLayer extends L.Layer {
         ch: number,
         now: number,
         tactical = false,
+        syncAudio = true,
     ): void {
         const t = now / 1000;
         // 战术风暴粒子随旗面向右，雨线同时保留向下分量。
@@ -898,7 +910,7 @@ export class WeatherLayer extends L.Layer {
                 this.drawHeatwave(g, bestStrength, cw, ch, t);
                 break;
         }
-        audioManager.syncWeatherAudio(loopKey, audioStrength);
+        if (syncAudio) audioManager.syncWeatherAudio(loopKey, audioStrength);
     }
 
     /** 海上暴风雨：深海雷云压暗 + 狂风斜雨 + 水花涟漪 + 狂风海沫流线 + 分支闪电雷光 */

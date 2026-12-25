@@ -1,7 +1,7 @@
 /** 由 63 章切分结果生成：切分表、按新序重算的字数设计表、GG 任务单（2026-11-16）。用法见 chapters-63-split.mjs 文件头。 */
 import fs from 'node:fs';
-const S = 'C:/MAPWARSJ/scratch/chronicle63/';
-const R = 'C:/MAPWARSJ/剧本模式/';
+const S = 'D:/MAPWARSJ/scratch/chronicle63/';
+const R = 'D:/MAPWARSJ/剧本模式/';
 const outMd = R + '99_GG任务与交付/GG任务单_主线1022场分章重编与衔接改写_2026-11-16.md';
 const outSplit = R + '99_GG任务与交付/主线63章切分表_2026-11-16.json';
 const outQuota = R + '02_播报文案/编年史主线1022场_战略播报字数设计表_63章新序_2026-11-16.json';

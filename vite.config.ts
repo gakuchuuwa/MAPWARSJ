@@ -18,6 +18,10 @@ import type { BattlefieldEventDraft } from './tools/battlefield-event-save';
 //   会把 cities_v2.ts 拉进「配置依赖」，保存据点一写它 Vite 就重启整个 dev server（所有页面慢刷新）。
 //   改为请求时 server.ssrLoadModule 加载（见 /api/stockade-wall-editor/save）。
 
+// Windows：sharp 默认按路径缓存打开的文件。立绘页一出缩略图，源 webp 就被占住，
+// 绑定改名必报 EBUSY。关掉文件句柄缓存。
+try { sharp.cache({ files: 0 }); } catch { /* 旧版 sharp 无此参数时忽略 */ }
+
 /** 中文名 → 立绘ID用拼音（与 batch-manager 的 toPinyinId 完全一致） */
 function serverToPinyinId(chinese: string): string {
     return pinyin(chinese, { toneType: 'none', type: 'array' })
@@ -251,6 +255,9 @@ export default defineConfig({
         include: ['leaflet', 'pinyin-pro'],
     },
     server: {
+        // 双栈监听（同时响应 IPv4 127.0.0.1 与 IPv6 ::1），防止 Windows 下浏览器按 IPv4 解析 localhost 超时打不开
+        host: '::',
+        port: 5173,
         // YouTube 单平台本地服务：官方聊天流、频道增长数据、待确认事件与持久账务。
         proxy: {
             '/live-api': { target: 'http://127.0.0.1:8787', rewrite: (path) => path.replace(/^\/live-api/, '') },
@@ -260,12 +267,15 @@ export default defineConfig({
             ignored: [
                 '**/public/de-maps/**', '**/scratch/**', '**/.local/**',
                 '**/_待删隔离区*/**', '**/.cache/**', '**/.dd_check*/**', '**/.gg_tmp/**',
-                '**/剧本模式/**', '**/史料/**', '**/音乐素材/**', '**/docs/**',
+                // 剧本模式里备份 json 极多不监听，只放行世界推演读的「事件表_中国_*.json」，改完浏览器即生效
+                /剧本模式[\\/](?!01_事件与故事(?:$|[\\/]事件表_中国_[^\\/]*\.json$))/, '**/史料/**', '**/音乐素材/**', '**/docs/**',
                 // [2026-11-20 修复 5173 打不开] public 下共 9.2 万文件（SUCAI 系列 7.4 万张静态精灵），
                 // chokidar 对每个文件单独建 fs.watch ⇒ 句柄 14 万 + 堆 3GB 且持续上涨，
                 // dev server 主线程被监听器与 GC 占满，浏览器首屏几百个模块请求全部超时。
                 // 这批图是成品静态资源、改图不需要 HMR，退出监听；HTTP 静态服务不受影响。
                 '**/public/SUCAI*/**', '**/public/de-techtree/**',
+                // 地图编辑器每画一笔就写盘，不能触发刷新
+                '**/public/data/map-edits/**',
             ],
         },
         // 所有文件均由 Vite 监听；F2 写盘期间由 suppress-portrait-dev-hmr 插件短暂拦截全页刷新
@@ -900,6 +910,41 @@ export default defineConfig({
                             res.end(JSON.stringify({ ok: true, battlefields: out.battlefields, script: out.script }));
                         } catch (err: any) {
                             console.error('[BattlefieldEditor] 删除失败:', err);
+                            res.statusCode = 400;
+                            res.end(JSON.stringify({ ok: false, error: err.message }));
+                        }
+                    });
+                });
+
+                // 战术地图编辑器（/scratch/_siege_preview.html）：一张图一份改动 → public/data/map-edits/<键>.json
+                //   空改动＝删文件；只按文件名写单个文件，不碰别的图。
+                // 读：新写的文件不在 Vite 启动时登记的 public 清单里（且该目录已退出监听），静态路径会回 index.html，所以走接口直读磁盘
+                server.middlewares.use('/api/map-edits/get', (req, res) => {
+                    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+                    const name = new URL(req.url || '', 'http://x').searchParams.get('name') || '';
+                    const file = path.resolve(__dirname, 'public/data/map-edits', name + '.json');
+                    if (!/^[\w.-]{1,120}$/.test(name) || !fs.existsSync(file)) { res.statusCode = 404; res.end('null'); return; }
+                    res.end(fs.readFileSync(file, 'utf-8'));
+                });
+                server.middlewares.use('/api/map-edits/save', (req, res) => {
+                    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+                    if (req.method !== 'POST') { res.statusCode = 405; res.end(JSON.stringify({ ok: false, error: '仅支持 POST' })); return; }
+                    const chunks: Buffer[] = [];
+                    req.on('data', (chunk) => collectBodyChunk(chunks, chunk));
+                    req.on('end', () => {
+                        try {
+                            const { name, edits } = JSON.parse(Buffer.concat(chunks).toString('utf-8'));
+                            if (typeof name !== 'string' || !/^[\w.-]{1,120}$/.test(name)) throw new Error('文件名不合法');
+                            const file = path.resolve(__dirname, 'public/data/map-edits', name + '.json');
+                            if (edits === null) {
+                                if (fs.existsSync(file)) fs.unlinkSync(file);
+                            } else {
+                                if (!edits || edits.v !== 1 || typeof edits.field !== 'object' || typeof edits.elev !== 'object' || !Array.isArray(edits.add) || !Array.isArray(edits.del)) throw new Error('改动格式不对');
+                                fs.mkdirSync(path.dirname(file), { recursive: true });
+                                serverSafeWriteFileSync(file, JSON.stringify(edits));
+                            }
+                            res.end(JSON.stringify({ ok: true }));
+                        } catch (err: any) {
                             res.statusCode = 400;
                             res.end(JSON.stringify({ ok: false, error: err.message }));
                         }
@@ -1655,7 +1700,14 @@ export default defineConfig({
                             markLegionSaveWrite();
                             // 🔴 [2026-10-26 实测] 七个文件逐个写，中途某个被占用（EPERM）会只改一半，
                             //    军团当场裂成新旧两个名字 → 改成「全写成功才算数」：任何一个失败，已写的全部回退原文。
+                            // 舰队表按军团名存（游戏读它配船），改名要一起换键
+                            const pn = path.resolve(__dirname, 'src/data/LegionNavalFleets.generated.ts');
+                            const tn = safeReadFileSync(pn);
+                            const nOld = JSON.stringify(oldName) + ': {';
+                            if (tn.includes(JSON.stringify(newName) + ': {')) throw new Error('舰队表里已有【' + newName + '】，先清掉再改名');
+                            const nHits = countOf(tn, nOld);
                             const writes: Array<[string, string]> = [[selfFile, selfText]];
+                            if (nHits > 0) writes.push([pn, tn.split(nOld).join(JSON.stringify(newName) + ': {')]);
                             if (fHits > 0) writes.push([pf, tf]);
                             if (cHits > 0) writes.push([pc, tc]);
                             if (sHits > 0) writes.push([ps, ts]);
@@ -1676,11 +1728,11 @@ export default defineConfig({
                             res.end(JSON.stringify({
                                 ok: true, layer: in2 ? '二级' : '三级',
                                 factions: fHits, cultures: cHits,
-                                siege: sHits, generals: gHits, parents: pHits, subtags: tHits,
+                                siege: sHits, generals: gHits, parents: pHits, subtags: tHits, fleets: nHits,
                             }));
                             console.log('[RenameLegion] ✏️ 【' + oldName + '】→【' + newName + '】'
                                 + '  自身 1 处 · 势力 ' + fHits + ' 处 · 文化区 ' + cHits + ' 处'
-                                + ' · 攻城 ' + sHits + ' 处 · 武将 ' + gHits + ' 处 · 三级父级 ' + pHits + ' 处 · 细分标签 ' + tHits + ' 处');
+                                + ' · 攻城 ' + sHits + ' 处 · 武将 ' + gHits + ' 处 · 三级父级 ' + pHits + ' 处 · 细分标签 ' + tHits + ' 处 · 舰队 ' + nHits + ' 处');
                         } catch (err: any) {
                             console.error('❌ [RenameLegion] Failed:', err);
                             res.statusCode = 500;
@@ -1809,6 +1861,10 @@ export default defineConfig({
                             while (headStart > 0 && (text[headStart - 1] === ' ' || text[headStart - 1] === '\t')) headStart--;
                             safeWriteFileSync(p3, text.slice(0, headStart) + text.slice(tail));
                             const siegeRemoved = serverSyncLegionSiege('delete', legionName);
+                            const pn = path.resolve(__dirname, 'src/data/LegionNavalFleets.generated.ts');
+                            const tn = safeReadFileSync(pn);
+                            const kept = tn.split('\n').filter((l) => !l.trimStart().startsWith(JSON.stringify(legionName) + ': {')).join('\n');
+                            if (kept !== tn) safeWriteFileSync(pn, kept);
                             res.setHeader('Content-Type', 'application/json');
                             res.end(JSON.stringify({ ok: true, siegeRemoved }));
                             console.log('[DeleteLegion] 🗑 【' + legionName + '】已从三级表删除' + (siegeRemoved ? ' · 攻城配置一并删除' : ''));
@@ -2462,7 +2518,9 @@ export default defineConfig({
                         fs.createReadStream(cacheFile).pipe(res);
                         return;
                     }
-                    sharp(abs)
+                    // 读进内存再交给 sharp。按路径打开会在 Windows 上一直占着源文件，绑定无法改名。
+                    const input = fs.readFileSync(abs);
+                    sharp(input)
                         .resize({ width: 765, withoutEnlargement: true })
                         .webp({ quality: 80 })
                         .toFile(cacheFile + '.tmp')
@@ -2476,7 +2534,7 @@ export default defineConfig({
                             // 生成失败（如被杀软占用）→ 回退原图，绝不 500 让网格白屏
                             console.warn(`⚠ [PortraitThumb] ${q} 生成失败，回退原图: ${err.message}`);
                             res.setHeader('Content-Type', 'image/webp');
-                            fs.createReadStream(abs).pipe(res);
+                            res.end(fs.readFileSync(abs));
                         });
                 });
 
@@ -4419,6 +4477,91 @@ function serverResolveCanonicalPath(canonicalPath: string, webPath: string): str
     }
 }
 
+/** 缩略图若曾按路径打开立绘，句柄在 sharp 文件缓存里。绑定时先丢掉，否则 Windows 上 rename 一直 EBUSY。 */
+function serverReleaseSharpFiles(): void {
+    try { sharp.cache({ files: 0 }); } catch { /* ignore */ }
+}
+
+function serverTransientFs(e: { code?: string } | null | undefined): boolean {
+    return e?.code === 'EBUSY' || e?.code === 'EPERM' || e?.code === 'EACCES' || e?.code === 'UNKNOWN';
+}
+
+function serverSpin(ms: number): void {
+    const until = Date.now() + ms;
+    while (Date.now() < until) { /* 同步退让：中间件里不能 await */ }
+}
+
+/**
+ * 改名。本进程的 sharp 占着文件时先放句柄再改；
+ * 外部程序仍占着则把内容复制到新名字，原文件能删就删。
+ */
+function serverRenameSafe(from: string, to: string): void {
+    let last: { code?: string } | undefined;
+    for (let i = 0; i < 8; i++) {
+        try {
+            fs.renameSync(from, to);
+            return;
+        } catch (e) {
+            last = e as { code?: string };
+            if (!serverTransientFs(last)) throw e;
+            serverReleaseSharpFiles();
+            serverSpin(Math.min(30 * (i + 1), 150));
+        }
+    }
+    fs.writeFileSync(to, fs.readFileSync(from));
+    for (let i = 0; i < 6; i++) {
+        try {
+            fs.unlinkSync(from);
+            return;
+        } catch (e) {
+            const err = e as { code?: string };
+            last = err;
+            if (err?.code === 'ENOENT') return;
+            if (!serverTransientFs(err)) break;
+            serverReleaseSharpFiles();
+            serverSpin(40 * (i + 1));
+        }
+    }
+    console.warn(`  ⚠️  [BindPortrait] ${path.basename(from)} 仍被占用（${last?.code}），已复制为 ${path.basename(to)}`);
+}
+
+/** 把字节写到目标。目标被占时先放 sharp 句柄再覆盖，避免改名失败后绑定中断。 */
+function serverWriteReplacing(dest: string, buf: Buffer): void {
+    let last: { code?: string; message?: string } | undefined;
+    for (let i = 0; i < 8; i++) {
+        try {
+            fs.writeFileSync(dest, buf);
+            return;
+        } catch (e) {
+            last = e as { code?: string; message?: string };
+            if (!serverTransientFs(last)) throw e;
+            serverReleaseSharpFiles();
+            serverSpin(Math.min(30 * (i + 1), 150));
+        }
+    }
+    throw new Error(
+        `无法写入 ${path.basename(dest)}（${last?.code}）：文件被其它程序占用。${last?.message ?? ''}`,
+    );
+}
+
+/** 认领闲置图时删源文件。删不掉则留下，返回 false（调校键不要跟着迁走）。 */
+function serverTryUnlink(file: string): boolean {
+    for (let i = 0; i < 6; i++) {
+        try {
+            fs.unlinkSync(file);
+            return true;
+        } catch (e) {
+            const err = e as { code?: string };
+            if (err?.code === 'ENOENT') return true;
+            if (!serverTransientFs(err)) return false;
+            serverReleaseSharpFiles();
+            serverSpin(40 * (i + 1));
+        }
+    }
+    console.warn(`  ⚠️  [BindPortrait] 无法删除 ${path.basename(file)}，副本已留下`);
+    return false;
+}
+
 /** 绑定：在目标文件夹内写入 {generalId}.png，并写 FactionGenerals.ts（不存在时回退 BattlefieldCharacters.ts） */
 function serverBindGeneralPortrait(
     publicAssetsRoot: string,
@@ -4510,7 +4653,7 @@ function serverBindGeneralPortrait(
             ) {
                 const oldDir = path.dirname(oldAbs);
                 const backupName = serverNextDemotedName(publicAssetsRoot, oldDir, oldAbs);
-                fs.renameSync(oldAbs, path.join(oldDir, backupName));
+                serverRenameSafe(oldAbs, path.join(oldDir, backupName));
                 adjustMoves.push({ from: oldPortraitWeb, to: oldPortraitWeb.replace(/\/[^/]+$/, '/') + backupName });
                 console.log(`  🗂️  [BindPortrait] 旧立绘退役 → ${backupName}`);
             }
@@ -4518,18 +4661,17 @@ function serverBindGeneralPortrait(
         // ② 目标位置已有文件（同文件夹覆盖场景）→ 按内容分类改名（旧图不丢）
         if (fs.existsSync(destAbs)) {
             const backupName = serverNextDemotedName(publicAssetsRoot, folderAbs, destAbs);
-            fs.renameSync(destAbs, path.join(folderAbs, backupName));
+            serverRenameSafe(destAbs, path.join(folderAbs, backupName));
             adjustMoves.push({ from: destWeb, to: `${folderWeb}${backupName}` });
             console.log(`  🗂️  [BindPortrait] 目标位置旧立绘退役 → ${backupName}`);
         }
-        // ③ 源图 → 目标（始终在源图自己的文件夹内，不跨文化区）：
-        //    闲置/多余图直接改名「认领」，不留重复；其它图复制（可能被他人共用，不夺走源图）。
-        //    （旧 __暂留__ 名仍按「可认领」处理，只兼容存量；2026-10-21 起分类脚本不再产生该前缀）
-        if (/^__(闲置|暂留|多余)__/.test(path.basename(srcAbs))) {
-            fs.renameSync(srcAbs, destAbs);
+        // ③ 源图内容写入目标（同夹，不跨文化区）。
+        //    不靠 rename 盖到旧文件上：旧文件常被缩略图占着，rename 会 EBUSY。
+        //    闲置/多余/暂留图写入成功后删源（认领，不留重复）；其它图只复制。
+        const claimIdle = /^__(闲置|暂留|多余)__/.test(path.basename(srcAbs));
+        serverWriteReplacing(destAbs, fs.readFileSync(srcAbs));
+        if (claimIdle && serverTryUnlink(srcAbs)) {
             adjustMoves.push({ from: sourceWebPath, to: destWeb });
-        } else {
-            fs.copyFileSync(srcAbs, destAbs);
         }
     }
 

@@ -1,3 +1,4 @@
+import { STRATEGIC_MAX_ZOOM } from '../config/StrategicView';
 import L from 'leaflet';
 import { perfDoctor } from '../debug/PerfDoctor';
 import { drawableOf, releaseDrawable } from './DecodedSprite';
@@ -7,6 +8,9 @@ import { LandSeaSystem, LandTerrainSystem } from '../world/land-sea';
 import { TREE_METAS } from './VegetationLayer';
 import { resolveCityDeBuildingStyle } from '../systems/cityDeStyle';
 import { hasWorldBaseData, loadWorldBaseData, queryWinterSnow } from '../ui/scene13/WorldBaseMap';
+import { cropSystemAt, type CropSystemId } from '../world/environment/farmland';
+import { bakeNearPlot, type NearPlotSpec, type YardKind } from './NearFields';
+import { riverCrossesDiamond } from './StrategicRiverProximity';
 import { STRATEGIC_ACTOR_SCALE, STRATEGIC_SPRITE_SCALE, STRATEGIC_TREE_SCALE } from './strategicSpriteScale';
 import { registerHumanPresence } from './strategicPresence';
 import { plantAllowedAt, plantTreeAt } from '../world/environment/plantCatalog';
@@ -14,17 +18,23 @@ import { seasonalDeTree } from '../ui/scene13/Scene13DeTrees';
 import { envZoneAt } from '../world/environment/envZones';
 import { forestPotentialAt } from '../world/environment/forestModel';
 import { AmbientFrameGate } from './AmbientFrameGate';
+import { isPaintedCitiesEnabled } from './paintedCities';
+import { PaintedPortMarkers } from './paintedPorts';
 import { isOpenOcean, canSpawnDeepSeaWhaleOrNessie } from './MarineLifeLayer';
 import {
     buildLivelihoodGeo, livelihoodCandidates, pickLivelihood, NOMADIC_HERDER_CULTURES,
     type LivelihoodCategory, type LivelihoodGeo,
 } from '../world/environment/livelihoodCatalog';
 
-/** 村民惊走野生动物的半径（度，zoom 9 ≈ 36px） */
-const VILLAGER_SCARE_RADIUS_DEG = 0.10;
+/** 村民惊走野生动物的半径（度，zoom 11 ≈ 36px） */
+const VILLAGER_SCARE_RADIUS_DEG = 0.025;
 
 /**
  * CityLifeAmbientLayer — 战略地图「67 文化据点民生生态 & 战火破坏/尸骸渐变」环境层（2026-10-26 主人定稿）。
+ *
+ * 🔴 2026-12-25 主人令「改为ZOOM11再显示生产方式」：田块、草场、人畜、林场、渔船、生产建筑和它们的战后残骸 zoom 11 起才出现，
+ *    选址与摆放也按 zoom 11 的像素来（PRODUCTION_ZOOM）；zoom 9、10 只画港口码头、城内炉火、围城火烟和搁浅鲸。
+ * 🔴 2026-12-25 主人「港口没有设计」：码头换成自己画的（paintedPorts.ts，跟「写实据点」同一个开关），DE 船坞只在关掉开关时用。
  *
  * 功能特性：
  *   1. 覆盖全部 67 个文化（农耕稻作、农耕旱作、草原游牧、丝路绿洲驼牧、高原畜牧、山林渔猎、海洋水网渔业、矿冶采集）。
@@ -101,6 +111,7 @@ interface CityLifeActor {
     id: string;
     cityId: string;
     cityPos: Pt;
+    anchorPos: Pt;             // 组合主人的落点：同组人畜船都按它在 PRODUCTION_ZOOM 级的像素差摆（见 groupContainerPt）
     isAnimal: boolean;
     isSeaFishing: boolean;     // 是否为海上渔船 + 鱼群（严格在海中）
     livelihood?: LivelihoodCategory; // 本组抽到的生产方式（同城各组可以不同）
@@ -109,6 +120,7 @@ interface CityLifeActor {
     groundResourceLib?: 'SUCAI_RESOURCE' | 'SUCAI_NATURE';
     hasFarm?: boolean;         // 农夫组合带四季农田（旱田或水田）
     seasonalPlot?: SeasonalPlotKind; // 四季地皮套系：旱作农田 / 水稻田 / 游牧草场
+    cropSystem?: CropSystemId;       // 这组田是哪种耕作制度（第一次画时按坐标查出来记住）
     plotCells?: number[];            // 地皮实际铺了哪几块（PLOT_CELL_OFFSETS 下标，1~4 块）；只记在组合主人身上
     pigCell?: number;                // 农田四块里改养猪的那一块（PLOT_CELL_OFFSETS 下标）；该块不派农夫、只放一头猪，地皮仍是农田
     buildingResource?: string; // 组合内随机建筑：磨坊／牧栏／毡帐／小屋等
@@ -137,11 +149,7 @@ interface CityLifeActor {
     peaceAlpha: number;        // 和平期季节出勤透明度 0..1
     actionAlpha: number;       // 换季动作切换淡入淡出系数 0..1
     damageBlend: number;       // 战火破坏渐变系数：0=和平劳作，1=战火被毁废墟/尸体/沉船
-    recoverAtSec?: number;     // 停战后允许恢复的时刻（tSec + 15 秒，无论过不过年）
-    combatStartSec: number;    // 本轮进入战火状态的起始秒数
-    presentAtCombat: boolean;  // 本轮是否经历过战火；恢复完成后才复位
-    inCombatVisual: boolean;   // 当前是否处于战争交叉渐变阶段
-    peaceAtCombat: number;     // 本轮开战前的生产透明度，供再次开战时平滑接续
+    combatStartSec: number;    // 本轮进入战火状态的起始秒数（peaceAlpha、damageBlend、combatStartSec 每帧照抄本城的 cityDamage）
     damagePreset: WarDamagePreset;
     damageVariant: number;     // 破损贴图帧索引
     displayedAction: string;   // 当前正在淡入的动作名
@@ -149,8 +157,9 @@ interface CityLifeActor {
     desiredAction: string;     // 当前季节对应的目标动作名
 }
 
-const MIN_ZOOM = 9;
-const MAX_ZOOM = 10;
+const MIN_ZOOM = 9;            // 整层起始级：港口码头、城内炉火、围城火烟、搁浅鲸
+/** 生产方式从这一级起显示；田块、人畜、渔船的摆位也按这一级的像素算 */
+const PRODUCTION_ZOOM = 11;
 const PLOT_PANE_ZINDEX = 330;  // 生产方式地皮（农田、水田、牧场等）位于矢量河流(335)与水域河流(340)下层，不遮挡河流
 const PANE_ZINDEX = 568;       // 高于陆地动物(560)/植被(565)，低于商队(570)/攻城底层军团(580)/据点(610)/主军团(620)
 const FLIPBOOK_PANE_ZINDEX = 612; // 位于静态据点建筑层(610)之上、行军军团(620)与据点名牌旗帜(660)之下，专绘据点动态 Flipbook
@@ -177,19 +186,20 @@ const RESOURCE_SCALE_BASE = STRATEGIC_SPRITE_SCALE;
 const BUILDING_SCALE_BASE = 0.30; // 2026-11-02 主人定：生产方式建筑比例改为 0.30（介于 0.20 与 0.40 之间）
 const TREE_SCALE_BASE = STRATEGIC_TREE_SCALE;
 const PLOT_SCALE_BASE = STRATEGIC_SPRITE_SCALE;
+/** 被围攻据点的战损进度：开战约 1 秒变废墟，停战后残骸留 15 秒再退，随后生产复原 */
+interface CityDamage {
+    blend: number;         // 0＝和平，1＝战毁
+    peace: number;         // 和平期画面的透明度
+    peaceAtStart: number;  // 开战那一刻的 peace，再次开战时平滑接续
+    startSec: number;
+    rising: boolean;       // 正在变废墟；短暂战斗也先走完，不直接跳没
+    recoverAtSec: number;
+}
 type SeasonalPlotKind = 'dry_farm' | 'rice_farm' | 'pasture';
-const FARM_BY_SEASON = ['FARM_SPRING', 'FARM_SUMMER', 'FARM_AUTUMN', 'FARM_WINTER'] as const;
-const RFARM_BY_SEASON = ['RFARM_SPRING', 'RFARM_SUMMER', 'RFARM_AUTUMN', 'RFARM_WINTER'] as const;
-const PASTURE_BY_SEASON = ['PASTURE_SPRING', 'PASTURE_SUMMER', 'PASTURE_AUTUMN', 'PASTURE_WINTER'] as const;
-const SEASONAL_PLOT_BY_KIND: Readonly<Record<SeasonalPlotKind, readonly [string, string, string, string]>> = {
-    dry_farm: FARM_BY_SEASON,
-    rice_farm: RFARM_BY_SEASON,
-    pasture: PASTURE_BY_SEASON,
-};
-/** 农田 / 水田 / 草场最多 2×2 斜角四块（zoom 9 像素，相对四块中心）：0 北、1 西、2 东、3 南；平地够几块铺几块。
+/** 农田 / 水田 / 草场最多 2×2 斜角四块（PRODUCTION_ZOOM 级像素，相对四块中心）：0 北、1 西、2 东、3 南；平地够几块铺几块。
  *  草场一块一只牲畜、牧羊人站南块；农田一块一个农夫，南块那个是组合主人（建筑跟他走）；
  *  🔴 2026-10-28 主人令：农田四块里随机一块改养猪（主人身上记 pigCell），该块不派农夫、只放一头猪；
- *     四块地皮一律不变，仍是同一种农田皮，不铺牧场。 */
+ *     那一块仍是农田，不铺牧场。田、草场、营地土场都由 NearFields 按作物和季节画。 */
 const PLOT_DX = Math.round(120 * STRATEGIC_SPRITE_SCALE);
 const PLOT_DY = Math.round(80 * STRATEGIC_SPRITE_SCALE);
 const PLOT_CELL_OFFSETS: readonly (readonly [number, number])[] = [[0, -PLOT_DY], [-PLOT_DX, 0], [PLOT_DX, 0], [0, PLOT_DY]];
@@ -198,19 +208,32 @@ const PLOT_CELL_OFFSETS: readonly (readonly [number, number])[] = [[0, -PLOT_DY]
  *  🔴 2026-11-10 主人令「如果是两块田地，要挨着，不要对角」：只铺两块时必须是共边相邻的一对，
  *     宁可少铺一块，也不铺成两块对角。 */
 const PLOT_CELL_ADJACENT: readonly (readonly number[])[] = [[1, 2], [0, 3], [0, 3], [1, 2]];
-/** 同一渔场主船之外的帮手船相对主船的 zoom 9 像素落点：北、西、东（船比农夫大，间距放宽） */
+/** 同一渔场主船之外的帮手船相对主船的 PRODUCTION_ZOOM 级像素落点：北、西、东（船比农夫大，间距放宽） */
 const FISHING_BOAT_OFFSETS: readonly (readonly [number, number])[] = [[0, -46], [-60, -18], [60, -18]];
 const PLOT_LEADER_CELL = 3;
-/** 牲畜在自己那块草场内来回的半程（zoom 9 像素），不出本块 */
+/** 牲畜在自己那块草场内来回的半程（PRODUCTION_ZOOM 级像素），不出本块 */
 const PASTURE_WANDER_PX = Math.round(36 * STRATEGIC_SPRITE_SCALE);
-/** 农田 / 水田 / 草场整块地皮内允许的最大高差（米）；超过就是山地，不铺 */
-const PLOT_MAX_RELIEF_M = 250;
-/** 地皮选址最远半径（经度度数；纬度方向再 ×0.85 ≈ 0.9° ≈ 100 km） */
-const PLOT_SEARCH_MAX_DEG = 1.05;
-/** 两组地皮落点的最小间距椭圆半径（zoom 9 像素）：2×2 四块宽约 144、高约 102，外加边侧建筑 */
+/** 农田 / 水田 / 草场一块地皮（东西约 3 公里）内允许的最大高差（米）；超过就是山地，不铺 */
+const PLOT_MAX_RELIEF_M = 110;
+/** 地皮选址由近到远的几圈半径（经度度数；纬度方向再 ×0.85），最远约 40 km */
+const PLOT_SEARCH_RINGS_DEG: readonly number[] = [0.19, 0.25, 0.33, 0.42];
+/** 渔场离据点多远（度）：先找稍远的外海，找不到退回近海，再不行往更远处找 */
+const FISHING_RADII_DEG: readonly number[] = [0.08, 0.10, 0.125, 0.15, 0.18, 0.05, 0.065, 0.22, 0.28, 0.36];
+/** 搁浅鲸往多远的海面找岸线（度）：zoom 9 起就看得见，离据点要远些，不压城 */
+const WHALE_SEA_RADII_DEG: readonly number[] = [0.30, 0.38, 0.47, 0.57, 0.67, 0.14, 0.20, 0.25];
+/** 近景田块缓存张数（一张约 0.12 MB） */
+const NEAR_PLOT_CACHE = 160;
+/** 同一种田有几种切法 */
+const NEAR_PLOT_VARIANTS = 6;
+/** 积雪标志（queryWinterSnow：0 无 1 雪 2 深雪 3 雪林 4 残雪）→ 雪盖多厚，与地面瓦片同一份数据 */
+const NEAR_PLOT_SNOW: readonly number[] = [0, .7, .92, .7, .16];
+/** 第一次选址起等河流数据多久；一直没有就不再等，田照样铺 */
+const RIVER_DATA_WAIT_MS = 30000;
+interface NearPlotCanvas { canvas: HTMLCanvasElement; ax: number; ay: number; readyAtMs: number }
+/** 两组地皮落点的最小间距椭圆半径（PRODUCTION_ZOOM 级像素）：2×2 四块宽约 144、高约 102，外加边侧建筑 */
 const PLOT_KEEPOUT_X = 170;
 const PLOT_KEEPOUT_Y = 120;
-const CULL_MARGIN_DEG = 1.2;
+const CULL_MARGIN_DEG = 0.6;
 /** 潜在森林度达到此值才算「附近有林」，才允许狩猎 / 伐木 */
 const FOREST_POTENTIAL_MIN = 0.5;
 /** 森林掩膜没到时按环境区估「有林」 */
@@ -224,7 +247,7 @@ const PRODUCTION_FADE_OUT_SEC = 1.2;
 const ASSET_READY_FADE_IN_SEC = 1.0;
 /** 猎捕循环猎物腐尸渐隐与下只活猎物渐显时长（秒） */
 const HUNT_PREY_FADE_SEC = 1.5;
-/** 缩放越界或显隐开关触发的整层渐隐/渐显时长（秒） */
+/** 缩放越界或显隐开关触发的整层渐隐/渐显时长（秒）；生产方式在缩小到 zoom 10 时也按它退场 */
 const LAYER_FADE_SEC = 0.6;
 /** 战后废墟、余火与浓烟保留时长（秒）：2026-11-09 主人令「一律持续 15 秒就行，无论过不过年」 */
 const WAR_DAMAGE_LINGER_SEC = 15;
@@ -590,6 +613,11 @@ export class CityLifeAmbientLayer {
     private map: L.Map;
     private plotCanvas: HTMLCanvasElement;
     private plotCtx: CanvasRenderingContext2D;
+    /** 画好的近景田块，最久没用的先丢 */
+    private nearPlots = new Map<string, NearPlotCanvas>();
+    private nearPlotBakedThisFrame = false;
+    private nearPlotMix: HTMLCanvasElement | null = null;
+    private riverWaitUntilMs = 0;
     private canvas: HTMLCanvasElement;
     private ctx: CanvasRenderingContext2D;
     private fxCanvas: HTMLCanvasElement;
@@ -604,7 +632,7 @@ export class CityLifeAmbientLayer {
     private actorsByCity = new Map<string, CityLifeActor[]>();
     /** 本次生成某据点时，有地皮因高程瓦片未到而被拒（见 isPlotCellFlatLand） */
     private plotElevPending = false;
-    /** 已定案的所有地皮（农田 / 水田 / 草场）的 zoom 9 像素落点，新地皮不许与之重叠 */
+    /** 已定案的所有地皮（农田 / 水田 / 草场）的 PRODUCTION_ZOOM 级像素落点，新地皮不许与之重叠 */
     private placedPlots: { cityId: string; x: number; y: number }[] = [];
     /** 陆海瓦片重排期间保留的上一版布局：新布局暂时算不出来（数据没到）时继续用它，不让地块凭空消失 */
     private prevActorsByCity = new Map<string, CityLifeActor[]>();
@@ -616,13 +644,19 @@ export class CityLifeAmbientLayer {
     private groveCache = new Map<string, CityForestProp[]>();
     private activeActors = new Map<string, CityLifeActor>();
     private endangeredCities = new Set<string>();
+    /** 每城的战损进度，港口、炉火、树丛、生产组合共用这一份；城恢复原样后删掉 */
+    private cityDamage = new Map<string, CityDamage>();
+    /** 生产方式随缩放级别进退场的系数 0..1（搁浅鲸旁的人和船用） */
+    private productionAlpha = 0;
     private cityPresenceAlpha = new Map<string, number>();
     private lastCombatScanMs = 0;
     private clearedWhileHidden = false;
     private layerVisible = true;
     private layerAlpha = 0;
     private appliedLayerOpacity = -1;
-    /** 沿海/沿河据点自动生成的专属港口码头船坞缓存 */
+    /** 自己画的码头 */
+    private readonly paintedPorts: PaintedPortMarkers;
+    /** DE 船坞的落点缓存（关掉「写实据点」时用） */
     private cityPortDockCache = new Map<string, CityPortDock | null>();
     private visibleCitiesKey = '';
     private visibleCitiesCache: CityDataV2[] = [];
@@ -685,6 +719,7 @@ export class CityLifeAmbientLayer {
         if (!fxCtx) throw new Error('CityLifeAmbientLayer: fx 2d context unavailable');
         this.fxCtx = fxCtx;
 
+        this.paintedPorts = new PaintedPortMarkers(map);
         this.resize();
         map.on('resize', () => this.resize());
         if (!hasWorldBaseData()) {
@@ -737,6 +772,16 @@ export class CityLifeAmbientLayer {
         };
     }
 
+    /**
+     * 同组的人、畜、船在画布上的位置：组合主人按经纬度落位，其余按 PRODUCTION_ZOOM 级的像素差摆在主人四周。
+     * 素材的屏幕大小不随缩放变，全按经纬度摆的话，放到 12、13 级农夫就走出自己的田了。
+     */
+    private groupContainerPt(anchor: Pt, pos: Pt): { x: number; y: number } {
+        const c = this.toContainerPt(anchor.lat, anchor.lng);
+        const a = this.plotPx(anchor), p = this.plotPx(pos);
+        return { x: c.x + p.x - a.x, y: c.y + p.y - a.y };
+    }
+
     public start(): void {
         if (this.running) return;
         this.running = true;
@@ -769,6 +814,8 @@ export class CityLifeAmbientLayer {
         this.plotCanvas.style.opacity = val;
         this.canvas.style.opacity = val;
         this.fxCanvas.style.opacity = val;
+        this.paintedPorts.setOpacity(val);
+        if (clamped <= 0) this.paintedPorts.clear();
     }
 
     public debugAssetCount(): number {
@@ -824,7 +871,11 @@ export class CityLifeAmbientLayer {
         if (!this.layerVisible) return false;
         const z = Math.round(this.map.getZoom());
         if (!Number.isFinite(z)) return false;
-        return z >= MIN_ZOOM && z <= MAX_ZOOM;
+        return z >= MIN_ZOOM && z <= STRATEGIC_MAX_ZOOM;
+    }
+
+    private productionInZoom(): boolean {
+        return Math.round(this.map.getZoom()) >= PRODUCTION_ZOOM;
     }
 
     private isSea(pos: Pt): boolean {
@@ -837,7 +888,7 @@ export class CityLifeAmbientLayer {
 
     /** 所有据点都要等中心与近岸海陆采样完成，不能把“瓦片未到”误当成陆地并永久锁定农业或把地皮落进海里。 */
     private hasPendingLandSeaAround(cLat: number, cLng: number): boolean {
-        for (const radius of [0, 0.20, 0.40, 0.64]) {
+        for (const radius of [0, 0.10, 0.20, 0.36]) {
             const steps = radius === 0 ? 1 : 8;
             for (let i = 0; i < steps; i++) {
                 const angle = (i / steps) * Math.PI * 2;
@@ -888,7 +939,7 @@ export class CityLifeAmbientLayer {
         if (cached) return cached;
         const mountain = this.isMountainArea(city.lat, city.lng);
         if (mountain === null) return null;
-        // 树林摆在据点外 0.1°~0.5°：中心加两圈取最大潜在森林度
+        // 据点一带（约 40 km）有没有林：中心加两圈取最大潜在森林度
         let potential: number | null = forestPotentialAt(city.lat, city.lng);
         if (potential !== null) {
             for (const r of [0.2, 0.4]) {
@@ -914,7 +965,7 @@ export class CityLifeAmbientLayer {
      *    南北、东西这种只对顶点的组合不算，地里不够就少铺一块，绝不铺成两块对角。
      */
     private plotCellsAt(pos: Pt): number[] {
-        const p = this.map.project([pos.lat, pos.lng], 9);
+        const p = this.plotPx(pos);
         const s = PLOT_CELL_OFFSETS[PLOT_LEADER_CELL];
         if (!this.isPlotCellFlatLand(p.x, p.y)) return [];
         const flat = new Set<number>([PLOT_LEADER_CELL]);
@@ -935,17 +986,17 @@ export class CityLifeAmbientLayer {
         return PLOT_CELL_OFFSETS.map((_, k) => k).filter((k) => keep.has(k));
     }
 
-    /**
-     * 一块地皮（zoom 9 像素中心 x,y）按画出来的菱形撒点：不碰海、不碰湖河、块内高差不超过阈值。
-     * 高差超了就是压在山脊上，会把山形盖成一片平绿。
-     */
-    private plotPx(pos: Pt): { x: number; y: number } {
-        const p = this.map.project([pos.lat, pos.lng], 9);
-        return { x: p.x, y: p.y };
+    /** 摆位用的像素坐标：固定按 PRODUCTION_ZOOM 级，不随当前缩放变 */
+    private plotPx(pos: Pt): L.Point {
+        return this.map.project([pos.lat, pos.lng], PRODUCTION_ZOOM);
+    }
+
+    private plotLatLng(x: number, y: number): L.LatLng {
+        return this.map.unproject([x, y], PRODUCTION_ZOOM);
     }
 
     /**
-     * 整组地皮（2×2 四块 + 外侧建筑）占约 ±150×±100 个 zoom 9 像素；两组落点落在对方这个椭圆内就算重叠。
+     * 整组地皮（2×2 四块 + 外侧建筑）占约 ±150×±100 个 PRODUCTION_ZOOM 级像素；两组落点落在对方这个椭圆内就算重叠。
      * 同时对照全局已定案的地皮和本据点刚放的地皮。
      */
     private plotOverlaps(pos: Pt, extra: { x: number; y: number }[]): boolean {
@@ -960,16 +1011,80 @@ export class CityLifeAmbientLayer {
         return false;
     }
 
+    /** 营地主人（没有地皮的伐木、采矿、采集、狩猎）脚下的踩踏土场 */
+    private yardKindOf(actor: CityLifeActor): YardKind | null {
+        if (actor.isSeaFishing || actor.isAnimal || actor.seasonalPlot || actor.isWhaleHarvester) return null;
+        if (actor.dir === 'VIL_MALE_LUMBERJACK') return 'chips';
+        if (actor.dir === 'VIL_MALE_MINER') return 'rubble';
+        return actor.buildingResource ? 'soil' : null;
+    }
+
+    /**
+     * 近景田块（NearFields）：按作物制度、季节、块组合画一次就缓存。每帧最多画一张新的，进屏一批组合时不掉帧。
+     * 没轮到的返回 null，下一帧再来。
+     */
+    private nearPlotImage(spec: NearPlotSpec): NearPlotCanvas | null {
+        const key = `${spec.kind}|${spec.cells.join('')}|${spec.system}|${spec.season}|${spec.snow}|${spec.variant}|${spec.yard ?? ''}`;
+        const hit = this.nearPlots.get(key);
+        if (hit) { this.nearPlots.delete(key); this.nearPlots.set(key, hit); return hit; }
+        if (this.nearPlotBakedThisFrame) return null;
+        this.nearPlotBakedThisFrame = true;
+        const im = bakeNearPlot(spec), canvas = document.createElement('canvas');
+        canvas.width = im.w; canvas.height = im.h;
+        canvas.getContext('2d')?.putImageData(new ImageData(im.data, im.w, im.h), 0, 0);
+        const made: NearPlotCanvas = { canvas, ax: im.ax, ay: im.ay, readyAtMs: this.nowMs };
+        this.nearPlots.set(key, made);
+        if (this.nearPlots.size > NEAR_PLOT_CACHE) this.nearPlots.delete(this.nearPlots.keys().next().value as string);
+        return made;
+    }
+
+    /** 画一组近景田块。换季时先在小画布上把两季按比例混好再贴：直接叠两张半透明，中途会忽深忽浅 */
+    private drawNearPlot(actor: CityLifeActor, spec: Omit<NearPlotSpec, 'season' | 'snow'>, x: number, y: number, season: number, nextSeason: number, blend: number, alpha: number): void {
+        const flag = queryWinterSnow(actor.homePos.lat, actor.homePos.lng) ?? 0;
+        // 营地的土场四季一个样，只有积雪不同
+        const image = (s: number) => this.nearPlotImage({ ...spec, season: spec.kind === 'yard' && s !== 3 ? 1 : s, snow: s === 3 ? NEAR_PLOT_SNOW[flag] ?? 0 : 0 });
+        const cur = image(season);
+        if (!cur) return;
+        const next = blend > 0.01 ? image(nextSeason) : null;
+        let src = cur.canvas;
+        if (next && next !== cur) {
+            const mix = this.nearPlotMix ??= document.createElement('canvas'), m = mix.getContext('2d');
+            if (m) {
+                if (mix.width !== cur.canvas.width || mix.height !== cur.canvas.height) { mix.width = cur.canvas.width; mix.height = cur.canvas.height; }
+                m.globalCompositeOperation = 'copy';   // 顶掉上一组留下的画面
+                m.globalAlpha = 1 - blend; m.drawImage(cur.canvas, 0, 0);
+                m.globalCompositeOperation = 'lighter';
+                m.globalAlpha = blend; m.drawImage(next.canvas, 0, 0);
+                src = mix;
+            }
+        }
+        this.plotCtx.globalAlpha = Math.max(0, Math.min(1, alpha * this.assetFadeAlpha(cur.readyAtMs)));
+        this.plotCtx.drawImage(src, Math.round(x) - cur.ax, Math.round(y) - cur.ay);
+        this.plotCtx.globalAlpha = 1;
+    }
+
+    /**
+     * 一块地皮（PRODUCTION_ZOOM 级像素中心 x,y）按画出来的菱形撒点：不碰海、不碰湖河、块内高差不超过阈值。
+     * 高差超了就是压在山脊上，会把山形盖成一片平绿。
+     */
     private isPlotCellFlatLand(x: number, y: number): boolean {
         // 128×96 贴图 0.58 缩放后的半宽 / 半高，绘制时整体下移 4 像素
         const hw = 128 * PLOT_SCALE_BASE / 2;
         const hh = 96 * PLOT_SCALE_BASE / 2;
+        // 河从田里穿过去、农夫站在水里：不行。河流数据还没到就先不定案
+        const mid = this.plotLatLng(x, y + 4), corner = this.plotLatLng(x + hw, y + 4 + hh);
+        const river = riverCrossesDiamond(mid.lat, mid.lng, corner.lng - mid.lng, mid.lat - corner.lat);
+        if (river === true) return false;
+        if (river === null) {
+            this.riverWaitUntilMs ||= performance.now() + RIVER_DATA_WAIT_MS;
+            if (performance.now() < this.riverWaitUntilMs) { this.plotElevPending = true; return false; }
+        }
         let minElev = Infinity;
         let maxElev = -Infinity;
         for (let gx = -2; gx <= 2; gx++) {
             for (let gy = -2; gy <= 2; gy++) {
                 if (Math.abs(gx) + Math.abs(gy) > 2) continue;
-                const ll = this.map.unproject([x + gx / 2 * hw, y + 4 + gy / 2 * hh], 9);
+                const ll = this.plotLatLng(x + gx / 2 * hw, y + 4 + gy / 2 * hh);
                 const water = LandSeaSystem.getWaterSampler().isWaterSync(ll.lat, ll.lng);
                 if (water === null) {
                     LandSeaSystem.getWaterSampler().scheduleFetch(ll.lat, ll.lng);
@@ -993,9 +1108,9 @@ export class CityLifeAmbientLayer {
 
     private isFarmFullyOnLand(pos: Pt): boolean {
         if (this.isSea(pos)) return false;
-        // 128×96 贴图在 0.58 缩放下的半宽／半高，额外留一点柔边余量。
-        const radiusLng = 0.108;
-        const radiusLat = 0.082;
+        // 128×96 贴图在 0.58 缩放下的半宽／半高（zoom 11），额外留一点柔边余量。
+        const radiusLng = 0.027;
+        const radiusLat = 0.0205;
         for (const [ring, steps] of [[0.5, 8], [1, 16]] as const) {
             for (let i = 0; i < steps; i++) {
                 const angle = (i / steps) * Math.PI * 2;
@@ -1050,13 +1165,12 @@ export class CityLifeAmbientLayer {
     }
 
     /** 在据点周边搜寻真实海域渔场点，并同时返回海边岸线港湾点（全在海边/海中，绝不在内河）。
-     *  🔴 2026-10-30 主人令「渔船可以离据点远些显示」：先找 0.30°~0.72° 的外海，找不到再退回近海，沿海小湾照样有渔场。
+     *  🔴 2026-10-30 主人令「渔船可以离据点远些显示」：radii 由调用方给，先远后近，沿海小湾照样有渔场；distBias 在每圈上再加一点错落。
      *  🔴 2026-11-10 主人令「不要在河上放港口，一律放海边」：gatePos 从外海反向退到海陆交界岸线，严禁落在内陆河流上。 */
-    private findSeaFishingSpot(cLat: number, cLng: number, baseAngle: number, distBias: number): { homePos: Pt; gatePos: Pt } | null {
-        const radii = [0.30, 0.38, 0.47, 0.57, 0.67, 0.14, 0.20, 0.25];
+    private findSeaFishingSpot(cLat: number, cLng: number, baseAngle: number, distBias: number, radii: readonly number[]): { homePos: Pt; gatePos: Pt } | null {
         const angleSteps = 20;
         for (const r of radii) {
-            const actualR = r + distBias * 0.05;
+            const actualR = r * (1 + distBias * 0.12);
             for (let step = 0; step < angleSteps; step++) {
                 const offset = (step % 2 === 0 ? 1 : -1) * Math.ceil(step / 2) * ((Math.PI * 2) / angleSteps);
                 const ang = baseAngle + offset;
@@ -1112,9 +1226,9 @@ export class CityLifeAmbientLayer {
             lat: landEdge.lat * 0.42 + seaEdge.lat * 0.58,
             lng: landEdge.lng * 0.42 + seaEdge.lng * 0.58,
         };
-        const pLand = this.map.project([landEdge.lat, landEdge.lng], 9);
-        const pSea = this.map.project([seaEdge.lat, seaEdge.lng], 9);
-        const pWhale = this.map.project([whalePos.lat, whalePos.lng], 9);
+        const pLand = this.plotPx(landEdge);
+        const pSea = this.plotPx(seaEdge);
+        const pWhale = this.plotPx(whalePos);
         const vx = pLand.x - pSea.x;
         const vy = pLand.y - pSea.y;
         const len = Math.hypot(vx, vy) || 1;
@@ -1129,10 +1243,10 @@ export class CityLifeAmbientLayer {
         for (const [alongPx, landDistPx] of [[-10, 18], [12, 20]] as const) {
             for (const extraLand of [0, 8, 16]) {
                 const dLand = landDistPx + extraLand;
-                const ll = this.map.unproject([
+                const ll = this.plotLatLng(
                     pWhale.x + ux * dLand + tx * alongPx,
                     pWhale.y + uy * dLand + ty * alongPx,
-                ], 9);
+                );
                 const cand = { lat: ll.lat, lng: ll.lng };
                 if (!this.isSea(cand) && LandSeaSystem.getWaterSampler().isWaterSync(cand.lat, cand.lng) !== true) {
                     villagerPositions.push(cand);
@@ -1146,10 +1260,10 @@ export class CityLifeAmbientLayer {
         for (const [alongPx, seaDistPx] of [[-16, 32], [20, 36]] as const) {
             for (const extraSea of [0, 12, 24]) {
                 const dSea = seaDistPx + extraSea;
-                const ll = this.map.unproject([
+                const ll = this.plotLatLng(
                     pWhale.x - ux * dSea + tx * alongPx,
                     pWhale.y - uy * dSea + ty * alongPx,
-                ], 9);
+                );
                 const cand = { lat: ll.lat, lng: ll.lng };
                 if (this.isSea(cand)) {
                     shipPositions.push(cand);
@@ -1196,7 +1310,7 @@ export class CityLifeAmbientLayer {
 
         for (let attempt = 0; attempt < 8; attempt++) {
             const ang = baseAngle + attempt * (Math.PI / 4) + (Math.random() - 0.5) * 0.3;
-            const seaSpot = this.findSeaFishingSpot(city.lat, city.lng, ang, (Math.random() - 0.5) * 2);
+            const seaSpot = this.findSeaFishingSpot(city.lat, city.lng, ang, (Math.random() - 0.5) * 2, WHALE_SEA_RADII_DEG);
             if (!seaSpot) continue;
             if (!canSpawnDeepSeaWhaleOrNessie(seaSpot.homePos.lat, seaSpot.homePos.lng)) continue;
             const spot = this.findCoastalWhaleSpot(city.lat, city.lng, seaSpot.homePos);
@@ -1290,7 +1404,7 @@ export class CityLifeAmbientLayer {
 
             const baseAngle = (i / groveCount) * Math.PI * 2 + (h1 - 0.5) * 0.45;
             // 打猎与伐木分开：猎场移到远处外围，伐木林场仍环绕山地据点。
-            const distDeg = cat === 'forest_hunting' ? 0.38 + h2 * 0.10 : 0.095 + h2 * 0.165;
+            const distDeg = cat === 'forest_hunting' ? 0.095 + h2 * 0.025 : 0.024 + h2 * 0.041;
             let pos: Pt | null = null;
             for (let attempt = 0; attempt < 8; attempt++) {
                 const ang = baseAngle + attempt * (Math.PI / 4);
@@ -1386,8 +1500,6 @@ export class CityLifeAmbientLayer {
         const newPlots: { cityId: string; x: number; y: number }[] = [];   // 本据点这次新放的地皮（提交时才进全局登记）
         // 🔴 2026-10-31「每田一只，随机，不要重复」：本据点本年已用过的农田畜种，各套农田之间不重样
         const usedFarmLivestock = new Set<string>();
-        // 🔴 2026-11-01 主人令「无论随机出几个渔业，最多出一个渔港」：同一据点最多只生成 1 座船坞/渔港
-        let hasCityDock = false;
         for (let i = 0; i < totalSlots; i++) {
             const h2 = strHash01(yk, i * 17 + 2);
             const h3 = strHash01(yk, i * 17 + 3);
@@ -1399,7 +1511,7 @@ export class CityLifeAmbientLayer {
             let slotCat: LivelihoodCategory = pickLivelihood(candidates, strHash01(yk, 7000 + i * 13), noFishing) ?? 'farming_dry';
             let seaSpot: { homePos: Pt; gatePos: Pt } | null = null;
             if (slotCat === 'maritime_fishing') {
-                seaSpot = this.findSeaFishingSpot(cLat, cLng, baseAngle, h4);
+                seaSpot = this.findSeaFishingSpot(cLat, cLng, baseAngle, h4, FISHING_RADII_DEG);
                 if (!seaSpot) {
                     noFishing.add('maritime_fishing');
                     slotCat = pickLivelihood(candidates, strHash01(yk, 7001 + i * 13), noFishing) ?? 'farming_dry';
@@ -1413,26 +1525,16 @@ export class CityLifeAmbientLayer {
                     const damageVariant = Math.floor(strHash01(yk, i * 17 + 7) * 100);
                     const fishResource = fishPool[Math.floor(h2 * fishPool.length) % fishPool.length];
                     const winterActive = !isColdWinter || i === 0;
-                    // 船坞只随机出现在部分渔业组合，且同一据点最多只出 1 座渔港；样式跟随文化，位置固定在近岸港湾。
-                    // 🔴 2026-11-14 主人定：港口按真实历史判定（cities_v2.ts `isPort: true`），全城型统一只有真港口才出码头/船坞。
-                    const isPortCity = city.isPort === true;
-                    const wantsDock = isPortCity && !hasCityDock && strHash01(yk, i * 17 + 301) < 0.38;
-                    if (wantsDock) hasCityDock = true;
-                    const buildingResource = wantsDock
-                        ? `${deStyle && deStyle !== 'YURT' ? deStyle : 'WEST'}_DOCK_AGE2`
-                        : undefined;
-                    const buildingMirror = strHash01(yk, i * 17 + 303) < 0.5;
-
+                    // 🔴 2026-11-01 主人令「无论随机出几个渔业，最多出一个渔港」：渔业组合不带船坞，码头每城只有 getOrCreateCityPortDock 那一座。
                     list.push({
                         id: `${yk}_life_${i}`,
                         cityId: city.id,
                         cityPos: { lat: cLat, lng: cLng },
+                        anchorPos: seaSpot.homePos,
                         isAnimal: false,
                         isSeaFishing: true,
                         livelihood: 'maritime_fishing',
                         fishResource,
-                        buildingResource,
-                        buildingMirror,
                         lib: 'SUCAI',
                         dir: 'SHP_FISHING_SHIP',
                         homePos: seaSpot.homePos,
@@ -1447,9 +1549,6 @@ export class CityLifeAmbientLayer {
                         actionAlpha: 1,
                         damageBlend: 0,
                         combatStartSec: 0,
-                        presentAtCombat: false,
-                        inCombatVisual: false,
-                        peaceAtCombat: 1,
                         damagePreset: 'sea_shipwreck',
                         damageVariant,
                         displayedAction: 'work',
@@ -1471,7 +1570,6 @@ export class CityLifeAmbientLayer {
                             ...owner,
                             id: `${owner.id}_boat_${k}`,
                             fieldHand: true,
-                            buildingResource: undefined,
                             fishResource: fishPool[Math.floor(strHash01(owner.id, k * 23 + 931) * fishPool.length) % fishPool.length],
                             homePos: pos,
                             gatePos: { ...pos },
@@ -1524,8 +1622,8 @@ export class CityLifeAmbientLayer {
             if (!isFarmer && slotForest.length > 0) {
                 const fn = slotForest[(i * 2) % slotForest.length];
                 const cand = {
-                    lat: fn.pos.lat + (h3 - 0.5) * 0.022,
-                    lng: fn.pos.lng + (h4 - 0.5) * 0.026,
+                    lat: fn.pos.lat + (h3 - 0.5) * 0.0055,
+                    lng: fn.pos.lng + (h4 - 0.5) * 0.0065,
                 };
                 if (isPastoral) {
                     tryPlot(cand);
@@ -1535,13 +1633,9 @@ export class CityLifeAmbientLayer {
             }
 
             if (!homePos || (plotKind && (plotCells?.length ?? 0) < maxCells)) {
-                const distDeg = isPastoral || isHunter ? 0.38 + h4 * 0.10 : isFarmer ? 0.30 + h4 * 0.10 : 0.14 + h4 * 0.11;
-                // 有地皮的组合要找平地：由近到远八方向逐圈找，最远到据点周围约 100 km
-                // （据点间距 >40 km 且只有一半据点放民生，100 km 内找平地不会挤到别家）。
-                const rings = plotKind
-                    ? [...new Set([distDeg * 0.75, distDeg, distDeg * 1.3, 0.75, 0.9, PLOT_SEARCH_MAX_DEG])]
-                        .filter((d) => d <= PLOT_SEARCH_MAX_DEG).sort((a, b) => a - b)
-                    : [distDeg];
+                const distDeg = isPastoral || isHunter ? 0.095 + h4 * 0.025 : isFarmer ? 0.075 + h4 * 0.025 : 0.035 + h4 * 0.0275;
+                // 有地皮的组合要找平地：由近到远八方向逐圈找，最远到据点周围约 40 km。
+                const rings = plotKind ? [distDeg * 0.75, distDeg, distDeg * 1.3, ...PLOT_SEARCH_RINGS_DEG] : [distDeg];
                 for (let attempt = 0; attempt < 8 * rings.length; attempt++) {
                     const ang = baseAngle + attempt * (Math.PI / 4);
                     const d = rings[Math.floor(attempt / 8)];
@@ -1639,6 +1733,7 @@ export class CityLifeAmbientLayer {
                 id: `${yk}_life_${i}`,
                 cityId: city.id,
                 cityPos: { lat: cLat, lng: cLng },
+                anchorPos: homePos,
                 isAnimal: false,
                 isSeaFishing: false,
                 livelihood: landCat,
@@ -1664,9 +1759,6 @@ export class CityLifeAmbientLayer {
                 actionAlpha: 1,
                 damageBlend: 0,
                 combatStartSec: 0,
-                presentAtCombat: false,
-                inCombatVisual: false,
-                peaceAtCombat: 1,
                 damagePreset: villagerPresets[i % villagerPresets.length],
                 damageVariant,
                 displayedAction: 'work',
@@ -1865,7 +1957,7 @@ export class CityLifeAmbientLayer {
                 let homePos: Pt | null = null;
                 let gatePos: Pt | null = null;
                 const baseAngle = strHash01(leader.id, j * 23 + 201) * Math.PI * 2;
-                const distDeg = 0.022 + strHash01(leader.id, j * 23 + 202) * 0.010;
+                const distDeg = 0.0055 + strHash01(leader.id, j * 23 + 202) * 0.0025;
                 // 牧羊组合：每只牲畜各占一块草场，只在本块中心两侧小范围往返，不再穿过同一个中心叠在一起。
                 // 牧羊人那块：牲畜站在他身旁偏东北，走动幅度减半，不踩到人。
                 const withShepherd = j === PLOT_LEADER_CELL;
@@ -1907,6 +1999,7 @@ export class CityLifeAmbientLayer {
                     id,
                     cityId: leader.cityId,
                     cityPos: { ...leader.cityPos },
+                    anchorPos: leader.homePos,
                     isAnimal: true,
                     isSeaFishing: false,
                     fishResource: '',
@@ -1924,9 +2017,6 @@ export class CityLifeAmbientLayer {
                     actionAlpha: 1,
                     damageBlend: 0,
                     combatStartSec: 0,
-                    presentAtCombat: false,
-                    inCombatVisual: false,
-                    peaceAtCombat: 1,
                     damagePreset: 'animal_loss',
                     damageVariant: Math.floor(strHash01(id, 205) * 100),
                     displayedAction: 'walk',
@@ -1937,7 +2027,7 @@ export class CityLifeAmbientLayer {
             //   跟着猎人在猎场旁小范围活动；不参与猎捕循环、不替换猎物。
             if (!isShepherd) {
                 const dogAngle = strHash01(leader.id, 241) * Math.PI * 2;
-                const dLat = Math.sin(dogAngle) * 0.016, dLng = Math.cos(dogAngle) * 0.016;
+                const dLat = Math.sin(dogAngle) * 0.004, dLng = Math.cos(dogAngle) * 0.004;
                 const a = { lat: leader.homePos.lat + dLat, lng: leader.homePos.lng + dLng };
                 const b = { lat: leader.homePos.lat - dLat, lng: leader.homePos.lng - dLng };
                 if (!this.isSea(a) && !this.isSea(b)) {
@@ -1984,11 +2074,7 @@ export class CityLifeAmbientLayer {
             actor.peaceAlpha = prev.peaceAlpha;
             actor.actionAlpha = prev.actionAlpha;
             actor.damageBlend = prev.damageBlend;
-            actor.recoverAtSec = prev.recoverAtSec;
             actor.combatStartSec = prev.combatStartSec;
-            actor.presentAtCombat = prev.presentAtCombat;
-            actor.inCombatVisual = prev.inCombatVisual;
-            actor.peaceAtCombat = prev.peaceAtCombat;
             actor.displayedAction = prev.displayedAction;
             actor.previousAction = prev.previousAction;
             actor.desiredAction = prev.desiredAction;
@@ -2028,12 +2114,12 @@ export class CityLifeAmbientLayer {
     }
 
     /** 马与骆驼停驻吃草和间歇走动共用同一套行为，其他牲畜保持原样。 */
-    /** 组合主人脚下（南块）为基准，求第 cell 块地皮中心再偏 (dx,dy) zoom 9 像素处的经纬度。 */
+    /** 组合主人脚下（南块）为基准，求第 cell 块地皮中心再偏 (dx,dy) 像素处（PRODUCTION_ZOOM 级）的经纬度。 */
     private plotCellPos(shepherdHome: Pt, cell: number, dx: number, dy: number): Pt {
         const o = PLOT_CELL_OFFSETS[cell];
         const s = PLOT_CELL_OFFSETS[PLOT_LEADER_CELL];
-        const p = this.map.project([shepherdHome.lat, shepherdHome.lng], 9);
-        const ll = this.map.unproject([p.x + o[0] - s[0] + dx, p.y + o[1] - s[1] + dy], 9);
+        const p = this.plotPx(shepherdHome);
+        const ll = this.plotLatLng(p.x + o[0] - s[0] + dx, p.y + o[1] - s[1] + dy);
         return { lat: ll.lat, lng: ll.lng };
     }
 
@@ -2136,6 +2222,39 @@ export class CityLifeAmbientLayer {
         }
     }
 
+    /** 推进每城的战损进度（与缩放级别、有没有生产组合无关）。 */
+    private updateCityDamage(dt: number, tSec: number): void {
+        for (const id of this.endangeredCities) {
+            if (!this.cityDamage.has(id)) {
+                this.cityDamage.set(id, { blend: 0, peace: 1, peaceAtStart: 1, startSec: tSec, rising: true, recoverAtSec: 0 });
+            }
+        }
+        for (const [id, d] of this.cityDamage) {
+            const inWar = this.endangeredCities.has(id);
+            if (inWar || d.rising) {
+                if (!d.rising) {
+                    d.rising = true;
+                    d.startSec = tSec;
+                    d.peaceAtStart = d.peace;
+                }
+                d.blend = Math.min(1, d.blend + dt / FADE_TO_DAMAGE_SEC);
+                d.peace = d.peaceAtStart * (1 - d.blend);
+                if (!inWar && d.blend >= 1) {
+                    d.rising = false;
+                    d.recoverAtSec = tSec + WAR_DAMAGE_LINGER_SEC;
+                }
+            } else if (d.blend > 0) {
+                // 残骸与余火先留 15 秒再渐隐，这段时间生产一直不出现
+                d.peace = 0;
+                if (tSec >= d.recoverAtSec) d.blend = Math.max(0, d.blend - dt / FADE_RECOVER_PEACE_SEC);
+            } else {
+                // 残骸散尽后原地复耕：位置、种类、组数都不变
+                d.peace = Math.min(1, d.peace + dt / PRODUCTION_FADE_IN_SEC);
+                if (d.peace >= 1) this.cityDamage.delete(id);
+            }
+        }
+    }
+
     private loadAsset(lib: 'SUCAI' | 'SUCAI_ANIMAL', dir: string, action: string): void {
         const key = `${lib}/${dir}:${action}`;
         if (this.assets.has(key)) return;
@@ -2222,8 +2341,7 @@ export class CityLifeAmbientLayer {
         };
         this.stripAssets.set(key, st);
 
-        const bust = /^(FARM|RFARM|PASTURE)_/.test(name) ? '?v=384p' : '';
-        fetch(`${basePath}/_meta.json${bust}`)
+        fetch(`${basePath}/_meta.json`)
             .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`strip meta ${r.status}`))))
             .then((meta) => {
                 st.frames = Math.max(1, meta.frames ?? 1);
@@ -2249,7 +2367,7 @@ export class CityLifeAmbientLayer {
                         st.ready = false;
                     }
                 };
-                img.src = folder === 'SUCAI_FX' ? `${basePath}/fly_0.png` : `${basePath}/frames.png${bust}`;
+                img.src = folder === 'SUCAI_FX' ? `${basePath}/fly_0.png` : `${basePath}/frames.png`;
                 st.sheet = img;
             })
             .catch(() => {});
@@ -2282,7 +2400,7 @@ export class CityLifeAmbientLayer {
      *    严禁用内陆水体掩膜（isWaterSync）在江河/湖泊边放港口；只认连通外海的真实海域（isDeepEnoughSea），
      *    并从海面反向退到海陆交界岸线摆放，一律放在海边。
      */
-    private getOrCreateCityPortDock(city: CityDataV2, actors: CityLifeActor[]): CityPortDock | null {
+    private getOrCreateCityPortDock(city: CityDataV2): CityPortDock | null {
         if (this.cityPortDockCache.has(city.id)) {
             return this.cityPortDockCache.get(city.id) ?? null;
         }
@@ -2296,11 +2414,6 @@ export class CityLifeAmbientLayer {
             return null;
         }
         if (this.hasPendingLandSeaAround(city.lat, city.lng)) {
-            return null;
-        }
-        // 已由海上渔业组合自带船坞的据点不再重复摆放第二座码头
-        if (actors.some((a) => a.isSeaFishing && !!a.buildingResource)) {
-            this.cityPortDockCache.set(city.id, null);
             return null;
         }
         const h = (Math.floor(strHash01(city.id, 1301) * 0xFFFFFFFF) >>> 0);
@@ -2451,27 +2564,33 @@ export class CityLifeAmbientLayer {
         const actionSeason = seasonBlend > 0 ? nextSeason : season;
         const inViewActorIds = new Set<string>();
         const tSec = this.nowMs / 1000;
+        this.updateCityDamage(dt, tSec);
+        const production = this.productionInZoom();
+        this.productionAlpha = Math.max(0, Math.min(1, this.productionAlpha + (production ? dt : -dt) / LAYER_FADE_SEC));
         this.updateDynamicCoastalWhales(tSec);
         if (this.activeCoastalWhales.length > 0) {
             this.loadStripAsset('SUCAI_BATTLEFIELD', 'BEACHED_WHALE');
             this.loadStripAsset('SUCAI_BATTLEFIELD', 'ANIMAL_SKELETON');
+        }
+        if (production && this.activeCoastalWhales.length > 0) {
             this.loadAsset('SUCAI', 'VIL_MALE_HUNTER', 'gather');
             this.loadAsset('SUCAI', 'VIL_MALE_FORAGER', 'work');
             this.loadAsset('SUCAI', 'SHP_FISHING_SHIP', 'work');
         }
 
         for (const city of visibleCities) {
-            const actors = this.getOrCreateCityActors(city);
+            // zoom 9、10 不选址、不载素材、不登记惊兽；已经在画的由下面「不在视野」那支渐隐
+            const actors = production ? this.getOrCreateCityActors(city) : [];
             const forestProps = actors.length > 0 ? (this.forestByCity.get(city.id) ?? []) : [];
             const cityInWar = this.endangeredCities.has(city.id);
             const citySeason = city.lat < -5 ? (season + 2) % 4 : season;
             const cityNextSeason = (citySeason + nextSeason - season + 4) % 4;
             const cityActionSeason = seasonBlend > 0 ? cityNextSeason : citySeason;
 
-            // 预热沿海/沿河据点自动生成的专属港口码头船坞与据点动态 Flipbook 序列帧
-            const portDock = this.getOrCreateCityPortDock(city, actors);
-            if (portDock) {
-                this.loadStripAsset('SUCAI_BUILDING', portDock.asset);
+            // 预热港口码头与据点动态 Flipbook 序列帧
+            const painted = isPaintedCitiesEnabled(), portDock = painted ? null : this.getOrCreateCityPortDock(city);
+            if (portDock || (painted && city.isPort)) {
+                if (portDock) this.loadStripAsset('SUCAI_BUILDING', portDock.asset);
                 if (cityInWar) {
                     this.loadAsset('SUCAI', 'SHIP_SINK_SMALL', 'idle');
                     this.loadStripAsset('SUCAI_BATTLEFIELD', 'BARRICADE_RUBBLE_A');
@@ -2528,18 +2647,11 @@ export class CityLifeAmbientLayer {
                 if (actor.isSeaFishing && actor.fishResource) {
                     this.loadStripAsset('SUCAI_RESOURCE', actor.fishResource);
                 }
-                if (actor.seasonalPlot) {
-                    const plotBySeason = SEASONAL_PLOT_BY_KIND[actor.seasonalPlot];
-                    this.loadStripAsset('SUCAI_RESOURCE', plotBySeason[citySeason]);
-                    this.loadStripAsset('SUCAI_RESOURCE', plotBySeason[cityNextSeason]);
-                }
                 if (actor.groundResource && actor.groundResourceLib) {
                     this.loadStripAsset(actor.groundResourceLib, actor.groundResource);
                 }
                 if (actor.buildingResource) {
                     this.loadStripAsset('SUCAI_BUILDING', actor.buildingResource);
-                }
-                if (false) {
                 }
                 if (cityInWar || actor.damageBlend > 0) {
                     this.preloadWarDamageAssetsForActor(actor);
@@ -2547,14 +2659,19 @@ export class CityLifeAmbientLayer {
             }
         }
 
+        const fadeOutSec = production ? PRODUCTION_FADE_OUT_SEC : LAYER_FADE_SEC;
         for (const [id, actor] of this.activeActors.entries()) {
+            const damage = this.cityDamage.get(actor.cityId);
+            actor.damageBlend = damage?.blend ?? 0;
+            actor.peaceAlpha = damage?.peace ?? 1;
+            if (damage) actor.combatStartSec = damage.startSec;
             const isRelocatedOld = id.includes('#old');
             const inView = inViewActorIds.has(id);
             if (inView && !isRelocatedOld && actor.retiring) {
                 actor.retiring = false;
             }
             if (actor.retiring) {
-                actor.viewAlpha -= dt / PRODUCTION_FADE_OUT_SEC;
+                actor.viewAlpha -= dt / fadeOutSec;
                 if (actor.viewAlpha <= 0) this.activeActors.delete(id);
                 continue;
             }
@@ -2565,15 +2682,13 @@ export class CityLifeAmbientLayer {
                 if (visibleCityIds.has(actor.cityId) || nearScreen) {
                     // 据点还在视野里或元素仍在屏幕近旁：原地渐隐，不许一下消失
                     actor.retiring = true;
-                    actor.viewAlpha -= dt / PRODUCTION_FADE_OUT_SEC;
+                    actor.viewAlpha -= dt / fadeOutSec;
                     if (actor.viewAlpha <= 0) this.activeActors.delete(id);
                 } else {
                     this.activeActors.delete(id);
                 }
                 continue;
             }
-
-            const inCombat = this.endangeredCities.has(actor.cityId);
 
             const hasExtraVisual = !!(actor.seasonalPlot || actor.buildingResource || actor.groundResource);
             if (hasExtraVisual || actor.viewAlpha > 0 || this.isActorPrimaryAssetReady(actor)) {
@@ -2603,41 +2718,6 @@ export class CityLifeAmbientLayer {
             } else {
                 actor.previousAction = undefined;
                 actor.actionAlpha = 1;
-            }
-
-            if (inCombat || actor.inCombatVisual) {
-                // 开战时记录当前生产透明度；短暂战斗也先完成战损渐变，不直接跳没。
-                if (!actor.inCombatVisual) {
-                    actor.inCombatVisual = true;
-                    actor.combatStartSec = tSec;
-                    actor.presentAtCombat = true;
-                    actor.peaceAtCombat = actor.peaceAlpha;
-                }
-                actor.recoverAtSec = undefined;
-                actor.damageBlend = Math.min(1, actor.damageBlend + dt / FADE_TO_DAMAGE_SEC);
-                actor.peaceAlpha = actor.peaceAtCombat * (1 - actor.damageBlend);
-                if (!inCombat && actor.damageBlend >= 1) {
-                    actor.inCombatVisual = false;
-                    actor.recoverAtSec = tSec + WAR_DAMAGE_LINGER_SEC;
-                }
-            } else if (actor.damageBlend > 0) {
-                // 第一阶段：完全战毁后保留残骸与余火 15 秒（无论过不过年），到期即渐隐；生产始终保持隐藏。
-                actor.peaceAlpha = 0;
-                if (actor.recoverAtSec === undefined) {
-                    actor.recoverAtSec = tSec + WAR_DAMAGE_LINGER_SEC;
-                }
-                const canRecover = tSec >= actor.recoverAtSec;
-                if (canRecover) {
-                    actor.damageBlend = Math.max(0, actor.damageBlend - dt / FADE_RECOVER_PEACE_SEC);
-                    if (actor.damageBlend <= 0) {
-                        actor.damageBlend = 0;
-                        actor.presentAtCombat = false;
-                    }
-                }
-            } else {
-                // 第二阶段：残骸消散后原地复耕——位置、种类、组数都不变，生产组合从 0 渐显回原样。
-                actor.presentAtCombat = false;
-                actor.peaceAlpha = Math.min(1, actor.peaceAlpha + dt / PRODUCTION_FADE_IN_SEC);
             }
         }
     }
@@ -2757,24 +2837,23 @@ export class CityLifeAmbientLayer {
         actor: CityLifeActor,
         pt: { x: number; y: number },
         facing: number,
-        zoomFactor: number,
         tSec: number,
         damageAlpha: number
     ): void {
-        const wreckScale = WRECK_SCALE_BASE * zoomFactor;
+        const wreckScale = WRECK_SCALE_BASE;
         const elapsed = Math.max(0, tSec - actor.combatStartSec);
 
         if (actor.isSeaFishing || actor.damagePreset === 'sea_shipwreck') {
             // 海中渔船战损：播放 DE 原版渔船破裂沉没动画（SHP_FISHING_SHIP:sink）+ 海面漂浮沉船残骸水花（SHIP_SINK_SMALL）
-            const shipScale = SHIP_SCALE_BASE * zoomFactor;
-            this.drawDirectionalCorpse('SUCAI', 'SHIP_SINK_SMALL', 'idle', 0, elapsed * 0.7, pt.x, pt.y + 2 * zoomFactor, shipScale, damageAlpha * 0.85);
+            const shipScale = SHIP_SCALE_BASE;
+            this.drawDirectionalCorpse('SUCAI', 'SHIP_SINK_SMALL', 'idle', 0, elapsed * 0.7, pt.x, pt.y + 2, shipScale, damageAlpha * 0.85);
             this.drawDirectionalCorpse('SUCAI', 'SHP_FISHING_SHIP', 'sink', facing, elapsed, pt.x, pt.y, shipScale, damageAlpha);
             return;
         }
 
-        const corpseScale = VILLAGER_SCALE_BASE * zoomFactor;
-        const ox = ((actor.damageVariant % 7) - 3) * 4.5 * zoomFactor;
-        const oy = (((actor.damageVariant >> 2) % 5) - 2) * 3.5 * zoomFactor;
+        const corpseScale = VILLAGER_SCALE_BASE;
+        const ox = ((actor.damageVariant % 7) - 3) * 4.5;
+        const oy = (((actor.damageVariant >> 2) % 5) - 2) * 3.5;
 
         if (actor.fieldHand) {
             // 帮工农夫：只留自己的尸体；农车、栅栏、路障废墟归组合主人那一份
@@ -2784,27 +2863,27 @@ export class CityLifeAmbientLayer {
 
         if (actor.damagePreset === 'animal_loss') {
             // 战争损失沿用统一的白骨与牧场残骸，不改变猎捕组合的 DE 死亡／腐烂流程。
-            this.drawStripSprite('SUCAI_BATTLEFIELD', 'FENCE_RUBBLE', actor.damageVariant, pt.x - 10 * zoomFactor, pt.y - 5 * zoomFactor, wreckScale, damageAlpha * 0.92);
-            this.drawStripSprite('SUCAI_BATTLEFIELD', 'ANIMAL_SKELETON', actor.damageVariant, pt.x + 12 * zoomFactor + ox * 0.4, pt.y + 6 * zoomFactor + oy * 0.4, wreckScale, damageAlpha * 0.95);
+            this.drawStripSprite('SUCAI_BATTLEFIELD', 'FENCE_RUBBLE', actor.damageVariant, pt.x - 10, pt.y - 5, wreckScale, damageAlpha * 0.92);
+            this.drawStripSprite('SUCAI_BATTLEFIELD', 'ANIMAL_SKELETON', actor.damageVariant, pt.x + 12 + ox * 0.4, pt.y + 6 + oy * 0.4, wreckScale, damageAlpha * 0.95);
             return;
         }
 
         if (actor.damagePreset === 'broken_cart_and_bones') {
-            this.drawStripSprite('SUCAI_BATTLEFIELD', 'CART_BROKEN', actor.damageVariant, pt.x - 6 * zoomFactor, pt.y - 3 * zoomFactor, wreckScale, damageAlpha);
-            this.drawStripSprite('SUCAI_BATTLEFIELD', 'SKELETON_CIVILIAN', actor.damageVariant, pt.x + 14 * zoomFactor, pt.y + 7 * zoomFactor, wreckScale, damageAlpha);
+            this.drawStripSprite('SUCAI_BATTLEFIELD', 'CART_BROKEN', actor.damageVariant, pt.x - 6, pt.y - 3, wreckScale, damageAlpha);
+            this.drawStripSprite('SUCAI_BATTLEFIELD', 'SKELETON_CIVILIAN', actor.damageVariant, pt.x + 14, pt.y + 7, wreckScale, damageAlpha);
             this.drawDirectionalCorpse('SUCAI', 'VIL_MALE_VILLAGER', 'death', facing, elapsed, pt.x + ox, pt.y + oy, corpseScale, damageAlpha * 0.95);
             return;
         }
 
         if (actor.damagePreset === 'rubble_and_corpse') {
-            this.drawStripSprite('SUCAI_BATTLEFIELD', 'BARRICADE_RUBBLE_A', actor.damageVariant, pt.x, pt.y - 2 * zoomFactor, wreckScale, damageAlpha * 0.92);
-            this.drawDirectionalCorpse('SUCAI', 'VIL_MALE_VILLAGER', 'death', facing, elapsed, pt.x + 8 * zoomFactor, pt.y + 5 * zoomFactor, corpseScale, damageAlpha);
-            this.drawStripSprite('SUCAI_BATTLEFIELD', 'SKELETON_CIVILIAN', actor.damageVariant + 3, pt.x - 12 * zoomFactor, pt.y + 6 * zoomFactor, wreckScale, damageAlpha * 0.9);
+            this.drawStripSprite('SUCAI_BATTLEFIELD', 'BARRICADE_RUBBLE_A', actor.damageVariant, pt.x, pt.y - 2, wreckScale, damageAlpha * 0.92);
+            this.drawDirectionalCorpse('SUCAI', 'VIL_MALE_VILLAGER', 'death', facing, elapsed, pt.x + 8, pt.y + 5, corpseScale, damageAlpha);
+            this.drawStripSprite('SUCAI_BATTLEFIELD', 'SKELETON_CIVILIAN', actor.damageVariant + 3, pt.x - 12, pt.y + 6, wreckScale, damageAlpha * 0.9);
             return;
         }
 
-        this.drawStripSprite('SUCAI_BATTLEFIELD', 'FENCE_RUBBLE', actor.damageVariant, pt.x - 8 * zoomFactor, pt.y - 4 * zoomFactor, wreckScale, damageAlpha);
-        this.drawDirectionalCorpse('SUCAI', 'VIL_MALE_VILLAGER', 'death', facing, elapsed, pt.x + 5 * zoomFactor, pt.y + 3 * zoomFactor, corpseScale, damageAlpha);
+        this.drawStripSprite('SUCAI_BATTLEFIELD', 'FENCE_RUBBLE', actor.damageVariant, pt.x - 8, pt.y - 4, wreckScale, damageAlpha);
+        this.drawDirectionalCorpse('SUCAI', 'VIL_MALE_VILLAGER', 'death', facing, elapsed, pt.x + 5, pt.y + 3, corpseScale, damageAlpha);
     }
 
     private draw(): void {
@@ -2814,72 +2893,54 @@ export class CityLifeAmbientLayer {
         ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
         this.fxCtx.clearRect(0, 0, this.fxCanvas.width, this.fxCanvas.height);
 
-        const zoom = this.map.getZoom();
-        const zoomFactor = Math.pow(2, zoom - 9);
         const m = 64;
         const tSec = this.nowMs / 1000;
         const season = this.getSeason();
         const nextSeason = this.getNextSeason(season);
         const seasonBlend = this.getSeasonBlend();
 
-        // 树林与生产组合同步经过“战损 → 残骸渐隐 → 生产渐显”三个阶段；
-        // 跨年轮换（同城旧角色 retiring + 新角色渐显）时，同城在役角色取 max、退场角色取 max 再相加封顶 1，防止固定树林/竹林在跨年时半透明闪烁或瞬现。
-        const cityStateAcc = new Map<string, { activeAlpha: number; retiringAlpha: number; damageBlend: number; peaceAlpha: number }>();
+        // 树丛没有自己的透明度，跟着本城的生产组合走：在役的取最大、退场的取最大再相加封顶 1，
+        // 重排落点（旧的渐隐、新的渐显）时固定的树丛不会半透明闪一下。
+        const forestAlpha = new Map<string, { active: number; retiring: number }>();
         for (const a of this.activeActors.values()) {
             const va = smoothstep01(a.viewAlpha);
-            const prev = cityStateAcc.get(a.cityId);
-            if (!prev) {
-                cityStateAcc.set(a.cityId, {
-                    activeAlpha: a.retiring ? 0 : va,
-                    retiringAlpha: a.retiring ? va : 0,
-                    damageBlend: a.damageBlend,
-                    peaceAlpha: a.peaceAlpha,
-                });
-            } else {
-                if (a.retiring) prev.retiringAlpha = Math.max(prev.retiringAlpha, va);
-                else prev.activeAlpha = Math.max(prev.activeAlpha, va);
-                prev.damageBlend = Math.max(prev.damageBlend, a.damageBlend);
-                prev.peaceAlpha = Math.max(prev.peaceAlpha, a.peaceAlpha);
-            }
-        }
-        const cityState = new Map<string, { viewAlpha: number; damageBlend: number; peaceAlpha: number }>();
-        for (const [cid, acc] of cityStateAcc.entries()) {
-            cityState.set(cid, {
-                viewAlpha: Math.min(1, acc.activeAlpha + acc.retiringAlpha),
-                damageBlend: acc.damageBlend,
-                peaceAlpha: acc.peaceAlpha,
-            });
+            let acc = forestAlpha.get(a.cityId);
+            if (!acc) forestAlpha.set(a.cityId, acc = { active: 0, retiring: 0 });
+            if (a.retiring) acc.retiring = Math.max(acc.retiring, va);
+            else acc.active = Math.max(acc.active, va);
         }
 
         // 1. 先绘制渔猎民族据点周围的四季树林、灌丛浆果与战时砍伐/焚毁断木树桩
-        const treeBaseScale = TREE_SCALE_BASE * zoomFactor;
-        for (const [cityId, st] of cityState.entries()) {
-            if (st.viewAlpha <= 0.01) continue;
+        const treeBaseScale = TREE_SCALE_BASE;
+        for (const [cityId, acc] of forestAlpha) {
+            const viewAlpha = Math.min(1, acc.active + acc.retiring);
+            if (viewAlpha <= 0.01) continue;
             const forestProps = this.forestByCity.get(cityId);
             if (!forestProps || forestProps.length === 0) continue;
+            const damage = this.cityDamage.get(cityId);
 
             for (const fp of forestProps) {
                 const pt = this.toContainerPt(fp.pos.lat, fp.pos.lng);
                 if (pt.x < -m || pt.x > this.canvas.width + m || pt.y < -m || pt.y > this.canvas.height + m) continue;
 
-                const peaceAlpha = st.viewAlpha * st.peaceAlpha;
-                const damageAlpha = st.viewAlpha * st.damageBlend;
-                const bushScale = RESOURCE_SCALE_BASE * zoomFactor;
+                const peaceAlpha = viewAlpha * (damage?.peace ?? 1);
+                const damageAlpha = viewAlpha * (damage?.blend ?? 0);
+                const bushScale = RESOURCE_SCALE_BASE;
 
                 // 战火破坏态：树林渐变为被砍倒的断木（FELLED_GENERIC）、树桩（STUMP_GENERIC）与焦枯死树（DEAD_TREE）
                 if (damageAlpha > 0.01) {
                     const felledName = fp.isBamboo ? 'FELLED_LUSH_BAMBOO' : 'FELLED_GENERIC';
                     const stumpName = fp.isBamboo ? 'STUMP_LUSH_BAMBOO' : 'STUMP_GENERIC';
-                    this.drawStripSprite('SUCAI_NATURE', stumpName, fp.variant, pt.x - 10 * zoomFactor, pt.y + 3 * zoomFactor, RESOURCE_SCALE_BASE * zoomFactor, damageAlpha);
-                    this.drawStripSprite('SUCAI_NATURE', felledName, fp.variant, pt.x + 4 * zoomFactor, pt.y + 2 * zoomFactor, RESOURCE_SCALE_BASE * zoomFactor, damageAlpha);
+                    this.drawStripSprite('SUCAI_NATURE', stumpName, fp.variant, pt.x - 10, pt.y + 3, RESOURCE_SCALE_BASE, damageAlpha);
+                    this.drawStripSprite('SUCAI_NATURE', felledName, fp.variant, pt.x + 4, pt.y + 2, RESOURCE_SCALE_BASE, damageAlpha);
                     if (fp.variant % 2 === 0) {
-                        this.drawHuntingTree('DEAD_TREE', fp.variant, pt.x - 6 * zoomFactor, pt.y - 2 * zoomFactor, treeBaseScale, damageAlpha * 0.88);
+                        this.drawHuntingTree('DEAD_TREE', fp.variant, pt.x - 6, pt.y - 2, treeBaseScale, damageAlpha * 0.88);
                     }
                 }
 
                 // 和平四季态：主树与伴生小树同步交叉渐变；同树种不叠画，避免半透明发虚。
                 if (peaceAlpha > 0.01) {
-                    this.drawStripSprite(fp.bushLib, fp.bushName, fp.variant, pt.x + 11 * zoomFactor, pt.y + 5 * zoomFactor, bushScale, peaceAlpha * 0.92);
+                    this.drawStripSprite(fp.bushLib, fp.bushName, fp.variant, pt.x + 11, pt.y + 5, bushScale, peaceAlpha * 0.92);
                     const trees = [fp.springTree, fp.summerTree, fp.autumnTree, fp.winterTree];
                     const fpSeason = fp.pos.lat < -5 ? (season + 2) % 4 : season;
                     const fpNextSeason = (fpSeason + nextSeason - season + 4) % 4;
@@ -2890,14 +2951,14 @@ export class CityLifeAmbientLayer {
                     const nextReady = curTree !== nextTree && !!this.stripAssetFor('SUCAI_NATURE', nextTree);
                     if (curTree === nextTree || !nextReady || seasonBlend <= 0.002) {
                         this.drawHuntingTree(curTree, fp.variant, pt.x, pt.y, mainScale, peaceAlpha);
-                        this.drawHuntingTree(curTree, fp.variant + 2, pt.x - 12 * zoomFactor, pt.y + 4 * zoomFactor, subScale, peaceAlpha);
+                        this.drawHuntingTree(curTree, fp.variant + 2, pt.x - 12, pt.y + 4, subScale, peaceAlpha);
                     } else {
                         const a1 = (1 - seasonBlend) * 0.95;
                         const a2 = (1 - (1 - 0.95) / Math.max(0.05, 1 - a1)) / 0.95;
                         this.drawHuntingTree(curTree, fp.variant, pt.x, pt.y, mainScale, peaceAlpha * (1 - seasonBlend));
-                        this.drawHuntingTree(curTree, fp.variant + 2, pt.x - 12 * zoomFactor, pt.y + 4 * zoomFactor, subScale, peaceAlpha * (1 - seasonBlend));
+                        this.drawHuntingTree(curTree, fp.variant + 2, pt.x - 12, pt.y + 4, subScale, peaceAlpha * (1 - seasonBlend));
                         this.drawHuntingTree(nextTree, fp.variant, pt.x, pt.y, mainScale, peaceAlpha * a2);
-                        this.drawHuntingTree(nextTree, fp.variant + 2, pt.x - 12 * zoomFactor, pt.y + 4 * zoomFactor, subScale, peaceAlpha * a2);
+                        this.drawHuntingTree(nextTree, fp.variant + 2, pt.x - 12, pt.y + 4, subScale, peaceAlpha * a2);
                     }
                 }
             }
@@ -2910,37 +2971,29 @@ export class CityLifeAmbientLayer {
         list.sort((a, b) => b.homePos.lat - a.homePos.lat);
 
         // 所有农田与草场先统一铺底；不能按组合穿插绘制，否则后画的地皮会盖住先画的动物。
+        this.nearPlotBakedThisFrame = false;
         for (const actor of list) {
-            if (actor.isSeaFishing || actor.isAnimal || !actor.seasonalPlot) continue;
+            const yard = this.yardKindOf(actor);
+            if (actor.isSeaFishing || actor.isAnimal || !(actor.seasonalPlot || yard)) continue;
             const peaceFinalAlpha = smoothstep01(actor.viewAlpha) * actor.peaceAlpha;
             if (peaceFinalAlpha <= 0.01) continue;
-            const groupPt = this.toContainerPt(actor.homePos.lat, actor.homePos.lng);
-            const plotBySeason = SEASONAL_PLOT_BY_KIND[actor.seasonalPlot];
+            const groupPt = this.groupContainerPt(actor.anchorPos, actor.homePos);
+            if (groupPt.x < -140 || groupPt.x > this.plotCanvas.width + 140 || groupPt.y < -90 || groupPt.y > this.plotCanvas.height + 140) continue;
             const actorSeason = actor.homePos.lat < -5 ? (season + 2) % 4 : season;
             const actorNextSeason = (actorSeason + nextSeason - season + 4) % 4;
-            // 农田 / 水田 / 草场都按选址时判出的块数铺 1~4 块（主人在南块）。
-            // 🔴 2026-10-28 主人令：养猪那一块地皮也不许改，四块农田一律铺同一种田皮。
-            const s = PLOT_CELL_OFFSETS[PLOT_LEADER_CELL];
-            const cellList = actor.plotCells ?? [PLOT_LEADER_CELL];
-            for (const k of cellList) {
-                const ox = PLOT_CELL_OFFSETS[k][0] - s[0];
-                const oy = PLOT_CELL_OFFSETS[k][1] - s[1];
-                const px = groupPt.x + ox * zoomFactor;
-                const py = groupPt.y + (oy + 4) * zoomFactor;
-                const plotFrame = actor.damageVariant + k;
-                this.drawStripSprite(
-                    'SUCAI_RESOURCE', plotBySeason[actorSeason], plotFrame,
-                    px, py, PLOT_SCALE_BASE * zoomFactor,
-                    peaceFinalAlpha * (1 - seasonBlend),
-                    this.plotCtx
-                );
-                this.drawStripSprite(
-                    'SUCAI_RESOURCE', plotBySeason[actorNextSeason], plotFrame,
-                    px, py, PLOT_SCALE_BASE * zoomFactor,
-                    peaceFinalAlpha * seasonBlend,
-                    this.plotCtx
-                );
+            const variant = actor.damageVariant % NEAR_PLOT_VARIANTS;
+            if (!actor.seasonalPlot) {
+                // 房子在主人北边 28 像素，土场铺在房子与人之间
+                this.drawNearPlot(actor, { kind: 'yard', cells: [], system: 'millet', variant, yard }, groupPt.x, groupPt.y - (actor.buildingResource ? 12 : 0), actorSeason, actorNextSeason, seasonBlend, peaceFinalAlpha);
+                continue;
             }
+            // 农田 / 水田 / 草场都按选址时判出的块数铺 1~4 块（主人在南块）
+            const pasture = actor.seasonalPlot === 'pasture';
+            actor.cropSystem ??= pasture ? 'millet' : cropSystemAt(actor.homePos.lat, actor.homePos.lng, actor.seasonalPlot === 'rice_farm');
+            this.drawNearPlot(actor, {
+                kind: pasture ? 'pasture' : 'farm', cells: actor.plotCells ?? [PLOT_LEADER_CELL], system: actor.cropSystem,
+                variant, yard: actor.buildingResource ? 'soil' : null,
+            }, groupPt.x, groupPt.y - PLOT_DY + 4, actorSeason, actorNextSeason, seasonBlend, peaceFinalAlpha);
         }
 
         // 绘制动态海岸搁浅鲸鱼生态（真实偶发 + 完整生命周期：新搁浅采割 → 腐化白骨残骸 → 潮汐冲刷消逝）
@@ -2982,7 +3035,7 @@ export class CityLifeAmbientLayer {
                     w.variant,
                     wPt.x,
                     wPt.y,
-                    WRECK_SCALE_BASE * zoomFactor,
+                    WRECK_SCALE_BASE,
                     skeletonAlpha * 0.95,
                     this.ctx,
                     w.mirror
@@ -2996,23 +3049,25 @@ export class CityLifeAmbientLayer {
                     w.variant,
                     wPt.x,
                     wPt.y,
-                    RESOURCE_SCALE_BASE * zoomFactor,
+                    RESOURCE_SCALE_BASE,
                     fleshAlpha,
                     this.ctx,
                     w.mirror
                 );
             }
 
+            // 采割的人和船属于生产方式，zoom 11 起才来
+            harvesterAlpha *= smoothstep01(this.productionAlpha);
             if (harvesterAlpha > 0.01) {
                 for (const vil of w.villagers) {
-                    const vPt = this.toContainerPt(vil.pos.lat, vil.pos.lng);
+                    const vPt = this.groupContainerPt(w.whalePos, vil.pos);
                     const asset = this.assetFor('SUCAI', vil.dir, vil.action);
                     if (!asset) continue;
                     const box = asset.dirs[String(vil.facing)] ?? asset.dirs['0'];
                     const sheet = asset.sheets[vil.facing] ?? asset.sheets[0];
                     if (!box || !sheet || !sheet.complete || !sheet.naturalWidth) continue;
                     const frame = Math.floor(tSec * 14 + vil.phase) % Math.max(1, asset.frames);
-                    const scale = VILLAGER_SCALE_BASE * zoomFactor;
+                    const scale = VILLAGER_SCALE_BASE;
                     const dx = vPt.x - box.hx * scale;
                     const dy = vPt.y - box.hy * scale;
                     this.ctx.save();
@@ -3021,14 +3076,14 @@ export class CityLifeAmbientLayer {
                     this.ctx.restore();
                 }
                 for (const boat of w.ships) {
-                    const bPt = this.toContainerPt(boat.pos.lat, boat.pos.lng);
+                    const bPt = this.groupContainerPt(w.whalePos, boat.pos);
                     const asset = this.assetFor('SUCAI', 'SHP_FISHING_SHIP', 'work');
                     if (!asset) continue;
                     const box = asset.dirs[String(boat.facing)] ?? asset.dirs['0'];
                     const sheet = asset.sheets[boat.facing] ?? asset.sheets[0];
                     if (!box || !sheet || !sheet.complete || !sheet.naturalWidth) continue;
                     const frame = Math.floor(tSec * 12 + boat.phase) % Math.max(1, asset.frames);
-                    const scale = SHIP_SCALE_BASE * zoomFactor;
+                    const scale = SHIP_SCALE_BASE;
                     const dx = bPt.x - box.hx * scale;
                     const dy = bPt.y - box.hy * scale;
                     this.ctx.save();
@@ -3093,14 +3148,14 @@ export class CityLifeAmbientLayer {
                 drawLng = actor.lastDrawPos.lng;
             }
 
-            const pt = this.toContainerPt(drawLat, drawLng);
+            const pt = this.groupContainerPt(actor.anchorPos, { lat: drawLat, lng: drawLng });
             if (pt.x < -m || pt.x > this.canvas.width + m || pt.y < -m || pt.y > this.canvas.height + m) continue;
 
             const smoothViewAlpha = smoothstep01(actor.viewAlpha);
             // 战火破坏层（破损农车/栅栏废墟、平民尸体、牲畜尸骨、沉没渔船），随 damageBlend (0 -> 1) 渐显
-            const damageAlpha = actor.presentAtCombat ? smoothViewAlpha * actor.damageBlend : 0;
+            const damageAlpha = smoothViewAlpha * actor.damageBlend;
             if (damageAlpha > 0.01) {
-                this.drawWarDamageForActor(actor, pt, facing, zoomFactor, tSec, damageAlpha);
+                this.drawWarDamageForActor(actor, pt, facing, tSec, damageAlpha);
             }
 
             // 战争透明度与换季动作透明度分开，避免换季时整组农田、资源和建筑一起消失。
@@ -3108,16 +3163,16 @@ export class CityLifeAmbientLayer {
             if (peaceFinalAlpha > 0.01) {
                 // 农田与草场已在角色前统一铺底；果子、木材、矿石与随机建筑仍固定在主人脚下／两侧。
                 if (!actor.isSeaFishing && !actor.isAnimal) {
-                    const groupPt = this.toContainerPt(actor.homePos.lat, actor.homePos.lng);
+                    const groupPt = this.groupContainerPt(actor.anchorPos, actor.homePos);
                     const side = actor.slotIdx % 2 === 0 ? -1 : 1;
                     if (actor.groundResource && actor.groundResourceLib) {
                         this.drawStripSprite(
                             actor.groundResourceLib,
                             actor.groundResource,
                             actor.damageVariant,
-                            groupPt.x - side * 15 * zoomFactor,
-                            groupPt.y + 5 * zoomFactor,
-                            RESOURCE_SCALE_BASE * zoomFactor,
+                            groupPt.x - side * 15,
+                            groupPt.y + 5,
+                            RESOURCE_SCALE_BASE,
                             peaceFinalAlpha
                         );
                     }
@@ -3130,31 +3185,15 @@ export class CityLifeAmbientLayer {
                             actor.buildingResource,
                             actor.damageVariant,
                             // 🔴 [2026-11-02 主人令「生产方式中的建筑，可以放到地的中间。例如四块田地，房屋放四个中间。但是显示还是随机显示1-4块田」]
-                            //    主人固定在南块 [0, +PLOT_DY]，四块地皮的几何正中心即 (groupPt.x, groupPt.y + (-PLOT_DY + 4) * zoomFactor)。
+                            //    主人固定在南块 [0, +PLOT_DY]，四块地皮的几何正中心即 (groupPt.x, groupPt.y + (-PLOT_DY + 4))。
                             groupPt.x,
-                            groupPt.y + (-PLOT_DY + 4) * zoomFactor,
-                            BUILDING_SCALE_BASE * bNorm * zoomFactor,
+                            groupPt.y + (-PLOT_DY + 4),
+                            BUILDING_SCALE_BASE * bNorm,
                             peaceFinalAlpha,
                             this.ctx,
                             actor.buildingMirror === true
                         );
                     }
-                }
-
-                // 船坞固定在近岸港湾，不跟随渔船往返；与渔船、鱼群同属一套生产组合。
-                if (actor.isSeaFishing && actor.buildingResource) {
-                    const dockPt = this.toContainerPt(actor.gatePos.lat, actor.gatePos.lng);
-                    this.drawStripSprite(
-                        'SUCAI_BUILDING',
-                        actor.buildingResource,
-                        actor.damageVariant,
-                        dockPt.x,
-                        dockPt.y - 5 * zoomFactor,
-                        BUILDING_SCALE_BASE * zoomFactor,
-                        peaceFinalAlpha,
-                        this.ctx,
-                        actor.buildingMirror === true
-                    );
                 }
 
                 // 鱼群跟随渔船实时位置，船返港时也不会把鱼群独自留在渔场。
@@ -3164,9 +3203,9 @@ export class CityLifeAmbientLayer {
                         'SUCAI_RESOURCE',
                         actor.fishResource,
                         fishFrame,
-                        pt.x + 12 * zoomFactor,
-                        pt.y + 6 * zoomFactor,
-                        FISH_SCALE_BASE * zoomFactor,
+                        pt.x + 12,
+                        pt.y + 6,
+                        FISH_SCALE_BASE,
                         peaceFinalAlpha * 0.92
                     );
                 }
@@ -3176,7 +3215,7 @@ export class CityLifeAmbientLayer {
                     : actor.isAnimal
                         ? ANIMAL_SCALE_BASE
                         : VILLAGER_SCALE_BASE;
-                const scale = baseScale * zoomFactor;
+                const scale = baseScale;
                 const huntAlpha = huntVisual ? huntVisual.alpha : 1;
                 if (huntVisual && huntVisual.stage !== 'alive') {
                     this.drawDirectionalCorpse(
@@ -3225,7 +3264,8 @@ export class CityLifeAmbientLayer {
         }
 
         // 3. 沿海/沿河据点专属港口码头船坞（cityLifePane）+ 据点 Flipbook 动态序列帧元素（cityFlipbookPane：铁匠炉火、围城烈焰浓烟）
-        const fxScale = 0.28 * zoomFactor;
+        const fxScale = 0.28, paintedPorts = isPaintedCitiesEnabled();
+        this.paintedPorts.begin();
         for (const city of this.visibleCitiesCache) {
             // 🔴 [2026-11-24 主人] 这一年还没有的据点：港口、火把、炉火、围城火都不画（生产方式 1、2 段照画），切年时平滑渐显/渐隐
             const presence = smoothstep01(this.cityPresenceAlpha.get(city.id) ?? 0);
@@ -3234,39 +3274,29 @@ export class CityLifeAmbientLayer {
             if (cPt.x < -m || cPt.x > this.canvas.width + m || cPt.y < -m || cPt.y > this.canvas.height + m) continue;
 
             const cityInWar = this.endangeredCities.has(city.id);
-            const rawSt = cityState.get(city.id) ?? {
-                viewAlpha: 1,
-                damageBlend: cityInWar ? 0.85 : 0,
-                peaceAlpha: cityInWar ? 0.15 : 1,
-            };
-            const st = {
-                viewAlpha: rawSt.viewAlpha * presence,
-                damageBlend: rawSt.damageBlend,
-                peaceAlpha: rawSt.peaceAlpha,
-            };
-            if (st.viewAlpha <= 0.01) continue;
-
-            const peaceAlpha = st.viewAlpha * st.peaceAlpha;
-            const damageAlpha = st.viewAlpha * st.damageBlend;
+            const damage = this.cityDamage.get(city.id);
+            const peaceAlpha = presence * (damage?.peace ?? 1);
+            const damageAlpha = presence * (damage?.blend ?? 0);
             const h = (Math.floor(strHash01(city.id, 1307) * 0xFFFFFFFF) >>> 0);
 
-            // 3A. 沿海/沿河据点自动生成的专属港口码头与船坞
-            const portDock = this.cityPortDockCache.get(city.id);
-            if (portDock) {
-                const dPt = this.toContainerPt(portDock.pos.lat, portDock.pos.lng);
+            // 3A. 港口码头：平时是自己画的码头（独立图片），被围攻时换成废墟和沉船
+            const portAt = paintedPorts ? this.paintedPorts.show(city, peaceAlpha) : null;
+            const portDock = paintedPorts ? null : this.cityPortDockCache.get(city.id);
+            if (portDock || portAt) {
+                const dPt = portDock ? this.toContainerPt(portDock.pos.lat, portDock.pos.lng) : { x: cPt.x + portAt!.dx * 1.2, y: cPt.y + portAt!.dy * 1.2 };
                 if (dPt.x >= -m && dPt.x <= this.canvas.width + m && dPt.y >= -m && dPt.y <= this.canvas.height + m) {
                     if (damageAlpha > 0.01) {
-                        this.drawDirectionalCorpse('SUCAI', 'SHIP_SINK_SMALL', 'idle', 0, (tSec + (h & 7)) * 0.7, dPt.x, dPt.y + 3 * zoomFactor, SHIP_SCALE_BASE * zoomFactor, damageAlpha * 0.85);
-                        this.drawStripSprite('SUCAI_BATTLEFIELD', 'BARRICADE_RUBBLE_A', portDock.variant, dPt.x, dPt.y, WRECK_SCALE_BASE * zoomFactor, damageAlpha * 0.9, this.ctx);
+                        this.drawDirectionalCorpse('SUCAI', 'SHIP_SINK_SMALL', 'idle', 0, (tSec + (h & 7)) * 0.7, dPt.x, dPt.y + 3, SHIP_SCALE_BASE, damageAlpha * 0.85);
+                        this.drawStripSprite('SUCAI_BATTLEFIELD', 'BARRICADE_RUBBLE_A', portDock?.variant ?? h & 7, dPt.x, dPt.y, WRECK_SCALE_BASE, damageAlpha * 0.9, this.ctx);
                     }
-                    if (peaceAlpha > 0.01) {
+                    if (portDock && peaceAlpha > 0.01) {
                         this.drawStripSprite(
                             'SUCAI_BUILDING',
                             portDock.asset,
                             portDock.variant,
                             dPt.x,
                             dPt.y,
-                            BUILDING_SCALE_BASE * zoomFactor,
+                            BUILDING_SCALE_BASE,
                             peaceAlpha,
                             this.ctx,
                             portDock.mirror
@@ -3278,20 +3308,18 @@ export class CityLifeAmbientLayer {
             // 3B. 和平期据点 Flipbook 动态细节：小城/中城/大城（非漠北纯毡帐）城内工坊铁匠炉火。
             //     🔴 [2026-11-24 主人令「删除火把」] 险要、城寨城门两侧的火把台与火苗、城内火盆火把一律不画。
             if (peaceAlpha > 0.05 && city.type !== 'pass' && city.type !== 'stockade' && city.buildingStyle !== 'MONGOL') {
-                const r = (city.type === 'big_city' ? 18 : city.type === 'medium_city' ? 15 : 12) * zoomFactor;
+                const r = (city.type === 'big_city' ? 18 : city.type === 'medium_city' ? 15 : 12);
                 const ang = ((h & 7) / 8) * Math.PI * 2;
                 const fxX = cPt.x + Math.cos(ang) * r;
-                const fxY = cPt.y + Math.sin(ang) * r * 0.58 - 4 * zoomFactor;
+                const fxY = cPt.y + Math.sin(ang) * r * 0.58 - 4;
                 const forgeFrame = Math.floor(tSec * 20 + (h & 63));
                 this.drawStripSprite('SUCAI_FX', 'FIRE/FIRE_SMALL', forgeFrame, fxX, fxY, fxScale * 0.85, peaceAlpha * 0.82, this.fxCtx);
             }
 
             // 3C. 战时围城 Flipbook 烈焰与滚滚浓烟（60 帧 FIRE_LARGE / FIRE_MEDIUM / FIRE_SMALL + 10 帧 IMPACT_TREBUCHET_SMOKE）
-            const warAlpha = cityInWar
-                ? Math.max(0.55 * st.viewAlpha, damageAlpha)
-                : damageAlpha * 0.75;
+            const warAlpha = cityInWar ? damageAlpha : damageAlpha * 0.75;
             if (warAlpha > 0.05) {
-                const spread = (city.type === 'big_city' ? 24 : city.type === 'medium_city' ? 20 : city.type === 'pass' ? 20 : 15) * zoomFactor;
+                const spread = (city.type === 'big_city' ? 24 : city.type === 'medium_city' ? 20 : city.type === 'pass' ? 20 : 15);
                 const fireSpots: ReadonlyArray<readonly [number, number, 'FIRE/FIRE_LARGE' | 'FIRE/FIRE_MEDIUM' | 'FIRE/FIRE_SMALL', number]> = [
                     [-0.55, -0.20, 'FIRE/FIRE_MEDIUM', 1.0],
                     [0.50, 0.18, 'FIRE/FIRE_LARGE', 1.1],
@@ -3310,7 +3338,7 @@ export class CityLifeAmbientLayer {
                         'IMPACT_TREBUCHET_SMOKE',
                         smokeFrame,
                         sx,
-                        sy - 12 * zoomFactor,
+                        sy - 12,
                         fxScale * sc * 1.15,
                         warAlpha * 0.65,
                         this.fxCtx,
@@ -3330,6 +3358,7 @@ export class CityLifeAmbientLayer {
                 }
             }
         }
+        this.paintedPorts.end();
     }
 
     private tick(now: number): void {

@@ -1,7 +1,8 @@
 /**
- * 🔴 [2026-10-11 主人「城池在中心，样式和战略地图一致」「攻击方出现在地图的攻击方向，防守方在地图的中间」]
+ * 🔴 [2026-10-11 主人「城池在中心」「攻击方出现在地图的攻击方向，防守方在地图的中间」]
  *
- * 新战术模式（WebGL 地面）攻城战：守方城池 = 战略地图上该据点的**同一份**建筑栈（TerritorySystem.buildCityStackInnerHtml），
+ * 新战术模式（WebGL 地面）攻城战：守方城池 = 该据点的 DE 建筑栈（TerritorySystem.buildCityStackInnerHtml；
+ * 战略地图 2026-12-25 起改用自己画的据点，战术不跟着换），
  * 只是 baseSize 放大到 DE 原尺寸（城墙段 = 素材原宽），摆在地图正中。
  *
  * 做法：把那段 HTML 真放进页面（屏外、隐藏）让浏览器排版，逐张 <img> 量出矩形 —— 位置、宽度、镜像都由浏览器按
@@ -44,6 +45,7 @@ export interface StrategicCityPiece {
     height: number;
     flip: boolean;
     aux?: boolean;
+    decorOnly?: boolean;
 }
 
 const BUILDING_RE = /\/SUCAI_BUILDING\/([^/]+)\/preview\.png/;
@@ -63,7 +65,7 @@ function pxOf(expr: string): number {
     return sum;
 }
 
-/** 生成战略地图同款建筑栈 HTML（同步）；该据点没有 DE 建筑栈（整图据点）返回 null */
+/** 生成该据点的 DE 建筑栈 HTML（同步）；该据点没有 DE 建筑栈（整图据点）返回 null */
 /**
  * 🔴 [2026-10-11 主人令「你先把所有都改为1.0」] 战术侧取「DE 原生尺寸表」：**同步**查
  * `DE_SPRITE_BOX_W`（构建期由素材 `_meta.json` 的 box_w 生成，见 `scratch/_gen_sprite_sizes.mjs`）。
@@ -122,7 +124,7 @@ function buildNativeSizes(city: City, deStyle: string, centerCastle: boolean, ba
 
 /** 战术用：按 DE 原生像素生成建筑栈（**同步**，出兵口布阵要用它；战略地图走不传原生表的那个版本）
  *  🔴 [2026-10-20] opts.passShape 只对险要生效：'rect'＝矩形 2:1、'rect_mirror'＝镜像矩形（预览 opt-in）；不传＝现有方形，一个像素不动。 */
-export function strategicCityHtmlNative(city: City, opts?: { passShape?: 'square' | 'rect' | 'rect_mirror'; battleYear?: number | null }): StrategicCityHtml | null {
+export function strategicCityHtmlNative(city: City, opts?: { passShape?: 'square' | 'rect' | 'rect_mirror'; passOuterPalisade?: boolean; battleYear?: number | null }): StrategicCityHtml | null {
     const p = cityStackParams(city);
     if (!p.deStyle) return null;
     return strategicCityHtmlWith(city, p, buildNativeSizes(city, p.deStyle, p.centerCastle, opts?.battleYear), opts);
@@ -138,7 +140,7 @@ function strategicCityHtmlWith(
     city: City,
     p: { cityRegion: RegionType; centerCastle: boolean; deStyle: string | null; useStoneWall: boolean },
     native?: CityNativeSizes,
-    opts?: { passShape?: 'square' | 'rect' | 'rect_mirror' },
+    opts?: { passShape?: 'square' | 'rect' | 'rect_mirror'; passOuterPalisade?: boolean },
 ): StrategicCityHtml | null {
     if (!p.deStyle) return null;
     const html = buildCityStackInnerHtml(city, TACTICAL_CITY_BASE_SIZE, p.deStyle, p.centerCastle, p.useStoneWall, p.cityRegion, native, opts);
@@ -164,7 +166,7 @@ function strategicCityHtmlWith(
     return { html, mirror, width, height, slots };
 }
 
-/** 把 HTML 套上战略地图同款镜像外壳 */
+/** 把 HTML 套上镜像外壳 */
 export function wrapMirror(c: StrategicCityHtml, inner: string): string {
     const body = c.mirror ? `<div style="display:inline-block;transform:scaleX(-1);">${inner}</div>` : inner;
     return `<div style="display:inline-block;">${body}</div>`;
@@ -182,7 +184,7 @@ export async function measureStrategicCity(c: StrategicCityHtml): Promise<Strate
             im.addEventListener('load', () => res(), { once: true });
             im.addEventListener('error', () => res(), { once: true });
         }))));
-        // host > 外壳 > [镜像层 >] 建筑栈根（position:relative，宽高 = 战略地图同款）
+        // host > 外壳 > [镜像层 >] 建筑栈根（position:relative，宽高 = 建筑栈自己的）
         const shell = host.firstElementChild as HTMLElement | null;
         const stack = (c.mirror ? shell?.firstElementChild?.firstElementChild : shell?.firstElementChild) as HTMLElement | null;
         const r0 = (stack ?? host).getBoundingClientRect();
@@ -199,6 +201,7 @@ export async function measureStrategicCity(c: StrategicCityHtml): Promise<Strate
                 left: r.left - cx, top: r.top - cy, width: r.width, height: r.height,
                 flip: ownFlip !== c.mirror,
                 aux: im.getAttribute('data-aux') === '1',
+                decorOnly: im.getAttribute('data-decor-only') === '1',
             });
         }
         return out;
