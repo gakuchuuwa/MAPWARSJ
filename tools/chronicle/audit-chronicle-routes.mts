@@ -40,7 +40,7 @@ const FROM_ALLY_OK = new Set([
 const FACTION_SAME_SIDE: ReadonlyArray<readonly [string, string]> = [
   ['tang', 'wuzhou_d'],
   ['menggu_d', 'yuan_d'],
-  ['tuoba', 'daiguo'],
+  ['tuoba', 'tuoba'],
 ];
 
 function sameSide(a: string | null | undefined, b: string | null | undefined): boolean {

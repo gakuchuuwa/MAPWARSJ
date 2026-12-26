@@ -18,6 +18,7 @@ export const YK = .74;
 const ZK = .70;
 /** 夜里压暗几成。船尾势力旗的旗面高（米）：旗舰、其余。再高，密排的横阵旗杆会连成一条线 */
 const NIGHT = .62, FLAG_H = { flag: 13, ship: 9 };
+const AMBUSH_SEC = 12;
 /** 一面船尾旗：旗杆脚在页面上的位置、旗面高多少像素、歪几成（弧度）、浓淡 */
 export interface ShipFlag { x: number; y: number; h: number; lean: number; alpha: number; side: NavalSide; phase: number }
 /** 势力色当布面颜色用：太黑太白都收一收 */
@@ -110,10 +111,18 @@ export class FleetView {
             if (Math.hypot(tx - l.x, ty - l.y) > 60) { l.x = tx; l.y = ty; l.rot = s.heading; }
             l.x = lerp(l.x, tx, k); l.y = lerp(l.y, ty, k); l.rot += Math.atan2(Math.sin(s.heading - l.rot), Math.cos(s.heading - l.rot)) * k;
             const x = (l.x - CX) / M, y = (l.y - CY) / M, L = h.L / M, B = h.B / M, up = s.state === 'alive', sway = s.id * 1.7, men = h.raft && up ? 1 : up ? .12 + .88 * s.crew / s.maxCrew : Math.max(0, .5 - h.settle * 3), left = this.skiffs?.set.gone(s.id) ?? 0; if (left >= 1) l.still ??= h.phase + h.beat * lag; l.crew = lerp(l.crew, men * (1 - left), Math.min(1, dt * 2));
-            const g = sim.gale, swell = t * 1.5 - (x * wx + y * wy) * .075, z = -h.settle * 1.75 + Math.sin(t * .8 + sway) * .10 + Math.sin(swell) * .75 * g, roll = h.roll + Math.sin(t * .95 + sway) * .022 + Math.sin(swell + 1.2) * .15 * g * Math.abs(Math.sin(l.rot - sim.windAng)), rush = up && (sim.skillFrenzyTimer[s.side] > 0 || t < l.dash), v = cl(Math.abs(s.speed) / 18.5 * (rush ? 1.35 : 1), 0, 1.25), fall = this.six(puffs, s, l, x, y, L, B, dt, rush), col = cloth(this.colors[l.side]);
+            const g = sim.gale, swell = t * 1.5 - (x * wx + y * wy) * .075, z = -h.settle * 1.75 + Math.sin(t * .8 + sway) * .10 + Math.sin(swell) * .75 * g, roll = h.roll + Math.sin(t * .95 + sway) * .022 + Math.sin(swell + 1.2) * .15 * g * Math.abs(Math.sin(l.rot - sim.windAng));
+            if (l.side !== s.side && l.turn < 0) { l.turn = 0; l.dash = 0; }
+            const rush = up && !s.routing && s.boardingWith === null && (sim.skillFrenzyTimer[s.side] > 0 || t < l.dash);
+            const v = cl(Math.abs(s.speed) / 18.5 * (rush ? 1.35 : 1), 0, 1.25), fall = this.six(puffs, s, l, x, y, L, B, dt, rush), col = cloth(this.colors[l.side]);
             hulls.push({ model: l.model, x, y, z, rot: l.rot, roll, pitch: Math.sin(t * .7 + sway * 1.3) * .008 + Math.cos(swell) * .075 * g * Math.cos(l.rot - sim.windAng) + (up ? 0 : h.settle * .035 * Math.sign(h.holeX || 1)), phase: l.still ?? h.phase + h.beat * lag, crew: l.crew, brokeL: up ? h.brokeL : Math.max(h.brokeL, h.settle * .9), brokeR: up ? h.brokeR : Math.max(h.brokeR, h.settle * .9), char: h.char, hits: h.hits, color: col, seed: .02 + (s.id * .618) % .96, scale: 1, holeX: h.holeX, holeSide: h.holeSide, holeR: h.holeR });
             // 船尾的势力旗：草人大筏不挂旗，沉了就没有了
-            if (!h.raft && (up || h.settle < .45)) { const fx = -L * .40; this.flags.push({ x: x + Math.cos(l.rot) * fx, y: y + Math.sin(l.rot) * fx, z: z + 1.4, h: s.role === 'flag' ? FLAG_H.flag : FLAG_H.ship, lean: roll * Math.cos(l.rot) + Math.max(sim.flagFall(s), fall) * 1.35 + l.mist * .30 * Math.sin(t * 2.1 + sway * 3), alpha: up ? 1 : cl((.45 - h.settle) / .12), side: l.side, phase: l.flag }); }
+            if (!h.raft && (up || h.settle < .45)) {
+                const fx = -L * .40;
+                // 倒戈时，旗落到舷内再换旗号，不让平躺的旗面突然变色。
+                const alpha = !up ? cl((.45 - h.settle) / .12) : s.defectInvulnT > 0 ? cl((1 - fall) * 3) : 1;
+                this.flags.push({ x: x + Math.cos(l.rot) * fx, y: y + Math.sin(l.rot) * fx, z: z + 1.4, h: s.role === 'flag' ? FLAG_H.flag : FLAG_H.ship, lean: roll * Math.cos(l.rot) + Math.max(sim.flagFall(s), fall) * 1.35 + l.mist * .30 * Math.sin(t * 2.1 + sway * 3), alpha, side: l.side, phase: l.flag });
+            }
             if (l.guard > .02) this.guard(hulls, l, x, y, z, roll, h.type, L, B, s.id);
             if (this.rig && up) this.dress(hulls, s, x, y, z, l.rot, L, B);
             if (up) foams.push({ x, y, rot: s.speed < -1 ? l.rot + Math.PI : l.rot, v: v * (s.boardingWith === null ? 1 : .3), len: L, wid: B, oar: h.reach / M, k: 1 }); else if (h.settle < .9) foams.push({ x, y, rot: 0, v: 0, len: B * (1.4 + Math.sin(t * 3 + sway) * .3), wid: 0, oar: -1, k: .35 * (1 - h.settle) });
@@ -174,11 +183,31 @@ export class FleetView {
     private six(out: Puff[], s: NavalShip, l: Look, x: number, y: number, L: number, B: number, dt: number, rush: boolean): number {
         const sim = this.sim, up = s.state === 'alive', to = (now: number, on: boolean, a: number, b: number) => cl(now + (on ? dt / a : -dt / b)), c = Math.cos(l.rot), n = Math.sin(l.rot);
         l.guard = to(l.guard, up && !s.routing && sim.skillShieldTimer[s.side] > .8, .9, .8); l.mist = to(l.mist, up && !s.routing && sim.skillPanicTimer[s.side] > .6, 1.6, 2.4);
-        if (rush && s.speed > 6 && this.rnd() < dt * 16) for (const sd of [-1, 1]) this.spray(x + c * L * .47 - n * sd * B * .24, y + n * L * .47 + c * sd * B * .24, .6, l.rot + sd * (.8 + this.rnd() * .6), 3 + this.rnd() * 3.4, 3.2 + this.rnd() * 3.2, 1.0 + this.rnd() * .9, [228, 238, 242], .74, .9 + this.rnd() * .4);
+        if (rush && s.speed > 6) {
+            // 攻战计随航速在船首劈开两道浪，水珠往两舷后方回落。
+            const force = cl(s.speed / 18.5, .4, 1.2);
+            if (this.rnd() < dt * (9 + force * 6)) for (const sd of [-1, 1]) {
+                this.spray(x + c * L * .46 - n * sd * B * .22, y + n * L * .46 + c * sd * B * .22, .5,
+                    l.rot + sd * (1.65 + this.rnd() * .55), (3 + this.rnd() * 3.4) * force, (3.4 + this.rnd() * 3.4) * force,
+                    .85 + this.rnd() * .95, [228, 238, 242], .78, .85 + this.rnd() * .45);
+            }
+            // 伏兵船冲出时，薄雾向两侧分开，船首先露出，船尾最后露出。
+            const age = this.t - (l.dash - AMBUSH_SEC);
+            if (age < 3) for (let i = 0; i < 6; i++) {
+                const u = i / 5, across = (i % 2 ? 1 : -1) * (B * .24 + age * 3.4);
+                const along = L * (.34 - u * .76) - age * 4;
+                out.push({ x: x + c * along - n * across, y: y + n * along + c * across, z: 1.2 + age * .6,
+                    r: 5 + u * 3 + age, rgb: [210, 222, 226], a: .62 * cl(1 - age / (1.4 + u * 1.6)), seed: s.id * 7 + i * 2.1, churn: .18 });
+            }
+        }
         if (l.mist > .01) for (let i = 0; i < 7; i++) { const f = (i - 3) * L * .19, u = this.t * .22 + i * 1.7 + s.id * .7, w = Math.sin(u) * 3 + (i % 2 ? 3.5 : -2.5); out.push({ x: x + c * f - n * w, y: y + n * f + c * w + 1, z: 1.5 + (i % 3) * 1.3, r: 11 + (i * 37 % 5) * 1.3, rgb: [206, 212, 210], a: .50 * l.mist, seed: s.id * 2.7 + i * 5.3, churn: .10 }); }
         // 倒戈：旧旗放倒，换上新旗再竖起来
-        if (l.side !== s.side && l.turn < 0) l.turn = 0; if (l.turn < 0) return 0;
-        l.turn += dt; if (l.turn > 1.4) l.side = s.side; const k = l.turn < 1.4 ? cl(l.turn / 1.1) : 1 - cl((l.turn - 1.8) / 1.3); if (l.turn > 3.2) l.turn = -1; return k * k * (3 - 2 * k);
+        if (l.turn < 0) return 0;
+        l.turn += dt * (s.defectInvulnT > 0 ? 1.4 : 1);
+        if (l.turn > 1.4) l.side = s.side;
+        const k = l.turn < 1.4 ? cl(l.turn / 1.1) : 1 - cl((l.turn - 1.8) / 1.3);
+        if (l.turn > 3.2) l.turn = -1;
+        return k * k * (3 - 2 * k);
     }
     /** 两舷竖起一溜盾牌 */
     private guard(out: HullView[], l: Look, x: number, y: number, z: number, roll: number, type: string, L: number, B: number, id: number): void {
@@ -218,7 +247,7 @@ export class FleetView {
         if (f.k === 'gun') { this.gun(f, ...at(f.ax, f.ay), ...at(f.bx, f.by)); return; }
         if (f.k === 'six') {
             const [x, y] = at(f.x, f.y); this.focus = { x, y, until: this.t + 5.5 };
-            if (f.six === 'dizhan') for (const id of f.ids) { this.look(this.sim.ships[id]).dash = this.t + 12; }
+            if (f.six === 'dizhan') for (const id of f.ids) { this.look(this.sim.ships[id]).dash = this.t + AMBUSH_SEC; }
             return;
         }
         if (f.k === 'cut') { const s = this.sim.ships[f.id], [x, y] = at(s.x, s.y); for (let i = 0; i < 3; i++) this.drop(1, x, y, 5); return; }

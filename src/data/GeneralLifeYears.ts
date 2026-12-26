@@ -418,7 +418,7 @@ liang_d_zhuyouning: { birth: 865, death: 903, kaoju: '推定' },  // 朱友宁�
     yiduhu_quwentai: { birth: 580, death: 640, kaoju: '推定' },    // 麴文泰（高昌王）
     kongque_aluonashun: { birth: 600, death: 648, kaoju: '推定' }, // 阿罗那顺（中天竺篡位王）
     dayu_liqianshi: { birth: 500, death: 551, kaoju: '推定' },     // 李迁仕
-    nanqi_xiaobaojuan: { birth: 483, death: 501 },                 // 萧宝卷（南齐东昏侯）
+    nanqi_xiaobaojuan: { birth: 483, death: 501, debut: 498 },                 // 萧宝卷（南齐东昏侯）
     erzhu_erzhuzhao: { birth: 500, death: 533, kaoju: '推定' },   // 尔朱兆
     gaoqi_d_xiaogui: { birth: 500, death: 556, kaoju: '推定' },   // 萧轨
     yuwen_yuwenxian: { birth: 544, death: 578 },                  // 宇文宪
@@ -534,7 +534,6 @@ liang_d_zhuyouning: { birth: 865, death: 903, kaoju: '推定' },  // 朱友宁�
     baizanting_belisarius: { birth: 505, death: 565, kaoju: '推定' },  // 贝利撒留
     chenla_bhavavarman: { birth: 550, death: 600, kaoju: '推定' },  // 拔婆跋摩一世
     boximiya_wallenstein: { birth: 1583, death: 1634 },  // 华伦斯坦
-    yidali_wangguo_garibaldi: { birth: 1807, death: 1882 },  // 加里波第
     luxitaniya_viriathus: { birth: -180, death: -139, kaoju: '推定' },  // 维里亚图斯
     tuoerkete_topiltzin: { birth: 900, death: 947, kaoju: '推定' },  // 托皮尔岑
     yadian_gongguo_otto: { birth: 1170, death: 1234, kaoju: '推定' },  // 拉罗什
@@ -542,7 +541,6 @@ liang_d_zhuyouning: { birth: 865, death: 903, kaoju: '推定' },  // 朱友宁�
     songhai_askia_muhammad: { birth: 1443, death: 1538 },  // 阿斯基亚
     shahi_jayapala: { birth: 940, death: 1002, kaoju: '推定' },  // 贾亚帕拉
     xisa_chastana: { birth: 60, death: 130, kaoju: '推定' },  // 查斯塔纳
-    xilawangguo_kolokotronis: { birth: 1770, death: 1843 },  // 科洛科特罗尼斯
     ante_boz: { birth: 350, death: 376, kaoju: '推定' },  // 博兹
     suweihui_requiarius: { birth: 430, death: 500, kaoju: '推定' },  // 雷基亚尔
     baizanting_nikephoros_phokas: { birth: 912, death: 969 },  // 尼基弗鲁斯
@@ -550,7 +548,6 @@ liang_d_zhuyouning: { birth: 865, death: 903, kaoju: '推定' },  // 朱友宁�
     gelujiya_erekle_ii: { birth: 1720, death: 1798 },  // 埃雷克莱二世
     litaowan_ostrogski: { birth: 1460, death: 1530 },  // 奥斯特罗格斯基
     wulaertu_davit_bek: { birth: 1650, death: 1730, kaoju: '推定' },  // 达维德
-    baojialiya_levski: { birth: 1837, death: 1873 },  // 列夫斯基
     yicha_canek: { birth: 1540, death: 1600, kaoju: '推定' },  // 卡内克
     mengjiala_shamsuddin: { birth: 1300, death: 1358, kaoju: '推定' },  // 沙姆斯丁
     habusibao_eugene: { birth: 1663, death: 1736 },  // 欧根亲王
@@ -581,20 +578,13 @@ liang_d_zhuyouning: { birth: 865, death: 903, kaoju: '推定' },  // 朱友宁�
     bfe_mansfeld: { birth: 1580, death: 1626 },  // 曼斯菲尔德
     bfe_sonni_baru: { birth: 1450, death: 1500, kaoju: '推定' },  // 桑尼巴鲁
     bfe_agha_mohammad: { birth: 1742, death: 1797 },  // 阿迦穆罕默德
-    bfe_landi: { birth: 1800, death: 1870, kaoju: '推定' },  // 兰迪
     bfe_kehaya_mustafa: { birth: 1770, death: 1830, kaoju: '推定' },  // 穆斯塔法（凯哈亚）
-    xilawangguo_petros: { birth: 1765, death: 1848 },  // 马夫罗米哈利斯
     bfe_abdulaziz_crete: { birth: 900, death: 961, kaoju: '推定' },  // 阿齐兹（克里特埃米尔）
     eluosi_diguo_apraksin: { birth: 1659, death: 1728 },  // 阿普拉克辛
     bfe_peter_delyan: { birth: 1000, death: 1041, kaoju: '推定' },  // 彼得德良
-    bfe_gotse_delchev: { birth: 1872, death: 1903 },  // 代尔切夫
     bfe_vitalian: { birth: 460, death: 520, kaoju: '推定' },  // 维塔利安
     bfe_alexios_branas: { birth: 1130, death: 1187, kaoju: '推定' },  // 布拉纳斯
-    bfe_dimitriev: { birth: 1859, death: 1918 },  // 卡拉·费兹
     bfe_taycanamo: { birth: 850, death: 950, kaoju: '推定' },  // 塔卡伊纳莫（传说）
-    bfe_gouras: { birth: 1791, death: 1826 },  // 古拉斯
-    bfe_karaiskakis: { birth: 1782, death: 1827 },  // 卡拉伊斯卡基斯
-    bfe_ypsilantis: { birth: 1792, death: 1828 },  // 科贾·穆萨帕夏
     bfe_maniakes: { birth: 998, death: 1043, kaoju: '推定' },  // 马尼亚克
     bfe_rhetogenes: { birth: -190, death: -133, kaoju: '推定' },  // 雷图格诺斯
     bfe_purnavarman: { birth: 375, death: 434, debut: 400, kaoju: '推定' },  // 普尔纳跋摩  // CC 12-13 登场：图古碑
@@ -1081,6 +1071,30 @@ liang_d_zhuyouning: { birth: 865, death: 903, kaoju: '推定' },  // 朱友宁�
     lelang_wangqi: { birth: 205, death: 265, kaoju: '推定' },  // 王颀
     anmei_yuwandaqin: { birth: 1470, death: 1537, kaoju: '推定' },  // 与湾大亲
     chen3_jizhun: { birth: -240, death: -180, kaoju: '推定' },  // 箕准
+    hafsids_abuzakariya: { birth: 1203, death: 1249, debut: 1228 },  // 阿布·扎卡里亚
+    rhodes_theophiliscus: { birth: -250, death: -201, kaoju: '推定' },  // 提奥菲利斯库斯
+    bactria_euthydemus: { birth: -260, death: -195, debut: -224, kaoju: '推定' },  // 欧西德莫斯
+    achaea_aratus: { birth: -271, death: -213, debut: -251 },  // 阿拉托斯
+    achaea_philopoemen: { birth: -253, death: -183, debut: -222 },  // 菲洛波门
+    aitolia_dorimachus: { birth: -250, death: -195, debut: -221, kaoju: '推定' },  // 多里马科斯
+    zheng_guo_handa: { birth: -530, death: -480, debut: -495, kaoju: '推定' },  // 罕达
+    zhangfeng_jun_zhangfeng: { birth: -15, death: 28, kaoju: '推定' },  // 张丰
+    gaekwad_damaji: { birth: 1705, death: 1768, debut: 1732, kaoju: '推定' },  // 达马吉（二世）：1732年继位、1768年卒有据，生年推定
+    hou_liang_lv_lvguang: { birth: 337, death: 399 },  // 吕光
+    wang_zheng_wangshichong: { birth: 570, death: 621, kaoju: '推定' },  // 王世充
+    nanqi_xiaodaocheng: { birth: 427, death: 482 },  // 萧道成
+
+    wei_guo_wangsunjia: { birth: -540, death: -485, kaoju: '推定' },  // 王孙贾
+
+    wei_guo_sunliangfu: { birth: -630, death: -584, kaoju: '推定' },  // 孙良夫
+
+    gija_joseon_jifou: { birth: -265, death: -215, kaoju: '推定' },  // 箕否
+
+    hansa_warendorp: { birth: 1330, death: 1369, kaoju: '推定' },  // 瓦伦多普
+    beiliao_yelvchun: { birth: 1063, death: 1122, debut: 1115 },  // 耶律淳
+    didi_ryhove: { birth: 1531, death: 1585, debut: 1577 },  // 里霍夫
+
+    hansa_simon_utrecht: { birth: 1370, death: 1437, kaoju: '推定' },  // 西蒙乌得勒支
     gaogouli_yizhiwende: { birth: 560, death: 620, kaoju: '推定' },  // 乙支文德
     baiji_jiebo: { birth: 615, death: 660, kaoju: '推定' },  // 阶伯
     zhen_zhenxuan: { birth: 867, death: 936 },  // 甄萱
@@ -1712,7 +1726,7 @@ xihai_d_fuyun: { birth: 550, death: 635, kaoju: '推定' },  // 伏允（吐谷�
     sengjialuo_dutugamo: { birth: -161, death: -137, kaoju: '推定' },  // 杜图伽摩尼
     puxiangyindu_albukeerke: { birth: 1453, death: 1515 },  // 阿尔布克尔克
     gen_tibirica: { birth: 1500, death: 1558, kaoju: '异说' },  // 蒂巴里萨
-    gen_chicomacatl: { birth: 1485, death: 1545, kaoju: '推定' },  // 奇科马卡特
+    gen_chicomacatl: { birth: 1485, death: 1545, debut: 1519, kaoju: '推定' },  // 奇科马卡特
     gen_hatuey: { birth: 1478, death: 1512, debut: 1511, kaoju: '推定' },  // 哈土依  // CC 12-13 登场：逃至古巴
     gen_bentejui: { birth: 1440, death: 1484, kaoju: '异说' },  // 本特胡伊
     gen_hurao: { birth: 1610, death: 1684, kaoju: '推定' },  // 胡劳
@@ -2103,7 +2117,6 @@ xihai_d_fuyun: { birth: 550, death: 635, kaoju: '推定' },  // 伏允（吐谷�
     gaolu_tuweinuo: { birth: 1757, death: 1817 },  // 图韦诺
     xibanya_menacho: { birth: 1766, death: 1811, kaoju: '推定' },  // 梅纳乔
     gen_ignacio_loyola: { birth: 1491, death: 1556 },  // 罗耀拉
-    saierweiya_xingeliqi: { birth: 1770, death: 1809, kaoju: '推定' },  // 辛格利奇
     xiwasi_burhandin: { birth: 1345, death: 1398 },  // 布尔汉丁
     mengguqieke_bahramshah: { birth: 1150, death: 1225, kaoju: '推定' },  // 巴赫拉姆沙
     malwan_ibn_marwan: { birth: 828, death: 889, kaoju: '推定' },  // 伊本·马尔万
@@ -2288,6 +2301,8 @@ xihai_d_fuyun: { birth: 550, death: 635, kaoju: '推定' },  // 伏允（吐谷�
     arevaci_shouling: { birth: -192, death: -147, kaoju: '推定' },
     belli_shouling: { birth: -182, death: -151, kaoju: '推定' }, // 阿庇安只载守方部族及遣使，生卒用于在役排期。
     armenia_arsacid_gen_166: { birth: 28, death: 73, kaoju: '推定' },
+    armenia_artaxiad_tigranes2: { birth: -140, death: -55, kaoju: '推定' },
+    armenia_artaxiad_artaxias: { birth: -230, death: -160, kaoju: '推定' },
     armenia_arsacid_gen_186: { birth: 69, death: 114, kaoju: '推定' },
     armenia_arsacid_shouling: { birth: 24, death: 69, kaoju: '推定' },
     asai_gen_699: { birth: 1545, death: 1573 },
@@ -2449,7 +2464,6 @@ xihai_d_fuyun: { birth: 550, death: 635, kaoju: '推定' },  // 伏允（吐谷�
     dongjin_gen_371: { birth: 379, death: 418 },
     dongjin_gen_373: { birth: 372, death: 417, kaoju: '推定' },
     dongjin_gen_375: { birth: 377, death: 418 },
-    dou_hexi_shouling: { birth: -6, death: 39, kaoju: '推定' },
     east_anglia_gen_532: { birth: 841, death: 869 },
     eluosi_diguo_gen_659: { birth: 1337, death: 1382, kaoju: '推定' },
     eluosi_diguo_gen_725: { birth: 1641, death: 1686, kaoju: '推定' },
@@ -2520,7 +2534,6 @@ xihai_d_fuyun: { birth: 550, death: 635, kaoju: '推定' },  // 伏允（吐谷�
     habusibao_gen_721: { birth: 1655, death: 1707 },
     hafsids_shouling: { birth: 1366, death: 1411, kaoju: '推定' },
     haikou_gen_698: { birth: 1518, death: 1563, kaoju: '推定' },
-    haikou_shouling: { birth: 1526, death: 1571, kaoju: '推定' },
     haixi_nvzhen_gen_703: { birth: 1541, death: 1586, kaoju: '推定' },
     han_d_gen_14: { birth: 94, death: 139, kaoju: '推定' },
     han_d_gen_142: { birth: -6, death: 39, kaoju: '推定' },
@@ -3085,7 +3098,6 @@ xihai_d_fuyun: { birth: 550, death: 635, kaoju: '推定' },  // 伏允（吐谷�
     jiaohuangguo_colonna: { birth: 1535, death: 1584 },
     maya_chak_tok_ichaak: { birth: 330, death: 378, kaoju: '推定' },
     saadi_ahmad_mansur: { birth: 1549, death: 1603 },
-    belgian_vandermersch: { birth: 1734, death: 1792 },
     morea_kantakouzenos: { birth: 1326, death: 1380, kaoju: '推定' },
     thessalonica_boniface_i: { birth: 1150, death: 1207, kaoju: '推定' },
     hengshan_wuxian: { birth: 1180, death: 1234, kaoju: '推定' },

@@ -1,5 +1,5 @@
 /**
- * DE 老船模兜底舰队表（266 支军团；2026-12-25 起新海战与战略地图船模均改走 src/naval/ships/fleets.mjs 与 types.mjs，
+ * DE 老船模兜底舰队表（262 支军团；2026-12-25 起新海战与战略地图船模均改走 src/naval/ships/fleets.mjs 与 types.mjs，
  * 本表仅留作无 WebGL2 机器与老场面兜底）。
  */
 export interface LegionNavalFleetRoster {
@@ -125,7 +125,6 @@ export const LEGION_NAVAL_FLEET_ROSTERS: Readonly<Record<string, LegionNavalFlee
     "帝国时代立陶宛军团": { flagShipKey: 'GALLEON', frontShipKey: 'CARAVEL', mainShipKey: 'GALLEON', backShipKey: 'CANNON_GALLEON', navalTier: "近海与内河水师" },
     "封建时代保加利亚军团": { flagShipKey: 'TRANSPORT_SHIP', frontShipKey: 'CANOE', mainShipKey: 'GALLEY', backShipKey: 'TRANSPORT_SHIP', navalTier: "沿岸渔猎渡河" },
     "城堡时代默西亚军团": { flagShipKey: 'WAR_GALLEY', frontShipKey: 'GALLEY', mainShipKey: 'WAR_GALLEY', backShipKey: 'TRADE_COG', navalTier: "近海与内河水师" },
-    "帝国时代里拉军团": { flagShipKey: 'GALLEON', frontShipKey: 'CARAVEL', mainShipKey: 'WAR_GALLEY', backShipKey: 'CANNON_GALLEON', navalTier: "近海与内河水师" },
     "古典时代意大利亚军团": { flagShipKey: 'ANT_ELITE_GALLEY', frontShipKey: 'BIREME', mainShipKey: 'BOARDING_GALLEY', backShipKey: 'CATAPULT_SHIP', navalTier: "远洋强权" },
     "封建时代伦巴第军团": { flagShipKey: 'WAR_GALLEY', frontShipKey: 'GALLEY', mainShipKey: 'WAR_GALLEY', backShipKey: 'FIRE_SHIP', navalTier: "近海与内河水师" },
     "城堡时代意大利雇兵军团": { flagShipKey: 'CARRACK', frontShipKey: 'BOARDING_GALLEY', mainShipKey: 'WAR_GALLEY', backShipKey: 'MERCHANT_SHIP', navalTier: "远洋强权" },
@@ -228,10 +227,8 @@ export const LEGION_NAVAL_FLEET_ROSTERS: Readonly<Record<string, LegionNavalFlee
     "封建时代德莱木军团": { flagShipKey: 'GALLEY', frontShipKey: 'MONOREME', mainShipKey: 'TRANSPORT_SHIP', backShipKey: 'INCENDIARY_RAFT', navalTier: "沿岸渔猎渡河" },
     "城堡时代法尔斯军团": { flagShipKey: 'WAR_GALLEY', frontShipKey: 'GALLEY', mainShipKey: 'WAR_GALLEY', backShipKey: 'TRADE_COG', navalTier: "近海与内河水师" },
     "帝国时代法尔斯军团": { flagShipKey: 'GALLEON', frontShipKey: 'CARAVEL', mainShipKey: 'WAR_GALLEY', backShipKey: 'CANNON_GALLEON', navalTier: "近海与内河水师" },
-    "帝国时代希腊轻骑军团": { flagShipKey: 'CARRACK', frontShipKey: 'ELITE_CARAVEL', mainShipKey: 'WAR_GALLEY', backShipKey: 'HEAVY_DEMO_SHIP', navalTier: "远洋强权" },
     "城堡时代雅典公国军团": { flagShipKey: 'DROMON', frontShipKey: 'GALLEY', mainShipKey: 'WAR_GALLEY', backShipKey: 'TRADE_COG', navalTier: "近海与内河水师" },
     "城堡时代摩里亚军团": { flagShipKey: 'DROMON', frontShipKey: 'GALLEY', mainShipKey: 'WAR_GALLEY', backShipKey: 'TRADE_COG', navalTier: "近海与内河水师" },
-    "帝国时代曼尼军团": { flagShipKey: 'GALLEON', frontShipKey: 'CARAVEL', mainShipKey: 'WAR_GALLEY', backShipKey: 'CANNON_GALLEON', navalTier: "近海与内河水师" },
     "城堡时代瓦尔达尔军团": { flagShipKey: 'GALLEY', frontShipKey: 'MONOREME', mainShipKey: 'GALLEY', backShipKey: 'TRANSPORT_SHIP', navalTier: "沿岸渔猎渡河" },
     "古典时代发羌军团": { flagShipKey: 'TRANSPORT_SHIP', frontShipKey: 'CANOE', mainShipKey: 'TRANSPORT_SHIP', backShipKey: 'CANOE', navalTier: "纯内陆无水师" },
     "封建时代吐蕃军团": { flagShipKey: 'TRANSPORT_SHIP', frontShipKey: 'CANOE', mainShipKey: 'TRANSPORT_SHIP', backShipKey: 'CANOE', navalTier: "纯内陆无水师" },
@@ -246,7 +243,6 @@ export const LEGION_NAVAL_FLEET_ROSTERS: Readonly<Record<string, LegionNavalFlee
     "城堡时代漠南蒙古军团": { flagShipKey: 'TRANSPORT_SHIP', frontShipKey: 'CANOE', mainShipKey: 'TRANSPORT_SHIP', backShipKey: 'CANOE', navalTier: "纯内陆无水师" },
     "帝国时代察哈尔军团": { flagShipKey: 'TRANSPORT_SHIP', frontShipKey: 'CANOE', mainShipKey: 'TRANSPORT_SHIP', backShipKey: 'CANOE', navalTier: "纯内陆无水师" },
     "古典时代赫拉斯军团": { flagShipKey: 'HERO_DIONYSUS', frontShipKey: 'WAR_LEMBOS', mainShipKey: 'TRIREME', backShipKey: 'CATAPULT_SHIP', navalTier: "远洋强权" },
-    "帝国时代希腊国民军团": { flagShipKey: 'GALLEON', frontShipKey: 'ELITE_CARAVEL', mainShipKey: 'WAR_GALLEY', backShipKey: 'HEAVY_DEMO_SHIP', navalTier: "远洋强权" },
     "城堡时代伊庇鲁斯军团": { flagShipKey: 'DROMON', frontShipKey: 'GALLEY', mainShipKey: 'WAR_GALLEY', backShipKey: 'TRADE_COG', navalTier: "近海与内河水师" },
     "古典时代荆楚军团": { flagShipKey: 'LOU_CHUAN', frontShipKey: 'MONOREME', mainShipKey: 'DRAGON_SHIP', backShipKey: 'INCENDIARY_RAFT', navalTier: "近海与内河水师" },
     "封建时代荆湘军团": { flagShipKey: 'LOU_CHUAN', frontShipKey: 'FIRE_GALLEY', mainShipKey: 'DRAGON_SHIP', backShipKey: 'ONAGER_SHIP', navalTier: "近海与内河水师" },

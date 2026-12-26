@@ -34,11 +34,11 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
     'heruli': '赫鲁', // 赫鲁利
     'huanchu': '楚', // 桓楚
     'gallic_empire': '高卢', // 高卢帝国
-    'jingzhou': '荆', // 荆州
+    'jingzhou': '刘', // 荆州
     'libiya': '利比', // 利比亚
     'jiaxite': '加喜', // 加喜特
     'hulumusi': '忽鲁',
-    'bolinixiya': '波利',
+    'bolinixiya': '塔希',
     'pattani': '北大',
     'kilwa': '基尔',
     'handong': '汉东', // 刘黑闼汉东王
@@ -62,7 +62,6 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
   kelite: '威共',  // 威尼斯共和国（干地亚要塞）
   leangongguo: '莱昂',
   xixiliwangguo: '西西',
-  'liangxixili': '两西',  // 🔴 [2026-11-03 主人令「还是单独算势力吧，没有打过仗的，可以旗号，颜色一致」] 同系政权单独成势力，旗号/颜色随本家
 
   yipilusi: '伊庇',
   lagoniya: '斯巴',
@@ -80,19 +79,19 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
     awraba: '奥雷',  // [2026-10-24 主人令「哪些单字合适就用单字」] 音译名无通行单字简称，不截一字
   'malin': '马林',   // 🔴 [2026-10-28 主人批修] 马林王朝简称（库里无重）
 
-  zhayan: '扎扬',
+  zhayan: '扎亚',
   hamade: '哈马',
 'buni': '迦太',
   aguelabu: '阿格',
 'jileinaijia': '昔兰',
 
   maixiya: '麦西',
-  nidelan: '尼德',
+  nidelan: '荷兰',
 'pomeilaniya': '波美',
   talanduo: '塔兰',
   safuyi: '萨伏',
   jiatailuoniya: '加泰',
-  nasier: '纳斯',
+  nasier: '格拉',
 'seleisi': '色雷',
 
   pufaerci: '普法',
@@ -128,7 +127,7 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
   ouka: '梁赞',   // 🔴 [2026-11-04 按历史修复] 势力改「梁赞」，旗号「梁赞」
   xideweina: '波洛',
   jinzhang: '金帐',
-  baojiaer: '不里',  // [2026-08-26 旗号去重] 伏尔加保加尔：「保加」与保加利亚(特尔诺沃)撞；《元史》作「不里阿耳」
+  baojiaer: '保加',  // [2026-08-26 旗号去重] 伏尔加保加尔：「保加」与保加利亚(特尔诺沃)撞；《元史》作「不里阿耳」
 'baizanting': '拜占',
   bosi_puluosi: '博普',
 'kelimiya': '热亚',  // 热那亚共和国（卡法）
@@ -152,7 +151,6 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
   peilieya_gongguo: '佩列',
   habusibao: '哈布',
   boximiya: '波西',
-    'yidali_wangguo': '意大',   // 意大利王国
     'luxitaniya': '卢西',
     'tuoerkete': '托尔',
     'yadian_gongguo': '雅公',
@@ -160,14 +158,9 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
     'songhai': '桑海',
     'shahi': '沙希',
     'xisa': '西萨',
-    'xilawangguo': '希腊',
-    'mani_beylik': '曼贝',   // 曼尼贝伊国（避让曼尼普尔「曼尼」与马尼拉「马尼」）
-    'filiki_eteria': '友爱', // 友爱社
     'saadi_sultanate': '萨阿', // 萨阿德苏丹国
-    'belgian_states': '比利', // 比利时合众国
     'morea_despotate': '摩里', // 摩里亚专制国
     'thessalonica_kingdom': '塞萨', // 塞萨洛尼基王国
-    'hengshan_fu': '恒山', // 恒山公府（金末河北九公之首武仙）
     'khokhar': '科卡', // 科卡尔部
     'suiones': '斯维', // 斯维阿部
     'ante': '安特',
@@ -177,7 +170,7 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
     'mengjiala': '孟加',
     'yili': '伊里',
     'daqiya': '达契',
-    'qiajia': '恺加',
+    'qiajia': '卡扎',
     'arevaci': '阿雷',
     'epirus_despotate': '伊庇',
     'teotihuacan': '特奥',
@@ -194,7 +187,6 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
     'bashkir': '巴什',
     'drevlians': '德列',
     'marcomanni': '马科',
-    'serbia_revolution': '塞革',
     'caledonia': '喀里',
     'goths_migration': '哥特',
     'syracuse': '叙拉',
@@ -209,13 +201,12 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
     'rapanui': '拉帕',
     'later_baekje': '后百',
     'arverni': '阿维',
-    'imro': '内马',
-    'bulgaria_third': '保公',
     'aksum': '阿克',
     'milan_duchy': '米兰',
     'lombard_league': '伦联',
     'cilicia_armenia': '奇里',
     'armenia_arsacid': '亚萨',
+    'armenia_artaxiad': '大亚',
     'syunik_bek': '休尼',
     'northumbria': '诺森',
     'wessex': '威塞',
@@ -281,7 +272,6 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
     'tang': '唐',
     'da_qin': '大秦',   // 🔴 [2026-10-28] 大秦（朱泚）｜国号秦，一字旗；与前秦、后秦同国号重旗（按史允许）
     'min': '闽',
-'shatuo': '沙陀',
 'bohai': '渤海',
 'dangxiang': '夏',  // 🔴 [2026-12-23 主人令「把旗帜改为一个夏字」] 势力名仍叫大夏
 'menggu_d': '蒙古',
@@ -306,7 +296,7 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
     'gaya': '伽倻',
     'chosokabe': '土佐',
 'xingliao': '兴辽',
-'gongsun_d': '辽东',
+'gongsun_d': '公孙',
 'wusun': '乌孙',
 'dayuan': '大宛',
     'gouding': '句町',
@@ -365,7 +355,7 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
 'fangla': '圣公',  // 🔴 [2026-11-03] 方腊自号圣公，不用姓
 
     // ── 2026-05-25 北宋辽金势力 v2 ──
-'yang_aner': '天顺',
+'yang_aner': '红袄',
     'dixiang': '新',
 
     // ── 2026-05-25 元朝蒙古势力 ──
@@ -378,8 +368,8 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
     'naiman': '乃蛮',
     'tatar': '塔塔',
 'ongut': '汪古',
-'xushouhui': '天完',
-    'zhangshicheng': '大周',  // 🔴 [2026-11-03 主人令「按建议改」] 「大」是尊称，旗号写国号字
+'xushouhui': '汉',
+    'zhangshicheng': '周',  // 🔴 [2026-11-03 主人令「按建议改」] 「大」是尊称，旗号写国号字
 
     // ── 2026-05-25 明朝势力 ──
     'dengmaoqi': '铲平',
@@ -403,7 +393,6 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
     // 🔴 [2026-11-09 主人令] 隆武（南明，朱聿键）国号仍是「明」，隆武只是年号 → 旗号写国号「明」
     'longwu': '明',
     // 🔴 [2026-11-09 主人令] 鲁监（鲁王朱以海监国，奉明正朔）→ 旗号写国号「明」（原「婺」是地名简称，无依据）
-    'lujian': '明',
     'khoshut': '和硕',
     'yarkand': '叶尔',
 'khoja': '和卓',
@@ -412,21 +401,19 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
 'bailian': '白莲',
 'chimei': '赤眉',
         'zhangchu': '楚',   // 张楚·陈胜
-        'wei_jiu': '魏',   // 魏王咎
         'desheng': '汉',   // 🔴 [2026-11-09 主人令] 刘通称汉王（《明史·刘通传》），国号汉；德胜只是年号 → 旗号写国号「汉」
         // 🔴 [2026-11-05 按A执行] 'wuzhou_yijun' 已并入隋国，旗号登记删除
     'gurkha': '廓喀',
-'xiadun': '夏顿',
+'xiadun': '竹巴',
     'kazakh': '哈萨',
-'kokand': '霍罕',
-    'badakhshan': '达克',
+'kokand': '浩罕',
+    'badakhshan': '巴达',
     // ── 2026-05-25 晚清／近代势力（21个）──
 'taiping': '太平',
     'dacheng': '大成',
     'tuoming': '清真',
     'ashikaga': '室町',
-    'yamato': '大和',   // 大和朝廷（平安）
-    'riben': '日本',   // 701大宝律令定国号（奈良·平安）
+    'yamato': '日本',   // 大和朝廷（平安）
     // ── 2026-05-26 新增：大金、大元 ──
 'dajin': '金',
 'yuan_d': '元',
@@ -454,13 +441,12 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
     
 'hongirad': '弘吉',
     // ── 2026-05-26 新增：青藏高原势力旗号（18个）──
-'ladakh': '玛域',
+'ladakh': '拉达',
 'tsangpa': '藏巴',
 'ganden': '甘丹',
 'supi': '苏毗',
 'khon': '萨迦',
     'lang_clan': '帕竹',
-    'karmapa': '噶玛',
     // ── 2026-05-26 Phase 3g：云贵高原/岭南/中南半岛/台湾势力旗号 ──
     'ava': '阿瓦',
 'dongxu': '东吁',
@@ -565,10 +551,9 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
 'bailang': '白狼',
 
     // ── 2026-05-28 新增：后突(黑沙城/阴山北麓) ──
-'duolu': '咄陆',
 'tiemuer': '帖木',   // 🔴 [2026-11-04 按历史修复] 势力改「帖木儿帝国」，旗号「帖木」
     'keerkezi': '柯尔',
-    'yizhi': '一支',
+    'yizhi': '邪马',   // 邪马台
 'yiwu': '伊吾',
     'duerbote': '杜尔',
     'kaerka': '喀尔',
@@ -578,7 +563,7 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
     'zhuerqi': '主儿',
     // 🔴 [2026-10-25 主人令「删除起义势力」] `panjun`（势力名「起义」）占位势力的旗号登记已删除。
     // 🔴 [2026-10-24 主人令「义军的旗号是势力简称」] 恢复被并入占位势力的各家政权（旗号取自归并前原值/势力简称）
-    'qiufu': '剡中',
+    'qiufu': '裘甫',
     'chendiaoyan': '畲汉',
     'yezongliu': '处',
     'qianhui': '回',   // 🔴 [2026-10-28] 势力改名「回军→回民」，旗号用简称单字「回」（库里无重）
@@ -598,7 +583,7 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
     'haikou': '倭',   // 🔴 [2026-11-05 主人令「改成海贼倭寇」] 势力名改「海贼倭寇」，旗号取简称「倭」
     'liuzhen': '六镇',
 
-'you': '幽',
+'you': '公孙',
     'yumi': '扜弥',
     'xiye': '西夜',
     'galangdiba': '波密',
@@ -708,7 +693,7 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
       'osman': '奥斯',
 'yinduxila': '印希',
 
-'asakaini': '阿萨',
+'asakaini': '阿西',
 
 'sailiugu': '塞琉',
 'womaya': '倭马',
@@ -752,6 +737,7 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
     'yiluokui': '易洛',
     'qimu': '奇穆',
     'talasike': '塔拉',
+    'tuotuonake': '托托',
     'tailuona': '泰罗',
     'teweierqie': '尔切',  // 「特维」已被特维尔公国(teweier_gongguo)占用，取后两字
 'inca': '印加',
@@ -800,7 +786,7 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
     'yilaka': '伊拉',
     // 🔴 [2026-11-04 主人令「按历史修复」] xingelana（新格拉纳达总督区）已并入西班牙，旗号登记删除
     'gualani': '瓜拉',
-    'bulu': '波罗',
+    'bulu': '保拉',
     'kanan': '推罗',
     'feilisidin': '非利',
 'mallabhum': '末罗',
@@ -810,14 +796,12 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
     'qutb_shahi': '库特',
     'minangkabau': '米南',
     'tutul_xiu': '休族',
-    'aswaka': '斯瓦', // 🔴 [2026-09-19 主人指出审计警告] 原登记「阿斯」与 asikanani(阿斯坎尼) 撞车；「阿瓦」又撞 ava(阿瓦王国) → 取其所居**斯瓦特**河谷之「斯瓦」
     'malli': '马利',
     // 🔴 [2026-10-20] 原「科塞亚」「乌克西亚」两个无城战役势力已删（武将改挂米底/埃兰），其旗号一并删除
     'genji': '源',
     // 🔴 [2026-09-19 主人指出审计警告「缺旗号」] 伊予源氏（松山，守将源义经）的旗号。
     //    规则（本文件头）：未登记则取**势力名前两字** = 「源氏」—— 实测**未与任何势力撞车**
     //    （genji 源氏本家登记的是「源」，取源氏姓氏；原「镰仓」与据点名「镰仓」严格相等，违反三者防重 §12.1），故这里把默认值显式登记下来，消掉审计警告。
-    'genji_iyo': '伊予',  // 🔴 [2026-11-03] 地名伊予，不用姓
     'dasaleiti': '达萨',
     'kapaduoxiya': '卡帕',
 
@@ -838,7 +822,7 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
   shunga: '巽伽',  // 巽伽
   antigonid: '安提',  // 安提柯
 'hou_han': '汉',
-'yuan_shao': '冀',  // 🔴 [2026-11-03] 地盘冀州，不用姓
+'yuan_shao': '袁',  // 🔴 [2026-11-03] 地盘冀州，不用姓
 'hou_jin': '晋',
 'hou_zhao': '赵',
 'da_yan': '大燕',  // 🔴 [2026-11-03 主人令「按建议改」] 「大」是尊称，旗号写国号字
@@ -849,10 +833,11 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
 'hou_qin': '秦',
 'yiqu': '义渠',
 'hou_zhou': '周',
-'lvbu': '徐',
+'lvbu': '吕',
 'chengjia': '成家',
 'qianshu': '蜀',
 'chuguo': '楚',
+'xichu': '楚',   // 西楚
 'liusong': '宋',
 'nanqi': '齐',
 'yangwu': '吴',
@@ -887,12 +872,11 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
 'oda': '织田',
 'hojo': '北条',
 'mahan': '马韩',
-'daquyue': '越',  // 🔴 [2026-11-04 同上] 丁朝·前黎国号「大瞿越」（968–1054；瞿＝越南语 cồ「大」的记音），本字仍是「越」
 'yuenan': '越',  // 🔴 [2026-11-04 同上] 阮朝国号「越南」（1804 起），取「越」
 'jiaohuangguo': '教皇',
 'ghana_diguo': '加纳',
 'yalan': '亚兰',
-    gepids: '革皮',
+    gepids: '格皮',
     kalbids: '卡比',
     'chalkidike': '卡基',   // 卡尔基季基同盟
     'naxos': '纳克',   // 纳克索斯
@@ -904,7 +888,6 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
     'chalcis': '卡基',   // 卡尔基斯
     'plataea': '普拉',   // 普拉提亚
     'methone': '梅托',   // 梅托涅
-    'macedon_royal': '王军',   // 马其顿王军
     'arcadia': '阿卡',   // 阿卡迪亚同盟
     'lycia': '吕基',   // 吕基亚
     'dolopes': '多洛',   // 多洛佩斯
@@ -925,17 +908,15 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
     'gaochang_huihu': '回鹘',   // 高昌回鹘
     'guge': '古格',   // 古格
     'xiliao': '辽',   // 西辽
+    'beiliao': '辽',   // 北辽
     'dongliao': '辽',   // 东辽
-    'daiguo': '代',   // 代国
     'baojialiya2': '保',   // 保加利亚第二帝国
     'houli': '越',   // 后黎
     'zhunge': '准噶',   // 准噶尔
     'thonburi': '吞武',   // 吞武里王国
-    'zao_zhuluo': '朱罗',   // 早期朱罗
     'kotte': '科特',   // 科特王国
     'gu_aiji': '埃及',   // 埃及新王国
     'aiji_guwangguo': '埃及',   // 埃及古王国
-    'houjin': '金',   // 后金
     'buyid': '白益',   // 白益埃米尔国
     'scaliger': '斯卡',   // 斯卡利杰里家族
     'mantinea': '丁尼',   // 曼丁尼亚
@@ -955,9 +936,9 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
   wangdaer: '汪达',  // 汪达尔—阿兰王国（439 迦太基–534 拜占庭灭）
   kesaiya: '科塞',  // 科塞亚部族（扎格罗斯山，前4世纪抗亚历山大）
   muxikani: '穆西',  // 穆西卡尼部族（印度河下游，前4世纪）
-  houmojietuo: '后摩',  // 摩揭陀·普那伐摩（7世纪初）
+  'houmojietuo': '摩揭',  // 摩揭陀·普那伐摩（7世纪初）
   sumo: '苏摩',  // 苏摩国（孟加拉 Suhma，前6世纪）
-  gushu: '蜀',  // 古蜀·开明王朝（前4世纪–前316 秦灭）
+  gushu: '蜀',  // 蜀国·开明王朝（前4世纪–前316 秦灭）
   gaoda: '高达',  // 高达王国（设赏迦，约590–626）
   kelite_amier: '克特',  // 克里特埃米尔国（约824–961）
   kelimiya_han: '克米',  // 克里米亚汗国（1441–1783）
@@ -970,23 +951,18 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
   bonape: '波纳',  // 波纳佩·绍德勒王朝（南马都尔，约1200–1628）
   xiaweiyi: '夏威',  // 夏威夷王国（1795–1893）
   yidali_hre: '比安',  // 意大利王国（神圣罗马，962–1801）
-  buliedian: '英军',
-  zhao_han: '赵',
   dai_chenxi: '代',
   yan_luwan: '燕',
   huainan: '淮南',
-  lvlin: '绿林',
   tongma: '铜马',
   wanglang_han: '汉',
   liuyong_liang: '梁',
   yan_pengchong: '燕',
   shuoning: '朔宁',
   zhangfeng_jun: '无上',
-  dou_hexi: '河西',
   canlang_qiang: '参狼',
   zhong_qiang: '钟羌',
   qiedong_qiang: '且冻',
-  xianlian_qiang: '东羌',
   baima_di: '白马',
   zhongjia: '仲家',
   guanzhong_jun: '关中',
@@ -1000,7 +976,7 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
   shilang_jun: '河东',
   murong_ren: '平郭',
   duanqi: '齐',
-  fuliu_jun: '晋公',
+  fuliu_jun: '秦',  // 前秦宗室苻柳，367 年据蒲坂反苻坚，未另立国号，仍是秦；「晋公」是前秦封爵，不上旗
   hou_liang_lv: '凉',
   zhaiwei: '魏',
   sunen_jun: '天师',
@@ -1016,13 +992,11 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
   wang_zheng: '郑',
   dingyang: '定杨',
   fusong: '宋',
-  qidan_tang: '契丹',
   lihuaiguang_jun: '朔方',
   ziqing: '淄青',
   chengde: '成德',
   henghai: '横海',
   zhao_yi: '昭义',
-  wujie_huihu: '回鹘',
   luomen_tubo: '洛门',
   lulong: '卢龙',
   jieyan: '燕',
@@ -1044,7 +1018,7 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
   shangdu_jun: '上都',
   hansong: '宋',
   xuzhou_hongjin: '红巾',
-  dayu_ho: '大虞',
+  dayu_ho: '胡',
   yongxiebu: '永谢',
   asai: '浅井',
   akechi: '明智',
@@ -1065,8 +1039,6 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
   pannonii: '潘诺',
   hatra: '哈特',
   juthungi: '尤图',
-  vandali_tribes: '旺达',
-  salian_franks: '萨利',
   ricimer_jun: '权臣',
   alans: '阿兰',
   soissons: '苏瓦',
@@ -1076,15 +1048,12 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
   fergana_aleda: '拔汗',
   friuli: '弗留',
   veleti: '维莱',
-  bohemia_duchy: '捷克',
   paulicians: '保罗',
   malatya: '马蒂',
   east_anglia: '东盎',
   fatimids: '绿衣',
   zirids: '齐里',
   kakuyids: '卡库',
-  basasiri_jun: '亲埃',
-  yinaer_jun: '伊纳',
   normandy: '诺曼',
   brionne: '布奥',
   gwynedd: '圭内',
@@ -1103,13 +1072,12 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
   hafsids: '哈夫',
   lorraine: '洛林',
   nan_xiongnu: '匈奴',
-  yudan_xiongnu: '于单',
   shifa_rouran: '示发',
   maoyi: '茂宜',
   // 2026-12-13 主人「旗号不可以是XX国」：第一段中国新增势力补旗号（史籍国号，一字优先；同国号按史可重旗）
-  song_guo: '宋', xu_guo: '徐', wei_guo: '卫', zhi_shi: '智', wei_shi: '魏', zhao_shi: '赵',
-  dai_zhaojia: '代', dai_chenyu: '代', zhao_liusui: '赵', han_xin: '韩',
-  xijin: '晋', xiwei: '魏', chen_nan: '陈', vitalien: '粮', chen_gui: '陈', dongzhou_guo: '周', zhou_wang: '周',
+  song_guo: '宋', xu_guo: '徐', wei_guo: '卫', zhi_shi: '智', 
+  dai_chenyu: '代', zhao_liusui: '赵', han_xin: '韩',
+  xijin: '晋', xiwei: '魏', vitalien: '粮', chen_gui: '陈', dongzhou_guo: '周', 
   gaekwad: '盖',
     // 先秦诸国、卿族及汉代地方军，史料见 FactionLifeYears 对应条目。
     'cai_guo': '蔡',
@@ -1118,21 +1086,17 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
     'qi_guo_chunqiu': '杞',
     'tan_guo': '郯',
     'zheng_guo': '郑',
-    'luan_shi': '栾',
     'wuzhong': '无终',
     'baiyue': '百越',
-    'hua_shi': '华',
-    'yang_hu': '阳',
-    'fei_yi': '费',
     'fan_shi': '范',
     'zhonghang_shi': '中行',
     'gumo': '姑墨',
     'zhenggong_jun': '山君',
     'suling_jun': '铁徒', // 据史载军众、活动地或主将姓氏推定
     'qinfeng_chu': '楚黎',
-    'dongxian_jun': '海西',
     'lufang_han': '汉',
     'dengfeng_jun': '淯阳', // 据史载军众、活动地或主将姓氏推定
+    'dongxian_jun': '海西',
     'pangmeng_jun': '庞', // 据史载军众、活动地或主将姓氏推定
     'zhangying_jun': '广陵', // 据史载军众、活动地或主将姓氏推定
     'chenjing_jun': '陈留', // 据史载军众、活动地或主将姓氏推定
@@ -1141,13 +1105,11 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
     'hulan_jun': '桂阳', // 据史载军众、活动地或主将姓氏推定
     'xuchang_yijun': '阳明',
     'lianglong_jun': '乌浒',
-    'yizhou_mu': '益',
+    'yizhou_mu': '刘',
     'liuyao_jun': '刘', // 据史载军众、活动地或主将姓氏推定
-    'liubei_jun': '汉',
     'nanzhong_yijun': '南中',
     'jiuzhen_yijun': '九真',
     'jiaozhi_yijun': '吕',
-    'jiangdong': '江东',
 };
 
 // 依改号年份从新到旧登记；非历史模式沿用静态旗号。
@@ -1211,6 +1173,8 @@ export let HISTORICAL_FACTION_FLAG_TEXT: Readonly<Record<string, readonly (reado
     // 《旧唐书·黄巢传》《资治通鉴》878年号冲天大将军，881年即位号大齐；起兵阶段按部众首领拟写
     huangwang: [[881, '大齐'], [878, '冲天'], [-Infinity, '黄军']],
     // 据中国社科院所载契丹汉文铭刻，938–982辽、契丹并用，游戏统一取辽
+    yamato: [[701, '日本'], [-Infinity, '大和']],
+    gengshi: [[23, '汉'], [-Infinity, '绿林']],
     liao_d: [[1066, '辽'], [983, '契丹'], [938, '辽'], [-Infinity, '契丹']],
     // 《旧五代史·梁太祖纪》朱温由宣武军节度使进封梁王，907年称帝
     hou_liang: [[901, '梁'], [-Infinity, '宣武']],
@@ -1238,10 +1202,12 @@ export let HISTORICAL_FACTION_FLAG_TEXT: Readonly<Record<string, readonly (reado
     zhangshicheng: [[1363, '吴'], [1354, '大周'], [-Infinity, '白驹']],
     // 《明史·太祖本纪》起初奉韩宋，1364年称吴王，1368年建大明
     ming_d: [[1368, '明'], [1364, '吴'], [-Infinity, '宋']],
-    // 《清太祖实录》建州女真至1616年建金；旗字据建州卫缩写
-    houjin: [[1616, '金'], [-Infinity, '建卫']],
-    // 《清太宗实录》1636年改国号为大清；本条目此前阶段用金
-    manzhou_d: [[1636, '清'], [-Infinity, '金']],
+        // 《清太宗实录》1636年改国号为大清；1616 建金，此前为建州卫
+    // 《旧五代史》李克用 895 年封晋王，923 年李存勖建唐；此前为沙陀部
+    hou_tang: [[923, '唐'], [895, '晋'], [-Infinity, '沙陀']],
+    tuoba: [[386, '魏'], [315, '代'], [-Infinity, '拓跋']],
+    zhao: [[-228, '代'], [-Infinity, '赵']],
+    manzhou_d: [[1636, '清'], [1616, '金'], [-Infinity, '建卫']],
     // 《明史·李自成传》闯王，1643年新顺王，1644年建大顺
     dashun: [[1644, '大顺'], [1643, '新顺'], [-Infinity, '闯']],
     // 《明史·张献忠传》八大王、武昌大西王、成都国号大西
@@ -1249,11 +1215,9 @@ export let HISTORICAL_FACTION_FLAG_TEXT: Readonly<Record<string, readonly (reado
     // 《太平天日》与拜上帝会史料，1851年起义建国，之前据团体称呼拟写
     taiping: [[1851, '太平'], [-Infinity, '上帝']],
     // 《魏书·序纪》拓跋部；315年猗卢封代王
-    daiguo: [[315, '代'], [-Infinity, '拓跋']],
     // 《资治通鉴》唐天祐元年更命魏博曰天雄军
     tianxiong: [[904, '天雄'], [-Infinity, '魏博']],
     // 《后汉书·刘玄传》绿林诸部推刘玄为帝后奉汉
-    lvlin: [[23, '汉']],
     // 《后汉书·刘盆子传》赤眉拥立汉宗室刘盆子；据其复汉名义取汉
     chimei: [[25, '汉']],
     // 《资治通鉴》卷233取贞元四年，唐会要及旧唐书纪年有异

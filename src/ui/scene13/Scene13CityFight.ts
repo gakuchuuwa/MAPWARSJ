@@ -9,6 +9,7 @@ import { DE_DESTR_FALLBACK, DE_RUBBLE_FALLBACK, destrCandidatesOf, destrFamilyOf
 import { BLD_MIN_DESTROY_BASE, BLD_MIN_DESTROY_PER_SIDE, CITY_TYPE_BLD_FLOOR_MULT, CITY_TYPE_GATE_FLOOR_SEC, COLLAPSE_ANIM_DUR, DE_RULER_K, DE_TILE_PX, HERO_DAMAGE_TAKEN, UNIT_PX } from './Scene13CombatMath';
 import { PROJ_SPEED_PX } from './Scene13ProjectilesAndFx';
 import { SKILL_FRENZY_ATKSPD, SKILL_FRENZY_DMG } from './Scene13Skills';
+import { noteShieldHit } from './Scene13SkillVfx';
 import type { ArrowTower, CityBuildingEntry, DecorSprite, WarBuilding, WarMan } from './Scene13Types';
 import { WALL_GATE_STATS, bldFootprintSide } from './Scene13UnitTables';
 
@@ -409,9 +410,12 @@ export function fireDefBuildingVolley(this: Scene13WarLayer, baseX: number, base
         const skillMul = frenzy * this.panicTakenMul(foe) * this.shieldTakenMul(foe);
         // 晴天箭箭都中；风雨雾雪里按弓箭同一折扣射偏
         const hit = Math.random() < this.landWx.acc;
-        if (hit) foe.hp -= dmg * elevDmgMul * this.sideBonus[shooterF] * this.attritionMul() * skillMul
-            * this.waterDmgMul(null, foe, false)   // 半渡而击：射水里的兵 ×1.25
-            * (foe.hero ? HERO_DAMAGE_TAKEN : 1);   // 玩家免伤，与士兵刀箭同口径
+        if (hit) {
+            if (this.skillShieldTimer[foe.f] > 0) noteShieldHit(foe, performance.now() * 0.001, true);
+            foe.hp -= dmg * elevDmgMul * this.sideBonus[shooterF] * this.attritionMul() * skillMul
+                * this.waterDmgMul(null, foe, false)   // 半渡而击：射水里的兵 ×1.25
+                * (foe.hero ? HERO_DAMAGE_TAKEN : 1);   // 玩家免伤，与士兵刀箭同口径
+        }
         // 🔴 [2026-09-09] 玩家被射倒走落马重整（heroDown），不变尸体永久离场
         if (foe.hp <= 0) {
             if (foe.hero) this.heroDown(foe);

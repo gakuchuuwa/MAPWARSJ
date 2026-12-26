@@ -2,7 +2,7 @@
  * 晋级赛解说（2026-12-22 主人「做，先做播报」；2026-12-23 升级民国通俗演义评书体）：云健一个人，从签表页一直讲到分出胜负。
  *
  * 这里只决定「此刻该说哪一句、用什么口气」；开口、提前合成由 QuickBattle 接到 SpeechAnnouncer。
- *   · 一句念完才接下一句，不掐半句；要紧的先说，过时的丢掉；观众那边（晓晓）有话在排队就让。
+ *   · 一句念完才接下一句，不掐半句；要紧的先说，过时的丢掉；直播间那边（感谢订阅）有话在排队就让。
  *   · 只说画面上真发生的事和有出处的史实（TournamentFacts、经典战表、主线表），没资料就不说，绝不现编。
  *   · 战报用民国演义评书体（半文半白、短句脆爽、带评点钩子，不用民国专属现代词）。兵力含后备，增减不能当作伤亡。
  */
@@ -72,6 +72,8 @@ export interface TournamentLive {
     generalId: [string | null, string | null];
     /** 双方已有几位武将领兵上场 */
     out: [number, number];
+    /** 双方已阵亡（主将队死光）的武将，按先后 */
+    fallen: [string[], string[]];
     /** 最后一将还守在自家城中心 */
     sentry: [boolean, boolean];
     /** 双方要塞三圈墙各自有没有缺口：[内城, 中圈石墙, 外圈栅栏] */
@@ -230,7 +232,7 @@ const SIX_EFFECT: Record<TacticalSixSet, readonly string[]> = {
     dizhan: ['伏兵骤然杀出', '奇兵斜刺里杀到', '冷不防伏兵四起'],
     hunzhan: ['敌阵登时大乱', '搅得敌军阵脚大乱', '敌军立时乱作一团'],
     bingzhan: ['敌阵中竟有兵马倒戈', '敌军一部临阵倒戈', '偏生敌阵有人倒戈相向'],
-    baizhan: ['敌军兵势立时受挫', '敌军兵马骤然折损', '打得敌军阵势大挫'],
+    baizhan: ['敌军兵势立时受挫', '敌军兵马骤然折损', '打得敌军锐气大挫'],
 };
 
 /** 天气：开战时一句，战到中途再提一句 */
@@ -292,7 +294,7 @@ export const SKY_HIT: Record<WeatherKind, Partial<Record<SkyHit, readonly string
         all: ['风雪扑面，两军弯着腰往前挣，走一步，便要歇半步。', '天地皆白，寒气彻骨，两军手脚都已冻得不听使唤。'],
     },
     SANDSTORM: {
-        horse: ['黄沙扑面，＃闭目低头，任凭鞭打，也不肯快走。', '沙软风狂，＃蹄下借不上力，冲势先弱了。'],
+        horse: ['黄沙扑面，＃坐骑闭目低头，任凭鞭打，也不肯快走。', '沙软风狂，＃蹄下借不上力，冲势先弱了。'],
         bow: ['风沙打得人睁不开眼，＃眯着眼放箭，准头全凭天意！', '狂沙横卷，＃箭才离弦，便叫风吹偏了去。', '黄尘蔽日，稍远些已是人影难辨，＃这箭也射不远了。'],
         gun: ['沙粒钻进火门，＃一面吹，一面点，时响时哑。', '风沙里火绳明灭不定，＃也使不出十分威风。'],
         all: ['黄沙漫天，两军掩面而进，步子都慢了下来。', '风沙灌耳，两军迎着沙子苦苦前挪，一步沉过一步。'],
@@ -338,7 +340,7 @@ const SQUAD_OUT: readonly ((who: string, n: string, own: string, general: string
     (who, n, own, g) => `${g}麾下忽添生力军，却是${who}率${n}队赶到，同助${own}！`,
     (who, n, own, g) => `${who}按捺不住，点起${n}队人马，径投${own}${g}帐下！`,
     (who, n, own, g) => `${own}喜得外援，${who}领${n}队人马，并入${g}部下！`,
-    (who, n, own, g) => `说时迟，${who}已引${n}队人马杀出，助${own}${g}一臂之力！`,
+    (who, n, own, g) => `说话间，${who}已引${n}队人马杀出，助${own}${g}一臂之力！`,
     (who, n, own, g) => `${who}仗义出兵，${n}队人马归${own}${g}调遣！`,
     (who, n, own, g) => `鼓声未歇，${who}亲领${n}队来投${own}，与${g}并肩而战！`,
     (who, n, own, g) => `${who}拔刀相助，率${n}队驰援${own}${g}！`,
@@ -406,6 +408,8 @@ interface Line<Text extends LiveText = string> {
     history?: string;
     /** 这句点的是哪一方新上阵的观众，念了才算点过名 */
     squad?: Side;
+    /** 这句报的是哪一方武将阵亡，念了才算报过 */
+    fell?: Side;
 }
 
 const COOL_FACT_MS = 40 * 60_000;
@@ -455,6 +459,14 @@ export class TournamentCommentary {
     chatOn = false;
     /** 观众兵已点过名的有几队 */
     private squads: [number, number] = [0, 0];
+    /** 武将阵亡已报过几位 */
+    private mourned: [number, number] = [0, 0];
+    /** 还没报的阵亡从什么时候等起，没有就是 0 */
+    private mournSince: [number, number] = [0, 0];
+    /** 双方有观众兵等着点名，等了多久（起始时刻，0＝没有） */
+    private squadSince: [number, number] = [0, 0];
+    /** 本场天气的影响讲过没有 */
+    private skyTold = false;
     private speaking = false;
     /** 实际开口的上一句，同时用作语音结束回调的凭据。 */
     private token: Line | null = null;
@@ -560,11 +572,11 @@ export class TournamentCommentary {
                 `${a.name}与${b.name}两路人马，已在阵前交兵！`,
                 `战端既开，${a.name}与${b.name}就此一决高下！`,
                 `号角声落，${a.name}前锋已与${b.name}撞作一处！`,
-                `说时迟，${a.name}、${b.name}两军已在旷野接战！`,
+                `说话间，${a.name}、${b.name}两军已在旷野接战！`,
                 `鼓声震天，${a.name}与${b.name}短兵相接，硬仗打响！`,
                 `两阵相逢，${a.name}直扑${b.name}，杀声立震四野！`,
                 `旌旗相接，${a.name}与${b.name}前军已然交锋！`,
-                `未及喘息，${a.name}与${b.name}已在阵前摆开血战！`,
+                `不由分说，${a.name}与${b.name}已在阵前摆开血战！`,
                 `尘头大起，${a.name}兵马与${b.name}前阵猛然相撞！`,
                 `刀枪并举，${a.name}与${b.name}就此展开厮杀！`,
                 `两路兵锋相接，${a.name}与${b.name}霎时搅作一团！`,
@@ -586,6 +598,7 @@ export class TournamentCommentary {
         }
         this.watchBalance(m, s);
         this.watchClock(m, p, s);
+        this.watchSky(m, s);
     }
 
     /** 分出胜负（或打平） */
@@ -640,6 +653,10 @@ export class TournamentCommentary {
         this.planned.clear();
         this.plannedMood = ['', ''];
         this.squads = [0, 0];
+        this.mourned = [0, 0];
+        this.mournSince = [0, 0];
+        this.squadSince = [0, 0];
+        this.skyTold = false;
         this.genEnteredGap.clear();
         this.genStreak = [0, 0];
         this.castSnap = [null, null];
@@ -755,7 +772,9 @@ export class TournamentCommentary {
     private utter(l: Line): void {
         this.token = l;
         if (l.history) this.lastAt.set(l.history, this.now());
+        if (l.history?.startsWith('sky')) this.skyTold = true;
         if (l.squad !== undefined && this.prev) this.squads[l.squad] = this.prev.viewers[l.squad].length;
+        if (l.fell !== undefined && this.prev) this.mourned[l.fell] = this.prev.fallen[l.fell].length;
         if (this.phase === 'live') this.formLastMatch.set(this.normalizeForm(l.text), this.matchSeq);
         this.speaking = true;
         this.voice.speak(l.text, l.tone, () => {
@@ -936,6 +955,12 @@ export class TournamentCommentary {
         return order < 0 ? null : { g: m.teams[f].generals[order], order };
     }
 
+    /** 掌帅的武将；阵亡了又还没人接掌就没有 */
+    private leading(m: CommentMatch, s: TournamentLive, f: Side): { g: CommentGeneral; order: number } | null {
+        const cur = this.general(m, s, f);
+        return cur && !s.fallen[f].includes(cur.g.id) ? cur : null;
+    }
+
     /** 最近领兵上场的那位武将，未必已经掌帅（掌帅的见 general） */
     private newest(m: CommentMatch, s: TournamentLive, f: Side): { g: CommentGeneral; order: number } | null {
         const order = s.out[f] - 1, g = m.teams[f].generals[order];
@@ -1028,7 +1053,7 @@ export class TournamentCommentary {
         if (mood === 'behind') return this.say('enterBehind', [
             `兵势暂逊！${t.name}第${no}将${g.name}领兵救应！`,
             `事急！${foe}占先，${t.name}第${no}将${g.name}力挽狂澜！`,
-            `捉襟见肘！${t.name}且看第${no}将${g.name}力转乾坤！`,
+            `捉襟见肘！且看${t.name}第${no}将${g.name}力转乾坤！`,
             `${foe}势众！${t.name}急遣第${no}将${g.name}迎锋御敌！`,
             `战局不利！${t.name}急调第${no}将${g.name}披甲出阵！`,
             `暂处下风！${t.name}第${no}将${g.name}整军迎战！`,
@@ -1051,7 +1076,7 @@ export class TournamentCommentary {
             `${t.name}锐气方壮，第${no}将${g.name}拍马率军出战！`,
             `军威正炽，${t.name}第${no}将${g.name}衔尾跟进领兵来战！`,
             `胜势在手，${t.name}复派第${no}将${g.name}挥兵接战！`,
-            `${t.name}乘胜追击，第${no}将${g.name}昂首提兵出阵！`,
+            `${t.name}乘胜直进，第${no}将${g.name}昂首提兵出阵！`,
         ]);
         return this.say('enter', [
             `${t.name}第${no}将，${g.name}引军来战！`,
@@ -1075,13 +1100,13 @@ export class TournamentCommentary {
             `再看${t.name}阵营，第${no}将${g.name}已然挥师出战！`,
             `新锐既出，${t.name}第${no}将${g.name}奉命上阵接战！`,
             `后营续兵，${t.name}第${no}将${g.name}稳步压上阵前！`,
-            `前部方歇，${t.name}已调第${no}将${g.name}接续攻势！`,
+            `前部未歇，${t.name}已调第${no}将${g.name}接续攻势！`,
             `帅旗一指，${t.name}第${no}将${g.name}率部直插战场！`,
             `${t.name}调兵遣将，第${no}将${g.name}上阵！`,
             `又来一支劲旅，正是${t.name}第${no}将${g.name}！`,
             `金鼓齐鸣，${t.name}第${no}将${g.name}提兵接阵！`,
             `两军相持不下，${t.name}再派第${no}将${g.name}上阵！`,
-            `一军方罢，${t.name}第${no}将${g.name}领兵又到！`,
+            `一军未罢，${t.name}第${no}将${g.name}领兵又到！`,
             `只见${t.name}阵脚再变，第${no}将${g.name}领军顶上！`,
             `轮到${g.name}了，${t.name}第${no}将领兵出阵！`,
             `未容喘息，${t.name}第${no}将${g.name}又压上来！`,
@@ -1102,9 +1127,9 @@ export class TournamentCommentary {
                 `${own}外栅门户洞开，${foe}趁虚而入！`,
                 `${own}栅栏轰然崩塌，${foe}蜂拥而上！`,
                 `${foe}打开${own}外栅，战火逼近城垣！`,
-                `${own}外栅久攻难守，终被${foe}撕开！`,
+                `${own}外栅独力难支，终被${foe}撕开！`,
                 `${own}外栅应声而裂，${foe}士气大振！`,
-                `${foe}攻破${own}外栅，防线立时瓦解！`,
+                `${foe}攻破${own}外栅，兵锋直指城垣！`,
                 `${own}栅栏既毁，城外再无遮蔽！`,
                 `${foe}打开${own}外栅，兵锋直抵石墙！`,
                 `${own}外栅土崩瓦解，${foe}乘隙长驱！`,
@@ -1112,7 +1137,7 @@ export class TournamentCommentary {
             ]
             : ring === 1
                 ? [
-                    `${own}石墙告破，半壁城防尽失！`,
+                    `${own}石墙告破，城防元气大伤！`,
                     `${own}石墙失守，军情登时告急！`,
                     `${foe}攻破${own}石墙，直指内城！`,
                     `${own}石墙终告崩摧，${foe}长驱直入！`,
@@ -1120,13 +1145,13 @@ export class TournamentCommentary {
                     `${own}石墙轰然崩裂，内城顿失凭依！`,
                     `${own}石墙洞开，中层防线失陷！`,
                     `${foe}打开${own}石墙，城中警钟骤鸣！`,
-                    `${own}石墙难抵强攻，再失一重！`,
+                    `${own}石墙难抵强攻，城防去了一重！`,
                     `${foe}攻破${own}石墙，直逼最后屏障！`,
                     `${own}石墙倾颓，${foe}旌旗逼近！`,
                     `${foe}打开${own}石墙，${own}危在旦夕！`,
                 ]
                 : [
-                    `${own}内城墙已破，最后一道屏障难保！`,
+                    `${own}内城墙已破，最后一道屏障已失！`,
                     `${foe}攻破${own}内城墙，眼看便要直捣黄龙！`,
                     `${own}内城墙告破，这一仗已打至心腹之地！`,
                     `${foe}打开${own}内城墙缺口，${own}岌岌可危！`,
@@ -1135,40 +1160,72 @@ export class TournamentCommentary {
                     `${foe}攻破${own}内城墙，战火直烧中枢！`,
                     `${own}内城墙洞开，情势危如累卵！`,
                     `${foe}打开${own}内城墙，城破只在顷刻！`,
-                    `${own}内城墙既毁，全军背城借一！`,
+                    `${own}内城墙既毁，全军已无退路！`,
                 ]);
     }
 
-    /** 主将队打光、由早已上场的武将接掌。刚上场就接掌的，出阵那句已经报过，不再重复 */
-    private watchCommand(m: CommentMatch, p: TournamentLive, s: TournamentLive, f: Side): void {
-        const cur = this.general(m, s, f), old = this.general(m, p, f);
-        if (!cur || !old || cur.order === old.order) return;
+    /** 换将只记账，话由 watchFallen 说 */
+    private watchCommand(p: TournamentLive, s: TournamentLive, f: Side): void {
+        if (s.generalId[f] === p.generalId[f]) return;
         this.genStreak[f] = 0;
         this.genStreak[1 - f]++;
-        if (s.out[f] > p.out[f] && cur.order === s.out[f] - 1) return;
-        const own = m.teams[f].name, x = old.g.name, y = cur.g.name;
-        const text = this.say('command', [
-            `${own}${x}主将队尽没，${y}接掌帅旗！`,
-            `${x}一队拼尽最后一人，${own}改由${y}统军！`,
-            `${own}帅旗易手！${x}亲军已尽，${y}继掌全军！`,
-            `${x}亲军已无一人，${own}${y}接过将令！`,
-            `${own}${x}麾下亲军尽墨，${y}挺身代掌中军！`,
-            `${x}主将队全军覆没，${own}全军转听${y}号令！`,
-        ]);
-        this.push(live => live.generalId[f] === cur.g.id ? text : null, TONE.enter, 5.5, 20);   // 让观众点名（6）先念
+    }
+
+    /**
+     * 主将队打光就报这位武将败阵，每位都报，连同眼下谁掌帅。没念出来的留着再报，排队时又有人败阵就并在一句里。
+     * 🔴 [2026-12-26 主人「为什么非要说死呢，不能说战败，败下阵来吗？」] 只说败，不说阵亡、捐躯。
+     */
+    private watchFallen(m: CommentMatch, s: TournamentLive, f: Side): void {
+        const told = this.mourned[f], quiet = this.done.has('climax') && Math.min(...s.troops) < 600;   // 最后几百人静候结果
+        if (s.fallen[f].length <= told) { this.mournSince[f] = 0; return; }
+        this.mournSince[f] ||= this.now();
+        if (quiet || this.events.some(l => l.fell === f)) return;
+        const { name: own, generals } = m.teams[f], v = this.say('fallen', [0, 1, 2, 3, 4, 5]);
+        this.push(live => {
+            const gone = live.fallen[f].slice(told).map(id => generals.findIndex(g => g.id === id)).filter(i => i >= 0).sort((a, b) => a - b);
+            if (!gone.length) return null;
+            const x = gone.map(i => generals[i].name).join('、'), cur = this.leading(m, live, f), y = cur?.g.name;
+            const texts = !cur ? live.fallen[f].length >= generals.length ? [
+                `${own}${x}败下阵来，五将俱已出尽！余部犹自鏖战！`,
+                `${x}力战不敌！${own}五将皆败，余部仍寸步不让！`,
+                `可惜！${own}${x}败阵，五将至此再无可换！`,
+            ] : [
+                `${own}${x}败下阵来！帅旗一时无人可接！`,
+                `${x}力战不敌！${own}一时无主，全军犹自鏖战！`,
+                `可惜！${own}${x}败阵，余部群龙无首！`,
+                `${own}${x}苦战不支！中军无主，各队自行拒敌！`,
+                `${x}阵前战败！${own}帅位暂空，中军无主！`,
+                `${x}亲军拼尽，败下阵来！${own}中军帅旗，无人可接！`,
+            ] : gone[0] < cur.order ? [
+                `${own}${x}败下阵来，${y}接掌帅旗！`,
+                `${x}力战不敌！${own}改由${y}统军！`,
+                `${own}帅旗易手！${x}阵前战败，${y}继掌全军！`,
+                `可惜！${own}${x}败阵，${y}挺身接掌中军！`,
+                `${x}亲军拼尽，败下阵来！${own}全军转听${y}号令！`,
+                `${own}${x}苦战不支！${y}当即接过帅旗！`,
+            ] : [
+                `${own}${x}败下阵来！全军仍由${y}统领！`,
+                `${x}力战不敌！${own}${y}犹在，帅旗未倒！`,
+                `${own}${x}苦战不支！中军仍由${y}掌旗！`,
+                `可惜！${own}${x}败阵，余部并归${y}调遣！`,
+            ];
+            return texts[v % texts.length];
+        }, TONE.tense, this.now() - this.mournSince[f] < 12_000 ? 5.5 : 7.5, 12);   // 等了十二秒还没轮到，就提到前头念
+        this.events.at(-1)!.fell = f;
         this.lastAbout = `g${f}`;
     }
 
     private watchGeneral(m: CommentMatch, p: TournamentLive, s: TournamentLive, f: Side): void {
         const t = m.teams[f];
-        this.watchCommand(m, p, s, f);
+        this.watchCommand(p, s, f);
+        this.watchFallen(m, s, f);
         const cur = this.newest(m, s, f);
         if (!cur) return;
         const { g, order } = cur;
         const last = order === t.generals.length - 1;
         if (s.out[f] > p.out[f] && order > 0 && this.once(`enter${f}${order}`)) {
             this.genEnteredGap.set(g.id, s.troops[f] - s.troops[1 - f]);
-            const current = (live: TournamentLive) => live.out[f] === order + 1;
+            const current = (live: TournamentLive) => live.out[f] === order + 1 && !live.fallen[f].includes(g.id);
             const key = `enter${f}${order}`, ahead = s.troops[f] > s.troops[1 - f];
             const text = last ? onFoot(this.say(s.sentry[f] ? 'keep' : 'last', s.sentry[f] ? [
                 `${t.name}第五将，${g.name}坐镇城中，按兵不动！`,
@@ -1185,7 +1242,7 @@ export class TournamentCommentary {
                 `${t.name}第五将，${g.name}抖擞精神领军出击！`,
                 `${t.name}${ahead ? '兵力占先' : '五将尽出'}，第五将${g.name}率部出战！`,
                 `${t.name}压阵一将，${g.name}终于亲自引军来战！`,
-                `${t.name}压阵名将登场，第五将${g.name}挥师上阵！`,
+                `${t.name}压阵大将登场，第五将${g.name}挥师上阵！`,
                 `${t.name}第五将${g.name}亲临前线，全军士气复振！`,
                 `${t.name}压阵一将${g.name}提兵而出，直扑战团！`,
                 `${t.name}第五将${g.name}拍马出阵，欲定此战乾坤！`,
@@ -1205,24 +1262,24 @@ export class TournamentCommentary {
             }, TONE.enter, last ? (this.climax ? 12 : 9) : 8, 12);
             // 同时上阵的一对旧敌只讲一次，任何一方易将便不再补讲。
             const other = f === 0 ? 1 : 0;
-            const foe = this.general(m, s, other)?.g;
+            const foe = this.leading(m, s, other)?.g;
             const met = foe && clashes().find(c => (c.a === g.id && c.b === foe.id) || (c.a === foe.id && c.b === g.id));
             if (met && foe) {
                 if (this.once(`met${met.a}|${met.b}`)) {
                     const text = `${g.name}再逢${foe.name}！昔年${met.name}，两将曾交锋。`;
-                    this.push(live => current(live) && live.generalId[other] === foe.id ? text : null, TONE.record, 6, 12, 300);
+                    this.push(live => current(live) && live.generalId[other] === foe.id && !live.fallen[other].includes(foe.id) ? text : null, TONE.record, 6, 12, 300);
                 }
             } else {
                 const fact = this.freshFact(generalFacts(g.id), g.name);
                 if (fact) this.push(live => {
-                    if (!current(live)) return null;
+                    if (!current(live) || live.fallen[f].includes(g.id)) return null;
                     const follows = this.token?.text === entry && (this.speaking || this.now() - this.quietSince <= 1200);
                     return follows ? `${fact}。` : `${g.name}，${fact}。`;
                 }, TONE.record, 5, 10, 300);
             }
             this.lastAbout = `g${f}`;
         }
-        if (last && p.sentry[f] && !s.sentry[f] && this.once(`sortie${f}`)) {
+        if (last && p.sentry[f] && !s.sentry[f] && !s.fallen[f].includes(g.id) && this.once(`sortie${f}`)) {
             const follow = !p.breach[f][1] && s.breach[f][1] ? '随即' : '';
             const turned = this.climax && !follow && s.troops[f] > s.troops[1 - f];
             this.push(onFoot(turned ? this.say('sortieTurn', [
@@ -1235,9 +1292,9 @@ export class TournamentCommentary {
                 `${t.name}守军尽起，${g.name}${follow}拍马领兵出击！`,
                 `再难按捺，${t.name}守将${g.name}${follow}率部出击！`,
                 `不再枯守！${t.name}守将${g.name}${follow}引军冲出城关！`,
-                `号角一催，${t.name}守将${g.name}${follow}开闸率部出击！`,
-                `吊桥放下，${t.name}守将${g.name}${follow}亲率精锐杀出！`,
-                `城头鼓响，${t.name}守将${g.name}${follow}倾巢而出！`,
+                `号角一催，${t.name}守将${g.name}${follow}开城率部出击！`,
+                `城关一开，${t.name}守将${g.name}${follow}亲率精锐杀出！`,
+                `城头鼓响，${t.name}守将${g.name}${follow}尽起城中兵马！`,
                 `守不如攻，${t.name}守将${g.name}${follow}决意出城一战！`,
             ]), g.id), TONE.breach, 9, 8);
         }
@@ -1246,6 +1303,7 @@ export class TournamentCommentary {
     /** 观众的兵：上阵时点名，斩敌满五百、满千报功，打光了送一句 */
     private watchViewers(m: CommentMatch, s: TournamentLive, f: Side): void {
         const all = s.viewers[f], told = this.squads[f], own = m.teams[f].name;
+        if (all.length <= told) this.squadSince[f] = 0; else this.squadSince[f] ||= this.now();
         // 没来得及点名就打光了的，留给下面送别那句
         if (!all.slice(told).some(v => v.men > 0)) this.squads[f] = all.length;
         else if (this.general(m, s, f) && !this.events.some(l => l.squad === f)) {
@@ -1253,11 +1311,12 @@ export class TournamentCommentary {
             const least = Math.min(...s.troops), last = this.allOut(m, s, f);
             const rescue = last && (this.climax || s.sentry[f] || least < 2000);
             const form = !rescue ? this.say('viewers', SQUAD_OUT) : this.climax ? this.say('viewersTurn', SQUAD_TURN) : this.say('viewersRescue', SQUAD_RESCUE);
+            const waited = this.now() - this.squadSince[f] >= 8000;   // 等了八秒还没轮到，就提到出将前头念：武将上得勤，不许把观众挤掉
             // 排着队时又来一队，就并在一句里念
             this.push(live => {
-                const cur = this.general(m, live, f), fresh = live.viewers[f].slice(told).filter(v => v.men > 0);
-                return cur && fresh.length ? form(`观众${callNames(fresh.map(v => v.who))}`, cnInt(fresh.length), own, cur.g.name) : null;
-            }, rescue ? this.heat(s) : TONE.tease, !rescue ? 6 : this.climax || least < 600 ? 10 : 8, 22, 300);
+                const lead = this.leading(m, live, f)?.g.name ?? '大军', fresh = live.viewers[f].slice(told).filter(v => v.men > 0);
+                return fresh.length ? form(`观众${callNames(fresh.map(v => v.who))}`, cnInt(fresh.length), own, lead) : null;
+            }, rescue ? this.heat(s) : TONE.tease, !rescue ? (waited ? 8.5 : 6) : this.climax || least < 600 ? 10 : 8, rescue || waited ? 22 : 8, 300);
             this.events.at(-1)!.squad = f;
         }
         all.forEach((v, i) => {
@@ -1391,13 +1450,13 @@ export class TournamentCommentary {
                 `${own}推出攻城器械，兵临城垣！`,
                 `${own}攻城器械抵近，誓破坚城！`,
                 `${own}阵前亮出攻城器械，步步紧逼！`,
-                `${own}攻城器械轰然压阵，城头如山倾！`,
+                `${own}攻城器械轰然压阵，势如山倾！`,
                 `${own}祭出攻城器械，强叩${foe}石墙！`,
                 `${own}攻城器械现身，${foe}城防告急！`,
                 `${own}调集攻城器械，直指三重防线！`,
                 `${own}攻城器械缓推，剑指${foe}城壁！`,
                 `${own}尽出攻城器械，欲凿穿${foe}墙垣！`,
-                `${own}攻城器械列阵，守军如临大敌！`,
+                `${own}攻城器械列阵，守军严阵以待！`,
             ]);
             this.push(live => live.siege[f] > 0 ? text : null, TONE.tense, 5, 10);
         }
@@ -1406,7 +1465,7 @@ export class TournamentCommentary {
     /** 这位武将带的什么兵、怎么排的，每位只讲一次 */
     private corpsLine(m: CommentMatch, s: TournamentLive, f: Side): LiveText | null {
         const cur = this.newest(m, s, f), [front, mid, back] = s.rows[f].map(c => CORPS[c]);
-        if (!cur || !front || !mid || !back || !this.once(`corps${cur.g.id}`)) return null;
+        if (!cur || s.fallen[f].includes(cur.g.id) || !front || !mid || !back || !this.once(`corps${cur.g.id}`)) return null;
         const name = cur.g.name, team = m.teams[f].name;
         const text = front === mid && mid === back ? this.say('corpsPure', [
             `${name}所部，前后三排，尽是${front}。`,
@@ -1452,10 +1511,10 @@ export class TournamentCommentary {
             '两边城防都已洞开，两路兵马各自杀进对方腹地。',
             '好一场对攻！两座城池同时燃起战火。',
         ]) : at === 'out' ? this.say('fieldOut', [
-            '两军相持城外，谁也未能越雷池半步。',
+            '两军相持城外，你来我往，各有进退。',
             '鏖战至今，战事仍在两城之间僵持。',
-            '城墙尚且安稳，两路大军仍在城外旷野厮杀。',
-            '双方前锋纠缠在两城之间，谁都没能逼近城垣。',
+            '城内尚且安稳，两路大军仍在城外旷野厮杀。',
+            '双方前锋纠缠在两城之间，一时谁也进不得城。',
         ]) : this.say('fieldIn', [
             `${m.teams[at].name}城内，两军正杀作一团。`,
             `战火已烧进${m.teams[at].name}城中。`,
@@ -1486,7 +1545,7 @@ export class TournamentCommentary {
             if (!this.once(`drum${cap}`)) return;
             // 决战里句子要短，反超才插得进来
             const n = cnInt(cap), text = this.say(`drum${cap <= 2000 ? 'Low' : 'High'}`, cap <= 2000 ? [
-                `两军皆不足${n}，端是杀声震天！`,
+                `两军皆不足${n}，真个杀声震天！`,
                 `两军残兵各不足${n}，真是油尽灯枯！`,
                 `双方皆不满${n}，胜负就在呼吸之间！`,
                 `两家各剩不足${n}，全凭一口硬气！`,
@@ -1549,11 +1608,11 @@ export class TournamentCommentary {
                 const [x, y] = live.troops, diff = Math.abs(x - y);
                 const lead = m.teams[x > y ? 0 : 1].name, foe = m.teams[x > y ? 1 : 0].name;
                 const margin = diff < 1000 ? cnInt(diff) : `约${cnTroops(diff)}`;
-                if (diff < 300) return '转眼间两家皆不满万，兵力旗鼓相当！';
+                if (diff < 300) return '战至此刻，两家皆不满万，兵力旗鼓相当！';
                 return [
                     `两军如今皆不满万，此刻${lead}多出${margin}人！`,
-                    `孰料双方均不满万，${foe}此刻尚逊${margin}人！`,
-                    `霎时间两军皆不足万，${lead}暂多${margin}人占先！`,
+                    `两军俱已不满万，${foe}犹少${margin}人！`,
+                    `鏖战至此，两军皆已不足万，${lead}尚多${margin}人！`,
                     `两家都已跌破一万，${lead}尚多${margin}人！`,
                     `万人之数双双不保，${foe}落后${margin}人！`,
                     `双方兵马都只以千计，${lead}占先${margin}人！`,
@@ -1565,7 +1624,7 @@ export class TournamentCommentary {
                 () => `${name}鏖战至今，已不足${cnInt(Math.ceil(this.startTroops / 4))}人。`,
                 (n: number) => `一番苦战过后，${name}折损过半，仅余约${cnTroops(n)}人。`,
                 (n: number) => `${name}兵威渐损，阵中只剩约${cnTroops(n)}人马。`,
-                (n: number) => `殊不知几番冲杀，${name}兵马已去泰半，约余${cnTroops(n)}人。`,
+                (n: number) => `几番冲杀下来，${name}兵马已去其半，约余${cnTroops(n)}人。`,
                 (n: number) => `再看${name}大军，锐减至约${cnTroops(n)}人，须得当心。`,
                 (n: number) => `半数兵马已去，${name}约余${cnTroops(n)}人。`,
                 (n: number) => `${name}阵势渐薄，尚有约${cnTroops(n)}人在战。`,
@@ -1624,7 +1683,7 @@ export class TournamentCommentary {
                 `谁料想${name}后来居上，兵力已超${foe}！`,
                 `风水轮流转，${name}这一阵打完，兵力已压过${foe}！`,
                 `局面骤变，${name}兵势反压过${foe}！`,
-                `才一眨眼，${name}兵势反盛，已把${foe}压在身下！`,
+                `几番冲杀，${name}兵势反盛，已压过${foe}一头！`,
             ]);
             this.pushCount(live => live.troops[lead] > live.troops[1 - lead] + 1200 ? text : null, TONE.tense, 8, 9);
         }
@@ -1634,7 +1693,7 @@ export class TournamentCommentary {
             this.matchStory.add(`blowout${lead}`);
             const text = this.say('double', [
                 `${name}势如破竹，兵马倍于${foe}！`,
-                `大势倾颓，${name}兵力足有${foe}两倍！`,
+                `高下立判，${name}兵力足有${foe}两倍！`,
                 `${name}锐不可当，兵众已逾${foe}一倍！`,
             ]);
             this.pushCount(live => live.troops[lead] >= live.troops[1 - lead] * 2 && live.troops[1 - lead] > 1000
@@ -1652,6 +1711,7 @@ export class TournamentCommentary {
         if (this.climax === was) return;
         this.nextFill = null;
         if (this.climax) {
+            this.events = this.events.filter(l => l.prio > 0);   // 已备好、还没开口的闲话不带进决战
             this.leader = x === y ? null : x > y ? 0 : 1;   // 从此刻的强弱算起，早先的反超不补报
             this.widest = 0;
             const [ca, cb] = m.teams;
@@ -1698,7 +1758,7 @@ export class TournamentCommentary {
                     `局势陡转！${name}反占上风！`,
                     `局势陡转！${name}后发制人，反占上风！`,
                     `局势陡转！岂料${name}后来居上！`,
-                    `局势陡转！绝处逢生，${name}反占上风！`,
+                    `局势陡转！奋起直追，${name}反占上风！`,
                     `局势陡转！风云突变，${name}后来居上！`,
                 ])
                 : this.say('turnAgain', [
@@ -1776,13 +1836,13 @@ export class TournamentCommentary {
                     `两军之差，不过${n}人！`,
                     `${lead}略占上风，只多${n}人！`,
                     `${foe}距${lead}只差${n}人！`,
-                    `胜负一线间，${lead}暂多${n}人！`,
+                    `胜负只在一线，${lead}暂多${n}人！`,
                 ][variant];
             });
         };
         if (this.cooled('status', 10_000)) return tally();
         const past = this.trail.at(-2), fighting = !!past && sum(past) > sum(s.troops);   // 近几秒兵力在减，才写厮杀
-        const [g, h] = [this.general(m, s, 0)!.g.name, this.general(m, s, 1)!.g.name];
+        const [g, h] = ([0, 1] as const).map(f => this.leading(m, s, f)?.g.name ?? m.teams[f].name);   // 主将阵亡又没人接掌，就只称队名
         const kinds: (() => Line<LiveText> | null)[] = [
             () => tone === TONE.brink ? fresh('brink', [
                 `${a.name}与${b.name}成败在此一举！`,
@@ -1809,8 +1869,8 @@ export class TournamentCommentary {
                 `你来我往，${g}与${h}半步不肯相让！`,
                 ...(close ? [`${a.name}与${b.name}绞杀一处，难解难分！`] : []),
             ])
-                : fresh('calm', ['两军隔阵对峙，一触即发！', '山雨欲来，大战就在须臾之间！']),
-            () => ([0, 1] as const).some(f => this.general(m, s, f)!.order < m.teams[f].generals.length - 1) ? null   // 前面的武将还掌着帅，说不得无将可换
+                : fresh('calm', ['两军隔阵对峙，一触即发！', '山雨欲来，决战就在须臾之间！']),
+            () => ([0, 1] as const).some(f => this.leading(m, s, f)?.order !== m.teams[f].generals.length - 1) ? null   // 不是第五将掌帅，说不得全系他一身
                 : fresh('last', [`${g}无兵可调，${h}无将可换！`, `这厢${g}，那厢${h}，谁也不肯相让！`, `${a.name}去留，全系${g}一身！`, `${b.name}去留，全系${h}一身！`]),
             () => {
                 const at = fighting ? TournamentCommentary.zone(s) : null;
@@ -1864,7 +1924,7 @@ export class TournamentCommentary {
             const cur = this.general(m, s, f);
             if (!cur) continue;
             kinds.push([`g${f}`, () => {
-                const fact = this.freshFact(generalFacts(cur.g.id), cur.g.name);
+                const fact = this.leading(m, s, f) && this.freshFact(generalFacts(cur.g.id), cur.g.name);
                 if (!fact) return null;
                 const lead = s.troops[f] - s.troops[1 - f];
                 const bridge = lead <= -3000 ? '危局正需悍将，' : lead >= 3000 ? '名将乘势，' : this.say('factBridge', ['论及', '提起', '']);
@@ -1879,7 +1939,7 @@ export class TournamentCommentary {
             kinds.push([`g${f}`, () => {
                 const elite = getGeneralEliteConfig(cur.g.id);
                 // 只念名头响的番号（背嵬军、伙伴骑兵这一档），往下多是按地名起的
-                return elite && elite.tier <= 1 && this.once(`elite${elite.name}`)
+                return elite && elite.tier <= 1 && this.leading(m, s, f) && this.once(`elite${elite.name}`)
                     ? this.line(`此役，${cur.g.name}统率${elite.name}。`, TONE.plain) : null;   // 番号是游戏配的，只说这一场，不说成史实
             }]);
             kinds.push([`g${f}`, () => {
@@ -1893,8 +1953,8 @@ export class TournamentCommentary {
                 const next = rest[0].name, last = rest.at(-1)!.name;
                 if (rest.length === 1) return this.line(this.say('rest1', [
                     `${name}四将已出，压阵一将，正是${last}。`,
-                    `${name}账下仅余${last}一将压阵，尚未登坛。`,
-                    `${name}只剩压阵大将${last}未出，此人便是最后后手。`,
+                    `${name}帐下仅余${last}一将压阵，尚未出阵。`,
+                    `${name}只剩压阵大将${last}未出，此人便是最后一手。`,
                 ]), TONE.plain);
                 if (rest.length === 2) return this.line(this.say('rest2', [
                     `再看${name}阵中，尚有${next}、${last}二将未出。`,
@@ -1904,7 +1964,7 @@ export class TournamentCommentary {
                 return this.line(this.say('reserve', [
                     `${name}尚有${cnInt(rest.length)}将待命，${next}居首。`,
                     `${name}阵中，${next}等${cnInt(rest.length)}将尚未出阵。`,
-                    `${name}兵将宽裕，后阵尚有${cnInt(rest.length)}将蓄势待发。`,
+                    `${name}不愁无将，后阵尚有${cnInt(rest.length)}将蓄势待发。`,
                 ]), TONE.plain);
             }]);
         }
@@ -1918,7 +1978,7 @@ export class TournamentCommentary {
                 if (!sky || s.troops[0] + s.troops[1] > this.startTroops * 0.8 || !this.once('sky')) return this.cupStoryLine(m, s);
                 const text = this.say('skyMid', [
                     `${SKY[sky].still}，两军犹自鏖战。`,
-                    `沙场之上${SKY[sky].still}，厮杀却半点未歇。`,
+                    `沙场之上${SKY[sky].still}，厮杀却半分不缓。`,
                     `${SKY[sky].still}，两下里依旧寸步不让。`,
                 ]);
                 return this.line(live => live.weather === sky ? text : null, TONE.plain);
@@ -1931,7 +1991,7 @@ export class TournamentCommentary {
                 const eqV = this.say('castsEq', [0, 1]), diffV = this.say('castsDiff', [0, 1]);
                 return this.line(({ casts: [x, y] }) => x === y
                     ? [`交战至今，两军各用计${cnInt(x)}次。`, `算来两家各施计${cnInt(x)}回，斗智亦不相让。`][eqV]
-                    : [`${a.name}已用计${cnInt(x)}次，${b.name}${cnInt(y)}次。`, `计谋之上，${a.name}已用${cnInt(x)}次，${b.name}则用${cnInt(y)}次。`][diffV], TONE.plain);
+                    : [`${a.name}已用计${cnInt(x)}次，${b.name}${cnInt(y)}次。`, `论起用计，${a.name}已用${cnInt(x)}次，${b.name}则用${cnInt(y)}次。`][diffV], TONE.plain);
             }]);
         }
         // 从随机一处开始挨个问，问到第一句能说的；刚讲过的人排到最后，不连着讲同一位
@@ -1944,6 +2004,15 @@ export class TournamentCommentary {
             if (l) { this.lastAbout = about; return l; }
         }
         return null;
+    }
+
+    /** 军情一多，空档就少：本场天气的影响还没讲过，先排上一句，不全等空档 */
+    private watchSky(m: CommentMatch, s: TournamentLive): void {
+        if (this.climax || this.skyTold || Math.min(...s.troops) < 10000 || this.events.some(l => l.history?.startsWith('sky'))) return;
+        const l = this.skyHitLine(m, s);
+        if (!l) return;
+        this.push(l.text, TONE.tease, 5, 15);
+        this.events.at(-1)!.history = l.history;
     }
 
     /** 天气拖累了谁：只讲双方眼下真有的兵种，隔半分钟一句，同一样五分钟内不重讲 */
@@ -1967,7 +2036,7 @@ export class TournamentCommentary {
     private heroLine(m: CommentMatch, s: TournamentLive): Line<LiveText> | null {
         if (!this.cooled('hero', 50_000)) return null;
         for (const f of [0, 1] as const) {
-            const cur = this.general(m, s, f);
+            const cur = this.leading(m, s, f);
             if (!cur) continue;
             const own = m.teams[f].name, foe = m.teams[1 - f].name;
             const gapNow = s.troops[f] - s.troops[1 - f];
@@ -1990,7 +2059,7 @@ export class TournamentCommentary {
                 const text = this.say('heroRally', [
                     `自${cur.g.name}上阵，${own}已扳回${gain}兵力差！`,
                     `${cur.g.name}出战以来，${own}扭转颓势，追回${gain}兵力差。`,
-                    `${own}自${cur.g.name}出阵后局面大改，兵力差已缩小${gain}人！`,
+                    `${own}自${cur.g.name}出阵后局面大改，已追回${gain}人！`,
                 ]);
                 return this.line(live => live.generalId[f] === cur.g.id ? text : null, TONE.tense);
             }
@@ -2012,12 +2081,12 @@ export class TournamentCommentary {
             const n = TournamentCommentary.gapText(Math.abs(delta));
             if (delta > 0) return this.line(this.say('skillGain', [
                 `${own}施过${snap.skill}后，两军兵力差已向${own}偏出${n}人。`,
-                `${snap.skill}既出，这十余秒间${own}兵力差净增${n}人。`,
-                `${own}一计${snap.skill}之后，阵势渐顺，兵力差多出${n}人。`,
+                `${snap.skill}既出，这十余秒此消彼长，${own}净占${n}人便宜。`,
+                `${own}一计${snap.skill}之后，阵势渐顺，两相消长，净赚${n}人。`,
             ]), TONE.plain);
             return this.line(this.say('skillCounter', [
-                `${own}虽施${snap.skill}，这十余秒间反被${foe}抛开${n}人。`,
-                `${snap.skill}之后战局未转，${foe}兵力差反多出${n}人。`,
+                `${own}虽施${snap.skill}，这十余秒间反被${foe}扳去${n}人。`,
+                `${snap.skill}之后战局未转，${foe}反占了${n}人便宜。`,
             ]), TONE.plain);
         }
         return null;
@@ -2031,7 +2100,7 @@ export class TournamentCommentary {
             this.lastAt.set('resCmp', this.now());
             return this.line(this.say('resEq', [
                 `眼下两家各余${cnInt(r0)}员后备大将，后劲尚在伯仲之间。`,
-                `双方账下皆仅余${cnInt(r0)}将未出，胜负犹看后手。`,
+                `双方帐下皆仅余${cnInt(r0)}将未出，胜负犹看后手。`,
             ]), TONE.plain);
         }
         if (Math.abs(r0 - r1) === 1 && Math.min(r0, r1) <= 1 && this.once(`resEdge${r0}${r1}`)) {
@@ -2093,7 +2162,7 @@ export class TournamentCommentary {
             if (!gap) return `两军先前相差${then}人，此刻竟已不差一人。`;
             if (before * gap < 0) return [
                 `${lead}原少${then}人，不想这一阵过后，反多${margin}人！`,
-                `方才${lead}犹落后${then}人，转瞬之间竟反先${margin}人！`,
+                `方才${lead}犹落后${then}人，转瞬之间反多出${margin}人！`,
             ][flipV];
             if (now < was) return now * 2 <= was
                 ? `${lead}方才还多${then}人，转眼间，${foe}只差${margin}人。`
@@ -2126,21 +2195,21 @@ export class TournamentCommentary {
 
     /** 同样点将，优先交代谁仍在守城、哪一路尚由先锋统兵。 */
     private duelLine(m: CommentMatch, s: TournamentLive): Line | null {
-        const x = this.general(m, s, 0), y = this.general(m, s, 1);
+        const x = this.leading(m, s, 0), y = this.leading(m, s, 1);
         if (!x || !y || (!x.order && !y.order) || !this.cooled('duel', 90_000)) return null;
         // 紧接出将或掌故，不再把刚念过的名字复述一遍。
         if (this.token?.text.includes(x.g.name) || this.token?.text.includes(y.g.name) || !this.once(`duel${x.g.id}${y.g.id}`)) return null;
         this.lastAt.set('duel', this.now());
         const [a, b] = m.teams;
         const [sx, sy] = [this.newest(m, s, 0) ?? x, this.newest(m, s, 1) ?? y];   // 守在城里的是第五将，未必已经掌帅
-        if (s.sentry[0] !== s.sentry[1]) return this.line(s.sentry[0]
+        if (s.sentry[0] !== s.sentry[1] && !s.fallen[0].includes(sx.g.id) && !s.fallen[1].includes(sy.g.id)) return this.line(s.sentry[0]
             ? this.say('duelSentry0', [
                 `${a.name}${sx.g.name}坐镇城中，${b.name}由${y.g.name}统军。`,
-                `${a.name}由${sx.g.name}居城固守，阵外则是${b.name}${y.g.name}督战。`,
+                `${a.name}由${sx.g.name}居城固守，城外则是${b.name}${y.g.name}督战。`,
             ])
             : this.say('duelSentry1', [
                 `${b.name}${sy.g.name}坐镇城中，${a.name}由${x.g.name}统军。`,
-                `${b.name}由${sy.g.name}居城固守，阵外则是${a.name}${x.g.name}督战。`,
+                `${b.name}由${sy.g.name}居城固守，城外则是${a.name}${x.g.name}督战。`,
             ]), TONE.plain);
         if (x.order === 0 && y.order > 0) return this.line(this.say('duelVan0', [
             `${b.name}已出第${cnInt(y.order + 1, false)}将，${a.name}却仍是先锋${x.g.name}当阵。`,
@@ -2183,7 +2252,7 @@ export class TournamentCommentary {
                 const hi = x > y ? a.name : b.name, lo = x > y ? b.name : a.name;
                 return [
                     `${hi}兵虽多，${lo}三重城防却无一处告破。`,
-                    `${hi}虽占兵势，${lo}三道城墙犹自岿然不动。`,
+                    `${hi}虽占兵势，${lo}三重壁垒犹自岿然不动。`,
                 ][advV];
             }, TONE.plain);
         }
@@ -2197,7 +2266,7 @@ export class TournamentCommentary {
         const broken = rings[s.breach[f].indexOf(true)];
         const flipText = this.say('wall1Flip', [
             `${who}兵马虽多，自家${broken}却先告破。`,
-            `奇哉，${who}兵力占先，城前${broken}反倒先被撬开。`,
+            `奇哉，${who}兵力占先，${broken}反倒先被攻破。`,
         ]);
         const holdText = this.say('wall1', [
             `${who}${broken}虽破，${intact}尚无缺口。`,
@@ -2247,19 +2316,19 @@ export class TournamentCommentary {
                     `眼下${a.name}尚有约${cnTroops(x)}人，${b.name}约${cnTroops(y)}人。`,
                     `细看两家兵数，${a.name}余约${cnTroops(x)}，${b.name}余约${cnTroops(y)}。`,
                     `此刻${lead}握兵约${cnTroops(more)}人，${foe}则余约${cnTroops(less)}人。`,
-                    `两军对账，${lead}约${cnTroops(more)}人，${foe}尚存约${cnTroops(less)}人。`,
+                    `两下相较，${lead}约${cnTroops(more)}人，${foe}尚存约${cnTroops(less)}人。`,
                 ][variant];
             }
             if (angle === 'gap' && !repeated) return [
                 `两军相较，${foe}尚差${margin}人，还得加把劲。`,
                 `论起兵力，${lead}多出${margin}人。`,
                 `眼下兵力之差，${lead}占先${margin}人。`,
-                `${foe}暂落后${margin}人，犹需力挽阵脚。`,
+                `${foe}暂落后${margin}人，犹需稳住阵脚。`,
                 `算来${lead}压过对手${margin}人，暂居上风。`,
             ][variant];
             if (decisive || repeated) {
                 const f = x > y ? 1 : 0, cur = this.newest(m, live, f);
-                if (cur && live.sentry[f] && !this.token?.text.includes(cur.g.name)) return `${foe}尚有${cur.g.name}坐镇城中。`;
+                if (cur && live.sentry[f] && !live.fallen[f].includes(cur.g.id) && !this.token?.text.includes(cur.g.name)) return `${foe}尚有${cur.g.name}坐镇城中。`;
                 if (variant % 2 && less * 3 < more) return `${foe}兵力，已不及${lead}三分之一，情势堪忧。`;
                 if (variant % 2 && this.allOut(m, live, f)) return `${foe}五将尽出，尚余约${cnTroops(less)}人。`;
                 return angle === 'gap' ? [
@@ -2356,7 +2425,7 @@ export class TournamentCommentary {
         if (star) out.push(this.line(this.say('lose', [
             `名将${star}，这一回只得就此收兵。`,
             `可惜名将${star}，终究未能再进一程。`,
-            `纵有名将${star}压阵，也只得抱憾止步。`,
+            `纵有名将${star}在阵，也只得抱憾止步。`,
             `一代名将${star}，此番就此谢幕。`,
             `叹只叹名将${star}，这一程便到此为止。`,
         ]), TONE.tease));

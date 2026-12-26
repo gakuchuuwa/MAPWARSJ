@@ -156,3 +156,5 @@ desktop.ini
 # 2026-12-06：商业音乐原料与 GG 任务单不进公开仓库（本地保留）
 /音乐素材/
 /剧本模式/99_GG任务与交付/
+# F2 对齐头部用的人体识别模型（53MB，只在本机用；下载地址见 tools/PortraitAlign/align_one.py）
+tools/PortraitAlign/models/rtmpose_m_halpe26_256x192.onnx

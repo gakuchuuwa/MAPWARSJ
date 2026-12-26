@@ -17,7 +17,7 @@ import { paintTournamentGround, prepareTournamentGround, tournamentFortRadius } 
 import { pickTree, type TreeSeason } from './TreeAssignment';
 import { bareSandRejectsTree, deTerrainIsForest, deTerrainRollTreeAsset, isBareSandTerrain, seasonalDeTree, snowToPlainTree } from './Scene13DeTrees';
 import { deriveDeGroundTiles, mergeDeBakedGroundSlots } from './Scene13DeGround';
-import { animalNativeAt, animalDeOf, syncTradeCartAnimals } from './Scene13Animals';
+import { animalDeOf, animalLivesByWater, animalNativeAt, animalNearField, syncTradeCartAnimals, wildAnimalsToAdd } from './Scene13Animals';
 import { animalHerdSize } from '../../world/environment/animalCatalog';
 import { forestCoverAt, tacticalTreeKeepRatio } from '../../world/environment/forestModel';
 import { localSeasonAtLat } from '../../world/environment/seasonalGround';
@@ -577,6 +577,7 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
 
                 const inCityZone = (x: number, y: number): boolean => {
                     if (this.insideRing(x, y)) return true;
+                    if (this.tournament && tournamentFortRadius(x - VW / 2, y - VH / 2) <= 23.8) return true;   // 晋级赛两座要塞连山坡
                     if (this.deCity) {
                         const cx = this.deCityCenter ? this.deCityCenter.x : VW / 2;
                         const cy = this.deCityCenter ? this.deCityCenter.y : VH / 2;
@@ -595,6 +596,55 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
 
                 /** 🔴 [2026-10-31 主人令「战术模式中的鸟不成群」] 待成群的飞鸟：先收集，出循环后按「同种 + 邻近」并群再下发 */
                 const pendingBirds: Array<{ species: string; sx: number; sy: number; hash: number }> = [];
+                /** 放一只地面动物（DE 原图自带的和补的走同一处） */
+                const addGroundAnimal = (species: string, sx: number, sy: number, hash: number): void => {
+                    const de = animalDeOf(species);
+                    const dir = hash % 8;
+                    const startAct: AnimalAction = de.acts.includes('idle') ? 'idle' : de.acts[0];
+                    const animSprite: DecorSprite = {
+                        asset: `ANIMAL:${species}/${startAct}_${dir}`,
+                        frame: hash,
+                        x: sx,
+                        y: sy,
+                        flip: false,
+                        layer: 'world',
+                        z: 0,
+                        lift: glLayer.elevationLiftAt(sx, sy, VW, VH),
+                        densityHash: hash,
+                        obstructionContactSec: 0,
+                        obstructionTouched: false,
+                        obstructionDisabled: true,
+                    };
+                    this.ensureNatureAsset(animSprite.asset);
+                    this.decorSprites.push(animSprite);
+                    this.tacticalAnimals.push({
+                        sprite: animSprite,
+                        species,
+                        kind: de.kind,
+                        action: startAct,
+                        dir,
+                        homeX: sx,
+                        homeY: sy,
+                        x: sx,
+                        y: sy,
+                        vx: 0,
+                        vy: 0,
+                        fleeTimer: 0,
+                        fleeDX: 0,          // 🔴 [2026-10-13 主人令「只冒着一个方向跑」] 首次受惊时锁定
+                        fleeDY: 0,
+                        idleTimer: Math.random() * 3,
+                        wanderX: sx,
+                        wanderY: sy,
+                        animPhase: hash,
+                        hp: de.hp,
+                        atkNext: 0,
+                        flyX: sx,
+                        flyY: sy,
+                        hovering: false,
+                    });
+                };
+                let wildCount = 0, wildNear = 0;
+
                 const placedTreePts: Array<{ x: number; y: number }> = [];
                 const stragglerTreeGap = 136 + Math.round((1 - Math.min(1, treeKeep)) * 42);
                 const forestTreeGap = 92 + Math.round((1 - Math.min(1, treeKeep)) * 22);
@@ -646,9 +696,9 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
                             if (de.kind !== 'livestock' && (inCityZone(sx, sy) || inCampZone(sx, sy))) continue;
 
                             // ② 一个 DE 物件 = 一只动物（DE 的群由 RMS 一只只摆好，不再复制成群）
-                            const dir = hash % 8;
                             const isBird = de.kind === 'bird';
-                            const startAct: AnimalAction = isBird ? 'fly' : (de.acts.includes('idle') ? 'idle' : de.acts[0]);
+                            // 晋级赛的河湖是现挖的，DE 原图的动物可能正好落在水里
+                            if (!isBird && !animalLivesByWater(species) && glLayer.isWaterAt(sx, sy, VW, VH)) continue;
 
                             // 🔴 [2026-10-31 主人令「战术模式中的鸟不成群，请和战略地图动物成群保持一致」]
                             //   飞鸟不在这里逐只单飞，先收集起来，出循环后按「同种 + 邻近」并成群再下发（见循环后的成群下发）。
@@ -657,47 +707,11 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
                                 continue;
                             }
 
-                            const animSprite: DecorSprite = {
-                                asset: `ANIMAL:${species}/${startAct}_${dir}`,
-                                frame: hash,
-                                x: sx,
-                                y: sy,
-                                flip: false,
-                                layer: 'world',
-                                z: 0,
-                                lift: glLayer.elevationLiftAt(sx, sy, VW, VH),
-                                densityHash: hash,
-                                obstructionContactSec: 0,
-                                obstructionTouched: false,
-                                obstructionDisabled: true,
-                            };
-                            this.ensureNatureAsset(animSprite.asset);
-                            this.decorSprites.push(animSprite);
-                            this.tacticalAnimals.push({
-                                sprite: animSprite,
-                                species,
-                                kind: de.kind,
-                                action: startAct,
-                                dir,
-                                homeX: sx,
-                                homeY: sy,
-                                x: sx,
-                                y: sy,
-                                vx: 0,
-                                vy: 0,
-                                fleeTimer: 0,
-                                fleeDX: 0,          // 🔴 [2026-10-13 主人令「只冒着一个方向跑」] 首次受惊时锁定
-                                fleeDY: 0,
-                                idleTimer: Math.random() * 3,
-                                wanderX: sx,
-                                wanderY: sy,
-                                animPhase: hash,
-                                hp: de.hp,
-                                atkNext: 0,
-                                flyX: sx,
-                                flyY: sy,
-                                hovering: false,
-                            });
+                            addGroundAnimal(species, sx, sy, hash);
+                            if (de.kind !== 'livestock') {
+                                wildCount++;
+                                if (animalNearField((sx - VW / 2) / TAC_TILE_W + 60, (sy - VH / 2) / TAC_TILE_H + 60)) wildNear++;
+                            }
                             continue;
                         }
 
@@ -821,6 +835,23 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
                         if (ob.riparian) (spr as any).riparian = true;
                         this.decorSprites.push(spr);
                     }
+                }
+
+                // ── 当地野生动物不够数就补齐（见 wildAnimalsToAdd）──
+                const cellX = (gx: number) => (gx - 60) * TAC_TILE_W + VW / 2, cellY = (gy: number) => (gy - 60) * TAC_TILE_H + VH / 2;
+                for (const a of wildAnimalsToAdd({
+                    lat: mapLat, lng: mapLng, winter: calSeason === 3, baseTerrain, wild: wildCount, near: wildNear, birds: pendingBirds.length,
+                    seed: `${this.defenderCityId || this.environmentPlan?.seed || 'field'}_${mapLat}_${mapLng}`,
+                    free: (gx, gy) => {
+                        const x = cellX(gx), y = cellY(gy);
+                        return gx > 5 && gy > 5 && gx < 115 && gy < 115 && !inCityZone(x, y) && !onFoundation(x, y)
+                            && !this.spawns.some((sp) => Math.hypot(x - sp.x, y - sp.y) < 400)
+                            && [[0, 0], [70, 0], [-70, 0], [0, 40], [0, -40]].every(([dx, dy]) => !glLayer.isWaterAt(x + dx, y + dy, VW, VH));
+                    },
+                })) {
+                    const sx = cellX(a.gx), sy = cellY(a.gy), hash = Math.abs(Math.round(a.gx * 70 + a.gy * 130)) % 100;
+                    if (animalDeOf(a.species).kind === 'bird') pendingBirds.push({ species: a.species, sx, sy, hash });
+                    else addGroundAnimal(a.species, sx, sy, hash);
                 }
 
                 // ── 飞鸟成群下发（与战略野生层 AnimalAmbientLayer 同一套群形）──────────────

@@ -7,7 +7,7 @@
  * 2026-07-20 实测四种 Origin(扩展/localhost/vercel/空)握手全 101，微软不校验 Origin，
  * 本地 + Vercel 一份代码通吃，无需任何后端。鉴权参数与算法见 memory/kangkang-voice-registry-broken。
  *
- * 用法：edgeTtsClient.synthesize(text, { voice, rate }) → Promise<Blob>(audio/mpeg)。
+ * 用法：edgeTtsClient.synthesize(text, { rate }) → Promise<Blob>(audio/mpeg)。
  * 任何失败（网络/超时/协议变动）都 reject，调用方须回落 Web Speech，直播不能哑。
  */
 
@@ -24,11 +24,10 @@ const SEC_MS_GEC_VERSION = '1-150.0.7871.129';
 const BACKOFF_MS = [0, 15_000, 60_000, 300_000] as const;
 const OUTPUT_FORMAT = 'audio-24khz-48kbitrate-mono-mp3';
 
-// 🔴 [2026-11-14 主人定「改为一个声音，只用一套默认模式」] 全程只用云健一人；2026-10-22 的「探马故事旁白用晓晓」已废
-export type EdgeVoice = 'zh-CN-YunjianNeural' | 'zh-CN-YunxiNeural' | 'zh-CN-XiaoxiaoNeural';
+// 🔴 [2026-12-26 主人「播报统一用一个声音」] 旁白、解说、直播间播报全程只有云健一人，不留第二个音色可选
+const VOICE = 'zh-CN-YunjianNeural';
 
 export interface EdgeTtsOptions {
-    voice?: EdgeVoice;
     /** Web Speech 风格语速（1=正常），转成 SSML 百分比 */
     rate?: number;
     /** 音高微调（Hz，如 -2 沉稳叙事、-4 冷峻紧迫；默认 0） */
@@ -64,7 +63,7 @@ function pitchHzStr(pitchHz?: number): string {
     return `${hz >= 0 ? '+' : ''}${hz}Hz`;
 }
 
-function buildSsml(text: string, voice: EdgeVoice, rate?: number, pitchHz?: number, breakMs?: number): string {
+function buildSsml(text: string, rate?: number, pitchHz?: number, breakMs?: number): string {
     // 转义 SSML 特殊字符，防播报文本里的 & < > 破坏 XML
     let safe = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     // 句中分号（；）与非句尾句号（。）注入气口停顿，增强半文半白历史叙述的呼吸与顿挫感
@@ -74,14 +73,14 @@ function buildSsml(text: string, voice: EdgeVoice, rate?: number, pitchHz?: numb
     }
     return (
         `<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-CN'>` +
-        `<voice name='${voice}'>` +
+        `<voice name='${VOICE}'>` +
         `<prosody pitch='${pitchHzStr(pitchHz)}' rate='${ratePercent(rate)}' volume='+0%'>${safe}</prosody>` +
         `</voice></speak>`
     );
 }
 
 class EdgeTtsClient {
-    /** 简单缓存：同一句(含 voice/rate)只合成一次，重复播报零延迟、省流量 */
+    /** 简单缓存：同一句(含语速音高)只合成一次，重复播报零延迟、省流量 */
     private cache = new Map<string, Blob>();
     /** 在途请求去重：预合成尚未返回时正式开口复用同一条 WebSocket，避免重复建连 */
     private inFlight = new Map<string, Promise<Blob>>();
@@ -102,7 +101,6 @@ class EdgeTtsClient {
     }
 
     async synthesize(text: string, opts: EdgeTtsOptions = {}): Promise<Blob> {
-        const voice: EdgeVoice = opts.voice ?? 'zh-CN-YunjianNeural';
         const rate = opts.rate;
         const pitchHz = opts.pitchHz;
         const breakMs = opts.breakMs;
@@ -111,7 +109,7 @@ class EdgeTtsClient {
         const connectTimeoutMs = opts.timeoutMs ?? 3500;
         const stallTimeoutMs = opts.timeoutMs ?? 6000;
         const maxTotalMs = Math.max(30000, connectTimeoutMs * 4);
-        const key = `${voice}|${ratePercent(rate)}|${pitchHzStr(pitchHz)}|${breakMs ?? 0}|${text}`;
+        const key = `${ratePercent(rate)}|${pitchHzStr(pitchHz)}|${breakMs ?? 0}|${text}`;
 
         const cached = this.cache.get(key);
         if (cached) return cached;
@@ -188,7 +186,7 @@ class EdgeTtsClient {
                     ws.send(
                         `X-RequestId:${reqId}\r\nContent-Type:application/ssml+xml\r\n` +
                         `X-Timestamp:${now}\r\nPath:ssml\r\n\r\n` +
-                        buildSsml(text, voice, rate, pitchHz, breakMs),
+                        buildSsml(text, rate, pitchHz, breakMs),
                     );
                 };
 

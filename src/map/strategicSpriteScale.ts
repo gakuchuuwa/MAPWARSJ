@@ -13,9 +13,11 @@
  *   2b. 生产方式人物、家畜、野生动物、空中飞鸟与海洋生物（STRATEGIC_ACTOR_SCALE = 0.60）：
  *      - 🔴 [2026-11-02 主人令「既然陆地动物是0.6，那么所有陆地，空中，海洋动物都应该是0.6」]
  *        村民（农夫/牧人/猎人/樵夫/矿工）、家畜/猎物、陆地野生动物、高空飞鸟与海洋生物（海豚/海龟/鱼群/鲸鱼/海怪）全部统一为 0.60 × DE 原生像素。
- *   3. 出征军团与水师战船（STRATEGIC_ARMY_SCALE = 0.80）：
- *      - 陆军出征军团为 0.80 × DE 原生像素（统一素材的 2 倍），保持沙盘交战主角的高辨识度；
- *        水师战船是自己做的船模，按真实船长定大小再乘这个系数（`ships/ShipSprites.shipPixels`），商船同一把尺子、约七成大。
+ *   3. 出征军团（STRATEGIC_ARMY_SCALE = 0.60）：
+ *      - 🔴 [2026-12-26 主人令「改，就按 0.60」] 据点和山河重画后士兵显大，军团收到 0.60 × DE 原生像素，与人物动物同一比例。
+ *        阵型间距、行军纵队、两军对阵距离、玩家人物都跟着这个系数走。
+ *   3b. 战船（STRATEGIC_SHIP_SCALE = 0.80）：自己做的船模，按真实船长定大小再乘这个系数（`ships/ShipSprites.shipPixels`），海战场面同一把尺子。
+ *   3c. 军团旗（STRATEGIC_FLAG_SCALE = 0.80）：不跟士兵缩，和据点旗差不多高，旗号才看得清。
  */
 export const STRATEGIC_SPRITE_SCALE = 0.40;
 /** 据点城墙内单栋建筑平时比例（= STRATEGIC_SPRITE_SCALE / 4 = 0.10；放大 4 倍后即 0.40，与城外建筑 100% 同大） */
@@ -26,4 +28,9 @@ export const STRATEGIC_WONDER_SCALE = STRATEGIC_SPRITE_SCALE / 2;
 export const STRATEGIC_TREE_SCALE = STRATEGIC_SPRITE_SCALE / 2;
 /** 生产方式人物、家畜与野生动物比例（0.60） */
 export const STRATEGIC_ACTOR_SCALE = 0.60;
-export const STRATEGIC_ARMY_SCALE = 0.80;
+/** 陆军军团与玩家人物比例 */
+export const STRATEGIC_ARMY_SCALE = 0.60;
+/** 战船比例（战略地图与海战场面共用） */
+export const STRATEGIC_SHIP_SCALE = 0.80;
+/** 军团旗比例（陆军、船队同大） */
+export const STRATEGIC_FLAG_SCALE = 0.80;

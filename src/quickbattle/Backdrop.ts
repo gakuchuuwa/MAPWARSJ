@@ -54,7 +54,7 @@ export const HOME_TITLES: Record<HomeMode, string> = { tournament: '文明晋级
 /** 首页：三种玩法并排 */
 export function homeHtml(classicCount: number, next: NextMatch | null): string {
     const cards: [HomeMode, string, string, string][] = [
-        ['tournament', HOME_TITLES.tournament, '64 个文明各出五将<br>单场淘汰，决出冠军',
+        ['tournament', HOME_TITLES.tournament, '64 家势力各出五将<br>单场淘汰，决出冠军',
             next ? `接着打　${next.round}，第 ${next.no} 场<br>${escapeHtml(next.names[0])} 对 ${escapeHtml(next.names[1])}` : '抽签开新一届'],
         ['classic', HOME_TITLES.classic, '从史书里挑一场仗<br>请当年的名将重打一遍', `共 ${classicCount} 场<br>按年份、战型、战役名查找`],
         ['random', HOME_TITLES.random, '不同时代的名将对阵<br>双方可以自己挑', '攻城战、野战、海战<br>不挑就随机抽'],

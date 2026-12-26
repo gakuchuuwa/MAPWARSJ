@@ -23,7 +23,7 @@ import {
 } from '../config/portrait_defaults';
 import { resolveUnitCultureRegion } from '../systems/CultureCombat';
 import { getCultureLegionName, resolveGeneralLegionName, resolveCityLegionName } from '../types/CultureFormations';
-import { alignPortraitCenterFromUrl } from '../config/portraitAutoFit';
+import { alignPortraitCenterFromUrl, alignPortraitHeadFromUrl } from '../config/portraitAutoFit';
 import {
     applyPortraitAdjustToElement,
     extractPortraitFolder,
@@ -2713,6 +2713,7 @@ export class CombatUI {
         this.tournamentPortraitLayout = null;
         this.tournamentPortraits?.forEach(el => el.remove());
         this.tournamentPortraits = null;
+        for (const img of [this.leftPortrait, this.rightPortrait]) img.classList.remove('qt-fallen');
         this.tournamentLineups = lineups ?? null;
         this.tournamentNames = lineups && names ? [names[0], names[1]] : null;
         this.container.classList.toggle('is-tournament', !!lineups);
@@ -2841,17 +2842,20 @@ export class CombatUI {
         }
     }
 
+    /** 晋级赛阵亡（主将队死光）的武将立绘变灰：上方小立绘，和还没人接掌时底部那张大立绘 */
+    private grayFallenGenerals(f: 0 | 1, id: string, fallen: readonly string[]): void {
+        const column = this.tournamentPortraits?.[f], key = `${id}|${fallen.length}`;
+        if (!column || column.dataset.fallen === key) return;
+        column.dataset.fallen = key;
+        for (const card of column.querySelectorAll<HTMLElement>('.qt-general')) card.classList.toggle('qt-fallen', fallen.includes(card.dataset.generalId!));
+        this.sideElement(f === 0 ? 'attacker' : 'defender', this.leftPortrait, this.rightPortrait).classList.toggle('qt-fallen', fallen.includes(id));
+    }
+
     private highlightTournamentGeneral(f: 0 | 1, id: string): void {
         const column = this.tournamentPortraits?.[f];
         if (!column || column.dataset.current === id) return;
         column.dataset.current = id;
-        let passed = true;
-        for (const card of column.querySelectorAll<HTMLElement>('.qt-general')) {
-            const current = card.dataset.generalId === id;
-            if (current) passed = false;
-            card.classList.toggle('qt-leading', current);
-            card.classList.toggle('qt-past', passed);
-        }
+        for (const card of column.querySelectorAll<HTMLElement>('.qt-general')) card.classList.toggle('qt-leading', card.dataset.generalId === id);
         // 将当前出战主将同步到原版 1V1 大立绘（保留原版大立绘位置、尺寸、调校、名牌与名将印完全不变）
         const general = this.tournamentLineups?.[f]?.find(g => g.generalId === id);
         if (general) {
@@ -2948,7 +2952,10 @@ export class CombatUI {
             if (bar.style.display !== 'flex') bar.style.display = 'flex';
 
             const isAtt = sideKey === 'attacker';
-            if (this.tournamentPortraits && s.generalId) this.highlightTournamentGeneral(isAtt ? 0 : 1, s.generalId);
+            if (this.tournamentPortraits && s.generalId) {
+                this.highlightTournamentGeneral(isAtt ? 0 : 1, s.generalId);
+                this.grayFallenGenerals(isAtt ? 0 : 1, s.generalId, s.fallen);
+            }
             const nextSix: TacticalSixSet = s.queuedSkill ?? s.autoNextSkill;
             const isManual = s.queuedSkill !== null;
             // 对方刚放、我还没回应的那一计（只用来显示武将接下来按顺序放哪一计）
@@ -2975,7 +2982,10 @@ export class CombatUI {
             if (statusEl) {
                 let statusText: string;
                 let statusColor: string;
-                if (isManual && s.queuedSkill) {
+                if (s.spent) {
+                    statusText = '武将皆败';
+                    statusColor = '#a8a29e';
+                } else if (isManual && s.queuedSkill) {
                     statusText = `钦定：【${CHAR_OF[nextSix]}】${SUB_OF[nextSix]}`;
                     statusColor = '#ffd700';
                 } else if (oppNew) {
@@ -3038,7 +3048,7 @@ export class CombatUI {
                 }
             }
 
-            const sig = `${sideKey}|${s.queuedSkill ?? ''}|${s.autoNextSkill}|${s.lastCastSkill ?? ''}|${s.oppNewCast ?? ''}`;
+            const sig = `${sideKey}|${s.queuedSkill ?? ''}|${s.autoNextSkill}|${s.lastCastSkill ?? ''}|${s.oppNewCast ?? ''}|${s.spent}`;
             const btnsWrap = bar.querySelector('.s13-skill-btns') as HTMLDivElement | null;
             if (btnsWrap && btnsWrap.dataset.sig !== sig) {
                 btnsWrap.dataset.sig = sig;
@@ -3047,7 +3057,7 @@ export class CombatUI {
                     const six = btn.dataset.six as TacticalSixSet;
                     const theme = THEME_OF[six];
                     const isQueued = s.queuedSkill === six;
-                    const isAutoTarget = s.queuedSkill === null && s.autoNextSkill === six;
+                    const isAutoTarget = !s.spent && s.queuedSkill === null && s.autoNextSkill === six;
                     if (isQueued) {
                         btn.style.color = '#fffef0';
                         btn.style.background = theme.bg;
@@ -5495,6 +5505,8 @@ export class CombatUI {
     // ============================================================
 
     private correctorBusy = false;
+    /** 「对齐头部」之前的数值，供「撤回对齐」还原；只记最近一张 */
+    private headAlignUndo: { path: string; before: Required<PortraitAdjustValues>; after: Required<PortraitAdjustValues> } | null = null;
 
     /** 串行化 F2 内的 async 操作（居中/重置/切换/写盘/绑图），避免手速过快时并发交错 */
     private runCorrectorExclusive(fn: () => Promise<unknown>): void {
@@ -5856,6 +5868,44 @@ export class CombatUI {
         this.correctorDraft = { scale: fit.scale, offsetX: fit.offsetX, offsetY: fit.offsetY };
         this.applyCorrectorPreview();
         this.setCorrectorStatus('✓ 已居中（Enter 写盘）');
+    }
+
+    /** 只对齐当前选中的这一张（2026-12-26 主人令：一张一张来，不做批量） */
+    private async headAlignCorrectorCurrent(): Promise<void> {
+        const path = this.correctorPath();
+        if (!path) return;
+        this.setCorrectorStatus('对齐头部中…');
+        const guide = this.correctorData.folderGuides?.[extractPortraitFolder(path) ?? ''];
+        try {
+            const { notes, ...fit } = await alignPortraitHeadFromUrl(this.correctorPixelUrl(), { eyeLineY: guide?.eyeLineY });
+            if (this.correctorPath() !== path) return; // 测量期间换了图
+            const now = this.correctorDraft;
+            const after = { ...fit, offsetX: now.offsetX }; // 左右保持主人原来的数值
+            const undo = this.headAlignUndo;
+            // 连点两次不能把「对齐后的值」记成原值
+            const repeated = undo?.path === path && undo.after.scale === now.scale
+                && undo.after.offsetX === now.offsetX && undo.after.offsetY === now.offsetY;
+            this.headAlignUndo = { path, before: repeated ? undo.before : { ...now }, after };
+            this.correctorDraft = { ...after };
+            this.applyCorrectorPreview();
+            this.setCorrectorStatus(`${notes.length ? `⚠ 已对齐，还差：${notes.join('，')}` : '✓ 已对齐头部和腰的高低'} · 不满意点「撤回对齐」或接着手动调 · Enter/F2/Esc 写盘`);
+        } catch (err) {
+            this.setCorrectorStatus(`⚠ 没有对齐，请手动调：${err instanceof Error ? err.message : err}`);
+        }
+    }
+
+    /** 还原到点「对齐头部」之前的数值 */
+    private undoHeadAlignCorrector(): void {
+        const undo = this.headAlignUndo;
+        if (this.correctorBusy) return;
+        if (!undo || undo.path !== this.correctorPath()) {
+            this.setCorrectorStatus('这张没有可撤回的对齐');
+            return;
+        }
+        this.correctorDraft = { ...undo.before };
+        this.headAlignUndo = null;
+        this.applyCorrectorPreview();
+        this.setCorrectorStatus('✓ 已撤回，恢复到对齐之前');
     }
 
     private async resetCorrectorCurrent(): Promise<void> {
@@ -6302,6 +6352,8 @@ export class CombatUI {
             <div style="font-size:14px;font-weight:700;color:#f5d78e;">立绘校正（Enter/Esc 写盘 · 不刷新）</div>
             <div class="cc-readout" style="font-size:13px;color:#c4b89a;"></div>
             <div class="cc-actions" style="display:flex;flex-wrap:wrap;gap:8px;">
+                ${btn('🎯 对齐头部', true)}
+                ${btn('↶ 撤回对齐')}
                 ${btn('🗑️ 清除缓存')}
                 ${btn('↔ 居中本张')}
                 ${btn('↩ 恢复默认')}
@@ -6354,13 +6406,15 @@ export class CombatUI {
             }
         `;
         document.head.appendChild(style);
-        const [clearCacheBtn, centerBtn, resetBtn, crossBtn, switchBtn, saveBtn, closeBtn] =
+        const [headBtn, undoHeadBtn, clearCacheBtn, centerBtn, resetBtn, crossBtn, switchBtn, saveBtn, closeBtn] =
             Array.from(panel.querySelectorAll('.cc-btn')) as HTMLButtonElement[];
         this.crosshairBtn = crossBtn;
         // 按钮不抢焦点，避免点完按钮后按 Enter 既触发按钮又触发热键
-        for (const b of [centerBtn, resetBtn, crossBtn, switchBtn, saveBtn, clearCacheBtn, closeBtn]) {
+        for (const b of [headBtn, undoHeadBtn, centerBtn, resetBtn, crossBtn, switchBtn, saveBtn, clearCacheBtn, closeBtn]) {
             b.addEventListener('mousedown', (e) => e.preventDefault());
         }
+        headBtn.addEventListener('click', () => this.runCorrectorExclusive(() => this.headAlignCorrectorCurrent()));
+        undoHeadBtn.addEventListener('click', () => this.undoHeadAlignCorrector());
         centerBtn.addEventListener('click', () => this.runCorrectorExclusive(() => this.centerAlignCorrectorCurrent()));
         resetBtn.addEventListener('click', () => this.runCorrectorExclusive(() => this.resetCorrectorCurrent()));
         crossBtn.addEventListener('click', () => this.toggleCorrectorCrosshair());

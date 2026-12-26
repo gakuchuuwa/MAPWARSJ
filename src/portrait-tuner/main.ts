@@ -28,6 +28,9 @@ import {
 } from '../data/portrait_adjust';
 import { HUGUANG_CITY_IDS } from '../data/cities_v2';
 import { ALL_BRANCHES_MAP, toCulture66 } from '../systems/CultureHierarchy';
+import { getFactionCultureAt } from '../data/FactionCulture';
+import '../data/FactionEra';   // 登记「武将文化随势力年代走」，少了它 getGeneralCulture 只查静态表
+import { getGeneralCulture } from '../data/GeneralCulture';
 
 type ImageEntry = { path: string; hash: string };
 type CatalogEntry = { folder: string; label: string; images: ImageEntry[] };
@@ -73,6 +76,8 @@ function serialize<T>(task: () => Promise<T>): Promise<T> {
 type GeneralEntry = { generalId: string; generalName: string; factionId: string; factionName: string; portrait: string; region: string; cityName: string; portraitFolder: string; cultureLabel: string };
 let generals: GeneralEntry[] = [];
 let selectedGeneralId = '';
+/** 按势力筛选武将列表；空串＝全部势力 */
+let selectedFactionId = '';
 
 const app = document.getElementById('app')!;
 app.innerHTML = `
@@ -81,6 +86,7 @@ app.innerHTML = `
   <div class="pt-header-actions">
     <span class="pt-hint">快捷键：[ ] 上/下一张，方向键平移，W/S 缩放（Shift 加速），Ctrl+S 保存</span>
     <a href="/" class="pt-link">← 返回游戏</a>
+    <button type="button" id="pt-undo-delete" class="pt-btn pt-btn-danger" hidden>撤销删除</button>
     <button type="button" id="pt-reload" class="pt-btn pt-btn-ghost">重新加载</button>
     <button type="button" id="pt-save-file" class="pt-btn pt-btn-primary">保存 (Ctrl+S)</button>
   </div>
@@ -95,7 +101,8 @@ app.innerHTML = `
     <div id="pt-save-toast" class="pt-save-toast"></div>
     <div style="margin-top:14px;padding-top:12px;border-top:1px solid #2a2620;">
       <div style="font-weight:600;margin-bottom:6px;">给武将绑定立绘</div>
-      <div style="font-size:12px;color:#9a8f7d;margin-bottom:8px;">先在右侧点选一张图，再搜索选中武将，点绑定。只把武将「指向」该图，不移动/复制任何立绘文件。建议选与武将同文化区的图。</div>
+      <div style="font-size:12px;color:#9a8f7d;margin-bottom:8px;">先在右侧点选一张图，再按势力挑或搜索选中武将，点绑定。只把武将「指向」该图，不移动/复制任何立绘文件。建议选与武将同文化区的图。</div>
+      <select id="pt-gen-faction" class="pt-select" style="width:100%;margin-bottom:6px;"></select>
       <input id="pt-gen-search" class="pt-input" type="search" placeholder="搜索武将名 / ID…" style="width:100%;margin-bottom:6px;" />
       <select id="pt-gen-select" class="pt-select" size="8" style="width:100%;"></select>
       <div id="pt-gen-current" style="font-size:12px;color:#c8bda8;margin:6px 0;word-break:break-all;"></div>
@@ -135,6 +142,7 @@ const els = {
     saveToast: document.getElementById('pt-save-toast')!,
     genSearch: document.getElementById('pt-gen-search') as HTMLInputElement,
     genSelect: document.getElementById('pt-gen-select') as HTMLSelectElement,
+    genFaction: document.getElementById('pt-gen-faction') as HTMLSelectElement,
     genCurrent: document.getElementById('pt-gen-current')!,
     genPortrait: document.getElementById('pt-gen-portrait')!,
     bindBtn: document.getElementById('pt-bind-btn') as HTMLButtonElement,
@@ -146,6 +154,7 @@ const els = {
     missingCopyNamesBtn: document.getElementById('pt-missing-copy-names') as HTMLButtonElement,
     missingList: document.getElementById('pt-missing-list')!,
     dupList: document.getElementById('pt-dup-list')!,
+    undoDeleteBtn: document.getElementById('pt-undo-delete') as HTMLButtonElement,
 };
 
 function injectStyles(): void {
@@ -240,11 +249,13 @@ function injectStyles(): void {
         height: 100%; width: auto; max-width: none; display: block;
         filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.5));
       }
+      .pt-grid-foot { display: flex; align-items: center; gap: 8px; padding-right: 8px; border-top: 1px solid #2a2620; }
       .pt-grid-name {
+        flex: 1; min-width: 0;
         padding: 10px; font-size: 15px; font-weight: bold; color: #a89f8f; text-align: center;
         white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-        border-top: 1px solid #2a2620;
       }
+      .pt-grid-del { flex: none; max-width: 60%; padding: 4px 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .pt-grid-card.is-tuned .pt-grid-name::before { content: '● '; color: #7cb87c; }
       
       .pt-crosshair { position:absolute; inset:0; pointer-events:none; z-index:6; }
@@ -267,6 +278,9 @@ function injectStyles(): void {
       .pt-btn:hover { background: #3a342c; }
       .pt-btn-primary { background: #5a4a28; border-color: #8a7038; color: #fff8e8; }
       .pt-btn-ghost { background: transparent; }
+      .pt-btn-danger { background: transparent; border-color: #6a3a3a; color: #e09686; }
+      .pt-btn-danger:hover { background: #3b1e1e; }
+      .pt-btn-danger.is-armed { background: #a03028; border-color: #d8584c; color: #fff; }
       .pt-save-toast {
         margin-top: 12px; padding: 10px; border-radius: 4px; font-size: 12px;
         background: #1a3020; color: #9fd4a8; border: 1px solid #3a6a48;
@@ -342,19 +356,24 @@ function buildThumbUrl(path: string): string {
     return `/api/portrait-thumb?path=${encodeURIComponent(path)}${v ? `&v=${v}` : ''}`;
 }
 
+const isPng = (p: string) => /\.png$/i.test(p);
+/** 自动选中只挑 webp：PNG 要主人自己点了才转换 */
+const firstWebp = (images: string[]) => images.find((p) => !isPng(p)) ?? '';
+
 function getFilteredImages(): string[] {
     const cat = portraitCatalog.find((c) => c.folder === selectedFolder);
     if (!cat) return [];
     const q = els.search.value.trim().toLowerCase();
     let imgs = cat.images.map(i => i.path);
     if (q) imgs = imgs.filter(p => p.toLowerCase().includes(q));
-    return imgs;
+    // 待转换的 PNG 排最前面，一眼看得到
+    return [...imgs.filter(isPng), ...imgs.filter((p) => !isPng(p))];
 }
 
 function renderGrid(): void {
     const images = getFilteredImages();
     if (!images.includes(selectedImage) && images.length > 0) {
-        selectedImage = images[0];
+        selectedImage = firstWebp(images);
         loadDraftForSelected();
     }
 
@@ -391,7 +410,10 @@ function renderGrid(): void {
                 </div>
               </div>
             </div>
-            <div class="pt-grid-name">${name}</div>
+            <div class="pt-grid-foot">
+              <div class="pt-grid-name">${isPng(path) ? '<span style="color:#ffb060;">PNG · 点一下生成 WEBP</span> · ' : ''}${name}</div>
+              <button type="button" class="pt-btn pt-btn-danger pt-grid-del">删除</button>
+            </div>
           </div>
         `;
     }).join('');
@@ -399,6 +421,10 @@ function renderGrid(): void {
     els.grid.querySelectorAll('.pt-grid-card').forEach((card) => {
         card.addEventListener('click', () => {
             selectImageAndAutoSave((card as HTMLElement).dataset.path!);
+        });
+        card.querySelector('.pt-grid-del')!.addEventListener('click', (e) => {
+            e.stopPropagation();   // 别顺带选中这张图（PNG 会被拿去转换）
+            onDeleteClick(e.currentTarget as HTMLButtonElement, (card as HTMLElement).dataset.path!);
         });
     });
 
@@ -532,6 +558,11 @@ async function selectImageAndAutoSaveInner(newImagePath: string): Promise<void> 
         }
     }
 
+    if (isPng(newImagePath)) {
+        await convertPngAndSelect(newImagePath);
+        return;
+    }
+
     selectedImage = newImagePath;
     loadDraftForSelected();
     
@@ -544,6 +575,128 @@ async function selectImageAndAutoSaveInner(newImagePath: string): Promise<void> 
 
     updateGridTransformWithSiblings(selectedImage);
     updateBindPanel();
+}
+
+/** 本次打开页面后删掉的图，供「撤销删除」一张张往回放 */
+const deletedStack: { path: string; trashId: string }[] = [];
+
+function updateUndoDeleteButton(): void {
+    const last = deletedStack[deletedStack.length - 1];
+    els.undoDeleteBtn.hidden = !last;
+    if (last) els.undoDeleteBtn.textContent = `撤销删除：${last.path.split('/').pop()}`;
+}
+
+/** 点第一下变红并写明谁在用，再点一下才删；4 秒不点自动复原 */
+function onDeleteClick(btn: HTMLButtonElement, imagePath: string): void {
+    if (!btn.classList.contains('is-armed')) {
+        const users = generals.filter((g) => g.portrait === imagePath).map((g) => g.generalName);
+        btn.classList.add('is-armed');
+        btn.textContent = users.length > 0 ? `${users.join('、')} 正在用，再点一下删除` : '再点一下删除';
+        btn.title = btn.textContent;
+        setTimeout(() => {
+            if (btn.disabled) return;
+            btn.classList.remove('is-armed');
+            btn.textContent = '删除';
+            btn.title = '';
+        }, 4000);
+        return;
+    }
+    btn.disabled = true;
+    void serialize(() => deletePortraitInner(imagePath)).finally(() => {
+        btn.disabled = false;
+        btn.classList.remove('is-armed');
+        btn.textContent = '删除';
+        btn.title = '';
+    });
+}
+
+async function postPortraitTrash(url: string, body: object): Promise<{ path: string; trashId?: string }> {
+    const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+    });
+    const result = await res.json().catch(() => ({}));
+    if (!res.ok || !result.ok) throw new Error(result.error || `HTTP ${res.status}`);
+    return result;
+}
+
+/** 删除／撤销之后按磁盘重扫，网格停在原来的滚动位置 */
+async function refreshAfterTrash(): Promise<void> {
+    await loadCatalogFromServer();
+    loadDraftForSelected();
+    populateFolders();
+    const top = els.grid.scrollTop;
+    renderGrid();
+    els.grid.scrollTop = top;
+    checkMissingPortraits();
+    checkDuplicatePortraits();
+    updateBindPanel();
+}
+
+/** 只删点名的这一张；调校记录原样留着，撤销后照旧生效 */
+async function deletePortraitInner(imagePath: string): Promise<void> {
+    try {
+        if (dirty) {
+            commitDraftToAdjustData();
+            await saveAdjustToServer(false);
+        }
+        const images = getFilteredImages().filter((p) => p === imagePath || !isPng(p));
+        const idx = images.indexOf(imagePath);
+        const { trashId } = await postPortraitTrash('/api/delete-portrait', { path: imagePath });
+        deletedStack.push({ path: imagePath, trashId: trashId! });
+        updateUndoDeleteButton();
+        if (selectedImage === imagePath) selectedImage = images[idx + 1] ?? images[idx - 1] ?? '';
+        await refreshAfterTrash();
+        showSaveToast(`✓ 已删除 ${imagePath.split('/').pop()}，删错了点上方「撤销删除」`);
+    } catch (e) {
+        showSaveToast(`删除失败：${e instanceof Error ? e.message : String(e)}`, true);
+    }
+}
+
+async function undoDeleteInner(): Promise<void> {
+    const last = deletedStack[deletedStack.length - 1];
+    if (!last) return;
+    try {
+        if (dirty) {
+            commitDraftToAdjustData();
+            await saveAdjustToServer(false);
+        }
+        await postPortraitTrash('/api/restore-portrait', { trashId: last.trashId });
+        deletedStack.pop();
+        updateUndoDeleteButton();
+        selectedFolder = last.path.replace(/[^/]+$/, '');
+        if (!isPng(last.path)) selectedImage = last.path;
+        await refreshAfterTrash();
+        document.getElementById(`card-${safeCardId(last.path)}`)?.scrollIntoView({ block: 'center' });
+        showSaveToast(`✓ 已恢复 ${last.path.split('/').pop()}`);
+    } catch (e) {
+        showSaveToast(`恢复失败：${e instanceof Error ? e.message : String(e)}`, true);
+    }
+}
+
+/** 生成同名 webp、重扫目录并选中新图 */
+async function convertPngAndSelect(pngPath: string): Promise<void> {
+    showSaveToast('⏳ 正在生成 WEBP…', false, true);
+    try {
+        const res = await fetch('/api/convert-portrait-png', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ path: pngPath }),
+        });
+        const result = await res.json();
+        if (!res.ok || !result.ok) throw new Error(result.error || `HTTP ${res.status}`);
+        selectedImage = result.path;
+        await loadCatalogFromServer();
+        loadDraftForSelected();
+        populateFolders();
+        renderGrid();
+        updateBindPanel();
+        document.getElementById(`card-${safeCardId(selectedImage)}`)?.scrollIntoView({ block: 'center' });
+        showSaveToast(`✓ 已生成 ${selectedImage.split('/').pop()}（原 PNG 保留未动）`);
+    } catch (e) {
+        showSaveToast(`生成 WEBP 失败：${e instanceof Error ? e.message : String(e)}`, true);
+    }
 }
 
 async function saveAdjustToServer(showToast = true): Promise<void> {
@@ -661,7 +814,7 @@ function bindEvents(): void {
             selectedFolder = nextFolder;
             try { localStorage.setItem('pt_selected_folder', selectedFolder); } catch { /* ignore */ }
             const cat = portraitCatalog.find((c) => c.folder === selectedFolder);
-            selectedImage = cat?.images[0]?.path ?? '';
+            selectedImage = firstWebp(cat?.images.map((i) => i.path) ?? []);
             loadDraftForSelected();
             renderGrid();
         });
@@ -674,6 +827,16 @@ function bindEvents(): void {
 
     els.genSearch.addEventListener('input', () => {
         try { localStorage.setItem('pt_gen_search', els.genSearch.value); } catch { /* ignore */ }
+        renderGeneralOptions();
+    });
+    els.genFaction.addEventListener('change', () => {
+        selectedFactionId = els.genFaction.value;
+        // 换势力时清掉搜索词，免得两个条件叠在一起搜出空列表
+        els.genSearch.value = '';
+        try {
+            localStorage.setItem('pt_gen_faction', selectedFactionId);
+            localStorage.setItem('pt_gen_search', '');
+        } catch { /* ignore */ }
         renderGeneralOptions();
     });
     els.genSelect.addEventListener('change', () => {
@@ -692,6 +855,8 @@ function bindEvents(): void {
     document.getElementById('pt-save-file')!.addEventListener('click', () => {
         void requestSave();
     });
+
+    els.undoDeleteBtn.addEventListener('click', () => { void serialize(undoDeleteInner); });
 
     document.getElementById('pt-reload')!.addEventListener('click', () => {
         // 🔴 [2026-11-07 主人报「立绘名字和文件夹中不同步」] 旧版只重读调校表、**不重扫立绘目录**：
@@ -782,7 +947,7 @@ function bindEvents(): void {
                 if (idx < 0 || imgs.length < 2) break;
                 const next = e.key === '[' ? (idx - 1 + imgs.length) % imgs.length : (idx + 1) % imgs.length;
                 selectImageAndAutoSave(imgs[next]).then(() => {
-                    const el = document.getElementById(`card-${safeCardId(imgs[next])}`);
+                    const el = document.getElementById(`card-${safeCardId(selectedImage)}`);
                     el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 });
                 break;
@@ -816,7 +981,7 @@ async function loadCatalogFromServer(): Promise<void> {
     const matchedCat = portraitCatalog.find((c) => c.folder === savedFolder) ?? portraitCatalog[0];
     selectedFolder = matchedCat.folder;
     if (!matchedCat.images.some((img) => img.path === selectedImage)) {
-        selectedImage = matchedCat.images[0]?.path ?? '';
+        selectedImage = firstWebp(matchedCat.images.map((i) => i.path));
     }
 }
 
@@ -870,9 +1035,10 @@ async function loadGenerals(): Promise<void> {
             .map((g) => {
                 const cityId = g.cityId || capitals[g.factionId] || '';
                 const city = cityId ? cityById.get(cityId) : null;
-                const rawStyle = (cityId && HUGUANG_CITY_IDS.has(cityId))
-                    ? 'HUGUANG'
-                    : (city?.buildingStyle || city?.region || 'CENTRAL');
+                // 🔴 [2026-12-26 主人「怎么找不到人呢」] 归哪一夹看武将自己的文化，不看据点：驻临邛的中原人王吉，图在 CENTRAL，曾被归到 BASHU。
+                //    没登记文化的（无名守将等）才退回据点。
+                const rawStyle = getGeneralCulture(g.generalId)
+                    ?? ((cityId && HUGUANG_CITY_IDS.has(cityId)) ? 'HUGUANG' : (city?.buildingStyle || city?.region || 'CENTRAL'));
                 const cultureKey = toCulture66(rawStyle);
                 const portraitFolder = cultureKey;
                 const branch = ALL_BRANCHES_MAP[cultureKey];
@@ -899,17 +1065,56 @@ async function loadGenerals(): Promise<void> {
                 if (r !== 0) return r;
                 return a.generalName.localeCompare(b.generalName, 'zh-CN');
             });
+        populateFactions();
         renderGeneralOptions();
     } catch (e) {
         console.warn('[PortraitTuner] 加载武将列表失败', e);
     }
 }
 
+/** 文化键 → 「JIANGNAN · 江南」这样的分组标题 */
+function cultureGroupLabel(cultureKey: string): string {
+    const branch = ALL_BRANCHES_MAP[cultureKey];
+    const label = branch ? branch.label.replace(/^[^\s]+\s+/, '').replace(/（.*$/, '').trim() : cultureKey;
+    return `${cultureKey} · ${label}`;
+}
+
+/** 势力下拉：按势力自己的文化分组（不按某个武将驻地），组内按势力名排 */
+function populateFactions(): void {
+    const factions = new Map<string, { name: string; region: string; count: number }>();
+    for (const g of generals) {
+        const f = factions.get(g.factionId);
+        if (f) f.count++;
+        else {
+            const culture = getFactionCultureAt(g.factionId, null);
+            const region = culture ? cultureGroupLabel(toCulture66(culture)) : g.region;
+            factions.set(g.factionId, { name: g.factionName, region, count: 1 });
+        }
+    }
+    const groups = new Map<string, Array<[string, { name: string; count: number }]>>();
+    for (const [id, f] of factions) {
+        const arr = groups.get(f.region) ?? [];
+        arr.push([id, f]);
+        groups.set(f.region, arr);
+    }
+    els.genFaction.innerHTML = `<option value="">全部势力（${factions.size}）</option>` + Array.from(groups.entries())
+        .sort((a, b) => a[0].localeCompare(b[0], 'zh-CN'))
+        .map(([region, items]) => {
+            const opts = items
+                .sort((a, b) => a[1].name.localeCompare(b[1].name, 'zh-CN'))
+                .map(([id, f]) => `<option value="${escapeHtml(id)}">${escapeHtml(f.name)}（${f.count} 将）</option>`)
+                .join('');
+            return `<optgroup label="${escapeHtml(region)}">${opts}</optgroup>`;
+        })
+        .join('');
+    if (!factions.has(selectedFactionId)) selectedFactionId = '';
+    els.genFaction.value = selectedFactionId;
+}
+
 function renderGeneralOptions(): void {
     const q = els.genSearch.value.trim().toLowerCase();
-    const list = q
-        ? generals.filter((g) => g.generalName.toLowerCase().includes(q) || g.generalId.toLowerCase().includes(q))
-        : generals;
+    let list = selectedFactionId ? generals.filter((g) => g.factionId === selectedFactionId) : generals;
+    if (q) list = list.filter((g) => g.generalName.toLowerCase().includes(q) || g.generalId.toLowerCase().includes(q));
 
     // 按区域分组
     const groups = new Map<string, GeneralEntry[]>();
@@ -930,7 +1135,7 @@ function renderGeneralOptions(): void {
 
     if (list.some((g) => g.generalId === selectedGeneralId)) {
         els.genSelect.value = selectedGeneralId;
-    } else if (q && list.length > 0) {
+    } else if ((q || selectedFactionId) && list.length > 0) {
         selectedGeneralId = list[0].generalId;
         els.genSelect.value = selectedGeneralId;
     } else {
@@ -943,7 +1148,7 @@ function renderGeneralOptions(): void {
 function updateBindPanel(): void {
     const gen = generals.find((g) => g.generalId === selectedGeneralId);
     els.genCurrent.innerHTML = gen
-        ? `应属文件夹：<strong style="color:#f5d78e;">${gen.portraitFolder}</strong>（<code>/assets/${gen.portraitFolder}/</code> · ${gen.cultureLabel}${gen.cityName ? ` · ${gen.cityName}` : ''}）<br>当前立绘：<code>${gen.portrait || '(无)'}</code>`
+        ? `应属文件夹：<strong style="color:#f5d78e;">${gen.portraitFolder}</strong>（<code>/assets/${gen.portraitFolder}/</code> · ${gen.cultureLabel}${gen.cityName ? ` · 据点${gen.cityName}` : ''}）<br>当前立绘：<code>${gen.portrait || '(无)'}</code>`
         : '';
     if (gen?.portrait) {
         const previewSrc = /^\/assets\/[^/]+\/[^/]+\.webp$/i.test(gen.portrait) ? buildThumbUrl(gen.portrait) : gen.portrait;
@@ -1125,6 +1330,10 @@ function checkMissingPortraits(): void {
                 els.genSearch.value = '';
                 try { localStorage.setItem('pt_gen_search', ''); } catch { /* ignore */ }
             }
+            // 目标武将可能不在当前筛选的势力里，退回全部势力
+            selectedFactionId = '';
+            els.genFaction.value = '';
+            try { localStorage.setItem('pt_gen_faction', ''); } catch { /* ignore */ }
             renderGeneralOptions();
             els.genSelect.focus();
             els.genSelect.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -1205,6 +1414,7 @@ async function boot(): Promise<void> {
     try {
         els.genSearch.value = localStorage.getItem('pt_gen_search') ?? '';
         selectedGeneralId = localStorage.getItem('pt_selected_general_id') ?? '';
+        selectedFactionId = localStorage.getItem('pt_gen_faction') ?? '';
         els.search.value = localStorage.getItem('pt_file_search') ?? '';
     } catch { /* ignore */ }
     bindEvents();

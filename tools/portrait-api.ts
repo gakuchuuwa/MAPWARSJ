@@ -3,6 +3,7 @@
  * F2 在两边用法、存盘位置、冲突保护都一样。直播版由 node 直接加载，这里只能写可直接擦除的类型，不能用 enum 等语法。
  */
 import type { IncomingMessage, ServerResponse } from 'node:http';
+import { execFile } from 'node:child_process';
 import * as crypto from 'node:crypto';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
@@ -61,6 +62,65 @@ export function createPortraitApi(root: string, onWrite: () => void = () => { })
         }
     };
 
+    // 调校页点 PNG 立绘 → 在原夹生成同名 .webp（765 宽，与立绘库一致）。原 PNG 不动不删。
+    api['/api/convert-portrait-png'] = (req, res) => {
+        if (req.method !== 'POST') {
+            res.statusCode = 405;
+            res.end(JSON.stringify({ ok: false, error: 'Method not allowed' }));
+            return;
+        }
+        const bodyChunks: Buffer[] = [];
+        req.on('data', (chunk) => collectBodyChunk(bodyChunks, chunk));
+        req.on('end', async () => {
+            res.setHeader('Content-Type', 'application/json');
+            try {
+                const source = String(JSON.parse(Buffer.concat(bodyChunks).toString('utf-8')).path ?? '');
+                if (!/^\/assets\/[^/]+\/[^/]+\.png$/i.test(source)) throw new Error(`非法 PNG 路径：${source}`);
+                const assetsRoot = path.resolve(root, 'public/assets');
+                const abs = serverWebPathToAbs(assetsRoot, source);
+                const destAbs = abs.replace(/\.png$/i, '.webp');
+                const destWeb = source.replace(/\.png$/i, '.webp');
+                // 同名 webp 已在就直接用，绝不覆盖
+                if (!fs.existsSync(destAbs)) {
+                    const buf = await sharp(fs.readFileSync(abs))
+                        .resize({ width: 765, withoutEnlargement: true })
+                        .webp({ quality: 90, alphaQuality: 100, effort: 5 })
+                        .toBuffer();
+                    fs.writeFileSync(destAbs, buf);
+                    onWrite();
+                    console.log(`✅ [ConvertPortrait] ${source} → ${destWeb}`);
+                }
+                res.end(JSON.stringify({ ok: true, path: destWeb }));
+            } catch (err: any) {
+                console.error('❌ [ConvertPortrait] Failed:', err);
+                res.statusCode = 500;
+                res.end(JSON.stringify({ ok: false, error: err.message }));
+            }
+        });
+    };
+
+    // F2「对齐头部」：测一张图的眼睛位置和头脸大小。只读，不改图也不写调校表。
+    api['/api/portrait-head-measure'] = (req, res) => {
+        res.setHeader('Content-Type', 'application/json; charset=utf-8');
+        const fail = (status: number, reason: string) => {
+            res.statusCode = status;
+            res.end(JSON.stringify({ ok: false, reason }));
+        };
+        if (req.method !== 'GET') { fail(405, 'Method not allowed'); return; }
+        const web = new URL(req.url ?? '', 'http://x').searchParams.get('path') ?? '';
+        if (!/^\/assets\/[^./\\][^/\\]*\/[^/\\]+\.(webp|png)$/i.test(web)) { fail(400, '非法图片路径'); return; }
+        const abs = serverWebPathToAbs(path.resolve(root, 'public/assets'), web);
+        const script = path.resolve(root, 'tools/PortraitAlign/align_one.py');
+        execFile(process.platform === 'win32' ? 'py' : 'python3', ['-B', script, abs], { timeout: 20000, windowsHide: true }, (err, stdout, stderr) => {
+            if (err) {
+                console.error('❌ [PortraitHead] 测量失败:', stderr || err.message);
+                fail(500, '测量程序出错');
+                return;
+            }
+            res.end(stdout.trim());
+        });
+    };
+
     api['/api/portrait-thumb'] = (req, res) => {
         if (req.method !== 'GET') {
             res.statusCode = 405;
@@ -72,7 +132,7 @@ export function createPortraitApi(root: string, onWrite: () => void = () => { })
         const parsedUrl = new URL(req.url ?? '', 'http://x');
         const q = parsedUrl.searchParams.get('path') ?? '';
         const hasContentTag = Boolean(parsedUrl.searchParams.get('v'));
-        if (!/^\/assets\/[^/]+\/[^/]+\.webp$/i.test(q)) {
+        if (!/^\/assets\/[^/]+\/[^/]+\.(webp|png)$/i.test(q)) {
             res.statusCode = 400;
             res.end(JSON.stringify({ ok: false, error: '非法图片路径' }));
             return;
@@ -305,7 +365,70 @@ export function createPortraitApi(root: string, onWrite: () => void = () => { })
             }
         });
     };
+
+    // 调校页「删除」：把这一张移进回收站 .local/立绘回收站/<时间>/<文件夹>/<文件名>，不直接抹掉，可撤销。
+    // 只动点名的这一张；调校表一个字不碰（图恢复后调校自动生效）。
+    const portraitTrashRoot = path.resolve(root, '.local/立绘回收站');
+    api['/api/delete-portrait'] = (req, res) => servePortraitTrash(req, res, 'DeletePortrait', (payload) => {
+        const web = String(payload.path ?? '');
+        if (!/^\/assets\/[^./\\][^/\\]*\/[^/\\]+\.(webp|png)$/i.test(web) || /^\/assets\/(UI|avg)\//i.test(web)) throw new Error(`非法立绘路径：${web}`);
+        const abs = serverWebPathToAbs(publicAssetsRoot, web);
+        if (!fs.existsSync(abs)) throw new Error(`文件已经不在了：${web}，请点「重新加载」`);
+        const trashId = String(Date.now());
+        const dest = path.join(portraitTrashRoot, trashId, web.slice('/assets/'.length));
+        fs.mkdirSync(path.dirname(dest), { recursive: true });
+        onWrite();   // 先压住整页刷新再动文件
+        serverRenameSafe(abs, dest);
+        if (fs.existsSync(abs)) throw new Error('文件被其它程序占用，没有删掉，请稍后再试');
+        return { path: web, trashId };
+    });
+
+    /** 撤销删除：从回收站放回原处；原处已有同名图就不覆盖 */
+    api['/api/restore-portrait'] = (req, res) => servePortraitTrash(req, res, 'RestorePortrait', (payload) => {
+        const trashId = String(payload.trashId ?? '');
+        if (!/^\d+$/.test(trashId)) throw new Error('非法回收编号');
+        const dir = path.join(portraitTrashRoot, trashId);
+        // 网盘会往文件夹里塞 desktop.ini，只认子文件夹和图片
+        const folder = fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTypes: true }).find((d) => d.isDirectory())?.name : undefined;
+        const file = folder ? fs.readdirSync(path.join(dir, folder)).find((f) => /\.(webp|png)$/i.test(f)) : undefined;
+        if (!folder || !file) throw new Error('回收站里找不到这张图');
+        const web = `/assets/${folder}/${file}`;
+        const abs = serverWebPathToAbs(publicAssetsRoot, web);
+        if (fs.existsSync(abs)) throw new Error(`原位置已有同名图，没有覆盖：${web}`);
+        fs.mkdirSync(path.dirname(abs), { recursive: true });
+        onWrite();
+        serverRenameSafe(path.join(dir, folder, file), abs);
+        return { path: web };
+    });
     return api;
+}
+
+/** 删除／撤销两个接口共用的收包与报错 */
+function servePortraitTrash(
+    req: Parameters<PortraitApi[string]>[0],
+    res: Parameters<PortraitApi[string]>[1],
+    tag: string,
+    run: (payload: { path?: unknown; trashId?: unknown }) => Record<string, unknown>,
+): void {
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    if (req.method !== 'POST') {
+        res.statusCode = 405;
+        res.end(JSON.stringify({ ok: false, error: 'Method not allowed' }));
+        return;
+    }
+    const chunks: Buffer[] = [];
+    req.on('data', (chunk) => collectBodyChunk(chunks, chunk));
+    req.on('end', () => {
+        try {
+            const result = run(JSON.parse(Buffer.concat(chunks).toString('utf-8')));
+            console.log(`✅ [${tag}] ${result.path}`);
+            res.end(JSON.stringify({ ok: true, ...result }));
+        } catch (err: any) {
+            console.error(`❌ [${tag}] Failed:`, err);
+            res.statusCode = 500;
+            res.end(JSON.stringify({ ok: false, error: err.message }));
+        }
+    });
 }
 
 /** 中文名 → 立绘ID用拼音（与 batch-manager 的 toPinyinId 完全一致） */
@@ -543,8 +666,12 @@ function serverBuildPortraitCatalog(assetsRoot: string): { folder: string; label
         const folderKey = `/assets/${entry.name}/`;
         const images: { path: string; hash: string }[] = [];
 
-        for (const file of fs.readdirSync(dirPath)) {
-            if (!file.toLowerCase().endsWith('.webp')) continue;
+        const files = fs.readdirSync(dirPath);
+        const webpNames = new Set(files.filter((f) => /\.webp$/i.test(f)).map((f) => f.toLowerCase()));
+        for (const file of files) {
+            // 还没生成同名 webp 的 PNG 也列出来，等调校页点选转换
+            const pendingPng = /\.png$/i.test(file) && !webpNames.has(file.toLowerCase().replace(/\.png$/, '.webp'));
+            if (!file.toLowerCase().endsWith('.webp') && !pendingPng) continue;
             const fullPath = path.join(dirPath, file);
             seenAbs.add(fullPath);
             let hash = '';

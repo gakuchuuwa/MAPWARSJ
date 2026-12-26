@@ -72,9 +72,8 @@ export const FACTION_EMBLEM: Readonly<Record<string, string>> = {
     kelite: 'VENICE_LION',   // 威尼斯共和国·圣马可飞狮
     baojialiya: 'BULGARIA_LION',   // 保加利亚·狮
     baojialiya2: 'BULGARIA_LION',   // 保加利亚第二帝国·狮
-    bulgaria_third: 'BULGARIA_LION',   // 保加利亚公国·狮
     saierweiya: 'SERBIA_EAGLE',   // 塞尔维亚·双头鹰
-    eluosi_diguo: 'RUSSIA_EAGLE',   // 俄罗斯帝国·双头鹰
+    eluosi_diguo: 'RUSSIA_EAGLE',   // 俄罗斯·双头鹰
     ruidian_si: 'SWEDEN_CROWNS',   // 瑞典·三王冠
     scotland: 'SCOTLAND_SALTIRE',   // 苏格兰·圣安德鲁斜十字
     weiershigongguo: 'WALES_DRAGON',   // 威尔士公国·红龙
@@ -88,9 +87,9 @@ export const FACTION_EMBLEM: Readonly<Record<string, string>> = {
     luosi: 'RURIK_TRIDENT',   // 罗斯·留里克三叉戟
     baojian_qishi: 'SWORD_BROTHERS',   // 宝剑骑士团·双剑
     maerta_qishi: 'MALTESE_CROSS',   // 圣约翰（医院骑士团）·马耳他十字
-    nidelan: 'NETHERLANDS_LION',   // 尼德兰·狮持剑
+    nidelan: 'NETHERLANDS_LION',   // 荷兰·狮持剑
     aquidan: 'AQUITAINE_LEOPARD',   // 阿奎丹·豹
-    jinzhang: 'GOLDEN_TAMGA',   // 金帐·塔木加
+    jinzhang: 'GOLDEN_TAMGA',   // 金帐汗国·塔木加
     inca: 'INCA_SUN',   // 印加·太阳（Inti）
     bogendigongguo: 'BURGUNDY_SALTIRE',   // 勃艮第公国·斜十字
     seljuq: 'SELJUK_BOW',   // 塞尔柱·弓
@@ -145,9 +144,8 @@ export const FACTION_EMBLEM: Readonly<Record<string, string>> = {
     abasi: 'ABBASID_STANDARD',   // 阿拔斯·黑旗
     muwaxide: 'ALMOHAD_LATTICE',   // 穆瓦希德·格纹
     taimier: 'MARATHA_PENNANT',   // 马拉塔·三角旗
-    aswaka: 'ASVAKA_HORSE',   // 阿斯瓦卡·马
     // ── 2026-10-25 第七批（最后一批）新增史实纹章（4 种）──────────────────────
-    maidina: 'RASHIDUN_EAGLE',   // 拉希顿·黑鹰旗（Uqab）
+    maidina: 'RASHIDUN_EAGLE',   // 正统哈里发国·黑鹰旗（Uqab）
     shunga: 'TRIRATNA',   // 巽伽·三宝（triratna）
     boluo: 'DHARMA_WHEEL12',   // 波罗帝国·十二辐法轮
     ahaomu: 'AHOM_ELEPHANT',   // 阿豪姆·象
@@ -163,8 +161,6 @@ export const FACTION_EMBLEM: Readonly<Record<string, string>> = {
     habusibao: 'HABSBURG_EAGLE',   // 哈布斯堡·皇帝双头鹰与奥地利盾心
     xibanya: 'SPAIN_PILLARS',   // 西班牙·海格力斯双柱（卡洛斯一世）
     jiaohuangguo: 'PAPAL_KEYS',   // 教皇国·圣彼得交叉钥匙
-    yidali_wangguo: 'ITALY_SAVOY',   // 意大利王国·萨伏伊十字盾与王冠
-    xilawangguo: 'GREECE_CROWNED_CROSS',   // 希腊王国·希腊十字与王冠
     // ── 2026-10-26 西方势力史实纹章第二批（14 家）─────────────────────────
     meikelunbao: 'MECKLENBURG_BULL',   // 梅克伦堡·牛头（约1200年钱币、尼古劳斯1219—1255年印章）
     jileinaijia: 'CYRENE_SILPHIUM',   // 昔兰尼·罗盘草（前525—480、前435—375年钱币）
@@ -172,7 +168,7 @@ export const FACTION_EMBLEM: Readonly<Record<string, string>> = {
     saipulusi: 'CYPRUS_LUSIGNAN',   // 塞浦路斯·吕西尼昂横条底戴冠跃狮（14世纪钱币与纹章书）
     donggete: 'THEODORIC_MONOGRAM',   // 东哥特·狄奥多里克王室花押（493—526年银币）
     xigete: 'VISIGOTH_VOTIVE_CROSS',   // 西哥特·瓜拉萨宝藏王室还愿十字架（7世纪托莱多出土，Cruz visigoda）
-    nasier: 'NASRID_SHIELD',   // 纳斯尔·盾与铭文斜带（阿尔罕布拉宫及13—15世纪器物）
+    nasier: 'NASRID_SHIELD',   // 格拉纳达·盾与铭文斜带（阿尔罕布拉宫及13—15世纪器物）
     kaliya: 'CARIA_LABRYS',   // 卡里亚·双刃斧（赫卡托姆尼德王朝宙斯·拉布劳恩多斯钱币）
     sesali: 'THESSALY_HORSE',   // 色萨利·马与狮首喷泉（斐莱城邦前480—400年钱币，非伊阿宋个人徽章）
     bosi_puluosi: 'BOSPORUS_PAN',   // 博斯普鲁斯·潘神头（潘提卡帕翁前4世纪钱币）
@@ -232,7 +228,7 @@ export const FACTION_EMBLEM: Readonly<Record<string, string>> = {
     jiashi_d: 'KASHI_SCYPHATE_WHORLS',   // 迦尸·碟形银币ABBC四涡纹打印记（约前400—前350年，Rajgor 708）
     // ── 2026-10-26 大势力史实旗面第十二批（14 家）───────────────────────────
     gurjara: 'GURJARA_PRATIHARA_ADIVARAHA',   // 瞿折罗·人猪身Varaha（850—900年Adivaraha银币）
-    qiajia: 'QAJAR_LION_SUN_SWORD',   // 恺加·立狮持剑与升日（卡扎尔王室标志，区别于萨法维无剑狮日）
+    qiajia: 'QAJAR_LION_SUN_SWORD',   // 卡扎尔·立狮持剑与升日（卡扎尔王室标志，区别于萨法维无剑狮日）
     luomu: 'RUM_KUBADABAD_EAGLE',   // 罗姆·库巴达巴德宫双头鹰（1220年代王宫砖饰）
     shahi: 'SHAHI_RECUMBENT_NANDI',   // 沙希·卧瘤牛、鞍布与臀部三叉记（jital银币）
     antigonid: 'ANTIGONID_PAN_SHIELD',   // 安提柯·潘神马其顿盾与弯月星纹（戈纳塔斯钱币）
@@ -271,7 +267,6 @@ export const FACTION_EMBLEM: Readonly<Record<string, string>> = {
     talasike: 'TARASCAN_IRECHEKWA_AXE_SUN',   // 塔拉斯科·米却肯纯佩查王室T形青铜仪式钺（Tajadera）叠嵌太阳神盘
     imagawa: 'IMAGAWA_AKADORI_HIKIRYO',   // 今川氏·《见闻诸家纹》足利一门今川氏丸内二引两家纹
     // ── 2026-11-13 多字势力图标化第十六批（17 家，消除截断二字旗）──────────────────
-    liangxixili: 'TWO_SICILIES_LESSER_ARMS',   // 两西西里·波旁两西西里王徽小纹章
     epirus_despotate: 'EPIRUS_EAGLE',   // 伊庇鲁斯专制国·拜占庭科穆宁-杜卡斯金鹰
     latin_empire: 'LATIN_EMPIRE_CROSS',   // 拉丁帝国·君士坦丁堡四角小十字金十字
     anjou: 'ANJOU_FLEUR',   // 安茹王朝·卡佩安茹双百合与红色标签
@@ -302,7 +297,7 @@ export const FACTION_EMBLEM: Readonly<Record<string, string>> = {
     mogadishu: 'MOGADISHU_MINARET_SPEARS',   // 摩加迪沙苏丹国·法赫尔丁宣礼塔与双投矛
     malindi: 'MALINDI_CORAL_PILLAR',   // 马林迪苏丹国·马林迪珊瑚石柱与领航塔
     zuraid: 'ZURAIDID_ADEN_GATE',   // 祖拉伊德王朝·亚丁海湾石砌双塔水门要塞
-    bolinixiya: 'POLYNESIA_TIKI_MASK',   // 波利尼西亚·蒂基神面木雕与螺旋纹
+    bolinixiya: 'POLYNESIA_TIKI_MASK',   // 塔希提·蒂基神面木雕与螺旋纹
     ayinu_ezo: 'AINU_IKUPASUY_CARVING',   // 阿伊努·伊库帕西祭木螺旋神雕纹
     omura: 'OMURA_CHRISTIAN_STAR',   // 大村家·大村纯忠切支丹五芒星木瓜纹
     // ── 2026-11-13 多字势力图标化第十八批（16 家，希腊群岛/北非/东南亚/武家）─────────
@@ -320,7 +315,6 @@ export const FACTION_EMBLEM: Readonly<Record<string, string>> = {
     funan: 'FUNAN_SUN_SRIVATSA',   // 扶南王国·扶南太阳神轮与室利筏娑
     jialatai: 'GALATIAN_CELTIC_ROOSTER',   // 加拉太王国·小亚细亚高卢公鸡与战盾
     goto: 'GOTO_SHICHIYO_MON',   // 五岛家·五岛氏家纹「七曜纹」
-    genji_iyo: 'GENJI_IYO_OSHIKI_SAN',   // 伊予源氏·河野氏家纹「折敷に三文字」
     xisi: 'SAFFARID_SIMURGH_SUN',   // 萨法尔王朝·锡斯坦波斯神鸟西摩格
     // ── 2026-11-13 多字势力图标化第十九批（16 家，罗斯公国/凯尔特/东南亚/突厥汗国）──
     daniebo: 'SMOLENSK_CANNON_GAMAYUN',   // 斯摩棱斯克·加农炮与加马云天堂鸟
@@ -372,10 +366,9 @@ export const FACTION_EMBLEM: Readonly<Record<string, string>> = {
     dolopes: 'DOLOPES_MOUNTAIN_HELM',   // 多洛佩斯·塞萨利山地高顶战盔与投枪
     balti: 'BALTI_MAKPON_SNOW_EAGLE',   // 巴尔蒂斯坦·马克彭王朝斯卡杜雪山飞鹰
     awraba: 'AWRABA_KAHINA_CROSS',   // 奥雷巴·卡西娜女王新月柏柏尔十字
-    asakaini: 'ASAKAINI_VAJRA_HORSE',   // 阿萨凯尼·犍陀罗斯瓦特金刚杵与战马
+    asakaini: 'ASVAKA_HORSE',   // 阿萨西尼亚·马（族名本义即「马」；金刚杵是佛教传入斯瓦特以后的东西，不用）
     dasaleiti: 'DASARETI_ILLYRIAN_AXE',   // 达萨雷提·伊利里亚双刃战斧与神蛇
     // ── 2026-11-13 多字势力图标化第二十二批（16 家，王军/中美洲/东欧斯拉夫/西萨特拉普/巴尔干等）─
-    macedon_royal: 'MACEDON_ROYAL_16_STAR',   // 马其顿王军·维吉纳十六芒马其顿王室太阳徽记
     tuoerkete: 'TOLTEC_ATLANTEAN_BREAST',   // 托尔特克·图拉武士胸甲蝴蝶神徽与羽箭
     mayapan: 'MAYAPAN_KUKULKAN_TEMPLE',   // 玛雅潘·库库尔坎阶梯金字塔与羽蛇神光环
     songhai: 'SONGHAI_CANOE_SPEARS',   // 桑海帝国·尼日尔河战舟与双交长矛战盾
@@ -413,12 +406,13 @@ export const FACTION_EMBLEM: Readonly<Record<string, string>> = {
     milan_duchy: 'MILAN_VISCONTI_BISCIONE',   // 米兰公国·维斯孔蒂家族吞人食人草蓝蛇
     lombard_league: 'LOMBARD_LEAGUE_LEGNANO_CROSS',   // 伦巴第联盟·莱尼亚诺战役红底白平十字战旗
     cilicia_armenia: 'CILICIAN_ARMENIA_ROUPENID_LION',   // 奇里乞亚亚美尼亚·鲁本王朝加冕持十字立狮
-    armenia_arsacid: 'ARSACID_ARMENIA_TIARA_EAGLES',   // 阿萨息斯亚美尼亚·提格兰大帝王冠双鹰对望太阳
+    armenia_arsacid: 'ARSACID_ARMENIA_BOAR',   // 阿萨息斯亚美尼亚·野猪（战神瓦汉的圣兽，王室标志）
+    armenia_artaxiad: 'ARSACID_ARMENIA_TIARA_EAGLES',   // 亚美尼亚王国·提格兰二世王冠双鹰八芒星（其钱币图案）
     syunik_bek: 'SYUNIK_BEK_EAGLE_KEY',   // 休尼克·大卫·贝克金鹰抓锁钥与要塞
     northumbria: 'NORTHUMBRIA_ST_OSWALD_CROSS',   // 诺森布里亚·圣奥斯瓦尔德金红条纹与林迪斯法恩十字
     wessex: 'WESSEX_GOLDEN_WYVERN',   // 威塞克斯·阿尔弗雷德大帝双足金双翼飞龙
-    subroman_britain: 'SUBROMAN_BRITAIN_ARTHUR_DRAGON',   // 后罗马不列颠·彭德拉贡红龙首与风筒军标
-    xinmeiliyan: 'CIMMERIAN_NOMAD_BOW_IBEX',   // 辛梅里安·草原反曲弓与野山羊青铜牌饰
+    subroman_britain: 'SUBROMAN_BRITAIN_ARTHUR_DRAGON',   // 布立吞·彭德拉贡红龙首与风筒军标
+    xinmeiliyan: 'CIMMERIAN_NOMAD_BOW_IBEX',   // 辛梅里亚·草原反曲弓与野山羊青铜牌饰
     aixini: 'ICENI_BOADICEA_HORSE_COIN',   // 爱西尼·布狄卡女王爱西尼银币三尾跃马
     taluma: 'TARUMANAGARA_PURNAWARMAN_FOOTPRINT',   // 塔鲁玛迦拉·普纳瓦曼国王神圣足印与金刚轮
     koln: 'KOLN_ARCHBISHOP_CROSS_KEYS',   // 科隆大主教区·圣伯多禄钥匙与科隆大主教黑平十字
@@ -442,7 +436,7 @@ export const FACTION_EMBLEM: Readonly<Record<string, string>> = {
     jienei: 'DJENNE_MUD_MOSQUE_CRESCENT',   // 杰内·大清真寺萨赫勒土坯神塔与新月
     yilaka: 'IRACA_MUISCA_GOLD_RAFT',   // 伊拉卡·穆伊斯卡神圣黄金神筏与神盘
     dublin: 'DUBLIN_VIKING_RAVEN_SHIP',   // 都柏林王国·维京乌鸦旗与都柏林战船
-    // ── 2026-11-13 多字势力图标化第二十六批（16 家，古莱什/萨维尔/查莫罗/泰罗纳/赞吉/波罗婆等）─
+    // ── 2026-11-13 多字势力图标化第二十六批（16 家，古莱什/萨维尔/查莫罗/泰罗纳/赞吉/保拉瓦等）─
     gulaishi: 'QURAYSH_EAGLE_BANNER',   // 古莱什部落·麦加黑鹰战旗与双弯刀
     xiemian: 'SAVIR_TURKIC_STEPPE_EAGLE',   // 萨维尔·达吉斯坦双头神鹰与弯刀
     chamorro: 'CHAMORRO_LATTE_STONE_CANOE',   // 查莫罗·关岛拉提石柱与飞翼独木舟
@@ -452,7 +446,7 @@ export const FACTION_EMBLEM: Readonly<Record<string, string>> = {
     adiyabeina: 'ADIABENE_HELENA_ROYAL_CROWN',   // 阿迪亚贝纳·海伦娜王后三重王冠与竖琴
     tamoyue: 'TAMOYO_WAR_FEATHER_CLUB',   // 塔莫约·图皮南巴双头羽饰战木槌
     gualani: 'GUARANI_JAGUAR_BOW',   // 瓜拉尼·美洲豹神弓与神木箭
-    bulu: 'PAURAVA_PORUS_ELEPHANT_BOW',   // 波罗婆·波鲁斯国王战象与长弓
+    bulu: 'PAURAVA_PORUS_ELEPHANT_BOW',   // 保拉瓦·波鲁斯国王战象与长弓
     vidin_tsardom: 'VIDIN_SRATSIMIR_LION_SHIELD',   // 维丁国·斯拉齐米尔加冕立狮金币
     tomara_gwalior: 'TOMARA_GWALIOR_VARSHAPURA_SUN',   // 托摩罗·瓜廖尔城堡双日轮与城堡
     qutb_shahi: 'QUTB_SHAHI_DECCAN_CRESCENT_MINAR',   // 戈尔康达·查尔米纳拱门与双新月
@@ -468,10 +462,10 @@ export const FACTION_EMBLEM: Readonly<Record<string, string>> = {
     anga: 'ANGA_CHAMPA_RIVER_ELEPHANT',   // 鸯伽·恒河下游战象与白水莲花
     yalan: 'ALANIA_CAUCASUS_GOLD_LEOPARD',   // 亚兰（阿兰）·高加索阿兰金雪豹与三峰
     lugii: 'LUGII_CELTO_GERMANIC_SOLAR_WHEEL',   // 卢吉联盟·维斯瓦河太阳战轮与骨剑
-    wangdaer: 'VANDAL_CARTHAGE_NAVAL_CROSS',   // 汪达尔王国·迦太基战舰与北非金十字
+    wangdaer: 'VANDAL_CARTHAGE_NAVAL_CROSS',   // 汪达尔·迦太基战舰与北非金十字
     kesaiya: 'COSSAEI_ZAGROS_MOUNTAIN_BOW',   // 科塞亚·扎格罗斯复合弓与山羊角
     muxikani: 'MUSIKANOS_INDUS_BRAHMIN_TEMPLE',   // 穆西卡尼·印度河古神殿与神圣水罐
-    houmojietuo: 'LATER_MAGADHA_PURNAVARMAN_TREE',   // 后摩揭陀·普那伐摩大菩提神树与金轮
+    houmojietuo: 'LATER_MAGADHA_PURNAVARMAN_TREE',   // 摩揭陀国·普那伐摩大菩提神树与金轮
     gaoda: 'GAUDA_SHASHANKA_SHIVA_NANDI',   // 高达王国·设赏迦金币神牛南迪坐像
     kelimiya_han: 'CRIMEAN_KHANATE_GIRAY_TAREK_TAMGA',   // 克里米亚汗国·格来王朝天秤塔拉克塔木加
     guzigan: 'GUZGAN_FARIGHUNID_CROWN_LION',   // 古兹甘·法里贡王朝王冠金立狮与剑
@@ -481,7 +475,6 @@ export const FACTION_EMBLEM: Readonly<Record<string, string>> = {
     aiji_guwangguo: 'EGYPT_SEDGE_AND_BEE',   // 埃及古王国·法老上下埃及莎草与蜂
     hasmonean: 'ISRAEL_HASMONEAN_MENORAH',   // 哈斯蒙尼王国·七枝圣殿灯台（安提柯二世钱币）
     luoma_gongheguo: 'EAGLE',   // 罗马共和国·罗马军团鹰徽
-    zao_zhuluo: 'TIGER',   // 早期朱罗·朱罗王室猛虎徽
     hou_womaya: 'UMAYYAD_WHITE_STANDARD',   // 后倭马亚·科尔多瓦倭马亚白旌
     arelat: 'BURGUNDY_ST_ANDREW_CROSS',   // 上勃艮第王国·勃艮第圣安德鲁交叉十字
     thonburi: 'SIAM_ELEPHANT',   // 吞武里王国·暹罗白象
@@ -489,7 +482,6 @@ export const FACTION_EMBLEM: Readonly<Record<string, string>> = {
     kotte: 'SINHALA_LION',   // 科特王国·僧伽罗持剑立狮
     restored_hanthawaddy: 'HANTHAWADDY_HAMSA',   // 复兴汉达瓦底·孟族金色神鸟 Hamsa
     halapengcai: 'HANTHAWADDY_HAMSA',   // 哈利奔猜王国·孟族金色神鸟 Hamsa
-    serbia_revolution: 'SERBIA_EAGLE',   // 塞尔维亚革命·塞尔维亚双头鹰
     xiaweiyi: 'POLYNESIA_TIKI_MASK',   // 夏威夷王国·波利尼西亚蒂基神面
     kaga_d: 'WHEEL',   // 一向宗·净土真宗法轮（防误套日本皇室十六瓣菊纹）
     // ── 2026-12-02 增补北方游牧符号旗 ──────────────────────────────────────────

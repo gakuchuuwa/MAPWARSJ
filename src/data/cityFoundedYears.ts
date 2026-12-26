@@ -369,7 +369,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_fanyanna: -500,      // 巴米扬（兴都库什山间谷地通道）
     city_dinggucheng: -500,   // 难揭／那揭罗曷（喀布尔河谷要塞）
     city_baishawa: -500,      // 白沙瓦／布色羯逻伐底（犍陀罗旧都）—— 本据点兼作亚历山大剧本的**佩乌克劳提斯（Pushkalavati，今恰尔萨达）**节点（前327 亚历山大取此城），故年代取犍陀罗旧都之约前500，不能取贵霜 Purushapura 的 2 世纪（否则前327 不上图、剧本断点）。🔴 [2026-10-19 复核] 保留 -500。
-    city_masaga: -600,        // 马萨加（阿斯瓦卡人的王都要塞）
+    city_masaga: -600,        // 马萨加（阿萨西尼亚人的王都要塞）
     city_aonuosiyan: -350,    // 奥诺斯岩（印度河上游绝壁要塞）
     city_malisi: -1000,       // 马里斯／木尔坦（马利人王都堡寨）
 

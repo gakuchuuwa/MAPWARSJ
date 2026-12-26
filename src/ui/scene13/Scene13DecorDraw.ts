@@ -195,7 +195,7 @@ export function drawDecorSprite(this: Scene13WarLayer, g: CanvasRenderingContext
         if (host && (host.obstructionDisabled || host.collapse || host.destroyed || host.asset.includes('RUBBLE'))) return;
         drawY -= s.campFlagHeight ?? 0;
         const shown = LegionFlagDrawer.drawCampFlag(
-            g, { x: s.x, y: drawY }, s.scale ?? 1, this.battleSec * 1000, this.displayFaction(s.campFlagSide), this.flagYear,
+            g, { x: s.x, y: drawY }, s.scale ?? 1, this.battleSec * 1000, this.paintFaction(s.campFlagSide), this.flagYear,
         );
         // 夜里插旗的门塔、城角和营寨各点一盆火：火盆挨着旗杆，光往下照着城墙
         if (this.fireVeil.open && this.timeOfDay.isNight) {

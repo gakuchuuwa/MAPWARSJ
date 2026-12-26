@@ -107,6 +107,7 @@ export class HeroSpriteDrawer {
         const rx = 14 * scale;
         const ry = 6 * scale;
         const cy = center.y + 2;
+        const line = scale / 0.8; // 线宽跟着环一起缩，环小了两道线才不会糊成一团
 
         ctx.save();
 
@@ -114,18 +115,18 @@ export class HeroSpriteDrawer {
         ctx.beginPath();
         ctx.ellipse(center.x, cy, rx, ry, 0, 0, Math.PI * 2);
         ctx.strokeStyle = 'rgba(0, 0, 0, 0.85)';
-        ctx.lineWidth = 2.8;
+        ctx.lineWidth = 2.8 * line;
         ctx.stroke();
 
         ctx.strokeStyle = '#FFD700'; // 纯正高亮纯金
-        ctx.lineWidth = 1.6;
+        ctx.lineWidth = 1.6 * line;
         ctx.stroke();
 
         // 2. 紧凑内细环：白金高光内环，精巧耐看
         ctx.beginPath();
         ctx.ellipse(center.x, cy, rx * 0.72, ry * 0.72, 0, 0, Math.PI * 2);
         ctx.strokeStyle = 'rgba(0, 0, 0, 0.6)';
-        ctx.lineWidth = 1.8;
+        ctx.lineWidth = 1.8 * line;
         ctx.stroke();
 
         ctx.strokeStyle = '#FFF2A8'; // 白金高光

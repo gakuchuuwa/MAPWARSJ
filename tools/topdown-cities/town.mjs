@@ -14,7 +14,7 @@ export const shift = (P, dx, dy) => P.map(([x, y]) => [x + dx, y + dy]);
 /** 棱堡城：正多边形每个角伸出一个箭头 */
 export const star = (r, n, out = 1.28, a0 = 0) => { const P = []; for (let i = 0; i < n; i++) { const a = a0 + i / n * TAU, p = (rr, da) => P.push([Math.cos(a + da) * rr, Math.sin(a + da) * rr]), w = TAU / n; p(r * .93, -w * .26); p(r * 1.03, -w * .17); p(r * out, 0); p(r * 1.03, w * .17); p(r * .93, w * .26); } return P; };
 
-export const DIM = { big_city: { R: 55, W: 168, H: 160 }, medium_city: { R: 48, W: 148, H: 142 }, small_city: { R: 38, W: 120, H: 118 }, stockade: { R: 30, W: 98, H: 98 }, pass: { R: 44, W: 136, H: 132 } };
+export const DIM = { big_city: { R: 55, W: 168, H: 160 }, medium_city: { R: 48, W: 148, H: 142 }, small_city: { R: 38, W: 120, H: 118 }, stockade: { R: 30, W: 98, H: 98 }, pass: { R: 44, W: 136, H: 132 }, village: { R: 14, W: 54, H: 50 } };
 
 export class Town {
     constructor(type, seed) {

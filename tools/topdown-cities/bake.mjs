@@ -14,14 +14,17 @@ if (!isMainThread) {
     parentPort.on('message', async job => {
         try {
             const r = drawCity(job), raw = { raw: { width: r.w, height: r.h, channels: 4 } }, file = l => decodeURIComponent(new URL(`${job.name}_${l}.webp`, OUT).pathname).replace(/^\/([A-Za-z]:)/, '$1');
-            await sharp(r.build, raw).webp({ quality: 82, alphaQuality: 88, effort: 5 }).toFile(file('b'));
+            if (job.type === 'village') { await sharp(r.ground, raw).composite([{ input: r.build, ...raw }]).webp({ quality: 82, alphaQuality: 88, effort: 5 }).toFile(file('b')); parentPort.postMessage({ name: job.name }); return; } // 小村子两层合成一张
+            const buildings = sharp(r.build, raw);
+            if (r.eaves) buildings.composite(r.eaves); // 多层塔檐按楼层投影，仍只交付一张建筑层
+            await buildings.webp({ quality: 82, alphaQuality: 88, effort: 5 }).toFile(file('b'));
             await sharp(r.ground, raw).resize(Math.round(r.w * .75), Math.round(r.h * .75)).webp({ quality: 78, alphaQuality: 80, effort: 5 }).toFile(file('g'));
             parentPort.postMessage({ name: job.name });
         } catch (e) { parentPort.postMessage({ name: job.name, err: String(e.stack) }); }
     });
 } else {
     const args = process.argv.slice(2), all = args.includes('--all'), pre = args.filter(a => a !== '--all'); mkdirSync(OUT, { recursive: true });
-    const jobs = JSON.parse(readFileSync(new URL('jobs.json', import.meta.url), 'utf8')).filter(j => pre.length ? pre.some(p => j.name.startsWith(p)) : all || !existsSync(new URL(`${j.name}_b.webp`, OUT)) || !existsSync(new URL(`${j.name}_g.webp`, OUT)));
+    const jobs = JSON.parse(readFileSync(new URL('jobs.json', import.meta.url), 'utf8')).filter(j => pre.length ? pre.some(p => j.name.startsWith(p)) : all || !existsSync(new URL(`${j.name}_b.webp`, OUT)) || j.type !== 'village' && !existsSync(new URL(`${j.name}_g.webp`, OUT)));
     let next = 0, bad = 0; const t0 = Date.now();
     await Promise.all(Array.from({ length: Math.min(6, jobs.length) }, () => new Promise(done => {
         const w = new Worker(new URL(import.meta.url)), go = () => { if (next < jobs.length) w.postMessage(jobs[next++]); else { w.terminate(); done(); } };

@@ -31,7 +31,7 @@ export interface StageSide {
     /** 文化键，取旗面图案当队徽 */
     culture?: string;
     generals: StageGeneral[];
-    /** 队名下面那一行；不写就列主势力和填补势力 */
+    /** 队名下面那一行；不写就列主势力和助阵势力 */
     facts?: string[];
     /** 冠军／亚军 */
     rank?: string;
@@ -54,10 +54,10 @@ export function fitText(text: string, size: number, width: number): string {
     return fit < size ? ` style="font-size:calc(var(--u) * ${fit})"` : '';
 }
 
-/** 主势力是参赛选手，武将不够时另有填补势力（2026-12-25 主人「应该是有一个主势力，武将不够的话，然后有一个填补势力」） */
+/** 主势力是参赛选手，武将不够时另有助阵势力（12-26 主人改名，原叫填补势力；2026-12-25 主人「应该是有一个主势力，武将不够的话，然后有一个填补势力」） */
 function powersHtml(side: StageSide): string {
     const fill = powersOf(side.generals).filter((x) => x !== side.name);
-    return `<b>主势力</b><span>${escapeHtml(side.name)}</span>${fill.length ? `<b>填补势力</b>${fill.map((x) => `<span>${escapeHtml(x)}</span>`).join('')}` : ''}`;
+    return `<b>主势力</b><span>${escapeHtml(side.name)}</span>${fill.length ? `<b>助阵势力</b>${fill.map((x) => `<span>${escapeHtml(x)}</span>`).join('')}` : ''}`;
 }
 
 export function sideHtml(side: StageSide): string {

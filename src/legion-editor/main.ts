@@ -46,6 +46,7 @@ import { DE_UNIT_SOURCE_TYPE, DE_SOURCE_TYPE_LABEL, DE_SOURCE_TYPE_ORDER, type D
 import { getCombatPower, getPowerRefs, getLegionPower, invalidateCombatPowerCache } from '../data/CombatPower';
 import { listNavalShipWeapons, listCultureNavalShips, type NavalWeapon, getCultureNavalShip, getNavalShipChineseName, getNavalWeapons } from '../types/NavalShipTiers';
 import { STRATEGIC_SPACING_X, STRATEGIC_SPACING_Y, SPRITE_BASE_H } from '../config/LegionSpacing';
+import { STRATEGIC_ARMY_SCALE } from '../map/strategicSpriteScale';
 import {
     Level2CivLegionDef,
     LEVEL_2_CIV_62_LEGIONS,
@@ -1430,7 +1431,7 @@ let sortAsc: boolean = true;
 // ── 战略地图军团鉴赏状态 ──
 let stratAction: 'idle' | 'move' | 'attack' = 'idle';
 let stratDir: number = 2; // 默认朝东南 (3=正南, 0=东北, 1=东, 2=东南, 4=西南, 5=西, 6=西北, 7=北)
-let stratZoom: number = 1.0; // 默认 1.00x，支持 0.70x (Zoom 9) 与 1.25x
+let stratZoom: number = 1.0; // 默认 1.00x，另有大地图实际大小与 1.25x
 let stratShowCollision: boolean = true;
 let stratChariotOverrideScale: number | null = null;
 let stratAnimTimer: number | null = null;
@@ -3298,7 +3299,7 @@ function renderStrategicPanel(row: FactionLegionRow): void {
         <div style="display:flex;align-items:center;gap:4px;margin-left:8px;">
           <span style="font-size:12px;color:#a89f8f;">缩放:</span>
           <select id="le-strat-zoom" class="le-select" style="padding:2px 6px;font-size:12px;">
-            <option value="0.7" ${stratZoom === 0.7 ? 'selected' : ''}>0.70x (Zoom 9 大地图实测)</option>
+            <option value="${STRATEGIC_ARMY_SCALE}" ${stratZoom === STRATEGIC_ARMY_SCALE ? 'selected' : ''}>${STRATEGIC_ARMY_SCALE.toFixed(2)}x (Zoom 9 大地图实际大小)</option>
             <option value="1.0" ${stratZoom === 1.0 ? 'selected' : ''}>1.00x (100% 原始基准尺寸)</option>
             <option value="1.25" ${stratZoom === 1.25 ? 'selected' : ''}>1.25x (特写放大)</option>
           </select>

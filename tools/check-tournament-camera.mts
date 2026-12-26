@@ -361,6 +361,85 @@ const near = (s: ReturnType<typeof stage>, x: number, y: number) => Math.hypot(s
     a[0].f = 1;
     ok(!cut.settle() && countsAsTroop(a[0]), '最后一个兵是被夺走的，没人倒下，不放慢动作');
 }
+{ // 后几批出阵
+    const troop = (x: number) => { const all = clump(1, 200, x, CY, 700); return { all, lead: all.slice(0, 40) }; };
+    const spot = CX + 3400;
+    { // 空档：战场上只剩一方在整队，新一批从远处出来
+        const s = stage(), home = clump(0, 200, CX, CY, 400);
+        s.view.men = home; s.run(6);
+        const b = troop(spot); s.view.men = [...home, ...b.all]; s.cam.arrive(b.lead);
+        let seen = 0, z = 0; s.run(9, () => { for (const m of b.all) m.x -= 85 / 60; if (near(s, b.lead[0].x, CY) < 500) seen += 1 / 60; z = Math.max(z, Math.abs(s.view.tacticalZoom - 1)); });
+        ok(seen > 4 && z === 0, `没人交战时新一批出阵，平移过去看了 ${seen.toFixed(1)} 秒，始终 100%`);
+        s.view.men = [...fight(CX, CY, 400, 100), ...b.all]; s.run(4);
+        ok(near(s, CX, CY) < 400, '看着新一批时别处开打，马上回战场');
+    }
+    { // 正打着：不离开；打完那一批还在路上，再去看
+        const s = stage(), war = fight(CX, CY, 400, 80);
+        s.view.men = war; s.run(6);
+        const b = troop(spot); s.view.men = [...war, ...b.all]; s.cam.arrive(b.lead);
+        let far = 0; s.run(8, () => { far = Math.max(far, near(s, CX, CY)); });
+        for (const m of war) { m.st = 0; m.foe = null; } s.view.men = [...war.filter(m => m.f === 0), ...b.all];
+        s.run(5);
+        ok(far < 500 && near(s, spot, CY) < 500, '正在交战不离开；打完了再去看还在路上的新一批');
+    }
+    { // 来得太久、已经接敌的不补看；两边同时出阵挨个看
+        const s = stage(), war = fight(CX, CY, 400, 80), b = troop(spot);
+        s.view.men = [...war, ...b.all]; s.run(2); s.cam.arrive(b.lead); s.run(21);
+        ok((s.cam as any).newcomers(W, H) === undefined, '出来超过 20 秒没轮到就不补看');
+        const t = stage(), p = clump(0, 200, CX - 3400, CY, 700), q = troop(spot);
+        t.view.men = [...p, ...q.all]; t.run(1); t.cam.arrive(p.slice(0, 40)); t.cam.arrive(q.lead);
+        let l = 0, r = 0; t.run(20, () => { if (near(t, CX - 3400, CY) < 500) l += 1 / 60; if (near(t, spot, CY) < 500) r += 1 / 60; });
+        ok(l > 3.5 && r > 3.5, `两边同时出阵，左边看 ${l.toFixed(1)} 秒、右边看 ${r.toFixed(1)} 秒`);
+    }
+}
+{ // 观众的兵上阵
+    const troop = (x: number, y = CY) => clump(1, 50, x, y, 150), FAR = CX + 3200;
+    const visit = (s: ReturnType<typeof stage>, sec: number, x: number, y = CY) => { let t = 0; s.run(sec, () => { if (near(s, x, y) < 500) t += 1 / 60; }); return t; };
+    { // 正交战也过去看，看完回战场；同一人再出兵、隔得太近的下一位都不立刻去
+        const s = stage(), war = fight(CX, CY, 400, 80), a = troop(FAR), b = troop(FAR);
+        s.view.men = [...war, ...a]; s.run(8); s.cam.enlist('甲', a);
+        const saw = visit(s, 9, FAR);
+        ok(saw > 3 && saw < 7 && near(s, CX, CY) < 400, `正交战时观众的兵上阵，过去看 ${saw.toFixed(1)} 秒，随后回战场`);
+        s.view.men = [...war, ...a, ...b]; s.cam.enlist('甲', b);
+        ok(visit(s, 40, FAR) === 0, '同一位观众再出一队，不再专门去看');
+        const c = troop(FAR), d = troop(-FAR + 2 * CX); s.view.men = [...war, ...c, ...d];
+        s.cam.enlist('乙', c); s.run(9); s.cam.enlist('丙', d);
+        const soon = visit(s, 15, -FAR + 2 * CX), later = visit(s, 20, -FAR + 2 * CX);
+        ok(soon === 0 && later > 3, `又来一位，隔够 25 秒才去，看 ${later.toFixed(1)} 秒`);
+    }
+    { // 挨得近的一趟看完；本来就在画面里的不挪
+        const s = stage(), war = fight(CX, CY, 400, 80), many = [-300, 0, 300].map(y => troop(FAR, CY + y));
+        s.view.men = [...war, ...many.flat()]; s.run(8); many.forEach((m, i) => s.cam.enlist(`众${i}`, m)); s.run(9);
+        ok((s.cam as any).greeted.size === 3, '挨着的三位观众一趟看完');
+        const near1 = troop(CX + 700); s.view.men = [...war, ...near1]; s.run(30); s.cam.enlist('近', near1);
+        let far = 0; s.run(6, () => { far = Math.max(far, near(s, CX, CY)); });
+        ok(far < 400 && (s.cam as any).greeted.has('近'), '本来就在画面里的，镜头不动也算看过');
+    }
+    { // 放计打断，回头补看；开局先远景
+        const s = stage(), war = fight(CX, CY, 400, 80), a = troop(FAR);
+        s.view.men = [...war, ...a]; s.run(8); s.cam.enlist('甲', a); s.run(1.5);
+        s.cam.focus('skill', { x: CX - 2000, y: CY }, 4.5); const z = s.run(3);
+        ok(near(s, CX - 2000, CY) < 400 && z.z < 0.9, '看着观众时放计，立刻转去看放计');
+        ok(visit(s, 40, FAR) > 2, '没露够的，回头再补看');
+        const t = stage(true), l = troop(CX - 3200), r = troop(FAR);
+        t.view.men = [...l, ...r]; t.cam.enlist('左', l); t.cam.enlist('右', r);
+        t.run(2.8); const wide = t.at().z; t.run(20);
+        ok(wide === 0.25 && (t.cam as any).greeted.size === 2, '开局远景照旧，之后两边观众的兵挨个看');
+    }
+    { // 贴着战场边，镜头对不正
+        const s = stage(), a = troop(FAR), home = clump(0, 200, CX, CY, 400);
+        s.view.men = [...home, ...a]; s.run(8); s.cam.enlist('边', a);
+        ok(s.cam.isFresh('边'), '刚上阵的名字放大');
+        const lim = CX + 1500; let trips = 0, was = false;
+        s.run(40, () => { s.view.tacticalPanX = Math.max(CX - lim, s.view.tacticalPanX); const on = (s.cam as any).close?.kind === 'viewer'; if (on && !was) trips++; was = on; });
+        ok(trips === 1 && !s.cam.isFresh('边'), '站在战场边上对不正的，只去一趟');
+    }
+    { // 最后一个兵不让
+        const s = stage(), war = fight(CX, CY, 400, 80), a = troop(FAR);
+        s.view.men = [...war, ...a]; s.run(8); s.cam.focus('last', war[0], 30, [war[0]]); s.cam.enlist('甲', a);
+        ok(visit(s, 15, FAR) === 0, '盯最后一个兵时不去看观众');
+    }
+}
 { // 手动缩放后平滑回到 100%；帧率
     ok(zoomOff === 0, '以上所有场面，看完都回到 100%，平时一直是 100%');
     ok(zoomFast <= 0.351, `推拉最快每秒变 ${Math.round((Math.exp(zoomFast) - 1) * 100)}%，没有猛推猛拉`);

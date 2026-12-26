@@ -9,35 +9,28 @@ import type { BuildingStyle } from './cities_v2';
 
 export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly [number, BuildingStyle])[]> = {
     // [2026-12-22] 补登漏掉的势力：取武将所在据点的风格
-    "zhao_shi": 'CENTRAL',
     "song_guo": 'CENTRAL',
     "cai_guo": 'CENTRAL',
     "cao_guo": 'CENTRAL',
     "chen_gui": 'CENTRAL',
     "chenjing_jun": 'CENTRAL',
     "dengfeng_jun": 'CENTRAL',
-    "fei_yi": 'CENTRAL',
-    "hua_shi": 'CENTRAL',
+    "dongxian_jun": 'CENTRAL',   // 东海军（董宪，东海郡）
     "ju_guo": 'CENTRAL',
     "pangmeng_jun": 'CENTRAL',
     "qi_guo_chunqiu": 'CENTRAL',
     "suling_jun": 'CENTRAL',
     "tan_guo": 'CENTRAL',
-    "yang_hu": 'CENTRAL',
     "zheng_guo": 'CENTRAL',
-    "wei_shi": 'WEI',
     "dai_chenyu": 'WEI',
-    "dai_zhaojia": 'WEI',
     "fan_shi": 'WEI',
     "lufang_han": 'WEI',
     "wuzhong": 'WEI',
-    "xiwei": 'WEI',
     "zhao_liusui": 'WEI',
     "zhonghang_shi": 'WEI',
     "baiyue": 'HUGUANG',
     "buyang_jun": 'HUGUANG',
     "hulan_jun": 'HUGUANG',
-    "liubei_jun": 'HUGUANG',
     "qinfeng_chu": 'HUGUANG',
     "zhangying_jun": 'JIANGNAN',
     "xuchang_yijun": 'JIANGNAN',
@@ -60,7 +53,7 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "libiya": 'BERBER',   // 利比亚
     "jiaxite": 'ORIE',   // 加喜特
     "hulumusi": 'PERSIAN',   // 忽鲁谟斯
-    "bolinixiya": 'MALAY',   // 波利尼西亚
+    "bolinixiya": 'MALAY',   // 塔希提
     "latin_empire": 'FRANKS',   // 拉丁帝国
     "anjou": 'FRANKS',   // 安茹
     "pisa": 'LATIN',   // 比萨共和国
@@ -92,31 +85,27 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "gaochang_huihu": 'WESTERN',   // 高昌回鹘
     "guge": 'TIBET',   // 古格
     "xiliao": 'WESTERN',   // 西辽
+    "beiliao": 'WEI',   // 北辽（都燕京）
     "dongliao": 'XIANBEI',   // 东辽
-    "daiguo": 'XIANBEI',   // 代国
     "baojialiya2": 'BULGARIANS',   // 保加利亚第二帝国
     "houli": 'VIETNAMESE',   // 后黎
     "zhunge": 'MONGOL',   // 准噶尔
     "thonburi": 'KHMER',   // 吞武里王国
-    "zao_zhuluo": 'INDIA',   // 早期朱罗
     "kotte": 'INDIA',   // 科特王国
     "gu_aiji": 'ORIE',   // 埃及新王国
     "aiji_guwangguo": 'ORIE',   // 埃及古王国
-    "houjin": 'NORTHEAST',   // 后金
     "buyid": 'PERSIAN',   // 白益埃米尔国
     "scaliger": 'LATIN',   // 斯卡利杰里家族
     "mantinea": 'GREECE',   // 曼丁尼亚
     "arcadia": 'GREECE',   // 阿卡迪亚同盟
-    "macedon_royal": 'MACEDONIAN',   // 马其顿王军
     "naxos": 'GREECE',   // 纳克索斯
     "phokis": 'GREECE',   // 福基斯
     "etruria": 'LATIN',
     "wuguobu": 'NORTHEAST',   // 五国部
     "balti": 'TIBET',   // 巴尔蒂
     "zhenghe_yijun": 'HUGUANG',   // 头陀军
-    "desheng": 'HUGUANG',   // 德胜
+    "desheng": 'HUGUANG',   // 荆襄义军
     "zhangchu": 'CENTRAL',   // 张楚
-    "wei_jiu": 'WEI',   // 魏王咎
     "pattani": 'MALAY',   // 北大年
     "kilwa": 'ORIE',   // 基尔瓦苏丹国
     "mombasa": 'ORIE',   // 蒙巴萨苏丹国
@@ -128,7 +117,6 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "kelite": 'LATIN',   // 威尼斯共和国
     "leangongguo": 'SPANISH',   // 莱昂
     "xixiliwangguo": 'SICILIANS',   // 西西里
-    "liangxixili": 'SICILIANS',   // 两西西里
     "yipilusi": 'GREECE',   // 伊庇鲁斯
     "lagoniya": 'SPARTANS',   // 斯巴达
     "maqidun": 'MACEDONIAN',   // 马其顿
@@ -142,18 +130,18 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "mulabite": 'BERBER',   // 穆拉比特
     "awraba": 'BERBER',   // 奥雷巴
     "malin": 'BERBER',   // 马林苏丹国
-    "zhayan": 'BERBER',   // 扎扬
+    "zhayan": 'BERBER',   // 扎亚尼德
     "hamade": 'BERBER',   // 哈马德苏丹国
     "buni": 'BERBER',   // 迦太基
     "aguelabu": 'ORIE',   // 阿格拉布
     "jileinaijia": 'GREECE',   // 昔兰尼
     "maixiya": 'BRITONS',   // 麦西亚
-    "nidelan": 'GERMANIC',   // 尼德兰
+    "nidelan": 'GERMANIC',   // 荷兰
     "pomeilaniya": [[1121, 'POLES'], [1348, 'GERMANIC']],   // 波美拉尼亚
     "talanduo": 'GREECE',   // 塔兰托
     "safuyi": [[1003, 'BURGUNDIANS'], [1563, 'LATIN']],   // 萨伏伊
     "jiatailuoniya": 'SPANISH',   // 加泰罗尼亚
-    "nasier": 'ORIE',   // 纳斯尔
+    "nasier": 'ORIE',   // 格拉纳达
     "seleisi": 'THRACIAN',   // 色雷斯
     "pufaerci": 'GERMANIC',   // 普法尔茨
     "hansa": 'SAXONS',   // 汉萨
@@ -162,7 +150,7 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "aquidan": 'FRANKS',   // 阿奎丹
     "puluowangsi": 'FRANKS',   // 普罗旺斯
     "lunbadi": 'LATIN',   // 伦巴第
-    "gepids": 'GOTHS',   // 革皮德
+    "gepids": 'GOTHS',   // 格皮德
     "kalbids": 'SICILIANS',   // 卡尔比德（巴勒莫西西里埃米尔国 948–1053；对应封建时代埃米尔军团）
     "donggete": 'GOTHS',   // 东哥特
     "xigete": 'GOTHS',   // 西哥特
@@ -184,7 +172,6 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "putaoya": 'PORTUGUESE',   // 葡萄牙
     "habusibao": 'GERMANIC',   // 哈布斯堡
     "boximiya": 'BOHEMIANS',   // 波西米亚
-    "yidali_wangguo": 'LATIN',   // 意大利王国
     "luxitaniya": 'PORTUGUESE',   // 卢西塔尼亚
     "tuoerkete": 'AMERICA',   // 托尔特克
     "yadian_gongguo": 'ATHENIANS',   // 雅典公国
@@ -192,14 +179,9 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "songhai": 'AFRICA',   // 桑海
     "shahi": 'PURU',   // 沙希
     "xisa": 'GURJARAS',   // 西萨特拉普
-    "xilawangguo": 'ATHENIANS',   // 希腊王国（首都雅典）
-    "mani_beylik": 'SPARTANS',   // 曼尼贝伊国（拉科尼亚曼尼自治贝伊国）
-    "filiki_eteria": 'GREECE',   // 友爱社（泛希腊革命总机关）
     "saadi_sultanate": 'BERBER',   // 萨阿德苏丹国（摩洛哥马拉喀什）
-    "belgian_states": 'BURGUNDIANS',   // 比利时合众国（布拉班特—佛兰德）
     "morea_despotate": 'SPARTANS',   // 摩里亚专制国（米斯特拉斯/斯巴达）
     "thessalonica_kingdom": 'MACEDONIAN',   // 塞萨洛尼基王国（马其顿塞萨洛尼基）
-    "hengshan_fu": 'WEI',   // 恒山公府（河北真定）
     "khokhar": 'PURU',   // 科卡尔部（旁遮普五河）
     "suiones": 'VIKINGS',   // 斯维阿部（瑞典乌普萨拉）
     "ante": 'SLAVIC',   // 安特
@@ -209,7 +191,7 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "mengjiala": 'BENGALIS',   // 孟加拉
     "yili": 'THRACIAN',   // 伊利里亚
     "daqiya": 'THRACIAN',   // 达契亚
-    "qiajia": 'PERSIAN',   // 恺加
+    "qiajia": 'PERSIAN',   // 卡扎尔
     "arevaci": 'SPANISH',   // 阿雷瓦西
     "belli": 'SPANISH',   // 贝利部族
     "epirus_despotate": 'GREECE',   // 伊庇鲁斯专制国
@@ -226,7 +208,6 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "bashkir": 'CENTRAL_ASIA',   // 巴什基尔
     "drevlians": 'SLAVIC',   // 德列夫利安人
     "marcomanni": 'BOHEMIANS',   // 马科曼尼（马罗博杜斯王国在波希米亚；对应古典时代马科曼尼军团）
-    "serbia_revolution": 'SLAVIC',   // 塞尔维亚革命
     "caledonia": 'CELTS',   // 喀里多尼亚
     "goths_migration": 'GOTHS',   // 哥特人
     "syracuse": 'SICILIANS',   // 叙拉古
@@ -241,24 +222,23 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "rapanui": 'MALAY',   // 拉帕努伊
     "later_baekje": 'KOREA',   // 后百济
     "arverni": 'FRANKS',   // 阿维尔尼
-    "imro": 'BULGARIANS',   // 内马其顿革命组织
-    "bulgaria_third": 'BULGARIANS',   // 保加利亚公国
     "aksum": 'ETHIOPIANS',   // 阿克苏姆王国
     "milan_duchy": 'LATIN',   // 米兰公国
     "lombard_league": 'LATIN',   // 伦巴第联盟
     "cilicia_armenia": 'ARMENIANS',   // 奇里乞亚亚美尼亚
     "armenia_arsacid": 'ARMENIANS',   // 阿萨息斯亚美尼亚
+    "armenia_artaxiad": 'ARMENIANS',   // 亚美尼亚王国
     "syunik_bek": 'ARMENIANS',   // 休尼克
     "northumbria": 'BRITONS',   // 诺森布里亚
     "wessex": 'BRITONS',   // 威塞克斯
-    "subroman_britain": 'CELTS',   // 后罗马不列颠
-    "xinmeiliyan": 'CUMAN',   // 辛梅里安
+    "subroman_britain": 'CELTS',   // 布立吞
+    "xinmeiliyan": 'CUMAN',   // 辛梅里亚
     "aixini": 'BRITONS',   // 爱西尼
     "taluma": 'MALAY',   // 塔鲁玛迦拉
     "mazhaer": 'MAGYAR',   // 匈牙利
     "falanji": 'FRANKS',   // 法兰克
     "xifalanji": 'FRANKS',   // 西法兰克
-    "dongfalanji": 'FRANKS',   // 东法兰克
+    "dongfalanji": 'GERMANIC',   // 东法兰克（德意志前身，据点雷根斯堡；[2026-12-26 主人问「搭配的对吗」核史] 原 FRANKS）
     "koln": 'GERMANIC',   // 科隆大主教区
     "shiwaben": 'GERMANIC',   // 施瓦本
     "asikanani": 'GERMANIC',   // 勃兰登堡藩侯国
@@ -267,15 +247,15 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "ruishi": 'GERMANIC',   // 瑞士
     "damolaweiya": 'BOHEMIANS',   // 摩拉维亚
     "luosi": [[830, 'VARANGIANS'], [1054, 'SLAVIC']],   // 罗斯（留里克至智者雅罗斯拉夫卒，军队核心为瓦良格亲兵；其后斯拉夫化）
-    "eluosi_diguo": 'SLAVIC',   // 俄罗斯帝国
+    "eluosi_diguo": 'SLAVIC',   // 俄罗斯
     "daniebo": 'SLAVIC',   // 斯摩棱斯克
     "qiernigeweifu_gongguo": 'SLAVIC',   // 切尔尼戈夫
     "jialixiya": 'SLAVIC',   // 加利西亚
     "pusikefu_gongheguo": 'VARANGIANS',   // 普斯科夫（西北罗斯共和国，1348 前属诺夫哥罗德领地；对应城堡时代诺夫哥罗德军团）
     "ouka": 'SLAVIC',   // 梁赞
     "xideweina": 'SLAVIC',   // 波洛茨克
-    "jinzhang": 'CENTRAL_ASIA',   // 金帐
-    "baojiaer": 'CUMAN',   // 保加尔
+    "jinzhang": 'CENTRAL_ASIA',   // 金帐汗国
+    "baojiaer": 'CUMAN',   // 伏尔加保加利亚
     "baizanting": 'BYZANTINE',   // 拜占庭
     "bosi_puluosi": 'BYZANTINE',   // 博斯普鲁斯（刻赤海峡博斯普鲁斯王国；对应古典时代博斯普鲁斯军团）
     "kelimiya": 'LATIN',   // 热那亚共和国
@@ -290,7 +270,7 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "tiaodun_qishi": 'GERMANIC',   // 条顿骑士团
     "yelusalengwg": 'FRANKS',   // 耶路撒冷王国
     "shengdian_qishi": 'FRANKS',   // 圣殿骑士团
-    "maerta_qishi": 'LATIN',   // 圣约翰
+    "maerta_qishi": [[1113, 'LATIN'], [1530, 'SICILIANS']],   // 圣约翰（1530 年受封马耳他，岛属西西里王国，岁贡西西里总督一鹰）
     "danmai": 'DANES',   // 丹麦
     "xinbuli": 'DANES',   // 辛布里
     "ruidian_si": 'VIKINGS',   // 瑞典
@@ -317,35 +297,34 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "song": [[960, 'CENTRAL'], [1127, 'JIANGNAN']],   // 赵宋
     "yan": 'WEI',   // 燕国
     "zhao": 'WEI',   // 赵国
-    "douxia": 'WEI',   // 夏
+    "douxia": 'WEI',   // 窦夏
     "wei": 'WEI',   // 魏国
     "caowei": 'WEI',   // 曹魏
     "han": 'CENTRAL',   // 韩国
     "han_d": 'CENTRAL',   // 刘汉
     "handong": 'WEI',   // 汉东
     "shu": 'BASHU',   // 蜀汉
-    "juqu_d": 'HEXI',   // 沮渠凉国
-    "tufa_d": 'XIANBEI',   // 秃发凉国
+    "juqu_d": 'HEXI',   // 北凉
+    "tufa_d": 'XIANBEI',   // 南凉
     "qiuchi": 'BASHU',   // 仇池
-    "helian": 'XIANBEI',   // 赫连夏国
+    "helian": 'XIANBEI',   // 胡夏
     "xiongnu": 'MONGOL',   // 匈奴
     "xianbei": 'XIANBEI',   // 鲜卑
     "tuoba": 'WEI',   // 拓跋魏
     "yuwen": 'CENTRAL',   // 宇文周
-    "chen": 'JIANGNAN',   // 陈国
-    "sui": 'CENTRAL',   // 隋国
+    "chen": 'JIANGNAN',   // 南陈
+    "sui": 'CENTRAL',   // 杨隋
     "tang": 'CENTRAL',   // 李唐
     "da_qin": 'CENTRAL',   // 大秦
     "min": 'HUGUANG',   // 闽国
-    "shatuo": 'WEI',   // 沙陀
     "bohai": 'NORTHEAST',   // 渤海
-    "dangxiang": 'HEXI',   // 大夏
+    "dangxiang": 'HEXI',   // 党项夏
     "menggu_d": 'MONGOL',   // 蒙古
-    "manzhou_d": 'NORTHEAST',   // 大清
-    "ming_d": 'WEI',   // 大明
+    "manzhou_d": 'NORTHEAST',   // 满清
+    "ming_d": 'WEI',   // 朱明
     "jianwen": 'JIANGNAN',   // 建文
-    "shunde": 'JIANGNAN',   // 顺德
-    "liao_d": 'XIANBEI',   // 大辽
+    "shunde": 'JIANGNAN',   // 宁王军
+    "liao_d": 'XIANBEI',   // 契丹辽
     "kong_d": 'CENTRAL',   // 鲁国
     "wusun": 'WESTERN',   // 乌孙
     "dayuan": 'WESTERN',   // 大宛
@@ -363,7 +342,6 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "xinluo": 'KOREA',   // 新罗
     "ashikaga": 'JAPAN',   // 室町
     "yamato": 'JAPAN',   // 大和
-    "riben": 'JAPAN',   // 日本
     "rouran": 'MONGOL',   // 柔然
     "baiji": 'KOREA',   // 百济
     "tubo": 'TIBET',   // 吐蕃
@@ -376,14 +354,13 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "kakizaki": 'JAPAN',   // 松前
     "fujiwara": 'JAPAN',   // 奥州
     "genji": 'JAPAN',   // 源氏
-    "genji_iyo": 'JAPAN',   // 伊予源氏
     "gaya": 'KOREA',   // 伽倻
     "chosokabe": 'JAPAN',   // 土佐
     "xingliao": 'NORTHEAST',   // 兴辽
     "gongsun_d": 'WEI',   // 辽东
     "luoyue": 'VIETNAMESE',   // 骆越
     "ba": 'BASHU',   // 巴国
-    "qifu_d": 'XIANBEI',   // 乞伏秦国
+    "qifu_d": 'XIANBEI',   // 西秦
     "murong": 'XIANBEI',   // 慕容燕
     "erzhu": 'WEI',   // 尔朱契胡
     "baibo": 'WEI',   // 黄巾
@@ -394,7 +371,7 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "ranwei_d": 'WEI',   // 冉魏
     "sunwu_d": 'JIANGNAN',   // 孙吴
     "linshihong": 'JIANGNAN',   // 干越
-    "xijue": 'CENTRAL_ASIA',   // 十箭
+    "xijue": 'CENTRAL_ASIA',   // 西突厥
     "xueyantuo": 'MONGOL',   // 薛延陀
     "tujishi": 'CENTRAL_ASIA',   // 突骑施
     "nanzhao": 'BASHU',   // 南诏
@@ -403,8 +380,8 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "luodian": 'BASHU',   // 罗甸
     "goryeo": 'KOREA',   // 高丽
     "nongzhigao": 'HUGUANG',   // 大南国
-    "fangla": 'JIANGNAN',   // 圣公
-    "yang_aner": 'CENTRAL',   // 天顺
+    "fangla": 'JIANGNAN',   // 睦州义军
+    "yang_aner": 'CENTRAL',   // 红袄军
     "huarazim": 'CENTRAL_ASIA',   // 花剌子模
     "pagan": 'BURMESE',   // 蒲甘
     "champa": 'KHMER',   // 占婆
@@ -414,42 +391,41 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "naiman": 'MONGOL',   // 乃蛮
     "tatar": 'MONGOL',   // 塔塔尔
     "ongut": 'XIANBEI',   // 汪古
-    "xushouhui": 'HUGUANG',   // 天完
-    "zhangshicheng": 'JIANGNAN',   // 大周
-    "dixiang": 'CENTRAL',   // 新国
-    "dengmaoqi": 'HUGUANG',   // 铲平
+    "xushouhui": 'HUGUANG',   // 陈汉
+    "zhangshicheng": 'JIANGNAN',   // 张周
+    "dixiang": 'CENTRAL',   // 新莽
+    "dengmaoqi": 'HUGUANG',   // 铲平军
     "dada_ming": 'XIANBEI',   // 鞑靼
     "oirat_ming": 'MONGOL',   // 卫拉特
-    "haixi_nvzhen": 'NORTHEAST',   // 海西
+    "haixi_nvzhen": 'NORTHEAST',   // 海西女真
     "yeren_nvzhen": 'NORTHEAST',   // 萨哈连
-    "jilimi": 'NORTHEAST',   // 吉里
+    "jilimi": 'NORTHEAST',   // 吉里迷
     "luchuan": 'BURMESE',   // 麓川
     "xihai_d": 'TIBET',   // 吐谷浑
     "mari_ancient": 'ORIE',   // 马里王国
-    "guiyi": 'HEXI',   // 归义
+    "guiyi": 'HEXI',   // 归义军
     "joseon": 'KOREA',   // 朝鲜
     "siam": 'KHMER',   // 暹罗
     "chenla": 'KHMER',   // 真腊
     "dashun": 'CENTRAL',   // 大顺
     "daxi_ming": 'BASHU',   // 大西
     "chenghan": 'BASHU',   // 成汉
-    "longwu": 'HUGUANG',   // 隆武
-    "lujian": 'JIANGNAN',   // 鲁监
+    "longwu": 'HUGUANG',   // 南明
     "khoshut": 'MONGOL',   // 和硕特
     "yarkand": 'WESTERN',   // 叶尔羌
     "khoja": 'WESTERN',   // 和卓
     "jinchuan_g": 'TIBET',   // 金川
     "shuntian": 'JIANGNAN',   // 顺天军
-    "gurkha": 'TIBET',   // 廓喀
-    "xiadun": 'TIBET',   // 夏顿
-    "kazakh": 'CENTRAL_ASIA',   // 哈萨
-    "kokand": 'CENTRAL_ASIA',   // 霍罕
-    "badakhshan": 'CENTRAL_ASIA',   // 达克
-    "taiping": 'JIANGNAN',   // 太平
+    "gurkha": 'TIBET',   // 廓尔喀
+    "xiadun": 'TIBET',   // 竹巴噶举
+    "kazakh": 'CENTRAL_ASIA',   // 哈萨克
+    "kokand": 'CENTRAL_ASIA',   // 浩罕汗国
+    "badakhshan": 'CENTRAL_ASIA',   // 巴达克山
+    "taiping": 'JIANGNAN',   // 太平天国
     "dacheng": 'HUGUANG',   // 大成
     "tuoming": 'WESTERN',   // 清真
-    "dajin": 'NORTHEAST',   // 大金
-    "yuan_d": 'XIANBEI',   // 大元
+    "dajin": 'NORTHEAST',   // 女真金
+    "yuan_d": 'XIANBEI',   // 蒙元
     "yilou": 'NORTHEAST',   // 挹娄
     "wuji": 'NORTHEAST',   // 勿吉
     "shiwei": 'MONGOL',   // 室韦
@@ -458,18 +434,17 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "fanyanna": 'CENTRAL_ASIA',   // 梵衍那
     "sogdian": 'CENTRAL_ASIA',   // 粟特
     "geluolu": 'CENTRAL_ASIA',   // 葛逻禄
-    "yuchi": 'WESTERN',   // 尉迟于阗
+    "yuchi": 'WESTERN',   // 于阗
     "an": 'CENTRAL_ASIA',   // 乌兹别克
     "shi_clan": 'CENTRAL_ASIA',   // 石氏
     "gaoche": 'MONGOL',   // 高车
     "hongirad": 'MONGOL',   // 弘吉剌
-    "ladakh": 'TIBET',   // 玛域
+    "ladakh": 'TIBET',   // 拉达克王国
     "tsangpa": 'TIBET',   // 藏巴汗
     "ganden": 'TIBET',   // 甘丹颇章
     "supi": 'TIBET',   // 苏毗
-    "khon": 'TIBET',   // 萨迦昆
-    "lang_clan": 'TIBET',   // 帕竹朗
-    "karmapa": 'TIBET',   // 噶玛
+    "khon": 'TIBET',   // 萨迦
+    "lang_clan": 'TIBET',   // 帕木竹巴
     "ava": 'BURMESE',   // 阿瓦王国
     "dongxu": 'BURMESE',   // 东吁
     "meitai": 'BURMESE',   // 曼尼普尔
@@ -486,7 +461,7 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "tuerhute": 'MONGOL',   // 土尔扈特
     "bandun": 'BASHU',   // 板楯
     "seljuq": 'CENTRAL_ASIA',   // 塞尔柱帝国
-    "osman": 'TURKS',   // 奥斯曼帝国
+    "osman": 'TURKS',   // 奥斯曼
     "cen_d": 'HUGUANG',   // 岑氏
     "shen": 'CENTRAL',   // 申国
     "shaodang": 'TIBET',   // 烧当
@@ -504,10 +479,9 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "kongsa": 'TIBET',   // 孔萨土司
     "hor": 'TIBET',   // 霍尔三十九族
     "bailang": 'TIBET',   // 白狼
-    "duolu": 'CENTRAL_ASIA',   // 咄陆
     "tiemuer": 'CENTRAL_ASIA',   // 帖木儿帝国
     "keerkezi": 'MONGOL',   // 柯尔克孜
-    "yizhi": 'JAPAN',   // 一支
+    "yizhi": 'JAPAN',   // 邪马台
     "yiwu": 'WESTERN',   // 伊吾
     "duerbote": 'MONGOL',   // 杜尔伯特
     "kaerka": 'MONGOL',   // 喀尔喀
@@ -515,8 +489,8 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "wuzhumuqin": 'XIANBEI',   // 乌珠穆沁
     "zhadalan": 'MONGOL',   // 扎答兰
     "zhuerqi": 'MONGOL',   // 主儿乞
-    "qiufu": 'JIANGNAN',   // 剡中
-    "chendiaoyan": 'HUGUANG',   // 畲汉
+    "qiufu": 'JIANGNAN',   // 剡县义军
+    "chendiaoyan": 'HUGUANG',   // 漳州义军
     "yezongliu": 'JIANGNAN',   // 处州
     "qianhui": 'HEXI',   // 回民
     "miaomin": 'HUGUANG',   // 苗民
@@ -561,7 +535,7 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "date_d": 'JAPAN',   // 伊达家
     "otomo_d": 'JAPAN',   // 大友家
     "suwa_d": 'JAPAN',   // 诹访家
-    "yanda": 'CENTRAL_ASIA',   // 阿尔洪
+    "yanda": 'CENTRAL_ASIA',   // 阿尔洪匈人
     "konbaung": 'BURMESE',   // 贡榜
     "tianxiong": 'WEI',   // 魏博
     "huaixi": 'CENTRAL',   // 淮西
@@ -617,7 +591,7 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "pajiama": 'GREECE',   // 帕加马
     "luomu": 'TURKS',   // 罗姆
     "yinduxila": 'MACEDONIAN',   // 印度希腊王国
-    "asakaini": 'PURU',   // 阿萨凯尼
+    "asakaini": 'PURU',   // 阿萨西尼亚
     "sailiugu": 'MACEDONIAN',   // 塞琉古帝国
     "womaya": 'ORIE',   // 倭马亚
     "xibolai": 'ORIE',   // 以色列
@@ -652,7 +626,7 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "mojietuo": 'MUGHAL',   // 摩揭陀王国
     "boluo": 'BENGALIS',   // 波罗帝国
     "dedan": 'ORIE',   // 德丹王国
-    "maidina": 'ORIE',   // 拉希顿
+    "maidina": 'ORIE',   // 正统哈里发国
     "gulaishi": 'ORIE',   // 古莱什部落
     "jiashi_d": 'MUGHAL',   // 迦尸国
     "xiemian": 'CUMAN',   // 萨维尔
@@ -669,6 +643,7 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "yiluokui": 'AMERICA',   // 易洛魁联盟
     "qimu": 'INCA',   // 奇穆
     "talasike": 'AMERICA',   // 塔拉斯科
+    "tuotuonake": 'AMERICA',   // 托托纳克
     "tailuona": 'MUISCA',   // 泰罗纳
     "teweierqie": 'MAPUCHE',   // 特维尔切
     "manzheboyi": 'MALAY',   // 满者伯夷
@@ -707,12 +682,12 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "yilisi": 'GREECE',   // 埃利斯
     "nuowei": 'VIKINGS',   // 挪威
     "keernuwaye": 'CELTS',   // 康沃尔
-    "wuer": 'ORIE',   // 新苏美尔
+    "wuer": 'ORIE',   // 新苏美尔帝国
     "jienei": 'AFRICA',   // 杰内
     "muwaxide": 'BERBER',   // 穆瓦希德
     "yilaka": 'MUISCA',   // 伊拉卡
     "gualani": 'TUPI',   // 瓜拉尼
-    "bulu": 'PURU',   // 波罗婆
+    "bulu": 'PURU',   // 保拉瓦
     "mallabhum": 'BENGALIS',   // 末罗王国
     "vidin_tsardom": 'BULGARIANS',   // 维丁国
     "samtskhe": 'GEORGIANS',   // 萨姆茨赫
@@ -723,7 +698,6 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "minangkabau": 'MALAY',   // 米南加保
     "tutul_xiu": 'MAYANS',   // 休族
     "sijitai": 'WESTERN',   // 斯基泰（西域·古典时代西域军团）
-    "aswaka": 'PURU',   // 阿斯瓦卡
     "malli": 'PURU',   // 马利
     "dasaleiti": 'THRACIAN',   // 达萨雷提
     "kapaduoxiya": 'TURKS',   // 卡帕多细亚
@@ -746,22 +720,22 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "antigonid": 'MACEDONIAN',   // 安提柯
     "hou_han": 'WEI',   // 后汉
     "yuan_shao": 'WEI',   // 冀州
-    "hou_jin": 'WEI',   // 石晋
+    "hou_jin": 'WEI',   // 沙陀晋
     "hou_zhao": 'WEI',   // 石赵
     "da_yan": 'WEI',   // 大燕
     "hou_liang": 'CENTRAL',   // 朱梁
     "han_zhao": 'WEI',   // 汉赵
     "dongjin": 'JIANGNAN',   // 东晋
     "xijin": 'JIANGNAN',   // 西晋
-    "jiangdong": 'JIANGNAN',   // 江东
     "nan_liang": 'JIANGNAN',   // 萧梁
     "hou_qin": 'CENTRAL',   // 姚秦
     "yiqu": 'HEXI',   // 义渠
     "hou_zhou": 'CENTRAL',   // 郭周
     "lvbu": 'CENTRAL',   // 徐州
     "chengjia": 'BASHU',   // 成家
-    "qianshu": 'BASHU',   // 王蜀
+    "qianshu": 'BASHU',   // 前蜀
     "chuguo": 'HUGUANG',   // 楚国
+    "xichu": 'HUGUANG',   // 西楚
     "liusong": 'JIANGNAN',   // 刘宋
     "nanqi": 'JIANGNAN',   // 萧齐
     "yangwu": 'JIANGNAN',   // 杨吴
@@ -774,8 +748,8 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "taifa_zaragoza": 'BERBER',  // 萨拉戈萨泰法（同 taifa_toledo）
     "shensheng": 'GERMANIC',   // 神圣罗马（同 habusibao）
     "fangguozhen": 'JIANGNAN',   // 浙东
-    "liang_shuofang": 'HUGUANG',   // 鸣凤
-    "liangshidu": 'XIANBEI',   // 永隆
+    "liang_shuofang": 'HUGUANG',   // 江陵梁
+    "liangshidu": 'XIANBEI',   // 朔方梁
     "qianliang": 'HEXI',   // 前凉
     "liangzhou": 'HEXI',   // 凉州
     "dangchang_guo": 'TIBET',   // 宕昌
@@ -788,7 +762,7 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "takeda": 'JAPAN',   // 武田家
     "toyotomi": 'JAPAN',   // 丰臣家
     "utsunomiya": 'JAPAN',   // 宇都宫家
-    "nanchou": 'JAPAN',   // 大觉寺统
+    "nanchou": 'JAPAN',   // 日本南朝
     "nanbu_shi": 'JAPAN',   // 南部家
     "shoni": 'JAPAN',   // 少弐
     "heishi": 'JAPAN',   // 平氏
@@ -796,7 +770,6 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "oda": 'JAPAN',   // 织田家
     "hojo": 'JAPAN',   // 北条家
     "mahan": 'KOREA',   // 马韩
-    "daquyue": 'VIETNAMESE',   // 大瞿越
     "yuenan": 'VIETNAMESE',   // 越南
     "jiaohuangguo": 'ROMA',   // 教皇国
     "yalan": 'ORIE',   // 亚兰
@@ -805,12 +778,12 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "lugii": 'POLES',   // 卢吉联盟
     "wu_han": 'JIANGNAN',   // 刘吴
     "qi_zhangbu": 'CENTRAL',   // 张齐
-    "wangdaer": 'GOTHS',   // 汪达尔王国
+    "wangdaer": 'GOTHS',   // 汪达尔
     "kesaiya": 'PERSIAN',   // 科塞亚
     "muxikani": 'PURU',   // 穆西卡尼
-    "houmojietuo": 'MUGHAL',   // 后摩揭陀
+    "houmojietuo": 'MUGHAL',   // 摩揭陀国
     "sumo": 'BENGALIS',   // 苏摩国
-    "gushu": 'BASHU',   // 古蜀
+    "gushu": 'BASHU',   // 蜀国
     "gaoda": 'BENGALIS',   // 高达王国
     "kelite_amier": 'ORIE',   // 克里特埃米尔国
     "kelimiya_han": 'CENTRAL_ASIA',   // 克里米亚汗国
@@ -823,23 +796,18 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "bonape": 'MALAY',   // 波纳佩
     "xiaweiyi": 'MALAY',   // 夏威夷王国
     "yidali_hre": 'LATIN',   // 比安德拉泰伯国
-    "buliedian": 'BRITONS',
-    "zhao_han": 'WEI',
     "dai_chenxi": 'WEI',
     "yan_luwan": 'WEI',
     "huainan": 'JIANGNAN',
-    "lvlin": 'HUGUANG',
     "tongma": 'WEI',
     "wanglang_han": 'WEI',
     "liuyong_liang": 'CENTRAL',
     "yan_pengchong": 'WEI',
     "shuoning": 'CENTRAL',
     "zhangfeng_jun": 'WEI',
-    "dou_hexi": 'CENTRAL',
     "canlang_qiang": 'TIBET',
     "zhong_qiang": 'TIBET',
     "qiedong_qiang": 'TIBET',
-    "xianlian_qiang": 'TIBET',
     "baima_di": 'TIBET',
     "zhongjia": 'CENTRAL',
     "guanzhong_jun": 'WEI',
@@ -853,8 +821,8 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "shilang_jun": 'XIANBEI',
     "murong_ren": 'XIANBEI',
     "duanqi": 'XIANBEI',
-    "fuliu_jun": 'TIBET',
-    "hou_liang_lv": 'TIBET',
+    "fuliu_jun": 'CENTRAL',   // 蒲坂军（前秦宗室苻柳，同苻秦）
+    "hou_liang_lv": 'HEXI',   // 后凉（姑臧，同前凉）
     "zhaiwei": 'CENTRAL',
     "sunen_jun": 'JIANGNAN',
     "qiaoshu": 'BASHU',
@@ -869,13 +837,11 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "wang_zheng": 'CENTRAL',
     "dingyang": 'CENTRAL',
     "fusong": 'JIANGNAN',
-    "qidan_tang": 'XIANBEI',
     "lihuaiguang_jun": 'CENTRAL',
     "ziqing": 'CENTRAL',
     "chengde": 'WEI',
     "henghai": 'WEI',
     "zhao_yi": 'WEI',
-    "wujie_huihu": 'TURKS',
     "luomen_tubo": 'TIBET',
     "lulong": 'WEI',
     "jieyan": 'WEI',
@@ -918,8 +884,6 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "pannonii": 'MACEDONIAN',
     "hatra": 'ORIE',
     "juthungi": 'GERMANIC',
-    "vandali_tribes": 'GOTHS',
-    "salian_franks": 'FRANKS',
     "ricimer_jun": 'ROMA',
     "alans": 'HUNS',
     "soissons": 'ROMA',
@@ -929,15 +893,12 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "fergana_aleda": 'CENTRAL_ASIA',
     "friuli": 'LATIN',
     "veleti": 'SLAVIC',
-    "bohemia_duchy": 'BOHEMIANS',
-    "paulicians": 'ARMENIANS',
+    "paulicians": 'TURKS',   // 保罗派公社（都特夫里克，据点即此文化）
     "malatya": 'ORIE',
     "east_anglia": 'BRITONS',
     "fatimids": 'ORIE',
     "zirids": 'BERBER',
     "kakuyids": 'PERSIAN',
-    "basasiri_jun": 'TURKS',
-    "yinaer_jun": 'TURKS',
     "normandy": 'FRANKS',
     "brionne": 'FRANKS',
     "gwynedd": 'CELTS',
@@ -956,32 +917,23 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "hafsids": 'BERBER',
     "lorraine": 'FRANKS',
     "nan_xiongnu": 'XIANBEI',
-    "yudan_xiongnu": 'MONGOL',
     "shifa_rouran": 'MONGOL',
     "maoyi": 'MALAY',
     // 2026-12-13 第一段中国新增势力补文化（按都城据点文化），三字以上名走文化符号旗、军团按此文化
     "dali_rong": 'CENTRAL',   // 大荔戎（都同州）
-    "kunming_yi": 'BASHU',   // 昆明夷（都叶榆）
     "lizhong_man": 'BASHU',   // 澧中蛮（都慈利）
     "yizhou_yi": 'BASHU',   // 益州诸夷（都滇池）
     "gija_joseon": 'KOREA',   // 箕氏朝鲜（都平壤）
-    "franks_tribes": 'FRANKS',   // 法兰克诸部
-    "burgundian_tribes": 'BURGUNDIANS',   // 勃艮第诸部
     // 2026-12-23 补齐剩余 12 家中国编年史势力文化归属
     "nanzhong_yijun": 'BASHU',   // 南中（蜀汉南中诸郡）
     "yizhou_mu": 'BASHU',   // 益州（刘焉/刘璋）
-    "zhou_wang": 'CENTRAL',   // 周王室
-    "dongzhou_guo": 'CENTRAL',   // 东周国
     "wei_guo": 'CENTRAL',   // 卫国
-    "luan_shi": 'CENTRAL',   // 栾氏（晋卿，归中原）
     "zhi_shi": 'CENTRAL',   // 智氏（晋卿，归中原）
     "han_xin": 'CENTRAL',   // 韩王信国
-    "dongxian_jun": 'CENTRAL',   // 海西（董宪，东海郡）
     "xu_guo": 'CENTRAL',   // 徐国（淮河下游徐淮古国）
-    "liuyao_jun": 'JIANGNAN',   // 刘繇军（扬州刺史，治曲阿）
+    "liuyao_jun": 'JIANGNAN',   // 扬州军（扬州刺史，治曲阿）
     "vitalien": 'SAXONS',   // 粮食兄弟会
     "gaekwad": 'GURJARAS',   // 盖克瓦德
-    "chen_nan": 'JIANGNAN',   // 南陈（建康）
 };
 
 /** 势力在某年的文化；年份未知取第一段 */

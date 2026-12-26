@@ -1,6 +1,7 @@
 import type { BattleType } from '../../combat/CombatSystem';
 import type { CityType } from '../../types/core';
 import type { CalendarSeason4 } from '../../world/environment/seasonalGround';
+import type { Regroup } from './Scene13Regroup';
 
 /** 攻城战守方城墙/城门：可攻击建筑目标（士兵能打、HP 归零即破，照 DE）。不进 WarMan 网格，独立维护。 */
 export interface WarBuilding {
@@ -168,6 +169,8 @@ export interface WarMan {
      * 只服务归队门槛（见 LANE_REGROUP_SEC）；与 fightT（够得着的缠斗计时）是两件事，别混用。
      */
     noFoeSec?: number;
+    /** 重新整队：本兵在阵里的位子（dep＝离前沿多远，lat＝离中线多远），held＝走不到位子就地站着，near＝只差几步、横着跨过去不转脸；见 Scene13Regroup */
+    rg?: { g: Regroup; dep: number; lat: number; held?: boolean; near?: boolean };
     /** 出场渐显剩余时间（秒） */
     fadeT: number;
     /** 出场渐显总时长（秒，出生时定死）：render 算 alpha 的分母，勿与 FADE_IN 硬编码混用 */
@@ -270,6 +273,8 @@ export interface WarMan {
     chargeCd?: number;
     /** 是否旗手（出生时按 FLAG_EVERY 定）：头顶画一面势力旗；队里最后一面旗的旗手战死，由同队的人接旗（见 Scene13SquadFlag） */
     flag: boolean;
+    /** 主将队的将旗在他手里：画成竖幡，每支主将队只有一面；他战死由同队接过去（见 Scene13SquadFlag） */
+    std?: boolean;
     /**
      * 旗帜飘动的相位偏移（毫秒，出生时掷定不再变）。
      * 🔴 没有它十几面旗会**整齐划一地一起抖**：drawFlag 的帧索引是 floor(tick/150)%4，
@@ -371,6 +376,7 @@ export function shapeMan(s: WarMan): WarMan {
         fightT: s.fightT,
         aimT: s.aimT,
         noFoeSec: s.noFoeSec,
+        rg: s.rg,
         fadeT: s.fadeT,
         fadeMax: s.fadeMax,
         atkFlip: s.atkFlip,
@@ -420,6 +426,7 @@ export function shapeMan(s: WarMan): WarMan {
         slashed: s.slashed,
         chargeCd: s.chargeCd,
         flag: s.flag,
+        std: s.std,
         fo: s.fo,
         march: s.march,
         kiting: s.kiting,
@@ -450,7 +457,7 @@ export function shapeMan(s: WarMan): WarMan {
 }
 /** 编译期校验：上面的字段必须与 WarMan 完全一致（多了少了都报错） */
 const _SHAPE_MAN_FIELDS: Record<keyof WarMan, true> = {
-    f: true, key: true, lane: true, hero: true, vt: true, leads: true, zid: true, x: true, y: true, tx: true, ty: true, hp: true, dir: true, ph: true, st: true, foe: true, reservedFoe: true, aimFoe: true, rangeWait: true, hurtBy: true, hurtAt: true, cutBy: true, cutAt: true, next: true, fightT: true, aimT: true, noFoeSec: true, fadeT: true, fadeMax: true, atkFlip: true, sepX: true, sepY: true, sepR: true, sepLarge: true, sepPad: true, avoidT: true, arc: true, wadeAng: true, wadeT: true, dirCd: true, pendingDir: true, pendingDirT: true, idlePose: true, sortY: true, panicAng: true, panicTurnT: true, playerPanicTimer: true, casterPanic: true, casterConvertF: true, casterTurns: true, skillMaxHp: true, skillHealPerSec: true, defectInvulnTimer: true, lastObsSprite: true, lastObsAt: true, y0: true, guardPost: true, outside1: true, exitGate: true, exitViaGap: true, prevX: true, prevY: true, stepMax: true, walked: true, mvX: true, mvY: true, anchorX: true, anchorY: true, netT: true, stuckT: true, jx: true, jy: true, shot: true, slashed: true, chargeCd: true, flag: true, fo: true, march: true, kiting: true, rideShot: true, ridePh: true, rideRun: true, rideHoldT: true, siegeW: true, blockedBy: true, blockedAt: true, ownWallAt: true, ownWallStuckT: true, wallGhostT: true, port: true, dep: true, slotY: true, pop: true, claims: true, claimsNext: true, atkers: true, atkNext: true, lock: true, atkSt: true, accHit: true, hussiteSecondaryHits: true, unseen: true
+    f: true, key: true, lane: true, hero: true, vt: true, leads: true, zid: true, x: true, y: true, tx: true, ty: true, hp: true, dir: true, ph: true, st: true, foe: true, reservedFoe: true, aimFoe: true, rangeWait: true, hurtBy: true, hurtAt: true, cutBy: true, cutAt: true, next: true, fightT: true, aimT: true, noFoeSec: true, rg: true, fadeT: true, fadeMax: true, atkFlip: true, sepX: true, sepY: true, sepR: true, sepLarge: true, sepPad: true, avoidT: true, arc: true, wadeAng: true, wadeT: true, dirCd: true, pendingDir: true, pendingDirT: true, idlePose: true, sortY: true, panicAng: true, panicTurnT: true, playerPanicTimer: true, casterPanic: true, casterConvertF: true, casterTurns: true, skillMaxHp: true, skillHealPerSec: true, defectInvulnTimer: true, lastObsSprite: true, lastObsAt: true, y0: true, guardPost: true, outside1: true, exitGate: true, exitViaGap: true, prevX: true, prevY: true, stepMax: true, walked: true, mvX: true, mvY: true, anchorX: true, anchorY: true, netT: true, stuckT: true, jx: true, jy: true, shot: true, slashed: true, chargeCd: true, flag: true, std: true, fo: true, march: true, kiting: true, rideShot: true, ridePh: true, rideRun: true, rideHoldT: true, siegeW: true, blockedBy: true, blockedAt: true, ownWallAt: true, ownWallStuckT: true, wallGhostT: true, port: true, dep: true, slotY: true, pop: true, claims: true, claimsNext: true, atkers: true, atkNext: true, lock: true, atkSt: true, accHit: true, hussiteSecondaryHits: true, unseen: true
 };
 void _SHAPE_MAN_FIELDS;
 
@@ -495,6 +502,8 @@ export interface WarFallenFlag {
     t: number;
     /** 沿用旗手的飘动相位，倒下瞬间不跳帧 */
     fo: number;
+    /** 倒下的是将旗（主将队全队战死） */
+    std?: boolean;
 }
 
 /**

@@ -3498,7 +3498,7 @@ export class PlayerQuestSystem {
     } | null = null;
 
     /** 叙事场行军的挂点播报器（与经典战播报分开，免得寻将逻辑把它掐掉） */
-    private readonly narrativeBriefing = new ClassicBattleBriefingRunner(() => this.deps.announceBriefing);
+    private readonly narrativeBriefing = new ClassicBattleBriefingRunner(() => this.deps.announceBriefing, line => speechAnnouncer.prefetchBriefing(line));
 
     /** 进占抵达（或走不到）：叙事场先等播报念完，念完（或超时）才收场；返回 true＝已收场 */
     private settleChronicleOccupy(host: Army): boolean {
@@ -3848,7 +3848,8 @@ export class PlayerQuestSystem {
                 this.chronicleProceed();
                 return;
             }
-            speak(lines[i], (skipped) => next(skipped ? lines.length : i + 1));
+            speak(lines[i], (skipped) => next(skipped ? lines.length : i + 1),
+                () => speechAnnouncer.prefetchBriefing(lines[i + 1]));
         };
         next(0);
     }
@@ -4022,7 +4023,10 @@ export class PlayerQuestSystem {
                             if (this.briefingCancelled || !journeyAlive()) return;
                             this.flushBriefingTrace(key, 'aborted');
                             this.clearJourneyBriefing();
-                        }, si === 1 ? () => { tSpeak = Date.now(); } : undefined,
+                        }, si === 1 ? () => {
+                            tSpeak = Date.now();
+                            speechAnnouncer.prefetchBriefing(paragraphs[i]);
+                        } : undefined,
                             this.soloJourney ? MAINLINE_MIN_LINE_MS : undefined);
                         return;
                     }
@@ -4648,7 +4652,7 @@ export class PlayerQuestSystem {
 
     // ── 经典战两段播报：战略（寻将起念）／战术（开打起念，在战术模式里）──────────
     /** 🔴 [2026-11-11 主人定] 战略大局播报器：上一支军团解散、去找下一位武将时开念；R6.1 须念完才开战 */
-    private readonly classicBriefing = new ClassicBattleBriefingRunner(() => this.deps.announceBriefing);
+    private readonly classicBriefing = new ClassicBattleBriefingRunner(() => this.deps.announceBriefing, line => speechAnnouncer.prefetchBriefing(line));
     /** 抵战场前沿后开始等战略播报念完的时刻（performance.now）；防假死超时用；开战或离场清零 */
     private classicBriefingWaitSinceMs: number | null = null;
     /** 抵达战场瞬间按当时剩余屏数冻结的超时总预算（ms）；禁止每帧按 remaining 重算倒缩 */

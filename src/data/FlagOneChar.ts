@@ -39,9 +39,7 @@ export const HISTORICAL_SINGLE_CHAR_FLAGS: ReadonlySet<string> = new Set([
  * 供 FactionTier（是否图案旗）与 CityAssetManager（3字以上转符号判定）共用同一真源。
  */
 export const HISTORICAL_TEXT_FLAG_FACTIONS: ReadonlySet<string> = new Set([
-    'zhongshan', // 中山国 → 「中山」二字旗（2026-11-22 主人定）
-    'fei_yi',
-    'zhonghang_shi',
+    'zhongshan', // 中山国 → 「中山」二字旗（2026-11-22 主人定）    'zhonghang_shi',
     'zhenggong_jun',
     'suling_jun',
     'lufang_han',
@@ -85,8 +83,8 @@ const HANZI_STYLES: ReadonlySet<string> = new Set([
     'CENTRAL', 'WEI', 'JIANGNAN', 'BASHU', 'HUGUANG', 'HEXI', 'XIANBEI', 'NORTHEAST', 'VIETNAMESE', 'KOREA', 'JAPAN',
 ]);
 
-/** 默认区外、实际用汉字：西辽（契丹政权）、后凉、蒲坂晋公军（苻柳） */
-const HANZI_EXCEPTIONS: ReadonlySet<string> = new Set(['xiliao', 'hou_liang_lv', 'fuliu_jun']);
+/** 默认区外、实际用汉字：西辽（契丹政权） */
+const HANZI_EXCEPTIONS: ReadonlySet<string> = new Set(['xiliao']);
 
 /** 默认区内、实际不用汉字：无文字的部族，或用本族文字的政权 */
 const NON_HANZI_EXCEPTIONS: ReadonlySet<string> = new Set([
@@ -113,7 +111,7 @@ export function wantsCultureSymbol(factionId: string, fullName: string, rendered
  * 乃蛮、满者伯夷、夏威夷、木剌夷是音译，不在此列。
  */
 export const EXONYM_SYMBOL_FLAG_FACTIONS: ReadonlySet<string> = new Set([
-    'yun', 'baidi', 'dali_rong', 'wumeng', 'boren', 'sou', 'kunming_yi', 'lizhong_man', 'yizhou_yi',
+    'yun', 'baidi', 'dali_rong', 'wumeng', 'boren', 'sou', 'lizhong_man', 'yizhou_yi',
 ]);
 
 /** ① 西方据点文化：欧洲、西亚、北非、撒哈拉以南非洲、美洲 */
@@ -158,7 +156,7 @@ function oneCharTakenByOther(ch: string, factionId: string): boolean {
 
 /** 旗上实际写的字：1–2 字（AGENTS.md：旗面 1–2 汉字），「一个字＋通称」按上面三条决定要不要缩成一字 */
 export function toFlagText(text: string, factionId: string, buildingStyle?: string): string {
-    // 「代（赵嘉）」这类括注只是区分同名势力，旗上不写
+    // 名字里万一带括注，旗上不写
     const chars = Array.from(text.replace(/[（(].*$/, ''));
     if (chars.length === 2 && ONE_CHAR_SUFFIXES.has(chars[1]) && !NO_ONE_CHAR.has(text)) {
         const style = buildingStyle ?? styleOfFaction(factionId);

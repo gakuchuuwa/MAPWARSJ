@@ -59,7 +59,7 @@ const WON = readFileSync('src/data/CityWonders.ts', 'utf8');
  * 🔴 [2026-10-05 修尺子] 引用面从「Scene13WarLayer + CityWonders 两个文件」放大到**整个 src/**。
  *    病灶（实测）：原来只 grep 两个文件，于是下面这些**明明在跑**的资产全被判「没用上」——
  *      · `FENCE_CORNER`（城寨四角转角件，`src/systems/cityWallShared.ts:153`）；
- *      · 战场遗存 / 雕像 / 断旗（`src/map/battlefieldMorphology.ts` 一整张表，`BattlefieldLayer` 用）；
+ *      · 战场遗存 / 雕像 / 断旗（`src/map/battlefieldMorphology.ts` 一整张表；2026-12-26 起战略战场改用小村子，这张表已停用）；
  *      · `FOLWARK`（战略地图放的风车磨坊，`src/ui/Scene13WarLayer.ts` 的 TerrainSystem 段）。
  *    一跑就报 1323 个「没写明理由」，红的其实是尺子，不是数据（血训 23：报红先问是数据的错还是尺子的错）。
  */
@@ -86,10 +86,10 @@ const OK_IDLE: Array<[RegExp, string]> = [
         + '战术攻城的九建筑池是军事/民生建筑，未收资源采集类 —— 接入需求未定，先留着'],
     [/^FOLWARK$/, '波兰特色庄园磨坊（`b_slav_folwark_age2`）：DE 波兰独有经济建筑，本项目没有任何地形/建筑位放它'],
     [/^DARK_PASTURE$/, '黑暗时代牧场（`b_dark_pasture`，另有 _DESTR/_RUBBLE 两态同命）：黑暗时代经济建筑，九建筑池未收'],
-    [/^BATTLEFIELD_FIELD$/, '战场据点样式（`_meta.json` 自述「拒马＋阵亡甲士，无城墙无城门无民居」）：**该接没接** —— 战场据点目前不画建筑，见下方报告'],
+    [/^BATTLEFIELD_FIELD$/, '战场据点样式（`_meta.json` 自述「拒马＋阵亡甲士，无城墙无城门无民居」）：战略地图的战场只放一个小村子，用不上'],
     [/^(?:SCEN_CART_BROKEN|SCEN_CHURCH_RUINS|SCEN_GRAVES|SCEN_MEDI_RUINS|SCEN_MESOPOTAMIAN_RUINS|SCEN_MESOPOTAMIAN_TOMB|SCEN_PURU_RUINS|SCEN_SKELETON|SCEN_SKELETON_SOLDIER)$/,
         '战场/场景点缀（破车、教堂废墟、坟冢、地中海与两河废墟、两河陵墓、南亚废墟、骷髅×2）：'
-        + '「打过的战场留遗迹」目前只用 `SUCAI_BATTLEFIELD/` 那一套（见 battlefieldMorphology.ts），这批石构遗存未接线'],
+        + '战略地图的战场只放一个小村子（见 battlefieldMark.ts），不画遗迹，这批石构遗存用不上'],
     [/^(?:SCEN_STATUE_ALEXANDER|SCEN_STATUE_ARES_MARBLE|SCEN_STATUE_ARES_PAINTED|SCEN_STATUE_GREEK_HERO|SCEN_STATUE_HEPHAISTION)$/,
         '雕像 5 座（亚历山大 8 帧 / 阿瑞斯大理石·彩绘 / 希腊英雄 / 赫费斯提翁）：设计文档 `docs/02-design/systems/历史进程框架.md` 写过'
         + '「战场放 SCEN_STATUE_ALEXANDER 雕像」，但**代码里没有这一步** —— 该接没接，见下方报告'],

@@ -240,12 +240,13 @@
     border: 1px solid rgba(255, 215, 90, 0.82);
 }
 
-/* 已退场武将：黑白暗化，仍保持轮廓清晰可辨 */
-.qt-general.qt-past .qt-stage {
+/* 阵亡武将（主将队死光）：黑白暗化，仍保持轮廓清晰可辨 */
+img.qt-fallen { filter: grayscale(1) brightness(0.72) contrast(1.08) !important; }   /* 底部大立绘，压过战况给它写的行内滤镜 */
+.qt-general.qt-fallen .qt-stage {
     filter: grayscale(1) brightness(0.72) contrast(1.08);
     opacity: 0.82;
 }
-.qt-general.qt-past .qt-caption-row {
+.qt-general.qt-fallen .qt-caption-row {
     opacity: 0.78;
     filter: grayscale(0.85);
 }

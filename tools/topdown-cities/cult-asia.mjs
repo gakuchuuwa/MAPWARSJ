@@ -161,15 +161,15 @@ const TIBET = {
     camp(T, c) { std(T, c, { loop: blob(29, 26, 12, .16, T.rnd), gates: [S], wall: null, inner: .5, wild: .4, exits: false, street: T => { if (T.v % 3 === 0) T.organic([0, 6], [S, E, W], 3, .7); }, fill: T.v % 3 === 0 ? { rows: 2 } : null, marks: T => { if (T.v % 3 === 0) { c.crag(T, 0, -12, 15, 10, 5); return; } T.scatter(black, 13, { inset: 1, pad: 2.2, rot: .2 }); L.corral(T, 22, 20, 5.5, { n: 10 }); if (!T.early && T.v % 3 === 1) L.chorten(T, -19, -17, 6); else L.ovoo(T, -19, -17, 2.4); for (let i = 0; i < 12; i++) { const a = hash(i, 2, T.seed) * 6.28, q = 24 + hash(i, 4, T.seed) * 10; T.F.box(Math.cos(a) * q, Math.sin(a) * q * .9, .8, .4, a, () => [1.1, 56, 46, 40]); } }, trees: null }); },
     pass: { trees: 3, rock: [164, 148, 120], marks: (T, at) => L.dzong(T, ...at(0, 0), 12) },
 };
-// 西域：绿洲圆城、泥平顶、方座佛塔、坎儿井一串井口、白杨与葡萄田
+// 西域：绿洲圆城、泥平顶、方座佛塔、白杨与葡萄田
 const WESTERN = {
     era: 1000, soil: [208, 182, 136], road: [220, 196, 150], hill: [176, 150, 110], wall: { t: 3.6, h: 4.8, c: [214, 186, 138], fc: [194, 164, 116], c2: [202, 174, 126], top: 'walk' }, tower: { every: 13, s: 5, h: 5.8, c: [214, 186, 138], fc: [192, 162, 114], shape: 'round' }, gate: { w: 7.4, d: 5, h: 5.6, c: [210, 182, 134], fc: [190, 160, 112], kind: 'flat' },
     house: H('flat', 6, 5, [[[214, 188, 142], 5], [[204, 174, 126], 3]], [200, 170, 122], 2.1), trees: [[20, [96, 124, 58], 'cypress', { r: 1.2 }], [12, [104, 126, 60]]],
     holy(T, x, y, s) { if (T.early) L.stupa(T, x, y, s, { sq: true, c: [224, 208, 172], tip: [196, 150, 84] }); else { L.tomb(T, x, y, s * .9, { c: [214, 190, 146], dome: [84, 148, 138] }); L.minaret(T, x + s * .8, y, 1.1, 9, [210, 180, 130], [84, 148, 138]); } },
     oasis(T, x, y) { for (let i = 0; i < 4; i++) plot(T, x + (i & 1) * 8, y + (i >> 1) * 6.4, 7, 5.4, 0, i % 3 ? [112, 132, 62] : [140, 142, 72], .9); },
     mid(T, c) { c.small(T, c, 45, 42); },
-    small(T, c, rx = 35, ry = 33) { std(T, c, { loop: T.v % 3 === 1 ? blob(rx, ry, 11, .1, T.rnd) : ring(rx, ry, 30), gates: T.v % 2 ? [S, N] : [E, W, S], street: T => { T.path(ring(rx * .5, ry * .5, 20), .7, 'road', true); T.radial(6, .3, [], .75, rx * .2); }, marks: T => { c.holy(T, 0, 0, 11); L.karez(T, [-rx - 4, -ry * .8], [-rx * 1.5, -ry * 1.35], 5); c.oasis(T, rx * .98, ry * .72); } }); },
-    camp(T, c) { std(T, c, { loop: T.v % 2 ? rect(19, 18) : ring(21, 19, 22), gates: [S], tower: { corner: T.v % 2 === 1, every: T.v % 2 ? 0 : 15, s: 4.4, h: 5.6, c: c.wall.c, fc: c.wall.fc, shape: 'round' }, gate: { ...c.gate, w: 6, d: 4 }, street: T => T.grid([0], [-6, 7], .8), marks: T => { c.oasis(T, 24, 5); L.karez(T, [-24, -14], [-40, -24], 5); if (T.v % 3 === 0) c.holy(T, -28, 13, 7); }, trees: [14, [96, 124, 58], 'cypress'] }); },
+    small(T, c, rx = 35, ry = 33) { std(T, c, { loop: T.v % 3 === 1 ? blob(rx, ry, 11, .1, T.rnd) : ring(rx, ry, 30), gates: T.v % 2 ? [S, N] : [E, W, S], street: T => { T.path(ring(rx * .5, ry * .5, 20), .7, 'road', true); T.radial(6, .3, [], .75, rx * .2); }, marks: T => { c.holy(T, 0, 0, 11); c.oasis(T, rx * .98, ry * .72); } }); },
+    camp(T, c) { std(T, c, { loop: T.v % 2 ? rect(19, 18) : ring(21, 19, 22), gates: [S], tower: { corner: T.v % 2 === 1, every: T.v % 2 ? 0 : 15, s: 4.4, h: 5.6, c: c.wall.c, fc: c.wall.fc, shape: 'round' }, gate: { ...c.gate, w: 6, d: 4 }, street: T => T.grid([0], [-6, 7], .8), marks: T => { c.oasis(T, 24, 5); if (T.v % 3 === 0) c.holy(T, -28, 13, 7); }, trees: [14, [96, 124, 58], 'cypress'] }); },
     pass: { trees: 3, rock: [190, 160, 118], marks: (T, at) => WESTERN.holy(T, ...at(8, 0), 6) },
 };
 // 河中：三重城（堡、内城、外城）。早期粟特土堡，伊斯兰化后松石蓝圆顶与高门

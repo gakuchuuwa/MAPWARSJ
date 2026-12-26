@@ -1,7 +1,7 @@
 import { SPRITE_PATHS } from '../../config/GameConfig';
 import { resolvePortraitAssetPath, getRandomRegionPortraitPath } from '../../config/portrait_defaults';
 import { CityAssetManager } from '../../core/CityAssetManager';
-import { FLAG_POLE_ASPECT, FLAG_POLE_SRC } from '../../assets/FlagCloth';
+import { FLAG_POLE_ASPECT, FLAG_POLE_SRC, STANDARD_BAR_SRC } from '../../assets/FlagCloth';
 import { gameLog } from '../../utils/GameLogger';
 
 /**
@@ -21,6 +21,18 @@ export class LegionFlagDrawer {
     private static factionTextLoading: Set<string> = new Set();
     private static generalPortraits: Map<string, HTMLImageElement> = new Map();
     private static isLoaded: boolean = false;
+
+    /** 将旗（竖幡）：旗面图按地址存，横杆共用一张 */
+    private static readonly standards: Map<string, HTMLImageElement> = new Map();
+    private static standardBar: HTMLImageElement | null = null;
+    /** 将旗尺寸：一格 36×64 单位，每单位 1.6 像素；幡顶、杆底、杆顶离脚底的高度（像素）。样图 scratch/将旗样图.png */
+    private static readonly STD_W = 36 * 1.6;
+    private static readonly STD_H = 64 * 1.6;
+    private static readonly STD_BAR_H = 12 * 1.6;
+    private static readonly STD_TOP = 129;
+    private static readonly STD_POLE_BOTTOM = 24;
+    /** 将旗杆顶离脚底的高度，名字写在这上面 */
+    public static readonly STD_POLE_TOP = 134;
 
     /** 旗面四帧一行；旗号文字图 4×6 格，只用第 5 行（从左向右飘，与据点旗一致） */
     private static readonly FRAME_COLS = 4;
@@ -296,6 +308,49 @@ export class LegionFlagDrawer {
                 flagX, flagY, flagRenderWidth, flagRenderHeight,
             );
         }
+    }
+
+    private static standardCloth(factionId: string): HTMLImageElement | null {
+        const url = CityAssetManager.getStandardFlag(factionId);
+        if (!url) return null;
+        let img = this.standards.get(url);
+        if (!img) {
+            img = new Image();
+            img.src = url;
+            this.standards.set(url, img);
+        }
+        if (!this.standardBar) {
+            this.standardBar = new Image();
+            this.standardBar.src = STANDARD_BAR_SRC;
+        }
+        return img.complete && img.naturalWidth > 0 ? img : null;
+    }
+
+    /** 主将队将旗的旗杆（画在士兵下面），与 drawStandard 成对用 */
+    public static drawStandardPole(ctx: CanvasRenderingContext2D, center: { x: number; y: number }, factionId: string): void {
+        if (!this.pole?.complete || !this.standardCloth(factionId)) return;
+        const h = this.STD_POLE_TOP - this.STD_POLE_BOTTOM, w = h * FLAG_POLE_ASPECT;
+        ctx.drawImage(this.pole, center.x - w / 2, center.y - this.STD_POLE_TOP, w, h);
+    }
+
+    /** 主将队的将旗：挂在横杆上的竖幡，图案与本势力的旗相同（画在士兵上面） */
+    public static drawStandard(ctx: CanvasRenderingContext2D, center: { x: number; y: number }, tick: number, factionId: string, flagYear?: number): void {
+        const cloth = this.pole?.complete ? this.standardCloth(factionId) : null;
+        if (!cloth) return;
+        const left = center.x - this.STD_W / 2, top = center.y - this.STD_TOP;
+        const fw = cloth.width / this.FRAME_COLS, frame = Math.floor(tick / 150) % this.FRAME_COLS;
+        ctx.drawImage(cloth, frame * fw, 0, fw, cloth.height, left, top, this.STD_W, this.STD_H);
+        const text = this.getOrLoadFactionText(factionId, flagYear);
+        if (text) {
+            // 旗号图是给横旗斜着画的，这里扳正；幡布上半截几乎不动，固定用第一帧
+            const tw = text.width / this.FRAME_COLS, th = text.height / this.TEXT_ROWS, k = 1.6 * 1.2;
+            ctx.save();
+            ctx.translate(center.x, top + 22 * 1.6);
+            ctx.transform(1, 0, 0.13, 1, 0, 0);
+            ctx.drawImage(text, 0, this.TEXT_ROW * th, tw, th, -12.6 * k, -13 * k, 32 * k, 40 * k);
+            ctx.restore();
+        }
+        if (this.standardBar?.complete && this.standardBar.naturalWidth > 0) ctx.drawImage(this.standardBar, left, top, this.STD_W, this.STD_BAR_H);
     }
 
     /**

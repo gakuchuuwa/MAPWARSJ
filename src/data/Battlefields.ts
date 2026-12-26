@@ -1838,8 +1838,8 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     {
         id: 'bf_heyunbei',
         name: '河云北',
-        lat: 49.0,
-        lng: 93.2,
+        lat: 49.0502,
+        lng: 92.0438,
         scriptYear: 90,
         note: '编年史 new_3_0005 河云北之战（90，南匈奴师子 vs 北匈奴）。吉尔吉斯湖西南，距最近据点乌布萨泊约 135 km。不画路。',
     },

@@ -115,7 +115,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 25.13,
         myTroops: 20000,
         enemyFactionId: 'kelite_amier',
-        enemyFactionName: '克里特埃米尔国',
+        enemyFactionName: '克里特',
         enemyGeneralId: 'bfe_abdulaziz_crete',
         enemyTroops: 10000,
         introLines: [
@@ -125,47 +125,8 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
     },
 
     // 🔴 [2026-10-25 补B] 科洛科特罗尼斯 — 1821 瓦尔泰齐之战（守村击退凯哈亚·穆斯塔法；敌帅穆斯塔法）
-    xilawangguo_kolokotronis: {
-        generalId: 'xilawangguo_kolokotronis',
-        battleName: '瓦尔泰齐之战',
-        battleYear: 1821,
-        battleType: 'field',
-        role: 'defender',
-        targetName: '瓦尔泰齐',
-        targetLat: 37.478,
-        targetLng: 22.285,
-        myTroops: 10000,
-        enemyFactionId: 'osman',
-        enemyFactionName: '奥斯曼',
-        enemyGeneralId: 'bfe_kehaya_mustafa',
-        enemyTroops: 10000,
-        introLines: [
-            { speaker: 'general', text: '胡尔希德帕夏的副帅凯哈亚穆斯塔法率五千奥斯曼与阿尔巴尼亚军从特里波利察出击，三路围攻瓦尔泰齐。我希腊军已在村外山地设防，你可愿随我据险迎敌？' },
-            { speaker: 'player', text: '愿随科洛科特罗尼斯死守瓦尔泰齐，击退穆斯塔法！' },
-        ],
-    },
 
     // 🔴 [2026-10-25 补B] 加里波第 — 1860 卡拉塔菲米之战（千人远征首捷；敌帅兰迪）
-    yidali_wangguo_garibaldi: {
-        generalId: 'yidali_wangguo_garibaldi',
-        battleName: '卡拉塔菲米之战',
-        battleYear: 1860,
-        battleType: 'field',
-        role: 'attacker',
-        targetName: '卡拉塔菲米',
-        // 🔴 [2026-11-08 按史改坐标] 战场在卡拉塔菲米镇西北约 3 km 的皮安托罗马诺丘（Pianto Romano），37.8972,12.8364。
-        targetLat: 37.898,
-        targetLng: 12.853,
-        myTroops: 10000,
-        enemyFactionId: 'liangxixili',
-        enemyFactionName: '两西西里',
-        enemyGeneralId: 'bfe_landi',
-        enemyTroops: 10000,
-        introLines: [
-            { speaker: 'general', text: '兰迪率两西西里军据守卡拉塔菲米高地。我红衫军只有千人，但西西里人已望风来投，你可愿随我仰攻破敌？' },
-            { speaker: 'player', text: '愿随加里波第强攻卡拉塔菲米，击溃兰迪的两西西里军！' },
-        ],
-    },
 
     // 🔴 [2026-11-04 主人令「经典战不要同势力作战」] 原德绍桥之战（对曼斯费尔德，同为波西米亚）改为1632年阿尔特费斯特之战，对手瑞典古斯塔夫二世阿道夫（库中无其人，不设敌将，显示「瑞典武将」）。
     boximiya_wallenstein: {
@@ -228,7 +189,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 30.5861,
         myTroops: 17100,
         enemyFactionId: 'eluosi_diguo',
-        enemyFactionName: '莫斯科',
+        enemyFactionName: '俄罗斯',
         enemyGeneralId: 'bfe_chelyadnin',
         enemyTroops: 20000,
         introLines: [
@@ -413,7 +374,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 35.21,
         myTroops: 20000,
         enemyFactionId: 'xibolai',
-        enemyFactionName: '希伯来',
+        enemyFactionName: '以色列',
         enemyGeneralId: 'bfe3_1',   // 西底家＝同一人，指向据点武将，不用重复的战场人物
         enemyTroops: 10000,
         introLines: [
@@ -524,7 +485,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 23.72,
         myTroops: 20000,
         enemyFactionId: 'xila',
-        enemyFactionName: '阿提卡',
+        enemyFactionName: '雅典',
         enemyGeneralId: 'gen_miltiades',   // 🔴 [2026-10-20 经典战规则] 前490 马拉松雅典主将是米太亚德，不是前490后才崛起的地米斯托
         enemyTroops: 10000,
         introLines: [
@@ -547,7 +508,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 28.05,
         myTroops: 16000,
         enemyFactionId: 'aiaoniya',
-        enemyFactionName: '伊奥尼亚',
+        enemyFactionName: '爱奥尼亚',
         enemyGeneralId: 'aiaoniya_alisita',
         enemyTroops: 20000,
         introLines: [
@@ -569,7 +530,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 23.31,
         myTroops: 15200,
         enemyFactionId: 'aqimeinide',   // 🔴 [2026-10-25 按史] 敌将档案势力对齐（旗号/军团/势力色随史）
-        enemyFactionName: '波斯帝国',
+        enemyFactionName: '阿契美尼德',
         enemyGeneralId: 'bfe2_mardonius',
         enemyTroops: 20000,
         introLines: [
@@ -591,7 +552,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 23.25,
         myTroops: 13300,
         enemyFactionId: 'aqimeinide',
-        enemyFactionName: '波斯帝国',
+        enemyFactionName: '阿契美尼德',
         battleMonth: 8,
         enemyGeneralId: 'bfe_achaemenes',   // 🔴 [2026-10-25 按史] 前480 优卑亚（阿特米西乌姆）波斯舰队统帅＝阿凯门尼斯（达提斯前490 已死）
         enemyTroops: 20000,
@@ -614,7 +575,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 23.85,
         myTroops: 12000,
         enemyFactionId: 'xila',
-        enemyFactionName: '阿提卡',
+        enemyFactionName: '雅典',
         enemyGeneralId: 'bfe2_cleon',
         enemyTroops: 15000,
         introLines: [
@@ -636,7 +597,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 26.6,
         myTroops: 20000,
         enemyFactionId: 'xila',
-        enemyFactionName: '阿提卡',
+        enemyFactionName: '雅典',
         enemyGeneralId: 'bfe2_conon',
         enemyTroops: 20000,
         introLines: [
@@ -662,7 +623,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 32.545,
         myTroops: 16000,
         enemyFactionId: 'aqimeinide',
-        enemyFactionName: '波斯帝国',
+        enemyFactionName: '阿契美尼德',
         enemyGeneralId: 'bfe2_pharnabazus',
         enemyTroops: 20000,
         introLines: [
@@ -731,7 +692,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 27.28,
         myTroops: 17500,
         enemyFactionId: 'aqimeinide',   // 🔴 [2026-10-28 按史] 前334 格拉尼库斯敌军是阿契美尼德波斯；原挂卡里亚（错：卡里亚只是波斯行省）
-        enemyFactionName: '波斯帝国',
+        enemyFactionName: '阿契美尼德',
         enemyGeneralId: 'halikanasu_memnon',
         enemyTroops: 20000,
         introLines: [
@@ -798,7 +759,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 23.31,
         myTroops: 18300,
         enemyFactionId: 'boootiya',
-        enemyFactionName: '波奥蒂亚',
+        enemyFactionName: '底比斯',
         enemyGeneralId: 'bfe2_theagenes',
         enemyTroops: 20000,
         introLines: [
@@ -819,9 +780,8 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 38.48,
         targetLng: 22.5,
         myTroops: 20000,
-        enemyFactionId: 'xila',
+        enemyFactionId: 'phokis',
         enemyFactionName: '福基斯',
-        enemyGeneralId: 'fujisi_fujiweng',
         enemyTroops: 14300,
         introLines: [
             { speaker: 'general', text: '色萨利铁骑已整备完毕，整个希腊霸权唾手可得。前方的福基斯人不堪一击，勇士，随我南征德尔斐！' },
@@ -842,7 +802,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 32.545,
         myTroops: 17500,
         enemyFactionId: 'maqidun',   // 🔴 [2026-10-25 按史] 敌将档案势力对齐（旗号/军团/势力色随史）
-        enemyFactionName: '帝国摄政军',
+        enemyFactionName: '马其顿',
         enemyGeneralId: 'gen_perdiccas',
         enemyTroops: 20000,
         introLines: [
@@ -865,7 +825,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 27.28,
         myTroops: 17500,
         enemyFactionId: 'aqimeinide',   // 🔴 [2026-10-28 按史] 前334 格拉尼库斯敌军是阿契美尼德波斯；原挂卡里亚（错：卡里亚只是波斯行省）
-        enemyFactionName: '波斯帝国',
+        enemyFactionName: '阿契美尼德',
         enemyGeneralId: 'halikanasu_memnon',
         enemyTroops: 20000,
         introLines: [
@@ -887,7 +847,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 105.53,
         myTroops: 20000,
         enemyFactionId: 'gushu',
-        enemyFactionName: '古蜀',
+        enemyFactionName: '蜀国',
         enemyGeneralId: 'bfe3_2',
         enemyTroops: 16000,
         introLines: [
@@ -1140,7 +1100,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 58.2,
         myTroops: 20000,
         enemyFactionId: 'sailiugu',
-        enemyFactionName: '塞琉古',
+        enemyFactionName: '塞琉古帝国',
         enemyGeneralId: 'bfe_andragoras',   // 🔴 [2026-10-25 按史] 前238 帕提亚立国的对手＝塞琉古叛将安德拉戈拉斯（安条克三世时年 3 岁）
         enemyTroops: 16000,
         introLines: [
@@ -1164,7 +1124,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 34.36,
         targetLng: 107.24,
         myTroops: 20000,
-        enemyFactionId: 'qin',
+        enemyFactionId: 'yong_zhanghan',
         enemyFactionName: '雍国',
         enemyGeneralId: 'wazhai_zhanghan',
         enemyTroops: 20000,
@@ -1302,7 +1262,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 34.76,
         targetLng: 111.76,
         myTroops: 20000,
-        enemyFactionId: 'qin',
+        enemyFactionId: 'yong_zhanghan',
         enemyFactionName: '雍国',
         enemyGeneralId: 'bfe_zhangping',   // 🔴 [2026-10-25 按史] 前205 好畤/景陵所破＝章平（章邯正困守废丘）
         enemyTroops: 15000,
@@ -1324,8 +1284,8 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 24.1,
         targetLng: 115.26,
         myTroops: 17500,
-        enemyFactionId: 'xiou',
-        enemyFactionName: '西瓯百越',
+        enemyFactionId: 'baiyue',
+        enemyFactionName: '百越',
         enemyGeneralId: 'bfe3_16',
         enemyTroops: 20000,
         introLines: [
@@ -1414,8 +1374,8 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 35.200716,
         targetLng: 115.471802,
         myTroops: 20000,
-        enemyFactionId: 'wu',
-        enemyFactionName: '吴楚联军',
+        enemyFactionId: 'wu_han',
+        enemyFactionName: '刘吴',
         enemyGeneralId: 'bfe3_28',
         enemyTroops: 20000,
         introLines: [
@@ -1480,8 +1440,8 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 8.3533,
         targetLng: 80.3956,
         myTroops: 20000,
-        enemyFactionId: 'zao_zhuluo',
-        enemyFactionName: '早期朱罗',
+        enemyFactionId: 'zhuluo',
+        enemyFactionName: '朱罗',
         enemyGeneralId: 'bfe3_25',
         enemyTroops: 20000,
         introLines: [
@@ -1648,7 +1608,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 72.765198,
         myTroops: 20000,
         enemyFactionId: 'xiongnu',   // 🔴 [2026-10-25 按史] 敌将档案势力对齐（旗号/军团/势力色随史）
-        enemyFactionName: '北匈奴',
+        enemyFactionName: '匈奴',
         enemyGeneralId: 'xijue_ganyanshou',
         enemyTroops: 15000,
         introLines: [
@@ -1672,7 +1632,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 106.03,
         myTroops: 17100,
         enemyFactionId: 'luoyue',   // 🔴 [2026-10-25 按史] 敌将档案势力对齐（旗号/军团/势力色随史）
-        enemyFactionName: '徵侧',
+        enemyFactionName: '骆越',
         enemyGeneralId: 'luoyue_zhengce',
         enemyTroops: 20000,
         introLines: [
@@ -1694,7 +1654,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 113.22,
         myTroops: 20000,
         enemyFactionId: 'dixiang',   // 🔴 [2026-10-25 按史] 敌将档案势力对齐（旗号/军团/势力色随史）
-        enemyFactionName: '新国',
+        enemyFactionName: '新莽',
         enemyGeneralId: 'bfe3_56',
         enemyTroops: 20000,
         introLines: [
@@ -1716,7 +1676,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 110.87,
         myTroops: 12000,
         enemyFactionId: 'gengshi',
-        enemyFactionName: '更始汉军',
+        enemyFactionName: '绿林军',
         battleMonth: 3,
         enemyGeneralId: 'bfe3_57',
         enemyTroops: 20000,
@@ -1786,7 +1746,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 93,
         myTroops: 17100,
         enemyFactionId: 'xiongnu',
-        enemyFactionName: '北匈奴',
+        enemyFactionName: '匈奴',
         enemyGeneralId: 'bfe_huyan_wang',   // 🔴 [2026-10-25 按史] 73 蒲类海对手是北匈奴呼衍王（库中「呼衍蒲奴」为混拼）
         enemyTroops: 20000,
         introLines: [
@@ -1830,7 +1790,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 99.113,
         myTroops: 20000,
         enemyFactionId: 'xiongnu',
-        enemyFactionName: '北匈奴',
+        enemyFactionName: '匈奴',
         enemyGeneralId: 'bfe3_64',
         enemyTroops: 20000,
         introLines: [
@@ -1857,7 +1817,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 107.24,
         myTroops: 16000,
         enemyFactionId: 'liangzhou',   // 🔴 [2026-10-26 按史] 王国＝汉末凉州之乱叛首，归新势力「凉州」（不再与皇甫嵩同为汉国 → 经典战不再走「同势力→叛军」占位）
-        enemyFactionName: '凉州',
+        enemyFactionName: '凉州军',
         enemyGeneralId: 'bfe3_67',
         enemyTroops: 20000,
         introLines: [
@@ -1879,7 +1839,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 115.38,
         myTroops: 12500,
         enemyFactionId: 'you',
-        enemyFactionName: '公孙瓒军',
+        enemyFactionName: '幽州军',
         enemyGeneralId: 'bfe3_68',
         enemyTroops: 20000,
         introLines: [
@@ -1903,7 +1863,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 114.05,
         myTroops: 16000,
         enemyFactionId: 'yuan_shao',
-        enemyFactionName: '袁绍军',
+        enemyFactionName: '冀州军',
         enemyGeneralId: 'bfe3_71',
         enemyTroops: 20000,
         introLines: [
@@ -2039,7 +1999,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 117.23,
         myTroops: 20000,
         enemyFactionId: 'sunwu_d',   // 🔴 [2026-10-25 按史] 敌将档案势力对齐（旗号/军团/势力色随史）
-        enemyFactionName: '东吴',
+        enemyFactionName: '孙吴',
         enemyGeneralId: 'sunwu_d_sunquan',
         enemyTroops: 20000,
         introLines: [
@@ -2106,8 +2066,8 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 31.99,
         targetLng: 119.58,
         myTroops: 12500,
-        enemyFactionId: 'han_d',   // 🔴 [2026-10-25 按史] 敌将档案势力对齐（旗号/军团/势力色随史）
-        enemyFactionName: '刘繇军',
+        enemyFactionId: 'liuyao_jun',   // 🔴 [2026-10-25 按史] 敌将档案势力对齐（旗号/军团/势力色随史）
+        enemyFactionName: '扬州军',
         enemyGeneralId: 'bfe3_70',
         enemyTroops: 20000,
         introLines: [
@@ -2133,7 +2093,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 112.18,
         myTroops: 20000,
         enemyFactionId: 'shu',
-        enemyFactionName: '蜀国',
+        enemyFactionName: '蜀汉',
         enemyGeneralId: 'chu_guanyu',
         enemyTroops: 13300,
         introLines: [
@@ -2329,8 +2289,8 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 31.32549,
         targetLng: 104.172363,
         myTroops: 15000,
-        enemyFactionId: 'dongjin',
-        enemyFactionName: '司马晋',
+        enemyFactionId: 'xijin',
+        enemyFactionName: '西晋',
         enemyGeneralId: 'bfe3_80',
         enemyTroops: 20000,
         introLines: [
@@ -2376,8 +2336,8 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 115.29,
         myTroops: 20000,
         // 🔴 [2026-11-08 修] 原写 jin（＝春秋晋国，先轸那支），311 年的对手是司马氏晋朝 → dongjin（司马晋，含西晋）
-        enemyFactionId: 'dongjin',
-        enemyFactionName: '司马晋',
+        enemyFactionId: 'xijin',
+        enemyFactionName: '西晋',
         enemyGeneralId: 'bfe_wangyan',   // 🔴 [2026-10-25 按史] 311 宁平城行台元帅＝太尉王衍（祖逖不在该军）
         enemyTroops: 20000,
         introLines: [
@@ -2489,7 +2449,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 113.15,
         myTroops: 12000,
         enemyFactionId: 'murong',
-        enemyFactionName: '前燕',
+        enemyFactionName: '慕容燕',
         battleMonth: 10,
         enemyGeneralId: 'bfe3_87',
         enemyTroops: 20000,
@@ -2512,7 +2472,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 114.43,
         myTroops: 20000,
         enemyFactionId: 'dongjin',
-        enemyFactionName: '司马晋',
+        enemyFactionName: '东晋',
         enemyGeneralId: 'danyang_huanwen',
         enemyTroops: 20000,
         introLines: [
@@ -2557,7 +2517,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 116.8,
         myTroops: 16000,
         enemyFactionId: 'fushi',
-        enemyFactionName: '前秦',
+        enemyFactionName: '苻秦',
         enemyGeneralId: 'bfe3_88',
         enemyTroops: 20000,
         introLines: [
@@ -2581,7 +2541,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 118.44,
         myTroops: 20000,
         enemyFactionId: 'murong',   // 🔴 [2026-10-25 按史] 敌将档案势力对齐（旗号/军团/势力色随史）
-        enemyFactionName: '南燕',
+        enemyFactionName: '慕容燕',
         enemyGeneralId: 'bfe3_90',
         enemyTroops: 20000,
         introLines: [
@@ -2625,7 +2585,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 12.49,
         myTroops: 20000,
         enemyFactionId: 'luoma_diguo',
-        enemyFactionName: '西罗马帝国',
+        enemyFactionName: '罗马帝国',
         enemyGeneralId: 'bfe3_91',
         enemyTroops: 17500,
         introLines: [
@@ -2713,7 +2673,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 24.65,
         myTroops: 20000,
         enemyFactionId: 'baizanting',   // 🔴 [2026-10-25 按史] 敌将档案势力对齐（旗号/军团/势力色随史）
-        enemyFactionName: '东罗马帝国',
+        enemyFactionName: '拜占庭',
         enemyGeneralId: 'bfe3_92',
         enemyTroops: 17200,
         introLines: [
@@ -2735,7 +2695,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 62.19,
         myTroops: 20000,
         enemyFactionId: 'sashan',
-        enemyFactionName: '萨珊波斯',
+        enemyFactionName: '萨珊',
         enemyGeneralId: 'sashan_beilusi',   // 🔴 [2026-10-20 经典战规则] 萨珊王卑路斯一世（484 此役战死）
         enemyTroops: 20000,
         introLines: [
@@ -2824,8 +2784,8 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 49.38,
         targetLng: 3.32,
         myTroops: 20000,
-        enemyFactionId: 'luoma_diguo',
-        enemyFactionName: '罗马苏瓦松残余',
+        enemyFactionId: 'soissons',
+        enemyFactionName: '苏瓦松领',
         enemyGeneralId: 'luoma_xiageliwusi',   // 🔴 [2026-10-20 经典战规则] 罗马苏瓦松残部首领西阿格里乌斯
         enemyTroops: 20000,
         introLines: [
@@ -2894,7 +2854,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 114.49,
         myTroops: 15000,
         enemyFactionId: 'liuzhen',
-        enemyFactionName: '葛荣',
+        enemyFactionName: '六镇',
         enemyGeneralId: 'zhao_gerong',
         enemyTroops: 15000,
         introLines: [
@@ -2917,7 +2877,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 114.39,
         myTroops: 12000,
         enemyFactionId: 'erzhu',
-        enemyFactionName: '尔朱氏',
+        enemyFactionName: '尔朱契胡',
         enemyGeneralId: 'erzhu_erzhuzhao',   // 🔴 [2026-10-20 经典战规则] 韩陵山尔朱军主帅是尔朱兆（原势力误填商国）
         enemyTroops: 20000,
         introLines: [
@@ -2939,7 +2899,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 118.77,
         myTroops: 12000,
         enemyFactionId: 'gaoqi_d',
-        enemyFactionName: '北齐联军',
+        enemyFactionName: '高齐',
         enemyGeneralId: 'gaoqi_d_xiaogui',   // 🔴 [2026-10-20 经典战规则] 白下之战北齐主帅是萧轨（原势力误填南国）
         enemyTroops: 20000,
         introLines: [
@@ -2961,7 +2921,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 110.29,
         myTroops: 15000,
         enemyFactionId: 'gaoqi_d',
-        enemyFactionName: '东魏',
+        enemyFactionName: '高齐',
         enemyGeneralId: 'gaoqi_d_gaohuan',
         enemyTroops: 15000,
         introLines: [
@@ -2983,7 +2943,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 106.86,
         myTroops: 15000,
         enemyFactionId: 'gaoqi_d',
-        enemyFactionName: '东魏',
+        enemyFactionName: '高齐',
         enemyGeneralId: 'gaoqi_d_gaohuan',
         enemyTroops: 15000,
         introLines: [
@@ -3027,7 +2987,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 112.18,
         myTroops: 12000,
         enemyFactionId: 'yuwen',
-        enemyFactionName: '北周',
+        enemyFactionName: '宇文周',
         enemyGeneralId: 'yuwen_yuwenxian',   // 🔴 [2026-10-20 经典战规则] 570 轵关之战北周主帅是宇文宪
         enemyTroops: 20000,
         introLines: [
@@ -3095,7 +3055,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 55,
         myTroops: 13300,
         enemyFactionId: 'sashan',
-        enemyFactionName: '萨珊波斯',
+        enemyFactionName: '萨珊',
         enemyGeneralId: 'bfe_cb_sashan_1',   // 🔴 [2026-10-20 经典战规则] 596 吉兰会战对手是霍斯劳二世（维斯塔姆之乱）
         enemyTroops: 20000,
         introLines: [
@@ -3117,7 +3077,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 125.66,
         myTroops: 20000,
         enemyFactionId: 'sui',
-        enemyFactionName: '隋国',
+        enemyFactionName: '杨隋',
         enemyGeneralId: 'sui_yuwenshu',   // 🔴 [2026-10-20 经典战规则] 612 萨水隋军主帅宇文述（原势力误填乐浪）
         enemyTroops: 20000,
         introLines: [
@@ -3140,7 +3100,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         // 🔴 [2026-10-20 兵力规则] 李靖夜袭本为三千精骑，按「守方≤攻方×2」取 2 万，颉利牙帐 4 万＝2 倍
         myTroops: 20000,
         enemyFactionId: 'tujue',
-        enemyFactionName: '东突厥',
+        enemyFactionName: '突厥',
         enemyGeneralId: 'tujue_xielikehan',   // 🔴 [2026-10-20 经典战规则] 630 阴山夜袭对手是颉利可汗
         enemyTroops: 20000,
         introLines: [
@@ -3162,7 +3122,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 89.53,
         myTroops: 20000,
         enemyFactionId: 'gaochang',   // 🔴 [2026-10-25 按史] 敌将档案势力对齐（旗号/军团/势力色随史）
-        enemyFactionName: '高昌国',
+        enemyFactionName: '麴氏高昌',
         enemyGeneralId: 'bfe_quzhisheng',   // 🔴 [2026-10-25 按史] 640 唐军围高昌城时守方＝麴智盛（麴文泰已病死）
         enemyTroops: 12500,
         introLines: [
@@ -3184,7 +3144,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 102.5,
         myTroops: 17200,
         enemyFactionId: 'tujue',
-        enemyFactionName: '东突厥',
+        enemyFactionName: '突厥',
         enemyGeneralId: 'tujue_xielikehan',   // 🔴 [2026-10-20 经典战规则] 628 东突厥可汗即颉利（原势力误填仆骨）
         enemyTroops: 20000,
         introLines: [
@@ -3206,7 +3166,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 27.05,
         targetLng: 79.92,
         myTroops: 20000,
-        enemyFactionId: 'boluo',
+        enemyFactionId: 'gaoda',
         enemyFactionName: '高达王国',
         enemyGeneralId: 'gen_shashanka',
         enemyTroops: 20000,
@@ -3228,7 +3188,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 44.15,
         targetLng: 80.45,
         myTroops: 15000,
-        enemyFactionId: 'duolu',
+        enemyFactionId: 'xijue',
         enemyFactionName: '西突厥',
         enemyGeneralId: 'duolu_ashinahelu',
         enemyTroops: 15000,
@@ -3252,7 +3212,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 36.3094,
         myTroops: 12000,
         enemyFactionId: 'baizanting',   // 🔴 [2026-10-25 按史] 敌将档案势力对齐（旗号/军团/势力色随史）
-        enemyFactionName: '拜占庭帝国',
+        enemyFactionName: '拜占庭',
         enemyGeneralId: 'bfe_vahan',   // 🔴 [2026-10-25 按史] 636 雅穆克拜占庭主帅＝瓦汉（穆阿维叶是阿拉伯一方）
         enemyTroops: 20000,
         introLines: [
@@ -3300,7 +3260,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         myTroops: 20000,
         // 🔴 [2026-10-20 主人令「窦建德的夏，历史是怎么称呼的，就改为什么」] 窦建德 618 年称夏王、国号「夏」（《旧唐书》《新唐书》正史称呼；「大夏」为后世别称），故显示名用「夏」
         enemyFactionId: 'douxia',   // 🔴 [2026-10-25 按史] 敌将势力对齐
-        enemyFactionName: '夏',
+        enemyFactionName: '窦夏',
         enemyGeneralId: 'bfe_dou_jiande',   // 🔴 [2026-10-20 主人令] 621 虎牢关敌将＝夏王窦建德（该事件两边实名）
         enemyTroops: 20000,
         introLines: [
@@ -3322,7 +3282,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 38.53,
         myTroops: 17200,
         enemyFactionId: 'maidina',
-        enemyFactionName: '正统哈里发',
+        enemyFactionName: '正统哈里发国',
         enemyGeneralId: 'maidina_ali',   // 🔴 [2026-10-20 经典战规则] 657 隋芬之战穆阿维叶的对手是哈里发阿里（原势力误填叙利亚＝己方）
         enemyTroops: 20000,
         introLines: [
@@ -3422,7 +3382,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 5.8954,
         myTroops: 10000,
         enemyFactionId: 'awraba',
-        enemyFactionName: '柏柏尔联军',
+        enemyFactionName: '奥雷巴',
         enemyGeneralId: 'gen_kusaila',
         enemyTroops: 20000,
         introLines: [
@@ -3512,7 +3472,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 113.30,
         myTroops: 13300,
         enemyFactionId: 'tang',
-        enemyFactionName: '唐',
+        enemyFactionName: '李唐',
         enemyGeneralId: 'loufan_xuerengui',
         enemyTroops: 20000,
         introLines: [
@@ -3535,7 +3495,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: -6.28,
         myTroops: 15000,
         enemyFactionId: 'xigete',
-        enemyFactionName: '西哥特王国',
+        enemyFactionName: '西哥特',
         enemyGeneralId: 'xigete_roderic',   // 🔴 [2026-10-20 经典战规则] 711 瓜达莱特守方是西哥特末王罗德里克（原势力误填腓尼基）
         // 🔴 [2026-10-20 兵力规则] 史实西哥特 2.5–3 万，按「守方≤攻方×2」取 3 万（原 3.5 万＝2.33 倍）
         enemyTroops: 15000,
@@ -3670,7 +3630,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 74.31,
         myTroops: 10000,
         enemyFactionId: 'xiaobolu',
-        enemyFactionName: '小勃律国',
+        enemyFactionName: '勃律',
         enemyGeneralId: 'nandou_sushili',   // 🔴 [2026-10-20 经典战规则] 747 小勃律王苏失利（原势力误填石氏）
         enemyTroops: 10000,
         introLines: [
@@ -3718,7 +3678,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 106.5,
         myTroops: 20000,
         enemyFactionId: 'tujue',
-        enemyFactionName: '后突厥',
+        enemyFactionName: '突厥',
         enemyGeneralId: 'tujue_wusumishi',   // 🔴 [2026-10-20 经典战规则] 744 后突厥末代可汗乌苏米施
         enemyTroops: 17500,
         introLines: [
@@ -3924,7 +3884,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 79.92,
         myTroops: 20000,
         enemyFactionId: 'gurjara',
-        enemyFactionName: '瞿折罗-普腊蒂哈腊',
+        enemyFactionName: '瞿折罗',
         enemyGeneralId: 'gurjara_vatsaraja',   // 🔴 [2026-10-20 经典战规则] 790 曲女城争霸对手是瞿折罗王瓦萨拉贾（原势力误填戒日帝国）
         enemyTroops: 18000,
         introLines: [
@@ -3946,7 +3906,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 9.19,
         myTroops: 20000,
         enemyFactionId: 'lunbadi',
-        enemyFactionName: '伦巴第王国',
+        enemyFactionName: '伦巴第',
         enemyGeneralId: 'lunbadi_desiderius',   // 🔴 [2026-10-20 经典战规则] 773 帕维亚守方伦巴第王德西德里乌斯
         enemyTroops: 12500,
         introLines: [
@@ -3968,7 +3928,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 26.813148,
         myTroops: 14000,
         enemyFactionId: 'baizanting',
-        enemyFactionName: '拜占庭帝国',
+        enemyFactionName: '拜占庭',
         enemyGeneralId: 'baizanting_nikephoros_i',   // 🔴 [2026-10-20 经典战规则] 811 普利斯卡拜占庭皇帝尼基弗鲁斯一世（原势力误填多瑙保加＝己方）
         enemyTroops: 20000,
         introLines: [
@@ -3990,7 +3950,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 114.36,
         myTroops: 10000,
         enemyFactionId: 'huaixi',
-        enemyFactionName: '淮西镇',
+        enemyFactionName: '淮西',
         enemyGeneralId: 'bfe_wu_yuanji',
         enemyTroops: 10000,
         introLines: [
@@ -4012,7 +3972,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 86.47,
         myTroops: 20000,
         enemyFactionId: 'gurjara',
-        enemyFactionName: '瞿折罗-普腊蒂哈腊',
+        enemyFactionName: '瞿折罗',
         enemyGeneralId: 'gurjara_nagabhata_ii',   // 🔴 [2026-10-20 经典战规则] 820 曲女城北伐对手是瞿折罗王那加巴塔二世
         enemyTroops: 20000,
         introLines: [
@@ -4038,7 +3998,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 102.631531,
         myTroops: 20000,
         enemyFactionId: 'huihu',
-        enemyFactionName: '回鹘汗国',
+        enemyFactionName: '回鹘',
         enemyGeneralId: 'huihu_wusa',   // 🔴 [2026-10-20 经典战规则] 840 回鹘末代可汗㕎馺
         enemyTroops: 17200,
         introLines: [
@@ -4085,7 +4045,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 17.25,
         myTroops: 14300,
         enemyFactionId: 'falanji',
-        enemyFactionName: '东法兰克王国',
+        enemyFactionName: '法兰克',
         enemyGeneralId: 'falanji_kalman',   // 🔴 [2026-10-20 经典战规则] 871 攻摩拉维亚的东法兰克主帅卡洛曼
         enemyTroops: 20000,
         introLines: [
@@ -4109,7 +4069,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: -1.31,
         myTroops: 15000,
         enemyFactionId: 'danmai',
-        enemyFactionName: '维京丹麦军',
+        enemyFactionName: '丹麦',
         enemyGeneralId: 'danmai_guthrum',   // 🔴 [2026-10-20 经典战规则] 878 埃丁顿对手是丹麦维京首领古思伦（原势力误填英格兰＝己方）
         enemyTroops: 20000,
         introLines: [
@@ -4131,7 +4091,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 67.08252,
         myTroops: 20000,
         enemyFactionId: 'xisi',
-        enemyFactionName: '锡斯坦',
+        enemyFactionName: '萨法尔',
         enemyGeneralId: 'xisi_amr',   // 🔴 [2026-10-20 经典战规则] 900 巴尔赫萨法尔主帅阿姆尔（原势力误填贵霜）
         enemyTroops: 20000,
         introLines: [
@@ -4175,7 +4135,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 119.13,
         myTroops: 12000,
         enemyFactionId: 'hou_liang',
-        enemyFactionName: '朱温汴军',
+        enemyFactionName: '朱梁',
         enemyGeneralId: 'dang_d_pangshigu',   // 🔴 [2026-10-20 经典战规则] 897 清口朱温军主帅庞师古（原势力误填泗州）
         enemyTroops: 20000,
         introLines: [
@@ -4265,7 +4225,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 27.915,
         myTroops: 16000,
         enemyFactionId: 'baizanting',
-        enemyFactionName: '拜占庭帝国',
+        enemyFactionName: '拜占庭',
         enemyGeneralId: 'bfe_leo_phokas',   // 🔴 [2026-10-25 按史] 917 阿海洛斯拜占庭野战军＝老利奥福卡斯（罗曼努斯在舰队）
         enemyTroops: 20000,
         introLines: [
@@ -4309,7 +4269,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 129.295349,
         myTroops: 20000,
         enemyFactionId: 'bohai',
-        enemyFactionName: '渤海国',
+        enemyFactionName: '渤海',
         enemyGeneralId: 'bohai_dayinzhuan',   // 🔴 [2026-10-20 经典战规则] 926 渤海末王大諲撰
         enemyTroops: 20000,
         introLines: [
@@ -4332,7 +4292,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: -4.83,
         myTroops: 20000,
         enemyFactionId: 'leangongguo',
-        enemyFactionName: '莱昂王国',
+        enemyFactionName: '莱昂',
         enemyGeneralId: 'gen_ramiro_ii',
         enemyTroops: 18000,
         introLines: [
@@ -4354,7 +4314,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 10.89,
         myTroops: 15000,
         enemyFactionId: 'mazhaer',   // 🔴 [2026-10-25 按史] 敌将档案势力对齐（旗号/军团/势力色随史）
-        enemyFactionName: '马扎尔游牧同盟',
+        enemyFactionName: '匈牙利',
         battleMonth: 8,
         enemyGeneralId: 'bfe_bulcsu',   // 🔴 [2026-10-25 按史] 955 莱希河马扎尔军主将＝布尔丘（乌尔里希是奥托一方的奥格斯堡主教）
         enemyTroops: 15000,
@@ -4377,12 +4337,12 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 113.008118,
         myTroops: 13300,
         enemyFactionId: 'hou_han',   // 🔴 [2026-10-25 按史] 敌将档案势力对齐（旗号/军团/势力色随史）
-        enemyFactionName: '北汉契丹联军',
+        enemyFactionName: '沙陀汉',
         enemyGeneralId: 'xin_liuchong',   // 🔴 [2026-10-20 经典战规则] 954 高平之战北汉主刘崇
         enemyTroops: 20000,
         introLines: [
             { speaker: 'general', text: '樊爱能何徽临阵脱逃，朕御驾亲临岂能苟且偷生！主辱臣死正在今日，壮士，随朕拔剑策马直冲刘崇中军，誓死破敌！' },
-            { speaker: 'player', text: '愿随柴荣将军共守高平之战，大破北汉契丹联军敌军！' },
+            { speaker: 'player', text: '愿随柴荣将军共守高平之战，大破沙陀汉军！' },
         ],
     },
 
@@ -4399,7 +4359,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 27.26,
         myTroops: 17800,
         enemyFactionId: 'luosi',
-        enemyFactionName: '基辅罗斯',
+        enemyFactionName: '罗斯',
         battleMonth: 7,
         enemyGeneralId: 'xiadunhe_sviatoslav',
         enemyTroops: 20000,
@@ -4445,7 +4405,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         // 🔴 [2026-10-20 兵力规则] 宋军号称三十万，按「守方≤攻方×2」把辽军取 4 万
         myTroops: 16000,
         enemyFactionId: 'song',
-        enemyFactionName: '北宋',
+        enemyFactionName: '赵宋',
         enemyGeneralId: 'song_zhaoguangyi',   // 🔴 [2026-10-20 经典战规则] 979 高梁河宋军主帅是宋太宗赵光义（原势力误填大明）
         enemyTroops: 20000,
         introLines: [
@@ -4467,7 +4427,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 112.87,
         myTroops: 10000,
         enemyFactionId: 'liao_d',
-        enemyFactionName: '辽国',
+        enemyFactionName: '契丹辽',
         enemyGeneralId: 'liao_d_xiaoduli',   // 🔴 [2026-10-20 经典战规则] 980 雁门关辽军主帅萧咄李（被杨业阵斩）
         enemyTroops: 10000,
         introLines: [
@@ -4514,7 +4474,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 80.3956,
         myTroops: 20000,
         enemyFactionId: 'sengjialuo',
-        enemyFactionName: '僧伽罗王国',
+        enemyFactionName: '僧伽罗',
         enemyGeneralId: 'sengjialuo_mahinda_v',   // 🔴 [2026-10-20 经典战规则] 993 僧伽罗王摩哂陀五世
         enemyTroops: 15600,
         introLines: [
@@ -4536,7 +4496,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 125.66,
         myTroops: 20000,
         enemyFactionId: 'liao_d',
-        enemyFactionName: '辽国',
+        enemyFactionName: '契丹辽',
         enemyGeneralId: 'liao_d_xiaopaiya',   // 🔴 [2026-10-20 经典战规则] 1019 龟州辽军主帅萧排押
         enemyTroops: 20000,
         introLines: [
@@ -4558,7 +4518,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 110.15,
         myTroops: 20000,
         enemyFactionId: 'liao_d',
-        enemyFactionName: '辽国',
+        enemyFactionName: '契丹辽',
         enemyGeneralId: 'liao_d_handewei',   // 🔴 [2026-10-20 经典战规则] 995 子河汊辽军主帅韩德威
         enemyTroops: 20000,
         introLines: [
@@ -4602,7 +4562,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 106.295471,
         myTroops: 20000,
         enemyFactionId: 'song',
-        enemyFactionName: '北宋',
+        enemyFactionName: '赵宋',
         enemyGeneralId: 'song_peiji',   // 🔴 [2026-10-20 主人令] 1002 灵州守将裴济（据点武将+剧本敌将，双身份）
         enemyTroops: 17100,
         introLines: [
@@ -4624,7 +4584,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 14.43,
         myTroops: 14300,
         enemyFactionId: 'wende',
-        enemyFactionName: '神圣罗马帝国',
+        enemyFactionName: '萨克森',
         enemyGeneralId: 'pelianci_hengli2',
         enemyTroops: 20000,
         introLines: [
@@ -4646,7 +4606,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 70.4014,
         myTroops: 20000,
         enemyFactionId: 'suomunate',
-        enemyFactionName: '拉其普特联军',
+        enemyFactionName: '索兰基',
         enemyGeneralId: 'suomunate_bhima_i',   // 🔴 [2026-10-20 经典战规则] 1026 索姆纳特守方是索兰基王毗摩一世
         enemyTroops: 20000,
         introLines: [
@@ -4672,7 +4632,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         // 🔴 [2026-10-20 兵力规则] 伽色尼号称五万，按「守方≤攻方×2」把塞尔柱取 2.5 万
         myTroops: 20000,
         enemyFactionId: 'jiazini',
-        enemyFactionName: '伽色尼帝国',
+        enemyFactionName: '伽色尼',
         enemyGeneralId: 'jiazini_masud',   // 🔴 [2026-10-20 经典战规则] 1040 丹丹纳坎伽色尼苏丹马斯乌德（原势力误填塞尔柱＝己方）
         enemyTroops: 20000,
         introLines: [
@@ -4694,7 +4654,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 106.32019,
         myTroops: 20000,
         enemyFactionId: 'song',
-        enemyFactionName: '北宋',
+        enemyFactionName: '赵宋',
         enemyGeneralId: 'song_renfu',   // 🔴 [2026-10-20 经典战规则] 1041 好水川宋军主帅任福
         enemyTroops: 15600,
         introLines: [
@@ -4716,7 +4676,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 109.48,
         myTroops: 20000,
         enemyFactionId: 'song',
-        enemyFactionName: '北宋',
+        enemyFactionName: '赵宋',
         enemyGeneralId: 'bfe_liuping',   // 🔴 [2026-10-25 按史] 1040 三川口宋军主将＝刘平（狄青时为延州小校）
         enemyTroops: 12000,
         introLines: [
@@ -4783,7 +4743,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 97.6333,
         myTroops: 20000,
         enemyFactionId: 'mon',
-        enemyFactionName: '直通孟族王国',
+        enemyFactionName: '孟族',
         enemyGeneralId: 'mon_monuhe',
         enemyTroops: 15000,
         introLines: [
@@ -4805,7 +4765,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 15.65,
         myTroops: 12000,
         enemyFactionId: 'jiaohuangguo',   // 🔴 [2026-10-25 按史] 敌将势力对齐
-        enemyFactionName: '教皇教宗国神圣联军',
+        enemyFactionName: '教皇国',
         enemyGeneralId: 'luoma_diguo_leo_ix',   // 🔴 [2026-10-20 经典战规则] 1053 奇维塔特教皇联军主帅利奥九世
         enemyTroops: 20000,
         introLines: [
@@ -4827,7 +4787,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 108.31,
         myTroops: 20000,
         enemyFactionId: 'song',   // 🔴 [2026-10-25 按史] 敌将档案势力对齐（旗号/军团/势力色随史）
-        enemyFactionName: '北宋',
+        enemyFactionName: '赵宋',
         battleMonth: 5,
         enemyGeneralId: 'bfe_chengong',   // 🔴 [2026-10-25 按史] 1052 守邕州＝知州陈珙（黄师宓是侬智高自己的谋主）
         enemyTroops: 15000,
@@ -4902,7 +4862,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 124.6591,
         myTroops: 20000,
         enemyFactionId: 'liao_d',
-        enemyFactionName: '辽国',
+        enemyFactionName: '契丹辽',
         battleMonth: 12,
         enemyGeneralId: 'liao_d_tianzuodi',   // 🔴 [2026-10-20 经典战规则] 1115 护步达冈辽军由天祚帝亲征
         // 🔴 [2026-10-20 兵力规则] 辽军号称十万，按「守方≤攻方×2」取 4 万（女真 2 万）
@@ -4927,7 +4887,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 109.11,
         myTroops: 16000,
         enemyFactionId: 'song',
-        enemyFactionName: '南宋',
+        enemyFactionName: '赵宋',
         enemyGeneralId: 'song_zhangjun',   // 🔴 [2026-10-20 经典战规则] 1130 富平宋军五路主帅张浚
         // 🔴 [2026-10-20 兵力规则] 宋军号称数十万，按「守方≤攻方×2」取 8 万（金军 4 万）
         enemyTroops: 20000,
@@ -4949,8 +4909,8 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 40.65,
         targetLng: 35.83,
         myTroops: 12500,
-        enemyFactionId: 'lunbadi',
-        enemyFactionName: '伦巴第十字军',
+        enemyFactionId: 'gaolu',
+        enemyFactionName: '法兰西',
         enemyGeneralId: 'gen_raymond_iv',
         enemyTroops: 20000,
         introLines: [
@@ -4972,7 +4932,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 112.55,
         myTroops: 20000,
         enemyFactionId: 'song',
-        enemyFactionName: '北宋',
+        enemyFactionName: '赵宋',
         enemyGeneralId: 'song_wangbing',   // 🔴 [2026-10-20 经典战规则] 1126 太原守将王禀
         enemyTroops: 16000,
         introLines: [
@@ -5040,7 +5000,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 118.77,
         myTroops: 10000,
         enemyFactionId: 'dajin',
-        enemyFactionName: '大金',
+        enemyFactionName: '女真金',
         enemyGeneralId: 'jurchen_wanyanzongbi',
         enemyTroops: 20000,
         introLines: [
@@ -5062,7 +5022,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 106.95,
         myTroops: 15000,
         enemyFactionId: 'dajin',
-        enemyFactionName: '大金',
+        enemyFactionName: '女真金',
         enemyGeneralId: 'jurchen_wanyanzongbi',
         enemyTroops: 15000,
         introLines: [
@@ -5084,7 +5044,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 115.81,
         myTroops: 20000,
         enemyFactionId: 'dajin',
-        enemyFactionName: '大金',
+        enemyFactionName: '女真金',
         enemyGeneralId: 'jurchen_wanyanzongbi',
         enemyTroops: 20000,
         introLines: [
@@ -5108,7 +5068,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 32.64,
         myTroops: 12000,
         enemyFactionId: 'yelusalengwg',
-        enemyFactionName: '法兰克十字军',
+        enemyFactionName: '耶路撒冷王国',
         enemyGeneralId: 'yelusalengwg_amalric',   // 🔴 [2026-10-20 经典战规则] 1167 巴班之战十字军主帅耶路撒冷王阿马尔里克
         enemyTroops: 20000,
         introLines: [
@@ -5130,7 +5090,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 114.03,
         myTroops: 20000,
         enemyFactionId: 'dajin',
-        enemyFactionName: '大金',
+        enemyFactionName: '女真金',
         enemyGeneralId: 'jurchen_wanyanzongbi',
         enemyTroops: 20000,
         introLines: [
@@ -5152,7 +5112,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 28.97,
         myTroops: 15000,
         enemyFactionId: 'baizanting',
-        enemyFactionName: '拜占庭帝国',
+        enemyFactionName: '拜占庭',
         enemyGeneralId: 'baizanting_alexios_v',   // 🔴 [2026-10-20 经典战规则] 1204 君士坦丁堡拜占庭末帝阿莱克修斯五世
         enemyTroops: 20000,
         introLines: [
@@ -5199,7 +5159,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 103.87,
         myTroops: 17100,
         enemyFactionId: 'champa',
-        enemyFactionName: '占婆王国',
+        enemyFactionName: '占婆',
         enemyGeneralId: 'champa_jaya_indravarman_iv',   // 🔴 [2026-10-20 经典战规则] 1181 洞里萨湖占婆王阇耶因陀罗跋摩四世
         enemyTroops: 20000,
         introLines: [
@@ -5221,7 +5181,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 13.55,
         myTroops: 13300,
         enemyFactionId: 'pomeilaniya',
-        enemyFactionName: '波美拉尼亚公国',
+        enemyFactionName: '波美拉尼亚',
         enemyGeneralId: 'bfe_bogislaw_i',   // 🔴 [2026-10-25 按史] 1184 亚斯蒙德＝波美拉尼亚公爵博吉斯拉夫一世（1454 那位是另一人）
         enemyTroops: 20000,
         introLines: [
@@ -5289,7 +5249,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 138.38,
         myTroops: 16700,
         enemyFactionId: 'heishi',
-        enemyFactionName: '平家',
+        enemyFactionName: '平氏',
         battleMonth: 10,
         enemyGeneralId: 'bfe_cb_heishi_1',   // 🔴 [2026-10-20 经典战规则] 1180 富士川平家总帅平宗盛
         enemyTroops: 20000,
@@ -5312,7 +5272,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 25.65,
         myTroops: 11400,
         enemyFactionId: 'baizanting',
-        enemyFactionName: '拜占庭帝国',
+        enemyFactionName: '拜占庭',
         enemyGeneralId: 'baizanting_isaac_ii',   // 🔴 [2026-10-20 经典战规则] 1190 特里亚夫纳拜占庭皇帝伊萨克二世
         enemyTroops: 20000,
         introLines: [
@@ -5334,7 +5294,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 130.93,
         myTroops: 16000,
         enemyFactionId: 'heishi',
-        enemyFactionName: '平家',
+        enemyFactionName: '平氏',
         battleMonth: 3,
         enemyGeneralId: 'taira_pingzhisheng',
         enemyTroops: 20000,
@@ -5357,7 +5317,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: -4.02,
         myTroops: 20000,
         enemyFactionId: 'kasidiliya',
-        enemyFactionName: '卡斯蒂利亚王国',
+        enemyFactionName: '卡斯蒂利亚',
         enemyGeneralId: 'kasidiliya_afangsuoba',   // 🔴 [2026-10-20 经典战规则] 1195 阿拉科斯卡斯蒂利亚王阿方索八世
         enemyTroops: 17500,
         introLines: [
@@ -5402,7 +5362,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 114.7,
         myTroops: 12000,
         enemyFactionId: 'dajin',
-        enemyFactionName: '大金',
+        enemyFactionName: '女真金',
         enemyGeneralId: 'dajin_wanyanchengyu',   // 🔴 [2026-10-20 经典战规则] 1211 野狐岭金军主帅完颜承裕
         enemyTroops: 20000,
         introLines: [
@@ -5456,7 +5416,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         myTroops: 20000,
         enemyFactionId: 'latin_empire',
         enemyFactionName: '拉丁帝国',
-        enemyGeneralId: 'aosiruowen_baodewen',   // 🔴 [2026-10-20 经典战规则] 1205 阿德里安堡拉丁帝国皇帝鲍德温一世
+        enemyGeneralId: 'falanji_baodewen',   // 🔴 [2026-10-20 经典战规则] 1205 阿德里安堡拉丁帝国皇帝鲍德温一世
         enemyTroops: 16700,
         introLines: [
             { speaker: 'general', text: '拉丁十字军骄横跋扈，妄图把保加利亚变为领地！库曼骑兵已诱敌深入，保加利亚勇士，随罗马杀手设伏生擒其皇帝！' },
@@ -5477,7 +5437,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 71.469,
         myTroops: 16700,
         enemyFactionId: 'menggu_d',   // 🔴 [2026-10-25 按史] 敌将档案势力对齐（旗号/军团/势力色随史）
-        enemyFactionName: '察合台蒙古军',
+        enemyFactionName: '蒙古',
         enemyGeneralId: 'bfe_cb_menggu_d_1',   // 🔴 [2026-10-25 按史] 1221 攻乌奇＝察合台、窝阔台所部（帖木儿灭里是花剌子模守将）
         enemyTroops: 20000,
         introLines: [
@@ -5504,7 +5464,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: -7.85,
         myTroops: 16000,
         enemyFactionId: 'suosuo',
-        enemyFactionName: '苏索王国',
+        enemyFactionName: '索索',
         enemyGeneralId: 'gen_sumanguru',
         enemyTroops: 20000,
         introLines: [
@@ -5526,7 +5486,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 113.74,
         myTroops: 16000,
         enemyFactionId: 'dajin',
-        enemyFactionName: '大金',
+        enemyFactionName: '女真金',
         enemyGeneralId: 'dajin_wanyanheda',   // 🔴 [2026-10-20 经典战规则] 1232 金军三峰山主帅完颜合达
         // 🔴 [2026-10-20 兵力规则] 金军号称十五万，按「守方≤攻方×2」取 8 万（拖雷 4 万）
         enemyTroops: 20000,
@@ -5550,8 +5510,8 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 45.46,
         targetLng: 9.19,
         myTroops: 16700,
-        enemyFactionId: 'lunbadi',
-        enemyFactionName: '伦巴第同盟',
+        enemyFactionId: 'lombard_league',
+        enemyFactionName: '伦巴第联盟',
         enemyGeneralId: 'gen_pietro_tiepolo',
         enemyTroops: 20000,
         introLines: [
@@ -5573,7 +5533,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 112.12,
         myTroops: 17500,
         enemyFactionId: 'menggu_d',   // 🔴 [2026-10-25 按史] 敌将档案势力对齐（旗号/军团/势力色随史）
-        enemyFactionName: '蒙古仆从军',
+        enemyFactionName: '蒙古',
         enemyGeneralId: 'bfe_youxian',   // 🔴 [2026-10-25 按史] 1239 襄阳守将＝游显（吕文焕 1225 年生，此年 14 岁）
         enemyTroops: 20000,
         introLines: [
@@ -5595,7 +5555,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 106.3,
         myTroops: 20000,
         enemyFactionId: 'menggu_d',
-        enemyFactionName: '蒙古帝国',
+        enemyFactionName: '蒙古',
         enemyGeneralId: 'menggu_d_mongke',   // 🔴 [2026-10-20 经典战规则] 1259 钓鱼城蒙古大汗蒙哥
         enemyTroops: 20000,
         introLines: [
@@ -5620,7 +5580,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 20.15,
         myTroops: 20000,
         enemyFactionId: 'mazhaer',
-        enemyFactionName: '匈牙利王国',
+        enemyFactionName: '匈牙利',
         enemyGeneralId: 'mazhaer_bela_iv',   // 🔴 [2026-10-20 经典战规则] 1241 赛约河匈牙利王贝拉四世
         enemyTroops: 20000,
         introLines: [
@@ -5642,7 +5602,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 2.17,
         myTroops: 16000,
         enemyFactionId: 'muwaxide',
-        enemyFactionName: '摩尔人总督',
+        enemyFactionName: '穆瓦希德',
         enemyGeneralId: 'gen_abu_yahya',
         enemyTroops: 20000,
         introLines: [
@@ -5664,7 +5624,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 112.12,
         myTroops: 20000,
         enemyFactionId: 'song',
-        enemyFactionName: '南宋',
+        enemyFactionName: '赵宋',
         enemyGeneralId: 'xiangzhou_lvwenhuan',
         enemyTroops: 20000,
         introLines: [
@@ -5686,7 +5646,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 44.37,
         myTroops: 20000,
         enemyFactionId: 'abasi',
-        enemyFactionName: '阿拔斯哈里发国',
+        enemyFactionName: '阿拔斯',
         enemyGeneralId: 'abasi_mustasim',   // 🔴 [2026-10-20 经典战规则] 1258 阿拔斯末代哈里发穆斯塔西姆
         enemyTroops: 20000,
         introLines: [
@@ -5734,7 +5694,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 14.26,
         myTroops: 16700,
         enemyFactionId: 'xixiliwangguo',
-        enemyFactionName: '霍亨斯陶芬西西里',
+        enemyFactionName: '西西里',
         enemyGeneralId: 'hre_manfred',   // 🔴 [2026-10-20 经典战规则] 1266 贝内文托霍亨斯陶芬曼弗雷德
         enemyTroops: 20000,
         introLines: [
@@ -5756,7 +5716,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 105.85,
         myTroops: 16000,
         enemyFactionId: 'yuan_d',   // 🔴 [2026-10-25 按史] 敌将档案势力对齐（旗号/军团/势力色随史）
-        enemyFactionName: '大元',
+        enemyFactionName: '蒙元',
         enemyGeneralId: 'bfe_umar',   // 🔴 [2026-10-25 按史] 1288 白藤江元水军＝乌马儿（忽必烈在大都）
         enemyTroops: 20000,
         introLines: [
@@ -5778,7 +5738,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 119.42,
         myTroops: 20000,
         enemyFactionId: 'song',
-        enemyFactionName: '南宋',
+        enemyFactionName: '赵宋',
         battleMonth: 7,
         enemyGeneralId: 'luoping_zhangshijie',
         enemyTroops: 20000,
@@ -5805,7 +5765,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: -3.18,
         myTroops: 20000,
         enemyFactionId: 'scotland',
-        enemyFactionName: '苏格兰王国',
+        enemyFactionName: '苏格兰',
         enemyGeneralId: 'gen_william_wallace',
         enemyTroops: 10000,
         introLines: [
@@ -5876,7 +5836,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: -3.18,
         myTroops: 15000,
         enemyFactionId: 'yinggelan',
-        enemyFactionName: '英格兰王国',
+        enemyFactionName: '英格兰',
         enemyGeneralId: 'yinggelan_warenne',   // 🔴 [2026-10-20 经典战规则] 1297 斯特灵桥英格兰统帅瓦伦
         enemyTroops: 15000,
         introLines: [
@@ -5898,7 +5858,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 25.618,
         myTroops: 15000,
         enemyFactionId: 'mazhaer',
-        enemyFactionName: '匈牙利王国',
+        enemyFactionName: '匈牙利',
         enemyGeneralId: 'mazhaer_charles_i',   // 🔴 [2026-10-20 经典战规则] 1330 波萨达匈牙利王查理一世
         enemyTroops: 15000,
         introLines: [
@@ -5921,8 +5881,8 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 39.9,
         targetLng: 116.66,
         myTroops: 13300,
-        enemyFactionId: 'yuan_d',   // 🔴 [2026-11-04 主人令「按历史修复」] 上都朝廷并入大元：两都之战是元朝内战，按「史实内战双方可同属一个势力」写 yuan_d（不再单立 shangdu）
-        enemyFactionName: '上都倒剌沙军',
+        enemyFactionId: 'shangdu_jun',   // 🔴 [2026-11-04 主人令「按历史修复」] 上都朝廷并入大元：两都之战是元朝内战，按「史实内战双方可同属一个势力」写 yuan_d（不再单立 shangdu）
+        enemyFactionName: '上都军',
         enemyGeneralId: 'yuan_d_daulashah',   // 🔴 [2026-10-20 经典战规则] 1328 两都之战元上都派倒剌沙
         enemyTroops: 20000,
         introLines: [
@@ -5994,7 +5954,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 134.6939,
         myTroops: 20000,
         enemyFactionId: 'nanchou',
-        enemyFactionName: '大觉寺统',
+        enemyFactionName: '日本南朝',
         battleMonth: 7,
         enemyGeneralId: 'yamato_nanmuzhengcheng',
         enemyTroops: 10000,
@@ -6068,7 +6028,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 119.42,
         myTroops: 20000,
         enemyFactionId: 'yuan_d',
-        enemyFactionName: '大元',
+        enemyFactionName: '蒙元',
         enemyGeneralId: 'yuan_d_tuotuo',   // 🔴 [2026-10-20 经典战规则] 1354 高邮元军主帅脱脱
         enemyTroops: 20000,
         introLines: [
@@ -6090,7 +6050,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 116.66,
         myTroops: 12000,
         enemyFactionId: 'xushouhui',
-        enemyFactionName: '大汉国',
+        enemyFactionName: '陈汉',
         enemyGeneralId: 'gen_chen_youliang',
         enemyTroops: 20000,
         introLines: [
@@ -6112,7 +6072,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 106.7,
         myTroops: 20000,
         enemyFactionId: 'ming_d',
-        enemyFactionName: '大明',
+        enemyFactionName: '朱明',
         enemyGeneralId: 'xuan_xuda',
         enemyTroops: 20000,
         introLines: [
@@ -6134,7 +6094,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 1.517,
         myTroops: 15000,
         enemyFactionId: 'gaolu',
-        enemyFactionName: '法兰西王国',
+        enemyFactionName: '法兰西',
         enemyGeneralId: 'gaolu_john_ii',   // 🔴 [2026-10-20 经典战规则] 1356 普瓦捷法兰西王约翰二世
         enemyTroops: 15000,
         introLines: [
@@ -6157,7 +6117,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 118.47,
         myTroops: 15000,
         enemyFactionId: 'yuan_d',
-        enemyFactionName: '大元',
+        enemyFactionName: '蒙元',
         enemyGeneralId: 'yuan_d_manzihaiya',   // 🔴 [2026-10-20 经典战规则] 1355 采石矶元将蛮子海牙
         enemyTroops: 15000,
         introLines: [
@@ -6179,7 +6139,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 26.5591,
         myTroops: 15000,
         enemyFactionId: 'saierweiya',
-        enemyFactionName: '塞尔维亚巴尔干联军',
+        enemyFactionName: '塞尔维亚',
         enemyGeneralId: 'gen_vukasin',
         enemyTroops: 15000,
         introLines: [
@@ -6202,7 +6162,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 112.55,
         myTroops: 20000,
         enemyFactionId: 'yuan_d',
-        enemyFactionName: '北元',
+        enemyFactionName: '蒙元',
         enemyGeneralId: 'da_yuan_kuokuotiemuer',
         enemyTroops: 20000,
         introLines: [
@@ -6226,7 +6186,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 127.56167,
         myTroops: 16700,
         enemyFactionId: 'haikou',   // 🔴 [2026-11-09 主人令「可以继续用海贼倭寇。这种势力统一就行，旗号用倭」] 1380 荒山之战倭寇并入统一势力海贼倭寇（旗号倭）；阿只拔都 1380 落该势力城堡段，军团/兵种按城堡时代
-        enemyFactionName: '日本倭寇联军',
+        enemyFactionName: '海贼倭寇',
         enemyGeneralId: 'bfe_ajibaldo',
         enemyTroops: 20000,
         introLines: [
@@ -6249,7 +6209,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 32.8547,
         myTroops: 20000,
         enemyFactionId: 'osman',
-        enemyFactionName: '奥斯曼帝国',
+        enemyFactionName: '奥斯曼',
         enemyGeneralId: 'gen_bayezid_i',
         enemyTroops: 17600,
         introLines: [
@@ -6271,7 +6231,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 115.88,
         myTroops: 12000,
         enemyFactionId: 'xushouhui',
-        enemyFactionName: '大汉国',
+        enemyFactionName: '陈汉',
         enemyGeneralId: 'gen_chen_youliang',
         enemyTroops: 20000,
         introLines: [
@@ -6293,7 +6253,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 117.78717,
         myTroops: 15200,
         enemyFactionId: 'yuan_d',
-        enemyFactionName: '北元',
+        enemyFactionName: '蒙元',
         enemyGeneralId: 'gen_toghus_temur',
         enemyTroops: 20000,
         introLines: [
@@ -6315,7 +6275,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 100.509,
         myTroops: 12000,
         enemyFactionId: 'luchuan',
-        enemyFactionName: '麓川王国',
+        enemyFactionName: '麓川',
         enemyGeneralId: 'gen_si_lunfa',
         enemyTroops: 20000,
         introLines: [
@@ -6403,7 +6363,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: -9.13,
         myTroops: 15000,
         enemyFactionId: 'kasidiliya',
-        enemyFactionName: '卡斯蒂利亚王国',
+        enemyFactionName: '卡斯蒂利亚',
         enemyGeneralId: 'gen_juan_i_castile',
         enemyTroops: 15000,
         introLines: [
@@ -6425,7 +6385,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 107.25,
         myTroops: 20000,
         enemyFactionId: 'oirat_ming',
-        enemyFactionName: '瓦剌',
+        enemyFactionName: '卫拉特',
         enemyGeneralId: 'wala_mahamu',
         enemyTroops: 12000,
         introLines: [
@@ -6471,7 +6431,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 105.672,
         myTroops: 20000,
         enemyFactionId: 'ming_d',
-        enemyFactionName: '大明',
+        enemyFactionName: '朱明',
         enemyGeneralId: 'gen_wang_tong',
         enemyTroops: 20000,
         introLines: [
@@ -6493,7 +6453,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 2.142,
         myTroops: 12000,
         enemyFactionId: 'gaolu',
-        enemyFactionName: '法兰西王国',
+        enemyFactionName: '法兰西',
         enemyGeneralId: 'gen_boucicaut',
         enemyTroops: 12000,
         introLines: [
@@ -6559,7 +6519,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 116.41,
         myTroops: 15200,
         enemyFactionId: 'oirat_ming',
-        enemyFactionName: '瓦剌蒙古',
+        enemyFactionName: '卫拉特',
         enemyGeneralId: 'wala_yexian',
         enemyTroops: 20000,
         introLines: [
@@ -6581,7 +6541,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 20.45,
         myTroops: 12000,
         enemyFactionId: 'osman',
-        enemyFactionName: '奥斯曼帝国',
+        enemyFactionName: '奥斯曼',
         enemyGeneralId: 'osman_mehmed_ii',
         enemyTroops: 20000,
         introLines: [
@@ -6603,7 +6563,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 116.06,
         myTroops: 16000,
         enemyFactionId: 'ming_d',
-        enemyFactionName: '大明',
+        enemyFactionName: '朱明',
         enemyGeneralId: 'bfe_cb_ming_d_1',
         enemyTroops: 20000,
         introLines: [
@@ -6625,7 +6585,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 1.517,
         myTroops: 12000,
         enemyFactionId: 'yinggelan',
-        enemyFactionName: '英格兰王国',
+        enemyFactionName: '英格兰',
         battleMonth: 5,
         enemyGeneralId: 'gen_suffolk',
         enemyTroops: 18000,
@@ -6648,7 +6608,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 107.45,
         myTroops: 13300,
         enemyFactionId: 'dada_ming',
-        enemyFactionName: '鞑靼蒙古',
+        enemyFactionName: '鞑靼',
         enemyGeneralId: 'gen_beg_arslan',
         enemyTroops: 20000,
         introLines: [
@@ -6670,7 +6630,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 25.458,
         myTroops: 15000,
         enemyFactionId: 'osman',
-        enemyFactionName: '奥斯曼帝国',
+        enemyFactionName: '奥斯曼',
         enemyGeneralId: 'osman_mehmed_ii',
         enemyTroops: 15000,
         introLines: [
@@ -6692,7 +6652,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 28.97,
         myTroops: 20000,
         enemyFactionId: 'baizanting',
-        enemyFactionName: '拜占庭帝国',
+        enemyFactionName: '拜占庭',
         enemyGeneralId: 'gen_constantine_xi',
         enemyTroops: 10000,
         introLines: [
@@ -6714,7 +6674,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 2.35,
         myTroops: 16000,
         enemyFactionId: 'gaolu',
-        enemyFactionName: '法兰西王国',
+        enemyFactionName: '法兰西',
         enemyGeneralId: 'gen_louis_xi',
         enemyTroops: 20000,
         introLines: [
@@ -6736,7 +6696,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 27.733,
         myTroops: 16000,
         enemyFactionId: 'osman',
-        enemyFactionName: '奥斯曼帝国',
+        enemyFactionName: '奥斯曼',
         enemyGeneralId: 'bfe_suleiman_pasha',   // 🔴 [2026-10-25 按史] 1475 瓦斯卢伊奥斯曼军＝哈德姆·苏莱曼帕夏（穆罕默德二世未亲征）
         enemyTroops: 20000,
         introLines: [
@@ -6758,7 +6718,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: -79.07,
         myTroops: 20000,
         enemyFactionId: 'qimu',
-        enemyFactionName: '奇穆帝国',
+        enemyFactionName: '奇穆',
         enemyGeneralId: 'gen_minchancaman',
         enemyTroops: 17500,
         introLines: [
@@ -6780,7 +6740,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 16.37,
         myTroops: 20000,
         enemyFactionId: 'habusibao',
-        enemyFactionName: '哈布斯堡神圣罗马',
+        enemyFactionName: '哈布斯堡',
         enemyGeneralId: 'bfe_frederick_iii',   // 🔴 [2026-10-25 按史] 1485 维也纳守方＝皇帝腓特烈三世（马克西米连在尼德兰）
         enemyTroops: 16700,
         introLines: [
@@ -6801,7 +6761,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 39.6525,
         targetLng: 66.9714,
         myTroops: 20000,
-        enemyFactionId: 'mowoer',
+        enemyFactionId: 'tiemuer',
         enemyFactionName: '帖木儿帝国',
         enemyGeneralId: 'babuer_babuer',
         enemyTroops: 11400,
@@ -6824,7 +6784,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: -3.6,
         myTroops: 20000,
         enemyFactionId: 'nasier',
-        enemyFactionName: '格拉纳达酋长国',
+        enemyFactionName: '格拉纳达',
         enemyGeneralId: 'gen_muhammad_xii',
         enemyTroops: 12000,
         introLines: [
@@ -6846,7 +6806,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 73.9117,
         myTroops: 15000,
         enemyFactionId: 'adile',
-        enemyFactionName: '比贾布尔苏丹国',
+        enemyFactionName: '比贾普尔',
         enemyGeneralId: 'bfe_rasul_khan',
         enemyTroops: 15000,
         introLines: [
@@ -6868,7 +6828,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 37.61,
         myTroops: 20000,
         enemyFactionId: 'eluosi_diguo',
-        enemyFactionName: '莫斯科大公国',
+        enemyFactionName: '俄罗斯',
         enemyGeneralId: 'gen_vasili_iii',
         enemyTroops: 18000,
         introLines: [
@@ -6890,8 +6850,8 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 39.1,
         targetLng: 107.98,
         myTroops: 20000,
-        enemyFactionId: 'dada_ming',   // 🔴 [2026-10-25 按史] 敌将档案势力对齐（旗号/军团/势力色随史）
-        enemyFactionName: '鞑靼',
+        enemyFactionId: 'yongxiebu',   // 🔴 [2026-10-25 按史] 敌将档案势力对齐（旗号/军团/势力色随史）
+        enemyFactionName: '永谢布部',
         enemyGeneralId: 'bfe_yibula',   // 🔴 [2026-10-25 按史] 1510 达兰特哩衮右翼首领＝太师亦不剌（俺答 1507 年生，此年 3 岁）
         enemyTroops: 17500,
         introLines: [
@@ -6913,7 +6873,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 20.98,
         myTroops: 12000,
         enemyFactionId: 'kelimiya',   // 🔴 [2026-10-25 按史] 敌将档案势力对齐（旗号/军团/势力色随史）
-        enemyFactionName: '神圣同盟联军',
+        enemyFactionName: '热那亚共和国',
         enemyGeneralId: 'gen_andrea_doria',   // 🔴 [2026-10-25 按史] 1538 普雷韦扎神圣同盟舰队＝安德烈亚·多里亚（皮萨罗在秘鲁）
         enemyTroops: 20000,
         introLines: [
@@ -6935,7 +6895,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: -79.07,
         myTroops: 10000,
         enemyFactionId: 'inca',
-        enemyFactionName: '印加帝国',
+        enemyFactionName: '印加',
         enemyGeneralId: 'gen_atahualpa',
         enemyTroops: 10000,
         introLines: [
@@ -6980,7 +6940,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 10.706,
         myTroops: 12500,
         enemyFactionId: 'xibanya',
-        enemyFactionName: '西班牙基督教同盟',
+        enemyFactionName: '西班牙',
         enemyGeneralId: 'gen_medinaceli',
         enemyTroops: 20000,
         introLines: [
@@ -7003,7 +6963,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 14.44,
         myTroops: 10000,
         enemyFactionId: 'osman',
-        enemyFactionName: '奥斯曼帝国',
+        enemyFactionName: '奥斯曼',
         enemyGeneralId: 'gen_mustafa_pasha',
         enemyTroops: 10000,
         introLines: [
@@ -7025,8 +6985,8 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 45.46,
         targetLng: 9.19,
         myTroops: 20000,
-        enemyFactionId: 'lunbadi',
-        enemyFactionName: '瑞士长矛雇佣军',
+        enemyFactionId: 'milan_duchy',
+        enemyFactionName: '米兰公国',
         enemyGeneralId: 'gen_maximilian_sforza',
         enemyTroops: 17100,
         introLines: [
@@ -7097,7 +7057,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 120.76,
         myTroops: 15000,
         enemyFactionId: 'haikou',
-        enemyFactionName: '日本倭寇联军',
+        enemyFactionName: '海贼倭寇',
         enemyGeneralId: 'bfe_xu_hai',
         enemyTroops: 20000,
         introLines: [
@@ -7121,7 +7081,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 116.66,
         myTroops: 20000,
         enemyFactionId: 'ming_d',
-        enemyFactionName: '大明',
+        enemyFactionName: '朱明',
         enemyGeneralId: 'gen_qiu_luan',
         enemyTroops: 20000,
         introLines: [
@@ -7143,7 +7103,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 15.97,
         myTroops: 10000,
         enemyFactionId: 'osman',
-        enemyFactionName: '奥斯曼帝国',
+        enemyFactionName: '奥斯曼',
         enemyGeneralId: 'gen_suleiman',
         enemyTroops: 20000,
         introLines: [
@@ -7165,7 +7125,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 139.491,
         myTroops: 15000,
         enemyFactionId: 'uesugi',
-        enemyFactionName: '关东联军',
+        enemyFactionName: '上杉家',
         enemyGeneralId: 'uesugi_chaoding',   // 🔴 [2026-11-11 按史] 1546 河越夜战敌将＝扇谷上杉朝定（谦信时年十六、未参战）
         enemyTroops: 15000,
         introLines: [
@@ -7187,7 +7147,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 100.58,
         myTroops: 20000,
         enemyFactionId: 'siam',
-        enemyFactionName: '阿瑜陀耶暹罗王国',
+        enemyFactionName: '暹罗',
         enemyGeneralId: 'bfe_mahathammaracha',   // 🔴 [2026-10-25 按史] 1569 阿瑜陀耶守方＝玛欣他拉提拉（纳黎萱时年 14、在缅方）
         enemyTroops: 20000,
         introLines: [
@@ -7209,7 +7169,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 96.4667,
         myTroops: 20000,
         enemyFactionId: 'hantawadi',
-        enemyFactionName: '白古王国',
+        enemyFactionName: '汉达瓦底',
         enemyGeneralId: 'bfe_takayutpi',   // 🔴 [2026-10-25 按史] 1538 勃固守方＝多迦逾毕（莽应龙是东吁一方主将）
         enemyTroops: 17500,
         introLines: [
@@ -7231,7 +7191,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: -81.313,
         myTroops: 10000,
         enemyFactionId: 'gaolu',
-        enemyFactionName: '法兰西胡格诺派',
+        enemyFactionName: '法兰西',
         enemyGeneralId: 'gen_laudonniere',
         enemyTroops: 12000,
         introLines: [
@@ -7253,7 +7213,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 137.73,
         myTroops: 20000,
         enemyFactionId: 'tokugawa',
-        enemyFactionName: '德川织田联军',
+        enemyFactionName: '德川家',
         enemyGeneralId: 'edo_dechuanjiakang',
         enemyTroops: 10000,
         introLines: [
@@ -7274,8 +7234,8 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 41.8,
         targetLng: 124.53,
         myTroops: 16000,
-        enemyFactionId: 'houjin',
-        enemyFactionName: '后金',
+        enemyFactionId: 'manzhou_d',
+        enemyFactionName: '满清',
         enemyGeneralId: 'bfe_wanggao',   // 🔴 [2026-10-25 按史] 1574 古勒寨对手＝建州右卫王杲（努尔哈赤时年 15，在李成梁帐下）
         enemyTroops: 20000,
         introLines: [
@@ -7298,7 +7258,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 121.54,
         myTroops: 20000,
         enemyFactionId: 'haikou',
-        enemyFactionName: '海寇',
+        enemyFactionName: '海贼倭寇',
         enemyGeneralId: 'haikou_maohaifeng',
         enemyTroops: 10000,
         introLines: [
@@ -7322,7 +7282,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 138.2464,
         myTroops: 12000,
         enemyFactionId: 'takeda',
-        enemyFactionName: '武田氏',
+        enemyFactionName: '武田家',
         battleMonth: 9,
         enemyGeneralId: 'kai_wutianxinxuan',
         enemyTroops: 20000,
@@ -7345,7 +7305,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 136.95,
         myTroops: 10000,
         enemyFactionId: 'imagawa',
-        enemyFactionName: '今川氏',
+        enemyFactionName: '今川家',
         enemyGeneralId: 'jinchuan_jinchuanyiyuan',
         enemyTroops: 10000,
         introLines: [
@@ -7367,7 +7327,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: -73.4,
         myTroops: 20000,
         enemyFactionId: 'xibanya',
-        enemyFactionName: '智利西班牙军',
+        enemyFactionName: '西班牙',
         enemyGeneralId: 'gen_valdivia',
         enemyTroops: 10000,
         introLines: [
@@ -7411,8 +7371,8 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 35.01,
         targetLng: 135.77,
         myTroops: 20000,
-        enemyFactionId: 'oda',
-        enemyFactionName: '织田家',
+        enemyFactionId: 'akechi',
+        enemyFactionName: '明智家',
         enemyGeneralId: 'gen_akechi_mitsuhide',
         enemyTroops: 10000,
         introLines: [
@@ -7434,7 +7394,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 134.6939,
         myTroops: 20000,
         enemyFactionId: 'toyotomi',
-        enemyFactionName: '三好氏',
+        enemyFactionName: '丰臣家',
         enemyGeneralId: 'bfe_sogo_kazumasa',   // 🔴 [2026-10-25 按史] 1582 中富川阿波方主将＝十河存保（秀吉与四国无关）
         enemyTroops: 16000,
         introLines: [
@@ -7480,7 +7440,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 136.4602,
         myTroops: 20000,
         enemyFactionId: 'toyotomi',
-        enemyFactionName: '西军诸大名联军',
+        enemyFactionName: '丰臣家',
         enemyGeneralId: 'gen_ishida_mitsunari',
         enemyTroops: 20000,
         introLines: [
@@ -7502,7 +7462,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 126.263,
         myTroops: 10000,
         enemyFactionId: 'toyotomi',
-        enemyFactionName: '日本水军',
+        enemyFactionName: '丰臣家',
         enemyGeneralId: 'bfe_todo_takakage',   // 🔴 [2026-10-25 按史] 1597 鸣梁日本水军统率＝藤堂高虎（秀吉在名护屋）
         enemyTroops: 10000,
         introLines: [
@@ -7550,7 +7510,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 100.58,
         myTroops: 14000,
         enemyFactionId: 'dongxu',
-        enemyFactionName: '缅甸东吁王国',
+        enemyFactionName: '东吁',
         enemyGeneralId: 'bfe_mingyiswa',   // 🔴 [2026-10-25 按史] 1593 廊沙拉缅军＝王储明耶苏瓦（莽应里留守勃固）
         enemyTroops: 20000,
         introLines: [
@@ -7572,7 +7532,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 124.046,
         myTroops: 18000,
         enemyFactionId: 'ming_d',
-        enemyFactionName: '大明',
+        enemyFactionName: '朱明',
         enemyGeneralId: 'gen_yang_hao',
         enemyTroops: 20000,
         introLines: [
@@ -7619,8 +7579,8 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 41.80203,
         targetLng: 123.43689,
         myTroops: 10000,
-        enemyFactionId: 'houjin',
-        enemyFactionName: '后金',
+        enemyFactionId: 'manzhou_d',
+        enemyFactionName: '满清',
         enemyGeneralId: 'manzhou_nuerhachi',
         enemyTroops: 20000,
         introLines: [
@@ -7663,8 +7623,8 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 40.618,
         targetLng: 120.72,
         myTroops: 20000,
-        enemyFactionId: 'houjin',
-        enemyFactionName: '后金',
+        enemyFactionId: 'manzhou_d',
+        enemyFactionName: '满清',
         enemyGeneralId: 'manzhou_nuerhachi',
         enemyTroops: 20000,
         introLines: [
@@ -7691,7 +7651,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 121.13,
         myTroops: 14000,
         enemyFactionId: 'ming_d',
-        enemyFactionName: '大明',
+        enemyFactionName: '朱明',
         enemyGeneralId: 'gen_hong_chengchou',
         enemyTroops: 20000,
         introLines: [
@@ -7738,7 +7698,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 110.82,
         myTroops: 20000,
         enemyFactionId: 'dashun',
-        enemyFactionName: '闯军',
+        enemyFactionName: '大顺',
         enemyGeneralId: 'dashun_lizicheng',
         enemyTroops: 20000,
         introLines: [
@@ -7762,7 +7722,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 114.03,
         myTroops: 20000,
         enemyFactionId: 'ming_d',
-        enemyFactionName: '大明',
+        enemyFactionName: '朱明',
         enemyGeneralId: 'gen_wang_qiaonian',
         enemyTroops: 12000,
         introLines: [
@@ -7809,7 +7769,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 112.6,
         myTroops: 16000,
         enemyFactionId: 'manzhou_d',
-        enemyFactionName: '大清',
+        enemyFactionName: '满清',
         battleMonth: 11,
         enemyGeneralId: 'gen_nikan',
         enemyTroops: 20000,
@@ -7833,7 +7793,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 119.5,
         myTroops: 20000,
         enemyFactionId: 'ming_zheng',
-        enemyFactionName: '明郑台湾军',
+        enemyFactionName: '明郑',
         enemyGeneralId: 'gen_liu_guoxuan',
         enemyTroops: 17100,
         introLines: [
@@ -7855,7 +7815,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 120.2,
         myTroops: 20000,
         enemyFactionId: 'nidelan',
-        enemyFactionName: '荷兰东印度公司',
+        enemyFactionName: '荷兰',
         enemyGeneralId: 'bfe_coyett',
         enemyTroops: 10000,
         introLines: [
@@ -7877,7 +7837,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 16.37,
         myTroops: 16000,
         enemyFactionId: 'osman',
-        enemyFactionName: '奥斯曼帝国',
+        enemyFactionName: '奥斯曼',
         enemyGeneralId: 'gen_kara_mustafa',
         enemyTroops: 20000,
         introLines: [
@@ -7899,7 +7859,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 117.22,
         myTroops: 12000,
         enemyFactionId: 'manzhou_d',
-        enemyFactionName: '大清',
+        enemyFactionName: '满清',
         enemyGeneralId: 'bfe_fuquan',   // 🔴 [2026-10-25 按史] 1690 乌兰布通清军＝抚远大将军福全（康熙病返博洛和屯）
         enemyTroops: 20000,
         introLines: [
@@ -7923,7 +7883,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 36.2304,
         myTroops: 20000,
         enemyFactionId: 'ruidian_si',
-        enemyFactionName: '瑞典帝国',
+        enemyFactionName: '瑞典',
         enemyGeneralId: 'gen_charles_xii',
         enemyTroops: 11100,
         introLines: [
@@ -7944,9 +7904,9 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 36.95,
         targetLng: 102.65,
         myTroops: 15000,
-        enemyFactionId: 'tubo',
-        enemyFactionName: '吐蕃',
-        enemyGeneralId: 'bfe_cb_tubo_2',
+        enemyFactionId: 'khoshut',
+        enemyFactionName: '和硕特',
+        enemyGeneralId: 'gen_lobsang_danjin',
         enemyTroops: 20000,
         introLines: [
             { speaker: 'general', text: '罗卜藏丹津妄图再乱西陲！抚远大将军发铁骑人衔枚马裹蹄穷追千里直捣贼帐，壮士，随抚帅雪夜分道包抄，彻底底定青海！' },
@@ -7989,7 +7949,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 88.3,
         myTroops: 20000,
         enemyFactionId: 'manzhou_d',
-        enemyFactionName: '大清',
+        enemyFactionName: '满清',
         enemyGeneralId: 'gen_furdan',
         enemyTroops: 16700,
         introLines: [
@@ -8011,7 +7971,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: -75.539,
         myTroops: 10000,
         enemyFactionId: 'yinggelan',
-        enemyFactionName: '近代英格兰',
+        enemyFactionName: '英格兰',
         enemyGeneralId: 'gen_vernon',
         enemyTroops: 10000,
         introLines: [
@@ -8032,8 +7992,8 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 17.333,
         targetLng: 96.467,
         myTroops: 20000,
-        enemyFactionId: 'hantawadi',
-        enemyFactionName: '后复兴汉达瓦底',
+        enemyFactionId: 'restored_hanthawaddy',
+        enemyFactionName: '复兴汉达瓦底',
         enemyGeneralId: 'gen_binnya_dala',
         enemyTroops: 17500,
         introLines: [
@@ -8055,7 +8015,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 101.931,
         myTroops: 20000,
         enemyFactionId: 'jinchuan_g',
-        enemyFactionName: '大金川土司',
+        enemyFactionName: '金川',
         enemyGeneralId: 'bfe_sonom',
         enemyTroops: 12500,
         introLines: [
@@ -8077,7 +8037,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 97.23,
         myTroops: 17100,
         enemyFactionId: 'manzhou_d',
-        enemyFactionName: '大清',
+        enemyFactionName: '满清',
         enemyGeneralId: 'bfe_cb_manzhou_d_1',
         enemyTroops: 20000,
         introLines: [
@@ -8122,7 +8082,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 85.16,
         myTroops: 15000,
         enemyFactionId: 'manzhou_d',
-        enemyFactionName: '大清',
+        enemyFactionName: '满清',
         enemyGeneralId: 'xingan_hailancha',   // 🔴 [2026-11-11 按史] 1768 他年仅十一，改其本人亲统的 1792 阳布之战
         enemyTroops: 20000,
         introLines: [
@@ -8150,7 +8110,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 116.22,
         myTroops: 15000,
         enemyFactionId: 'manzhou_d',
-        enemyFactionName: '大清',
+        enemyFactionName: '满清',
         enemyGeneralId: 'gen_zengguofan',
         enemyTroops: 20000,
         introLines: [
@@ -8272,7 +8232,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 34.96,
         myTroops: 20000,
         enemyFactionId: 'feilisidin',
-        enemyFactionName: '非利士五城同盟',
+        enemyFactionName: '非利士',
         enemyGeneralId: 'feilisidin_geliya',
         enemyTroops: 20000,
         introLines: [
@@ -8296,7 +8256,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 36.519,
         myTroops: 12500,
         enemyFactionId: 'heti',
-        enemyFactionName: '赫梯帝国大军',
+        enemyFactionName: '赫梯',
         enemyGeneralId: 'heti_muwatali',
         enemyTroops: 20000,
         introLines: [
@@ -8320,7 +8280,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 22.2,
         myTroops: 20000,
         enemyFactionId: 'xila',
-        enemyFactionName: '雅典希腊反马其顿联军',
+        enemyFactionName: '雅典',
         enemyGeneralId: 'xila_antiphilus',
         enemyTroops: 12400,
         introLines: [
@@ -8397,7 +8357,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 7.76,
         myTroops: 20000,
         enemyFactionId: 'luoma_diguo',
-        enemyFactionName: '西罗马',
+        enemyFactionName: '罗马帝国',
         enemyGeneralId: 'gen_bonifatius',
         enemyTroops: 10000,
         introLines: [
@@ -8465,7 +8425,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 34.87,
         myTroops: 12000,
         enemyFactionId: 'bulidi',
-        enemyFactionName: '布里迪埃米尔国',
+        enemyFactionName: '布里迪',
         enemyGeneralId: 'gen_toghtekin',
         enemyTroops: 20000,
         introLines: [
@@ -8487,7 +8447,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 23.98,
         myTroops: 11000,
         enemyFactionId: 'aqimeinide',
-        enemyFactionName: '波斯帝国',
+        enemyFactionName: '阿契美尼德',
         enemyGeneralId: 'gen_datis',
         enemyTroops: 11000,
         introLines: [
@@ -8572,7 +8532,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 46.5,
         myTroops: 20000,
         enemyFactionId: 'mihran',
-        enemyFactionName: '萨珊波斯',
+        enemyFactionName: '米赫兰',
         enemyGeneralId: 'sashan_bahram_vi',
         enemyTroops: 15000,
         introLines: [
@@ -8612,7 +8572,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 39.74,
         myTroops: 20000,
         enemyFactionId: 'eluosi_diguo',
-        enemyFactionName: '莫斯科',
+        enemyFactionName: '俄罗斯',
         enemyGeneralId: 'gen_dmitry_donskoy',
         enemyTroops: 16000,
         introLines: [
@@ -8632,7 +8592,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 36.2304,
         myTroops: 11100,
         enemyFactionId: 'eluosi_diguo',
-        enemyFactionName: '俄罗斯帝国',
+        enemyFactionName: '俄罗斯',
         enemyGeneralId: 'eluosi_diguo_peter',
         enemyTroops: 20000,
         introLines: [
@@ -8672,7 +8632,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: -8.22,
         myTroops: 20000,
         enemyFactionId: 'putaoya',
-        enemyFactionName: '中世纪葡萄牙',
+        enemyFactionName: '葡萄牙',
         enemyGeneralId: 'gen_afonso_henriques',
         enemyTroops: 10000,
         introLines: [
@@ -8772,7 +8732,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 95.820007,
         myTroops: 20000,
         enemyFactionId: 'tang',
-        enemyFactionName: '瓜州',
+        enemyFactionName: '李唐',
         enemyGeneralId: 'guazhou_zhangshougui',
         enemyTroops: 10000,
         introLines: [
@@ -8792,7 +8752,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 106.3,
         myTroops: 20000,
         enemyFactionId: 'song',
-        enemyFactionName: '合州',
+        enemyFactionName: '赵宋',
         enemyGeneralId: 'hezhou_wangjian',
         enemyTroops: 10000,
         introLines: [
@@ -8812,7 +8772,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 112.6,
         myTroops: 20000,
         enemyFactionId: 'longwu',   // 🔴 [2026-10-25 按史] 敌将档案势力对齐（旗号/军团/势力色随史）
-        enemyFactionName: '桂州',
+        enemyFactionName: '南明',
         battleMonth: 11,
         enemyGeneralId: 'guizhou_lidingguo',
         enemyTroops: 16000,
@@ -8835,7 +8795,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 107.45,
         myTroops: 20000,
         enemyFactionId: 'ming_d',
-        enemyFactionName: '东胜',
+        enemyFactionName: '朱明',
         enemyGeneralId: 'dongshengwei_wangyue',
         enemyTroops: 13300,
         introLines: [
@@ -8855,7 +8815,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 62.234802,
         myTroops: 20000,
         enemyFactionId: 'seljuq',
-        enemyFactionName: '乌古斯',
+        enemyFactionName: '塞尔柱帝国',
         enemyGeneralId: 'wugu_d_tugelile',
         enemyTroops: 10000,
         introLines: [
@@ -8935,7 +8895,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 116.66,
         myTroops: 20000,
         enemyFactionId: 'ming_d',
-        enemyFactionName: '淮州',
+        enemyFactionName: '朱明',
         battleMonth: 9,
         enemyGeneralId: 'huai_zhuyuanzhang',
         enemyTroops: 12000,
@@ -8996,7 +8956,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 116.41,
         myTroops: 20000,
         enemyFactionId: 'liao_d',
-        enemyFactionName: '耶律',
+        enemyFactionName: '契丹辽',
         battleMonth: 7,
         enemyGeneralId: 'yel_yelvxiuge',
         enemyTroops: 16000,
@@ -9078,7 +9038,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 44.37,
         myTroops: 20000,
         enemyFactionId: 'xisi',
-        enemyFactionName: '克尔曼',
+        enemyFactionName: '萨法尔',
         enemyGeneralId: 'xisi_yakubusafaer',
         enemyTroops: 15600,
         introLines: [
@@ -9178,7 +9138,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 86.47,
         myTroops: 20000,
         enemyFactionId: 'boluo',
-        enemyFactionName: '伐连陀',
+        enemyFactionName: '波罗帝国',
         enemyGeneralId: 'varendra_devapala',
         enemyTroops: 20000,
         introLines: [
@@ -9219,7 +9179,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 121.13,
         myTroops: 20000,
         enemyFactionId: 'manzhou_d',
-        enemyFactionName: '大清',
+        enemyFactionName: '满清',
         enemyGeneralId: 'aisin_d_huangtaiji',   // [FIX 2026-10-24] 原写 gen_huangtaiji（全库无此人）→ 据点在册实为 aisin_d_huangtaiji（大清·赫图阿拉）
         enemyTroops: 14000,
         introLines: [
@@ -9283,7 +9243,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 118.775,
         myTroops: 20000,
         enemyFactionId: 'manzhou_d',
-        enemyFactionName: '大清',
+        enemyFactionName: '满清',
         enemyGeneralId: 'bfe_zengguoquan',   // 🔴 [2026-10-25 按史] 1862 雨花台被围的湘军主帅＝曾国荃（曾国藩坐镇安庆）
         enemyTroops: 12000,
         introLines: [
@@ -9303,7 +9263,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 114.4,
         myTroops: 20000,
         enemyFactionId: 'tang',
-        enemyFactionName: '唐',
+        enemyFactionName: '李唐',
         enemyGeneralId: 'lingwu_guoziyi',
         enemyTroops: 20000,
         introLines: [
@@ -9499,7 +9459,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 104,
         myTroops: 20000,
         enemyFactionId: 'han_d',
-        enemyFactionName: '汉',
+        enemyFactionName: '刘汉',
         enemyGeneralId: 'ningkou_liling',
         enemyTroops: 10000,
         introLines: [
@@ -9520,7 +9480,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 115.8,
         myTroops: 16000,
         enemyFactionId: 'qin',
-        enemyFactionName: '秦',
+        enemyFactionName: '秦国',
         enemyGeneralId: 'gen_li_xin',
         enemyTroops: 20000,
         introLines: [
@@ -9562,7 +9522,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 30.5492,
         myTroops: 20000,
         enemyFactionId: 'sailiugu',
-        enemyFactionName: '塞琉古',
+        enemyFactionName: '塞琉古帝国',
         enemyGeneralId: 'gen_seleucus_i',
         enemyTroops: 20000,
         introLines: [
@@ -9583,7 +9543,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 115.8,
         myTroops: 20000,
         enemyFactionId: 'chuguo',
-        enemyFactionName: '楚',
+        enemyFactionName: '楚国',
         enemyGeneralId: 'bfe3_13',
         enemyTroops: 16000,
         introLines: [
@@ -9645,7 +9605,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 113.17,
         myTroops: 20000,
         enemyFactionId: 'tang',
-        enemyFactionName: '唐',
+        enemyFactionName: '李唐',
         enemyGeneralId: 'tang_lishimin',
         enemyTroops: 20000,
         introLines: [
@@ -9739,7 +9699,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         // 准噶尔约 3 万、清军约 2.4 万；守方（准）≤ 攻方（清）×2 ✓
         myTroops: 20000,
         enemyFactionId: 'manzhou_d',   // 已核
-        enemyFactionName: '大清',
+        enemyFactionName: '满清',
         enemyGeneralId: 'gen_furdan',   // 已核：1731 清靖边将军傅尔丹（1680–1755，在世）
         enemyTroops: 16000,
         introLines: [
@@ -9762,7 +9722,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         // 湘军约 5 万围城，太平军守军约 1 万（久困饥疲）；守方 ≤ 攻方×2 ✓
         myTroops: 20000,
         enemyFactionId: 'taiping',   // 已核
-        enemyFactionName: '太平',
+        enemyFactionName: '太平天国',
         enemyGeneralId: 'gen_li_xiucheng',   // 已核：1864 守天京之忠王李秀成（1823–1864，在世）
         enemyTroops: 10000,
         introLines: [
@@ -9811,7 +9771,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         // 唐军约 3 万、颉利军约 4 万；守方（突厥）≤ 攻方（唐）×2 ✓
         myTroops: 15000,
         enemyFactionId: 'tujue',   // 已核
-        enemyFactionName: '东突厥',
+        enemyFactionName: '突厥',
         enemyGeneralId: 'tujue_xielikehan',   // 已核：630 颉利可汗（580–634，在世）
         enemyTroops: 20000,
         introLines: [
@@ -9832,7 +9792,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 115.00,
         myTroops: 12000,
         enemyFactionId: 'liao_d',
-        enemyFactionName: '大辽',
+        enemyFactionName: '契丹辽',
         enemyGeneralId: 'yel_yelvxiuge',
         enemyTroops: 20000,
         introLines: [
@@ -9875,7 +9835,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 114.7,
         myTroops: 15000,
         enemyFactionId: 'dajin',
-        enemyFactionName: '大金',
+        enemyFactionName: '女真金',
         enemyGeneralId: 'dajin_wanyanchengyu',
         enemyTroops: 20000,
         introLines: [
@@ -9958,7 +9918,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 27.26,
         myTroops: 11400,
         enemyFactionId: 'baizanting',   // 🔴 [2026-10-28 按史] 971 多罗斯托隆守军是被拜占庭（约翰一世·齐米斯基斯）围困的罗斯军（原写保加利亚，错）
-        enemyFactionName: '拜占庭帝国',
+        enemyFactionName: '拜占庭',
         enemyGeneralId: 'duonaobaojia_tzimiskes',
         enemyTroops: 20000,
         introLines: [
@@ -10070,7 +10030,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 58.7958,
         myTroops: 12000,
         enemyFactionId: 'tahirid',   // 已核（库内塔希尔势力记作 abasi）
-        enemyFactionName: '塔希尔埃米尔国',
+        enemyFactionName: '塔希尔',
         enemyGeneralId: 'bfe_cb_tahirid_3',   // 已核（塔希尔 820—873，873 为卒年、在位）
         enemyTroops: 15000,
         introLines: [
@@ -10179,7 +10139,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 123.951,
         myTroops: 20000,
         enemyFactionId: 'yuan_d',
-        enemyFactionName: '大元',
+        enemyFactionName: '蒙元',
         enemyGeneralId: 'yuan_nahachu',
         enemyTroops: 20000,
         introLines: [
@@ -10266,8 +10226,8 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 34.54,
         targetLng: 110.27,
         myTroops: 20000,
-        enemyFactionId: 'hou_han',
-        enemyFactionName: '沙陀汉',
+        enemyFactionId: 'lishouzhen_jun',
+        enemyFactionName: '河中军',
         enemyGeneralId: 'houhan_lishouzhen',
         enemyTroops: 12000,
         introLines: [
@@ -10376,7 +10336,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 87.67,
         myTroops: 15000,
         enemyFactionId: 'khon',
-        enemyFactionName: '萨迦昆',
+        enemyFactionName: '萨迦',
         enemyGeneralId: 'khon_wangzun',
         enemyTroops: 15000,
         introLines: [
@@ -10487,7 +10447,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 112.75,
         myTroops: 20000,
         enemyFactionId: 'dajin',
-        enemyFactionName: '大金',
+        enemyFactionName: '女真金',
         enemyGeneralId: 'dajin_wanyaneke',
         enemyTroops: 20000,
         introLines: [
@@ -10720,7 +10680,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 105.91,
         myTroops: 20000,
         enemyFactionId: 'shu',
-        enemyFactionName: '蜀国',
+        enemyFactionName: '蜀汉',
         enemyGeneralId: 'shu_masu',
         enemyTroops: 10000,
         introLines: [
@@ -10743,7 +10703,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 114.36,
         myTroops: 20000,
         enemyFactionId: 'dajin',
-        enemyFactionName: '大金',
+        enemyFactionName: '女真金',
         enemyGeneralId: 'dajin_wanyan_zhongde',
         enemyTroops: 20000,
         introLines: [
@@ -10813,7 +10773,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 32.8547,
         myTroops: 12000,
         enemyFactionId: 'abasi',
-        enemyFactionName: '阿拔斯哈里发国',
+        enemyFactionName: '阿拔斯',
         battleMonth: 8,
         enemyGeneralId: 'samaila_muataisuimu',
         enemyTroops: 20000,
@@ -10909,7 +10869,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 62.2348,
         myTroops: 12100,
         enemyFactionId: 'an',
-        enemyFactionName: '布哈拉',
+        enemyFactionName: '乌兹别克',
         enemyGeneralId: 'an_xibanni',
         enemyTroops: 20000,
         introLines: [
@@ -10931,8 +10891,8 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 18.58,
         targetLng: 99.01,
         myTroops: 20000,
-        enemyFactionId: 'mon',
-        enemyFactionName: '孟族',
+        enemyFactionId: 'halapengcai',
+        enemyFactionName: '哈利奔猜王国',
         enemyGeneralId: 'halapeng_yiba',
         enemyTroops: 13300,
         introLines: [
@@ -10956,7 +10916,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 126.263,
         myTroops: 20000,
         enemyFactionId: 'yuan_d',
-        enemyFactionName: '大元',
+        enemyFactionName: '蒙元',
         enemyGeneralId: 'yuan_shidielibisi',
         enemyTroops: 10000,
         introLines: [
@@ -11027,7 +10987,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 20.2,
         myTroops: 13300,
         enemyFactionId: 'gepids',
-        enemyFactionName: '革皮德',
+        enemyFactionName: '格皮德',
         enemyGeneralId: 'gepids_cunimund',
         enemyTroops: 20000,
         introLines: [
@@ -11204,7 +11164,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         // 铁铉守济南属建文朝廷（我方＝建文）；对面是燕王朱棣，库中朱棣本属大明（ming_d_zhudi），
         // 故敌方势力记大明（靖难本即明之内战），不再另立「燕」这种无据点的空势力。
         enemyFactionId: 'ming_d',
-        enemyFactionName: '明',
+        enemyFactionName: '朱明',
         enemyGeneralId: 'ming_d_zhudi',
         enemyTroops: 10000,
         introLines: [
@@ -11228,7 +11188,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         myTroops: 20000,
         // 朱宸濠 1519 起兵改元「顺德」，势力记顺德（id shunde，旗号顺，据点豫章）
         enemyFactionId: 'shunde',
-        enemyFactionName: '顺德',
+        enemyFactionName: '宁王军',
         enemyGeneralId: 'bfe_zhu_chenhao',
         enemyTroops: 20000,
         introLines: [
@@ -11404,7 +11364,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 0.489,
         myTroops: 10000,
         enemyFactionId: 'yinggelan',
-        enemyFactionName: '英格兰王国',
+        enemyFactionName: '英格兰',
         enemyGeneralId: 'bfe_harold_godwinson',
         enemyTroops: 10000,
         introLines: [
@@ -11506,7 +11466,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 115.65,
         myTroops: 10000,
         enemyFactionId: 'liao_d',
-        enemyFactionName: '大辽',
+        enemyFactionName: '契丹辽',
         enemyGeneralId: 'bfe_cb_liao_d_1',
         enemyTroops: 10000,
         introLines: [
@@ -11720,7 +11680,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 135.10,
         myTroops: 10000,
         enemyFactionId: 'oda',
-        enemyFactionName: '织田',
+        enemyFactionName: '织田家',
         enemyGeneralId: 'bfe_cb_oda_1',
         enemyTroops: 10000,
         introLines: [
@@ -11810,7 +11770,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 34.62,
         targetLng: 112.45,
         myTroops: 20000,
-        enemyFactionId: 'dongjin',
+        enemyFactionId: 'xijin',
         enemyFactionName: '西晋',
         enemyGeneralId: 'dongjin_simachi',   // 🔴 [2026-11-11 按史] 王衍已于同年宁平城被俘杀，洛阳城破被俘者为晋怀帝司马炽
         enemyTroops: 15000,
@@ -11967,7 +11927,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 109.78,
         myTroops: 20000,
         enemyFactionId: 'ming_d',
-        enemyFactionName: '大明',
+        enemyFactionName: '朱明',
         enemyGeneralId: 'tujia_d_qinliangyu',
         enemyTroops: 15000,
         introLines: [
@@ -11990,7 +11950,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 79.59,
         myTroops: 16000,
         enemyFactionId: 'ladakh',
-        enemyFactionName: '玛域',
+        enemyFactionName: '拉达克王国',
         enemyGeneralId: 'bfe_cb_ladakh_1',
         enemyTroops: 20000,
         introLines: [
@@ -12012,12 +11972,12 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 85.16,
         myTroops: 15000,
         enemyFactionId: 'gurkha',
-        enemyFactionName: '廓喀',
+        enemyFactionName: '廓尔喀',
         enemyGeneralId: 'gurkha_baduersaye',
         enemyTroops: 20000,
         introLines: [
             { speaker: 'general', text: '廓尔喀蛮勇犯我西藏后藏扎什伦布！索伦额真提大刀翻越喜马拉雅绝壁连破六隘，壮士，随超勇侯冲锋，迫敌称臣纳贡！' },
-            { speaker: 'player', text: '愿随海兰察将军共赴廓尔喀阳布决战，大破廓喀敌军！' },
+            { speaker: 'player', text: '愿随海兰察将军共赴廓尔喀阳布决战，大破廓尔喀敌军！' },
         ],
     },
 

@@ -186,7 +186,7 @@ export function checkEventRules(d: EventRuleInput, allDrafts: Array<{ generalId:
     }
 
     // ⑥ 双方势力最好有精锐番号（战斗面板要显示番号标签）──────────────
-    //    血训：阿斯瓦卡/马利/卡帕多细亚 三个战场势力长期没有番号 → 战斗中取不到精锐环加成。
+    //    血训：阿萨西尼亚/马利/卡帕多细亚 三个战场势力长期没有番号 → 战斗中取不到精锐环加成。
     //    🔴 [2026-11-07] 番号现在只来自武将条目：势力没有武将就等于没有番号，这条检查照旧报出来。
     for (const [label, fid] of [['攻方', d.attackerFactionId], ['守方', d.defenderFactionId]] as const) {
         if (fid && FACTION_IDS.has(fid) && !getFactionEliteConfig(fid)) {

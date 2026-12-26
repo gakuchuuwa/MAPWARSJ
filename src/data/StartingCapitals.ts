@@ -60,7 +60,6 @@ export const STARTING_CAPITALS: Record<string, string> = {
   'kelite': 'city_venice',
   'leangongguo': 'city_salamanca',
   'xixiliwangguo': 'city_palermo',
-    'liangxixili': 'city_palermo',
     'gepids': 'city_budapeisi',   // 蒂萨河/潘诺尼亚（今布达佩斯一带）
     'kalbids': 'city_palermo',
 
@@ -129,7 +128,6 @@ export const STARTING_CAPITALS: Record<string, string> = {
 
   'habusibao': 'city_weiyeena',
   'boximiya': 'city_bulage',
-    'yidali_wangguo': 'city_luoma',
     'luxitaniya': 'city_lisiben',
     'tuoerkete': 'city_tenochtitlan',
     'yadian_gongguo': 'city_yadian',
@@ -137,14 +135,9 @@ export const STARTING_CAPITALS: Record<string, string> = {
     'songhai': 'city_timbuktu',
     'shahi': 'city_baishawa',
     'xisa': 'city_patan',
-    'xilawangguo': 'city_yadian',   // 希腊王国定都雅典（1834 起）
-    'mani_beylik': 'city_sparta',   // 曼尼贝伊国（登记用，不改据点归属）
-    'filiki_eteria': 'city_yaxi',   // 友爱社 1821 雅西誓师（登记用，不改据点归属）
     'saadi_sultanate': 'city_malajiashen',   // 萨阿德苏丹国定都马拉喀什（登记用，不改据点归属）
-    'belgian_states': 'city_bulusaier',   // 比利时合众国定都布鲁塞尔（登记用，不改据点归属）
     'morea_despotate': 'city_sparta',   // 摩里亚专制国都米斯特拉斯/斯巴达（登记用，不改据点归属）
     'thessalonica_kingdom': 'city_salonica',   // 塞萨洛尼基王国（登记用，不改据点归属）
-    'hengshan_fu': 'city_zhending',   // 恒山公府开府真定（登记用，不改据点归属）
     'khokhar': 'city_atuoke',   // 科卡尔部北旁遮普核心据点（登记用，不改据点归属）
     'suiones': 'city_wupusala',   // 斯维阿部中心乌普萨拉（登记用，不改据点归属）
     'ante': 'city_jifu',
@@ -172,7 +165,6 @@ export const STARTING_CAPITALS: Record<string, string> = {
     'bashkir': 'city_kashan',   // 登记用，不改据点归属
     'drevlians': 'city_zhytomyr',   // 登记用，不改据点归属
     'marcomanni': 'city_bulage',   // 登记用，不改据点归属
-    'serbia_revolution': 'city_nis',   // 登记用，不改据点归属
     'caledonia': 'city_scone',   // 登记用，不改据点归属
     'goths_migration': 'city_weishibi',   // 登记用，不改据点归属
     'vitalien': 'city_weishibi',   // 登记用，不改据点归属
@@ -189,13 +181,12 @@ export const STARTING_CAPITALS: Record<string, string> = {
     'rapanui': 'city_rapanui',   // 登记用，不改据点归属
     'later_baekje': 'city_jeonju',   // 登记用，不改据点归属
     'arverni': 'city_bali',   // 登记用，不改据点归属
-    'imro': 'city_skopje',   // 登记用，不改据点归属
-    'bulgaria_third': 'city_sofia',   // 登记用，不改据点归属
     'aksum': 'city_aksum',   // 登记用，不改据点归属
     'milan_duchy': 'city_milan',   // 登记用，不改据点归属
     'lombard_league': 'city_milan',   // 登记用，不改据点归属
     'cilicia_armenia': 'city_waka',   // 登记用，不改据点归属
     'armenia_arsacid': 'city_ailiwen',   // 登记用，不改据点归属
+    'armenia_artaxiad': 'city_ailiwen',
     'syunik_bek': 'city_ailiwen',   // 登记用，不改据点归属
     'northumbria': 'city_york',   // 登记用，不改据点归属
     'wessex': 'city_winchester',   // 登记用，不改据点归属
@@ -267,7 +258,6 @@ export const STARTING_CAPITALS: Record<string, string> = {
     'xinluo': 'city_jincheng_silla',
     'ashikaga': 'city_kyoto',
     'yamato': 'city_kyoto',   // 大和朝廷（平安京；与室町同城登记，仅编辑器参考）
-    'riben': 'city_kyoto',
 'zhao': 'city_handan',
 'song': 'city_bianliang',
 'han': 'city_xinzheng',
@@ -291,7 +281,6 @@ export const STARTING_CAPITALS: Record<string, string> = {
     'sur': 'city_deli',         // 苏尔王朝｜舍尔沙 1540 取德里为都
     'dublin': 'city_dublin',    // 都柏林王国｜都柏林
     'min': 'city_fuzhou',
-'shatuo': 'city_guanglu',
     'luoyue': 'city_huashan',
     'ba': 'city_chongqing',
 'bohai': 'city_ningan',
@@ -300,7 +289,7 @@ export const STARTING_CAPITALS: Record<string, string> = {
 'manzhou_d': 'city_shenyang',
 'ming_d': 'city_beijing',
 'jianwen': 'city_licheng',   // 建文（靖难中据历下·济南，铁铉守城）
-'shunde': 'city_hongzhou',   // 顺德（宁王朱宸濠据豫章·南昌）
+'shunde': 'city_hongzhou',   // 宁王军（宁王朱宸濠据豫章·南昌）
 'liao_d': 'city_linhuang',
 'gongsun_d': 'city_liaoyang',
 'murong': 'city_jicheng',
@@ -337,7 +326,6 @@ export const STARTING_CAPITALS: Record<string, string> = {
 'date_d': 'city_xiantai',
     // 🔴 [2026-09-19 主人令「村上武吉换成源义经」] 松山（伊予国）改归**伊予源氏**，
     //    守将 = 源义经（1184 年一之谷后受任**伊予守**，伊予国即其守地，1185 年他在伊予忽那岛统水军）。
-    'genji_iyo': 'city_songshan',
     // 🔴 [2026-09-19 主人「能岛／因岛能添加上吗」「同理 iyo_d 也是空势力，你没改回去吗」] **归位**：
     //    村上武吉改驻其真本据**能岛城**（`city_noshima`），`iyo_d`（伊予）的锚定随城迁过去，
     //    不再是「0 据点的空势力」（这是本轮自查出来的另一处半残）。
@@ -418,7 +406,6 @@ export const STARTING_CAPITALS: Record<string, string> = {
 'daxi_ming': 'city_mianyang',
 'chenghan': 'city_mianzhuguan',
 'longwu': 'city_jianning',
-    'lujian': 'city_wuzhou',
     'tumed': 'city_guihua',
 'xibo_d': 'city_yili',
     'yarkand': 'city_yinai',
@@ -447,9 +434,6 @@ export const STARTING_CAPITALS: Record<string, string> = {
 
 'kala': 'city_aoshen',
 'sogdian': 'city_varaksha',
-    // 🔴 [2026-09-24] 阿斯瓦卡原无首府（为前327 马萨加战役建的势力）→ 把马萨加给它当首府，
-    //    这样该城才有锚定武将（克莱奥菲斯）与精锐（阿斯瓦卡兵），同盟军年代闸门也才上得了图
-    'aswaka': 'city_masaga',
     // 🔴 [2026-09-24 主人批准] 新据点「索格狄亚那岩」要有锚定势力才上得了图（闸门读首府武将的时代）
     // 🔴 [2026-09-24 §二之二 授权] 新据点「奥诺斯岩」要有锚定势力才上得了图（年代闸门读首府武将的时代）
     // 🔴 [2026-09-25 §二之二 授权] 新据点「马里斯」要有锚定势力才上得了图（年代闸门读首府武将的时代）；
@@ -464,7 +448,6 @@ export const STARTING_CAPITALS: Record<string, string> = {
     'supi': 'city_payangyi',
 'khon': 'city_sajia',
     'lang_clan': 'city_pibo',
-    'karmapa': 'city_chubusi',
 
     'ava': 'city_ava',
 'dongxu': 'city_dongxu_old',
@@ -473,6 +456,8 @@ export const STARTING_CAPITALS: Record<string, string> = {
     'mon': 'city_thaton',
 'ming_zheng': 'city_tainan',
     'xiou': 'city_bushan',
+    'baiyue': 'city_panyu',
+    'zheng_guo': 'city_xinzheng',
     'paiwan': 'city_mudan',
 
     'she_ethnic': 'city_chimushan',
@@ -548,7 +533,6 @@ export const STARTING_CAPITALS: Record<string, string> = {
     // ── 2026-05-28 新增：白狼(巴塘宗/康区) ──
 'bailang': 'city_adunzi',
 
-'duolu': 'city_beiluocheng',
 'tiemuer': 'city_samaerhan',
     'keerkezi': 'city_yierkeshentan',
 'yiwu': 'city_hamiwei',
@@ -704,6 +688,7 @@ export const STARTING_CAPITALS: Record<string, string> = {
     'yiluokui': 'city_onondaga', // 🔴 [2026-11-27 UU27] 幽灵 bf_onondaga → 奥农多加
     'qimu': 'city_chanchan',
     'talasike': 'city_tzintzuntzan',
+    'tuotuonake': 'city_veracruz',   // 森波阿拉在韦拉克鲁斯一带（约 40 公里）
     'tailuona': 'city_teyuna',
     'teweierqie': 'city_sanjulian',
     'manzheboyi': 'city_teluowulan',
@@ -796,6 +781,7 @@ export const STARTING_CAPITALS: Record<string, string> = {
 'chengjia': 'city_baidicheng2',
 'qianshu': 'city_chengdu',
 'chuguo': 'city_ying',
+'xichu': 'city_pengcheng',   // 西楚
 'liusong': 'city_nanjing',
 'nanqi': 'city_nanjing',
 'yangwu': 'city_yangzhou',
@@ -808,8 +794,8 @@ export const STARTING_CAPITALS: Record<string, string> = {
 'taifa_zaragoza': 'city_zaragoza',
 'shensheng': 'city_yachen',         // 神圣罗马早期加冕城亚琛
 'fangguozhen': 'city_wenzhou',
-'liang_shuofang': 'city_ying',   // 鸣凤（萧铣）都江陵（city_ying＝江陵）
-'liangshidu': 'city_changze',    // 永隆（梁师都）据朔方，长泽在夏州境内
+'liang_shuofang': 'city_ying',   // 江陵梁（萧铣）都江陵（city_ying＝江陵）
+'liangshidu': 'city_changze',    // 朔方梁（梁师都）据朔方，长泽在夏州境内
 'qianliang': 'city_wuwei',
 'liangzhou': 'city_wuwei',   // 凉州（汉末凉州之乱）治姑臧；与「前凉」同城不同政权（据点代表一片地区）
 'dangchang_guo': 'city_diezhou',
@@ -830,7 +816,6 @@ export const STARTING_CAPITALS: Record<string, string> = {
 'oda': 'city_atsuta',
 'hojo': 'city_hakone',
 'mahan': 'city_yuezhi',
-'daquyue': 'city_hoalu',
 'yuenan': 'city_fuchun',
 'handong': 'city_handan',   // 刘黑闼汉东王都洺州（今邯郸永年）
 'douxia': 'city_handan',   // 窦建德夏（都洺州一带）
@@ -839,8 +824,7 @@ export const STARTING_CAPITALS: Record<string, string> = {
 'yalan': 'city_damasikusi',
   // 🔴 [2026-11-01] 三家起义政权补登记首都（消 batch-manager「缺 StartingCapitals」警告；本表登记用，不作开局依据）
   'zhangchu': 'city_huaiyang',      // 张楚·陈胜 都 陈（宛丘＝陈国故都，《史记·陈涉世家》）
-  'wei_jiu': 'city_bianliang',        // 魏王咎 都 临济（今封丘东，归开封一带）
-  'desheng': 'city_yunyang',        // 德胜·刘通 据 郧阳 称汉王（成化荆襄流民起义）
+  'desheng': 'city_yunyang',        // 荆襄义军·刘通 据 郧阳 称汉王（成化荆襄流民起义）
   // 🔴 [2026-11-05 按A执行] 'wuzhou_yijun'（婺州义军）已并入隋国，首府登记删除
   'chalkidike': 'city_aolinsuosi',   // 卡尔基季基同盟
   'naxos': 'city_chimarros',   // 纳克索斯
@@ -852,7 +836,6 @@ export const STARTING_CAPITALS: Record<string, string> = {
   'chalcis': 'city_thebes',   // 卡尔基斯（在底比斯据点 50km 内）
   'plataea': 'city_thebes',   // 普拉提亚（在底比斯据点 50km 内）
   'methone': 'city_salonica',   // 梅托涅（在佩拉据点 50km 内）
-  'macedon_royal': 'city_tiyana',   // 马其顿王军（欧迈尼斯卡帕多细亚总督辖地）
   'arcadia': 'city_sparta',   // 阿卡迪亚同盟（都梅格洛波利斯，在斯巴达据点 50km 内）
   'lycia': 'city_xanthos',   // 吕基亚（克桑托斯）
   'dolopes': 'city_skyros',   // 多洛佩斯（斯库罗斯）
@@ -873,17 +856,15 @@ export const STARTING_CAPITALS: Record<string, string> = {
   'gaochang_huihu': 'city_gaochangcheng',   // 高昌回鹘
   'guge': 'city_zhaburang2',   // 古格
   'xiliao': 'city_suiye',   // 西辽
+  'beiliao': 'city_beijing',   // 北辽
   'dongliao': 'city_xianping',   // 东辽
-  'daiguo': 'city_shengle',   // 代国
   'baojialiya2': 'city_teernuowo',   // 保加利亚第二帝国
   'houli': 'city_shenglong',   // 后黎
   'zhunge': 'city_yili',   // 准噶尔
   'thonburi': 'city_tunwuli',   // 吞武里王国
-  'zao_zhuluo': 'city_tanjiawuer',   // 早期朱罗
   'kotte': 'city_jiale',   // 科特王国
   'gu_aiji': 'city_wasaite',   // 埃及新王国
   'aiji_guwangguo': 'city_mengfeisi',   // 埃及古王国
-  'houjin': 'city_hetuala',   // 后金
   'buyid': 'city_leiyi',   // 白益埃米尔国
   'scaliger': 'city_verona',   // 斯卡利杰里家族
   'mantinea': 'city_mantinea',   // 曼丁尼亚
@@ -898,13 +879,13 @@ export const STARTING_CAPITALS: Record<string, string> = {
   'pisa': 'city_pisa',   // 比萨共和国
   // ── [2026-11-03 补登记] 校验提示缺 StartingCapitals 的六家（本表只作登记，开局仍走 meleeRandomOwners 随机分城）──
   'hulumusi': 'city_hormuz',     // 忽鲁谟斯·霍尔木兹
-  'bolinixiya': 'city_tahiti',   // 波利尼西亚·大溪地
+  'bolinixiya': 'city_tahiti',   // 塔希提·大溪地
   'malindi': 'city_malindi',     // 马林迪苏丹国·马林迪
   'goto': 'city_goto',           // 五岛·五岛（宇久氏·五岛氏水军）
   'omura': 'city_nagasaki',      // 大村·长崎（肥前吉利支丹大名）
   'wandan': 'city_wandan',       // 万丹·万丹（胡椒港）
     'yinduxila': 'city_dinggucheng',
-    'asakaini': 'city_aonuosiyan',
+    'asakaini': 'city_masaga',
     'lugii': 'city_kelakefu',
   'wu_han': 'city_yangzhou',   // 汉初吴国（刘濞，前195–前154，都广陵）
   'qi_zhangbu': 'city_linzi',   // 张步齐（临淄割据，23–29）
@@ -913,7 +894,7 @@ export const STARTING_CAPITALS: Record<string, string> = {
   'muxikani': 'city_aluoer',   // 穆西卡尼部族（印度河下游，前4世纪）
   'houmojietuo': 'city_putijiaye',   // 摩揭陀·普那伐摩（7世纪初）
   'sumo': 'city_danmoledi',   // 苏摩国（孟加拉 Suhma，前6世纪）
-  'gushu': 'city_chengdu',   // 古蜀·开明王朝（前4世纪–前316 秦灭）
+  'gushu': 'city_chengdu',   // 蜀国·开明王朝（前4世纪–前316 秦灭）
   'gaoda': 'city_gaodacheng',   // 高达王国（设赏迦，约590–626）
   'kelite_amier': 'city_knossos',   // 克里特埃米尔国（约824–961，都干地亚）
   'kelimiya_han': 'city_oleshky',   // 克里米亚汗国（1441–1783）
@@ -926,23 +907,18 @@ export const STARTING_CAPITALS: Record<string, string> = {
   'bonape': 'city_nanmadol',   // 波纳佩·绍德勒王朝（南马都尔，约1200–1628）
   'xiaweiyi': 'city_lahaina',   // 夏威夷王国（1795–1893）
   'yidali_hre': 'city_milan',   // 意大利王国（神圣罗马，962–1801）
-  'buliedian': 'city_lundun',
-  'zhao_han': 'city_zhending',
   'dai_chenxi': 'city_daixian',
   'yan_luwan': 'city_juyongguan',
   'huainan': 'city_liuxian',
-  'lvlin': 'city_jingling',
   'tongma': 'city_zhending',
   'wanglang_han': 'city_handan',
   'liuyong_liang': 'city_shangqiu',
   'yan_pengchong': 'city_gubeikou',
   'shuoning': 'city_tianshui',
   'zhangfeng_jun': 'city_fanyang',
-  'dou_hexi': 'city_wuwei',
   'canlang_qiang': 'city_ganquanyi',
   'zhong_qiang': 'city_lintao',
   'qiedong_qiang': 'city_anding',
-  'xianlian_qiang': 'city_lintao',
   'baima_di': 'city_ganquanyi',
   'zhongjia': 'city_shouxian',
   'guanzhong_jun': 'city_longxi',
@@ -972,13 +948,11 @@ export const STARTING_CAPITALS: Record<string, string> = {
   'wang_zheng': 'city_luoyang',
   'dingyang': 'city_taiyuan',
   'fusong': 'city_nanjing',
-  'qidan_tang': 'city_chaoyang',
   'lihuaiguang_jun': 'city_tongguan',
   'ziqing': 'city_dongping',
   'chengde': 'city_zhending',
   'henghai': 'city_qingchi',
   'zhao_yi': 'city_shangdang',
-  'wujie_huihu': 'city_guihua',
   'luomen_tubo': 'city_tianshui',
   'lulong': 'city_beijing',
   'jieyan': 'city_beijing',
@@ -1021,8 +995,6 @@ export const STARTING_CAPITALS: Record<string, string> = {
   'pannonii': 'city_belgrade',
   'hatra': 'city_hatra',
   'juthungi': 'city_aogesibao',
-  'vandali_tribes': 'city_lugidunum',
-  'salian_franks': 'city_soissons',
   'ricimer_jun': 'city_milan',
   'alans': 'city_clavenna',
   'soissons': 'city_soissons',
@@ -1032,15 +1004,12 @@ export const STARTING_CAPITALS: Record<string, string> = {
   'fergana_aleda': 'city_kokand',
   'friuli': 'city_aquileia',
   'veleti': 'city_wolgast',
-  'bohemia_duchy': 'city_canburg',
   'paulicians': 'city_tephrike',
   'malatya': 'city_melitene',
   'east_anglia': 'city_norwich',
   'fatimids': 'city_mengfeisi',
   'zirids': 'city_kailuwan',
   'kakuyids': 'city_yisifahan',
-  'basasiri_jun': 'city_rahba',
-  'yinaer_jun': 'city_hamadan',
   'normandy': 'city_rouen',
   'brionne': 'city_caen',
   'gwynedd': 'city_kanafeng',
@@ -1059,7 +1028,6 @@ export const STARTING_CAPITALS: Record<string, string> = {
   'hafsids': 'city_jiataji',
   'lorraine': 'city_nancy',
   'nan_xiongnu': 'city_meiji',
-  'yudan_xiongnu': 'city_karakorum',
   'shifa_rouran': 'city_karakorum',
   'maoyi': 'city_honolulu',
 };

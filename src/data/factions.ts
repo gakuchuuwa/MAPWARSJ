@@ -17,11 +17,11 @@ export const FACTIONS: Faction[] = [
   { id: 'heruli', name: '赫鲁利' },   // 🔴 [经典战导入] 公元四七六年日耳曼雇佣军统帅奥多亚克废黜西罗马末帝罗慕路斯，率赫鲁利与斯基里部众定都拉文纳统治意大利，四九三年于拉文纳之战败亡于东哥特王狄奥多里克，原表误标为法兰克。
   { id: 'huanchu', name: '桓楚' },   // 🔴 [经典战导入] 《晋书·桓玄传》《资治通鉴》载东晋元兴二年十二月桓玄迫晋安帝禅位，于建康即金陵称帝，国号楚，改元永始，史称桓楚；次年三月刘裕率北府义军于覆舟山击溃桓楚主力收复建康。
   { id: 'gallic_empire', name: '高卢帝国' },   // 🔴 [经典战导入] 《罗马皇帝传》及欧特罗庇乌斯《罗马史纲》载公元二六〇年波斯图穆斯于三世纪危机中割据高卢与不列颠独立，自置元老院与执政官，史称高卢帝国；末帝泰特里库斯一世自公元二七一年起定都特里尔，公元二七四年于卡塔隆平原败降奥勒良。
-  { id: 'jingzhou', name: '荆州' },   // 🔴 [经典战导入] 《后汉书·刘表传》《三国志·孙破虏讨逆传》载初平元年刘表任荆州刺史，单骑入宜城，后徙治襄阳，抚有荆襄八郡，委江夏太守黄祖领水陆重兵镇守汉口与夏口，屡与孙坚、孙策交战；游戏已有冀州、幽州、徐州、凉州等汉末州牧势力，补齐荆州。
+  { id: 'jingzhou', name: '荆州军' },   // 🔴 [经典战导入] 《后汉书·刘表传》《三国志·孙破虏讨逆传》载初平元年刘表任荆州刺史，单骑入宜城，后徙治襄阳，抚有荆襄八郡，委江夏太守黄祖领水陆重兵镇守汉口与夏口，屡与孙坚、孙策交战；游戏已有冀州、幽州、徐州、凉州等汉末州牧势力，补齐荆州。
   { id: 'libiya', name: '利比亚' },   // 🔴 [经典战导入] 第2批哈米尔卡补选巴格拉达斯河之战对手为北非利比亚与雇佣军叛乱联军
   { id: 'jiaxite', name: '加喜特' },   // 🔴 [经典战导入] 第1批GG校：前1158年巴比伦之战守方为加喜特王朝而非迦勒底
   { id: 'hulumusi', name: '忽鲁谟斯' },   // 霍尔木兹王国（波斯湾咽喉·郑和四次下西洋驻泊贸易古国）
-  { id: 'bolinixiya', name: '波利尼西亚' },   // 大溪地·波马雷王朝／波利尼西亚群岛（社会群岛）
+  { id: 'bolinixiya', name: '塔希提' },   // 大溪地·波马雷王朝／波利尼西亚群岛（社会群岛）
   // ── 2026-11-01 C 档移将：新建史有政权（武将按同文化据点落位）──
   { id: 'latin_empire', name: '拉丁帝国' },   // 拉丁帝国 1204–1261，都君士坦丁堡（第四次十字军所建）
   { id: 'anjou', name: '安茹' },   // 安茹王朝（那不勒斯 1266–1442、安茹支系）
@@ -56,22 +56,19 @@ export const FACTIONS: Faction[] = [
   { id: 'gaochang_huihu', name: '高昌回鹘' },   // 2026-11-13 自回鹘拆出
   { id: 'guge', name: '古格' },   // 2026-11-13 自吐蕃拆出
   { id: 'xiliao', name: '西辽' },   // 2026-11-13 自大辽拆出
+  { id: 'beiliao', name: '北辽' },   // [2026-12-26 主人令新增] 1122 年耶律淳据燕京自立，与天祚帝对立
   { id: 'dongliao', name: '东辽' },   // 2026-11-13 自大辽拆出
-  { id: 'daiguo', name: '代国' },   // 2026-11-13 自拓跋魏拆出（含拓跋部前身）
   { id: 'baojialiya2', name: '保加利亚第二帝国' },   // 2026-11-13 自保加利亚拆出
   { id: 'houli', name: '后黎' },   // 2026-11-13 自大越拆出（含蓝山起义）
   { id: 'zhunge', name: '准噶尔' },   // 2026-11-13 自卫拉特拆出
   { id: 'thonburi', name: '吞武里王国' },   // 2026-11-13 自暹罗拆出
-  { id: 'zao_zhuluo', name: '早期朱罗' },   // 2026-11-13 自朱罗拆出
   { id: 'kotte', name: '科特王国' },   // 2026-11-13 自僧伽罗拆出
   { id: 'gu_aiji', name: '埃及新王国' },   // 2026-11-13 自埃及拆出（新王国，图特摩斯三世、拉美西斯二世）
   { id: 'aiji_guwangguo', name: '埃及古王国' },   // 2026-11-13 自埃及拆出（古王国，哈尔库夫）
-  { id: 'houjin', name: '后金' },   // 2026-11-13 自大清拆出（含建州女真前身）
   { id: 'buyid', name: '白益埃米尔国' },   // 2026-11-13 重复错挂修复：法赫尔道莱自阿拔斯移出
   { id: 'scaliger', name: '斯卡利杰里' },   // 2026-11-13 重复错挂修复：坎格兰德自威尼斯移出
   { id: 'mantinea', name: '曼丁尼亚' },   // 阿卡迪亚曼丁尼亚城邦，前385 阿格西波利斯壅河破城，析为四村（色诺芬《希腊史》V.2.1–7）   // 科西拉城邦，前435 琉喀墨、前433 叙博塔两战科林斯（修昔底德 I.29–55）
   { id: 'arcadia', name: '阿卡迪亚同盟' },   // 前370 留克特拉后成立，都梅格洛波利斯；前368 无泪之战败于阿基达穆斯三世（色诺芬《希腊史》VII.1.28–32）
-  { id: 'macedon_royal', name: '马其顿王军' },   // 摄政佩尔狄卡斯与诸王名义下的王军，欧迈尼斯统之，前321 赫勒斯滂破克拉特罗斯，前316 伽比埃奈覆没（狄奥多罗斯 XVIII.29–32、XIX.43）
   { id: 'naxos', name: '纳克索斯' },   // 纳克索斯岛僭主政权（吕格达米斯家族，前6世纪；希罗多德 I.61–64）
   { id: 'phokis', name: '福基斯' },   // 福基斯同盟，前357 据德尔斐发动第三次神圣战争（狄奥多罗斯 XVI.23）
   { id: 'etruria', name: '伊特鲁里亚' },   // 伊特鲁里亚十二城邦同盟，克卢西乌姆王波塞纳、维爱王托鲁姆尼乌斯先后抗衡早期罗马（李维《建城以来史》II.9–14、IV.17–19）
@@ -79,10 +76,9 @@ export const FACTIONS: Faction[] = [
   { id: 'balti', name: '巴尔蒂' },   // 巴尔蒂斯坦（小西藏）马克彭王朝，都斯卡杜，《拉达克王统记》
   // 🔴 [2026-11-05 主人令「按A执行」] 原「清远义军(qingyuan_yijun)」已删：欧南喜只「僭王号，伪署丞相、招讨」，史无国号，地名不能充势力名；并入大元(yuan_d)，武将欧南喜改为大元武将，据点仍是清远。
   { id: 'zhenghe_yijun', name: '头陀军' },   // 元至元二十年（1283）十月黄华于政和再起，「剪发文身，号头陀军，又称畲军」，复宋祥兴年号（祥兴五年），据飞凤山，1284 春赤岩寨破自焚（《元史》）。势力名即史称，非地名
-  { id: 'desheng', name: '德胜' },   // 刘通·荆襄流民起义，称汉王、建元德胜（1465）
+  { id: 'desheng', name: '荆襄义军' },   // 刘通·荆襄流民起义，称汉王、建元德胜（1465）
   // 🔴 [2026-11-05 主人令「按A执行」] 原「婺州义军(wuzhou_yijun)」已删：汪文进是开皇十年（590）江南之乱，与高智慧、沈玄侩同时举兵反隋、自称天子署置百官，史无国号（《资治通鉴》卷一七七）；并入隋国(sui)，武将汪文进改为隋国武将，据点仍是金华。
   { id: 'zhangchu', name: '张楚' },   // 陈胜·张楚政权（前209 陈县称王）
-  { id: 'wei_jiu', name: '魏王咎' },   // 魏咎·周市所立魏国（前209—前208，都临济）
     { id: 'pattani', name: '北大年' },        // 北大年·北大年苏丹国（马来半岛东岸）
     // ── 2026-10-24 环非洲新势力（据点：基尔瓦/蒙巴萨/摩加迪沙/莫桑比克/罗安达/开普敦/亚丁）──
     { id: 'kilwa', name: '基尔瓦苏丹国' },      // 基尔瓦·斯瓦希里海岸霸主（约957–1513）
@@ -97,7 +93,6 @@ export const FACTIONS: Faction[] = [
   { id: 'kelite', name: '威尼斯共和国' },  // 干地亚要塞·威尼斯海外领地
   { id: 'leangongguo', name: '莱昂' },
   { id: 'xixiliwangguo', name: '西西里' },
-    { id: 'liangxixili', name: '两西西里' },
 
   { id: 'yipilusi', name: '伊庇鲁斯' },
   { id: 'lagoniya', name: '斯巴达' },  // 别名：斯巴达本土（Laconia，斯巴达城邦所在地）
@@ -129,7 +124,7 @@ export const FACTIONS: Faction[] = [
 
 
 
-  { id: 'zhayan', name: '扎扬' },
+  { id: 'zhayan', name: '扎亚尼德' },
   { id: 'hamade', name: '哈马德苏丹国' },
   { id: 'buni', name: '迦太基' },
   { id: 'aguelabu', name: '阿格拉布' },
@@ -137,12 +132,12 @@ export const FACTIONS: Faction[] = [
 
 
   { id: 'maixiya', name: '麦西亚' },
-  { id: 'nidelan', name: '尼德兰' },
+  { id: 'nidelan', name: '荷兰' },
   { id: 'pomeilaniya', name: '波美拉尼亚' },  // 什切青·格里芬王朝（西波美拉尼亚公国）
   { id: 'talanduo', name: '塔兰托' },  // 别名：南意大利希腊殖民城邦（Magna Graecia），首邑塔兰托
   { id: 'safuyi', name: '萨伏伊' },
   { id: 'jiatailuoniya', name: '加泰罗尼亚' },
-  { id: 'nasier', name: '纳斯尔' },
+  { id: 'nasier', name: '格拉纳达' },
   { id: 'seleisi', name: '色雷斯' },  // 别名：Thrace（注意 id 拼音像塞琉西，其实是色雷斯）
 
   { id: 'pufaerci', name: '普法尔茨' },
@@ -152,7 +147,7 @@ export const FACTIONS: Faction[] = [
   { id: 'aquidan', name: '阿奎丹' },
   { id: 'puluowangsi', name: '普罗旺斯' },
   { id: 'lunbadi', name: '伦巴第' },
-  { id: 'gepids', name: '革皮德' },   // 🔴 [2026-10-25 按史] 5–6 世纪蒂萨河—特兰西瓦尼亚的日耳曼部落王国（567 为伦巴第与阿瓦尔所灭）
+  { id: 'gepids', name: '格皮德' },   // 🔴 [2026-10-25 按史] 5–6 世纪蒂萨河—特兰西瓦尼亚的日耳曼部落王国（567 为伦巴第与阿瓦尔所灭）
   { id: 'kalbids', name: '卡尔比德' },   // 🔴 [2026-10-25 按史] 948–1053 西西里埃米尔王朝（巴勒莫），1072 为诺曼所灭
   { id: 'donggete', name: '东哥特' },
   { id: 'xigete', name: '西哥特' },
@@ -189,7 +184,6 @@ export const FACTIONS: Faction[] = [
   { id: 'habusibao', name: '哈布斯堡' },
   { id: 'boximiya', name: '波西米亚' },
     // 🔴 [2026-10-25 补A] 意大利王国（1861–1946）｜加里波第；帝国时代意大利军团的执政者
-    { id: 'yidali_wangguo', name: '意大利王国' },
     // 🔴 [2026-10-25 补A] 卢西塔尼亚（维里亚图斯 抗罗马）
     { id: 'luxitaniya', name: '卢西塔尼亚' },
     // 🔴 [2026-10-25 补A] 托尔特克（托皮尔岑 传说）
@@ -205,16 +199,11 @@ export const FACTIONS: Faction[] = [
     // 🔴 [2026-10-25 补A] 西萨特拉普（查斯塔纳）
     { id: 'xisa', name: '西萨特拉普' },
     // 🔴 [2026-10-25 补A] 希腊王国（科洛科特罗尼斯、古拉斯、卡拉伊斯卡基斯 独立战争与立国）
-    { id: 'xilawangguo', name: '希腊王国' },
     // 🔴 [2026-11-15 按史拆分] 曼尼贝伊国（1770–1821 拉科尼亚自治政权，马夫罗米哈利斯）与友爱社（1814–1821 伊普西兰蒂斯）
-    { id: 'mani_beylik', name: '曼尼贝伊国' },
-    { id: 'filiki_eteria', name: '友爱社' },
     // 🔴 [2026-11-15 按史补齐二级军团独立政权] 萨阿德苏丹国、比利时合众国、摩里亚专制国、塞萨洛尼基王国、恒山公府、科卡尔部、斯维阿部
     { id: 'saadi_sultanate', name: '萨阿德苏丹国' },
-    { id: 'belgian_states', name: '比利时合众国' },
     { id: 'morea_despotate', name: '摩里亚专制国' },
     { id: 'thessalonica_kingdom', name: '塞萨洛尼基' },
-    { id: 'hengshan_fu', name: '恒山公府' },
     { id: 'khokhar', name: '科卡尔部' },
     { id: 'suiones', name: '斯维阿部' },
     // 🔴 [2026-10-25 补B] 安特（博兹 4c）
@@ -232,7 +221,7 @@ export const FACTIONS: Faction[] = [
     // 🔴 [2026-10-25 补B] 达契亚（布雷比斯塔 前 82–44）
     { id: 'daqiya', name: '达契亚' },
     // 🔴 [2026-10-25 补B] 恺加（阿迦·穆罕默德 1796 建）
-    { id: 'qiajia', name: '恺加' },
+    { id: 'qiajia', name: '卡扎尔' },
     // 🔴 [2026-10-25 补B] 两西西里（兰迪 1860）
     // 🔴 [2026-10-25 补B] 阿雷瓦西（凯尔特伊比利亚部落，努曼提亚）
     { id: 'arevaci', name: '阿雷瓦西' },
@@ -295,7 +284,6 @@ export const FACTIONS: Faction[] = [
     // 🔴 [2026-11-09 主人令「对不上的可以新建势力」「势力对照年代，要用年份长的，知名度高的」] 马科曼尼（马罗博杜斯）
     { id: 'marcomanni', name: '马科曼尼' },
     // 🔴 [2026-11-09 主人令「对不上的可以新建势力」「势力对照年代，要用年份长的，知名度高的」] 塞尔维亚革命（辛格利奇）
-    { id: 'serbia_revolution', name: '塞尔维亚革命' },
     // 🔴 [2026-11-09 主人令「对不上的可以新建势力」「势力对照年代，要用年份长的，知名度高的」] 喀里多尼亚部族（卡尔加库斯）
     { id: 'caledonia', name: '喀里多尼亚' },
     // 🔴 [2026-11-09 主人令「对不上的可以新建势力」「势力对照年代，要用年份长的，知名度高的」] 迁徙期哥特人（贝里格、亚拉里克、阿陶尔夫）
@@ -331,9 +319,7 @@ export const FACTIONS: Faction[] = [
     // 🔴 [2026-11-09 主人令「对不上的可以新建势力」「势力对照年代，要用年份长的，知名度高的」] 近代法兰西（弗朗索瓦一世起至第二帝国）
     // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 france_modern「近代法兰西」并入 gaolu「法兰西」
     // 🔴 [2026-11-09 主人令「对不上的可以新建势力」「势力对照年代，要用年份长的，知名度高的」] 内马其顿革命组织（代尔切夫）
-    { id: 'imro', name: '内马其顿革命组织' },
     // 🔴 [2026-11-09 主人令「对不上的可以新建势力」「势力对照年代，要用年份长的，知名度高的」] 第三保加利亚国家（含解放运动）
-    { id: 'bulgaria_third', name: '保加利亚公国' },
     // 🔴 [2026-11-09 主人令「对不上的可以新建势力」「势力对照年代，要用年份长的，知名度高的」] 后黎朝（蓝山起义）
     // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 later_le「后黎朝」并入 dayue「大越」
     // 🔴 [2026-11-09 主人令「对不上的可以新建势力」「势力对照年代，要用年份长的，知名度高的」] 阿克苏姆王国
@@ -348,6 +334,8 @@ export const FACTIONS: Faction[] = [
     { id: 'cilicia_armenia', name: '奇里乞亚亚美尼亚' },
     // 🔴 [2026-11-09 主人令「对不上的可以新建势力」「势力对照年代，要用年份长的，知名度高的」] 阿萨息斯王朝亚美尼亚（瓦尔丹）
     { id: 'armenia_arsacid', name: '阿萨息斯亚美尼亚' },
+    // 🔴 [2026-12-26 主人令「新建亚美尼亚王国，按历史修复」] 阿尔塔什斯所建独立王国（前189–公元12），提格兰二世时最盛
+    { id: 'armenia_artaxiad', name: '亚美尼亚王国' },
     // 🔴 [2026-11-09 主人令「对不上的可以新建势力」「势力对照年代，要用年份长的，知名度高的」] 休尼克亚美尼亚起义（达维德·贝克）
     { id: 'syunik_bek', name: '休尼克' },
     // 🔴 [2026-11-09 主人令「对不上的可以新建势力」「势力对照年代，要用年份长的，知名度高的」] 诺森布里亚王国
@@ -355,9 +343,9 @@ export const FACTIONS: Faction[] = [
     // 🔴 [2026-11-09 主人令「对不上的可以新建势力」「势力对照年代，要用年份长的，知名度高的」] 威塞克斯王国（阿尔弗雷德大王）
     { id: 'wessex', name: '威塞克斯' },
     // 🔴 [2026-11-09 主人令「对不上的可以新建势力」「势力对照年代，要用年份长的，知名度高的」] 后罗马时代的布立吞诸王国（亚瑟王传说）
-    { id: 'subroman_britain', name: '后罗马不列颠' },
+    { id: 'subroman_britain', name: '布立吞' },
     // 🔴 [2026-11-09 主人令「先确立这些军团该存在吗，然后给存在的军团补武将，没有的话就新建武将」] 辛梅里安（黑海北岸游牧民，图格达梅）
-    { id: 'xinmeiliyan', name: '辛梅里安' },
+    { id: 'xinmeiliyan', name: '辛梅里亚' },
     // 🔴 [2026-11-09 主人令「先确立这些军团该存在吗，然后给存在的军团补武将，没有的话就新建武将」] 爱西尼（不列颠东部凯尔特部族，布狄卡）
     { id: 'aixini', name: '爱西尼' },
     // 🔴 [2026-10-25 补B] 塔鲁玛迦拉（西爪哇，5 世纪梵文碑铭）
@@ -378,15 +366,15 @@ export const FACTIONS: Faction[] = [
 
   { id: 'luosi', name: '罗斯' },
   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 mosike_gongguo「莫斯科」并入 eluosi_diguo「俄罗斯帝国」
-  { id: 'eluosi_diguo', name: '俄罗斯帝国' },
+  { id: 'eluosi_diguo', name: '俄罗斯' },
   { id: 'daniebo', name: '斯摩棱斯克' },
   { id: 'qiernigeweifu_gongguo', name: '切尔尼戈夫' },   // 🔴 [2026-11-04 主人令「按历史修复」] 原名「杰斯纳」是河名；政权即切尔尼戈夫公国（1024–1402），旗号「切尔」不变
   { id: 'jialixiya', name: '加利西亚' },
   { id: 'pusikefu_gongheguo', name: '普斯科夫' },   // 🔴 [2026-11-04 主人令「按历史修复」] 原名「伟利卡亚」是河名；政权即普斯科夫共和国（1348–1510），旗号「普斯」不变
   { id: 'ouka', name: '梁赞' },   // 🔴 [2026-11-04 主人令「按历史修复」] 原名「奥卡」是河名；政权即梁赞公国（1097–1521，都梁赞），旗号改「梁赞」
   { id: 'xideweina', name: '波洛茨克' },
-  { id: 'jinzhang', name: '金帐' },
-  { id: 'baojiaer', name: '保加尔' },
+  { id: 'jinzhang', name: '金帐汗国' },
+  { id: 'baojiaer', name: '伏尔加保加利亚' },
   { id: 'baizanting', name: '拜占庭' },
   { id: 'bosi_puluosi', name: '博斯普鲁斯' },
   { id: 'kelimiya', name: '热那亚共和国' },  // 卡法·热那亚黑海殖民地（Gazaria）
@@ -487,7 +475,7 @@ export const FACTIONS: Faction[] = [
 
     { id: 'yan', name: '燕国' },
     { id: 'zhao', name: '赵国' },
-    { id: 'douxia', name: '夏' },   // 2026-10-25 按史补：窦建德国号夏（原被误挂赵国）
+    { id: 'douxia', name: '窦夏' },   // 2026-10-25 按史补：窦建德国号夏（原被误挂赵国）
 
 
 
@@ -509,16 +497,16 @@ export const FACTIONS: Faction[] = [
 
 
 
-    { id: 'juqu_d', name: '沮渠凉国' },
+    { id: 'juqu_d', name: '北凉' },
 
-    { id: 'tufa_d', name: '秃发凉国' },
+    { id: 'tufa_d', name: '南凉' },
 
 
     { id: 'qiuchi', name: '仇池' },
 
 
 
-    { id: 'helian', name: '赫连夏国' },
+    { id: 'helian', name: '胡夏' },
 
     { id: 'xiongnu', name: '匈奴' },
 
@@ -535,9 +523,9 @@ export const FACTIONS: Faction[] = [
 
 
 
-    { id: 'chen', name: '陈国' },
+    { id: 'chen', name: '南陈' },
 
-    { id: 'sui', name: '隋国' },
+    { id: 'sui', name: '杨隋' },
 
     { id: 'tang', name: '李唐' },
     // 🔴 [2026-10-28 主人令「一个势力不要开战，要不就分开势力」] 朱泚 783 年泾原兵变后据长安称帝，
@@ -545,27 +533,26 @@ export const FACTIONS: Faction[] = [
     //    原并入 tang 导致奉天保卫战、收复长安战出现「唐打唐」，现单独立势力。
     { id: 'da_qin', name: '大秦' },
     { id: 'min', name: '闽国' },
-    { id: 'shatuo', name: '沙陀部' },   // 🔴 [2026-11-18 主人令「沙陀也加部字」] 沙陀为西突厥别部（处月之后），势力名与「处月部」统一写作「部」；旗号仍用双字「沙陀」
 
 
     { id: 'bohai', name: '渤海' },
-    { id: 'dangxiang', name: '大夏' },
+    { id: 'dangxiang', name: '党项夏' },
 
 
     { id: 'menggu_d', name: '蒙古' },
 
 
 
-    { id: 'manzhou_d', name: '大清' },
+    { id: 'manzhou_d', name: '满清' },
 
 
-    { id: 'ming_d', name: '大明' },
+    { id: 'ming_d', name: '朱明' },
     // 建文（靖难之役中的建文朝廷 1399–1402；铁铉守济南即此方；据点历下·济南）
     { id: 'jianwen', name: '建文' },
     // 顺德（正德十四年宁王朱宸濠起兵，改元「顺德」1519；据点豫章·南昌）
-    { id: 'shunde', name: '顺德' },
+    { id: 'shunde', name: '宁王军' },
 
-    { id: 'liao_d', name: '大辽' },
+    { id: 'liao_d', name: '契丹辽' },
     // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 houliao「耶律东辽」并入 liao_d「大辽」
     // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 xiliao「哈剌契丹」并入 liao_d「大辽」
 
@@ -613,7 +600,7 @@ export const FACTIONS: Faction[] = [
     { id: 'dayuan', name: '大宛' },
     { id: 'gouding', name: '句町' },
     { id: 'wuhuan', name: '乌桓' },
-    { id: 'xianlingqiang', name: '先零' },
+    { id: 'xianlingqiang', name: '先零羌' },
 
 
 
@@ -633,8 +620,7 @@ export const FACTIONS: Faction[] = [
     // ── 2026-06-11 日本重置：京都改挂室町（足利旗）──
     { id: 'ashikaga', name: '室町' },
     // 🔴 [2026-10-25 主人令「加一个最知名的就可以了」] 平安时代朝廷（封建时代）；只有坂上田村麻吕一位将。
-    { id: 'yamato', name: '大和' },
-    { id: 'riben', name: '日本' },
+    { id: 'yamato', name: '日本' },
 
 
 
@@ -675,7 +661,6 @@ export const FACTIONS: Faction[] = [
     //    源义经 1184 年一之谷后受任**伊予守**，伊予国即其守地（1185 年他在伊予忽那岛统水军）。
     //    单独立键的原因：`STARTING_CAPITALS` 是「一势力一座城」，
     //    镰仓（源赖朝）与本城（源义经）必须各有势力键，才能各挂各的守将。
-    { id: 'genji_iyo', name: '伊予源氏' },
     { id: 'gaya', name: '伽倻' },
 
     { id: 'chosokabe', name: '土佐' },
@@ -683,13 +668,13 @@ export const FACTIONS: Faction[] = [
 
     { id: 'xingliao', name: '兴辽' },
 
-    { id: 'gongsun_d', name: '辽东' },
+    { id: 'gongsun_d', name: '公孙氏' },
 
     { id: 'luoyue', name: '骆越' },
     { id: 'ba', name: '巴国' },
 
     // ── 2026-05-26 新增：用户核对追加势力 ──
-    { id: 'qifu_d', name: '乞伏秦国' },
+    { id: 'qifu_d', name: '西秦' },
 
      // 高原栗 - 西秦(乞伏氏/陇西鲜卑)
    // 青海碧 - 吐谷浑
@@ -763,10 +748,10 @@ export const FACTIONS: Faction[] = [
     // 番茄红 - 窦建德夏政权(乐寿)     // 铁灰 - 刘武周定杨政权(马邑)
 
     // 深紫 - 宇文化及许政权(魏县/江都)           // 道奇蓝 - 罗艺燕政权(渔阳)
-    { id: 'linshihong', name: '干越' },
+    { id: 'linshihong', name: '林楚' },
     // 暗紫 - 林士弘楚政权(豫章)
        // 秘鲁黄 - 杜伏威楚政权(历阳)
-    { id: 'xijue', name: '十箭' },
+    { id: 'xijue', name: '西突厥' },
 
 
 
@@ -800,7 +785,7 @@ export const FACTIONS: Faction[] = [
     // 义军红 - 王则安阳政权(贝州)
     { id: 'nongzhigao', name: '大南国' },   // 🔴 [2026-11-09 主人令] 侬智高 1052 年破邕州称帝，国号「大南国」（《宋史·卷四九五·广源州蛮传》「号其国曰大南国」）；「南天国」是把他改邕州为「南天府」与初起称号混用
         // 南疆橙 - 侬智高南天国(邕州)
-    { id: 'fangla', name: '圣公' },
+    { id: 'fangla', name: '睦州义军' },
 
             // 明教紫 - 方腊起义(清溪)
     // ── 2026-05-26 北宋辽金势力 v2 ──
@@ -808,7 +793,7 @@ export const FACTIONS: Faction[] = [
 
 
       // 旗号钟楚（政权国号，非单字截）；钟相@武陵
-    { id: 'yang_aner', name: '天顺' },
+    { id: 'yang_aner', name: '红袄军' },
           // 红袄赤 - 杨安儿天顺政权(登州)
     // 草原金 - 德寿身圣政权(信州)
 
@@ -834,9 +819,9 @@ export const FACTIONS: Faction[] = [
     { id: 'ongut', name: '汪古' },
     // 暗板岩灰 - 斡亦剌部(谦河之源/叶尼塞河上游)
     // 大同上褐 - 孛罗帖木儿集团(大同)
-    { id: 'xushouhui', name: '天完' },
+    { id: 'xushouhui', name: '陈汉' },
               // 徐寿辉@蕲春·红巾军（元末）
-    { id: 'zhangshicheng', name: '大周' },
+    { id: 'zhangshicheng', name: '张周' },
 
 
     // ── 2026-05-26 明朝势力 ──
@@ -844,8 +829,8 @@ export const FACTIONS: Faction[] = [
 
 
     // 第三类：明代中后期农民起义与割据政权
-    { id: 'dixiang', name: '新国' },
-    { id: 'dengmaoqi', name: '铲平' },
+    { id: 'dixiang', name: '新莽' },
+    { id: 'dengmaoqi', name: '铲平军' },
 
     // 第四类：明朝藩王叛乱
     // 藩王蓝 - 朱高煦汉王叛乱(乐安)
@@ -856,14 +841,14 @@ export const FACTIONS: Faction[] = [
 
              // 西蒙古碳灰 - 明代瓦剌部(科布多)，旗号与草原 wala 区分
     // 塞外土褐 - 乌梁海(唐努山)
-    { id: 'haixi_nvzhen', name: '海西' },
+    { id: 'haixi_nvzhen', name: '海西女真' },
 
             // 海西绿 - 海西女真扈伦四部(乌拉)
     { id: 'yeren_nvzhen', name: '萨哈连' },
 
 
 
-    { id: 'jilimi', name: '吉里' },                // 暗苔绿 - 吉里迷/尼夫赫人(库页岛/黑龙江口)
+    { id: 'jilimi', name: '吉里迷' },                // 暗苔绿 - 吉里迷/尼夫赫人(库页岛/黑龙江口)
 
 
                    // 河口青 - 赫哲/那乃人(黑龙江下游/库页岛)
@@ -873,7 +858,7 @@ export const FACTIONS: Faction[] = [
     { id: 'xihai_d', name: '吐谷浑' },
     { id: 'mari_ancient', name: '马里王国' },   // 2026-10-25 按史补：幼发拉底马里王国（Yahdun-Lim）；🔴 与西非马里帝国（manding，名「马里」）重名 → 按政权名作「马里王国」以别之（旗号仍「马里」）
                           // 伏俟城·隋西海郡治；旗号西海
-    { id: 'guiyi', name: '归义' },
+    { id: 'guiyi', name: '归义军' },
 
 
 
@@ -896,8 +881,7 @@ export const FACTIONS: Faction[] = [
 
 
     // 第二类：南明五政权
-    { id: 'longwu', name: '隆武' },
-    { id: 'lujian', name: '鲁监' },
+    { id: 'longwu', name: '南明' },
 
     // 第三类：蒙古诸部
 
@@ -933,18 +917,18 @@ export const FACTIONS: Faction[] = [
 
 
     // 第八类：亚洲外国
-    { id: 'gurkha', name: '廓喀' },              // 土褐 - 廓尔喀/尼泊尔(加德满都)
-    // ── 2026-06-12 新增：夏顿（布鲁克巴/竹巴噶举统一不丹）──
-    { id: 'xiadun', name: '夏顿' },
+    { id: 'gurkha', name: '廓尔喀' },              // 土褐 - 廓尔喀/尼泊尔(加德满都)
+    // ── 2026-06-12 新增：竹巴噶举（布鲁克巴统一不丹）──
+    { id: 'xiadun', name: '不丹' },
 
-    { id: 'kazakh', name: '哈萨' },
-    { id: 'kokand', name: '霍罕' },
+    { id: 'kazakh', name: '哈萨克' },
+    { id: 'kokand', name: '浩罕汗国' },
                  // 暗紫 - 霍罕/浩罕汗国
-    { id: 'badakhshan', name: '达克' },
+    { id: 'badakhshan', name: '巴达克山' },
 
     // ── 2026-05-26 晚清／近代势力（21个）──
     // 第一类：农民革命政权
-    { id: 'taiping', name: '太平' },
+    { id: 'taiping', name: '太平天国' },
 
 
 
@@ -969,10 +953,10 @@ export const FACTIONS: Faction[] = [
     // ── 2026-06-11 改绑：哲德(Jand/毡的异译) @ 毡的，非清代哲德莎尔 ──
 
     // ── 2026-05-26 新增：大金、大元 ──
-    { id: 'dajin', name: '大金' },
+    { id: 'dajin', name: '女真金' },
 
 
-    { id: 'yuan_d', name: '大元' },
+    { id: 'yuan_d', name: '蒙元' },
 
 
     // ── 2026-05-26 新增：肃慎系势力（挹娄、勿吉、靺鞨）──
@@ -1016,7 +1000,7 @@ export const FACTIONS: Faction[] = [
         // 巧克力色 - 粟特商团(阿弗拉西阿卜/撒马尔罕)
 // 暗苔绿 - 塞种/斯基泰人(特克斯河流域/昭苏石人)
 { id: 'geluolu', name: '葛逻禄' },      // 高原栗 - 葛逻禄(怛罗斯/中亚名城)
-{ id: 'yuchi', name: '尉迟于阗' },          // 于阗紫 - 尉迟氏/伏阇氏(于阗王族/丹丹乌里克)
+{ id: 'yuchi', name: '于阗' },          // 于阗紫 - 尉迟氏/伏阇氏(于阗王族/丹丹乌里克)
 // 西域沙金 - 麴氏(高昌汉人王族/柏孜克里克)
 { id: 'an', name: '乌兹别克' },
 { id: 'shi_clan', name: '石氏' },
@@ -1056,7 +1040,7 @@ export const FACTIONS: Faction[] = [
 
     // ── 2026-05-26 新增：青藏高原势力（24个）──
     // 第一类：高原帝国与割据强权
-    { id: 'ladakh', name: '玛域' },
+    { id: 'ladakh', name: '拉达克王国' },
 
     { id: 'tsangpa', name: '藏巴汗' },
     { id: 'ganden', name: '甘丹颇章' },
@@ -1067,12 +1051,11 @@ export const FACTIONS: Faction[] = [
 
     // 第三类：世袭门阀与政教寡头
 
-    { id: 'khon', name: '萨迦昆' },
+    { id: 'khon', name: '萨迦' },
                   // 靛蓝 - 昆(萨迦寺/萨迦政权统治者)
-    { id: 'lang_clan', name: '帕竹朗' },             // 暗紫 - 朗(乃东泽当/帕竹政权)
+    { id: 'lang_clan', name: '帕木竹巴' },             // 暗紫 - 朗(乃东泽当/帕竹政权)
     // 秘鲁黄 - 仁蚌巴(仁蚌宗/后藏门阀)
     // 暗灰 - 扎氏(夏鲁寺/夏鲁万户)
-    { id: 'karmapa', name: '噶玛' },
 
     // ── 2026-05-26 Phase 3g：云贵高原/岭南/中南半岛/台湾势力 ──
     // ── 第一类：云贵高原与中南半岛的丛林帝国 ──
@@ -1123,7 +1106,7 @@ export const FACTIONS: Faction[] = [
     // ── 自动补充：cities_v2 使用但 factions.ts 缺失的势力 ──
     { id: 'bandun', name: '板楯' },                      // 板楯蛮(巴人分支/鱼涪津/岷江渡口)
     { id: 'seljuq', name: '塞尔柱帝国' },      // 桑贾尔·木鹿｜🔴 [2026-11-03 主人令「势力绝对不能用人名，不然播报就乱了」] 与武将塞尔柱重名 → 史称全称
-    { id: 'osman', name: '奥斯曼帝国' },      // 穆罕默德二世·布尔萨｜🔴 [2026-11-03] 与武将奥斯曼重名 → 史称全称
+    { id: 'osman', name: '奥斯曼' },      // 穆罕默德二世·布尔萨｜🔴 [2026-11-03] 与武将奥斯曼重名 → 史称全称
     // 阮氏(安南权阀/占城/广南)
     // 党项部族(拓跋氏/玛曲/黄河第一弯)
     // 雅隆部落(吐蕃前身/雅砻河谷/悉补野氏)
@@ -1264,7 +1247,6 @@ export const FACTIONS: Faction[] = [
 
     // ── 2026-05-28 新增：后突(黑沙城/阴山北麓) ──
     // 后突(黑沙城/阴山北麓), Later Turkic,
-    { id: 'duolu', name: '咄陆' },
     // 🔴 [2026-10-24] 原「朱邪」势力并入「沙陀」：朱邪氏＝沙陀酋长家族（朱邪赤心即李国昌，李克用之父），
     //    前后相承、彼此不打 → 并成一家；沙陀据点归光禄城、彰国军城。
     { id: 'tiemuer', name: '帖木儿帝国' },   // 🔴 [2026-11-04 主人令「按历史修复」] 「图兰」是地理泛称，不是政权名；帖木儿所建即帖木儿帝国（1370–1507）
@@ -1277,7 +1259,7 @@ export const FACTIONS: Faction[] = [
 
 
 
-    { id: 'yizhi', name: '一支' },
+    { id: 'yizhi', name: '邪马台' },   // [2026-12-26 主人问「搭配的对吗」核史] 原「一支国」：难升米是卑弥呼的大夫，一支国（壹岐）统属女王国
 
 
 
@@ -1316,12 +1298,12 @@ export const FACTIONS: Faction[] = [
     //     占位势力已删除，不再登记；历史起义首领各家是**独立势力**，见下方恢复的各家政权。
     // 🔴 [2026-10-24 主人令「义军的旗号是势力简称」] 恢复「归并州郡名势力」时被并入占位势力的各家政权
     //     （原条目见 git ebbe6eeee：这些政权本来就在库，2026-10-23 归并时被当州/族名势力删掉；不是新造）
-    { id: 'qiufu', name: '剡中' },
-    { id: 'chendiaoyan', name: '畲汉' },
-    { id: 'yezongliu', name: '处州' },
+    { id: 'qiufu', name: '剡县义军' },
+    { id: 'chendiaoyan', name: '漳州义军' },
+    { id: 'yezongliu', name: '处州义军' },
     { id: 'qianhui', name: '回民' },   // 🔴 [2026-10-28 按主令改名] 白彦虎部（陕甘回民起义首领）；「回军」＝军队称谓不合势力名，改民族统称「回民」（锚点兴庆＝回民腹地，按改名阶梯①民族渊源）
     { id: 'miaomin', name: '苗民' },
-    { id: 'zhongxiang', name: '鼎州' },
+    { id: 'zhongxiang', name: '鼎州义军' },
     { id: 'yang_bozhou', name: '播州杨氏' },
     { id: 'she', name: '奢安' },
     { id: 'tan_d', name: '土家' },
@@ -1349,14 +1331,14 @@ export const FACTIONS: Faction[] = [
 
 
              // 井陉关·中山国（原鲜虞）
-    { id: 'you', name: '幽州' },
+    { id: 'you', name: '幽州军' },
 
                 // 居庸关·幽州
 
 
 
               // 雁门关·元岳（旗=元岳，避恒州「恒」撞旗）
-    // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 pisha「毗沙」并入 yuchi「尉迟于阗」
+    // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 pisha「毗沙」并入 yuchi「于阗」
 
    
     { id: 'yumi', name: '扜弥' },
@@ -1476,7 +1458,7 @@ export const FACTIONS: Faction[] = [
     { id: 'otomo_d', name: '大友家' },  // 府内·丰后；大友水军
     // ── 2026-06-17 新增：诹访氏@高岛（信浓诹访；间距合规坐标）──
     { id: 'suwa_d', name: '诹访家' }, // 高岛·诹访氏本据
-    { id: 'yanda', name: '阿尔洪' },
+    { id: 'yanda', name: '阿尔洪匈人' },
 
     // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 anxi「安西」并入 tang「李唐」
 
@@ -1492,7 +1474,7 @@ export const FACTIONS: Faction[] = [
     // ── 2026-06-11 新增：明末精锐（天雄/潼津）──
     { id: 'tianxiong', name: '魏博' },
     { id: 'huaixi', name: '淮西' },
-    { id: 'gengshi', name: '更始' },   // 更始政权（刘玄，23–25）·邓禹龙门之战的敌方；2026-11-04 主人令「同势力不对打」新增
+    { id: 'gengshi', name: '绿林军' },   // 更始政权（刘玄，23–25）·邓禹龙门之战的敌方；2026-11-04 主人令「同势力不对打」新增
     { id: 'shierShijun', name: '十二使君' },   // 十二使君割据（965–968）·丁部领华闾之战的敌方；2026-11-04 主人令「同势力不对打」新增
     { id: 'xishan', name: '西山' },   // 西山朝（阮光缵）·阮福映富春之战的敌方；2026-11-04 主人令「同势力不对打」新增
     { id: 'malla', name: '马拉王国' },   // 🔴 [2026-11-04 主人令「按历史修复」] 原名「加德满都」是地名；政权即马拉王朝（1484–1768），旗号「玛拉」不变
@@ -1697,7 +1679,7 @@ export const FACTIONS: Faction[] = [
       { id: 'luomu', name: '罗姆' },
     { id: 'yinduxila', name: '印度希腊王国' },   // 2026-11-03 新建：弥兰王（米南德）之印度-希腊王国
 
-    { id: 'asakaini', name: '阿萨凯尼' },       // 2026-11-03 新建：斯瓦特河谷—奥诺斯岩的阿萨凯尼人
+    { id: 'asakaini', name: '阿萨西尼亚' },       // 斯瓦特河谷的阿萨西尼亚人，首府马萨加，前327—前326 抗亚历山大
 
     { id: 'sailiugu', name: '塞琉古帝国' },
     { id: 'womaya', name: '倭马亚' },
@@ -1739,7 +1721,7 @@ export const FACTIONS: Faction[] = [
     { id: 'mojietuo', name: '摩揭陀王国' },
     { id: 'boluo', name: '波罗帝国' },  // 别名：孟加拉王朝（Pala，统治孟加拉-比哈尔，都城高达 Gauda）
     { id: 'dedan', name: '德丹王国' },
-    { id: 'maidina', name: '拉希顿' }, // 正统哈里发国建都麦地那，武将哈立德为其统帅（原名与据点名相同，违 §266）
+    { id: 'maidina', name: '正统哈里发国' }, // 正统哈里发国建都麦地那，武将哈立德为其统帅（原名与据点名相同，违 §266）
     { id: 'gulaishi', name: '古莱什部落' },
     { id: 'jiashi_d', name: '迦尸国' },
     { id: 'xiemian', name: '萨维尔' }, // 达吉斯坦萨维尔人（谢缅杰尔一带突厥语族，后并入可萨）（原名与据点名相同，违 §266）
@@ -1760,6 +1742,7 @@ export const FACTIONS: Faction[] = [
     { id: 'yiluokui', name: '易洛魁联盟' },        // 奥农多加·豪德诺索尼五族联盟
     { id: 'qimu', name: '奇穆' },        // 昌昌·奇穆王国
     { id: 'talasike', name: '塔拉斯科' },        // 钦聪灿·塔拉斯科(普雷佩查)王国
+    { id: 'tuotuonake', name: '托托纳克' },        // 森波阿拉·托托纳克人；[2026-12-26 主人问「搭配的对吗」核史]
     { id: 'tailuona', name: '泰罗纳' },        // 特尤纳·泰罗纳
     { id: 'teweierqie', name: '特维尔切' },        // 圣胡利安港·特维尔切(阿奥尼肯)
     { id: 'manzheboyi', name: '满者伯夷' },        // 特罗武兰·满者伯夷王朝（加查马达）
@@ -1797,7 +1780,7 @@ export const FACTIONS: Faction[] = [
     { id: 'sulu', name: '苏禄苏丹国' },        // 🔴 [2026-11-03] 与武将苏禄（突骑施）重名 → 史称全称｜霍洛·苏禄苏丹国（苏禄群岛，东王朝贡大明）
     { id: 'gurjara', name: '瞿折罗' },        // 帕坦·瞿折罗（古吉拉特）
     { id: 'suomunate', name: '索兰基' },     // 索姆纳特·印度教十二光辉林伽之首
-    { id: 'zhuluo', name: '朱罗' },        // 坦贾武尔·朱罗王朝（南印度海权帝国）
+    { id: 'zhuluo', name: '朱罗' },        // Chola Empire，848 年起都坦贾武尔（南印度海权帝国）；与先前的朱罗区分
     { id: 'sengjialuo', name: '僧伽罗' },     // 阿努拉德·僧伽罗王朝（斯里兰卡佛教圣都）
     { id: 'pandiya', name: '潘地亚' },     // 马杜赖·潘地亚王朝（南印度泰米尔，朱罗宿敌）
     // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 liaozu「寮族」并入 lancang「澜沧」
@@ -1809,7 +1792,7 @@ export const FACTIONS: Faction[] = [
     { id: 'nuowei', name: '挪威' },
     { id: 'keernuwaye', name: '康沃尔' },
 
-    { id: 'wuer', name: '新苏美尔' },
+    { id: 'wuer', name: '新苏美尔帝国' },
 
     { id: 'jienei', name: '杰内' },
 
@@ -1818,7 +1801,7 @@ export const FACTIONS: Faction[] = [
     // 🔴 [2026-11-04 主人令「按历史修复」] 原势力「新格拉纳达(xingelana)」已删：1717–1819 是西班牙总督区，不是政权（违「殖民地不是政权，并入本国」）；巴拿马、波多韦洛、卡塔赫纳三座据点与达维拉、布拉斯莱索、贝尔韦尔德三将并入西班牙(xibanya)。
     { id: 'gualani', name: '瓜拉尼' },
 
-        { id: 'bulu', name: '波罗婆' },  // 保拉瓦（Porus/补噜王，印度河畔，与亚历山大大战于希达斯皮斯河）,
+        { id: 'bulu', name: '保拉瓦' },  // 保拉瓦（Porus/补噜王，印度河畔，与亚历山大大战于希达斯皮斯河）,
     { id: 'mallabhum', name: '末罗王国' },
     { id: 'vidin_tsardom', name: '维丁国' },
 
@@ -1831,7 +1814,7 @@ export const FACTIONS: Faction[] = [
     { id: 'tutul_xiu', name: '休族' },
     // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 odrysian_late「奥德里西亚」并入 seleisi「色雷斯」
     { id: 'sijitai', name: '斯基泰' },
-    { id: 'aswaka', name: '阿斯瓦卡' },  // 斯瓦特·马萨加（阿萨卡诺伊王族）· 公元前327年「马萨加战役」守方
+    // 🔴 [2026-12-26 主人令「请按历史修复」] 原 aswaka「阿斯瓦卡」并入 asakaini「阿萨西尼亚」：同一族（希腊语 Assakenoi、梵语 Aśvaka），首府马萨加，城破后退守奥诺斯岩
     { id: 'malli', name: '马利' },  // 摩罗婆·马里斯（木尔坦卫城）· 公元前325年「马里斯战役」守方
     // 🔴 [2026-10-20 主人令「什么规则呀，哪有这个规则，删除，每个武将都要给安置据点」]
     //    已删除 `kesaiya`（科塞亚）、`wukexiya`（乌克西亚）两个**没有首府的战役专用势力** ——
@@ -1867,29 +1850,27 @@ export const FACTIONS: Faction[] = [
   { id: 'anga', name: '鸯伽' },  // 瞻波
   { id: 'shunga', name: '巽伽' },  // 阿逾陀
   { id: 'antigonid', name: '安提柯' },  // 凯莱奈
-  { id: 'hou_han', name: '后汉' },   // 🔴 [2026-11-04 主人令「按历史修复」] 原名「沙陀汉」非史称；刘知远国号「汉」，史称后汉（947–979，含北汉），旗号「汉」不变
-  { id: 'yuan_shao', name: '冀州' },
-  { id: 'hou_jin', name: '石晋' },
+  { id: 'hou_han', name: '沙陀汉' },
+  { id: 'yuan_shao', name: '冀州军' },
+  { id: 'hou_jin', name: '沙陀晋' },
   { id: 'hou_zhao', name: '石赵' },
   { id: 'da_yan', name: '大燕' },
   { id: 'hou_liang', name: '朱梁' },
   { id: 'han_zhao', name: '汉赵' },
   { id: 'dongjin', name: '东晋' },
-  { id: 'jiangdong', name: '江东' },
   { id: 'xijin', name: '西晋' },
-  { id: 'franks_tribes', name: '法兰克诸部' },
-  { id: 'burgundian_tribes', name: '勃艮第诸部' },
   { id: 'nanzhong_yijun', name: '南中' },
   { id: 'jiuzhen_yijun', name: '九真义军' },
-  { id: 'jiaozhi_yijun', name: '吕兴军' },
+  { id: 'jiaozhi_yijun', name: '交趾军' },
   { id: 'nan_liang', name: '萧梁' },
   { id: 'hou_qin', name: '姚秦' },
   { id: 'yiqu', name: '义渠' },
   { id: 'hou_zhou', name: '郭周' },
-  { id: 'lvbu', name: '徐州' },
+  { id: 'lvbu', name: '徐州军' },
   { id: 'chengjia', name: '成家' },
-  { id: 'qianshu', name: '王蜀' },
+  { id: 'qianshu', name: '前蜀' },
   { id: 'chuguo', name: '楚国' },
+  { id: 'xichu', name: '西楚' },   // 2026-12-26 CC 按史单立：项羽前206年自立西楚霸王，都彭城
   { id: 'liusong', name: '刘宋' },
   { id: 'nanqi', name: '萧齐' },
   { id: 'yangwu', name: '杨吴' },
@@ -1908,12 +1889,12 @@ export const FACTIONS: Faction[] = [
   //   ① 萧铣：国号梁、年号鸣凤，都江陵，617–621（《旧唐书·萧铣传》），势力名取年号「鸣凤」（年号立势力与德胜、更始同例；「萧梁」已被南朝梁占用，且不许用人名）；
   //   ② 梁师都：国号梁、年号永隆，据朔方/夏州统万城，617–628（《旧唐书·梁师都传》），势力名取年号「永隆」，id＝liangshidu；
   //   两家国号同为「梁」，按 2026-10-28「同一国号按史同字重旗」都写旗号「梁」，靠势力色区分。
-  { id: 'liang_shuofang', name: '鸣凤' },
-  { id: 'liangshidu', name: '永隆' },
+  { id: 'liang_shuofang', name: '江陵梁' },
+  { id: 'liangshidu', name: '朔方梁' },
   { id: 'qianliang', name: '前凉' },   // 🔴 [2026-11-04 主人令「按历史修复」] 原名「张凉」非史称；张轨一族所建即前凉（314–376），旗号「凉」不变
   // 🔴 [2026-10-26 主人令] 汉末凉州之乱（边章、韩遂、王国、马腾一脉，中平元年起兵、188 围陈仓）——
   //    与「前凉」（张轨 301 年开国）不是一回事，故单列；依据《后汉书·董卓列传》《资治通鉴·汉纪》.
-  { id: 'liangzhou', name: '凉州' },
+  { id: 'liangzhou', name: '凉州军' },
   { id: 'dangchang_guo', name: '宕昌' },
   { id: 'sanada', name: '真田家' },
   { id: 'tokugawa', name: '德川家' },
@@ -1924,7 +1905,7 @@ export const FACTIONS: Faction[] = [
   { id: 'takeda', name: '武田家' },
   { id: 'toyotomi', name: '丰臣家' },
   { id: 'utsunomiya', name: '宇都宫家' },
-  { id: 'nanchou', name: '大觉寺统' },
+  { id: 'nanchou', name: '日本南朝' },
   { id: 'nanbu_shi', name: '南部家' },
   { id: 'shoni', name: '少弐' },
   { id: 'heishi', name: '平氏' },
@@ -1932,7 +1913,6 @@ export const FACTIONS: Faction[] = [
   { id: 'oda', name: '织田家' },
   { id: 'hojo', name: '北条家' },
   { id: 'mahan', name: '马韩' },
-  { id: 'daquyue', name: '大瞿越' },
   { id: 'yuenan', name: '越南' },
   // ── 2026-10-25 按史补：经典战敌将所属政权（原势力表缺此二政权）──
   { id: 'jiaohuangguo', name: '教皇国' },   // 756–1870 罗马主教国；利奥九世（1053 奇维塔泰之战）
@@ -1948,12 +1928,12 @@ export const FACTIONS: Faction[] = [
   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 wagadu「瓦加杜」并入 ghana_diguo「加纳帝国」
   { id: 'wu_han', name: '刘吴' },   // 🔴 [2026-11-11 GG第五轮·武将缺政权新建公认政权] 汉初吴国（刘濞，前195–前154，都广陵）
   { id: 'qi_zhangbu', name: '张齐' },   // 🔴 [2026-11-11 GG第五轮·武将缺政权新建公认政权] 张步齐（临淄割据，23–29）
-  { id: 'wangdaer', name: '汪达尔王国' },   // 🔴 [2026-11-11 GG第五轮·武将缺政权新建公认政权] 汪达尔—阿兰王国（439 迦太基–534 拜占庭灭）
+  { id: 'wangdaer', name: '汪达尔' },   // 🔴 [2026-11-11 GG第五轮·武将缺政权新建公认政权] 汪达尔—阿兰王国（439 迦太基–534 拜占庭灭）
   { id: 'kesaiya', name: '科塞亚' },   // 🔴 [2026-11-11 GG第五轮·武将缺政权新建公认政权] 科塞亚部族（扎格罗斯山，前4世纪抗亚历山大）
   { id: 'muxikani', name: '穆西卡尼' },   // 🔴 [2026-11-11 GG第五轮·武将缺政权新建公认政权] 穆西卡尼部族（印度河下游，前4世纪）
-  { id: 'houmojietuo', name: '后摩揭陀' },   // 🔴 [2026-11-11 GG第五轮·武将缺政权新建公认政权] 摩揭陀·普那伐摩（7世纪初）
+  { id: 'houmojietuo', name: '摩揭陀国' },   // 🔴 [2026-11-11 GG第五轮·武将缺政权新建公认政权] 摩揭陀·普那伐摩（7世纪初）
   { id: 'sumo', name: '苏摩国' },   // 🔴 [2026-11-11 GG第五轮·武将缺政权新建公认政权] 苏摩国（孟加拉 Suhma，前6世纪）
-  { id: 'gushu', name: '蜀国' },   // 🔴 [2026-11-11 GG第五轮·武将缺政权新建公认政权] 古蜀·开明王朝（前4世纪–前316 秦灭）
+  { id: 'gushu', name: '蜀国' },   // 🔴 [2026-11-11 GG第五轮·武将缺政权新建公认政权] 蜀国·开明王朝（前4世纪–前316 秦灭）
   { id: 'gaoda', name: '高达王国' },   // 🔴 [2026-11-11 GG第五轮·武将缺政权新建公认政权] 高达王国（设赏迦，约590–626）
   { id: 'kelite_amier', name: '克里特' },   // 🔴 [2026-11-11 GG第五轮·武将缺政权新建公认政权] 克里特埃米尔国（约824–961）
   { id: 'kelimiya_han', name: '克里米亚汗国' },    // 🔴 [2026-11-11 GG第五轮·武将缺政权新建公认政权] 克里米亚汗国（1441–1783）
@@ -1967,23 +1947,18 @@ export const FACTIONS: Faction[] = [
   { id: 'xiaweiyi', name: '夏威夷王国' },   // 🔴 [2026-11-11 GG第五轮·武将缺政权新建公认政权] 夏威夷王国（1795–1893）
   { id: 'yidali_hre', name: '比安德拉泰' },   // 🔴 [2026-11-11 GG第五轮·武将缺政权新建公认政权] 意大利王国（神圣罗马，962–1801）
 
-  { id: 'buliedian', name: '大不列颠王国' },
-  { id: 'zhao_han', name: '赵藩' },
-  { id: 'dai_chenxi', name: '代藩' },
+  { id: 'dai_chenxi', name: '西汉代国' },
   { id: 'yan_luwan', name: '汉燕' },
   { id: 'huainan', name: '淮南国' },
-  { id: 'lvlin', name: '绿林军' },
   { id: 'tongma', name: '铜马义军' },
   { id: 'wanglang_han', name: '赵汉' },
   { id: 'liuyong_liang', name: '睢阳梁国' },
   { id: 'yan_pengchong', name: '渔阳军' },
   { id: 'shuoning', name: '朔宁' },
-  { id: 'zhangfeng_jun', name: '张丰军' },
-  { id: 'dou_hexi', name: '河西五郡' },
+  { id: 'zhangfeng_jun', name: '涿郡军' },
   { id: 'canlang_qiang', name: '参狼羌' },
   { id: 'zhong_qiang', name: '钟羌' },
   { id: 'qiedong_qiang', name: '且冻羌' },
-  { id: 'xianlian_qiang', name: '先零东羌' },
   { id: 'baima_di', name: '白马氐' },
   { id: 'zhongjia', name: '仲家' },
   { id: 'guanzhong_jun', name: '关中联军' },
@@ -1993,65 +1968,63 @@ export const FACTIONS: Faction[] = [
   { id: 'chengdu_ying', name: '成都王军' },
   { id: 'hejian_yong', name: '河间王军' },
   { id: 'jinzhun_jun', name: '平阳汉军' },
-  { id: 'fanya_jun', name: '谯城坞军' },
-  { id: 'shilang_jun', name: '河东王军' },
-  { id: 'murong_ren', name: '平郭辽东军' },
+  { id: 'fanya_jun', name: '谯城军' },
+  { id: 'shilang_jun', name: '洛阳军' },
+  { id: 'murong_ren', name: '平郭军' },
   { id: 'duanqi', name: '段齐' },
-  { id: 'fuliu_jun', name: '蒲坂晋公军' },
+  { id: 'fuliu_jun', name: '蒲坂军' },
   { id: 'hou_liang_lv', name: '后凉' },
   { id: 'zhaiwei', name: '翟魏' },
   { id: 'sunen_jun', name: '五斗米道军' },
   { id: 'qiaoshu', name: '谯蜀' },
   { id: 'beiyan', name: '北燕' },
   { id: 'gaiwu_jun', name: '杏城义军' },
-  { id: 'xiangzhou_jun', name: '相州蜀公军' },
-  { id: 'bingzhou_jun', name: '并州汉王军' },
-  { id: 'yangxuangan_jun', name: '黎阳楚公军' },
+  { id: 'xiangzhou_jun', name: '相州军' },
+  { id: 'bingzhou_jun', name: '并州军' },
+  { id: 'yangxuangan_jun', name: '黎阳军' },
   { id: 'wagang', name: '瓦岗军' },
   { id: 'xue_qin', name: '薛秦' },
   { id: 'yuwen_xu', name: '宇文许' },
   { id: 'wang_zheng', name: '王郑' },
   { id: 'dingyang', name: '定杨' },
   { id: 'fusong', name: '辅宋' },
-  { id: 'qidan_tang', name: '契丹松漠部' },
-  { id: 'lihuaiguang_jun', name: '朔方河中军' },
+  { id: 'lihuaiguang_jun', name: '朔方军' },
   { id: 'ziqing', name: '淄青军' },
   { id: 'chengde', name: '成德军' },
   { id: 'henghai', name: '横海军' },
   { id: 'zhao_yi', name: '昭义军' },
-  { id: 'wujie_huihu', name: '南迁回鹘' },
   { id: 'luomen_tubo', name: '洛门吐蕃军' },
   { id: 'lulong', name: '卢龙军' },
-  { id: 'jieyan', name: '桀燕' },
+  { id: 'jieyan', name: '刘燕' },
   { id: 'yichang', name: '义昌军' },
-  { id: 'pinglu_wang', name: '青州平卢军' },
+  { id: 'pinglu_wang', name: '平卢军' },
   { id: 'qi_li', name: '岐国' },
-  { id: 'hou_tang', name: '后唐' },
+  { id: 'hou_tang', name: '沙陀唐' },
   { id: 'yiwu_jun', name: '义武军' },
   { id: 'hou_shu', name: '后蜀' },
-  { id: 'lishouzhen_jun', name: '李守贞军' },
+  { id: 'lishouzhen_jun', name: '河中军' },
   { id: 'wuping', name: '武平军' },
-  { id: 'xingguo_jun', name: '蜀地兴国军' },
+  { id: 'xingguo_jun', name: '兴国军' },
   { id: 'liugubu', name: '西凉六谷部' },
   { id: 'songjiang_jun', name: '梁山义军' },
   { id: 'liu_qi', name: '刘齐' },
   { id: 'helin_hanting', name: '和林汗庭' },
   { id: 'ogedei', name: '窝阔台汗国' },
-  { id: 'dongdao_zongwang', name: '辽东宗王军' },
+  { id: 'dongdao_zongwang', name: '东道诸王' },
   { id: 'shangdu_jun', name: '上都军' },
   { id: 'hansong', name: '韩宋' },
   { id: 'xuzhou_hongjin', name: '徐州红巾军' },
-  { id: 'dayu_ho', name: '大虞国' },
+  { id: 'dayu_ho', name: '胡朝' },
   { id: 'yongxiebu', name: '永谢布部' },
   { id: 'asai', name: '浅井家' },
   { id: 'akechi', name: '明智家' },
-  { id: 'bobai_jun', name: '宁夏镇变军' },
+  { id: 'bobai_jun', name: '宁夏军' },
   { id: 'nikan_wailan', name: '图伦尼堪部' },
   { id: 'numidia', name: '努米底亚王国' },
   { id: 'vaccaei', name: '瓦凯伊部' },
   { id: 'pompeians', name: '庞培军团' },
   { id: 'antonians', name: '安东尼军团' },
-  { id: 'liberators', name: '共和解放军' },
+  { id: 'liberators', name: '共和派' },
   { id: 'atropatene', name: '阿特罗帕特尼' },
   { id: 'bastarnae', name: '巴斯塔奈部' },
   { id: 'aquitani', name: '阿基坦诸部' },
@@ -2062,26 +2035,21 @@ export const FACTIONS: Faction[] = [
   { id: 'pannonii', name: '潘诺尼亚诸部' },
   { id: 'hatra', name: '哈特拉王国' },
   { id: 'juthungi', name: '尤图恩吉部' },
-  { id: 'vandali_tribes', name: '汪达尔诸部' },
-  { id: 'salian_franks', name: '萨利安法兰克' },
-  { id: 'ricimer_jun', name: '意大利权臣军' },
+  { id: 'ricimer_jun', name: '米兰军' },
   { id: 'alans', name: '阿兰部' },
   { id: 'soissons', name: '苏瓦松领' },
-  { id: 'tirmidh_musa', name: '怛蜜割据军' },
+  { id: 'tirmidh_musa', name: '怛蜜军' },
   { id: 'bukhara_sogd', name: '布哈拉国' },
   { id: 'shuman_guo', name: '舒曼国' },
   { id: 'fergana_aleda', name: '拔汗那国' },
   { id: 'friuli', name: '弗留利公国' },
   { id: 'veleti', name: '维莱蒂联盟' },
-  { id: 'bohemia_duchy', name: '波希米亚诸部' },
   { id: 'paulicians', name: '保罗派公社' },
   { id: 'malatya', name: '马拉蒂亚' },
   { id: 'east_anglia', name: '东盎格利亚' },
   { id: 'fatimids', name: '法蒂玛' },
   { id: 'zirids', name: '齐里埃米尔国' },
   { id: 'kakuyids', name: '卡库伊德' },
-  { id: 'basasiri_jun', name: '巴格达亲埃军' },
-  { id: 'yinaer_jun', name: '伊纳尔军' },
   { id: 'normandy', name: '诺曼底公国' },
   { id: 'brionne', name: '布里奥讷伯国' },
   { id: 'gwynedd', name: '圭内斯王国' },
@@ -2100,7 +2068,6 @@ export const FACTIONS: Faction[] = [
   { id: 'hafsids', name: '哈夫斯苏丹国' },
   { id: 'lorraine', name: '洛林公国' },
   { id: 'nan_xiongnu', name: '南匈奴' },
-  { id: 'yudan_xiongnu', name: '单于太子部' },
   { id: 'shifa_rouran', name: '漠北示发部' },
   { id: 'maoyi', name: '茂宜王国' },
   // ── 2026-12-10 世界推演中国原子：春秋小国（仅登记政权名，据点挂已有城）──
@@ -2114,51 +2081,38 @@ export const FACTIONS: Faction[] = [
   { id: 'qi_guo_chunqiu', name: '杞国' },
   { id: 'tan_guo', name: '郯国' },
   { id: 'dali_rong', name: '大荔戎' },
-  { id: 'chen_nan', name: '南陈' },
   { id: 'vitalien', name: '粮食兄弟会' },   // [2026-12-24 主人令] 波罗的海海盗，克劳斯原误挂汉萨
   { id: 'gaekwad', name: '盖克瓦德' },   // [2026-12-24 主人令] 巴罗达的马拉塔王朝（1721–1949），补帝国时代古吉拉特
-  { id: 'zhou_wang', name: '周王室' },
   // ── 2026-12-13 CC：事件表第一批（前550—前202）补的势力 ──
-  { id: 'luan_shi', name: '栾氏' },
-  { id: 'hua_shi', name: '华氏' },
-  { id: 'yang_hu', name: '阳虎' },
-  { id: 'fei_yi', name: '费邑' },
   { id: 'fan_shi', name: '范氏' },
   { id: 'zhonghang_shi', name: '中行氏' },
-  { id: 'wei_shi', name: '魏氏' },
-  { id: 'zhao_shi', name: '赵氏' },
   { id: 'zhi_shi', name: '智氏' },
   { id: 'wuzhong', name: '无终' },
-  { id: 'dongzhou_guo', name: '东周国' },
-  { id: 'dai_zhaojia', name: '代（赵嘉）' },
-  { id: 'dai_chenyu', name: '代（陈馀）' },
-  { id: 'xiwei', name: '西魏' },
+  { id: 'dai_chenyu', name: '西楚代国' },
   { id: 'baiyue', name: '百越' },
   { id: 'chen_gui', name: '妫陈' },
   { id: 'gija_joseon', name: '箕氏朝鲜' },
-  { id: 'han_xin', name: '韩王信国' },   // 2026-12-13 UU：高祖二年封韩王，都马邑；前196参合被斩
-  { id: 'zhao_liusui', name: '赵（刘遂）' },   // 2026-12-13 UU：文帝元年立刘遂为赵王，景帝三年七国之乱国除
+  { id: 'han_xin', name: '西汉韩国' },   // 2026-12-13 UU：高祖二年封韩王，都马邑；前196参合被斩
+  { id: 'zhao_liusui', name: '西汉赵国' },   // 2026-12-13 UU：文帝元年立刘遂为赵王，景帝三年七国之乱国除
   { id: 'zhenggong_jun', name: '广汉山君义军' },   // 2026-12-13 UU：成帝鸿嘉三年郑躬起广汉，自称山君
   { id: 'suling_jun', name: '山阳铁官徒' },   // 2026-12-13 UU：成帝永始三年苏令等起山阳，同年灭
-  { id: 'dengfeng_jun', name: '邓奉军' },   // 2026-12-13 UU：建武三年邓奉反淯阳，同年斩
+  { id: 'dengfeng_jun', name: '淯阳军' },   // 2026-12-13 UU：建武三年邓奉反淯阳，同年斩
+  { id: 'dongxian_jun', name: '东海军' },   // 2026-12-13 UU：董宪为海西王，建武六年斩于朐
   { id: 'qinfeng_chu', name: '楚黎' },   // 2026-12-13 UU：更始元年秦丰据黎丘称楚黎王，建武五年降
-  { id: 'pangmeng_jun', name: '庞萌军' },   // 2026-12-13 UU：建武五年庞萌反，同年败
-  { id: 'dongxian_jun', name: '海西' },   // 2026-12-13 UU：董宪为海西王，建武六年斩于朐
+  { id: 'pangmeng_jun', name: '东平军' },   // 2026-12-13 UU：建武五年庞萌反，同年败
   { id: 'lufang_han', name: '卢芳汉' },   // 2026-12-13 UU：建武初卢芳据三水称汉，十六年入匈奴
-  { id: 'kunming_yi', name: '昆明夷' },   // 2026-12-13 UU：滇西昆明夷，建初元年卤承击斩哀牢王类牢
   { id: 'gumo', name: '姑墨' },   // 2026-12-13 UU：西域姑墨国，班超建初三年攻石城
   { id: 'lizhong_man', name: '澧中蛮' },   // 2026-12-13 UU：永和元年武陵澧中、溇中蛮围充城
-  { id: 'zhangying_jun', name: '张婴义军' },   // 2026-12-13 UU：永和中广陵张婴寇扬州，永嘉元年滕抚平
-  { id: 'chenjing_jun', name: '陈景义军' },   // 2026-12-13 UU：建和元年陈留陈景黄衣称帝，李坚诛之
-  { id: 'zhuda_jun', name: '九真居风义军' },   // 2026-12-13 UU：永寿三年居风朱达攻杀县令
+  { id: 'zhangying_jun', name: '广陵义军' },   // 2026-12-13 UU：永和中广陵张婴寇扬州，永嘉元年滕抚平
+  { id: 'chenjing_jun', name: '陈留义军' },   // 2026-12-13 UU：建和元年陈留陈景黄衣称帝，李坚诛之
+  { id: 'zhuda_jun', name: '居风义军' },   // 2026-12-13 UU：永寿三年居风朱达攻杀县令
   { id: 'buyang_jun', name: '长沙零陵义军' },   // 2026-12-13 UU：延熹五年长沙零陵贼卜阳
-  { id: 'hulan_jun', name: '桂阳胡兰义军' },   // 2026-12-13 UU：延熹七年桂阳胡兰
-  { id: 'xuchang_yijun', name: '会稽许昌义军' },   // 2026-12-13 UU：熹平元年会稽许昌起句章
+  { id: 'hulan_jun', name: '桂阳义军' },   // 2026-12-13 UU：延熹七年桂阳胡兰
+  { id: 'xuchang_yijun', name: '会稽义军' },   // 2026-12-13 UU：熹平元年会稽许昌起句章
   { id: 'yizhou_yi', name: '益州诸夷' },   // 2026-12-13 UU：熹平五年益州夷反执太守雍陟
-  { id: 'lianglong_jun', name: '交趾梁龙' },   // 2026-12-13 UU：光和元年合浦交趾梁龙等攻破郡县
-  { id: 'liuyao_jun', name: '刘繇军' },   // 2026-12-13 UU：兴平元年刘繇为扬州刺史，据曲阿；兴平二年孙策破之，建安三年卒于豫章
-  { id: 'liubei_jun', name: '刘备' },   // 2026-12-13 UU：建安十三年刘琮降、刘备出走；二十一年称帝前
-  { id: 'yizhou_mu', name: '益州' },   // 2026-12-13 UU：中平五年刘焉牧益州，建安十九年刘璋降
+  { id: 'lianglong_jun', name: '交趾义军' },   // 2026-12-13 UU：光和元年合浦交趾梁龙等攻破郡县
+  { id: 'liuyao_jun', name: '扬州军' },   // 2026-12-13 UU：兴平元年刘繇为扬州刺史，据曲阿；兴平二年孙策破之，建安三年卒于豫章
+  { id: 'yizhou_mu', name: '益州军' },   // 2026-12-13 UU：中平五年刘焉牧益州，建安十九年刘璋降
 ];
 
 // @ts-ignore

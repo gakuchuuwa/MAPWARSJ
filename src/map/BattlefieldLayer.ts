@@ -2,7 +2,7 @@ import L from 'leaflet';
 import { BATTLEFIELDS, battlefieldSamePointCityId, battlefieldBattleName, type BattlefieldData } from '../data/Battlefields';
 import { battlefieldVisible, isBattlefieldFought, onBattlefieldFought } from '../events/battlefieldState';
 import { getWonderGateYear } from '../data/wonderFoundedYears';
-import { bfLayout, renderBattlefieldBoxHtml, randomizeBattlefieldSeed, BF_REF_W, BF_REF_H } from './battlefieldMorphology';
+import { battlefieldMarkHtml, BATTLEFIELD_MARK_SIZE } from './battlefieldMark';
 import { deHashString } from '../systems/cityWallShared';
 import type { TerritorySystem } from '../systems/TerritorySystem';
 
@@ -13,10 +13,9 @@ import type { TerritorySystem } from '../systems/TerritorySystem';
  *
  * ── 显示规矩（主人 2026-09-12 / 2026-09-16 / 2026-09-19） ────────────
  *   · 🔴 [2026-12-03 主人定「战场据点有两种显示方式，1是战后显示，2是年代显示」] 名字到年份（`scriptYear`）显示；
- *     形态两种显示：① 战后显示——这一带触发战斗即显示，不看年份（任何模式：`GameAppCombatHooks` 的 onBattleStart
+ *     标记两种显示：① 战后显示——这一带触发战斗即显示，不看年份（任何模式：`GameAppCombatHooks` 的 onBattleStart
  *     按坐标标记 `markBattlefieldFought`）；② 年代显示——发生年的次年起显示，地图上没打也显示（同年代变旗「到次年」）。
- *   · 显示形态前：只显示地名；显示形态后：战役名 + 战场形态（拒马 / 尸体 / 骨骸 / 火把 / 牲口骸骨 / 栅栏木堆 / 残破战旗）
- *   形态的布局数学在 `./battlefieldMorphology.ts`（与 `public/_citytest.html` 逐行同源）。
+ *   · 显示标记前：只显示地名；显示标记后：战役名 + 小村子（`./battlefieldMark.ts`，当地民居样式，比城寨小）。
  *
  * ── 血脉教训（为什么独立） ────────────────────────────────────────────
  *   原先战场是带 `battlefield: true` 的**真据点**，于是带着一个照抄守方的 `factionId`：
@@ -24,9 +23,6 @@ import type { TerritorySystem } from '../systems/TerritorySystem';
  *   还得为它把 `City.troops` 改成可选、在 3 个审计脚本里开豁免、在 6 个渲染/募兵处打补丁。
  *   独立后这些**整类不存在**：战场没有势力、没有兵力、不能攻占、不占据点名额。
  */
-
-/** 战场形态基准包络宽度（px，zoom 9）：调小至约 160px，与小城/城寨同量级，低调不抢戏 */
-const BASE_ART_W = 160;
 
 /**
  * 🔴 [2026-11-09 主人令「战略地图上战场这个据点，在人物上层，请参考其他据点，大中小城看看是如何设计的」]
@@ -83,7 +79,7 @@ export class BattlefieldLayer {
     /**
      * 🔴 [2026-09-19 主人定] 战场攻城战要套**据点样式**（大中小城寨），
      * 而据点那套组装住在 `TerritorySystem` 里 → 由 `GameMap.attachTerritorySystem()` 注入。
-     * 未注入时退回普通战场形态（不报错、不影响野战）。
+     * 未注入时退回小村子（不报错、不影响野战）。
      */
     private territorySystem: TerritorySystem | null = null;
 
@@ -115,9 +111,6 @@ export class BattlefieldLayer {
             st.textContent = '.bf-click-through, .bf-click-through * { pointer-events: none !important; }';
             document.head.appendChild(st);
         }
-        // 🔴 [2026-09-12 主人令] 开局随机种子偏移 → **每局的战场形态都不一样**（件种/镜像/挪位全重掷）。
-        //    只在构造时设一次：同一局内稳定，战场不会中途变样。
-        randomizeBattlefieldSeed();
         queueMicrotask(() => {
             if (!this.initialized) {
                 this.initialized = true;
@@ -125,7 +118,7 @@ export class BattlefieldLayer {
             }
         });
 
-        // 【打完了才叫战场】战斗结束时重绘：把刚打完的战场的形态亮出来
+        // 【打完了才叫战场】战斗结束时重绘：把刚打完的战场的标记亮出来
         onBattlefieldFought(() => this.renderBattlefields());
 
         // 🔴 [2026-11-09] 标牌是裸 DOM（不是 marker），Leaflet 不会替它跟视图：
@@ -157,35 +150,26 @@ export class BattlefieldLayer {
         this.renderBattlefields();
     }
 
-    /** 战场形态（拒马/尸体/骨骸…只在打完之后画） */
-    private buildMorphHtml(bf: BattlefieldData, fought: boolean): string {
-        if (!fought) return '';
-        // 🔴 [2026-09-19 主人定]「这种战场攻城战，标注上，套用大中小城寨哪个据点的样式就行。」
-        //    → 攻城战战场打的是**一座砦/城**，标牌该长成据点那样（大城/中城/小城/城寨/险要），
-        //      而不是一堆残骸。样式全走据点同一套组装（TerritorySystem.buildSiegeCastleStackHtml），
-        //      没有第二套画法 —— 以后据点样式改了，战场的砦一起变。
-        if (bf.siegeCastleType && this.territorySystem) {
-            const art = this.territorySystem.buildSiegeCastleStackHtml(bf.id, bf.siegeCastleType, null);
-            return art.includes('painted-city') ? art : this.mirrorBattlefieldArt(bf, art, true); // 自己画的图光影方向画死，不翻
-        }
-        return this.mirrorBattlefieldArt(bf, renderBattlefieldBoxHtml(BASE_ART_W, bf.id), false);
+    /** 攻城战战场打完后是不是按据点样式画（其余战场都是小村子） */
+    private usesCastle(bf: BattlefieldData, fought: boolean): boolean {
+        return fought && !!bf.siegeCastleType && !!this.territorySystem;
     }
 
-    /**
-     * 🔴 [2026-10-03 主人令「大中小城寨，战场都要随机镜像。PASS不要随机镜像」] 战场标牌**整块左右翻一次**：
-     *   每局随机（`deHashString` 带每局会话种子，见 GameApp 的 `setCityStyleSessionSeed`）、**局内稳定** ——
-     *   战场不会中途变样。地名标牌在容器里、不在这层里，故文字不会被翻。
-     *   两路翻法不同，但**翻轴都取整块自己的中心，位置一分不动**：
-     *     · 砦（据点样式，`position:relative` 的整摞）→ 用缩到自身大小的 inline-block 层翻；
-     *     · 遗迹盒（`position:absolute` + translate(-50%,-50%) 居中于容器）→ 用同尺寸的定位层翻
-     *       （若用 inline-block，会把它变成「零尺寸包含块」，盒子会塌到左上角）。
-     */
-    private mirrorBattlefieldArt(bf: BattlefieldData, art: string, isCastleStack: boolean): string {
-        if ((deHashString(bf.id + '|mirror') & 1) === 0) return art;
-        const layer = isCastleStack
-            ? 'display:inline-block;'
-            : 'position:absolute;left:0;top:0;width:100%;height:100%;';
-        return `<div style="${layer}transform:scaleX(-1);">${art}</div>`;
+    /** 战场美术容器尺寸（像素） */
+    private artSize(bf: BattlefieldData, fought: boolean): [number, number] {
+        return this.usesCastle(bf, fought) ? [SIEGE_CASTLE_BOX_W, SIEGE_CASTLE_BOX_H] : BATTLEFIELD_MARK_SIZE;
+    }
+
+    /** 战场标记（只在打完之后画） */
+    private buildMarkHtml(bf: BattlefieldData, fought: boolean): string {
+        if (!fought) return '';
+        if (!this.usesCastle(bf, fought)) return battlefieldMarkHtml(bf);
+        // 🔴 [2026-09-19 主人定]「这种战场攻城战，标注上，套用大中小城寨哪个据点的样式就行。」
+        //    样式全走据点同一套组装（TerritorySystem.buildSiegeCastleStackHtml），以后据点样式改了，战场的砦一起变。
+        const art = this.territorySystem!.buildSiegeCastleStackHtml(bf.id, bf.siegeCastleType!, null);
+        // 自己画的图光影方向画死，不翻；旧据点样式每局随机左右翻（2026-10-03 主人令「大中小城寨…都要随机镜像」）
+        if (art.includes('painted-city') || (deHashString(bf.id + '|mirror') & 1) === 0) return art;
+        return `<div style="display:inline-block;transform:scaleX(-1);">${art}</div>`;
     }
 
     /** 外部显示过滤（剧本期只显示已打过的战场与当前这一场，见 ScriptCityVisibility） */
@@ -222,7 +206,7 @@ export class BattlefieldLayer {
 
         // 2. 更新或添加战场（新出现的在剧本模式下渐显）
         for (const [id, bf] of visibleBfs) {
-            // 形态两种显示：战后显示（这一带开打即显示，不看年份）；年代显示（发生年的次年起，地图上没打也显示）
+            // 标记两种显示：战后显示（这一带开打即显示，不看年份）；年代显示（发生年的次年起，地图上没打也显示）
             const fought = isBattlefieldFought(bf.id) || (gateYear !== null && gateYear > bf.scriptYear);
             const prevFought = this.markerFoughtState.get(id);
 
@@ -231,7 +215,7 @@ export class BattlefieldLayer {
                     const oldMarker = this.markers.get(id)!;
                     this.layerGroup.removeLayer(oldMarker);
                     this.markers.delete(id);
-                    // 🔴 [2026-09-30 主人令「据点和战场的显现请设计为渐显」] 打完仗、战场遗迹出现：只让遗迹渐显，
+                    // 🔴 [2026-09-30 主人令「据点和战场的显现请设计为渐显」] 打完仗、战场标记出现：只让标记渐显，
                     //    地名标牌本来就在（打完只是换成战役名），不重播渐显
                     const marker = this.createBattlefieldMarker(bf, fought, false, true);
                     this.markers.set(id, marker);
@@ -253,11 +237,7 @@ export class BattlefieldLayer {
     private createBattlefieldMarker(bf: BattlefieldData, fought: boolean, fadeIn = false, morphFadeIn = false): L.Marker {
         const html = this.buildBattlefieldHtml(bf, fought, fadeIn, morphFadeIn);
 
-        const L0 = bfLayout();
-        const k = BASE_ART_W / L0.artW;
-        const useCastle = fought && !!bf.siegeCastleType && !!this.territorySystem;
-        const canvasW = useCastle ? SIEGE_CASTLE_BOX_W : BF_REF_W * k;
-        const canvasH = useCastle ? SIEGE_CASTLE_BOX_H : BF_REF_H * k;
+        const [canvasW, canvasH] = this.artSize(bf, fought);
         const labelH = LABEL_H;
 
         const icon = L.divIcon({
@@ -286,7 +266,7 @@ export class BattlefieldLayer {
     }
 
     /**
-     * 挂/换一个战场的名标牌（美术 marker 只管地面与战场形态）。
+     * 挂/换一个战场的名标牌（美术 marker 只管小村子或砦）。
      * 位置换算见 `labelBaseY`；重画（打完改名）时先摘旧的再挂新的。
      */
     private mountBattlefieldLabel(bf: BattlefieldData, fought: boolean, canvasH: number, fadeIn: boolean): void {
@@ -368,25 +348,16 @@ export class BattlefieldLayer {
         this.map.getPane(BATTLEFIELD_LABEL_PANE)?.classList.toggle('bf-click-through', on);
     }
 
-    /** 单个战场的**美术** HTML（战场形态 / 攻城战的砦）；名字标牌另挂，见 `mountBattlefieldLabel` */
+    /** 单个战场的**美术** HTML（小村子 / 攻城战的砦）；名字标牌另挂，见 `mountBattlefieldLabel` */
     private buildBattlefieldHtml(bf: BattlefieldData, fought: boolean, fadeIn = false, morphFadeIn = false): string {
-        const L0 = bfLayout();
-        const k = BASE_ART_W / L0.artW;
-        // 🔴 [2026-09-19] 套据点样式的攻城战战场：容器按据点尺寸给（见 renderBattlefields 同一判据）
-        const useCastle = fought && !!bf.siegeCastleType && !!this.territorySystem;
-        const canvasW = useCastle ? SIEGE_CASTLE_BOX_W : BF_REF_W * k;
-        const canvasH = useCastle ? SIEGE_CASTLE_BOX_H : BF_REF_H * k;
-
-        // 形态（只在打完之后画）。种子 = 战场 id → 同一战场每局长得一样、各战场互不相同
-        //   · 攻城战战场 → 套据点样式（大中小城寨），见 buildMorphHtml
-        //   · 其余 → 战场形态（拒马/尸体/骨骸…）
-        const morphHtml = fought ? this.buildMorphHtml(bf, true) : '';
+        const [canvasW, canvasH] = this.artSize(bf, fought);
+        const morphHtml = this.buildMarkHtml(bf, fought);
         const morph = morphHtml && morphFadeIn
             ? `<div class="map-fade-in" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%;">${morphHtml}</div>`
             : morphHtml;
 
         // 名字/战役名的文字已挪去 `mountBattlefieldLabel`（独立标牌，在人物之上）；
-        // 这里只剩地面与战场形态。
+        // 这里只剩战场标记。
 
         const animClass = fadeIn ? ' map-fade-in' : '';
 
@@ -445,7 +416,7 @@ export class BattlefieldLayer {
      *   这些候选位，取第一个不压任何已落位标牌的；全被占（现实中不会）才退回默认位。
      * 标牌的位移量使用屏幕像素。
      *
-     * 触发：战场重绘（新出现 / 打完改名字与形态）、缩放结束（美术下沿变了）、图层重新显示。
+     * 触发：战场重绘（新出现 / 打完改名字与标记）、缩放结束（美术下沿变了）、图层重新显示。
      * 平移不触发：所有标牌跟着地图一起移，相对位置不变。
      * ⚠️ 这里只管「战场标牌之间」不压字；战场与据点城名之间不归这里（城名在 labelsPane）。
      */

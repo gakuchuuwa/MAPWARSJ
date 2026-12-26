@@ -10,6 +10,8 @@ export interface EventGeneral {
     to: number;
     generic?: boolean;
     battlefield?: boolean;
+    /** 专属立绘；不填＝用同文化通用立绘 */
+    portrait?: string;
     changes?: { year: number; factionId: string }[];
 }
 

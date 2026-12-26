@@ -6,7 +6,7 @@
  *   · 树石与建筑：每帧图调一次色后缓存（gradedDecorFrame）；
  *   · 士兵与旗：整张精灵画布的 CSS 滤镜微提（LOOK_CSS_FILTER，由显卡合成，不拷贝画布）；
  *     站在云影里的兵、树、建筑只略暗一点，与地面共用一张云影图（drawCloudShade），只乘暗、不蒙灰；旗不跟着暗；
- *   · 尸体：叠一层低清剪影压暗压灰（drawCorpseShade），活人才浮得出来；雨雪风沙天不出阳光光斑；
+ *   · 尸体：倒地过一会儿才慢慢叠上低清剪影压暗压灰（drawCorpseShade，时机见 Scene13CorpseGround），活人才浮得出来；雨雪风沙天不出阳光光斑；
  *   · 尘分两种：脚下的底尘画在活人之下，交战线上的小团尘画在活人之上、旗面之下；
  *   · 夜里与着火处的火光见 Scene13FireLight；雨天的湿地和积水在地面着色器 uWet。
  * 开关在战场顶栏，记在本机；关掉即原样。
@@ -126,11 +126,12 @@ export function drawCloudShade(ctx: CanvasRenderingContext2D, left: number, top:
 /** 尸体剪影图的缩小倍数：边缘糊开几像素，正好当尸体压在地上的阴影 */
 export const CORPSE_SHADE_SCALE = 0.25;
 export const CORPSE_SHADE_COLOR = 'rgb(34,33,30)';
-export function drawCorpseShade(ctx: CanvasRenderingContext2D, shade: HTMLCanvasElement, left: number, top: number, strength: number): void {
+export function drawCorpseShade(ctx: CanvasRenderingContext2D, shade: HTMLCanvasElement, left: number, top: number, strength: number,
+    w = shade.width / CORPSE_SHADE_SCALE, h = shade.height / CORPSE_SHADE_SCALE): void {
     ctx.save();
     ctx.imageSmoothingEnabled = true;
     ctx.globalAlpha = 0.42 * strength;
-    ctx.drawImage(shade, left, top, shade.width / CORPSE_SHADE_SCALE, shade.height / CORPSE_SHADE_SCALE);
+    ctx.drawImage(shade, left, top, w, h);
     ctx.restore();
 }
 

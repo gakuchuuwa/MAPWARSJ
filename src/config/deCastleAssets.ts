@@ -133,7 +133,6 @@ export const FACTION_CASTLE: Readonly<Record<string, string>> = {
     supi: 'TIBET_CASTLE_AGE3',             // 苏毗
     tsangpa: 'TIBET_CASTLE_AGE3',          // 藏巴汗
     lang_clan: 'TIBET_CASTLE_AGE3',        // 帕木竹巴/朗氏
-    karmapa: 'TIBET_CASTLE_AGE3',          // 噶玛巴
     // ── 西域 ──
     gaochang: 'WESTERN_CASTLE_AGE3',       // 高昌
     qiuci: 'WESTERN_CASTLE_AGE3',          // 龟兹
@@ -149,7 +148,6 @@ export const FACTION_CASTLE: Readonly<Record<string, string>> = {
     dali: 'SHU_CASTLE_AGE3',               // 大理
     ailao: 'SHU_CASTLE_AGE3',              // 哀牢
     luchuan: 'SHU_CASTLE_AGE3',            // 麓川平缅
-    kunming_yi: 'SHU_CASTLE_AGE3',         // 昆明夷
     // ── 岭南 ──
     // 🔴 [2026-11-10 同上] 旧手绘图 LINGNAN_CASTLE_AGE3 已删，这八家改挂江南支系 DE 城楼
     //    （番禺/冶城/阳山关等据点 buildingStyle 为 JIANGNAN；湟溪关属 HUGUANG，由据点自己的 buildingStyle 决定）

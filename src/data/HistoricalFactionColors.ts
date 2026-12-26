@@ -23,22 +23,22 @@ const _FIXED: Record<string, string> = {
     wu: '#C03520', // 吴
     sui: '#B83030', // 隋
     song: '#DC4850', // 宋（明亮珊瑚红；与大明深绛对照）
-    ming_d: '#7A1418', // 大明（深绛暗红；南京↔临安邻近易混）
+    ming_d: '#7A1418', // 朱明（深绛暗红；南京↔临安邻近易混）
     jianwen: '#8C3B2E', // 建文（靖难中的建文朝廷 1399–1402；赭红）
-    shunde: '#6B2E3A', // 顺德（宁王朱宸濠 1519；紫檀偏绛）
+    shunde: '#6B2E3A', // 宁王军（宁王朱宸濠 1519；紫檀偏绛）
     erzhu: '#962828', // 尔朱
-    xushouhui: '#883030', // 天完·红巾军（元末徐寿辉赤旗；避 lvbu 撞色）
+    xushouhui: '#883030', // 陈汉·红巾军（元末徐寿辉赤旗；避 lvbu 撞色）
     chimei: '#972838', // 赤眉
     yang_aner: '#B84838', // 登(杨安儿)
     dashun: '#9A3030', // 大顺
     daxi_ming: '#943228', // 大西
-    longwu: '#B43434', // 隆武
+    longwu: '#B43434', // 南明
 
     // ── 黄·土德尚黄 ──
     wei: '#5C3D7A', // 魏国（战国魏·大梁玄紫，与曹魏蓝、北魏黑、冉魏褐区分）
     caowei: '#3058A9', // 曹魏（曹魏蓝）
     tang: '#F5E05A', // 唐·土德尚黄（明黄旗；主人 2026-10-24 令「唐应该是黄色，不是黑色」，原玄色 #241E22 作废）
-    manzhou_d: '#D4A528', // 大清
+    manzhou_d: '#D4A528', // 满清
     tuoba: '#242220', // 拓跋（北魏水德尚黑）
     chen: '#C49830', // 陈
     baibo: '#E0B040', // 黄巾
@@ -49,11 +49,11 @@ const _FIXED: Record<string, string> = {
     // ── 白·金德尚白 / 蒙古尚白 ──
     shang: '#E0CEB0', // 商（暖沙象牙；与晋纯白 #FFFFFF 拉开色差）
     jin: '#C4342A', // 晋（春秋晋国·曲沃；姬姓宗周尚赤）
-    dajin: '#DCD8D0', // 大金
-    yuan_d: '#ECE8E0', // 大元
+    dajin: '#DCD8D0', // 女真金
+    yuan_d: '#ECE8E0', // 蒙元
     bailian: '#E8E8E4', // 白莲
     menggu_d: '#E2DED6', // 蒙古
-    dangxiang: '#D6D2CA', // 大夏(党项)
+    dangxiang: '#D6D2CA', // 党项夏(党项)
     joseon: '#E4E0DC', // 朝鲜(李朝尚白)
 
     // ── 朝鲜精锐远征势力（2026-06-11；hex 全局唯一，彼此 RGB 间距拉开）──
@@ -65,7 +65,6 @@ const _FIXED: Record<string, string> = {
     // ── 日本精锐远征势力（2026-06-11；hex 全局唯一，彼此 RGB 间距拉开）──
     ashikaga: '#B89840', // 室町足利（枯茶金）
     yamato: '#5F4B8B', // 大和朝廷（平安；冠位十二阶以紫为最上）
-    riben: '#A63446', // 日本（701–1185 律令朝廷；茜绯赤）
     so: '#4488A8', // 对马弘安御敌（海防青）
     goto: '#2F6E8F', // 五岛（宇久氏·五岛氏）海峡水军（海青）
     omura: '#3D6E5A', // 大村（肥前吉利支丹大名，海港绿）
@@ -87,7 +86,6 @@ const _FIXED: Record<string, string> = {
     // ── 草原精锐远征势力（2026-06-11；hex 全局唯一）──
     xiongnu: '#5A2838', // 匈奴·控弦之士（玄赤，史料尚色）
     tujue: '#4878A0', // 突厥·狼卫（狼青）
-    shatuo: '#585868', // 沙陀·铁骑（铁灰）
     xianbei: '#283028', // 鲜卑·王庭（《魏书》黑旗黑甲尚黑）
     gaoche: '#7A6848', // 高车·战车（轮车褐）
     rouran: '#4A3832', // 柔然·铁骑（草原土褐）
@@ -120,7 +118,7 @@ const _FIXED: Record<string, string> = {
     xiangxiong: '#7A5848', // 象雄·武士（苯教铜褐）
     gar_kham: '#8A4840', // 德司·康巴骁骑（康区赭）
     khoshut: '#B0A898', // 和硕特·铁骑（卫拉特浅灰）
-    gurkha: '#C85838', // 廓喀·弯刀（喜马拉雅赭）
+    gurkha: '#C85838', // 廓尔喀·弯刀（喜马拉雅赭）
 
     dianguo: '#3878A0', // 滇·滇池兵（滇池蓝）
     // ── 滇缅精锐远征势力（2026-06-11；hex 全局唯一）──
@@ -144,8 +142,7 @@ const _FIXED: Record<string, string> = {
     // ── 南方精锐远征势力（2026-06-11；hex 全局唯一）──
     sunwu_d: '#D49B24', // 孙吴·解烦兵（武昌；《三国志·吴主传》黄龙建号、土德尚黄，与春秋吴国赤红、杨吴青绿区分）
 zhangchu: '#7A2E6B', // 张楚·陈胜（与楚、马楚同字重旗，取紫褐）
-wei_jiu: '#6E4F8C', // 魏王咎（与战国魏玄紫同系、略浅）
-desheng: '#2E6B7A', // 德胜·刘通
+desheng: '#2E6B7A', // 荆襄义军·刘通
     // 🔴 [2026-11-05 按A执行] wuzhou_yijun（婺州义军）已并入隋国，固定色删除
     tianxiong: '#6A4838', // 魏博·牙兵（大名河朔褐）
     huaixi: '#5B7F6A', // 淮西镇·骡军（蔡州，灰青绿）
@@ -162,7 +159,7 @@ desheng: '#2E6B7A', // 德胜·刘通
 
     // ── 北方精锐远征势力（2026-06-11；§2 全 12 + §1 偏北）──
     zhao: '#561616', // 赵·玄赤（主人 2026-12-01 定「偏黑的红，和秦对峙」：《史记·赵世家》触龙「補黑衣之缺以衞王宮」宫卫服黑，沈长云《赵国史稿》称赵主色红加黑；《说文》「玄，黑而有赤色者」）
-    douxia: '#6E2C00', // 夏·窦建德（河北）
+    douxia: '#6E2C00', // 窦夏·窦建德（河北）
     mari_ancient: '#A65E2E', // 马里·幼发拉底（Yahdun-Lim）
     handong: '#7B3F00', // 汉东·刘黑闼（河北黑旗）
     yan: '#286888', // 燕·幽州突骑（水德蓝青）
@@ -173,7 +170,7 @@ desheng: '#2E6B7A', // 德胜·刘通
     // tuoba/erzhu/yuwen/shatuo 见上方尚色/草原表
 
     // ── 河西精锐远征势力（2026-06-11；§7 全 10 + 野利·擒生军）──
-    guiyi: '#C8A868', // 归义·沙州义军（敦煌沙金）
+    guiyi: '#C8A868', // 归义军·沙州义军（敦煌沙金）
     xianlingqiang: '#688850', // 先零·凉州大马（允吾青绿）
     tufa_d: '#4A5868', // 秃发·南凉铁骑（浇河铁青）
     juqu_d: '#9A7858', // 沮渠·北凉精锐（张掖赭褐）
@@ -197,7 +194,7 @@ desheng: '#2E6B7A', // 德胜·刘通
     // ── 黑·水德尚黑 / 契丹黑旗 ──
     yong_zhanghan: '#87573A', // 雍国
     qin: '#1C1C1C', // 秦
-    liao_d: '#302E28', // 大辽·皮室军（上京临潢）
+    liao_d: '#302E28', // 契丹辽·皮室军（上京临潢）
     yuwen: '#25675B', // 宇文·北周（木德尚青）
 
     // ── 补全中城随机势力专属色（2026-06-12） ──
@@ -211,7 +208,7 @@ desheng: '#2E6B7A', // 德胜·刘通
     yun: '#8A6A3A', // 允戎（陆浑赭黄，陆浑戎骑）
     xihai_d: '#3D6B8C', // 西海·威定戍卒（伏俟城）
     danluo: '#325272', // 耽罗（耽罗海蓝，三别抄）
-    dengmaoqi: '#9C4A3A', // 铲平（铲平起义红，铲平军）
+    dengmaoqi: '#9C4A3A', // 铲平军（铲平起义红，铲平军）
     helian: '#3D4E5B', // 赫连（铁弗钢蓝，铁弗卫队）
     tsangpa: '#A18A4A', // 藏巴汗（藏巴汗藏金，藏巴汗卫队）
     huangwang: '#B58A3A', // 黄王（冲天黄，冲天军）
@@ -251,18 +248,17 @@ desheng: '#2E6B7A', // 德胜·刘通
     'dongxia': '#CEC6BC', // 东夏·女真尚白
     'kereyid': '#5350B3', // 自动分配 (邻域相斥)
     'tatar': '#3A5A7B', // 塔塔尔（草原蓝）
-    'dixiang': '#B8781E', // 新国（王莽·《汉书》新室自以土德王、色尚黄；避开与幽州 #C41E29 撞色）
+    'dixiang': '#B8781E', // 新莽（王莽·《汉书》新室自以土德王、色尚黄；避开与幽州 #C41E29 撞色）
     'dada_ming': '#A6D43C', // 自动分配 (邻域相斥)
     'oirat_ming': '#585858', // 卫拉特（草原灰）
     'haixi_nvzhen': '#9CA8B4', // 海西女真（辉发松花银青；避开与大金/野人女真尾数+1撞色）
     'yeren_nvzhen': '#6B8268', // 萨哈连/野人女真（黑龙江林海灰绿；避开与海西女真尾数+1撞色）
     'jilimi': '#60B54B', // 自动分配 (邻域相斥)
-    'lujian': '#B0AC5E', // 自动分配 (邻域相斥)
     'yarkand': '#AC2EC5', // 自动分配 (邻域相斥)
     'khoja': '#5B56BC', // 自动分配 (邻域相斥)
     'jinchuan_g': '#7E6042', // 金川（土金，莎罗奔）
     'shuntian': '#A0D546', // 自动分配 (邻域相斥)
-    'xiadun': '#B85A28', // 夏顿（雷龙之国藏橙，夏仲阿旺朗杰；避开青藏土司同色）
+    'xiadun': '#B85A28', // 竹巴噶举（雷龙之国藏橙，夏仲阿旺朗杰；避开青藏土司同色）
     'kokand': '#5AA120', // 自动分配 (邻域相斥)
     'badakhshan': '#B75797', // 自动分配 (邻域相斥)
     'taiping': '#E2AC30', // 太平天国（天王黄旗·明黄，石达开）
@@ -281,7 +277,6 @@ desheng: '#2E6B7A', // 德胜·刘通
     'supi': '#4A3072', // 苏毗（悉诺逻）
     'khon': '#4C3876', // 萨迦（八思巴）
     'lang_clan': '#5C2821', // 帕竹/朗氏（暗绛褐，绛曲坚赞）
-    'karmapa': '#2A221E', // 噶玛巴（黑帽系，却英多吉）
     'ava': '#37D18C', // 自动分配 (邻域相斥)
     'mon': '#43A561', // 自动分配 (邻域相斥)
     'xiou': '#455DD4', // 自动分配 (邻域相斥)
@@ -306,7 +301,6 @@ desheng: '#2E6B7A', // 德胜·刘通
     'hor': '#C8C0B8', // 霍尔（蒙古尚白，赤桑）
     // 🔴 [2026-11-10 主人令「删除这个势力」] 'dong' 已删，固定色删除
     'bailang': '#70C867', // 自动分配 (邻域相斥)
-    'duolu': '#2C7268', // 咄陆（伊犁河谷深青；避开与锡伯 #3A5A7A 尾数+1撞色）
     'keerkezi': '#85423B', // 自动分配 (邻域相斥)
     'yizhi': '#A8B764', // 自动分配 (邻域相斥)
     'yiwu': '#AA69CD', // 自动分配 (邻域相斥)
@@ -351,7 +345,7 @@ desheng: '#2E6B7A', // 德胜·刘通
     'womaya': '#E4E0D6',
     'yinduxila': '#3D7A6E', // 印度希腊王国（旁遮普青绿）
 
-    'asakaini': '#7A6234', // 阿萨凯尼（斯瓦特山堡土黄）
+    'asakaini': '#7A6234', // 阿萨西尼亚（斯瓦特山堡土黄）
 
     'sailiugu': '#8A2035',
 
@@ -440,7 +434,7 @@ desheng: '#2E6B7A', // 德胜·刘通
     'xila': '#2E6DA4', // 雅典·雅典城（爱琴海蓝白）
     'buni': '#7A2E6E', // 迦太基·迦太基（腓尼基紫，推罗紫渊源）
     'maqidun': '#C9A227',
-    gepids: '#8A6E8E', // 革皮德（蒂萨河日耳曼；2026-10-25 新增）
+    gepids: '#8A6E8E', // 格皮德（蒂萨河日耳曼；2026-10-25 新增）
     kalbids: '#4F7A8A', // 卡尔比德（西西里埃米尔；2026-10-25 新增）
     sesali: '#6E7F4A', // 色萨利·佩利纳（帖撒利名骑；2026-10-25 新增） // 马其顿·佩拉（亚历山大金）
     'gaolu': '#2A4B8F', // 法兰西·巴黎（王室蓝 fleur-de-lis）
@@ -475,7 +469,6 @@ desheng: '#2E6B7A', // 德胜·刘通
     'bulietani': '#4A4A55', // 布列塔尼·雷恩（布列塔尼深灰蓝）
     'leangongguo': '#6A3D9E', // 莱昂·萨拉曼卡（莱昂狮旗紫）
     'xixiliwangguo': '#D4880B', // 西西里王国·巴勒莫（诺曼金）
-    'liangxixili': '#B0574E',  // 两西西里王国（1816–1861）｜🔴 [2026-11-11 GG第五轮] 与西西里王国解绑（异族异朝，非同一系），原同色 #D4880B 改为波旁那不勒斯赭红，保证势力色唯一
     'aboerleiya': '#A63A32', // 阿尔博雷亚·奥里斯塔诺（判官国纹章银底红树，取树红）
     // 日耳曼
     'falanji': '#1E4E79', // 法兰克·科隆（法兰克深蓝）
@@ -493,7 +486,6 @@ desheng: '#2E6B7A', // 德胜·刘通
     'tuomengde': '#1D5A3A', // 托蒙德·利默里克（爱尔兰深林绿）
     'habusibao': '#8B6A1A', // 哈布斯堡·维也纳（哈布斯堡金黑）
     'boximiya': '#C8A227', // 波西米亚·布拉格（波西米亚金）
-    'yidali_wangguo': '#9C4A2B', // 意大利王国（萨伏依绿）
     'luxitaniya': '#7B4A2E', // 卢西塔尼亚（山地棕）
     'tuoerkete': '#8A3B2B', // 托尔特克（高原紫）
     'yadian_gongguo': '#5A4A2E', // 雅典公国
@@ -501,14 +493,9 @@ desheng: '#2E6B7A', // 德胜·刘通
     'songhai': '#7A5C3E', // 桑海
     'shahi': '#5C3E7A', // 印度教沙希
     'xisa': '#6B2E4A', // 西萨特拉普
-    'xilawangguo': '#2E4A6B', // 希腊王国
-    'mani_beylik': '#2B547E', // 曼尼贝伊国（拉科尼亚深海蓝）
-    'filiki_eteria': '#355C7D', // 友爱社（神圣军团灰蓝）
     'saadi_sultanate': '#C87D28', // 萨阿德苏丹国（马拉喀什金赭）
-    'belgian_states': '#D49B27', // 比利时合众国（布拉班特雄狮金）
     'morea_despotate': '#6E4B8B', // 摩里亚专制国（米斯特拉斯紫）
     'thessalonica_kingdom': '#8C6239', // 塞萨洛尼基王国（蒙费拉托铜褐）
-    'hengshan_fu': '#4F6D5A', // 恒山公府（太行苍青）
     'khokhar': '#9E5B40', // 科卡尔部（旁遮普盐岭赤褐）
     'suiones': '#3B6E8C', // 斯维阿部（波罗的海铁蓝）
     'ante': '#4A5C2E', // 安特
@@ -518,7 +505,7 @@ desheng: '#2E6B7A', // 德胜·刘通
     'mengjiala': '#3E5C2E', // 孟加拉
     'yili': '#6B2E3E', // 伊利里亚
     'daqiya': '#3E2E6B', // 达契亚
-    'qiajia': '#5C3E2E', // 恺加
+    'qiajia': '#5C3E2E', // 卡扎尔
     'arevaci': '#7A4A3E', // 阿雷瓦西
     'belli': '#825E3D', // 贝利部族
     'epirus_despotate': '#7A3A6A', // 伊庇鲁斯专制国
@@ -537,7 +524,6 @@ desheng: '#2E6B7A', // 德胜·刘通
     'bashkir': '#3B6A5A', // 巴什基尔
     'drevlians': '#4A5A3A', // 德列夫利安人
     'marcomanni': '#5B4A2E', // 马科曼尼
-    'serbia_revolution': '#8B2E3A', // 塞尔维亚革命
     'caledonia': '#3A4A5A', // 喀里多尼亚
     'goths_migration': '#4A3A5A', // 哥特人
     'syracuse': '#2F5A8A', // 叙拉古
@@ -552,18 +538,17 @@ desheng: '#2E6B7A', // 德胜·刘通
     'rapanui': '#2E7A7A', // 拉帕努伊
     'later_baekje': '#6A4A8A', // 后百济
     'arverni': '#5A3A2E', // 阿维尔尼
-    'imro': '#8A2E2E', // 内马其顿革命组织
-    'bulgaria_third': '#3A7A3A', // 保加利亚公国
     'aksum': '#7A5A2E', // 阿克苏姆
     'milan_duchy': '#2E4A8A', // 米兰公国
     'lombard_league': '#2E6A5A', // 伦巴第联盟
     'cilicia_armenia': '#9A3A3A', // 奇里乞亚亚美尼亚
     'armenia_arsacid': '#6E3A5A', // 阿萨息斯亚美尼亚
+    'armenia_artaxiad': '#8C2F63', // 亚美尼亚王国
     'syunik_bek': '#8A5A2E', // 休尼克
     'northumbria': '#3E5A7A', // 诺森布里亚
     'wessex': '#7A2E2E', // 威塞克斯
-    'subroman_britain': '#5A6B3A', // 后罗马不列颠
-    'xinmeiliyan': '#6B4E2E', // 辛梅里安
+    'subroman_britain': '#5A6B3A', // 布立吞
+    'xinmeiliyan': '#6B4E2E', // 辛梅里亚
     'aixini': '#5E7A3A', // 爱西尼
     'taluma': '#2E5A3E', // 塔鲁玛迦拉
     'lugii': '#6B4B5B', // 卢吉联盟
@@ -583,7 +568,7 @@ desheng: '#2E6B7A', // 德胜·刘通
     // 斯拉夫
     'luosi': '#896A1E', // 基辅罗斯·基辅（罗斯金）
     'bolan': '#C7102E', // 波兰·华沙（白鹰红底）
-    'eluosi_diguo': '#16324F', // 俄罗斯帝国·圣彼得堡（彼得大帝海军蓝·波罗的海舰队）
+    'eluosi_diguo': '#16324F', // 俄罗斯·圣彼得堡（彼得大帝海军蓝·波罗的海舰队）
     'ternate': '#A0522D', // 特尔纳特·德尔纳特（丁香群岛·香料棕红）
     'sulu': '#1B6E8A', // 苏禄·霍洛（苏禄海珍珠蓝）
     'bosi_puluosi': '#2B4C7E', // 博斯普鲁斯·黑海青蓝
@@ -619,7 +604,7 @@ desheng: '#2E6B7A', // 德胜·刘通
     // ── 2026-08-26 补远征精锐持有势力缺失固定色（§12.1 红线：有精锐必须有固定色）──
     'yinggelan': '#B4283C', // 英格兰·温彻斯特（圣乔治红十字 / 王室红地三狮）
     // 🔴 [2026-11-04 主人令「按历史修复」] 'yasuer'（亚速尔，葡属）与 'xingelana'（新格拉纳达总督区）已并入葡萄牙／西班牙，固定色一并删除
-    'liangshidu': '#9C6B2E', // 永隆（梁师都）·朔方统万城（黄土塬赭褐；与萧铣「鸣凤」同旗号，靠色区分）
+    'liangshidu': '#9C6B2E', // 朔方梁（梁师都）·朔方统万城（黄土塬赭褐；与萧铣「鸣凤」同旗号，靠色区分）
     'gurjara': '#C25516', // 瞿折罗·帕坦（拉其普特藏红赭）
     'suomunate': '#E08020', // 索姆纳特·索姆纳特（印度教藏红花橙）
     'zhagewei': '#147A3D', // 扎格维·拉利贝拉（埃塞俄比亚正教圣绿）
@@ -654,7 +639,7 @@ desheng: '#2E6B7A', // 德胜·刘通
     'keernuwaye': '#292929', // 康沃尔·坎佩尔（圣皮兰黑地白十字）
     'wuer': '#315C8A', // 乌尔·乌尔城（王陵青金石蓝）
     'jienei': '#8A5B36', // 杰内·杰内城（班科土坯建筑土褐）
-    'bulu': '#1E6B8A', // 波罗婆（南印海岸孔雀蓝；与波罗帝国 #A0521E 区分）
+    'bulu': '#1E6B8A', // 保拉瓦（孔雀蓝；与波罗帝国 #A0521E 区分）
     'mallabhum': '#9B4A2D',
     'vidin_tsardom': '#7B2D38',
     'samtskhe': '#6A3E75',
@@ -665,6 +650,7 @@ desheng: '#2E6B7A', // 德胜·刘通
     'yiluokui': '#6A3A7E', // 易洛魁联盟·奥农多加（海华沙贝壳珠串紫）
     'qimu': '#C09640', // 奇穆·昌昌（奇穆海岸土坯城金）
     'talasike': '#B06040', // 塔拉斯科·钦聪灿（普雷佩查铜器工艺铜）
+    'tuotuonake': '#6F8F3A', // 托托纳克·森波阿拉（香草藤绿）
     'tailuona': '#2E6E44', // 泰罗纳·特尤纳（失落之城雨林绿）
     'teweierqie': '#5A6E82', // 特维尔切·圣胡利安港（巴塔哥尼亚寒原灰蓝）
     'manzheboyi': '#9C3240', // 满者伯夷·特罗武兰（满者伯夷红白旗绯红）
@@ -685,8 +671,6 @@ desheng: '#2E6B7A', // 德胜·刘通
     //    取色按本文件头两条：**有尚色依据用尚色**；无依据则**按史地特征取色**（水师海蓝 / 山地岩色 / 河畔沙黄…）。
     //    ⚠️ 每一条都经脚本实测：与全表 1000+ 色 RGB 欧氏距离 ≥ 28（`RESERVED_COLOR_MIN_RGB_DISTANCE`），无撞色、无近色。
     'genji': '#989791', // 源氏·镰仓（白旗之银灰调；**纯白位已被全表 29 条浅色占满**，此色是实测最近的可用浅灰）
-    'genji_iyo': '#108EE8', // 伊予源氏·松山（忽那水军·海蓝；本文件原则「水师用海蓝」）
-    'aswaka': '#799F88', // 阿斯瓦卡·马萨加（斯瓦特山谷·灰绿）
     'malli': '#EBAF5B', // 马利·马里斯（印度河畔·沙黄）
     // 🔴 [2026-10-20] 原「科塞亚」「乌克西亚」两个无城战役势力已删（武将改挂米底/埃兰），其专属色一并删除
     'dasaleiti': '#3E6B5A',
@@ -709,9 +693,9 @@ desheng: '#2E6B7A', // 德胜·刘通
     'anga': '#7C9A3E', // 鸯伽·瞻波（恒河下游稻绿）
     'shunga': '#9E2A6B', // 巽伽王朝·阿逾陀（孔雀后继绛紫）
     'antigonid': '#7B1E3A', // 安提柯·凯莱奈（弗里吉亚酒红）
-    hou_han: '#C88A22', // 沙陀汉/后汉（太原沙陀琥珀金；与刘汉赤红 #C41E1E 区分）
+    hou_han: '#C88A22', // 沙陀汉（太原沙陀琥珀金；与刘汉赤红 #C41E1E 区分）
     yuan_shao: '#8E5A3C', // 袁绍
-    hou_jin: '#D8A828', // 石晋/后晋（河东沙陀明金；与晋国赤红 #C4342A、东晋纯白 #FFFFFF 区分）
+    hou_jin: '#D8A828', // 沙陀晋（河东沙陀明金；与晋国赤红 #C4342A、东晋纯白 #FFFFFF 区分）
     hou_zhao: '#6B4F86', // 后赵
     da_yan: '#5A4B8A', // 大燕
     hou_liang: '#C98A2E', // 后梁
@@ -726,6 +710,7 @@ desheng: '#2E6B7A', // 德胜·刘通
     chengjia: '#D6CCA8', // 成家（《后汉书·公孙述传》色尚白，取蜀都暖银象牙；与成汉 #26221C 玄黑区分）
     qianshu: '#B5651D', // 前蜀
     chuguo: '#6A2C5E', // 楚国（绛紫；2026-11-25 避开与汉 #C41E1E 楚汉同屏撞色）
+    xichu: '#6C2A61',   // 西楚
     liusong: '#3B5B7A', // 刘宋
     nanqi: '#2D8256', // 萧齐/南齐（建康翠青绿；与齐国鲜紫、高齐玄黑区分）
     yangwu: '#2E7D6B', // 杨吴
@@ -759,7 +744,6 @@ desheng: '#2E6B7A', // 德胜·刘通
     oda: '#A8842C', // 织田
     hojo: '#6B3F8C', // 北条
     mahan: '#8B5A2B', // 马韩
-    daquyue: '#A93F55', // 大瞿越
     yuenan: '#8E3B5C', // 越南
     chalkidike: '#8A5CF6',   // 卡尔基季基同盟
     naxos: '#C2410C',   // 纳克索斯
@@ -771,7 +755,6 @@ desheng: '#2E6B7A', // 德胜·刘通
     chalcis: '#1F6F8B',   // 卡尔基斯
     plataea: '#9C8B2E',   // 普拉提亚
     methone: '#7F5539',   // 梅托涅
-    macedon_royal: '#5B3F8C',   // 马其顿王军
     arcadia: '#3A7CA5',   // 阿卡迪亚同盟
     lycia: '#9B4F2A',   // 吕基亚
     dolopes: '#4A4A4A',   // 多洛佩斯
@@ -792,17 +775,15 @@ desheng: '#2E6B7A', // 德胜·刘通
     gaochang_huihu: '#83B206',   // 高昌回鹘
     guge: '#E08852',   // 古格
     xiliao: '#5A9389',   // 西辽
+    beiliao: '#4F5D75',   // 北辽
     dongliao: '#4C8FD8',   // 东辽
-    daiguo: '#858772',   // 代国
     baojialiya2: '#06B32F',   // 保加利亚第二帝国
     houli: '#C1CA00',   // 后黎
     zhunge: '#8A1363',   // 准噶尔
     thonburi: '#FA4526',   // 吞武里王国
-    zao_zhuluo: '#9A3606',   // 早期朱罗
     kotte: '#676A18',   // 科特王国
     gu_aiji: '#F09179',   // 埃及新王国
     aiji_guwangguo: '#CC8579',   // 埃及古王国
-    houjin: '#636EA0',   // 后金
     buyid: '#15A24E',   // 白益埃米尔国
     scaliger: '#D82C74',   // 斯卡利杰里家族
     mantinea: '#8B6F47',   // 曼丁尼亚
@@ -814,7 +795,7 @@ desheng: '#2E6B7A', // 德胜·刘通
     zhenghe_yijun: '#0C4A6E',   // 头陀军（黄华：号头陀军、又称畲军）
     // ── 2026-11-03 补势力色（校验提示「缺 HistoricalFactionColors」的两家）──
     hulumusi: '#00838F',   // 忽鲁谟斯（霍尔木兹王国·扼波斯湾口的商港，无专属尚色→按史地取海湾深青；含「霍」字青碧之色）
-    bolinixiya: '#C2185B', // 波利尼西亚（波马雷王朝旗为红白红三横条，取旗面绛红）
+    bolinixiya: '#C2185B', // 塔希提（波马雷王朝旗为红白红三横条，取旗面绛红）
     wu_han: '#7A4B2A', // 汉初吴国（刘濞，前195–前154，都广陵）
     qi_zhangbu: '#4E6E58', // 张步齐（临淄割据，23–29）
     wangdaer: '#3F6E8C', // 汪达尔—阿兰王国（439 迦太基–534 拜占庭灭）
@@ -822,7 +803,7 @@ desheng: '#2E6B7A', // 德胜·刘通
     muxikani: '#8C6A2F', // 穆西卡尼部族（印度河下游，前4世纪）
     houmojietuo: '#9C5B2E', // 摩揭陀·普那伐摩（7世纪初）
     sumo: '#5F7A2F', // 苏摩国（孟加拉 Suhma，前6世纪）
-    gushu: '#2F6B6B', // 古蜀·开明王朝（前4世纪–前316 秦灭）
+    gushu: '#2F6B6B', // 蜀国·开明王朝（前4世纪–前316 秦灭）
     gaoda: '#8C4A6E', // 高达王国（设赏迦，约590–626）
     kelite_amier: '#3F5E7A', // 克里特埃米尔国（约824–961）
     kelimiya_han: '#5B4E7A', // 克里米亚汗国（1441–1783）
@@ -836,23 +817,18 @@ desheng: '#2E6B7A', // 德胜·刘通
     bonape: '#2F7A5F', // 波纳佩·绍德勒王朝（南马都尔，约1200–1628）
     xiaweiyi: '#6A5F8C', // 夏威夷王国（1795–1893）
     yidali_hre: '#8C7A2F', // 意大利王国（神圣罗马，962–1801）
-    buliedian: '#7FC22B',
-    zhao_han: '#60DB91',
     dai_chenxi: '#2421DB',
     yan_luwan: '#1E9416',
     huainan: '#21DB3B',
-    lvlin: '#8CD4DB',
     tongma: '#8C99DB',
     wanglang_han: '#DB46A9',
     liuyong_liang: '#DBD421',
     yan_pengchong: '#831DC2',
     shuoning: '#1DC253',
     zhangfeng_jun: '#36B21B',
-    dou_hexi: '#DB6081',
     canlang_qiang: '#94168C',
     zhong_qiang: '#3C1DC2',
     qiedong_qiang: '#1B31B2',
-    xianlian_qiang: '#60C5DB',
     baima_di: '#79DBA7',
     zhongjia: '#46DBAB',
     guanzhong_jun: '#21DBAD',
@@ -882,13 +858,11 @@ desheng: '#2E6B7A', // 德胜·刘通
     wang_zheng: '#60DBC3',
     dingyang: '#1DC298',
     fusong: '#A39E18',
-    qidan_tang: '#89A368',
     lihuaiguang_jun: '#763EC2',
     ziqing: '#30DB5B',
     chengde: '#55A5C2',
     henghai: '#2B9AC2',
     zhao_yi: '#8CB8DB',
-    wujie_huihu: '#9D72B2',
     luomen_tubo: '#3A9416',
     lulong: '#27B23B',
     jieyan: '#AA4FB2',
@@ -931,8 +905,6 @@ desheng: '#2E6B7A', // 德胜·刘通
     pannonii: '#DB7560',
     hatra: '#9179DB',
     juthungi: '#3939B2',
-    vandali_tribes: '#609EDB',
-    salian_franks: '#5587C2',
     ricimer_jun: '#C26BBE',
     alans: '#593EC2',
     soissons: '#A34881',
@@ -942,15 +914,12 @@ desheng: '#2E6B7A', // 德胜·刘通
     fergana_aleda: '#6A46DB',
     friuli: '#8A7CC2',
     veleti: '#46DBCA',
-    bohemia_duchy: '#6073DB',
     paulicians: '#913EC2',
     malatya: '#CBDB60',
     east_anglia: '#DB4673',
     fatimids: '#BAC255',
     zirids: '#DB9B60',
     kakuyids: '#DB21A3',
-    basasiri_jun: '#7CC297',
-    yinaer_jun: '#1DBEC2',
     normandy: '#2B48C2',
     brionne: '#8CDB60',
     gwynedd: '#46A9DB',
@@ -969,7 +938,6 @@ desheng: '#2E6B7A', // 德胜·刘通
     hafsids: '#60DBAB',
     lorraine: '#3F21DB',
     nan_xiongnu: '#8F46DB',
-    yudan_xiongnu: '#DB79AE',
     shifa_rouran: '#B21B9D',
     maoyi: '#2E8B7A',
 };

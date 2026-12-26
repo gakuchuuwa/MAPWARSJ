@@ -13,7 +13,7 @@ import { SubtitleBanner } from "../ui/SubtitleBanner";
 import { audioManager } from "./AudioManager";
 import { getGeneralNameForSpeech, prepareSpeechText } from "./GeneralSpeechNames";
 import { getTacticalSkillEntry, type TacticalSixSet } from "../data/TacticalSkillCatalog";
-import { edgeTtsClient, type EdgeVoice } from "./EdgeTtsClient";
+import { edgeTtsClient } from "./EdgeTtsClient";
 
 import { isGeneralOnStage } from "../data/generalOnStage";
 
@@ -42,8 +42,6 @@ interface SpeakOptions {
   breakMs?: number;
   /** 技能句已做人名校正，跳过全文 prepareSpeechText（防误替技能名/精锐名） */
   skipGlobalNameReplace?: boolean;
-  /** 直连微软时用哪个音色（不填＝当前战争播报男声云健/云希） */
-  voice?: EdgeVoice;
   /** 不占字幕条，也不亮「跳过」小叉：晋级赛解说一句接一句，句句都亮会在直播画面右下角一直闪 */
   noBanner?: boolean;
   /** TTS 真正开口时回调（技能 Cut-in 与念名同刻；引擎无 onstart 时在 speak 前兜底） */
@@ -205,8 +203,6 @@ export class SpeechAnnouncer {
   /** 语音清单诊断本会话是否已打印过（清单只在加载完变一次，逐句重打纯刷屏） */
   private static voiceDiagLogged = false;
   private enabled = true;
-  // 🔴 [2026-11-14 主人定「改为一个声音，只用一套默认模式」] 全程单一音色云健，取消云希备选
-  private static readonly NARRATOR_VOICE: EdgeVoice = "zh-CN-YunjianNeural";
   /**
    * 🔴 [2026-11-14 主人定「开局播报／衔接播报／战略播报／战术播报 一律同声同速同调，全是默认」]
    *    这四类播报全走 `announceBriefing`，参数只在这里写一次，任何一类都不许再单独改：
@@ -214,7 +210,7 @@ export class SpeechAnnouncer {
    *    「战略 -2Hz／战术 -4Hz」「战略 450ms／战术 280ms」等旧变奏自 2026-11-14 起全部作废。
    * 🔴 [2026-11-17 主人定「0.92」] 默认 1.0 偏快，云健旁白统一放慢到 0.92；
    *    不只这四类，云健别的播报（各处直接 speak、直连失败后的网页语音兜底）也用这个语速，见 narratorRate()。
-   *    观众互动层（晓晓）不受影响。
+   * 🔴 [2026-12-26 主人「播报统一用一个声音」] 直播间的感谢、押注结果也是云健，同一语速；不再有第二副嗓子。
    * 🔴 [2026-12-22 主人试听后定「做」] 晋级赛解说例外：语速、音高随战况变（见 TournamentCommentary 的 TONE），只走 speakCommentary。
    */
   private static readonly NARRATION_RATE = 0.92;
@@ -223,18 +219,12 @@ export class SpeechAnnouncer {
   /** S 级播报占用截止时间戳：期间常规播报直接丢弃（S 级大事不被小事打断） */
   private sTierBusyUntilMs = 0;
 
-  /**
-   * 🔴 [2026-11-14 主人定·例外条款] 直播间观众互动（感谢、回执）固定用晓晓女声，**不受「一个声音」偏好影响**：
-   *    旁白全程只有云健，观众那一声故意换一副嗓子，让人听出「这是观众的事，不是史书」。
-   *    （承 2026-10-30 主人令「要换一个声音，不要再用云健了」，该令只适用于这一层。）
-   */
-  private static readonly VIEWER_LIVE_VOICE: EdgeVoice = "zh-CN-XiaoxiaoNeural";
-
   /** 技能释放播报串行队列（入队顺序=亮相顺序：劣先/均势随机；不互相打断）；onStart 在 TTS 开口时触发 */
   private skillSpeakQueue: {
     text: string;
     skipGlobalNameReplace?: boolean;
-    voice?: EdgeVoice;
+    /** 直播间观众的话：排太久或队列太长时可以丢 */
+    viewer?: boolean;
     gapMs?: number;
     onStart?: () => void;
     /** 战术模式六计：大字与技效同刻已亮，这句不再等 Cut-in 闸门，当场开口 */
@@ -263,7 +253,6 @@ export class SpeechAnnouncer {
   private static readonly wordMatchRegexCache = new Map<string, RegExp>();
   private cachedVoices: SpeechSynthesisVoice[] = [];
   private cachedRankedMale: SpeechSynthesisVoice[] | null = null;
-  private cachedRankedFemale: SpeechSynthesisVoice[] | null = null;
   private cachedBestVoice: { voice: SpeechSynthesisVoice; pitchDown: boolean } | null | undefined = undefined;
   private voicesHooked = false;
 
@@ -285,7 +274,6 @@ export class SpeechAnnouncer {
     const refresh = () => {
       this.cachedVoices = window.speechSynthesis.getVoices();
       this.cachedRankedMale = null;
-      this.cachedRankedFemale = null;
       this.cachedBestVoice = undefined;
     };
     refresh();
@@ -301,7 +289,6 @@ export class SpeechAnnouncer {
     if (live.length > 0) {
       this.cachedVoices = live;
       this.cachedRankedMale = null;
-      this.cachedRankedFemale = null;
       this.cachedBestVoice = undefined;
     }
     return this.cachedVoices;
@@ -314,7 +301,8 @@ export class SpeechAnnouncer {
   }
 
   private endSpeechDuckSessionIfIdle(): void {
-    if (this.skillSpeaking || this.skillSpeakQueue.length > 0) return;
+    // onDone 可能已同步接上下一段。合成期间也要让位，不能把新一段的音量调回去。
+    if (this.currentSpeech || this.skillSpeaking || this.skillSpeakQueue.length > 0) return;
     if (!this.speechDuckSession) return;
     this.speechDuckSession = false;
     audioManager.setSpeechDucking(false);
@@ -473,47 +461,6 @@ export class SpeechAnnouncer {
   }
 
   /**
-   * 按优先级列出可用中文女声（供直播互动播报「晓晓」在 Edge 直连失败回落 Web Speech 时使用，绝不用云健男声）。
-   */
-  private rankFemaleVoices(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice[] {
-    if (voices === this.cachedVoices && this.cachedVoices.length > 0 && this.cachedRankedFemale) {
-      return this.cachedRankedFemale;
-    }
-    const zhVoices = voices.filter((v) => v.lang.toLowerCase().startsWith("zh"));
-    const preferredFemales = [
-      "晓晓", "Xiaoxiao",
-      "晓伊", "Xiaoyi",
-      "晓辰", "Xiaochen",
-      "晓涵", "Xiaohan",
-      "慧慧", "Huihui",
-      "瑶瑶", "Yaoyao",
-      "Google 普通话",
-    ];
-    const ranked: SpeechSynthesisVoice[] = [];
-    const seen = new Set<string>();
-    const push = (v: SpeechSynthesisVoice) => {
-      const key = v.voiceURI || v.name;
-      if (seen.has(key)) return;
-      seen.add(key);
-      ranked.push(v);
-    };
-    for (const keyword of preferredFemales) {
-      const matches = zhVoices.filter((v) => this.voiceNameMatches(this.getVoiceEffectiveName(v), keyword));
-      const local = matches.filter((v) => this.isReliableLocalVoice(v));
-      const onlineOk = matches.filter((v) => !this.isReliableLocalVoice(v) && !this.isVoiceNameCorrupt(v));
-      const onlineCorrupt = matches.filter((v) => !this.isReliableLocalVoice(v) && this.isVoiceNameCorrupt(v));
-      for (const v of [...local, ...onlineOk, ...onlineCorrupt]) push(v);
-    }
-    for (const v of zhVoices) {
-      if (this.isKnownFemaleVoice(this.getVoiceEffectiveName(v))) push(v);
-    }
-    if (voices === this.cachedVoices && this.cachedVoices.length > 0) {
-      this.cachedRankedFemale = ranked;
-    }
-    return ranked;
-  }
-
-  /**
    * 挑选最佳中文男声（取 rank 首位）。
    * pitchDown：仅当一名男声都没有、被迫用女声时。
    */
@@ -550,15 +497,7 @@ export class SpeechAnnouncer {
       // 立即静音：停掉正在播的 Web Speech 与云健直连 Audio，清空技能队列（GAKU 2026-08-04 全局总开关）
       this.clearSkillQueue();
       const pending = this.pendingSTier.splice(0);
-      this.sTierBusyUntilMs = 0;
-      this.currentSpeech = null;
-      if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        try { window.speechSynthesis.cancel(); } catch { /* ignore */ }
-      }
-      this.stopActiveEdgeAudio();
-      const curSettle = this.activeSettleCallback;
-      this.activeSettleCallback = null;
-      curSettle?.();
+      this.stopBriefing();
       for (const item of pending) {
         try { item.opts?.onDone?.(); } catch { /* ignore */ }
       }
@@ -601,6 +540,17 @@ export class SpeechAnnouncer {
     this.commentaryPrefetchQueue.length = 0;
   }
 
+  /** 当前段开口后只预合成下一段。复用解说的串行队列和语音缓存，不触发字幕或推进事件。 */
+  public prefetchBriefing(text?: string): void {
+    // 跳过或降级到系统语音时也会触发 onStart，此时不发起云端预合成。
+    if (!this.activeEdgeAudio) return;
+    const line = text?.trim();
+    if (line) this.prefetchCommentary(line, {
+      rate: SpeechAnnouncer.NARRATION_RATE,
+      pitchHz: SpeechAnnouncer.NARRATION_PITCH_HZ,
+    });
+  }
+
   /** 提前合成解说，开口零等待。一句一句合成，免得同时开多条连接被拒；后来的先合成（马上要念），开局备的空了再补。 */
   public prefetchCommentary(text: string, tone: { rate: number; pitchHz: number }): void {
     if (!this.enabled || edgeTtsClient.isTemporarilyDisabled()) return;
@@ -620,7 +570,7 @@ export class SpeechAnnouncer {
         return;
       }
       edgeTtsClient
-        .synthesize(prepareSpeechText(next.text), { voice: this.currentEdgeVoice(), ...next.tone })
+        .synthesize(prepareSpeechText(next.text), next.tone)
         .catch(() => { /* 合成不了就等开口时再走兜底 */ })
         .finally(drain);
     };
@@ -661,19 +611,9 @@ export class SpeechAnnouncer {
     void mode;   // 四类播报同声同速同调，不再按战略／战术分支
     const line = text.trim();
     if (!line) { onDone?.(); return; }
-    // 战事两段播报压低背景音乐；念完后多等 1.5 秒再恢复，段与段之间连成一次压低，不忽高忽低
-    if (this.briefingBgmReleaseTimer) { window.clearTimeout(this.briefingBgmReleaseTimer); this.briefingBgmReleaseTimer = 0; }
-    audioManager.setBriefingBgmDuck(true);
-    const doneWithRelease = (skipped?: boolean): void => {
-      if (this.briefingBgmReleaseTimer) window.clearTimeout(this.briefingBgmReleaseTimer);
-      this.briefingBgmReleaseTimer = window.setTimeout(() => {
-        this.briefingBgmReleaseTimer = 0;
-        audioManager.setBriefingBgmDuck(false);
-      }, 1500);
-      onDone?.(skipped);
-    };
     this.speak(line, {
       onStart,
+      onDone,
       sTier: true,
       banner: line,
       bannerMultiline: true,
@@ -688,7 +628,6 @@ export class SpeechAnnouncer {
       breakMs: SpeechAnnouncer.NARRATION_BREAK_MS,
       // 按字数估读完时间再留五成余量，封顶 3 分钟防某段异常长时卡住整条链
       maxWaitMs: Math.min(180000, 4000 + line.length * 600),
-      onDone: doneWithRelease,
     });
   }
 
@@ -1078,14 +1017,14 @@ export class SpeechAnnouncer {
   }
 
   /**
-   * 🔴 [2026-10-25 直播免费模式] 直播间的感谢（订阅涨了等）——用晓晓女声播报（2026-11-14 确认为「一个声音」的例外层：旁白层只有云健，观众互动层是晓晓，两层互不影响）。
+   * 🔴 [2026-10-25 直播免费模式] 直播间的感谢（订阅涨了等）。
    */
   public announceViewerThanks(text: string): void {
     if (!this.enabled) return;
     this.skillSpeakQueue.push({
       text,
       skipGlobalNameReplace: true,
-      voice: SpeechAnnouncer.VIEWER_LIVE_VOICE,
+      viewer: true,
       gapMs: 350,
       enqueuedAt: Date.now(),
     });
@@ -1093,7 +1032,7 @@ export class SpeechAnnouncer {
   }
 
   /**
-   * 🔴 [2026-10-30 直播观众口令状态语音回执] 用晓晓女声通知观众查分、改名或选将结果，不遮挡屏幕。
+   * 直播间播报：押注截止、战局揭晓、竞价成交感谢，不遮挡屏幕。
    */
   public announceViewerNotice(text: string): void {
     if (!this.enabled) return;
@@ -1101,13 +1040,13 @@ export class SpeechAnnouncer {
     if (!line) return;
     // 队列过长时丢弃最旧的普通观众提示，防刷屏堆积
     if (this.skillSpeakQueue.length >= 6) {
-      const dropIdx = this.skillSpeakQueue.findIndex((item) => item.voice === SpeechAnnouncer.VIEWER_LIVE_VOICE && !item.onStart);
+      const dropIdx = this.skillSpeakQueue.findIndex((item) => item.viewer);
       if (dropIdx >= 0) this.skillSpeakQueue.splice(dropIdx, 1);
     }
     this.skillSpeakQueue.push({
       text: line,
       skipGlobalNameReplace: true,
-      voice: SpeechAnnouncer.VIEWER_LIVE_VOICE,
+      viewer: true,
       gapMs: 350,
       enqueuedAt: Date.now(),
     });
@@ -1126,10 +1065,10 @@ export class SpeechAnnouncer {
   /** 串行出队：按入队顺序依次念（BattleField 已排劣先/均势随机）；onStart（大字 Cut-in）在开口**之前**触发 */
   private drainSkillQueue(): void {
     if (this.skillSpeaking) return;
-    if (this.skillSpeakQueue.length === 0) return;
+    if (this.skillSpeakQueue.length === 0) return this.endSpeechDuckSessionIfIdle();
     // 🔴 [2026-10-20 主人令「不要语音比大字早一点念出来，宁可字早」]
     //    出队前先问 Cut-in 闸门：另一方大字还没收尾 → 这句语音连同它的大字一起等，绝不先开口。
-    //    同时若当前正在播 S 级旁白或另一句语音，直播间晓晓提示也稍候再出队，既不打断旁白、也不会被 sTier 静默吞掉。
+    //    同时若当前正在播 S 级旁白或另一句语音，直播间播报也稍候再出队，既不打断旁白、也不会被 sTier 静默吞掉。
     // 🔴 [2026-11-04] 战术模式六计（syncNow）的大字是和这句同刻弹出的，闸门正是它自己刚占的，不能再等自己。
     const gateWait = (this.skillCutInGate && !this.skillSpeakQueue[0]?.syncNow) ? this.skillCutInGate() : 0;
     const busyWait = gateWait > 0 ? gateWait : (this.isSTierBusy() || this.activeEdgeAudio !== null || this.isSpeechBusy() ? 450 : 0);
@@ -1147,14 +1086,13 @@ export class SpeechAnnouncer {
     // 观众提示排太久（仗都打完了）就别念了；技能句带大字 Cut-in，不丢
     while (
       this.skillSpeakQueue.length > 0
-      && this.skillSpeakQueue[0].voice === SpeechAnnouncer.VIEWER_LIVE_VOICE
-      && !this.skillSpeakQueue[0].onStart
+      && this.skillSpeakQueue[0].viewer
       && Date.now() - (this.skillSpeakQueue[0].enqueuedAt ?? Date.now()) > SpeechAnnouncer.VIEWER_NOTICE_STALE_MS
     ) {
       this.skillSpeakQueue.shift();
     }
     const next = this.skillSpeakQueue.shift();
-    if (next === undefined) return;
+    if (next === undefined) return this.endSpeechDuckSessionIfIdle();
     this.skillSpeaking = true;
     // 🔴 [2026-09-24 主人报「剧本模式下的战斗面板中，武将双方不要同时释放技能」]
     //    根因：剧本开战时正念战役旁白（sTier），speak() 对常规播报**当场**回调 onStart+onDone 不开口 →
@@ -1167,7 +1105,6 @@ export class SpeechAnnouncer {
     next.onStart?.();
     this.speak(next.text, {
       skipGlobalNameReplace: next.skipGlobalNameReplace,
-      voice: next.voice,
       onDone: () => {
         const wait = Math.max(0, startedAt + minGapMs - Date.now());
         const release = () => {
@@ -1193,15 +1130,9 @@ export class SpeechAnnouncer {
   /** 两句技能亮相的最短间隔（毫秒）= CombatUI 里 skill-cut-in 动画时长，保证双方大字不同刻、不叠 */
   private static readonly SKILL_CUTIN_GAP_MS = 3000;
 
-  /** 播报音色（2026-11-14 起全程只有云健一个） */
-  private currentEdgeVoice(): EdgeVoice {
-    return SpeechAnnouncer.NARRATOR_VOICE;
-  }
-
-  /** 实际语速：调用方显式给了就用（晋级赛解说）；否则云健旁白一律 NARRATION_RATE，观众互动层（晓晓）保持默认 */
-  private narratorRate(opts: SpeakOptions | undefined): number | undefined {
-    if (opts?.rate !== undefined) return opts.rate;
-    return opts?.voice === SpeechAnnouncer.VIEWER_LIVE_VOICE ? undefined : SpeechAnnouncer.NARRATION_RATE;
+  /** 实际语速：调用方显式给了就用（晋级赛解说），否则一律 NARRATION_RATE */
+  private narratorRate(opts: SpeakOptions | undefined): number {
+    return opts?.rate ?? SpeechAnnouncer.NARRATION_RATE;
   }
 
   private stopActiveEdgeAudio(): void {
@@ -1224,7 +1155,6 @@ export class SpeechAnnouncer {
     if (edgeTtsClient.isTemporarilyDisabled()) { cb.fallback(); return; }
     edgeTtsClient
       .synthesize(text, {
-        voice: opts?.voice ?? this.currentEdgeVoice(),
         rate: this.narratorRate(opts),
         pitchHz: opts?.pitchHz,
         breakMs: opts?.breakMs,
@@ -1240,13 +1170,12 @@ export class SpeechAnnouncer {
           URL.revokeObjectURL(url);
           if (this.activeEdgeAudio === audio) this.activeEdgeAudio = null;
         };
-        const voiceLabel = opts?.voice === "zh-CN-XiaoxiaoNeural" ? "晓晓 Neural（观众互动层）" : "云健 Neural（旁白层）";
         // play 事件在音频头还没读完时就发，那时 duration 是 NaN；playing 才是真正出声，时长也有了
         let opened = false;
         audio.onplaying = () => {
           if (opened || cb.isSettled()) return;
           opened = true;
-          console.log(`[Speech] 使用: ${voiceLabel} (直连微软)`);
+          console.log("[Speech] 使用: 云健 Neural (直连微软)");
           const durMs = isFinite(audio.duration) && audio.duration > 0 ? audio.duration * 1000 : undefined;
           // 字幕超过两行要切屏：把这句真实时长交给字幕条配节奏（onPlay 里才 show 字幕）
           if (durMs !== undefined) SubtitleBanner.setNextSpeechDuration(durMs);
@@ -1368,6 +1297,13 @@ export class SpeechAnnouncer {
       until: now + Math.min(opts?.maxWaitMs ?? 15000, 1500 + text.length * 400) + 4000,
     };
 
+    // 战事长段实际出队后才压音乐。排队、被丢弃或关闭语音时均不改变音乐。
+    if (opts?.banner) {
+      if (this.briefingBgmReleaseTimer) window.clearTimeout(this.briefingBgmReleaseTimer);
+      this.briefingBgmReleaseTimer = 0;
+      audioManager.setBriefingBgmDuck(true);
+    }
+
     // 🔴 [2026-10-02 主人定] 确定播报立即开启 duckSession（通知 AudioManager 避让），杜绝 Edge TTS 合成期间的重叠
     this.beginSpeechDuckSession();
 
@@ -1407,10 +1343,19 @@ export class SpeechAnnouncer {
           const minLeft = opts.bannerMinMs ? opts.bannerMinMs - (Date.now() - bannerShownAt) : 0;
           window.setTimeout(() => { if (isCurrent()) SubtitleBanner.hide(); }, Math.max(1200, minLeft));
         }
-        if (this.currentSpeech?.seq === mySeq) this.currentSpeech = null;
+        if (this.currentSpeech?.seq === mySeq) {
+          this.currentSpeech = null;
+          // 在回调接下一段之前安排恢复，后续长段接手时会撤销它。
+          if (opts?.banner) {
+            this.briefingBgmReleaseTimer = window.setTimeout(() => {
+              this.briefingBgmReleaseTimer = 0;
+              audioManager.setBriefingBgmDuck(false);
+            }, 1500);
+          }
+        }
         opts?.onDone?.(skipped);
-        this.endSpeechDuckSessionIfIdle();
         this.drainPendingSTier();
+        this.endSpeechDuckSessionIfIdle();
       };
 
       // 🔴 [2026-09-16 主人定]「主要是播报，字幕是辅助」
@@ -1442,20 +1387,17 @@ export class SpeechAnnouncer {
           return;
         }
 
-        const wantFemale = opts?.voice === "zh-CN-XiaoxiaoNeural";
         const maleCandidates = this.rankMaleVoices(voicesNow);
-        const femaleCandidates = wantFemale ? this.rankFemaleVoices(voicesNow) : [];
         const fallback = this.pickBestVoice(voicesNow);
-        // 候选：直播观众提示优先用女声候选（晓晓等，绝不用云健）；战争旁白用男声排序 + 降调兜底
-        const primaryList = wantFemale && femaleCandidates.length > 0 ? femaleCandidates : maleCandidates;
-        const candidates: { voice: SpeechSynthesisVoice; pitchDown: boolean }[] = primaryList.map((v) => ({
+        // 候选：男声排序 + 降调兜底
+        const candidates: { voice: SpeechSynthesisVoice; pitchDown: boolean }[] = maleCandidates.map((v) => ({
           voice: v,
           pitchDown: false,
         }));
-        if (!wantFemale && fallback?.pitchDown && !candidates.some((c) => c.voice === fallback.voice)) {
+        if (fallback?.pitchDown && !candidates.some((c) => c.voice === fallback.voice)) {
           candidates.push(fallback);
         }
-        if (candidates.length === 0 && fallback) candidates.push({ voice: fallback.voice, pitchDown: !wantFemale && fallback.pitchDown });
+        if (candidates.length === 0 && fallback) candidates.push({ voice: fallback.voice, pitchDown: fallback.pitchDown });
 
         // [2026-07-27] 语音清单诊断改为每会话只打一次。
         if (!SpeechAnnouncer.voiceDiagLogged) {
@@ -1478,8 +1420,11 @@ export class SpeechAnnouncer {
           const utterance = new SpeechSynthesisUtterance(speechText);
           utterance.lang = "zh-CN";
           const rate = this.narratorRate(opts);
-          if (rate !== undefined) utterance.rate = rate;
-          audioManager.prepareSpeechAudio(utterance);
+          utterance.rate = rate;
+          // 系统合成器可能只在入队时读取音量。归零时结束这一句并释放队列，避免继续出声。
+          audioManager.prepareSpeechAudio(utterance, () => {
+            if (!settled && isCurrent()) settle(false, true);
+          });
 
           const picked = candidates[idx];
           if (picked) {

@@ -178,7 +178,8 @@ export class ProjectileRenderer {
         if (fxDone) this.navalFx = this.navalFx.filter(fx => fx.progress < 1.0);
     }
 
-    public draw(ctx: CanvasRenderingContext2D, currentScale: number): void {
+    /** landScale＝陆上箭石的大小（跟士兵走），navalScale＝海上箭石、炮口焰、水花的大小（跟船走） */
+    public draw(ctx: CanvasRenderingContext2D, landScale: number, navalScale: number): void {
         if (this.projectiles.length === 0 && this.navalFx.length === 0) return;
 
         // 1. 海战特效（DE 本体帧）：炮口焰画在开炮的船上，水花画在落点。
@@ -190,7 +191,7 @@ export class ProjectileRenderer {
                 const aimPt = this.map.latLngToContainerPoint(fx.aim);
                 rotation = Math.atan2(aimPt.y - pt.y, aimPt.x - pt.x);
             }
-            NavalFxSprites.draw(ctx, fx.name, pt.x, pt.y, fx.progress, currentScale, rotation);
+            NavalFxSprites.draw(ctx, fx.name, pt.x, pt.y, fx.progress, navalScale, rotation);
         }
 
         // 2. 绘制飞行道具（箭矢/炮弹/火箭/石弹）
@@ -206,6 +207,7 @@ export class ProjectileRenderer {
         const arrowHeadColor = '#95a5a6';
 
         for (const p of this.projectiles) {
+            const currentScale = p.naval ? navalScale : landScale;
             const startPt = this.map.latLngToContainerPoint(p.start);
             const endPt = this.map.latLngToContainerPoint(p.end);
 

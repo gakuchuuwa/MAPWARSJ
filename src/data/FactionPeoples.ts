@@ -70,7 +70,6 @@ export const FACTION_PEOPLE: Readonly<Record<string, string>> = {
 
     // 印度—希腊（旁遮普部族）
     asakaini: '印度-希腊',
-    aswaka: '印度-希腊',
 
     // 唐（安西诸军）
 

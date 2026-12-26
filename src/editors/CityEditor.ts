@@ -849,7 +849,7 @@ export class CityEditor implements IEditor {
         el.innerHTML =
             `<span style="color:#FF5252">⚠ 距离过近 (规范要求 >45km):</span>${more}<br>` +
             lines.join('<br>') +
-            `<br><span style="color:#999">先把两边各错开一点；错不开再留名气大的那个。</span>`;
+            `<br><span style="color:#999">坐标以史书真址为准；不够就两边各错开几公里，错不开再留名气大的那个。</span>`;
     }
 
     /** 玩家可见旗号（1–2 字）；叛军（panshu）无字旗 → 显示「无字」 */

@@ -78,7 +78,7 @@ export function preserveCompletedBank(this: Scene13WarLayer): void {
     if (Object.keys(this.bank).length === 0) return;
     this.completedBankCache = {
         // 与 start() 里的 bankCacheKey 同口径：按**显示势力**（panshu 占位侧按主将势力染色）
-        key: [this.displayFaction(0), this.displayFaction(1)].join('|'),
+        key: [this.paintFaction(0), this.paintFaction(1)].join('|'),
         bank: this.bank,
         sides: this.bankSides,
     };
@@ -91,7 +91,7 @@ export function ensureType(this: Scene13WarLayer, key: string, side: 0 | 1): voi
     if (!sides) { sides = new Set(); this.bankSides.set(key, sides); }
     sides.add(side);
     const gen = this.assetGen;
-    const faction = this.displayFaction(side);
+    const faction = this.paintFaction(side);
     try {
         const assets = (SPRITE_PATHS.UNIT_ASSETS as Record<string, any>)[key];
         if (!assets) { this.bank[key] = { realMelee: false, noAttackAnim: false, fh: 84, isDE: false, frames: {}, sets: { move: [[], []], atk: [[], []], die: [[], []], melee: [[], []], charge: [[], []], idle: [[], []] } }; return; }

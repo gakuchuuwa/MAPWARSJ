@@ -6544,13 +6544,6 @@ const GENERIC_POOL_EVEN_20261031: TacticalSkillEntry[] = [
         note: '名将专属四字技 2026-12-22（刘锜）',
     },
     {
-        id: 'ts_1316', ownerName: '加里波第', ownerGeneralId: 'yidali_wangguo_garibaldi', usageTag: '攻击', situationTag: '优势', layer: 'tactical', series: 'enhance', index: 1316,
-        displayName: '穿插迂回', sourceQuote: '1860 山地穿插突袭以少胜多。',
-        baseEffect: 'ally_power_mult', condition: 'terrain_mountain', phase: 'opening_roll',
-        magnitude: 1.2, engineStatus: 'ready',
-        note: '名将专属四字技 2026-12-22（加里波第）',
-    },
-    {
         id: 'ts_1317', ownerName: '朱桓', ownerGeneralId: 'bfe_cb_sunwu_d_1', usageTag: '双行', situationTag: '劣势', layer: 'tactical', series: 'counter', index: 1317,
         displayName: '狭道设伏', sourceQuote: '228 石亭之战截断归路大破曹休。',
         baseEffect: 'recompute_comeback', condition: 'side_comeback', phase: 'mid_battle_comeback',
@@ -6948,13 +6941,6 @@ const GENERIC_POOL_EVEN_20261031: TacticalSkillEntry[] = [
         baseEffect: 'ally_power_mult', condition: 'always', phase: 'opening_roll',
         magnitude: 1.25, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（班超）',
-    },
-    {
-        id: 'ts_1374', ownerName: '科洛科特罗尼斯', ownerGeneralId: 'xilawangguo_kolokotronis', usageTag: '攻击', situationTag: '优势', layer: 'tactical', series: 'enhance', index: 1374,
-        displayName: '隘口伏击', sourceQuote: '1822 德尔维纳基亚山口伏击破敌。',
-        baseEffect: 'ally_power_mult', condition: 'terrain_mountain', phase: 'opening_roll',
-        magnitude: 1.2, engineStatus: 'ready',
-        note: '名将专属四字技 2026-12-22（科洛科特罗尼斯）',
     },
     {
         id: 'ts_1375', ownerName: '提莫修斯', ownerGeneralId: 'xila_timotheus', usageTag: '双行', situationTag: '均势', layer: 'tactical', series: 'enhance', index: 1375,

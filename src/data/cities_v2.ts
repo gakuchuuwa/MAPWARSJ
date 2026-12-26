@@ -549,7 +549,7 @@ buildingStyle: 'WESTERN', tier: 1,
     { id: 'city_lanzhou', name: '皋兰', factionId: 'han_d', lat: 36.062422, lng: 103.765869, type: 'medium_city', troops: 10000, region: 'HEXI', buildingStyle: 'HEXI' , note: '[西汉金城郡允吾金城关、隋唐兰州至明肃王藩封与清陕甘总督省会·黄河南岸包砖内城与外郭四关] 明洪武筑砖城、正统增修外郭；清乾隆移陕甘总督驻兰州后至道光间（≤1850年）内外双城及黄河水烟皮毛关厢城居达8.5–10万（曹树基《中国人口史·清时期》及Chandler 1850年表9万），≥8万容差线，定中城。' },
 
 
-    { id: 'city_ledu', name: '浇河', factionId: 'tubo', lat: 35.7264, lng: 101.2061, type: 'stockade', troops: 10000, region: 'HEXI', buildingStyle: 'TIBET', note: '[十六国吐谷浑阿豺筑浇河城至唐吐蕃争夺廓州达化·黄河上游贵德夯土军州小城] 吐谷浑王阿豺兼并氐羌筑浇河城，北周隋唐置廓州宁塞郡、宋唃厮啰改积石军（《晋书·西戎传》《旧唐书·地理志》廓州三县合计仅户4,261），夯土河谷小城且在城不足3000人，定城寨。' },
+    { id: 'city_ledu', name: '浇河', factionId: 'tubo', lat: 36.04, lng: 101.375, type: 'stockade', troops: 10000, region: 'HEXI', buildingStyle: 'TIBET', note: '[十六国吐谷浑阿豺筑浇河城至唐吐蕃争夺廓州达化·黄河上游贵德夯土军州小城] 吐谷浑王阿豺兼并氐羌筑浇河城，北周隋唐置廓州宁塞郡、宋唃厮啰改积石军（《晋书·西戎传》《旧唐书·地理志》廓州三县合计仅户4,261），夯土河谷小城且在城不足3000人，定城寨。' },
 
     { id: 'city_lintao', name: '狄道', factionId: 'song', lat: 35.37, lng: 103.86, type: 'small_city', troops: 10000, region: 'CENTRAL', buildingStyle: 'CENTRAL' , note: '[战国秦长城西端陇西郡治狄道至北宋王韶熙河路帅府熙州·洮水东岸夯土包砖重镇] 秦昭襄王置陇西郡治狄道，北宋熙宁五年王韶拓熙河置熙州经略安抚司统重兵（《史记·匈奴列传》《宋史·王韶传》《地理志》），宋金元明临洮府治城居约2–3万，>1万定小城。' },
 
@@ -564,7 +564,7 @@ buildingStyle: 'WESTERN', tier: 1,
 
 
 
-    { id: 'city_guangnan', name: '广南', factionId: 'gouding', lat: 23.755260, lng: 105.386353, type: 'stockade', region: 'BASHU',
+    { id: 'city_guangnan', name: '广南', factionId: 'gouding', lat: 24.05, lng: 105.05, type: 'stockade', region: 'BASHU',
 // 🔴 [2026-09-18 主人定「据点必须二级 62+3 选 1（套城堡素材）」] 原「VIETNAMESE」推出的二级与史实不符 → 归 CENTRAL：广南（云南广南）：汉地边州
 buildingStyle: 'BASHU', troops: 10000,
         note: '[西汉西南夷句町王国至宋特磨道·滇桂交界竹木土石部族城寨] 汉昭帝封句町王毋波（《汉书·西南夷传》），句町部族首邑无砖石城垣（广南砖石府城晚筑且本据点代表汉代句町国阶段），城居查无确数且<1万，定城寨。',
@@ -662,7 +662,7 @@ export const T2_STRATEGIC: CityDataV2[] = [
 buildingStyle: 'JIANGNAN', troops: 10000, tier: 2,
         note: '[唐末黄巢开道至宋明清·仙霞岭四重麻石关城] 扼浙闽赣三省交界仙霞古道，南宋史浩始筑石关，明隆武郑彩驻防，现存四道条石关门与石墙（《新唐书·黄巢传》《江山县志》），带「关」字且具石墙，未成万人城，定险要。',
     },
-    { id: 'city_wuzhou', name: '金华', factionId: 'lujian', lat: 29.08, lng: 119.65, type: 'small_city', region: 'JIANGNAN',
+    { id: 'city_wuzhou', name: '金华', factionId: 'longwu', lat: 29.08, lng: 119.65, type: 'small_city', region: 'JIANGNAN',
 buildingStyle: 'JIANGNAN', troops: 10000,
         note: '[三国吴东阳郡至唐宋婺州元明金华府·婺江北岸条石巨砖周十七里七门坚城] 朱元璋取宁越改金华府为开国浙东根本，南明朱大典凭金华条石巨城抗清军红衣大炮数月（《明史·朱大典传》《万历金华府志》），府城坊厢人口达3.5–5万，>1万定小城。',
     },
@@ -795,7 +795,7 @@ buildingStyle: 'CENTRAL', troops: 10000,
         troops: 10000,
         note: '[南宋淳祐至祥兴抗蒙期·三江合流山巅条石悬崖要塞] 淳祐三年余玠、冉琎冉璞兄弟筑合州钓鱼城八门条石城垣，王坚、张珏坚守三十六年毙蒙哥汗（《宋史·余玠传》《元史·宪宗纪》），纯军事山城要塞且具完整石墙，定险要。',
     },
-    { id: 'city_diezhou', name: '迭部', factionId: 'dangchang_guo', lat: 33.975273, lng: 103.482971, type: 'stockade', troops: 10000, region: 'TIBET', buildingStyle: 'TIBET', note: '[南北朝宕昌羌王梁弥定故地至唐武德置叠州合川郡·白龙江上游高山木石羌藏小州] 唐武德二年析芳州置叠州治合川县，《旧唐书·地理志》明载叠州全州二县合计仅户1,275、口7,674，安史后没入吐蕃筑木石高碉寨，在城不足2000人，定城寨。' },
+    { id: 'city_diezhou', name: '迭部', factionId: 'dangchang_guo', lat: 33.9919, lng: 103.5015, type: 'stockade', troops: 10000, region: 'TIBET', buildingStyle: 'TIBET', note: '[南北朝宕昌羌王梁弥定故地至唐武德置叠州合川郡·白龙江上游高山木石羌藏小州] 唐武德二年析芳州置叠州治合川县，《旧唐书·地理志》明载叠州全州二县合计仅户1,275、口7,674，安史后没入吐蕃筑木石高碉寨，在城不足2000人，定城寨。' },
 
 
     { id: 'city_panzhou', name: '潘寨', factionId: 'tang', lat: 33.578015, lng: 103.029785, type: 'stockade', troops: 10000, region: 'BASHU', buildingStyle: 'TIBET', note: '[唐贞观置潘州（后改茂州羁縻、若尔盖求吉一带）·松潘草地高寒游牧羌蕃营聚] 唐松州西北羁縻羌蕃部族驻牧地（《新唐书·地理志》羁縻州无实编城郭大户），高寒草原帐幕与土石小寨常住不足2000人，定城寨。' },
@@ -900,7 +900,7 @@ buildingStyle: 'CENTRAL', troops: 10000,
         id: 'city_jingjue',
         name: '精绝',
         factionId: 'shanshan',
-        lat: 37.06, lng: 82.69,
+        lat: 37.0563, lng: 82.735,
         type: 'stockade',
         region: 'WESTERN',
         buildingStyle: 'WESTERN',
@@ -911,7 +911,7 @@ buildingStyle: 'CENTRAL', troops: 10000,
         id: 'city_weili',
         name: '库尔勒',
         factionId: 'weili',
-        lat: 41.33, lng: 86.26,
+        lat: 41.73, lng: 86.17,
         type: 'stockade', region: 'WESTERN',
         buildingStyle: 'WESTERN',
         troops: 10000, note: '[两汉塔里木北道尉犁国都·孔雀河畔夯土绿洲小城] 《汉书·西域传》明载尉犁国全境总人口仅「户千二百，口九千六百」，举国尚不满1万，王城城居仅两三千人且为夯土墙，定城寨。' },
@@ -960,7 +960,7 @@ buildingStyle: 'WESTERN', troops: 10000,
     { id: 'city_wuzhousai', name: '善无', factionId: 'zhao', lat: 39.998214, lng: 112.420349, type: 'stockade', troops: 10000, region: 'NORTH', buildingStyle: 'WEI', note: '[战国赵武灵王置雁门郡治善无至两汉善无县·晋北右玉南河盆地夯土塞下县城] 战国李牧守雁门郡驻节及两汉雁门郡治善无故城（右玉威远镇西古城村夯土城址，《史记·廉颇蔺相如列传》《汉书·地理志》），秦汉边塞夯土郡县城居无确数且<1万，定城寨。' },
 
     // ── 2026-06-18 新增：李靖@恶阳岭（贞观四年定襄夜袭）──
-    { id: 'city_jilusai', name: '鸡鹿塞', factionId: 'han_d', lat: 40.46, lng: 106.26, type: 'pass', troops: 10000, region: 'STEPPE', buildingStyle: 'HEXI', note: '[西汉太初至东汉·阴山哈隆格乃峡口石砌障塞] 汉朔方郡窳浑县西北石塞，前51年呼韩邪单于入朝由鸡鹿塞、永元元年窦宪出鸡鹿塞北伐，现存方形片石塞城高墙（《汉书·匈奴传》《后汉书·窦宪传》），具石墙且未成万人城，定险要。' },
+    { id: 'city_jilusai', name: '鸡鹿塞', factionId: 'han_d', lat: 40.775, lng: 106.501, type: 'pass', troops: 10000, region: 'STEPPE', buildingStyle: 'HEXI', note: '[西汉太初至东汉·阴山哈隆格乃峡口石砌障塞] 汉朔方郡窳浑县西北石塞，前51年呼韩邪单于入朝由鸡鹿塞、永元元年窦宪出鸡鹿塞北伐，现存方形片石塞城高墙（《汉书·匈奴传》《后汉书·窦宪传》），具石墙且未成万人城，定险要。' },
     { id: 'city_lulong_pass', name: '卢龙塞', factionId: 'caowei', lat: 40.42, lng: 118.35, type: 'pass', troops: 10000, region: 'NORTH', buildingStyle: 'WEI', note: '[战国燕至东汉建安北伐·燕山喜峰口潘家口石砌边塞关隘] 建安十二年曹操出卢龙塞奇袭乌桓白狼山（《三国志·武帝纪》），扼燕山南北孔道，历代筑石垒关墙而未成万人居民城，定险要。' },
     { id: 'city_shoujiangcheng', name: '受降城', factionId: 'han_d', lat: 42.1, lng: 107.1, type: 'pass', troops: 10000, region: 'STEPPE', buildingStyle: 'HEXI', note: '[西汉太初元年公孙敖筑至东汉北伐·阴山北麓夯土边塞障城] 汉武帝遣公孙敖筑受降城于塞外，东汉窦宪、耿夔征北匈奴亦由此出塞（《汉书·武帝纪》《后汉书·南匈奴传》），夯土塞垒驻军未成万人城，定险要。' },
     { id: 'city_guanglu_pass', name: '高台梁', factionId: 'han_d', lat: 41.4, lng: 109.2, type: 'pass', troops: 10000, region: 'STEPPE', buildingStyle: 'HEXI', note: '[西汉五原郡北出石门障故址·阴山北麓高台梁障城] 《汉书·地理志》五原郡「北出石门障得光禄城」，石门水出阴山之塞口障城，遗址今名高台梁；夯土障城、未成万人城，定险要。🔴 [2026-11-23 主人核定] 原登记「石门障」，按主人原话改作高台梁，坐标沿用 41.4,109.2。' },
@@ -1085,18 +1085,18 @@ buildingStyle: 'KOREA', troops: 10000, tier: 0,
 buildingStyle: 'CENTRAL', troops: 10000,
         note: '[西周岐邑王都至晚唐五代李茂贞岐国都凤翔府·周原5.2平方公里大城与夯土包砖凤翔城] 先周至西周王都周原岐邑（考古探明外城垣5.2平方公里），唐至德升西京凤翔府、晚唐岐王李茂贞建都（《新唐书·地理志》凤翔府户58,486，《旧五代史·李茂贞传》天复围城军民数万），城居达3–5万，>1万定小城。',
     },
-    { id: 'city_tongwancheng', name: '统万城', factionId: 'helian', lat: 38.024286, lng: 109.14917, type: 'small_city', troops: 10000, region: 'HEXI', buildingStyle: 'XIANBEI' , note: '[东晋义熙九年赫连勃勃大夏国都统万城·无定河北白垩石英砂蒸土夯筑铁壁三城] 赫连勃勃发十万众以白灰石英糯米汁蒸土筑东西二城及外郭（「锥入一寸即杀筑者」，《晋书·赫连勃勃载记》），北魏夏州治，大夏国都极盛期迁关中河西工匠豪族实京城居达3–5万，>1万定小城。' },
+    { id: 'city_tongwancheng', name: '统万城', factionId: 'helian', lat: 38, lng: 108.851, type: 'small_city', troops: 10000, region: 'HEXI', buildingStyle: 'XIANBEI' , note: '[东晋义熙九年赫连勃勃大夏国都统万城·无定河北白垩石英砂蒸土夯筑铁壁三城] 赫连勃勃发十万众以白灰石英糯米汁蒸土筑东西二城及外郭（「锥入一寸即杀筑者」，《晋书·赫连勃勃载记》），北魏夏州治，大夏国都极盛期迁关中河西工匠豪族实京城居达3–5万，>1万定小城。' },
 
 
     { id: 'city_qiuchi', name: '上禄', factionId: 'qiuchi', lat: 33.86, lng: 105.3, type: 'stockade', troops: 10000, region: 'BASHU', buildingStyle: 'BASHU', note: '[两汉武都郡上禄县至魏晋南北朝氐王杨氏百顷仇池山上国都·西和洛峪四面峭壁夯土山顶氏都] 氐人杨驹、杨难当世据仇池山顶平地二十余里天然绝壁立国抗衡南北朝（《宋书·氐胡传》《水经注·漾水》），非守道关门而系山地小王邑，山顶田庐常住数千人<1万且无砖石外郭，定城寨。' },
 
 
 
-    { id: 'city_ganquanyi', name: '武都', factionId: 'caowei', lat: 33.4293, lng: 105.1419, type: 'small_city', troops: 10000, region: 'BASHU', buildingStyle: 'BASHU' , note: '[两汉武都郡治、魏晋杨氏仇池外屏至唐宋阶州明阶州直隶州·白龙江北岸条石包砖州城] 扼陇蜀阴平道咽喉，蜀汉建兴七年陈式克武都、诸葛亮亲诣定郡，明洪武五年千户潘同改筑条石包砖阶州旧城与新城（《三国志·后主传》《阶州直隶州续志》），州卫军民逾1–1.5万且具砖石墙，定小城。' },
+    { id: 'city_ganquanyi', name: '武都', factionId: 'caowei', lat: 33.39, lng: 104.93, type: 'small_city', troops: 10000, region: 'BASHU', buildingStyle: 'BASHU' , note: '[两汉武都郡治、魏晋杨氏仇池外屏至唐宋阶州明阶州直隶州·白龙江北岸条石包砖州城] 扼陇蜀阴平道咽喉，蜀汉建兴七年陈式克武都、诸葛亮亲诣定郡，明洪武五年千户潘同改筑条石包砖阶州旧城与新城（《三国志·后主传》《阶州直隶州续志》），州卫军民逾1–1.5万且具砖石墙，定小城。' },
 
 
 
-    { id: 'city_dangchang', name: '阴平', factionId: 'qiuchi', lat: 33.6997, lng: 104.5239, type: 'stockade', troops: 10000, region: 'BASHU', buildingStyle: 'BASHU', note: '[西汉置阴平道（北部都尉治）至景耀六年邓艾偷渡阴平入蜀·白水江畔文县夯土山谷小邑] 《汉书·地理志》广汉郡阴平道（有氐人杂居称道），263年邓艾自阴平凿山通道出江油（《三国志·邓艾传》），汉魏代表阶段为峡谷夯土小道城且人口不足5000，定城寨。' },
+    { id: 'city_dangchang', name: '阴平', factionId: 'qiuchi', lat: 32.95, lng: 104.68, type: 'stockade', troops: 10000, region: 'BASHU', buildingStyle: 'BASHU', note: '[西汉置阴平道（北部都尉治）至景耀六年邓艾偷渡阴平入蜀·白水江畔文县夯土山谷小邑] 《汉书·地理志》广汉郡阴平道（有氐人杂居称道），263年邓艾自阴平凿山通道出江油（《三国志·邓艾传》），汉魏代表阶段为峡谷夯土小道城且人口不足5000，定城寨。' },
 
 
     { id: 'city_daixian', name: '灵仙', factionId: 'hou_jin', lat: 39.842285, lng: 114.408875, type: 'small_city', region: 'NORTH',
@@ -1147,7 +1147,7 @@ buildingStyle: 'NORTHEAST', troops: 10000,
 
 
 
-    { id: 'city_guanglu', name: '光禄城', factionId: 'shatuo', lat: 41.9, lng: 108.2, type: 'stockade', troops: 10000, region: 'STEPPE', buildingStyle: 'XIANBEI' , note: '[西汉光禄塞故址至唐末沙陀边地·阴山北麓夯土塞城聚落] 西汉太初三年光禄勋徐自为筑塞垣列城，唐振武北境沙陀驻牧边邑（《汉书·匈奴传》《新唐书·沙陀传》），夯土塞邑无万人居民记载，定城寨。' },
+    { id: 'city_guanglu', name: '光禄城', factionId: 'hou_tang', lat: 41.9, lng: 108.2, type: 'stockade', troops: 10000, region: 'STEPPE', buildingStyle: 'XIANBEI' , note: '[西汉光禄塞故址至唐末沙陀边地·阴山北麓夯土塞城聚落] 西汉太初三年光禄勋徐自为筑塞垣列城，唐振武北境沙陀驻牧边邑（《汉书·匈奴传》《新唐书·沙陀传》），夯土塞邑无万人居民记载，定城寨。' },
 
     { id: 'city_yanran_stone', name: '燕然勒石', factionId: 'xueyantuo', lat: 45.203318, lng: 104.677734, type: 'stockade', troops: 10000, region: 'MONGOL', buildingStyle: 'MONGOL', note: '[东汉永元元年窦宪北伐纪功处至薛延陀杭爱山南麓驻牧地·无城垣山地营地] 永元元年（89）窦宪破北匈奴登燕然山命班固作铭刻石纪功（《后汉书·窦宪传》及蒙古国杭爱山摩崖真迹），无石砖城郭且常住不足1万，定城寨。' },
 
@@ -1196,7 +1196,7 @@ buildingStyle: 'KOREA', troops: 10000,
     { id: 'city_tsushima', name: '金石馆', factionId: 'so', lat: 34.2031, lng: 129.2892, type: 'stockade', isPort: true, troops: 10000, 
         note: '[高丽末倭寇征讨与江户对马府中宗氏十万石格居馆·严原金石馆土垒石垣小港町] 朝鲜贸易窗口对马岛宗义智居馆金石城（无天守阁之屋敷馆城），全对马岛山田贫瘠，元禄年间府中严原港町常住仅约5000–7000人<1万且町区无环城墙，定城寨。', region: 'JAPAN_IMPERIAL',
         buildingStyle: 'JAPAN' },
-    { id: 'city_yoshida', name: '吉田郡山', factionId: 'mori', lat: 34.438616, lng: 132.530823, type: 'pass', troops: 10000, 
+    { id: 'city_yoshida', name: '吉田郡山', factionId: 'mori', lat: 34.67, lng: 132.71, type: 'pass', troops: 10000, 
         note: '[日本战国毛利元就期·安艺可爱川石垣土垒山城] 毛利元就本据吉田郡山城，全山设二百余曲轮、本丸石垣与重重堀切，天文九年以寡击破尼子诠久三万军（《毛利家文书》），军事山城具石垣土垒且<1万，定险要。', region: 'JAPAN_IMPERIAL',
         buildingStyle: 'JAPAN' },
     { id: 'city_kasugayama', name: '春日山', factionId: 'uesugi', lat: 37.16, lng: 138.24, type: 'pass', troops: 10000, region: 'JAPAN_IMPERIAL', buildingStyle: 'JAPAN', note: '[日本战国上杉谦信期·越后颈城高峻土垒空堀山城] 长尾氏至上杉谦信山城要塞春日山城，依险构筑巨型夯筑土垒、大空堀与百余曲轮控北陆道咽喉（《北越军谈》），具夯土垒墙之军事山城且山上<1万，定险要。' },
@@ -1230,7 +1230,7 @@ buildingStyle: 'JAPAN', troops: 10000,
     //    （33.84,132.77 → 33.8185,132.7505），仍在本松山市境内。
     //    先例：箱根关西移 3km、高岛西移 7.7km、江户城东北移 9km（均为凑 50km，主人已认可的口径）。
     //    移后松山最近邻：能岛城 50.7km / 吉田郡山 71.9km / 冈丰城 80.2km，全图无 <50km 的对。
-    { id: 'city_songshan', name: '松山', factionId: 'genji_iyo', lat: 33.8185, lng: 132.7505, type: 'small_city', isPort: true, troops: 10000, region: 'JAPAN_IMPERIAL', buildingStyle: 'JAPAN', note: '[17世纪伊予松山十五万石藩都·胜山高石垣天守与城下町] 庆长七年（1602）加藤嘉明筑胜山巨石垣平山城并规画城下町，后久松松平氏入封，元禄年间城下武家与町人常住约1.6–2万（《爱媛县史》），>1万且具石垣，定小城。' },
+    { id: 'city_songshan', name: '松山', factionId: 'genji', lat: 33.8185, lng: 132.7505, type: 'small_city', isPort: true, troops: 10000, region: 'JAPAN_IMPERIAL', buildingStyle: 'JAPAN', note: '[17世纪伊予松山十五万石藩都·胜山高石垣天守与城下町] 庆长七年（1602）加藤嘉明筑胜山巨石垣平山城并规画城下町，后久松松平氏入封，元禄年间城下武家与町人常住约1.6–2万（《爱媛县史》），>1万且具石垣，定小城。' },
     // 🔴 [2026-09-19 主人「能岛／因岛能添加上吗」「同理 iyo_d 也是空势力，你没改回去吗」]
     //    **能岛城** —— 村上武吉（能岛村上氏当主）的**真本据**，国指定史迹「能岛城迹」，
     //    濑户内海村上水军三家的中枢；坐标为城迹真实位置（マピオン 能岛城迹 34.18237848,133.08109418），未做位移。
@@ -1254,7 +1254,7 @@ buildingStyle: 'JAPAN', troops: 10000,
 
         
 
-    { id: 'city_fusicheng', name: '伏俟城', factionId: 'xihai_d', lat: 36.76089, lng: 99.742126, type: 'stockade', troops: 10000, region: 'HEXI', buildingStyle: 'TIBET' , note: '[南北朝至隋唐吐谷浑汗国王都·青海湖西铁卜加夯土小王城] 夸吕可汗建都伏俟城（今共和铁卜加夯土古城仅约0.04平方公里），《北史·吐谷浑传》明载「虽有城郭而不居，恒处穹庐随水草畜牧」，城内常住不足3000人且为夯土墙，定城寨。' },
+    { id: 'city_fusicheng', name: '伏俟城', factionId: 'xihai_d', lat: 37.026, lng: 99.583, type: 'stockade', troops: 10000, region: 'HEXI', buildingStyle: 'TIBET' , note: '[南北朝至隋唐吐谷浑汗国王都·青海湖西铁卜加夯土小王城] 夸吕可汗建都伏俟城（今共和铁卜加夯土古城仅约0.04平方公里），《北史·吐谷浑传》明载「虽有城郭而不居，恒处穹庐随水草畜牧」，城内常住不足3000人且为夯土墙，定城寨。' },
 
     {
         id: 'city_xianglin',
@@ -1347,7 +1347,7 @@ buildingStyle: 'JAPAN', troops: 10000,
     // 🔴 [2026-09-18 主人定「据点必须二级 62+3 选 1（套城堡素材）」] 原「VIETNAMESE」推出的二级与史实不符 → 归 CENTRAL：高凉（广东）：汉地郡治
     { id: 'city_gaoliang', name: '高凉', factionId: 'liren', lat: 21.9, lng: 110.8, type: 'small_city', troops: 10000, region: 'JIANGNAN', buildingStyle: 'JIANGNAN' , note: '[南朝梁陈至隋初岭南圣母冼夫人三代幕府治所高凉郡·漠阳江流域夯土包砖郡州城] 梁大同置高州高凉郡，冼英统岭南百越十余州保障一方（《隋书·谯国夫人传》），宋明阳江、高州修筑砖石城垣，南朝隋初幕府军政驻城及宋明城居约1.2–2万，>1万定小城。' },
 
-    { id: 'city_beishacheng', name: '卑沙城', factionId: 'gaogouli', lat: 39.444692, lng: 121.959229, type: 'pass', isPort: true, troops: 10000, region: 'NORTH', buildingStyle: 'KOREA', note: '[高句丽晚期海防重塞·辽东大黑山楔形条石山城] 高句丽筑大黑山石砌山城扼辽东半岛海陆门户，贞观十九年（645）张亮率水师渡海夜袭拔卑沙城（《旧唐书·张亮传》及大黑山石城遗址考古），具完整石墙且未成万人居民城，定险要。' },
+    { id: 'city_beishacheng', name: '卑沙城', factionId: 'gaogouli', lat: 39.09, lng: 121.78, type: 'pass', isPort: true, troops: 10000, region: 'NORTH', buildingStyle: 'KOREA', note: '[高句丽晚期海防重塞·辽东大黑山楔形条石山城] 高句丽筑大黑山石砌山城扼辽东半岛海陆门户，贞观十九年（645）张亮率水师渡海夜袭拔卑沙城（《旧唐书·张亮传》及大黑山石城遗址考古），具完整石墙且未成万人居民城，定险要。' },
 
 
     // ── 2026-05-25 唐朝势力新增周边据点(续) ──
@@ -1391,7 +1391,7 @@ buildingStyle: 'BASHU', troops: 10000,
 
     // ── 2026-05-25 元朝蒙古势力新增城市 ──
     // 第一类：西征摧毁政权
-    { id: 'city_urgench', name: '玉龙杰赤', factionId: 'huarazim', lat: 42.24, lng: 59.63, type: 'medium_city', troops: 10000, region: 'CENTRAL_ASIA_CASTLE', buildingStyle: 'CENTRAL_ASIA', mirror: true , note: '[12至13世纪初花剌子模帝国都城·烧砖泥砖巨邑] 1221年蒙古围城前花剌子模帝都古尔干吉（玉龙杰赤）城区逾10平方公里，城居峰值约15–20万（雅库特《地名辞典》亲历记述及Chandler 1200年表），>10万定中城。' },
+    { id: 'city_urgench', name: '玉龙杰赤', factionId: 'huarazim', lat: 42.326, lng: 59.152, type: 'medium_city', troops: 10000, region: 'CENTRAL_ASIA_CASTLE', buildingStyle: 'CENTRAL_ASIA', mirror: true , note: '[12至13世纪初花剌子模帝国都城·烧砖泥砖巨邑] 1221年蒙古围城前花剌子模帝都古尔干吉（玉龙杰赤）城区逾10平方公里，城居峰值约15–20万（雅库特《地名辞典》亲历记述及Chandler 1200年表），>10万定中城。' },
 
 
     { id: 'city_merv', name: '木鹿', factionId: 'seljuq', lat: 37.616410, lng: 62.234802, type: 'medium_city', region: 'SELJUQ', buildingStyle: 'SASANIAN', troops: 10000, note: '[12世纪大塞尔柱东都期·烧砖夯土双郭大城] 塞尔柱苏丹桑贾尔时期马鲁（木鹿）苏丹卡拉城垣及外郭连片城区约12平方公里，城居峰值约20万（Chandler 1150年表20万；50万旧说混入穆尔加布全绿洲农村不采），<40万而>10万，定中城。' },
@@ -1414,7 +1414,7 @@ buildingStyle: 'MONGOL', troops: 10000,
         note: '[辽金阻卜塔塔儿六部核心牧地与1202年答阑捏木儿格思战场·呼伦贝尔哈拉哈河草原营盘] 金章宗明昌七年完颜襄合铁木真破塔塔儿蔑古真笑儿罕、1202年成吉思汗全歼塔塔儿四部于哈拉哈河流域（《金史·完颜襄传》《元朝秘史》），草原游牧营地无城墙，定城寨。',
     },
 
-    { id: 'city_merkit', name: '买卖城', factionId: 'manzhou_d', lat: 50.264779, lng: 106.152649, type: 'stockade', troops: 10000, region: 'STEPPE', buildingStyle: 'MONGOL', note: '[12世纪蔑儿乞三部色楞格河牧地至清雍正五年（1727）恰克图互市买卖城·河谷木栅商聚] 《恰克图条约》后建买卖木城，四周围立原木排栅（木栅不算城墙，《朔方备乘》），且≤1850年城内晋商伙计常住仅约1500–3000人<1万，定城寨。' },
+    { id: 'city_merkit', name: '买卖城', factionId: 'manzhou_d', lat: 50.32, lng: 106.49, type: 'stockade', troops: 10000, region: 'STEPPE', buildingStyle: 'MONGOL', note: '[12世纪蔑儿乞三部色楞格河牧地至清雍正五年（1727）恰克图互市买卖城·河谷木栅商聚] 《恰克图条约》后建买卖木城，四周围立原木排栅（木栅不算城墙，《朔方备乘》），且≤1850年城内晋商伙计常住仅约1500–3000人<1万，定城寨。' },
 
     // 第四类：汉军世侯及元末军阀
     // 第五类：元末起义政权
@@ -1448,7 +1448,7 @@ buildingStyle: 'MONGOL', troops: 10000,
 
     {
         id: 'city_taizhou_zj', name: '临海', factionId: 'ouyue',
-        lat: 28.66, lng: 121.42, type: 'small_city', isPort: true, troops: 10000, tier: 4,
+        lat: 28.841, lng: 121.113, type: 'small_city', isPort: true, troops: 10000, tier: 4,
         
         note: '[三国吴临海郡至唐宋台州明戚继光抗倭江南长城·灵江北岸北固山条石包砖周十八里府城] 顾欢、骆宾王游历名郡，北宋防洪、明嘉靖总兵戚继光创修双层空心敌台条石包砖台州府城墙（保存完好，《嘉定赤城志》《明史·戚继光传》），府城坊厢人口达3–4.5万，>1万定小城。', region: 'JIANGNAN',
         buildingStyle: 'JIANGNAN' },
@@ -1531,11 +1531,11 @@ buildingStyle: 'MONGOL', troops: 10000,
     // 🔴 [2026-09-18 主人定「据点必须二级 62+3 选 1（套城堡素材）」] 原「CEAS」只是一级母体、取不到 62 类 → 归 CENTRAL_ASIA：固尔札（伊犁）：准噶尔汗庭所在，归鞑靼（中亚草原）
     { id: 'city_yili', name: '固尔札', factionId: 'xibo_d', lat: 43.901854, lng: 81.315308, type: 'small_city', troops: 10000, region: 'STEPPE_IMPERIAL', buildingStyle: 'MONGOL' , note: '[准噶尔汗庭固尔札至清乾嘉道伊犁将军驻节惠远与宁远（固尔札）九城·伊犁河北岸高大包砖夯土驻防商贸双城] 乾隆二十七年（1762）设总统伊犁等处将军筑惠远大城及固尔札（宁远）回城等伊犁九城，嘉道盛期（≤1850年）惠远驻防八旗锡伯索伦官兵家口与固尔札商回常住达2.5–3.5万（松筠《西陲总统事略》、徐松《西域水道记》），>1万定小城。；代理说明：本库无「卫拉特」键（不新增文化），帝国时代军团取 MONGOL 这一格＝「帝国时代喀尔喀军团」，名字属代理' },
 
-    { id: 'city_yadong', name: '卓木', factionId: 'ganden', lat: 28.243709, lng: 89.376526, type: 'stockade', region: 'TIBET_IMPERIAL',
+    { id: 'city_yadong', name: '卓木', factionId: 'ganden', lat: 27.486, lng: 88.907, type: 'stockade', region: 'TIBET_IMPERIAL',
 buildingStyle: 'TIBET', troops: 10000,
         note: '[吐蕃至17世纪甘丹颇章时期喜马拉雅南麓春丕河谷商驿卓木（亚东）·印藏通道石木边贸小聚] 连接帕里宗、哲孟雄（锡金）与不丹之春丕峡谷温暖林区驿镇（非设防砌墙关城），≤1850年藏印背夫商站村落常住不足3000人，定城寨。',
     },
-    { id: 'city_leweizhai', name: '勒乌围', factionId: 'jinchuan_g', lat: 31.812147, lng: 101.931152, type: 'stockade', troops: 10000, region: 'TIBET_IMPERIAL', buildingStyle: 'TIBET', note: '[明清嘉绒藏区大金川土司世袭官寨勒乌围（乾隆大小金川之役核心）·大金川河岸片石高碉官寨] 嘉绒藏族促浸（大金川）土司莎罗奔、索诺木依河修筑数十米四角八角片石高碉与官寨群抗清（《平定两金川方略》），系氏族土司碉楼村寨而非守道关门亦无万人居民城，≤1850年常住仅两三千人，定城寨。', mirror: true },
+    { id: 'city_leweizhai', name: '勒乌围', factionId: 'jinchuan_g', lat: 31.8101, lng: 101.9259, type: 'stockade', troops: 10000, region: 'TIBET_IMPERIAL', buildingStyle: 'TIBET', note: '[明清嘉绒藏区大金川土司世袭官寨勒乌围（乾隆大小金川之役核心）·大金川河岸片石高碉官寨] 嘉绒藏族促浸（大金川）土司莎罗奔、索诺木依河修筑数十米四角八角片石高碉与官寨群抗清（《平定两金川方略》），系氏族土司碉楼村寨而非守道关门亦无万人居民城，≤1850年常住仅两三千人，定城寨。', mirror: true },
 
 
 
@@ -1582,7 +1582,7 @@ buildingStyle: 'CENTRAL_ASIA', troops: 10000,
 
     // ── 2026-05-25 晚清／近代城市（35个）──
     // 第一类：太平天国
-    { id: 'city_jintian', name: '金田村', factionId: 'taiping', lat: 23.4, lng: 110.08, type: 'stockade', troops: 10000, region: 'JIANGNAN', buildingStyle: 'JIANGNAN', note: '[明清广西浔州府桂平北境紫荆山麓金田村（1851年太平天国起义晚于1850年不采）·客家壮瑶杂居无墙农庄] 咸丰元年（1851）金田起义晚于1850年判定线；≤1850年桂平北境荆山脚下仅为百余户无城墙山麓农耕村落，定城寨（《读史方舆纪要》及地方府县志）。' },
+    { id: 'city_jintian', name: '金田村', factionId: 'taiping', lat: 23.588, lng: 110.116, type: 'stockade', troops: 10000, region: 'JIANGNAN', buildingStyle: 'JIANGNAN', note: '[明清广西浔州府桂平北境紫荆山麓金田村（1851年太平天国起义晚于1850年不采）·客家壮瑶杂居无墙农庄] 咸丰元年（1851）金田起义晚于1850年判定线；≤1850年桂平北境荆山脚下仅为百余户无城墙山麓农耕村落，定城寨（《读史方舆纪要》及地方府县志）。' },
 
 
 
@@ -1671,9 +1671,9 @@ buildingStyle: 'NORTHEAST', troops: 10000,
     // ── 2026-05-26 新增：渤海国王族大氏 ──
     // ── 2026-05-26 新增：漠北草原势力 ──
     { id: 'city_xiaoyenisei', name: '贝加尔', factionId: 'gaoche', lat: 51.8368, lng: 107.6138, type: 'stockade', region: 'STEPPE_ANTIQUITY', buildingStyle: 'MONGOL', troops: 10000, note: '[西汉苏武牧羊北海与卫律受封丁零王牧地贝加尔湖南岸·色楞格河入湖口森林草原游牧毡帐营] 汉代高车丁零先民游牧北海、唐骨利干昼长夜短之地（《汉书·苏武传》《新唐书·回鹘传》），湖滨游牧渔猎帐营无城垣且<1万，定城寨。' },
-    { id: 'city_gaxian', name: '嘎仙洞', factionId: 'xianbei', lat: 49.323391, lng: 120.709534, type: 'stockade', troops: 10000, region: 'NORTHEAST', buildingStyle: 'NORTHEAST', note: '[鲜卑拓跋部远祖大鲜卑山石室祖庙嘎仙洞·大兴安岭嫩江支流甘河天然花岗岩巨洞与林中营地] 北魏太武帝太平真君四年（443）遣中书侍郎李敞诣祖宗石室祝祭刊刻祝文（1980年鄂伦春旗嘎仙洞发现北魏石刻真迹印证《魏书·礼志》），森林狩猎圣洞无城郭聚落，定城寨。' },
+    { id: 'city_gaxian', name: '嘎仙洞', factionId: 'xianbei', lat: 50.631, lng: 123.604, type: 'stockade', troops: 10000, region: 'NORTHEAST', buildingStyle: 'NORTHEAST', note: '[鲜卑拓跋部远祖大鲜卑山石室祖庙嘎仙洞·大兴安岭嫩江支流甘河天然花岗岩巨洞与林中营地] 北魏太武帝太平真君四年（443）遣中书侍郎李敞诣祖宗石室祝祭刊刻祝文（1980年鄂伦春旗嘎仙洞发现北魏石刻真迹印证《魏书·礼志》），森林狩猎圣洞无城郭聚落，定城寨。' },
 
-    { id: 'city_yingchang', name: '应昌', factionId: 'yuan_d', lat: 43.385052, lng: 116.82312, type: 'stockade', troops: 10000, region: 'STEPPE', buildingStyle: 'XIANBEI', note: '[元至元七年鲁王封邑应昌路至1370年北元顺帝驾崩昭宗即位行都·达里诺尔湖西南夯土方城] 弘吉剌部鲁王驻夏城，洪武三年（1370）明将李文忠疾驰攻克应昌俘元嫡孙买的里八剌（《元史·地理志》《明史·李文忠传》，克什克腾达里诺尔夯土城址仅0.48平方公里），草原小城常住不足8000人，定城寨。' },
+    { id: 'city_yingchang', name: '应昌', factionId: 'yuan_d', lat: 43.255, lng: 116.462, type: 'stockade', troops: 10000, region: 'STEPPE', buildingStyle: 'XIANBEI', note: '[元至元七年鲁王封邑应昌路至1370年北元顺帝驾崩昭宗即位行都·达里诺尔湖西南夯土方城] 弘吉剌部鲁王驻夏城，洪武三年（1370）明将李文忠疾驰攻克应昌俘元嫡孙买的里八剌（《元史·地理志》《明史·李文忠传》，克什克腾达里诺尔夯土城址仅0.48平方公里），草原小城常住不足8000人，定城寨。' },
 
 
 
@@ -1687,7 +1687,7 @@ buildingStyle: 'XIANBEI', troops: 10000,
     
     { id: 'city_suoling', name: '娑陵', factionId: 'huihu', lat: 49.364493, lng: 102.840271, type: 'stockade', troops: 10000, region: 'MONGOL', buildingStyle: 'MONGOL', note: '[7世纪初铁勒回纥药罗葛菩萨大败东突厥于马鬣山独乐水、驻牧娑陵水·色楞格河流域回纥牙帐] 贞观初菩萨率五千骑破突厥十万众，移牙帐于娑陵水（色楞格河，《旧唐书·回纥传》），草原游牧部族驻帐河谷无城墙，定城寨。' },
 
-    { id: 'city_kerulen', name: '巴拉斯城', factionId: 'menggu_d', lat: 47.969654, lng: 113.005371, type: 'stockade', troops: 10000, region: 'STEPPE', buildingStyle: 'MONGOL', note: '[辽圣宗置镇州建安军（河董城）至北元达延汗满都海克鲁伦河会盟巴拉斯城·克鲁伦河畔夯土砖塔废城与牧营] 契丹筑防鞑靼边州河董城（东蒙古巴尔斯浩特一号夯土城址约2.5平方公里但宋元后荒废仅余砖塔，明代北元汗庭在此搭毡帐会盟驻牧，《辽史·地理志》《蒙古源流》），边防戍州与游牧营盘常住不足1万，定城寨。' },
+    { id: 'city_kerulen', name: '巴拉斯城', factionId: 'menggu_d', lat: 48.054, lng: 113.367, type: 'stockade', troops: 10000, region: 'STEPPE', buildingStyle: 'MONGOL', note: '[辽圣宗置镇州建安军（河董城）至北元达延汗满都海克鲁伦河会盟巴拉斯城·克鲁伦河畔夯土砖塔废城与牧营] 契丹筑防鞑靼边州河董城（东蒙古巴尔斯浩特一号夯土城址约2.5平方公里但宋元后荒废仅余砖塔，明代北元汗庭在此搭毡帐会盟驻牧，《辽史·地理志》《蒙古源流》），边防戍州与游牧营盘常住不足1万，定城寨。' },
 
     { id: 'city_erguna', name: '捕鱼儿海', factionId: 'hongirad', lat: 48.061537, lng: 117.78717, type: 'stockade', troops: 10000, region: 'STEPPE', buildingStyle: 'MONGOL', note: '[12世纪弘吉剌部德薛禅驻牧贝尔湖至洪武二十一年（1388）蓝玉捕鱼儿海大捷·草原湖滨毡帐行营] 蓝玉率十五万明军冒风雪奇袭北元脱古思帖木儿捕鱼儿海（贝尔湖）东北行营（《明史·蓝玉传》），草原湖泊游牧驻营无城郭且常住<1万，定城寨。' },
 
@@ -1747,7 +1747,7 @@ buildingStyle: 'TIBET', troops: 10000,
     { id: 'city_cuona', name: '错那', factionId: 'ganden', lat: 27.979850, lng: 91.928101, type: 'stockade', region: 'TIBET_IMPERIAL', buildingStyle: 'TIBET', troops: 10000, note: '[14世纪帕竹至17世纪五世达赖门隅边贸宗治错那宗·喜马拉雅东段高寒湖盆片石小宗堡与村聚] 控山南翻越喜马拉雅南下达旺门隅茶盐互市通道，五世达赖时期扩修小型片石宗署（《西藏王臣记》），海拔4300米苦寒风口常住宗吏与边民不足2000人，定城寨。' },
     { id: 'city_metuo', name: '墨脱', factionId: 'ganden', lat: 29.250477, lng: 95.213013, type: 'stockade', region: 'TIBET_IMPERIAL', buildingStyle: 'TIBET', troops: 10000, note: '[吐蕃莲花生隐修秘境白玛岗至甘丹颇章时期雅鲁藏布大峡谷墨脱·亚热带雨林门巴珞巴竹木吊脚村寨] 深处雪山封锁之雅鲁藏布江大拐弯峡谷，珞巴族义都部与东迁门巴族建竹木藤网吊脚寨聚，无城墙且单村仅数百人，定城寨（《清实录》及《卫藏通志》）。' },
     // === 第三类：世袭门阀与政教寡头 ===
-    { id: 'city_chubusi', name: '楚布寺', factionId: 'karmapa', lat: 30.059496, lng: 90.532837, type: 'stockade', region: 'TIBET_IMPERIAL',
+    { id: 'city_chubusi', name: '楚布寺', factionId: 'tsangpa', lat: 29.727, lng: 90.575, type: 'stockade', region: 'TIBET_IMPERIAL',
 buildingStyle: 'TIBET', troops: 10000,
         note: '[1189年第一世噶玛巴杜松虔巴创建噶玛噶举派祖寺楚布寺·堆龙曲上游山谷藏式石木寺院聚落] 藏传佛教活佛转世制度发源地楚布寺，明永乐封五世噶玛巴为大宝法王、1642年固始汗击败藏巴汗后毁损重修，属山谷纯宗教寺院聚落无城市城郭且常住僧俗约2000–3000人<1万，定城寨。',
     },
@@ -1782,7 +1782,7 @@ buildingStyle: 'BASHU', troops: 10000,
     },
     {
         id: 'city_thaton', name: '直通', factionId: 'mon',
-        lat: 16.5333, lng: 97.6333, type: 'small_city', isPort: true, region: 'BURMESE',
+        lat: 16.925, lng: 97.367, type: 'small_city', isPort: true, region: 'BURMESE',
         buildingStyle: 'BURMESE', troops: 10000, tier: 4,
         note: '[9至11世纪下缅甸孟族直通王国都城·红土巨石与烧砖双重矩形城垣] 1057年蒲甘阿奴律陀南征攻克迎取三藏经之孟族古都直通（《琉璃宫史》），遗址现存长逾2公里双重红土石烧砖城垣，盛期王都居民约1–1.5万且具红土石砖城墙，定小城。',
     },
@@ -1814,7 +1814,7 @@ buildingStyle: 'TIBET', troops: 10000,
         buildingStyle: 'JIANGNAN', troops: 10000, tier: 1,
         note: '[唐桂管观察使桂州、南宋静江府铁城至明靖江王藩封桂林府·漓江西岸巨型青石条砌内外王城] 南宋末李曾伯、马暨增筑静江三重条石水陆城抗元伯颜大军，明洪武朱守谦建靖江王城并拓筑周十三里青石桂林府城（独秀峰王城完好现存，《静江府城池图》《明史》），城关人口达4–6万，>1万定小城。',
     },
-    { id: 'city_huashan', name: '花山', factionId: 'luoyue', lat: 22.159442, lng: 107.418823, type: 'stockade', region: 'JIANGNAN',
+    { id: 'city_huashan', name: '花山', factionId: 'luoyue', lat: 22.256, lng: 107.065, type: 'stockade', region: 'JIANGNAN',
 // 🔴 [2026-09-18 主人定「据点必须二级 62+3 选 1（套城堡素材）」] 原「VIETNAMESE」推出的二级与史实不符 → 归 CENTRAL：花山（广西宁明）：左江汉地边州
 buildingStyle: 'JIANGNAN', troops: 10000,
         note: '[战国至东汉左江流域西瓯骆越祭祀盟誓中心宁明花山·明江断崖朱红岩画圣地与干栏竹木江寨] UNESCO左江花山岩画文化景观核心，系先秦两汉骆越部族铜鼓水战誓师祭江圣崖及沿岸干栏式木竹村寨（《汉书·地理志》交趾苍梧南境），无城墙且聚落人口<1万，定城寨。',
@@ -1833,14 +1833,14 @@ buildingStyle: 'JIANGNAN', troops: 10000,
         buildingStyle: 'JIANGNAN' },
     {
         id: 'city_myson', name: '美山', factionId: 'champa',
-        lat: 15.50, lng: 108.50, type: 'stockade', region: 'KHMER',
+        lat: 15.764, lng: 108.124, type: 'stockade', region: 'KHMER',
         buildingStyle: 'KHMER', troops: 10000, tier: 4,
         note: '[4至14世纪占婆王国历代国王献祭湿婆神圣谷地美山·秋盆河环山盆地七十余座红砖神庙圣所] 范胡达始建、制蓬峨修缮之占婆国家宗教祭祀山谷美山圣地（UNESCO遗产），与世俗都城茶荞／佛逝分立，盆地内纯为红砖神庙塔群与祭司侍卫居所，无城市坊市且常住仅一二千人，定城寨。；🔴 [2026-11-11 补标] 【建筑风格代理】占婆美山印度教红砖塔圣地，67键无占婆，取最近KHMER', mirror: true },
     
     {
         id: 'city_hoalu',
         name: '华闾',
-        factionId: 'daquyue',
+        factionId: 'dayue',
         lat: 20.25,
         lng: 105.9167,
         type: 'small_city',
@@ -1865,7 +1865,7 @@ buildingStyle: 'JIANGNAN', troops: 10000,
 
 
     // 🔴 [2026-09-18 主人定「据点必须二级 62+3 选 1」] 原「ASIA」只给一级、二级靠 region 推 → 归 VIETNAMESE：蓝山（Lam Son）：越南黎利蓝山起义地；AGENTS 归位原则「越南归东南亚」，一级随 VIETNAMESE = SEAS
-    { id: 'city_xidu', name: '蓝山', factionId: 'dayue', lat: 19.8, lng: 105.7833, type: 'stockade', troops: 10000, region: 'VIETNAMESE', buildingStyle: 'VIETNAMESE' , note: '[1418至1428年黎利蓝山起义策源地与后黎朝丰沛陵寝西京蓝山·清化朱江上游山地竹木山寨与陵庙] 永乐十六年（1418）清化蓝山豪族黎利聚义兵据至灵山、蓝山密林竹栅抗明军十年开创立国，称帝后仍定都东京昇龙而以蓝山为奉祀祖陵之西京殿庙区（《大越史记全书》），无万人居民城，定城寨。' },
+    { id: 'city_xidu', name: '蓝山', factionId: 'dayue', lat: 19.91, lng: 105.41, type: 'stockade', troops: 10000, region: 'VIETNAMESE', buildingStyle: 'VIETNAMESE' , note: '[1418至1428年黎利蓝山起义策源地与后黎朝丰沛陵寝西京蓝山·清化朱江上游山地竹木山寨与陵庙] 永乐十六年（1418）清化蓝山豪族黎利聚义兵据至灵山、蓝山密林竹栅抗明军十年开创立国，称帝后仍定都东京昇龙而以蓝山为奉祀祖陵之西京殿庙区（《大越史记全书》），无万人居民城，定城寨。' },
 
     { id: 'city_fuchun', name: '富春', factionId: 'yuenan', lat: 16.4667, lng: 107.5833, type: 'medium_city', troops: 10000, region: 'SEASIA_IMPERIAL', buildingStyle: 'VIETNAMESE' , note: '[广南阮主旧都富春至1802年越南阮朝统一帝都顺化·香江北岸周10公里砖石沃邦式十门京城] 1687年阮主定都富春，1802年嘉隆帝统一越南定都于此并筑完整砖石棱堡京城、皇城与紫禁城（《大南一统志》），明命至嗣德初（≤1850年）京城与东巴关厢常住达8.5–10万（Chandler表9万），≥8万容差线，定中城。' },
 
@@ -2133,7 +2133,7 @@ buildingStyle: 'CENTRAL', troops: 10000,
 
 
     // ── 2026-05-28 新增：黎(崖州) ──
-    { id: 'city_yazhou', name: '珠崖', factionId: 'liren', lat: 18.432692, lng: 108.989868, type: 'stockade', isPort: true, region: 'JIANGNAN',
+    { id: 'city_yazhou', name: '珠崖', factionId: 'liren', lat: 18.36, lng: 109.17, type: 'stockade', isPort: true, region: 'JIANGNAN',
 // 🔴 [2026-09-18 主人定「据点必须二级 62+3 选 1（套城堡素材）」] 原「VIETNAMESE」推出的二级与史实不符 → 归 CENTRAL：珠崖（海南）：珠崖郡，汉地郡县
 buildingStyle: 'HUGUANG', troops: 10000,
         note: '[西汉元鼎置珠崖儋耳二郡旋罢、唐振州宋吉阳军至明崖州水南村（黄道婆学纺黎锦地）·海南南端珊瑚砖土小卫州] 汉昭帝宣帝因黎俚数反罢弃珠崖郡，唐宰相李德裕、宋赵鼎胡铨贬谪天涯海角吉阳军（《汉书·贾捐之传》《琼台志》），虽明筑周三里余小砖垣但孤悬瘴海边角在城军民仅两三千人（本据点主系汉俚族珠崖阶段无砖墙），定城寨。',
@@ -2551,7 +2551,7 @@ export const CITIES_V2: CityDataV2[] = [
     { id: 'city_talavera', name: '塔拉韦拉', factionId: 'kasidiliya', lat: 39.96, lng: -4.83, type: 'small_city', troops: 10000, region: 'CASTILE', buildingStyle: 'SPANISH', note: '[罗马凯撒罗布里加至卡斯蒂利亚塔拉韦拉·塔霍河石砌双层城墙与阿尔巴拉内斯塔] 控塔霍河古渡（塔古斯津），具完整中世纪石城墙与近万城区人口（李维《建城以来史》及西班牙史志），定小城。' },
     { id: 'city_sicca', name: '锡卡', factionId: 'luoma_diguo', lat: 36.18, lng: 8.71, type: 'small_city', troops: 10000, region: 'CARTHAGE', buildingStyle: 'ROMA', note: '[努米底亚—罗马殖民城锡卡维内里亚（勒凯夫）·阿非利加西境石墙重镇] 罗马非洲行省军道枢纽与拜占庭—奥斯曼卡斯巴石堡，具石墙且盛期城居逾万，定小城（李维《建城以来史》及《巴林顿希腊罗马世界图集》）。' },
     { id: 'city_ruspina', name: '鲁斯皮纳', factionId: 'luoma_gongheguo', lat: 35.76, lng: 10.82, type: 'small_city', isPort: true, troops: 10000, region: 'CARTHAGE', buildingStyle: 'ROMA', note: '[前46年凯撒阿非利加登陆基地鲁斯皮纳（莫纳斯提尔）·腓尼基—阿格拉布石砌里巴特海堡港城] 具完整石灰岩城墙与八世纪大里巴特石堡（凯撒《阿非利加战记》），定小城。' },
-    { id: 'city_obulco', name: '奥布尔科', factionId: 'luoma_gongheguo', lat: 37.8708, lng: -4.1848, type: 'small_city', troops: 10000, region: 'CASTILE', buildingStyle: 'ROMA', note: '[前45年凯撒蒙达战役前驻军重镇奥布尔科（波尔库纳）·伊比利亚—罗马石墙名城] 拥有高大伊比利亚切石城墙与圣贝尼托石塔（阿庇安《罗马史·西班牙战纪》），定小城。' },
+    { id: 'city_obulco', name: '奥布尔科', factionId: 'luoma_gongheguo', lat: 38.016, lng: -4.1917, type: 'small_city', troops: 10000, region: 'CASTILE', buildingStyle: 'ROMA', note: '[前45年凯撒蒙达战役前驻军重镇奥布尔科（波尔库纳）·伊比利亚—罗马石墙名城] 拥有高大伊比利亚切石城墙与圣贝尼托石塔（阿庇安《罗马史·西班牙战纪》），定小城。' },
     { id: 'city_brescia', name: '布里克西亚', factionId: 'lunbadi', lat: 45.54, lng: 10.22, type: 'small_city', troops: 10000, region: 'LOMBARDS', buildingStyle: 'LATIN', note: '[伦巴第公爵重城至威尼斯陆疆名邑布雷西亚（布里克西亚）·切石山堡与环城砖石墙] 1850年前城居达3.5–4.5万，定小城（李维《建城以来史》及《巴林顿希腊罗马世界图集》）。' },
     { id: 'city_trento', name: '特里登图姆', factionId: 'lunbadi', lat: 46.07, lng: 11.12, type: 'small_city', troops: 10000, region: 'ITALIANS', buildingStyle: 'LATIN', note: '[罗马特里登图姆至神罗特伦托采邑主教首府·阿迪杰河石砌环城墙与布翁孔西利奥石堡] 1545–1563年特伦托公会议驻地，1850年前城居约1.5万且具石墙，定小城（李维《建城以来史》及《巴林顿希腊罗马世界图集》）。' },
     { id: 'city_bolzano', name: '庞斯德鲁西', factionId: 'habusibao', lat: 46.5, lng: 11.35, type: 'small_city', troops: 10000, region: 'GERMANIC_FEUDAL', buildingStyle: 'GERMANIC', note: '[前15年德鲁苏斯建桥设镇庞斯德鲁西（博尔扎诺）·南蒂罗尔河谷石堡商市] 扼布伦纳南口，中世纪筑马雷奇等石堡与市镇围墙，1850年前具完整中世纪石砌市镇城墙与马雷奇石堡（《蒂罗尔文献》），定小城。' },
@@ -2579,7 +2579,7 @@ export const CITIES_V2: CityDataV2[] = [
     { id: 'city_saint_jean_dangely', name: '圣让当热利', factionId: 'gaolu', lat: 45.94, lng: -0.52, type: 'small_city', troops: 10000, region: 'FRENCH', buildingStyle: 'FRANKS', note: '[中世纪桑通日修道院石墙名城圣让当热利] 百年战争与法国宗教战争反复攻防之石城，具完整石城垣，定小城（de Vries《欧洲城市化》及 Chandler《四千年城市发展》）。' },
     { id: 'city_limoges', name: '利摩日', factionId: 'gaolu', lat: 45.83, lng: 1.26, type: 'small_city', troops: 10000, region: 'FRENCH', buildingStyle: 'FRANKS', note: '[罗马奥古斯托里图姆至利穆赞首府利摩日·双城石砌环墙名邑] 1370年黑太子围攻之地，1850年前城居达3.5–4.1万，定小城（de Vries《欧洲城市化》及 Chandler《四千年城市发展》）。' },
     { id: 'city_avranches', name: '阿夫朗什', factionId: 'gaolu', lat: 48.69, lng: -1.36, type: 'small_city', isPort: true, troops: 10000, region: 'FRENCH', buildingStyle: 'FRANKS', note: '[罗马阿布林卡图伊至诺曼底西门石崖城阿夫朗什·花岗岩城垣与主教城堡] 扼圣米歇尔山湾口，具花岗岩石砌城墙，定小城（de Vries《欧洲城市化》及 Chandler《四千年城市发展》）。' },
-    { id: 'city_argentan', name: '阿让唐', factionId: 'gaolu', lat: 48.5605, lng: 0.1715, type: 'small_city', troops: 10000, region: 'FRENCH', buildingStyle: 'FRANKS', note: '[诺曼底公爵重城阿让唐·奥恩河中世纪石砌城墙与公爵石堡] 亨利二世至百年战争诺曼底防线重镇，具石墙，定小城（de Vries《欧洲城市化》及 Chandler《四千年城市发展》）。' },
+    { id: 'city_argentan', name: '阿让唐', factionId: 'gaolu', lat: 48.6393, lng: 0.1644, type: 'small_city', troops: 10000, region: 'FRENCH', buildingStyle: 'FRANKS', note: '[诺曼底公爵重城阿让唐·奥恩河中世纪石砌城墙与公爵石堡] 亨利二世至百年战争诺曼底防线重镇，具石墙，定小城（de Vries《欧洲城市化》及 Chandler《四千年城市发展》）。' },
     { id: 'city_namur', name: '那慕尔', factionId: 'bulabante', lat: 50.47, lng: 4.87, type: 'small_city', troops: 10000, region: 'HRE', buildingStyle: 'BURGUNDIANS', note: '[尼德兰默兹—桑布尔两河交汇要塞名城那慕尔（含于伊）·巨石悬崖城堡与沃邦棱堡] 1692–1695年大同盟战争名城，1850年前城居约2.2万，定小城（de Vries《欧洲城市化》及 Chandler《四千年城市发展》）。' },
     { id: 'city_lausanne', name: '洛桑', factionId: 'bogendi_wangguo', lat: 46.52, lng: 6.63, type: 'small_city', troops: 10000, region: 'BURGUNDIANS', buildingStyle: 'BURGUNDIANS', note: '[罗马卢桑纳至萨伏伊—沃州主教首府洛桑（含帕耶讷）·莱芒湖北岸石墙名城] 1476年勃艮第战争核心集结地，1850年前城居约1.7万且具石墙，定小城（de Vries《欧洲城市化》及 Chandler《四千年城市发展》）。' },
     { id: 'city_langres', name: '朗格勒', factionId: 'gaolu', lat: 47.86, lng: 5.33, type: 'small_city', troops: 10000, region: 'FRENCH', buildingStyle: 'FRANKS', note: '[罗马安德马图努姆至法兰西香槟南门要塞朗格勒·高崖完整石砌环城高墙] 控马恩河源与勃艮第走廊，具完整3.5公里石墙，定小城（de Vries《欧洲城市化》及 Chandler《四千年城市发展》）。' },
@@ -2599,7 +2599,7 @@ export const CITIES_V2: CityDataV2[] = [
     { id: 'city_viminacium', name: '维米纳基乌姆', factionId: 'luoma_diguo', lat: 44.73, lng: 21.22, type: 'small_city', troops: 10000, region: 'SERBIA', buildingStyle: 'ROMA', note: '[1至4世纪罗马默西亚省会与第七克劳狄乌斯军团大营维米纳基乌姆·砖石军城] 盛期城居约3–4万且具完整砖石城垣，定小城（李维《建城以来史》及《巴林顿希腊罗马世界图集》）。' },
     { id: 'city_madjar', name: '马贾尔', factionId: 'jinzhang', lat: 44.8, lng: 44.15, type: 'small_city', troops: 10000, region: 'STEPPE', buildingStyle: 'CUMAN', note: '[13至14世纪金帐汗国北高加索大都马贾尔·库马河畔烧砖城垣与窑炉商市] 拔都至月即别期北高加索丝路都会，考古面积数平方公里、盛期城居逾2万，定小城（《汉书·西域传》《新唐书·地理志》）。' },
     { id: 'city_kolomna', name: '科洛姆纳', factionId: 'eluosi_diguo', lat: 55.09, lng: 38.78, type: 'small_city', troops: 10000, region: 'RUS', buildingStyle: 'SLAVIC', note: '[1380年德米特里·顿斯科伊库里科沃出征誓师地科洛姆纳·莫斯科河口巨型红砖克里姆林] 1525–1531年瓦西里三世筑周2公里高大砖石克里姆林，1850年前城居约1.4万，定小城（《罗斯编年史》及 Chandler 城市史料）。' },
-    { id: 'city_bolghar', name: '保加尔', factionId: 'baojiaer', lat: 54.9316, lng: 49.9211, type: 'small_city', troops: 10000, region: 'CUMAN', buildingStyle: 'CUMAN', note: '[10至14世纪伏尔加保加利亚与金帐初期首府保加尔·伏尔加河东岸砖石清真寺商都] 盛期城居约3–5万，13世纪初筑十公里护城土垣砖石核心区，定小城（区域历史地理志及考古实录）。' },
+    { id: 'city_bolghar', name: '保加尔', factionId: 'baojiaer', lat: 54.979, lng: 49.056, type: 'small_city', troops: 10000, region: 'CUMAN', buildingStyle: 'CUMAN', note: '[10至14世纪伏尔加保加利亚与金帐初期首府保加尔·伏尔加河东岸砖石清真寺商都] 盛期城居约3–5万，13世纪初筑十公里护城土垣砖石核心区，定小城（区域历史地理志及考古实录）。' },
     { id: 'city_czerwinsk', name: '切尔温斯克', factionId: 'bolan', lat: 52.39, lng: 20.31, type: 'stockade', troops: 10000, region: 'SLAVIC_CASTLE', buildingStyle: 'SLAVIC', note: '[1410年格伦瓦德战役雅盖沃渡维斯瓦河会师地切尔温斯克·马佐夫舍修道院渡津镇] 无环城石墙且常住不足2000人，定城寨（《罗斯编年史》及 Chandler 城市史料）。' },
     { id: 'city_lidzbark', name: '利兹巴克', factionId: 'bolan', lat: 53.26, lng: 19.82, type: 'small_city', troops: 10000, region: 'SLAVIC_CASTLE', buildingStyle: 'SLAVIC', note: '[14至15世纪条顿骑士团—波兰普鲁士边境砖石城堡镇利兹巴克] 瓦尔米亚主教红砖城堡城邑（德卢戈什《波兰史》），定小城。' },
     { id: 'city_buzau', name: '布泽乌', factionId: 'walajiyia', lat: 45.15, lng: 26.82, type: 'small_city', troops: 10000, region: 'BULGARIANS', buildingStyle: 'BULGARIANS', note: '[瓦拉几亚东翼重镇与主教驻地布泽乌·喀尔巴阡东麓商埠] 1850年前城居逾1万，为瓦拉几亚—摩尔达维亚通道要邑，定小城（《拜占庭牛津词典》ODB）。' },
@@ -2622,7 +2622,7 @@ export const CITIES_V2: CityDataV2[] = [
     { id: 'city_kermanshah', name: '克尔曼沙赫', factionId: 'sashan', lat: 34.31, lng: 47.07, type: 'small_city', troops: 10000, region: 'PERSIAN', buildingStyle: 'PERSIAN', note: '[萨珊巴赫拉姆四世建城克尔曼沙赫（含贝希斯敦）·扎格罗斯山道大城] 两河通波斯高原第一咽喉重城，1850年前城居约3万（雅库特《地名辞典》），定小城。' },
     { id: 'city_gymnias', name: '金姆尼亚斯', factionId: 'aqimeinide', lat: 40.25, lng: 40.25, type: 'stockade', troops: 10000, region: 'ARMENIANS', buildingStyle: 'ARMENIANS', note: '[前401年色诺芬《长征记》记亚美尼亚山间富镇金姆尼亚斯（今巴伊布尔特一带）] 山谷土石聚落，古典期无石墙大城实证，定城寨。' },
     { id: 'city_tulamba', name: '图兰巴', factionId: 'mowoer', lat: 30.53, lng: 72.24, type: 'stockade', troops: 10000, region: 'INDIA_CASTLE', buildingStyle: 'MUGHAL', note: '[前326年马里人河口古镇至莫卧儿—锡克旁遮普夯土堡镇图兰巴（阿里安《远征记》）] 拉维河下游夯土小堡集镇，常住不足万人，定城寨。' },
-    { id: 'city_wasit', name: '瓦西特', factionId: 'abasi', lat: 32.008, lng: 45.9947, type: 'small_city', troops: 10000, region: 'ORIE', buildingStyle: 'ORIE', note: '[702年哈贾吉建城瓦西特·倭马亚—阿拔斯两河下游砖墙军政重镇] 盛期与摩苏尔齐名之区域都会，城居约3–6万具砖石城墙，定小城（雅库特《地名辞典》及伊本·豪卡勒《大地之形》）。' },
+    { id: 'city_wasit', name: '瓦西特', factionId: 'abasi', lat: 31.9462, lng: 46.0318, type: 'small_city', troops: 10000, region: 'ORIE', buildingStyle: 'ORIE', note: '[702年哈贾吉建城瓦西特·倭马亚—阿拔斯两河下游砖墙军政重镇] 盛期与摩苏尔齐名之区域都会，城居约3–6万具砖石城墙，定小城（雅库特《地名辞典》及伊本·豪卡勒《大地之形》）。' },
     { id: 'city_yanze', name: '盐泽', factionId: 'shanshan', lat: 40.5, lng: 91.2, type: 'stockade', troops: 10000, region: 'WESTERN', buildingStyle: 'WESTERN', note: '[汉代罗布泊白龙堆西缘楼兰北道盐泽驿聚] 丝路北道斥候烽燧土垒水站，常住仅数百军卒，定城寨（《汉书·西域传》《新唐书·地理志》）。' },
     { id: 'city_zeugma', name: '泽乌格马', factionId: 'luoma_diguo', lat: 37.06, lng: 37.87, type: 'small_city', troops: 10000, region: 'ORIE', buildingStyle: 'ROMA', note: '[罗马帝国幼发拉底河第四斯基泰军团驻地（塔西佗《编年史》）与双城浮桥重镇泽乌格马·切石城垣大城] 罗马东方防线咽喉，盛期城居约2–3万且具石墙，定小城。' },
     { id: 'city_taron', name: '塔龙', factionId: 'armenia_arsacid', lat: 38.73, lng: 41.5, type: 'small_city', troops: 10000, region: 'ARMENIANS', buildingStyle: 'ARMENIANS', note: '[亚美尼亚塔龙（穆什）·穆拉特河谷马米科尼扬家族石堡重镇] 亚美尼亚教会与贵族发祥地，具石砌教堂城垣，定小城（雅库特《地名辞典》及伊本·豪卡勒《大地之形》）。' },
@@ -2640,7 +2640,7 @@ export const CITIES_V2: CityDataV2[] = [
     { id: 'city_hit', name: '希特', factionId: 'abasi', lat: 33.64, lng: 42.83, type: 'small_city', troops: 10000, region: 'ORIE', buildingStyle: 'ORIE', note: '[幼发拉底河中游沥青古港名城希特·高丘石墙要镇] 希罗多德记为巴比伦沥青产地，阿拉伯史载为两河重镇，具石墙，定小城。' },
     { id: 'city_anbar', name: '安巴尔', factionId: 'abasi', lat: 33.36, lng: 43.72, type: 'small_city', troops: 10000, region: 'ORIE', buildingStyle: 'ORIE', note: '[萨珊佩鲁兹沙普尔至阿拔斯初都安巴尔·幼发拉底河砖石城垣大城] 阿拔斯开国哈里发阿布·阿拔斯初都，盛期城居逾3万，定小城（雅库特《地名辞典》及伊本·豪卡勒《大地之形》）。' },
     { id: 'city_ahlat', name: '阿赫拉特', factionId: 'seljuq', lat: 38.75, lng: 42.49, type: 'small_city', troops: 10000, region: 'ARMENIANS', buildingStyle: 'PERSIAN', note: '[11至13世纪凡湖西北岸塞尔柱沙阿·阿尔曼首府阿赫拉特·玄武岩巨石城垣与墓碑大城] 1071年曼齐刻尔特战后突厥进驻重城，盛期城居约3万，定小城（雅库特《地名辞典》及伊本·豪卡勒《大地之形》）。' },
-    { id: 'city_bathinda', name: '巴廷达', factionId: 'deli', lat: 30.2263, lng: 74.6305, type: 'small_city', troops: 10000, region: 'MUGHAL', buildingStyle: 'MUGHAL', note: '[12世纪塔巴尔辛德（巴廷达）·36座圆塔巨型烧砖古堡重镇] 1191年第一次塔兰战役（《塔巴卡特-纳西里》）前穆罕默德·古尔夺占之旁遮普南门，具完整巨砖高堡，定小城。' },
+    { id: 'city_bathinda', name: '巴廷达', factionId: 'deli', lat: 30.251, lng: 74.9192, type: 'small_city', troops: 10000, region: 'MUGHAL', buildingStyle: 'MUGHAL', note: '[12世纪塔巴尔辛德（巴廷达）·36座圆塔巨型烧砖古堡重镇] 1191年第一次塔兰战役（《塔巴卡特-纳西里》）前穆罕默德·古尔夺占之旁遮普南门，具完整巨砖高堡，定小城。' },
     { id: 'city_zarnuq', name: '札儿努黑', factionId: 'huarazim', lat: 40.65, lng: 65.55, type: 'stockade', troops: 10000, region: 'CENTRAL_ASIA_CASTLE', buildingStyle: 'CENTRAL_ASIA', note: '[1220年成吉思汗经克孜勒库姆奇袭布哈拉之驿镇札儿努黑·夯土绿洲堡寨] 迎降成吉思汗之生土堡寨，常住不足5000人，定城寨（雅库特《地名辞典》及伊本·豪卡勒《大地之形》）。' },
     { id: 'city_shamaxi', name: '沙马基', factionId: 'sashan', lat: 40.63, lng: 48.64, type: 'small_city', troops: 10000, region: 'PERSIAN', buildingStyle: 'PERSIAN', note: '[9至16世纪希尔万沙王国千年王都沙马基·格吕斯坦石堡与丝绸商都] 1850年前城居约2万且具完整石堡城垣，定小城（雅库特《地名辞典》及伊本·豪卡勒《大地之形》）。' },
     { id: 'city_khudafarin', name: '胡达费林', factionId: 'sashan', lat: 39.15, lng: 46.94, type: 'stockade', troops: 10000, region: 'PERSIAN', buildingStyle: 'PERSIAN', note: '[1027年沙达德王朝建十一孔石拱桥·阿拉斯河胡达费林桥头营聚] 高加索通阿塞拜疆军事渡桥据点，非万人城，定城寨（雅库特《地名辞典》及伊本·豪卡勒《大地之形》）。' },
@@ -2704,7 +2704,7 @@ export const CITIES_V2: CityDataV2[] = [
     { id: 'city_yanmianzhou', name: '咽面州', factionId: 'tang', lat: 46.0393, lng: 85.6675, type: 'stockade', troops: 10000, region: 'WESTERN_FEUDAL', buildingStyle: 'WESTERN', note: '[唐显庆三年置咽面州都督府·准噶尔盆地西北额敏—克拉玛依牧区军府营寨] 突厥葛逻禄—咽面部羁縻州驻地，定城寨（《汉书·西域传》《新唐书·地理志》）。' },
     { id: 'city_kedah', name: '吉打', factionId: 'malacca', lat: 5.71, lng: 100.43, type: 'small_city', isPort: true, troops: 10000, region: 'MALAY', buildingStyle: 'MALAY', note: '[公元5至15世纪马来半岛西北门户吉打（羯荼）·布秧谷砖石港邑] 朱罗王朝1025年跨海远征首战之地，商港盛期逾万，定小城（《大越史记全书》及 Reid《商业时代的东南亚》）。' },
     { id: 'city_jambi', name: '占卑', factionId: 'manzheboyi', lat: -1.59, lng: 103.61, type: 'small_city', isPort: true, troops: 10000, region: 'SRIVIJAYA', buildingStyle: 'MALAY', note: '[7至14世纪末罗游—室利佛逝后期首都占卑·巴塘哈里河口砖构佛塔港都] 宋元明史载三佛齐—占卑大埠，盛期连片港居逾2万，定小城（《大越史记全书》及 Reid《商业时代的东南亚》）。' },
-    { id: 'city_liaobinzhou', name: '辽宾州', factionId: 'qidan_tang', lat: 44.85, lng: 125.75, type: 'stockade', troops: 10000, region: 'NORTHEAST', buildingStyle: 'NORTHEAST', note: '[辽统和十七年迁兀惹民所置宾州怀化军（农安东北红石垒古城）·松花江畔夯土州寨] 1114年阿骨打继克宁江州后进克之辽东前哨州城，定城寨（《读史方舆纪要》及地方府县志）。' },
+    { id: 'city_liaobinzhou', name: '辽宾州', factionId: 'liao_d', lat: 44.85, lng: 125.75, type: 'stockade', troops: 10000, region: 'NORTHEAST', buildingStyle: 'NORTHEAST', note: '[辽统和十七年迁兀惹民所置宾州怀化军（农安东北红石垒古城）·松花江畔夯土州寨] 1114年阿骨打继克宁江州后进克之辽东前哨州城，定城寨（《读史方舆纪要》及地方府县志）。' },
     { id: 'city_balezhuna', name: '巴勒渚纳', factionId: 'yuan_d', lat: 48.85, lng: 114.6, type: 'stockade', troops: 10000, region: 'STEPPE', buildingStyle: 'MONGOL', note: '[1203年铁木真败后退驻盟誓之班朱尼河（巴勒渚纳）·呼伦贝尔草原河湖营地] 蒙古开国十九功臣饮浑水誓师之地，草原无城墙游牧营聚且常住不足千人（《元史·太祖纪》《元朝秘史》），定城寨。' },
     { id: 'city_changzhou_nm', name: '昌州', factionId: 'yuan_d', lat: 41.65, lng: 115.25, type: 'stockade', troops: 10000, region: 'STEPPE', buildingStyle: 'XIANBEI', note: '[金元漠南边塞昌州（今张北—太仆寺旗九连城）·坝上草原夯土边州] 金末元初阴山北麓重镇，夯土城垣常住数千人，定城寨（《金史·地理志》《元史·地理志》）。' },
     { id: 'city_alimalig_xj', name: '阿力麻里', factionId: 'dongchahatai', lat: 44.1916, lng: 80.7017, type: 'small_city', troops: 10000, region: 'KARA_KHITAN', buildingStyle: 'CENTRAL_ASIA', note: '[13至14世纪察合台汗国东翼都城阿力麻里（今霍城）·伊犁河谷丝路名都] 马可波罗与长春真人记其果园城郭繁盛，盛期城居逾2万，定小城。' },
@@ -2813,7 +2813,7 @@ export const CITIES_V2: CityDataV2[] = [
     { id: 'city_pusikefu', name: '普斯科夫', factionId: 'pusikefu_gongheguo', lat: 57.82, lng: 28.33, type: 'small_city', troops: 10000, region: 'RUS', buildingStyle: 'SLAVIC' , note: '[14至16世纪普斯科夫共和国与俄国西北坚城·9公里五重石灰岩巨石城墙] 筑克罗姆内城及多夫蒙特城、中城、外城五重共9公里石灰岩厚墙，1581–1582年军民约3万人坚守五个月挫败波兰国王巴托里大军（沃达尔斯基及Bairoch 1500年表2–3万），>1万定小城。' },
     { id: 'city_liangzan', name: '梁赞', factionId: 'ouka', lat: 54.398, lng: 40.428, type: 'small_city', troops: 10000, region: 'RUS', buildingStyle: 'SLAVIC' , note: '[12至13世纪初旧梁赞公国都城·奥卡河高岸三重高大土木城垣（60公顷）] 1237年拔都西征首战围破之旧梁赞都城（Staraya Ryazan遗址内城外城逾60公顷，出土大量王公金银窖藏），据蒙加伊特《旧梁赞考古》折算毁城前城居约1–1.5万，定小城。' },
     { id: 'city_boluocike', name: '波洛茨克', factionId: 'xideweina', lat: 55.48, lng: 28.76, type: 'stockade', troops: 10000, region: 'SLAVIC', buildingStyle: 'SLAVIC', note: '[9至16世纪白俄罗斯最古公国都城波洛茨克·西德维纳河原木上城与下城土垒木塔] 弗谢斯拉夫王公与圣索菲亚教堂古邑，1563年伊凡雷帝与1579年巴托里围城战报详载波洛茨克上下两城皆为原木夹土高墙（巴托里纵火焚木墙克城），16–17世纪城居约5000–8000人<1万，定城寨（《罗斯编年史》及 Chandler 城市史料）。' },
-    { id: 'city_salai', name: '萨莱', factionId: 'jinzhang', lat: 48.15, lng: 47.15, type: 'medium_city', troops: 10000, region: 'CUMAN', buildingStyle: 'CENTRAL_ASIA', note: '[14世纪前半金帐汗国月即别汗期·烧砖泥砖伏尔加都城] 新萨莱（别儿哥萨莱）1333年伊本·白图泰记其连片坊市一日方能骑穿，学界折算城居峰值约10–12万（Chandler 1350年表12万；旧传60万系夸张不取），>10万定中城。' },
+    { id: 'city_salai', name: '萨莱', factionId: 'jinzhang', lat: 47.17, lng: 47.43, type: 'medium_city', troops: 10000, region: 'CUMAN', buildingStyle: 'CENTRAL_ASIA', note: '[14世纪前半金帐汗国月即别汗期·烧砖泥砖伏尔加都城] 新萨莱（别儿哥萨莱）1333年伊本·白图泰记其连片坊市一日方能骑穿，学界折算城居峰值约10–12万（Chandler 1350年表12万；旧传60万系夸张不取），>10万定中城。' },
     { id: 'city_kashan', name: '喀山', factionId: 'baojiaer', lat: 55.79, lng: 49.11, type: 'small_city', troops: 10000, region: 'CUMAN', buildingStyle: 'CENTRAL_ASIA' , note: '[15至16世纪中叶喀山汗国首都·伏尔加卡马汇口石木克里姆林与外郭商坊] 1438–1552年喀山汗国都城，1552年伊凡雷帝15万大军围城爆破城墙时，城内汗庭驻军与塔塔尔商工居民达3–5万（库尔布斯基《莫斯科大公史》及胡佳科夫《喀山汗国史纲》），>1万定小城。' },
     // 🔴 [2026-09-18 主人定「据点必须二级 62+3 选 1（套城堡素材）」] 原「EAST」推出的二级与史实不符 → 归 BYZANTINE：赫尔松涅斯（克里米亚）：拜占庭海防要塞（961 年福卡斯收复克里特前的黑海基地）
     { id: 'city_heersongniesi', name: '赫尔松涅斯', factionId: 'bosi_puluosi', lat: 44.61, lng: 33.49, type: 'small_city', isPort: true, troops: 10000, region: 'SCYTHIANS', buildingStyle: 'BYZANTINE' , note: '[古典希腊殖民城至9至10世纪拜占庭赫尔松军区首府·双层切石高塔城墙] 克里米亚西南端千年石城（988年基辅大公弗拉基米尔围攻夺城并受洗处，《往年纪事》），现存古典至拜占庭3.5米厚双层切石城墙与棋盘街区，9–10世纪城居约1–1.5万且具石墙，定小城。' },
@@ -2843,7 +2843,7 @@ export const CITIES_V2: CityDataV2[] = [
     { id: 'city_jiridao', name: '基日岛', factionId: 'luosi', lat: 62.0667, lng: 35.225, type: 'stockade', troops: 10000, region: 'RUSSIAN', buildingStyle: 'SLAVIC', note: '[16至17世纪俄罗斯北疆奥涅加湖基日教区中心·海岛全木构多穹顶教堂与农渔小聚] 俄国北方纯木构榫卯建筑代表基日岛，据1601与1678年奥涅加土地清册岛上教堂院旁仅4至12户农渔民不足百人，无城墙且<1万，定城寨（区域历史地理志及考古实录）。' },
     { id: 'city_akeman', name: '阿克曼', factionId: 'osman', lat: 46.19, lng: 30.34, type: 'small_city', isPort: true, troops: 10000, region: 'OTTOMAN', buildingStyle: 'TURKS', note: '[15至16世纪摩尔达维亚与奥斯曼黑海重镇·德涅斯特河口石灰岩巨垣港城] 蒙卡斯特罗／阿克曼不仅具内堡且外围2公里石灰岩高墙与深壕围合整个港市民居区，1574年奥斯曼税册实载城民4,664人，<1万但具完整石砌环城墙，定小城。；石堡主体虽为摩尔多瓦亚历山大善主（1407）与斯特凡二世（1440）所筑，但 66 分支无摩尔多瓦，按《建筑风格判定与代理规则》§三 用现有最接近的 TURKS（奥斯曼海峡要塞）代理，非精确' },
     // 🔴 [2026-09-18 主人定「据点必须二级 62+3 选 1（套城堡素材）」] 原「GREEK」推出的二级与史实不符 → 归 ATHENIANS：塔纳伊斯（亚速海）：希腊殖民城，一级希腊素材
-    { id: 'city_asu', name: '塔纳伊斯', factionId: 'sijitai', lat: 47.23, lng: 39.70, type: 'small_city', isPort: true, troops: 10000, region: 'SCYTHIANS', buildingStyle: 'GREECE', note: '[前3至公元3世纪博斯普鲁斯王国顿河口商埠·方形切石高墙与深壕塔纳伊斯] 斯特拉波XI.2.3明载塔纳伊斯为欧亚游牧民与希腊人最大共同商市，考古发掘确证规整方形厚重石砌城墙与角塔（今涅德维戈夫卡石城遗址），古典盛期常住约0.6–1万且具石墙，定小城。' },
+    { id: 'city_asu', name: '塔纳伊斯', factionId: 'sijitai', lat: 47.269, lng: 39.335, type: 'small_city', isPort: true, troops: 10000, region: 'SCYTHIANS', buildingStyle: 'GREECE', note: '[前3至公元3世纪博斯普鲁斯王国顿河口商埠·方形切石高墙与深壕塔纳伊斯] 斯特拉波XI.2.3明载塔纳伊斯为欧亚游牧民与希腊人最大共同商市，考古发掘确证规整方形厚重石砌城墙与角塔（今涅德维戈夫卡石城遗址），古典盛期常住约0.6–1万且具石墙，定小城。' },
     { id: 'city_geluodenuo', name: '格罗德诺', factionId: 'litaowan', lat: 53.68, lng: 23.83, type: 'stockade', troops: 10000, region: 'LITHUANIANS', buildingStyle: 'LITHUANIANS', note: '[14至16世纪立陶宛维陶塔斯与波兰巴托里行宫重镇·尼曼河城堡与无石墙木屋城区格罗德诺] 虽高崖建有新旧王室小城堡，但整个格罗德诺市民城区无环城石墙，1558–1560年王室土地丈量清册实载全镇716座木宅约3600–4300人<1万，定城寨（区域历史地理志及考古实录）。' },
     { id: 'city_chalijin', name: '察里津', factionId: 'eluosi_diguo', lat: 48.7, lng: 44.51, type: 'stockade', troops: 10000, region: 'RUSSIAN', buildingStyle: 'SLAVIC', note: '[1589年沙俄伏尔加顿河地峡哨镇至19世纪中叶县邑察里津·原木立栅与18世纪夯土棱堡镇] 1589年筑原木立栅寨（1670年拉辛攻占、1774年抗普加乔夫时为夯土棱堡，后拆毁），铁路通车前至1850年常住人口仅约5000–6000人<1万且无石砖城墙，定城寨（区域历史地理志及考古实录）。' },
     { id: 'city_samala', name: '萨马拉', factionId: 'eluosi_diguo', lat: 53.2, lng: 50.15, type: 'small_city', troops: 10000, region: 'RUSSIAN', buildingStyle: 'SLAVIC', note: '[1586年伏尔加河防寨至19世纪中叶伏尔加东岸小麦集散省会萨马拉·河湾砖木商埠] 18世纪末至1850年发展为俄国东南草原最大小麦水运埠（1850年底诏升萨马拉省会），1850年俄国官方统计本城常住人口达1.5万，>1万定小城（区域历史地理志及考古实录）。' },
@@ -2924,7 +2924,7 @@ buildingStyle: 'NORTHEAST', troops: 10000, tier: 4,
     },
     // ── 2026-05-28 新增：伊勒巴斯(希瓦)、南杰(日土宗) ──
     // 🔴 [2026-09-18 主人定「据点必须二级 62+3 选 1（套城堡素材）」] 原「CEAS」推出的二级与史实不符 → 归 CENTRAL_ASIA：希瓦：花剌子模希瓦汗国，中亚
-    { id: 'city_khiva', name: '希瓦', factionId: 'huarazim', lat: 41.564038, lng: 60.710449, type: 'small_city', troops: 10000, region: 'CENTRAL_ASIA_CASTLE', buildingStyle: 'CENTRAL_ASIA', mirror: true , note: '[16至17世纪阿布海尔系花剌子模（希瓦）汗国都城·伊钦卡拉泥砖烧砖内城商都] 阿姆河改道后1598年阿拉伯·穆罕默德汗自乌尔根奇迁都希瓦，17世纪阿布·哈齐汗时期内城与商坊常住人口约1.5–2万（巴托尔德《中亚灌溉史》），>1万定小城。' },
+    { id: 'city_khiva', name: '希瓦', factionId: 'huarazim', lat: 41.381, lng: 60.361, type: 'small_city', troops: 10000, region: 'CENTRAL_ASIA_CASTLE', buildingStyle: 'CENTRAL_ASIA', mirror: true , note: '[16至17世纪阿布海尔系花剌子模（希瓦）汗国都城·伊钦卡拉泥砖烧砖内城商都] 阿姆河改道后1598年阿拉伯·穆罕默德汗自乌尔根奇迁都希瓦，17世纪阿布·哈齐汗时期内城与商坊常住人口约1.5–2万（巴托尔德《中亚灌溉史》），>1万定小城。' },
     { id: 'city_rituzong', name: '日土宗', factionId: 'ladakh', lat: 33.367241, lng: 79.705811, type: 'stockade', region: 'TIBET_IMPERIAL',
 buildingStyle: 'TIBET', troops: 10000,
         note: '[古象雄鲁玛地至17世纪拉达克与甘丹颇章拉锯之班公湖东端日土宗·孤山岩顶片石宗堡与牧村] 1681年甘丹才旺率蒙藏联军收复阿里三围置日土宗（《五世达赖传》），虽山岩筑小型片石宗堡但非万人邑亦非正式带关名塞，海拔4300米高寒荒漠全宗牧户仅千余人，定城寨。',
@@ -2943,7 +2943,7 @@ buildingStyle: 'HEXI', troops: 10000, mirror: true,
 
     // ── 2026-05-28 新增：药罗葛(博尔巴任)、爱新觉罗(墨尔根城)、广南国(洞海城) ──
     // 瓦剌（卫拉特）药罗葛部牧地，与明代卫拉（科布多）分立
-    { id: 'city_porbazhyn', name: '博尔巴任', factionId: 'huihu', lat: 49.664324, lng: 95.767822, type: 'stockade', region: 'STEPPE',
+    { id: 'city_porbazhyn', name: '博尔巴任', factionId: 'huihu', lat: 49.6482, lng: 95.8012, type: 'stockade', region: 'STEPPE',
 buildingStyle: 'CENTRAL', troops: 10000,
         note: '[唐大历至贞元漠北回鹘牟羽可汗或宁国公主夏宫博尔巴任·图瓦捷列霍尔湖心岛3.8公顷夯土宫院] 俄罗斯图瓦湖心岛方形唐式瓦当夯土遗址（长215×宽162米仅3.5公顷，2007年碳十四与树轮精确断代为公元777年夏筑成旋因地震火焚废弃），纯季节性夯土行宫无市民人口，定城寨。',
     },
@@ -2988,7 +2988,7 @@ buildingStyle: 'JAPAN', troops: 10000, tier: 4,
 buildingStyle: 'TIBET', troops: 10000, tier: 4,
         note: '[1276年达垅噶举高僧桑吉温创建类乌齐查杰玛大殿至元明万户土司治·紫曲河谷红白高墙石木寺院聚落] 川青入藏北道茶马枢纽类乌齐寺（元封达隆巴万户，明授禅师印，《明实录》），系政教合一寺院与转运锅庄村镇，无城市环墙且常住僧俗约3000–5000人<1万，定城寨。',
     },
-    { id: 'city_derge', name: '德格', factionId: 'gar_kham', lat: 31.924163, lng: 99.181824, type: 'stockade', region: 'TIBET_IMPERIAL',
+    { id: 'city_derge', name: '德格', factionId: 'gar_kham', lat: 31.806, lng: 98.581, type: 'stockade', region: 'TIBET_IMPERIAL',
 buildingStyle: 'TIBET', troops: 10000,
         note: '[15至19世纪上半叶康区四大土司之首德格土司官寨与1729年德格印经院·色曲峡谷石木寺寨] 15世纪建更庆寺、雍正七年（1729）土司登巴泽仁建德格印经院（《德格土司世系》），狭长山谷仅石木官寨与寺院而无城市环墙，≤1850年沟内僧俗常住约4000–6000人<1万，定城寨。',
     },
@@ -3009,7 +3009,7 @@ buildingStyle: 'TIBET', troops: 10000,
 
 
     // ── 2026-05-28 新增：景东(银生城/云南/政权) ──
-    { id: 'city_yinsheng', name: '银生城', factionId: 'nanzhao', lat: 23.873432, lng: 100.914917, type: 'stockade', region: 'BASHU',
+    { id: 'city_yinsheng', name: '银生城', factionId: 'nanzhao', lat: 24.447, lng: 100.834, type: 'stockade', region: 'BASHU',
 buildingStyle: 'BASHU', troops: 10000,
         note: '[唐代南诏银生节度治城·澜沧江东岸景东夯土边城] 南诏六节度之一银生节度驻城（樊绰《蛮书·云南城镇第六》），系控御扑子、茫蛮诸部之夯土板筑边防节度小邑，查无万人城居记载，定城寨。',
     },
@@ -3027,7 +3027,7 @@ buildingStyle: 'TIBET', troops: 10000, tier: 4,
     },
 
     // ── 工布土王(尼池/林芝)；巴塘宗改叛军点 ──
-    { id: 'city_nichi', name: '太昭', factionId: 'tubo', lat: 29.752, lng: 93.232, type: 'stockade', region: 'TIBET',
+    { id: 'city_nichi', name: '太昭', factionId: 'tubo', lat: 30.02, lng: 93.13, type: 'stockade', region: 'TIBET',
 buildingStyle: 'TIBET', troops: 10000,
         note: '[吐蕃工布王领地至清代川藏驿道工布江达宗驿（太昭名始于光绪末晚于1850年）·尼洋河高山林谷石木驿镇] 清代拉萨东通嘉黎、察木多之工布江达驿镇（《卫藏通志》），峡谷林间石木民居一街无城墙且≤1850年常住仅千余人，定城寨。',
     },
@@ -3037,7 +3037,7 @@ buildingStyle: 'TIBET', troops: 10000,
     { id: 'city_heishacheng', name: '黑沙牙帐', factionId: 'tujue', lat: 43.5, lng: 96.6, type: 'stockade', troops: 10000, region: 'TURKS', buildingStyle: 'MONGOL', note: '[唐调露至圣历后突厥骨咄禄阿史德元珍复国南牙黑沙城·阴山北麓呼和浩特北或杭爱南道游牧汗庭营城] 永淳元年（682）骨咄禄纠合亡散五千骑据黑沙城南掠蔚定复建后突厥汗国（《旧唐书·突厥传上》），系草原游牧可汗驻兵休牧土石营帐，无万人居民城市，定城寨。' },
 
 
-    { id: 'city_beiluocheng', name: '孛罗营', factionId: 'duolu', lat: 44.9, lng: 82.07, type: 'stockade', region: 'TURKS',
+    { id: 'city_beiluocheng', name: '孛罗营', factionId: 'xijue', lat: 44.9, lng: 82.07, type: 'stockade', region: 'TURKS',
 buildingStyle: 'CENTRAL_ASIA', troops: 10000,
         note: '[唐显庆二年苏定方平西突厥阿史那贺鲁双河之战至元代博罗城（达鲁花赤驻城）·博尔塔拉河谷夯土方城] 西突厥咄陆五部牧地，耶律楚材《西游录》与《元史》所记阿里麻里东北之孛罗城（博乐达勒特破城遗址周约2公里夯土墙），14世纪荒废，夯土小城常住约3000–6000人<1万，定城寨。',
     },
@@ -3081,7 +3081,7 @@ buildingStyle: 'MONGOL', troops: 10000,
         note: '[清雍正九年（1731）漠北抗准前线戍塞·图音河推河堡夯土塞垣] 雍正九年清廷防准噶尔东犯，于喀尔喀杭爱山南麓图音河（推河）要冲筑推河戍堡屯驻重兵护卫粮道（《清世宗实录》《朔方备乘》），名带「堡」字、具夯土塞垣且≤1850年无万人居民城，定险要。',
     },
     // 🔴 [2026-09-18 主人定「据点必须二级 62+3 选 1（套城堡素材）」] 原「CEAS」只是一级母体、取不到 62 类 → 归 CENTRAL_ASIA：淖毛湖：哈密北境回部（维吾尔）牧地，归鞑靼（中亚）
-    { id: 'city_naomaohu', name: '淖毛湖', factionId: 'xiongnu', lat: 43.279321, lng: 94.713135, type: 'stockade', troops: 10000, region: 'STEPPE_ANTIQUITY', buildingStyle: 'MONGOL', note: '[汉伊吾卢北境匈奴呼衍王牧地淖毛湖·东天山北麓莫钦乌兰山前胡杨戈壁绿洲营地] 东汉与北匈奴争夺伊吾屯田之北翼戈壁水草点（《后汉书·西域传》），无砖石城郭且沙漠绿洲游牧聚落不足2000人，定城寨。' },
+    { id: 'city_naomaohu', name: '淖毛湖', factionId: 'xiongnu', lat: 43.755, lng: 94.986, type: 'stockade', troops: 10000, region: 'STEPPE_ANTIQUITY', buildingStyle: 'MONGOL', note: '[汉伊吾卢北境匈奴呼衍王牧地淖毛湖·东天山北麓莫钦乌兰山前胡杨戈壁绿洲营地] 东汉与北匈奴争夺伊吾屯田之北翼戈壁水草点（《后汉书·西域传》），无砖石城郭且沙漠绿洲游牧聚落不足2000人，定城寨。' },
 
     { id: 'city_aodongcheng', name: '敖东城', factionId: 'liao_d', lat: 43.37, lng: 128.22, type: 'small_city', region: 'NORTHEAST', buildingStyle: 'NORTHEAST', troops: 10000, note: '[698至742年渤海国震国公高王大祚荣开国四十四年古都旧国·牡丹江上游敦化城山子山城与平原敖东城] 圣历元年大祚荣东保东牟山筑城立国（《旧唐书·渤海靺鞨传》「筑城以居，靺鞨之众及高丽余烬稍归之，地方五千里户十余万」），迁中京显德府前开国王都聚居军民贵族约1.5–2.5万，>1万定小城。' },
     { id: 'city_longtanshancheng', name: '龙潭山', factionId: 'gaogouli', lat: 43.834536, lng: 126.589966, type: 'pass', region: 'JURCHEN', buildingStyle: 'NORTHEAST', troops: 10000, note: '[高句丽北境·松花江畔块石夯土山城要塞] 高句丽始筑之吉林龙潭山城（🔴 2026-12-18 CC：原写「东夏据守」无史据已删，东夏都南京在图们），现存周2.4公里块石夹筑夯土山城高垣及水牢兵库（《元史·太祖纪》及全国重点文保考古报告），纯军事山城具石土墙且<1万，定险要。' },
@@ -3098,7 +3098,7 @@ buildingStyle: 'MONGOL', troops: 10000,
 
 
 
-    { id: 'city_wugucheng', name: '乌骨城', factionId: 'gaogouli', lat: 40.7685, lng: 123.9395, type: 'pass', region: 'KOREA',
+    { id: 'city_wugucheng', name: '乌骨城', factionId: 'gaogouli', lat: 40.41, lng: 124.05, type: 'pass', region: 'KOREA',
 buildingStyle: 'KOREA', troops: 10000,
         note: '[高句丽晚期辽东重塞·凤凰山绝壁楔形花岗岩巨石山城] 高句丽乌骨山城（今凤城凤凰山古城），全以楔形花岗岩条石砌筑周15公里险垣扼鸭绿江入辽东山道（《新唐书·高丽传》贞观二十二年薛万彻伐乌骨城），石墙山塞且无万人常住民城，定险要。', mirror: true },
     { id: 'city_shangzhou', name: '三白', factionId: 'joseon', lat: 36.41, lng: 128.16, type: 'stockade', troops: 10000, region: 'JOSEON', buildingStyle: 'KOREA', note: '[新罗沙伐州至朝鲜庆尚道尚州牧（古三白，1592年李镒尚州败绩处）·洛东江支流小石土邑城] 万历二十年壬辰倭乱小西行长于尚州击溃巡边使李镒仓促募聚之农兵八百人（柳成龙《惩毖录》），朝鲜中期尚州邑城狭小（周仅三千余尺），邑内官衙吏民常住约4000–6000人<1万，定城寨。' },
@@ -3167,7 +3167,7 @@ buildingStyle: 'WEI', troops: 10000,
     { id: 'city_aowei', name: '媪围', factionId: 'han_d', lat: 37.396289, lng: 104.111938, type: 'stockade', troops: 10000, region: 'HEXI', buildingStyle: 'HEXI', note: '[西汉置武威郡媪围县·景泰白墩子腾格里沙漠南缘黄河渡道夯土边塞小县] 控武威东渡黄河赴朔方捷径之汉代边县，东汉省入武威郡武威姑臧（《汉书·地理志》），干旱戈壁绿洲夯土小县址狭小且人口无载<1万，定城寨。' },
 
 
-    { id: 'city_mingsha', name: '鸣沙', factionId: 'dangxiang', lat: 37.51, lng: 105.18, type: 'stockade', region: 'HEXI',
+    { id: 'city_mingsha', name: '鸣沙', factionId: 'dangxiang', lat: 37.4564, lng: 105.7163, type: 'stockade', region: 'HEXI',
 buildingStyle: 'HEXI', troops: 10000,
         note: '[北周置会州、隋置鸣沙县至唐武德置西会州（鸣沙州）及西夏鸣沙军镇·中宁黄河南岸白马滩夯土小城] 控灵州西南黄河峡口驿道，沙随人马践踏发声故名鸣沙，唐安史后没吐蕃、元初废入应理州（《元和郡县图志》卷四），夯土军镇小县城居不足5000人，定城寨。',
     },
@@ -3191,12 +3191,12 @@ buildingStyle: 'CENTRAL', troops: 10000,
     { id: 'city_jingling', name: '竟陵', factionId: 'chuguo', lat: 30.662000, lng: 113.166000, type: 'small_city', region: 'JIANGNAN', buildingStyle: 'JIANGNAN', troops: 10000, note: '[战国楚竟陵邑（白起拔郢前先拔竟陵）、西晋竟陵郡至五代唐宋复州明景陵县·汉北天门河包砖城垣] 陆羽故里与竟陵派文学名邑，五代后晋至南宋为复州治，明成化弘治包砖修筑周七里景陵县城（《史记·白起传》《天门县志》），江汉棉粮集散邑城居约1.5–2万，>1万定小城。' },
     { id: 'city_yunmeng', name: '云梦', factionId: 'chuguo', lat: 31.02, lng: 113.75, type: 'stockade', troops: 10000, region: 'JIANGNAN', buildingStyle: 'JIANGNAN' , note: '[春秋战国楚王游猎云梦泽·江汉平原泽畔夯土离宫邑聚] 楚庄王、楚昭王涉雎济江入于云梦（《左传·宣公四年》《定公四年》及云梦楚王城夯土遗址），楚代为泽畔行猎邑聚，城居查无破万实据且为夯土城垣，定城寨。' },
 
-    { id: 'city_daming', name: '大名', factionId: 'tianxiong', lat: 36.5138, lng: 115.3043, type: 'medium_city', troops: 10000, region: 'CENTRAL', buildingStyle: 'WEI' , note: '[唐魏博节度魏州至北宋北京大名府·夯土包砖陪都巨城] 唐魏博牙城罗城至北宋陪都北京大名府（外城周四十八里，元城、大名两县附郭及御河漕运关厢）城居峰值约10–15万（《宋史·地理志》大名府崇宁户155,253折算在城），>10万定中城。' },
+    { id: 'city_daming', name: '大名', factionId: 'tianxiong', lat: 36.29, lng: 115.14, type: 'medium_city', troops: 10000, region: 'CENTRAL', buildingStyle: 'WEI' , note: '[唐魏博节度魏州至北宋北京大名府·夯土包砖陪都巨城] 唐魏博牙城罗城至北宋陪都北京大名府（外城周四十八里，元城、大名两县附郭及御河漕运关厢）城居峰值约10–15万（《宋史·地理志》大名府崇宁户155,253折算在城），>10万定中城。' },
 
     { id: 'city_shizhu', name: '石柱', factionId: 'ming_d', lat: 30, lng: 108.11, type: 'stockade', troops: 10000, region: 'BASHU', buildingStyle: 'BASHU' , note: '[南宋马定虎镇石柱至明洪武授石柱宣抚司（天启崇祯巾帼名将秦良玉白杆兵大本营）·川东七曜山龙河土石司治] 马氏土司世袭近七百年，万历天启崇祯间秦良玉统石柱土兵转战辽东勤王京师、筑万寿山石卡保境（《明史·秦良玉传》），但石柱宣抚司署坝子狭小（明末清初司治仅数百户约3000–5000人且无砖石府县巨垣），定城寨。' },
 
     { id: 'city_bijie', name: '毕节', factionId: 'luodian', lat: 27.302000, lng: 105.285000, type: 'stockade', region: 'BASHU', buildingStyle: 'BASHU', troops: 10000, note: '[明洪武十七年颖川侯傅友德置毕节卫、奢香夫人开赤水毕节驿道·七星关东翼川滇黔锁钥小石土卫城] 水西安氏与乌撒交界驿卫，天启二年安邦彦围贵阳分兵攻陷毕节卫（《明史·四川土司传》《毕节县志》，卫城周仅四里），边陲苦瘠小卫所城内军户商旅约4000–7000人（且本据点主系水西罗甸土司阶段无石砖城郭），定城寨。' },
-    { id: 'city_tianyang', name: '田阳', factionId: 'cen_d', lat: 23.720000, lng: 106.650000, type: 'stockade', region: 'JIANGNAN', buildingStyle: 'JIANGNAN', troops: 10000, note: '[北宋至明嘉靖广西右江岑氏最大土司田州府治（岑猛之乱与瓦氏夫人抗倭狼兵故里）·右江河谷土筑竹刺司城] 嘉靖五年王阳明招抚田州思恩改设流土并治、三十四年七旬女土官瓦氏率田州狼兵赴江浙王江泾破倭（《明史·王守仁传》《广西土司传》），田州土司旧治为夯土竹刺垣且在城常住约5000–8000人<1万，定城寨。' },
+    { id: 'city_tianyang', name: '田阳', factionId: 'cen_d', lat: 23.739, lng: 106.913, type: 'stockade', region: 'JIANGNAN', buildingStyle: 'JIANGNAN', troops: 10000, note: '[北宋至明嘉靖广西右江岑氏最大土司田州府治（岑猛之乱与瓦氏夫人抗倭狼兵故里）·右江河谷土筑竹刺司城] 嘉靖五年王阳明招抚田州思恩改设流土并治、三十四年七旬女土官瓦氏率田州狼兵赴江浙王江泾破倭（《明史·王守仁传》《广西土司传》），田州土司旧治为夯土竹刺垣且在城常住约5000–8000人<1万，定城寨。' },
     { id: 'city_hailing', name: '海陵', factionId: 'nantang', lat: 32.550000, lng: 120.000000, type: 'small_city', region: 'JIANGNAN', buildingStyle: 'JIANGNAN', troops: 10000, note: '[西汉吴王刘濞煮海盐仓海陵、五代南唐升泰州至宋范仲淹修捍海堰明泰州·两淮盐税冠冕包砖周十里大州] 南唐昇元元年李昪升海陵为泰州，宋元明统辖淮南东路二十余盐场，盐商灶户辐辏，明洪武包砖修筑泰州城及北关坝口关厢（《南唐书》《崇祯泰州志》），城关人口达3–5万，>1万定小城。' },
     { id: 'city_jingkou', name: '濡须口', factionId: 'sunwu_d', lat: 31.580000, lng: 117.920000, type: 'pass', region: 'JIANGNAN', buildingStyle: 'JIANGNAN', troops: 10000, mirror: true, note: '[东汉末孙吴濡须口·夹水夯土包砖双坞东关水塞] 建安十七年吕蒙劝孙权夹濡须水口筑濡须坞，吴赤乌后称东兴堤／东关，曹魏四次大举南征皆阻于此坞（《三国志·吴主传》《吕蒙传》），史书明载「东关」水陆军坞且具城垣，未成万人城，定险要。' },
     { id: 'city_liyang', name: '巨鹿', factionId: 'ranwei_d', lat: 37.22, lng: 115.04, type: 'small_city', troops: 10000, region: 'NORTH', buildingStyle: 'WEI' , note: '[秦末项羽破釜沉舟巨鹿大郡治、两汉巨鹿郡国及东汉黄巾张角起兵广宗巨鹿·漳滏平原夯土大郡城] 秦三十六郡之巨鹿郡，西汉巨鹿郡领二十县户155,951、口827,177（《史记·项羽本纪》《汉书·地理志》），秦汉河北膏腴大郡治城常住达2.5–4万，>1万定小城。' },
@@ -3277,7 +3277,7 @@ buildingStyle: 'WESTERN', troops: 10000,
     { id: 'city_yumi', name: '阿赫雅尔', factionId: 'yumi', lat: 36.85, lng: 81.65, type: 'stockade', region: 'WESTERN', buildingStyle: 'WESTERN', troops: 10000, note: '[两汉塔里木南道扜弥国都·克里雅河绿洲夯土小城] 《汉书·西域传》载扜弥国全境户三千三百四十、口二万四百散居沙漠绿洲，都城扜弥城（喀拉墩一带夯土木骨泥墙遗址）城居约4000–6000人<1万，魏晋后沙埋，定城寨。' },
     { id: 'city_keliyashankou', name: '阿什库尔', factionId: 'yuchi', lat: 35.45, lng: 81.1, type: 'stockade', region: 'WESTERN', buildingStyle: 'WESTERN', troops: 10000, note: '[汉唐于阗国南屏昆仑山普鲁阿什库尔火山口硫磺矿与牧口·克里雅河源高寒山地哨聚] 控于阗南山防吐蕃通道之克里雅谷口火山湖高地（《新唐书·西域传》），名字不带关隘堡戍且无石砖夯土正式关城，高寒山地牧矿小聚不足千人，定城寨。' },
     { id: 'city_longmucuo', name: '龙木错', factionId: 'xiangxiong', lat: 34.572168, lng: 80.348511, type: 'stockade', region: 'TIBET', buildingStyle: 'TIBET', troops: 10000, note: '[7至8世纪吐蕃赤松德赞经略羊同与通西域南山捷径龙木错·阿克赛钦海拔5000米高原咸湖营站] 昆仑山南麓阿里西北部高寒湖盆牧猎歇马站（《敦煌本吐蕃历史文书》），无城墙且高寒湖滨季节性牧人不足百户，定城寨。' },
-    { id: 'city_gadake', name: '噶大克', factionId: 'tubo', lat: 31.940459, lng: 80.139771, type: 'stockade', troops: 10000, region: 'TIBET_IMPERIAL', buildingStyle: 'TIBET', note: '[17世纪末拉达克战争后甘丹颇章设阿里东路行政夏市噶大克（噶尔雅沙）·森格藏布河谷帐篷互市营地] 1684年《廷姆冈条约》后定为藏印什布奇羊毛贸易夏秋集市与阿里噶本夏驻地，西方探险志与《卫藏通志》明载噶大克冬季仅十余间土石官房与百余人（夏季搭帐交易亦仅数千人）且无城墙，定城寨。' },
+    { id: 'city_gadake', name: '噶大克', factionId: 'tubo', lat: 31.728, lng: 80.337, type: 'stockade', troops: 10000, region: 'TIBET_IMPERIAL', buildingStyle: 'TIBET', note: '[17世纪末拉达克战争后甘丹颇章设阿里东路行政夏市噶大克（噶尔雅沙）·森格藏布河谷帐篷互市营地] 1684年《廷姆冈条约》后定为藏印什布奇羊毛贸易夏秋集市与阿里噶本夏驻地，西方探险志与《卫藏通志》明载噶大克冬季仅十余间土石官房与百余人（夏季搭帐交易亦仅数千人）且无城墙，定城寨。' },
 
 
     { id: 'city_payangyi', name: '帕羊驿', factionId: 'supi', lat: 30.140235, lng: 83.281860, type: 'stockade', region: 'TIBET',
@@ -3286,7 +3286,7 @@ buildingStyle: 'TIBET', troops: 10000,
     },
     { id: 'city_saga', name: '萨噶', factionId: 'tubo', lat: 29.33, lng: 85.23, type: 'stockade', region: 'YARLUNG', buildingStyle: 'TIBET', troops: 10000, note: '[吐蕃经略象雄发羌要冲至甘丹颇章设萨噶宗·雅鲁藏布上游达吉岭河口土石小宗署聚落] 扼日喀则西赴阿里与南下吉隆尼泊尔分水口之萨噶（《卫藏通志》），非守险砌墙关门且高寒河谷全宗散户仅一二千人，定城寨。' },
 
-    { id: 'city_sajia', name: '萨迦', factionId: 'khon', lat: 29.101759, lng: 87.665405, type: 'stockade', troops: 10000,
+    { id: 'city_sajia', name: '萨迦', factionId: 'khon', lat: 28.905, lng: 88.018, type: 'stockade', troops: 10000,
         
         note: '[1073年昆·贡却杰布建北寺、1268年八思巴建萨迦南寺统领乌思藏十三万户首府·仲曲河畔夯土石砌方院大寺城] 元代帝师八思巴与萨迦本钦施政全藏之政教中心萨迦寺，虽南寺筑有方形寺院厚重土石高垣，但该垣系寺院围墙而非万人坊市城郭，元明盛期常住寺僧与溪卡属民约5000–7000人<1万（《萨迦世系史》），定城寨。', region: 'TIBET_CASTLE',
         buildingStyle: 'TIBET' },
@@ -3340,7 +3340,7 @@ buildingStyle: 'TIBET', troops: 10000,
 
 
 
-    { id: 'city_yandao', name: '严道', factionId: 'chenghan', lat: 30.000133, lng: 102.972107, type: 'stockade', troops: 10000, region: 'BASHU', buildingStyle: 'BASHU', note: '[战国秦置蜀郡严道县（汉文帝流放邓通铸钱地）至唐荣经县·大相岭北麓荥经河谷夯土山麓小县] 扼成都西南翻大相岭通黎雅孔道（非关隘本身，关在南境清溪关，《史记·佞幸列传》《华阳国志》），汉唐宋明正德前皆为夯土卵石矮垣小县，在城民户不足5000人，定城寨。' },
+    { id: 'city_yandao', name: '严道', factionId: 'chenghan', lat: 30.0043, lng: 102.981, type: 'stockade', troops: 10000, region: 'BASHU', buildingStyle: 'BASHU', note: '[战国秦置蜀郡严道县（汉文帝流放邓通铸钱地）至唐荣经县·大相岭北麓荥经河谷夯土山麓小县] 扼成都西南翻大相岭通黎雅孔道（非关隘本身，关在南境清溪关，《史记·佞幸列传》《华阳国志》），汉唐宋明正德前皆为夯土卵石矮垣小县，在城民户不足5000人，定城寨。' },
 
     { id: 'city_qingxiguan', name: '清溪关', factionId: 'tang', lat: 29.3667, lng: 102.6333, type: 'pass', region: 'BASHU',
 buildingStyle: 'BASHU', troops: 10000, tier: 2,
@@ -3351,11 +3351,11 @@ buildingStyle: 'BASHU', troops: 10000, tier: 2,
     { id: 'city_huichuan', name: '会川', factionId: 'nanzhao', lat: 26.6545, lng: 102.2454, type: 'stockade', troops: 10000, region: 'BASHU', buildingStyle: 'BASHU', note: '[汉会无县、唐南诏会川都督府至元会川路明洪武会川卫（会理）·金沙江北岸川滇古渡夯土铜矿卫邑] 南诏六节度两都督之一会川都督驻地控金沙江泸水渡口（樊绰《蛮书》卷六），明洪武二十七年筑会川卫土城（正德后始局部包砖周仅五里，《会理州志》），南诏至明中叶城居约5000–8000人<1万，定城寨。' },
 
 
-    { id: 'city_chenzhou2', name: '沅陵', factionId: 'tang', lat: 28.227028, lng: 110.291748, type: 'small_city', region: 'JIANGNAN',
+    { id: 'city_chenzhou2', name: '沅陵', factionId: 'tang', lat: 28.45, lng: 110.4, type: 'small_city', region: 'JIANGNAN',
 buildingStyle: 'JIANGNAN', troops: 10000,
         note: '[秦黔中郡、两汉武陵五溪门户沅陵至唐宋辰州卢溪郡明辰州府·沅水酉水汇口条石包砖府卫双城] 马援征五溪蛮驻师重镇，明洪武初周德兴筑辰州卫与辰州府条石包砖高城控扼湘西入黔水道（《后汉书·马援传》《辰州府志》），水陆军商聚居约2–3万，>1万定小城。',
     },
-    { id: 'city_yuanzhou', name: '芷江', factionId: 'manzhou_d', lat: 27.566688, lng: 109.909973, type: 'small_city', region: 'JIANGNAN',
+    { id: 'city_yuanzhou', name: '芷江', factionId: 'manzhou_d', lat: 27.44, lng: 109.69, type: 'small_city', region: 'JIANGNAN',
 buildingStyle: 'JIANGNAN', troops: 10000,
         note: '[唐巫州叙州、北宋熙宁置沅州卢阳郡至明万历偏沅巡抚驻节沅州卫城（芷江）·潕水东岸条石包砖周七里重镇] 滇黔官马大道入湘首驿，明洪武置沅州卫筑条石包砖城垣，万历二十七年平播之役特设偏沅巡抚常驻沅州节制湘黔军务（《明史·职官志》《芷江县志》），抚标卫军与商民达1.5–2.5万，>1万定小城。',
     },
@@ -3431,7 +3431,7 @@ buildingStyle: 'JIANGNAN', troops: 10000, mirror: true,
     { id: 'city_guiyang', name: '桂阳', factionId: 'shu', lat: 25.78, lng: 113, type: 'small_city', region: 'JIANGNAN', buildingStyle: 'JIANGNAN', troops: 10000, note: '[西汉高祖置桂阳郡治郴县、蜀汉赵云取桂阳至唐宋郴州明郴州直隶州·骑田岭北麓条石包砖银铅矿冶商州] 扼湘粤摺岭骑田古道咽喉（《汉书·地理志》《三国志·先主传》），唐宋置桂阳监铸钱采银，明洪武元年包砖条石修筑郴州城及水陆骡马转运坊厢（《万历郴州志》），城关人口约1.5–2.5万，>1万定小城。' },
     // 🔴 [2026-09-18 主人定「据点必须二级 62+3 选 1（套城堡素材）」] 原「VIETNAMESE」推出的二级与史实不符 → 归 CENTRAL：韶关（广东曲江）：汉地关城
     { id: 'city_qujiang', name: '韶关', factionId: 'tang', lat: 24.8, lng: 113.59, type: 'small_city', troops: 10000, region: 'JIANGNAN', buildingStyle: 'JIANGNAN', note: '[东汉始兴郡曲江、唐张九龄故里韶州至宋明韶州府（明设太平桥税关俗称韶关）·武江浈江合流条石包砖九里三城] 控梅关古道南下广州总门户（实为州府居民大城而非山隘单关），宋筑子城与河北水城、明洪武包砖修筑韶州府城并设太平榷关（《新唐书·地理志》《韶州府志》），榷关商旅与在城人口达2.5–4万，>1万定小城。' },
-    { id: 'city_bodao', name: '珙县', factionId: 'ming_d', lat: 28.76, lng: 104.62, type: 'stockade', region: 'BASHU', buildingStyle: 'BASHU', troops: 10000, note: '[汉南广、唐宋羁縻巩州僰人聚居地至明万历元年都掌蛮（僰人）阿大九丝山之役珙县·川南悬棺山地岩寨] 万历元年四川巡抚曾省吾、总兵刘显攻破珙县九丝山凌霄城阿大等僰人山顶木石险寨（《明史·刘显传》《蜀中广记》），系川南山地部族寨聚且珙县小邑无砖石大垣、常住不足4000人，定城寨。' },
+    { id: 'city_bodao', name: '珙县', factionId: 'ming_d', lat: 28.45, lng: 104.71, type: 'stockade', region: 'BASHU', buildingStyle: 'BASHU', troops: 10000, note: '[汉南广、唐宋羁縻巩州僰人聚居地至明万历元年都掌蛮（僰人）阿大九丝山之役珙县·川南悬棺山地岩寨] 万历元年四川巡抚曾省吾、总兵刘显攻破珙县九丝山凌霄城阿大等僰人山顶木石险寨（《明史·刘显传》《蜀中广记》），系川南山地部族寨聚且珙县小邑无砖石大垣、常住不足4000人，定城寨。' },
     { id: 'city_nanpu', name: '南浦', factionId: 'song', lat: 30.82, lng: 108.38, type: 'small_city', region: 'BASHU',
 buildingStyle: 'BASHU', troops: 10000,
         note: '[汉朐忍、蜀汉南浦至唐宋万州南浦郡及明万县卫所·长江川东入峡水驿条石依山城垣] 南宋末上官夔筑天生城配合万州江城拒元兵，明洪武七年采青石条砌万县城垣控川东入夔门水运（《宋史·忠义传》《万县志》），江防县城及西山商埠逾1–1.5万且具完整条石城墙，定小城。',
@@ -3459,7 +3459,7 @@ buildingStyle: 'JIANGNAN', troops: 10000,
     { id: 'city_intercatia', name: '因泰尔卡蒂亚', factionId: 'vaccaei', lat: 41.76, lng: -5.18, type: 'stockade', troops: 10000, region: 'CASTILE', buildingStyle: 'SPANISH', note: '[前2世纪瓦卡埃人要塞 Intercatia·今巴利亚多利德省 Villalpando 一带] 阿庇安《罗马史·伊比利亚篇》6.2、李维《概要》48：前151年罗马执政官卢库卢斯围因泰尔卡蒂亚久攻不下、以条约收场；木石城寨常住<1万，定城寨。距拉莫塔堡≈55km，合新建门槛。🔴 入库后待主人补短陆路（未写 VectorRoadData）。' },
 
     { id: 'city_xingzhuting', name: '星主厅', factionId: 'danluo', lat: 33.5131, lng: 126.5215, type: 'stockade', isPort: true, region: 'GORYEO', buildingStyle: 'KOREA', troops: 10000, note: '[耽罗王国星主王子世袭治所至元耽罗总管府（1273年三别抄金通精抗元处）朝鲜济州牧·火山玄武岩海岛小牧城] 高丽元宗十四年忻都洪茶丘渡海破耽罗三别抄抗元木石垒（《高丽史》《元史·耽罗传》），朝鲜济州牧孤悬大海人口稀薄，邑城内官属民户仅约4000–6000人<1万，定城寨。' },
-    { id: 'city_deokwon', name: '德源', factionId: 'hui', lat: 39.54, lng: 127.24, type: 'stockade', region: 'GOJOSEON', buildingStyle: 'KOREA', troops: 10000, note: '[汉东沃沮与濊族南闾故地、高丽涌州至朝鲜太宗改德源都护府（元山湾）·东朝鲜海湾土石小邑] 《世宗实录地理志》卷一五五明载咸吉道德源都护府全境城乡合计仅户479、口2,340，举府仅两千三百人且无高大石城，定城寨。' },
+    { id: 'city_deokwon', name: '德源', factionId: 'hui', lat: 39.22, lng: 127.36, type: 'stockade', region: 'GOJOSEON', buildingStyle: 'KOREA', troops: 10000, note: '[汉东沃沮与濊族南闾故地、高丽涌州至朝鲜太宗改德源都护府（元山湾）·东朝鲜海湾土石小邑] 《世宗实录地理志》卷一五五明载咸吉道德源都护府全境城乡合计仅户479、口2,340，举府仅两千三百人且无高大石城，定城寨。' },
     { id: 'city_yuezhi', name: '大木岳', factionId: 'mahan', lat: 36.8353, lng: 127.0417, type: 'stockade', region: 'GOJOSEON',
 buildingStyle: 'KOREA', troops: 10000,
         note: '[马韩五十四国目支国辰王治所推定址（忠清南道天安稷山慰礼山城／大木岳）·环壕土垒木栅马韩王邑] 《后汉书·东夷传》《三国志·韩传》载马韩最大邦目支国辰王治月支（高丽初称大木岳郡欢州），早期三韩铁器时代为山丘土垒环壕木栅邑聚，无石砖墙且常住不足8000人，定城寨。',
@@ -3541,7 +3541,7 @@ buildingStyle: 'WESTERN', troops: 10000,
         // 🔴 [2026-10-30 按史修正] 沙陀李克用父子已移归漠南/河朔祖邑（光禄城/彰国军城），大石堡位于天山别迭里达坂南麓阿克苏乌什北，属古尉头/安西西域要隘，归属尉头（weitou）
         note: '[汉尉头国至唐安西大石城·天山南麓绿洲夯土小邑] 即唐温肃州大石城（今乌什，《新唐书·地理志》卷四十三下引贾耽道里记），实为西域绿洲居民小城邑而非砌墙关门，查无城居人口确数且为夯土小邑<1万，定城寨。',
     },
-    { id: 'city_weitoucheng', name: '阿合奇', factionId: 'weitou', lat: 40.3, lng: 79.05, type: 'stockade', region: 'WESTERN', buildingStyle: 'WESTERN', troops: 10000, note: '[两汉葱岭北道半游牧小国尉头国王治尉头谷（今阿合奇）至清代布鲁特牧卡·托什干河上游石土山牧寨] 《汉书·西域传》明载尉头国全境仅二千三百人随畜逐水草，清乾隆后为冲巴噶什布鲁特（柯尔克孜）游牧山谷卡伦，≤1850年无城郭且人口不足3000人，定城寨。' },
+    { id: 'city_weitoucheng', name: '阿合奇', factionId: 'weitou', lat: 40.94, lng: 78.45, type: 'stockade', region: 'WESTERN', buildingStyle: 'WESTERN', troops: 10000, note: '[两汉葱岭北道半游牧小国尉头国王治尉头谷（今阿合奇）至清代布鲁特牧卡·托什干河上游石土山牧寨] 《汉书·西域传》明载尉头国全境仅二千三百人随畜逐水草，清乾隆后为冲巴噶什布鲁特（柯尔克孜）游牧山谷卡伦，≤1850年无城郭且人口不足3000人，定城寨。' },
     { id: 'city_wosedecheng', name: '握瑟德', factionId: 'tang', lat: 39.77, lng: 78.56, type: 'stockade', region: 'WESTERN_FEUDAL', buildingStyle: 'WESTERN', troops: 10000, note: '[唐安西四镇龟兹西赴拨换要驿握瑟德城（郁头州，今巴楚东北唐王城）·叶尔羌河下游夯土圆城] 开元二十七年盖嘉运平突骑施经略西域、贾耽道里记明载自拨换南行经握瑟德城（巴楚托库孜萨来唐王城夯土遗址），沙漠边缘夯土军驿小城常住不足5000人，定城寨（《汉书·西域传》《新唐书·地理志》）。' },
     { id: 'city_jiaseni', name: '哥疾宁', factionId: 'jiazini', lat: 33.55, lng: 68.42, type: 'medium_city', region: 'SASANIAN',
 buildingStyle: 'PERSIAN', troops: 10000, tier: 1,
@@ -3551,9 +3551,9 @@ buildingStyle: 'PERSIAN', troops: 10000, tier: 1,
     { id: 'city_gaofu', name: '喀布尔', factionId: 'mowoer', lat: 34.55, lng: 69.2, type: 'small_city', troops: 10000, region: 'MUGHAL', buildingStyle: 'MUGHAL', note: '[贵霜高附至16世纪初巴布尔莫卧儿奠基王都·巴拉希萨尔石基高墙喀布尔] 1504–1526年巴布尔定都喀布尔并详述于《巴布尔回忆录》为印度与呼罗珊总商埠（每年商队万匹驼马过境），16–17世纪莫卧儿夏都与西北军府期城居达2.5–4万，>1万定小城。' },
         // 🔴 [2026-09-24] 第 12 场「前327 马萨加围城战」攻城战必须有真据点，库里没有 → 按 §二之二 添加。
     //    坐标取斯瓦特河谷要冲 Chakdara 一带 34.65,72.03（英文维基 Cophen campaign 未给马萨加坐标 → 按史地合理推定：
-    //    该条目记马萨加为阿萨卡诺伊人最大的设防城市与首府，位于斯瓦特河谷，故取河谷门户）。
-    { id: 'city_masaga', name: '马萨加', factionId: 'aswaka', lat: 34.65, lng: 72.03, type: 'small_city', troops: 10000,
-        note: '[前4世纪斯瓦特河谷阿斯瓦卡王国首邑·35斯塔迪亚切石基垣山城马萨加] 前327年亚历山大攻围克莱奥菲斯女王所守马萨加，库尔提乌斯《亚历山大大帝史》VIII.10.23–25明载该城下层以巨大天然切石垒筑周35斯塔迪亚城墙且城内军民达3.8万人，>1万且具石墙，定小城。', region: 'PURU', buildingStyle: 'PURU' },
+    //    该条目记马萨加为阿萨西尼亚人最大的设防城市与首府，位于斯瓦特河谷，故取河谷门户）。
+    { id: 'city_masaga', name: '马萨加', factionId: 'asakaini', lat: 34.65, lng: 72.03, type: 'small_city', troops: 10000,
+        note: '[前4世纪斯瓦特河谷阿萨西尼亚王国首邑·35斯塔迪亚切石基垣山城马萨加] 前327年亚历山大攻围克莱奥菲斯女王所守马萨加，库尔提乌斯《亚历山大大帝史》VIII.10.23–25明载该城下层以巨大天然切石垒筑周35斯塔迪亚城墙且城内军民达3.8万人，>1万且具石墙，定小城。', region: 'PURU', buildingStyle: 'PURU' },
     // 🔴 [2026-09-25 §二之二 授权] 第 15 场「前325 马里斯」是攻城战，必须有真据点，库里没有 → 按授权添加。
     //    势力（马利）＋武将（摩罗波罗）＋精锐（马利城兵）库里都已有，故本场只新增这一个据点。
     //    坐标取英文维基百科 Multan 条目信息框 30°11′N 71°28′E；城址身份见 note。
@@ -3576,7 +3576,7 @@ buildingStyle: 'PERSIAN', troops: 10000, tier: 1,
     //    Gunangar Shamshi Khel 之西，条目所附照片说明即 Shangla 县，与这一点反查所得一致。
     //    间距：--probe 实测最近马萨加 79.94 km（≥40 km，无需特批）。
     { id: 'city_aonuosiyan', name: '奥诺斯岩', factionId: 'asakaini', lat: 34.82, lng: 72.88, type: 'stockade', troops: 10000, stockadeShape: 'oval', stockadeFence: 'FENCE',
-        note: '[前326年春亚历山大最后一次传奇围岩战斯瓦特印度河大峡谷奥诺斯岩（皮尔萨尔峰）·海拔2200米天然绝壁避难岩顶] 阿里安《远征记》IV.28–30详载阿萨凯尼溃众逃上高十余斯塔迪亚之天然陡崖奥诺斯岩（斯坦因1926年实地勘定Pir-Sar孤峰，无人工环山城郭），临时避难岩顶非居民城亦非砌墙关门，定城寨。', region: 'PURU', buildingStyle: 'PURU' },
+        note: '[前326年春亚历山大最后一次传奇围岩战斯瓦特印度河大峡谷奥诺斯岩（皮尔萨尔峰）·海拔2200米天然绝壁避难岩顶] 阿里安《远征记》IV.28–30详载阿萨西尼亚溃众逃上高十余斯塔迪亚之天然陡崖奥诺斯岩（斯坦因1926年实地勘定Pir-Sar孤峰，无人工环山城郭），临时避难岩顶非居民城亦非砌墙关门，定城寨。', region: 'PURU', buildingStyle: 'PURU' },
     { id: 'city_baishawa', name: '白沙瓦', factionId: 'guishuang', lat: 34.01, lng: 71.52, type: 'medium_city', troops: 10000, region: 'PURU', buildingStyle: 'PURU', note: '[2世纪贵霜帝国迦腻色迦都城期·石砖城垣布路沙布逻] 贵霜大帝迦腻色迦一世冬都布路沙布逻（白沙瓦）石砖大城及迦腻色迦大塔城区，公元100–200年城居峰值约10–12万（《大唐西域记》卷二及Chandler公元100年表12万），>10万定中城。' },
 
 
@@ -3667,7 +3667,7 @@ buildingStyle: 'TIBET', troops: 10000,
     },
     // ── 2026-06-11 新增：库页岛民族据点 ──
     { id: 'city_nuotuoluo', name: '诺托罗', factionId: 'eluoke', lat: 49.2, lng: 143.1, type: 'stockade', region: 'MANCHU', buildingStyle: 'NORTHEAST', troops: 10000, note: '[元明库页岛东岸中部诺托罗河口鄂罗克（乌尔奇）驯鹿海豹部族聚落·海滨圆木鱼皮帐营] 库页岛东海岸通古斯语系鄂罗克氏族夏渔冬猎集散河口（间宫林藏《东鞑纪行》考述传统聚落），无城郭且仅数百人，定城寨。；🔴 [2026-11-11 补标] 【建筑风格代理】库页岛鄂罗克/阿伊努渔猎聚落，取最近NORTHEAST' },
-    { id: 'city_baizhu', name: '白主', factionId: 'jilimi', lat: 46.71, lng: 142.52, type: 'stockade', isPort: true, region: 'MANCHU', buildingStyle: 'NORTHEAST', troops: 10000, note: '[元至元二十一年至大德末征东元帅府跨海征骨嵬（阿伊努）登陆终点库页岛最南端白主土城·宗谷海峡北岸方形夯土小垒] 《元史·世祖纪》《经世大典》骨嵬招讨司遗迹，今库页岛南端克里利翁角现存元代风格120×110米仅1.3公顷方形夯土矮垣（日本称白主土城），纯渡海前哨小土垒常住不足千人，定城寨。；🔴 [2026-11-11 补标] 【建筑风格代理】库页岛骨嵬/吉里迷渔猎聚落，取最近NORTHEAST' },
+    { id: 'city_baizhu', name: '白主', factionId: 'jilimi', lat: 45.93, lng: 142.05, type: 'stockade', isPort: true, region: 'MANCHU', buildingStyle: 'NORTHEAST', troops: 10000, note: '[元至元二十一年至大德末征东元帅府跨海征骨嵬（阿伊努）登陆终点库页岛最南端白主土城·宗谷海峡北岸方形夯土小垒] 《元史·世祖纪》《经世大典》骨嵬招讨司遗迹，今库页岛南端克里利翁角现存元代风格120×110米仅1.3公顷方形夯土矮垣（日本称白主土城），纯渡海前哨小土垒常住不足千人，定城寨。；🔴 [2026-11-11 补标] 【建筑风格代理】库页岛骨嵬/吉里迷渔猎聚落，取最近NORTHEAST' },
     { id: 'city_bailao', name: '白老', factionId: 'ayinu_ezo', lat: 42.55, lng: 141.36, type: 'stockade', isPort: true, region: 'AINU', buildingStyle: 'JAPAN', troops: 10000, note: '[15世纪康正三年（1457）胡奢魔犬抗和人起义时代北海道太平洋岸阿伊努大聚落白老·海滨茅草奇塞（Chise）与木栅查希] 北海道胆振海岸阿伊努重要Kotan（村落）与山丘壕沟木栅祭祀防砦（Chashi，《新罗之记录》），无石垣城郭且≤1850年单聚落阿伊努居民仅数百至千余人，定城寨。；🔴 [2026-11-11 补标] 【建筑风格代理】北海道阿伊努/鄂霍次克渔猎聚落，67键无此文化，取最近JAPAN' },
     { id: 'city_zonggu', name: '宗谷', factionId: 'ayinu_ezo', lat: 45.5, lng: 141.93, type: 'stockade', isPort: true, troops: 10000, region: 'JAPAN_IMPERIAL', buildingStyle: 'JAPAN', note: '[15至17世纪北海道最北端阿伊努对库页山丹锦缎交易口宗谷（1669年沙牟奢允之战时代松前商场所）·海岬木屋渔番屋] 松前藩设宗谷场所与阿伊努、库页岛民以海产易清朝丝锦（「山丹贸易」，《松前志》），严寒海角无城墙且常住阿伊努渔民仅数百人，定城寨。；🔴 [2026-11-11 补标] 【建筑风格代理】北海道阿伊努/鄂霍次克渔猎聚落，67键无此文化，取最近JAPAN' },
     { id: 'city_xierka', name: '锡尔喀', factionId: 'manzhou_d', lat: 46.9, lng: 134.1, type: 'stockade', troops: 10000, region: 'MANCHU', buildingStyle: 'NORTHEAST', note: '[辽女真故地至明永乐置奴儿干属卫乌苏里江支流锡尔喀（今俄罗斯希尔卡／伊曼河口）·林江木栅渔猎聚落] 明代乌苏里江流域野人女真与那乃部族朝贡水驿河口村寨（《明实录》《皇舆全览图》），木屋树皮帐无城墙且常住不足2000人，定城寨。' },
@@ -3683,7 +3683,7 @@ buildingStyle: 'TIBET', troops: 10000,
     // 🔴 [2026-09-18 主人定「据点必须二级 62+3 选 1（套城堡素材）」] 原「CEAS」只是一级母体、取不到 62 类 → 归 CUMAN：养吉干：锡尔河入咸海处要塞，花剌子模/钦察故地，归库曼 CUMAN
     { id: 'city_yangjigan', name: '养吉干', factionId: 'xierhe', lat: 45.6, lng: 62, type: 'stockade', region: 'STEPPE', buildingStyle: 'CENTRAL_ASIA', troops: 10000, note: '[10至12世纪乌古斯叶护国首都养吉干（Yangi-kent「新城」）·锡尔河入咸海三角洲泥砖高台沼泽王城] 10世纪伊本·鲁斯塔与马苏第记养吉干为乌古斯叶护冬都，苏联托尔斯托夫花剌子模考古队发掘泥砖T形遗址（面积仅约12公顷泥砖生土垣），1219年成吉思汗长子术赤攻取后渐废，生土小城不足8000人，定城寨。' },
     // 🔴 [2026-09-18 主人定「据点必须二级 62+3 选 1（套城堡素材）」] 原「CEAS」只是一级母体、取不到 62 类 → 归 CUMAN：毡的（Jand）：锡尔河下游乌古斯—钦察要城，归库曼 CUMAN
-    { id: 'city_zhande', name: '毡的', factionId: 'seljuq', lat: 44.85, lng: 65.5, type: 'stockade', troops: 10000, region: 'STEPPE', buildingStyle: 'CENTRAL_ASIA', note: '[10世纪末塞尔柱贝伊始迁伊斯兰改宗圣战起点毡的（Jand）·锡尔河下游左岸泥砖草原边贸城] 985年前后塞尔柱率乌古斯部众驻牧毡的改信伊斯兰，花剌子模沙阿屡以此为讨钦察前哨、1220年术赤攻占（志费尼《世界征服者史》），沙漠河道改道后沙埋，泥砖城垣且人口无确载<1万，定城寨。' },
+    { id: 'city_zhande', name: '毡的', factionId: 'seljuq', lat: 44.62, lng: 64.15, type: 'stockade', troops: 10000, region: 'STEPPE', buildingStyle: 'CENTRAL_ASIA', note: '[10世纪末塞尔柱贝伊始迁伊斯兰改宗圣战起点毡的（Jand）·锡尔河下游左岸泥砖草原边贸城] 985年前后塞尔柱率乌古斯部众驻牧毡的改信伊斯兰，花剌子模沙阿屡以此为讨钦察前哨、1220年术赤攻占（志费尼《世界征服者史》），沙漠河道改道后沙埋，泥砖城垣且人口无确载<1万，定城寨。' },
 
     // ── 2026-06-11 新增：琉球/台湾据点（叛军旗）──
     { id: 'city_mengjia', name: '艋舺', factionId: 'ketagalan', lat: 25.03, lng: 121.50, type: 'small_city', isPort: true, region: 'JIANGNAN', buildingStyle: 'JIANGNAN', troops: 10000, note: '[清乾嘉道淡水河第一内河商埠艋舺（今台北万华）·龙山寺砖瓦街肆连片商市] 康熙末开垦，至嘉庆道光年间（1820–1850）与台南府城、鹿港并称「一府二鹿三艋舺」，淡水厅艋舺街肆常住城居达1.5–1.8万（姚莹《东槎纪略》、陈培桂《淡水厅志》），≤1850年>1万，定小城。' },
@@ -3732,7 +3732,7 @@ buildingStyle: 'TIBET', troops: 10000,
 
     { id: 'city_luobo', name: '罗博', factionId: 'buyi_d', lat: 25.4112, lng: 106.7377, type: 'stockade', troops: 10000, region: 'BASHU', buildingStyle: 'BASHU', note: '[宋元罗番南界至明清黔南红水河仲家（布依族）土司寨聚罗博（乾隆置罗斛厅）·樟江河谷干栏竹木山寨] 乾隆四十七年（1782）虽设罗斛厅分驻通判，因红水河低谷瘴疠不筑石城（《黔南识略》），≤1850年仍为布依族干栏木楼聚落且常住不足3000人，定城寨。' },
 
-    { id: 'city_situo', name: '思陀', factionId: 'ming_d', lat: 23.2243, lng: 102.8485, type: 'stockade', region: 'BASHU',
+    { id: 'city_situo', name: '思陀', factionId: 'ming_d', lat: 23.3, lng: 102.33, type: 'stockade', region: 'BASHU',
 buildingStyle: 'BASHU', troops: 10000,
         note: '[元置和泥路思陀甸长官司至明洪武置思陀甸长官司（哈尼族李氏土司世袭）·哀牢山红河西岸梯田土掌房山寨] 滇南红河哈尼族（古和泥）溪处、思陀、落恐诸土司之一（《元史·地理志》《明史·云南土司传》），高山云海梯田夯土平顶房（土掌房）村寨无城郭且单寨仅一二千人，定城寨。',
     },
@@ -3752,7 +3752,7 @@ buildingStyle: 'BASHU', troops: 10000,
 
     { id: 'city_mengcheng', name: '蒙城', factionId: 'song', lat: 33.27, lng: 116.56, type: 'stockade', region: 'CENTRAL', buildingStyle: 'CENTRAL', troops: 10000, note: '[两汉沛郡山桑至唐天宝蒙城县·涡水畔夯土县城] 汉山桑县、唐天宝元年改蒙城县，北宋为亳州属县（《新唐书·地理志》《宋史·地理志》），唐宋代表阶段为夯土小县城且查无城居破万史料，定城寨。' },
     { id: 'city_yongcheng', name: '永城', factionId: 'han_d', lat: 33.93, lng: 116.37, type: 'stockade', region: 'CENTRAL', buildingStyle: 'CENTRAL', troops: 10000, note: '[秦汉芒砀二县至隋唐永城县·芒砀山南麓夯土县邑] 汉高祖隐于芒砀山泽、萧何起沛丰旁邑，隋大业六年置永城县（《史记·高祖本纪》《隋书·地理志》），汉唐阶段为夯土县城且城居不足1万，定城寨。' },
-    { id: 'city_kunyang', name: '昆阳', factionId: 'han_d', lat: 33.22, lng: 113.22, type: 'stockade', region: 'CENTRAL', buildingStyle: 'CENTRAL', troops: 10000, note: '[新莽地皇四年昆阳大战·汝坟南道夯土小县城] 《后汉书·光武帝纪》明载王寻、王邑率大军围昆阳时「城中唯有八九千人」（含守军与全城吏民合计八九千口），按1万整不设容差硬线，<1万且为汉代夯土墙，定城寨。' },
+    { id: 'city_kunyang', name: '昆阳', factionId: 'han_d', lat: 33.62, lng: 113.35, type: 'stockade', region: 'CENTRAL', buildingStyle: 'CENTRAL', troops: 10000, note: '[新莽地皇四年昆阳大战·汝坟南道夯土小县城] 《后汉书·光武帝纪》明载王寻、王邑率大军围昆阳时「城中唯有八九千人」（含守军与全城吏民合计八九千口），按1万整不设容差硬线，<1万且为汉代夯土墙，定城寨。' },
     { id: 'city_yucheng', name: '虞城', factionId: 'hou_liang', lat: 34.7758, lng: 116.0678, type: 'stockade', region: 'CENTRAL', buildingStyle: 'CENTRAL', troops: 10000, note: '[夏商虞国故邑至汉唐五代虞城县·豫东黄河故道夯土县城] 汉梁国虞县、隋唐五代宋州虞城县（《汉书·地理志》《旧五代史》），五代以前为夯土小县城且查无城居逾万史料，定城寨。' },
     { id: 'city_bengbu', name: '钟离', factionId: 'ming_d', lat: 32.92, lng: 117.38, type: 'small_city', troops: 10000, region: 'JIANGNAN', buildingStyle: 'JIANGNAN' , note: '[春秋钟离国、南朝梁天监六年韦睿曹景宗钟离大捷至唐宋濠州及明洪武中都凤阳皇城·淮河南岸包砖巨石中都城] 梁韦睿守钟离破北魏元英八十万众（《梁书·韦睿传》），朱元璋龙兴濠州，洪武二年至八年建中都大明皇城与周五十里外郭砖石城垣（《明史·地理志》《中都志》），明代凤阳府卫同城达4–6万，>1万定小城。' },
 
@@ -3784,7 +3784,7 @@ buildingStyle: 'TIBET', troops: 10000,
 
 
 
-    { id: 'city_biaoshi', name: '表氏', factionId: 'juqu_d', lat: 39.8, lng: 99.8, type: 'stockade', troops: 10000, region: 'STEPPE_FEUDAL', buildingStyle: 'HEXI', note: '[西汉元鼎置张掖郡表氏县至东晋隆安沮渠蒙逊起兵建北凉骆驼城·黑河南岸高台戈壁夯土双城] 隆安元年（397）匈奴沮渠蒙逊伯侄起兵拔临松屯据建康郡表氏（高台骆驼城遗址南北夯土城面积约0.3平方公里，《汉书·地理志》《晋书·沮渠蒙逊载记》），魏晋后沙化荒废，夯土小城不足6000人，定城寨。' },
+    { id: 'city_biaoshi', name: '表氏', factionId: 'juqu_d', lat: 39.37, lng: 99.57, type: 'stockade', troops: 10000, region: 'STEPPE_FEUDAL', buildingStyle: 'HEXI', note: '[西汉元鼎置张掖郡表氏县至东晋隆安沮渠蒙逊起兵建北凉骆驼城·黑河南岸高台戈壁夯土双城] 隆安元年（397）匈奴沮渠蒙逊伯侄起兵拔临松屯据建康郡表氏（高台骆驼城遗址南北夯土城面积约0.3平方公里，《汉书·地理志》《晋书·沮渠蒙逊载记》），魏晋后沙化荒废，夯土小城不足6000人，定城寨。' },
 
     { id: 'city_hakone', name: '箱根关', factionId: 'hojo', lat: 35.1861, lng: 138.9999, type: 'pass', region: 'JAPAN_IMPERIAL', buildingStyle: 'JAPAN', troops: 10000, note: '[镰仓战国北条氏至江户幕府·芦之湖山道石垣番所大关] 扼东海道翻越箱根外轮山咽喉，战国后北条氏设水陆关防、元和五年德川幕府定筑石垣关门严查「入铁炮出女」（《吾妻镜》《德川实纪》），带「关」字且具石垣，未成万人城，定险要。' },
     // 🔴 [2026-09-19 主人令「源义经新建镰仓，据点可以错位，错位的时候要两边据点都要一点一点移动」]
@@ -3825,13 +3825,13 @@ buildingStyle: 'TIBET', troops: 10000,
     { id: 'city_piyetuo', name: '毗耶陀', factionId: 'funan', lat: 11.66, lng: 104.93, type: 'small_city', troops: 10000, region: 'SEASIA_ANTIQUITY', buildingStyle: 'KHMER', mirror: true , note: '[2至6世纪扶南王国都城特牧城（毗耶陀补罗）·巴普农山麓环壕土垣都邑] 《梁书·扶南国传》所载「城周三十余里」之扶南国都毗耶陀补罗（波萝勉省Ba Phnom考古区），扶南极盛期王城建成区人口约1.5–2.5万（Coedès及Stark扶南考古），>1万定小城。' },
 
     // 🔴 [2026-09-18 主人定「据点必须二级 62+3 选 1（套城堡素材）」] 原「SEAS」推出的二级与史实不符 → 归 KHMER：琅勃拉邦：澜沧（寮）王国，湄公河—吴哥文化圈
-    { id: 'city_langbolabang', name: '琅勃拉邦', factionId: 'lancang', lat: 20.0469, lng: 102.2292, type: 'small_city', troops: 10000, region: 'SONG', buildingStyle: 'KHMER' , note: '[14至16世纪中叶老挝澜沧王国法昂开国古都勐苏瓦·湄公南康两河交汇砖木王城] 1353年法昂立澜沧王国定都勐苏瓦（后迎勃拉邦金佛改名琅勃拉邦），至1560年塞塔提腊迁万象前为上寮商政中心，连片王城寺坊人口约1.5–2万（Stuart-Fox《老挝史》），>1万定小城。' },
+    { id: 'city_langbolabang', name: '琅勃拉邦', factionId: 'lancang', lat: 19.89, lng: 102.135, type: 'small_city', troops: 10000, region: 'SONG', buildingStyle: 'KHMER' , note: '[14至16世纪中叶老挝澜沧王国法昂开国古都勐苏瓦·湄公南康两河交汇砖木王城] 1353年法昂立澜沧王国定都勐苏瓦（后迎勃拉邦金佛改名琅勃拉邦），至1560年塞塔提腊迁万象前为上寮商政中心，连片王城寺坊人口约1.5–2万（Stuart-Fox《老挝史》），>1万定小城。' },
 
-    { id: 'city_geergang', name: '戈尔冈', factionId: 'ahaomu', lat: 27.479, lng: 94.8889, type: 'small_city', troops: 10000, region: 'BENGALIS', buildingStyle: 'BENGALIS', note: '[16至17世纪阿萨姆阿豪姆王国首都戈尔冈·烧砖宫城（Kareng Ghar）与竹刺高堤外郭] 1540年苏克伦蒙定都戈尔冈，1662年莫卧儿名将米尔·朱姆拉占城时随军史官希哈布丁·塔利什《阿萨姆征服记》详载其烧砖宫门与稠密坊巷，盛期城居约2–3万，>1万定小城。' },
+    { id: 'city_geergang', name: '戈尔冈', factionId: 'ahaomu', lat: 26.936, lng: 94.744, type: 'small_city', troops: 10000, region: 'BENGALIS', buildingStyle: 'BENGALIS', note: '[16至17世纪阿萨姆阿豪姆王国首都戈尔冈·烧砖宫城（Kareng Ghar）与竹刺高堤外郭] 1540年苏克伦蒙定都戈尔冈，1662年莫卧儿名将米尔·朱姆拉占城时随军史官希哈布丁·塔利什《阿萨姆征服记》详载其烧砖宫门与稠密坊巷，盛期城居约2–3万，>1万定小城。' },
 
     { id: 'city_huma', name: '呼玛', factionId: 'elunchunzu', lat: 51.72, lng: 126.65, type: 'stockade', troops: 10000, region: 'MANCHU', buildingStyle: 'NORTHEAST' , note: '[17世纪达斡尔鄂伦春呼玛尔河口窝集与1655年清军明安达礼围攻俄哥萨克斯特潘诺夫呼玛尔木寨·黑龙江右岸原木土垒寨] 顺治十二年俄人据呼玛尔河口筑原木夹土小寨抗清军围攻旋弃（《清世祖实录》《平定罗刹方略》，清设呼玛卡伦金厂更在晚清），木土小寨且常住鄂伦春猎户不足千人，定城寨。' },
 
-    { id: 'city_cangyuan', name: '沧源', factionId: 'manzhou_d', lat: 23.3725, lng: 99.4263, type: 'stockade', troops: 10000, region: 'BASHU', buildingStyle: 'BASHU', note: '[明清滇西南阿佤山葫芦王地班洪沧源·澜沧江怒江间竹木牛头桩佤寨] 乾隆八年（1743）吴尚贤开茂隆银厂聚散矿夫在深山矿硐而非建城、嘉庆五年即封禁离散（《滇系》），沧源本寨≤1850年始终为木竹干栏刺竹壕沟佤族山寨且常住仅一二千人，定城寨。' },
+    { id: 'city_cangyuan', name: '沧源', factionId: 'manzhou_d', lat: 23.3633, lng: 99.4224, type: 'stockade', troops: 10000, region: 'BASHU', buildingStyle: 'BASHU', note: '[明清滇西南阿佤山葫芦王地班洪沧源·澜沧江怒江间竹木牛头桩佤寨] 乾隆八年（1743）吴尚贤开茂隆银厂聚散矿夫在深山矿硐而非建城、嘉庆五年即封禁离散（《滇系》），沧源本寨≤1850年始终为木竹干栏刺竹壕沟佤族山寨且常住仅一二千人，定城寨。' },
 
     { id: 'city_huoluoge', name: '霍罗格', factionId: 'tajikezu', lat: 37.49, lng: 71.55, type: 'stockade', troops: 10000, region: 'WESTERN_IMPERIAL', buildingStyle: 'WESTERN', note: '[唐识匿国五山谷部族至清代帕米尔舒格南伯克山寨霍罗格（俄军哨所建于1895年晚于1850年）·喷赤河高寒石木山村] 《新唐书·西域传》识匿国散居深谷，至1850年仅为帕米尔舒格南塔吉克山谷小石木寨，无城墙且常住仅千余人，定城寨。' },
 
@@ -3847,7 +3847,7 @@ buildingStyle: 'TIBET', troops: 10000,
 
 
     { id: 'city_xuecheng', name: '薛寨', factionId: 'tang', lat: 31.43, lng: 103.16, type: 'stockade', troops: 10000, region: 'BASHU', buildingStyle: 'BASHU', note: '[唐维州保州薛城戍（大中三年收复三州之一）至明威州保县薛城千户所·岷江支流杂谷脑河峡谷片石土垒羌藏小所寨] 扼威州西入孟董九子嘉绒藏寨峡谷咽喉（非带关名关，系唐薛城县与明洪武小千户所，《新唐书·吐蕃传》《四川通志》），高山深谷狭仄小邑常住不足3000人，定城寨。' },
-    { id: 'city_zhangguojuncheng', name: '彰国军城', factionId: 'shatuo', lat: 39.5761, lng: 113.1894, type: 'small_city', troops: 10000, region: 'NORTH', buildingStyle: 'WEI', note: '[唐末沙陀李克用置金城应州、后唐明宗李嗣源龙潜升彰国军节度至辽应州木塔名城·桑干河南岸夯土包砖节度州城] 辽清宁二年建高67米释迦木塔，辽应州彰国军节度领浑源等三县为西京道南屏富邑，明洪武八年包砖修筑周七里应州城抗瓦剌俺答（《辽史·地理志》《应州志》），辽明州城常住约1.5–2.5万，>1万定小城。' },
+    { id: 'city_zhangguojuncheng', name: '彰国军城', factionId: 'hou_tang', lat: 39.5761, lng: 113.1894, type: 'small_city', troops: 10000, region: 'NORTH', buildingStyle: 'WEI', note: '[唐末沙陀李克用置金城应州、后唐明宗李嗣源龙潜升彰国军节度至辽应州木塔名城·桑干河南岸夯土包砖节度州城] 辽清宁二年建高67米释迦木塔，辽应州彰国军节度领浑源等三县为西京道南屏富邑，明洪武八年包砖修筑周七里应州城抗瓦剌俺答（《辽史·地理志》《应州志》），辽明州城常住约1.5–2.5万，>1万定小城。' },
 
     { id: 'city_haomen', name: '浩门', factionId: 'manzhou_d', lat: 37.464, lng: 101.4258, type: 'stockade', troops: 10000, region: 'MANCHU', buildingStyle: 'HEXI', note: '[西汉元狩二年霍去病出陇西置金城郡浩亹县（东汉马武邓训讨羌战地）·大通河（浩亹水）门源峡谷夯土小边县] 控祁连山南麓大通河谷通道之汉代边县，东汉屡经羌乱残破（《汉书·地理志》《后汉书·邓训传》），高寒河谷夯土小县城常住不足4000人，定城寨。' },
     { id: 'city_yulin', name: '榆林', factionId: 'ming_d', lat: 38.3567, lng: 109.7644, type: 'small_city', troops: 10000, region: 'WEI', buildingStyle: 'WEI' , note: '[明正统筑榆林庄堡、成化九年巡抚余子俊移延绥镇总兵驻榆林卫·红山榆溪河三拓南城中城北城条石包砖九边雄镇] 号称「九边重镇、小北京」，成化弘治正德三次南北拓城连成十三里条石包砖巨垣与星罗骑营，九边互市与卫所将士商民常住达3.5–5万（《延绥镇志》《明史·余子俊传》），>1万定小城。' },
@@ -4023,11 +4023,11 @@ buildingStyle: 'TIBET', troops: 10000,
     // 🔴 [2026-09-18 主人定：一级按真实地理、二级按民族政权] 原「BRITONS」→ 归 CELTS：布伊尔斯：威尔士中部，凯尔特
     { id: 'city_buyiersi', name: '布伊尔斯', factionId: 'weiershigongguo', lat: 52.15, lng: -3.40, type: 'pass', troops: 10000, region: 'BRITONS', buildingStyle: 'CELTS', note: '[13世纪末威尔士战争·怀伊河渡口爱德华一世石筑军堡] 1277年爱德华一世于中威尔士怀伊河渡口改筑石砌环墙多塔军堡，1282年末代亲王卢埃林于堡旁伊尔冯桥阵亡（Taylor《国王工役史》），守渡石堡且<1万，定险要。' },
     // 🔴 [2026-09-18 主人定「据点必须二级 62+3 选 1」] 原「ASIA」只给一级、二级靠 region 推 → 归 VIETNAMESE：义安（Nghe An）：越南中部；AGENTS 归位原则「越南归东南亚」，一级随 VIETNAMESE = SEAS
-    { id: 'city_yian', name: '义安', factionId: 'daquyue', lat: 18.67, lng: 105.68, type: 'small_city', isPort: true, troops: 10000, region: 'VIETNAMESE', buildingStyle: 'VIETNAMESE', note: '[唐驩州至大越李陈后黎南界重镇乂安镇·蓝江流域砖土镇城与商港会统] 大越南疆经略占婆之军事行政重镇乂安（黎利蓝山起义曾移师茶麟乂安席卷全国，《大越史记全书》），后黎镇营治所与蓝江港埠连片常住逾1–1.5万，定小城。' },
+    { id: 'city_yian', name: '义安', factionId: 'dayue', lat: 18.67, lng: 105.68, type: 'small_city', isPort: true, troops: 10000, region: 'VIETNAMESE', buildingStyle: 'VIETNAMESE', note: '[唐驩州至大越李陈后黎南界重镇乂安镇·蓝江流域砖土镇城与商港会统] 大越南疆经略占婆之军事行政重镇乂安（黎利蓝山起义曾移师茶麟乂安席卷全国，《大越史记全书》），后黎镇营治所与蓝江港埠连片常住逾1–1.5万，定小城。' },
     { id: 'city_debuleidamo', name: '德布雷达莫', factionId: 'ethiopia', lat: 14.37, lng: 39.27, type: 'stockade', troops: 10000, region: 'AFRICA_CASTLE', buildingStyle: 'ETHIOPIANS', note: '[6世纪阿克苏姆加布雷·马斯卡尔王创修至16世纪抗阿达尔入侵王室避难所德布雷达莫·提格雷平顶砂岩绝壁孤峰修道院] 高悬百尺垂直绝壁、惟赖15米皮绳攀登而上之平顶山修道院（1530年代勒布纳·登格尔王室据峰顶避格拉尼大军，《埃塞俄比亚编年史》），非守道关门且崖顶仅住修士数百人无城墙，定城寨。' },
     { id: 'city_waka', name: '瓦卡', factionId: 'wulaertu', lat: 37.81, lng: 35.91, type: 'pass', troops: 10000, region: 'ARMENIANS', buildingStyle: 'ARMENIANS', note: '[11至13世纪奇里乞亚亚美尼亚鲁本王朝·陶鲁斯山巅玄武岩绝壁山堡] 鲁本王室发祥要塞瓦卡堡（Vahka），踞陶鲁斯峡谷绝顶筑巨石墙控奇里乞亚北通卡帕多细亚山道，托罗斯二世据此复国（《斯姆巴特编年史》），纯山道石塞且<1万，定险要。' },
     { id: 'city_debuleilibanuosi', name: '德布雷利巴诺斯', factionId: 'ethiopia', lat: 9.71, lng: 38.85, type: 'stockade', troops: 10000, region: 'ETHIOPIANS', buildingStyle: 'ETHIOPIANS', note: '[1284年圣特克莱·海马诺特创立之埃塞俄比亚正教会首席修道中心德布雷利巴诺斯·肖阿高原杰马峡谷石木修院聚落] 所罗门王朝精神支柱修道院（1531年遭阿达尔军焚毁后重建，Pankhurst考证），属山谷纯宗教修院村落无防卫城墙且常住修士佃民约2000–3000人<1万，定城寨（区域历史地理志及考古实录）。' },
-    { id: 'city_santaguan', name: '三塔关', factionId: 'konbaung', lat: 14.35, lng: 98.43, type: 'pass', troops: 10000, region: 'BURMESE', buildingStyle: 'BURMESE', note: '[东吁至贡榜缅泰战争期·他念他翁山脉砖石佛塔山口关隘] 扼下缅甸通暹罗桂河走廊唯一低平山口，16–18世纪莽应龙、雍笈牙与摩诃悉都屡由此关进兵阿瑜陀耶（《琉璃宫史》《大城王朝编年史》），带「关」字且史明为界山雄关，未成万人城，定险要。' },
+    { id: 'city_santaguan', name: '三塔关', factionId: 'konbaung', lat: 15.302, lng: 98.402, type: 'pass', troops: 10000, region: 'BURMESE', buildingStyle: 'BURMESE', note: '[东吁至贡榜缅泰战争期·他念他翁山脉砖石佛塔山口关隘] 扼下缅甸通暹罗桂河走廊唯一低平山口，16–18世纪莽应龙、雍笈牙与摩诃悉都屡由此关进兵阿瑜陀耶（《琉璃宫史》《大城王朝编年史》），带「关」字且史明为界山雄关，未成万人城，定险要。' },
     { id: 'city_danmaxi', name: '淡马锡', factionId: 'malacca', lat: 1.29, lng: 103.85, type: 'small_city', isPort: true, troops: 10000, region: 'MALAY', buildingStyle: 'MALAY', note: '[14世纪海峡古国单马锡（新加坡拉王国）·皇家山夯土石基防墙与新加坡河口港邑] 汪大渊《岛夷志略》亲历记龙牙门与单马锡，新加坡福康宁山与河岸考古发掘大量元代瓷器及《马来纪年》所载防墙护城河，Miksic（2013）据遗址范围测算14世纪城居约1万，刚及门槛定小城。' },
     { id: 'city_jinqi', name: '金奇', factionId: 'taimier', lat: 12.25, lng: 79.42, type: 'pass', troops: 10000, region: 'INDIA_IMPERIAL', buildingStyle: 'INDIA', note: '[16至17世纪毗奢耶那伽罗与马拉塔期·泰米尔三山连环花岗岩巨堡] 连接拉贾吉里等三座花岗岩孤峰筑13公里巨石高墙与深壕，1690–1698年马拉塔王拉贾拉姆凭金奇堡拒莫卧儿祖尔菲卡尔汗八年长围（萨卡尔《奥朗则布史》），纯山城巨塞且常住<1万，定险要。' },
     { id: 'city_damasikusi', name: '大马士革', factionId: 'womaya', lat: 33.5131, lng: 36.3094, type: 'medium_city', troops: 10000, region: 'ORIE', buildingStyle: 'ORIE', note: '[8世纪倭马亚哈里发国至马穆鲁克期·罗马地基巨石都城墙] 倭马亚王朝帝都期及阿尤布、马穆鲁克盛期，大马士革石墙与贴城萨利希亚关厢人口约10–15万（Chandler 750年表15万、1500年表10万），>10万定中城。' },
@@ -4113,7 +4113,7 @@ buildingStyle: 'TIBET', troops: 10000,
     // 🔴 [2026-09-18 主人定「据点必须二级 62+3 选 1（套城堡素材）」] 原「CEAS」只是一级母体、取不到 62 类 → 归 TURKS：曼格什拉克：里海东岸乌古斯—塞尔柱草原，归突厥 TURKS
     { id: 'city_mangshilake', name: '曼格什拉克', factionId: 'seljuq', lat: 44, lng: 52, type: 'stockade', troops: 10000, region: 'STEPPE_FEUDAL', buildingStyle: 'CENTRAL_ASIA', note: '[10至12世纪乌古斯与塞尔柱恰格里贝伊控扼里海东岸曼格什拉克半岛商船锚站（克孜勒卡拉）·荒漠海岸白垩土石商栈] 连接伏尔加河口萨克辛与花剌子模陆路之里海东岸半岛转运站（11世纪穆卡达西与雅库特记其设商栈堡寨），干旱荒漠半岛无淡水大城，常住商兵仅一二千人，定城寨。' },
     { id: 'city_kefu', name: '科孚', factionId: 'kelite', lat: 39.62, lng: 19.92, type: 'small_city', isPort: true, troops: 10000, region: 'ATHENIANS', buildingStyle: 'LATIN', note: '[古典科基拉名邦至1386至1700年威尼斯亚得里亚海门户首府·旧堡新堡与斯皮亚纳达巨石棱堡环墙] 修昔底德笔下海军强邦，威尼斯统治期筑全套圣米凯利式巨石海防棱堡城墙（1537与1716年两挫奥斯曼围攻），16–17世纪城墙内市民达1.5–2万（Miller《拉丁黎凡特》），>1万且具巨石墙，定小城。' },
-    { id: 'city_malta', name: '马耳他', factionId: 'maerta_qishi', lat: 35.9, lng: 14.44, type: 'pass', isPort: true, troops: 10000, region: 'LATIN_IMPERIAL', buildingStyle: 'LATIN', note: '[16世纪医院骑士团海防要塞期·大港比尔古与圣埃尔莫巨石棱堡群] 1530年医院骑士团入驻筑圣安杰洛、圣埃尔莫巨石星形海防棱堡扼中地中海咽喉，1565年大团长拉·瓦莱特率军民约9000人死守挫败奥斯曼四万军（巴尔比《马耳他大围攻日记》），要塞岛堡<1万，定险要。' },
+    { id: 'city_malta', name: '马耳他', factionId: 'maerta_qishi', lat: 35.9, lng: 14.44, type: 'pass', isPort: true, troops: 10000, region: 'LATIN_IMPERIAL', buildingStyle: 'SICILIANS', note: '[16世纪医院骑士团海防要塞期·大港比尔古与圣埃尔莫巨石棱堡群] 1530年医院骑士团入驻筑圣安杰洛、圣埃尔莫巨石星形海防棱堡扼中地中海咽喉，1565年大团长拉·瓦莱特率军民约9000人死守挫败奥斯曼四万军（巴尔比《马耳他大围攻日记》），要塞岛堡<1万，定险要。' },
     { id: 'city_gebenhagen', name: '哥本哈根', factionId: 'danmai', lat: 55.68, lng: 12.57, type: 'medium_city', isPort: true, troops: 10000, region: 'GERMANIC_CASTLE', buildingStyle: 'DANES', note: '[15至19世纪中叶丹麦王国首都·克里斯蒂安砖石星形棱堡环海都城] 丹麦王都哥本哈根1700年6.5万，1850年丹麦官方人口普查棱堡环墙内实测129,695人（约13.0万，Chandler 1850年表13万），>10万定中城。' },
     { id: 'city_jelling', name: '耶灵', factionId: 'danmai', lat: 55.756, lng: 9.42, type: 'stockade', troops: 10000, region: 'DANES', buildingStyle: 'DANES', note: '[10世纪丹麦老戈姆王与蓝牙哈拉尔一世王室祖陵圣地耶灵·日德兰双皇家巨土冢、卢恩大石碑与橡木立栅围院] 965年前后蓝牙哈拉尔立耶灵大石碑宣示统一丹麦归信基督，近年丹麦国家博物馆发掘确证外围1.4公里菱形橡木原木立栅围墙（UNESCO遗产），木栅不算墙且王庄常住仅数百人，定城寨（区域历史地理志及考古实录）。' },
     { id: 'city_hedeby', name: '海瑟比', factionId: 'danmai', lat: 54.487, lng: 9.565, type: 'stockade', isPort: true, troops: 10000, region: 'DANES', buildingStyle: 'DANES', note: '[808至1066年维京时代北欧最大地峡转运商埠海瑟比·施莱湾高10米半圆形夯土覆木栅城垣与木排街巷] 丹麦王戈德弗雷德迁商民所建、连结丹麦长城之24公顷半圆形高土堤木栅商镇（1050年哈拉尔·哈德拉达焚掠、1066年斯拉夫人彻底毁灭废弃），纯土垒木栅无石砖墙且常住峰值约1500–3000人（Hilberg海瑟比考古），定城寨（区域历史地理志及考古实录）。' },
@@ -4127,8 +4127,8 @@ buildingStyle: 'TIBET', troops: 10000,
     { id: 'city_tenochtitlan', name: '特诺奇提特兰', factionId: 'aztec', lat: 19.43, lng: -99.13, type: 'medium_city', troops: 10000, region: 'NORTHAM_IMPERIAL', buildingStyle: 'AMERICA', note: '[15世纪末至1519年阿兹特克帝国都城·湖心岛石筑堤道王都] 1519年西班牙征服前夕特诺奇提特兰与特拉特洛尔科连片人工岛建成区（约13.5平方公里）人口约20–25万（科尔特斯《书信集》及Calnek／Sanders考古人口学测算），<40万而>10万，定中城。' },
     { id: 'city_cusco', name: '库斯科', factionId: 'inca', lat: -13.52, lng: -71.97, type: 'medium_city', troops: 10000, region: 'ANDE', buildingStyle: 'INCA' , note: '[15世纪末至1532年印加帝国都城·萨克塞瓦曼巨石卫城与连片都邑] 帕查库特克至瓦伊纳卡帕克时期库斯科主城神庙宫区及托科卡奇等十二座贴邻连片居住坊（无外墙按连片建成区计），1534年桑乔·德·拉·奥斯目击记两万户约8–10万口（Bauer 2004《古代库斯科》），≥8万定中城。' },
 
-    { id: 'city_tikal', name: '蒂卡尔', factionId: 'maya', lat: 16.9462, lng: -89.6066, type: 'small_city', troops: 10000, region: 'MAYANS', buildingStyle: 'MAYANS', note: '[8世纪玛雅古典晚期穆图尔王国极盛都城·大广场石灰岩金字塔宫殿群与中心连片聚落] 玛雅低地霸主蒂卡尔（Yax Mutal），扣除远郊散居农带及土堤外围后，中心16平方公里连片石灰岩居住台院常住人口约1.5–2.5万（Haviland 2003蒂卡尔人口考古测算），>1万定小城（区域历史地理志及考古实录）。' },
-    { id: 'city_palenque', name: '帕伦克', factionId: 'maya', lat: 17.6703, lng: -92.0378, type: 'stockade', troops: 10000, region: 'MAYANS', buildingStyle: 'MAYANS', note: '[7世纪玛雅古典期巴加尔王国帕卡尔大帝都城拉卡姆哈（帕伦克）·恰帕斯雨林山麓石灰岩宫庙台地无墙王城] 铭文神庙与水道宫殿群所在地，据Barnhart（2001）全城测绘发掘报告，帕伦克无防御城墙、山坡高密度台地建筑约1,480座，折算7–8世纪极盛期常住人口约6000–8000人（不足1万整且9世纪彻底荒废），定城寨（区域历史地理志及考古实录）。' },
+    { id: 'city_tikal', name: '蒂卡尔', factionId: 'maya', lat: 17.222, lng: -89.624, type: 'small_city', troops: 10000, region: 'MAYANS', buildingStyle: 'MAYANS', note: '[8世纪玛雅古典晚期穆图尔王国极盛都城·大广场石灰岩金字塔宫殿群与中心连片聚落] 玛雅低地霸主蒂卡尔（Yax Mutal），扣除远郊散居农带及土堤外围后，中心16平方公里连片石灰岩居住台院常住人口约1.5–2.5万（Haviland 2003蒂卡尔人口考古测算），>1万定小城（区域历史地理志及考古实录）。' },
+    { id: 'city_palenque', name: '帕伦克', factionId: 'maya', lat: 17.484, lng: -92.046, type: 'stockade', troops: 10000, region: 'MAYANS', buildingStyle: 'MAYANS', note: '[7世纪玛雅古典期巴加尔王国帕卡尔大帝都城拉卡姆哈（帕伦克）·恰帕斯雨林山麓石灰岩宫庙台地无墙王城] 铭文神庙与水道宫殿群所在地，据Barnhart（2001）全城测绘发掘报告，帕伦克无防御城墙、山坡高密度台地建筑约1,480座，折算7–8世纪极盛期常住人口约6000–8000人（不足1万整且9世纪彻底荒废），定城寨（区域历史地理志及考古实录）。' },
     { id: 'city_tucapel', name: '图卡佩尔', factionId: 'mapuche', lat: -37.7, lng: -73.4, type: 'stockade', troops: 10000, region: 'MAPUCHE', buildingStyle: 'MAPUCHE', note: '[1553年十二月马普切领袖劳塔罗全歼西班牙征服者佩德罗·德·瓦尔迪维亚战场图卡佩尔·阿劳科海岸山脉原木土垒小堡] 瓦尔迪维亚始建三座前线原木泥土小砦之一，旋遭劳塔罗攻毁并诱歼西军全队（比瓦尔《智利编年史》），阿劳科战争中屡建屡焚之百人原木栅砦无居民城，定城寨。' },
     { id: 'city_bacata', name: '巴卡塔', factionId: 'muisca', lat: 4.71, lng: -74.07, type: 'small_city', troops: 10000, region: 'MUISCA', buildingStyle: 'MUISCA', note: '[15世纪末至1538年穆伊斯卡南部西帕最高王都·波哥大高原双重巨木栅宫垣与连片聚落] 穆伊斯卡南盟君主西帕（Zipa）首邑巴卡塔，1538年西班牙征服者克萨达《墓志纪略》记其木构大宫与平原中心连片屋舍上万座，折算中心建成区常住约2–3万（Broadbent考证），>1万定小城。' },
     { id: 'city_guanabara', name: '瓜纳巴拉', factionId: 'tupi', lat: -22.9, lng: -43.2, type: 'medium_city', isPort: true, troops: 10000, region: 'TUPI', buildingStyle: 'TUPI', note: '[1555至1567年塔莫约图皮盟军与法葡决战瓜纳巴拉湾（同址里约热内卢）·海湾石堡与山海连片王都] 性质锁定16世纪瓜纳巴拉湾图皮与法葡争夺据点；同址里约热内卢1763年升巴西首府、1808年迁驻葡萄牙王室、1822年为巴西帝国皇都，1849年市政普查主城建成堂区实居达18–20万（Chandler 1850年表18.6万），>10万定中城。' },
@@ -4194,7 +4194,7 @@ buildingStyle: 'TIBET', troops: 10000,
     { id: 'city_anulade', name: '阿努拉德', factionId: 'sengjialuo', lat: 8.3533, lng: 80.3956, type: 'medium_city', troops: 10000, region: 'INDIA', buildingStyle: 'INDIA', note: '[前1至公元4世纪僧伽罗圣都·砖石内城与寺院连片城区] 杜图伽摩尼光复后至公元1–4世纪阿努拉德普勒砖石王城及三大寺连片城区峰值约10–13万（《大史》Mahavamsa及Chandler／Bairoch公元100年表13万），>10万定中城。' },
     { id: 'city_jiale', name: '加勒', factionId: 'sengjialuo', lat: 6.05, lng: 80.21, type: 'small_city', isPort: true, troops: 10000, region: 'INDIA', buildingStyle: 'INDIA', note: '[15至17世纪科提王国主港与葡荷石城期·花岗岩珊瑚石环海棱堡城] 郑和立《布施锡兰山佛寺三语碑》之别罗里（加勒），1588年葡筑石墙、1663年荷扩建36公顷花岗岩珊瑚石环城墙（UNESCO遗产），城居约0.8–1.5万且具完整石墙，定小城。' },
     // 🔴 [2026-11-02 主人令「请添加这三个据点，然后把昇龙，阿瑜陀耶，麦加的港口属性取消，删除海路」]
-    { id: 'city_yuntun', name: '云屯', factionId: 'dayue', lat: 20.86, lng: 106.68, type: 'small_city', isPort: true, troops: 10000, region: 'VIETNAMESE', buildingStyle: 'VIETNAMESE', note: '[12至15世纪大越李陈二朝唯一法定海贸港·云屯海岛石岸连片商庄] 1149年李英宗设云屯庄为唯一外贸海港，1288年陈庆余于此截歼元军张文虎粮船（《大越史记全书》），陈朝盛期本港及连片商庄常住商民水手逾1–1.5万，定小城。' },
+    { id: 'city_yuntun', name: '云屯', factionId: 'dayue', lat: 21.072, lng: 107.424, type: 'small_city', isPort: true, troops: 10000, region: 'VIETNAMESE', buildingStyle: 'VIETNAMESE', note: '[12至15世纪大越李陈二朝唯一法定海贸港·云屯海岛石岸连片商庄] 1149年李英宗设云屯庄为唯一外贸海港，1288年陈庆余于此截歼元军张文虎粮船（《大越史记全书》），陈朝盛期本港及连片商庄常住商民水手逾1–1.5万，定小城。' },
     { id: 'city_tunwuli', name: '吞武里', factionId: 'siam', lat: 13.68, lng: 100.53, type: 'medium_city', isPort: true, troops: 10000, region: 'KHMER', buildingStyle: 'KHMER', note: '[阿瑜陀耶海防门户至吞武里王朝与拉达那哥欣（曼谷）王都·湄南河两岸红砖雉堞王城与水上连片坊市] 1767年郑信定都吞武里、1782年拉玛一世跨河营建曼谷砖石环城墙与运河坊市，至1850年两岸连片王都常住达16–20万（巴莱哥主教1854《暹罗国志》及Chandler 1850年表16万），>10万定中城。' },
     { id: 'city_jida', name: '吉达', factionId: 'maidina', lat: 21.49, lng: 39.19, type: 'small_city', isPort: true, troops: 10000, region: 'ORIE', buildingStyle: 'ORIE', note: '[7世纪设港至16世纪马穆鲁克奥斯曼海防期·珊瑚石砖环城墙朝觐主港] 646年哈里发奥斯曼定为麦加外港，1517年马穆鲁克将领侯赛因·库尔迪筑六门珊瑚石砖环城墙击退葡国苏亚雷斯舰队（伊本·伊亚斯《埃及编年史》），常住约1–1.5万且具石墙，定小城。' },
     // ── [2026-08-28] 奇观周边补据点（19座，对应原野外奇观）──
@@ -4279,7 +4279,7 @@ buildingStyle: 'TIBET', troops: 10000,
     { id: 'city_peiliang', name: '佩利昂', factionId: 'dasaleiti', lat: 40.7306, lng: 20.8625, type: 'small_city', troops: 10000, region: 'THRACIAN', buildingStyle: 'MACEDONIAN', note: '[前4世纪伊利里亚达萨雷提部设防首邑佩利昂·德沃尔河峡口干砌巨石山城垣] 前335年克莱图斯与格劳基亚斯据城抗亚历山大，阿里安I.5.5称佩利昂为全境最坚固之城，阿尔巴尼亚考古探明兹韦兹代一带伊利里亚巨石砌筑城垣，具石墙城郭，定小城。' },
     { id: 'city_peierge', name: '阿斯彭杜斯', factionId: 'aqimeinide', lat: 36.9389, lng: 31.1722, type: 'small_city', troops: 10000, region: 'GREEK', buildingStyle: 'GREECE', note: '[前5至前4世纪潘菲利亚富邦至罗马巨石剧场名城阿斯彭杜斯·欧里梅东河切石高台城墙] 前334年亚历山大课银五十塔兰特并派兵进驻其坚固高台石墙城（阿里安I.26–27），现存罗马巨石剧场、高架石水道与希腊化切石城门，古典至罗马盛期城居约1.5–2.5万，>1万定小城。' },
     { id: 'city_baihaliye', name: '拜哈里耶', factionId: 'aiji', lat: 28.35, lng: 28.86, type: 'stockade', troops: 10000, region: 'EGYPT', buildingStyle: 'ORIE', stockadeShape: 'rect', stockadeFence: 'FENCE', note: '[古埃及第26王朝神庙商站与罗马「小绿洲」驻点拜哈里耶·西部沙漠椰枣葡萄酒绿洲泥砖村聚] 撒哈拉西部沙漠绿洲链北站（发掘第26王朝总督杰德孔苏伊乌夫安赫墓与亚历山大泥砖小庙），罗马置小队辅兵戍泉，绿洲散村泥砖墙且总常住仅数千人<1万，定城寨（区域历史地理志及考古实录）。' },
-    { id: 'city_kuida', name: '奎达', factionId: 'dulan_d', lat: 30.58, lng: 67.01, type: 'stockade', troops: 10000, region: 'PASHTUN', buildingStyle: 'PERSIAN', note: '[萨珊至19世纪中叶卡拉特汗国北境沙尔科特（奎达）·波兰山口北端夯土泥砖小堡聚落] 古称沙尔（Shal），1839年第一次英阿战争英军途经时记为高土丘上泥砖夯土小堡与三四百户泥屋集镇（Masson 1842亲历实录；1876年英军大要塞晚于1850年不采），常住约3000–4000人<1万且非石砖城，定城寨（区域历史地理志及考古实录）。' },
+    { id: 'city_kuida', name: '奎达', factionId: 'dulan_d', lat: 30.196, lng: 67.017, type: 'stockade', troops: 10000, region: 'PASHTUN', buildingStyle: 'PERSIAN', note: '[萨珊至19世纪中叶卡拉特汗国北境沙尔科特（奎达）·波兰山口北端夯土泥砖小堡聚落] 古称沙尔（Shal），1839年第一次英阿战争英军途经时记为高土丘上泥砖夯土小堡与三四百户泥屋集镇（Masson 1842亲历实录；1876年英军大要塞晚于1850年不采），常住约3000–4000人<1万且非石砖城，定城寨（区域历史地理志及考古实录）。' },
     { id: 'city_zhalange', name: '扎兰格', factionId: 'xisi', lat: 30.96, lng: 61.86, type: 'small_city', troops: 10000, region: 'PERSIAN', buildingStyle: 'PERSIAN', note: '[9世纪萨法尔王朝开国首都扎兰格（锡斯坦首府）·烧砖泥砖双重深壕五门大城] 铜匠雅库布·伊本·莱斯861年自扎兰格起兵建立萨法尔王朝，10世纪伊斯塔赫里《道路与王国志》详记内外两城周数里、引赫尔曼德河入壕、巴扎绵延，帖木儿毁城前盛期城居约3–5万，>1万定小城。' },
     { id: 'city_teerbate', name: '特尔巴特', factionId: 'dulan_d', lat: 26.00, lng: 63.05, type: 'stockade', troops: 10000, region: 'PERSIAN', buildingStyle: 'PERSIAN', note: '[阿契美尼德马卡行省至中世纪莫克兰内陆首邑凯奇（特尔巴特）·凯奇河谷坎儿井枣椰林泥砖土堡聚落] 马可·波罗与伊本·白图泰所记莫克兰（吉德罗西亚）内陆凯奇河谷绿洲集镇，山丘立泥砖米里小土堡（Miri Kalat）而镇无石砖环墙，干旱绿洲常住约4000–7000人<1万，定城寨。' },
     // 🔴 [2026-10-25 主人令「全面修复」印度据点文化] 奥拉＝欣戈尔河口（莫克兰，判不出→最近同风格据点卡拉奇）→ PURU；原标 INDIA
@@ -4327,7 +4327,7 @@ buildingStyle: 'TIBET', troops: 10000,
     { id: 'city_atacama', name: '阿塔卡马', factionId: 'inca', lat: -22.91, lng: -68.20, type: 'pass', troops: 10000, region: 'AMERICA', buildingStyle: 'INCA', note: '[12至16世纪阿塔卡梅尼奥与印加南道期·基托尔红石普卡拉山堡] 筑基托尔（Pukará de Quitor）多层红石干砌山坡堡垣控阿塔卡马沙漠绿洲与印加南征孔道，1540年巴尔迪维亚率西军仰攻夺取此石堡（比瓦尔《智利王国编年史》），石堡要塞且常住<1万，定险要。；🔴 [2026-11-11 补标] 【建筑风格代理】阿塔卡梅尼奥石堡Pukara，取最近INCA' },
     { id: 'city_nicaragua', name: '尼加拉瓜', factionId: 'xibanya', lat: 11.44, lng: -85.83, type: 'stockade', isPort: true, troops: 10000, region: 'AMERICA', buildingStyle: 'SPANISH', note: '[16至17世纪西属尼加拉瓜格拉纳达港镇·尼加拉瓜湖畔土坯木屋无墙市镇] 1524年科尔多瓦建格拉纳达镇，旧注所谓逾万系混入全辖区农村印第安村社（违反城居红线）；16–17世纪本镇无城墙（1665–1685年屡遭海盗徒步焚掠），城居仅约3000–5000人，定城寨（区域历史地理志及考古实录）。' },
     { id: 'city_mendoza', name: '门多萨', factionId: 'xibanya', lat: -32.89, lng: -68.84, type: 'stockade', troops: 10000, region: 'AMERICA', buildingStyle: 'SPANISH', note: '[16至17世纪西属库约山麓首府·乌斯帕亚塔道口生土泥砖无墙小邑] 1561年建镇控安第斯山东麓通道，17世纪全镇仅数十西班牙市民户合印第安劳役约2000–3000人，生土泥砖民居无石砖城垣，定城寨（区域历史地理志及考古实录）。' },
-    { id: 'city_saopaulo', name: '圣保罗', factionId: 'putaoya', lat: -23.35, lng: -46.85, type: 'small_city', troops: 10000, region: 'AMERICA', buildingStyle: 'PORTUGUESE', note: '[葡属巴西内陆旗队大本营至1822年佩德罗一世高呼独立名城圣保罗·皮拉廷加高原学院城邑] 1711年升格城市（Cidade）、1822年伊皮兰加宣告巴西独立、1827年创圣保罗法学院，至1850年主城堂区常住人口约1.4–1.5万（Morse《圣保罗城市史》），>1万定小城。' },
+    { id: 'city_saopaulo', name: '圣保罗', factionId: 'putaoya', lat: -23.55, lng: -46.63, type: 'small_city', troops: 10000, region: 'AMERICA', buildingStyle: 'PORTUGUESE', note: '[葡属巴西内陆旗队大本营至1822年佩德罗一世高呼独立名城圣保罗·皮拉廷加高原学院城邑] 1711年升格城市（Cidade）、1822年伊皮兰加宣告巴西独立、1827年创圣保罗法学院，至1850年主城堂区常住人口约1.4–1.5万（Morse《圣保罗城市史》），>1万定小城。' },
     { id: 'city_sanaa', name: '萨那', factionId: 'ayoubu', lat: 15.35, lng: 44.21, type: 'medium_city', troops: 10000, region: 'ORIE', buildingStyle: 'ORIE', note: '[希木叶尔古都至阿尤布拉苏里德期·石基生土高楼城垣] 也门高原千年首邑萨那（古姆丹宫故地），阿尤布至拉苏里德及宰德派伊玛目盛期城墙与比尔阿扎卜城区峰值约8–10万（哈姆达尼《阿拉伯半岛志》及Serjeant《萨那：阿拉伯伊斯兰城市》），≥8万定中城。' },
     // 🔴 [2026-11-03 主人批准超长海路增补中转岛屿据点]
     { id: 'city_nanmadol', name: '南马都尔', factionId: 'bolinixiya', lat: 6.84, lng: 158.33, type: 'stockade', isPort: true, troops: 10000, region: 'AMERICA', buildingStyle: 'MALAY', note: '[12至17世纪波纳佩绍德雷尔王朝·珊瑚礁人工岛玄武岩柱祭仪王廷] 以玄武岩六棱石柱垒筑92座人工礁岛平台（UNESCO遗产），实为无外郭城墙之海上贵族祭司礼仪居所，常住仅约500–1000人（Ayres波纳佩考古测算）<1万，定城寨。；🔴 [2026-11-11 补标] 【建筑风格代理】波纳佩玄武岩水上巨石城，取最近南岛MALAY（区域历史地理志及考古实录）' },
@@ -4368,7 +4368,7 @@ buildingStyle: 'TIBET', troops: 10000,
     { id: 'city_kushimoto', name: '串本', factionId: 'toyotomi', lat: 33.47, lng: 135.78, type: 'stockade', isPort: true, troops: 10000, region: 'JAPAN_IMPERIAL', buildingStyle: 'JAPAN', note: '[战国末熊野水军潮岬锚泊港·纪伊南端无墙候风渔港聚落] 熊野水军首领堀内氏善辖下绕行纪伊潮岬候风良港串本浦（《纪伊续风土记》），无城郭石垣且江户前期渔商人口仅约2000–3000人<1万，定城寨。' },
 
     { id: 'city_rhandeia', name: '兰德亚', factionId: 'armenia_arsacid', lat: 38.69, lng: 39.93, type: 'stockade', troops: 10000, region: 'ARMENIANS', buildingStyle: 'ARMENIANS', note: '[公元62年罗帕战争阿尔萨尼亚斯河岸·罗马军团临时冬营] 塔西佗《编年史》XV.10–15载罗马将领派图斯于阿尔萨尼亚斯河岸筑临时行军冬营遭帕提亚王沃洛吉斯一世合围，名不带关隘堡戍且无常设关墙、人口<1万，定城寨。' },
-    { id: 'city_tigranocerta', name: '提格拉诺塞塔', factionId: 'armenia_arsacid', lat: 38.14, lng: 41.0, type: 'medium_city', troops: 10000, region: 'ARMENIANS', buildingStyle: 'ARMENIANS', note: '[前1世纪亚美尼亚帝国·巨石高墙都城] 前77年提格拉尼二世迁希腊与卡帕多西亚居民约30万营建南都（普鲁塔克《卢库鲁斯传》26、阿庇安《米特拉达梯战争史》84），城居峰值逾10万，定中城。' },
+    { id: 'city_tigranocerta', name: '提格拉诺塞塔', factionId: 'armenia_artaxiad', lat: 38.14, lng: 41.0, type: 'medium_city', troops: 10000, region: 'ARMENIANS', buildingStyle: 'ARMENIANS', note: '[前1世纪亚美尼亚帝国·巨石高墙都城] 前77年提格拉尼二世迁希腊与卡帕多西亚居民约30万营建南都（普鲁塔克《卢库鲁斯传》26、阿庇安《米特拉达梯战争史》84），城居峰值逾10万，定中城。' },
     { id: 'city_sunzhong', name: '损中', factionId: 'shule', lat: 39.58, lng: 75.39, type: 'stockade', troops: 10000, region: 'WESTERN_FEUDAL', buildingStyle: 'WESTERN', note: '[东汉西域·夯土军屯小城] 《后汉书·班超传》载疏勒西境损中城，葱岭东麓军屯小邑，城居不足5000且为夯土墙，定城寨。' },
     { id: 'city_lugidunum', name: '卢吉杜努姆', factionId: 'lugii', lat: 51.21, lng: 16.16, type: 'stockade', troops: 10000, region: 'POLES', buildingStyle: 'POLES', note: '[公元1至2世纪日耳曼尼亚卢吉部联盟·奥得河支流木栅土垒部族聚落] 托勒密《地理志》II.11所载日耳曼东部卢吉人聚落（琥珀之路节点），为早期原木栅栏与土垒部族寨聚，查无人口数字且无石砖墙，定城寨。' },
     { id: 'city_marisia', name: '马里西亚', factionId: 'gepids', lat: 46.18, lng: 21.31, type: 'stockade', troops: 10000, region: 'GOTHS', buildingStyle: 'GOTHS', note: '[3至5世纪哥特与革皮德争霸期·穆列什河流域部族木栅营寨] 约达尼斯《哥特史》22载马里西亚河畔革皮德与哥特部族聚居营寨，属迁徙期木构村寨无石砖城垣且人口<1万，定城寨。' },

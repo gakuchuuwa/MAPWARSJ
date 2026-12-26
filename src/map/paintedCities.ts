@@ -4,13 +4,12 @@
  *     放在 `public/SUCAI_CITY/`，每座分两层：地面层铺在河水下面，建筑层压在河水上面——
  *     城底下透出河水是主人定的效果，保留。
  *   - 清单 `paintedCitiesManifest.generated.ts` 由 `tools/topdown-cities/plan-jobs.mts` 生成，不要手改。
- *   - 光的方向画死在图里，所以这些图**不能左右镜像**；同文化据点靠不同的变体区分。
- *   - 险要（关隘）谷口两头都有关墙，朝向对准穿过它的战略陆路（分 4 档）。
+ *   - 光的方向画死在图里，所以这些图**不能左右镜像**；大城按据点编号和当年选图，其他同文化据点靠不同的变体区分。
+ *   - 险要（关隘）谷口两头都有关墙，朝向分 8 档，名关按史书和真实地形点名、其余顺着穿过它的陆路；一面临水的那侧不画石山（`PAINTED_PASS_LOOK`，出图时算好）。
  *   - 只管战略地图。战术战场守方城池仍用 DE 的建筑栈（`TerritorySystem.buildCityStackInnerHtml`）。
  */
 import { CITIES_V2 } from '../data/cities_v2';
-import { VECTOR_ROAD_DATA } from '../data/VectorRoadData';
-import { PAINTED_CITY_DIM, PAINTED_CITY_ERA, PAINTED_CITY_SHEETS } from '../data/paintedCitiesManifest.generated';
+import { PAINTED_BIG_CITIES, PAINTED_CITY_DIM, PAINTED_CITY_ERA, PAINTED_CITY_SHEETS, PAINTED_PASS_LOOK } from '../data/paintedCitiesManifest.generated';
 import { getWonderGateYear } from '../data/wonderFoundedYears';
 import type { CityType } from '../types/core';
 
@@ -19,10 +18,10 @@ const STORAGE_KEY = 'mapwar.paintedCities.enabled';
 const LETTER: Record<CityType, string> = { big_city: 'b', medium_city: 'm', small_city: 's', stockade: 'c', pass: 'p' };
 /** 缺某一档城级的图时，按样子最接近的次序往下找 */
 const FALLBACK: Record<CityType, CityType[]> = {
-    big_city: ['big_city', 'medium_city', 'small_city', 'stockade'],
-    medium_city: ['medium_city', 'big_city', 'small_city', 'stockade'],
-    small_city: ['small_city', 'medium_city', 'stockade', 'big_city'],
-    stockade: ['stockade', 'small_city', 'medium_city', 'big_city'],
+    big_city: ['medium_city', 'small_city', 'stockade'],
+    medium_city: ['medium_city', 'small_city', 'stockade'],
+    small_city: ['small_city', 'medium_city', 'stockade'],
+    stockade: ['stockade', 'small_city', 'medium_city'],
     pass: ['pass', 'stockade', 'small_city', 'medium_city'],
 };
 
@@ -74,50 +73,21 @@ function variantOf(id: string): number {
     return variantById.get(id) ?? [...id].reduce((s, ch) => (s * 31 + ch.charCodeAt(0)) >>> 0, 7) % 4;
 }
 
-const AXIS_REACH = 60;
-const axisCache = new Map<string, number>();
-/**
- * 险要的谷道走向，0＝东西、1＝西北—东南、2＝南北、3＝东北—西南。
- * 取附近陆路离开关口的方向（两条以上挑最接近一条直线的两条），没有路就南北向。只读道路数据。
- */
-export function paintedPassAxis(id: string, lat: number, lng: number): number {
-    const hit = axisCache.get(id); if (hit !== undefined) return hit;
-    const [cx, cy] = toPx(lat, lng), angles: number[] = [], dLng = AXIS_REACH / 131072 * 360 * 1.2;
-    for (const f of VECTOR_ROAD_DATA.features) {
-        const pts = f.geometry.coordinates;
-        const ends = [pts[0], pts[pts.length - 1]];
-        if (!ends.some(p => Math.abs(p[0] - lng) < dLng && Math.abs(p[1] - lat) < dLng) && !pts.some(p => Math.abs(p[0] - lng) < dLng * .2 && Math.abs(p[1] - lat) < dLng * .2)) continue;
-        const px = pts.map(p => { const q = toPx(p[1], p[0]); return [q[0] - cx, q[1] - cy] as [number, number]; });
-        let near = 0; for (let i = 1; i < px.length; i++) if (Math.hypot(...px[i]) < Math.hypot(...px[near])) near = i;
-        if (Math.hypot(...px[near]) > 22) continue;
-        for (const step of [-1, 1]) { // 从最近点往两头走，走出约一座关的范围，取那时的方向
-            let i = near; while (i + step >= 0 && i + step < px.length && Math.hypot(px[i][0] - px[near][0], px[i][1] - px[near][1]) < AXIS_REACH) i += step;
-            const dx = px[i][0] - px[near][0], dy = px[i][1] - px[near][1]; if (Math.hypot(dx, dy) > 12) angles.push(Math.atan2(dy, dx));
-        }
+/** 只看当年实际城级。大城绑定不会随改名而改变的据点编号，降级后仍按原文化取图。 */
+function pickSheet(c: PaintedCitySource, year: number | null): { type: CityType; key: string } | null {
+    const city = c.type === 'big_city' && PAINTED_BIG_CITIES[c.id];
+    if (city) {
+        const { peak, periods } = city;
+        const key = year === null || !periods.length ? peak : (periods.find(([from]) => from <= year) ?? periods[periods.length - 1])[1];
+        return { type: c.type, key };
     }
-    let axis = Math.PI / 2;
-    if (angles.length === 1) axis = angles[0];
-    else if (angles.length > 1) {
-        let best = Infinity;
-        for (let i = 0; i < angles.length; i++) for (let j = i + 1; j < angles.length; j++) {
-            let d = Math.abs(angles[i] - angles[j]) % (2 * Math.PI); if (d > Math.PI) d = 2 * Math.PI - d;
-            if (Math.PI - d >= best) continue; best = Math.PI - d;
-            axis = Math.atan2(Math.sin(angles[i]) - Math.sin(angles[j]), Math.cos(angles[i]) - Math.cos(angles[j]));
-        }
-    }
-    const q = ((Math.round(axis / (Math.PI / 4)) % 4) + 4) % 4;
-    axisCache.set(id, q); return q;
-}
-
-/** 选图：返回 [文化, 城级, 时代字母, 变体或朝向]；没有这个文化的图时返回 null */
-function pickSheet(c: PaintedCitySource, year: number | null): { culture: string; type: CityType; era: 'e' | 'l'; n: number } | null {
     const culture = c.buildingStyle ?? '', sheets = PAINTED_CITY_SHEETS[culture]; if (!sheets) return null;
     const turn = PAINTED_CITY_ERA[culture], era = turn !== undefined && year !== null && year < turn ? 'e' : 'l';
     for (const type of FALLBACK[c.type] ?? FALLBACK.small_city) {
         const have = sheets[`${LETTER[type]}${era}`]; if (!have?.length) continue;
-        if (type !== 'pass') return { culture, type, era, n: have[variantOf(c.id) % have.length] };
-        const ax = paintedPassAxis(c.id, c.lat, c.lng); // 没画那一档朝向（主人后来改了路）就用最近的一档
-        return { culture, type, era, n: [...have].sort((a, b) => Math.min((a - ax + 4) % 4, (ax - a + 4) % 4) - Math.min((b - ax + 4) % 4, (ax - b + 4) % 4))[0] };
+        const look = PAINTED_PASS_LOOK[c.id]; // 新加的险要还没重跑出图脚本时，先借本文化现成的一张
+        const n = type === 'pass' ? (have.includes(look) ? look : have[0]) : have[variantOf(c.id) % have.length];
+        return { type, key: `${culture}_${LETTER[type]}${era}${n}` };
     }
     return null;
 }
@@ -125,23 +95,24 @@ function pickSheet(c: PaintedCitySource, year: number | null): { culture: string
 /** 样貌签名；关掉开关或没有图时为空串 */
 export function paintedCityKey(c: PaintedCitySource): string {
     if (!enabled) return '';
-    const s = pickSheet(c, getWonderGateYear());
-    return s ? `${s.culture}_${LETTER[s.type]}${s.era}${s.n}` : '';
+    return pickSheet(c, getWonderGateYear())?.key ?? '';
 }
 
 /** 一座据点的两层图；没有图时返回 null（调用方退回 DE 建筑栈） */
 export function paintedCityLook(c: PaintedCitySource): PaintedCityLook | null {
     if (!enabled) return null;
     const s = pickSheet(c, getWonderGateYear()); if (!s) return null;
-    const key = `${s.culture}_${LETTER[s.type]}${s.era}${s.n}`, d = PAINTED_CITY_DIM[LETTER[s.type]];
+    const { key } = s, d = PAINTED_CITY_DIM[LETTER[s.type]];
     // 0×0 的定位点就是城心；图按城心对齐，攻城、停驻时整摞绕城心放大
     const img = (layer: 'g' | 'b') => `<div class="painted-city" style="position:relative;width:0;height:0;"><img class="painted-city-img" src="${PAINTED_CITY_DIR}/${key}_${layer}.webp" alt="" draggable="false" style="position:absolute;left:${-d.w / 2}px;top:${-d.cy}px;width:${d.w}px;height:${d.h}px;max-width:none;pointer-events:none;"></div>`;
     return { key, groundHtml: img('g'), buildingHtml: img('b'), flagBaseUp: d.flag, southEdge: d.south, span: d.span };
 }
 
-/** 这一年已经换成后期样貌的文化个数；跨年时变了，据点层就要重画一遍 */
+// periods 倒序，末项是初始画面。跨过改样年份时沿用据点层已有的签名检查。
+const changeYears = [...Object.values(PAINTED_CITY_ERA),
+    ...Object.values(PAINTED_BIG_CITIES).flatMap(c => c.periods.slice(0, -1).map(([year]) => year))];
 export function paintedEraStage(year: number | null): number {
-    return year === null ? -1 : Object.values(PAINTED_CITY_ERA).filter(y => y <= year).length;
+    return year === null ? -1 : changeYears.filter(y => y <= year).length;
 }
 
 /** 离某个坐标最近的据点用的建筑文化（战场上的攻城砦没有自己的文化，跟着当地走） */

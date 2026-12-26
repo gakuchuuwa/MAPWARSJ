@@ -366,6 +366,18 @@
             "cityId": "city_helate_city",
             "category": "只是附近城",
             "reason": "2026-12-18 CC：卑路斯败死于巴德吉斯一带（嚈哒守方取胜），赫拉特只是邻近挂点；年代表 484 次年归嚈哒。"
+        },
+        {
+            "eventId": "evt_1541",
+            "cityId": "city_qishan",
+            "category": "收场无本场易手",
+            "reason": "2026-12-26 CC：903年凤翔解围，李茂贞交还唐昭宗，凤翔仍归岐，至924年方归后唐（《新五代史·李茂贞传》）"
+        },
+        {
+            "eventId": "evt_1549",
+            "cityId": "city_xingqing",
+            "category": "收场无本场易手",
+            "reason": "2026-12-26 CC：909年刘知俊胜于鄜坊一带，庆州一带未入梁，仍归岐"
         }
     ]
 }

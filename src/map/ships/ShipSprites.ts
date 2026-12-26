@@ -3,7 +3,7 @@
  * 没画好之前返回 null（通常不到一秒）；图占的内存有上限，久不露面的先丢。
  */
 import { HEADINGS, type ShipBake, type ShipBakeJob } from '../../naval/fleet/ShipBaker';
-import { STRATEGIC_ARMY_SCALE } from '../strategicSpriteScale';
+import { STRATEGIC_SHIP_SCALE } from '../strategicSpriteScale';
 
 /** 画面纵向压到几成：跟海战、手绘山河据点同一个俯角 */
 export const GROUND_Y = .74;
@@ -62,7 +62,7 @@ export function shipSprite(ship: string, legion: string, hex: string | null, met
     if (!e) {
         const w = open();
         if (!w || broken) return null;
-        const ppm = shipPixels(meters, STRATEGIC_ARMY_SCALE) * SHARP / meters, job: ShipBakeJob = { ship, legion, color: hex ? cloth(hex) : null, ppm };
+        const ppm = shipPixels(meters, STRATEGIC_SHIP_SCALE) * SHARP / meters, job: ShipBakeJob = { ship, legion, color: hex ? cloth(hex) : null, ppm };
         store.set(key, e = { sprite: null, bytes: 0, seen: now, ppm });
         w.postMessage({ key, job });
     }

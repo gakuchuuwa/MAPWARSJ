@@ -37,6 +37,8 @@
     "tournament:siege-route-check": "npx tsx --import ./tools/sim-preload.mjs tools/check-tournament-siege-route.mts",
     "tournament:sally-check": "npx tsx --import ./tools/sim-preload.mjs tools/check-tournament-sally.mts",
     "battle:look-check": "npx tsx --import ./tools/sim-preload.mjs tools/check-battle-look.mts",
+    "regroup:check": "npx tsx --import ./tools/sim-preload.mjs tools/check-regroup.mts",
+    "battle:animals": "npx tsx --import ./tools/sim-preload.mjs tools/check-battle-animals.mts",
     "tournament:camera-check": "npx tsx --import ./tools/sim-preload.mjs tools/check-tournament-camera.mts",
     "legion:editor-audit": "npx tsx --import ./tools/sim-preload.mjs scratch/audit_legion_editor_vs_game.mts",
     "legion:unit-coverage": "npx tsx --import ./tools/sim-preload.mjs scratch/audit_unit_coverage_all.mts",

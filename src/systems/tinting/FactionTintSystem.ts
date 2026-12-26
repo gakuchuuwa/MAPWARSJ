@@ -7,6 +7,7 @@
  */
 
 import type { FactionManager } from '../../core/FactionManager';
+import { paintColorOf } from '../../data/AwayColors';
 import { isBlankRebelFaction } from '../../data/RebelFaction';
 
 /**
@@ -72,10 +73,8 @@ export class FactionTintSystem {
     public static getTintColor(factionId: string): TintColor | null {
         if (!factionId || isNoTintFaction(factionId)) return null;
 
-        const fm = this.resolveFactionManager();
-        if (!fm) return null;
-
-        const hex = fm.getFactionColor(factionId);
+        const hex = this.getTintHex(factionId);
+        if (!hex) return null;
         if (this.hexCache.get(factionId) !== hex) {
             this.cacheTintForFaction(factionId, hex);
         }
@@ -85,6 +84,8 @@ export class FactionTintSystem {
     /** 当前势力色 HEX（供精灵缓存键） */
     public static getTintHex(factionId: string): string | null {
         if (!factionId || isNoTintFaction(factionId)) return null;
+        const away = paintColorOf(factionId);   // 晋级赛撞色换的客场色
+        if (away) return away;
         const fm = this.resolveFactionManager();
         return fm ? fm.getFactionColor(factionId) : null;
     }

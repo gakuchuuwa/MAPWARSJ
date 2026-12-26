@@ -944,7 +944,7 @@ const DUCK = {
 
 
 
-    // 🔴 [2026-11-20 主人定] 陆战 land_contact / 海战 naval_battle_loop：播报重叠时压到 0.35（不停轨）
+    // 播报期间，战略和战术战场声、六计音效一起让位，持续播放。
     battleAmbienceUnderSpeech: 0.35,
     // 晋级赛音乐只小幅起伏，较长的解说空档才把旋律带回来。
     bgmInCommentary: 0.62,
@@ -966,15 +966,7 @@ const DUCK = {
 
 
 
-/** 3 播报（大）：三层里最高的一层，比音效 0.70 高 +3.1dB、比音乐 0.60 高 +4.4dB。
-
-
-
-
-
-
-
- *  靠这个音量差压住另外两层，不再需要动态闪避。 */
+/** 播报跟随主音量，音乐和战场声各按 DUCK 调整。 */
 
 
 
@@ -3361,6 +3353,8 @@ const BGM_REGION_GAIN: Record<string, number> = {
     huaxia_theme: 0.394,   // -12.9 LUFS · 华夏主旋律
     huaxia_charge: 0.525,  // -15.4 LUFS · 华夏冲锋
     huaxia_battle: 0.457,  // -14.2 LUFS · 华夏战斗
+    hellenic_epic: 0.646,  // -17.2 LUFS · 希腊史诗
+    hellenic_theme: 0.638, // -17.1 LUFS · 希腊主旋律
 
 
 
@@ -5546,6 +5540,8 @@ export class AudioManager {
 
 
     private speechDucking = false;
+    /** 没经过晋级赛语音总线的声音也要即时跟随主音量。 */
+    private adjustDirectSpeech?: (volume: number) => void;
     /** 进入晋级赛签表时启用，离开时释放。 */
     private commentaryMix: TournamentAudio | null = null;
     /** 战事两段播报进行中（含念完后 1.5 秒延迟），背景音乐压到 DUCK.bgmUnderSpeech */
@@ -5820,7 +5816,7 @@ export class AudioManager {
 
 
 
-    /** 每个音频元素正在进行的音量渐变（setInterval id）；再次调整时先撤销旧渐变 */
+    /** 渐变原定的结束时间和收尾动作，静音时也要释放正在淡出的旧曲。 */
 
 
 
@@ -5828,9 +5824,9 @@ export class AudioManager {
 
 
 
-    private volumeRamps = new Map<HTMLAudioElement, ReturnType<typeof setInterval>>();
-    /** 各渐变预定走完的时刻 */
-    private volumeRampEnds = new WeakMap<HTMLAudioElement, number>();
+    private volumeRamps = new Map<HTMLAudioElement, {
+        timer: ReturnType<typeof setInterval>; end: number; onDone?: () => void;
+    }>();
 
 
 
@@ -6372,7 +6368,7 @@ export class AudioManager {
         const def = SOUND_DEFINITIONS[key];
         if (audio && def && !audio.paused) {
             // 正在淡入或解说后缓升的，按原来剩下的时间走完，不被这次缩放催快
-            const left = (this.volumeRampEnds.get(audio) ?? 0) - now;
+            const left = (this.volumeRamps.get(audio)?.end ?? 0) - now;
             this.setVolume(audio, this.resolveVolume(def, key), Math.max(durationMs, left));
         }
     }
@@ -7470,6 +7466,14 @@ export class AudioManager {
 
 
             audio.volume = fadeInMs > 0 ? 0 : targetVol;
+            // 新计开声时收掉上一计的长尾，保留新计的起音。刷新混音时也不能把旧声拉回来。
+            if (key.startsWith('skill_')) {
+                for (const [previous, entry] of this.activeOneShots) {
+                    if (!entry.key.startsWith('skill_') || !entry.volumeScale) continue;
+                    entry.volumeScale = 0;
+                    this.setVolume(previous, 0, FADE.duck);
+                }
+            }
             // 两句之间的新一发也从当前渐变进度接入，防止齐射中间突然冒出一声满音量。
             const releaseAt = this.commentaryMix?.releaseAt;
             if (!fadeInMs && definition.category === 'battle' && releaseAt !== undefined
@@ -8602,10 +8606,7 @@ export class AudioManager {
 
 
         this.settings.enabled = enabled;
-        if (this.commentaryMix) {
-            if (enabled && this.unlocked) this.commentaryMix.unlock(this.settings.masterVolume);
-            if (!enabled) this.stopOneShots();
-        }
+        if (enabled && this.unlocked) this.commentaryMix?.unlock(this.settings.masterVolume);
 
 
 
@@ -8614,6 +8615,7 @@ export class AudioManager {
 
 
         if (!enabled) {
+            this.stopOneShots();
 
 
 
@@ -8630,6 +8632,7 @@ export class AudioManager {
 
 
             this.stopBgm();
+            this.silenceVolumeRamps();
 
 
 
@@ -8783,6 +8786,8 @@ export class AudioManager {
 
         this.settings.masterVolume = clamp01(volume);
         this.commentaryMix?.setMasterVolume(this.settings.masterVolume);
+        this.adjustDirectSpeech?.(this.getSpeechVolume());
+        if (this.settings.masterVolume === 0) this.silenceVolumeRamps();
 
 
 
@@ -8921,9 +8926,16 @@ export class AudioManager {
         if (!this.speechDucking) this.refreshLoopVolumes(FADE.commentaryRelease);
     }
 
-    public prepareSpeechAudio(audio: HTMLAudioElement | SpeechSynthesisUtterance): (() => void) | undefined {
-        audio.volume = this.commentaryMix ? this.getSpeechVolume() : Math.max(0.05, this.getSpeechVolume());
-        if (audio instanceof HTMLAudioElement) return this.commentaryMix?.connect(audio, 'voice');
+    public prepareSpeechAudio(audio: HTMLAudioElement | SpeechSynthesisUtterance, muteNative?: () => void): (() => void) | undefined {
+        audio.volume = this.getSpeechVolume();
+        const release = audio instanceof HTMLAudioElement ? this.commentaryMix?.connect(audio, 'voice') : undefined;
+        // 已连总线时由 GainNode 调节，避免再给音频元素乘一次主音量。
+        this.adjustDirectSpeech = release ? undefined : volume => {
+            const wasAudible = audio.volume > 0;
+            audio.volume = volume;
+            if (wasAudible && volume === 0) muteNative?.();
+        };
+        return release;
     }
 
     /** 播报开始/结束：开始时压低音效 + 音乐，结束恢复（优先级闪避） */
@@ -8951,6 +8963,7 @@ export class AudioManager {
 
 
         this.speechDucking = active;
+        if (!active) this.adjustDirectSpeech = undefined;
 
 
 
@@ -9224,7 +9237,7 @@ export class AudioManager {
 
 
         const file = this.currentBgmSrc.split('/').pop() ?? this.currentBgmSrc;
-        const gain = this.bgmGain(folder);
+        const gain = BGM_REGION_GAIN[folder];
 
 
 
@@ -10168,7 +10181,7 @@ export class AudioManager {
 
 
 
-        const fadeOutMs = isBattleAmbience ? FADE.battleLoopOut : FADE.loop;
+        const fadeOutMs = !this.settings.enabled ? 0 : isBattleAmbience ? FADE.battleLoopOut : FADE.loop;
 
 
 
@@ -11718,13 +11731,6 @@ export class AudioManager {
         );
     }
 
-    private bgmGain(folder: string): number | undefined {
-        // 两首希腊曲未入旧表，直播单独按实测 -17.2 / -17.1 LUFS 补至同池的 -21 LUFS。
-        if (this.commentaryMix && folder === 'hellenic_epic') return 0.646;
-        if (this.commentaryMix && folder === 'hellenic_theme') return 0.638;
-        return BGM_REGION_GAIN[folder];
-    }
-
     /** 播放某文化区/势力夹 BGM；单曲不循环，放完在全部有效曲目中洗牌轮播。
 
 
@@ -11989,7 +11995,7 @@ export class AudioManager {
 
 
 
-            const regionGain = this.bgmGain(folder) ?? 1.0;
+            const regionGain = BGM_REGION_GAIN[folder] ?? 1.0;
 
 
 
@@ -12679,7 +12685,7 @@ export class AudioManager {
 
 
 
-                const regionGain = this.bgmGain(this.currentBgmFolder) ?? 1.0;
+                const regionGain = BGM_REGION_GAIN[this.currentBgmFolder] ?? 1.0;
 
 
 
@@ -13008,39 +13014,7 @@ export class AudioManager {
 
 
 
-        const existing = this.volumeRamps.get(audio);
-
-
-
-
-
-
-
-        if (existing !== undefined) {
-
-
-
-
-
-
-
-            clearInterval(existing);
-
-
-
-
-
-
-
-            this.volumeRamps.delete(audio);
-
-
-
-
-
-
-
-        }
+        this.cancelVolumeRamp(audio);
 
 
 
@@ -13110,15 +13084,13 @@ export class AudioManager {
             const eased = p * p * (3 - 2 * p); // smoothstep
             audio.volume = clamp01(start + (clamped - start) * eased);
             if (p >= 1) {
-                clearInterval(id);
-                this.volumeRamps.delete(audio);
+                this.cancelVolumeRamp(audio);
                 audio.volume = clamped;
                 onDone?.();
             }
         };
         const id = setInterval(update, 25);
-        this.volumeRamps.set(audio, id);
-        this.volumeRampEnds.set(audio, t0 + durationMs);
+        this.volumeRamps.set(audio, { timer: id, end: t0 + durationMs, onDone });
         if (startedAt !== undefined) update();
 
 
@@ -13175,7 +13147,7 @@ export class AudioManager {
 
 
 
-            clearInterval(existing);
+            clearInterval(existing.timer);
 
 
 
@@ -13215,6 +13187,15 @@ export class AudioManager {
 
 
 
+    /** 旧曲和退场循环已离开当前播放列表，主音量归零时须一并静音并执行其暂停、释放操作。 */
+    private silenceVolumeRamps(): void {
+        for (const [audio, ramp] of this.volumeRamps) {
+            this.cancelVolumeRamp(audio);
+            audio.volume = 0;
+            ramp.onDone?.();
+        }
+    }
+
     private resolveVolume(definition: SoundDefinition, key?: SoundKey): number {
 
 
@@ -13243,8 +13224,7 @@ export class AudioManager {
 
 
             const base = clamp01(this.getSpeechVolume() * 0.70 * loopScale);
-            if (this.speechDucking) return clamp01(base * DUCK.battleAmbienceUnderSpeech);
-            return base;
+            return base * this.duckFactor(definition.category, key);
 
 
 
@@ -13262,10 +13242,8 @@ export class AudioManager {
 
         if (!this.commentaryMix && key && key.startsWith('skill_')) {
 
-            // 🔴 [2026-11-22 败战计先降 ×0.85；2026-11-25 主人令降低敌战计并按推荐将其余四计统一微降]
-            //    战术六计释放音效原与播报 1:1（×1.0）且不走 speechDucking，容易与战术播报抢话；
-            //    现六计统一温和下调一档至 ×0.85（约 -1.4 dB），略让步于人声播报。后续若单计需再调可在此前加特判。
-            return clamp01(this.getSpeechVolume() * 0.85);
+            // 保持六计原来的基准音量，播报期间再让位。
+            return clamp01(this.getSpeechVolume() * 0.85 * this.duckFactor(definition.category, key));
 
         }
 
@@ -13523,7 +13501,8 @@ export class AudioManager {
 
 
 
-        if ((key === 'land_contact' || key === 'naval_battle_loop') && this.speechDucking) return DUCK.battleAmbienceUnderSpeech;
+        if (this.speechDucking && (key === 'land_contact' || key === 'battle_loop'
+            || key === 'naval_battle_loop' || key?.startsWith('skill_'))) return DUCK.battleAmbienceUnderSpeech;
         if (key && key.startsWith('weather_') && this.speechDucking) return DUCK.weatherUnderSpeech;
 
 
@@ -13613,7 +13592,7 @@ export class AudioManager {
 
 
 
-            const regionGain = this.bgmGain(this.currentBgmFolder) ?? 1.0;
+            const regionGain = BGM_REGION_GAIN[this.currentBgmFolder] ?? 1.0;
 
 
 

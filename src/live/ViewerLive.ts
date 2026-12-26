@@ -70,8 +70,6 @@ const STALE_BATTLE_CHAT_GRACE_MS = 2000;
 
 /** 同一观众语音提示最小间隔（防刷屏口令把语音队列塞满） */
 const VIEWER_VOICE_NOTICE_GAP_MS = 2500;
-/** 隔这么久再说话也当新来的（弹「怎么玩」卡） */
-const NEWCOMER_GAP_MS = 30 * 60_000;
 
 const TRAD_TO_SIMP: Record<string, string> = {
     勝: '胜', 敵: '敌', 並: '并', 併: '并', 敗: '败', 戰: '战', 選: '选', 號: '号',
@@ -469,8 +467,6 @@ export class ViewerLive {
     private orders = new Map<string, OrderAcct>();
     private lastChatEarnAt = new Map<string, number>();
     private lastVoiceNoticeAt = new Map<string, number>();
-    /** 🔴 [2026-11-09 主人令「做点名语音」] 本场（这次打开游戏页起）已点过名的观众：每人只在第一次参战时念一次 */
-    private greetedThisSession = new Set<string>();
     private wallets = new Map<string, { name: string; cents: number }>();
     private handled = new Set<string>();
     private commandSeq = 0;
@@ -545,8 +541,6 @@ export class ViewerLive {
     private subTotal = 0;
     private viewers = 0;
     private lastPresencePayAt = Date.now();
-    /** 有新观众进来（在线人数涨了 / 有人本场第一次说话）；面板挂「怎么玩」卡 */
-    public onNewcomer: (() => void) | null = null;
     public onLedgerChange: ((ledger: ViewerLedger) => void) | null = null;
     /** 这一页是不是唯一记账页（由 YouTubeOfficialBridge 接上）；在场发分只在记账页做 */
     public isAccountingPage: () => boolean = () => true;
@@ -614,10 +608,7 @@ export class ViewerLive {
         let word = normalizeCommand(text);
         const isNewViewer = !this.orders.has(id);
         const acc = this.acct(id, name);
-        const prevSeen = acc.seen;
         acc.seen = now;
-        // 本场第一次说话（或隔了半小时回来）＝新来的人 → 画面弹「怎么玩」
-        if (!prevSeen || now - prevSeen > NEWCOMER_GAP_MS) this.onNewcomer?.();
         // 送分在口令之前：新来的人第一句就押注也够分；老观众每满 1 分钟发言参与再 +1 分
         this.welcome(id, name, acc, isNewViewer);
         const lastChatEarn = this.lastChatEarnAt.get(id) ?? 0;
@@ -679,7 +670,6 @@ export class ViewerLive {
             const choice: '1' | '2' = /^(?:投|选)?\s*(?:1|乱)/.test(word) ? '1' : '2';
             this.setViewerCampChoice(id, choice);
             const repLabel = this.campLabel(choice);
-            this.greetFirstJoin(id, name, choice);
             this.notifyViewerVoice(id, `${name}，已成为${repLabel}`);
             return this.note(`${name} 已成为【${repLabel}】（投一次以后都是）`);
         }
@@ -814,10 +804,7 @@ export class ViewerLive {
     public onViewers(n: number): void {
         if (!Number.isFinite(n) || n < 0) return;
         const total = Math.floor(n);
-        const prevViewers = this.viewers;
         this.viewers = total;
-        // 在线人数涨了＝有人进来 → 画面弹「怎么玩」（首次读数只记底，不弹）
-        if (this.viewerPeak >= 0 && total > prevViewers) this.onNewcomer?.();
         if (this.viewerPeak < 0) {
             this.viewerPeak = total;
             this.viewerPeakMilestone = viewerPeakMilestone(total);
@@ -1119,20 +1106,8 @@ export class ViewerLive {
         };
     }
 
-    /**
-     * 🔴 [2026-11-09 主人令「做点名语音」] 观众本场第一次参战（押注、选阵营、出兵）时，晓晓念一句他的名字。
-     *    只念第一次，之后照旧只走底栏文字；排在技能播报队列里，不与战况播报叠在一起。
-     */
-    private greetFirstJoin(uid: string, name: string, choice: '1' | '2'): void {
-        if (this.greetedThisSession.has(uid)) return;
-        this.greetedThisSession.add(uid);
-        const camp = this.campLabel(choice);
-        const join = this.teams ? '助阵' : '加入';
-        speechAnnouncer.announceViewerNotice(`欢迎${name}${join}${camp}`);
-    }
-
     private notifyViewerVoice(uid: string, text: string, force = false): void {
-        // 仅保留战略地图高价值竞价成交感谢语音（改名/选将/高阶竞价成交），日常口令回执、报错、查分、排队全部只走底栏文字，不播女声
+        // 仅保留战略地图高价值竞价成交感谢语音（改名/选将/高阶竞价成交），日常口令回执、报错、查分、排队全部只走底栏文字，不念
         if (!text.startsWith('感谢') && !text.startsWith('天子诏书达成')) return;
         const now = Date.now();
         if (!force) {
@@ -2600,7 +2575,6 @@ export class ViewerLive {
         const when = !battle ? '开战就上阵' : ahead ? `前面还有 ${ahead} 队，依次上阵` : '即刻上阵';
         this.troops.push({ uid: id, viewer: name, side, deployed: false, kills: 0 });
         this.recordCmd(eventId, id, name, 'troop', team, 1, pubMs, now, 'queued');
-        this.greetFirstJoin(id, name, choice);
         return this.tellTroop(`${name} 领兵五百助${team}，${when}，还剩 ${this.tokensLeft(id)} 个兵符`);
     }
 
@@ -2711,7 +2685,6 @@ export class ViewerLive {
         this.bets.set(id, list);
         this.betStakes[side === 'att' ? 0 : side === 'def' ? 1 : 2] += amount;
         this.recordCmd(eventId, id, name, 'bet', `${sideName}${amount}`, amount, pubMs, now, 'queued');
-        if (side !== 'draw') this.greetFirstJoin(id, name, side === 'att' ? '1' : '2');
         this.save();
         this.note(`${name} 押【${sideName}】${amount} 积分（余 ${a.n} 分）`);
         return `${name} 押【${sideName}】${amount} 积分，余 ${a.n} 分`;

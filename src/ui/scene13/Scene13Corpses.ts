@@ -222,7 +222,7 @@ function bakeCorpse(this: Scene13WarLayer, c: WarCorpse): boolean {
 
     let pair = Scene13WarLayer.corpseBakeStampCache.get(img);
     if (!pair) {
-        pair = [undefined, undefined];
+        pair = [undefined, undefined, undefined];
         Scene13WarLayer.corpseBakeStampCache.set(img, pair);
     }
     const slotIdx = inWater ? 1 : 0;
@@ -237,6 +237,15 @@ function bakeCorpse(this: Scene13WarLayer, c: WarCorpse): boolean {
             : 'brightness(80%) contrast(95%)';
         sctx.drawImage(img, (dieN - 1) * srcW, 0, srcW, srcH, 0, 0, srcW, srcH);
         pair[slotIdx] = stamp;
+    }
+    // 刚倒下时的原色，过一会儿才暗成上面那张
+    let fresh = pair[2];
+    if (!fresh) {
+        fresh = document.createElement('canvas');
+        fresh.width = srcW;
+        fresh.height = srcH;
+        fresh.getContext('2d')!.drawImage(img, (dieN - 1) * srcW, 0, srcW, srcH, 0, 0, srcW, srcH);
+        pair[2] = fresh;
     }
 
     const gx = c.x - (this.worldCX - TAC_MAP_HALF_W);
@@ -260,6 +269,6 @@ function bakeCorpse(this: Scene13WarLayer, c: WarCorpse): boolean {
         dh = px;
     }
 
-    this.corpseGround.add({ stamp, x: dx, y: dy, w: dw, h: dh, footX: gx, footY: gy, water: inWater, born: this.corpseGround.clock - c.t });
+    this.corpseGround.add({ stamp, fresh, x: dx, y: dy, w: dw, h: dh, footX: gx, footY: gy, water: inWater, born: this.corpseGround.clock - c.t });
     return true;
 }

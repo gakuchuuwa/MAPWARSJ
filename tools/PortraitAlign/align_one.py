@@ -1,35 +1,20 @@
 """
-单张立绘自动对齐三件套：给一张图，算出应该用的 scale / offsetY / offsetX。
-供 tuner 的「自动对齐」按钮调用（vite 中间件 spawn 本脚本）。
+单张立绘的头部和腰部测量：给一张图，量出眼睛、下巴、胯部的高低（左右不测）。只读，不写任何数据。
+供 F2「对齐头部」按钮调用（tools/portrait-api.ts 的 /api/portrait-head-measure 启动本脚本）。
+缩放和位移怎么算，只在 src/config/portraitAutoFit.ts 的 computePortraitHeadAlign 一处。
+
+🔴 2026-12-26 主人：只许一张一张来，不许做成全库批量。
 
 用法:
     python align_one.py <图片绝对路径>
-输出（stdout 一行 JSON）:
-    {"ok":true,"scale":1.12,"offsetX":0,"offsetY":-12,"metric":"head","headH":0.31,"eyeY":0.257,"score":0.93}
+输出（stdout 一行 JSON，坐标都是占图宽、图高的比例）:
+    {"ok":true,"eyeY":0.257,"faceH":0.11,"waistY":0.77,"waistScore":0.74,"bottomY":1.0}
     {"ok":false,"reason":"未检测到人脸"}
 
-【scale 判据 = 含盔头高（2026-08-03 主人定稿：要的是"头一样大"，冠/盔/头巾都算头）】
-  scale = TARGET_HEAD / 头高
-    · 头高 = 头顶(窄窗爬升，见 robust_head_height 注释) → 下巴(眼嘴外推)
-    · TARGET_HEAD = 0.31105 = 手调 400 样本「scale × 头高」中位（400/400 检测成功）
-    · 自动 scale 中位 1.024（≈手调中位 1.000）；5~95% 0.80~1.31，约 26% 会被钳制压回
-      [0.85,1.21] 边界（钳制带是主人手调舒适区，超界图对齐精度让位于"不吓人"）
-    · 头/脸比正常带 2.1~3.3（中位 2.67）
-  按脸高兜底（metric="face"）：无 alpha 通道 / 剪影异常 / 头脸比出 [1.5, 4.5] 时退回
-    · TARGET_FACE = 0.11676 = 手调 1165 条「scale × 脸高」中位
-  ⚠ 为什么不用脸做主判据：脸一致 ≠ 头一致。实测按脸对齐后，铁盔(头/脸比3.0)与
-    头巾(2.1)两人屏幕头高差 38%（BASHU_01 vs ba_bamanzi），主人一眼看穿。
-
-【offsetY = -512 × (眼睛Y - 0.2344)】
-    · 5 折交叉验证误差中位 1.9px，87.3% ≤5px，98.3% ≤10px
-    · 512 = 立绘图高 1024 的一半；0.2344 ≈ 配置眼线 PORTRAIT_GUIDE_PREVIEW_EYE_LINE_Y = 0.23
-    · 已知残差：公式未乘 scale（缩放锚点在眼线），scale 偏离 1 远时有几 px 系统误差，待重拟合
-【offsetX = 0（不自动）】
-    · 全库仅 13.4% 图手调过横向，线性拟合误差中位 6.3px —— 弱，交给手动
-
-旧结论「scale 不可自动」作废（2026-08-03 判定标准修正）：
-  之前 400 张留一法测的是「能否猜中你手调的那个数」（命中率 44~46%）；
-  但目标是「头一样大」—— 按度量归一化在定义上就把 CV 压到 0。
+模型（都在 models/）:
+    face_detection_yunet_2023mar.onnx     眼、嘴
+    rtmpose_m_halpe26_256x192.onnx        胯部。53MB，不进 git；丢了从这里下载，解压出 end2end.onnx 改名：
+    https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/onnx_sdk/rtmpose-m_simcc-body7_pt-body7-halpe26_700e-256x192-4d3e73dd_20230605.zip
 """
 import json
 import os
@@ -42,127 +27,70 @@ import cv2
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from detect import detect_face   # noqa: E402
 
-TARGET_HEAD = 0.31105          # 目标含盔头高（窄窗度量；400 手调样本 median(scale×头高)，自动中位 1.024≈手调 1.000）
-TARGET_FACE = 0.11676          # 兜底目标脸高（眼→下巴）
-RATIO_MIN, RATIO_MAX = 1.5, 4.5  # 头/脸比可信带（窄窗样本 0.5~99.5 分位 1.98~3.72 的放宽界）
-COEF_A = -512.0                # offsetY 系数
-EYE_LINE = 0.2344              # 目标眼睛线
-SANE_ABS_MAX = 240             # offsetY 合理范围（训练集 p90 = 5.8px 的保守界）
-# scale 钳制：只缩不放——上限 1.0，A 永远不放大任何头。
-# ⚠ 血训一：曾按"头一样大"硬算 → 小头图被放大到 1.5+（如 WEST_ASIA_50 头高 0.21 → scale 1.55）。
-# ⚠ 血训二：上限收到 1.21 仍被嫌"头变大"；收到 1.10，主人调好的图点 A 还是会被抬到 1.10，
-#    第三次被骂"你把头部搞那么大干什么"。
-# ⚠ 定论（2026-08-03 主人拍板）：主人三轮反馈全部是"头变大"，从没嫌过头小；
-#    他自己 400 条手调里"需要放大 1.1~1.2 的图"中位也只给 1.04——从不放大。
-#    所以 A 的语义定死为【只缩不放】：大头收到 TARGET_HEAD，小头/正常头保持原样。
-#    代价：小头图不会被拉平到目标（本来就是主人自己的取舍），两图并排小头略小属预期。
-SCALE_MIN, SCALE_MAX = 0.85, 1.0
+POSE_MODEL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "models", "rtmpose_m_halpe26_256x192.onnx")
+PELVIS = 19                       # Halpe26 关键点序号
+POSE_W, POSE_H = 192, 256
+POSE_PAD = 1.1                    # 四周留一点边，贴边的身体认得更准
 
 
-def robust_head_height(path, r):
-    """含盔头高：alpha 剪影头顶 → 下巴。测不了返回 None（交给脸高兜底）。
-
-    头顶算法 = 窄窗 + 眼行爬升 + 真空隙即停（2026-08-03 第三版）：
-      · 窄窗：只看【脸框正上方的列】(bx~bx+bw)。⚠ 血训：旧宽窗(脸宽±45%)会把
-        抬武器的手臂圈进来，手臂把"帽顶→武器杆→图顶"桥接成连续宽区，
-        baishui_yanghuai 的头顶被测到 y=0.000、headH 虚高 38% → 该图被缩小、
-        与同夹对比"右边头明显大"。窄窗里帽子和武器杆之间有真空隙(0%行)，爬升自然停。
-      · 主爬升：从眼睛行向上，实区(该行不透明宽 ≥50% 脸宽)连续爬 —— 脸→额→帽体，
-        到帽顶圆弧收窄处停。
-      · 吞圆顶：继续向上吞 ≥15% 脸宽的连续行（帽结/盔顶圆弧），但高度封顶
-        0.35×脸高 —— 万一武器贴着帽顶没有空隙，损害也被封顶，不会再冲到图顶。
-      · 旧版"1.2×脸高距离限制"废除：脸框大时限制线出图等于没有（正是本次漏网原因）。
-    """
-    img = cv2.imdecode(np.fromfile(path, np.uint8), cv2.IMREAD_UNCHANGED)
-    if img is None or img.ndim != 3 or img.shape[2] != 4:
-        return None
+def body_points(img):
+    """RTMPose 人体关键点，返回 26 行 (x, y, 置信度)，x、y 占图宽、图高的比例。"""
+    import onnxruntime as ort
     H, W = img.shape[:2]
-    alpha = img[:, :, 3]
-    bx, by, bw, bh = r["box"]
-    x0 = int(max(0, bx * W))
-    x1 = int(min(W, (bx + bw) * W))
-    fw = x1 - x0
-    if fw < 8:
-        return None
-    op = (alpha[:, x0:x1] > 16).sum(axis=1)
-
-    eye = float(np.array(r["eye_mid"])[1])
-    mouth = float((np.array(r["mouthR"])[1] + np.array(r["mouthL"])[1]) / 2)
-    eye_chin = 1.8 * (mouth - eye)
-    eye_row = int(eye * H)
-    if not (0 <= eye_row < H) or eye_chin <= 1e-4:
-        return None
-
-    # 主爬升：实区（≥50% 脸宽）连续向上
-    row = eye_row
-    while row - 1 >= 0 and op[row - 1] >= 0.5 * fw:
-        row -= 1
-    solid_top = row
-    # 吞圆顶：≥15% 脸宽且连续，高度封顶 0.35×脸高（独立缨饰/贴帽武器不吞）
-    cap_rows = int(0.35 * eye_chin * H)
-    while row - 1 >= 0 and solid_top - row < cap_rows and op[row - 1] >= 0.15 * fw:
-        row -= 1
-    top_y = row / H
-
-    chin = mouth + (mouth - eye) * 0.8
-    if chin <= top_y:
-        return None
-    return float(chin - top_y)
+    alpha = img[:, :, 3:4].astype(np.float32) / 255.0
+    rgb = (img[:, :, :3].astype(np.float32) * alpha + 128.0 * (1 - alpha))
+    s = POSE_H / (max(H, W * POSE_H / POSE_W) * POSE_PAD)
+    tx, ty = POSE_W / 2 - W / 2 * s, POSE_H / 2 - H / 2 * s
+    x = cv2.warpAffine(rgb, np.array([[s, 0, tx], [0, s, ty]], np.float32), (POSE_W, POSE_H),
+                       flags=cv2.INTER_AREA, borderValue=(128, 128, 128))[:, :, ::-1]
+    x = (x - [123.675, 116.28, 103.53]) / [58.395, 57.12, 57.375]
+    sess = ort.InferenceSession(POSE_MODEL, providers=["CPUExecutionProvider"])
+    px, py = sess.run(None, {sess.get_inputs()[0].name: x.transpose(2, 0, 1)[None].astype(np.float32)})
+    # 输出是横、竖两条概率曲线，精度为半个像素
+    return np.stack([
+        (px[0].argmax(1) / 2 - tx) / s / W,
+        (py[0].argmax(1) / 2 - ty) / s / H,
+        np.minimum(px[0].max(1), py[0].max(1)),
+    ], axis=1)
 
 
-def align(path):
+def measure(path):
     if not os.path.exists(path):
         return {"ok": False, "reason": "文件不存在"}
-    try:
-        r = detect_face(path)
-    except Exception as e:                      # noqa: BLE001
-        return {"ok": False, "reason": f"检测异常: {e}"}
+    if not os.path.exists(POSE_MODEL):
+        return {"ok": False, "reason": "缺少人体识别模型，下载地址见 align_one.py 开头"}
+    img = cv2.imdecode(np.fromfile(path, np.uint8), cv2.IMREAD_UNCHANGED)
+    if img is None or img.ndim != 3 or img.shape[2] != 4:
+        return {"ok": False, "reason": "图片没有透明底"}
+    r = detect_face(path)
     if r is None:
         return {"ok": False, "reason": "未检测到人脸"}
 
-    eye_mid = r["eye_mid"]
-    mouth_mid = ((r["mouthR"][0] + r["mouthL"][0]) / 2, (r["mouthR"][1] + r["mouthL"][1]) / 2)
-    eye_y = float(eye_mid[1])
+    eye_y = float(r["eye_mid"][1])
+    mouth_y = float((r["mouthR"][1] + r["mouthL"][1]) / 2)
     # 眼→下巴 = 1.8 × 眼→嘴（嘴下方 0.8 倍"眼→嘴"距离外推下巴，见 metric_head.py）
-    eye_chin = 1.8 * float(mouth_mid[1] - eye_mid[1])
-    if eye_chin <= 1e-4:
+    face_h = 1.8 * (mouth_y - eye_y)
+    if face_h <= 1e-4:
         return {"ok": False, "reason": "眼嘴距离异常，无法度量"}
 
-    # 主判据：含盔头高；剪影测不了或头/脸比离谱 → 按脸高兜底
-    head_h = robust_head_height(path, r)
-    metric = "head"
-    if head_h is not None and RATIO_MIN <= head_h / eye_chin <= RATIO_MAX:
-        scale = TARGET_HEAD / head_h
-    else:
-        metric = "face"
-        scale = TARGET_FACE / eye_chin
-    # 钳制到主人手调习惯范围（0.85~1.21）：超出压回边界，不返回失败。
-    # ⚠ 血训：曾直接返回"请手动调整"→ 点 A 无反应；曾用 [0.5,2.0] → 小头图放大到 1.5+ 头变大。
-    scale = min(SCALE_MAX, max(SCALE_MIN, scale))
-
-    # offsetY：眼睛拉到眼线（已验证）
-    offset_y = COEF_A * (eye_y - EYE_LINE)
-    if abs(offset_y) > SANE_ABS_MAX:
-        return {"ok": False, "reason": f"算出的垂直偏移 {offset_y:.0f} 超出合理范围，请手动调整"}
-
+    kp = body_points(img)
+    rows = np.where((img[:, :, 3] > 40).sum(axis=1) >= 3)[0]
     return {
         "ok": True,
-        "scale": round(scale, 4),
-        "offsetX": 0,
-        "offsetY": int(round(offset_y)),
-        "metric": metric,
-        "headH": round(head_h, 4) if head_h is not None else None,
-        "eyeChin": round(eye_chin, 4),
-        "eyeY": round(eye_y, 4),
-        "score": round(float(r["score"]), 3),
+        "eyeY": round(eye_y, 5),
+        "faceH": round(face_h, 5),
+        "waistY": round(float(kp[PELVIS, 1]), 5),
+        "waistScore": round(float(kp[PELVIS, 2]), 3),
+        "bottomY": round(float(rows[-1] + 1) / img.shape[0], 5),
     }
 
 
 def main():
+    # 输出只用 ASCII 转义：Windows 管道默认不是 UTF-8，直接写中文会乱码
     if len(sys.argv) < 2:
-        print(json.dumps({"ok": False, "reason": "缺少图片路径"}, ensure_ascii=False))
+        print(json.dumps({"ok": False, "reason": "缺少图片路径"}))
         return
-    print(json.dumps(align(sys.argv[1]), ensure_ascii=False))
+    print(json.dumps(measure(sys.argv[1])))
 
 
 if __name__ == "__main__":

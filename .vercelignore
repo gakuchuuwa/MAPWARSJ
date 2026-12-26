@@ -148,3 +148,5 @@ work
 artifacts
 乱斗游戏
 
+# F2 对齐头部用的人体识别模型（53MB，只在本机用；下载地址见 tools/PortraitAlign/align_one.py）
+tools/PortraitAlign/models/rtmpose_m_halpe26_256x192.onnx

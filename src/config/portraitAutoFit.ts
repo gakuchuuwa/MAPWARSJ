@@ -1,10 +1,9 @@
 /**
- * 立绘校正辅助：读 PNG 不透明包围盒，只算 offset（**不改 scale**）。
+ * F2 立绘校正的两个单张功能。只算当前这一张，不做批量（2026-12-26 主人令）。
  *
- * 半身像裁切点不一（腰/大腿/膝），**不做底缘对齐**，也不按轮廓高度自动缩放。
- * 居中：轮廓中心 → 画框中心（眼线/胸线仍为 transform-origin，供手动 [ ] 缩放）。
- *
- * 供 CombatUI F2「居中本张」与 portrait-tuner「批量居中」共用。
+ * · 对齐头部：眼睛、下巴、腰对准星横线，只算 scale 与 offsetY，左右不动。
+ * · 居中本张：轮廓中心 → 画框中心，只算 offset，**不改 scale**。
+ *   半身像裁切点不一（腰/大腿/膝），**不做底缘对齐**，也不按轮廓高度自动缩放。
  */
 
 import {
@@ -163,9 +162,83 @@ export function computePortraitCenterAlign(
     };
 }
 
-/** @deprecated 旧版按轮廓高度缩放 + 底对齐；半身像裁切不一，请用 computePortraitCenterAlign */
-export function computePortraitAutoFit(bbox: OpaqueBBox, eyeLineY = 0.24): PortraitAutoFitResult {
-    return computePortraitCenterAlign(bbox, { keepScale: 1, eyeLineY });
+/** 单张头部和腰部测量结果（tools/PortraitAlign/align_one.py），坐标都是占图宽、图高的比例 */
+export interface PortraitHeadMeasure {
+    eyeY: number;
+    /** 眼→下巴 */
+    faceH: number;
+    /** 胯部高度，对紫色腰线 */
+    waistY: number;
+    /** 胯部识别把握 0～1 */
+    waistScore: number;
+    /** 人物最低一行 */
+    bottomY: number;
+}
+
+export interface PortraitHeadAlignResult {
+    scale: number;
+    offsetY: number;
+    /** 没能完全对上的地方，给主人看，据此决定要不要手动补 */
+    notes: string[];
+}
+
+// 落点取主人手调过的立绘的中位数（2026-12-26 量 520 张），与 F2 准星的横线一致
+const HEAD_EYE_Y = 0.2335;
+const HEAD_CHIN_Y = 0.3475;
+const HEAD_WAIST_Y = 0.80;
+/** 下巴和腰不能同时对上时，缩放偏向腰的比重 */
+const HEAD_WAIST_WEIGHT = 0.7;
+/** 低于这个把握就当作没认出腰，只按下巴算 */
+const HEAD_WAIST_MIN_SCORE = 0.45;
+const HEAD_SCALE_MIN = 0.75;
+const HEAD_SCALE_MAX = 1.35;
+
+/**
+ * 对齐头部：测量值 → scale / offsetY。结果只由图本身决定，与当前调到哪里无关。
+ * 眼睛对蓝线，大小由「眼到下巴」「眼到腰」两段折中。
+ * 左右不算、不动（2026-12-26 主人：「左右先不要识别了」）；人物前倾是姿势，不旋转图片。
+ */
+export function computePortraitHeadAlign(
+    m: PortraitHeadMeasure,
+    options: PortraitAlignOptions = {},
+): PortraitHeadAlignResult {
+    const anchorY = options.eyeLineY ?? PORTRAIT_GUIDE_DEFAULT_EYE_LINE_Y;
+    const layoutH = options.layoutHeight ?? PORTRAIT_IMG_DESIGN_HEIGHT;
+    const notes: string[] = [];
+
+    const byChin = (HEAD_CHIN_Y - HEAD_EYE_Y) / m.faceH;
+    const waistSpan = m.waistY - m.eyeY;
+    const hasWaist = m.waistScore >= HEAD_WAIST_MIN_SCORE && waistSpan > m.faceH;
+    let raw = byChin;
+    if (hasWaist) {
+        const byWaist = (HEAD_WAIST_Y - HEAD_EYE_Y) / waistSpan;
+        raw = byChin ** (1 - HEAD_WAIST_WEIGHT) * byWaist ** HEAD_WAIST_WEIGHT;
+    } else {
+        notes.push('腰没认出来，只对了头');
+    }
+    const scale = round2(clamp(raw, HEAD_SCALE_MIN, HEAD_SCALE_MAX));
+
+    // 与 applyPortraitAdjustToElement 同一套：以锚点缩放，再平移
+    const offsetY = clamp(Math.round(layoutH * (HEAD_EYE_Y - anchorY - scale * (m.eyeY - anchorY))), OFFSET_MIN, OFFSET_MAX);
+
+    const shownY = (y: number): number => layoutH * (anchorY + scale * (y - anchorY)) + offsetY;
+    const waistMiss = Math.round(shownY(m.waistY) - layoutH * HEAD_WAIST_Y);
+    if (hasWaist && Math.abs(waistMiss) > 12) notes.push(`腰比紫线${waistMiss > 0 ? '低' : '高'} ${Math.abs(waistMiss)}`);
+    const gap = Math.round(layoutH - shownY(m.bottomY));
+    if (gap > 40) notes.push(`底部空出 ${gap}`);
+
+    return { scale, offsetY, notes };
+}
+
+/** 对齐头部：请本机服务测这一张，再算 scale / offsetY。测不出来就抛出原因 */
+export async function alignPortraitHeadFromUrl(
+    url: string,
+    options: PortraitAlignOptions = {},
+): Promise<PortraitHeadAlignResult> {
+    const res = await fetch(`/api/portrait-head-measure?path=${encodeURIComponent(url)}`);
+    const m = await res.json().catch(() => null) as (PortraitHeadMeasure & { ok: boolean; reason?: string }) | null;
+    if (!m?.ok) throw new Error(m?.reason || `测量服务没有响应（${res.status}）`);
+    return computePortraitHeadAlign(m, options);
 }
 
 export function loadPortraitImage(url: string): Promise<HTMLImageElement> {
@@ -195,13 +268,4 @@ export async function alignPortraitCenterFromUrl(
     } catch {
         return null;
     }
-}
-
-/** @deprecated 请用 alignPortraitCenterFromUrl；保留别名以免旧 import 报错 */
-export async function autoFitPortraitFromUrl(
-    url: string,
-    eyeLineY = PORTRAIT_GUIDE_DEFAULT_EYE_LINE_Y,
-    keepScale = 1,
-): Promise<PortraitAutoFitResult | null> {
-    return alignPortraitCenterFromUrl(url, { eyeLineY, keepScale });
 }

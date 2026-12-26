@@ -13,7 +13,7 @@
 import { writeFileSync } from 'node:fs';
 import { CITIES_V2 } from '../src/data/cities_v2.ts';
 
-// 🔴 [2026-12-25 主人令]「把间距50的标准，改为45。全部据点的间距要大于45KM」——没有特批例外；不够就把两边据点各错开一点
+// 🔴 [2026-12-25 主人令]「把间距50的标准，改为45。全部据点的间距要大于45KM」——没有特批例外；坐标先以史书真址为准；真址之间不够才把两边各错开几公里，不许偏离太多
 const MIN_KM = 45;
 
 function haversineKm(lat1, lng1, lat2, lng2) {

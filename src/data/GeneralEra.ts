@@ -122,7 +122,7 @@ export const GENERAL_ERA: Record<string, GeneralEra> = {
     'buyi_d_weichaoyuan': 'imperial',
     'cai_lishuo': 'antiquity',
     'cangsong_machao': 'antiquity',
-    'cangzhou_liurengong': 'antiquity',
+    'cangzhou_liurengong': 'feudal',
     'cao_d_caocao': 'antiquity',
     'cen_d_cenmeng': 'imperial',
     'chagatai_genggong': 'antiquity',
@@ -140,6 +140,30 @@ export const GENERAL_ERA: Record<string, GeneralEra> = {
     'chechen_chechenhanshuolei': 'imperial',
     'chen2_zhaofan': 'antiquity',
     'chen3_jizhun': 'antiquity',
+    'hafsids_abuzakariya': 'castle', // 阿布·扎卡里亚
+    'rhodes_theophiliscus': 'antiquity', // 提奥菲利斯库斯
+    'bactria_euthydemus': 'antiquity', // 欧西德莫斯
+    'achaea_aratus': 'antiquity', // 阿拉托斯
+    'achaea_philopoemen': 'antiquity', // 菲洛波门
+    'aitolia_dorimachus': 'antiquity', // 多里马科斯
+    'zheng_guo_handa': 'antiquity', // 罕达
+    'zhangfeng_jun_zhangfeng': 'antiquity', // 张丰
+    'gaekwad_damaji': 'imperial', // 达马吉
+    'hou_liang_lv_lvguang': 'antiquity', // 吕光
+    'wang_zheng_wangshichong': 'feudal', // 王世充
+    'nanqi_xiaodaocheng': 'feudal', // 萧道成
+
+    'wei_guo_wangsunjia': 'antiquity', // 王孙贾
+
+    'wei_guo_sunliangfu': 'antiquity', // 孙良夫
+
+    'gija_joseon_jifou': 'antiquity', // 箕否
+
+    'hansa_warendorp': 'imperial', // 瓦伦多普
+    'beiliao_yelvchun': 'castle', // 耶律淳
+    'didi_ryhove': 'imperial', // 里霍夫
+
+    'hansa_simon_utrecht': 'imperial', // 西蒙乌得勒支
     'chen_chenbaxian': 'feudal',
     'chendiaoyan_chendiaoyan': 'castle',
     'chenghan_lite': 'antiquity',
@@ -280,7 +304,6 @@ export const GENERAL_ERA: Record<string, GeneralEra> = {
     'baizanting_belisarius': 'feudal',
     'chenla_bhavavarman': 'feudal',
     'boximiya_wallenstein': 'castle',
-    'yidali_wangguo_garibaldi': 'imperial',
     'luxitaniya_viriathus': 'antiquity',
     'tuoerkete_topiltzin': 'feudal',
     'yadian_gongguo_otto': 'castle',
@@ -288,7 +311,6 @@ export const GENERAL_ERA: Record<string, GeneralEra> = {
     'songhai_askia_muhammad': 'imperial',
     'shahi_jayapala': 'feudal',
     'xisa_chastana': 'antiquity',
-    'xilawangguo_kolokotronis': 'imperial',
     'ante_boz': 'antiquity',
     'suweihui_requiarius': 'feudal',
     'baizanting_nikephoros_phokas': 'feudal',
@@ -296,7 +318,6 @@ export const GENERAL_ERA: Record<string, GeneralEra> = {
     'gelujiya_erekle_ii': 'castle',
     'litaowan_ostrogski': 'castle',
     'wulaertu_davit_bek': 'castle',
-    'baojialiya_levski': 'castle',
     'yicha_canek': 'imperial',
     'mengjiala_shamsuddin': 'castle',
     'habusibao_eugene': 'imperial',
@@ -311,7 +332,7 @@ export const GENERAL_ERA: Record<string, GeneralEra> = {
     'bfe_krakus': 'antiquity',   // 克拉库斯
     'bfe_dinga_cisse': 'antiquity',   // 丁加西塞
     'bfe_dewawarman': 'antiquity',   // 德瓦瓦尔曼
-    'bfe_joseph_brant': 'imperial',   // 约瑟夫布兰特
+    'bfe_joseph_brant': 'castle',   // 约瑟夫布兰特
     'bfe_divico': 'antiquity',   // 迪维科
     'bfe_arminius': 'antiquity',   // 阿米尼乌斯
     'bfe_kinizsi': 'castle',   // 基尼日
@@ -327,20 +348,13 @@ export const GENERAL_ERA: Record<string, GeneralEra> = {
     'bfe_mansfeld': 'castle',
     'bfe_sonni_baru': 'imperial',
     'bfe_agha_mohammad': 'imperial',
-    'bfe_landi': 'imperial',
     'bfe_kehaya_mustafa': 'imperial',
-    'xilawangguo_petros': 'imperial',
     'bfe_abdulaziz_crete': 'feudal',
     'eluosi_diguo_apraksin': 'imperial',
     'bfe_peter_delyan': 'castle',
-    'bfe_gotse_delchev': 'castle',
     'bfe_vitalian': 'feudal',
     'bfe_alexios_branas': 'feudal',
-    'bfe_dimitriev': 'castle',
     'bfe_taycanamo': 'feudal',
-    'bfe_gouras': 'imperial',
-    'bfe_karaiskakis': 'imperial',
-    'bfe_ypsilantis': 'imperial',
     'bfe_maniakes': 'feudal',
     'bfe_rhetogenes': 'antiquity',
     'bfe_purnavarman': 'antiquity',
@@ -435,7 +449,7 @@ export const GENERAL_ERA: Record<string, GeneralEra> = {
     'gen_charles_ix': 'imperial',
     'gen_charles_martel': 'feudal',
     'gen_charles_vii': 'castle',
-    'gen_chicomacatl': 'castle',
+    'gen_chicomacatl': 'imperial',
     'gen_cipriano_figueiredo': 'imperial',
     'gen_city_syracuse': 'castle',
     'gen_civilis': 'antiquity',
@@ -1955,7 +1969,6 @@ export const GENERAL_ERA: Record<string, GeneralEra> = {
     'gaolu_tuweinuo': 'castle', // 图韦诺
     'xibanya_menacho': 'imperial', // 梅纳乔
     'gen_ignacio_loyola': 'castle', // 罗耀拉
-    'saierweiya_xingeliqi': 'castle', // 辛格利奇
     'xiwasi_burhandin': 'castle', // 布尔汉丁
     'mengguqieke_bahramshah': 'castle', // 巴赫拉姆沙
     'malwan_ibn_marwan': 'feudal', // 伊本·马尔万
@@ -2152,6 +2165,8 @@ export const GENERAL_ERA: Record<string, GeneralEra> = {
     'arevaci_shouling': 'antiquity',
     'belli_shouling': 'antiquity',
     'armenia_arsacid_gen_166': 'antiquity',
+    'armenia_artaxiad_tigranes2': 'antiquity',
+    'armenia_artaxiad_artaxias': 'antiquity',
     'armenia_arsacid_gen_186': 'antiquity',
     'armenia_arsacid_shouling': 'antiquity',
     'asai_gen_699': 'imperial',
@@ -2313,7 +2328,6 @@ export const GENERAL_ERA: Record<string, GeneralEra> = {
     'dongjin_gen_371': 'antiquity',
     'dongjin_gen_373': 'antiquity',
     'dongjin_gen_375': 'antiquity',
-    'dou_hexi_shouling': 'antiquity',
     'east_anglia_gen_532': 'feudal',
     'eluosi_diguo_gen_659': 'castle',
     'eluosi_diguo_gen_725': 'imperial',
@@ -2384,7 +2398,6 @@ export const GENERAL_ERA: Record<string, GeneralEra> = {
     'habusibao_gen_721': 'imperial',
     'hafsids_shouling': 'castle',
     'haikou_gen_698': 'castle',
-    'haikou_shouling': 'castle',
     'haixi_nvzhen_gen_703': 'imperial',
     'han_d_gen_14': 'antiquity',
     'han_d_gen_142': 'antiquity',
@@ -2950,7 +2963,6 @@ export const GENERAL_ERA: Record<string, GeneralEra> = {
     'jiaohuangguo_colonna': 'imperial',
     'maya_chak_tok_ichaak': 'antiquity',
     'saadi_ahmad_mansur': 'imperial',
-    'belgian_vandermersch': 'imperial',
     'morea_kantakouzenos': 'castle',
     'thessalonica_boniface_i': 'castle',
     'hengshan_wuxian': 'castle',

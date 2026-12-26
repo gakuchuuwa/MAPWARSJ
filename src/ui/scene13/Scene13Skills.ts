@@ -11,8 +11,8 @@ import { CITY_ELITE_LEGIONS, getEliteTierDisplayName, getGeneralEliteConfig } fr
 import { getGeneralProfile } from '../../data/GeneralSkills';
 import { EFFECT_TO_SIX_SET, TACTICAL_SKILL_ENTRIES_V1, THIRTY_SIX_BY_SET, type TacticalSixSet, getTacticalSkillEntry, thirtySixStratagemSetOf } from '../../data/TacticalSkillCatalog';
 import { HIST_LOSE_MULT, HIST_SIX_LOSE, HIST_SIX_WIN, HIST_WIN_MULT, RALLY_GAP_SEC, RALLY_RATIO } from '../../naval/NavalBattleSim';
-import { AIM_JITTER, FADE_IN, FLAG_EVERY, MELEE_QUIET_SEC } from './Scene13CombatMath';
-import { SIX_FIRE_SEC, SIX_VFX_SEC, type Scene13SkillVfxPoint } from './Scene13SkillVfx';
+import { AIM_JITTER, FADE_IN, FLAG_EVERY, MELEE_QUIET_SEC, faceAngleDeg } from './Scene13CombatMath';
+import { SIX_FIRE_SEC, SIX_VFX_SEC, baizhanArrowTiming, type Scene13SkillVfxPoint } from './Scene13SkillVfx';
 import { type Scene13WarInit, type WarMan, shapeMan } from './Scene13Types';
 import { marchDepthSpacingOf, marchSpacingOf } from './Scene13UnitTables';
 
@@ -48,9 +48,6 @@ const SIX_CYCLE_NEXT: Readonly<Record<TacticalSixSet, TacticalSixSet>> = {
     dizhan: 'gongzhan',
     gongzhan: 'hunzhan',
 };
-
-/** 【败】折损的兵在这么多秒内随火箭雨陆续倒下（见 stepSkillKills） */
-const SKILL_KILL_SPREAD_SEC = 2.4;
 
 /** 自己最近几计不重复（见 SIX_CYCLE_NEXT） */
 const SIX_RECENT_NO_REPEAT = 3;
@@ -253,10 +250,10 @@ function spawnSkillVfx(this: Scene13WarLayer,
     y: number,
     targets: WarMan[],
     points: Scene13SkillVfxPoint[],
+    dir: Scene13SkillVfxPoint,
 ): void {
     const dur = six === 'baizhan' ? SIX_FIRE_SEC : SIX_VFX_SEC;
     if (six === 'baizhan') this.ensureFx('FX_FIRE_SMALL');
-    const dir = this.advanceVec[f];
     this.skillVfx.push({
         six, side: f, x, y,
         angle: Math.atan2(dir.y, dir.x),
@@ -288,6 +285,8 @@ export function getScene13SkillState(this: Scene13WarLayer) {
             // 小队模式或无充能速率（不集气、不放武将技）不显示武将技栏
             hasGeneral: !this.skirmish && this.skillRatePerSec[f] > 0,
             generalId: this.sideGeneralId[f],
+            /** 晋级赛本方已阵亡（主将队死光）的武将 */
+            fallen: this.tournament?.fallen[f] ?? [],
             isFamous: this.sideIsFamous[f],
             // 🔴 [2026-11-03] 档位名走五级制（传奇/战略/战术/知名/存在），不再显示 T0–T4 代号
             eliteTier: this.sideEliteTier[f] !== null ? (getEliteTierDisplayName(this.sideEliteTier[f]!) || null) : null,
@@ -301,6 +300,7 @@ export function getScene13SkillState(this: Scene13WarLayer) {
             lastCastSkill: this.lastCastSkill[f],
             lastCastSkillName: this.lastCastSkillName[f],
             queuedSkill: this.queuedSkill[f],
+            spent: this.generalsSpent(f),
             autoNextSkill: autoNext,
             oppLastCast: this.lastCastSkill[1 - f],
             /** 对方刚放、尚未被我回应的一计（null = 没有新招要拆） */
@@ -343,6 +343,11 @@ export function tickScene13Skills(this: Scene13WarLayer, dt: number, deploying: 
     this.stepSkillKills(dt);
     for (const f of [0, 1] as const) {
         if (this.skillRatePerSec[f] <= 0) continue;
+        // 🔴 [2026-12-26 主人「武将皆败，就不能放武将技了」] 没有武将在阵就不集气、不放计；还有下一将要来，攒的气留给他，五将败尽就清空
+        if (this.noGeneralLeft(f)) {
+            if (this.generalsSpent(f)) { this.skillGauge[f] = 0; this.queuedSkill[f] = null; }
+            continue;
+        }
         this.skillGauge[f] = Math.min(100, this.skillGauge[f] + this.skillRatePerSec[f] * dt);
     }
     // 🔴 [2026-11-16 主人令「两个都改」] 历史模式绝地反击：史实胜方兵力落后到对方 0.8 倍 → 技能槽立刻充满
@@ -364,13 +369,14 @@ export function tickScene13Skills(this: Scene13WarLayer, dt: number, deploying: 
     // 严禁同时释放：按 [0(攻方), 1(守方)] 顺序检视，同时满槽时攻方优先释放（晋级赛不分攻守，先后随机，免得左边总占先手）；
     // 之后进入错开窗口（游戏秒 + 真实秒双闸），前一方 Cut-in 完整收尾后另一方才能放
     const wallNow = performance.now();
-    // 集满的计只在交战中放（与战斗音景同一判据，连续 MELEE_QUIET_SEC 秒没交战才算停）；没交战就攒着，不浪费
+    // 集满的计只在交战中放（肉搏、对射、拆墙都算，连续 MELEE_QUIET_SEC 秒没交战才算停）；没交战就攒着，不浪费
     const engaged = this.engagedQuietSec < MELEE_QUIET_SEC;
-    const anyFull = this.skillGauge[0] >= 100 || this.skillGauge[1] >= 100;
+    const ready = (f: 0 | 1) => this.skillGauge[f] >= 100 && !this.noGeneralLeft(f);
+    const anyFull = ready(0) || ready(1);
     if (engaged && anyFull && this.skillCastCooldown <= 0 && wallNow >= this.skillCastWallUntil) {
         const order: readonly (0 | 1)[] = this.tournament && Math.random() < 0.5 ? [1, 0] : [0, 1];
         for (const f of order) {
-            if (this.skillGauge[f] >= 100) {
+            if (ready(f)) {
                 this.skillGauge[f] = 0;
                 const chosen = this.queuedSkill[f] ?? this.resolveAutoNextSkill(f);
                 this.queuedSkill[f] = null; // 释放后清空手动钦定，回归放计循环
@@ -795,12 +801,16 @@ export function triggerScene13Skill(this: Scene13WarLayer, f: 0 | 1, six: Tactic
         : (myFamous !== oppFamous ? (myFamous ? 1.5 : 0.5) : 1.0);
     const vfxTargets: WarMan[] = [];
     const vfxPoints: Scene13SkillVfxPoint[] = [];
+    let vfxDir = this.advanceVec[f];
     // 🔴 [2026-10-27 主人令「按三十六计史实」] 胜战计＝加防（以逸待劳）、敌战计＝偷袭（暗度陈仓），两计效果对调
     if (six === 'dizhan') {
         const addTotalPop = Math.max(Math.round(12 * famousDiffMult), this.sixInstantQuota(f, famousDiffMult, 'dizhan'));
         const anchors = ambushPts.length > 0 ? ambushPts : ambushAnchors.call(this, f);
-        if (anchors.length > 0) for (const a of anchors) vfxPoints.push({ x: a.x, y: a.y });
-        else for (const sp of this.spawns) if (sp.f === f && !sp.playerElite) vfxPoints.push({ x: sp.x, y: sp.y });
+        if (anchors.length > 0) {
+            // 同一翼的伏兵共用一个出击方向，尘头沿着这条路让开。
+            vfxDir = anchors[0].fwd;
+            for (const a of anchors) vfxPoints.push({ x: a.x, y: a.y });
+        } else for (const sp of this.spawns) if (sp.f === f && !sp.playerElite) vfxPoints.push({ x: sp.x, y: sp.y });
         // 🔴 [2026-11-03 主人令「敌战计请改为增兵是速度快的优先吧，把近战优先取消。」]
         const fastKey = fastestSixRowKey.call(this, f);
         const customKeys = fastKey ? [fastKey] : undefined;
@@ -817,11 +827,12 @@ export function triggerScene13Skill(this: Scene13WarLayer, f: 0 | 1, six: Tactic
             if (victim.hp <= 0) continue;
             quotaPop -= Math.max(1, victim.pop || 1);
             lastPickedKey = victim.key;
+            const arrowIdx = vfxTargets.length;
             vfxTargets.push(victim);
             vfxPoints.push({ x: victim.x, y: victim.y });
             // 🔴 [2026-10-27 主人令「可以让士兵分批阵亡」] 不同帧一起倒（几百人同帧倒下 + 3 秒后同帧烙地面 ⇒ 卡一下），
-            //    排进队列，SKILL_KILL_SPREAD_SEC 内陆续倒下（见 stepSkillKills）
-            this.skillKillQueue.push({ m: victim, f: ef, t: Math.random() * SKILL_KILL_SPREAD_SEC });
+            //    排进队列，按对应火箭的落地时刻（baizhanArrowTiming × SCENE13_TIME_SCALE）陆续倒下（见 stepSkillKills）
+            this.skillKillQueue.push({ m: victim, f: ef, t: baizhanArrowTiming(arrowIdx).land * GameConfig.COMBAT.SCENE13_TIME_SCALE });
         }
         if (quotaPop > 0) this.drainSidePool(ef, quotaPop, true, lastPickedKey);
     } else if (six === 'gongzhan') {
@@ -943,9 +954,13 @@ export function triggerScene13Skill(this: Scene13WarLayer, f: 0 | 1, six: Tactic
             for (const o of this.men) if (o.foe && set.has(o.foe as WarMan)) o.foe = null;
             this.skillKillQueue = this.skillKillQueue.filter((item) => !set.has(item.m));
         }
-        // 换旗：旧主的旗在脚边倒下，新旗随倒戈的兵打出来
+        // 并战计只记录阵前倒戈者原来的朝向，顺序与 targets 的前段一致。后备兵入场不转身。
         const flagEvery = Math.max(4, Math.ceil(converted.length / 14));
-        converted.forEach((m, i) => { if (i % flagEvery === 0) this.fallenFlags.push({ x: m.x + 6, y: m.y - 1, f: ef, t: 0, fo: m.fo }); });
+        converted.forEach((m, i) => {
+            const a = faceAngleDeg(m.dir) * Math.PI / 180;
+            vfxPoints.push({ x: Math.cos(a), y: -Math.sin(a) });
+            if (i % flagEvery === 0) this.fallenFlags.push({ x: m.x + 6, y: m.y - 1, f: ef, t: 0, fo: m.fo });
+        });
         if (quotaPop > 0) {
             const taken = this.drainSidePool(ef, quotaPop, true, lastPickedKey);
             if (taken.length > 0) {
@@ -982,7 +997,7 @@ export function triggerScene13Skill(this: Scene13WarLayer, f: 0 | 1, six: Tactic
         this.skillCamFollowUnits = [];
     }
     const __castT1 = performance.now();
-    spawnSkillVfx.call(this, f, six, vfxX, vfxY, vfxTargets, vfxPoints);
+    spawnSkillVfx.call(this, f, six, vfxX, vfxY, vfxTargets, vfxPoints, vfxDir);
     const __castT2 = performance.now();
 
     const sideKey: 'attacker' | 'defender' = f === 0 ? 'attacker' : 'defender';

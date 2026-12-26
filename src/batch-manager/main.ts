@@ -499,7 +499,8 @@ async function loadPortraitCatalog(): Promise<string[]> {
         portraitCatalogLoading = fetch('/api/portrait-catalog')
             .then(r => r.json())
             .then((folders: Array<{ folder: string; images: Array<{ path: string }> }>) => {
-                portraitCatalogPaths = (folders ?? []).flatMap(f => f.images.map(img => img.path));
+                // 目录里还带着待转换的 PNG（调校页用），这里只能选 webp
+                portraitCatalogPaths = (folders ?? []).flatMap(f => f.images.map(img => img.path)).filter(p => /\.webp$/i.test(p));
                 return portraitCatalogPaths;
             })
             .catch(() => {

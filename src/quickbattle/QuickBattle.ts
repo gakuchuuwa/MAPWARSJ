@@ -9,7 +9,7 @@
  * 做法：不另起一套战术层，而是**在游戏本体里直接开一场仗**——
  *   起双方军团（与经典战同一口径：武将本据点起兵、精锐、文化编制）→ 摆到战场 → 走引擎原有的
  *   野战接战 / triggerSiege 攻城入口 → GameAppCombatHooks 判定进战术模式。
- *   文明晋级赛（64 个文明各出一队，每队代表本文明一个势力）沿用野战，每方五将依次增援，签表只接收战术层实际判决。
+ *   文明晋级赛（抽 64 支军团，每支出一家势力）沿用野战，每方五将依次增援，签表只接收战术层实际判决。
  *
  * 入口：`/?quickbattle=1`（或 `/quick-battle.html`，它只是跳转到这里）。
  * 本模式下：AI 寻敌、募兵、玩家乱入者全部停掉，地图上只有这一仗的两支军团。
@@ -1826,7 +1826,7 @@ class QuickBattle {
         }
     }
 
-    /** 每个文明下各势力的合格武将（同一势力跨文化时按武将所处年代的文化分条）。抽签时每个文明抽一个势力组队（见 Tournament.draw）。 */
+    /** 每支军团里各势力的合格武将（文化按武将所处年代）。抽签时抽 64 支军团，每支出一家势力（见 Tournament.draw）。 */
     private tournamentCandidates(): FactionPool[] {
         const teams = new Map<string, FactionPool>();
         for (const { generalId: id, generalName, factionId, cityId } of this.generals) {
@@ -1834,12 +1834,12 @@ class QuickBattle {
             // 史载失名的守将等仍在史实战役中使用，不占晋级赛实名席位。
             if (/(?:守将|统帅|守帅|督帅|统领|主将|武将|领主|盟主|首领|守丞|守城弩手|入塞骑将|渠帅)$/.test(generalName)) continue;
             const culture = getFactionCultureAt(factionId, getGeneralEraYear(id));
-            const key = culture && ALL_BRANCHES_MAP[culture]?.key;
+            const key = culture && ALL_BRANCHES_MAP[culture]?.key, legion = resolveGeneralLegionName(factionId, id);
             if (!key || getGeneralCulture(id) !== culture || !getGeneralProfile(id) ||
-                !getGeneralEliteConfig(id) || !resolveGeneralLegionName(factionId, id) ||
+                !getGeneralEliteConfig(id) || !legion ||
                 getGeneralBirthYear(id) == null || getGeneralDeathYear(id) == null) continue;
-            const pair = key + '/' + factionId;
-            if (!teams.has(pair)) teams.set(pair, { culture: key, factionId, generalIds: [] });
+            const pair = `${legion}/${key}/${factionId}`;
+            if (!teams.has(pair)) teams.set(pair, { legion, culture: key, factionId, generalIds: [] });
             const pool = teams.get(pair)!;
             if (!pool.generalIds.includes(id)) pool.generalIds.push(id);
         }

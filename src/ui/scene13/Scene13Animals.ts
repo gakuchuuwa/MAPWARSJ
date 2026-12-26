@@ -1,7 +1,9 @@
 import { TAC_MAP_HALF_W, TAC_MAP_HALF_H } from './Scene13GroundLayerGL';
 import { DE_TILE_PX } from './Scene13CombatMath';
 import type { AnimalAction, AnimalDe, AnimalKind, DecorSprite, TacticalAnimal, WarMan } from './Scene13Types';
-import { animalAllowedAt } from '../../world/environment/animalCatalog';
+import { TACTICAL_WILD_PER_MAP, animalAllowedAt, animalHerdSize, animalNeedsCoast, animalNeedsRiver, wildPoolAt } from '../../world/environment/animalCatalog';
+import { ENV_ZONE_FAUNA_DENSITY, envZoneAt } from '../../world/environment/envZones';
+import { createRandom } from './Random';
 
 /** DE 素材实际有的动作（本机 public/SUCAI_ANIMAL/<物种>/_meta.json 实测）。
  *  🔴 缺的动作一律不许请求：请求了就是 404 → 那只动物整只不画（2026-10-13 核出来的消失病根）。 */
@@ -144,6 +146,57 @@ export function animalNativeAt(species: string, lat: number | undefined, lng: nu
     }
     if (lat === undefined || lng === undefined) return true;
     return animalAllowedAt(species, lat, lng, winter);
+}
+
+/** 靠水生活的物种：可以站在水边、水里 */
+export const animalLivesByWater = (species: string): boolean => animalNeedsCoast(species) || animalNeedsRiver(species);
+
+/** 荒漠、高寒再少也有几只 */
+const WILD_MIN = 6;
+/** 战场中部（开战时镜头常在的范围）至少几只 */
+const WILD_NEAR_MIN = 3;
+/** 战场中部的半宽、半高（格） */
+const NEAR_X = 27, NEAR_Y = 34;
+export const animalNearField = (gx: number, gy: number): boolean => Math.abs(gx - 60) <= NEAR_X && Math.abs(gy - 60) <= NEAR_Y;
+
+/**
+ * 当地野生动物不够数时补齐，返回要补的每一只（格坐标）。
+ * 2026-12-26 主人「检查下战术模式地图，是不是有的没有动物」：DE 地图自带的动物不属于当地的会剔掉，会战专图、高原和美洲
+ *   有些图本来就没摆，剔完或没摆的图一只都没有。物种查动物总表（与战略图同一张），只补当地有的，成群放。
+ */
+export function wildAnimalsToAdd(o: {
+    lat: number; lng: number; winter: boolean; baseTerrain?: string; seed: string;
+    /** 图上已经放了的陆地野生动物、战场中部的只数、飞鸟只数 */
+    wild: number; near: number; birds: number;
+    /** 这一格能不能放（城里、营地、要塞、水面、地基不行） */
+    free: (gx: number, gy: number) => boolean;
+}): Array<{ species: string; gx: number; gy: number }> {
+    const { next } = createRandom(o.seed + '|wild');
+    const pool = wildPoolAt(o.lat, o.lng, o.winter);
+    const native = (sp: string) => !!ANIMAL_DE[sp] && !animalLivesByWater(sp) && animalNativeAt(sp, o.lat, o.lng, o.baseTerrain, o.winter);
+    const land = pool.land.filter(native), birds = pool.birds.filter((sp) => native(sp) && ANIMAL_DE[sp].kind === 'bird');
+    const out: Array<{ species: string; gx: number; gy: number }> = [];
+    const want = Math.max(WILD_MIN, Math.round(TACTICAL_WILD_PER_MAP * ENV_ZONE_FAUNA_DENSITY[envZoneAt(o.lat, o.lng)]));
+    let { wild, near } = o;
+    for (let tries = 0; land.length && tries < 400 && (wild < want || near < WILD_NEAR_MIN); tries++) {
+        // 中部不够先补中部，够了再撒全图
+        const mid = near < WILD_NEAR_MIN && tries < 200;
+        if (!mid && wild >= want) break;
+        const cx = mid ? 60 + (next() * 2 - 1) * NEAR_X : 7 + next() * 106, cy = mid ? 60 + (next() * 2 - 1) * NEAR_Y : 7 + next() * 106;
+        if (!o.free(cx, cy) || out.some((a) => Math.hypot(a.gx - cx, a.gy - cy) < 9)) continue;
+        const species = land[Math.floor(next() * land.length)];
+        for (let k = animalHerdSize(species, next()), miss = 0; k > 0 && miss < 12;) {
+            // 同群散在两三格内；画面上一格宽是高的两倍，纵向放开些
+            const gx = cx + (next() * 2 - 1) * 1.6, gy = cy + (next() * 2 - 1) * 2.6;
+            if (!o.free(gx, gy) || out.some((a) => Math.hypot(a.gx - gx, (a.gy - gy) / 2) < 0.6)) { miss++; continue; }
+            out.push({ species, gx, gy });
+            k--; wild++;
+            if (animalNearField(gx, gy)) near++;
+        }
+    }
+    // 天上一群也没有就补一群：给头鸟，成群由放鸟那段照总表补足
+    if (!o.birds && birds.length) out.push({ species: birds[Math.floor(next() * birds.length)], gx: 25 + next() * 70, gy: 25 + next() * 70 });
+    return out;
 }
 
 /** 表里没有的物种（以后地图新增）按 DE 最常见的胆小猎物走，不许崩 */

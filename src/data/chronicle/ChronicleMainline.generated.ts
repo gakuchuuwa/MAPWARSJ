@@ -5148,7 +5148,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 73.7129,
             "myTroops": 30000,
             "enemyFactionId": "bulu",
-            "enemyFactionName": "波罗婆",
+            "enemyFactionName": "保拉瓦",
             "enemyGeneralId": "gen_bolusi",
             "enemyTroops": 30000,
             "weatherKind": "SEA_STORM",
@@ -7428,8 +7428,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLat": 25.27,
             "targetLng": 110.29,
             "myTroops": 20000,
-            "enemyFactionId": "xiou",
-            "enemyFactionName": "西瓯",
+            "enemyFactionId": "baiyue",
+            "enemyFactionName": "百越",
             "enemyGeneralId": "bfe3_16",
             "enemyTroops": 20000,
             "isNightBattle": true,
@@ -7994,8 +7994,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLat": 34.27,
             "targetLng": 117.18,
             "myTroops": 30000,
-            "enemyFactionId": "chuguo",
-            "enemyFactionName": "楚国",
+            "enemyFactionId": "xichu",
+            "enemyFactionName": "西楚",
             "enemyGeneralId": "xichu_xiangyu",
             "enemyTroops": 30000,
             "weatherKind": "SANDSTORM",
@@ -8128,8 +8128,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             {
                                 "id": "city_daming",
                                 "name": "大名",
-                                "lat": 36.5138,
-                                "lng": 115.3043
+                                "lat": 36.29,
+                                "lng": 115.14
                             },
                             {
                                 "id": "city_liaocheng",
@@ -8181,8 +8181,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLat": 36.42,
             "targetLng": 119.41,
             "myTroops": 30000,
-            "enemyFactionId": "chuguo",
-            "enemyFactionName": "楚国",
+            "enemyFactionId": "xichu",
+            "enemyFactionName": "西楚",
             "enemyGeneralId": "chuguo_longju",
             "enemyTroops": 30000,
             "introLines": []
@@ -8229,7 +8229,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "河南荥阳西成皋关与汜水",
             "chronicleCity": {
                 "cityId": "city_hulaoguan",
-                "before": "chuguo",
+                "before": "xichu",
                 "after": "han_d"
             },
             "routeFinalLeg": {
@@ -8240,8 +8240,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLat": 34.81,
             "targetLng": 113.17,
             "myTroops": 20000,
-            "enemyFactionId": "chuguo",
-            "enemyFactionName": "楚国",
+            "enemyFactionId": "xichu",
+            "enemyFactionName": "西楚",
             "enemyGeneralId": "chuguo_caojiu",
             "enemyTroops": 20000,
             "introLines": []
@@ -8327,8 +8327,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLat": 33.328,
             "targetLng": 117.614,
             "myTroops": 30000,
-            "enemyFactionId": "chuguo",
-            "enemyFactionName": "楚国",
+            "enemyFactionId": "xichu",
+            "enemyFactionName": "西楚",
             "enemyGeneralId": "xichu_xiangyu",
             "enemyTroops": 30000,
             "introLines": []
@@ -8533,7 +8533,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetCityId": "city_zhending",
             "chronicleCity": {
                 "cityId": "city_zhending",
-                "before": "zhao_han",
+                "before": "han_xin",
                 "after": "han_d"
             },
             "routeVia": [
@@ -8587,8 +8587,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLat": 38.13,
             "targetLng": 114.59,
             "myTroops": 20000,
-            "enemyFactionId": "zhao_han",
-            "enemyFactionName": "赵藩",
+            "enemyFactionId": "han_xin",
+            "enemyFactionName": "西汉韩国",
             "enemyGeneralId": "zhao_han_gen_43",
             "enemyTroops": 20000,
             "introLines": []
@@ -8642,7 +8642,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 115.13,
             "myTroops": 20000,
             "enemyFactionId": "dai_chenxi",
-            "enemyFactionName": "代藩",
+            "enemyFactionName": "西汉代国",
             "enemyGeneralId": "dai_chenxi_gen_44",
             "enemyTroops": 20000,
             "introLines": []
@@ -9926,8 +9926,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             {
                                 "id": "city_obulco",
                                 "name": "奥布尔科",
-                                "lat": 37.8708,
-                                "lng": -4.1848
+                                "lat": 37.9787,
+                                "lng": -4.314
                             }
                         ]
                     }
@@ -10999,8 +10999,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "routeVia": [
                 {
                     "name": "临海",
-                    "lat": 28.66,
-                    "lng": 121.42
+                    "lat": 28.841,
+                    "lng": 121.113
                 },
                 {
                     "name": "永嘉",
@@ -11018,8 +11018,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             {
                                 "id": "city_taizhou_zj",
                                 "name": "临海",
-                                "lat": 28.66,
-                                "lng": 121.42
+                                "lat": 28.841,
+                                "lng": 121.113
                             }
                         ]
                     }
@@ -11190,8 +11190,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "routeVia": [
                 {
                     "name": "乌骨城",
-                    "lat": 40.7685,
-                    "lng": 123.9395
+                    "lat": 40.41,
+                    "lng": 124.05
                 }
             ],
             "routeFinalLeg": {
@@ -11316,8 +11316,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             {
                                 "id": "city_weitoucheng",
                                 "name": "阿合奇",
-                                "lat": 40.3,
-                                "lng": 79.05
+                                "lat": 40.94,
+                                "lng": 78.45
                             },
                             {
                                 "id": "city_wosedecheng",
@@ -11675,8 +11675,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             {
                                 "id": "city_jilusai",
                                 "name": "鸡鹿塞",
-                                "lat": 40.46,
-                                "lng": 106.26
+                                "lat": 40.775,
+                                "lng": 106.501
                             }
                         ]
                     }
@@ -11955,8 +11955,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "routeVia": [
                 {
                     "name": "库尔勒",
-                    "lat": 41.33,
-                    "lng": 86.26,
+                    "lat": 41.73,
+                    "lng": 86.17,
                     "leg": {
                         "mode": "land",
                         "hops": []
@@ -12046,8 +12046,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "routeVia": [
                 {
                     "name": "精绝",
-                    "lat": 37.06,
-                    "lng": 82.69
+                    "lat": 37.0563,
+                    "lng": 82.735
                 },
                 {
                     "name": "于阗",
@@ -12059,8 +12059,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             {
                                 "id": "city_jingjue",
                                 "name": "精绝",
-                                "lat": 37.06,
-                                "lng": 82.69
+                                "lat": 37.0563,
+                                "lng": 82.735
                             },
                             {
                                 "id": "city_yumi",
@@ -12212,7 +12212,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 103.766,
             "myTroops": 10000,
             "enemyFactionId": "xianlingqiang",
-            "enemyFactionName": "先零",
+            "enemyFactionName": "先零羌",
             "enemyGeneralId": "bfe3_43",
             "enemyTroops": 10000,
             "introLines": []
@@ -13278,7 +13278,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 24.284,
             "myTroops": 30000,
             "enemyFactionId": "liberators",
-            "enemyFactionName": "共和解放军",
+            "enemyFactionName": "共和派",
             "enemyGeneralId": "liberators_gen_103",
             "enemyTroops": 30000,
             "introLines": []
@@ -15338,7 +15338,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_jingling",
                 "before": "dixiang",
-                "after": "lvlin"
+                "after": "gengshi"
             },
             "routeVia": [
                 {
@@ -15360,7 +15360,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 113.166,
             "myTroops": 7500,
             "enemyFactionId": "dixiang",
-            "enemyFactionName": "新国",
+            "enemyFactionName": "新莽",
             "enemyGeneralId": "dixiang_shouling",
             "enemyTroops": 7500,
             "introLines": []
@@ -15383,8 +15383,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "kind": "battle",
         "place": {
             "name": "颍川昆阳城与昆水畔",
-            "lat": 33.22,
-            "lng": 113.22
+            "lat": 33.62,
+            "lng": 113.35
         },
         "leadGeneralId": "lulin_liuxiu",
         "strategic": [
@@ -15424,11 +15424,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": []
             },
             "chronicleFrom": "city_yancheng2",
-            "targetLat": 33.22,
-            "targetLng": 113.22,
+            "targetLat": 33.62,
+            "targetLng": 113.35,
             "myTroops": 18500,
             "enemyFactionId": "dixiang",
-            "enemyFactionName": "新国",
+            "enemyFactionName": "新莽",
             "enemyGeneralId": "bfe3_56",
             "enemyTroops": 18500,
             "weatherKind": "SEA_STORM",
@@ -15665,7 +15665,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 112.45,
             "myTroops": 20000,
             "enemyFactionId": "gengshi",
-            "enemyFactionName": "更始",
+            "enemyFactionName": "绿林军",
             "enemyGeneralId": "gengshi_gen_141",
             "enemyTroops": 20000,
             "introLines": []
@@ -16844,16 +16844,16 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "routeVia": [
                 {
                     "name": "云屯",
-                    "lat": 20.86,
-                    "lng": 106.68,
+                    "lat": 21.072,
+                    "lng": 107.424,
                     "leg": {
                         "mode": "sea",
                         "hops": [
                             {
                                 "id": "city_yuntun",
                                 "name": "云屯",
-                                "lat": 20.86,
-                                "lng": 106.68
+                                "lat": 21.072,
+                                "lng": 107.424
                             }
                         ]
                     }
@@ -17275,8 +17275,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             {
                                 "id": "city_kunyang",
                                 "name": "昆阳",
-                                "lat": 33.22,
-                                "lng": 113.22
+                                "lat": 33.62,
+                                "lng": 113.35
                             }
                         ]
                     }
@@ -17613,8 +17613,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "routeVia": [
                 {
                     "name": "精绝",
-                    "lat": 37.06,
-                    "lng": 82.69,
+                    "lat": 37.0563,
+                    "lng": 82.735,
                     "leg": {
                         "mode": "land",
                         "hops": []
@@ -17867,8 +17867,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     {
                         "id": "city_weitoucheng",
                         "name": "阿合奇",
-                        "lat": 40.3,
-                        "lng": 79.05
+                        "lat": 40.94,
+                        "lng": 78.45
                     },
                     {
                         "id": "city_bohuancheng",
@@ -19951,8 +19951,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLat": 37.93,
             "targetLng": 102.64,
             "myTroops": 10000,
-            "enemyFactionId": "xianlian_qiang",
-            "enemyFactionName": "先零东羌",
+            "enemyFactionId": "xianlingqiang",
+            "enemyFactionName": "先零羌",
             "enemyGeneralId": "xianlian_qiang_shouling",
             "enemyTroops": 10000,
             "introLines": []
@@ -20007,7 +20007,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "安定郡高平逢义山",
             "chronicleCity": {
                 "cityId": "city_xiaoguan",
-                "before": "xianlian_qiang",
+                "before": "xianlingqiang",
                 "after": "han_d"
             },
             "routeVia": [
@@ -20060,8 +20060,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLat": 36.01,
             "targetLng": 106.28,
             "myTroops": 10000,
-            "enemyFactionId": "xianlian_qiang",
-            "enemyFactionName": "先零东羌",
+            "enemyFactionId": "xianlingqiang",
+            "enemyFactionName": "先零羌",
             "enemyGeneralId": "xianlian_qiang_shouling",
             "enemyTroops": 10000,
             "introLines": []
@@ -20116,7 +20116,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "安定泾阳凡亭山至射虎谷",
             "chronicleCity": {
                 "cityId": "city_xiaoguan",
-                "before": "xianlian_qiang",
+                "before": "xianlingqiang",
                 "after": "han_d"
             },
             "routeVia": [
@@ -20134,8 +20134,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLat": 35.53,
             "targetLng": 106.68,
             "myTroops": 11000,
-            "enemyFactionId": "xianlian_qiang",
-            "enemyFactionName": "先零东羌",
+            "enemyFactionId": "xianlingqiang",
+            "enemyFactionName": "先零羌",
             "enemyGeneralId": "xianlian_qiang_shouling",
             "enemyTroops": 11000,
             "introLines": []
@@ -20476,8 +20476,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 },
                 {
                     "name": "昆阳",
-                    "lat": 33.22,
-                    "lng": 113.22,
+                    "lat": 33.62,
+                    "lng": 113.35,
                     "leg": {
                         "mode": "land",
                         "hops": []
@@ -20562,7 +20562,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 107.88,
             "myTroops": 30000,
             "enemyFactionId": "liangzhou",
-            "enemyFactionName": "凉州",
+            "enemyFactionName": "凉州军",
             "enemyGeneralId": "liangzhou_gen_215",
             "enemyTroops": 30000,
             "introLines": []
@@ -20690,7 +20690,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 105.73,
             "myTroops": 30000,
             "enemyFactionId": "liangzhou",
-            "enemyFactionName": "凉州",
+            "enemyFactionName": "凉州军",
             "enemyGeneralId": "bfe3_67",
             "enemyTroops": 30000,
             "introLines": []
@@ -20754,7 +20754,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 107.24,
             "myTroops": 30000,
             "enemyFactionId": "liangzhou",
-            "enemyFactionName": "凉州",
+            "enemyFactionName": "凉州军",
             "enemyGeneralId": "bfe3_67",
             "enemyTroops": 30000,
             "introLines": []
@@ -21000,7 +21000,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 115.32,
             "myTroops": 30000,
             "enemyFactionId": "you",
-            "enemyFactionName": "幽州",
+            "enemyFactionName": "幽州军",
             "enemyGeneralId": "hejian_gongsunzan",
             "enemyTroops": 30000,
             "introLines": []
@@ -21285,7 +21285,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 115.03,
             "myTroops": 20000,
             "enemyFactionId": "lvbu",
-            "enemyFactionName": "徐州",
+            "enemyFactionName": "徐州军",
             "enemyGeneralId": "pizhou_lvbu",
             "enemyTroops": 20000,
             "isNightBattle": true,
@@ -21360,7 +21360,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 115.57,
             "myTroops": 5000,
             "enemyFactionId": "lvbu",
-            "enemyFactionName": "徐州",
+            "enemyFactionName": "徐州军",
             "enemyGeneralId": "pizhou_lvbu",
             "enemyTroops": 5000,
             "introLines": []
@@ -21511,7 +21511,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 117.878,
             "myTroops": 20000,
             "enemyFactionId": "lvbu",
-            "enemyFactionName": "徐州",
+            "enemyFactionName": "徐州军",
             "enemyGeneralId": "pizhou_lvbu",
             "enemyTroops": 20000,
             "introLines": []
@@ -21590,7 +21590,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 115.82,
             "myTroops": 30000,
             "enemyFactionId": "you",
-            "enemyFactionName": "幽州",
+            "enemyFactionName": "幽州军",
             "enemyGeneralId": "hejian_gongsunzan",
             "enemyTroops": 30000,
             "introLines": []
@@ -21686,7 +21686,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 114.1145,
             "myTroops": 20000,
             "enemyFactionId": "jingzhou",
-            "enemyFactionName": "荆州",
+            "enemyFactionName": "荆州军",
             "enemyGeneralId": "bfe_cb_jingzhou_1",
             "enemyTroops": 20000,
             "introLines": []
@@ -21764,7 +21764,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 114.68,
             "myTroops": 5000,
             "enemyFactionId": "yuan_shao",
-            "enemyFactionName": "冀州",
+            "enemyFactionName": "冀州军",
             "enemyGeneralId": "bfe_cb_yuan_shao_1",
             "enemyTroops": 5000,
             "introLines": []
@@ -21834,7 +21834,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 114.08,
             "myTroops": 30000,
             "enemyFactionId": "yuan_shao",
-            "enemyFactionName": "冀州",
+            "enemyFactionName": "冀州军",
             "enemyGeneralId": "bfe3_71",
             "enemyTroops": 30000,
             "isNightBattle": true,
@@ -21941,7 +21941,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 115.65,
             "myTroops": 20000,
             "enemyFactionId": "yuan_shao",
-            "enemyFactionName": "冀州",
+            "enemyFactionName": "冀州军",
             "enemyGeneralId": "bfe3_71",
             "enemyTroops": 20000,
             "introLines": []
@@ -22075,7 +22075,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 114.42,
             "myTroops": 20000,
             "enemyFactionId": "yuan_shao",
-            "enemyFactionName": "冀州",
+            "enemyFactionName": "冀州军",
             "enemyGeneralId": "yuan_shao_gen_238",
             "enemyTroops": 20000,
             "isNightBattle": true,
@@ -22151,7 +22151,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 116.7,
             "myTroops": 20000,
             "enemyFactionId": "yuan_shao",
-            "enemyFactionName": "冀州",
+            "enemyFactionName": "冀州军",
             "enemyGeneralId": "yuan_shao_gen_241",
             "enemyTroops": 20000,
             "introLines": []
@@ -22239,8 +22239,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             {
                                 "id": "city_daming",
                                 "name": "大名",
-                                "lat": 36.5138,
-                                "lng": 115.3043
+                                "lat": 36.29,
+                                "lng": 115.14
                             }
                         ]
                     }
@@ -22260,7 +22260,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 113.2,
             "myTroops": 20000,
             "enemyFactionId": "yuan_shao",
-            "enemyFactionName": "冀州",
+            "enemyFactionName": "冀州军",
             "enemyGeneralId": "yuan_shao_gen_242",
             "enemyTroops": 20000,
             "introLines": []
@@ -22408,7 +22408,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_wuchang",
                 "before": "jingzhou",
-                "after": "jiangdong"
+                "after": "sunwu_d"
             },
             "routeVia": [
                 {
@@ -22439,7 +22439,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 114.274,
             "myTroops": 25000,
             "enemyFactionId": "jingzhou",
-            "enemyFactionName": "荆州",
+            "enemyFactionName": "荆州军",
             "enemyGeneralId": "bfe_cb_jingzhou_1",
             "enemyTroops": 25000,
             "introLines": []
@@ -22647,7 +22647,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_ying",
                 "before": "caowei",
-                "after": "jiangdong"
+                "after": "sunwu_d"
             },
             "chronicleFrom": "city_ying",
             "targetLat": 30.35,
@@ -22809,7 +22809,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_mianyang",
                 "before": "han_d",
-                "after": "liubei_jun"
+                "after": "shu"
             },
             "routeFinalLeg": {
                 "mode": "land",
@@ -22876,8 +22876,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetCityId": "city_chengdu",
             "chronicleCity": {
                 "cityId": "city_chengdu",
-                "before": "han_d",
-                "after": "liubei_jun"
+                "before": "yizhou_mu",
+                "after": "shu"
             },
             "routeVia": [
                 {
@@ -22894,8 +22894,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLat": 30.57,
             "targetLng": 104.07,
             "myTroops": 30000,
-            "enemyFactionId": "han_d",
-            "enemyFactionName": "刘汉",
+            "enemyFactionId": "yizhou_mu",
+            "enemyFactionName": "益州军",
             "enemyGeneralId": "han_d_gen_248",
             "enemyTroops": 30000,
             "introLines": []
@@ -23100,7 +23100,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_hanzhong",
                 "before": "caowei",
-                "after": "liubei_jun"
+                "after": "shu"
             },
             "routeVia": [
                 {
@@ -23493,22 +23493,22 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "越嶲卑水至益州滇池盘江",
             "chronicleCity": {
                 "cityId": "city_tuodongcheng",
-                "before": "sou",
+                "before": "nanzhong_yijun",
                 "after": "shu"
             },
             "routeVia": [
                 {
                     "name": "严道",
-                    "lat": 30.000133,
-                    "lng": 102.972107
+                    "lat": 30.016,
+                    "lng": 102.8787
                 }
             ],
             "chronicleFrom": "city_chengdu",
             "targetLat": 24.88,
             "targetLng": 102.83,
             "myTroops": 20000,
-            "enemyFactionId": "sou",
-            "enemyFactionName": "越嶲夷",
+            "enemyFactionId": "nanzhong_yijun",
+            "enemyFactionName": "南中",
             "enemyGeneralId": "sou_gaodingyuan",
             "enemyTroops": 20000,
             "introLines": []
@@ -23574,8 +23574,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 },
                 {
                     "name": "昆阳",
-                    "lat": 33.22,
-                    "lng": 113.22
+                    "lat": 33.62,
+                    "lng": 113.35
                 },
                 {
                     "name": "南阳",
@@ -23593,8 +23593,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             {
                                 "id": "city_kunyang",
                                 "name": "昆阳",
-                                "lat": 33.22,
-                                "lng": 113.22
+                                "lat": 33.62,
+                                "lng": 113.35
                             }
                         ]
                     }
@@ -24013,8 +24013,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 },
                 {
                     "name": "武都",
-                    "lat": 33.4293,
-                    "lng": 105.1419,
+                    "lat": 33.39,
+                    "lng": 104.93,
                     "leg": {
                         "mode": "land",
                         "hops": []
@@ -24121,8 +24121,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 },
                 {
                     "name": "武都",
-                    "lat": 33.4293,
-                    "lng": 105.1419,
+                    "lat": 33.39,
+                    "lng": 104.93,
                     "leg": {
                         "mode": "land",
                         "hops": []
@@ -24299,7 +24299,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 122.65,
             "myTroops": 20000,
             "enemyFactionId": "gongsun_d",
-            "enemyFactionName": "辽东",
+            "enemyFactionName": "公孙氏",
             "enemyGeneralId": "bfe_cb_gongsun_d_1",
             "enemyTroops": 20000,
             "weatherKind": "DRIZZLE_MIST",
@@ -24491,7 +24491,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 123.17,
             "myTroops": 30000,
             "enemyFactionId": "gongsun_d",
-            "enemyFactionName": "辽东",
+            "enemyFactionName": "公孙氏",
             "enemyGeneralId": "bfe_cb_gongsun_d_1",
             "enemyTroops": 30000,
             "weatherKind": "MONSOON_SQUALL",
@@ -27322,7 +27322,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 115.77,
             "myTroops": 5000,
             "enemyFactionId": "fanya_jun",
-            "enemyFactionName": "谯城坞军",
+            "enemyFactionName": "谯城军",
             "enemyGeneralId": "fanya_jun_gen_337",
             "enemyTroops": 5000,
             "isNightBattle": true,
@@ -28145,7 +28145,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 112.45,
             "myTroops": 30000,
             "enemyFactionId": "shilang_jun",
-            "enemyFactionName": "河东王军",
+            "enemyFactionName": "洛阳军",
             "enemyGeneralId": "shilang_jun_gen_344",
             "enemyTroops": 30000,
             "introLines": []
@@ -28297,7 +28297,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 122.12,
             "myTroops": 6000,
             "enemyFactionId": "murong_ren",
-            "enemyFactionName": "平郭辽东军",
+            "enemyFactionName": "平郭军",
             "enemyGeneralId": "murong_ren_gen_346",
             "enemyTroops": 6000,
             "introLines": []
@@ -28715,7 +28715,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 110.32,
             "myTroops": 20000,
             "enemyFactionId": "fuliu_jun",
-            "enemyFactionName": "蒲坂晋公军",
+            "enemyFactionName": "蒲坂军",
             "enemyGeneralId": "fuliu_jun_gen_354",
             "enemyTroops": 20000,
             "isNightBattle": true,
@@ -29708,7 +29708,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 111.14,
             "myTroops": 5500,
             "enemyFactionId": "helian",
-            "enemyFactionName": "赫连夏国",
+            "enemyFactionName": "胡夏",
             "enemyGeneralId": "helian_gen_364",
             "enemyTroops": 5500,
             "introLines": []
@@ -31213,7 +31213,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 109.255,
             "myTroops": 20000,
             "enemyFactionId": "helian",
-            "enemyFactionName": "赫连夏国",
+            "enemyFactionName": "胡夏",
             "enemyGeneralId": "helian_helianbobo",
             "enemyTroops": 20000,
             "introLines": []
@@ -31450,8 +31450,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "kind": "battle",
         "place": {
             "name": "朔方奢延水北统万城",
-            "lat": 38.024,
-            "lng": 109.149
+            "lat": 38,
+            "lng": 108.851
         },
         "leadGeneralId": "tuoba_gen_22",
         "strategic": [
@@ -31524,11 +31524,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": []
             },
             "chronicleFrom": "city_datong",
-            "targetLat": 38.024,
-            "targetLng": 109.149,
+            "targetLat": 38,
+            "targetLng": 108.851,
             "myTroops": 30000,
             "enemyFactionId": "helian",
-            "enemyFactionName": "赫连夏国",
+            "enemyFactionName": "胡夏",
             "enemyGeneralId": "helian_gen_379",
             "enemyTroops": 30000,
             "weatherKind": "SANDSTORM",
@@ -31617,7 +31617,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 107.358,
             "myTroops": 20000,
             "enemyFactionId": "helian",
-            "enemyFactionName": "赫连夏国",
+            "enemyFactionName": "胡夏",
             "enemyGeneralId": "helian_gen_379",
             "enemyTroops": 20000,
             "weatherKind": "SANDSTORM",
@@ -31883,8 +31883,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 },
                 {
                     "name": "大名",
-                    "lat": 36.5138,
-                    "lng": 115.3043
+                    "lat": 36.29,
+                    "lng": 115.14
                 },
                 {
                     "name": "聊城",
@@ -31902,8 +31902,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             {
                                 "id": "city_daming",
                                 "name": "大名",
-                                "lat": 36.5138,
-                                "lng": 115.3043
+                                "lat": 36.29,
+                                "lng": 115.14
                             }
                         ]
                     }
@@ -32107,8 +32107,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 },
                 {
                     "name": "统万城",
-                    "lat": 38.024286,
-                    "lng": 109.14917,
+                    "lat": 38,
+                    "lng": 108.851,
                     "leg": {
                         "mode": "land",
                         "hops": [
@@ -32162,8 +32162,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     {
                         "id": "city_mingsha",
                         "name": "鸣沙",
-                        "lat": 37.51,
-                        "lng": 105.18
+                        "lat": 37.4564,
+                        "lng": 105.7163
                     },
                     {
                         "id": "city_aowei",
@@ -32184,7 +32184,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 102.64,
             "myTroops": 30000,
             "enemyFactionId": "juqu_d",
-            "enemyFactionName": "沮渠凉国",
+            "enemyFactionName": "北凉",
             "enemyGeneralId": "juqu_d_gen_385",
             "enemyTroops": 30000,
             "introLines": []
@@ -32266,7 +32266,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 98.51,
             "myTroops": 20000,
             "enemyFactionId": "juqu_d",
-            "enemyFactionName": "沮渠凉国",
+            "enemyFactionName": "北凉",
             "enemyGeneralId": "juqu_d_gen_387",
             "enemyTroops": 20000,
             "introLines": []
@@ -33000,7 +33000,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 8.865,
             "myTroops": 5000,
             "enemyFactionId": "ricimer_jun",
-            "enemyFactionName": "意大利权臣军",
+            "enemyFactionName": "米兰军",
             "enemyGeneralId": "ricimer_jun_gen_398",
             "enemyTroops": 5000,
             "introLines": []
@@ -36045,7 +36045,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 117.18,
             "myTroops": 20000,
             "enemyFactionId": "chen",
-            "enemyFactionName": "陈国",
+            "enemyFactionName": "南陈",
             "enemyGeneralId": "chen_gen_422",
             "enemyTroops": 20000,
             "introLines": []
@@ -36168,7 +36168,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 116.8,
             "myTroops": 20000,
             "enemyFactionId": "chen",
-            "enemyFactionName": "陈国",
+            "enemyFactionName": "南陈",
             "enemyGeneralId": "chen_gen_427",
             "enemyTroops": 20000,
             "introLines": []
@@ -36273,7 +36273,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 114.39,
             "myTroops": 20000,
             "enemyFactionId": "xiangzhou_jun",
-            "enemyFactionName": "相州蜀公军",
+            "enemyFactionName": "相州军",
             "enemyGeneralId": "xiangzhou_jun_gen_417",
             "enemyTroops": 20000,
             "introLines": []
@@ -36452,7 +36452,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 111.159,
             "myTroops": 8000,
             "enemyFactionId": "chen",
-            "enemyFactionName": "陈国",
+            "enemyFactionName": "南陈",
             "enemyGeneralId": "yidou_qixin",
             "enemyTroops": 8000,
             "isNightBattle": true,
@@ -36521,7 +36521,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 118.77,
             "myTroops": 28000,
             "enemyFactionId": "chen",
-            "enemyFactionName": "陈国",
+            "enemyFactionName": "南陈",
             "enemyGeneralId": "chen_gen_431",
             "enemyTroops": 28000,
             "introLines": []
@@ -36944,7 +36944,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 112.55,
             "myTroops": 30000,
             "enemyFactionId": "bingzhou_jun",
-            "enemyFactionName": "并州汉王军",
+            "enemyFactionName": "并州军",
             "enemyGeneralId": "bingzhou_jun_gen_434",
             "enemyTroops": 30000,
             "introLines": []
@@ -37337,7 +37337,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 112.45,
             "myTroops": 30000,
             "enemyFactionId": "yangxuangan_jun",
-            "enemyFactionName": "黎阳楚公军",
+            "enemyFactionName": "黎阳军",
             "enemyGeneralId": "yangxuangan_jun_gen_436",
             "enemyTroops": 30000,
             "introLines": []
@@ -37406,16 +37406,16 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 },
                 {
                     "name": "卑沙城",
-                    "lat": 39.444692,
-                    "lng": 121.959229,
+                    "lat": 39.09,
+                    "lng": 121.78,
                     "leg": {
                         "mode": "sea",
                         "hops": [
                             {
                                 "id": "city_beishacheng",
                                 "name": "卑沙城",
-                                "lat": 39.444692,
-                                "lng": 121.959229
+                                "lat": 39.09,
+                                "lng": 121.78
                             }
                         ]
                     }
@@ -37638,7 +37638,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 111.72,
             "myTroops": 25000,
             "enemyFactionId": "sui",
-            "enemyFactionName": "隋国",
+            "enemyFactionName": "杨隋",
             "enemyGeneralId": "huo_songlaosheng",
             "enemyTroops": 25000,
             "introLines": []
@@ -37952,7 +37952,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 113.17,
             "myTroops": 6750,
             "enemyFactionId": "douxia",
-            "enemyFactionName": "夏",
+            "enemyFactionName": "窦夏",
             "enemyGeneralId": "bfe_dou_jiande",
             "enemyTroops": 6750,
             "introLines": []
@@ -38043,7 +38043,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 112.18,
             "myTroops": 20000,
             "enemyFactionId": "liang_shuofang",
-            "enemyFactionName": "鸣凤",
+            "enemyFactionName": "江陵梁",
             "enemyGeneralId": "gen_xiao_xian",
             "enemyTroops": 20000,
             "introLines": []
@@ -38224,8 +38224,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 },
                 {
                     "name": "大名",
-                    "lat": 36.5138,
-                    "lng": 115.3043,
+                    "lat": 36.29,
+                    "lng": 115.14,
                     "leg": {
                         "mode": "land",
                         "hops": []
@@ -38371,8 +38371,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "kind": "battle",
         "place": {
             "name": "朔方夏州城",
-            "lat": 38.02,
-            "lng": 109.15
+            "lat": 38,
+            "lng": 108.851
         },
         "leadGeneralId": "tang_gen_447",
         "strategic": [
@@ -38442,11 +38442,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 ]
             },
             "chronicleFrom": "city_changan",
-            "targetLat": 38.02,
-            "targetLng": 109.15,
+            "targetLat": 38,
+            "targetLng": 108.851,
             "myTroops": 20000,
             "enemyFactionId": "liangshidu",
-            "enemyFactionName": "永隆",
+            "enemyFactionName": "朔方梁",
             "enemyGeneralId": "kang_liangshidou",
             "enemyTroops": 20000,
             "introLines": []
@@ -38638,8 +38638,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             {
                                 "id": "city_mingsha",
                                 "name": "鸣沙",
-                                "lat": 37.51,
-                                "lng": 105.18
+                                "lat": 37.4564,
+                                "lng": 105.7163
                             },
                             {
                                 "id": "city_aowei",
@@ -39308,6 +39308,12 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "野战",
             "role": "attacker",
             "targetName": "伊犁拽咥河荒原",
+            "chronicleCitiesAfter": [
+                {
+                    "cityId": "city_yili",
+                    "after": "tang"
+                }
+            ],
             "routeVia": [
                 {
                     "name": "迪化城",
@@ -39335,8 +39341,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLat": 43.92,
             "targetLng": 81.32,
             "myTroops": 10000,
-            "enemyFactionId": "duolu",
-            "enemyFactionName": "咄陆",
+            "enemyFactionId": "xijue",
+            "enemyFactionName": "西突厥",
             "enemyGeneralId": "duolu_ashinahelu",
             "enemyTroops": 10000,
             "weatherKind": "SNOW",
@@ -39651,7 +39657,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 126.42,
             "myTroops": 13000,
             "enemyFactionId": "yamato",
-            "enemyFactionName": "大和",
+            "enemyFactionName": "日本",
             "enemyGeneralId": "yamato_gen_453",
             "enemyTroops": 13000,
             "introLines": []
@@ -39833,8 +39839,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 },
                 {
                     "name": "乌骨城",
-                    "lat": 40.7685,
-                    "lng": 123.9395
+                    "lat": 40.41,
+                    "lng": 124.05
                 },
                 {
                     "name": "龙湾",
@@ -39858,8 +39864,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             {
                                 "id": "city_wugucheng",
                                 "name": "乌骨城",
-                                "lat": 40.7685,
-                                "lng": 123.9395
+                                "lat": 40.41,
+                                "lng": 124.05
                             }
                         ]
                     }
@@ -39999,8 +40005,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "routeVia": [
                 {
                     "name": "乌骨城",
-                    "lat": 40.7685,
-                    "lng": 123.9395
+                    "lat": 40.41,
+                    "lng": 124.05
                 },
                 {
                     "name": "龙湾",
@@ -40012,8 +40018,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             {
                                 "id": "city_wugucheng",
                                 "name": "乌骨城",
-                                "lat": 40.7685,
-                                "lng": 123.9395
+                                "lat": 40.41,
+                                "lng": 124.05
                             }
                         ]
                     }
@@ -40812,7 +40818,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_feiru",
                 "before": "wuzhou_d",
-                "after": "qidan_tang"
+                "after": "liao_d"
             },
             "routeVia": [
                 {
@@ -40842,8 +40848,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLat": 39.88,
             "targetLng": 118.78,
             "myTroops": 20000,
-            "enemyFactionId": "qidan_tang",
-            "enemyFactionName": "契丹松漠部",
+            "enemyFactionId": "liao_d",
+            "enemyFactionName": "契丹辽",
             "enemyGeneralId": "qidan_tang_gen_465",
             "enemyTroops": 20000,
             "introLines": []
@@ -41356,8 +41362,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             {
                                 "id": "city_weitoucheng",
                                 "name": "阿合奇",
-                                "lat": 40.3,
-                                "lng": 79.05
+                                "lat": 40.94,
+                                "lng": 78.45
                             },
                             {
                                 "id": "city_wosedecheng",
@@ -41486,8 +41492,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 },
                 {
                     "name": "浇河",
-                    "lat": 35.7264,
-                    "lng": 101.2061,
+                    "lat": 36.04,
+                    "lng": 101.375,
                     "leg": {
                         "mode": "land",
                         "hops": []
@@ -41860,8 +41866,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLat": 40.42,
             "targetLng": 118.6,
             "myTroops": 10000,
-            "enemyFactionId": "qidan_tang",
-            "enemyFactionName": "契丹松漠部",
+            "enemyFactionId": "liao_d",
+            "enemyFactionName": "契丹辽",
             "enemyGeneralId": "qidan_tang_gen_482",
             "enemyTroops": 10000,
             "introLines": []
@@ -42388,8 +42394,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "kind": "battle",
         "place": {
             "name": "青海贵南西境洪济城",
-            "lat": 35.45,
-            "lng": 100.95
+            "lat": 36.02,
+            "lng": 100.85
         },
         "leadGeneralId": "tang_gen_485",
         "strategic": [
@@ -42436,8 +42442,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 }
             ],
             "chronicleFrom": "city_ledou",
-            "targetLat": 35.45,
-            "targetLng": 100.95,
+            "targetLat": 36.02,
+            "targetLng": 100.85,
             "myTroops": 20000,
             "enemyFactionId": "tubo",
             "enemyFactionName": "吐蕃",
@@ -42656,8 +42662,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             {
                                 "id": "city_mingsha",
                                 "name": "鸣沙",
-                                "lat": 37.51,
-                                "lng": 105.18
+                                "lat": 37.4564,
+                                "lng": 105.7163
                             },
                             {
                                 "id": "city_aowei",
@@ -42779,8 +42785,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             {
                                 "id": "city_weitoucheng",
                                 "name": "阿合奇",
-                                "lat": 40.3,
-                                "lng": 79.05
+                                "lat": 40.94,
+                                "lng": 78.45
                             },
                             {
                                 "id": "city_wosedecheng",
@@ -44371,7 +44377,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 110.298,
             "myTroops": 30000,
             "enemyFactionId": "lihuaiguang_jun",
-            "enemyFactionName": "朔方河中军",
+            "enemyFactionName": "朔方军",
             "enemyGeneralId": "lihuaiguang_jun_gen_498",
             "enemyTroops": 30000,
             "introLines": []
@@ -44833,8 +44839,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             {
                 "kind": "depart",
                 "name": "大名",
-                "lat": 36.5138,
-                "lng": 115.3043
+                "lat": 36.29,
+                "lng": 115.14
             }
         ]
     },
@@ -45046,8 +45052,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "routeVia": [
                 {
                     "name": "博尔巴任",
-                    "lat": 49.664324,
-                    "lng": 95.767822,
+                    "lat": 49.6482,
+                    "lng": 95.8012,
                     "leg": {
                         "mode": "land",
                         "hops": []
@@ -45256,8 +45262,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLat": 40.915,
             "targetLng": 112.185,
             "myTroops": 5000,
-            "enemyFactionId": "wujie_huihu",
-            "enemyFactionName": "南迁回鹘",
+            "enemyFactionId": "huihu",
+            "enemyFactionName": "回鹘",
             "enemyGeneralId": "wujie_huihu_gen_523",
             "enemyTroops": 5000,
             "introLines": []
@@ -46209,7 +46215,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_lingshiguan",
                 "before": "tang",
-                "after": "shatuo"
+                "after": "hou_tang"
             },
             "routeFinalLeg": {
                 "mode": "land",
@@ -46518,7 +46524,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_qingchi",
                 "before": "yichang",
-                "after": "lulong"
+                "after": "jieyan"
             },
             "routeFinalLeg": {
                 "mode": "land",
@@ -46587,8 +46593,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetCityId": "city_taiyuan",
             "chronicleCity": {
                 "cityId": "city_taiyuan",
-                "before": "shatuo",
-                "after": "shatuo"
+                "before": "hou_tang",
+                "after": "hou_tang"
             },
             "chronicleFrom": "city_taiyuan",
             "targetLat": 37.868,
@@ -46677,8 +46683,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLat": 34.522,
             "targetLng": 107.391,
             "myTroops": 30000,
-            "enemyFactionId": "tang",
-            "enemyFactionName": "李唐",
+            "enemyFactionId": "qi_li",
+            "enemyFactionName": "岐国",
             "enemyGeneralId": "yaozhou_limaozhen",
             "enemyTroops": 30000,
             "weatherKind": "SNOW",
@@ -46786,8 +46792,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLat": 36.815,
             "targetLng": 118.425,
             "myTroops": 30000,
-            "enemyFactionId": "tang",
-            "enemyFactionName": "李唐",
+            "enemyFactionId": "pinglu_wang",
+            "enemyFactionName": "平卢军",
             "enemyGeneralId": "lai_wangshifan",
             "enemyTroops": 30000,
             "introLines": []
@@ -46843,8 +46849,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetCityId": "city_qingchi",
             "chronicleCity": {
                 "cityId": "city_qingchi",
-                "before": "lulong",
-                "after": "lulong"
+                "before": "jieyan",
+                "after": "jieyan"
             },
             "chronicleFrom": "city_qingchi",
             "targetLat": 38.305,
@@ -47007,8 +47013,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLat": 36.052,
             "targetLng": 107.882,
             "myTroops": 20000,
-            "enemyFactionId": "tang",
-            "enemyFactionName": "李唐",
+            "enemyFactionId": "qi_li",
+            "enemyFactionName": "岐国",
             "enemyGeneralId": "yaozhou_limaozhen",
             "enemyTroops": 20000,
             "introLines": []
@@ -47230,7 +47236,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_beijing",
                 "before": "jieyan",
-                "after": "shatuo"
+                "after": "hou_tang"
             },
             "routeVia": [
                 {
@@ -47284,8 +47290,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLat": 39.904,
             "targetLng": 116.408,
             "myTroops": 30000,
-            "enemyFactionId": "tang",
-            "enemyFactionName": "李唐",
+            "enemyFactionId": "jieyan",
+            "enemyFactionName": "刘燕",
             "enemyGeneralId": "cangzhou_liurengong",
             "enemyTroops": 30000,
             "introLines": []
@@ -47507,8 +47513,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "routeVia": [
                 {
                     "name": "大名",
-                    "lat": 36.5138,
-                    "lng": 115.3043,
+                    "lat": 36.29,
+                    "lng": 115.14,
                     "leg": {
                         "mode": "land",
                         "hops": []
@@ -47557,7 +47563,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 114.985,
             "myTroops": 5000,
             "enemyFactionId": "liao_d",
-            "enemyFactionName": "大辽",
+            "enemyFactionName": "契丹辽",
             "enemyGeneralId": "liao_d_yelvabaoji",
             "enemyTroops": 5000,
             "weatherKind": "FREEZE",
@@ -47615,7 +47621,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_dongping",
                 "before": "hou_liang",
-                "after": "shatuo"
+                "after": "hou_tang"
             },
             "routeVia": [
                 {
@@ -47625,8 +47631,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 },
                 {
                     "name": "大名",
-                    "lat": 36.5138,
-                    "lng": 115.3043,
+                    "lat": 36.29,
+                    "lng": 115.14,
                     "leg": {
                         "mode": "land",
                         "hops": [
@@ -47723,8 +47729,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "routeVia": [
                 {
                     "name": "应昌",
-                    "lat": 43.385052,
-                    "lng": 116.82312,
+                    "lat": 43.255,
+                    "lng": 116.462,
                     "leg": {
                         "mode": "land",
                         "hops": [
@@ -47946,7 +47952,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 114.705,
             "myTroops": 20000,
             "enemyFactionId": "liao_d",
-            "enemyFactionName": "大辽",
+            "enemyFactionName": "契丹辽",
             "enemyGeneralId": "liao_d_gen_546",
             "enemyTroops": 20000,
             "introLines": []
@@ -48081,7 +48087,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 112.551,
             "myTroops": 30000,
             "enemyFactionId": "hou_tang",
-            "enemyFactionName": "后唐",
+            "enemyFactionName": "沙陀唐",
             "enemyGeneralId": "hou_tang_gen_548",
             "enemyTroops": 30000,
             "introLines": []
@@ -48153,8 +48159,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 },
                 {
                     "name": "大名",
-                    "lat": 36.5138,
-                    "lng": 115.3043,
+                    "lat": 36.29,
+                    "lng": 115.14,
                     "leg": {
                         "mode": "land",
                         "hops": []
@@ -48242,7 +48248,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 115.026,
             "myTroops": 20000,
             "enemyFactionId": "liao_d",
-            "enemyFactionName": "大辽",
+            "enemyFactionName": "契丹辽",
             "enemyGeneralId": "liao_d_gen_28",
             "enemyTroops": 20000,
             "introLines": []
@@ -48301,7 +48307,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 115.385,
             "myTroops": 20000,
             "enemyFactionId": "liao_d",
-            "enemyFactionName": "大辽",
+            "enemyFactionName": "契丹辽",
             "enemyGeneralId": "liao_d_gen_28",
             "enemyTroops": 20000,
             "weatherKind": "SANDSTORM",
@@ -48364,7 +48370,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 114.615,
             "myTroops": 20000,
             "enemyFactionId": "liao_d",
-            "enemyFactionName": "大辽",
+            "enemyFactionName": "契丹辽",
             "enemyGeneralId": "liao_d_gen_28",
             "enemyTroops": 20000,
             "introLines": []
@@ -48461,8 +48467,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLat": 34.828,
             "targetLng": 110.298,
             "myTroops": 20000,
-            "enemyFactionId": "hou_han",
-            "enemyFactionName": "后汉",
+            "enemyFactionId": "lishouzhen_jun",
+            "enemyFactionName": "河中军",
             "enemyGeneralId": "houhan_lishouzhen",
             "enemyTroops": 20000,
             "introLines": []
@@ -48559,7 +48565,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 114.312,
             "myTroops": 20000,
             "enemyFactionId": "hou_han",
-            "enemyFactionName": "后汉",
+            "enemyFactionName": "沙陀汉",
             "enemyGeneralId": "hou_han_gen_552",
             "enemyTroops": 20000,
             "introLines": []
@@ -48647,7 +48653,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 116.828,
             "myTroops": 20000,
             "enemyFactionId": "hou_han",
-            "enemyFactionName": "后汉",
+            "enemyFactionName": "沙陀汉",
             "enemyGeneralId": "hou_han_gen_553",
             "enemyTroops": 20000,
             "introLines": []
@@ -48721,7 +48727,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 112.905,
             "myTroops": 20000,
             "enemyFactionId": "hou_han",
-            "enemyFactionName": "后汉",
+            "enemyFactionName": "沙陀汉",
             "enemyGeneralId": "xin_liuchong",
             "enemyTroops": 20000,
             "introLines": []
@@ -49502,7 +49508,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 104.07,
             "myTroops": 20000,
             "enemyFactionId": "xingguo_jun",
-            "enemyFactionName": "蜀地兴国军",
+            "enemyFactionName": "兴国军",
             "enemyGeneralId": "xingguo_jun_gen_563",
             "enemyTroops": 20000,
             "introLines": []
@@ -49893,7 +49899,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 112.485,
             "myTroops": 20000,
             "enemyFactionId": "hou_han",
-            "enemyFactionName": "后汉",
+            "enemyFactionName": "沙陀汉",
             "enemyGeneralId": "hou_han_gen_568",
             "enemyTroops": 20000,
             "introLines": []
@@ -50000,7 +50006,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 116.348,
             "myTroops": 30000,
             "enemyFactionId": "liao_d",
-            "enemyFactionName": "大辽",
+            "enemyFactionName": "契丹辽",
             "enemyGeneralId": "yel_yelvxiuge",
             "enemyTroops": 30000,
             "isNightBattle": true,
@@ -50068,7 +50074,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 112.868,
             "myTroops": 5000,
             "enemyFactionId": "liao_d",
-            "enemyFactionName": "大辽",
+            "enemyFactionName": "契丹辽",
             "enemyGeneralId": "liao_d_xiaoduli",
             "enemyTroops": 5000,
             "introLines": []
@@ -50147,7 +50153,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 108.815,
             "myTroops": 5000,
             "enemyFactionId": "dangxiang",
-            "enemyFactionName": "大夏",
+            "enemyFactionName": "党项夏",
             "enemyGeneralId": "xiazhou_lijiqian",
             "enemyTroops": 5000,
             "isNightBattle": true,
@@ -50157,8 +50163,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             {
                 "kind": "depart",
                 "name": "夏州",
-                "lat": 38.024286,
-                "lng": 109.14917
+                "lat": 38,
+                "lng": 108.851
             }
         ]
     },
@@ -50218,7 +50224,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 115.808,
             "myTroops": 20000,
             "enemyFactionId": "liao_d",
-            "enemyFactionName": "大辽",
+            "enemyFactionName": "契丹辽",
             "enemyGeneralId": "yel_yelvxiuge",
             "enemyTroops": 20000,
             "weatherKind": "HEATWAVE",
@@ -50301,7 +50307,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 112.435,
             "myTroops": 30000,
             "enemyFactionId": "liao_d",
-            "enemyFactionName": "大辽",
+            "enemyFactionName": "契丹辽",
             "enemyGeneralId": "bfe_xiaotalin",
             "enemyTroops": 30000,
             "introLines": []
@@ -50363,7 +50369,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 114.965,
             "myTroops": 20000,
             "enemyFactionId": "liao_d",
-            "enemyFactionName": "大辽",
+            "enemyFactionName": "契丹辽",
             "enemyGeneralId": "yel_yelvxiuge",
             "enemyTroops": 20000,
             "introLines": []
@@ -50427,7 +50433,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 125.664,
             "myTroops": 8000,
             "enemyFactionId": "liao_d",
-            "enemyFactionName": "大辽",
+            "enemyFactionName": "契丹辽",
             "enemyGeneralId": "liao_d_gen_570",
             "enemyTroops": 8000,
             "introLines": []
@@ -50521,7 +50527,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 111.062,
             "myTroops": 20000,
             "enemyFactionId": "liao_d",
-            "enemyFactionName": "大辽",
+            "enemyFactionName": "契丹辽",
             "enemyGeneralId": "liao_d_handewei",
             "enemyTroops": 20000,
             "introLines": []
@@ -50586,7 +50592,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 115.512,
             "myTroops": 5000,
             "enemyFactionId": "liao_d",
-            "enemyFactionName": "大辽",
+            "enemyFactionName": "契丹辽",
             "enemyGeneralId": "bfe_cb_liao_d_1",
             "enemyTroops": 5000,
             "weatherKind": "FREEZE",
@@ -50651,7 +50657,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 106.295,
             "myTroops": 30000,
             "enemyFactionId": "dangxiang",
-            "enemyFactionName": "大夏",
+            "enemyFactionName": "党项夏",
             "enemyGeneralId": "xiazhou_lijiqian",
             "enemyTroops": 30000,
             "introLines": []
@@ -50719,7 +50725,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 102.638,
             "myTroops": 30000,
             "enemyFactionId": "dangxiang",
-            "enemyFactionName": "大夏",
+            "enemyFactionName": "党项夏",
             "enemyGeneralId": "xiazhou_lijiqian",
             "enemyTroops": 30000,
             "isNightBattle": true,
@@ -50784,7 +50790,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 115.015,
             "myTroops": 20000,
             "enemyFactionId": "liao_d",
-            "enemyFactionName": "大辽",
+            "enemyFactionName": "契丹辽",
             "enemyGeneralId": "bfe_xiaotalin",
             "enemyTroops": 20000,
             "introLines": []
@@ -50840,8 +50846,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "routeVia": [
                 {
                     "name": "乌骨城",
-                    "lat": 40.7685,
-                    "lng": 123.9395
+                    "lat": 40.41,
+                    "lng": 124.05
                 },
                 {
                     "name": "龙湾",
@@ -50853,8 +50859,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             {
                                 "id": "city_wugucheng",
                                 "name": "乌骨城",
-                                "lat": 40.7685,
-                                "lng": 123.9395
+                                "lat": 40.41,
+                                "lng": 124.05
                             }
                         ]
                     }
@@ -50926,8 +50932,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "routeVia": [
                 {
                     "name": "乌骨城",
-                    "lat": 40.7685,
-                    "lng": 123.9395,
+                    "lat": 40.41,
+                    "lng": 124.05,
                     "leg": {
                         "mode": "land",
                         "hops": []
@@ -50943,7 +50949,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 124.598,
             "myTroops": 12000,
             "enemyFactionId": "liao_d",
-            "enemyFactionName": "大辽",
+            "enemyFactionName": "契丹辽",
             "enemyGeneralId": "liao_d_xiaopaiya",
             "enemyTroops": 12000,
             "introLines": []
@@ -51011,7 +51017,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 125.253,
             "myTroops": 30000,
             "enemyFactionId": "liao_d",
-            "enemyFactionName": "大辽",
+            "enemyFactionName": "契丹辽",
             "enemyGeneralId": "liao_d_xiaopaiya",
             "enemyTroops": 30000,
             "weatherKind": "SEA_STORM",
@@ -51145,7 +51151,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 108.768,
             "myTroops": 5000,
             "enemyFactionId": "dangxiang",
-            "enemyFactionName": "大夏",
+            "enemyFactionName": "党项夏",
             "enemyGeneralId": "dangxiang_liyuanhao",
             "enemyTroops": 5000,
             "introLines": []
@@ -51205,7 +51211,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 109.328,
             "myTroops": 10000,
             "enemyFactionId": "dangxiang",
-            "enemyFactionName": "大夏",
+            "enemyFactionName": "党项夏",
             "enemyGeneralId": "dangxiang_liyuanhao",
             "enemyTroops": 30000,
             "weatherKind": "SNOW",
@@ -51265,7 +51271,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 106.115,
             "myTroops": 18000,
             "enemyFactionId": "dangxiang",
-            "enemyFactionName": "大夏",
+            "enemyFactionName": "党项夏",
             "enemyGeneralId": "dangxiang_liyuanhao",
             "enemyTroops": 30000,
             "introLines": []
@@ -51328,7 +51334,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 106.095,
             "myTroops": 10000,
             "enemyFactionId": "dangxiang",
-            "enemyFactionName": "大夏",
+            "enemyFactionName": "党项夏",
             "enemyGeneralId": "dangxiang_liyuanhao",
             "enemyTroops": 30000,
             "weatherKind": "GALE",
@@ -51392,7 +51398,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 106.685,
             "myTroops": 5000,
             "enemyFactionId": "dangxiang",
-            "enemyFactionName": "大夏",
+            "enemyFactionName": "党项夏",
             "enemyGeneralId": "dangxiang_liyuanhao",
             "enemyTroops": 5000,
             "introLines": []
@@ -51449,8 +51455,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "routeVia": [
                 {
                     "name": "夏州",
-                    "lat": 38.024286,
-                    "lng": 109.14917,
+                    "lat": 38,
+                    "lng": 108.851,
                     "leg": {
                         "mode": "land",
                         "hops": [
@@ -51490,7 +51496,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 110.985,
             "myTroops": 20000,
             "enemyFactionId": "liao_d",
-            "enemyFactionName": "大辽",
+            "enemyFactionName": "契丹辽",
             "enemyGeneralId": "liao_d_gen_577",
             "enemyTroops": 20000,
             "weatherKind": "SANDSTORM",
@@ -52624,7 +52630,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 106.295,
             "myTroops": 20000,
             "enemyFactionId": "dangxiang",
-            "enemyFactionName": "大夏",
+            "enemyFactionName": "党项夏",
             "enemyGeneralId": "dangxiang_gen_596",
             "enemyTroops": 20000,
             "introLines": []
@@ -52690,7 +52696,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 109.915,
             "myTroops": 30000,
             "enemyFactionId": "dangxiang",
-            "enemyFactionName": "大夏",
+            "enemyFactionName": "党项夏",
             "enemyGeneralId": "dangxiang_gen_597",
             "enemyTroops": 30000,
             "weatherKind": "MONSOON_SQUALL",
@@ -52850,7 +52856,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 127.536,
             "myTroops": 30000,
             "enemyFactionId": "dajin",
-            "enemyFactionName": "大金",
+            "enemyFactionName": "女真金",
             "enemyGeneralId": "dajin_gen_602",
             "enemyTroops": 30000,
             "introLines": []
@@ -52927,7 +52933,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 124.62,
             "myTroops": 5000,
             "enemyFactionId": "liao_d",
-            "enemyFactionName": "大辽",
+            "enemyFactionName": "契丹辽",
             "enemyGeneralId": "liao_d_gen_603",
             "enemyTroops": 5000,
             "weatherKind": "SANDSTORM",
@@ -53001,7 +53007,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 126.55,
             "myTroops": 20000,
             "enemyFactionId": "liao_d",
-            "enemyFactionName": "大辽",
+            "enemyFactionName": "契丹辽",
             "enemyGeneralId": "liao_d_tianzuodi",
             "enemyTroops": 20000,
             "introLines": []
@@ -53060,7 +53066,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 101.95,
             "myTroops": 10000,
             "enemyFactionId": "dangxiang",
-            "enemyFactionName": "大夏",
+            "enemyFactionName": "党项夏",
             "enemyGeneralId": "dangxiang_gen_601",
             "enemyTroops": 10000,
             "weatherKind": "SANDSTORM",
@@ -53125,7 +53131,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 120.16,
             "myTroops": 30000,
             "enemyFactionId": "fangla",
-            "enemyFactionName": "圣公",
+            "enemyFactionName": "睦州义军",
             "enemyGeneralId": "fangla_fangla",
             "enemyTroops": 30000,
             "introLines": []
@@ -53270,7 +53276,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 113.19,
             "myTroops": 20000,
             "enemyFactionId": "liao_d",
-            "enemyFactionName": "大辽",
+            "enemyFactionName": "契丹辽",
             "enemyGeneralId": "liao_d_tianzuodi",
             "enemyTroops": 20000,
             "weatherKind": "BLIZZARD",
@@ -53335,7 +53341,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 112.55,
             "myTroops": 30000,
             "enemyFactionId": "dajin",
-            "enemyFactionName": "大金",
+            "enemyFactionName": "女真金",
             "enemyGeneralId": "mohe_wanyanzonghan",
             "enemyTroops": 30000,
             "introLines": []
@@ -53400,7 +53406,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 114.31,
             "myTroops": 30000,
             "enemyFactionId": "dajin",
-            "enemyFactionName": "大金",
+            "enemyFactionName": "女真金",
             "enemyGeneralId": "mohe_wanyanzonghan",
             "enemyTroops": 30000,
             "weatherKind": "BLIZZARD",
@@ -53460,7 +53466,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 119.35,
             "myTroops": 20000,
             "enemyFactionId": "dajin",
-            "enemyFactionName": "大金",
+            "enemyFactionName": "女真金",
             "enemyGeneralId": "jurchen_wanyanzongbi",
             "enemyTroops": 20000,
             "weatherKind": "GALE",
@@ -53539,7 +53545,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 109.18,
             "myTroops": 30000,
             "enemyFactionId": "dajin",
-            "enemyFactionName": "大金",
+            "enemyFactionName": "女真金",
             "enemyGeneralId": "yizhou_wanyanloushi",
             "enemyTroops": 30000,
             "introLines": []
@@ -53614,7 +53620,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 107.12,
             "myTroops": 5000,
             "enemyFactionId": "dajin",
-            "enemyFactionName": "大金",
+            "enemyFactionName": "女真金",
             "enemyGeneralId": "jurchen_wanyanzongbi",
             "enemyTroops": 5000,
             "isNightBattle": true,
@@ -53709,7 +53715,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 108.16,
             "myTroops": 30000,
             "enemyFactionId": "dajin",
-            "enemyFactionName": "大金",
+            "enemyFactionName": "女真金",
             "enemyGeneralId": "dajin_gen_607",
             "enemyTroops": 30000,
             "isNightBattle": true,
@@ -53775,7 +53781,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 106.08,
             "myTroops": 10000,
             "enemyFactionId": "dajin",
-            "enemyFactionName": "大金",
+            "enemyFactionName": "女真金",
             "enemyGeneralId": "jurchen_wanyanzongbi",
             "enemyTroops": 10000,
             "isNightBattle": true,
@@ -53952,7 +53958,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 112.65,
             "myTroops": 30000,
             "enemyFactionId": "zhongxiang",
-            "enemyFactionName": "鼎州",
+            "enemyFactionName": "鼎州义军",
             "enemyGeneralId": "zhongxiang_gen_609",
             "enemyTroops": 30000,
             "introLines": []
@@ -54018,7 +54024,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 115.81,
             "myTroops": 17500,
             "enemyFactionId": "dajin",
-            "enemyFactionName": "大金",
+            "enemyFactionName": "女真金",
             "enemyGeneralId": "jurchen_wanyanzongbi",
             "enemyTroops": 17500,
             "weatherKind": "SEA_STORM",
@@ -54102,7 +54108,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 114.03,
             "myTroops": 30000,
             "enemyFactionId": "dajin",
-            "enemyFactionName": "大金",
+            "enemyFactionName": "女真金",
             "enemyGeneralId": "jurchen_wanyanzongbi",
             "enemyTroops": 15000,
             "introLines": []
@@ -54169,7 +54175,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 113.85,
             "myTroops": 20000,
             "enemyFactionId": "dajin",
-            "enemyFactionName": "大金",
+            "enemyFactionName": "女真金",
             "enemyGeneralId": "jurchen_wanyanzongbi",
             "enemyTroops": 20000,
             "introLines": []
@@ -54259,7 +54265,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 120.32,
             "myTroops": 5000,
             "enemyFactionId": "dajin",
-            "enemyFactionName": "大金",
+            "enemyFactionName": "女真金",
             "enemyGeneralId": "dajin_gen_612",
             "enemyTroops": 5000,
             "weatherKind": "GALE",
@@ -54322,7 +54328,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 118.411,
             "myTroops": 18000,
             "enemyFactionId": "dajin",
-            "enemyFactionName": "大金",
+            "enemyFactionName": "女真金",
             "enemyGeneralId": "dajin_gen_613",
             "enemyTroops": 18000,
             "introLines": []
@@ -54401,7 +54407,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 116.587,
             "myTroops": 5000,
             "enemyFactionId": "dajin",
-            "enemyFactionName": "大金",
+            "enemyFactionName": "女真金",
             "enemyGeneralId": "dajin_gen_614",
             "enemyTroops": 5000,
             "isNightBattle": true,
@@ -54480,7 +54486,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 116.964,
             "myTroops": 30000,
             "enemyFactionId": "dajin",
-            "enemyFactionName": "大金",
+            "enemyFactionName": "女真金",
             "enemyGeneralId": "dajin_gen_615",
             "enemyTroops": 30000,
             "introLines": []
@@ -55375,8 +55381,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 },
                 {
                     "name": "巴廷达",
-                    "lat": 30.2263,
-                    "lng": 74.6305,
+                    "lat": 30.251,
+                    "lng": 74.9192,
                     "leg": {
                         "mode": "land",
                         "hops": [
@@ -55484,8 +55490,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             {
                 "kind": "depart",
                 "name": "巴拉斯城",
-                "lat": 47.969654,
-                "lng": 113.005371
+                "lat": 48.054,
+                "lng": 113.367
             }
         ]
     },
@@ -55637,8 +55643,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             {
                                 "id": "city_kerulen",
                                 "name": "巴拉斯城",
-                                "lat": 47.969654,
-                                "lng": 113.005371
+                                "lat": 48.054,
+                                "lng": 113.367
                             }
                         ]
                     }
@@ -55721,8 +55727,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "routeVia": [
                 {
                     "name": "应昌",
-                    "lat": 43.385052,
-                    "lng": 116.82312,
+                    "lat": 43.255,
+                    "lng": 116.462,
                     "leg": {
                         "mode": "land",
                         "hops": [
@@ -55784,7 +55790,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 114.72,
             "myTroops": 30000,
             "enemyFactionId": "dajin",
-            "enemyFactionName": "大金",
+            "enemyFactionName": "女真金",
             "enemyGeneralId": "dajin_wanyanchengyu",
             "enemyTroops": 30000,
             "introLines": []
@@ -55872,7 +55878,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 116.355,
             "myTroops": 20000,
             "enemyFactionId": "dajin",
-            "enemyFactionName": "大金",
+            "enemyFactionName": "女真金",
             "enemyGeneralId": "dajin_gen_621",
             "enemyTroops": 20000,
             "introLines": []
@@ -55937,7 +55943,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 112.752,
             "myTroops": 8000,
             "enemyFactionId": "dajin",
-            "enemyFactionName": "大金",
+            "enemyFactionName": "女真金",
             "enemyGeneralId": "dajin_wanyaneke",
             "enemyTroops": 8000,
             "isNightBattle": true,
@@ -56286,8 +56292,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 },
                 {
                     "name": "塔纳伊斯",
-                    "lat": 47.23,
-                    "lng": 39.7,
+                    "lat": 47.269,
+                    "lng": 39.335,
                     "leg": {
                         "mode": "land",
                         "hops": []
@@ -56470,8 +56476,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 },
                 {
                     "name": "鸣沙",
-                    "lat": 37.51,
-                    "lng": 105.18,
+                    "lat": 37.4564,
+                    "lng": 105.7163,
                     "leg": {
                         "mode": "land",
                         "hops": [
@@ -56500,7 +56506,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 106.335,
             "myTroops": 20000,
             "enemyFactionId": "dangxiang",
-            "enemyFactionName": "大夏",
+            "enemyFactionName": "党项夏",
             "enemyGeneralId": "weiming_weiminglinggong",
             "enemyTroops": 20000,
             "weatherKind": "FREEZE",
@@ -56569,7 +56575,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 106.232,
             "myTroops": 20000,
             "enemyFactionId": "dangxiang",
-            "enemyFactionName": "大夏",
+            "enemyFactionName": "党项夏",
             "enemyGeneralId": "dangxiang_gen_622",
             "enemyTroops": 20000,
             "introLines": []
@@ -56631,7 +56637,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 108.05,
             "myTroops": 5000,
             "enemyFactionId": "dajin",
-            "enemyFactionName": "大金",
+            "enemyFactionName": "女真金",
             "enemyGeneralId": "xiqin_wanyanchenheshang",
             "enemyTroops": 5000,
             "introLines": []
@@ -56802,7 +56808,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 113.42,
             "myTroops": 30000,
             "enemyFactionId": "dajin",
-            "enemyFactionName": "大金",
+            "enemyFactionName": "女真金",
             "enemyGeneralId": "dajin_wanyanheda",
             "enemyTroops": 30000,
             "weatherKind": "BLIZZARD",
@@ -56882,7 +56888,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 114.31,
             "myTroops": 30000,
             "enemyFactionId": "dajin",
-            "enemyFactionName": "大金",
+            "enemyFactionName": "女真金",
             "enemyGeneralId": "dajin_gen_624",
             "enemyTroops": 30000,
             "introLines": []
@@ -56973,7 +56979,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 114.358,
             "myTroops": 30000,
             "enemyFactionId": "dajin",
-            "enemyFactionName": "大金",
+            "enemyFactionName": "女真金",
             "enemyGeneralId": "dajin_wanyan_zhongde",
             "enemyTroops": 30000,
             "introLines": []
@@ -57147,8 +57153,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             {
                 "kind": "depart",
                 "name": "保加尔",
-                "lat": 54.9316,
-                "lng": 49.9211
+                "lat": 54.979,
+                "lng": 49.056
             }
         ]
     },
@@ -57960,8 +57966,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "routeVia": [
                 {
                     "name": "思陀",
-                    "lat": 23.2243,
-                    "lng": 102.8485
+                    "lat": 23.3,
+                    "lng": 102.33
                 }
             ],
             "chronicleFrom": "city_tuodongcheng",
@@ -58175,8 +58181,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "routeVia": [
                 {
                     "name": "应昌",
-                    "lat": 43.385052,
-                    "lng": 116.82312,
+                    "lat": 43.255,
+                    "lng": 116.462,
                     "leg": {
                         "mode": "land",
                         "hops": []
@@ -58791,8 +58797,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "routeVia": [
                 {
                     "name": "应昌",
-                    "lat": 43.385052,
-                    "lng": 116.82312,
+                    "lat": 43.255,
+                    "lng": 116.462,
                     "leg": {
                         "mode": "land",
                         "hops": []
@@ -58817,7 +58823,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 120.55,
             "myTroops": 20000,
             "enemyFactionId": "dongdao_zongwang",
-            "enemyFactionName": "辽东宗王军",
+            "enemyFactionName": "东道诸王",
             "enemyGeneralId": "dongdao_zongwang_gen_639",
             "enemyTroops": 20000,
             "isNightBattle": true,
@@ -59233,7 +59239,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 119.442,
             "myTroops": 30000,
             "enemyFactionId": "zhangshicheng",
-            "enemyFactionName": "大周",
+            "enemyFactionName": "张周",
             "enemyGeneralId": "zhangshicheng_zhangshicheng",
             "enemyTroops": 30000,
             "introLines": []
@@ -59312,7 +59318,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 118.468,
             "myTroops": 30000,
             "enemyFactionId": "yuan_d",
-            "enemyFactionName": "大元",
+            "enemyFactionName": "蒙元",
             "enemyGeneralId": "yuan_d_manzihaiya",
             "enemyTroops": 30000,
             "weatherKind": "GALE",
@@ -59381,7 +59387,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 118.732,
             "myTroops": 20000,
             "enemyFactionId": "xushouhui",
-            "enemyFactionName": "天完",
+            "enemyFactionName": "陈汉",
             "enemyGeneralId": "gen_chen_youliang",
             "enemyTroops": 20000,
             "weatherKind": "MONSOON_SQUALL",
@@ -59446,7 +59452,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 115.89,
             "myTroops": 30000,
             "enemyFactionId": "xushouhui",
-            "enemyFactionName": "天完",
+            "enemyFactionName": "陈汉",
             "enemyGeneralId": "gen_chen_youliang",
             "enemyTroops": 30000,
             "introLines": []
@@ -59545,7 +59551,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 116.1,
             "myTroops": 30000,
             "enemyFactionId": "xushouhui",
-            "enemyFactionName": "天完",
+            "enemyFactionName": "陈汉",
             "enemyGeneralId": "gen_chen_youliang",
             "enemyTroops": 30000,
             "weatherKind": "GALE",
@@ -59637,7 +59643,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 120.619,
             "myTroops": 30000,
             "enemyFactionId": "zhangshicheng",
-            "enemyFactionName": "大周",
+            "enemyFactionName": "张周",
             "enemyGeneralId": "zhangshicheng_zhangshicheng",
             "enemyTroops": 30000,
             "introLines": []
@@ -59789,8 +59795,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             {
                                 "id": "city_daming",
                                 "name": "大名",
-                                "lat": 36.5138,
-                                "lng": 115.3043
+                                "lat": 36.29,
+                                "lng": 115.14
                             }
                         ]
                     }
@@ -59843,7 +59849,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 116.407,
             "myTroops": 30000,
             "enemyFactionId": "yuan_d",
-            "enemyFactionName": "大元",
+            "enemyFactionName": "蒙元",
             "enemyGeneralId": "yuan_d_gen_657",
             "enemyTroops": 30000,
             "introLines": []
@@ -59924,7 +59930,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 112.549,
             "myTroops": 20000,
             "enemyFactionId": "yuan_d",
-            "enemyFactionName": "大元",
+            "enemyFactionName": "蒙元",
             "enemyGeneralId": "da_yuan_kuokuotiemuer",
             "enemyTroops": 20000,
             "weatherKind": "FREEZE",
@@ -59995,7 +60001,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 106.883,
             "myTroops": 20000,
             "enemyFactionId": "yuan_d",
-            "enemyFactionName": "大元",
+            "enemyFactionName": "蒙元",
             "enemyGeneralId": "da_yuan_kuokuotiemuer",
             "enemyTroops": 20000,
             "introLines": []
@@ -60121,8 +60127,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 },
                 {
                     "name": "沅陵",
-                    "lat": 28.227028,
-                    "lng": 110.291748,
+                    "lat": 28.45,
+                    "lng": 110.4,
                     "leg": {
                         "mode": "land",
                         "hops": []
@@ -60159,7 +60165,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 103.812,
             "myTroops": 30000,
             "enemyFactionId": "yuan_d",
-            "enemyFactionName": "大元",
+            "enemyFactionName": "蒙元",
             "enemyGeneralId": "yuan_d_gen_660",
             "enemyTroops": 30000,
             "weatherKind": "SEA_FOG",
@@ -60248,8 +60254,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 },
                 {
                     "name": "应昌",
-                    "lat": 43.385052,
-                    "lng": 116.82312,
+                    "lat": 43.255,
+                    "lng": 116.462,
                     "leg": {
                         "mode": "land",
                         "hops": [
@@ -60268,7 +60274,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 117.7,
             "myTroops": 30000,
             "enemyFactionId": "yuan_d",
-            "enemyFactionName": "大元",
+            "enemyFactionName": "蒙元",
             "enemyGeneralId": "gen_toghus_temur",
             "enemyTroops": 30000,
             "weatherKind": "SANDSTORM",
@@ -60694,7 +60700,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 105.452,
             "myTroops": 30000,
             "enemyFactionId": "dayu_ho",
-            "enemyFactionName": "大虞国",
+            "enemyFactionName": "胡朝",
             "enemyGeneralId": "dayu_ho_gen_664",
             "enemyTroops": 30000,
             "isNightBattle": true,
@@ -60973,8 +60979,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "routeVia": [
                 {
                     "name": "巴拉斯城",
-                    "lat": 47.969654,
-                    "lng": 113.005371,
+                    "lat": 48.054,
+                    "lng": 113.367,
                     "leg": {
                         "mode": "land",
                         "hops": [
@@ -64560,8 +64566,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "routeVia": [
                 {
                     "name": "台州",
-                    "lat": 28.66,
-                    "lng": 121.42,
+                    "lat": 28.841,
+                    "lng": 121.113,
                     "leg": {
                         "mode": "land",
                         "hops": []
@@ -64574,7 +64580,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 5000,
             "enemyFactionId": "haikou",
             "enemyFactionName": "海贼倭寇",
-            "enemyGeneralId": "haikou_shouling",
             "enemyTroops": 5000,
             "introLines": []
         },
@@ -64662,7 +64667,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 30000,
             "enemyFactionId": "haikou",
             "enemyFactionName": "海贼倭寇",
-            "enemyGeneralId": "haikou_shouling",
             "enemyTroops": 8000,
             "introLines": []
         },
@@ -65107,7 +65111,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_hetuala",
                 "before": "nikan_wailan",
-                "after": "houjin"
+                "after": "manzhou_d"
             },
             "routeVia": [
                 {
@@ -65426,8 +65430,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "routeVia": [
                 {
                     "name": "夏州",
-                    "lat": 38.024286,
-                    "lng": 109.14917,
+                    "lat": 38,
+                    "lng": 108.851,
                     "leg": {
                         "mode": "land",
                         "hops": []
@@ -65452,7 +65456,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 106.231,
             "myTroops": 30000,
             "enemyFactionId": "bobai_jun",
-            "enemyFactionName": "宁夏镇变军",
+            "enemyFactionName": "宁夏军",
             "enemyGeneralId": "bobai_jun_gen_705",
             "enemyTroops": 30000,
             "introLines": []
@@ -65955,8 +65959,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLat": 41.894,
             "targetLng": 124.236,
             "myTroops": 30000,
-            "enemyFactionId": "houjin",
-            "enemyFactionName": "后金",
+            "enemyFactionId": "manzhou_d",
+            "enemyFactionName": "满清",
             "enemyGeneralId": "manzhou_nuerhachi",
             "enemyTroops": 30000,
             "weatherKind": "SNOW",
@@ -66020,8 +66024,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLat": 40.618,
             "targetLng": 120.733,
             "myTroops": 20000,
-            "enemyFactionId": "houjin",
-            "enemyFactionName": "后金",
+            "enemyFactionId": "manzhou_d",
+            "enemyFactionName": "满清",
             "enemyGeneralId": "manzhou_nuerhachi",
             "enemyTroops": 20000,
             "introLines": []
@@ -66143,7 +66147,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 116.442,
             "myTroops": 9000,
             "enemyFactionId": "manzhou_d",
-            "enemyFactionName": "大清",
+            "enemyFactionName": "满清",
             "enemyGeneralId": "aisin_d_huangtaiji",
             "enemyTroops": 9000,
             "introLines": []
@@ -66217,7 +66221,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 121.125,
             "myTroops": 30000,
             "enemyFactionId": "manzhou_d",
-            "enemyFactionName": "大清",
+            "enemyFactionName": "满清",
             "enemyGeneralId": "aisin_d_huangtaiji",
             "enemyTroops": 30000,
             "isNightBattle": true,
@@ -66540,7 +66544,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 119.413,
             "myTroops": 25000,
             "enemyFactionId": "ming_d",
-            "enemyFactionName": "大明",
+            "enemyFactionName": "朱明",
             "enemyGeneralId": "suzhou_d_shikefa",
             "enemyTroops": 10000,
             "introLines": []
@@ -66605,7 +66609,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 110.29,
             "myTroops": 30000,
             "enemyFactionId": "longwu",
-            "enemyFactionName": "隆武",
+            "enemyFactionName": "南明",
             "enemyGeneralId": "guizhou_lidingguo",
             "enemyTroops": 30000,
             "weatherKind": "MONSOON_SQUALL",
@@ -66668,7 +66672,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 112.572,
             "myTroops": 30000,
             "enemyFactionId": "longwu",
-            "enemyFactionName": "隆武",
+            "enemyFactionName": "南明",
             "enemyGeneralId": "guizhou_lidingguo",
             "enemyTroops": 30000,
             "introLines": []
@@ -66761,7 +66765,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 120.161,
             "myTroops": 25000,
             "enemyFactionId": "nidelan",
-            "enemyFactionName": "尼德兰",
+            "enemyFactionName": "荷兰",
             "enemyGeneralId": "bfe_coyett",
             "enemyTroops": 5000,
             "introLines": []
@@ -66858,7 +66862,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 124.09,
             "myTroops": 5000,
             "enemyFactionId": "eluosi_diguo",
-            "enemyFactionName": "俄罗斯帝国",
+            "enemyFactionName": "俄罗斯",
             "enemyGeneralId": "eluosi_diguo_gen_725",
             "enemyTroops": 5000,
             "introLines": []
@@ -67117,8 +67121,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 },
                 {
                     "name": "萨迦",
-                    "lat": 29.101759,
-                    "lng": 87.665405
+                    "lat": 28.905,
+                    "lng": 88.018
                 },
                 {
                     "name": "江孜",
@@ -67298,8 +67302,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "routeVia": [
                 {
                     "name": "伏俟城",
-                    "lat": 36.76089,
-                    "lng": 99.742126,
+                    "lat": 37.026,
+                    "lng": 99.583,
                     "leg": {
                         "mode": "land",
                         "hops": []
@@ -67645,8 +67649,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 },
                 {
                     "name": "阿合奇",
-                    "lat": 40.3,
-                    "lng": 79.05
+                    "lat": 40.94,
+                    "lng": 78.45
                 },
                 {
                     "name": "握瑟德",
@@ -67658,8 +67662,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             {
                                 "id": "city_weitoucheng",
                                 "name": "阿合奇",
-                                "lat": 40.3,
-                                "lng": 79.05
+                                "lat": 40.94,
+                                "lng": 78.45
                             }
                         ]
                     }
@@ -68137,7 +68141,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 75.42,
             "myTroops": 10000,
             "enemyFactionId": "eluosi_diguo",
-            "enemyFactionName": "俄罗斯帝国",
+            "enemyFactionName": "俄罗斯",
             "enemyGeneralId": "eluosi_diguo_gen_730",
             "enemyTroops": 5000,
             "introLines": []
@@ -68417,8 +68421,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             {
                                 "id": "city_yandao",
                                 "name": "严道",
-                                "lat": 30.000133,
-                                "lng": 102.972107
+                                "lat": 30.016,
+                                "lng": 102.8787
                             }
                         ]
                     }
@@ -68479,8 +68483,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             {
                                 "id": "city_nichi",
                                 "name": "太昭",
-                                "lat": 29.752,
-                                "lng": 93.232
+                                "lat": 30.02,
+                                "lng": 93.13
                             },
                             {
                                 "id": "city_jiamachikang",
@@ -68497,7 +68501,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 85.362,
             "myTroops": 6000,
             "enemyFactionId": "gurkha",
-            "enemyFactionName": "廓喀",
+            "enemyFactionName": "廓尔喀",
             "enemyGeneralId": "gurkha_baduersaye",
             "enemyTroops": 6000,
             "weatherKind": "MONSOON_SQUALL",
@@ -68845,8 +68849,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLat": 31.181,
             "targetLng": 74.856,
             "myTroops": 20000,
-            "enemyFactionId": "buliedian",
-            "enemyFactionName": "大不列颠王国",
+            "enemyFactionId": "yinggelan",
+            "enemyFactionName": "英格兰",
             "enemyGeneralId": "buliedian_gen_731",
             "enemyTroops": 20000,
             "introLines": []
@@ -68910,7 +68914,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 114.305,
             "myTroops": 10000,
             "enemyFactionId": "taiping",
-            "enemyFactionName": "太平",
+            "enemyFactionName": "太平天国",
             "enemyGeneralId": "taiping_yangxiuqing",
             "enemyTroops": 30000,
             "introLines": []
@@ -68984,7 +68988,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 116.196,
             "myTroops": 25000,
             "enemyFactionId": "taiping",
-            "enemyFactionName": "太平",
+            "enemyFactionName": "太平天国",
             "enemyGeneralId": "taiping_shidakai",
             "enemyTroops": 30000,
             "isNightBattle": true,
@@ -69044,7 +69048,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 117.232,
             "myTroops": 6000,
             "enemyFactionId": "taiping",
-            "enemyFactionName": "太平",
+            "enemyFactionName": "太平天国",
             "enemyGeneralId": "taiping_gen_734",
             "enemyTroops": 30000,
             "weatherKind": "SEA_FOG",
@@ -69109,7 +69113,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 117.045,
             "myTroops": 30000,
             "enemyFactionId": "taiping",
-            "enemyFactionName": "太平",
+            "enemyFactionName": "太平天国",
             "enemyGeneralId": "taiping_gen_736",
             "enemyTroops": 30000,
             "introLines": []
@@ -69174,7 +69178,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 118.818,
             "myTroops": 30000,
             "enemyFactionId": "taiping",
-            "enemyFactionName": "太平",
+            "enemyFactionName": "太平天国",
             "enemyGeneralId": "gen_li_xiucheng",
             "enemyTroops": 10000,
             "introLines": []

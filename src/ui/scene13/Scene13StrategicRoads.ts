@@ -436,7 +436,7 @@ export function passValleyAxisFromRoads(paths: ReadonlyArray<ReadonlyArray<{ x: 
             const err = Math.PI - diff;
             if (err >= bestErr) continue;
             bestErr = err;
-            const back = angles[j] + Math.PI;   // 两条路的出图方向互为正反，取 a 与 b+π 的圆周平均
+            const back = diff < Math.PI / 2 ? angles[j] : angles[j] + Math.PI;   // 两条路一来一去取 a 与 b+π 的圆周平均；都朝同一侧走就取两条的中间，山谷不能横过来
             best = Math.atan2(Math.sin(angles[i]) + Math.sin(back), Math.cos(angles[i]) + Math.cos(back));
         }
     }

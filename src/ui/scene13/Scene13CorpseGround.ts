@@ -5,10 +5,15 @@ import { CORPSE_SHADE_COLOR, CORPSE_SHADE_SCALE, drawCorpseShade } from './Scene
  * 倒在地上的尸体：整片战场分成小块，每块一张图，每帧只贴看得见的几块。
  * 🔴 [2026-12-25 主人「给每个尸体设计一个180秒的渐隐」] 每具从倒下起 180 秒慢慢淡没，取代原来的一直留到收场。
  * 淡得很慢，不必每帧重画：每帧至多翻新最久没动的一块；整块都淡没了就把图放掉。
+ * 🔴 [2026-12-26 主人「倒地的尸体立马就变黑，这样不好看……倒地后，尸体过会再变黑」] 刚躺下的先单独逐帧画：
+ * 原色留 4 秒，再用 6 秒慢慢暗下去，暗透了才并进小块。收场慢动作里走不完这 4 秒，最后倒下的那个始终是原色。
  */
 
 /** 从倒下到淡没，场景秒（观众看到的 180 秒） */
 const FADE_SEC = 180 * GameConfig.COMBAT.SCENE13_TIME_SCALE;
+/** 躺下后先保持原色多久、再用多久暗到底，场景秒（观众看到的 4 秒、6 秒） */
+const FRESH_SEC = 4 * GameConfig.COMBAT.SCENE13_TIME_SCALE;
+const DARKEN_SEC = 6 * GameConfig.COMBAT.SCENE13_TIME_SCALE;
 /** 小块边长；四周留白要装得下最大的兵模（战象、长枪方阵约 170 像素） */
 const CELL = 624, PAD = 200, SIZE = CELL + PAD * 2;
 /** 一块隔多久翻新一次（场景秒）：这么久最多淡掉百分之二 */
@@ -17,7 +22,10 @@ const REFRESH_SEC = 3;
 const WATER_ALPHA = 0.38;
 
 export interface LaidCorpse {
+    /** 暗下去以后的样子 */
     stamp: HTMLCanvasElement;
+    /** 刚倒下时的原色 */
+    fresh: HTMLCanvasElement;
     /** 贴图左上角与尺寸，战场图左上角为原点 */
     x: number; y: number; w: number; h: number;
     /** 脚下位置，定它归哪一块 */
@@ -35,6 +43,29 @@ export function corpseAlpha(age: number): number {
     return 1 - u * u;
 }
 
+/** 躺下 age 场景秒后暗到几成，0 是原色，1 是暗透 */
+export function corpseDarkness(age: number): number {
+    const u = Math.min(1, Math.max(0, (age - FRESH_SEC) / DARKEN_SEC));
+    return u * u * (3 - 2 * u);
+}
+
+/** 单具尸体的缩小剪影，同一张图只做一次 */
+const shadeStamps = new WeakMap<HTMLCanvasElement, HTMLCanvasElement>();
+function shadeStamp(stamp: HTMLCanvasElement): HTMLCanvasElement {
+    let cv = shadeStamps.get(stamp);
+    if (cv) return cv;
+    cv = document.createElement('canvas');
+    cv.width = Math.max(1, Math.round(stamp.width * CORPSE_SHADE_SCALE));
+    cv.height = Math.max(1, Math.round(stamp.height * CORPSE_SHADE_SCALE));
+    const g = cv.getContext('2d')!;
+    g.drawImage(stamp, 0, 0, cv.width, cv.height);
+    g.globalCompositeOperation = 'source-atop';
+    g.fillStyle = CORPSE_SHADE_COLOR;
+    g.fillRect(0, 0, cv.width, cv.height);
+    shadeStamps.set(stamp, cv);
+    return cv;
+}
+
 function sheet(size: number): CanvasRenderingContext2D {
     const cv = document.createElement('canvas');
     cv.width = cv.height = size;
@@ -45,16 +76,22 @@ export class CorpseGround {
     /** 本场走过的场景秒，残局也照走 */
     clock = 0;
     private readonly cells = new Map<string, Cell>();
+    /** 刚躺下、还没暗透的，按躺下先后排 */
+    private fresh: { c: LaidCorpse; at: number }[] = [];
 
     clear(): void {
         this.clock = 0;
+        this.fresh = [];
         for (const cell of this.cells.values()) this.free(cell);
         this.cells.clear();
     }
 
-    get count(): number { let n = 0; for (const cell of this.cells.values()) n += cell.laid.length; return n; }
+    get count(): number { let n = this.fresh.length; for (const cell of this.cells.values()) n += cell.laid.length; return n; }
 
-    add(c: LaidCorpse): void {
+    add(c: LaidCorpse): void { this.fresh.push({ c, at: this.clock }); }
+
+    /** 暗透了，并进所在的小块 */
+    private settle(c: LaidCorpse): void {
         const col = Math.floor(c.footX / CELL), row = Math.floor(c.footY / CELL), key = `${col},${row}`;
         let cell = this.cells.get(key);
         if (!cell) {
@@ -69,6 +106,9 @@ export class CorpseGround {
     /** 走时，并翻新最久没动的一块 */
     step(dt: number): void {
         this.clock += dt;
+        let done = 0;
+        while (done < this.fresh.length && this.clock - this.fresh[done].at >= FRESH_SEC + DARKEN_SEC) this.settle(this.fresh[done++].c);
+        if (done) this.fresh.splice(0, done);
         let key = '', oldest = this.clock - REFRESH_SEC;
         for (const [k, cell] of this.cells) if (cell.at <= oldest) { oldest = cell.at; key = k; }
         const cell = this.cells.get(key);
@@ -92,6 +132,21 @@ export class CorpseGround {
             ctx.drawImage(cell.img.canvas, x, y);
         }
         if (look) for (const cell of seen) drawCorpseShade(ctx, cell.shade.canvas, left + cell.left, top + cell.top, look);
+        for (const { c, at } of this.fresh) {
+            const x = left + c.x, y = top + c.y;
+            if (x > view.maxX || y > view.maxY || x + c.w < view.minX || y + c.h < view.minY) continue;
+            const dark = corpseDarkness(this.clock - at), alpha = corpseAlpha(this.clock - c.born) * (c.water ? WATER_ALPHA : 1);
+            ctx.save();
+            // 水里的本来就半透明，两张要此消彼长；地上的原色垫底，暗的一张盖上来
+            ctx.globalAlpha = c.water ? alpha * (1 - dark) : alpha;
+            ctx.drawImage(c.fresh, x, y, c.w, c.h);
+            if (dark > 0) {
+                ctx.globalAlpha = alpha * dark;
+                ctx.drawImage(c.stamp, x, y, c.w, c.h);
+                if (look && !c.water) drawCorpseShade(ctx, shadeStamp(c.stamp), x, y, look * alpha * dark, c.w, c.h);
+            }
+            ctx.restore();
+        }
     }
 
     private lay(cell: Cell, c: LaidCorpse): void {

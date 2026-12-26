@@ -5,6 +5,7 @@ import { isFactionIdle } from '../data/eraFactionDisplay';
 import { CULTURE_TEXT_FLAG, getCultureEmblemFile } from '../data/CultureEmblems';
 import { FACTIONS } from '../data/factions';
 import { getFactionCultureAt } from '../data/FactionCulture';
+import { baseFactionId, paintColorOf } from '../data/AwayColors';
 import { FLAG_TEXT_WHITE_STYLE_FACTIONS, FLAG_TEXT_BLACK_STYLE_FACTIONS, HISTORICAL_FACTION_COLORS, FLAG_TEXT_LUM_THRESHOLD } from '../data/HistoricalFactionColors';
 import type { FactionManager } from '../world/FactionManager';
 import { PerformanceMonitor } from '../debug/PerformanceMonitor';
@@ -55,7 +56,7 @@ export class CityAssetManager {
         'heruli': '赫鲁',   // 赫鲁利（经典战导入）
         'huanchu': '楚',   // 桓楚（经典战导入）
         'gallic_empire': '高卢',   // 高卢帝国（经典战导入）
-        'jingzhou': '荆',   // 荆州（经典战导入）
+        'jingzhou': '刘',   // 荆州（经典战导入）
         'libiya': '利比',   // 利比亚（经典战导入）
         'jiaxite': '加喜',   // 加喜特（经典战导入）
         'sesali': '色萨',
@@ -63,7 +64,7 @@ export class CityAssetManager {
         'handong': '汉东',   // 2026-10-25 补登记（刘黑闼·汉东王，邯郸）
         'douxia': '夏',   // 2026-10-25 补登记（窦建德·夏）
         'mari_ancient': '马里',   // 2026-10-25 补登记（幼发拉底马里）
-        'gepids': '革皮',
+        'gepids': '格皮',
         'kalbids': '卡比',
         'jiaohuangguo': '教皇',
         'ghana_diguo': '加纳',
@@ -77,11 +78,9 @@ export class CityAssetManager {
         'amaniyake': '阿马',
         'antiaokegongguo': '赞吉',
         'aolitai': '奥里',
-        'aswaka': '斯瓦',
         'bogendigongguo': '勃公',
         'bogendi_wangguo': '勃王',
-        'bulu': '波罗',
-        'genji_iyo': '伊予',
+        'bulu': '保拉',
         'kaliya': '卡里',
         'kapaduoxiya': '卡帕',
         'malli': '马利',
@@ -93,13 +92,14 @@ export class CityAssetManager {
         'tailuona': '泰罗',
         'taimier': '马拉',
         'talasike': '塔拉',
+        'tuotuonake': '托托',
         'tamoyue': '塔莫',
         'teweierqie': '尔切',
         'weiershigongguo': '威尔',
         'yiluokui': '易洛',
         'zhelouqi': '乔汉',
     'putaoya': '葡',   // 2026-10-24 补：葡萄牙（罗安达/莫桑比克等海外据点用）
-    'nidelan': '尼德',  // 2026-10-24 补：尼德兰（开普敦等海外据点用）
+    'nidelan': '荷兰',  // 2026-10-24 补：尼德兰（开普敦等海外据点用）
     'kilwa': '基尔',
     'mombasa': '蒙巴',
     'mogadishu': '摩加',
@@ -124,8 +124,7 @@ export class CityAssetManager {
 
 
         'ashikaga': '室町',
-        'yamato': '大和',
-        'riben': '日本',
+        'yamato': '日本',
 
 
         'min': '闽',
@@ -156,7 +155,6 @@ export class CityAssetManager {
 'sui': '隋',
         'tang': '唐',
 'da_qin': '大秦',   // 🔴 [2026-10-28] 大秦（朱泚）｜与 SandboxDisplayNames 同口径
-'shatuo': '沙陀',
 'bohai': '渤海',
 'dangxiang': '夏',   // 与 SandboxDisplayNames 同口径
 'menggu_d': '蒙古',
@@ -180,7 +178,7 @@ export class CityAssetManager {
         'gaya': '伽倻',
         'chosokabe': '土佐',
 'xingliao': '兴辽',
-'gongsun_d': '辽东',
+'gongsun_d': '公孙',
 'cen_d': '岑',
         'luoyue': '骆越',
         'ba': '巴',
@@ -225,7 +223,7 @@ export class CityAssetManager {
         'nongzhigao': '大南',
 'fangla': '圣公',
 
-'yang_aner': '天顺',
+'yang_aner': '红袄',
         'dixiang': '新',
 
 'huarazim': '花剌',
@@ -237,8 +235,8 @@ export class CityAssetManager {
         'naiman': '乃蛮',
         'tatar': '塔塔',
 'ongut': '汪古',
-'xushouhui': '天完',
-        'zhangshicheng': '大周',   // 2026-11-09 同步正表（大周，「大」是尊称）
+'xushouhui': '汉',
+        'zhangshicheng': '周',   // 2026-11-09 同步正表（大周，「大」是尊称）
 
         'dengmaoqi': '铲平',
 'dada_ming': '鞑靼',
@@ -258,24 +256,22 @@ export class CityAssetManager {
         // 🔴 [2026-11-09 主人令] 隆武（南明，朱聿键）国号仍是「明」，隆武只是年号 → 旗号写国号「明」
         'longwu': '明',
         // 🔴 [2026-11-09 主人令] 鲁监（鲁王朱以海监国）→ 旗号「明」（原「婺」是地名简称，无依据）
-        'lujian': '明',
         'khoshut': '和硕',
         'yarkand': '叶尔',
 'khoja': '和卓',
 'jinchuan_g': '金川',
 'shuntian': '顺天',   // 🔴 [2026-11-09 主人令] 林爽文无国号、只有年号顺天 → 旗号写「顺天」（旧值「天地」是会社名，错）
         'gurkha': '廓喀',
-'xiadun': '夏顿',
+'xiadun': '竹巴',
         'kazakh': '哈萨',
-'kokand': '霍罕',
-        'badakhshan': '达克',
+'kokand': '浩罕',
+        'badakhshan': '巴达',
 'taiping': '太平',
         'zhangchu': '楚',
-        'wei_jiu': '魏',
         'desheng': '汉',   // 2026-11-09 刘通称汉王（国号汉）
         // 🔴 [2026-11-05 按A执行] 'wuzhou_yijun'（婺州义军）已并入隋国，旗面登记删除
         'hulumusi': '忽鲁',          // 2026-11-03 补登记（旧登记表缺口）
-        'bolinixiya': '波利',
+        'bolinixiya': '塔希',
         'latin_empire': '拉丁',
         'anjou': '安茹',
         'pisa': '比萨',
@@ -289,7 +285,6 @@ export class CityAssetManager {
         'chalcis': '卡基',
         'plataea': '普拉',
         'methone': '梅托',
-        'macedon_royal': '王军',
         'arcadia': '阿卡',
         'lycia': '吕基',
         'dolopes': '多洛',
@@ -310,17 +305,15 @@ export class CityAssetManager {
         'gaochang_huihu': '回鹘',   // 高昌回鹘
         'guge': '古格',   // 古格
         'xiliao': '辽',   // 西辽
+        'beiliao': '辽',   // 北辽
         'dongliao': '辽',   // 东辽
-        'daiguo': '代',   // 代国
         'baojialiya2': '保',   // 保加利亚第二帝国
         'houli': '越',   // 后黎
         'zhunge': '准噶',   // 准噶尔
         'thonburi': '吞武',   // 吞武里王国
-        'zao_zhuluo': '朱罗',   // 早期朱罗
         'kotte': '科特',   // 科特王国
         'gu_aiji': '埃及',   // 埃及新王国
         'aiji_guwangguo': '埃及',   // 埃及古王国
-        'houjin': '金',   // 后金
         'buyid': '白益',   // 白益埃米尔国
         'scaliger': '斯卡',   // 斯卡利杰里家族
         'mantinea': '丁尼',
@@ -354,13 +347,12 @@ export class CityAssetManager {
 'shi_clan': '石氏',
 
 'hongirad': '弘吉',
-'ladakh': '玛域',
+'ladakh': '拉达',
 'tsangpa': '藏巴',
 'ganden': '甘丹',
 'supi': '苏毗',
 'khon': '萨迦',
         'lang_clan': '帕竹',
-        'karmapa': '噶玛',
         'ava': '阿瓦',
         'walajiyia': '瓦拉',
 'dongxu': '东吁',
@@ -438,10 +430,9 @@ export class CityAssetManager {
         // ── 2026-05-28 新增：白狼(巴塘宗/康区) ──
 'bailang': '白狼',
 
-'duolu': '咄陆',
 'tiemuer': '帖木',
         'keerkezi': '柯尔',
-        'yizhi': '一支',
+        'yizhi': '邪马',   // 邪马台
         'duerbote': '杜尔',
         'kaerka': '喀尔',
 'huihu': '回鹘',
@@ -453,7 +444,7 @@ export class CityAssetManager {
         'xiye': '西夜',
     'panshu': 'RANDOM',   // 无主据点：灰布旗＋本据点文化图案
         // 🔴 [2026-10-24] 恢复 2026-10-23 归并时被并入占位势力的各家政权（旗面照常染色；起义势力不特殊处理）
-        'qiufu': '剡中',
+        'qiufu': '裘甫',
         'chendiaoyan': '畲汉',
         'yezongliu': '处',
         'qianhui': '回',   // 🔴 [2026-10-28 势力改名「回军→回民」，旗号同步单字「回」]
@@ -472,7 +463,7 @@ export class CityAssetManager {
         'shuizu': '水',
         'haikou': '倭',
         'liuzhen': '六镇',
-'you': '幽',
+'you': '公孙',
         'galangdiba': '波密',
         'cuanshi': '爨',
 'dianguo': '滇',
@@ -507,6 +498,7 @@ export class CityAssetManager {
 'konbaung': '贡榜',
 'tianxiong': '魏博',
 'huaixi': '淮西',
+'han_xin': '韩',   // 韩王信（前205–前196）
 'gengshi': '汉',   // 2026-11-09 刘玄复汉（国号汉）
 'shierShijun': '使君',
 'xishan': '西山',
@@ -571,7 +563,7 @@ export class CityAssetManager {
 'baizanting': '拜占',
 'yinduxila': '印希',
 
-'asakaini': '阿萨',
+'asakaini': '阿西',
 
 'sailiugu': '塞琉',
 'womaya': '倭马',
@@ -701,7 +693,7 @@ export class CityAssetManager {
         'shunga': '巽伽',
         'antigonid': '安提',
 'hou_han': '汉',
-'yuan_shao': '冀',
+'yuan_shao': '袁',
 'hou_jin': '晋',
 'hou_zhao': '赵',
 'da_yan': '大燕',   // 2026-11-09 同步正表（安禄山国号燕）
@@ -712,10 +704,11 @@ export class CityAssetManager {
 'hou_qin': '秦',
 'yiqu': '义渠',
 'hou_zhou': '周',
-'lvbu': '徐',
+'lvbu': '吕',
 'chengjia': '成家',
 'qianshu': '蜀',
 'chuguo': '楚',
+'xichu': '楚',   // 西楚
 'liusong': '宋',
 'nanqi': '齐',
 'yangwu': '吴',
@@ -751,7 +744,6 @@ export class CityAssetManager {
 'oda': '织田',
 'hojo': '北条',
 'mahan': '马韩',
-'daquyue': '越',   // 2026-11-09 同步正表（越南系按 11-04 令统一「越」，靠势力色区分）
 'yuenan': '越',   // 2026-11-09 同步正表
     // 🔴 [2026-10-25 主人令「旗帜要按势力来，一个势力一个旗帜，不要重复」] 补登记缺旗势力（旗号＝SANDBOX_DISPLAY_NAMES）
         'aboerleiya': '阿尔',
@@ -761,13 +753,12 @@ export class CityAssetManager {
         'asikanani': '勃兰',
         'ayinu_ezo': '阿伊',
         'bafaliya': '巴伐',
-        'baojiaer': '不里',
+        'baojiaer': '保加',
         'baojialiya': '保',
         'batawei': '巴塔',
         'boootiya': '底比',
         'bosi_puluosi': '博普',
         'boximiya': '波西',
-        'yidali_wangguo': '意大',
         'luxitaniya': '卢西',
         'tuoerkete': '托尔',
         'yadian_gongguo': '雅公',
@@ -775,14 +766,9 @@ export class CityAssetManager {
         'songhai': '桑海',
         'shahi': '沙希',
         'xisa': '西萨',
-        'xilawangguo': '希腊',
-        'mani_beylik': '曼贝',
-        'filiki_eteria': '友爱',
         'saadi_sultanate': '萨阿',
-        'belgian_states': '比利',
         'morea_despotate': '摩里',
         'thessalonica_kingdom': '塞萨',
-        'hengshan_fu': '恒山',
         'khokhar': '科卡',
         'suiones': '斯维',
         'ante': '安特',
@@ -792,7 +778,7 @@ export class CityAssetManager {
         'mengjiala': '孟加',
         'yili': '伊里',
         'daqiya': '达契',
-        'qiajia': '恺加',
+        'qiajia': '卡扎',
         'arevaci': '阿雷',
         'epirus_despotate': '伊庇',
         'teotihuacan': '特奥',
@@ -809,7 +795,6 @@ export class CityAssetManager {
         'bashkir': '巴什',
         'drevlians': '德列',
         'marcomanni': '马科',
-        'serbia_revolution': '塞革',
         'caledonia': '喀里',
         'goths_migration': '哥特',
         'syracuse': '叙拉',
@@ -824,13 +809,12 @@ export class CityAssetManager {
         'rapanui': '拉帕',
         'later_baekje': '后百',
         'arverni': '阿维',
-        'imro': '内马',
-        'bulgaria_third': '保公',
         'aksum': '阿克',
         'milan_duchy': '米兰',
         'lombard_league': '伦联',
         'cilicia_armenia': '奇里',
         'armenia_arsacid': '亚萨',
+        'armenia_artaxiad': '大亚',
         'syunik_bek': '休尼',
         'northumbria': '诺森',
         'wessex': '威塞',
@@ -853,8 +837,8 @@ export class CityAssetManager {
         'habusibao': '哈布',
         'hamade': '哈马',
         'hansa': '汉萨',
-        'vitalien': '粮盟',
-        'gaekwad': '盖克',
+        'vitalien': '粮',
+        'gaekwad': '盖',
         'jialixiya': '哈尔',
         'jiatailuoniya': '加泰',
         'jinzhang': '金帐',
@@ -867,7 +851,7 @@ export class CityAssetManager {
         'moerdaweiya': '摩尔',
         'mulabite': '穆拉',
         'malin': '马林',   // 🔴 [2026-10-28 主人批修] 马林王朝（新势力，与 SandboxDisplayNames 同步）
-        'nasier': '纳斯',
+        'nasier': '格拉',
         'ouka': '梁赞',
         'peilieya_gongguo': '佩列',
         'piketai': '皮克',
@@ -888,19 +872,18 @@ export class CityAssetManager {
         'xigete': '哥特',
         'xila': '雅典',
         'xixiliwangguo': '西西',
-        'liangxixili': '两西',  // 🔴 [2026-11-03 主人令「还是单独算势力吧，没有打过仗的，可以旗号，颜色一致」] 同系政权单独成势力，旗号/颜色随本家
         'yidelisi': '伊德',
         'yinggelan': '英',
         'yipilusi': '伊庇',
-        'zhayan': '扎扬',
+        'zhayan': '扎亚',
         'wu_han': '吴',   // 汉初吴国（刘濞，前195–前154，都广陵）
         'qi_zhangbu': '齐',   // 张步齐（临淄割据，23–29）
         'wangdaer': '汪达',   // 汪达尔—阿兰王国（439 迦太基–534 拜占庭灭）
         'kesaiya': '科塞',   // 科塞亚部族（扎格罗斯山，前4世纪抗亚历山大）
         'muxikani': '穆西',   // 穆西卡尼部族（印度河下游，前4世纪）
-        'houmojietuo': '后摩',   // 摩揭陀·普那伐摩（7世纪初）
+        'houmojietuo': '摩揭',   // 摩揭陀·普那伐摩（7世纪初）
         'sumo': '苏摩',   // 苏摩国（孟加拉 Suhma，前6世纪）
-        'gushu': '蜀',   // 古蜀·开明王朝（前4世纪–前316 秦灭）
+        'gushu': '蜀',   // 蜀国·开明王朝（前4世纪–前316 秦灭）
         'gaoda': '高达',   // 高达王国（设赏迦，约590–626）
         'kelite_amier': '克特',   // 克里特埃米尔国（约824–961）
         'kelimiya_han': '克米',   // 克里米亚汗国（1441–1783）
@@ -913,23 +896,18 @@ export class CityAssetManager {
         'bonape': '波纳',   // 波纳佩·绍德勒王朝（南马都尔，约1200–1628）
         'xiaweiyi': '夏威',   // 夏威夷王国（1795–1893）
         'yidali_hre': '比安',   // 意大利王国（神圣罗马，962–1801）
-        'buliedian': '英军',
-        'zhao_han': '赵',
         'dai_chenxi': '代',
         'yan_luwan': '燕',
         'huainan': '淮南',
-        'lvlin': '绿林',
         'tongma': '铜马',
         'wanglang_han': '汉',
         'liuyong_liang': '梁',
         'yan_pengchong': '燕',
         'shuoning': '朔宁',
         'zhangfeng_jun': '无上',
-        'dou_hexi': '河西',
         'canlang_qiang': '参狼',
         'zhong_qiang': '钟羌',
         'qiedong_qiang': '且冻',
-        'xianlian_qiang': '东羌',
         'baima_di': '白马',
         'zhongjia': '仲家',
         'guanzhong_jun': '关中',
@@ -943,7 +921,7 @@ export class CityAssetManager {
         'shilang_jun': '河东',
         'murong_ren': '平郭',
         'duanqi': '齐',
-        'fuliu_jun': '晋公',
+        'fuliu_jun': '秦',
         'hou_liang_lv': '凉',
         'zhaiwei': '魏',
         'sunen_jun': '天师',
@@ -959,13 +937,11 @@ export class CityAssetManager {
         'wang_zheng': '郑',
         'dingyang': '定杨',
         'fusong': '宋',
-        'qidan_tang': '契丹',
         'lihuaiguang_jun': '朔方',
         'ziqing': '淄青',
         'chengde': '成德',
         'henghai': '横海',
         'zhao_yi': '昭义',
-        'wujie_huihu': '回鹘',
         'luomen_tubo': '洛门',
         'lulong': '卢龙',
         'jieyan': '燕',
@@ -987,7 +963,7 @@ export class CityAssetManager {
         'shangdu_jun': '上都',
         'hansong': '宋',
         'xuzhou_hongjin': '红巾',
-        'dayu_ho': '大虞',
+        'dayu_ho': '胡',
         'yongxiebu': '永谢',
         'asai': '浅井',
         'akechi': '明智',
@@ -1008,8 +984,6 @@ export class CityAssetManager {
         'pannonii': '潘诺',
         'hatra': '哈特',
         'juthungi': '尤图',
-        'vandali_tribes': '旺达',
-        'salian_franks': '萨利',
         'ricimer_jun': '权臣',
         'alans': '阿兰',
         'soissons': '苏瓦',
@@ -1019,15 +993,12 @@ export class CityAssetManager {
         'fergana_aleda': '拔汗',
         'friuli': '弗留',
         'veleti': '维莱',
-        'bohemia_duchy': '捷克',
         'paulicians': '保罗',
         'malatya': '马蒂',
         'east_anglia': '东盎',
         'fatimids': '绿衣',
         'zirids': '齐里',
         'kakuyids': '卡库',
-        'basasiri_jun': '亲埃',
-        'yinaer_jun': '伊纳',
         'normandy': '诺曼',
         'brionne': '布奥',
         'gwynedd': '圭内',
@@ -1046,7 +1017,6 @@ export class CityAssetManager {
         'hafsids': '哈夫',
         'lorraine': '洛林',
         'nan_xiongnu': '匈奴',
-        'yudan_xiongnu': '于单',
         'shifa_rouran': '示发',
         'maoyi': '茂宜',
     // 中国史段补登：先秦国、卿族及汉末地方军。
@@ -1056,21 +1026,17 @@ export class CityAssetManager {
     'qi_guo_chunqiu': '杞',
     'tan_guo': '郯',
     'zheng_guo': '郑',
-    'luan_shi': '栾',
     'wuzhong': '无终',
     'baiyue': '百越',
-    'hua_shi': '华',
-    'yang_hu': '阳',
-    'fei_yi': '费',
     'fan_shi': '范',
     'zhonghang_shi': '中行',
     'gumo': '姑墨',
     'zhenggong_jun': '山君',
     'suling_jun': '铁徒',
     'qinfeng_chu': '楚黎',
-    'dongxian_jun': '海西',
     'lufang_han': '汉',
     'dengfeng_jun': '淯阳',
+    'dongxian_jun': '海西',
     'pangmeng_jun': '庞',
     'zhangying_jun': '广陵',
     'chenjing_jun': '陈留',
@@ -1079,13 +1045,11 @@ export class CityAssetManager {
     'hulan_jun': '桂阳',
     'xuchang_yijun': '阳明',
     'lianglong_jun': '乌浒',
-    'yizhou_mu': '益',
+    'yizhou_mu': '刘',
     'liuyao_jun': '刘',
-    'liubei_jun': '汉',
     'nanzhong_yijun': '南中',
     'jiuzhen_yijun': '九真',
     'jiaozhi_yijun': '吕',
-    'jiangdong': '江东',
 };
 
     // [DYNAMIC REFACTOR] Removed factionFlagTextMap to dynamically generate all texts
@@ -1587,7 +1551,7 @@ export class CityAssetManager {
 
     /** 固定色（HistoricalFactionColors）优先，再读 FactionManager */
     private static resolveFactionDisplayColor(factionId: string): string {
-        const fixed = HISTORICAL_FACTION_COLORS[factionId];
+        const fixed = paintColorOf(factionId) ?? HISTORICAL_FACTION_COLORS[factionId];
         if (fixed) return fixed;
         const fm =
             this.boundFactionManager ??
@@ -1834,6 +1798,12 @@ export class CityAssetManager {
         this.flagProcessingPromises.set(factionId, promise);
     }
 
+    /** 马上染好这面旗，不排队：后台队列在战场画面里是停着的，晋级赛临时换的客场色等不到它 */
+    public static async dyeFactionFlagNow(factionId: string): Promise<void> {
+        await this.ensureNeutralFlags();
+        await this.processStandardFaction(factionId);
+    }
+
     private static hexToRgb(hex: string) {
         const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
         return result ? {
@@ -1841,6 +1811,23 @@ export class CityAssetManager {
             g: parseInt(result[2], 16),
             b: parseInt(result[3], 16)
         } : null;
+    }
+
+    private static readonly standardFlags = new Map<string, string>();
+    /** 主将队将旗（竖幡，四帧一行）的地址：旗色、旗形与本势力的旗同一口径。还没染好时为空串，先不画 */
+    public static getStandardFlag(factionId: string): string {
+        const useCulture = this.isBlankRebelFlagFaction(factionId) || isFactionIdle(factionId);
+        const culture = useCulture ? getFactionCultureAt(factionId, undefined) : null;
+        const shape = useCulture ? flagShapeOfCulture(culture) : flagShapeOfFaction(factionId);
+        const hex = useCulture ? (culture && CULTURE_FLAG_COLOR[culture]) || NEUTRAL_FLAG_COLOR : this.resolveFactionDisplayColor(factionId);
+        const key = shape + hex, url = this.standardFlags.get(key);
+        if (url !== undefined) return url;
+        this.standardFlags.set(key, '');
+        dyeFlagCloth(`std_${shape}`, hex).then((done) => { this.standardFlags.set(key, done); }, (e) => {
+            console.error(`将旗没画出来：${factionId}`, e);
+            setTimeout(() => this.standardFlags.delete(key), 3000);   // 过几秒再试
+        });
+        return '';
     }
 
     /**
@@ -2018,10 +2005,11 @@ export class CityAssetManager {
 
     /** 旗号文字的渲染参数（文字内容 + 配色 + 缓存键），生成与查缓存共用一份，避免两处算歪 */
     private static resolveFlagTextSpec(
-        factionId: string,
+        shownId: string,
         buildingStyle?: string,
         flagYear = getCurrentStageYear(),
     ): { factionId: string; variantKey: string; text: string; fill: string; stroke: string; emblemPath?: string } {
+        const factionId = baseFactionId(shownId);   // 换了客场色的，字和图案仍是本势力的，只有黑白字跟着旗色走
         if (this.isBlankRebelFlagFaction(factionId)) {
             // 🔴 [2026-11-20 主人「历史模式没有叛军」「前550年，所有没有势力的据点，看文化，用文化旗帜」]
             //   历史模式无主据点：旗面不挂势力色，贴**本据点建筑文化**的文化符号（口径同 idle 势力）
@@ -2053,7 +2041,7 @@ export class CityAssetManager {
         }
         // 🔴 [2026-11-13 主人令「当然要显示势力本名，一切按历史」] 旗面文字一律用势力本名的旗号，不再用时代泛称；
         //   历史模式该势力无在场武将（idle）：旗面不挂势力色，60 文化贴文化符号旗，7 汉字圈文化写文化单字（华/魏/吴/蜀/荆/越/凉）。
-        const idle = isFactionIdle(factionId);
+        const idle = isFactionIdle(shownId);
         if (idle) {
             const idleStyle = buildingStyle ?? getFactionCultureAt(factionId, undefined);
             const cultureEmblem = getCultureEmblemFile(idleStyle);
@@ -2082,7 +2070,7 @@ export class CityAssetManager {
         // 🔴 [2026-10-24] 登记了纹章图案的在场势力不画汉字，直接贴烘焙好的 4×6 透明底纹章雪碧图
         const emblemKey = idle ? null : getFactionEmblemKey(factionId);
         if (emblemKey) {
-            const useWhiteEmblem = this.resolveFlagTextIsDark(factionId);
+            const useWhiteEmblem = this.resolveFlagTextIsDark(shownId);
             return {
                 factionId,
                 variantKey: `emblem_${factionId}_${useWhiteEmblem ? 'w' : 'b'}`,
@@ -2114,7 +2102,7 @@ export class CityAssetManager {
             const culture = flagCulture;
             const cultureEmblem = getCultureEmblemFile(culture);
             if (cultureEmblem) {
-                const useWhiteSym = this.resolveFlagTextIsDark(factionId);
+                const useWhiteSym = this.resolveFlagTextIsDark(shownId);
                 return {
                     factionId,
                     variantKey: `culture_emblem_active_${factionId}_${cultureEmblem}_${useWhiteSym ? 'w' : 'b'}`,
@@ -2127,7 +2115,7 @@ export class CityAssetManager {
         }
 
         // §10.2.1：浅旗黑字白边，深旗白字黑边（历史模式 idle 兜底中立灰旗固定白字黑边）
-        const useWhiteText = idle ? true : this.resolveFlagTextIsDark(factionId);
+        const useWhiteText = idle ? true : this.resolveFlagTextIsDark(shownId);
         const styleSuffix = buildingStyle ? `@${buildingStyle}` : '';
         return {
             factionId,

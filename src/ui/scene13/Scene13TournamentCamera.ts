@@ -4,12 +4,12 @@ import { countsAsTroop } from './Scene13Finale';
 import type { WarCorpse, WarMan, WarSpawn } from './Scene13Types';
 
 type Point = { x: number; y: number };
-type CloseUp = 'skill' | 'breach' | 'last';
+type CloseUp = 'skill' | 'breach' | 'last' | 'viewer';
 type Side = 0 | 1;
 type Watching = 'melee' | 'ranged' | 'siege' | 'march';
 
-/** 🔴 [2026-12-23 主人定] 放计拉远、中圈城门被毁拉近、最后一个兵战死特写。平时一律 100% */
-const ZOOM: Record<CloseUp, number> = { skill: 0.8, breach: 1.4, last: 1.8 };
+/** 🔴 [2026-12-23 主人定] 放计拉远、中圈城门被毁拉近、最后一个兵战死特写。平时一律 100%，看观众的兵也不缩放 */
+const ZOOM: Record<CloseUp, number> = { skill: 0.8, breach: 1.4, last: 1.8, viewer: 1 };
 /** 🔴 [2026-12-25 主人「一个特写的慢动作镜头」「240% 够近，兵模会发糊。改为200%」] 最后一个兵快倒下时，随慢动作再推近 */
 const FALL_ZOOM = 2.0;
 /** 开局远景停几秒 */
@@ -24,6 +24,12 @@ const MELEE_DIST = 120;
 const LIVELIER = 1.5, MIN_WATCH = 18;
 /** 两处都打得大（另一处不少于眼前一半），各看多久（秒） */
 const TURN_SEC = 30;
+/** 后几批出阵：空档里看新主将那队几秒；出来超过多久还没轮到就不看了（秒） */
+const ARRIVE_SEC = 4, ARRIVE_WAIT = 20;
+/** 观众的兵上阵：每队在画面里露够几秒；过去看一趟最多几秒；多久没轮到就不看了（秒） */
+const VIEWER_SEC = 4, VIEWER_TRIP = 8, VIEWER_WAIT = 60;
+/** 有交战时，两趟看观众至少隔多久；刚看完放计、破门，先在战场上停多久（秒） */
+const VIEWER_GAP = 25, VIEWER_REST = 6;
 /** 画面中间的人不到最密处几成就挪过去，两次挪动至少隔多久（秒）；不到三成算空了，两秒就挪 */
 const LIVELY = 0.6, EMPTY = 0.3, STILL_SEC = 10;
 
@@ -60,6 +66,9 @@ function fighting(m: WarMan): boolean {
  * 每局一台导播镜头。只读战场，所有时长均按观众看到的秒数计算。
  * 🔴 [2026-12-23 主人「看的是交战」] 锁一块战场，不锁人：先近战，再对射，再攻城，同一等里哪一屏动手的兵最多就看哪里，
  * 乱入者、维序者、主将都只算一个兵；没人交战跟大部队。
+ * 🔴 [2026-12-26 主人「第二批，第三批等出阵的时候，需要运镜吗，需要请改」] 后几批出阵：没人交战才平移过去看新主将带队走几秒，不缩放；
+ * 有交战就不离开，等打完那一批还在路上再去看；一开打马上回战场。
+ * 🔴 [2026-12-26 主人「观众应该知道自己上阵了才好吧？当然，不能太频繁换」] 观众的兵上阵，正交战也平移过去看几秒再回战场，见 visitViewers。
  * 平时 100%，只平移；开局、放计拉远，中圈城门被毁、最后一个兵拉近，看完都慢慢回到 100%，只有最后一个兵以慢动作特写收场（见 Scene13Finale）。
  */
 export class TournamentCamera {
@@ -79,7 +88,18 @@ export class TournamentCamera {
     private close?: Point & { kind: CloseUp; left: number; units?: WarMan[] };
     /** 赶上放计、还没看成的破门，放计看完就补 */
     private later?: TournamentCamera['close'];
+    /** 刚出阵、还没看过的新一批（主将那队） */
+    private arrivals: { units: WarMan[]; left: number; wait: number }[] = [];
+    /** 刚上阵、还没在画面里露够的观众兵 */
+    private recruits: { uid: string; units: WarMan[]; left: number; wait: number }[] = [];
+    /** 这一场已经露过脸的观众。同一人再出兵不再专门去看 */
+    private readonly greeted = new Set<string>();
+    /** 离上一趟看观众、上一个特写各过了多久 */
+    private sinceVisit = Infinity;
+    private sinceClose = Infinity;
     private finishing = false;
+    /** 画面此刻正中 */
+    private shown?: Point;
     private panSpeed = 0;
     private zoomSpeed = 0;
     /** 开局远景还剩多久 */
@@ -90,7 +110,7 @@ export class TournamentCamera {
     /** 供混音联动：远景、破门、放计还是平常 */
     get shot(): TournamentShot {
         if (this.finishing) return 'mid';
-        if (!this.close) return this.opening > 0 ? 'wide' : 'mid';
+        if (!this.close || this.close.kind === 'viewer') return this.opening > 0 ? 'wide' : 'mid';
         return this.close.kind === 'breach' ? 'breach' : 'close';
     }
 
@@ -100,13 +120,29 @@ export class TournamentCamera {
      */
     focus(kind: CloseUp, at: Point, seconds: number, units?: WarMan[]): void {
         if (this.finishing) return;
-        const now = this.close, next = { x: at.x, y: at.y, kind, left: seconds, units };
+        // 看观众的兵时放计、破门照样立刻转过去；那队没露够的，回头再补
+        const now = this.close?.kind === 'viewer' ? undefined : this.close, next = { x: at.x, y: at.y, kind, left: seconds, units };
         if (kind === 'last') this.later = undefined;
         else if (now && kind === 'breach') { this.later = next; return; }
         else if (now?.kind === 'breach') { if (now.left > 2) this.later = now; }
         else if (now && !(now.kind === 'skill' && now.left <= 1.5)) return;
         this.close = next;
         this.sampleIn = 0;
+    }
+
+    /** 新一批出阵，交来主将那队；什么时候看由镜头定，见 look */
+    arrive(units: WarMan[]): void {
+        if (units.length && !this.finishing) this.arrivals.push({ units, left: ARRIVE_SEC, wait: ARRIVE_WAIT });
+    }
+
+    /** 观众的一队兵上阵了；什么时候看由镜头定，见 visitViewers */
+    enlist(uid: string, units: WarMan[]): void {
+        if (units.length && !this.finishing && !this.greeted.has(uid)) this.recruits.push({ uid, units, left: VIEWER_SEC, wait: VIEWER_WAIT });
+    }
+
+    /** 刚上阵、还没露够脸的观众：名字写大些 */
+    isFresh(uid: string): boolean {
+        return !this.greeted.has(uid) && this.recruits.some(r => r.uid === uid);
     }
 
     /** 放计看哪些中计的兵：眼前画面里就有十个以上，便在眼前看，不飞去另一边 */
@@ -118,6 +154,8 @@ export class TournamentCamera {
     /** 手动转场时丢掉已经错过的镜头，恢复时从当前画面平滑接回。 */
     release(): void {
         this.close = this.later = this.leaving = undefined;
+        this.arrivals = [];
+        this.recruits = [];
         this.sampleIn = this.panSpeed = this.zoomSpeed = this.opening = 0;
     }
 
@@ -139,12 +177,17 @@ export class TournamentCamera {
         if (this.close && (this.close.left -= dt) <= 0) {
             // 🔴 [2026-12-23 主人「释放武将技后，镜头不拉回呀？放武将技的地方都没人了」] 看完马上重新判断：那里还热闹才留，否则拉回
             this.leaving = { x: this.close.x, y: this.close.y };
+            // 这一趟时间用满仍没露够的（贴着战场边、镜头对不正），也算看过，不反复去
+            if (this.close.kind === 'viewer') for (const r of this.recruits) if (this.close.units!.includes(r.units[0])) this.greeted.add(r.uid);
             this.close = this.later;
             this.later = undefined;
-            this.sampleIn = 0;
+            this.sampleIn = this.sinceClose = 0;
         }
         this.opening -= dt;
+        for (const a of this.arrivals) a.wait -= dt;
         this.sampleIn -= dt;
+        this.shown = { x: view.worldCX - view.tacticalPanX / view.tacticalZoom, y: view.worldCY - view.tacticalPanY / view.tacticalZoom };
+        if (!this.finishing && this.opening <= 0) this.visitViewers(dt, view.tacticalZoom, w, h, !!controlled);
         if (controlled && !ending) {
             this.go(controlled, 'march', w, h);
             this.sampleIn = 0;
@@ -253,7 +296,51 @@ export class TournamentCamera {
             const at = this.pick(r.points, r.score, w, h);
             if (at) return this.go(at, r.kind, w, h);
         }
-        this.go(this.mainBody(men, w, h) ?? now ?? center, 'march', w, h);
+        this.go(this.newcomers(w, h) ?? this.mainBody(men, w, h) ?? now ?? center, 'march', w, h);
+    }
+
+    /**
+     * 观众的兵上阵，过去看几秒，让发弹幕的人看见自己的名字。先来的先看，挨得近的几队一趟看完；
+     * 本来就在画面里的算看过，不为他挪镜头。每人每场专看一次；有交战时两趟至少隔 VIEWER_GAP，放计、破门、最后一个兵都排在前面。
+     */
+    private visitViewers(dt: number, zoom: number, w: number, h: number, busy: boolean): void {
+        this.sinceVisit += dt;
+        this.sinceClose += dt;
+        const visiting = this.close?.kind === 'viewer', at = this.shown!;
+        const spots: { r: TournamentCamera['recruits'][number]; at: Point; seen: boolean }[] = [];
+        this.recruits = this.recruits.filter(r => {
+            const alive = r.units.filter(m => m.hp > 0);
+            if ((r.wait -= dt) <= 0 || alive.length < r.units.length / 4 || this.greeted.has(r.uid)) return false;
+            const c = centroid(alive), seen = zoom > 0.75 && within([c], at, w * 0.8 / zoom, h * 0.7 / zoom).length > 0;
+            if (seen && (r.left -= dt) <= 0) { this.greeted.add(r.uid); return false; }
+            spots.push({ r, at: c, seen });
+            return true;
+        });
+        if (visiting) {
+            this.sinceVisit = 0;
+            // 这一趟要看的都露够了就回战场
+            if (!this.recruits.some(r => this.close!.units!.includes(r.units[0]))) this.close!.left = 0;
+            return;
+        }
+        const next = spots.find(s => !s.seen);
+        if (!next || busy || this.close || (this.watching !== 'march' && (this.sinceVisit < VIEWER_GAP || this.sinceClose < VIEWER_REST))) return;
+        const group = spots.filter(s => within([s.at], next.at, w / 2, h / 2).length);
+        this.close = { ...centroid(group.map(s => s.at)), kind: 'viewer', left: VIEWER_TRIP, units: group.flatMap(s => s.r.units) };
+        this.sampleIn = 0;
+    }
+
+    /** 空档里该看的新一批。两批前后脚出来就挨个看；已经接敌、被打散或过了时候的不看。镜头到了跟前才开始计时 */
+    private newcomers(w: number, h: number): Point | undefined {
+        while (this.arrivals.length) {
+            const next = this.arrivals[0], alive = next.units.filter(m => m.hp > 0);
+            if (next.left > 0 && (next.wait > 0 || next.left < ARRIVE_SEC) && alive.length >= next.units.length / 2 && !alive.some(m => m.foe)) {
+                const at = centroid(alive);
+                if (this.shown && within([this.shown], at, w / 2, h / 2).length) next.left -= 0.2;
+                return at;
+            }
+            this.arrivals.shift();
+        }
+        return undefined;
     }
 
     /** 挑分数最高的一屏；相差不到两成就挑离当前画面近的。 */

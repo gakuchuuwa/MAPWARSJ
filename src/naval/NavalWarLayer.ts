@@ -6,7 +6,7 @@
  *   · 海面：不再自己画——画布透明，仗就打在**战略地图的真实海面**上（海岸、海浪层、海洋生物原样），
  *     镜头平移战略地图本身；船按真实海陆绕开陆地（开局就近挑一片够大的水面）。
  *   · 飞鸟：与陆战 Scene13 同口径（animalCatalog 区系 + 成群 + fly⇄hover），盖在船之上（2026-11-20）。
- *   · 船：与战略地图同一套尺寸（STRATEGIC_ARMY_SCALE × drawNaval 基准）、16 向帧、残差微旋、船帆、势力染色；
+ *   · 船：与战略地图同一套尺寸（STRATEGIC_SHIP_SCALE × drawNaval 基准）、16 向帧、残差微旋、船帆、势力染色；
  *     船尾/船头浪花直接用 NavalWakeDrawer（DE 原版浪花）。
  *   · 炮弹 / 箭 / 石弹 / 希腊火、落水水花、炮口焰：走战略地图的 ProjectileRenderer（spawnProjectileVolley naval）。
  *   · 旗舰：战略地图同款军旗（LegionFlagDrawer）；名字/兵力标签 2026-11-18 按主人令删除（与陆战一致）。
@@ -23,7 +23,7 @@ import { LegionPhalanxDrawer } from '../map/legion/LegionPhalanxDrawer';
 import { NavalWakeDrawer, type WakeProjection } from '../map/legion/NavalWakeDrawer';
 import { FLAG_POLE_RATIO } from '../ui/scene13/Scene13CombatMath';
 import { LegionFlagDrawer } from '../map/legion/LegionFlagDrawer';
-import { STRATEGIC_ARMY_SCALE } from '../map/strategicSpriteScale';
+import { STRATEGIC_SHIP_SCALE } from '../map/strategicSpriteScale';
 import { SpriteTinter } from '../systems/tinting/SpriteTinter';
 import { FactionTintSystem } from '../systems/tinting/FactionTintSystem';
 import { TerrainSpeedSystem } from '../core/TerrainSpeedSystem';
@@ -153,7 +153,7 @@ const NAVAL_SCENE_ZOOM = 9;
 /** drawNaval 的船体基准：baseHeight 72 / 帧框基准 64 */
 const HULL_BASE = 72 / 64;
 /** zoom 9 时 1 世界单位 = 多少屏幕 CSS 像素 */
-const U_REF = HULL_BASE * STRATEGIC_ARMY_SCALE * getNavalShipDrawScale(undefined) / SPRITE_WS;
+const U_REF = HULL_BASE * STRATEGIC_SHIP_SCALE * getNavalShipDrawScale(undefined) / SPRITE_WS;
 /** 海陆采样格（世界单位）与外扩边（溃逃船会驶出战场矩形） */
 const LAND_CELL = 50;
 const LAND_MARGIN = 500;
@@ -1115,7 +1115,7 @@ export class NavalWarLayer {
 
     /** 船、旗、标签、浪花的固定缩放（恒为战略 zoom 9 同大，不随战略地图 zoom 变动） */
     private mapScaleAt(): number {
-        return STRATEGIC_ARMY_SCALE;
+        return STRATEGIC_SHIP_SCALE;
     }
 
     private isWaterAt(x: number, y: number): boolean {
@@ -1249,6 +1249,7 @@ export class NavalWarLayer {
                     this.playNavalSound('sword_clank', e.x, e.y, 0.65);
                     break;
                 case 'capture':
+                    this.ambushShips.delete(e.shipId);
                     this.fx.push({ k: 'ring', x: e.x, y: e.y, t: 0, color: this.colors[e.side] });
                     if (e.defect) {
                         this.say(e.isFlag ? `敌方旗舰阵前倒戈，改挂${this.sideName(e.side)}旗号` : `一艘敌船阵前倒戈，改挂${this.sideName(e.side)}旗号`, e.isFlag);
@@ -1319,7 +1320,9 @@ export class NavalWarLayer {
                         side: sideIdx,
                         x: e.x,
                         y: e.y,
-                        angle: onLeft ? 0 : Math.PI,
+                        angle: e.six === 'dizhan' && hitShips.length
+                            ? Math.atan2(hitShips.reduce((a, s) => a + Math.sin(s.heading), 0), hitShips.reduce((a, s) => a + Math.cos(s.heading), 0))
+                            : onLeft ? 0 : Math.PI,
                         startMs: castAt,
                         dur: SIX_VFX_SEC,
                         targets: [],
@@ -1431,7 +1434,7 @@ export class NavalWarLayer {
                 speechAnnouncer.announceBriefing(paras[idx++], (skipped) => {
                     if (skipped) idx = paras.length;
                     speakNext();
-                }, undefined, undefined, 'tactical');
+                }, () => speechAnnouncer.prefetchBriefing(paras[idx]), undefined, 'tactical');
             };
             speakNext();
         };
@@ -1743,10 +1746,18 @@ export class NavalWarLayer {
             const routA = sim.routAlpha(s);
             const showFlag = s.state === 'alive' && routA > 0.02;
             const flagScale = s.role === 'flag' ? mapScale : mapScale * 0.78;
+            // 只有整船倒戈才收旗。旧旗降到船舷后换色，杆和旗面共用同一个支点。
+            const swap = s.defectInvulnT - 1.85;
+            const down = Math.min(1, Math.max(0, (1.1 - Math.abs(swap)) / 0.9));
+            const fold = down * down * (3 - 2 * down);
+            const flagAlpha = routA * Math.min(1, (1 - fold) * 3);
+            const faction = (swap > 0 ? this.init?.[s.side === 'attacker' ? 'defender' : 'attacker'].factionId : s.factionId) || 'panshu';
             if (showFlag) {
                 ctx.save();
-                ctx.globalAlpha *= routA;
-                LegionFlagDrawer.drawPole(ctx, { x: p.x, y: p.y }, flagScale, s.factionId || 'panshu');
+                ctx.globalAlpha *= flagAlpha;
+                ctx.translate(p.x, p.y);
+                if (fold) ctx.rotate(fold * 1.35);
+                LegionFlagDrawer.drawPole(ctx, { x: 0, y: 0 }, flagScale, faction);
                 ctx.restore();
             }
             this.drawShip(ctx, s, p, xf.u, mapScale);
@@ -1758,8 +1769,10 @@ export class NavalWarLayer {
             }
             if (showFlag) {
                 ctx.save();
-                ctx.globalAlpha *= routA;
-                LegionFlagDrawer.drawFlag(ctx, { x: p.x, y: p.y }, 0, flagScale, Date.now() + s.id * 180, s.factionId || 'panshu', this.init?.battleYear ?? undefined);
+                ctx.globalAlpha *= flagAlpha;
+                ctx.translate(p.x, p.y);
+                if (fold) ctx.rotate(fold * 1.35);
+                LegionFlagDrawer.drawFlag(ctx, { x: 0, y: 0 }, 0, flagScale, Date.now() + s.id * 180, faction, this.init?.battleYear ?? undefined);
                 ctx.restore();
             }
         };
@@ -2420,7 +2433,9 @@ export class NavalWarLayer {
             const p = poses.get(s.id);
             if (s.state !== 'alive' || s.routing || !p) continue;
             const at = this.skillSince[s.side], until = this.ambushShips.get(s.id) ?? 0;
-            const shield = k(sim.skillShieldTimer[s.side], at.shield), panic = k(sim.skillPanicTimer[s.side], at.panic), rush = Math.max(k(sim.skillFrenzyTimer[s.side], at.rush), k((until - now) / 1000, until - 12000));
+            const shield = k(sim.skillShieldTimer[s.side], at.shield), panic = k(sim.skillPanicTimer[s.side], at.panic);
+            const rush = s.boardingWith === null ? Math.min(1, Math.max(0, s.speed / 16))
+                * Math.max(k(sim.skillFrenzyTimer[s.side], at.rush), k((until - now) / 1000, until - 12000)) : 0;
             if (shield > 0 || panic > 0 || rush > 0) out.push({ x: p.x, y: p.y, size: p.len, ang: p.deg * Math.PI / 180, shield, panic, rush, zid: s.id });
         }
         return out;

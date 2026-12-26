@@ -839,7 +839,6 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'baizanting_belisarius': 6,              // 贝利撒留 · baizanting · 罗马城
     'chenla_bhavavarman': 6,                 // 拔婆跋摩一世 · chenla · 三菩
     'boximiya_wallenstein': 17,              // 华伦斯坦 · boximiya · 布拉格
-    'yidali_wangguo_garibaldi': 19,          // 加里波第 · yidali_wangguo · 罗马城
     'luxitaniya_viriathus': -2,              // 维里亚图斯 · luxitaniya · 里斯本
     'tuoerkete_topiltzin': 10,               // 托皮尔岑 · tuoerkete · 特诺奇提特兰
     'yadian_gongguo_otto': 13,               // 拉罗什 · yadian_gongguo · 雅典
@@ -847,7 +846,6 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'songhai_askia_muhammad': 15,            // 阿斯基亚 · songhai · 廷巴克图
     'shahi_jayapala': 10,                    // 贾亚帕拉 · shahi · 白沙瓦
     'xisa_chastana': 2,                      // 查斯塔纳 · xisa · 帕坦
-    'xilawangguo_kolokotronis': 19,          // 科洛科特罗尼斯 · xilawangguo · 底比斯
     'ante_boz': 4,                          // 博兹 · ante · 基辅
     'suweihui_requiarius': 5,                // 雷基亚尔 · suweihui · 波尔图
     'baizanting_nikephoros_phokas': 10,      // 福卡斯 · baizanting · 伊科尼乌姆
@@ -855,7 +853,6 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'gelujiya_erekle_ii': 18,                // 埃雷克莱二世 · gelujiya · 第比利斯
     'litaowan_ostrogski': 15,                // 奥斯特罗格斯基 · litaowan · 维尔纽斯
     'wulaertu_davit_bek': 17,                // 达维德 · wulaertu · 埃里温
-    'baojialiya_levski': 19,                 // 列夫斯基 · baojialiya · 索非亚
     'yicha_canek': 16,                       // 卡内克 · yicha · 蒂卡尔
     'mengjiala_shamsuddin': 14,              // 沙姆斯丁 · mengjiala · 戈尔冈
     'habusibao_eugene': 17,                  // 欧根亲王 · habusibao · 塞格德
@@ -886,20 +883,13 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'bfe_mansfeld': 17,                      // 曼斯菲尔德 · boximiya · 布拉格
     'bfe_sonni_baru': 15,                    // 桑尼巴鲁 · songhai · 廷巴克图
     'bfe_agha_mohammad': 18,                 // 阿迦穆罕默德 · qiajia · 卡曼尼亚
-    'bfe_landi': 19,                         // 兰迪 · liangxixili · 巴勒莫
     'bfe_kehaya_mustafa': 19,                // 穆斯塔法 · osman · 斯巴达
-    'xilawangguo_petros': 19,                // 彼得罗斯 · xilawangguo · 斯巴达
     'bfe_abdulaziz_crete': 10,               // 阿齐兹 · aguelabu · 凯鲁万
     'eluosi_diguo_apraksin': 17,             // 阿普拉克辛 · eluosi_diguo · 拉多加
     'bfe_peter_delyan': 11,                  // 彼得德良 · baojialiya · 斯科普里
-    'bfe_gotse_delchev': 19,                 // 代尔切夫 · baojialiya · 斯科普里
     'bfe_vitalian': 6,                        // 维塔利安 · baizanting · 普罗夫迪夫
     'bfe_alexios_branas': 12,                // 布拉纳斯 · baizanting · 普罗夫迪夫
-    'bfe_dimitriev': 19,                    // 卡拉·费兹 · osman · 普罗夫迪夫
     'bfe_taycanamo': 9,                       // 塔卡伊纳莫 · qimu · 昌昌
-    'bfe_gouras': 19,                         // 古拉斯 · xilawangguo · 雅典
-    'bfe_karaiskakis': 19,                   // 卡拉伊斯卡基斯 · xilawangguo · 雅典
-    'bfe_ypsilantis': 19,                      // 科贾·穆萨帕夏 · osman · 君士坦丁堡
     'bfe_maniakes': 11,                       // 马尼亚克 · baizanting · 锡拉库萨
     'bfe_rhetogenes': -2,                    // 雷图格诺斯 · arevaci · 努曼提亚
     'bfe_purnavarman': 5,                     // 普尔纳跋摩 · taluma · 巴达维亚
@@ -1245,6 +1235,24 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     // ══════ KOREA（23 人，已标 0）══════
     'baiji_jiebo': 7,                                   // 阶伯 · baiji · 泗沘
     'chen3_jizhun': -2,                                  // 箕准 · chen3 · 大木岳
+    'hafsids_abuzakariya': 13,   // 阿布·扎卡里亚 · hafsids · 迦太基
+    'rhodes_theophiliscus': -3,   // 提奥菲利斯库斯 · rhodes · 罗得城
+    'bactria_euthydemus': -3,   // 欧西德莫斯 · bactria · 蓝氏城
+    'achaea_aratus': -3,   // 阿拉托斯 · achaea · 科林斯
+    'achaea_philopoemen': -3,   // 菲洛波门 · achaea · 曼丁尼亚
+    'aitolia_dorimachus': -3,   // 多里马科斯 · aitolia · 德尔斐
+    'zheng_guo_handa': -5,   // 罕达 · zheng_guo · 新郑
+    'zhangfeng_jun_zhangfeng': 1,   // 张丰 · zhangfeng_jun · 范阳
+    'hou_liang_lv_lvguang': 4,   // 吕光 · hou_liang_lv · 姑臧
+    'wang_zheng_wangshichong': 7,   // 王世充 · wang_zheng · 洛阳
+    'nanqi_xiaodaocheng': 5,   // 萧道成 · nanqi · 淮安
+    'wei_guo_wangsunjia': -6,   // 王孙贾 · wei_guo · 濮阳
+    'wei_guo_sunliangfu': -6,   // 孙良夫 · wei_guo · 濮阳
+    'gija_joseon_jifou': -3,   // 箕否 · gija_joseon · 平壤
+    'hansa_warendorp': 14,   // 瓦伦多普 · hansa · 吕贝克
+    'beiliao_yelvchun': 12,   // 耶律淳 · beiliao · 北京
+    'didi_ryhove': 16,   // 里霍夫 · didi · 布鲁日
+    'hansa_simon_utrecht': 15,   // 西蒙乌得勒支 · hansa · 汉堡
     'chungju_d_quanli': 16,                              // 权栗 · chungju_d · 国原城
     'danluo_jintongjing': 13,                            // 金通精 · danluo · 星主厅
     'donghui_nanlv': -2,                                 // 南闾 · donghui · 德源
@@ -1336,8 +1344,8 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'gen_bolusi':                        -4,    // 波鲁斯 · bulu · 古印度波鲁斯国王对抗亚历山大（公元前326年海达斯佩斯河战役）
     'sijitai_ateas':                     -4,    // 阿泰阿斯 · sijitai · 斯基泰国王（公元前339年阵亡）
     'sijitai_satraces':                  -4,    // 萨特拉克斯 · sijitai · 锡尔河（公元前329年锡尔河战役斯基泰统帅）
-    'aswaka_cleophis':                   -4,    // 克莱奥菲斯 · aswaka · 马萨加（公元前327年马萨加战役守帅）
-    'aornos_aphrikes':                   -4,    // 阿夫里凯斯 · aornos · 奥诺斯岩（公元前326年奥诺斯岩围城战守帅）
+    'aswaka_cleophis':                   -4,    // 克莱奥菲斯 · asakaini · 马萨加（公元前327年马萨加战役守帅）
+    'aornos_aphrikes':                   -4,    // 阿夫里凯斯 · asakaini · 奥诺斯岩（公元前326年奥诺斯岩围城战守帅）
     'julushi_catanes':                   -4,    // 卡塔涅斯 · julushi · 居鲁士城（公元前329年居鲁士城围攻守帅）
     'halikanasu_memnon':             -4,    // 门农 · 罗得岛 · 哈利卡纳苏斯（公元前334年哈利卡纳苏斯围城战守帅）
     'wukexiya_madates':                  -4,    // 马达泰斯 · wukexiya · 乌克西亚（扎格罗斯及乌克西亚部落首领；旧写「提里巴斯」已改，2026-10-02）
@@ -1670,7 +1678,6 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'gaolu_tuweinuo': 19,   // 图韦诺
     'xibanya_menacho': 19,   // 梅纳乔
     'gen_ignacio_loyola': 16,   // 罗耀拉
-    'saierweiya_xingeliqi': 19,   // 辛格利奇
     'xiwasi_burhandin': 14,   // 布尔汉丁
     'mengguqieke_bahramshah': 12,   // 巴赫拉姆沙
     'malwan_ibn_marwan': 9,   // 伊本·马尔万
@@ -1846,6 +1853,8 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'arevaci_gen_66': -2,
     'arevaci_shouling': -2,
     'armenia_arsacid_gen_166': 1,
+    'armenia_artaxiad_tigranes2': -1,
+    'armenia_artaxiad_artaxias': -2,
     'armenia_arsacid_gen_186': 2,
     'armenia_arsacid_shouling': 1,
     'asai_gen_699': 16,
@@ -2007,7 +2016,6 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'dongjin_gen_371': 5,
     'dongjin_gen_373': 5,
     'dongjin_gen_375': 5,
-    'dou_hexi_shouling': 1,
     'east_anglia_gen_532': 9,
     'eluosi_diguo_gen_659': 14,
     'eluosi_diguo_gen_725': 17,
@@ -2078,7 +2086,6 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'habusibao_gen_721': 17,
     'hafsids_shouling': 15,
     'haikou_gen_698': 16,
-    'haikou_shouling': 16,
     'haixi_nvzhen_gen_703': 16,
     'han_d_gen_14': 2,
     'han_d_gen_142': 1,
@@ -2644,7 +2651,6 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'jiaohuangguo_colonna': 16,
     'maya_chak_tok_ichaak': 4,
     'saadi_ahmad_mansur': 16,
-    'belgian_vandermersch': 18,
     'morea_kantakouzenos': 14,
     'thessalonica_boniface_i': 13,
     'hengshan_wuxian': 13,

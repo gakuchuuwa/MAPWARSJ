@@ -273,7 +273,6 @@ export const FACTION_WONDER_OVERRIDE: Readonly<Record<string, string>> = {
     liao: 'ASIA_WONDER_KHITANS',         // 辽：应州木塔
     qidan: 'ASIA_WONDER_KHITANS',
     jin_jurchen: 'ASIA_WONDER_JURCHENS', // 女真金
-    houjin: 'ASIA_WONDER_JURCHENS',
     menggu: 'ASIA_WONDER_MONGOLS',       // 蒙古/元：成吉思汗金帐
     menggu_d: 'ASIA_WONDER_MONGOLS',
     yuan: 'ASIA_WONDER_MONGOLS',

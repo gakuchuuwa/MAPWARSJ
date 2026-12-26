@@ -70,6 +70,9 @@ export const FAUNA_AREA_RATIO = { land: 1, sea: 0.44, air: 0.18 } as const;
  */
 export const WILD_LAND_PER_SQ_DEG = 0.66;
 
+/** 一张战术图（120×120 格）的陆地野生动物基准只数：DE 战役原图每万陆地格 14.8 只。乘各区多寡系数，图上不够就补到这个数（wildAnimalsToAdd）。 */
+export const TACTICAL_WILD_PER_MAP = 15;
+
 /** 常住与偶见进物种池的权重比 */
 const RESIDENT_WEIGHT = 4;
 const STRAY_WEIGHT = 1;

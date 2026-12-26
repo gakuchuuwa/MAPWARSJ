@@ -89,7 +89,7 @@ export class ClassicBattleBriefingRunner {
     /** 已经开过口的武将（同一场不重念） */
     private readonly started = new Set<string>();
 
-    constructor(private readonly getSpeak: () => SpeakFn | undefined) {}
+    constructor(private readonly getSpeak: () => SpeakFn | undefined, private readonly prefetch?: (text?: string) => void) {}
 
     /** 正在负责的是哪一场（经典战编号；整场全部念完或停下后为 null） */
     public currentGeneralId(): string | null { return this.generalId; }
@@ -498,6 +498,12 @@ export class ClassicBattleBriefingRunner {
                 this.next();
             } else if (!this.chaseActive && this.strategicUnlocked && this.nextAnchorIdx >= this.anchoredItems.length) {
                 this.generalId = null;
+            }
+        }, () => {
+            if (!this.stopRequested && this.generalId === generalId) {
+                const upcoming = this.chaseActive ? this.chaseBridges[this.nextChaseBridgeIdx]
+                    : this.anchoredItems[this.nextAnchorIdx]?.text;
+                this.prefetch?.(this.queue[0] ?? upcoming);
             }
         });
     }

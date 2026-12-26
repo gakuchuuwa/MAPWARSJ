@@ -7,12 +7,16 @@ import type { FlagShape } from '../data/FlagShapes';
 export const FLAG_POLE_SRC = '/SUCAI_CITY/flag_pole.webp';
 /** 旗杆图宽 ÷ 高（杆在正中，两侧是淡影） */
 export const FLAG_POLE_ASPECT = 8 / 52;
+/** 将旗（竖幡）的横杆，盖在幡布上沿 */
+export const STANDARD_BAR_SRC = '/SUCAI_CITY/flag_std_bar.webp';
+/** 横旗五种旗形；std_ 开头的是同一文化的将旗（竖幡） */
+export type ClothShape = FlagShape | `std_${FlagShape}`;
 /** 没有势力色时的灰布（与小地图无主色同口径） */
 export const NEUTRAL_FLAG_COLOR = '#999999';
 /** 与 flag.mjs 里的同名常量必须一致 */
 const LUM_MAX = 1.12, SHEEN_MAX = 32;
 
-const templates = new Map<FlagShape, Promise<ImageData>>();
+const templates = new Map<ClothShape, Promise<ImageData>>();
 
 function newCanvas(w: number, h: number): CanvasRenderingContext2D {
     const canvas = document.createElement('canvas');
@@ -23,7 +27,7 @@ function newCanvas(w: number, h: number): CanvasRenderingContext2D {
     return ctx;
 }
 
-function loadTemplate(shape: FlagShape): Promise<ImageData> {
+function loadTemplate(shape: ClothShape): Promise<ImageData> {
     let pending = templates.get(shape);
     if (!pending) {
         pending = (async () => {
@@ -51,7 +55,7 @@ function dyeColor(hex: string): [number, number, number] {
 }
 
 /** 按旗形和势力色染出一面旗，返回可以直接当背景图用的地址 */
-export async function dyeFlagCloth(shape: FlagShape, hex: string): Promise<string> {
+export async function dyeFlagCloth(shape: ClothShape, hex: string): Promise<string> {
     const tpl = await loadTemplate(shape), src = tpl.data, [r, g, b] = dyeColor(hex);
     const ctx = newCanvas(tpl.width, tpl.height), img = ctx.createImageData(tpl.width, tpl.height), out = img.data;
     for (let i = 0; i < src.length; i += 4) {

@@ -18,7 +18,7 @@ import { OrientationSystem } from '../core/OrientationSystem';
 import { GridSystem } from '../systems/GridSystem';
 import { MAP_LAYER_ZINDEX, MAP_PANES } from '../config/MapLayers';
 import { perfDoctor } from '../debug/PerfDoctor';
-import { STRATEGIC_ARMY_SCALE } from './strategicSpriteScale';
+import { STRATEGIC_ARMY_SCALE, STRATEGIC_FLAG_SCALE, STRATEGIC_SHIP_SCALE } from './strategicSpriteScale';
 import { deShipFleet, fleetOf, type FleetShips } from './ships/shipChoice';
 import { STRATEGIC_SPACING_Y } from '../config/LegionSpacing';
 import { isMacroMapZoom } from '../config/StrategicView';
@@ -1333,7 +1333,7 @@ export class GlobalUnitRenderer {
         // [2026-08-16 修·残局待命闪特效] lingering 期间箭矢特效同样不画（与军团门控一致）。
         const lingeringNow = (window as any).game?.battleScene?.isLingering?.() === true;
         if (!warActiveNow && !lingeringNow) {
-            this.projectileSystem.draw(this.ctx, navalSceneFlags.unitScaleOverride ?? scale);
+            this.projectileSystem.draw(this.ctx, navalSceneFlags.unitScaleOverride ?? scale, navalSceneFlags.unitScaleOverride ?? STRATEGIC_SHIP_SCALE);
         }
 
         this.lastFrameDrawMs = performance.now() - frameStart;
@@ -2589,10 +2589,14 @@ export class GlobalUnitRenderer {
         return { lat: ll.lat, lng: ll.lng };
     }
 
+    /** 这支单位此刻按什么比例画：在海上按船，在陆上按士兵 */
+    private unitScaleOf(unit: IAnimatedUnit): number {
+        return unit.isOnSea || unit.forceNavalVisual ? STRATEGIC_SHIP_SCALE : STRATEGIC_ARMY_SCALE;
+    }
+
     /** 屏外单位不进本帧 drawList，单独推进外推缓存（离战收推） */
     private tickOffscreenSiegePushCaches(): void {
         if (this.siegePushCache.size === 0 && this.fieldPushCache.size === 0) return;
-        const scale = STRATEGIC_ARMY_SCALE;
         for (const unit of this.sortedUnitsCache) {
             const id = unit.id;
             if (!id) continue;
@@ -2604,7 +2608,7 @@ export class GlobalUnitRenderer {
             if (!isValidMapCoord(pos)) continue;
             const pt = this.map.latLngToContainerPoint([pos.lat, pos.lng]);
             if (hasSiege) this.applySiegeVisualPush(unit, pt);
-            if (hasField) this.applyStrategicFieldPush(unit, pt, scale * (unit.previewScale ?? 1));
+            if (hasField) this.applyStrategicFieldPush(unit, pt, this.unitScaleOf(unit) * (unit.previewScale ?? 1));
         }
     }
 
@@ -2620,7 +2624,8 @@ export class GlobalUnitRenderer {
 
         // 常态军团画在真实坐标；攻城外推、战略地图陆地野战对称拉开与纯舰队野战双鱼导演仅改变渲染点，不改逻辑坐标。
         // 下面 scale 仅供贴图/方阵尺寸计算使用。
-        const scale = STRATEGIC_ARMY_SCALE;
+        const scale = this.unitScaleOf(unit);
+        const flagScale = STRATEGIC_FLAG_SCALE * (unit.previewScale ?? 1);
         const navalFieldPose = this.getNavalFieldBattlePose(unit);
         if (navalFieldPose) centerPoint = navalFieldPose.point;
 
@@ -2817,7 +2822,7 @@ export class GlobalUnitRenderer {
                     from: { lat: prevPos.lat, lng: prevPos.lng },
                     to: { lat: unitPos.lat, lng: unitPos.lng },
                     moving: !!unit.isMoving,
-                    scale,
+                    scale: tourKind === 'ship' ? STRATEGIC_SHIP_SCALE : STRATEGIC_ARMY_SCALE,
                     tick: Date.now(),
                     name: hero?.name ?? '探马者',
                     overrideDir: hero?.getTourModelDir?.(tourKind) ?? null,
@@ -2992,7 +2997,7 @@ export class GlobalUnitRenderer {
                 LegionFlagDrawer.drawPole(
                     ctx,
                     flagAt,
-                    scale * (unit.previewScale ?? 1),   // 🔴 [2026-10-13 主人令] 海上军团不再额外乘 0.85，船与陆军同一基准（1.0）
+                    flagScale,
                     unit.factionId || 'panshu',
                     flagPoleRatio,
                 );
@@ -3164,7 +3169,7 @@ export class GlobalUnitRenderer {
                     ctx,
                     flagAt,
                     directionIndex,
-                    scale * (unit.previewScale ?? 1),   // 🔴 [2026-10-13 主人令] 海上军团不再额外乘 0.85，船与陆军同一基准（1.0）
+                    flagScale,
                     Date.now(),
                     unit.factionId || 'panshu',
                     undefined, // 旗字随当前历史模式年份

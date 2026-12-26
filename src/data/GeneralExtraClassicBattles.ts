@@ -492,8 +492,8 @@ export const GENERAL_EXTRA_CLASSIC_BATTLES: Readonly<Record<string, readonly Gen
             "targetLat": 39.9,
             "targetLng": 116.41,
             "myTroops": 15000,
-            "enemyFactionId": "dongjin",
-            "enemyFactionName": "司马晋",
+            "enemyFactionId": "xijin",
+            "enemyFactionName": "西晋",
             "enemyGeneralId": "bfe_cb_dongjin_3",
             "enemyTroops": 15000,
             "introLines": [
@@ -548,7 +548,7 @@ export const GENERAL_EXTRA_CLASSIC_BATTLES: Readonly<Record<string, readonly Gen
             "targetLng": 117.878,
             "myTroops": 15000,
             "enemyFactionId": "lvbu",
-            "enemyFactionName": "徐州",
+            "enemyFactionName": "徐州军",
             "enemyGeneralId": "pizhou_lvbu",
             "enemyTroops": 15000,
             "introLines": [
@@ -658,8 +658,8 @@ export const GENERAL_EXTRA_CLASSIC_BATTLES: Readonly<Record<string, readonly Gen
             "targetLat": 30.57,
             "targetLng": 104.07,
             "myTroops": 15000,
-            "enemyFactionId": "dongjin",
-            "enemyFactionName": "司马晋",
+            "enemyFactionId": "xijin",
+            "enemyFactionName": "西晋",
             "enemyGeneralId": "bfe_cb_dongjin_1",
             "enemyTroops": 15000,
             "introLines": [
@@ -687,7 +687,7 @@ export const GENERAL_EXTRA_CLASSIC_BATTLES: Readonly<Record<string, readonly Gen
             "targetLng": 114.52,
             "myTroops": 15000,
             "enemyFactionId": "yuan_shao",
-            "enemyFactionName": "冀州",
+            "enemyFactionName": "冀州军",
             "enemyGeneralId": "bfe_cb_yuan_shao_1",
             "enemyTroops": 15000,
             "introLines": [
@@ -1215,8 +1215,8 @@ export const GENERAL_EXTRA_CLASSIC_BATTLES: Readonly<Record<string, readonly Gen
             "targetLat": 39.29,
             "targetLng": 22.38,
             "myTroops": 15000,
-            "enemyFactionId": "luoma_gongheguo",
-            "enemyFactionName": "罗马共和国",
+            "enemyFactionId": "pompeians",
+            "enemyFactionName": "庞培军团",
             "enemyGeneralId": "qiliqiya_pangpei",
             "enemyTroops": 15000,
             "introLines": [
@@ -1241,8 +1241,8 @@ export const GENERAL_EXTRA_CLASSIC_BATTLES: Readonly<Record<string, readonly Gen
             "targetLat": 40.3,
             "targetLng": 35.89,
             "myTroops": 15000,
-            "enemyFactionId": "bendou_d",
-            "enemyFactionName": "本都",
+            "enemyFactionId": "bosi_puluosi",
+            "enemyFactionName": "博斯普鲁斯",
             "enemyGeneralId": "bfe_cb_bendou_d_1",
             "enemyTroops": 15000,
             "introLines": [
@@ -1544,8 +1544,8 @@ export const GENERAL_EXTRA_CLASSIC_BATTLES: Readonly<Record<string, readonly Gen
             "targetLat": 34.27,
             "targetLng": 117.18,
             "myTroops": 15000,
-            "enemyFactionId": "chuguo",
-            "enemyFactionName": "楚国",
+            "enemyFactionId": "xichu",
+            "enemyFactionName": "西楚",
             "enemyGeneralId": "xichu_xiangyu",
             "enemyTroops": 15000,
             "introLines": [
@@ -1570,8 +1570,8 @@ export const GENERAL_EXTRA_CLASSIC_BATTLES: Readonly<Record<string, readonly Gen
             "targetLat": 33.32,
             "targetLng": 117.36,
             "myTroops": 15000,
-            "enemyFactionId": "chuguo",
-            "enemyFactionName": "楚国",
+            "enemyFactionId": "xichu",
+            "enemyFactionName": "西楚",
             "enemyGeneralId": "xichu_xiangyu",
             "enemyTroops": 15000,
             "introLines": [
@@ -1599,8 +1599,8 @@ export const GENERAL_EXTRA_CLASSIC_BATTLES: Readonly<Record<string, readonly Gen
             "targetLat": 34.27,
             "targetLng": 108.93,
             "myTroops": 15000,
-            "enemyFactionId": "dongjin",
-            "enemyFactionName": "司马晋",
+            "enemyFactionId": "xijin",
+            "enemyFactionName": "西晋",
             "enemyGeneralId": "bfe_cb_dongjin_4",
             "enemyTroops": 15000,
             "introLines": [
@@ -1655,8 +1655,8 @@ export const GENERAL_EXTRA_CLASSIC_BATTLES: Readonly<Record<string, readonly Gen
             "targetLat": 25.05,
             "targetLng": 102.7,
             "myTroops": 15000,
-            "enemyFactionId": "dianguo",
-            "enemyFactionName": "滇国",
+            "enemyFactionId": "nanzhong_yijun",
+            "enemyFactionName": "南中",
             "enemyGeneralId": "bfe_cb_dianguo_1",
             "enemyTroops": 15000,
             "introLines": [
@@ -1988,8 +1988,8 @@ export const GENERAL_EXTRA_CLASSIC_BATTLES: Readonly<Record<string, readonly Gen
             "targetLat": 33.32,
             "targetLng": 117.36,
             "myTroops": 15000,
-            "enemyFactionId": "chuguo",
-            "enemyFactionName": "楚国",
+            "enemyFactionId": "xichu",
+            "enemyFactionName": "西楚",
             "enemyGeneralId": "xichu_xiangyu",
             "enemyTroops": 15000,
             "introLines": [
@@ -2045,8 +2045,8 @@ export const GENERAL_EXTRA_CLASSIC_BATTLES: Readonly<Record<string, readonly Gen
             "targetLat": 36.61,
             "targetLng": 114.49,
             "myTroops": 15000,
-            "enemyFactionId": "zhao",
-            "enemyFactionName": "赵国",
+            "enemyFactionId": "wanglang_han",
+            "enemyFactionName": "赵汉",
             "enemyGeneralId": "bfe_cb_zhao_3",
             "enemyTroops": 15000,
             "introLines": [
@@ -2100,7 +2100,7 @@ export const GENERAL_EXTRA_CLASSIC_BATTLES: Readonly<Record<string, readonly Gen
             "targetLng": 73.51,
             "myTroops": 15000,
             "enemyFactionId": "bulu",
-            "enemyFactionName": "波罗婆",
+            "enemyFactionName": "保拉瓦",
             "enemyGeneralId": "gen_bolusi",
             "enemyTroops": 15000,
             "introLines": [
@@ -2128,8 +2128,8 @@ export const GENERAL_EXTRA_CLASSIC_BATTLES: Readonly<Record<string, readonly Gen
             "targetLat": 36.73,
             "targetLng": 118.44,
             "myTroops": 15000,
-            "enemyFactionId": "xianbei",
-            "enemyFactionName": "鲜卑",
+            "enemyFactionId": "duanqi",
+            "enemyFactionName": "段齐",
             "enemyGeneralId": "bfe_cb_xianbei_2",
             "enemyTroops": 15000,
             "introLines": [
@@ -2379,7 +2379,7 @@ export const GENERAL_EXTRA_CLASSIC_BATTLES: Readonly<Record<string, readonly Gen
             "targetLng": 116.75,
             "myTroops": 15000,
             "enemyFactionId": "you",
-            "enemyFactionName": "幽州",
+            "enemyFactionName": "幽州军",
             "enemyGeneralId": "hejian_gongsunzan",
             "enemyTroops": 15000,
             "introLines": [
@@ -2543,7 +2543,7 @@ export const GENERAL_EXTRA_CLASSIC_BATTLES: Readonly<Record<string, readonly Gen
             "targetLng": 112.12,
             "myTroops": 15000,
             "enemyFactionId": "jingzhou",
-            "enemyFactionName": "荆州",
+            "enemyFactionName": "荆州军",
             "enemyGeneralId": "bfe_cb_jingzhou_1",
             "enemyTroops": 15000,
             "introLines": [
@@ -2680,7 +2680,7 @@ export const GENERAL_EXTRA_CLASSIC_BATTLES: Readonly<Record<string, readonly Gen
             "targetLng": 114.32,
             "myTroops": 15000,
             "enemyFactionId": "jingzhou",
-            "enemyFactionName": "荆州",
+            "enemyFactionName": "荆州军",
             "enemyGeneralId": "bfe_cb_jingzhou_1",
             "enemyTroops": 15000,
             "introLines": [
@@ -2709,7 +2709,7 @@ export const GENERAL_EXTRA_CLASSIC_BATTLES: Readonly<Record<string, readonly Gen
             "targetLng": 118.44,
             "myTroops": 15000,
             "enemyFactionId": "dongjin",
-            "enemyFactionName": "司马晋",
+            "enemyFactionName": "东晋",
             "enemyGeneralId": "bfe_cb_dongjin_5",
             "enemyTroops": 15000,
             "introLines": [
@@ -2737,8 +2737,8 @@ export const GENERAL_EXTRA_CLASSIC_BATTLES: Readonly<Record<string, readonly Gen
             "targetLat": 34.62,
             "targetLng": 112.45,
             "myTroops": 15000,
-            "enemyFactionId": "dongjin",
-            "enemyFactionName": "司马晋",
+            "enemyFactionId": "xijin",
+            "enemyFactionName": "西晋",
             "enemyGeneralId": "bfe_cb_dongjin_2",
             "enemyTroops": 15000,
             "introLines": [
@@ -2901,7 +2901,7 @@ export const GENERAL_EXTRA_CLASSIC_BATTLES: Readonly<Record<string, readonly Gen
             "targetLng": 123.17,
             "myTroops": 15000,
             "enemyFactionId": "gongsun_d",
-            "enemyFactionName": "辽东",
+            "enemyFactionName": "公孙氏",
             "enemyGeneralId": "bfe_cb_gongsun_d_1",
             "enemyTroops": 15000,
             "introLines": [
@@ -3093,8 +3093,8 @@ export const GENERAL_EXTRA_CLASSIC_BATTLES: Readonly<Record<string, readonly Gen
             "targetLat": 34.39,
             "targetLng": 109.25,
             "myTroops": 15000,
-            "enemyFactionId": "chuguo",
-            "enemyFactionName": "楚国",
+            "enemyFactionId": "zhangchu",
+            "enemyFactionName": "张楚",
             "enemyGeneralId": "zhangchu_zhouwen",
             "enemyTroops": 15000,
             "introLines": [
@@ -3369,8 +3369,8 @@ export const GENERAL_EXTRA_CLASSIC_BATTLES: Readonly<Record<string, readonly Gen
             "targetLat": 36.42,
             "targetLng": 119.41,
             "myTroops": 15000,
-            "enemyFactionId": "chuguo",
-            "enemyFactionName": "楚国",
+            "enemyFactionId": "xichu",
+            "enemyFactionName": "西楚",
             "enemyGeneralId": "chuguo_longju",
             "enemyTroops": 15000,
             "introLines": [
@@ -3395,8 +3395,8 @@ export const GENERAL_EXTRA_CLASSIC_BATTLES: Readonly<Record<string, readonly Gen
             "targetLat": 33.32,
             "targetLng": 117.36,
             "myTroops": 15000,
-            "enemyFactionId": "chuguo",
-            "enemyFactionName": "楚国",
+            "enemyFactionId": "xichu",
+            "enemyFactionName": "西楚",
             "enemyGeneralId": "xichu_xiangyu",
             "enemyTroops": 15000,
             "introLines": [
@@ -3425,8 +3425,8 @@ export const GENERAL_EXTRA_CLASSIC_BATTLES: Readonly<Record<string, readonly Gen
             "targetLng": 111,
             "myTroops": 15000,
             "enemyFactionId": "gengshi",
-            "enemyFactionName": "更始",
-            "enemyGeneralId": "jibei_wangkuang",
+            "enemyFactionName": "绿林军",
+            "enemyGeneralId": "lvlin_wangkuang",
             "enemyTroops": 15000,
             "introLines": [
                 {

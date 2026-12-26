@@ -5,7 +5,6 @@
  */
 import type { ViewerLive } from './ViewerLive';
 import type { YouTubeOfficialBridge } from './YouTubeOfficialBridge';
-import { HowToPlayCard } from './HowToPlayCard';
 
 const PANEL_ID = 'viewer-live-panel';
 const FONT = "'Noto Serif SC', 'SimSun', serif";
@@ -31,8 +30,6 @@ export class ViewerLivePanel {
     private readonly duel = new URLSearchParams(window.location.search).has('quickbattle');
 
     constructor(private readonly live: ViewerLive, private readonly link: YouTubeOfficialBridge) {
-        const howTo = new HowToPlayCard();
-        this.live.onNewcomer = () => howTo.show(this.live.campHint());
         this.root = document.createElement('div');
         this.root.id = PANEL_ID;
         this.contentRow = document.createElement('div');
