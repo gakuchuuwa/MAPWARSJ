@@ -2,6 +2,7 @@ import {
     getCityGeneral,
     getCityGeneralsRaw,
     getCityGeneralsResolved,
+    getGeneralStationCityId,
     getRawGeneralByGeneralId,
     type FactionGeneral,
 } from './FactionGenerals';
@@ -12,10 +13,15 @@ import {
  * 🔴 [2026-10-23 主人改机制] 按武将自己的 `cityId` 筛，**不再**按据点的势力取整份名单：
  *   - 一个势力可以有多座据点，各据点的武将互不串；
  *   - 归并势力时只改武将 `factionId`，`cityId` 不动。
- * 名将在前；乱斗模式只留一位。
+ * 名将在前。乱斗里武将跟着势力走，取的是现在驻在这里、没在歇的武将。
  */
 export function getCityAnchoredGenerals(cityId: string | null | undefined): FactionGeneral[] {
     return getCityGeneralsResolved(cityId);
+}
+
+/** 能守这座城的武将：乱斗里连只守城的降将也算，其余模式同 getCityAnchoredGenerals */
+export function getCityGuards(cityId: string | null | undefined): FactionGeneral[] {
+    return getCityGeneralsResolved(cityId, true);
 }
 
 /** 据点挂的全部武将（仅作 ID/在场判定用，不重复解析立绘路径与阶段名，零排序开销） */
@@ -29,8 +35,7 @@ export function isGeneralAnchoredAtCity(
     generalId: string | null | undefined,
 ): boolean {
     if (!cityId || !generalId) return false;
-    const raw = getRawGeneralByGeneralId(generalId);
-    if (raw) return raw.general.cityId === cityId;
+    if (getRawGeneralByGeneralId(generalId)) return getGeneralStationCityId(generalId) === cityId;
     return getCityGeneralsRaw(cityId).some((g) => g.generalId === generalId);
 }
 

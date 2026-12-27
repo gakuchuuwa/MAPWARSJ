@@ -345,7 +345,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         castleId: 'CHIN_CASTLE_AGE3', castleName: '中原 北方华北汉唐城楼',
         formationMode: 'balance_yoke',
         shipId: 'LOU_CHUAN',
-        commanderUnit: 'hero_sunce',
+        commanderUnit: 'hero_lubu',
         slots: [
             { type: 'elite_fire_lancer', count: 4 },
             { type: 'hei_kuang', count: 2 },
@@ -4425,6 +4425,35 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
             { type: 'fire_lancer', count: 4 },
             { type: 'elite_chukonu', count: 2 },
             { type: 'elite_fire_archer', count: 3 },
+        ],
+    },
+    // ── 埃及、巴比伦（2026-12-27 主人令建两个文化）：只有古典一档，伊斯兰以后归 ORIE ──
+    //    埃及：新王国以战车与弓手为主力，步兵持镰形弯刀（khopesh）
+    //    巴比伦：亚述、巴比伦浮雕上的重战车、大盾长矛手护着弓手
+    {
+        name: '古典时代埃及军团', civ: '埃及', age: 'antiquity', deStyle: 'ORIE', region: 'EGYPT' as RegionType,
+        buildingStyle: 'EGYPT',
+        castleId: 'ORIE_CASTLE_AGE3', castleName: '埃及 尼罗河石堡',
+        formationMode: 'crane_wing',
+        shipId: 'MONOREME',
+        commanderUnit: 'hero_darius',
+        slots: [
+            { type: 'war_chariot', count: 2 },
+            { type: 'sickle_warrior', count: 4 },
+            { type: 'bowman', count: 3 },
+        ],
+    },
+    {
+        name: '古典时代巴比伦军团', civ: '巴比伦', age: 'antiquity', deStyle: 'ORIE', region: 'BABYLON' as RegionType,
+        buildingStyle: 'BABYLON',
+        castleId: 'PERSIAN_CASTLE_AGE3', castleName: '巴比伦 两河砖堡',
+        formationMode: 'crane_wing',
+        shipId: 'BIREME',
+        commanderUnit: 'hero_artaphernes',
+        slots: [
+            { type: 'elite_war_chariot', count: 2 },
+            { type: 'sparabara', count: 4 },
+            { type: 'composite_bowman', count: 3 },
         ],
     },
 ];

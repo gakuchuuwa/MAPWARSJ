@@ -32,8 +32,9 @@ import {
 } from './BtDecisionLog';
 import { TargetEvaluator } from '../TargetEvaluator';
 import {
+    armyHomeNeedsHelp,
     getArmyOriginCityId,
-    isHomeCityLost,
+    homeOwnerFactionOf,
     resolveForwardAnchor,
     resolveRecaptureTarget,
 } from '../TargetAnchorResolver';
@@ -89,29 +90,12 @@ export const IsPostBattleResting = new Condition('IsPostBattleResting', (ctx) =>
 });
 
 /**
- * 🔴 [2026-10-21 主人报「子受卡住不能动了」] 老家「算自己人」的势力：
- * 历史模式军团随武将换了势力（子受＝商，出身朝歌时朝歌已归周 → 出身势力＝周）。
- * 老家后来回到**武将自己的势力**手里（妇好收复朝歌＝商），也算没丢；
- * 旧口径只认出身势力 → 判「老家失守」去收复一座己方城，到了打不了、走了又折回，原地打转。
- */
-function homeOwnerFactionOf(army: BTContext['army'], cityManager: BTContext['cityManager']): string {
-    const homeId = getArmyOriginCityId(army);
-    const owner = homeId ? cityManager.getCity(homeId)?.factionId : undefined;
-    return owner === army.getFactionId() ? owner : army.getHomeFactionId();
-}
-
-/**
  * 本城告急：正被攻城（仍我方，需回援）或已失守（需收复）。
  * 「正被攻城」取严格口径（isCityBeingSieged，真打起来才算；在途/迫近不算）。
  * 用于让「排队攻城干等」的军团在老家有事时立刻退出排队，回援/收复不受距离限制。
  */
 function homeNeedsHelp(ctx: BTContext): boolean {
-    const homeId = getArmyOriginCityId(ctx.army);
-    if (!homeId) return false;
-    // 已失守 → 收复（判据统一走 isHomeCityLost，勿再内联手写）
-    // 🔴 [2026-10-20] 老家判定看出身势力（历史模式王离出长安是秦军，长安仍属唐 ≠ 失守）
-    if (isHomeCityLost(homeId, homeOwnerFactionOf(ctx.army, ctx.cityManager), ctx.cityManager)) return true;
-    return ctx.legionManager.isCityBeingSieged(homeId);                   // 仍我方且正被攻城 → 回援（在途/迫近不算）
+    return armyHomeNeedsHelp(ctx.army, ctx.cityManager, (id) => ctx.legionManager.isCityBeingSieged(id));
 }
 
 /**
@@ -121,7 +105,9 @@ function homeNeedsHelp(ctx: BTContext): boolean {
  */
 export const IsWaitingSiege = new Condition('IsWaitingSiege', (ctx) => {
     if (!ctx.legionManager.isArmyWaitingSiege(ctx.army.id)) return false;
-    if (homeNeedsHelp(ctx)) {
+    // 排的就是失守的老家（别人正在打）：已经到了要收复的地方，继续等，退出来下一帧又会排回去
+    const homeId = getArmyOriginCityId(ctx.army);
+    if (homeNeedsHelp(ctx) && !(homeId && ctx.legionManager.isArmyWaitingSiege(ctx.army.id, homeId))) {
         ctx.legionManager.dequeueArmyFromThirdPartyWaiters(ctx.army.id);
         return false; // 退出排队，交由 reinforceHome（回援）或 attackSequence（收复）接手
     }
@@ -649,7 +635,9 @@ export const HasTarget = new Condition('HasTarget', (ctx) => {
         const originCityId = getArmyOriginCityId(ctx.army) ?? '';
         const recaptureId = resolveRecaptureTarget(homeOwnerFactionOf(ctx.army, ctx.cityManager), originCityId, ctx.cityManager);
 
-        if (recaptureId && recaptureId !== lastDrawCityId) {
+        // 本城还在冷却（刚试过走不通、打不了）时不打断现有目标：FindTarget 此刻也会跳过本城另选一座，
+        // 这里再清掉，就成了每帧停步、换目标、改向，原地颤抖。冷却过了自然改道去收复。
+        if (recaptureId && !buildExcludeTargetIds(ctx).has(recaptureId)) {
             const strategicId = getStrategicTargetId(ctx);
             const huntId = getStrategicTargetArmyId(ctx);
             if (strategicId !== recaptureId || huntId) {

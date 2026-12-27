@@ -83,7 +83,7 @@ const STYLE_LABELS: Record<string, string> = {
     BYZANTINE: '拜占庭', ARMENIANS: '亚美尼亚', GEORGIANS: '格鲁吉亚',
     POLES: '波兰', BOHEMIANS: '波希米亚', MAGYAR: '马扎尔', SLAVIC: '斯拉夫', LITHUANIANS: '立陶宛', BULGARIANS: '保加利亚',
     LATIN: '意大利', ROMA: '罗马', SICILIANS: '西西里', SPANISH: '西班牙', PORTUGUESE: '葡萄牙',
-    ORIE: '萨拉森',
+    ORIE: '萨拉森', EGYPT: '埃及', BABYLON: '巴比伦',
     HUNS: '匈人', CUMAN: '库曼', TURKS: '安纳托利亚', CENTRAL_ASIA: '中亚',
     INDIA: '达罗毗荼', MUGHAL: '印度斯坦', BENGALIS: '孟加拉', GURJARAS: '瞿折罗',
     PURU: '普鲁',
@@ -102,8 +102,8 @@ const cn = (id: string) => (WAR_TYPES as Record<string, { name?: string }>)[id]?
 /**
  * 建筑文化（buildingStyle）下拉项 —— 只有两级，标签口径与左表「建筑风格」列一致（STYLE_LABELS）。
  *   ① 文明建筑文化：level2Civ62Legions 里那 62 个文明的建筑文化（实测 2026-10-16：62 条 / 去重 62）
- *   ② 其它建筑文化：三级自建区域文化（希腊 / 青藏 / 西域 / 漠南 / 湖广）
- *   —— 合计 62 + 5 = 67。**没有「一级 16 母体」这一组**：母体只是素材底座，不是建筑文化。
+ *   ② 其它建筑文化：三级自建区域文化（希腊 / 青藏 / 西域 / 漠南 / 湖广 / 埃及 / 巴比伦）
+ *   —— 合计 62 + 7 = 69。**没有「一级 16 母体」这一组**：母体只是素材底座，不是建筑文化。
  * 两个组的数量都是**现算的**，不写死，数据增删后标签自动跟着变。
  */
 function styleSelectHtml(current: string): string {

@@ -3116,7 +3116,7 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    TIBET: 0.80,  // -18.01 LUFS · 千年的祈祷（2026-09-15 裁前奏 20s 后重测；2026-09-23 主人报略微偏轻，+1dB → 0.80）
+    // 🔴 [2026-12-27 主人令「帮我清除项目中的这两个曲子」] TIBET（千年の祈り，姬神 Himekami）已连同 .aud 删除（YouTube 版权主张）
 
 
 
@@ -3179,7 +3179,7 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    ANDE: 0.596,      // 实测 -16.5 LUFS · 安第斯（梦之安魂曲 Lux Aeterna）
+    // 🔴 [2026-12-27 主人令「帮我清除项目中的这两个曲子」] ANDE（Lux Aeterna，Clint Mansell）已连同 .aud 删除（YouTube 版权主张）
 
 
 
@@ -4646,7 +4646,7 @@ export const BASE16_BGM_MAP: Record<Base16Culture, readonly string[]> = {
 
 
 
-    PURU: ['TIBET', 'litang'],
+    PURU: ['litang'],
 
 
 
@@ -4718,7 +4718,7 @@ export const BASE16_BGM_MAP: Record<Base16Culture, readonly string[]> = {
 
 
 
-    ANDE: ['ANDE', 'mohicans'],
+    ANDE: ['mohicans'],
 
 
 
@@ -4912,7 +4912,7 @@ function resolveAvailableBgmFolder(folder: string): string {
 
 
 
- * 🔴 [2026-10-18 主人定「按文化分曲子、各自独立、符合文化」]；2026-10-26 起 67 文化。
+ * 🔴 [2026-10-18 主人定「按文化分曲子、各自独立、符合文化」]；现为 69 文化。
 
 
 
@@ -4999,6 +4999,8 @@ const BGM_POOL_MAP: Record<string, string[]> = {
     SASANIAN: POOL_PERSIAN,
     // 7. 西亚北非池
     ORIE: POOL_WEST_ASIA,
+    EGYPT: POOL_WEST_ASIA,
+    BABYLON: POOL_WEST_ASIA,
     TURKS: POOL_WEST_ASIA,
     BERBER: POOL_WEST_ASIA,
     // 8. 古希腊池
@@ -5636,7 +5638,7 @@ export class AudioManager {
 
 
 
-    /** 当前跟随军团文化分支的曲池（67 分支 → 专属曲目列表；池内轮播）*/
+    /** 当前跟随军团文化分支的曲池（69 分支 → 专属曲目列表；池内轮播）*/
     private currentBgmPool: string[] = [];
 
     /** 最近播放过的曲目历史（最多 5 首），洗牌轮播时避免短期连播重复 */
@@ -5768,7 +5770,7 @@ export class AudioManager {
 
 
 
-    /** 战术模式（Scene13）期间锁定为参战军队所属 67 文化的专属曲池（防止串播其他文化曲目） */
+    /** 战术模式（Scene13）期间锁定为参战军队所属 69 文化的专属曲池（防止串播其他文化曲目） */
 
 
 
@@ -11114,7 +11116,7 @@ export class AudioManager {
 
 
 
-     * 进入战术模式（Scene13）：按参战方所属 67 文化的专属曲池（`BGM_POOL_MAP[branch]`）随机轮播该文化的全部曲目。
+     * 进入战术模式（Scene13）：按参战方所属 69 文化的专属曲池（`BGM_POOL_MAP[branch]`）随机轮播该文化的全部曲目。
 
 
 

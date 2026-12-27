@@ -21,20 +21,20 @@ const left = (who: string) => live.tokensLeft(who);
 const open = () => { live.setDuelTeams(['甲国', '乙国']); live.beginBetRound(); };
 
 open();
-say('a', '2'); say('a', '2'); say('a', '2');
-assert.equal(left('a'), TOKEN_CAP - 3);
-assert.match(say('a', '2'), /最多出/);
+for (let i = 0; i < 10; i++) say('a', '2');
+assert.equal(left('a'), TOKEN_CAP - 10);
+assert.match(say('a', '2'), /最多出 10 队/);
 assert.match(say('a', '1'), /不能两边/);
 assert.match(say('b', '押1 5'), /不押分/);
 assert.equal(say('b', '攻'), '');   // 观众不能放计：发计名就是普通聊天，不扣兵符也不回话
 say('b', '1');
 // 场上站得下几队就领几队，按先后；剩下的还排着
 const take = (side: 0 | 1, max = 99) => war.viewerTroopSource.take(side, max).length, waiting = (side: 0 | 1) => war.viewerTroopSource.waiting(side);
-assert.deepEqual([waiting(0), waiting(1)], [1, 3]);
+assert.deepEqual([waiting(0), waiting(1)], [1, 10]);
 assert.equal(take(1, 2), 2);
-assert.equal(waiting(1), 1);
+assert.equal(waiting(1), 8);
 assert.equal(take(0), 1);
-// 守方输：a 出城的两队收走，没出城的一队不收；b 赢，还本不多给
+// 守方输：a 出城的两队收走，没出城的八队不收；b 赢，还本不多给
 live.settleBetRound('att');
 assert.equal(left('a'), TOKEN_CAP - 2);
 assert.equal(left('b'), TOKEN_CAP);
@@ -43,11 +43,11 @@ open(); say('a', '1'); take(0); live.settleBetRound('draw'); assert.equal(left('
 open(); say('a', '1'); take(0); live.refundBetRound(); assert.equal(left('a'), TOKEN_CAP - 2);
 // 补给到上限就停
 live.addTokens('a', 'a', 99); assert.equal(left('a'), TOKEN_CAP);
-// 不限队数：来一百个人就是一百队，一个不拒；另一边人少，照样各算各的。每人每场仍只许三队
+// 不限队数：来一百个人就是一百队，一个不拒；另一边人少，照样各算各的。每人每场只许十队
 open();
 for (let i = 0; i < 100; i++) assert.match(say(`看客${i}`, '1'), /开战就上阵/);
-for (let i = 0; i < 4; i++) say('c', '2');
-assert.deepEqual(live.troopBoard().counts, [100, 3]);
+for (let i = 0; i < 11; i++) say('c', '2');
+assert.deepEqual(live.troopBoard().counts, [100, 10]);
 assert.equal(take(0, 10), 10); assert.equal(waiting(0), 90); assert.equal(take(0), 90); assert.equal(take(0), 0);
 // 最后要拿这一场的账本试刷新页面，先存一份
 live.save();

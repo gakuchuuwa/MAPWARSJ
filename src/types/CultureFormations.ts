@@ -33,7 +33,7 @@ import { CITIES_V2 } from '../data/cities_v2';
 import { LEVEL_3_LEGION_MAP } from '../data/level3CustomLegions';
 import { CompositionSlot, CompositionTier, expandCompositionScales, expandCompositionSlots } from './LegionComposition';
 import type { LegionType } from './UnitTypes';
-import { isGeneralOnStage } from '../data/generalOnStage';
+import { getGameMode, isGeneralOnStage } from '../data/generalOnStage';
 import { isBattlefieldCharacter } from '../data/BattlefieldCharacters';
 import { withCommander } from '../data/generalHeroUnits';
 import { getLegionEliteLegionName, getFactionEliteConfig } from '../data/ExpeditionLegions';
@@ -2007,8 +2007,8 @@ export const REGION_TO_BUILDING_STYLE: Record<string, string> = {
     ANGLO_SAXON: 'WEST',
     ARAGON: 'MEDI',
     ARMENIANS: 'ARMENIANS',
-    ASSYRIAN: 'ORIE',
-    BABYLON: 'ORIE',
+    ASSYRIAN: 'BABYLON',
+    BABYLON: 'BABYLON',
     BASHU: 'BASHU',
     BENGALIS: 'BENGALIS',
     BERBER: 'BERBER',
@@ -2031,7 +2031,7 @@ export const REGION_TO_BUILDING_STYLE: Record<string, string> = {
     DALI: 'ASIA',
     DELHI: 'INDIA',
     EAST: 'EAST',
-    EGYPT: 'ORIE',
+    EGYPT: 'EGYPT',
     ETHIOPIANS: 'ETHIOPIANS',
     FRANKS: 'FRANKS',
     FRENCH: 'WEST',
@@ -2256,7 +2256,9 @@ export function resolveGeneralLegionName(factionId?: string | null, generalId?: 
 export function resolveCultureEraLegionName(year: number, buildingStyle: string | null | undefined): string | null {
     if (!buildingStyle) return null;
     const targetAge = getEraByYear(year);
-    const candidates = LEVEL_2_CIV_62_LEGIONS.filter((l) => String(l.buildingStyle) === String(buildingStyle));
+    // 埃及、巴比伦只有上古一档，罗马亡后这两块地方是萨拉森人的兵
+    const style = targetAge !== 'antiquity' && (buildingStyle === 'EGYPT' || buildingStyle === 'BABYLON') ? 'ORIE' : buildingStyle;
+    const candidates = LEVEL_2_CIV_62_LEGIONS.filter((l) => String(l.buildingStyle) === String(style));
     if (candidates.length === 0) return null;
 
     const exact = candidates.find((l) => l.age === targetAge);
@@ -2299,10 +2301,22 @@ function cityBuildingStyleOf(cityId?: string | null, buildingStyle?: string | nu
     return rtCity?.buildingStyle ?? CITIES_V2.find((c) => c.id === cityId)?.buildingStyle ?? null;
 }
 
+/** 乱斗无将守军按城型取时代（城型即时代：大城帝国、中城与险要城堡、小城封建、城寨古典），返回该时代内的代表年份 */
+function cityTierEraYear(cityId?: string | null): number {
+    const rtCity = typeof window !== 'undefined' && cityId ? (window as any).game?.cityManager?.getCity?.(cityId) : null;
+    const t = rtCity?.type ?? (cityId ? CITIES_V2.find((c) => c.id === cityId)?.type : undefined);
+    if (t === 'big_city') return 1700;
+    if (t === 'medium_city' || t === 'pass') return 1300;
+    if (t === 'small_city') return 800;
+    return 0;
+}
+
 export interface CityLegionContext {
     cityId?: string | null;
     buildingStyle?: string | null;
     year?: number | null;
+    /** 本场是史实战役时的战役年份：即时战斗也走乱斗口径，但史实战役的守军仍按战役当年取 */
+    battleYear?: number | null;
 }
 
 export function resolveCityLegionName(
@@ -2311,7 +2325,9 @@ export function resolveCityLegionName(
     ctx: CityLegionContext = {},
 ): string | undefined {
     if (hasStageGeneral(generalId)) return resolveGeneralLegionName(factionId, generalId);
-    const year = typeof ctx.year === 'number' && !Number.isNaN(ctx.year) ? ctx.year : currentGameYear();
+    const year = typeof ctx.battleYear === 'number' && Number.isFinite(ctx.battleYear) ? ctx.battleYear
+        : getGameMode() === 'melee' ? cityTierEraYear(ctx.cityId)
+        : (typeof ctx.year === 'number' && !Number.isNaN(ctx.year) ? ctx.year : currentGameYear());
     return resolveCultureEraLegionName(year, cityBuildingStyleOf(ctx.cityId, ctx.buildingStyle))
         ?? resolveGeneralLegionName(factionId, null);
 }
@@ -2363,9 +2379,6 @@ export function getCultureTier(culture: RegionType, _troops: number = 5000): Com
 export function isCultureCavalryOnly(culture: RegionType): boolean {
     return getCultureMovementClass(culture) === 'CAVALRY';
 }
-
-/** 军团兵力上限：10 万基准 × LEGION_TROOP_CAP_TABLE（见 CultureTroopCaps） */
-export { getArmyMaxTroops } from '../systems/CultureTroopCaps';
 
 /**
  * 与军队编辑器一致：外观由 cultureSlots（15 区阵型）决定；

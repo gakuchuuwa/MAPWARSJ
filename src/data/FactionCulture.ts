@@ -1,5 +1,5 @@
 /**
- * 势力文化（67 文化之一）。🔴 [2026-11-13 主人定] 军团＝势力时代 × 势力文化；武将文化跟势力走。
+ * 势力文化（69 文化之一）。🔴 [2026-11-13 主人定] 军团＝势力时代 × 势力文化；武将文化跟势力走。
  * 来源：GG《势力文化表_2026-11-13》（大势力按首都定文化；大元＝漠南、大清＝东北按主人裁定）。
  * 2026-11-13 按史改 7 家：马科曼尼→波希米亚、苏维汇→葡萄牙、哥萨克→库曼、罗斯 1054 前→瓦良格、
  *   卡尔比德→西西里、博斯普鲁斯→拜占庭、普斯科夫→瓦良格（各为对应二级军团的原型政权）。
@@ -51,7 +51,7 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "gallic_empire": 'ROMA',   // 高卢帝国
     "jingzhou": 'HUGUANG',   // 荆州
     "libiya": 'BERBER',   // 利比亚
-    "jiaxite": 'ORIE',   // 加喜特
+    "jiaxite": 'BABYLON',   // 加喜特
     "hulumusi": 'PERSIAN',   // 忽鲁谟斯
     "bolinixiya": 'MALAY',   // 塔希提
     "latin_empire": 'FRANKS',   // 拉丁帝国
@@ -92,8 +92,8 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "zhunge": 'MONGOL',   // 准噶尔
     "thonburi": 'KHMER',   // 吞武里王国
     "kotte": 'INDIA',   // 科特王国
-    "gu_aiji": 'ORIE',   // 埃及新王国
-    "aiji_guwangguo": 'ORIE',   // 埃及古王国
+    "gu_aiji": 'EGYPT',   // 埃及新王国
+    "aiji_guwangguo": 'EGYPT',   // 埃及古王国
     "buyid": 'PERSIAN',   // 白益埃米尔国
     "scaliger": 'LATIN',   // 斯卡利杰里家族
     "mantinea": 'GREECE',   // 曼丁尼亚
@@ -311,7 +311,7 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "xiongnu": 'MONGOL',   // 匈奴
     "xianbei": 'XIANBEI',   // 鲜卑
     "tuoba": 'WEI',   // 拓跋魏
-    "yuwen": 'CENTRAL',   // 宇文周
+    "yuwen": 'XIANBEI',   // 宇文周（武川镇鲜卑，2026-12-27 主人定漠南）
     "chen": 'JIANGNAN',   // 南陈
     "sui": 'CENTRAL',   // 杨隋
     "tang": 'CENTRAL',   // 李唐
@@ -402,7 +402,7 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "jilimi": 'NORTHEAST',   // 吉里迷
     "luchuan": 'BURMESE',   // 麓川
     "xihai_d": 'TIBET',   // 吐谷浑
-    "mari_ancient": 'ORIE',   // 马里王国
+    "mari_ancient": 'BABYLON',   // 马里王国
     "guiyi": 'HEXI',   // 归义军
     "joseon": 'KOREA',   // 朝鲜
     "siam": 'KHMER',   // 暹罗
@@ -595,20 +595,20 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "sailiugu": 'MACEDONIAN',   // 塞琉古帝国
     "womaya": 'ORIE',   // 倭马亚
     "xibolai": 'ORIE',   // 以色列
-    "aiji": 'ORIE',   // 埃及
+    "aiji": 'EGYPT',   // 埃及
     "tuolemi": 'MACEDONIAN',   // 托勒密
-    "jialedi": 'ORIE',   // 迦勒底
+    "jialedi": 'BABYLON',   // 迦勒底
     "paermila": 'ORIE',   // 帕尔米拉
     "abasi": 'ORIE',   // 阿拔斯哈里发国
-    "xikesuosi": 'ORIE',   // 喜克索斯
-    "yashu": 'ORIE',   // 亚述
+    "xikesuosi": 'EGYPT',   // 喜克索斯
+    "yashu": 'BABYLON',   // 亚述
     "midi": 'PERSIAN',   // 米底
     "aqimeinide": 'PERSIAN',   // 阿契美尼德
     "sardis_satrapy": 'PERSIAN',   // 吕底亚总督军（小居鲁士行省军）
     "sashan": 'SASANIAN',   // 萨珊
     "ailan": 'PERSIAN',   // 埃兰
     "safawei_d": 'SASANIAN',   // 萨法维
-    "sumeier": 'ORIE',   // 乌鲁克
+    "sumeier": 'BABYLON',   // 乌鲁克
     "ayoubu": 'ORIE',   // 阿尤布
     "mamuluke": 'ORIE',   // 马穆鲁克
     "aosiruowen": 'ORIE',   // 奥斯若恩
@@ -682,7 +682,7 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "yilisi": 'GREECE',   // 埃利斯
     "nuowei": 'VIKINGS',   // 挪威
     "keernuwaye": 'CELTS',   // 康沃尔
-    "wuer": 'ORIE',   // 新苏美尔帝国
+    "wuer": 'BABYLON',   // 新苏美尔帝国
     "jienei": 'AFRICA',   // 杰内
     "muwaxide": 'BERBER',   // 穆瓦希德
     "yilaka": 'MUISCA',   // 伊拉卡

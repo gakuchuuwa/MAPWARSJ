@@ -1,6 +1,5 @@
 /** 一次性对比：因粮于敌 / 以战养战 / 所向披靡 vs 无战略（连战 20 场封顶） */
 import { simulateOnce } from './combat-model';
-import { getArmyMaxTroops } from './sim-troop-caps';
 import { GameConfig } from '../src/config/GameConfig';
 import {
     applyStrategicSustainAfterVictory,
@@ -10,7 +9,7 @@ import {
 
 const LEGION = 50000;
 const ENEMY = 10000;
-const CAP = getArmyMaxTroops('CENTRAL');
+const CAP = LEGION;
 const TRIALS = 300;
 const MAX = 20;
 const TRAVEL_SEC = getChainSimFieldResupplySec();

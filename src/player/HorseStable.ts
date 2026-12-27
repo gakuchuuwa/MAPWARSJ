@@ -5,7 +5,7 @@
  * 死前生小马，通灵的联系传给下一代，马的谱系必选）；下面的数字是 Claude 定的，见 docs/探马/马系统.md。
  *
  * - 马龄按游戏年份算（没有公元 0 年）；马会老死。
- * - 疲劳、受伤以「季」计，到期自动好；骑着累的马走得慢，没马可骑只能牵马步行，更慢。
+ * - 疲劳、受伤以「季」计，到期自动好；不影响行军速度（2026-12-27 主人令：玩家按普通骑兵速度走，不设加成减成）。
  * - 通灵马一脉：到生育年龄生一匹小马；老死时通灵传给这匹小马（谱系记一代）。
  * - 生死只在历史模式里发生；跳年时马的年龄不变（跳年是镜头工具，不是时间流逝）。
  */
@@ -54,10 +54,6 @@ export interface HorseStableSave {
 
 /** 能骑的最小岁数（军马三岁起调教） */
 export const HORSE_RIDE_AGE = 3;
-/** 骑着累的马：行军速度系数 */
-export const HORSE_TIRED_SPEED = 0.85;
-/** 没有能骑的马、只能牵马步行：行军速度系数 */
-export const HORSE_ON_FOOT_SPEED = 0.6;
 
 /** 通灵马寿限 22–27 岁、12–15 岁生小马；普通马寿限 18–25 岁 */
 const SPIRIT_DEATH_AGE: [number, number] = [22, 27];
@@ -134,15 +130,6 @@ export class HorseStable {
     public static statusLabel(s: HorseStatus): string { return STATUS_LABEL[s]; }
 
     /** 行军速度系数：马厩空（还没得到马）＝1，不罚 */
-    public speedFactor(): number {
-        if (this.horses.length === 0) return 1;
-        const mount = this.getMount();
-        const s = mount ? this.statusOf(mount) : 'injured';
-        if (s === 'ok') return 1;
-        if (s === 'tired') return HORSE_TIRED_SPEED;
-        return HORSE_ON_FOOT_SPEED;
-    }
-
     // ── 改动 ─────────────────────────────────────────────
     /** 得到一匹马。spirit＝它是通灵马（谱系起点），马厩里只能有一匹 */
     public addHorse(spec: { name?: string; sex?: HorseSex; age: number; origin: string; spirit?: boolean; memoryId?: string }): Horse {

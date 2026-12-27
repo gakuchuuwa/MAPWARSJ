@@ -1,0 +1,9 @@
+{
+  "name": "ROMAN_TOWN_CENTER_AGE3",
+  "frames": 1,
+  "box_w": 378,
+  "box_h": 263,
+  "anchor_x": 194,
+  "anchor_y": 168,
+  "mod_source": "b_medi_town_center_age3.webp"
+}

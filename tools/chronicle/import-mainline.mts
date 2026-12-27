@@ -18,6 +18,7 @@ import type { WeatherKind } from '../../src/world/environment/weatherCatalog';
 import { FACTION_GENERALS } from '../../src/data/FactionGenerals';
 import { BATTLEFIELD_CHARACTERS } from '../../src/data/BattlefieldCharacters';
 import { FACTIONS } from '../../src/data/factions';
+import { isNamelessGeneralName } from '../../src/data/namelessGenerals';
 import { CITIES_V2 } from '../../src/data/cities_v2';
 import { BATTLEFIELDS } from '../../src/data/Battlefields';
 import { CITY_FOUNDED_YEAR } from '../../src/data/cityFoundedYears';
@@ -1295,7 +1296,8 @@ const hardGateWarns: string[] = [];  // 第30轮硬门禁 WARN 账本
             generals.set(g.generalId, g.cityId);
             nameById.set(g.generalId, g.generalName ?? '');
             const nn = normName(g.generalName ?? '');
-            if (nn) {
+            // 没有名字的武将同势力都叫「势力＋武将」，不算重名
+            if (nn && !isNamelessGeneralName(nn)) {
                 const prev = seenNames.get(nn);
                 if (prev && prev !== g.generalId && !isHomonym(prev, g.generalId)) errors.push(`人物重名：「${g.generalName}」(${g.generalId}@${fk}) 与 ${prev}`);
                 else seenNames.set(nn, `${g.generalId}`);

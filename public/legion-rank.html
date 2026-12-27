@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>军团战力榜</title>
+<style>
+:root { color-scheme: dark; --bg: #17130e; --card: #221c14; --line: #3a3023; --text: #efe6d3; --dim: #a99b82; --good: #e0b252; --bad: #7f9bb5; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 "Microsoft YaHei", sans-serif; }
+main { max-width: 1080px; margin: 0 auto; padding: 28px 20px 60px; }
+h1 { margin: 0; font-size: 28px; } h2 { margin: 34px 0 10px; font-size: 20px; }
+p { margin: 6px 0; color: var(--dim); }
+.ends { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin: 20px 0; }
+.end { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px 20px; }
+.end b { display: block; font-size: 26px; line-height: 1.35; } .end.top b { color: var(--good); } .end.low b { color: var(--bad); }
+.wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; white-space: nowrap; }
+th, td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: right; }
+th { color: var(--dim); font-weight: normal; position: sticky; top: 0; background: var(--bg); }
+th:nth-child(2), td:nth-child(2), .log td, .log th { text-align: left; }
+.few td { color: var(--dim); }
+input { width: 260px; max-width: 100%; padding: 8px 12px; font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 6px; }
+</style>
+</head>
+<body>
+<main>
+<h1>军团战力榜</h1>
+<p id="note">正在读取战绩……</p>
+<div class="ends" id="ends"></div>
+<label>找军团 <input id="find" type="search" placeholder="输入军团名"></label>
+<h2>排名</h2>
+<p>战力 100 是中等水平。战力 150 的碰上 100 的，每折 100 人能斩 150 人。对手强弱已经算在内。</p>
+<div class="wrap"><table><thead><tr><th>名次</th><th>军团</th><th>战力</th><th>上阵</th><th>所在一方获胜</th><th>斩敌</th><th>折损</th><th>斩敌比折损</th></tr></thead><tbody id="rank"></tbody></table></div>
+<h2>最近的战斗</h2>
+<div class="wrap"><table class="log"><thead><tr><th>时间</th><th>类型</th><th>战斗</th><th>攻方</th><th>守方</th><th>结果</th></tr></thead><tbody id="log"></tbody></table></div>
+</main>
+<script type="module">
+import { rankLegions, parseRecords, MIN_BATTLES } from '/legion-rank-math.js';
+const $ = (id) => document.getElementById(id), num = (n) => Math.round(n).toLocaleString('zh-CN');
+const cells = (tr, list) => { for (const v of list) tr.insertCell().textContent = v; return tr; };
+async function load() {
+    const res = await fetch('/.local/battle-records.jsonl', { cache: 'no-store' }).catch(() => null);
+    // 文件还没有时，开发版会回一张网页，不能当战绩读
+    const text = res?.ok && !/html/.test(res.headers.get('content-type') ?? '') ? await res.text() : '';
+    let pending = [];
+    try { pending = JSON.parse(localStorage.getItem('mapwar.battleRecords.pending') ?? '[]'); } catch { /* 坏了就当没有 */ }
+    const records = parseRecords(text, pending), rows = rankLegions(records), ranked = rows.filter(r => r.battles >= MIN_BATTLES);
+    const cup = records.filter(r => r.kind === '晋级赛').length;
+    $('note').textContent = records.length
+        ? `共记录 ${records.length} 场，其中晋级赛 ${cup} 场，排名只算晋级赛。${rows.length} 支军团上过阵，打满 ${MIN_BATTLES} 场的 ${ranked.length} 支排名次。`
+        : '还没有战绩。打完一场陆战就会有。';
+    $('ends').replaceChildren(...(ranked.length > 1 ? [['top', '目前最强', ranked[0]], ['low', '目前最弱', ranked.at(-1)]] : []).map(([cls, label, r]) => {
+        const box = document.createElement('div'), name = document.createElement('b');
+        box.className = `end ${cls}`; name.textContent = r.name;
+        box.append(label, name, `战力 ${num(r.power)}，上阵 ${r.battles} 场，斩敌 ${num(r.kills)}，折损 ${num(r.losses)}`);
+        return box;
+    }));
+    const paint = () => {
+        const key = $('find').value.trim();
+        $('rank').replaceChildren(...[...ranked, ...rows.filter(r => r.battles < MIN_BATTLES)].map((r, i) => {
+            const tr = document.createElement('tr'), few = r.battles < MIN_BATTLES;
+            if (few) tr.className = 'few';
+            tr.hidden = !r.name.includes(key);
+            return cells(tr, [few ? '场次不够' : i + 1, r.name, num(r.power), r.battles, `${Math.round(100 * r.wins / r.battles)}%`, num(r.kills), num(r.losses), r.losses ? (r.kills / r.losses).toFixed(2) : '—']);
+        }));
+    };
+    $('find').oninput = paint;
+    paint();
+    $('log').replaceChildren(...records.slice(-100).reverse().map(r => {
+        const side = (f) => [...new Set(r.legions.filter(l => l.f === f).map(l => l.legion))].join('、');
+        const won = r.winner === 'draw' ? '战平' : r.winner === 'attacker' ? `攻方胜，余 ${num(r.left[0])}` : `守方胜，余 ${num(r.left[1])}`;
+        return cells(document.createElement('tr'), [new Date(r.at).toLocaleString('zh-CN'), r.kind, r.title, side(0), side(1), won]);
+    }));
+}
+load();
+</script>
+</body>
+</html>

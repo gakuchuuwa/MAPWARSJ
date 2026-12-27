@@ -9,6 +9,7 @@ import { SiegeManager } from '../combat/SiegeManager';
 import { GameConfig } from '../config/GameConfig';
 import { isNearCity } from '../core/DistanceUtils';
 import { isBlankRebelFaction } from '../data/RebelFaction';
+import { isMeleeWorld, nextMeleeRestoration, pickMeleeRestorationFrom, settleMeleeRestoration } from '../events/meleeRandomOwners';
 import { PerformanceMonitor } from '../debug/PerformanceMonitor';
 
 export type RestorationReport = {
@@ -210,9 +211,64 @@ export class RebellionSystem {
         })[0]!;
     }
 
+    /** 乱斗每季最多复国几家：一次补太多，地图上会同时冒出一片新旗 */
+    private static readonly MELEE_RESTORES_PER_SEASON = 3;
+
+    /** 乱斗复国：把这座城交给这家亡国势力，城里原有多少兵就是多少兵 */
+    private restoreMeleeFaction(hit: { factionId: string; cityId: string }, year: number): void {
+        const city = this.cityManager.getCity(hit.cityId);
+        if (!city) return;
+        const previousFactionId = city.factionId;
+        this.evictOccupierForces(city.id, previousFactionId);
+        this.cityManager.updateCity(
+            city.id,
+            { factionId: hit.factionId },
+            { skipCaptureLog: true },
+        );
+        settleMeleeRestoration(city.id);
+        gameLog(
+            'world',
+            `⚔️ 【复国】${this.formatYear(year)}：${this.cityManager.getFactionName(hit.factionId)} 于【${city.name}】复国，` +
+                `${this.cityManager.getFactionName(previousFactionId)} 被驱逐`,
+        );
+        this.restorationReporter?.({ factionId: hit.factionId, cityName: city.name });
+    }
+
+    /** 攻城中、有军团驻守或就在附近的城不能复国 */
+    private makeLegionBlockCheck(): (city: City) => boolean {
+        const tiedCityIds = new Set<string>();
+        const legionPositions: Array<{ lat: number; lng: number }> = [];
+        for (const army of this.legionManager?.getArmies() ?? []) {
+            if (army.isDestroyed) continue;
+            const homeId = army.homeCityId ?? army.getSourceCityId();
+            if (homeId) tiedCityIds.add(homeId);
+            const targetId = army.getTargetCity()?.id;
+            if (targetId) tiedCityIds.add(targetId);
+            legionPositions.push(army.getPosition());
+        }
+        return (city) => {
+            if (this.siegeManager?.hasActiveSiegeAt(city.id)) return true;
+            if (tiedCityIds.has(city.id)) return true;
+            const pos = { lat: city.latitude, lng: city.longitude };
+            return legionPositions.some((p) => isNearCity(p, pos));
+        };
+    }
+
     private executeSeasonalRebellion(season: Season, year: number): void {
         const cities = this.cityManager.getCities();
         if (cities.length === 0) return;
+        const cityBlockedByLegion = this.makeLegionBlockCheck();
+        const meleeBlocked = (cityId: string): boolean => {
+            const city = this.cityManager.getCity(cityId);
+            return !city || cityBlockedByLegion(city);
+        };
+        if (isMeleeWorld()) {
+            for (let i = 0; i < RebellionSystem.MELEE_RESTORES_PER_SEASON; i++) {
+                const hit = nextMeleeRestoration(meleeBlocked);
+                if (!hit) break;
+                this.restoreMeleeFaction(hit, year);
+            }
+        }
 
         // ── 1. 找单一最大势力 ──
         const largest = this.pickLargestFaction(cities);
@@ -239,33 +295,16 @@ export class RebellionSystem {
 
         if (!shouldRebel) return;
 
+        if (isMeleeWorld()) {
+            const hit = pickMeleeRestorationFrom(largestFactionId, meleeBlocked);
+            if (hit) this.restoreMeleeFaction(hit, year);
+            return;
+        }
+
         // ── 3. 最大势力的原生文化区（用于排除本文化据点）──
         const largestNativeRegion = this.getFactionNativeRegion(largestFactionId);
 
-        // ── 4. 军团数据预计算（O(1) 城市查询）──
-        const tiedCityIds = new Set<string>();
-        const legionPositions: Array<{ lat: number; lng: number }> = [];
-        if (this.legionManager) {
-            for (const army of this.legionManager.getArmies()) {
-                if (army.isDestroyed) continue;
-                const homeId = army.homeCityId ?? army.getSourceCityId();
-                if (homeId) tiedCityIds.add(homeId);
-                const targetId = army.getTargetCity()?.id;
-                if (targetId) tiedCityIds.add(targetId);
-                legionPositions.push(army.getPosition());
-            }
-        }
-        const cityBlockedByLegion = (city: City): boolean => {
-            if (this.siegeManager?.hasActiveSiegeAt(city.id)) return true;
-            if (tiedCityIds.has(city.id)) return true;
-            const pos = { lat: city.latitude, lng: city.longitude };
-            for (let i = 0; i < legionPositions.length; i++) {
-                if (isNearCity(legionPositions[i], pos)) return true;
-            }
-            return false;
-        };
-
-        // ── 5. 筛选候选据点 ──
+        // ── 4. 筛选候选据点 ──
         // 条件：由最大势力占领 + 非本文化地理区 + 已易主 + 冷却到期 + 无军团驻守
         const validTargetCities: City[] = [];
         let blockedByLegions = 0;
@@ -309,7 +348,7 @@ export class RebellionSystem {
             return;
         }
 
-        // ── 6. 按优先级选出最优复国目标（兵力→大城→文化中心→中城）──
+        // ── 5. 按优先级选出最优复国目标（兵力→大城→文化中心→中城）──
         const targetCity = this.pickRebellionTarget(validTargetCities);
         const originalFactionId = this.initialFactionMap.get(targetCity.id)!;
         const previousFactionId = targetCity.factionId;

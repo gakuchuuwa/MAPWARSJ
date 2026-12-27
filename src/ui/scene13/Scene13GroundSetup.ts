@@ -25,8 +25,8 @@ import { plantRegionalizeTree, plantTreeAt } from '../../world/environment/plant
 import { resolveFactionWonder } from '../../world/environment/cultureClimateAnchor';
 import { LandSeaSystem } from '../../world/land-sea/LandSeaSystem';
 import { canSpawnDeepSeaWhaleOrNessie } from '../../map/MarineLifeLayer';
-import { applyDeCityToGround, decloneBattlefieldRocks, farmPlotCount,getClimateMountainPool, placeExteriorCityWonders, spawnMountainFoothillTrees } from './Scene13CityLayout';
-import { groundDecorFor, decorFits } from './DecorFit';
+import { applyDeCityToGround, decloneBattlefieldRocks, farmPlotCount, getClimateMountainPool, giantRockSpotOk, placeExteriorCityWonders, spawnMountainFoothillTrees } from './Scene13CityLayout';
+import { GIANT_ROCKS, MAX_GIANT_ROCKS, groundDecorFor, decorFits, type GroundDecorSet } from './DecorFit';
 import { isMudGroundAt, queryWinterSnow } from './WorldBaseMap';
 import { resolveCityDeBuildingStyle } from '../../systems/cityDeStyle';
 import { setCachedViennaMapData } from './Scene13SpriteCache';
@@ -308,11 +308,10 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
         //    旧做法只看据点建筑风格/气候主题，会让沙漠图铺成黄土、温带图铺成夯土，与 DE 原版观感不符。
         //    雪地例外：地面本身为积雪/冰原贴图时保留季节雪地贴图（不能把雪原铺成草地）。
         const isSnowGround = /^(sno|sn2|snf|snd|snr|ic3|ice)/.test(groundBaseTerrain);
-        const isSiegeMode = !this.isSkirmish();
         const deGroundTiles = rawMapData?.isDeCampaign
             ? deriveDeGroundTiles(mapData?.terrain, this.environmentPlan?.groundTiles)
             : mergeDeBakedGroundSlots(mapData?.terrain, mapData?.layer, this.environmentPlan?.groundTiles, {
-                isSiege: isSiegeMode,
+                isSiege: true,
                 isSnowGround,
             });
         const bakedGroundTiles = deGroundTiles ?? this.environmentPlan?.groundTiles;
@@ -343,7 +342,7 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
             const yieldGroundStep = () => new Promise<void>((r) => window.setTimeout(r, 0));
             // 晋级赛的杂地由 paintDeGroundMix 照 DE 一团团撒，着色器那层随机副地面收起来（副地面＝主地面）
             const glTiles = this.tournament && groundTiles ? { ...groundTiles, dry: groundTiles.grass } : groundTiles;
-            const glLayer = await Scene13GroundLayerGL.create(cv, mapData, glTiles, { isSiege: isSiegeMode });
+            const glLayer = await Scene13GroundLayerGL.create(cv, mapData, glTiles, { isSiege: true });
             if (gen !== this.assetGen) {
                 glLayer.destroy();
                 releaseGround();
@@ -416,7 +415,7 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
                 for (const sp of this.spawns) {
                     if (sp.f === 1 && !sp.commander) {
                         foundations.push({ x: sp.x, y: sp.y, r: 4, dirt: isSiegeMode ? 0.90 : 0 });
-                    } else if (isSiegeMode && !this.isSkirmish() && sp.f === 0 && !sp.commander) {
+                    } else if (isSiegeMode && sp.f === 0 && !sp.commander) {
                         foundations.push({ x: sp.x, y: sp.y, r: 2.2, dirt: 0.84 });
                     }
                 }
@@ -1776,7 +1775,7 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
     const isGrecoRoman = !isAmericas && (deStyle === 'GREEK' || deStyle === 'THRACIAN' || deStyle === 'MEDI'
         || /^(ROMA|BYZANTINE|GREECE|GREEK|ATHENIANS|SPARTANS|MACEDONIAN|THRACIAN|SICILIANS|ITALIANS)$/.test(cultStyle));
     const isMiddleEast = !isAmericas && (deStyle === 'ORIE' || deStyle === 'PERSIAN'
-        || /^(ORIE|WEST_ASIA|PERSIAN|SASANIAN|CENTRAL_ASIA|WESTERN|BERBER|MUGHAL|ARMENIANS|GEORGIANS)$/.test(cultStyle));
+        || /^(ORIE|EGYPT|BABYLON|WEST_ASIA|PERSIAN|SASANIAN|CENTRAL_ASIA|WESTERN|BERBER|MUGHAL|ARMENIANS|GEORGIANS)$/.test(cultStyle));
     // 严格限定在尼罗河流域（西奈/红海以西），避免把加沙、耶路撒冷、佩特拉或阿拉伯半岛框进埃及金字塔区
     const inEgyptNileGeo =
         (mapLat >= 27 && mapLat <= 31.8 && mapLng >= 24 && mapLng <= 33.0)
@@ -3031,7 +3030,7 @@ function populateBattlefieldMicroDecor(
     VW: number,
     VH: number,
     baseTerrain: string,
-    decorSet: { scatter: readonly string[]; flat: readonly string[]; solid: readonly string[] },
+    decorSet: GroundDecorSet,
     decorCtx: { lat: number; lng: number; season: 0 | 1 | 2; calSeason?: TreeSeason; winterSnow: boolean; isSiege: boolean; forestCover?: number | null },
     onFoundation: (x: number, y: number) => boolean,
 ): void {
@@ -3069,6 +3068,7 @@ function populateBattlefieldMicroDecor(
     const validFlat = Array.from(new Set(rawFlat)).filter((a) => decorFits(a, decorCtx));
     const validSolid = decorSet.solid.filter((a) => decorFits(a, decorCtx));
     const validScatter = Array.from(new Set(rawScatter)).filter((a) => decorFits(a, decorCtx));
+    const validLandmark = (decorSet.landmark ?? []).filter((a) => decorFits(a, decorCtx));
     if (validFlat.length === 0 && validSolid.length === 0 && validScatter.length === 0) return;
 
     // 野战植被丰度系数 = 气候湿润度 × 当地季节（荒漠与严冬真积雪区保持克制，春夏湿润林区自然丰满）
@@ -3212,6 +3212,18 @@ function populateBattlefieldMicroDecor(
         if (/^(ROCK|MINE_STONE)/.test(sp.asset)) {
             placedRocks.push({ x: sp.x, y: sp.y });
         }
+    }
+    // 地标大石：连山巅那一座在内，每张图随机 0～2 座，只立在离战线远的坡地上，四周留得出地方、不压着树和房子
+    let giantsLeft = validLandmark.length > 0 ? Math.floor(mRnd() * (MAX_GIANT_ROCKS + 1)) - this.decorSprites.filter((sp) => GIANT_ROCKS.has(sp.asset)).length : 0;
+    for (const rs of rockCands) {
+        if (giantsLeft <= 0) break;
+        if (!rs.isSlope || !giantRockSpotOk.call(this, rs.x, rs.y)
+            || ![[-150, 0], [150, 0], [0, -60], [0, 60]].every(([dx, dy]) => isSafeMicroSpot(rs.x + dx, rs.y + dy))
+            || this.decorSprites.some((sp) => GIANT_ROCKS.has(sp.asset) ? Math.hypot(sp.x - rs.x, (sp.y - rs.y) * 1.5) < 1500
+                : (TREE_RE.test(sp.asset) || sp.asset.startsWith('BUILDING') || sp.asset.startsWith('ROCK')) && Math.hypot(sp.x - rs.x, (sp.y - rs.y) * 1.5) < 220)) continue;
+        if (!pushMicro(validLandmark[Math.floor(mRnd() * validLandmark.length)], rs.x, rs.y, 1, 0)) continue;
+        placedRocks.push({ x: rs.x, y: rs.y });
+        giantsLeft--;
     }
     const targetRocks = (glLayer.data?.header?.skeleton?.siteId === 'bf_kanni' && !glLayer.data?.header?.z13AutoGenerated) ? 4
         : glLayer.data?.header?.z13AutoGenerated ? 6

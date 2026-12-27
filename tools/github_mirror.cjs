@@ -12,8 +12,9 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-/** 仓库是公开的，这些只留本地：没发表的书稿、别人做的模组素材（只有本机军团编辑器用） */
-const PRIVATE_PATHS = ['书籍与自媒体', 'public/rome-at-war'];
+/** 仓库是公开的，这些只留本地：没发表的书稿、别人做的模组素材（只有本机军团编辑器和战术战斗用） */
+const PRIVATE_PATHS = ['书籍与自媒体', 'public/rome-at-war',
+    ...['EGYPT', 'BABYLON', 'ROMAN', 'CELTIC'].map((set) => `public/SUCAI_BUILDING/${set}_*`)];
 const TEMP_INDEX = path.join(ROOT, '.git', 'index.github-mirror');
 
 function git(args, { timeout = 60_000, env } = {}) {

@@ -57,7 +57,6 @@ export const CITY_WONDER: Record<string, string> = {
     // 🔴 [2026-10-05 主人令「把君士坦丁凯旋门废墟这个特殊建筑删除，位置也不对」]
     //    此处原有 `'city_saigede': 'EAST_WONDER_HUNS'`（塞格德·匈人「君士坦丁凯旋门废墟」）—— **已删**。
     //    它本来就是**虚构**表现（素材是罗马残破拱门，却挂在匈牙利平原的塞格德），这就是主人说的「位置也不对」。
-    //    ⚠️ 别与罗马城那条 `ARCH_OF_CONSTANTINE`（真在罗马、紧邻斗兽场的君士坦丁凯旋门，见本文件 CITY_WONDER_EXTRA）混为一谈。
     //    素材目录 `public/SUCAI_BUILDING/EAST_WONDER_HUNS/` 未删（仓库规矩：AI 不动用户素材文件），只是不再挂给任何据点。
     'city_luoma': 'SCEN_COLOSSEUM',  // 罗马城（罗马斗兽场·弗拉维圆形剧场）
     'city_genoa': 'MEDI_WONDER_ITALIANS',  // 热那亚（意大利·圣洛伦佐大教堂）
@@ -108,7 +107,6 @@ export const CITY_WONDER: Record<string, string> = {
     'city_bijiabuer': 'GOL_GUMBAZ',  // 比贾布尔（戈尔贡巴兹）
     'city_shengaogusiding': 'WOODEN_FORT',  // 圣奥古斯丁（木堡）
     'city_deerfei': 'SCEN_ARCHAIC_THOLOS',  // 德尔斐（神谕万神殿）
-    'city_aolinpiya': 'SCEN_HERO_SHRINE',  // 奥林匹亚（佩洛普斯圣坛）
     'city_boergong': 'EAST_WONDER_VIKINGS',  // 博尔贡（木板教堂）
     'city_kanpeier': 'QUIMPER_CATHEDRAL',  // 坎佩尔（大教堂）
     'city_waerna': 'THRACIAN_SHIPYARD_AGE2',  // 瓦尔纳（古港）
@@ -167,52 +165,49 @@ export const CITY_WONDER_EXTRA: Record<string, ExtraWonder[]> = {
     // ── [2026-08-29] 银山塔林：实为北京昌平（延寿镇银山）辽金墓塔群，原被错挂会宁府(金上京)，
     //    就近归入北京（主奇观天坛之外的第二座城内奇观）──
     'city_beijing': [
-        { asset: 'ASIA_WONDER_JURCHENS', name: '银山塔林', category: 'ANCIENT_WONDER', lat: 40.322, lng: 116.321, description: '北京昌平延寿镇银山山谷的辽金佛寺墓塔群、原法华禅寺遗址，现存金代密檐砖塔七座。' },
+        { asset: 'ASIA_WONDER_JURCHENS', name: '银山塔林', category: 'ANCIENT_WONDER', lat: 40.31799, lng: 116.32907, description: '北京昌平延寿镇银山山谷的辽金佛寺墓塔群、原法华禅寺遗址，现存金代密檐砖塔七座。' },
     ],
     // ── [2026-08-28] 原野外奇观就近挂靠据点（10 座有据点的 + 严岛/巨石阵就近归入）──
     'city_mengfeisi': [
-        { asset: 'GREAT_PYRAMID', name: '吉萨大金字塔', category: 'ANCIENT_WONDER', lat: 29.979, lng: 31.134, description: '古埃及第四王朝胡夫法老修建的吉萨大金字塔，古代世界七大奇迹之首。' },
+        { asset: 'GREAT_PYRAMID', name: '吉萨大金字塔', category: 'ANCIENT_WONDER', lat: 29.97917, lng: 31.13417, description: '古埃及第四王朝胡夫法老修建的吉萨大金字塔，古代世界七大奇迹之首。' },
     ],
     'city_thebes': [
         // 🔴希腊底比斯神话对象≠埃及吉萨狮身人面像；禁止改名、改坐标或改挂孟菲斯。
         { asset: 'SCEN_SPHINX', name: '斯芬克斯雕像', category: 'ANCIENT_WONDER', lat: 38.323, lng: 23.318, description: '古希腊底比斯城外峭壁蹲踞的带翼斯芬克斯雕像，俄狄浦斯解谜之地。' },
     ],
     'city_taizhou_zj': [
-        { asset: 'SCEN_CHINESE_RUINS', name: '天台山国清寺', category: 'ANCIENT_WONDER', lat: 29.1734, lng: 121.0430, description: '浙江台州天台山麓佛教天台宗祖庭国清寺及隋代古塔，隋开皇十八年智顗大师开创，山腰密林与古道连通老寺遗迹。' },
+        { asset: 'SCEN_CHINESE_RUINS', name: '天台山国清寺', category: 'ANCIENT_WONDER', lat: 29.17314, lng: 121.04259, description: '浙江台州天台山麓佛教天台宗祖庭国清寺及隋代古塔，隋开皇十八年智顗大师开创，山腰密林与古道连通老寺遗迹。' },
     ],
     'city_kenisibao': [
         { asset: 'PAGAN_SHRINE', name: '罗姆瓦圣殿', category: 'HOLY_SITE', lat: 54.60, lng: 21.85, description: '波罗的海（立陶宛、普鲁士、拉脱维亚）诸部共同的最高异教圣所：中心是一株神圣永恒橡树（Rikojoto），树下供奉雷神佩尔库纳斯（Perkūnas），由最高祭司（Krivis）日夜守护那不灭圣火。' },
     ],
     'city_kolossi': [
-        { asset: 'SCEN_CASTLE_RUINS', name: '科洛西要塞', category: 'HERITAGE_FORT', lat: 34.664, lng: 32.934, description: '十字军东征时期圣殿骑士团与医院骑士团在塞浦路斯的海防重堡基地。' },
+        { asset: 'SCEN_CASTLE_RUINS', name: '科洛西要塞', category: 'HERITAGE_FORT', lat: 34.66527, lng: 32.93396, description: '十字军东征时期圣殿骑士团与医院骑士团在塞浦路斯的海防重堡基地。' },
     ],
     'city_hangzhou': [
-        { asset: 'SCEN_PAGODA_A', name: '六和塔', category: 'SACRED_PAGODA', lat: 30.25, lng: 120.16, description: '五代吴越国王钱俶为镇江潮而建于钱塘江畔月轮山麓（约970年），现存十三层楼阁式砖木塔，杭州钱塘江地标。' },
+        { asset: 'SCEN_PAGODA_A', name: '六和塔', category: 'SACRED_PAGODA', lat: 30.19825, lng: 120.12658, description: '五代吴越国王钱俶为镇江潮而建于钱塘江畔月轮山麓（约970年），现存十三层楼阁式砖木塔，杭州钱塘江地标。' },
     ],
     'city_bago': [
-        { asset: 'SCEN_PAGODA_B', name: '勃固瑞摩都佛塔', category: 'SACRED_PAGODA', lat: 17.337, lng: 96.481, description: '缅甸孟族勃固古都的瑞摩都金塔，传说藏有佛陀发丝的圣塔。' },
+        { asset: 'SCEN_PAGODA_B', name: '勃固瑞摩都佛塔', category: 'SACRED_PAGODA', lat: 17.33687, lng: 96.49695, description: '缅甸孟族勃固古都的瑞摩都金塔，传说藏有佛陀发丝的圣塔。' },
     ],
     'city_ayutthaya': [
-        { asset: 'SCEN_PAGODA_E', name: '大城柴瓦塔纳兰寺', category: 'SACRED_PAGODA', lat: 14.353, lng: 100.558, description: '泰国阿瑜陀耶王朝巴萨通王兴建的柴瓦塔纳兰寺，高棉风格塔群。' },
+        { asset: 'SCEN_PAGODA_E', name: '大城柴瓦塔纳兰寺', category: 'SACRED_PAGODA', lat: 14.343, lng: 100.54182, description: '泰国阿瑜陀耶王朝巴萨通王兴建的柴瓦塔纳兰寺，高棉风格塔群。' },
     ],
     'city_naples': [
-        { asset: 'SCEN_ROMAN_RUINS', name: '庞贝古城遗迹', category: 'ANCIENT_WONDER', lat: 40.750, lng: 14.490, description: '公元79年维苏威火山喷发掩埋的罗马滨海城市，完整保存的古罗马遗迹。' },
-    ],
-    'city_luoma': [
-        { asset: 'ARCH_OF_CONSTANTINE', name: '君士坦丁凯旋门', category: 'ANCIENT_WONDER', lat: 41.889760, lng: 12.490598, description: '公元315年罗马元老院为纪念君士坦丁大帝米尔维安桥战役胜利而建的凯旋门，紧邻罗马斗兽场。' },
+        { asset: 'SCEN_ROMAN_RUINS', name: '庞贝古城遗迹', category: 'ANCIENT_WONDER', lat: 40.75, lng: 14.48611, description: '公元79年维苏威火山喷发掩埋的罗马滨海城市，完整保存的古罗马遗迹。' },
     ],
     'city_yoshida': [
-        { asset: 'SCEN_TORII_GATE', name: '严岛水上鸟居', category: 'HOLY_SITE', lat: 34.297, lng: 132.319, description: '日本安艺国严岛神社建在潮间带海中的朱红色大鸟居，人神相通的海上圣境。' },
+        { asset: 'SCEN_TORII_GATE', name: '严岛水上鸟居', category: 'HOLY_SITE', lat: 34.2973, lng: 132.31814, description: '日本安艺国严岛神社建在潮间带海中的朱红色大鸟居，人神相通的海上圣境。' },
     ],
     'city_winchester': [
-        { asset: 'SCEN_STONEHENGE', name: '巨石阵', category: 'ANCIENT_WONDER', lat: 51.178, lng: -1.826, description: '公元前3000年索尔兹伯里平原环形巨石阵，不列颠古代德鲁伊与天文观测圣地。' },
-        { asset: 'WEST_WONDER_BRITONS', name: '奇切斯特大教堂', category: 'ANCIENT_WONDER', lat: 50.836, lng: -0.781, description: '西萨塞克斯郡奇切斯特的哥特式主教座堂，建于1075年，英格兰南部千年教堂。' },
+        { asset: 'SCEN_STONEHENGE', name: '巨石阵', category: 'ANCIENT_WONDER', lat: 51.17887, lng: -1.82616, description: '公元前3000年索尔兹伯里平原环形巨石阵，不列颠古代德鲁伊与天文观测圣地。' },
+        { asset: 'WEST_WONDER_BRITONS', name: '奇切斯特大教堂', category: 'ANCIENT_WONDER', lat: 50.8363, lng: -0.7808, description: '西萨塞克斯郡奇切斯特的哥特式主教座堂，建于1075年，英格兰南部千年教堂。' },
     ],
     'city_adana': [
-        { asset: 'ARME_CASTLE_AGE3', name: '蛇堡', category: 'HERITAGE_FORT', lat: 37.012, lng: 35.747, description: '奇里乞亚亚美尼亚王国控制阿达纳平原的蛇堡，亦称莱翁克拉。' },
+        { asset: 'ARME_CASTLE_AGE3', name: '蛇堡', category: 'HERITAGE_FORT', lat: 37.01444, lng: 35.74778, description: '奇里乞亚亚美尼亚王国控制阿达纳平原的蛇堡，亦称莱翁克拉。' },
     ],
     'city_yadian': [
-        { asset: 'GREEK_SHIPYARD_AGE2', name: '比雷埃夫斯军港', category: 'HERITAGE_FORT', lat: 37.943, lng: 23.647, description: '地米斯托克利为雅典修建的军港，古希腊最大海军基地与三层桨战船母港。' },
+        { asset: 'GREEK_SHIPYARD_AGE2', name: '比雷埃夫斯军港', category: 'HERITAGE_FORT', lat: 37.93603, lng: 23.64881, description: '地米斯托克利为雅典修建的军港，古希腊最大海军基地与三层桨战船母港。' },
         // 🔴 [2026-10-03 主人令「样式相同的城堡，就把特殊建筑删除」] 此处原有「雅典卫城」（ATHENIANS_CASTLE_AGE3）——
         //    与雅典九建筑里的居中城堡同一 asset（卫城距城仅 1.0km）→ 已删；城堡仍在（居中那一格）。
     ],
@@ -225,13 +220,13 @@ export const CITY_WONDER_EXTRA: Record<string, ExtraWonder[]> = {
     //    `city_bulage` 原挂「卡尔施泰因堡」（BOHE_CASTLE_AGE3，距布拉格 22.6km）：与该城居中城堡同一 asset → 已删。
     //    它是**别处的真实城堡**（查理四世所建），若主人要保留这条地标，恢复即可（但攻城战里仍会出现同款城堡两座）。
     'city_bulusaier': [
-        { asset: 'BURG_CASTLE_AGE3', name: '贝尔瑟尔堡', category: 'HERITAGE_FORT', lat: 50.765, lng: 4.300, description: '布拉班特境内保存完整的中世纪环形城堡。' },
+        { asset: 'BURG_CASTLE_AGE3', name: '贝尔瑟尔堡', category: 'HERITAGE_FORT', lat: 50.7657, lng: 4.2999, description: '布拉班特境内保存完整的中世纪环形城堡。' },
     ],
     // 🔴 [2026-10-03 主人令「**所有小城不能有城堡**，但是如果有著名的城堡建筑，可以视为特殊建筑」]
     //    因瓦王城（BURM_CASTLE_AGE3）与苏萨王城（PERSIAN_CASTLE_AGE3）同理**保留**：
     //    这两座小城不画居中城堡（战略/战术都不画）→ 这条特殊建筑就是城里唯一的那座城堡。
     'city_ava': [
-        { asset: 'BURM_CASTLE_AGE3', name: '因瓦王城', category: 'HERITAGE_FORT', lat: 21.858, lng: 95.985, description: '缅甸因瓦城墙、宫门与佛塔群的复合城堡表现。' },
+        { asset: 'BURM_CASTLE_AGE3', name: '因瓦王城', category: 'HERITAGE_FORT', lat: 21.85778, lng: 95.985, description: '缅甸因瓦城墙、宫门与佛塔群的复合城堡表现。' },
     ],
     // 🔴 [2026-11-01 主人报「重复了」（截图：胡内多阿拉城里「科文城堡」金标牌挂了两次）]
     //    `city_huneiduolala` 的主奇观 SLAV_WONDER_MAGYARS **本身就是科文城堡**（马扎尔文明奇观，1446 年），
@@ -240,44 +235,86 @@ export const CITY_WONDER_EXTRA: Record<string, ExtraWonder[]> = {
     //    城堡没有消失：仍由主奇观 SLAV_WONDER_MAGYARS 画；该素材目录未删（它同时是罗斯／条顿／日耳曼的通用城堡）。
     //    体检脚本 `scratch/_audit_wonder_name_dup_20261101.mts`（同城同名 0 处）。
     'city_heersongniesi': [
-        { asset: 'GOTH_CASTLE_AGE3', name: '曼古普堡', category: 'HERITAGE_FORT', lat: 44.592, lng: 33.807, description: '克里米亚哥特人的山城曼古普及其城门。' },
+        { asset: 'GOTH_CASTLE_AGE3', name: '曼古普堡', category: 'HERITAGE_FORT', lat: 44.59444, lng: 33.80778, description: '克里米亚哥特人的山城曼古普及其城门。' },
     ],
     // 🔴 [2026-10-03 主人令「样式相同的城堡，就把特殊建筑删除」] `city_deli` 原挂「德里古堡」（HIND_CASTLE_AGE3，
     //    距城 1.4km）：与该城居中城堡同一 asset → 已删；城堡仍在（居中那一格），主奇观 INDI_WONDER_HINDUSTANIS 未动。
     'city_weierniwusi': [
-        { asset: 'LITH_CASTLE_AGE3', name: '维尔纽斯城堡', category: 'HERITAGE_FORT', lat: 54.686, lng: 25.291, description: '维尔纽斯上城堡与格迪米纳斯塔所在设防高地。' },
+        { asset: 'LITH_CASTLE_AGE3', name: '维尔纽斯城堡', category: 'HERITAGE_FORT', lat: 54.6867, lng: 25.2907, description: '维尔纽斯上城堡与格迪米纳斯塔所在设防高地。' },
     ],
     // 🔴 [2026-10-03 主人令「样式相同的城堡，就把特殊建筑删除」] `city_tenochtitlan` 原挂「大神庙堡区」（MESO_CASTLE_AGE3，
     //    距城 0.6km）：与该城居中城堡同一 asset → 已删；城堡仍在（居中那一格）。
-    'city_bosibolisi': [
-        { asset: 'PERSIAN_CASTLE_ACHAEMENIDS_AGE3', name: '波斯波利斯宫堡', category: 'HERITAGE_FORT', lat: 29.935, lng: 52.890, description: '阿契美尼德王都波斯波利斯宫殿台地与万国门。' },
-    ],
     'city_susa': [
-        { asset: 'PERSIAN_CASTLE_AGE3', name: '苏萨王城', category: 'HERITAGE_FORT', lat: 32.191, lng: 48.258, description: '阿契美尼德苏萨王城；编年史波斯堡垒采用波斯宫殿复合形制。' },
+        { asset: 'PERSIAN_CASTLE_AGE3', name: '苏萨王城', category: 'HERITAGE_FORT', lat: 32.19056, lng: 48.25778, description: '阿契美尼德苏萨王城；编年史波斯堡垒采用波斯宫殿复合形制。' },
     ],
     // 🔴 [2026-10-03 主人令「样式相同的城堡，就把特殊建筑删除」] `city_angkor` 原挂「吴哥城堡」（SEAS_CASTLE_AGE3，
     //    距城 0.5km）：与该城居中城堡同一 asset → 已删；城堡仍在（居中那一格），主奇观 SEAS_WONDER_KHMER 未动。
     // 🔴 [2026-10-03 主人令「**所有小城不能有城堡**，但是如果有著名的城堡建筑，可以视为特殊建筑」]
-    //    以下三条**保留**（斯巴达堡垒 SPARTANS_CASTLE_AGE3 / 维尔纽斯城堡 LITH_CASTLE_AGE3 /
-    //    波斯波利斯宫堡 PERSIAN_CASTLE_ACHAEMENIDS_AGE3）：这三座都是**小城**，而小城**两处都不画居中城堡**
-    //    （战略地图：`TerritorySystem` 已按本令把小城排除；战术攻城战：`SIEGE_FEUDAL_BUILDINGS` 9 栋建筑里本就没有城堡）
-    //    → 这三条「特殊建筑」就是那三座城**唯一**的城堡 —— 正是本令说的「著名城堡视为特殊建筑」。
+    // 斯巴达堡垒和维尔纽斯城堡仍是各自小城的唯一城堡。
     'city_sparta': [
         { asset: 'SPARTANS_CASTLE_AGE3', name: '斯巴达堡垒', category: 'HERITAGE_FORT', lat: 37.067, lng: 22.383, description: '斯巴达与米斯特拉斯一带的拉科尼亚设防据点；素材为编年史斯巴达堡垒。' },
     ],
     'city_fuchun': [
-        { asset: 'VIET_CASTLE_AGE3', name: '顺化皇城', category: 'HERITAGE_FORT', lat: 16.469, lng: 107.578, description: '富春顺化皇城及午门建筑群。' },
+        { asset: 'VIET_CASTLE_AGE3', name: '顺化皇城', category: 'HERITAGE_FORT', lat: 16.46972, lng: 107.57778, description: '富春顺化皇城及午门建筑群。' },
     ],
     // 🔴 [2026-10-03 主人令「战术模式中要显示城堡和特殊建筑，而且不是随机显示，是必须显示。
     //    所以如果两个样式是重复的就删除特殊建筑」] `city_gothenburg` 原挂「博胡斯堡」（VIKI_CASTLE_AGE3，
     //    距城 18.1km）—— 哥德堡是**险要**，战术里城堡居中、与该地标同一 asset → 已删（城堡仍由正中那一格画）。
     'city_lundun': [
-        { asset: 'WEST_CASTLE_AGE3', name: '罗切斯特堡', category: 'HERITAGE_FORT', lat: 51.389, lng: 0.502, description: '英格兰肯特郡罗切斯特城堡，DE 西欧旧式城堡原型。' },
+        { asset: 'WEST_CASTLE_AGE3', name: '罗切斯特堡', category: 'HERITAGE_FORT', lat: 51.38999, lng: 0.50148, description: '英格兰肯特郡罗切斯特城堡，DE 西欧旧式城堡原型。' },
     ],
     // 🔴 [2026-10-03 主人令「样式相同的城堡，就把特殊建筑删除」] `city_bacata` 原挂「穆伊斯卡寨」（MUIS_CASTLE_AGE3，
     //    距城 0.2km）：与该城居中城堡同一 asset → 已删；城堡仍在（居中那一格）。
     //    同批：`city_syracuse` 原挂「乌尔西诺堡」（SICI_CASTLE_AGE3，腓特烈二世在卡塔尼亚所建，距锡拉库萨 50.7km）
     //    —— asset 与该城居中城堡相同 → 一并删除。⚠️ 它本是**别处的真实城堡**，若要恢复这条地标，说一声即可。
+
+    // 古代奇观复原图按遗址独立定位，确址未定的建筑用相关区域示意。
+    'city_yifusuo': [
+        { asset: 'ANCIENT_WONDER_ARTEMIS', name: '以弗所阿尔忒弥斯神庙', category: 'ANCIENT_WONDER', lat: 37.94973, lng: 27.36397, description: '以弗所城外的阿尔忒弥斯圣所。大理石神庙四周环绕双重柱廊，公元前 356 年遭火灾后在原址重建。' },
+    ],
+    'city_aolinpiya': [
+        { asset: 'ANCIENT_WONDER_ZEUS', name: '奥林匹亚宙斯神像', category: 'ANCIENT_WONDER', lat: 37.6378, lng: 21.6300, description: '菲狄亚斯为奥林匹亚宙斯神庙制作的黄金象牙坐像。宙斯右手托胜利女神，左手执鹰首权杖。' },
+    ],
+    'city_halikanasu': [
+        { asset: 'ANCIENT_WONDER_MAUSOLEUM', name: '摩索拉斯陵墓', category: 'ANCIENT_WONDER', lat: 37.03783, lng: 27.42408, description: '卡里亚统治者摩索拉斯在哈利卡纳苏斯的陵墓。高台上环列石柱，阶梯形墓顶托起四马战车。' },
+    ],
+    'city_rhodes': [
+        // 巨像原址未定，取罗得城曼德拉基港东侧。
+        { asset: 'ANCIENT_WONDER_RHODES', name: '罗得岛太阳神巨像', category: 'ANCIENT_WONDER', lat: 36.4513, lng: 28.2278, description: '罗得人为纪念守城胜利而铸造的赫利俄斯青铜巨像，后毁于地震。立像的位置与姿势未定，图中举手远眺为推想。' },
+    ],
+    'city_yalishanda': [
+        // 古图书馆位置未定，取布鲁基翁王宫区近今馆一带。
+        { asset: 'ANCIENT_WONDER_ALEXANDRIA_LIBRARY', name: '亚历山大图书馆', category: 'ANCIENT_WONDER', lat: 31.209, lng: 29.909, description: '托勒密时期亚历山大王宫区的藏书与研究中心，以收藏纸草书卷闻名。馆舍原貌失传，图中庭院与藏卷厅据学园柱廊的记载推想复原。' },
+    ],
+    'city_babilun': [
+        // 按巴比伦南宫一带示意，花园确址未定。
+        { asset: 'ANCIENT_WONDER_HANGING_GARDENS', name: '巴比伦空中花园', category: 'ANCIENT_WONDER', lat: 32.5422, lng: 44.4208, description: '相传尼布甲尼撒二世在巴比伦筑起层层高台，引水浇灌花木。花园是否存在及其确址尚无定论，图中的三层拱廊、枣椰与水渠为想象复原。' },
+    ],
+    'city_wasaite': [
+        { asset: 'ANCIENT_WONDER_KARNAK', name: '卡尔纳克大柱厅', category: 'ANCIENT_WONDER', lat: 25.71858, lng: 32.65792, description: '瓦塞特的卡尔纳克阿蒙神庙内，134 根砂岩柱支撑大柱厅屋顶。中道的十二根巨柱托起高窗，日光从石格间洒入。' },
+    ],
+    'city_peitra': [
+        { asset: 'ANCIENT_WONDER_KHAZNEH', name: '佩特拉宝库', category: 'ANCIENT_WONDER', lat: 30.32208, lng: 35.45154, description: '纳巴泰人在佩特拉峡谷出口的玫瑰色砂岩崖壁上凿出两层立面。宝库之名源自藏金传说，建筑可能是王室陵墓。' },
+    ],
+    'city_changan': [
+        { asset: 'ANCIENT_WONDER_WEIYANG', name: '未央宫前殿', category: 'ANCIENT_WONDER', lat: 34.3044, lng: 108.8572, description: '萧何主持营建的汉长安城未央宫正殿，是皇帝举行大朝会的地方。高台遗址尚存，殿宇按汉代木构形制推想复原。' },
+    ],
+    'city_hatusha': [
+        { asset: 'ANCIENT_WONDER_HATTUSA', name: '哈图沙狮子门', category: 'ANCIENT_WONDER', lat: 40.0101, lng: 34.61, description: '赫梯都城哈图沙上城西南的城门。两头石狮从巨石门框上探出头与前爪，守卫入城通道。' },
+    ],
+    'city_aksum': [
+        { asset: 'ANCIENT_WONDER_AKSUM', name: '阿克苏姆石碑群', category: 'ANCIENT_WONDER', lat: 14.13222, lng: 38.71972, description: '阿克苏姆北部墓地的独石纪念碑。匠人在石面上刻出门扉、横梁与层层窗格，仿照当地多层建筑的外观。' },
+    ],
+    'city_anulade': [
+        { asset: 'ANCIENT_WONDER_JETAVANA', name: '祇陀林大塔', category: 'SACRED_PAGODA', lat: 8.35162, lng: 80.40365, description: '僧伽罗国王摩诃斯那在阿努拉德营建的佛塔。巨大的砖砌覆钵外敷灰泥，方座上高耸的塔刹按盛时形制复原。' },
+    ],
+    // 特奥蒂瓦坎在墨西哥谷地东北，距本据点约 42 公里，沿用据点的区域归属并按遗址定位。
+    'city_tenochtitlan': [
+        { asset: 'ANCIENT_WONDER_TEOTIHUACAN', name: '特奥蒂瓦坎太阳金字塔', category: 'ANCIENT_WONDER', lat: 19.6925, lng: -98.8438, description: '特奥蒂瓦坎亡灵大道东侧的巨型祭祀建筑，早于阿兹特克人建立特诺奇提特兰。四层斜坡台身正面设宽阶，塔顶小庙为推想复原。' },
+    ],
+    'city_niniwei': [
+        { asset: 'ANCIENT_WONDER_NINEVEH', name: '尼尼微西南宫', category: 'ANCIENT_WONDER', lat: 36.35756, lng: 43.15223, description: '亚述国王辛那赫里布在尼尼微营建的王宫，自称无与伦比之宫。人首翼牛守在门旁，宫内石板浮雕记录国王的远征。' },
+    ],
 };
 
 /**
@@ -301,11 +338,13 @@ const TACTICAL_WONDER_SITES: Partial<Record<string, string | null>> = {
 const tacticalWonderSites = new Map<string, Array<{ asset: string; lat?: number; lng?: number }>>();
 const registeredWonderSites = [
     ...Object.entries(CITY_WONDER).map(([cityId, asset]) => ({ cityId, asset, ...WONDER_COORD[asset] })),
-    ...Object.entries(CITY_WONDER_EXTRA).flatMap(([cityId, wonders]) => wonders.map(({ asset, lat, lng }) => (
-        { cityId, asset, lat: lat ?? WONDER_COORD[asset]?.lat, lng: lng ?? WONDER_COORD[asset]?.lng }
-    ))),
+    ...Object.entries(CITY_WONDER_EXTRA).flatMap(([cityId, wonders]) => wonders.map(({ asset, lat, lng }) => ({ cityId, asset, lat, lng }))),
 ];
-export const CITY_WONDER_ASSETS: ReadonlySet<string> = new Set(registeredWonderSites.map(({ asset }) => asset));
+/** 战术随机装饰排除表。撤下的凯旋门和圣坛仍在装饰候选池中，继续排除，避免异地出现。 */
+export const CITY_WONDER_ASSETS: ReadonlySet<string> = new Set([
+    ...registeredWonderSites.map(({ asset }) => asset),
+    'ARCH_OF_CONSTANTINE', 'SCEN_HERO_SHRINE',
+]);
 const cityById = new Map(CITIES_V2.map((city) => [city.id, city]));
 for (const { cityId, asset, lat, lng } of registeredWonderSites) {
     const site = TACTICAL_WONDER_SITES[asset];

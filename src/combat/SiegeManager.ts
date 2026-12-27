@@ -1,4 +1,5 @@
 import { CityManager } from '../world/CityManager';
+import { armyHomeNeedsHelp, getArmyOriginCityId } from '../ai/TargetAnchorResolver';
 import { LegionManager } from '../legion/LegionManager';
 import { CombatSystem, IBattleUnit } from './CombatSystem';
 import { GameMap } from '../map/GameMap';
@@ -18,6 +19,7 @@ import { getUnitEliteTier } from '../systems/CultureCombat';
 import { getLegionEliteLegionName } from '../data/ExpeditionLegions';
 import {generalHasStrategicEffect, getGeneralStrategicMagnitude, emitFollowedGeneralStrategicMapFx, pickRandomStrategicSkill, setStrategicSkillOverride, getEffectiveStrategicSkillId, scaleIntimidateChance} from './GeneralSkillCombat';
 import { getFollowedArmyId } from '../utils/MapFloatingText';
+import { getGlobalUnitRenderer } from '../map/UnitRenderer';
 import { getGameMode } from '../data/generalOnStage';
 import { getCityFieldDefeat, consumeCityFieldDefeat, canYieldCityFromFieldDefeat } from '../legion/FieldDefeatRecord';
 import { getGeneralCulture } from '../data/GeneralCulture';
@@ -294,6 +296,9 @@ export class SiegeManager {
                     continue;
                 }
                 if (isFriendly) continue; // 同旗由 pollSiegeReinforcements 处理
+                // 赶着回援、收复老家的军团不拦：行为树下一帧就会放它走，拦了只会一停一走，原地抖
+                if (!legion.isScriptArmy && getArmyOriginCityId(legion) !== cityId
+                    && armyHomeNeedsHelp(legion, this.cityManager, (id) => this.hasActiveSiegeAt(id))) continue;
 
                 // 异旗：入队。已在停步环内的原地停步；还在环外的继续沿原路走近，
                 // 由 settleApproachingWaiters 每次轮询检查、走到环上再停（绝不传送）。
@@ -416,8 +421,9 @@ export class SiegeManager {
     }
 
     /** 军团是否在第三方攻城排队中（等候当前战场结束） */
-    public isArmyWaitingSiege(armyId: string): boolean {
-        for (const queue of this.siegeThirdPartyWaiters.values()) {
+    public isArmyWaitingSiege(armyId: string, cityId?: string): boolean {
+        for (const [id, queue] of this.siegeThirdPartyWaiters) {
+            if (cityId && id !== cityId) continue;
             if (queue.some((e) => e.army.id === armyId)) return true;
         }
         return false;
@@ -1545,7 +1551,7 @@ export class SiegeManager {
         const enableCityZoom = !!followedId && battleField.hasParticipant(followedId);
         this.cityManager.playSiegeEffect(
             targetCity.id,
-            () => army.getPosition(),
+            () => getGlobalUnitRenderer()?.getRenderedCenter(army.id) ?? army.getPosition(),
             battleField.targetDuration,
             enableCityZoom,
         );

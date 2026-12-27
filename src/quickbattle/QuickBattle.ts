@@ -1,10 +1,7 @@
 /**
  * 即时战斗（2026-11-05 主人令；2026-11-10 主人令加入全部 531 场名将经典战役）
  *
- * 「把项目中的战术模式单独运行，左右对战，可以选择双方势力、武将，可以选择攻城战还是野战，
- *   攻城战可以选择据点，野战可以选择地域。选择要带搜索功能，不选就是随机。总之和战术模式一模一样。」
- * 「完全添加到 http://localhost:5173/?quickbattle=1，即时战术模式中。
- *   标注好时间，地点，背景介绍。武将立绘。同时包含随机战斗。」
+ * 两种玩法：文明晋级赛、史实战役（按年份、战型、战役名查找）。随机战役、自选双方对战 2026-12-27 主人令删除。
  *
  * 做法：不另起一套战术层，而是**在游戏本体里直接开一场仗**——
  *   起双方军团（与经典战同一口径：武将本据点起兵、精锐、文化编制）→ 摆到战场 → 走引擎原有的
@@ -27,7 +24,6 @@ import {
     type FactionGeneral,
 } from '../data/FactionGenerals';
 import { getAllBattlefieldCharacters } from '../data/BattlefieldCharacters';
-import { getCityAnchoredGeneral } from '../data/CityGeneralBridge';
 import { getGeneralProfile } from '../data/general-skills/profiles';
 import { isFemaleGeneral } from '../data/GeneralFemale';
 import {
@@ -47,11 +43,11 @@ import { CHRONICLE_MAINLINE } from '../data/chronicle/ChronicleMainline.generate
 import { findNavalBattleParam, isInlandWater, type NavalBattleParam } from '../data/NavalBattleParams.generated';
 import { applyLegionCultureComposition, resolveGeneralLegionName } from '../types/CultureFormations';
 import { ALL_BRANCHES_MAP, toCulture66 } from '../systems/CultureHierarchy';
-import { resolveCityCulture66, resolveFactionCulture66 } from '../systems/CultureRegion';
+import { resolveCityCulture66 } from '../systems/CultureRegion';
 import { resolveNearestCityBuildingStyle } from '../ui/scene13/Scene13EnvironmentGenerator';
 import { getGeneralCulture } from '../data/GeneralCulture';
 import { getFactionCultureAt } from '../data/FactionCulture';
-import { getGeneralEraYear } from '../data/FactionEra';
+import { getGeneralEra, getGeneralEraYear } from '../data/FactionEra';
 import { getGeneralBirthYear, getGeneralDeathYear } from '../data/GeneralLifeYears';
 import { WAVE_TROOPS } from '../ui/scene13/Scene13CombatMath';
 import {
@@ -67,7 +63,6 @@ import { cultureShortName } from '../data/CultureEmblems';
 import { factionSpanSummary } from '../ui/WorldAtlasHistory';
 import { speechAnnouncer } from '../audio/SpeechAnnouncer';
 import { audioManager } from '../audio/AudioManager';
-import { CULTURE_NAMES, getCityRegion, type RegionType } from '../systems/RegionSystem';
 import { setEraTimeGateProvider } from '../systems/MilitaryTechState';
 import { setStrategicSkillsOffProvider } from '../combat/GeneralSkillCombat';
 import { TerrainSpeedSystem } from '../core/TerrainSpeedSystem';
@@ -99,24 +94,7 @@ interface GeneralItem {
 }
 
 type BattleKind = 'siege' | 'field';
-/** 面板上的战斗类型：多一个「海战」（舰队对舰队，引擎里仍是野战，只是双方都在海上 → 进海战场面） */
-type PanelKind = 'random' | BattleKind | 'naval';
-
-/**
- * 🔴 [2026-11-16 主人定海战场面] 即时战斗「海战」的开阔海面（都选离岸够远的水域，双方舰队摆在东西两侧）。
- * 名字只作地点说明，不是剧本：随机抽一处开打。
- */
-const QUICK_NAVAL_SPOTS: { label: string; lat: number; lng: number }[] = [
-    { label: '爱奥尼亚深海', lat: 36.2, lng: 18.5 },
-    { label: '西地中海海面', lat: 38.5, lng: 5.5 },
-    { label: '东海开阔海面', lat: 29.5, lng: 125.5 },
-    { label: '南海开阔海面', lat: 15.5, lng: 114.5 },
-    { label: '北海中部海面', lat: 56.2, lng: 3.2 },
-    { label: '比斯开湾外海', lat: 45.5, lng: -5.0 },
-    { label: '阿拉伯海面', lat: 16.0, lng: 64.0 },
-    { label: '日本海中部海面', lat: 39.0, lng: 134.5 },
-];
-type PanelMode = 'classic' | 'random' | 'tournament';
+type PanelMode = 'classic' | 'tournament';
 /** 上回玩的是哪一种：网页重开后没人点，就接着它 */
 const LAST_MODE_KEY = 'mapwar.quickbattle.mode';
 function readLastMode(): PanelMode {
@@ -127,28 +105,14 @@ function readLastMode(): PanelMode {
 }
 type ClassicKindFilter = 'all' | FirstBattleKind | 'naval';
 
-const CITY_TYPE_LABEL: Record<string, string> = {
-    big_city: '大城', medium_city: '中城', small_city: '小城', pass: '险要', stockade: '城寨',
-};
-
-/** 仅用于「随机/自由战斗」：野战 2 万 vs 2 万，攻城/守城 1.5 万 vs 1.5 万。
- *  🔴 [2026-11-19 主人令] 名将经典战役（1022 场）兵力必须与历史模式同一场一致，改用编年史 myTroops/enemyTroops。 */
-const QUICK_BATTLE_FIELD_TROOPS = 20_000;
-const QUICK_BATTLE_SIEGE_TROOPS = 15_000;
-
 /**
  * 🔴 [2026-12-04 主人令「在即时战斗中添加坎尼会战」] 主线不补名战，只在即时战斗的史实战役里打。
  * 武将、地点取 GENERAL_FIRST_BATTLES；背景取该场已有的史料文案（ClassicBattleBriefings，出处波利比乌斯、李维）。
- * 🔴 [2026-12-04 主人令「先设计兵力，只改这场会战，兵力就一波。罗马 1,000 人 vs 迦太基 581 人」]
- *   oneWave：兵力按史实原数（不夹 3 万），战术层按兵多方折成 1000 模、一波全上，不分批补兵。
- *   坎尼：罗马步兵 8 万＋骑兵 6000＝8.6 万，迦太基步兵 4 万＋骑兵 1 万＝5 万（波利比乌斯·通史·第三卷）。
+ *   坎尼：罗马步兵 8 万＋骑兵 6000＝8.6 万，迦太基步兵 4 万＋骑兵 1 万＝5 万（波利比乌斯·通史·第三卷）；上战场照史实战役的通用兵力规则（tacticalTroops）。
  */
 const QUICK_EXTRA_CLASSICS = [
-    { generalId: 'gen_hannibal', season: Season.夏, myTroops: 50_000, enemyTroops: 86_000, oneWave: true },
+    { generalId: 'gen_hannibal', season: Season.夏, myTroops: 50_000, enemyTroops: 86_000 },
 ];
-/** 一波上场的史实战役（键＝经典战 key） */
-const ONE_WAVE_CLASSIC_KEYS = new Set(QUICK_EXTRA_CLASSICS.filter((x) => x.oneWave).map((x) => x.generalId));
-
 function quickExtraClassicEvents() {
     return QUICK_EXTRA_CLASSICS.map((x) => {
         const base = GENERAL_FIRST_BATTLES[x.generalId];
@@ -186,7 +150,7 @@ function resolveEliteLabel(generalId: string, factionId: string): string {
     return tierName ? `${cfg.name}·${tierName}` : cfg.name;
 }
 
-/** 全部可上战术模式的武将（含战场人物）：保证所有经典战主帅与自由对战武将均在索引内 */
+/** 全部可上战术模式的武将（含战场人物）：保证所有经典战主帅与晋级赛武将均在索引内 */
 function collectGenerals(): GeneralItem[] {
     const seen = new Set<string>();
     const out: GeneralItem[] = [];
@@ -246,7 +210,7 @@ class SearchSelect {
     private readonly maxDisplay: number;
     onChange: ((v: string | null) => void) | null = null;
 
-    constructor(label: string, placeholder = '不选＝随机（可输入搜索）', maxDisplay = 120) {
+    constructor(label: string, placeholder: string, maxDisplay: number) {
         this.maxDisplay = maxDisplay;
         this.root = document.createElement('div');
         this.root.className = 'qb-field';
@@ -262,7 +226,7 @@ class SearchSelect {
         clear.type = 'button';
         clear.className = 'qb-clear';
         clear.textContent = '×';
-        clear.title = '清空＝随机';
+        clear.title = '清空';
         clear.addEventListener('click', () => { this.set(null); this.input.focus(); });
         const row = document.createElement('div');
         row.className = 'qb-row';
@@ -432,11 +396,10 @@ interface ActiveBattle {
 }
 
 interface LastBattleSpec {
-    mode: PanelMode;
     kind: BattleKind;
     att: Side;
     def: Side;
-    classic?: ClassicBattleEntry;
+    classic: ClassicBattleEntry;
     cityId?: string;
     fieldSpot?: { att: { lat: number; lng: number }; def: { lat: number; lng: number }; label: string };
     /** 海战：双方舰队都在海上 */
@@ -490,25 +453,15 @@ class QuickBattle {
     private metaCard!: HTMLDivElement;
     private attPortraitBox!: HTMLDivElement;
     private defPortraitBox!: HTMLDivElement;
-    private customControlsWrap!: HTMLDivElement;
     private classicControlsWrap!: HTMLDivElement;
-    private vsBadgeEl!: HTMLDivElement;
     private autoNextEnabled = true;
-    /** 刚选了史实战役或随机战役：不倒数，等主人挑好点开战；打完第一场才接着自动连播 */
+    /** 刚选了史实战役：不倒数，等主人挑好点开战；打完第一场才接着自动连播 */
     private awaitingPick = false;
     private autoNextChk: HTMLInputElement | null = null;
 
-    private attFaction!: SearchSelect;
-    private attGeneral!: SearchSelect;
-    private defFaction!: SearchSelect;
-    private defGeneral!: SearchSelect;
-    private citySel!: SearchSelect;
-    private regionSel!: SearchSelect;
-    private kind: PanelKind = 'random';
     private active: ActiveBattle | null = null;
     private lastBattleSpec: LastBattleSpec | null = null;
     private lastClassicKey: string | null = null;
-    private lastRandomPairKey: string | null = null;
     private replayBtn: HTMLButtonElement | null = null;
     /** 最近一条报错（开打却没进战术画面时，面板上直接写出来） */
     private lastError: { at: number; text: string } | null = null;
@@ -789,7 +742,7 @@ class QuickBattle {
         fitPortraits(this.tournamentPanel);
     }
 
-    /** 首页：三种玩法并排选，不选就倒数完接着上回那一种——断网、刷新、服务重启后没人点也能自己播下去。打着仗时不能回 */
+    /** 首页：两种玩法并排选，不选就倒数完接着上回那一种——断网、刷新、服务重启后没人点也能自己播下去。打着仗时不能回 */
     private showHome(): void {
         if (this.active) return;
         this.stopCountdown();
@@ -850,12 +803,6 @@ class QuickBattle {
         btnClassic.textContent = `📜 史实战役（${this.classics.length} 场）`;
         btnClassic.addEventListener('click', () => this.setMode('classic'));
 
-        const btnRandom = document.createElement('button');
-        btnRandom.type = 'button';
-        btnRandom.dataset.mode = 'random';
-        btnRandom.textContent = '🎲 随机战役';
-        btnRandom.addEventListener('click', () => this.setMode('random'));
-
         const btnTournament = document.createElement('button');
         btnTournament.type = 'button';
         btnTournament.dataset.mode = 'tournament';
@@ -865,7 +812,7 @@ class QuickBattle {
         btnHome.type = 'button';
         btnHome.textContent = '🏠 首页';
         btnHome.addEventListener('click', () => this.showHome());
-        modeTabs.append(btnHome, btnTournament, btnClassic, btnRandom);
+        modeTabs.append(btnHome, btnTournament, btnClassic);
         header.appendChild(modeTabs);
 
         // 2. 史实战役专属筛选栏（战型过滤 + 年份查找 + 战役搜索下拉）
@@ -960,88 +907,28 @@ class QuickBattle {
         this.metaCard = document.createElement('div');
         this.metaCard.className = 'qb-meta-card';
 
-        // 4. 左右攻守双方卡片（含自由对战选择器与居中 VS 徽章）
-        const facOpts: Opt[] = FACTIONS
-            .filter((f) => this.generals.some((g) => g.factionId === f.id))
-            .map((f) => ({ value: f.id, label: f.name, sub: f.id, search: `${f.name} ${f.id}`.toLowerCase() }));
-
-        const mkSide = (
-            title: string,
-            cls: string,
-        ): [SearchSelect, SearchSelect, HTMLDivElement, HTMLDivElement, HTMLDivElement] => {
+        // 4. 左右攻守双方卡片，中间 VS 徽章
+        const mkSide = (title: string, cls: string): [HTMLDivElement, HTMLDivElement] => {
             const box = document.createElement('div');
             box.className = `qb-side ${cls}`;
             box.innerHTML = `<div class="qb-side-title">${title}</div>`;
-
             const portraitBox = document.createElement('div');
             portraitBox.className = 'qb-portrait-card';
-
-            const customWrap = document.createElement('div');
-            customWrap.className = 'qb-side-custom';
-            const fac = new SearchSelect('势力');
-            const gen = new SearchSelect('武将');
-            fac.setOptions(facOpts);
-            const refreshGen = () => {
-                gen.setOptions(this.generalOptions(fac.get()));
-                this.refreshPreview();
-            };
-            fac.onChange = refreshGen;
-            gen.onChange = () => this.refreshPreview();
-            fac.setOptions(facOpts);
-            gen.setOptions(this.generalOptions(null));
-            customWrap.append(fac.root, gen.root);
-
-            box.append(portraitBox, customWrap);
-            return [fac, gen, portraitBox, customWrap, box];
+            box.append(portraitBox);
+            return [portraitBox, box];
         };
-        const [af, ag, attPortrait, attCustom, attBox] = mkSide('⚔ 攻方（左）', 'qb-att');
-        const [df, dg, defPortrait, defCustom, defBox] = mkSide('🛡 守方（右）', 'qb-def');
-        this.attFaction = af;
-        this.attGeneral = ag;
-        this.defFaction = df;
-        this.defGeneral = dg;
+        const [attPortrait, attBox] = mkSide('⚔ 攻方（左）', 'qb-att');
+        const [defPortrait, defBox] = mkSide('🛡 守方（右）', 'qb-def');
         this.attPortraitBox = attPortrait;
         this.defPortraitBox = defPortrait;
 
         const vsBadge = document.createElement('div');
         vsBadge.className = 'qb-vs-badge';
         vsBadge.innerHTML = '<span>VS</span>';
-        this.vsBadgeEl = vsBadge;
 
-        const mid = document.createElement('div');
-        mid.className = 'qb-mid';
-        const midTitle = document.createElement('div');
-        midTitle.className = 'qb-side-title qb-mid-title';
-        midTitle.textContent = '🗺 战场设定';
-        const kindRow = document.createElement('div');
-        kindRow.className = 'qb-kind';
-        const kinds: [typeof this.kind, string][] = [['random', '随机'], ['siege', '攻城战'], ['field', '野战'], ['naval', '海战']];
-        for (const [k, label] of kinds) {
-            const b = document.createElement('button');
-            b.type = 'button';
-            b.textContent = label;
-            b.dataset.kind = k;
-            b.addEventListener('click', () => {
-                this.kind = k;
-                this.syncKind();
-                this.refreshPreview();
-            });
-            kindRow.appendChild(b);
-        }
-        this.citySel = new SearchSelect('据点（攻城战）');
-        this.citySel.setOptions(this.cityOptions());
-        this.citySel.onChange = () => this.refreshPreview();
-        this.regionSel = new SearchSelect('地域（野战）');
-        this.regionSel.setOptions(this.regionOptions());
-        this.regionSel.onChange = () => this.refreshPreview();
-
-        mid.append(midTitle, kindRow, this.citySel.root, this.regionSel.root);
-
-        this.customControlsWrap = document.createElement('div');
-        this.customControlsWrap.className = 'qb-body';
-        this.customControlsWrap.append(attBox, vsBadge, mid, defBox);
-        // 把自定义下拉挂在数组里供模式切换显隐
-        (this.customControlsWrap as unknown as { _sideCustoms: HTMLElement[] })._sideCustoms = [attCustom, defCustom, mid];
+        const sides = document.createElement('div');
+        sides.className = 'qb-body';
+        sides.append(attBox, vsBadge, defBox);
 
         const actions = document.createElement('div');
         actions.className = 'qb-actions';
@@ -1053,10 +940,7 @@ class QuickBattle {
         randOneBtn.type = 'button';
         randOneBtn.className = 'qb-btn-secondary';
         randOneBtn.textContent = '🎲 随机换一场';
-        randOneBtn.addEventListener('click', () => {
-            if (this.mode === 'classic') this.pickRandomClassic();
-            else this.pickRandomCustomPreview();
-        });
+        randOneBtn.addEventListener('click', () => this.pickRandomClassic());
 
         const replayBtn = document.createElement('button');
         replayBtn.type = 'button';
@@ -1084,7 +968,13 @@ class QuickBattle {
             this.tableForced = !this.panel.classList.contains('qb-table-on');
             this.syncTable();
         });
-        leftActions.append(randOneBtn, replayBtn, this.redrawBtn, tableBtn);
+        // 单开一个小窗：盖不住比赛画面，浏览器就不会把正在打的这一场停下来
+        const rankBtn = document.createElement('button');
+        rankBtn.type = 'button';
+        rankBtn.className = 'qb-table';
+        rankBtn.textContent = '军团战力榜';
+        rankBtn.addEventListener('click', () => window.open('/legion-rank.html', 'legion-rank', 'width=1120,height=820'));
+        leftActions.append(randOneBtn, replayBtn, this.redrawBtn, tableBtn, rankBtn);
 
         const rightActions = document.createElement('div');
         rightActions.className = 'qb-actions-group';
@@ -1144,14 +1034,13 @@ class QuickBattle {
         document.body.appendChild(this.troopStrip);
         window.setInterval(() => { this.paintBetStrip(); this.paintTroopStrip(); }, 500);
 
-        p.append(header, this.classicControlsWrap, this.metaCard, this.customControlsWrap, this.tournamentPanel, this.betStrip, actions, this.status);
+        p.append(header, this.classicControlsWrap, this.metaCard, sides, this.tournamentPanel, this.betStrip, actions, this.status);
         document.body.appendChild(p);
         // 画面自己变动也会触发 mousemove，位移是零的不算
         p.addEventListener('mousemove', (e) => { if (e.movementX || e.movementY) this.wakeOps(); });
         window.addEventListener('resize', () => fitPortraits(this.tournamentPanel));
         this.syncModeTabs();
         this.syncClassicFilterButtons();
-        this.syncKind();
     }
 
     private onYearQueryChange(explicitEnter: boolean): void {
@@ -1217,8 +1106,6 @@ class QuickBattle {
         if (m === 'classic' && !this.classicSel.get()) {
             this.pickNextClassic();
             this.say(`已载入 ${this.classics.length} 场史实战役。可按年份、战型或关键词检索，选好后点击「开始战斗」。`);
-        } else if (m === 'random' && !this.attGeneral.get() && !this.defGeneral.get()) {
-            this.pickRandomCustomPreview();
         } else {
             this.refreshPreview();
         }
@@ -1238,24 +1125,11 @@ class QuickBattle {
         this.panel.querySelectorAll<HTMLButtonElement>('.qb-mode-tabs button')
             .forEach((b) => b.classList.toggle('qb-on', b.dataset.mode === this.mode));
         this.classicControlsWrap.style.display = this.mode === 'classic' ? '' : 'none';
-        const sideCustoms = (this.customControlsWrap as unknown as { _sideCustoms?: HTMLElement[] })._sideCustoms ?? [];
-        for (const el of sideCustoms) {
-            el.style.display = this.mode === 'random' ? '' : 'none';
-        }
-        this.vsBadgeEl.style.display = this.mode === 'classic' ? 'flex' : 'none';
-        this.customControlsWrap.classList.toggle('qb-classic-dual', this.mode === 'classic');
     }
 
     private syncClassicFilterButtons(): void {
         this.classicControlsWrap.querySelectorAll<HTMLButtonElement>('.qb-classic-filters button')
             .forEach((b) => b.classList.toggle('qb-on', b.dataset.cfilter === this.classicFilter));
-    }
-
-    private syncKind(): void {
-        this.panel.querySelectorAll<HTMLButtonElement>('.qb-kind button')
-            .forEach((b) => b.classList.toggle('qb-on', b.dataset.kind === this.kind));
-        this.citySel.root.style.display = this.kind === 'field' || this.kind === 'naval' ? 'none' : '';
-        this.regionSel.root.style.display = this.kind === 'siege' || this.kind === 'naval' ? 'none' : '';
     }
 
     private classicOptions(filter: ClassicKindFilter, yearQuery: YearQuery | null = null): { options: Opt[]; exactCount: number } {
@@ -1362,59 +1236,15 @@ class QuickBattle {
         this.refreshPreview();
     }
 
-    /** 随机自由战斗：预抽一组攻守武将供面板信息预览（排除当前与上一局组合，杜绝连续两场相同对阵） */
-    private pickRandomCustomPreview(): void {
-        const curAtt = this.attGeneral.get();
-        const curDef = this.defGeneral.get();
-        const bannedPairs = new Set<string>();
-        if (curAtt && curDef) {
-            bannedPairs.add(`${curAtt}|${curDef}`);
-            bannedPairs.add(`${curDef}|${curAtt}`);
-        }
-        if (this.lastRandomPairKey) {
-            const [la, ld] = this.lastRandomPairKey.split('|');
-            if (la && ld) {
-                bannedPairs.add(`${la}|${ld}`);
-                bannedPairs.add(`${ld}|${la}`);
-            }
-        }
-        this.attFaction.set(null, true);
-        this.defFaction.set(null, true);
-        this.attGeneral.setOptions(this.generalOptions(null), false);
-        this.defGeneral.setOptions(this.generalOptions(null), false);
-        let attG: GeneralItem | null = null;
-        let defG: GeneralItem | null = null;
-        for (let tries = 0; tries < 24; tries++) {
-            attG = this.pickGeneral(null, null, {});
-            defG = attG ? this.pickGeneral(null, null, { generalId: attG.generalId, factionId: attG.factionId }) : null;
-            if (!attG || !defG) break;
-            if (!bannedPairs.has(`${attG.generalId}|${defG.generalId}`)) break;
-        }
-        this.attGeneral.set(attG?.generalId ?? null, true);
-        this.defGeneral.set(defG?.generalId ?? null, true);
-        this.refreshPreview();
-    }
-
     /** 渲染单侧武将信息卡（不显示未调用缩放数据的小立绘，完整缩放立绘在战术战斗画面中展示） */
     private renderPortraitCard(
         box: HTMLDivElement,
         sideLabel: '攻方' | '守方',
-        general: GeneralItem | null,
+        general: GeneralItem,
         factionLabel: string,
         troopsLabel: string,
         isClassicHero = false,
     ): void {
-        if (!general) {
-            box.innerHTML = `
-                <div class="qb-portrait-meta">
-                    <div class="qb-p-name">随机武将 <span class="qb-p-tag">${sideLabel}</span></div>
-                    <div class="qb-p-line"><span>势力：</span>${escapeHtml(factionLabel || '随机势力')}</div>
-                    <div class="qb-p-line"><span>精锐：</span>开战时按武将装配</div>
-                    <div class="qb-p-line"><span>兵力：</span>${escapeHtml(troopsLabel)}</div>
-                </div>
-            `;
-            return;
-        }
         const heroBadge = isClassicHero
             ? `<span class="qb-p-hero-badge">★ 战役主角</span>`
             : `<span class="qb-p-tag">${sideLabel}主帅</span>`;
@@ -1431,88 +1261,36 @@ class QuickBattle {
     /** 刷新面板上的「时间、地点、背景介绍」与「攻守双方武将立绘」 */
     private refreshPreview(): void {
         if (this.mode === 'tournament') return;
-        if (this.mode === 'classic') {
-            const key = this.classicSel.get();
-            const entry = (key ? this.classicByKey.get(key) : undefined) ?? this.classics[0];
-            if (!entry) return;
-            const attFacName = entry.att.displayFactionName ?? this.fname(entry.att.factionId);
-            const defFacName = entry.def.displayFactionName ?? this.fname(entry.def.factionId);
-            this.renderPortraitCard(
-                this.attPortraitBox,
-                '攻方',
-                entry.att.general,
-                attFacName,
-                `${entry.att.troops.toLocaleString()} 人`,
-                !!entry.att.isClassicHero,
-            );
-            this.renderPortraitCard(
-                this.defPortraitBox,
-                '守方',
-                entry.def.general,
-                defFacName,
-                `${entry.def.troops.toLocaleString()} 人`,
-                !!entry.def.isClassicHero,
-            );
-            this.metaCard.innerHTML = `
-                <div class="qb-meta-head">
-                    <span class="qb-meta-badge qb-badge-${entry.kind}">${escapeHtml(entry.kindLabel)}</span>
-                    <span class="qb-meta-battle-title">${escapeHtml(entry.fb.battleName)}</span>
-                    <span class="qb-meta-Chip">🕒 时间：<b>${escapeHtml(entry.yearText)}</b></span>
-                    <span class="qb-meta-Chip">📍 地点：<b>${escapeHtml(entry.placeText)}</b></span>
-                </div>
-                <div class="qb-meta-bg">
-                    <span class="qb-meta-bg-label">📖 背景介绍：</span>${escapeHtml(entry.background)}
-                </div>
-            `;
-            return;
-        }
-
-        // 随机 / 自由战斗模式
-        const attG = this.attGeneral.get() ? (this.generalById.get(this.attGeneral.get()!) ?? null) : null;
-        const defG = this.defGeneral.get() ? (this.generalById.get(this.defGeneral.get()!) ?? null) : null;
-        const attFacId = this.attFaction.get() ?? attG?.factionId ?? null;
-        const defFacId = this.defFaction.get() ?? defG?.factionId ?? null;
-        const { FIRST_BATTLE_MIN_TROOPS: lo, FIRST_BATTLE_MAX_TROOPS: hi } = GameConfig.COMBAT;
-        const troopsRange = `${lo.toLocaleString()} ~ ${hi.toLocaleString()} 人（随机）`;
-
+        const key = this.classicSel.get();
+        const entry = (key ? this.classicByKey.get(key) : undefined) ?? this.classics[0];
+        if (!entry) return;
+        const attFacName = entry.att.displayFactionName ?? this.fname(entry.att.factionId);
+        const defFacName = entry.def.displayFactionName ?? this.fname(entry.def.factionId);
         this.renderPortraitCard(
             this.attPortraitBox,
             '攻方',
-            attG,
-            attFacId ? this.fname(attFacId) : '随机势力',
-            troopsRange,
-            false,
+            entry.att.general,
+            attFacName,
+            `${entry.att.troops.toLocaleString()} 人`,
+            !!entry.att.isClassicHero,
         );
         this.renderPortraitCard(
             this.defPortraitBox,
             '守方',
-            defG,
-            defFacId ? this.fname(defFacId) : '随机势力',
-            troopsRange,
-            false,
+            entry.def.general,
+            defFacName,
+            `${entry.def.troops.toLocaleString()} 人`,
+            !!entry.def.isClassicHero,
         );
-
-        const kindText = this.kind === 'siege' ? '攻城战' : this.kind === 'field' ? '野战' : this.kind === 'naval' ? '海战（舰队对舰队）' : '随机（攻城战 / 野战）';
-        const cityObj = this.citySel.get() ? this.app.cityManager.getCity(this.citySel.get()!) : undefined;
-        const regKey = this.regionSel.get() as RegionType | null;
-        const placeStr = this.kind === 'naval' ? '随机开阔海面' : this.kind === 'siege'
-            ? (cityObj ? `${cityObj.name}（${formatCoord(cityObj.latitude, cityObj.longitude)}）` : '守方文化据点')
-            : this.kind === 'field'
-                ? (regKey ? `${CULTURE_NAMES[regKey] ?? regKey}（区域野战）` : '守方文化野外战场')
-                : (cityObj ? `据点：${cityObj.name}` : regKey ? `地域：${CULTURE_NAMES[regKey] ?? regKey}` : '守方文化战场（据点或野外）');
-
-        const attDesc = attG ? `${this.fname(attG.factionId)}·${attG.generalName}` : (attFacId ? `${this.fname(attFacId)}随机武将` : '随机武将');
-        const defDesc = defG ? `${this.fname(defG.factionId)}·${defG.generalName}` : (defFacId ? `${this.fname(defFacId)}随机武将` : '随机武将');
-
         this.metaCard.innerHTML = `
             <div class="qb-meta-head">
-                <span class="qb-meta-badge qb-badge-random">${escapeHtml(kindText)}</span>
-                <span class="qb-meta-battle-title">随机战役</span>
-                <span class="qb-meta-Chip">🕒 时间：<b>跨时代乱斗（不限年份）</b></span>
-                <span class="qb-meta-Chip">📍 地点：<b>${escapeHtml(placeStr)}</b></span>
+                <span class="qb-meta-badge qb-badge-${entry.kind}">${escapeHtml(entry.kindLabel)}</span>
+                <span class="qb-meta-battle-title">${escapeHtml(entry.fb.battleName)}</span>
+                <span class="qb-meta-Chip">🕒 时间：<b>${escapeHtml(entry.yearText)}</b></span>
+                <span class="qb-meta-Chip">📍 地点：<b>${escapeHtml(entry.placeText)}</b></span>
             </div>
             <div class="qb-meta-bg">
-                <span class="qb-meta-bg-label">📖 对战说明：</span>当前攻方为 <b>${escapeHtml(attDesc)}</b>，守方为 <b>${escapeHtml(defDesc)}</b>。未指定项将在开战时自动随机抽取；也可切回上方「📜 史实战役（${this.classics.length} 场）」按年份查找真实历史战役。
+                <span class="qb-meta-bg-label">📖 背景介绍：</span>${escapeHtml(entry.background)}
             </div>
         `;
     }
@@ -1521,46 +1299,6 @@ class QuickBattle {
         this.status.textContent = msg;
         this.status.classList.toggle('qb-warn', warn);
         this.panel.classList.toggle('qb-ops-pin', warn);
-    }
-
-    private generalOptions(factionId: string | null): Opt[] {
-        return this.generals
-            .filter((g) => !factionId || g.factionId === factionId)
-            .map((g) => {
-                const fn = this.fname(g.factionId);
-                return { value: g.generalId, label: g.generalName, sub: `${fn}·${g.eliteLabel}`, search: `${g.generalName} ${g.generalId} ${fn} ${g.eliteLabel}`.toLowerCase() };
-            });
-    }
-
-    private cityOptions(): Opt[] {
-        return this.app.cityManager.getCities().map((c) => {
-            const t = CITY_TYPE_LABEL[c.type] ?? c.type;
-            const fn = this.fname(c.factionId);
-            return { value: c.id, label: c.name, sub: `${t}·${fn}`, search: `${c.name} ${c.id} ${t} ${fn}`.toLowerCase() };
-        });
-    }
-
-    private regionOptions(): Opt[] {
-        const count = new Map<RegionType, number>();
-        for (const c of this.app.cityManager.getCities()) {
-            const r = getCityRegion(c);
-            count.set(r, (count.get(r) ?? 0) + 1);
-        }
-        return [...count.entries()].map(([r, n]) => {
-            const label = CULTURE_NAMES[r] ?? r;
-            return { value: r, label, sub: `${r}·${n} 座据点`, search: `${label} ${r}`.toLowerCase() };
-        });
-    }
-
-    // ── 选人（不选＝随机） ──
-
-    private pickGeneral(factionId: string | null, generalId: string | null, avoid: { generalId?: string; factionId?: string }): GeneralItem | null {
-        if (generalId) return this.generalById.get(generalId) ?? null;
-        const pool = this.generals.filter((g) =>
-            (!factionId || g.factionId === factionId)
-            && g.generalId !== avoid.generalId
-            && (factionId || g.factionId !== avoid.factionId));
-        return rand(pool) ?? null;
     }
 
     // ── 循环播放：打完回选择画面，倒数几秒后自动再开一局 ──
@@ -1696,10 +1434,8 @@ class QuickBattle {
         try {
             if (this.mode === 'tournament') {
                 this.launchTournament();
-            } else if (this.mode === 'classic') {
-                this.launchClassicInner();
             } else {
-                this.launchRandomInner();
+                this.launchClassicInner();
             }
         } catch (e) {
             const msg = e instanceof Error ? e.message : String(e);
@@ -1723,25 +1459,10 @@ class QuickBattle {
         if (!appReady(this.app)) { this.say('游戏还在加载，稍等。', true); return; }
 
         try {
-            if (spec.classic) {
-                this.mode = 'classic';
-                this.classicSel.set(spec.classic.key, true);
-                this.syncModeTabs();
-                this.refreshPreview();
-            } else {
-                this.mode = 'random';
-                this.kind = spec.naval ? 'naval' : spec.kind;
-                this.syncKind();
-                this.attFaction.set(spec.att.factionId, true);
-                this.defFaction.set(spec.def.factionId, true);
-                this.attGeneral.setOptions(this.generalOptions(spec.att.factionId), false);
-                this.defGeneral.setOptions(this.generalOptions(spec.def.factionId), false);
-                this.attGeneral.set(spec.att.general.generalId, true);
-                this.defGeneral.set(spec.def.general.generalId, true);
-                if (spec.cityId) this.citySel.set(spec.cityId, true);
-                this.syncModeTabs();
-                this.refreshPreview();
-            }
+            this.mode = 'classic';
+            this.classicSel.set(spec.classic.key, true);
+            this.syncModeTabs();
+            this.refreshPreview();
 
             this.clearWorldLegions();
             const switchedOn = this.forceTacticalOn();
@@ -1749,8 +1470,8 @@ class QuickBattle {
 
             if (spec.kind === 'siege') {
                 const targetCity = (spec.cityId ? cm.getCity(spec.cityId) : undefined)
-                    ?? (spec.classic?.fb.targetCityId ? cm.getCity(spec.classic.fb.targetCityId) : undefined)
-                    ?? (spec.classic ? cm.getNearestCity(null, { latitude: spec.classic.fb.targetLat, longitude: spec.classic.fb.targetLng }) : undefined);
+                    ?? (spec.classic.fb.targetCityId ? cm.getCity(spec.classic.fb.targetCityId) : undefined)
+                    ?? cm.getNearestCity(null, { latitude: spec.classic.fb.targetLat, longitude: spec.classic.fb.targetLng });
                 if (!targetCity) throw new Error('找不到上一局的据点');
                 this.startSiege({ ...spec.att }, { ...spec.def }, targetCity, spec.classic);
             } else {
@@ -1781,10 +1502,7 @@ class QuickBattle {
             return;
         }
         this.replayBtn.disabled = false;
-        const battleLabel = spec.classic
-            ? spec.classic.fb.battleName
-            : `${spec.att.general.generalName} vs ${spec.def.general.generalName}`;
-        this.replayBtn.title = `重复上一局：${battleLabel}`;
+        this.replayBtn.title = `重复上一局：${spec.classic.fb.battleName}`;
     }
 
     /** 启动一场名将经典战役（531 场之一） */
@@ -1867,7 +1585,7 @@ class QuickBattle {
                 const isFamous = (id: string) => getGeneralProfile(id)?.tier === 'famous';
                 const life = (id: string) => [getGeneralBirthYear(id)!, getGeneralDeathYear(id)!] as const;
                 this.tournament = raw ? Tournament.restore(raw, candidates, isFamous, isFemaleGeneral, life)
-                    : Tournament.draw(candidates, isFamous, isFemaleGeneral, life);
+                    : Tournament.draw(candidates, isFamous, isFemaleGeneral, life, getGeneralEra);
                 if (!this.tournament) throw new Error('本机签表与当前名单不符，原记录已保留。请重新抽签。');
                 this.saveTournament();
                 // 旧抽法（不分名将）的签表不再续用
@@ -2145,86 +1863,6 @@ class QuickBattle {
         this.startField(side(att, lineups[0]), side(def, lineups[1]), undefined, undefined, false, match, def.culture);
     }
 
-    /** 启动一场自由 / 随机战斗 */
-    private launchRandomInner(): void {
-        const cm = this.app.cityManager;
-        const naval = this.kind === 'naval';
-        const kind: BattleKind = this.kind === 'random' ? (Math.random() < 0.5 ? 'siege' : 'field') : this.kind === 'naval' ? 'field' : this.kind;
-
-        const attFac = this.attFaction.get();
-        const defFac = this.defFaction.get();
-        if (attFac && defFac && attFac === defFac) { this.say('双方势力不能相同。', true); return; }
-
-        const attG = this.pickGeneral(attFac, this.attGeneral.get(), {});
-        if (!attG) { this.say('攻方找不到可用武将。', true); return; }
-        const attFactionId = attFac ?? attG.factionId;
-
-        let city: City | undefined;
-        if (kind === 'siege') {
-            const cid = this.citySel.get();
-            if (cid) {
-                city = cm.getCity(cid);
-            } else {
-                const pickedDefG = this.defGeneral.get() ? this.pickGeneral(null, this.defGeneral.get(), {}) : null;
-                const targetDefFac = defFac ?? pickedDefG?.factionId ?? null;
-                const targetDefCulture = pickedDefG
-                    ? toCulture66(getGeneralCulture(pickedDefG.generalId) ?? getFactionCultureAt(pickedDefG.factionId, getGeneralEraYear(pickedDefG.generalId)) ?? resolveFactionCulture66(pickedDefG.factionId))
-                    : (targetDefFac ? resolveFactionCulture66(targetDefFac) : null);
-                const nonAtt = cm.getCities().filter((c) => c.factionId !== attFactionId);
-                const defCultureCities = targetDefCulture
-                    ? nonAtt.filter((c) => resolveCityCulture66(c) === targetDefCulture)
-                    : [];
-                city = rand(defCultureCities) ?? rand(nonAtt) ?? rand(cm.getCities());
-            }
-            if (!city) { this.say('找不到据点。', true); return; }
-        }
-
-        let defG: GeneralItem | null = null;
-        if (this.defGeneral.get()) {
-            defG = this.pickGeneral(null, this.defGeneral.get(), {});
-        } else if (kind === 'siege' && city && !defFac) {
-            const anchored = getCityAnchoredGeneral(city.id);
-            const item = anchored ? this.generalById.get(anchored.generalId) : undefined;
-            if (item && item.generalId !== attG.generalId && item.factionId !== attFactionId) defG = item;
-        }
-        if (!defG) defG = this.pickGeneral(defFac, null, { generalId: attG.generalId, factionId: attFactionId });
-        if (!defG) { this.say('守方找不到可用武将。', true); return; }
-        // 若用户未手动锁死双方武将且抽到了与上一局相同的对阵，重抽一次守将避免连续两场相同
-        if (
-            (!this.attGeneral.get() || !this.defGeneral.get())
-            && this.lastRandomPairKey
-            && (`${attG.generalId}|${defG.generalId}` === this.lastRandomPairKey
-                || `${defG.generalId}|${attG.generalId}` === this.lastRandomPairKey)
-        ) {
-            for (let tries = 0; tries < 12; tries++) {
-                const alt = this.pickGeneral(defFac, null, { generalId: attG.generalId, factionId: attFactionId });
-                if (alt && alt.generalId !== defG.generalId) {
-                    defG = alt;
-                    break;
-                }
-            }
-        }
-        if (defG.generalId === attG.generalId) { this.say('双方不能是同一位武将。', true); return; }
-        const defFactionId = defFac ?? defG.factionId;
-        if (defFactionId === attFactionId) {
-            this.say(`双方势力相同（${this.fname(attFactionId)}），换一位武将或指定势力。`, true);
-            return;
-        }
-
-        const equalTroops = kind === 'field' ? QUICK_BATTLE_FIELD_TROOPS : QUICK_BATTLE_SIEGE_TROOPS;
-        const att: Side = { factionId: attFactionId, general: attG, troops: equalTroops };
-        const def: Side = { factionId: defFactionId, general: defG, troops: equalTroops };
-
-        this.clearWorldLegions();
-        const switchedOn = this.forceTacticalOn();
-        if (kind === 'siege') this.startSiege(att, def, city!);
-        else if (naval) this.startField(att, def, undefined, this.pickNavalSpot(), true);
-        else this.startField(att, def);
-        if (switchedOn) {
-            console.info('[即时战斗] 调试面板的「战术模式」开关原来是关的，本页已临时打开（不改存档设置）');
-        }
-    }
-
     private homeCityOf(side: Side, fallbackCityId?: string): City | undefined {
         const cm = this.app.cityManager;
         const g = side.general;
@@ -2236,10 +1874,10 @@ class QuickBattle {
     /**
      * 🔴 [2026-12-07 主人「攻守双方永远都是左右对峙吗？改成真实的方位，或者随机」]
      *    战术层按双方战略坐标的真实方位出兵，原来这里一律攻西守东 ⇒ 画面永远左右。
-     *    经典战：攻方从自己本据点方向杀来（战场→攻方本据点的方位角）；随机战或本据点就在战场边上：随机方位。
+     *    经典战：攻方从自己本据点方向杀来（战场→攻方本据点的方位角）；本据点就在战场边上：随机方位。
      */
-    private approachAngle(att: Side | null, at: { lat: number; lng: number }, fallbackCityId?: string): number {
-        const home = att ? this.homeCityOf(att, fallbackCityId) : undefined;
+    private approachAngle(att: Side, at: { lat: number; lng: number }, fallbackCityId?: string): number {
+        const home = this.homeCityOf(att, fallbackCityId);
         if (home) {
             const dy = home.latitude - at.lat, dx = home.longitude - at.lng;
             if (Math.hypot(dx, dy) > 0.05) return Math.atan2(dy, dx);
@@ -2273,12 +1911,12 @@ class QuickBattle {
     }
 
     /**
-     * 🔴 [2026-11-19 主人令「和历史模式同步」] 经典战照历史模式办，随机/自由战斗保持原来的全放开：
-     *   · 军事科技按年代门控（MilitaryTechState）：经典战只算史实年代已解锁的科技，随机战全开；
-     *   · 武将战略技总闸（GeneralSkillCombat）：经典战不带战略技（行军/视野类全消失），随机战照旧；
+     * 🔴 [2026-11-19 主人令「和历史模式同步」] 经典战照历史模式办，晋级赛（跨时代）全放开：
+     *   · 军事科技按年代门控（MilitaryTechState）：经典战只算史实年代已解锁的科技，晋级赛全开；
+     *   · 武将战略技总闸（GeneralSkillCombat）：经典战不带战略技（行军/视野类全消失），晋级赛照旧；
      *   · 🔴 [2026-11-20 主人令] 同步史实年份与季节（jumpToYear + setSeason）：
      *     还原战役当年的据点形制、奇观与科技，以及当季战术地表草木、积雪与气候。
-     * 每场开战前设一次，免得上一场（经典/随机）的判定残留。
+     * 每场开战前设一次，免得上一场的判定残留。
      */
     private applyHistoricalMatchRules(classic?: ClassicBattleEntry): void {
         const on = !!classic;
@@ -2308,7 +1946,7 @@ class QuickBattle {
         this.app.timeSystem.setSeason(season as Season);
     }
 
-    private startSiege(att: Side, def: Side, city: City, classic?: ClassicBattleEntry): void {
+    private startSiege(att: Side, def: Side, city: City, classic: ClassicBattleEntry): void {
         this.applyHistoricalMatchRules(classic);
         const cm = this.app.cityManager;
         const lm = this.app.historicalEventManager.getLegionManager();
@@ -2317,28 +1955,18 @@ class QuickBattle {
         const target = cm.getCity(city.id)!;
         (target as City & { _firstBattleDefenderGeneralId?: string })._firstBattleDefenderGeneralId = def.general.generalId;
 
-        // 攻方摆在来向一侧（经典战＝攻方本据点方向，随机战＝随机），战术画面里攻方从这一侧进场
+        // 攻方摆在来向一侧（攻方本据点方向），战术画面里攻方从这一侧进场
         const ring = Math.min(0.08, GameConfig.SIEGE.COMBAT_RADIUS * 0.6);
-        const sAng = this.approachAngle(classic ? att : null, { lat: target.latitude, lng: target.longitude }, target.id);
+        const sAng = this.approachAngle(att, { lat: target.latitude, lng: target.longitude }, target.id);
         const attacker = this.raiseLegion(att, { lat: target.latitude + Math.sin(sAng) * ring, lng: target.longitude + Math.cos(sAng) * ring }, target.id);
         const tag = attacker as Army & Record<string, unknown>;
         tag.isFirstBattleHero = true;               // 攻城不并入第三方军团
         tag.firstBattleRole = 'attacker';
         tag.firstBattleTargetCityId = target.id;
-        if (classic) {
-            tag.firstBattleTitle = classic.fb.battleName;
-            tag.classicBattleGeneralId = classic.key;
-        } else {
-            tag.__quickBattleRandom = true;
-        }
-
-        if (classic) {
-            this.lastClassicKey = classic.key;
-        } else {
-            this.lastRandomPairKey = `${att.general.generalId}|${def.general.generalId}`;
-        }
+        tag.firstBattleTitle = classic.fb.battleName;
+        tag.classicBattleGeneralId = classic.key;
+        this.lastClassicKey = classic.key;
         this.lastBattleSpec = {
-            mode: classic ? 'classic' : 'random',
             kind: 'siege',
             att: { ...att },
             def: { ...def },
@@ -2349,7 +1977,7 @@ class QuickBattle {
 
         this.active = {
             kind: 'siege', attacker, defender: null, city: saved, att, def,
-            placeName: classic ? classic.fb.battleName : target.name,
+            placeName: classic.fb.battleName,
             classic,
             phase: 'engaging', startedAt: performance.now(),
         };
@@ -2368,24 +1996,13 @@ class QuickBattle {
         /** 海战：双方舰队都放在海上（→ 海战场面） */
         naval = false,
         tournament?: TournamentBattle,
-        defCultureOverride?: string,
+        /** 晋级赛：主场＝守方文化 */
+        defCulture?: string,
     ): void {
         this.applyHistoricalMatchRules(classic);
-        const regionKey = tournament ? null : (this.regionSel.get() as RegionType | null) ?? null;
-        const defCulture = defCultureOverride ?? (
-            !classic && !regionKey
-                ? toCulture66(
-                    getGeneralCulture(def.general.generalId)
-                    ?? getFactionCultureAt(def.factionId, getGeneralEraYear(def.general.generalId))
-                    ?? resolveFactionCulture66(def.factionId),
-                )
-                : null
-        );
         const spot = fixedSpot ?? (classic
             ? this.resolveClassicFieldSpot(classic, att)
-            : defCulture
-                ? (this.pickCultureFieldSpot(defCulture, def.factionId, def.general.cityId) ?? (tournament ? null : this.pickFieldSpot(regionKey)))
-                : this.pickFieldSpot(regionKey));
+            : defCulture ? this.pickCultureFieldSpot(defCulture, def.factionId, def.general.cityId) : null);
         if (!spot) throw new Error('该地域找不到可用的陆地战场');
         const fallbackCityId = classic?.fb.targetCityId;
         const attacker = this.raiseLegion(att, spot.att, fallbackCityId);
@@ -2404,7 +2021,6 @@ class QuickBattle {
         if (tournament) at.__quickBattleTournament = tournament;
         at.firstBattleRole = 'attacker';
         at.forceFirstBattleField = true;            // 靠近据点也打野战，不转攻城
-        if (classic && ONE_WAVE_CLASSIC_KEYS.has(classic.key)) at.oneWaveTroops = dt.oneWaveTroops = true;
         at.firstBattlePairEnemyId = defender.id;     // 只和对方接战
         dt.isFirstBattleFieldEnemy = true;
         dt.firstBattlePairHeroId = attacker.id;
@@ -2417,10 +2033,8 @@ class QuickBattle {
         } else {
             at.__quickBattleRandom = true;
             dt.__quickBattleRandom = true;
-            if (!tournament) this.lastRandomPairKey = `${att.general.generalId}|${def.general.generalId}`;
         }
-        if (!tournament) this.lastBattleSpec = {
-            mode: classic ? 'classic' : 'random',
+        if (classic) this.lastBattleSpec = {
             kind: 'field',
             att: { ...att },
             def: { ...def },
@@ -2497,25 +2111,7 @@ class QuickBattle {
         return { ...pairAt(mid, ang, 0.03), label: `${fb.battleName}（${fb.targetName}）` };
     }
 
-    /** 野战战场：该地域随机一座据点附近的陆地；双方随机方位对峙 */
-    /** 海战：随机一处开阔海面，东西两侧各放一支舰队（两点都须是水） */
-    private pickNavalSpot(): { att: { lat: number; lng: number }; def: { lat: number; lng: number }; label: string } {
-        const isLand = (p: { lat: number; lng: number }) => TerrainSpeedSystem.isLandAt(p);
-        const pool = [...QUICK_NAVAL_SPOTS].sort(() => Math.random() - 0.5);
-        for (const sp of pool) {
-            for (let k = 0; k < 4; k++) { // 随机方位；四次都碰到陆地再走下面东西向兜底
-                const { att: a, def: b } = pairAt(sp, Math.random() * Math.PI * 2, 0.03);
-                if (!isLand(a) && !isLand(b)) return { att: a, def: b, label: sp.label };
-            }
-            const a = { lat: sp.lat, lng: sp.lng - 0.03 };
-            const b = { lat: sp.lat, lng: sp.lng + 0.03 };
-            if (!isLand(a) && !isLand(b)) return { att: a, def: b, label: sp.label };
-        }
-        const sp = pool[0];
-        return { att: { lat: sp.lat, lng: sp.lng - 0.03 }, def: { lat: sp.lat, lng: sp.lng + 0.03 }, label: sp.label };
-    }
-
-    /** 按守方 67 文化挑选本土陆地野战场点，确保真实地理气候、DE 地貌主题与当地建筑风格均为守方文化 */
+    /** 按守方 69 文化挑选本土陆地野战场点，确保真实地理气候、DE 地貌主题与当地建筑风格均为守方文化 */
     private pickCultureFieldSpot(
         culture66: string,
         defFactionId?: string,
@@ -2594,41 +2190,6 @@ class QuickBattle {
         const fallback = rand(cultureCities)!;
         const { att: a, def: b } = pairAt({ lat: fallback.latitude, lng: fallback.longitude }, Math.random() * Math.PI * 2, 0.015);
         return { att: a, def: b, label: `${fallback.name}一带野外（${cultureName}）` };
-    }
-
-    private pickFieldSpot(region: RegionType | null): { att: { lat: number; lng: number }; def: { lat: number; lng: number }; label: string } | null {
-        const cities = this.app.cityManager.getCities();
-        const pool = region ? cities.filter((c) => getCityRegion(c) === region) : cities;
-        const isLand = (p: { lat: number; lng: number }) => TerrainSpeedSystem.isLandAt(p);
-        const RING_DIST = [0, 0.005, 0.015, 0.035, 0.08, 0.14, 0.20, 0.25];
-        const seaNear = (p: { lat: number; lng: number }): boolean => {
-            for (const d of RING_DIST) {
-                for (let k = 0; k < 8; k++) {
-                    const ang = (k * Math.PI) / 4;
-                    if (!isLand({ lat: p.lat + d * Math.cos(ang), lng: p.lng + d * Math.sin(ang) })) return true;
-                    if (d === 0) break;
-                }
-            }
-            return false;
-        };
-        const cm = this.app.cityManager;
-        const minGapSteps = [0.5, 0.4, 0.3];
-        for (const minGap of minGapSteps) {
-            for (let tries = 0; tries < 150; tries++) {
-                const c = rand(pool);
-                if (!c) return null;
-                const ang = Math.random() * Math.PI * 2;
-                const d = minGap + Math.random() * 0.6;
-                const mid = { lat: c.latitude + Math.sin(ang) * d, lng: c.longitude + Math.cos(ang) * d };
-                const { att: a, def: b } = pairAt(mid, Math.random() * Math.PI * 2, 0.03);
-                if (!isLand(a) || !isLand(b) || seaNear(mid)) continue;
-                const near = cm.getNearestCity(null, { latitude: mid.lat, longitude: mid.lng });
-                if (near && Math.hypot(near.latitude - mid.lat, near.longitude - mid.lng) < minGap) continue;
-                const rname = CULTURE_NAMES[getCityRegion(c)] ?? '';
-                return { att: a, def: b, label: `${c.name}一带野外（${rname}）` };
-            }
-        }
-        return null;
     }
 
     private focus(army: Army, at: { lat: number; lng: number }): void {
@@ -2860,8 +2421,7 @@ class QuickBattle {
         try { this.app.scene13War?.stop('本局时间到'); } catch { /* 收场失败也要退出 */ }
         try { if (this.app.battleScene?.isActive?.()) this.app.battleScene.exit(); } catch { /* 同上 */ }
         this.cleanup();
-        if (this.mode === 'classic') this.pickNextClassic(prevClassicKey);
-        else this.pickRandomCustomPreview();
+        this.pickNextClassic(prevClassicKey);
         this.say(this.autoNextEnabled
             ? `本局时间到（${Math.round(QuickBattle.ROUND_LIMIT_MS / 60_000)} 分钟）未分胜负，算和。${QuickBattle.AUTO_NEXT_SEC} 秒后自动开下一局。`
             : `本局时间到（${Math.round(QuickBattle.ROUND_LIMIT_MS / 60_000)} 分钟）未分胜负，算和。可重新选战后点击「开始战斗」。`);
@@ -2895,10 +2455,8 @@ class QuickBattle {
         this.cleanup();
         if (a.tournament) {
             if (a.phase === 'fighting') this.renderTournament(result === 'draw');
-        } else if (this.mode === 'classic') {
-            this.pickNextClassic(prevClassicKey);
         } else {
-            this.pickRandomCustomPreview();
+            this.pickNextClassic(prevClassicKey);
         }
         if (fought && !a.tournament) {
             this.say(this.autoNextEnabled
@@ -2968,28 +2526,24 @@ body.qb-lobby-open #army-panel-drawer-btn{display:none!important}
 #quick-battle-panel .qb-badge-naval{background:#1d4868;color:#cceaff;border-color:#4fa3d8}
 #quick-battle-panel .qb-badge-siege_attack{background:#6e2820;color:#ffd4cc;border-color:#d46a5a}
 #quick-battle-panel .qb-badge-siege_defend{background:#244466;color:#cce6ff;border-color:#5a94d4}
-#quick-battle-panel .qb-badge-random{background:#4f3d66;color:#e8d9ff;border-color:#9678bd}
 #quick-battle-panel .qb-meta-battle-title{font-size:21px;font-weight:700;color:#fae2a6;letter-spacing:1.5px;margin-right:6px}
 #quick-battle-panel .qb-meta-Chip{font-size:13.5px;color:#d4c39e;background:rgba(0,0,0,.38);padding:4px 10px;border-radius:5px;border:1px solid rgba(176,141,74,.25)}
 #quick-battle-panel .qb-meta-Chip b{color:#fff3d1}
 #quick-battle-panel .qb-meta-bg{font-size:14.5px;line-height:1.72;color:#ebe1cc;background:rgba(0,0,0,.3);padding:10px 14px;border-radius:7px;border-left:3px solid #d4a852}
 #quick-battle-panel .qb-meta-bg-label{color:#f5d78e;font-weight:700}
 
-#quick-battle-panel .qb-body{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;align-items:stretch}
-#quick-battle-panel .qb-body.qb-classic-dual{grid-template-columns:1fr auto 1fr;align-items:center}
-#quick-battle-panel .qb-side,#quick-battle-panel .qb-mid{background:rgba(255,255,255,.035);border:1px solid rgba(196,158,84,.22);border-radius:10px;padding:14px 16px}
+#quick-battle-panel .qb-body{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center}
+#quick-battle-panel .qb-side{background:rgba(255,255,255,.035);border:1px solid rgba(196,158,84,.22);border-radius:10px;padding:14px 16px}
 #quick-battle-panel .qb-side.qb-att{border-color:rgba(218,108,88,.45);background:linear-gradient(135deg,rgba(78,28,22,.32),rgba(20,16,12,.55))}
 #quick-battle-panel .qb-side.qb-def{border-color:rgba(104,158,218,.45);background:linear-gradient(135deg,rgba(24,44,74,.32),rgba(20,16,12,.55))}
 #quick-battle-panel .qb-side-title{font-size:16px;font-weight:700;margin-bottom:10px;letter-spacing:1px}
 #quick-battle-panel .qb-att .qb-side-title{color:#ffa08f}
 #quick-battle-panel .qb-def .qb-side-title{color:#91c9ff}
-#quick-battle-panel .qb-mid-title{color:#ebd08e}
-#quick-battle-panel .qb-vs-badge{display:none;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;
+#quick-battle-panel .qb-vs-badge{display:flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;
   background:radial-gradient(circle at 35% 30%,#4e3a18,#1d160c);border:2px solid #d8af56;
   color:#fae09c;font-size:18px;font-weight:900;letter-spacing:1px;box-shadow:0 0 22px rgba(216,175,86,.32);user-select:none}
 
-#quick-battle-panel .qb-portrait-card{display:flex;align-items:center;gap:12px;background:rgba(0,0,0,.42);border:1px solid rgba(176,141,74,.32);border-radius:8px;padding:12px 14px;margin-bottom:10px}
-#quick-battle-panel .qb-classic-dual .qb-portrait-card{margin-bottom:0}
+#quick-battle-panel .qb-portrait-card{display:flex;align-items:center;gap:12px;background:rgba(0,0,0,.42);border:1px solid rgba(176,141,74,.32);border-radius:8px;padding:12px 14px}
 #quick-battle-panel .qb-portrait-wrap{width:72px;height:90px;flex-shrink:0;border-radius:6px;overflow:hidden;border:1px solid #b8934b;background:#1a1610;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.5)}
 #quick-battle-panel .qb-portrait-empty span{font-size:28px;opacity:.65}
 #quick-battle-panel .qb-portrait-img{width:100%;height:100%;object-fit:cover;display:block}
@@ -3013,10 +2567,7 @@ body.qb-lobby-open #army-panel-drawer-btn{display:none!important}
 #quick-battle-panel .qb-opt small{color:#a29272;font-size:12px;white-space:nowrap}
 #quick-battle-panel .qb-opt:hover,#quick-battle-panel .qb-opt.qb-on{background:#3d3220}
 #quick-battle-panel .qb-more{padding:6px 11px;font-size:12px;color:#8e8064}
-#quick-battle-panel .qb-kind{display:flex;gap:6px;margin-bottom:12px}
 #quick-battle-panel button{font-family:inherit}
-#quick-battle-panel .qb-kind button{flex:1;padding:7px 0;background:#262016;border:1px solid #6b5a38;color:#d8c49a;border-radius:6px;cursor:pointer;font-size:13.5px;font-weight:600}
-#quick-battle-panel .qb-kind button.qb-on{background:#8a6a2c;color:#fff;border-color:#e8c474}
 
 #quick-battle-panel .qb-actions{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:18px;padding-top:14px;border-top:1px solid rgba(196,158,84,.24)}
 #quick-battle-panel .qb-actions-group{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
@@ -3058,7 +2609,7 @@ export function startQuickBattleMode(app: GameApp): void {
         }
         clearInterval(timer);
         try {
-            // 先解除历史模式/剧本年份闸门，再采集武将（否则开局默认历史模式前 800 年会把未登场名将名字改称「XX将军」、把势力名改称古典泛称）
+            // 先解除历史模式/剧本年份闸门，再采集武将（这个页面按历史模式铺底开局，不解除的话前 800 年会把未登场名将名字改称「XX将军」、把势力名改称古典泛称）
             if (app.playerHero) (app.playerHero as unknown as Record<string, unknown>).autoPlan = 'melee';
             setGameModeProvider(() => 'melee');
             setCentenarianYearProvider(() => null);

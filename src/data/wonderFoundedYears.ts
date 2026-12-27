@@ -156,6 +156,23 @@ export const WONDER_FOUNDED_YEAR: Record<string, number> = {
     'VIKI_CASTLE_AGE3': 1308,             // 博胡斯堡：1308年
     'WEST_CASTLE_AGE3': 1080,             // 罗切斯特堡：1080年
     'WEST_WONDER_BRITONS': 1075,          // 奇切斯特大教堂：1075年
+
+    // 古代奇观。已毁或重建者取图中主体初成的年代，范围断代取约年。
+    'ANCIENT_WONDER_ARTEMIS': -430,           // 以弗所神庙：约前550年开工、相传历时120年，取约前430年（World History Encyclopedia）
+    'ANCIENT_WONDER_ZEUS': -430,              // 奥林匹亚宙斯神像：约前430年（希腊文化部，宙斯神庙）
+    'ANCIENT_WONDER_MAUSOLEUM': -350,         // 摩索拉斯陵墓：约前350年（World History Encyclopedia）
+    'ANCIENT_WONDER_RHODES': -280,            // 罗得岛太阳神巨像：约前280年（World History Encyclopedia）
+    'ANCIENT_WONDER_ALEXANDRIA_LIBRARY': -295, // 亚历山大图书馆：约前295年创设（Bibliotheca Alexandrina 馆史年表）
+    'ANCIENT_WONDER_ISHTAR': -575,            // 伊什塔尔门：约前575年（尼布甲尼撒二世，World History Encyclopedia）
+    'ANCIENT_WONDER_HANGING_GARDENS': -600,   // 巴比伦空中花园：传说约前600年，仅作显示年代（《国家地理》Seven Wonders of the Ancient World）
+    'ANCIENT_WONDER_KARNAK': -1250,           // 大柱厅：拉美西斯二世在位期间竣工，约前13世纪中叶（孟菲斯大学卡尔纳克大柱厅项目）
+    'ANCIENT_WONDER_KHAZNEH': 20,             // 佩特拉宝库：多归于阿瑞塔斯四世在位期（前9年至公元40年），取约20年（佩特拉遗址管理局）
+    'ANCIENT_WONDER_WEIYANG': -200,           // 未央宫前殿：汉高帝七年已建成，九年全宫竣工（《未央区志·大事记》）
+    'ANCIENT_WONDER_HATTUSA': -1350,          // 哈图沙狮子门：约前14世纪（乔鲁姆省文化旅游局遗址指南）
+    'ANCIENT_WONDER_AKSUM': 300,              // 阿克苏姆大石碑：约3至4世纪（大都会艺术博物馆）
+    'ANCIENT_WONDER_JETAVANA': 300,           // 祇陀林大塔：3世纪末至4世纪初，约300年（Ranaweera，斯里兰卡古塔研究）
+    'ANCIENT_WONDER_TEOTIHUACAN': 200,        // 太阳金字塔：约公元200年，分期有争议（墨西哥 INAH，2008–2011 年塔内发掘报告）
+    'ANCIENT_WONDER_NINEVEH': -691,           // 辛那赫里布西南宫：约前691年（海德堡大学尼尼微项目）
 };
 
 /**

@@ -1,27 +1,15 @@
 /**
- * 66 文化专属特性 · 兵力上限（军团 / 据点）
- * 单一真理：GameConfig.CULTURE_COMBAT.LEGION_TROOP_CAP_TABLE / CITY_TROOP_CAP_TABLE
- * 2026-10-18 主人定：按 66 文化键查表（⑦ 大军团编制 ×1.20，其余均为 1.0）。
+ * 69 文化专属特性 · 据点驻军上限
+ * 单一真理：GameConfig.CULTURE_COMBAT.CITY_TROOP_CAP_TABLE
  */
 import { GameConfig } from '../config/GameConfig';
 import type { CityType } from '../types/core';
 import { getCityRegion, type RegionType } from './RegionSystem';
 import { toCulture66 } from './CultureHierarchy';
 
-export function getLegionTroopCapMult(region?: RegionType | string | null): number {
-    if (!region) return 1;
-    return GameConfig.CULTURE_COMBAT.LEGION_TROOP_CAP_TABLE[toCulture66(region)] ?? 1;
-}
-
 export function getCityTroopCapMult(region?: RegionType | string | null): number {
     if (!region) return 1;
     return GameConfig.CULTURE_COMBAT.CITY_TROOP_CAP_TABLE[toCulture66(region)] ?? 1;
-}
-
-/** 军团兵力上限 = 全兵种基准 × 文化倍率 */
-export function getArmyMaxTroops(culture?: RegionType | string | null): number {
-    const base = GameConfig.LEGION.ARMY_MAX_TROOPS;
-    return Math.floor(base * getLegionTroopCapMult(culture));
 }
 
 export function resolveCityCultureRegion(city: {

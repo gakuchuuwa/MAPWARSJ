@@ -2003,6 +2003,22 @@ export const TOURNAMENT_GENERAL_FACTS: Readonly<Record<string, readonly string[]
     aztec_gen_740: ['昔日奥通巴一战，统率大军，截击科尔特斯'],  // 马特拉钦卡
     aztec_itzcoatl: ['曾联合两城，击败旧日霸主，阿兹特克自此崛起'],  // 伊兹科阿图
     gen_cuauhtemoc: ['末代君王，曾坚守特诺奇蒂特兰两个多月'],  // 库奥特莫克
+    maya_balaj_chan_kawiil: ['六七九年与蒂卡尔王争雄得胜，刻石记功'],  // 巴拉吉坎卡维尔
+    xibanya_don_juan: ['勒班陀海战统率联合舰队，大破奥斯曼水师'],  // 唐胡安
+    genji_yoshinaka: ['俱利伽罗峠夜袭，大破平维盛，率先进入京都'],  // 木曾义仲
+    luosi_mstislav_bold: ['利皮察一战，大破尤里、雅罗斯拉夫兄弟'],  // 勇者姆斯季斯拉夫
+    putaoya_vasco_da_gama: ['一四九八年绕过好望角，开通欧洲到印度的海路'],  // 达伽马
+    nuowei_leif: ['约千年前后率船抵达北美，称其地为文兰'],  // 莱夫埃里克松
+    nuowei_karlsefni: ['约一零一零年率百余人渡海，在文兰过冬'],  // 卡尔塞夫尼
+    falanji_robert_i: ['九一一年在沙特尔，与诸侯联兵击退罗洛'],  // 纽斯特里亚的罗贝尔
+    yinggelan_stephen: ['与玛蒂尔达争位，内战近二十年'],  // 布洛瓦的斯蒂芬
+    ruidian_bjorn: ['八五九年起率船队入地中海，劫掠意大利沿岸'],  // 比约恩
+    danmai_ragnar: ['八四五年溯塞纳河而上，直逼巴黎，得银七千磅'],  // 拉格纳
+    weiershi_vortigern: ['相传曾招撒克逊人渡海，抵御皮克特人'],  // 沃蒂根
+    baizanting_alexios_i: ['列瓦尼翁一战大破佩切涅格人，又逼博希蒙德称臣'],  // 阿莱克修斯一世
+    aztec_moctezuma_ii: ['在位十八年，曾远征瓦哈卡诸城，疆土最广'],  // 蒙特祖玛二世
+    kong_d_ranqiu: ['率武城三百徒卒执矛冲阵，齐军连夜退去'],  // 冉求
+    gengshi_liuyan: ['沘水夜袭蓝乡，大破甄阜、梁丘赐'],  // 刘縯
     aztec_ahuitzotl: ['曾拓地直抵太平洋，在位时大神庙落成'],  // 阿维特索特
     // ── 印加 ──
     gen_topa_inca: ['曾挥军南征，兵锋远抵智利'],  // 图帕克

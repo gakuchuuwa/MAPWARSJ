@@ -7,7 +7,7 @@
 import type { Scene13WarLayer } from '../Scene13WarLayer';
 import { LegionFlagDrawer } from '../../map/legion/LegionFlagDrawer';
 import { DE_FIRE_DELTAS } from './Scene13ProjectilesAndFx';
-import { decorFilterOf, gradedDecorFrame } from './Scene13BattleLook';
+import { gradedDecorFrame, gradedWallSprite, isTreeKeepSunSide, type GradedDecorSprite, type LookViewBounds } from './Scene13BattleLook';
 import { campfireLogs } from './Scene13FireLight';
 import type { DecorSprite, WarBuilding } from './Scene13Types';
 import { TOURNAMENT_FORT_X, TOURNAMENT_FORT_Y, fortPadRect } from './Scene13TournamentGround';
@@ -15,7 +15,7 @@ import { DE_BUILDING_FOOTPRINT } from '../../data/battlefield/deBuildingFootprin
 import { TAC_TILE_H, TAC_TILE_W } from './Scene13GroundLayerGL';
 
 /** DE 级涉水动态交互：涉水士兵移动与落水尸体产生向外扩散淡出的等距椭圆涟漪与水花 */
-export function renderWadingRipples(this: Scene13WarLayer, ctx: CanvasRenderingContext2D, t: number): void {
+export function renderWadingRipples(this: Scene13WarLayer, ctx: CanvasRenderingContext2D, t: number, view?: LookViewBounds): void {
     if (!this.useGroundGL || !this.groundLayerGL || this.solidIce()) return;
     const gl = this.groundLayerGL, W = this.worldCX * 2, H = this.worldCY * 2;
     const isWater = (x: number, y: number) => gl.isWaterAt(x, y, W, H) && !gl.isBridgeAt(x, y, W, H);
@@ -26,9 +26,11 @@ export function renderWadingRipples(this: Scene13WarLayer, ctx: CanvasRenderingC
     for (let i = 0; i < this.men.length; i++) {
         const m = this.men[i];
         if (m.hp <= 0) continue;
+        if (view && (m.x < view.minX - 24 || m.x > view.maxX + 24)) continue;
         if (!isWater(m.x, m.y)) continue;
 
         const drawY = m.y - this.elevationLiftAt(m.x, m.y);
+        if (view && (drawY < view.minY - 24 || drawY > view.maxY + 24)) continue;
 
         // 双层同心外扩涟漪（放缓扩散周期，水纹更舒缓平滑）
         const cycle1 = (t * 0.65 + (i * 0.17)) % 1.0;
@@ -62,9 +64,11 @@ export function renderWadingRipples(this: Scene13WarLayer, ctx: CanvasRenderingC
     // 2. 阵亡落水尸体（微弱静水缓波涟漪，同样放缓）
     for (let i = 0; i < Math.min(this.corpses.length, 30); i++) {
         const c = this.corpses[i];
+        if (view && (c.x < view.minX - 20 || c.x > view.maxX + 20)) continue;
         if (!isWater(c.x, c.y)) continue;
 
         const drawY = c.y - this.elevationLiftAt(c.x, c.y);
+        if (view && (drawY < view.minY - 20 || drawY > view.maxY + 20)) continue;
         const cycle = (t * 0.35 + (i * 0.25)) % 1.0;
         const r = 5 + cycle * 10;
         const a = (1 - cycle) * 0.25;
@@ -129,14 +133,17 @@ function fortPad(this: Scene13WarLayer, tile: string, la: number, lb: number): H
     return cv;
 }
 
+const siegePlazaPairCache = new WeakMap<object, { n: number; spawns: unknown; sn: number; pairs: DecorSprite[] }>();
+
 /** 🔴 [2026-10-11 主人「底图让战略地图和战术地图一致」] 新战术模式（WebGL 地面）里，守方每栋建筑脚下垫战略地图同款
  *  `*_plaza.png` 地基底图：宽 = 建筑宽 × 2.3、高 = 宽 × 0.58，与建筑同中心（同 TerritorySystem 的 bGroundW / bGroundH）。
  *  竞赛要塞（this.tournament）另算：每栋只垫脚下一块，范围见 fortPadRect，不上坡、不到城门口。 */
-export function drawCityPlazas(this: Scene13WarLayer, ctx: CanvasRenderingContext2D): void {
+export function drawCityPlazas(this: Scene13WarLayer, ctx: CanvasRenderingContext2D, view?: LookViewBounds): void {
     if (this.tournament) {
         for (const d of this.decorSprites) {
             if (d.campTentSide !== undefined) continue;
             if (!d.asset.startsWith('BUILDING:') || /GATE|WALL|PALISADE|FENCE|RUBBLE|DESTR/.test(d.asset)) continue;
+            if (view && (d.x < view.minX - 240 || d.x > view.maxX + 240)) continue;
             const fx = this.worldCX + (d.x < this.worldCX ? -TOURNAMENT_FORT_X : TOURNAMENT_FORT_X), fy = this.worldCY + TOURNAMENT_FORT_Y;
             const u = (d.x - fx) / TAC_TILE_W, v = (d.y - fy) / TAC_TILE_H;
             let [fa, fb] = DE_BUILDING_FOOTPRINT[d.asset.slice(9)] ?? [2, 2];
@@ -144,12 +151,14 @@ export function drawCityPlazas(this: Scene13WarLayer, ctx: CanvasRenderingContex
             const rect = fortPadRect(u + v, v - u, fa, fb);
             if (!rect) continue; // 仅城内要塞三层建筑放底图，野外建筑不放
             const [a0, a1, b0, b1] = rect;
+            const py = fy + (a0 + b0) * TAC_TILE_H / 2 - this.elevationLiftAt(d.x, d.y);
+            if (view && (py < view.minY - 220 || py > view.maxY + 220)) continue;
             const ring = Math.min(this.tournamentRingOf(0, d.x, d.y), this.tournamentRingOf(1, d.x, d.y));
             let pad = fortPad.call(this, ring === 0 ? 'rd1' : ring === 1 ? 'rd2' : 'sr2', a1 - a0, b1 - b0);
             if (!pad) continue;
             if (this.battleLook) pad = gradedDecorFrame(pad, 'DECAL_PLAZA', 0, 0, pad.width, pad.height) ?? pad;
             // 画布左上角：最左是 (a0, b1)，最上是 (a0, b0)
-            ctx.drawImage(pad, fx + (a0 - b1) * TAC_TILE_W / 2, fy + (a0 + b0) * TAC_TILE_H / 2 - this.elevationLiftAt(d.x, d.y));
+            ctx.drawImage(pad, fx + (a0 - b1) * TAC_TILE_W / 2, py);
         }
         return;
     }
@@ -159,17 +168,24 @@ export function drawCityPlazas(this: Scene13WarLayer, ctx: CanvasRenderingContex
     let img = this.plazaImgs[tile];
     if (!img) { img = new Image(); img.src = '/SUCAI_TERRAIN/' + tile + '.png'; this.plazaImgs[tile] = img; }
     if (!img.complete || !img.naturalWidth) return;
-    const spawns = this.spawns.filter((sp) => sp.f === 1 && !sp.commander);
-    const used = new Set<DecorSprite>();
-    for (const sp of spawns) {
-        let best: DecorSprite | null = null, bestD = 60 * 60;
-        for (const d of this.decorSprites) {
-            if (used.has(d) || !d.asset.startsWith('BUILDING:') || /GATE|TOWER|WALL/.test(d.asset)) continue;
-            const dd = (d.x - sp.x) ** 2 + (d.y - sp.y) ** 2;
-            if (dd < bestD) { bestD = dd; best = d; }
+    let cached = siegePlazaPairCache.get(this.decorSprites);
+    if (!cached || cached.n !== this.decorSprites.length || cached.spawns !== this.spawns || cached.sn !== this.spawns.length) {
+        const spawns = this.spawns.filter((sp) => sp.f === 1 && !sp.commander);
+        const used = new Set<DecorSprite>();
+        const pairs: DecorSprite[] = [];
+        for (const sp of spawns) {
+            let best: DecorSprite | null = null, bestD = 60 * 60;
+            for (const d of this.decorSprites) {
+                if (used.has(d) || !d.asset.startsWith('BUILDING:') || /GATE|TOWER|WALL/.test(d.asset)) continue;
+                const dd = (d.x - sp.x) ** 2 + (d.y - sp.y) ** 2;
+                if (dd < bestD) { bestD = dd; best = d; }
+            }
+            if (best) { used.add(best); pairs.push(best); }
         }
-        if (!best) continue;
-        used.add(best);
+        cached = { n: this.decorSprites.length, spawns: this.spawns, sn: this.spawns.length, pairs };
+        siegePlazaPairCache.set(this.decorSprites, cached);
+    }
+    for (const best of cached.pairs) {
         const na = this.natureCache[best.asset];
         if (!na || !na.meta) continue;
         const k = best.scale ?? 1;
@@ -177,6 +193,7 @@ export function drawCityPlazas(this: Scene13WarLayer, ctx: CanvasRenderingContex
         const cx = best.x - na.meta.anchor_x * k * (best.flip ? -1 : 1) + (best.flip ? -1 : 1) * bW / 2;
         const cy = best.y - na.meta.anchor_y * k + na.meta.box_h * k / 2 - this.elevationLiftAt(best.x, best.y);
         const gw = bW * 2.3, gh = gw * 0.58;
+        if (view && (cx + gw / 2 < view.minX || cx - gw / 2 > view.maxX || cy + gh / 2 < view.minY || cy - gh / 2 > view.maxY)) continue;
         ctx.drawImage(img, cx - gw / 2, cy - gh / 2, gw, gh);
     }
 }
@@ -257,13 +274,8 @@ export function drawDecorSprite(this: Scene13WarLayer, g: CanvasRenderingContext
     const gridCols = (m as { cols?: number }).cols ?? 0;
     let sx = gridCols > 0 ? (fr % gridCols) * sw : fr * sw;
     let sy = gridCols > 0 ? Math.floor(fr / gridCols) * sh : 0;
-    // 战场美化：静止的图用调好色的那一帧；倒塌动画几百帧，存下来太占内存，播的时候当场调。会动的鸟兽鱼、旗不调
-    let liveFilter = false;
-    if (this.battleLook && !s.flagHost && s.campFlagSide === undefined && !/^(ANIMAL|TRADE):|FISH|TURTLES|DOLPHIN|WHALE/.test(s.asset)) {
-        const graded = s.collapse ? null : gradedDecorFrame(img, s.asset, sx, sy, sw, sh);
-        if (graded) { img = graded; sx = 0; sy = 0; }
-        else { g.filter = decorFilterOf(s.asset); liveFilter = true; }
-    }
+    // 乔木自带右面受光与左上斜影，开启美化时不水平翻转，保持树影方向一致
+    const useFlip = this.battleLook && isTreeKeepSunSide(s.asset) ? false : !!s.flip;
     // scale 未设置 = 原尺寸原路径（其余装饰逐像素不变）；设置时尺寸与锚点等比缩放，脚点仍落在 (s.x, drawY)
     const k = s.scale ?? 1;
     const bld = building && !s.collapse && !s.destroyed && !s.asset.includes('_RUBBLE') ? building : undefined;
@@ -277,6 +289,17 @@ export function drawDecorSprite(this: Scene13WarLayer, g: CanvasRenderingContext
         else if (woodEffRatio <= 0.50) woodKeepH = 0.54;
         else if (woodEffRatio <= 0.75) woodKeepH = 0.76;
     }
+    // 战场美化：静止图使用预调色缓存（无影城墙自动补烘朝左上斜影并固化翻转）；倒塌动画过渡帧不挂实时 ctx.filter，消除坍塌卡帧尖峰
+    let wallGraded: GradedDecorSprite | null = null;
+    if (this.battleLook && !s.collapse && !s.flagHost && s.campFlagSide === undefined && !/^(ANIMAL|TRADE):|FISH|TURTLES|DOLPHIN|WHALE/.test(s.asset)) {
+        if (woodKeepH >= 1) {
+            wallGraded = gradedWallSprite(img, s.asset, sx, sy, sw, sh, m.anchor_x, m.anchor_y, useFlip);
+        }
+        if (!wallGraded) {
+            const graded = gradedDecorFrame(img, s.asset, sx, sy, sw, sh);
+            if (graded) { img = graded; sx = 0; sy = 0; }
+        }
+    }
     if (woodKeepH < 1) {
         const isFence = s.asset.includes('FENCE');
         const rubKey = isFence ? 'BATTLEFIELD:FENCE_RUBBLE' : 'BUILDINGANIM:FOUNDATION_1X1_RUBBLE';
@@ -285,13 +308,13 @@ export function drawDecorSprite(this: Scene13WarLayer, g: CanvasRenderingContext
             const rm = rubNa.meta;
             const rFr = isFence ? (s.asset.includes('CORNER') ? 2 : (s.asset.includes('POST') || s.asset.endsWith('_N')) ? 4 : s.asset.endsWith('_SE') ? 1 : 0) : 0;
             const rx = (rFr % Math.max(1, rm.frames)) * rm.box_w;
-            const rubble = liveFilter || !this.battleLook ? null : gradedDecorFrame(rubNa.img, rubKey, rx, 0, rm.box_w, rm.box_h);
+            const rubble = !this.battleLook ? null : gradedDecorFrame(rubNa.img, rubKey, rx, 0, rm.box_w, rm.box_h);
             g.drawImage(rubble ?? rubNa.img, rubble ? 0 : rx, 0, rm.box_w, rm.box_h, s.x - rm.anchor_x * k, drawY - rm.anchor_y * k, rm.box_w * k, rm.box_h * k);
         }
         const jag = [-0.09, 0.07, -0.06, 0.08] as const;
         g.save();
         g.translate(s.x, drawY);
-        g.scale(s.flip ? -k : k, k);
+        g.scale(useFlip ? -k : k, k);
         for (let i = 0; i < 4; i++) {
             const x0 = Math.round((sw * i) / 4);
             const x1 = Math.round((sw * (i + 1)) / 4);
@@ -302,7 +325,10 @@ export function drawDecorSprite(this: Scene13WarLayer, g: CanvasRenderingContext
             g.drawImage(img, sx + x0, cropY, sliceW, sh - cropY, -m.anchor_x + x0, -m.anchor_y + cropY, sliceW, sh - cropY);
         }
         g.restore();
-    } else if (s.flip) {
+    } else if (wallGraded) {
+        const wcv = wallGraded.cv;
+        g.drawImage(wcv, 0, 0, wcv.width, wcv.height, s.x - wallGraded.ax * k, drawY - wallGraded.ay * k, wcv.width * k, wcv.height * k);
+    } else if (useFlip) {
         g.save();
         g.translate(s.x, drawY);
         g.scale(-k, k);
@@ -313,7 +339,6 @@ export function drawDecorSprite(this: Scene13WarLayer, g: CanvasRenderingContext
     } else {
         g.drawImage(img, sx, sy, sw, sh, s.x - m.anchor_x, drawY - m.anchor_y, sw, sh);
     }
-    if (liveFilter) g.filter = 'none';
     if (this.fireVeil.open && this.timeOfDay.isNight && !s.collapse && !s.destroyed) {
         if (s.asset.startsWith('BATTLEFIELD:TORCH_')) {
             // 地图上原本就插着的火把，夜里点着

@@ -1,4 +1,5 @@
 import L from 'leaflet';
+import { strategicZoomScale } from './strategicSpriteScale';
 import { NavalFxSprites, NAVAL_FX, type NavalFxName } from './NavalFxSprites';
 
 /**
@@ -122,7 +123,8 @@ export class ProjectileRenderer {
         if (options?.naval) NavalFxSprites.preload();
 
         const count = options?.count ?? 5;
-        const spreadFactor = options?.spreadFactor ?? 0.025;
+        // 散布统一按 9 级给定，换到当前军阵的屏幕宽度后再反投影。
+        const spreadFactor = (options?.spreadFactor ?? 0.025) * this.map.getZoomScale(9) * strategicZoomScale(this.map.getZoom());
         const staggerMs = options?.staggerMs ?? 80;
         const durationMs = options?.durationMs ?? 420;
 
@@ -202,10 +204,11 @@ export class ProjectileRenderer {
         ctx.lineWidth = 1.5;
         ctx.lineCap = 'round';
 
-        // 箭矢颜色 - 稍微深一点的木色/黑色
-        const arrowColor = '#2c3e50';
-        const arrowHeadColor = '#95a5a6';
+        // 深木箭杆、受光的铁镞
+        const arrowColor = '#392b21';
+        const arrowHeadColor = '#c6c1a9';
 
+        const maxArc = 100 * strategicZoomScale(this.map.getZoom());
         for (const p of this.projectiles) {
             const currentScale = p.naval ? navalScale : landScale;
             const startPt = this.map.latLngToContainerPoint(p.start);
@@ -222,7 +225,7 @@ export class ProjectileRenderer {
             const dx = endPt.x - startPt.x;
             const dy = endPt.y - startPt.y;
             const dist = Math.sqrt(dx * dx + dy * dy);
-            const arcHeight = Math.min(dist * 0.3, 100); // 30% of distance or max 100px
+            const arcHeight = Math.min(dist * 0.3, maxArc);
 
             const visualZ = 4 * arcHeight * p.progress * (1 - p.progress);
 
@@ -262,32 +265,33 @@ export class ProjectileRenderer {
                 ctx.lineWidth = 1 * currentScale;
                 ctx.stroke();
             } else if (p.type === 'fire') {
-                // 火箭（2026-07-18 主人定：据点守军齐射）：焦木杆 + 三层火焰头 + 光晕，随进度闪烁
+                // 火箭沿抛物线切线拖焰，亮芯留在箭镞，尾部露出焦木杆和羽片。
                 const s = currentScale;
-                const flicker = 1 + 0.25 * Math.sin(p.progress * 30 + p.id.charCodeAt(0));
-
-                // 焦木杆
-                ctx.strokeStyle = '#5a3a1a';
-                ctx.lineWidth = 1.5 * s;
+                const flicker = Math.sin(p.progress * 31 + p.id.charCodeAt(0));
+                const tail = (-6 + 2 * flicker) * s;
+                ctx.strokeStyle = '#482716';
+                ctx.lineWidth = 1.6 * s;
                 ctx.beginPath();
+                ctx.moveTo(-14 * s, -2 * s);
+                ctx.lineTo(-11 * s, 0);
+                ctx.lineTo(-14 * s, 2 * s);
                 ctx.moveTo(-11 * s, 0);
-                ctx.lineTo(4 * s, 0);
+                ctx.lineTo(5 * s, 0);
                 ctx.stroke();
 
-                // 光晕
-                ctx.fillStyle = 'rgba(255, 110, 20, 0.35)';
+                ctx.fillStyle = 'rgba(255,122,25,0.24)';
                 ctx.beginPath();
-                ctx.arc(5 * s, 0, 6 * s * flicker, 0, Math.PI * 2);
+                ctx.ellipse(3 * s, 0, 9 * s, 4.8 * s, 0, 0, 2 * Math.PI);
                 ctx.fill();
-                // 外焰（橙）
-                ctx.fillStyle = '#ff6a00';
+                ctx.fillStyle = '#ff7221';
                 ctx.beginPath();
-                ctx.arc(5.5 * s, 0, 3.2 * s * flicker, 0, Math.PI * 2);
+                ctx.moveTo(tail, -1.6 * s * flicker);
+                ctx.quadraticCurveTo(6 * s, -5.3 * s, 8 * s, 0);
+                ctx.quadraticCurveTo(6 * s, 4.5 * s, tail, -1.6 * s * flicker);
                 ctx.fill();
-                // 内焰（黄白核心）
-                ctx.fillStyle = '#ffd54a';
+                ctx.fillStyle = '#fff1a2';
                 ctx.beginPath();
-                ctx.arc(6.2 * s, 0, 1.6 * s * flicker, 0, Math.PI * 2);
+                ctx.ellipse(4.7 * s, 0, 3 * s, 1.25 * s, 0, 0, 2 * Math.PI);
                 ctx.fill();
             } else if (p.type === 'cannon') {
                 // 炮弹（2026-08-30 海战演出）：黑色实心弹丸 + 尾烟拖影，命中即落水溅花

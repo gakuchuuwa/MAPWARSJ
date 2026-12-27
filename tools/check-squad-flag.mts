@@ -48,11 +48,11 @@ function make(mode: 'field' | 'siege' | 'tournament', key: string): any {
     Object.assign(L, {
         worldCX: CX, worldCY: CY, battleSec: 1, deployT: 0, battleType: mode === 'siege' ? 'siege' : 'field', siegeWithWalls: mode === 'siege', marching: false,
         advanceVec: [{ x: 1, y: 0 }, { x: -1, y: 0 }], sideVec: [{ x: 0, y: 1 }, { x: 0, y: 1 }], spawnBases: [{ x: CX - 3000, y: CY }, { x: CX, y: CY }],
-        spawnTick() {}, checkEnd() {}, stepArrowTowers() {}, stepEffects() {}, tickScene13Skills() {}, convertTournamentSiege() {}, playBattleSound() {},
+        spawnTick() {}, checkEnd() {}, stepArrowTowers() {}, stepEffects() {}, tickScene13Skills() {}, convertSiegeEngines() {}, playBattleSound() {},
         decorSprites: sprites, wallGates: walls, defBuildings: blds, spawns, troopsPerSprite: 10, canvas: {}, elevationLevelAt: () => 0,
         groundLayerGL: { isIce: false, isWaterAt: () => false, isBridgeAt: () => false, terrainSpeedAt: () => 1, elevationLevelAt: () => 0, elevationLiftAt: () => 0 },
     });
-    if (mode === 'tournament') L.tournament = { finale: new TournamentFinale(), pools: spawns, reserves: [[], []], gates: [], cultures: ['A', 'B'], waveOut: [5, 5], heirs: [[], []], standing: [new Set(), new Set()], fallen: [[], []], sentries: [0, 0], viewerSquads: [0, 0], blasts: [0, 1].map(() => ({ gid: null, used: [], nextSec: 0 })) };
+    if (mode === 'tournament') L.tournament = { finale: new TournamentFinale(), pools: spawns, reserves: [[], []], gates: [], cultures: ['A', 'B'], waveOut: [5, 5], heirs: [[], []], standing: [new Set(), new Set()], fallen: [[], []], sentries: [0, 0], viewerSquads: [0, 0] };
     return L;
 }
 // 四队对四队打到分出胜负：每一步，每个还有人的队都得有旗；全队死光旗才倒

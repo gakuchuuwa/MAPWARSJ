@@ -4,12 +4,13 @@ import {
     getGeneralEliteLegionName,
     isCityGeneralEliteAnchor,
 } from '../data/ExpeditionLegions';
-import { getCityAnchoredGenerals } from '../data/CityGeneralBridge';
-import { getGeneralRecordByGeneralId } from '../data/FactionGenerals';
+import { getCityGuards } from '../data/CityGeneralBridge';
+import { getGeneralRecordByGeneralId, isMeleeStationing } from '../data/FactionGenerals';
 import { isGeneralOnStage } from '../data/generalOnStage';
 import { resolveGeneralPortraitPath } from '../config/portrait_defaults';
 import { getCityRegion } from '../systems/RegionSystem';
 import {
+    getActiveLegionGeneralIds,
     markSpawnTierConsumed,
     type CitySpawnTierState,
 } from '../legion/LegionSpawnTier';
@@ -107,8 +108,9 @@ export function assignSiegeGarrisonTier(
         return;
     }
 
-    // 只有锚点城（文化中心）有资格
-    if (!isCityGeneralEliteAnchor(city.id)) return;
+    // 只有锚点城（文化中心）有资格；乱斗看城里有没有能守城的武将（首都是自家武将，别处是降将）
+    const melee = isMeleeStationing();
+    if (!melee && !isCityGeneralEliteAnchor(city.id)) return;
 
     // 谁占城谁得将：将/精锐锚定 cityId，占领换旗后仍随城发给当前守方（与出兵路径一致）
     const anchorFaction = getCityAnchorFactionId(city.id);
@@ -118,11 +120,14 @@ export function assignSiegeGarrisonTier(
     const busyGenIds = new Set<string>();
     for (const l of defendingLegions) if (l.generalId) busyGenIds.add(l.generalId);
     for (const l of attackingLegions) if (l.generalId) busyGenIds.add(l.generalId);
-    const allCityGenerals = getCityAnchoredGenerals(city.id).filter((g) => isGeneralOnStage(g.generalId));
+    // 乱斗：已随别的军团出征的武将（含副将）不在城里，不能同时守城
+    if (melee) for (const id of getActiveLegionGeneralIds()) busyGenIds.add(id);
+    const allCityGenerals = getCityGuards(city.id).filter((g) => isGeneralOnStage(g.generalId)
+        && !(melee && attackingLegions.some((l) => l.getFactionId() === g.factionId)));   // 降将不替别人打自己的势力
     // 🔴 [2026-11-11 主人问「怎么精锐还是梁地游兵？」] 兜底也只取**在场**武将：原兜底 getCityAnchoredGeneral 不看登场，
     //    定陶彭越未登场仍把「梁地游兵」挂给城防。精锐全跟武将走（AGENTS §二.2），无在场将 → 不发精锐（界面显示「XX驻军」）。
     const availableCityGeneral =
-        allCityGenerals.find((g) => !busyGenIds.has(g.generalId)) ?? allCityGenerals[0] ?? null;
+        allCityGenerals.find((g) => !busyGenIds.has(g.generalId)) ?? (melee ? null : allCityGenerals[0]) ?? null;
     const anchoredGeneral = availableCityGeneral;
     const eliteName = anchoredGeneral ? getGeneralEliteLegionName(anchoredGeneral.generalId) : null;
 
@@ -141,11 +146,11 @@ export function assignSiegeGarrisonTier(
     //    精锐按档可挂多名武将（T1 1–2、T2 1–4、T3/T4 1–8），攻守两边各有一位挂同一番号的武将是正常的，
     //    各带各的精锐。原来「攻方已有同名精锐 → 守城不发」会让守方缺精锐、进不了战术模式（萨拉曼卡：海梅 vs 拉米罗二世，同为阿拉贡骑士）。
     //    同一武将不会两边都在（见上面 attackerHasThisGeneral），所以不再拿番号同名来拦。
-    const needElite = !hasLegionElite && !!eliteName && !city.spawnEliteUsed && !isEliteOnCooldown(city.id);
+    // 乱斗一城可驻多员武将，败阵的由 restMeleeGenerals 单独歇着，不套「一城一季一将」的占用与冷却
+    const needElite = !hasLegionElite && !!eliteName && (melee || (!city.spawnEliteUsed && !isEliteOnCooldown(city.id)));
     const needGeneral =
         !hasLegionGeneral &&
-        !city.spawnGeneralUsed &&
-        !isGeneralOnCooldown(city.id) &&
+        (melee || (!city.spawnGeneralUsed && !isGeneralOnCooldown(city.id))) &&
         !!anchoredGeneral &&
         !attackerHasThisGeneral;
 
@@ -163,7 +168,7 @@ export function assignSiegeGarrisonTier(
     if (needGeneral && anchoredGeneral) {
         city._siegeGarrisonGeneralId = anchoredGeneral.generalId;
         city._siegeGarrisonPortrait = resolveGeneralPortraitPath(anchoredGeneral.portrait, {
-            factionId: anchorFaction ?? undefined,
+            factionId: (melee ? anchoredGeneral.factionId : anchorFaction) ?? undefined,
             region: getCityRegion({
                 latitude: city.latitude ?? 0,
                 longitude: city.longitude ?? 0,

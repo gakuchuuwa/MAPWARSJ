@@ -33,22 +33,8 @@ interface MonumentData {
 const WONDER_GROUND_TOP: Record<string, number> = {
     'ORIE_WONDER_PERSIANS': 10,     // 泰西封巨拱：实心底边仅 65.5%（下方 34.5% 为地面阴影）→ 下移让其踏到底座前角
 };
-/** 重叠判定最小间距（度）：zoom 9 下 ≈ 90px（奇观 marker 宽），中心距小于此值判为重叠并外推 */
-/** 
- * 🔴 [2026-11-02 主人令「凯旋门和竞技场重叠了，所有特殊建筑都不要重叠」]
- * 重叠判定最小间距（度）：确保立绘（w≈100~160px）、地基羽化底座（groundW≈160~250px）及下方铭牌标签
- * 在任何缩放与纬度下互不遮挡、无交叉重叠；北纬 40° 下 0.45 度对应经度约 122px、纬度约 220px。
- */
-const OVERLAP_MIN_DEG = 0.45;
-
 /** 摆进据点里的奇观最宽占城墙直径的几成：看得清，又留得出四周的街屋 */
 const IN_CITY_SPAN = 0.6;
-
-interface PlacedMonument extends MonumentData {
-    /** marker 实际摆放坐标（重叠时可能相对真实坐标外推） */
-    renderLat: number;
-    renderLng: number;
-}
 
 export class MonumentLayer {
     private map: L.Map;
@@ -56,7 +42,7 @@ export class MonumentLayer {
     private markers: Map<string, L.Marker> = new Map();
     /** 每个已画奇观的摆法签名（城外原尺寸 / 城内按哪一档城收小），城级或开关变了就重建 */
     private markerFit: Map<string, string> = new Map();
-    private browseMonuments: PlacedMonument[] = [];
+    private browseMonuments: MonumentData[] = [];
     private initialized = false;
     private labelLayoutScheduled = false;
 
@@ -119,14 +105,13 @@ export class MonumentLayer {
     }
 
     private renderMonuments(): void {
-        // [2026-08-27 主人定「把所有奇观按坐标独立摆放到战略地图，不动据点」]：名城奇观也按城市坐标独立摆放
+        // 据点决定归属和显隐，遗址经纬度决定地图标记与浏览落点。
         const cityById = new Map(CITIES_V2.map((c) => [c.id, c]));
         const wonderMonuments: MonumentData[] = Object.entries(CITY_WONDER)
             .map(([cityId, asset]): MonumentData | null => {
                 const city = cityById.get(cityId);
                 if (!city) return null;
                 const wonderName = WONDER_NAME[asset] || city.name;
-                // [2026-08-27] 奇观按史实真实坐标独立摆放：错位的用 WONDER_COORD，其余回退城市坐标
                 const coord = WONDER_COORD[asset];
                 const lat = coord?.lat ?? city.lat;
                 const lng = coord?.lng ?? city.lng;
@@ -145,8 +130,6 @@ export class MonumentLayer {
             })
             .filter((x): x is MonumentData => x !== null);
 
-        // [2026-08-28 主人定「所有奇观统称城内奇观」] 附加城内奇观（CITY_WONDER_EXTRA）：
-        //   原野外奇观就近挂靠据点，同样参与去重叠。真实坐标保留在 lat/lng（弹窗用）。
         const extraMonuments: MonumentData[] = Object.entries(CITY_WONDER_EXTRA)
             .flatMap(([cityId, extras]) => {
                 const city = cityById.get(cityId);
@@ -164,25 +147,14 @@ export class MonumentLayer {
                 }));
             });
 
-        // [2026-08-27] 去重叠排序：正确挂靠（真实就在城市）优先落位固定；错位修正（WONDER_COORD）其次；
-        // 附加城内奇观再次；野外名胜最后（暂留过渡，全部挂靠后删除）。
-        // deoverlap 统一沿远离最近锚点外推，保证「城市地标留原位、重复/错位的往外散」。
-        const allMonuments: MonumentData[] = [
-            ...wonderMonuments.filter((m) => !WONDER_COORD[m.assetKey]),
-            ...wonderMonuments.filter((m) => WONDER_COORD[m.assetKey]),
-            ...extraMonuments,
-        ];
-        const placed = this.deoverlap(allMonuments);
-        // 🔴 [2026-10-20 主人令「给所有的特殊建筑也设计一个建城年，和据点一样。不到时间不显示。」]
-        //    建成年代还没到 → 不画。闸门放在**落位之后**：未建成的也照旧占位，
-        //    将来建成登场时，旁边已显示的奇观不会因为去重叠重排而跳位。
-        const founded = placed.filter((m) => isWonderFounded(m.assetKey));
+        // 相邻建筑只避让名称，图标不再偏离史址。
+        const founded = [...wonderMonuments, ...extraMonuments].filter((m) => isWonderFounded(m.assetKey));
         // 「查看奇观」只翻当前显示的
         this.browseMonuments = this.cityFilter ? founded.filter((m) => this.cityFilter!(m.cityId)) : founded;
 
-        const visibleMonuments = new Map<string, PlacedMonument>();
+        const visibleMonuments = new Map<string, MonumentData>();
         for (const mon of founded) {
-            // 挂靠据点没显示 → 不画（落位仍按全部奇观算，位置不随显隐跳动）
+            // 挂靠据点没显示时也不画它的奇观。
             if (this.cityFilter && !this.cityFilter(mon.cityId)) continue;
             visibleMonuments.set(mon.id, mon);
         }
@@ -208,22 +180,22 @@ export class MonumentLayer {
     }
 
     /**
-     * 奇观落在自己画的据点里（离城心不到半座城）时按城墙直径收小、摆在城心；
+     * 奇观落在自己画的据点里（离城心不到半座城）时按城墙直径收小，仍锚在原坐标；
      * 离得远的、关掉「写实据点」时，仍按原尺寸独立摆放。
      */
-    private inCityFit(mon: PlacedMonument): { sizeClass: string; span: number; labelTop: number } | null {
+    private inCityFit(mon: MonumentData): { sizeClass: string; span: number; labelTop: number } | null {
         const c = CITIES_V2.find((x) => x.id === mon.cityId);
         if (!c) return null;
         const year = getWonderGateYear();
         const type = c.type === 'pass' || year === null ? c.type : cityTypeInYear(c.id, year) ?? c.type;
         const look = paintedCityLook({ id: c.id, type, lat: c.lat, lng: c.lng, buildingStyle: c.buildingStyle });
         if (!look) return null;
-        const a = this.map.project([c.lat, c.lng], 9), b = this.map.project([mon.renderLat, mon.renderLng], 9);
+        const a = this.map.project([c.lat, c.lng], 9), b = this.map.project([mon.lat, mon.lng], 9);
         if (Math.hypot(a.x - b.x, a.y - b.y) > look.span / 2) return null;
-        return { sizeClass: getCityMarkerSizeClass(type), span: look.span, labelTop: look.southEdge + 22 };
+        return { sizeClass: getCityMarkerSizeClass(type), span: look.span, labelTop: look.southEdge };
     }
 
-    private createInCityMarker(mon: PlacedMonument, fit: { sizeClass: string; span: number; labelTop: number }): L.Marker {
+    private createInCityMarker(mon: MonumentData, fit: { sizeClass: string; span: number; labelTop: number }): L.Marker {
         const w = Math.round(Math.min((DE_SPRITE_BOX_W[mon.assetKey] ?? 480) * STRATEGIC_WONDER_SCALE, fit.span * IN_CITY_SPAN));
         const mirror = (deHashString(mon.id + '|mirror') & 1) === 1;
         const html = `
@@ -231,10 +203,10 @@ export class MonumentLayer {
                 <div class="monument-art" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
                     <img src="${mon.asset}" style="width: ${w}px; height: auto; max-width: none; flex: none;${mirror ? ' transform: scaleX(-1);' : ''} filter: drop-shadow(0 2px 3px rgba(0,0,0,0.5));" />
                 </div>
-                ${this.labelHtml(mon.name, `top: ${w / 2 + fit.labelTop}px;`)}
+                ${this.labelHtml(mon.name, `top: calc(${w / 2 + 22}px + ${fit.labelTop}px * var(--strategic-scale, 1));`)}
             </div>`;
-        // 立在城心（同城有第二座时按错开后的位置），城放大时跟着据点一起放大
-        return L.marker([mon.renderLat, mon.renderLng], {
+        // 随据点缩放，中心保持在遗址坐标。
+        return L.marker([mon.lat, mon.lng], {
             icon: L.divIcon({ className: 'monument-icon', html, iconSize: [w, w], iconAnchor: [w / 2, w / 2] }),
             interactive: true,
             pane: 'monumentPane',
@@ -262,7 +234,7 @@ export class MonumentLayer {
                 ">${name}</div>`;
     }
 
-    private createMonumentMarker(mon: PlacedMonument, fadeIn = false): L.Marker {
+    private createMonumentMarker(mon: MonumentData, fadeIn = false): L.Marker {
         // [2026-08-28 主人要求「奇观和所有建筑一样随机镜像」]：会话级随机左右镜像，与 CityBuildingMirror.rollSessionCityMirror 一致
         // 🔴 [2026-10-03 主人令「所有特殊建筑也要随机镜像」] 与据点／战场**同一套掷签**：
         //    改前是 `Math.random() < 0.5`（每建一次 marker 掷一次）—— 奇观被撤下再放回（剧本期显隐、
@@ -295,8 +267,8 @@ export class MonumentLayer {
         const html = `
             <div class="wilderness-monument-container${animClass}" style="
                 position: relative;
-                width: ${w.toFixed(0)}px;
-                height: ${containerH.toFixed(0)}px;
+                width: ${w}px;
+                height: ${containerH}px;
                 display: flex;
                 flex-direction: column;
                 align-items: center;
@@ -309,7 +281,7 @@ export class MonumentLayer {
                 <img src="${plazaSrc}" style="
                     position: absolute;
                     left: 50%;
-                    top: 62%;
+                    top: ${plazaCenterY}px;
                     width: ${groundW.toFixed(1)}px;
                     height: ${groundH.toFixed(1)}px;
                     transform: translate(-50%, -50%);
@@ -337,86 +309,17 @@ export class MonumentLayer {
         const icon = L.divIcon({
             className: 'monument-icon',
             html: html,
-            iconSize: [w, h + 30],
-            iconAnchor: [w / 2, (h + 30) / 2]
+            iconSize: [w, containerH],
+            iconAnchor: [w / 2, plazaCenterY]
         });
 
-        const marker = L.marker([mon.renderLat, mon.renderLng], {
+        const marker = L.marker([mon.lat, mon.lng], {
             icon: icon,
             interactive: true,
             pane: 'monumentPane'
         }).addTo(this.layerGroup);
 
         return marker;
-    }
-
-    /**
-     * 去重叠：所有 monument（挂城市奇观 + 野外名胜）按 all 数组顺序落位，
-     * 若与任一已放置锚点中心距 < OVERLAP_MIN_DEG，则沿「远离最近锚点」的方向外推到 OVERLAP_MIN_DEG。
-     * all 已按「正确挂靠 → 错位修正 → 野外」排序，故正确城市地标留原位，重复/错位的往外散。
-     * 真实坐标保留在 mon.lat/lng（弹窗用），仅 renderLat/renderLng 参与摆放。
-     */
-    /**
-     * 🔴 [2026-11-02 主人令「凯旋门和竞技场重叠了，所有特殊建筑都不要重叠」]
-     * 去重叠：
-     * 1. 废除任何建筑特例，全图特殊建筑一视同仁应用 OVERLAP_MIN_DEG 严格去重叠；
-     * 2. 同坐标/极近距离（<0.08度）的附加奇观，默认沿东南方向（2.5D 开阔视角，避开正南方城市铭牌）平移至安全距离；
-     * 3. 运行多轮物理松弛迭代，确保全图任意两座特殊建筑之间间距绝对 >= OVERLAP_MIN_DEG，立绘与文字铭牌彻底不重叠。
-     */
-    private deoverlap(all: MonumentData[]): PlacedMonument[] {
-        const placed: PlacedMonument[] = all.map((m) => ({ ...m, renderLat: m.lat, renderLng: m.lng }));
-
-        // 第一阶段：单遍贪心落位（城市核心奇观优先保留原位，附加奇观遇重叠向外散）
-        const fixedAnchors: { lat: number; lng: number }[] = [];
-        for (const cur of placed) {
-            for (const anc of fixedAnchors) {
-                const d = Math.hypot(cur.renderLat - anc.lat, cur.renderLng - anc.lng);
-                if (d < OVERLAP_MIN_DEG) {
-                    let dLat = cur.renderLat - anc.lat;
-                    let dLng = cur.renderLng - anc.lng;
-                    // 若与锚点几乎在同一点（如凯旋门与斗兽场同在罗马城中），沿东南方（dLat < 0, dLng > 0）散开
-                    if (Math.hypot(dLat, dLng) < 0.08) {
-                        dLat = -0.32;
-                        dLng = 0.35;
-                    }
-                    const dist = Math.hypot(dLat, dLng) || 1e-9;
-                    cur.renderLat = anc.lat + (dLat / dist) * OVERLAP_MIN_DEG;
-                    cur.renderLng = anc.lng + (dLng / dist) * OVERLAP_MIN_DEG;
-                }
-            }
-            fixedAnchors.push({ lat: cur.renderLat, lng: cur.renderLng });
-        }
-
-        // 第二阶段：全局多轮松弛迭代（彻底消除级联次生冲突，确保无死角不重叠）
-        for (let iter = 0; iter < 10; iter++) {
-            let moved = false;
-            for (let i = 0; i < placed.length; i++) {
-                for (let j = i + 1; j < placed.length; j++) {
-                    const p1 = placed[i];
-                    const p2 = placed[j];
-                    const d = Math.hypot(p1.renderLat - p2.renderLat, p1.renderLng - p2.renderLng);
-                    if (d < OVERLAP_MIN_DEG) {
-                        let dLat = p2.renderLat - p1.renderLat;
-                        let dLng = p2.renderLng - p1.renderLng;
-                        if (Math.hypot(dLat, dLng) < 1e-6) {
-                            dLat = -0.32;
-                            dLng = 0.35;
-                        }
-                        const dist = Math.hypot(dLat, dLng) || 1e-9;
-                        const push = (OVERLAP_MIN_DEG - dist) * 0.55;
-                        // p1 为优先建筑，p2 承担大部分外推
-                        p2.renderLat += (dLat / dist) * push * 1.5;
-                        p2.renderLng += (dLng / dist) * push * 1.5;
-                        p1.renderLat -= (dLat / dist) * push * 0.5;
-                        p1.renderLng -= (dLng / dist) * push * 0.5;
-                        moved = true;
-                    }
-                }
-            }
-            if (!moved) break;
-        }
-
-        return placed;
     }
 
     public setVisible(visible: boolean): void {
@@ -503,7 +406,7 @@ export class MonumentLayer {
         if (total === 0) return null;
         const normalizedIndex = ((index % total) + total) % total;
         const monument = this.browseMonuments[normalizedIndex];
-        this.map.panTo([monument.renderLat, monument.renderLng], { animate: false });
+        this.map.panTo([monument.lat, monument.lng], { animate: false });
         return { index: normalizedIndex, total, name: monument.name };
     }
 }

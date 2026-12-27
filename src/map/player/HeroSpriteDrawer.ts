@@ -3,7 +3,7 @@
  *
  * 素材/帧框走 LegionPhalanxDrawer 同一套缓存（unitSpriteCache + _meta.json 动态帧框），
  * 染色走 SpriteTinter；只画一个人 + 头顶名牌，不画旗、不画方阵。
- * 入伍时：画在军团前排前面（沿军团朝向前推一小段），随军团动作（行军/攻击）播帧。
+ * 入伍时：由 LegionPhalanxDrawer 排进同兵模那一排，随军团动作（行军/攻击）播帧。
  */
 import { LegionPhalanxDrawer } from '../legion/LegionPhalanxDrawer';
 import { SpriteTinter } from '../../systems/tinting/SpriteTinter';
@@ -13,19 +13,9 @@ import { SPRITE_BASE_H } from '../../config/LegionSpacing';
 
 type AnimState = 'IDLE' | 'MOVE' | 'ATTACK';
 
-/** 8 向屏幕单位向量（0=NE 1=E 2=SE 3=S 4=SW 5=W 6=NW 7=N，与 OrientationSystem 同序） */
-const DIR_VEC: ReadonlyArray<readonly [number, number]> = [
-    [0.707, -0.707], [1, 0], [0.707, 0.707], [0, 1], [-0.707, 0.707], [-1, 0], [-0.707, -0.707], [0, -1],
-];
-
 export class HeroSpriteDrawer {
     /** 大地图单兵基准高（与军团 58 同源，英雄略大） */
     private static readonly BASE_H = 66;
-
-    public static forwardOffset(dir: number, px: number): { x: number; y: number } {
-        const v = DIR_VEC[((dir % 8) + 8) % 8] ?? DIR_VEC[0];
-        return { x: v[0] * px, y: v[1] * px };
-    }
 
     public static draw(
         ctx: CanvasRenderingContext2D,
@@ -38,6 +28,22 @@ export class HeroSpriteDrawer {
         name: string,
         tick: number,
     ): void {
+        this.drawBody(ctx, key, center, state, dir, scale, factionId, tick);
+        this.drawLabel(ctx, center, name, scale);
+    }
+
+    /** 光环与人马，不带名牌。size = 军团编制给这个兵种的画面倍率 */
+    public static drawBody(
+        ctx: CanvasRenderingContext2D,
+        key: string,
+        center: { x: number; y: number },
+        state: AnimState,
+        dir: number,
+        scale: number,
+        factionId: string | null,
+        tick: number,
+        size = 1,
+    ): void {
         // 1. 先在地面层绘制【朱曜赤金·战阵将星盘】（画在人马精灵之下，贴合地表透视）
         this.drawAura(ctx, center, scale, tick);
 
@@ -47,17 +53,13 @@ export class HeroSpriteDrawer {
             | undefined;
         if (!assets) {
             LegionPhalanxDrawer.ensureUnitTypeLoading(key);
-            this.drawLabel(ctx, center, name, scale);
             return;
         }
         const d = ((dir % 8) + 8) % 8;
         const setName = state === 'MOVE' ? 'MOVE' : state === 'ATTACK' ? 'ATTACK' : 'IDLE';
         let raw = assets[setName]?.[d] ?? assets[setName]?.[0];
         if (!raw || !raw.complete || raw.naturalWidth === 0) raw = assets.IDLE?.[d] ?? assets.IDLE?.[0];
-        if (!raw || !raw.complete || raw.naturalWidth === 0) {
-            this.drawLabel(ctx, center, name, scale);
-            return;
-        }
+        if (!raw || !raw.complete || raw.naturalWidth === 0) return;
         const img = factionId ? SpriteTinter.getTintedSprite(raw, factionId) : raw;
         const dynEntry = assets.dyn?.[setName];
         const borrowed = LegionPhalanxDrawer.borrowedFrame(raw, img);
@@ -80,7 +82,7 @@ export class HeroSpriteDrawer {
         //    （LegionPhalanxDrawer：SPRITE_BASE_H(68) × 地图倍率 × WAR_TYPES.sz / 64）。
         //    原先写死 66 且不乘 sz ⇒ 战象(sz 0.55~0.8)/骑兵(sz 1.15~1.2)等 sz≠1 的玩家兵模与同兵种军团大小不同。
         //    名牌/光环仍用 BASE_H，不动。
-        const unitScale = scale * (WAR_TYPES[key]?.sz ?? 1);
+        const unitScale = scale * size * (WAR_TYPES[key]?.sz ?? 1);
         if (dynDir) {
             const s = SPRITE_BASE_H * unitScale / 64;
             ctx.drawImage(img, fr * fw, 0, fw, fh, center.x - dynDir.hx * s, center.y - dynDir.hy * s, fw * s, fh * s);
@@ -89,9 +91,6 @@ export class HeroSpriteDrawer {
             const w = h * (fw / fh);
             ctx.drawImage(img, fr * fw, 0, fw, fh, center.x - w / 2, center.y - h * 0.9, w, h);
         }
-
-        // 3. 顶层绘制头顶武将名牌
-        this.drawLabel(ctx, center, name, scale);
     }
 
     /**
@@ -164,7 +163,7 @@ export class HeroSpriteDrawer {
         c.strokeText(name, cv.width / 2, cv.height - 2);
         c.fillStyle = '#ffd27a';
         c.fillText(name, cv.width / 2, cv.height - 2);
-        // 字号档位有限（随 zoom 变），缓存不会无限涨；真涨了就整表清掉重来
+        // 名牌缓存上限
         if (this.labelCache.size > 32) this.labelCache.clear();
         this.labelCache.set(key, cv);
         return cv;
@@ -178,8 +177,7 @@ export class HeroSpriteDrawer {
     /** 头顶名牌（兵模/商队/商船共用同一套金字描边缓存） */
     public static drawLabel(ctx: CanvasRenderingContext2D, center: { x: number; y: number }, name: string, scale: number): void {
         const y = center.y - this.labelLift(scale);
-        const fontPx = Math.max(10, Math.round(12 * Math.max(0.8, scale)));
-        const sprite = this.getLabelSprite(name, fontPx);
+        const sprite = this.getLabelSprite(name, 10);
         ctx.drawImage(sprite, center.x - sprite.width / 2, y - sprite.height + 2);
     }
 }

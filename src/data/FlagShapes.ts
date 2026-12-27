@@ -20,7 +20,7 @@ const CULTURES_BY_SHAPE: Record<Exclude<FlagShape, 'liu'>, readonly string[]> = 
         'BYZANTINE', 'ARMENIANS', 'GEORGIANS',
     ],
     point: [
-        'ORIE', 'PERSIAN', 'SASANIAN', 'TURKS', 'BERBER', 'INDIA', 'GURJARAS', 'PURU', 'MUGHAL', 'BENGALIS', 'BURMESE', 'KHMER', 'MALAY',
+        'ORIE', 'EGYPT', 'BABYLON', 'PERSIAN', 'SASANIAN', 'TURKS', 'BERBER', 'INDIA', 'GURJARAS', 'PURU', 'MUGHAL', 'BENGALIS', 'BURMESE', 'KHMER', 'MALAY',
     ],
     square: [
         'GREECE', 'ATHENIANS', 'SPARTANS', 'MACEDONIAN', 'THRACIAN', 'ROMA', 'JAPAN', 'AFRICA', 'ETHIOPIANS',
@@ -39,12 +39,12 @@ export function flagShapeOfFaction(factionId: string): FlagShape {
     return flagShapeOfCulture(getFactionCultureAt(baseFactionId(factionId), undefined));
 }
 
-/** 文化旗色（2026-11-13 主人逐个定的 67 面文化旗）：无主据点、武将不在场的势力，旗布用本据点文化的旗色 */
+/** 文化旗色（2026-11-13 主人逐个定了 67 面，2026-12-27 加埃及、巴比伦）：无主据点、武将不在场的势力，旗布用本据点文化的旗色 */
 export const CULTURE_FLAG_COLOR: Readonly<Record<string, string>> = {
     CENTRAL: '#DE271A', WEI: '#293C5E', JIANGNAN: '#186B8A', BASHU: '#701F57', HUGUANG: '#251F21', VIETNAMESE: '#186B41',
     HEXI: '#A85C21', NORTHEAST: '#25272C', XIANBEI: '#2C433F', MONGOL: '#30578A', CENTRAL_ASIA: '#1A98AA', KOREA: '#EBEBE2',
     JAPAN: '#182C50', INDIA: '#EB6320', MUGHAL: '#15653C', BENGALIS: '#1A3763', GURJARAS: '#EBEBE2', PURU: '#1A417C',
-    KHMER: '#821C29', MALAY: '#154363', BURMESE: '#EBEBE2', PERSIAN: '#821C4C', SASANIAN: '#25272C', ORIE: '#156530',
+    KHMER: '#821C29', MALAY: '#154363', BURMESE: '#EBEBE2', PERSIAN: '#821C4C', SASANIAN: '#25272C', ORIE: '#156530', EGYPT: '#B5772A', BABYLON: '#1B3F8F',
     TURKS: '#184370', ARMENIANS: '#A51F29', GEORGIANS: '#EBEBE2', BYZANTINE: '#7E1536', ROMA: '#AA1C2C', LATIN: '#153765',
     SICILIANS: '#25272C', FRANKS: '#153063', BRITONS: '#A81825', CELTS: '#186537', GERMANIC: '#EBEBE2', SAXONS: '#A01A27',
     VIKINGS: '#9C1825', DANES: '#183C65', VARANGIANS: '#15375E', SLAVIC: '#98182C', POLES: '#A81A29', LITHUANIANS: '#A31827',

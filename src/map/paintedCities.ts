@@ -1,6 +1,6 @@
 /**
  * 战略地图上「自己画的据点」：略微倾斜的俯视（北朝上），跟写实山林地貌同一个方向的光。
- *   - 图由 `tools/topdown-cities` 离线画好（67 个文化各有自己的城形、城墙、街道、屋顶、地标），
+ *   - 图由 `tools/topdown-cities` 离线画好（69 个文化各有自己的城形、城墙、街道、屋顶、地标），
  *     放在 `public/SUCAI_CITY/`，每座分两层：地面层铺在河水下面，建筑层压在河水上面——
  *     城底下透出河水是主人定的效果，保留。
  *   - 清单 `paintedCitiesManifest.generated.ts` 由 `tools/topdown-cities/plan-jobs.mts` 生成，不要手改。
@@ -106,6 +106,25 @@ export function paintedCityLook(c: PaintedCitySource): PaintedCityLook | null {
     // 0×0 的定位点就是城心；图按城心对齐，攻城、停驻时整摞绕城心放大
     const img = (layer: 'g' | 'b') => `<div class="painted-city" style="position:relative;width:0;height:0;"><img class="painted-city-img" src="${PAINTED_CITY_DIR}/${key}_${layer}.webp" alt="" draggable="false" style="position:absolute;left:${-d.w / 2}px;top:${-d.cy}px;width:${d.w}px;height:${d.h}px;max-width:none;pointer-events:none;"></div>`;
     return { key, groundHtml: img('g'), buildingHtml: img('b'), flagBaseUp: d.flag, southEdge: d.south, span: d.span };
+}
+
+/** 险要图里关墙与山脚的外沿（原图像素：北、南、东、西），按朝向号从成图量出 */
+const PASS_EDGE: Record<number, [number, number, number, number]> = {
+    0: [43, 39, 42, 37], 4: [25, 20, 47, 47], 8: [24, 39, 23, 23], 9: [29, 40, 25, 48], 10: [31, 41, 28, 49],
+    11: [27, 42, 27, 45], 12: [29, 25, 22, 48], 13: [42, 21, 27, 49], 14: [44, 23, 27, 49], 15: [46, 22, 27, 49],
+    16: [42, 16, 19, 20], 17: [44, 22, 46, 25], 21: [28, 41, 47, 26], 22: [31, 41, 49, 28],
+};
+const PASS_EDGE_DEFAULT: [number, number, number, number] = [44, 40, 48, 48];
+
+/** 从城心沿屏幕方向 (nx 向东, ny 向南) 走到城墙外沿有多少像素（城未放大时）；没有自己画的图时返回 null */
+export function paintedCityEdge(c: Pick<PaintedCitySource, 'id' | 'type' | 'buildingStyle'>, nx: number, ny: number): number | null {
+    if (!enabled) return null;
+    const s = pickSheet(c as PaintedCitySource, getWonderGateYear()); if (!s) return null;
+    const d = PAINTED_CITY_DIM[LETTER[s.type]];
+    const [n, so, e, w] = s.type === 'pass'
+        ? PASS_EDGE[Number(s.key.match(/\d+$/)?.[0])] ?? PASS_EDGE_DEFAULT
+        : [d.south * .92, d.south * .92, d.span / 2, d.span / 2];
+    return 1 / Math.hypot(nx / (nx < 0 ? w : e), ny / (ny < 0 ? n : so));
 }
 
 // periods 倒序，末项是初始画面。跨过改样年份时沿用据点层已有的签名检查。

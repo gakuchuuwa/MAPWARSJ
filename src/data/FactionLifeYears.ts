@@ -177,7 +177,7 @@ export const FACTION_SPAN: Readonly<Record<string, FactionSpan>> = {
     morea_despotate: { start: 1349, end: 1383, source: 'Wikipedia「Despotate of the Morea」「Manuel Kantakouzenos」：1349年曼努埃尔·坎塔库泽努斯就封米斯特拉斯创设摩里亚专制国，坎塔库泽努斯家族统治至1383年（其后巴列奥略支并入东罗马主干）｜确证' },
     thessalonica_kingdom: { start: 1204, end: 1224, source: 'Wikipedia「Kingdom of Thessalonica」：1204年第四次十字军统帅蒙费拉托的博尼法乔一世建塞萨洛尼基王国，1224年为伊庇鲁斯专制国攻灭｜确证' },
     khokhar: { start: 1394, end: 1442, source: 'Wikipedia「Khokhar」「Jasrat」：1394年沙伊赫·科卡尔据北旁遮普与拉合尔起兵抗击德里与帖木儿，1410–1442年贾斯拉特统领科卡尔部破克什米尔苏丹并称雄五河北部｜确证' },
-    suiones: { start: 50, end: 476, source: '塔西佗《日耳曼尼亚志》第44章、Wikipedia「Swedes (Germanic tribe)」：公元1世纪斯维阿部已于梅拉伦湖与乌普萨拉建立拥有桨帆舰队与王权武装的北欧日耳曼部族政权｜推定' },
+    suiones: { start: 50, end: 515, source: '《贝奥武夫》、Wikipedia「Ongentheow」：瑞典王翁根特奥约515年战死，其后诸王年份无确证，暂止于此；塔西佗《日耳曼尼亚志》第44章、Wikipedia「Swedes (Germanic tribe)」：公元1世纪斯维阿部已于梅拉伦湖与乌普萨拉建立拥有桨帆舰队与王权武装的北欧日耳曼部族政权｜推定' },
     ante: { start: 300, end: 602, source: '约达尼斯《哥特史》XLVIII.247（4世纪博兹王抗东哥特）、普罗科匹厄斯《战史》VII.14；Wikipedia「Antes people」：4–6世纪第聂伯—德涅斯特森林草原斯拉夫部落联盟（切尔尼亚霍夫—彭科夫卡文化圈），602年为阿瓦尔所破。', note: '博兹王约375–376年战死；考古与哥特史源追溯联盟成形于4世纪初（取300），古典段（300–476＝176年）长于封建段（476–602＝126年）。' },
     suweihui: { start: 409, end: 585, source: 'Wikipedia「苏维汇王国」：409年入据加莱西亚，585年为西哥特国王利乌维吉尔德吞并。', note: '马罗博杜斯为前1世纪马科曼尼王，与加莱西亚苏维汇王国不同支。' },
     yibiluliya: { start: -302, end: 580, source: 'Wikipedia「伊比利亚王国」：前302年法尔纳瓦兹一世立国，580年萨珊废其王系。' },

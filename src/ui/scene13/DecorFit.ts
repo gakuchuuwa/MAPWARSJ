@@ -49,6 +49,10 @@ const CULTURE_ONLY: Readonly<Record<string, readonly Box[]>> = {
     HEATHER: [
         [36, 72, -12, 45],
     ],
+    // 长着松树的砂岩石柱：张家界、黄山、武夷山、丹霞山一带的地貌，别处没有
+    ROCK_PILLAR: [
+        [23, 32, 106, 120],
+    ],
 };
 
 export interface DecorFitQuery {
@@ -100,25 +104,35 @@ export function decorFitTables(): {
 // 素材外观都是渲染出来逐个看过的，不是照名字猜：
 //   GRASS_DRY=黄枯草丛(细竖)  GRASS_DRY_PATCH=黄枯草片  GRASS_GREEN=绿草丛  GRASS_GREEN_PATCH=绿草片
 //   WEED=绿叶杂草  PLANT_DEAD=褐色枯枝  JUNGLE/RAINFOREST=一小撮热带草(很小)
-//   ROCK1/2=灰岩块堆  ROCK3=橙褐扁平岩盘  ROCK_FORMATION2=层叠柱状风蚀岩
-//   ROCK_LIMESTONE=灰白石灰岩  ROCK_JUNGLE=绿苔岩  ROCK_PILLAR=黑玄武岩柱  REEDS=黄芦苇
+//   ROCK1/2=灰岩块堆  ROCK3=橙褐扁平岩盘  ROCK_FORMATION1=两人高的橙色风蚀岩
+//   ROCK_FORMATION2=三人半高的层叠风蚀柱  ROCK_FORMATION3=近六人高的风蚀岩山（这两种和 ROCK_PILLAR 只当地标，见 GIANT_ROCKS）
+//   ROCK_LIMESTONE=灰白石灰岩  ROCK_JUNGLE=绿苔岩  ROCK_PILLAR=长松树的砂岩石柱，八人高  REEDS=黄芦苇
 
 export interface GroundDecorSet {
     /** 满地散布的草（全场一种） */
     scatter: readonly string[];
     /** 成簇的花草 */
     flat: readonly string[];
-    /** 主岩石 */
+    /** 主岩石，满地撒的，最高两人来高 */
     solid: readonly string[];
+    /** 地标大石，一张图最多 MAX_GIANT_ROCKS 座 */
+    landmark?: readonly string[];
 }
+
+/**
+ * 比树和房子还高的大石头。原版 236 张战役图里只有 228、38、4 座，是稀有地标，不能当普通石头满地撒。
+ * 🔴 [2026-12-27 主人「怎么真实怎么改」]
+ */
+export const GIANT_ROCKS: ReadonlySet<string> = new Set(['ROCK_FORMATION2', 'ROCK_FORMATION3', 'ROCK_PILLAR']);
+export const MAX_GIANT_ROCKS = 2;
 
 const GROUND_DECOR_BY_BASE: Readonly<Record<string, GroundDecorSet>> = {
     // ── 极旱荒漠：DE dat 6/14/46 Plant Dead + Arabia.rms Dead Plant / Cactus / Boulder A/B ──
-    des:  { scatter: ['GRASS_DRY'], flat: ['PLANT_DEAD', 'CACTUS'], solid: ['ROCK3', 'ROCK_FORMATION2', 'ROCK_FORMATION3'] },
-    pal:  { scatter: ['GRASS_DRY'], flat: ['PLANT_DEAD', 'CACTUS'], solid: ['ROCK3', 'ROCK_FORMATION1', 'ROCK_FORMATION2'] },
-    qs:   { scatter: ['GRASS_DRY'], flat: ['PLANT_DEAD'], solid: ['ROCK3', 'ROCK_FORMATION2'] },
+    des:  { scatter: ['GRASS_DRY'], flat: ['PLANT_DEAD', 'CACTUS'], solid: ['ROCK3', 'ROCK_FORMATION1'], landmark: ['ROCK_FORMATION2', 'ROCK_FORMATION3'] },
+    pal:  { scatter: ['GRASS_DRY'], flat: ['PLANT_DEAD', 'CACTUS'], solid: ['ROCK3', 'ROCK_FORMATION1'], landmark: ['ROCK_FORMATION2'] },
+    qs:   { scatter: ['GRASS_DRY'], flat: ['PLANT_DEAD'], solid: ['ROCK3', 'ROCK_FORMATION1'], landmark: ['ROCK_FORMATION2'] },
     pal1: { scatter: ['GRASS_DRY'], flat: ['PLANT_DEAD'], solid: ['ROCK_LIMESTONE', 'ROCK3'] },   // 盐壳：灰白石灰岩
-    ds5:  { scatter: ['GRASS_DRY'], flat: ['PLANT_DEAD', 'WEED'], solid: ['ROCK3', 'ROCK_FORMATION1', 'ROCK_FORMATION3'] },
+    ds5:  { scatter: ['GRASS_DRY'], flat: ['PLANT_DEAD', 'WEED'], solid: ['ROCK3', 'ROCK_FORMATION1'], landmark: ['ROCK_FORMATION2', 'ROCK_FORMATION3'] },
 
     // ── 草原 / 半干草地：DE dat 9/41/100 Grass Dry(d=60~80) + Shrub / Flower / Bush ──
     gr5: { scatter: ['GRASS_DRY'], flat: ['PLANT_DEAD', 'SHRUB_GREEN', 'WEED'], solid: ['ROCK1', 'ROCK2', 'ROCK_FORMATION1'] },
@@ -144,7 +158,7 @@ const GROUND_DECOR_BY_BASE: Readonly<Record<string, GroundDecorSet>> = {
     sh4: { scatter: ['GRASS_GREEN'], flat: ['WEED', 'SHRUB_GREEN', 'FERNPATCH'], solid: ['ROCK_MOSSY', 'ROCK1', 'ROCK2'] },
 
     // ── 高地裸岩 / 砾石 ──
-    rck:            { scatter: ['GRASS_DRY'], flat: ['WEED', 'SHRUB_GREEN'], solid: ['ROCK_LIMESTONE', 'ROCK_PILLAR', 'ROCK1'] },
+    rck:            { scatter: ['GRASS_DRY'], flat: ['WEED', 'SHRUB_GREEN'], solid: ['ROCK_LIMESTONE', 'ROCK1', 'ROCK2'], landmark: ['ROCK_PILLAR'] },
     gravel_default: { scatter: ['GRASS_DRY'], flat: ['WEED', 'PLANT'], solid: ['ROCK1', 'ROCK2', 'ROCK_LIMESTONE'] },
 
     // ── 雪 ──

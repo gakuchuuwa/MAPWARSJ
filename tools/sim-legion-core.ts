@@ -7,7 +7,7 @@ import { getRegion } from '../src/systems/RegionSystem';
 import { GameConfig } from '../src/config/GameConfig';
 import { T0_CAPITALS, T1_MEDIUM_CITIES, T2_STRATEGIC, PERIPHERY } from '../src/data/cities_v2';
 import { buildSimCityMetaByName } from './sim-city-meta';
-import { getCityMaxTroops, getArmyMaxTroops } from './sim-troop-caps';
+import { getCityMaxTroops } from './sim-troop-caps';
 import { applyStrategicSustainAfterVictory } from './sim-strategic-sustain';
 import type { CityType } from '../src/types/core';
 import { resolveAptitudeByGeneralName, parseRosterEliteTier, resolveCombatSkillIds, resolveCombatSkillLabels } from './sim-general-lookup';
@@ -218,7 +218,7 @@ export function runCampaign(
         if (!r.attackerWon) break;
         troops = applyStrategicSustainAfterVictory(
             r.attSurvivors,
-            getArmyMaxTroops(attacker.region),
+            opts.legionTroops,
             attacker.strategicSkillId,
         );
     }

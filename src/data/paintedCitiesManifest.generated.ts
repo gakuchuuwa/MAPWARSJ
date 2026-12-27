@@ -2,7 +2,7 @@
 /** 各城级图的画布大小（据点层 zoom 9 像素）；cy＝城心在画布里的纵坐标；flag＝旗杆底在城心以北多少像素；south＝南墙外沿在城心以南多少像素；span＝城墙直径 */
 export const PAINTED_CITY_DIM: Record<string, { w: number; h: number; cy: number; flag: number; south: number; span: number }> = {b:{w:168,h:160,cy:86.4,flag:34,south:51,span:110},m:{w:148,h:142,cy:76.68,flag:28,south:45,span:96},s:{w:120,h:118,cy:63.72,flag:19,south:36,span:76},c:{w:98,h:98,cy:52.92,flag:12,south:29,span:60},p:{w:136,h:132,cy:71.28,flag:25,south:42,span:88},v:{w:54,h:50,cy:27,flag:-2,south:15,span:28}};
 /** 换样貌的年份：这一年之前用早期样貌（e），之后用后期（l）；没列的文化只有一套 */
-export const PAINTED_CITY_ERA: Record<string, number> = {JIANGNAN:250,HEXI:400,XIANBEI:907,JAPAN:1576,TIBET:640,WESTERN:1000,CENTRAL_ASIA:750,INDIA:600,MUGHAL:1200,BENGALIS:750,GURJARAS:500,PURU:1000,KHMER:802,BURMESE:400,MALAY:750,PERSIAN:651,SASANIAN:651,ORIE:636,TURKS:1071,ARMENIANS:301,GEORGIANS:330,BYZANTINE:330,ROMA:600,LATIN:1000,SICILIANS:1072,FRANKS:500,BRITONS:1066,CELTS:1100,GERMANIC:800,SAXONS:1150,VIKINGS:1050,DANES:1200,SLAVIC:988,POLES:1250,LITHUANIANS:1320,BOHEMIANS:1200,BURGUNDIANS:1200,BULGARIANS:865,MAGYAR:1000,SPANISH:1100,PORTUGUESE:1500,GREECE:400,BERBER:700,ETHIOPIANS:1000,AFRICA:1000};
+export const PAINTED_CITY_ERA: Record<string, number> = {JIANGNAN:250,HEXI:400,XIANBEI:907,JAPAN:1576,TIBET:640,WESTERN:1000,CENTRAL_ASIA:750,INDIA:600,MUGHAL:1200,BENGALIS:750,GURJARAS:500,PURU:1000,KHMER:802,BURMESE:400,MALAY:750,PERSIAN:651,SASANIAN:651,ORIE:636,EGYPT:641,BABYLON:637,TURKS:1071,ARMENIANS:301,GEORGIANS:330,BYZANTINE:330,ROMA:600,LATIN:1000,SICILIANS:1072,FRANKS:500,BRITONS:1066,CELTS:1100,GERMANIC:800,SAXONS:1150,VIKINGS:1050,DANES:1200,SLAVIC:988,POLES:1250,LITHUANIANS:1320,BOHEMIANS:1200,BURGUNDIANS:1200,BULGARIANS:865,MAGYAR:1000,SPANISH:1100,PORTUGUESE:1500,GREECE:400,BERBER:700,ETHIOPIANS:1000,AFRICA:1000};
 /** 大城按据点编号独立选图，periods 按起始年倒序；peak 供无年代的模式使用。 */
 export const PAINTED_BIG_CITIES: Record<string, { peak: string; periods: [number, string][] }> = {
     city_jiataji: {"peak":"big_jiataji_-200","periods":[[-200,"big_jiataji_-200"],[-550,"big_jiataji_-550"]]},
@@ -51,9 +51,9 @@ export const PAINTED_CITY_SHEETS: Record<string, Record<string, number[]>> = {
     BASHU: {ml:[0,1],sl:[0,1,2,3],cl:[0,1,2,3],pl:[0,3,4,5,6,7,16],vl:[0,1,2]},
     HUGUANG: {ml:[0,1],sl:[0,1,2,3],cl:[0,1,2],pl:[2,4,6,7,9,13],vl:[0,1,2]},
     VIETNAMESE: {ml:[0],sl:[0,1],cl:[0,1,2],vl:[0,1,2]},
-    HEXI: {ml:[0],se:[0,1],sl:[0,1,2],ce:[0,1,2],cl:[0,1,2],pe:[0,1,2,3,4,5,7,12],pl:[0,1,2,3,4,5,7,12],ve:[0,1,2],vl:[0,1,2]},
+    HEXI: {me:[0],ml:[0],se:[0,1],sl:[0,1,2],ce:[0,1,2],cl:[0,1,2],pe:[0,1,2,3,4,5,7,12],pl:[0,1,2,3,4,5,7,12],ve:[0,1,2],vl:[0,1,2]},
     NORTHEAST: {ml:[0],sl:[0,1,2],cl:[0,1,2,3],pl:[0,5,6],vl:[0,1,2]},
-    XIANBEI: {ml:[0],se:[0,1],sl:[0,1,2],ce:[0,1,2],cl:[0,1,2],pe:[3,4,6],pl:[3,4,6],vl:[0,1,2],ve:[0,1,2]},
+    XIANBEI: {me:[0],ml:[0],se:[0,1],sl:[0,1,2],ce:[0,1,2],cl:[0,1,2],pe:[3,4,6],pl:[3,4,6],vl:[0,1,2],ve:[0,1,2]},
     MONGOL: {ml:[0],sl:[0,1],cl:[0,1,2,3],pl:[0,3],vl:[0,1,2]},
     KOREA: {ml:[0,1],sl:[0,1,2],cl:[0,1,2],pl:[3,4,5,6],vl:[0,1,2]},
     JAPAN: {me:[0],ml:[0,1],se:[0,1,2],sl:[0,1,2],ce:[0,1,2],cl:[0,1,2],pe:[0,2,4,6,7,14,21],pl:[0,2,4,6,7,14,21],vl:[0,1,2],ve:[0,1,2]},
@@ -69,8 +69,10 @@ export const PAINTED_CITY_SHEETS: Record<string, Record<string, number[]>> = {
     BURMESE: {ml:[0,1],se:[0],sl:[0,1,2],ce:[0,1],cl:[0,1,2],pe:[3],pl:[3],vl:[0,1,2]},
     MALAY: {ml:[0,1],se:[0],sl:[0,1,2],ce:[0,1,2],cl:[0,1,2],vl:[0,1,2]},
     PERSIAN: {me:[0],ml:[0,1],se:[0,1,2,3],sl:[0,1,2,3],ce:[0,1,2],cl:[0,1,2],pe:[1,7],pl:[1,7],ve:[0,1,2],vl:[0,1,2]},
-    SASANIAN: {ml:[0,1],se:[0,1],sl:[0,1],ce:[0,1],cl:[0,1],pe:[11,17],pl:[11,17],vl:[0,1,2]},
-    ORIE: {me:[0,1],ml:[0,1,2],se:[0,1,2,3],sl:[0,1,2,3],ce:[0,1,2],cl:[0,1,2,3],pe:[7,9,10],pl:[7,9,10],ve:[0,1,2]},
+    SASANIAN: {me:[0],ml:[0,1],se:[0,1],sl:[0,1],ce:[0,1],cl:[0,1],pe:[11,17],pl:[11,17],vl:[0,1,2]},
+    ORIE: {me:[0,1],ml:[0,1,2],se:[0,1,2,3],sl:[0,1,2,3],ce:[0,1,2],cl:[0,1,2],pe:[7,10],pl:[7,10],ve:[0,1,2]},
+    EGYPT: {me:[0],ml:[0,1],se:[0,1],sl:[0,1],ce:[0,1],cl:[0,1],pe:[9],pl:[9]},
+    BABYLON: {me:[0],ml:[0,1],se:[0,1],sl:[0,1],ce:[0,1],cl:[0,1],ve:[0,1,2]},
     TURKS: {ml:[0],se:[0,1,2],sl:[0,1,2],ce:[0,1],cl:[0,1],pe:[5],pl:[5],vl:[0,1,2],ve:[0,1,2]},
     ARMENIANS: {me:[0],ml:[0],se:[0,1],sl:[0,1],ce:[0],cl:[0,1],pe:[6],pl:[6],vl:[0,1,2]},
     GEORGIANS: {ml:[0],se:[0],sl:[0,1],ce:[0],cl:[0]},
@@ -80,17 +82,17 @@ export const PAINTED_CITY_SHEETS: Record<string, Record<string, number[]>> = {
     SICILIANS: {me:[0],ml:[0,1],se:[0,1],sl:[0,1],ce:[0],cl:[0],pe:[4],pl:[4],ve:[0,1,2]},
     FRANKS: {ml:[0,1],se:[0,1,2],sl:[0,1,2,3],ce:[0,1,2],cl:[0,1,2],pe:[2,5],pl:[2,5],vl:[0,1,2],ve:[0,1,2]},
     BRITONS: {ml:[0],se:[0,1],sl:[0,1,2],ce:[0,1,2],cl:[0,1,2],pe:[21],pl:[21],vl:[0,1,2],ve:[0,1,2]},
-    CELTS: {ml:[0],se:[0],sl:[0,1],ce:[0,1,2],cl:[0,1],pe:[1,4],pl:[1,4],vl:[0,1,2]},
+    CELTS: {me:[0],ml:[0],se:[0],sl:[0,1],ce:[0,1,2],cl:[0,1],pe:[1,4],pl:[1,4],vl:[0,1,2]},
     GERMANIC: {ml:[0,1],se:[0,1],sl:[0,1,2,3],ce:[0,1,2],cl:[0,1,2],vl:[0,1,2],ve:[0,1,2]},
     SAXONS: {ml:[0],se:[0],sl:[0,1],ce:[0,1],cl:[0],ve:[0,1,2]},
-    VIKINGS: {ml:[0],sl:[0,1],ce:[0,1],cl:[0,1],pe:[1],pl:[1]},
-    DANES: {ml:[0],sl:[0],ce:[0,1],cl:[0,1]},
+    VIKINGS: {ml:[0],se:[0],sl:[0,1],ce:[0,1],cl:[0,1],pe:[1],pl:[1]},
+    DANES: {me:[0],ml:[0],sl:[0],ce:[0,1],cl:[0,1]},
     VARANGIANS: {cl:[0]},
     SLAVIC: {ml:[0,1],se:[0,1],sl:[0,1,2,3],ce:[0,1,2],cl:[0,1,2,3],pe:[1,8],pl:[1,8],vl:[0,1,2],ve:[0,1,2]},
     POLES: {ml:[0],se:[0],sl:[0,1],ce:[0,1],cl:[0,1],pe:[0],pl:[0]},
     LITHUANIANS: {se:[0],sl:[0,1],ce:[0,1],cl:[0,1],ve:[0,1,2],vl:[0,1,2]},
-    BOHEMIANS: {ml:[0],se:[0],sl:[0,1],ce:[0,1],cl:[0,1],vl:[0,1,2]},
-    BURGUNDIANS: {ml:[0],se:[0,1],sl:[0,1],ce:[0,1],cl:[0],pe:[1,6],pl:[1,6],vl:[0,1,2]},
+    BOHEMIANS: {me:[0],ml:[0],se:[0],sl:[0,1],ce:[0,1],cl:[0,1],vl:[0,1,2]},
+    BURGUNDIANS: {me:[0],ml:[0],se:[0,1],sl:[0,1],ce:[0,1],cl:[0],pe:[1,6],pl:[1,6],vl:[0,1,2]},
     BULGARIANS: {se:[0],sl:[0,1],ce:[0],cl:[0,1],pe:[8,13],pl:[8,13],ve:[0,1,2],vl:[0,1,2]},
     MAGYAR: {ml:[0],se:[0,1],sl:[0,1,2],ce:[0,1],cl:[0,1],vl:[0,1,2],ve:[0,1,2]},
     HUNS: {cl:[0]},

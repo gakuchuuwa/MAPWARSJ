@@ -2,19 +2,19 @@
  * RecruitmentSystem — 战略地图募兵与军团组建
  *
  * 1. 开局首发（runInitialSpawn）：
- *    按 67 文化（buildingStyle）均衡抽选，每个文化最多出 1 支（文化内兵多/名将优先），
+ *    按 69 文化（buildingStyle）均衡抽选，每个文化最多出 1 支（文化内兵多/名将优先），
  *    随机抽满 MAX_ACTIVE_LEGIONS（默认 24 支），错峰生成并集结待命后全军拔营。
  * 2. 每季（15 游戏秒 = 1 季度）：
- *    - 据点驻军增长（大城 200 / 中城 150 / 小城 100 / 城寨 60 / 关隘 50）；
+ *    - 据点驻军增长（乱斗见 growMeleeGarrisons，其余模式见 recruitSeasonGarrison）；
  *    - 组建军团（每季最多 MAX_LEGIONS_SPAWN_PER_SEASON 支，总上限 MAX_ACTIVE_LEGIONS）：
  *      ① 同屏保底：镜头内活跃军团 < 2 支时，优先在屏幕内敌方合格据点组建 1 支；
- *      ② 67 文化均衡轮转：优先从当前场上活跃军团数最少的文化（0 支优先）中随机抽选文化，
+ *      ② 69 文化均衡轮转：优先从当前场上活跃军团数最少的文化（0 支优先）中随机抽选文化，
  *        再在该文化内挑兵最多（同兵力名将优先）的据点组建军团，保证据点少的文化也有同等出兵机会。
  */
 import { CityManager } from '../core/CityManager';
 import { LegionManager } from '../core/LegionManager';
 import { GameConfig } from '../config/GameConfig';
-import { CITY_CONFIG, clampCityTroops } from '../config/CityConfig';
+import { CITY_CONFIG, clampCityTroops, getCityMaxTroops } from '../config/CityConfig';
 import { roadRegistry } from '../roads/RoadRegistry';
 import { GameTime } from '../core/GameTime';
 import { PerformanceMonitor } from '../debug/PerformanceMonitor';
@@ -33,6 +33,12 @@ import { resolveCityBase16Style } from '../systems/cityDeStyle';
 import { FACTION_COMPOSITIONS } from '../data/FactionCompositions';
 import { getCultureLegionName } from '../types/CultureFormations';
 import { getGeneralCulture } from '../data/GeneralCulture';
+import { isBlankRebelFaction } from '../data/RebelFaction';
+import { isMeleeWorld, meleeCapitalOf, meleeGarrisonTarget, meleeTraitCulture } from '../events/meleeRandomOwners';
+import { musterMeleeCorps } from '../legion/MeleeCorps';
+
+/** 乱斗：一座城一季最多收到自己兵力上限的这么多，免得大势力的前线每季都补满 */
+const MELEE_INTAKE_RATIO = 0.1;
 
 type RecruitmentCity = ReturnType<CityManager['getCities']>[number];
 type SpawnCandidate = {
@@ -154,7 +160,8 @@ export class RecruitmentSystem {
     private runSeasonTick(): void {
         const t0 = performance.now();
         const cities = this.cityManager.getCities();
-        this.recruitSeasonGarrison(cities);
+        if (isMeleeWorld()) this.growMeleeGarrisons(cities);
+        else this.recruitSeasonGarrison(cities);
         this.legionManager.syncCitySpawnTierConsumption();
         if (!this.isLegionSpawnPaused()) {
             this.trySpawnLegions(cities);
@@ -164,7 +171,62 @@ export class RecruitmentSystem {
     }
 
     /**
-     * 每季：按据点等级补驻军（大200 / 中150 / 小100 / 寨60 / 关50），产出全进城防。
+     * 乱斗每季增兵：一家势力路上连成一片的据点算一块地盘，各据点按人口出兵，合成一池，首都和边境对半分，再补内地。
+     *   · 出兵：大 2000 / 中 1500 / 小 1000 / 寨 400 / 关 200（八个沃野文化 ×1.25；阿兹特克势力占着的外族据点 ×1.5）；
+     *   · 分兵：一半先给首都，一半先给边境（缺得最多的在前），哪边满了全给另一边，都满了才轮到内地；
+     *     一座城一季最多收上限的一成；都满了，多出来的不存；首都不在这块地盘里就全给边境；
+     *   · 地盘断开的各用各的兵；攻城中的城被围住，不出兵、不收兵，兵也不能从它那里过。
+     * 🔴 [2026-12-27 主人「增兵以整个势力为一个士兵池，优先安排到边境据点」「首都是不是也应该吞兵」]
+     */
+    private growMeleeGarrisons(cities: ReturnType<CityManager['getCities']>): void {
+        const byId = new Map(cities.map((c) => [c.id, c] as const));
+        const seen = new Set<string>();
+        const usable = (c: RecruitmentCity): boolean => !!CITY_CONFIG[c.type] && !!c.factionId
+            && !isBlankRebelFaction(c.factionId) && !this.isCityGarrisonCommitted(c.id);
+        for (const start of cities) {
+            if (seen.has(start.id) || !usable(start)) continue;
+            seen.add(start.id);
+            const block = [start];
+            const needy: Array<{ city: RecruitmentCity; border: boolean; room: number; gap: number }> = [];
+            const capitalId = meleeCapitalOf(start.factionId);
+            const tribute = meleeTraitCulture(start.factionId) === 'AMERICA' ? GameConfig.CULTURE_COMBAT.MELEE_TRAITS.AMERICA.tribute : 1;
+            let pool = 0;
+            for (let i = 0; i < block.length; i++) {
+                const city = block[i];
+                let border = false;
+                for (const id of this.neighborCityIds(city.id, byId)) {
+                    const next = byId.get(id)!;
+                    if (next.factionId !== city.factionId) { border = true; continue; }
+                    if (seen.has(id) || !usable(next)) continue;
+                    seen.add(id);
+                    block.push(next);
+                }
+                const culture = this.getCityCulture67(city);
+                pool += Math.floor(CITY_CONFIG[city.type].meleeRecruitPerSeason
+                    * (GameConfig.CULTURE_COMBAT.RECRUIT_TABLE[culture] ?? 1) * (culture === 'AMERICA' ? 1 : tribute));
+                const gap = meleeGarrisonTarget(city, border) - (city.troops || 0);
+                if (gap > 0) needy.push({ city, border, gap, room: Math.min(gap, Math.floor(getCityMaxTroops(city.type, city.buildingStyle) * MELEE_INTAKE_RATIO)) });
+            }
+            needy.sort((x, y) => y.gap - x.gap);
+            const send = (to: (typeof needy)[number], most: number): void => {
+                const sent = Math.min(pool, most, to.room);
+                if (sent <= 0) return;
+                to.city.troops = (to.city.troops || 0) + sent;
+                to.room -= sent;
+                pool -= sent;
+                this.pendingLabelCityIds.add(to.city.id);
+            };
+            const capital = needy.find((x) => x.city.id === capitalId);
+            const rest = needy.filter((x) => x !== capital);
+            if (capital) send(capital, Math.ceil(pool / 2));
+            for (const x of rest) if (x.border) send(x, pool);
+            if (capital) send(capital, pool);
+            for (const x of rest) if (!x.border) send(x, pool);
+        }
+    }
+
+    /**
+     * 乱斗以外每季：按据点等级补驻军（大200 / 中150 / 小100 / 寨60 / 关50），产出全进城防。
      * 边境城 × BORDER_RECRUIT_MULT；内地城够基础治安兵后 × INTERIOR_RECRUIT_MULT。
      */
     private recruitSeasonGarrison(cities: ReturnType<CityManager['getCities']>): void {
@@ -204,8 +266,8 @@ export class RecruitmentSystem {
 
     private adjacentCityCache = new Map<string, string[]>();
 
-    /** 边境城：路网直连（战场节点穿过去）的据点里有别家势力（含叛军/无主）的城 */
-    private isBorderCity(cityId: string, factionId: string, factionOf: Map<string, string>): boolean {
+    /** 路网直连的据点（战场节点穿过去） */
+    private neighborCityIds(cityId: string, known: { has(id: string): boolean }): readonly string[] {
         let neighbors = this.adjacentCityCache.get(cityId);
         if (!neighbors) {
             neighbors = [];
@@ -216,12 +278,18 @@ export class RecruitmentSystem {
                 for (const n of roadRegistry.getConnectedCities(cur)) {
                     if (seen.has(n)) continue;
                     seen.add(n);
-                    if (!factionOf.has(n)) queue.push(n);
+                    if (!known.has(n)) queue.push(n);
                     else neighbors.push(n);
                 }
             }
             this.adjacentCityCache.set(cityId, neighbors);
         }
+        return neighbors;
+    }
+
+    /** 边境城：直连的据点里有别家势力（含叛军/无主）的城 */
+    private isBorderCity(cityId: string, factionId: string, factionOf: Map<string, string>): boolean {
+        const neighbors = this.neighborCityIds(cityId, factionOf);
         for (let i = 0; i < neighbors.length; i++) {
             if (factionOf.get(neighbors[i]) !== factionId) return true;
         }
@@ -336,7 +404,7 @@ export class RecruitmentSystem {
         return candidates;
     }
 
-    /** 统计当前场上活跃军团在 67 文化上的数量分布 */
+    /** 统计当前场上活跃军团在 69 文化上的数量分布 */
     private getActiveCulture67Counts(): Map<string, number> {
         const counts = new Map<string, number>();
         for (const army of this.legionManager.getArmies()) {
@@ -352,7 +420,7 @@ export class RecruitmentSystem {
     }
 
     /**
-     * 按 67 文化均衡挑选最多 count 支候选军团：
+     * 按 69 文化均衡挑选最多 count 支候选军团：
      * - 每個文化内部按兵多/名将排好序；
      * - 每一轮从「当前场上军团数最少」的文化集合中随机抽 1 个文化，取该文化的头号候选城，并将该文化计数 +1；
      * - 如此循环直到挑满 count 支或无候选为止。
@@ -403,7 +471,7 @@ export class RecruitmentSystem {
     }
 
     /**
-     * 开局第一轮出兵：按 67 文化均衡随机抽选，每个文化最多 1 支，凑满 MAX_ACTIVE_LEGIONS（默认 24 支）。
+     * 开局第一轮出兵：按 69 文化均衡随机抽选，每个文化最多 1 支，凑满 MAX_ACTIVE_LEGIONS（默认 24 支）。
      */
     private buildInitialSpawnPlan(cities: RecruitmentCity[]): SpawnCandidate[] {
         const candidates = this.collectSpawnCandidates(cities);
@@ -413,7 +481,7 @@ export class RecruitmentSystem {
     }
 
     /**
-     * 季度出兵计划：优先从场上还没有军团（或军团最少）的 67 文化中抽选。
+     * 季度出兵计划：优先从场上还没有军团（或军团最少）的 69 文化中抽选。
      */
     private buildSpawnPlan(cities: RecruitmentCity[], count: number): SpawnCandidate[] {
         const candidates = this.collectSpawnCandidates(cities);
@@ -453,6 +521,7 @@ export class RecruitmentSystem {
             this.legionManager.removeArmy(newLegion);
             return null;
         }
+        musterMeleeCorps(newLegion, city, this.legionManager.getActiveGeneralIds());
         city.troops = (city.troops || 0) - newLegion.getTroops();
 
         this.queueCityLabel(city.id);
@@ -477,7 +546,7 @@ export class RecruitmentSystem {
     /**
      * 季度出兵逻辑（每季最多 MAX_LEGIONS_SPAWN_PER_SEASON 支，默认 2 支）：
      *   1. 同屏保底：跟随镜头内活跃军团 < 2 支时，第 1 支优先在同屏敌方据点组建（保证屏幕内有对手）；
-     *   2. 剩余名额走全图 67 文化均衡轮转（优先场上 0 军团的文化）。
+     *   2. 剩余名额走全图 69 文化均衡轮转（优先场上 0 军团的文化）。
      */
     private trySpawnLegions(cities: ReturnType<CityManager['getCities']>): void {
         const maxLegions = GameConfig.LEGION.MAX_ACTIVE_LEGIONS;

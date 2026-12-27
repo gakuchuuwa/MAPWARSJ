@@ -12,6 +12,7 @@ import type { RoadSegmentsMessage } from './PaintedTerrain';
 import { buildPaintedRoadSegments } from './paintedRoads';
 import { displaySeasonBlend, type SeasonBlend } from './seasonBlend';
 import { VECTOR_ROAD_DATA } from '../data/VectorRoadData';
+import { getGameMode } from '../data/generalOnStage';
 
 // 转换 HistoricalRegion 为 Worker 友好结构(扁平化, 默认值)
 const REGIONS_FOR_WORKER: HillshadeRegion[] = HISTORICAL_REGIONS.map(r => ({
@@ -929,20 +930,27 @@ export class HillshadeLayer extends L.GridLayer {
         this.redraw();
     }
 
-    /** 当前游戏年份归到 200 年一档（开垦数据只有前 1000、1000、1500 三个时间点，中间线性变化，再细看不出差别） */
+    /** 当前游戏年份归到 200 年一档（乱斗模式与编辑器不搞年代限定，固定取 9999 使全据点田野绿洲与开垦全开） */
     private gameForestYear(): number | null {
-        const y = (window as any).game?.timeSystem?.getYear?.();
+        const g = (window as any).game;
+        if (!g) return null;
+        if (getGameMode() === 'melee' || g.cityManager?.getIsEditorMode?.() === true) return 9999;
+        const y = g.timeSystem?.getYear?.();
         return typeof y === 'number' && Number.isFinite(y) ? Math.max(-1000, Math.min(1500, Math.round(y / 200) * 200)) : null;
     }
 
-    /** 年份换档并稳定 2.5 秒后，屏上瓦片在原画布上重算：旧画面一直留到新的算好 */
+    /** 年份换档并稳定 2.5 秒后（切入/切出乱斗与编辑器立即），屏上瓦片在原画布上重算：旧画面一直留到新的算好 */
     private syncForestYear(): void {
         if (!this.paintedTerrain) return;
         const year = this.gameForestYear();
         if (year === null || year === this.forestYear) { this.forestYearDriftSince = 0; return; }
-        const now = performance.now();
-        if (this.forestYearDriftSince === 0) { this.forestYearDriftSince = now; return; }
-        if (now - this.forestYearDriftSince < 2500 || this._map?.getContainer()?.style?.visibility === 'hidden') return;
+        const immediate = year === 9999 || this.forestYear === 9999;
+        if (!immediate) {
+            const now = performance.now();
+            if (this.forestYearDriftSince === 0) { this.forestYearDriftSince = now; return; }
+            if (now - this.forestYearDriftSince < 2500) return;
+        }
+        if (this._map?.getContainer()?.style?.visibility === 'hidden') return;
         this.forestYearDriftSince = 0;
         this.forestYear = year;
         const tilesObj = (this as any)._tiles as Record<string, { el?: HTMLCanvasElement; coords?: L.Coords }> | undefined;
@@ -951,7 +959,9 @@ export class HillshadeLayer extends L.GridLayer {
             const ctx = el?.isConnected ? el.getContext('2d') : null;
             if (!el || !ctx || !coords || !this.isReliefTile(coords.z)) continue;
             const bounds = tileBoundsFromCoords(coords.z, coords.x, coords.y), valley = this.isValleyTile(coords.z, bounds);
-            this.dispatchTile(coords, this.getTileSize(), bounds, ctx, el, () => { }, this.tileCacheKey(coords.z, coords.x, coords.y, true, valley), true, valley, 0);
+            const key = this.tileCacheKey(coords.z, coords.x, coords.y, true, valley);
+            (el as any).__hsCacheKey = key;
+            this.dispatchTile(coords, this.getTileSize(), bounds, ctx, el, () => { }, key, true, valley, 0);
         }
     }
 

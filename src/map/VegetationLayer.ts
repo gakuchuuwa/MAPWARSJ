@@ -13,7 +13,7 @@ import {
     queryStrategicForestBiome,
 } from './StrategicForestMask';
 import { loadLandUseMask } from './LandUseMask';
-import { FOREST_COVER_THRESHOLD, forestCoverAt, forestPotentialAt, treeLineAt } from '../world/environment/forestModel';
+import { FOREST_COVER_THRESHOLD, forestCoverAt, forestPotentialAt, isForestSteppeAt, treeLineAt } from '../world/environment/forestModel';
 import { envZoneAt } from '../world/environment/envZones';
 import { plantTreeAt } from '../world/environment/plantCatalog';
 import { seasonalDeTree } from '../ui/scene13/Scene13DeTrees';
@@ -21,6 +21,7 @@ import { localSeasonAtLat } from '../world/environment/seasonalGround';
 import { VECTOR_ROAD_DATA } from '../data/VectorRoadData';
 import { getStrategicRiverFeatures } from './StrategicRiverProximity';
 import { STRATEGIC_TREE_SCALE } from './strategicSpriteScale';
+import { getGameMode } from '../data/generalOnStage';
 
 const PANE = 'vegetationPane';
 const SAMPLE_ZOOM = 9;
@@ -277,7 +278,7 @@ const RESOLVE_FOREST_BIOMES = new Set([1, 2, 3, 4, 5, 6, 12, 14]);
 
 /** 丝路绿洲、西域/河西、中亚河中、波斯、两河、尼罗河与马格里布绿洲据点建筑风格 */
 const OASIS_STYLES = new Set([
-    'WESTERN', 'CENTRAL_ASIA', 'SASANIAN', 'PERSIAN', 'ORIE', 'BERBER',
+    'WESTERN', 'CENTRAL_ASIA', 'SASANIAN', 'PERSIAN', 'ORIE', 'EGYPT', 'BABYLON', 'BERBER',
 ]);
 
 /**
@@ -525,8 +526,10 @@ function forestClusterWeight(
     return baseWeight * clusterFactor;
 }
 
-function currentGameYear(): number {
-    const y = (window as any).game?.timeSystem?.getYear?.();
+function currentGameYear(): number | null {
+    const g = (window as any).game;
+    if (getGameMode() === 'melee' || g?.cityManager?.getIsEditorMode?.() === true) return null;
+    const y = g?.timeSystem?.getYear?.();
     return typeof y === 'number' && Number.isFinite(y) ? y : 0;
 }
 
@@ -684,7 +687,7 @@ export class VegetationLayer {
 
     private terrainReadyTimer: number | null = null;
     private ctxBounds: L.LatLngBounds | null = null;
-    private ctxYear = Number.NaN;
+    private ctxYear: number | null = Number.NaN;
     private ctxEpoch = -1;
     private cachedVisibleCities: Array<{ lat: number; lng: number; wx: number; wy: number; isForestHunting: boolean; isOasisCity: boolean }> = [];
     private cachedRoadBuckets = new Map<string, Array<[number, number, number, number]>>();
@@ -869,9 +872,10 @@ export class VegetationLayer {
             if (this.isCoveredByTactical()) return;
             if (this.paintDeferred) this.paint();
             const gameSeason = currentGameSeason();
-            if (this.sampledGameSeason !== gameSeason) {
+            const unlimitedYear = currentGameYear() === null;
+            if (this.sampledGameSeason !== gameSeason || this.sampledUnlimitedYear !== unlimitedYear) {
                 this.lastRenderKey = '';
-                this.render(); // 换季立即同步重绘
+                this.render(); // 换季或切换乱斗年代闸门立即同步重绘
                 return;
             }
             if (seasonBlend() > 0 && !isRafActive) {
@@ -883,6 +887,7 @@ export class VegetationLayer {
     private seasonTimer: number | null = null;
     private rafId: number | null = null;
     private sampledGameSeason = -1;
+    private sampledUnlimitedYear: boolean | null = null;
     private paintDeferred = false;
     /** 最近一次镜头 move 的时刻；换季渐变据此判断是否已停稳 */
     private lastCameraMoveAt = 0;
@@ -1146,9 +1151,10 @@ export class VegetationLayer {
         const season = currentTreeSeason();
         const nextSeason = nextTreeSeason(season);
 
-        const key = `${zoom}|${xMin}|${xMax}|${yMin}|${yMax}|${gameSeason}`;
+        const key = `${zoom}|${xMin}|${xMax}|${yMin}|${yMax}|${gameSeason}|${gameYear === null ? 'all' : 'hist'}`;
         if (key === this.lastRenderKey) return;
         this.lastRenderKey = key;
+        this.sampledUnlimitedYear = gameYear === null;
         this.lastRenderAt = performance.now();
         if (this.retryTimer !== null) {
             window.clearTimeout(this.retryTimer);
@@ -1221,10 +1227,12 @@ export class VegetationLayer {
             for (const feat of VECTOR_ROAD_DATA.features) {
                 const coords = feat.geometry?.coordinates;
                 if (!coords || coords.length < 2) continue;
-                const sy = feat.properties?.startYear;
-                const ey = feat.properties?.endYear;
-                if (sy !== undefined && gameYear < sy) continue;
-                if (ey !== undefined && gameYear > ey) continue;
+                if (gameYear !== null) {
+                    const sy = feat.properties?.startYear;
+                    const ey = feat.properties?.endYear;
+                    if (sy !== undefined && gameYear < sy) continue;
+                    if (ey !== undefined && gameYear > ey) continue;
+                }
                 let prevWpt: { x: number; y: number } | null = null;
                 let prevIn = false;
                 for (let k = 0; k < coords.length; k++) {
@@ -1405,7 +1413,7 @@ export class VegetationLayer {
                 const py = gy + TREE_GRID_STEP * 0.5 + (hash(gx, gy, 12) - 0.5) * (TREE_GRID_STEP * 0.65);
                 const ptLatLng = this.map.unproject([px, py], SAMPLE_ZOOM);
                 if (ptLatLng.lat < -58 || ptLatLng.lat > 75) return;
-                if (this.paintedForest && (forestPotentialAt(ptLatLng.lat, ptLatLng.lng) ?? 0) > 0.3) return;
+                if (this.paintedForest && ((forestPotentialAt(ptLatLng.lat, ptLatLng.lng) ?? 0) > 0.3 || isForestSteppeAt(ptLatLng.lat, ptLatLng.lng))) return;
 
                 // 据点避让统一在 SAMPLE_ZOOM 世界像素坐标系下计算，彻底杜绝因平移/缩放亚像素取整导致的城周树木闪现
                 if (isWithinCityClearance(px, py, 34, CITY_CLEAR_PX)) return;
@@ -1479,7 +1487,7 @@ export class VegetationLayer {
                     tile,
                     canopyDensity,
                     noiseVal,
-                    forestCoverAt(ptLatLng.lat, ptLatLng.lng, gameYear, elev),
+                    forestCoverAt(ptLatLng.lat, ptLatLng.lng, gameYear ?? 9999, elev),
                     elev,
                 );
 

@@ -773,7 +773,7 @@ export function autoInsertStockadePosts(pieces: StockadeRingPiece[]): StockadeRi
  *  - FENCE（木栏篱笆）：中美 (MESO) / 安第斯 (ANDE) / 非洲 (AFRI) / 东南亚 (SEAS)
  *
  * 🔴 [2026-10-18 主人令「这四种安排给 66 个建筑风格，不要分给 16 个。要符合真实的地理和历史。」]
- *     **真正生效的是下面 `STOCKADE_FENCE_OPTIONS`（67 文化候选表，按年代、当地木料挑）**；
+ *     **真正生效的是下面 `STOCKADE_FENCE_OPTIONS`（69 文化候选表，按年代、当地木料挑）**；
  *     本 16 母体表只留作**兜底**（调用方拿不到二/三级风格时，如战场 `bf_*`、评估页未选分支）。
  */
 export const STYLE_TO_STOCKADE_FENCE: Record<string, StockadeFenceKey> = {
@@ -811,7 +811,7 @@ export const STYLE_TO_STOCKADE_FENCE: Record<string, StockadeFenceKey> = {
  *   · FENCE    木栏：矮木桩加横杆的栏栅 —— 木料细小，草原、干旱、牧区。
  * 植被（timberAvailabilityAt）：林区 ≥0.35 用 粗桩/尖桩/横木；疏林 四种都行；旷野 <0.12 只用 横木/木栏，
  *   标 open 的选项在旷野也可用（帝国调运木料的粗桩；萨赫勒稀树草原的密桩）。
- * from/to＝该选项可用的年份（含）。依据逐行写在后面；定稿见 claudedocs/城寨栅栏_67文化对照表.md。
+ * from/to＝该选项可用的年份（含）。依据逐行写在后面；定稿见 claudedocs/城寨栅栏_67文化对照表.md（埃及、巴比伦 2026-12-27 后加，只写在本表）。
  */
 export interface StockadeFenceOption { key: StockadeFenceKey; from?: number; to?: number; open?: true }
 const H = (o: Omit<StockadeFenceOption, 'key'> = {}): StockadeFenceOption => ({ key: 'HARDWOOD', ...o });
@@ -849,6 +849,8 @@ export const STOCKADE_FENCE_OPTIONS: Record<string, readonly StockadeFenceOption
     SASANIAN: [H({ open: true }), A()], // 帝国驻军木栅；旷野石基泥砖
     TURKS: [H({ open: true }), D()],    // palanka 木桩夹土堡，巴尔干林区
     ORIE: [A(), H({ open: true })],     // 新亚述营地（ušmannu）浮雕：墙体嵌木梁、上立塔楼，方形或圆形
+    EGYPT: [A(), F()],                  // 卡迭石之战浮雕：营地以盾牌围栏；缺大木，泥砖矮墙加木栏
+    BABYLON: [A(), H({ open: true })],  // 同上，亚述、巴比伦军营浮雕
     ARMENIANS: [D(), A()],              // 高加索山林；石作传统
     GEORGIANS: [D(), A()],
     // ── 地中海与欧洲 ──
@@ -929,7 +931,7 @@ export function pickStockadeFenceKey(
     return ok[Math.min(ok.length - 1, i)].key;
 }
 
-/** 取某建筑风格的城寨栅栏材质：先查 67 文化候选表（给 ctx 按年代植被挑，不给取首选），再退回 16 母体表（兜底）。 */
+/** 取某建筑风格的城寨栅栏材质：先查 69 文化候选表（给 ctx 按年代植被挑，不给取首选），再退回 16 母体表（兜底）。 */
 export function getStockadeFenceKeyByStyle(
     style: string | undefined | null,
     ctx?: Parameters<typeof pickStockadeFenceKey>[1],
@@ -983,6 +985,8 @@ const SMALL_CITY_PALISADE_BY_STYLE: Record<string, 'HARDWOOD' | 'DARK' | 'ARCHAI
     WESTERN: 'ARCHAIC',
     TIBET: 'HARDWOOD',
     ORIE: 'HARDWOOD',
+    EGYPT: 'HARDWOOD',
+    BABYLON: 'HARDWOOD',
     ETHIOPIANS: 'HARDWOOD',
     BERBER: 'HARDWOOD',
     AFRICA: 'HARDWOOD',
@@ -994,7 +998,7 @@ const SMALL_CITY_PALISADE_BY_STYLE: Record<string, 'HARDWOOD' | 'DARK' | 'ARCHAI
     MALAY: 'HARDWOOD',
 };
 
-/** 取非石墙小城的木栅材质（按 67 文化分配 HARDWOOD / DARK / ARCHAIC 三套木栅） */
+/** 取非石墙小城的木栅材质（按 69 文化分配 HARDWOOD / DARK / ARCHAIC 三套木栅） */
 export function getSmallCityPalisadeKeyByStyle(style: string | undefined | null): 'HARDWOOD' | 'DARK' | 'ARCHAIC' {
     if (style && SMALL_CITY_PALISADE_BY_STYLE[style]) return SMALL_CITY_PALISADE_BY_STYLE[style];
     const k = getStockadeFenceKeyByStyle(style);
@@ -1439,7 +1443,7 @@ export function resolveTacticalWallSetup(
                 wallPost: `${buildingStyle}_WALL_POST`,
             };
         }
-        // 非石墙小城：按 67 文化分配三套木栅（HARDWOOD / DARK / ARCHAIC）
+        // 非石墙小城：按 69 文化分配三套木栅（HARDWOOD / DARK / ARCHAIC）
         const palKey = getSmallCityPalisadeKeyByStyle(rawBuildingStyle || buildingStyle);
         if (palKey === 'DARK') {
             return {

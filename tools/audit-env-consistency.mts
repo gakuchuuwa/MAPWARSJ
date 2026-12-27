@@ -93,7 +93,7 @@ FM.setStrategicForestMaskData(new Uint8ClampedArray(mask.data), mask.info.width,
 const LU = await mod('src/map/LandUseMask.ts');
 const lu = await sharp(path.join(ROOT, 'public/world/land-use-hyde.png')).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
 LU.setLandUseMaskData(new Uint8ClampedArray(lu.data), lu.info.width, lu.info.height);
-const { forestCoverAt, forestPotentialAt, tacticalTreeKeepRatio, FOREST_COVER_THRESHOLD } = await mod('src/world/environment/forestModel.ts');
+const { forestCoverAt, forestPotentialAt, woodlandBiomeAt, tacticalTreeKeepRatio, FOREST_COVER_THRESHOLD } = await mod('src/world/environment/forestModel.ts');
 const yearAt = process.argv.indexOf('--year');
 const AUDIT_YEAR = yearAt > 0 ? Number(process.argv[yearAt + 1]) : 1000;
 function maskAt(lat: number, lng: number): { biome: number; canopy: number } {
@@ -163,10 +163,10 @@ for (const c of CITIES_V2 as any[]) {
             : null;
 
     // 与民生层 resolveCityGeo 同一取法：中心加 0.2°/0.4° 两圈取最大潜在森林度；山地按海拔近似（无 --dem 时当无山）
-    let potMax = forestPotentialAt(lat, lng) ?? 0;
+    let potMax = woodlandBiomeAt(lat, lng) ?? 0;
     for (const r of [0.2, 0.4]) for (let k = 0; k < 8; k++) {
         const ang = (k / 8) * Math.PI * 2;
-        potMax = Math.max(potMax, forestPotentialAt(lat + Math.sin(ang) * r * 0.85, lng + Math.cos(ang) * r) ?? 0);
+        potMax = Math.max(potMax, woodlandBiomeAt(lat + Math.sin(ang) * r * 0.85, lng + Math.cos(ang) * r) ?? 0);
     }
     const geo = buildLivelihoodGeo(lat, lng, elev !== null && elev >= 600, potMax >= 0.5);
     const cands = livelihoodCandidates(style, geo, lat, lng) as { cat: string; w: number }[];

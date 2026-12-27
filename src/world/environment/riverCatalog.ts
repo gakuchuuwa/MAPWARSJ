@@ -30,9 +30,11 @@ const CANAL_NAMES = Object.keys(CANAL_YEARS);
 
 export function canalIndex(name: string): number { return CANAL_NAMES.indexOf(name) + 1; }
 
-/** 该年通水的运河位集；换年时位集没变就不必重画 */
-export function openCanalBits(year: number): number {
+/** 该年通水的运河位集（null＝不搞年代限定，全部运河通水）；换年时位集没变就不必重画 */
+export function openCanalBits(year: number | null): number {
     let bits = 0;
-    CANAL_NAMES.forEach((name, i) => { if (CANAL_YEARS[name].some(([a, b]) => year >= a && year <= b)) bits |= 1 << (i + 1); });
+    CANAL_NAMES.forEach((name, i) => {
+        if (year === null || CANAL_YEARS[name].some(([a, b]) => year >= a && year <= b)) bits |= 1 << (i + 1);
+    });
     return bits;
 }

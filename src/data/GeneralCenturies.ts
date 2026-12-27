@@ -1375,7 +1375,7 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'yilisi_yifeituosi':                 -8,    // 伊菲托斯 · yilisi · 古希腊伊利斯国王恢复奥运会（公元前776年）
     'kushi_amanilunnasi':                -1,    // 阿玛尼伦纳斯 · kushi · 库施独眼女王击退罗马军（约公元前24年）
     'jiaye_punafamo':                    7,     // 普那伐摩 · jiaye · 摩揭陀国王护持菩提伽耶（7世纪初）
-    'disidelusi_disidelusi':             2,     // 蒂斯德鲁斯督造 · disidelusi · 罗马阿非利加行省竞技场督造官（2世纪）
+    'disidelusi_disidelusi':             2,     // 罗马帝国武将 · disidelusi · 罗马阿非利加行省竞技场督造官（2世纪）
     'yisatisi_yisatisi':                 -6,    // 伊萨提斯 · yisatisi · 古波斯行省总督（前6世纪）
     'yisatisi_falukezhade':              7,     // 法鲁克扎德 · yisatisi · 萨珊波斯末期将领（7世纪中叶）
     'keernuwaye_geladelong':             5,     // 格拉德隆 · keernuwaye · 凯尔特布列塔尼科努瓦耶国王（5世纪）
@@ -1401,6 +1401,22 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'old_saxons_hessi': 8,  // 赫西
     'wende_heinrich_loewe': 12,              // 狮子亨利 · wende · 不伦瑞克
     'gen_cuauhtemoc':                    16,    // 库奥特莫克 · aztec · 阿兹特克抵抗西班牙末代君主（1520-1521成名）
+    'maya_balaj_chan_kawiil': 7,   // 巴拉吉坎卡维尔 · maya
+    'xibanya_don_juan': 16,   // 唐胡安 · xibanya
+    'genji_yoshinaka': 12,   // 木曾义仲 · genji
+    'luosi_mstislav_bold': 13,   // 勇者姆斯季斯拉夫 · luosi
+    'putaoya_vasco_da_gama': 16,   // 达伽马 · putaoya
+    'nuowei_leif': 11,   // 莱夫埃里克松 · nuowei
+    'nuowei_karlsefni': 11,   // 卡尔塞夫尼 · nuowei
+    'falanji_robert_i': 10,   // 纽斯特里亚的罗贝尔 · falanji
+    'yinggelan_stephen': 12,   // 布洛瓦的斯蒂芬 · yinggelan
+    'ruidian_bjorn': 9,   // 比约恩 · ruidian_si
+    'danmai_ragnar': 9,   // 拉格纳 · danmai
+    'weiershi_vortigern': 5,   // 沃蒂根 · subroman_britain
+    'baizanting_alexios_i': 11,   // 阿莱克修斯一世 · baizanting
+    'aztec_moctezuma_ii': 16,   // 蒙特祖玛二世 · aztec
+    'kong_d_ranqiu': -5,   // 冉求 · kong_d
+    'gengshi_liuyan': 1,   // 刘縯 · gengshi
     'gen_lautaro':                       16,    // 劳塔罗 · mapuche · 马普切抗西班牙反殖民统帅（1553年图卡佩尔战役）
     'gen_arariboia':                     16,    // 阿拉里博亚 · tupi · 图皮南巴部落酋长（16世纪）
     'gen_tibirica':                      16,    // 蒂巴里萨 · 巴西图皮尼金酋长（16世纪）
@@ -2656,6 +2672,7 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'hengshan_wuxian': 13,
     'khokhar_jasrat': 15,
     'suiones_king': 1,
+    'suiones_ongentheow': 6,  // 翁根特奥：乌鸦林之战约 510～515
     'chuguo_qingxiangwang': -3,
     'chuguo_fuchu': -3,
     'chuguo_longju': -3,

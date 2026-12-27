@@ -12,6 +12,7 @@ import { getGeneralProfile } from '../../data/GeneralSkills';
 import { EFFECT_TO_SIX_SET, TACTICAL_SKILL_ENTRIES_V1, THIRTY_SIX_BY_SET, type TacticalSixSet, getTacticalSkillEntry, thirtySixStratagemSetOf } from '../../data/TacticalSkillCatalog';
 import { HIST_LOSE_MULT, HIST_SIX_LOSE, HIST_SIX_WIN, HIST_WIN_MULT, RALLY_GAP_SEC, RALLY_RATIO } from '../../naval/NavalBattleSim';
 import { AIM_JITTER, FADE_IN, FLAG_EVERY, MELEE_QUIET_SEC, faceAngleDeg } from './Scene13CombatMath';
+import { TAC_MAP_HALF_H, TAC_MAP_HALF_W } from './Scene13GroundLayerGL';
 import { SIX_FIRE_SEC, SIX_VFX_SEC, baizhanArrowTiming, type Scene13SkillVfxPoint } from './Scene13SkillVfx';
 import { type Scene13WarInit, type WarMan, shapeMan } from './Scene13Types';
 import { marchDepthSpacingOf, marchSpacingOf } from './Scene13UnitTables';
@@ -159,7 +160,7 @@ export function initScene13SkillSystem(this: Scene13WarLayer, init: Scene13WarIn
     // ⚠️ 不能再用 isScriptPeriod()：剧本模式 11-12 已删、它恒 false ⇒ 原「剧本期」倾斜一直没生效。
     //    🔴 [2026-11-19 主人令「请和历史模式同步」] 改按「本场有史实胜方」判，不再看 gameMode：
     //    即时战斗（?quickbattle=1）的经典战与历史模式用同一套倾斜（六计效果倍率 + 绝地反击；充槽 1:1）。
-    //    随机/自由战斗、乱斗、平局没有史实胜方（historicalWinnerSide = null），照旧不倾斜。
+    //    晋级赛、乱斗、平局没有史实胜方（historicalWinnerSide = null），照旧不倾斜。
     this.historyTilt = this.historicalWinnerSide !== null;
     if (this.historyTilt && this.historicalWinnerSide !== null) {
         const w = this.historicalWinnerSide, l: 0 | 1 = w === 0 ? 1 : 0;
@@ -170,12 +171,6 @@ export function initScene13SkillSystem(this: Scene13WarLayer, init: Scene13WarIn
     }
     this.playerSixPanicMaxTimer = 0;
     this.skillKillQueue = [];
-    // 🔴 [2026-10-22] 小队模式没有武将：不集气、不放武将技
-    if (init.skirmish) {
-        this.sideGeneralId = [null, null];
-        this.skillRatePerSec[0] = 0;
-        this.skillRatePerSec[1] = 0;
-    }
 }
 
 /**
@@ -282,11 +277,11 @@ export function getScene13SkillState(this: Scene13WarLayer) {
         // 对方「刚放、我还没回应」的那一计（= 自动选计真正会去克的目标）；已回应过就不再算新招
         const oppNew = this.skillCastSeq[1 - f] > this.skillAnsweredSeq[f] ? this.lastCastSkill[1 - f] : null;
         return {
-            // 小队模式或无充能速率（不集气、不放武将技）不显示武将技栏
-            hasGeneral: !this.skirmish && this.skillRatePerSec[f] > 0,
+            // 无充能速率（不集气、不放武将技）不显示武将技栏
+            hasGeneral: this.skillRatePerSec[f] > 0,
             generalId: this.sideGeneralId[f],
-            /** 晋级赛本方已阵亡（主将队死光）的武将 */
-            fallen: this.tournament?.fallen[f] ?? [],
+            /** 本方已阵亡（主将队死光）的武将，晋级赛与乱斗接力才有 */
+            fallen: this.lineup?.fallen[f] ?? [],
             isFamous: this.sideIsFamous[f],
             // 🔴 [2026-11-03] 档位名走五级制（传奇/战略/战术/知名/存在），不再显示 T0–T4 代号
             eliteTier: this.sideEliteTier[f] !== null ? (getEliteTierDisplayName(this.sideEliteTier[f]!) || null) : null,
@@ -355,7 +350,7 @@ export function tickScene13Skills(this: Scene13WarLayer, dt: number, deploying: 
     if (this.rallyCd > 0) this.rallyCd = Math.max(0, this.rallyCd - dt);
     this.rallyCheckT -= dt;
     if (this.rallyCheckT <= 0 && this.rallyCd <= 0 && this.historyTilt && this.historicalWinnerSide !== null
-        && this.skillRatePerSec[this.historicalWinnerSide] > 0) {   // 小队模式不集气，也不反击
+        && this.skillRatePerSec[this.historicalWinnerSide] > 0) {
         this.rallyCheckT = 0.5;
         const live = this.getLiveTroops();
         const w = this.historicalWinnerSide;
@@ -675,6 +670,7 @@ export function spawnImmediateSkillReinforcements(this: Scene13WarLayer,
         }
         const man: WarMan = shapeMan({
             f: s.f, key: manKey, jx, jy,
+            tally: manKey === s.key ? s.tally : undefined,   // 换了兵种的不是这支军团的兵，不记它的战绩
             zid: this.manSeq++,
             x: spawnX, y: spawnY, tx: spawnX, ty: spawnY,
             hp: this.statsFor(manKey, s.f).hp,
@@ -1172,6 +1168,11 @@ export function stepSkillKills(this: Scene13WarLayer, dt: number): void {
         if (v.hp <= 0 || v.f !== k.f) continue;
         v.hp = 0;
         (v as WarMan & { forceCorpse?: boolean }).forceCorpse = true;   // 一律留尸体（见 pushCorpse）
+        if (this.battleLook && !this.isWaterAt(v.x, v.y)) {
+            const gx = v.x - (this.worldCX - TAC_MAP_HALF_W);
+            const gy = (v.y - this.elevationLiftAt(v.x, v.y)) - (this.worldCY - TAC_MAP_HALF_H);
+            this.scarGround.addArrow(gx, gy, Math.PI * 0.42 + ((v.zid % 7) - 3) * 0.06, true);
+        }
         // 计策折损不是任何单位砍死的，不计单位功（见 2026-10-22 查六计时修）
         this.onManKilled(v, null);
     }

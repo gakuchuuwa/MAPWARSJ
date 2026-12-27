@@ -1,0 +1,9 @@
+{
+  "name": "BABYLON_BLACKSMITH_AGE2",
+  "frames": 1,
+  "box_w": 313,
+  "box_h": 213,
+  "anchor_x": 145,
+  "anchor_y": 140,
+  "mod_source": "b_orie_blacksmith_age2.webp"
+}

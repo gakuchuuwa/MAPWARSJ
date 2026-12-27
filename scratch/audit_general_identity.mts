@@ -2,7 +2,7 @@
  * 全库人物唯一身份与防重体检（只读 AST 扫描，违规非 0 退出）：
  *  ① 全库 generalId 唯一（FactionGenerals.ts 全部条目 ＋ BattlefieldCharacters.ts 战场人物，禁同表或跨表重复）；
  *  ② 全库姓名唯一（精确同名 ＋ 去空白/中点/连字符/括号归一化同名，严格执行 AGENTS.md「全局不重名、同一人只一个 generalId」）；
- *  ③ 泛指后缀撞实名检出（「XX首领/主将/守将/统帅/头目」去后缀后不得与实名人物撞名）；
+ *  ③ 没有名字的武将统一叫「势力＋武将」，同势力几员同名不算重名（主人 2026-12-27）；
  *  ④ 专图立绘路径唯一绑定（非空 portrait 不得被多个 generalId 共用）；
  *  ⑤ 人物各分表源码内禁同键重复声明（防 TS 对象字面量后者静默覆盖前者）；
  *  ⑥ 已合并旧重复 ID 回归锁死（每对只许保留唯一存活身份）。
@@ -12,6 +12,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import ts from 'typescript';
+import { FACTIONS } from '../src/data/factions';
+import { isNamelessGeneralName, namelessGeneralName } from '../src/data/namelessGenerals';
 
 type PersonRow = {
     source: '武将' | '战场人物';
@@ -187,6 +189,8 @@ for (const r of rows) {
         console.log(`  ❌ 空姓名：${r.source} ${r.id} @ ${r.faction} (L${r.line})`);
         continue;
     }
+    // 没有名字的武将同势力都叫「势力＋武将」，不算重名
+    if (isNamelessGeneralName(norm)) continue;
     (byNormName.get(norm) ?? byNormName.set(norm, []).get(norm)!).push(r);
 }
 let dupNameCount = 0;
@@ -205,19 +209,18 @@ for (const [, list] of byNormName) {
 }
 if (!dupNameCount && !emptyNameCount) console.log('  ✅ 0 重名');
 
-// ③ 泛指后缀撞实名检出
-console.log('\n③ 泛指后缀（「XX首领/主将/守将/统帅/头目」）撞实名检出:');
+// ③ 没有名字的武将统一叫「势力＋武将」
+console.log('\n③ 没有名字的武将统一叫「势力＋武将」:');
+const factionNames = new Map<string, string>(FACTIONS.map((f) => [f.id, f.name]));
 let roleClashCount = 0;
 for (const r of rows) {
-    const norm = normalizePersonName(r.name);
-    const stripped = norm.replace(/(首领|主将|守将|统帅|头目)$/, '');
-    if (stripped === norm || stripped.length < 2) continue;
-    const clashes = (byNormName.get(stripped) ?? []).filter((x) => x.id !== r.id);
-    for (const c of clashes) {
-        roleClashCount++;
-        errors++;
-        console.log(`  ❌ ${r.source}「${r.name}」（${r.id}@${r.faction}）与 ${c.source}「${c.name}」（${c.id}@${c.faction}）实名/泛指重复`);
-    }
+    const titleOnly = /(首领|主将|守将|统帅|统领|头目|渠帅|豪帅)$/.test(r.name);
+    if (!titleOnly && !isNamelessGeneralName(r.name)) continue;
+    const want = namelessGeneralName(factionNames.get(r.faction) ?? r.faction);
+    if (r.name === want) continue;
+    roleClashCount++;
+    errors++;
+    console.log(`  ❌ ${r.source}「${r.name}」（${r.id}@${r.faction}·L${r.line}）应叫「${want}」`);
 }
 if (!roleClashCount) console.log('  ✅ 0 冲突');
 

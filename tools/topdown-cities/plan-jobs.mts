@@ -6,7 +6,9 @@
  * 据点增减、改文化、改城级、改路之后重跑本脚本，再跑 bake.mjs（只补缺的图）。
  */
 import { writeFileSync } from 'node:fs';
+import { GameConfig } from '../../src/config/GameConfig';
 import { CITIES_V2 } from '../../src/data/cities_v2';
+import { CITY_FOUNDED_YEAR } from '../../src/data/cityFoundedYears';
 import { CITY_TYPE_BY_ERA } from '../../src/data/cityTypeByEra';
 // @ts-ignore 画图脚本没有类型声明
 import { CULTURES } from './cultures.mjs';
@@ -31,7 +33,14 @@ const add = (cul: string, type: string, e: string, id: string) => type !== 'big_
 for (const c of CITIES_V2) {
     const cul = c.buildingStyle ?? ''; if (!CULTURES[cul]) { missing.add(`${c.id}:${cul}`); continue; }
     if (c.type === 'pass') { (axes[cul] ??= new Set()).add(looks[c.id] = passLook(c)); for (const e of 'el') add(cul, 'pass', e, c.id); continue; }
-    const turn = CULTURES[cul].era ?? -Infinity, spans = CITY_TYPE_BY_ERA[c.id] ?? []; add(cul, c.type, 'l', c.id); if (!spans.length) add(cul, c.type, 'e', c.id);
+    const turn = CULTURES[cul].era ?? -Infinity, spans = CITY_TYPE_BY_ERA[c.id] ?? [];
+    add(cul, c.type, 'l', c.id);
+    if (!spans.length) add(cul, c.type, 'e', c.id);
+    // 据点已显示但首段城级尚未开始时，地图沿用原城级。按城寨的做法备齐早期图，不改变已有变体数。
+    const start = Math.max(GameConfig.TIME.TIMELINE_START_YEAR, CITY_FOUNDED_YEAR[c.id]);
+    if (c.type !== 'big_city' && spans.length && start < turn && start < spans[0][0]) {
+        (count[cul] ??= {})[LETTER[c.type] + 'e'] ??= new Set();
+    }
     if (c.type === 'big_city' || spans.some(([, t]) => t === 'big_city')) {
         const forms: [number | null, unknown, boolean?][] = GRAND_CITIES[c.id];
         if (!forms?.length) throw new Error(`大城缺少专属画法：${c.name}（${c.id}）`);

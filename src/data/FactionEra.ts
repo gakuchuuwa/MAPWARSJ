@@ -221,7 +221,7 @@ export const FACTION_ERA: Readonly<Record<string, readonly FactionEraSegment[]>>
     'morea_despotate': [{ from: -9999, era: 'castle' }], // 摩里亚专制国（1349–1383，曼努埃尔·坎塔库泽努斯）
     'thessalonica_kingdom': [{ from: -9999, era: 'castle' }], // 塞萨洛尼基王国（1204–1224，博尼法乔一世）
     'khokhar': [{ from: -9999, era: 'castle' }], // 科卡尔部（1394–1442，贾斯拉特）
-    'suiones': [{ from: -9999, era: 'antiquity' }], // 斯维阿部（50–476，斯维阿王）
+    'suiones': [{ from: -9999, era: 'antiquity' }], // 斯维阿部（50–515，大部分在476前）
     'ante': [{ from: -9999, era: 'antiquity' }], // 安特（300–602，4 世纪博兹王抗击东哥特，古典段 176 年 > 封建段 126 年）＝古典时代安特军团
     'suweihui': [{ from: -9999, era: 'feudal' }], // 苏维汇｜按史分段：部落期古典 → 409 起王国封建 🔴[2026-11-09 主人令「按大部分年份改」原 [{ from: -9999, era: 'antiquity' }, { from: 409, era: 'feudal' }] → feudal｜存续 409–585 大部分年份]
     'yibiluliya': [{ from: -9999, era: 'antiquity' }], // 伊比利亚王国（前 3 世纪起）

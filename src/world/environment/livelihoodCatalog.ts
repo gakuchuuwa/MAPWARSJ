@@ -7,7 +7,7 @@
  *   2. 文化给权重：剩下的按本文化权重抽，每个据点每年的 1~4 组各抽一次。权重 0 = 这个文化从不做。
  *   权重按各文化的史实主业定：主业 4~6，常见副业 2~3，零星 1。
  *
- * 只认实际有据点的 67 个建筑文化（cities_v2 的 buildingStyle）；不在表里的文化按旱作处理。
+ * 只认实际有据点的 69 个建筑文化（cities_v2 的 buildingStyle）；不在表里的文化按旱作处理。
  */
 import { envZoneAt, type EnvZone } from './envZones';
 import { koppenClassIdAt } from '../../data/KoppenGeigerGrid';
@@ -37,7 +37,7 @@ export const LIVELIHOOD_NAMES: Readonly<Record<LivelihoodCategory, string>> = {
 type W = Partial<Record<LivelihoodCategory, number>>;
 
 /**
- * 67 文化 → 生产方式权重。键名缩写：R 稻作 D 旱作 S 放牧 O 驼牧 H 高原畜牧 Hu 狩猎 L 伐木 F 渔业 M 采矿。
+ * 69 文化 → 生产方式权重。键名缩写：R 稻作 D 旱作 S 放牧 O 驼牧 H 高原畜牧 Hu 狩猎 L 伐木 F 渔业 M 采矿。
  * 放牧（nomadic_steppe）在定居文化里画的是定居畜牧（牧场＋牧屋，牛羊），毡帐只给游牧文化，见 NOMADIC_HERDER_CULTURES。
  */
 export const LIVELIHOOD_WEIGHTS: Readonly<Record<string, W>> = {
@@ -75,6 +75,8 @@ export const LIVELIHOOD_WEIGHTS: Readonly<Record<string, W>> = {
     PERSIAN: { farming_dry: 4, nomadic_oasis: 3, nomadic_steppe: 2, mining_foraging: 1 },         // 坎儿井灌溉农业，部落驼羊游牧
     SASANIAN: { farming_dry: 4, nomadic_oasis: 2, nomadic_steppe: 2, mining_foraging: 1 },
     ORIE: { nomadic_oasis: 4, farming_dry: 3, maritime_fishing: 1 },                              // 贝都因驼牧与河谷、绿洲农业
+    EGYPT: { farming_dry: 6, maritime_fishing: 2, nomadic_oasis: 1 },                             // 泛滥田种麦、亚麻，尼罗河渔业
+    BABYLON: { farming_dry: 6, nomadic_steppe: 1, maritime_fishing: 1 },                          // 灌渠大麦与椰枣，牧羊
     BERBER: { nomadic_oasis: 3, farming_dry: 3, nomadic_steppe: 2, maritime_fishing: 1, mining_foraging: 1 },
     ARMENIANS: { farming_dry: 4, nomadic_steppe: 2, mining_foraging: 2 },                         // 高原谷地农业，山地放牧，铜铁矿
     GEORGIANS: { farming_dry: 4, nomadic_steppe: 2, mining_foraging: 1, forest_logging: 1 },

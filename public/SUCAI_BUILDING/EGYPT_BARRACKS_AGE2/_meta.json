@@ -1,0 +1,9 @@
+{
+  "name": "EGYPT_BARRACKS_AGE2",
+  "frames": 1,
+  "box_w": 307,
+  "box_h": 196,
+  "anchor_x": 160,
+  "anchor_y": 124,
+  "mod_source": "b_meso_barracks_age2.webp"
+}

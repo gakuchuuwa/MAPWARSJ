@@ -47,7 +47,7 @@ export class GameConfig {
         MIN_GARRISON: 1000,
         /**
          * [2026-10-26 主人定「边境据点增兵更快」「各自据点算各自的，像欧洲封建领主」]
-         * 每季增兵速度倍率（只管速度，不动兵力上限）；见 RecruitmentSystem.recruitSeasonGarrison。
+         * 每季增兵速度倍率（只管速度，不动兵力上限；乱斗不用，见 RecruitmentSystem.growMeleeGarrisons）；见 RecruitmentSystem.recruitSeasonGarrison。
          * 边境城：路网直连的据点里有别家势力。
          * 保持 1：开局几乎每城都是边境，边境 >1 等于全图加兵；「边境比内地快」靠内地放慢实现，总量只减不增。
          */
@@ -70,7 +70,7 @@ export class GameConfig {
     };
     static LEGION = {
         SPLIT_BUFFER: 1000,
-        /** @deprecated 乱斗季末补兵见 CityConfig.recruitPerSeason（大200/中150/小100/关50） */
+        /** @deprecated 季末补兵见 CityConfig */
         RECRUIT_PER_SEASON: 1000,
         /** 自建军团最低出兵数（军团成立绝对底线） */
         MIN_ARMY_SIZE: 5000,
@@ -115,13 +115,7 @@ export class GameConfig {
         } as const,
         /** 可出兵据点：大城、中城、小城、城寨、关隘（关隘守城仍有 PASS_GARRISON_MULT 加成） */
         SPAWN_CITY_TYPES: ['big_city', 'medium_city', 'small_city', 'stockade', 'pass'] as const,
-        /** 全兵种军团兵力上限（出征 / 跟随补兵；主人 2026-07-09 统一 10 万） */
-        ARMY_MAX_TROOPS: 100_000,
-        /**
-         * @deprecated 已与 ARMY_MAX_TROOPS 同为 10 万；勿再按兵种分上限。
-         * 保留字段以免旧脚本/注释引用报错。
-         */
-        TRIANGLE_CAVALRY_ARMY_MAX_TROOPS: 100_000,
+        // 🔴 [2026-12-27 主人令「删除一支军团最多 10 万人」] 军团不设兵力上限，城里能带多少就是多少
     };
     /** 乱斗游戏时间：现实 1 分钟 = 游戏 1 年（1x 倍速） */
     static TIME = {
@@ -176,14 +170,8 @@ export class GameConfig {
         SCENE13_MIN_TROOPS: 5000,
         /**
          * 🔴 [2026-10-27 主人令「所有成名战攻守双方兵力必须上万；不上万的兵力不能算经典战役、也不算成名战
-         *    （斯巴达三百不能只放三百）；但不要超过六万，不然打的时间太长」]
-         * 经典战双方兵力区间：先按原有史书比例整体缩放，比例太极端（如 800 : 30000）时退化为各自夹取。
-         * 上限的技术依据：战术层一波 1000 模 ＝ 1 万兵（1 模＝10 兵），10 队满编每队 100；
-         * 6 万 ⇒ 6 波，再多只能拖到 HARD_STOP_SEC（10 分钟）硬停，观感就是「打不完」。
-         * 🔴 [2026-10-29 主人令「为了开局不那么逆天，所有成名战兵力都改为最多 2 万」] 上限 6 万 → 2 万（2 波，一场 2~3 分钟）。
-         *    548 场经典战实测：原始强弱比全在 2:1 以内，按比例整体缩放后强弱比一条没丢（118 场原样、430 场等比缩小）。
-         * 🔴 [2026-11-18 主人令「改为分三批，兵力上限改为 3 万」] 上限 2 万 → 3 万：
-         *    战术层一波 1000 模 ＝ 1 万兵，3 万 ⇒ 3 批（每批 1 万），仍在战术层时限之内。
+         *    （斯巴达三百不能只放三百）」] 经典战双方最少 1 万；最多 3 万，同史书战役（2026-11-22 主人令海陆统一）。
+         * 先按原有史书比例整体缩放，比例太极端（如 800 : 30000）时退化为各自夹取。
          */
         FIRST_BATTLE_MIN_TROOPS: 10000,
         FIRST_BATTLE_MAX_TROOPS: 30000,
@@ -297,15 +285,15 @@ export class GameConfig {
         ] as readonly string[],
     };
     /**
-     * 67 文化专属战略特性（2026-10-18 主人定：文化 100% 归属大战略层，不进战斗八环；67 文化一文化一特性）：
+     * 69 文化专属战略特性（2026-10-18 主人定：文化 100% 归属大战略层，不进战斗八环；69 文化一文化一特性）。
+     * 前七种是几个文化合用一种，另有七个文化各有一条自己的（见 MELEE_TRAITS，只在乱斗里起作用）：
      *   ① 陆行不减兵（9）：MONGOL, XIANBEI, HUNS, CUMAN, CENTRAL_ASIA, HEXI, TURKS, MAGYAR, BERBER（见 MARCH_ATTRITION.LAND_IMMUNE_CULTURES）
      *   ② 海行不减兵（7）：VIKINGS, DANES, VARANGIANS, MALAY, PORTUGUESE, SPANISH, ATHENIANS（见 MARCH_ATTRITION.NAVAL_IMMUNE_CULTURES）
      *   ③ 山地行军专精（10）：TIBET, BASHU, INCA, MUISCA, MAPUCHE, ARMENIANS, GEORGIANS, THRACIAN, ETHIOPIANS, CELTS（山地行军不减速，见 MOUNTAIN_MARCH_IMMUNE_CULTURES）
      *   ④ 渡海/水网机动（7）：JIANGNAN, HUGUANG, JAPAN, SAXONS, SICILIANS, LATIN, VIETNAMESE（海上移速 ×1.25，见 SEA_SPEED_BONUS_CULTURES）
-     *   ⑤ 深沟高垒（10）：BYZANTINE, GERMANIC, BRITONS, BOHEMIANS, KOREA, WESTERN, MAYANS, KHMER, BURMESE, GREECE（据点驻军容量上限 ×1.25，见 CITY_TROOP_CAP_TABLE）
-     *   ⑥ 沃野兵源（8）：CENTRAL, WEI, SLAVIC, MUGHAL, BENGALIS, INDIA, AFRICA, TUPI（据点每季募兵 ×1.25，见 RECRUIT_TABLE）
-     *   ⑦ 大军团编制（7）：ROMA, PERSIAN, SASANIAN, MACEDONIAN, ORIE, PURU, AMERICA（军团兵力上限 ×1.20，见 LEGION_TROOP_CAP_TABLE）
-     *   ⑧ 平原疾行（9）：SPARTANS, FRANKS, BURGUNDIANS, GOTHS, POLES, LITHUANIANS, BULGARIANS, NORTHEAST, GURJARAS（平原行军移速 ×1.15，见 PLAIN_SPEED_BONUS_CULTURES）
+     *   ⑤ 深沟高垒（11）：BYZANTINE, GERMANIC, BRITONS, BOHEMIANS, KOREA, WESTERN, MAYANS, KHMER, BURMESE, GREECE, BABYLON（据点驻军容量上限 ×1.25，见 CITY_TROOP_CAP_TABLE）
+     *   ⑥ 沃野兵源（9）：CENTRAL, WEI, SLAVIC, MUGHAL, BENGALIS, INDIA, AFRICA, TUPI, EGYPT（据点每季募兵 ×1.25，见 RECRUIT_TABLE）
+     *   ⑦ 平原疾行（9）：SPARTANS, FRANKS, BURGUNDIANS, GOTHS, POLES, LITHUANIANS, BULGARIANS, NORTHEAST, GURJARAS（平原行军移速 ×1.15，见 PLAIN_SPEED_BONUS_CULTURES）
      */
     static CULTURE_COMBAT = {
         /** ③ 山地行军专精（10 个文化）：山地行军如履平地，按平原速度行进 */
@@ -332,7 +320,7 @@ export class GameConfig {
             'VIETNAMESE',
         ] as readonly string[],
         SEA_SPEED_BONUS_MULT: 1.25,
-        /** ⑧ 平原疾行（9 个文化）：平原行军移速 ×1.15 */
+        /** ⑦ 平原疾行（9 个文化）：平原行军移速 ×1.15 */
         PLAIN_SPEED_BONUS_CULTURES: [
             'SPARTANS',
             'FRANKS',
@@ -349,7 +337,7 @@ export class GameConfig {
         TIER_TABLE: {} as Record<string, readonly [number, number]>,
         /** 军团全图速度乘数（已废除旧 16 文化圈加速/减速，行军速度由兵种编成与地形特性决定，恒为 1.0） */
         SPEED_TABLE: {} as Record<string, number>,
-        /** ⑥ 沃野兵源（8 个文化）：据点每季募兵产速 ×1.25（其余均为 1.00） */
+        /** ⑥ 沃野兵源（9 个文化）：据点每季募兵产速 ×1.25（其余均为 1.00） */
         RECRUIT_TABLE: {
             CENTRAL: 1.25,
             WEI: 1.25,
@@ -359,18 +347,9 @@ export class GameConfig {
             INDIA: 1.25,
             AFRICA: 1.25,
             TUPI: 1.25,
+            EGYPT: 1.25, // 尼罗河年年泛滥淤田，希罗多德 2.14 说埃及人收成最省力
         } as Record<string, number>,
-        /** ⑦ 大军团编制（7 个文化）：军团兵力上限 ×1.20（其余均为 1.00） */
-        LEGION_TROOP_CAP_TABLE: {
-            ROMA: 1.20,
-            PERSIAN: 1.20,
-            SASANIAN: 1.20,
-            MACEDONIAN: 1.20,
-            ORIE: 1.20,
-            PURU: 1.20,
-            AMERICA: 1.20,
-        } as Record<string, number>,
-        /** ⑤ 深沟高垒（10 个文化）：据点驻军容量上限 ×1.25（其余均为 1.00） */
+        /** ⑤ 深沟高垒（11 个文化）：据点驻军容量上限 ×1.25（其余均为 1.00） */
         CITY_TROOP_CAP_TABLE: {
             BYZANTINE: 1.25,
             GERMANIC: 1.25,
@@ -382,7 +361,28 @@ export class GameConfig {
             KHMER: 1.25,
             BURMESE: 1.25,
             GREECE: 1.25,
+            BABYLON: 1.25, // 巴比伦双重城墙，希罗多德 1.190 说城中存粮够吃许多年
         } as Record<string, number>,
+        /**
+         * 七个文化各自专属的一条，看势力的文化，只在乱斗里起作用。
+         * 🔴 [2026-12-27 主人「给这七个文化补上新特长，要符合历史」「不要局限在之前的老旧设定，能创新就创新，符合历史，游戏合理就行」]
+         */
+        MELEE_TRAITS: {
+            /** 残部重整：军团战败，开战兵力的两成逃回首都。坎尼之战约八万六千人，逃到卡努西乌姆等地重新编队的约一万四千五百（李维 22.49–54） */
+            ROMA: { survivorRate: 0.2 },
+            /** 御道：离自家据点 100 公里以内，陆上行军 ×1.25。苏萨到萨第斯有御道驿站（希罗多德 5.52–53） */
+            PERSIAN: { homeRoadKm: 100, speed: 1.25 },
+            /** 四境重兵：边境据点屯兵屯到上限，别家只屯一半。库思老一世分四方大将镇边，戈尔甘长城、打耳班常驻守军 */
+            SASANIAN: { borderFill: 1 },
+            /** 乘胜疾追：打赢后一季之内，陆上行军 ×1.5。高加梅拉战后亚历山大追出六百斯塔德，次日到阿尔贝拉（阿里安 3.15） */
+            MACEDONIAN: { pursuitSec: 15, speed: 1.5 },
+            /** 沙海行舟：在热荒漠里行军不断粮，速度 ×1.25。哈立德用骆驼储水，穿叙利亚沙漠入叙利亚 */
+            ORIE: { desertSpeed: 1.25 },
+            /** 败而复国：亡国后只要有武将歇好了，下一季就优先复国，不用排队。波鲁斯战败，亚历山大让他照旧为王，还添了地（阿里安 5.19） */
+            PURU: { restoreFirst: 1 },
+            /** 四方朝贡：占着的外族据点，每季出兵 ×1.5。阿兹特克把征服的城邦编成三十八个纳贡行省 */
+            AMERICA: { tribute: 1.5 },
+        },
         PASS_GARRISON_MULT: 1.2,
         /** 有特殊建筑（城内奇观 CITY_WONDER / 附加奇观 CITY_WONDER_EXTRA）的名城守军额外系数（2026-09-17 主人定：有特殊建筑才算名城） */
         WONDER_CITY_GARRISON_MULT: 1.2,
@@ -563,6 +563,10 @@ export const MOVEMENT_MATRIX = {
     INFANTRY: { plain: 1.4, mountain: 1.1 }, // 日本/川蜀/江南：山地之王
     ELEPHANT: { plain: 1.2, mountain: 0.7 }, // 岭南/滇缅：战略机动笨重
 } as const;
+
+/** 玩家战略地图行军倍率，只此三档，不再叠任何加成减成。
+ *  2026-12-27 主人先定「平原2.0，山地1.0，海上1.5」，随即改「先都改为2.0试试」→ 三档都是 2.0，嫌快慢只改这一行 */
+export const PLAYER_MOVE_SPEED = { plain: 2.0, mountain: 2.0, sea: 2.0 } as const;
 
 /** 地形速度倍率追赶时间常数（游戏秒）：约 0.5s 内贴近目标，消平原↔山地硬切 */
 export const TERRAIN_SPEED_LERP_TAU_SEC = 0.5;

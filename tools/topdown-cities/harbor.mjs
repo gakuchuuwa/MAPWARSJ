@@ -149,7 +149,7 @@ Object.assign(Harbor.prototype, {
 export const PORT_STYLE = {
     CENTRAL: 'cn', WEI: 'cn', JIANGNAN: 'cn', HUGUANG: 'cn', NORTHEAST: 'cn', BASHU: 'cn', VIETNAMESE: 'cn', JAPAN: 'jp', KOREA: 'kr',
     MALAY: 'sea', KHMER: 'sea', BURMESE: 'sea', BENGALIS: 'sea', INDIA: 'ind', GURJARAS: 'ind', PURU: 'ind', MUGHAL: 'ind',
-    ORIE: 'arab', BERBER: 'arab', PERSIAN: 'arab', SASANIAN: 'arab', TURKS: 'arab', ETHIOPIANS: 'arab', AFRICA: 'arab', ARMENIANS: 'it', GEORGIANS: 'it',
+    ORIE: 'arab', EGYPT: 'arab', BABYLON: 'arab', BERBER: 'arab', PERSIAN: 'arab', SASANIAN: 'arab', TURKS: 'arab', ETHIOPIANS: 'arab', AFRICA: 'arab', ARMENIANS: 'it', GEORGIANS: 'it',
     GREECE: 'gr', ATHENIANS: 'gr', SPARTANS: 'gr', MACEDONIAN: 'gr', THRACIAN: 'gr', ROMA: 'ro', LATIN: 'it', SICILIANS: 'it', BYZANTINE: 'it', BULGARIANS: 'it',
     SPANISH: 'ib', PORTUGUESE: 'ib', FRANKS: 'no', BRITONS: 'no', GERMANIC: 'no', SAXONS: 'no', GOTHS: 'no', DANES: 'vk', VIKINGS: 'vk', VARANGIANS: 'vk', BURGUNDIANS: 'no', POLES: 'no', SLAVIC: 'no', LITHUANIANS: 'no', BOHEMIANS: 'no', CELTS: 'ce',
     TUPI: 'am', MAYANS: 'am', MAPUCHE: 'am', AMERICA: 'am', INCA: 'am', MUISCA: 'am',

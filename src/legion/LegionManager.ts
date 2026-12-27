@@ -28,6 +28,7 @@ import {
 import { CityManager } from '../world/CityManager';
 import { GameMap } from '../map/GameMap';
 import { GameConfig } from '../config/GameConfig';
+import { getCityMaxTroops } from '../config/CityConfig';
 import { City, LatLng, SiegeData } from '../types/core';
 import { cityToLatLng, getEuclideanDistance } from '../core/DistanceUtils';
 import { getFollowedArmyId, spawnMapFloatingSmallText } from '../utils/MapFloatingText';
@@ -41,6 +42,8 @@ import {
     type LegionRoadMarchDeps,
 } from './march/LegionRoadMarch';
 import {
+    isArmyAtHomeInDesert,
+    isNearOwnCity,
     resetSupplyTimerIfNearOwnCity,
     tickMarchAttrition,
 } from './march/MarchAttritionSystem';
@@ -53,12 +56,13 @@ import { getFactionCultureAt } from '../data/FactionCulture';
 import { getGeneralCulture } from '../data/GeneralCulture';
 import {
     applyLegionCultureComposition,
-    getArmyMaxTroops,
     getLegionTypeForCulture,
 } from '../types/CultureFormations';
 import { gameLog } from '../utils/GameLogger';
 import { speechAnnouncer } from '../audio/SpeechAnnouncer';
-import { getGeneralRecordByGeneralId, getRawGeneralByGeneralId } from '../data/FactionGenerals';
+import { getGeneralRecordByGeneralId, getGeneralStationCityId } from '../data/FactionGenerals';
+import { meleeCapitalOf, meleeTraitCulture, restMeleeGenerals } from '../events/meleeRandomOwners';
+import { armyGenerals } from './MeleeCorps';
 import { FollowResupplySystem } from './FollowResupplySystem';
 import { tickDeploy } from './DeployGate';
 import { tickStuckLegionWatchdog } from '../debug/StuckLegionWatchdog';
@@ -310,7 +314,7 @@ export class LegionManager {
 
         const region = this.resolveCultureRegion(config.position, config.sourceCityId, config.factionId);
         const legionType = getLegionTypeForCulture(region);
-        const troops = Math.min(Math.floor(config.troops), getArmyMaxTroops(region));
+        const troops = Math.floor(config.troops);
         if (troops < GameConfig.LEGION.MIN_ARMY_SIZE) {
             return null;
         }
@@ -360,6 +364,7 @@ export class LegionManager {
         for (const army of this.armies) {
             if (!army.isDestroyed && army.type === 'legion' && army.generalId && !army.isScriptArmy) {
                 set.add(army.generalId);
+                for (const id of army.staffGeneralIds) set.add(id);
             }
         }
         return set;
@@ -393,7 +398,7 @@ export class LegionManager {
             }
             if (army.generalId) {
                 if (army.isElite) { const canonicalEliteName = getLegionEliteLegionName(army); if (canonicalEliteName) army.name = canonicalEliteName; }
-                const anchoredCityId = getRawGeneralByGeneralId(army.generalId)?.general.cityId;
+                const anchoredCityId = getGeneralStationCityId(army.generalId);
                 const c = anchoredCityId ? this.cityManager.getCity(anchoredCityId) : undefined;
                 if (c) {
                     const onStageGenerals = getCityAnchoredGeneralsFast(c.id).filter((g) => isGeneralOnStage(g.generalId));
@@ -621,6 +626,8 @@ export class LegionManager {
             // 不再等待 CORPSE_DISPLAY_MS 的延迟 removeArmy。
             const defeatLocked = (army as Army & { _defeatCooldownLocked?: boolean })._defeatCooldownLocked;
             if (!army.wasDisbanded && !defeatLocked) {
+                restMeleeGenerals(armyGenerals(army));
+                this.regroupRomanSurvivors(army);
                 const cityId = army.homeCityId ?? army.getSourceCityId();
                 if (cityId) {
                     if (army.generalId) lockGeneralAfterDefeat(cityId);
@@ -641,8 +648,21 @@ export class LegionManager {
         }
     }
 
-    public isArmyWaitingSiege(armyId: string): boolean {
-        return this.siegeManager?.isArmyWaitingSiege?.(armyId) ?? false;
+    /** 罗马残部重整：战败军团的一部分人逃回首都。首都正被围着就进不去，见 GameConfig MELEE_TRAITS.ROMA */
+    private regroupRomanSurvivors(army: Army): void {
+        const factionId = army.getFactionId();
+        if (army.defeatedTroops <= 0 || meleeTraitCulture(factionId) !== 'ROMA') return;
+        const capital = this.cityManager.getCity(meleeCapitalOf(factionId) ?? '');
+        if (!capital || this.isCityBeingSieged(capital.id)) return;
+        const before = capital.troops || 0;
+        const survivors = Math.floor(army.defeatedTroops * GameConfig.CULTURE_COMBAT.MELEE_TRAITS.ROMA.survivorRate);
+        capital.troops = Math.max(before, Math.min(before + survivors, getCityMaxTroops(capital.type, capital.buildingStyle)));
+        this.cityManager.updateCityLabel(capital.id);
+        gameLog('army', `🛡️ [残部重整] ${army.name} 战败，${capital.troops - before} 人逃回【${capital.name}】`);
+    }
+
+    public isArmyWaitingSiege(armyId: string, cityId?: string): boolean {
+        return this.siegeManager?.isArmyWaitingSiege?.(armyId, cityId) ?? false;
     }
 
     /** 本城是否正被攻打（围城/在途/排队）——宽口径，募兵等通用判定用 */
@@ -1089,13 +1109,11 @@ export class LegionManager {
 
         const region = this.resolveCultureRegion(spawnPos, sourceCityId, factionId, generalId);
         const skeletonType = getLegionTypeForCulture(region);
-        const cappedTroops = Math.min(Math.floor(troops), getArmyMaxTroops(region));
-
         const army = new Army(
             this.map,
             spawnPos,
             null,
-            cappedTroops,
+            Math.floor(troops),
             factionId,
             onArrive || (() => {}),
             undefined,
@@ -1222,8 +1240,13 @@ export class LegionManager {
         //       剧本军团一解除豁免（抵达战场开打前那一刻）就会立刻吃到超高跳数的减员。
         //    文化优势不再豁免，只拉长整跳间隔（见 getMarchAttritionChunkSec）
         if (!(army.isPostBattleResting?.() ?? false)
-            && (!army.scriptMarchExempt || army.generalId === 'gen_alexander_great')) {
+            && (!army.scriptMarchExempt || army.generalId === 'gen_alexander_great')
+            && !isArmyAtHomeInDesert(army)) {
             army.timeSinceSupply += deltaTime;
+        }
+
+        if (meleeTraitCulture(army.getFactionId()) === 'PERSIAN') {
+            army.nearOwnCity = isNearOwnCity(army, this.getOwnCitiesForSupplyReset(army.getFactionId()), GameConfig.CULTURE_COMBAT.MELEE_TRAITS.PERSIAN.homeRoadKm);
         }
 
         // ② 途经复位（仅计时器非零才查城；每帧每势力 memoize，见 getOwnCitiesForSupplyReset）

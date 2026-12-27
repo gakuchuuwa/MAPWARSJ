@@ -1083,7 +1083,7 @@ export function getCityRegion(city: { latitude: number; longitude: number; regio
     return getRegion(city.latitude, city.longitude);
 }
 
-/** 67 建筑文化（FactionCulture / GeneralCulture）→ 合法 RegionType 映射（覆盖不在 REGION_ORDER 内的 14 项） */
+/** 69 建筑文化（FactionCulture / GeneralCulture）→ 合法 RegionType 映射（覆盖不在 REGION_ORDER 内的 14 项） */
 const BUILDING_STYLE_TO_REGION: Record<string, RegionType> = {
     ROMA: 'IMPERIAL_ROME',
     HUGUANG: 'JIANGNAN',

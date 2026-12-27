@@ -11,7 +11,7 @@ import { SpriteTinter, type TintedSprite } from '../../systems/tinting/SpriteTin
 import {getCompositionTier, expandCompositionSlots} from '../../types/LegionComposition';
 import { WAR_TYPES } from '../../data/WarTypes';
 import type { FormationMode } from '../../types/CultureFormations';
-import { commanderRowOf } from '../../types/LegionRowOrder';
+import { commanderRowOf, FORMATION_ROW_COUNTS } from '../../types/LegionRowOrder';
 import { getNavalShipDrawScale, getCultureNavalShip, getNavalWeapons, getFactionCultureRegion, type NavalShipAssetId } from '../../types/NavalShipTiers';
 import { getLegionNavalFleetRoster, type LegionNavalFleetRoster } from '../../data/LegionNavalFleets.generated';
 import { needsSail, getSailDeltas, getSailPartDir, getSailPart as getSharedSailPart, DE_STYLE_TO_SAIL_GROUP, type SailGroup } from '../../data/NavalSails';
@@ -96,6 +96,9 @@ function isDualGeneralNavalBattle(unitId: string): boolean {
  * 代价：某兵种**首次**出现的一两秒内用兜底贴图，之后自动换成正确的。
  */
 const EAGER_BOOT_UNIT_IDS = new Set(['mixed', 'light_infantry']);
+
+/** 随军的乱入者：站哪一排（0 前 / 1 中 / 2 后 / 3 主将队），怎么画 */
+export interface LegionRider { row: number; draw(x: number, y: number, dir: number): void }
 
 export type PhalanxAnimState = 'IDLE' | 'MOVE' | 'ATTACK' | 'DAMAGE' | 'DEATH';
 
@@ -229,7 +232,7 @@ export class LegionPhalanxDrawer {
         elephant: 'war_elephant',
     };
 
-    private static resolveStrategicDEUnitType(unitType: string): string {
+    public static resolveStrategicDEUnitType(unitType: string): string {
         return this.STRATEGIC_DE_UNIT_REPLACEMENTS[unitType] ?? unitType;
     }
 
@@ -1397,11 +1400,13 @@ export class LegionPhalanxDrawer {
         /** 五阵型（triangle / echelon / fish_scale / crane_wing / square）；null = 靠 slots.length 兜底（6 人=三角，否则方阵）。 */
         formationMode: FormationMode | null = null,
         /**
-         * 🔴 [2026-09-23 主人定「一条线的行军模式」「乱入者打头阵，然后是将军」] 剧本模式行军纵队：
+         * 🔴 [2026-09-23 主人定「一条线的行军模式」] 行军纵队：
          * 军团走过的轨迹（经纬度，头在前：[0] = 当前位置，往后越来越旧）。非 null = 纵队行军中。
          * null 且从没开过纵队 → 与改动前逐像素一致（乱斗不受影响）。
          */
         columnTrail: readonly { lat: number; lng: number }[] | null = null,
+        /** 随军的乱入者，与士兵一起排位、一起按前后遮挡；null = 他不在这支军团 */
+        rider: LegionRider | null = null,
     ): void {
         if (isQuickBattleMode()) return;   // 即时战斗里战略地图始终被底幕盖着：不画、也就不载兵种贴图
         if (!this.isLoaded) return;
@@ -1525,8 +1530,11 @@ export class LegionPhalanxDrawer {
             };
         };
         // 🔴 [2026-09-23] 剧本模式行军纵队 / 展开成阵的过渡：每格位的当前偏移（null = 不在纵队也不在过渡 → 走原阵型）
+        const riderPost = rider ? this.riderOffset(unitId, rider.row, formationKind, spacingX, spacingY, direction, tick) : null;
         const column = (!denseFront && projectFn)
-            ? this.columnOffsets(unitId, count, center, spacingY, columnTrail, projectFn, formationOffsetOf)
+            ? this.columnOffsets(unitId, count, center, spacingY, columnTrail, projectFn,
+                (idx) => (idx === count ? riderPost! : formationOffsetOf(idx)), tick,
+                rider ? (rider.row === 3 ? 'commander' : this.rowStart(formationKind, rider.row)) : null)
             : null;
         if (column?.dirs) squadDirections = column.dirs;
         const slotOffsetOf = (idx: number) => column?.offsets[idx] ?? formationOffsetOf(idx);
@@ -2147,6 +2155,11 @@ export class LegionPhalanxDrawer {
         }
 
         // --- 4. FLUSH ---
+        const riderAt = riderPost ? column?.offsets[count] ?? riderPost : null;
+        if (rider && riderAt) {
+            const x = center.x + riderAt.x, y = center.y + riderAt.y;
+            activeItems.push({ y: y + renderH / 2, drawParams: { rider: () => rider.draw(x, y, column?.dirs?.[count] ?? direction) } });
+        }
         activeItems.sort((a, b) => a.y - b.y);
         // [FIX 2026-07-28] 原来是「设成 p.alpha，再硬重置成 1.0」，两处都错：
         //   · 设值时覆盖了外层透明度，而不是与之相乘
@@ -2157,6 +2170,7 @@ export class LegionPhalanxDrawer {
         const baseAlpha = ctx.globalAlpha;
         for (let i = 0; i < activeItems.length; i++) {
             const p = activeItems[i].drawParams;
+            if (p.rider) { p.rider(); continue; }
             if (p.alpha < 1) ctx.globalAlpha = baseAlpha * p.alpha;
             ctx.drawImage(p.img, p.sx, p.sy, p.sw, p.sh, p.dx, p.dy, p.dw, p.dh);
             if (p.alpha < 1) ctx.globalAlpha = baseAlpha;
@@ -2981,9 +2995,14 @@ export class LegionPhalanxDrawer {
     /** 攻城额外士兵（弓步兵）已删除（2026-08-16 主人定：攻城只留 5 件器械） */
 
     /** 纵队 / 过渡中各军团每格位的当前屏幕偏移（相对军团中心） */
-    private static columnCur: Map<string, { x: number; y: number }[]> = new Map();
+    private static columnCur = new Map<string, { spacingY: number; count: number; offsets: { x: number; y: number }[] }>();
     /** 纵队中各格位上一帧的朝向（迟滞换档用） */
     private static columnDirs: Map<string, number[]> = new Map();
+    /** 走位时钟：上一帧时刻、开始展开的时刻（纵队中为 null）、上一帧队首位置 */
+    private static columnClock: Map<string, { last: number; deployAt: number | null; head: { lat: number; lng: number } | null }> = new Map();
+    /** 走位速度（每秒走多少个兵距）；展开时每后一排晚动多少毫秒 */
+    private static readonly COLUMN_GAPS_PER_SEC = 9;
+    private static readonly COLUMN_ROW_DELAY_MS = 130;
 
     /**
      * 🔴 [2026-09-23 主人「旗帜是不是应该和人在一起」] 纵队 / 展开过渡中主将队（第 10 格）的屏幕偏移：
@@ -2999,16 +3018,63 @@ export class LegionPhalanxDrawer {
         return this.columnCur.has(unitId);
     }
 
-    public static getColumnCommanderOffset(unitId: string): { x: number; y: number } | null {
+    /** 换级时按新兵距同步上一帧的走位，军旗和士兵读同一组位置。 */
+    private static columnAtSpacing(unitId: string, spacingY: number): { x: number; y: number }[] | undefined {
         const cur = this.columnCur.get(unitId);
-        return cur && cur.length === 10 ? cur[9] : null;
+        if (cur && cur.spacingY !== spacingY) {
+            const ratio = spacingY / cur.spacingY;
+            for (const p of cur.offsets) { p.x *= ratio; p.y *= ratio; }
+            cur.spacingY = spacingY;
+        }
+        return cur?.offsets;
+    }
+
+    public static getColumnCommanderOffset(unitId: string, scale: number): { x: number; y: number } | null {
+        const cur = this.columnAtSpacing(unitId, STRATEGIC_SPACING_Y * scale);
+        return cur && this.columnCur.get(unitId)!.count === 10 ? cur[9] : null;
+    }
+
+    /** 某一排第一个格位的下标（前 0 / 中 1 / 后 2） */
+    private static rowStart(mode: FormationMode, row: number): number {
+        return FORMATION_ROW_COUNTS[mode].slice(0, row).reduce((n, c) => n + c, 0);
+    }
+
+    /** 乱入者换排时走过去，不跳；按阵内格位记，换级、转向都不影响 */
+    private static riderWalk: { id: string; r: number; c: number; at: number; settled: boolean } | null = null;
+    /** 乱入者正在换排，画面要接着重画 */
+    public static isRiderWalking(): boolean {
+        return !!this.riderWalk && !this.riderWalk.settled && Date.now() - this.riderWalk.at < 500;
     }
 
     /**
-     * 🔴 [2026-09-23 主人定「一条线的行军模式」「乱入者打头阵，然后是将军」] 剧本模式行军纵队。
+     * 🔴 [2026-12-27 主人令「当前用什么兵模，就放在哪一排」] 乱入者站在同兵模那一排的排头外侧，与士兵并肩。
+     * 排的两头取画面上靠上的那一头，免得被军团下方的武将名、兵力压住。row：0 前 / 1 中 / 2 后 / 3 主将队。
+     */
+    private static riderOffset(unitId: string, row: number, mode: FormationMode, spacingX: number, spacingY: number, direction: number, tick: number): { x: number; y: number } {
+        const layout = this.layoutOf(mode) ?? this.SQUARE_9_LAYOUT;
+        const r = row === 3 ? layout[9].r : row;
+        const a = (direction + 1) * Math.PI / 4;
+        let w = this.riderWalk;
+        if (w && (w.id !== unitId || tick - w.at > 500)) w = null;
+        const down = Math.sin(a);   // 右手那一头朝画面下方多少
+        const side = Math.abs(down) > 0.01 ? -Math.sign(down) : Math.sign(w?.c || 1);
+        const c = side * (Math.max(...layout.filter((p) => p.r === r).map((p) => p.c)) + 1);
+        if (w && w.c * side < 0) w.c = -w.c;   // 军团转向换到另一头，随士兵一起转过去
+        if (!w) w = this.riderWalk = { id: unitId, r, c, at: tick, settled: true };
+        const dr = r - w.r, dc = c - w.c, dist = Math.hypot(dr, dc), step = Math.max(0, tick - w.at) / 1000 * 2.5;
+        w.settled = dist <= step;
+        w.r = w.settled ? r : w.r + dr / dist * step;
+        w.c = w.settled ? c : w.c + dc / dist * step;
+        w.at = tick;
+        const x = w.c * spacingX, y = (w.r - 1) * spacingY;
+        return { x: x * Math.cos(a) - y * Math.sin(a), y: x * Math.sin(a) + y * Math.cos(a) };
+    }
+
+    /**
+     * 🔴 [2026-09-23 主人定「一条线的行军模式」] 行军纵队。
      *
-     * 头 = 军团当前位置（乱入者站在这里，他打头阵）；其后沿军团实际走过的轨迹依次排：
-     *   将军（主将队，第 10 格）→ 前排 → 中排 → 后排（编制格位 0..8 原顺序）。
+     * 头 = 军团当前位置，由将军（主将队，第 10 格）领头；其后沿军团实际走过的轨迹依次排前排 → 中排 → 后排。
+     * 🔴 [2026-12-27 主人令「行军的时候，要和同兵模的保持前后」] 乱入者随军时插在同兵模士兵的紧前面；用主将兵模就紧跟将军。
      * 每个兵踩着轨迹走，转弯跟着路转，不会切过山海；各自朝向自己所在那一段路。
      * 纵队与阵型切换时每格位走位过去（逐帧逼近目标），绝不瞬移（主人铁律「军团渲染绝不位移」）。
      * 从没开过纵队的军团返回 null → 与改动前逐像素一致。
@@ -3021,46 +3087,81 @@ export class LegionPhalanxDrawer {
         trail: readonly { lat: number; lng: number }[] | null,
         projectFn: (lat: number, lng: number) => { x: number; y: number },
         formationOffsetOf: (idx: number) => { x: number; y: number },
+        nowMs: number,
+        /** 乱入者插在哪个格位前面（'commander' = 紧跟将军）；null = 他不在。在时排在返回数组最后一格 */
+        riderBefore: number | 'commander' | null = null,
     ): { offsets: { x: number; y: number }[]; dirs: number[] | null } | null {
-        const cur = this.columnCur.get(unitId);
+        const cur = this.columnAtSpacing(unitId, spacingY);
+        const total = count + (riderBefore === null ? 0 : 1);
+        // 刚开拔的头两帧还没走出距离，看不出往哪走，先保持阵型
+        if (trail && trail.length < 3 && trail.every((p) => p.lat === trail![0].lat && p.lng === trail![0].lng)) trail = null;
         if (!trail && !cur) return null;
         const gap = spacingY * 0.62;              // 纵队里前后两个兵的间距
         const targets: { x: number; y: number }[] = [];
         const dirs: number[] = [];
+        let headings: { x: number; y: number }[] | null = null;
         if (trail) {
             // 轨迹投影成屏幕折线（相对中心），头在前
             const pts = trail.map((p) => { const q = projectFn(p.lat, p.lng); return { x: q.x - center.x, y: q.y - center.y }; });
             if (!pts.length) pts.push({ x: 0, y: 0 });
             pts[0] = { x: 0, y: 0 };
+            // 纵队次序：将军（第 10 格）领头，其余按编制前→后，乱入者插进同兵模那一段
+            const order = Array.from({ length: Math.min(count, 9) }, (_, i) => i);
+            if (typeof riderBefore === 'number') order.splice(riderBefore, 0, count);
+            if (riderBefore === 'commander') order.unshift(count);
+            if (count === 10) order.unshift(9);
             const dists: number[] = [];
-            for (let i = 0; i < count; i++) {
-                // 纵队序号：将军（第 10 格）紧跟乱入者，其余按编制前→后
-                const rank = (count === 10 && i === 9) ? 1 : i + (count === 10 ? 2 : 1);
-                // 🔴 [2026-09-23 主人「玩家和将军之间有空隙」] 将军紧贴乱入者身后（0.75 间距），其后照常一格一个
-                dists.push((rank - 0.25) * gap);
-            }
+            order.forEach((slot, rank) => { dists[slot] = rank * gap; });
             // 🔴 [2026-09-23 主人「军队行军的时候频繁改变朝向，导致看着人物在闪」]
             //    改前每人朝向取脚下那一小段轨迹（1 公里一个脚印，ZOOM 9 下只有三四个像素），
             //    路网锯齿直接变成朝向在相邻两档间来回跳。现取前后各一个兵距的弦 + 迟滞换档。
             //    实测（scratch/_column_dir_flicker.mts）：±1.5px 锯齿转 90°，每人换档 40~46 次 → 2~3 次。
             const prevDirs = this.columnDirs.get(unitId);
-            const laid = layoutColumn(pts, dists, gap, prevDirs && prevDirs.length === count ? prevDirs : null);
+            const laid = layoutColumn(pts, dists, gap, prevDirs && prevDirs.length === total ? prevDirs : null);
             targets.push(...laid.targets);
             dirs.push(...laid.dirs);
+            headings = laid.headings;
             this.columnDirs.set(unitId, laid.dirs);
         } else {
-            for (let i = 0; i < count; i++) targets.push(formationOffsetOf(i));
+            for (let i = 0; i < total; i++) targets.push(formationOffsetOf(i));
         }
         // 刚开始纵队：从当前阵型位置出发走过去；已有状态就从上一帧的位置继续
-        const now = (cur && cur.length === count)
+        const now = (cur && cur.length === total)
             ? cur
             : targets.map((_, i) => (cur?.[i] ? { ...cur[i] } : { ...formationOffsetOf(i) }));
         let settled = true;
-        const step = Math.max(0.5, gap * 0.15);   // 一帧最多走 gap 的 15%：走位过去，不跳（主人嫌慢，8% → 15%）
-        for (let i = 0; i < count; i++) {
+        // 走位过去，不跳。按真实时间算步长，30 帧和 60 帧下一样快。
+        const clock = this.columnClock.get(unitId);
+        const dt = clock ? Math.min(100, Math.max(0, nowMs - clock.last)) / 1000 : 1 / 60;
+        const deployAt = trail ? null : clock?.deployAt ?? nowMs;
+        const head = trail?.[0] ?? null;
+        this.columnClock.set(unitId, { last: nowMs, deployAt, head });
+        let step = gap * this.COLUMN_GAPS_PER_SEC * dt;
+        if (headings) {
+            // 排成纵队按地面走：队首走了多远，没轮到的人就在原地等多久，等队伍过去再跟上，不倒着走。
+            // 隔了半秒以上没画、或队首一下子跳出很远，照旧跟着军团中心。
+            const was = clock?.head && nowMs - clock.last < 500 ? projectFn(clock.head.lat, clock.head.lng) : center;
+            const sx = was.x - center.x, sy = was.y - center.y, moved = Math.hypot(sx, sy);
+            if (moved < gap * 8) {
+                for (const p of now) { p.x += sx; p.y += sy; }
+                step = moved * 1.6 + gap * 2 * dt;
+            }
+        }
+        for (let i = 0; i < total; i++) {
+            const row = i >= 9 ? 0 : Math.floor(i / 3);
+            if (deployAt !== null && nowMs - deployAt < row * this.COLUMN_ROW_DELAY_MS) { settled = false; continue; }
             const t = targets[i];
             const c = now[i];
-            const dx = t.x - c.x, dy = t.y - c.y;
+            let dx = t.x - c.x, dy = t.y - c.y;
+            const h = headings?.[i];
+            const ahead = h ? dx * h.x + dy * h.y : 0;
+            if (h && ahead < 0) {
+                // 位置还在身后：只往路上靠，不后退
+                dx -= ahead * h.x; dy -= ahead * h.y;
+                const side = Math.hypot(dx, dy), k = side > step ? step / side : 1;
+                c.x += dx * k; c.y += dy * k; settled = false;
+                continue;
+            }
             const dist = Math.hypot(dx, dy);
             if (dist <= step) { c.x = t.x; c.y = t.y; } else { c.x += dx / dist * step; c.y += dy / dist * step; settled = false; }
         }
@@ -3068,9 +3169,10 @@ export class LegionPhalanxDrawer {
             // 已完全展开回阵型：清掉状态，回到原阵型画法
             this.columnCur.delete(unitId);
             this.columnDirs.delete(unitId);
+            this.columnClock.delete(unitId);
             return null;
         }
-        this.columnCur.set(unitId, now);
+        this.columnCur.set(unitId, { spacingY, count, offsets: now });
         return { offsets: now, dirs: trail ? dirs : null };
     }
 

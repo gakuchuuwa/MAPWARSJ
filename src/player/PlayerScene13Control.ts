@@ -349,6 +349,7 @@ export class PlayerScene13Control {
         showToggle(this.btnLook, look, look ? '美化 开' : '美化 关');
         if (this.countdownEl) {
             const rem = this.scene.getRemainingSec();
+            this.countdownEl.style.display = Number.isFinite(rem) ? 'inline-flex' : 'none';   // 不限时的战斗不显示倒计时
             const countdown = `⧗ ${Math.floor(rem / 60)}:${String(rem % 60).padStart(2, '0')}`;
             if (this.countdownEl.textContent !== countdown) this.countdownEl.textContent = countdown;
             this.countdownEl.style.color = rem <= 60 ? '#ff7b7b' : '#ffe08c';

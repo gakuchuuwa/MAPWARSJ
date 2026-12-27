@@ -79,15 +79,46 @@ export function london(T,year){
         }
     }
     if(year>=1894){
-        bridge(T,45.1,.13,16.55,3.74,V,{rise:.37});
-        for(const a of [-4.36,4.36])for(const s of [-1,1])spire(T,45.1+s*1.66,a,2.1,7.63,lead,3.3);
-        T.block(45.1,0,1.46,9.14,0,8.15,chalk,{c:lead,p:FACE.columns});
+        // 塔桥两端悬链、中央开合桥和双层通道。初建时钢件为棕色。
+        // https://www.towerbridge.org.uk/stories/top-facts-of-tower-bridge
+        const x=48.45,y=.16,r=1.17,at=local(x,y,r);
+        bridge(T,x,y,25.02,4.25,r,{rise:.63});
+        for(const dir of [-1,1]){
+            const a=dir*5.36,[tx,ty]=at(a,0);
+            T.block(tx,ty,4.28,7.66,r,2.06,grey,{c:grey,p:FACE.brick});
+            T.block(tx,ty,3.76,6.71,r,8.98,chalk,{c:chalk,p:FACE.arcade},.16);
+            T.roof(tx,ty,6.43,3.42,r+V,9.07,3.69,lead,'hip',{c:marble,p:FACE.columns});
+            for(const s of [-1,1]){
+                const [a1,b1]=at(a,2.9*s);
+                T.block(a1,b1,3.87,1.54,r,9.71,marble,{c:chalk,p:FACE.house});
+                for(const sign of [-1,1]){
+                    const [X,Y]=at(a+sign*1.26,s*2.89);
+                    T.cone(X,Y,.82,9.97,2.86,slate,{c:chalk,p:FACE.brick});
+                    pin(T,X,Y,12.83,.27);
+                }
+            }
+        }
+        ironwork(T,x,y,rod=>{
+            const p=(u,v,z)=>[u*Math.cos(r)-v*Math.sin(r),u*Math.sin(r)+v*Math.cos(r),z];
+            for(const side of [-1,1]){
+                const v=side*1.84;
+                rod(p(-3.54,v,7.86),p(3.54,v,7.86),.94,'#654234');
+                rod(p(-3.54,v,8.37),p(3.54,v,8.37),.38,'#cb9b6d');
+                for(const dir of [-1,1]){
+                    const link=i=>p(dir*(7.04+i*.92),v,2.1+5.86*(1-i/6)**2);
+                    for(let i=0;i<6;i++){
+                        rod(link(i),link(i+1),.42,'#653d30');
+                        if(i)rod(link(i),p(dir*(7.04+i*.92),v,1.47),.19,'#906244');
+                    }
+                }
+            }
+        });
     }
     if(year>=1750)bridge(T,-43,9.28,14.72,3.51,1.8);
     if(year>=1769)bridge(T,-9,10.54,15.07,3.63,.99);
     for(const [x,y,r] of [[-39,-5,-.34],[-13,-30,-.08],[1,20,-.27],[30,17,.08],[-21,29,-.04]])range(T,x,y,15.22,5.34,r,4.48,r<-.2?wine:slate);
     for(const [x,y] of [[-32,-13],[8,-23],[25,13]])spire(T,x,y,3.37,7.43,slate,6.52);
-    for(const [x,y,r] of [[-34,12,.1],[-18,15,-.38],[1,2,-.58],[21,-3,.22],[32,.85,.21],[50,2,-.1]])boat(T,x,y,6.48,r,{sail:marble});
+    for(const [x,y,r] of [[-34,12,.1],[-18,15,-.38],[1,2,-.58],[21,-3,.22],[32,.85,.21],[year>=1894?57.9:50,2,-.1]])boat(T,x,y,6.48,r,{sail:marble});
     districts(T,{...row,wall:brick},{trees:47,fill:144,inset:1.21,gap:.32,skip:.02});
 }
 

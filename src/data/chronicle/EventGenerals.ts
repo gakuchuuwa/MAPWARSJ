@@ -4,6 +4,8 @@ import data from './EventGenerals.generated.json';
 export interface EventGeneral {
     generalId: string;
     generalName: string;
+    /** 事件表原文里的称呼；没有名字、显示成「势力＋武将」的才有 */
+    sourceName?: string;
     factionId?: string;
     cityId?: string;
     from: number;

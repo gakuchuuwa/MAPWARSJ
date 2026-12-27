@@ -1,0 +1,9 @@
+{
+  "name": "CELTIC_HOUSE_AGE2_RUBBLE",
+  "frames": 1,
+  "box_w": 151,
+  "box_h": 98,
+  "anchor_x": 75,
+  "anchor_y": 49,
+  "mod_source": "b_celtic_house_age2_rubble.webp"
+}

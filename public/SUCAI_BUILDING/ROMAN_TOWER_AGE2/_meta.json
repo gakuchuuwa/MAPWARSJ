@@ -1,0 +1,9 @@
+{
+  "name": "ROMAN_TOWER_AGE2",
+  "frames": 1,
+  "box_w": 166,
+  "box_h": 188,
+  "anchor_x": 95,
+  "anchor_y": 164,
+  "mod_source": "b_medi_tower_age2.webp"
+}

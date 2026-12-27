@@ -61,7 +61,7 @@ const BASE_SPEED = 62;
 const NAVAL_SPEED_DIV = 1.15;
 /** 回转率上限（弧度/秒）：船没有原地拧头，只能划弧 */
 const TURN_RATE = 0.62;
-/** 全场时限（场景秒）：与陆战同一个 BATTLE_LIMIT_SEC，到点按剩余船力判胜负 */
+/** 全场时限（场景秒）：与陆战同一个 BATTLE_LIMIT_SEC，到点按剩余船力判胜负；乱斗不限时（见 NavalSimInit.noTimeLimit） */
 export const NAVAL_TIME_LIMIT = BATTLE_LIMIT_SEC;
 /** 旗舰倒下 / 船数见底后：先全速撤离 ROUT_FADE_DELAY，再在 ROUT_FADE_DUR 内边航行边渐隐淡出（与陆战溃逃渐隐统一） */
 const ROUT_FADE_DELAY = 3.5;
@@ -290,6 +290,8 @@ export interface NavalSimInit {
     favored?: NavalSide | null;
     /** 是否历史/剧本模式（决定电脑放计走史实 1.8/0.2 还是乱斗名将 1.5/0.5） */
     isScriptMode?: boolean;
+    /** 不限时，打到分出胜负（乱斗，2026-12-27 主人令） */
+    noTimeLimit?: boolean;
     /** 每方船数（含旗舰），缺省 10 */
     shipsPerSide?: number;
     /** 攻方摆在右边（跟随军团在守方时，让跟随的舰队在左边） */
@@ -350,6 +352,7 @@ export class NavalBattleSim {
     public windStrength: number;
     public phase: NavalPhase = 'approach';
     public routSide: NavalSide | null = null;
+    private noTimeLimit = false;
     public routAt = 0;
     public result: NavalResult | null = null;
     protected events: NavalEvent[] = [];
@@ -450,6 +453,8 @@ export class NavalBattleSim {
         if (init.weatherKind) {
             this.setWeather(init.weatherKind, 1.0);
         }
+
+        this.noTimeLimit = init.noTimeLimit === true;
 
         // 兵力 → 船体 / 火力乘区：总战力 ∝ 兵力比（hp × dmg 各取平方根）
         const ta = Math.max(1, init.attacker.troops);
@@ -1748,7 +1753,7 @@ export class NavalBattleSim {
         else if (a === 0) winner = 'defender';
         else if (d === 0) winner = 'attacker';
         else if (this.routSide && this.time - this.routAt > this.routEndDelay) winner = this.routSide === 'attacker' ? 'defender' : 'attacker';
-        else if (this.time >= NAVAL_TIME_LIMIT) winner = this.strength('attacker') >= this.strength('defender') ? 'attacker' : 'defender';
+        else if (!this.noTimeLimit && this.time >= NAVAL_TIME_LIMIT) winner = this.strength('attacker') >= this.strength('defender') ? 'attacker' : 'defender';
         if (!winner) return;
         const loser: NavalSide = winner === 'attacker' ? 'defender' : 'attacker';
         // 溃逃中的败方船算逃掉了：结算前把还在场上的败船收成 fled

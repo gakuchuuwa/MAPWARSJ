@@ -1477,9 +1477,9 @@ export class Scene13GroundLayerGL {
         const dhy = (hD - hU) / (gy > 0 && gy < N ? 2 : 1);
         const slopeMag = this.cornerSlope[idx];
 
-        // 连续平滑坡面光照（tanh 消除 ±0.01 分支跳变引起的亮暗脊线硬折痕）
-        const slopeTowardSun = (dhx - dhy) * 0.72 + (dhx + dhy) * 0.24;
-        const crossSlope = Math.abs(dhx + dhy);
+        // 连续平滑坡面光照（右下方受光：东坡 dhx<0、南坡 dhy<0 提亮，与树、建筑、士兵自带的朝左上斜影同源）
+        const slopeTowardSun = (-dhx - dhy) * 0.72 + (-dhx + dhy) * 0.24;
+        const crossSlope = Math.abs(dhx - dhy);
         const crossFade = 1.0 - Math.min(1.0, Math.abs(slopeTowardSun) * 2.5);
         const slopeLight = 1.0 + 0.34 * Math.tanh(slopeTowardSun * 2.2) - Math.min(0.10, crossSlope * 0.18) * crossFade;
         const sw = smooth01((slopeMag - 0.015) / 0.075);
@@ -1743,7 +1743,7 @@ export class Scene13GroundLayerGL {
   }
 
   /**
-   * 要塞一点的 [明暗, 坡面几成, 在要塞里几成]：左面受光右面背光，绕过圆角慢慢转；离台面越远越像坡，坡沿坡脚都是渐变。
+   * 要塞一点的 [明暗, 坡面几成, 在要塞里几成]：右面受光左面背光，绕过圆角慢慢转；离台面越远越像坡，坡沿坡脚都是渐变。
    * 朝北的背坡在画面上只露一丝，露土会像描边，当台面画。
    */
   private fortShade(gx: number, gy: number, e: number): [number, number, number] | null {
@@ -1753,7 +1753,7 @@ export class Scene13GroundLayerGL {
     if (r >= f.foot + 1.5) return null;
     const ex = f.elev(dx - 0.2, dy) - f.elev(dx + 0.2, dy), ey = f.elev(dx, dy - 0.2) - f.elev(dx, dy + 0.2), len = Math.hypot(ex, ey) || 1;
     const face = smooth01(Math.abs(e - f.step * Math.round(e / f.step)) / 0.8) * smooth01(ey / len + 0.5);
-    const deck = 1 + Math.min(0.1, e * 0.025), lit = 1.14 - 0.50 * smooth01((ex / len + 0.75) / 1.5);
+    const deck = 1 + Math.min(0.1, e * 0.025), lit = 1.14 - 0.50 * smooth01((-ex / len + 0.75) / 1.5);
     return [deck + (lit - deck) * face, face, 1 - smooth01((r - f.foot) / 1.5)];
   }
 

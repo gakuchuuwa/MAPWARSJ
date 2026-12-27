@@ -731,21 +731,21 @@ liang_d_zhuyouning: { birth: 865, death: 903, kaoju: '推定' },  // 朱友宁�
     argos_thrasyllus: { birth: -460, death: -400, kaoju: '推定' },  // 斯拉叙卢斯
     arcadia_lycomedes: { birth: -410, death: -366, kaoju: '推定' },  // 吕科墨德斯
     plataea_eupompides: { birth: -470, death: -420, kaoju: '推定' },  // 欧蓬皮德斯
-    paeonia_shouling: { birth: -552, death: -507, kaoju: '推定' },  // 佩奥尼亚统帅（泛指，按编年史战年推定：战年前40岁生、战后5年卒）
-    messenia_shouling: { birth: -504, death: -459, kaoju: '推定' },  // 美塞尼亚首领（泛指，按编年史战年推定：战年前40岁生、战后5年卒）
-    rhodes_shouling: { birth: -345, death: -300, kaoju: '推定' },  // 罗得执政官（泛指，按编年史战年推定：战年前40岁生、战后5年卒）
-    linhu_shouling: { birth: -340, death: -295, debut: -306, kaoju: '推定' },  // 林胡王（泛指，按编年史战年推定：战年前40岁生、战后5年卒）  // CC 12-13 登场：史记·赵世家
-    chalcis_shouling: { birth: -486, death: -441, kaoju: '推定' },  // 卡尔基斯首领（泛指，按编年史战年推定：战年前40岁生、战后5年卒）
-    methone_shouling: { birth: -394, death: -349, kaoju: '推定' },  // 梅托涅守将（泛指，按编年史战年推定：战年前40岁生、战后5年卒）
-    epidaurus_shouling: { birth: -459, death: -414, kaoju: '推定' },  // 埃皮道鲁斯守将（泛指，按编年史战年推定：战年前40岁生、战后5年卒）
-    lycia_shouling: { birth: -584, death: -539, kaoju: '推定' },  // 克桑托斯守将（泛指，按编年史战年推定：战年前40岁生、战后5年卒）
-    dolopes_shouling: { birth: -515, death: -470, kaoju: '推定' },  // 多洛佩斯首领（泛指，按编年史战年推定：战年前40岁生、战后5年卒）
-    thasos_shouling: { birth: -503, death: -458, kaoju: '推定' },  // 萨索斯守将（泛指，按编年史战年推定：战年前40岁生、战后5年卒）
-    melos_shouling: { birth: -456, death: -411, kaoju: '推定' },  // 米洛斯守将（泛指，按编年史战年推定：战年前40岁生、战后5年卒）
-    mytilene_shouling: { birth: -468, death: -423, kaoju: '推定' },  // 米蒂利尼守将（泛指，按编年史战年推定：战年前40岁生、战后5年卒）
-    mantinea_shouling: { birth: -425, death: -380, kaoju: '推定' },  // 曼丁尼亚守将（泛指，按编年史战年推定：战年前40岁生、战后5年卒）
-    kesaiya_shouling: { birth: -364, death: -319, kaoju: '推定' },  // 科赛亚首领（泛指，按编年史战年推定：战年前40岁生、战后5年卒）
-    malli_shouling: { birth: -365, death: -320, kaoju: '推定' },  // 马利人首领（泛指，按编年史战年推定：战年前40岁生、战后5年卒）
+    paeonia_shouling: { birth: -552, death: -507, kaoju: '推定' },  // 佩奥尼亚武将（泛指，按编年史战年推定：战年前40岁生、战后5年卒）
+    messenia_shouling: { birth: -504, death: -459, kaoju: '推定' },  // 美塞尼亚武将（泛指，按编年史战年推定：战年前40岁生、战后5年卒）
+    rhodes_shouling: { birth: -345, death: -300, kaoju: '推定' },  // 罗得武将（泛指，按编年史战年推定：战年前40岁生、战后5年卒）
+    linhu_shouling: { birth: -340, death: -295, debut: -306, kaoju: '推定' },  // 林胡武将（泛指，按编年史战年推定：战年前40岁生、战后5年卒）  // CC 12-13 登场：史记·赵世家
+    chalcis_shouling: { birth: -486, death: -441, kaoju: '推定' },  // 卡尔基斯武将（泛指，按编年史战年推定：战年前40岁生、战后5年卒）
+    methone_shouling: { birth: -394, death: -349, kaoju: '推定' },  // 梅托涅武将（泛指，按编年史战年推定：战年前40岁生、战后5年卒）
+    epidaurus_shouling: { birth: -459, death: -414, kaoju: '推定' },  // 埃皮道鲁斯武将（泛指，按编年史战年推定：战年前40岁生、战后5年卒）
+    lycia_shouling: { birth: -584, death: -539, kaoju: '推定' },  // 吕基亚武将（泛指，按编年史战年推定：战年前40岁生、战后5年卒）
+    dolopes_shouling: { birth: -515, death: -470, kaoju: '推定' },  // 多洛佩斯武将（泛指，按编年史战年推定：战年前40岁生、战后5年卒）
+    thasos_shouling: { birth: -503, death: -458, kaoju: '推定' },  // 萨索斯武将（泛指，按编年史战年推定：战年前40岁生、战后5年卒）
+    melos_shouling: { birth: -456, death: -411, kaoju: '推定' },  // 米洛斯武将（泛指，按编年史战年推定：战年前40岁生、战后5年卒）
+    mytilene_shouling: { birth: -468, death: -423, kaoju: '推定' },  // 米蒂利尼武将（泛指，按编年史战年推定：战年前40岁生、战后5年卒）
+    mantinea_shouling: { birth: -425, death: -380, kaoju: '推定' },  // 曼丁尼亚武将（泛指，按编年史战年推定：战年前40岁生、战后5年卒）
+    kesaiya_shouling: { birth: -364, death: -319, kaoju: '推定' },  // 科塞亚武将（泛指，按编年史战年推定：战年前40岁生、战后5年卒）
+    malli_shouling: { birth: -365, death: -320, kaoju: '推定' },  // 马利武将（泛指，按编年史战年推定：战年前40岁生、战后5年卒）
     lagoniya_leotychidas: { birth: -545, death: -469, kaoju: '推定' },  // 列奥提基达斯（前491–前476 在位，流亡卒于泰盖亚）
     lagoniya_archidamus_ii: { birth: -510, death: -427, kaoju: '推定' },  // 阿基达穆斯二世（前469–前427 在位）
     lagoniya_agis_ii: { birth: -470, death: -400, kaoju: '推定' },  // 阿基斯二世（前427–前400 在位）
@@ -1690,6 +1690,22 @@ xihai_d_fuyun: { birth: 550, death: 635, kaoju: '推定' },  // 伏允（吐谷�
     salai_salaiwang: { birth: 1352, death: 1419 },  // 埃迪古
     mangshi_mangshiwang: { birth: 990, death: 1048, kaoju: '异说' },  // 恰格里
     gen_cuauhtemoc: { birth: 1496, death: 1525, kaoju: '异说' },  // 库奥特莫克
+    maya_balaj_chan_kawiil: { birth: 625, death: 692, kaoju: '推定' },  // 巴拉吉坎卡维尔
+    xibanya_don_juan: { birth: 1547, death: 1578, kaoju: '推定' },  // 唐胡安
+    genji_yoshinaka: { birth: 1154, death: 1184, kaoju: '推定' },  // 木曾义仲
+    luosi_mstislav_bold: { birth: 1176, death: 1228, kaoju: '推定' },  // 勇者姆斯季斯拉夫
+    putaoya_vasco_da_gama: { birth: 1469, death: 1524, kaoju: '推定' },  // 达伽马
+    nuowei_leif: { birth: 970, death: 1020, kaoju: '推定' },  // 莱夫埃里克松
+    nuowei_karlsefni: { birth: 980, death: 1030, kaoju: '推定' },  // 卡尔塞夫尼
+    falanji_robert_i: { birth: 866, death: 923, kaoju: '推定' },  // 纽斯特里亚的罗贝尔
+    yinggelan_stephen: { birth: 1096, death: 1154, kaoju: '推定' },  // 布洛瓦的斯蒂芬
+    ruidian_bjorn: { birth: 830, death: 862, kaoju: '推定' },  // 比约恩
+    danmai_ragnar: { birth: 800, death: 865, kaoju: '推定' },  // 拉格纳
+    weiershi_vortigern: { birth: 390, death: 455, kaoju: '推定' },  // 沃蒂根
+    baizanting_alexios_i: { birth: 1057, death: 1118, kaoju: '推定' },  // 阿莱克修斯一世
+    aztec_moctezuma_ii: { birth: 1466, death: 1520, kaoju: '推定' },  // 蒙特祖玛二世
+    kong_d_ranqiu: { birth: -522, death: -489, kaoju: '推定' },  // 冉求
+    gengshi_liuyan: { birth: -15, death: 23, kaoju: '推定' },  // 刘縯
     gen_topa_inca: { birth: 1440, death: 1493, kaoju: '推定' },  // 图帕克
     gen_jasawchan: { birth: 682, death: 734, kaoju: '推定' },  // 亚斯纳昌
     gen_pakal: { birth: 603, death: 683 },  // 帕卡尔大帝（帕伦克，615–683 在位）
@@ -1751,7 +1767,7 @@ xihai_d_fuyun: { birth: 550, death: 635, kaoju: '推定' },  // 伏允（吐谷�
     yilisi_yifeituosi: { birth: -800, death: -750, debut: -776, kaoju: '推定' },  // 伊菲托斯  // CC 12-13 登场：传统首届奥运会
     nuowei_halaer: { birth: 850, death: 933, debut: 872, kaoju: '推定' },  // 哈拉尔  // CC 12-13 登场：哈夫斯峡湾之战
     keernuwaye_geladelong: { birth: 450, death: 510, kaoju: '推定' },  // 格拉德隆
-    disidelusi_disidelusi: { birth: 150, death: 215, kaoju: '推定' },  // 蒂斯德鲁斯督造
+    disidelusi_disidelusi: { birth: 150, death: 215, kaoju: '推定' },  // 罗马帝国武将
     yisatisi_falukezhade: { birth: 625, death: 685, kaoju: '推定' },  // 法鲁克扎德
     jiaye_punafamo: { birth: 570, death: 630, kaoju: '推定' }, // 普那伐摩（《大唐西域记》卷八：7世纪初摩揭陀王，重兴菩提树）  // 普那伐摩
     gen_basarab_i: { birth: 1270, death: 1352 },  // 巴萨拉布
@@ -3102,6 +3118,7 @@ xihai_d_fuyun: { birth: 550, death: 635, kaoju: '推定' },  // 伏允（吐谷�
     thessalonica_boniface_i: { birth: 1150, death: 1207, kaoju: '推定' },
     hengshan_wuxian: { birth: 1180, death: 1234, kaoju: '推定' },
     khokhar_jasrat: { birth: 1385, death: 1442, kaoju: '推定' },
+    suiones_ongentheow: { birth: 450, death: 515, kaoju: '推定' },  // 翁根特奥：《贝奥武夫》称其战死时已是白发老王，约515年
     suiones_king: { birth: 60, death: 115, debut: 98, kaoju: '推定' },  // CC 12-13 登场：塔西佗《日耳曼尼亚志》44
     // ── [2026-11-18] 编年史缺敌帅补将 ──
     chuguo_qingxiangwang: { birth: -315, death: -263, kaoju: '推定' },  // 楚顷襄王
@@ -3110,50 +3127,50 @@ xihai_d_fuyun: { birth: 550, death: 635, kaoju: '推定' },  // 伏允（吐谷�
     zhao_zhaocong: { birth: -270, death: -228, kaoju: '推定' },  // 赵葱
     boootiya_ismenias: { birth: -440, death: -382, kaoju: '推定' },  // 伊斯梅尼亚斯
     zhongshan_wangshang: { birth: -335, death: -295, kaoju: '推定' },  // 中山王尚
-    han_xincheng_shoujiang: { birth: -334, death: -289, kaoju: '推定' },  // 韩新城守将
-    wei_yuanyi_shoujiang: { birth: -332, death: -287, kaoju: '推定' },  // 魏垣邑守将
+    han_xincheng_shoujiang: { birth: -334, death: -289, kaoju: '推定' },  // 韩国武将
+    wei_yuanyi_shoujiang: { birth: -332, death: -287, kaoju: '推定' },  // 魏国武将
     wei_mangmao: { birth: -325, death: -268, kaoju: '推定' },  // 芒卯
     zhao_jiayan: { birth: -320, death: -273, kaoju: '推定' },  // 贾偃
-    han_nanyang_shoujiang: { birth: -303, death: -258, kaoju: '推定' },  // 韩南阳守将
+    han_nanyang_shoujiang: { birth: -303, death: -258, kaoju: '推定' },  // 韩国武将
     qin_wangling: { birth: -300, death: -255, kaoju: '推定' },  // 秦王陵
     zhou_xizhouwengong: { birth: -305, death: -255, kaoju: '推定' },  // 西周文公
     zhou_dongzhoujun: { birth: -295, death: -249, kaoju: '推定' },  // 东周君
-    zhao_taiyuan_shoujiang: { birth: -288, death: -243, kaoju: '推定' },  // 赵太原守将
-    xiongnu_early_chanyu: { birth: -284, death: -239, kaoju: '推定' },  // 匈奴单于
+    zhao_taiyuan_shoujiang: { birth: -288, death: -243, kaoju: '推定' },  // 赵国武将
+    xiongnu_early_chanyu: { birth: -284, death: -239, kaoju: '推定' },  // 匈奴武将
     qin_lvbuwei: { birth: -292, death: -235 },  // 吕不韦
-    zhao_zhangshui_shoujiang: { birth: -276, death: -231, kaoju: '推定' },  // 赵漳水守将
+    zhao_zhangshui_shoujiang: { birth: -276, death: -231, kaoju: '推定' },  // 赵国武将
     han_wangan: { birth: -265, death: -226, kaoju: '推定' },  // 韩王安
     yan_taizidan: { birth: -255, death: -226, kaoju: '推定' },  // 燕太子丹
     wei_wangjia: { birth: -265, death: -225, kaoju: '推定' },  // 魏王假
     yan_wangxi: { birth: -270, death: -222, kaoju: '推定' },  // 燕王喜
     qi_wangjian: { birth: -280, death: -221, kaoju: '推定' },  // 齐王建
-    xiou_qushuai: { birth: -254, death: -209, debut: -219, kaoju: '推定' },  // 百越渠帅  // CC 12-13 登场：淮南子
-    qin_chenjun_shoucheng: { birth: -249, death: -209, kaoju: '推定' },  // 陈郡守丞
+    xiou_qushuai: { birth: -254, death: -209, debut: -219, kaoju: '推定' },  // 百越武将  // CC 12-13 登场：淮南子
+    qin_chenjun_shoucheng: { birth: -249, death: -209, kaoju: '推定' },  // 秦国武将
     zhangchu_zhouwen: { birth: -250, death: -208, kaoju: '推定' },  // 周文
     chuguo_caojiu: { birth: -245, death: -203, kaoju: '推定' },  // 曹咎
-    aiaoniya_phocaea_shouling: { birth: -585, death: -540, kaoju: '推定' },  // 福西亚公民军统领
-    feilisidin_gaza_shouling: { birth: -566, death: -521, kaoju: '推定' },  // 加沙卫戍统领
-    kushi_border_shouling: { birth: -564, death: -519, kaoju: '推定' },  // 库施边帅
-    naxos_shouling: { birth: -539, death: -470, kaoju: '推定' },  // 纳克索斯守将
-    aiaoniya_miletus_shouling: { birth: -534, death: -494, kaoju: '推定' },  // 米利都公民军统领
-    seleisi_brygi_shouling: { birth: -532, death: -487, kaoju: '推定' },  // 布里吉部族首领
+    aiaoniya_phocaea_shouling: { birth: -585, death: -540, kaoju: '推定' },  // 爱奥尼亚武将
+    feilisidin_gaza_shouling: { birth: -566, death: -521, kaoju: '推定' },  // 非利士武将
+    kushi_border_shouling: { birth: -564, death: -519, kaoju: '推定' },  // 库施武将
+    naxos_shouling: { birth: -539, death: -470, kaoju: '推定' },  // 纳克索斯武将
+    aiaoniya_miletus_shouling: { birth: -534, death: -494, kaoju: '推定' },  // 爱奥尼亚武将
+    seleisi_brygi_shouling: { birth: -532, death: -487, kaoju: '推定' },  // 色雷斯武将
     aqimeinide_tigranes: { birth: -525, death: -479, kaoju: '推定' },  // 提格拉涅斯
-    aqimeinide_byzantium_shouling: { birth: -518, death: -473, kaoju: '推定' },  // 波斯拜占庭守将
+    aqimeinide_byzantium_shouling: { birth: -518, death: -473, kaoju: '推定' },  // 阿契美尼德武将
     aqimeinide_boges: { birth: -520, death: -476, kaoju: '推定' },  // 博格斯
     aqimeinide_tithraustes: { birth: -510, death: -460, kaoju: '推定' },  // 提托劳斯特斯
     lagoniya_nicomedes: { birth: -495, death: -450, kaoju: '推定' },  // 尼科美德斯
-    boootiya_shouling: { birth: -497, death: -452, kaoju: '推定' },  // 维奥蒂亚统帅
-    lagoniya_gythium_shouling: { birth: -495, death: -450, kaoju: '推定' },  // 吉雄军港守将
+    boootiya_shouling: { birth: -497, death: -452, kaoju: '推定' },  // 底比斯武将
+    lagoniya_gythium_shouling: { birth: -495, death: -450, kaoju: '推定' },  // 斯巴达武将
     aqimeinide_artabazus: { birth: -510, death: -445, kaoju: '推定' },  // 阿尔塔巴左斯
     boootiya_sparton: { birth: -487, death: -442, kaoju: '推定' },  // 斯帕尔顿
     aiaoniya_melissus: { birth: -485, death: -430, kaoju: '推定' },  // 梅利苏斯
-    seleisi_edoni_shouling: { birth: -476, death: -431, kaoju: '推定' },  // 埃多尼部族首领
+    seleisi_edoni_shouling: { birth: -476, death: -431, kaoju: '推定' },  // 色雷斯武将
     chalkidike_aristeus: { birth: -475, death: -430, kaoju: '推定' },  // 阿里斯泰乌斯
     xila_phormio: { birth: -475, death: -425, kaoju: '推定' },  // 福尔米奥
     lagoniya_eurylochus: { birth: -468, death: -426, kaoju: '推定' },  // 欧律洛库斯
     lagoniya_epitadas: { birth: -465, death: -425, kaoju: '推定' },  // 埃皮塔达斯
     xila_hippocrates: { birth: -460, death: -424, kaoju: '推定' },  // 希波克拉底
-    lagoniya_scione_shouling: { birth: -461, death: -421, kaoju: '推定' },  // 斯基奥内守城统领
+    lagoniya_scione_shouling: { birth: -461, death: -421, kaoju: '推定' },  // 斯巴达武将
     syracuse_hermocrates: { birth: -455, death: -407, kaoju: '推定' },  // 赫尔莫克拉特斯
     syracuse_gylippus: { birth: -455, death: -405, kaoju: '推定' },  // 吉利普斯
     lagoniya_mindarus: { birth: -455, death: -410, kaoju: '推定' },  // 明达罗斯
@@ -3167,11 +3184,11 @@ xihai_d_fuyun: { birth: 550, death: 635, kaoju: '推定' },  // 伏允（吐谷�
     aqimeinide_orontes: { birth: -440, death: -344, kaoju: '推定' },  // 奥龙特斯
     lagoniya_dercylidas: { birth: -445, death: -385, kaoju: '推定' },  // 德基利达斯
     lagoniya_peisander: { birth: -435, death: -394, kaoju: '推定' },  // 佩桑德
-    lagoniya_cythera_shouling: { birth: -433, death: -388, kaoju: '推定' },  // 基西拉岛督帅
-    lagoniya_lechaeum_shouling: { birth: -431, death: -386, kaoju: '推定' },  // 勒卡乌姆营团统领
+    lagoniya_cythera_shouling: { birth: -433, death: -388, kaoju: '推定' },  // 斯巴达武将
+    lagoniya_lechaeum_shouling: { birth: -431, death: -386, kaoju: '推定' },  // 斯巴达武将
     lagoniya_gorgopas: { birth: -430, death: -388, kaoju: '推定' },  // 戈尔戈帕斯
-    chalkidike_olynthus_shouling: { birth: -421, death: -376, kaoju: '推定' },  // 奥林索斯统帅
-    chalkidike_torone_shouling: { birth: -420, death: -375, kaoju: '推定' },  // 托罗尼城防统领
+    chalkidike_olynthus_shouling: { birth: -421, death: -376, kaoju: '推定' },  // 卡尔基季基同盟武将
+    chalkidike_torone_shouling: { birth: -420, death: -375, kaoju: '推定' },  // 卡尔基季基同盟武将
     lagoniya_lysanoridas: { birth: -420, death: -375, kaoju: '推定' },  // 吕萨诺里达斯
     lagoniya_gorgoleon: { birth: -420, death: -375, kaoju: '推定' },  // 戈尔戈莱昂
     lagoniya_nicolochus: { birth: -415, death: -370, kaoju: '推定' },  // 尼科洛库斯

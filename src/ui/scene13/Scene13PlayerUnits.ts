@@ -7,10 +7,10 @@
 import type { Scene13WarLayer } from '../Scene13WarLayer';
 import { WAR_TYPES } from '../../data/WarTypes';
 import type { Scene13PlayerSetup } from '../../player/PlayerHero';
-import { AIM_JITTER, DEPLOY_FADE, HERO_SPEED_MULT, LANE_REGROUP_SEC } from './Scene13CombatMath';
+import { HERO_SPEED_MULT, LANE_REGROUP_SEC } from './Scene13CombatMath';
 import { FIRE_LANCER_TYPES, PROJ_TYPE } from './Scene13ProjectilesAndFx';
 import { SKILL_FRENZY_MOVE } from './Scene13Skills';
-import { type Scene13WarInit, type WarMan, shapeMan } from './Scene13Types';
+import { type Scene13WarInit, type WarMan } from './Scene13Types';
 import { marchDepthSpacingOf, marchSpacingOf } from './Scene13UnitTables';
 
 /**
@@ -75,7 +75,7 @@ export function setHeroMoveToScreen(this: Scene13WarLayer, x: number, y: number)
 }
 
 /**
- * start 里布置玩家：自带精锐编队（探马及以上且选了精锐）放在前排之前，玩家再往前一点。
+ * start 里布置玩家：编入本军团同兵模那一排的队，再定受控编队。
  * 受控编队按官阶：one = 自带精锐（没有就前排第一口）/ front = 整个前排 + 自带精锐 / all = 本方全部口。
  */
 export function setupPlayerUnits(this: Scene13WarLayer, init: Scene13WarInit): void {
@@ -96,14 +96,10 @@ export function setupPlayerUnits(this: Scene13WarLayer, init: Scene13WarInit): v
     this.playerKills = 0;
     this.heroRejoinT = 0;   // 🔴 [2026-11-07] 一开场就先查一次「玩家在不在本军阵里」
     const game = (window as any).game;
-    // 小队模式：玩家不在军中也能上场（故事块小仗多半发生在平民阶段）
-    const skirmishSide = this.skirmish?.playerSide;
-    let setup: Scene13PlayerSetup | null = skirmishSide !== undefined
-        ? game?.playerHero?.buildScene13SkirmishSetup?.(skirmishSide) ?? null
-        : game?.playerHero?.buildScene13Setup?.(init.followedOnDefenderSide === true) ?? null;
+    let setup: Scene13PlayerSetup | null = game?.playerHero?.buildScene13Setup?.(init.followedOnDefenderSide === true) ?? null;
     // 🔴 [2026-11-07 主人定·战术模式「乱入者 VS 维序者」]
     //    即便公共玩家在战略层尚未入伍或处于快速对决，进入战术模式也由双方各出一名普通士兵代表「乱入者」与「维序者」对峙。
-    if (!setup && !this.skirmish) {
+    if (!setup) {
         const defSide: 0 | 1 = init.followedOnDefenderSide === true ? 1 : 0;
         const sideSpawns = this.spawns.filter((s) => s.f === defSide && !s.commander);
         // 晋级赛乱入者在主将队里，兵模取主将队的兵种
@@ -133,8 +129,7 @@ export function setupPlayerUnits(this: Scene13WarLayer, init: Scene13WarInit): v
     if (!setup) return;
     const f = setup.side;
     const row0 = this.spawns.filter((s) => s.f === f && s.row === 0);
-    // 小队模式允许玩家这一方只有他本人（「一个人先追」），没有出兵口也照样上场
-    if (!row0.length && !this.skirmish) return;
+    if (!row0.length) return;
     const base = this.spawnBases[f] ?? { x: row0[0].x, y: row0[0].y };
 
     this.playerSetup = setup;
@@ -181,7 +176,10 @@ export function setupPlayerUnits(this: Scene13WarLayer, init: Scene13WarInit): v
     // 🔴 [2026-12-22 主人「让乱入者，维序者成为主将队的一员」] 晋级赛：乱入者固定在本方主将队（没有主将队才在全部队里随机挑）
     let anchorPort = this.tournament
         ? (squadSpawns.find((s) => s.commander) ?? pickAny(squadSpawns))
-        : squadSpawns.find((s) => s.key === setup.heroKey)
+        // 🔴 [2026-12-27 主人令「当前用什么兵模，就放在哪一排」] 先认他那一排；穿主将兵模就编入主将队
+        : mySpawns.find((s) => s.pool > 0 && matchKey(s.key, setup.heroKey)
+            && (setup.heroRow === 3 ? s.commander : !s.commander && s.row === setup.heroRow))
+        ?? squadSpawns.find((s) => s.key === setup.heroKey)
         ?? (setup.unitKey ? squadSpawns.find((s) => s.key === setup.unitKey) : undefined)
         ?? squadSpawns.find((s) => matchKey(s.key, setup.heroKey))
         ?? (setup.unitKey ? squadSpawns.find((s) => matchKey(s.key, setup.unitKey)) : undefined)
@@ -199,51 +197,6 @@ export function setupPlayerUnits(this: Scene13WarLayer, init: Scene13WarInit): v
     }
     if (!anchorPort) {
         anchorPort = mySpawns.find((s) => s.pool > 0) ?? row0[0] ?? mySpawns[0];
-    }
-
-    if (this.skirmish) {
-        const heroPort = anchorPort ?? {
-            f, key: setup.heroKey, x: base.x, y: base.y,
-            pool: 0, pop: 1, spawned: 0, slotN: 0, lane: -1, row: 0, commander: false,
-        };
-        const inMarch = this.deployT > 0;
-        const heroUnitKey = setup.heroKey;
-        const files = this.filesOfSide(heroUnitKey, f);
-        const sp = marchSpacingOf(heroUnitKey);
-        const heroDep = heroPort.lane >= 0 ? marchDepthSpacingOf(heroUnitKey) : 0;
-        const heroSlotY = heroPort.lane >= 0 ? (Math.floor(files / 2) - (files - 1) / 2) * sp : 0;
-        const uFwd = this.advanceVec[f];
-        const uSide = this.sideVec[f];
-        const hx = heroPort.x - uFwd.x * heroDep + uSide.x * heroSlotY;
-        const hy = heroPort.y - uFwd.y * heroDep + uSide.y * heroSlotY;
-        const jx = (Math.random() - 0.5) * 2 * AIM_JITTER;
-        const jy = (Math.random() - 0.5) * 2 * AIM_JITTER;
-        const fadeDur = DEPLOY_FADE;
-        const hero: WarMan = shapeMan({
-            f, key: setup.heroKey, jx, jy, lane: heroPort.lane, hero: true,
-            zid: this.manSeq++,
-            x: hx, y: hy, tx: hx, ty: hy,
-            hp: this.heroMaxHp(setup.heroKey, f),
-            dir: this.dir8(uFwd.x, uFwd.y),
-            ph: Math.random() * 8, st: 0, foe: null, next: Math.random() * 0.2,
-            fightT: 0, aimT: 0.033, lock: 0, atkSt: 0, atkFlip: false,
-            prevX: hx, prevY: hy, anchorX: hx, anchorY: hy, netT: 0, stuckT: 0, sepX: 0, sepY: 0, y0: hy,
-            flag: false, fo: Math.random() * 600,
-            march: inMarch && heroPort.lane >= 0, port: inMarch && heroPort.lane >= 0 ? heroPort : null,
-            dep: heroDep, slotY: heroSlotY, pop: 0,
-            claims: 0, claimsNext: 0, atkers: 0, atkNext: 0, fadeT: fadeDur, fadeMax: fadeDur,
-        });
-        this.heroMan = hero;
-        this.men.push(hero);
-        this.rebuildPlayerCtlLanes(setup);
-        this.camTier = -1;
-        this.camWatchMan = null;
-        this.userInteractingTimer = 0;
-        this.tacticalPanX = (this.worldCX - hx) * this.tacticalZoom;
-        this.tacticalPanY = (this.worldCY - hy) * this.tacticalZoom;
-        this.clampTacticalPan();
-        this.diagPush('playerSetup', { side: f, control: setup.control, lanes: this.playerCtlLanes.size, unitKey: setup.unitKey });
-        return;
     }
 
     if (anchorPort) {
@@ -316,7 +269,7 @@ export function heroDown(this: Scene13WarLayer, m: WarMan): void {
 }
 
 export function syncRepToLiveSquad(this: Scene13WarLayer, m: WarMan | null, isPlayer: boolean): void {
-    if (!m || m.hp <= 0 || this.marching || m.march || this.skirmish) return;
+    if (!m || m.hp <= 0 || this.marching || m.march) return;
     const laneStats = new Map<number, { x: number; y: number; n: number }>();
     for (const u of this.men) {
         if (u.hp <= 0 || u.f !== m.f || u.hero || u.siegeW || u.lane < 0 || u.guardPost) continue;
@@ -392,7 +345,7 @@ export function respawnRepUnit(this: Scene13WarLayer, m: WarMan, isPlayer: boole
 }
 
 export function keepRepWithTroops(this: Scene13WarLayer, m: WarMan | null, isPlayer: boolean): boolean {
-    if (!this.active || this.over || !m || m.hp <= 0 || this.skirmish || !this.men.includes(m)) {
+    if (!this.active || this.over || !m || m.hp <= 0 || !this.men.includes(m)) {
         return false;
     }
     if (this.deployT > 0 && m.lane >= 0) return false;

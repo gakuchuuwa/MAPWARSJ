@@ -12,6 +12,7 @@ import { cityTypeInYear } from '../data/cityTypeByEra';
 import { getWonderGateYear } from '../data/wonderFoundedYears';
 import type { CityType } from '../types/core';
 import { PAINTED_CITY_DIR, type PaintedCitySource } from './paintedCities';
+import { strategicZoomScale } from './strategicSpriteScale';
 
 const LETTER: Record<CityType, string> = { big_city: 'b', medium_city: 'm', small_city: 's', stockade: 'c', pass: 'p' };
 const PANE = 'cityPortPane';
@@ -27,8 +28,10 @@ export function paintedPortLook(c: PaintedCitySource, year: number | null, zoom:
     const turn = PAINTED_CITY_ERA[culture], era = turn !== undefined && year !== null && year < turn ? 'e' : 'l', tier = type === 'big_city' || type === 'medium_city' ? 'l' : 's', other = tier === 'l' ? 's' : 'l';
     const key = [tier + era, `${tier}l`, `${tier}e`, other + era, `${other}l`, `${other}e`].map(k => `${culture}_${k}${dir}`).find(k => PAINTED_PORT_SHEETS.has(k)); if (!key) return null;
     const d = PAINTED_PORT_DIM[key.charAt(culture.length + 1)], a = dir / 8 * Math.PI, C = Math.cos(a), S = Math.sin(a), hx = PAINTED_CITY_DIM[LETTER[type]].span / 2, hy = hx * .88;
-    const r = Math.max(coast * 2 ** (zoom - 9), hx * hy / Math.hypot(hy * C, hx * S) - 2);
-    return { key, src: `${PAINTED_CITY_DIR}/port/${key}.webp`, w: d.w, h: d.h, cy: d.cy, dx: C * r, dy: S * r };
+    // 岸线按地理投影走，城墙外沿与码头画幅按据点倍率走。
+    const k = strategicZoomScale(zoom);
+    const r = Math.max(coast * 2 ** (zoom - 9), (hx * hy / Math.hypot(hy * C, hx * S) - 2) * k);
+    return { key, src: `${PAINTED_CITY_DIR}/port/${key}.webp`, w: d.w * k, h: d.h * k, cy: d.cy * k, dx: C * r, dy: S * r };
 }
 
 interface PortItem { marker: L.Marker; img: HTMLImageElement; sign: string; alpha: number; look: PaintedPortLook }

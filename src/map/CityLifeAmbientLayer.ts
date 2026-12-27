@@ -12,12 +12,12 @@ import { hasWorldBaseData, loadWorldBaseData, queryWinterSnow } from '../ui/scen
 import { cropSystemAt, type CropSystemId } from '../world/environment/farmland';
 import { bakeNearPlot, type NearPlotSpec, type YardKind } from './NearFields';
 import { riverCrossesDiamond } from './StrategicRiverProximity';
-import { STRATEGIC_ACTOR_SCALE, STRATEGIC_SPRITE_SCALE, STRATEGIC_TREE_SCALE } from './strategicSpriteScale';
+import { STRATEGIC_ACTOR_SCALE, STRATEGIC_SPRITE_SCALE, STRATEGIC_TREE_SCALE, strategicZoomScale } from './strategicSpriteScale';
 import { registerHumanPresence } from './strategicPresence';
 import { plantAllowedAt, plantTreeAt } from '../world/environment/plantCatalog';
 import { seasonalDeTree } from '../ui/scene13/Scene13DeTrees';
 import { envZoneAt } from '../world/environment/envZones';
-import { forestPotentialAt } from '../world/environment/forestModel';
+import { woodlandBiomeAt } from '../world/environment/forestModel';
 import { AmbientFrameGate } from './AmbientFrameGate';
 import { isPaintedCitiesEnabled } from './paintedCities';
 import { PaintedPortMarkers } from './paintedPorts';
@@ -34,11 +34,11 @@ const VILLAGER_SCARE_RADIUS_DEG = 0.025;
  * CityLifeAmbientLayer — 战略地图「67 文化据点民生生态 & 战火破坏/尸骸渐变」环境层（2026-10-26 主人定稿）。
  *
  * 🔴 2026-12-25 主人令「改为ZOOM11再显示生产方式」：田块、草场、人畜、林场、渔船、生产建筑和它们的战后残骸 zoom 11 起才出现，
- *    选址与摆放也按 zoom 11 的像素来（PRODUCTION_ZOOM）；zoom 9、10 只画港口码头、城内炉火、围城火烟和搁浅鲸。
+ *    选址与摆放也按 zoom 11 的像素来（PRODUCTION_ZOOM）；zoom 9、10 只画港口码头、城内炉火和搁浅鲸。
  * 🔴 2026-12-25 主人「港口没有设计」：码头换成自己画的（paintedPorts.ts，跟「写实据点」同一个开关），DE 船坞只在关掉开关时用。
  *
  * 功能特性：
- *   1. 覆盖全部 67 个文化（农耕稻作、农耕旱作、草原游牧、丝路绿洲驼牧、高原畜牧、山林渔猎、海洋水网渔业、矿冶采集）。
+ *   1. 覆盖全部 69 个文化（农耕稻作、农耕旱作、草原游牧、丝路绿洲驼牧、高原畜牧、山林渔猎、海洋水网渔业、矿冶采集）。
  *      🔴 2026-11-05 起每个据点的 1~4 组各按「文化权重 × 地理门槛」单独抽生产方式（src/world/environment/livelihoodCatalog.ts），
  *      同一据点可以同时有种田、放牧、打鱼等多种。
  *   2. 渔猎民族据点周围强制覆盖四季树林与灌丛浆果植被（猎人、樵夫、采集者与林间鹿/野猪在树林灌丛间劳作；
@@ -158,7 +158,7 @@ interface CityLifeActor {
     desiredAction: string;     // 当前季节对应的目标动作名
 }
 
-const MIN_ZOOM = 9;            // 整层起始级：港口码头、城内炉火、围城火烟、搁浅鲸
+const MIN_ZOOM = 9;            // 整层起始级：港口码头、城内炉火、搁浅鲸
 /** 生产方式从这一级起显示；田块、人畜、渔船的摆位也按这一级的像素算 */
 const PRODUCTION_ZOOM = 11;
 const PLOT_PANE_ZINDEX = 330;  // 生产方式地皮（农田、水田、牧场等）位于矢量河流(335)与水域河流(340)下层，不遮挡河流
@@ -250,7 +250,7 @@ const ASSET_READY_FADE_IN_SEC = 1.0;
 const HUNT_PREY_FADE_SEC = 1.5;
 /** 缩放越界或显隐开关触发的整层渐隐/渐显时长（秒）；生产方式在缩小到 zoom 10 时也按它退场 */
 const LAYER_FADE_SEC = 0.6;
-/** 战后废墟、余火与浓烟保留时长（秒）：2026-11-09 主人令「一律持续 15 秒就行，无论过不过年」 */
+/** 战后废墟保留时长（秒）：2026-11-09 主人令「一律持续 15 秒就行，无论过不过年」 */
 const WAR_DAMAGE_LINGER_SEC = 15;
 const FADE_RECOVER_PEACE_SEC = 2.4;
 const SEASON_TRANSITION_SEC = 5;
@@ -302,7 +302,7 @@ interface DynamicCoastalWhale {
     }>;
 }
 
-/** 67 文化 → 生计配置表（注意：陆地列表不含渔夫，所有渔业一律在海中生成渔船与海鱼群） */
+/** 69 文化 → 生计配置表（注意：陆地列表不含渔夫，所有渔业一律在海中生成渔船与海鱼群） */
 const LIVELIHOOD_SPECS: Record<LivelihoodCategory, LivelihoodSpec> = {
     farming_rice: {
         category: 'farming_rice',
@@ -384,6 +384,8 @@ const PASTORAL_ANIMAL_POOLS: Readonly<Record<string, readonly string[]>> = {
     PERSIAN: ['SHEEP', 'SHEEP', 'GOAT'],
     SASANIAN: ['SHEEP', 'SHEEP', 'GOAT'],
     ORIE: ['CAMEL', 'GOAT', 'SHEEP', 'HORSE'],
+    EGYPT: ['COW_BROWN', 'GOAT', 'SHEEP'],
+    BABYLON: ['SHEEP', 'GOAT', 'COW_BROWN'],
     BERBER: ['CAMEL', 'GOAT', 'SHEEP', 'HORSE'],
     GURJARAS: ['CAMEL', 'GOAT', 'SHEEP'],
     // DE 无独立牦牛素材，COW_BLACK 仅作高原牦牛视觉代理；不再把野生盘羊当家畜放牧。
@@ -943,12 +945,12 @@ export class CityLifeAmbientLayer {
         const mountain = this.isMountainArea(city.lat, city.lng);
         if (mountain === null) return null;
         // 据点一带（约 40 km）有没有林：中心加两圈取最大潜在森林度
-        let potential: number | null = forestPotentialAt(city.lat, city.lng);
+        let potential: number | null = woodlandBiomeAt(city.lat, city.lng);
         if (potential !== null) {
             for (const r of [0.2, 0.4]) {
                 for (let k = 0; k < 8; k++) {
                     const ang = (k / 8) * Math.PI * 2;
-                    const p = forestPotentialAt(city.lat + Math.sin(ang) * r * 0.85, city.lng + Math.cos(ang) * r) ?? 0;
+                    const p = woodlandBiomeAt(city.lat + Math.sin(ang) * r * 0.85, city.lng + Math.cos(ang) * r) ?? 0;
                     if (p > potential) potential = p;
                 }
             }
@@ -2247,7 +2249,7 @@ export class CityLifeAmbientLayer {
                     d.recoverAtSec = tSec + WAR_DAMAGE_LINGER_SEC;
                 }
             } else if (d.blend > 0) {
-                // 残骸与余火先留 15 秒再渐隐，这段时间生产一直不出现
+                // 残骸先留 15 秒再渐隐，这段时间生产一直不出现
                 d.peace = 0;
                 if (tSec >= d.recoverAtSec) d.blend = Math.max(0, d.blend - dt / FADE_RECOVER_PEACE_SEC);
             } else {
@@ -2600,11 +2602,6 @@ export class CityLifeAmbientLayer {
                 }
             }
             this.loadStripAsset('SUCAI_FX', 'FIRE/FIRE_SMALL');
-            if (cityInWar) {
-                this.loadStripAsset('SUCAI_FX', 'FIRE/FIRE_MEDIUM');
-                this.loadStripAsset('SUCAI_FX', 'FIRE/FIRE_LARGE');
-                this.loadStripAsset('SUCAI_FX', 'IMPACT_TREBUCHET_SMOKE');
-            }
 
             // 同时预热当前季与下一季，保证季末五秒交叉渐变不会闪空。
             for (const fp of forestProps) {
@@ -3266,17 +3263,17 @@ export class CityLifeAmbientLayer {
             }
         }
 
-        // 3. 沿海/沿河据点专属港口码头船坞（cityLifePane）+ 据点 Flipbook 动态序列帧元素（cityFlipbookPane：铁匠炉火、围城烈焰浓烟）
-        const fxScale = 0.28, paintedPorts = isPaintedCitiesEnabled();
+        // 3. 沿海/沿河据点专属港口码头船坞（cityLifePane）+ 据点 Flipbook 动态序列帧元素（cityFlipbookPane：铁匠炉火，战火统一由 SiegeEffectRenderer 绘制）
+        const cityScale = strategicZoomScale(this.map.getZoom());
+        const fxScale = 0.28 * cityScale, paintedPorts = isPaintedCitiesEnabled();
         this.paintedPorts.begin();
         for (const city of this.visibleCitiesCache) {
-            // 🔴 [2026-11-24 主人] 这一年还没有的据点：港口、火把、炉火、围城火都不画（生产方式 1、2 段照画），切年时平滑渐显/渐隐
+            // 🔴 [2026-11-24 主人] 这一年还没有的据点：港口与炉火都不画（生产方式 1、2 段照画），切年时平滑渐显/渐隐
             const presence = smoothstep01(this.cityPresenceAlpha.get(city.id) ?? 0);
             if (presence <= 0.01) continue;
             const cPt = this.toContainerPt(city.lat, city.lng);
             if (cPt.x < -m || cPt.x > this.canvas.width + m || cPt.y < -m || cPt.y > this.canvas.height + m) continue;
 
-            const cityInWar = this.endangeredCities.has(city.id);
             const damage = this.cityDamage.get(city.id);
             const peaceAlpha = presence * (damage?.peace ?? 1);
             const damageAlpha = presence * (damage?.blend ?? 0);
@@ -3289,8 +3286,8 @@ export class CityLifeAmbientLayer {
                 const dPt = portDock ? this.toContainerPt(portDock.pos.lat, portDock.pos.lng) : { x: cPt.x + portAt!.dx * 1.2, y: cPt.y + portAt!.dy * 1.2 };
                 if (dPt.x >= -m && dPt.x <= this.canvas.width + m && dPt.y >= -m && dPt.y <= this.canvas.height + m) {
                     if (damageAlpha > 0.01) {
-                        this.drawDirectionalCorpse('SUCAI', 'SHIP_SINK_SMALL', 'idle', 0, (tSec + (h & 7)) * 0.7, dPt.x, dPt.y + 3, SHIP_SCALE_BASE, damageAlpha * 0.85);
-                        this.drawStripSprite('SUCAI_BATTLEFIELD', 'BARRICADE_RUBBLE_A', portDock?.variant ?? h & 7, dPt.x, dPt.y, WRECK_SCALE_BASE, damageAlpha * 0.9, this.ctx);
+                        this.drawDirectionalCorpse('SUCAI', 'SHIP_SINK_SMALL', 'idle', 0, (tSec + (h & 7)) * 0.7, dPt.x, dPt.y + 3 * cityScale, SHIP_SCALE_BASE * cityScale, damageAlpha * 0.85);
+                        this.drawStripSprite('SUCAI_BATTLEFIELD', 'BARRICADE_RUBBLE_A', portDock?.variant ?? h & 7, dPt.x, dPt.y, WRECK_SCALE_BASE * cityScale, damageAlpha * 0.9, this.ctx);
                     }
                     if (portDock && peaceAlpha > 0.01) {
                         this.drawStripSprite(
@@ -3299,7 +3296,7 @@ export class CityLifeAmbientLayer {
                             portDock.variant,
                             dPt.x,
                             dPt.y,
-                            BUILDING_SCALE_BASE,
+                            BUILDING_SCALE_BASE * cityScale,
                             peaceAlpha,
                             this.ctx,
                             portDock.mirror
@@ -3311,54 +3308,12 @@ export class CityLifeAmbientLayer {
             // 3B. 和平期据点 Flipbook 动态细节：小城/中城/大城（非漠北纯毡帐）城内工坊铁匠炉火。
             //     🔴 [2026-11-24 主人令「删除火把」] 险要、城寨城门两侧的火把台与火苗、城内火盆火把一律不画。
             if (peaceAlpha > 0.05 && city.type !== 'pass' && city.type !== 'stockade' && city.buildingStyle !== 'MONGOL') {
-                const r = (city.type === 'big_city' ? 18 : city.type === 'medium_city' ? 15 : 12);
+                const r = (city.type === 'big_city' ? 18 : city.type === 'medium_city' ? 15 : 12) * cityScale;
                 const ang = ((h & 7) / 8) * Math.PI * 2;
                 const fxX = cPt.x + Math.cos(ang) * r;
-                const fxY = cPt.y + Math.sin(ang) * r * 0.58 - 4;
+                const fxY = cPt.y + Math.sin(ang) * r * 0.58 - 4 * cityScale;
                 const forgeFrame = Math.floor(tSec * 20 + (h & 63));
                 this.drawStripSprite('SUCAI_FX', 'FIRE/FIRE_SMALL', forgeFrame, fxX, fxY, fxScale * 0.85, peaceAlpha * 0.82, this.fxCtx);
-            }
-
-            // 3C. 战时围城 Flipbook 烈焰与滚滚浓烟（60 帧 FIRE_LARGE / FIRE_MEDIUM / FIRE_SMALL + 10 帧 IMPACT_TREBUCHET_SMOKE）
-            const warAlpha = cityInWar ? damageAlpha : damageAlpha * 0.75;
-            if (warAlpha > 0.05) {
-                const spread = (city.type === 'big_city' ? 24 : city.type === 'medium_city' ? 20 : city.type === 'pass' ? 20 : 15);
-                const fireSpots: ReadonlyArray<readonly [number, number, 'FIRE/FIRE_LARGE' | 'FIRE/FIRE_MEDIUM' | 'FIRE/FIRE_SMALL', number]> = [
-                    [-0.55, -0.20, 'FIRE/FIRE_MEDIUM', 1.0],
-                    [0.50, 0.18, 'FIRE/FIRE_LARGE', 1.1],
-                    [0.05, -0.38, 'FIRE/FIRE_SMALL', 0.9],
-                    [-0.25, 0.32, 'FIRE/FIRE_MEDIUM', 0.95],
-                ];
-                for (let idx = 0; idx < fireSpots.length; idx++) {
-                    const [ux, uy, fireAsset, sc] = fireSpots[idx];
-                    const dirSign = ((h >>> idx) & 1) === 0 ? 1 : -1;
-                    const sx = cPt.x + ux * spread * dirSign;
-                    const sy = cPt.y + uy * spread;
-                    const smokeFrame = Math.floor(tSec * 10 + idx * 3 + (h & 15));
-                    const fireFrame = Math.floor(tSec * 24 + idx * 11 + (h & 63));
-                    this.drawStripSprite(
-                        'SUCAI_FX',
-                        'IMPACT_TREBUCHET_SMOKE',
-                        smokeFrame,
-                        sx,
-                        sy - 12,
-                        fxScale * sc * 1.15,
-                        warAlpha * 0.65,
-                        this.fxCtx,
-                        dirSign < 0
-                    );
-                    this.drawStripSprite(
-                        'SUCAI_FX',
-                        fireAsset,
-                        fireFrame,
-                        sx,
-                        sy,
-                        fxScale * sc,
-                        warAlpha * 0.92,
-                        this.fxCtx,
-                        dirSign < 0
-                    );
-                }
             }
         }
         this.paintedPorts.end();

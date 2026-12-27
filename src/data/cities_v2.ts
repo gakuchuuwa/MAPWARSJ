@@ -51,7 +51,7 @@ export type BuildingStyle =
      *  （`buildingStyle === 'YURT'` → 毡帐营寨；deCastleAssets: YURT → MONG_CASTLE_AGE3），
      *  但联合类型里没有它 → 「游戏认、数据不认」。补上后编辑器与游戏取值一致。 */
     | 'YURT'
-    /** [2026-09-16 主人定] 62 二级文明（有独特城堡）；建筑文化共 62 + 5 = 67 种（一级 16 母体是另一套据点分类，不作建筑文化）。
+    /** [2026-09-16 主人定] 62 二级文明（有独特城堡）；建筑文化共 62 + 7 = 69 种（一级 16 母体是另一套据点分类，不作建筑文化）。
      *  重名 5 个（EAST/ORIE/PERSIAN/PURU/THRACIAN）已在上方母体里，此处不再重复。 */
     | 'JAPAN' | 'CENTRAL' | 'WEI' | 'JIANGNAN' | 'BASHU' | 'HEXI' | 'NORTHEAST' | 'MONGOL' | 'KOREA'
     // 🔴 [2026-09-18 主人定「每座据点都必须是一级 16 中的一种，其次必须是二级 62+3 中的一种」]
@@ -78,7 +78,9 @@ export type BuildingStyle =
     /** [2026-10-07 主人令「66 个建筑风格都必须有据点，按历史分配」] DE 新文明三类（二级）与三级自建两类，原先漏登记。 */
     | 'SAXONS' | 'DANES' | 'VARANGIANS' | 'XIANBEI' | 'GREECE'
     /** [2026-10-26 主人令] 新增三级文化湖广：湖北、湖南、广东、广西、福建；建筑沿用岭南城堡素材。 */
-    | 'HUGUANG';
+    | 'HUGUANG'
+    /** [2026-12-27 主人令「建立两个文化呢，巴比伦和埃及文化。69个文化」] 上古尼罗河与两河；伊斯兰以后的政权仍归 ORIE。 */
+    | 'EGYPT' | 'BABYLON';
 
 export interface CityDataV2 {
         id: string;
@@ -2344,7 +2346,7 @@ export const CITIES_V2: CityDataV2[] = [
         isPort: true,
         troops: 10000,
         region: 'ORIE',
-        buildingStyle: 'ORIE',
+        buildingStyle: 'EGYPT',
         note: '[阿尤布至马穆鲁克奥斯曼红海军港期·库尔祖姆石砌海防城垣商埠] 古克利斯马／库尔祖姆，1183年阿尤布水师由此出击红海十字军、16世纪为奥斯曼印度洋舰队母港，具石砌海防城垣与造船厂，常住水手商民约5000–8000人<1万但具石墙，定小城。',
     },
     // ── 2026-10-28 补充超长道路中继历史据点 ──
@@ -2368,7 +2370,7 @@ export const CITIES_V2: CityDataV2[] = [
         type: 'small_city',
         troops: 10000,
         region: 'EGYPT',
-        buildingStyle: 'ORIE',
+        buildingStyle: 'EGYPT',
         note: '[古埃及新王国至托勒密期·石墙边镇商埠] 尼罗河第一瀑布象岛总督驻所与贸易聚落，城居峰值约5000–8000（Baines & Malek《古埃及文化地图集》），<1万但具石墙城郭，定小城。',
     },
     {
@@ -3920,8 +3922,8 @@ buildingStyle: 'TIBET', troops: 10000,
     //   已迁到 **`src/data/Battlefields.ts`**（`bf_yisusi` / `bf_gelanikusihe`），
     //   由 `src/map/BattlefieldLayer.ts` 独立图层渲染。
     //   ⚠️ 因此「格拉尼库斯河 ↔ 格拉尼库斯」10.6km 这种「过近」问题**整类消失**（战场不占本表名额）。
-    { id: 'city_peiluximu', name: '佩鲁西姆', factionId: 'aiji', lat: 31.04, lng: 32.55, type: 'pass', troops: 10000, region: 'EGYPT', buildingStyle: 'ORIE', note: '[古埃及晚王朝至托勒密罗马期·尼罗河东支海口烧砖石基边防要塞] 扼西奈沙漠入埃及东门咽喉，前525年冈比西斯、前321年佩尔狄卡斯攻埃皆争此塞，遗址存罗马烧砖巨型军团要塞垣（希罗多德III.10、斯特拉波XVII.1.21），边防要塞且常住<1万，定险要。' },
-    { id: 'city_matelugang', name: '马特鲁港', factionId: 'tuolemi', lat: 31.35, lng: 27.23, type: 'stockade', isPort: true, troops: 10000, region: 'EGYPT', buildingStyle: 'ORIE', stockadeShape: 'trapezoid', stockadeFence: 'ARCHAIC', note: '[前331年亚历山大赴锡瓦神谕转折海驿帕拉伊托尼乌姆（今马特鲁港）与前30年安东尼西翼守港·潟湖海湾小商站] 阿里安《远征记》III.3与斯特拉波XVII.1.14所载埃及西界沙漠海岸避风锚地，腹地全系利比亚荒漠，古典至伊斯兰时期常住水手戍兵不足3000人且无合围石城郭，定城寨。' },
+    { id: 'city_peiluximu', name: '佩鲁西姆', factionId: 'aiji', lat: 31.04, lng: 32.55, type: 'pass', troops: 10000, region: 'EGYPT', buildingStyle: 'EGYPT', note: '[古埃及晚王朝至托勒密罗马期·尼罗河东支海口烧砖石基边防要塞] 扼西奈沙漠入埃及东门咽喉，前525年冈比西斯、前321年佩尔狄卡斯攻埃皆争此塞，遗址存罗马烧砖巨型军团要塞垣（希罗多德III.10、斯特拉波XVII.1.21），边防要塞且常住<1万，定险要。' },
+    { id: 'city_matelugang', name: '马特鲁港', factionId: 'tuolemi', lat: 31.35, lng: 27.23, type: 'stockade', isPort: true, troops: 10000, region: 'EGYPT', buildingStyle: 'EGYPT', stockadeShape: 'trapezoid', stockadeFence: 'ARCHAIC', note: '[前331年亚历山大赴锡瓦神谕转折海驿帕拉伊托尼乌姆（今马特鲁港）与前30年安东尼西翼守港·潟湖海湾小商站] 阿里安《远征记》III.3与斯特拉波XVII.1.14所载埃及西界沙漠海岸避风锚地，腹地全系利比亚荒漠，古典至伊斯兰时期常住水手戍兵不足3000人且无合围石城郭，定城寨。' },
     { id: 'city_halikanasu', name: '哈利卡纳苏斯', factionId: 'kaliya', lat: 37.03, lng: 27.43, type: 'small_city', isPort: true, troops: 10000, region: 'GREEK', buildingStyle: 'GREECE', note: '[前4世纪卡里亚赫卡托姆努斯王朝摩索拉斯新都·7公里明多斯石门巨石城墙] 摩索拉斯迁八城居民充实新都并筑7公里安山岩切石高墙与摩索拉斯陵墓，前334年门农凭坚固石墙与深壕顽抗亚历山大数月（阿里安I.20–23），盛期城居约2–3万，>1万定小城。' },
     { id: 'city_kelazuomeinai', name: '克拉佐美奈', factionId: 'aqimeinide', lat: 38.36, lng: 26.77, type: 'small_city', isPort: true, troops: 10000, region: 'GREEK', buildingStyle: 'GREECE', note: '[古风至古典爱奥尼亚十二城邦·陆城与海岛长堤切石城墙港邦] 爱奥尼亚同盟十二邦之一克拉佐美奈，前5世纪末至前4世纪迁建近岸小岛并筑切石环城墙与通陆石堤（修昔底德VIII.14、保萨尼亚斯VII.3.9；Hansen 2004），城居约6000–10000人具石墙，定小城。' },
     { id: 'city_tiluo', name: '提洛', factionId: 'xila', lat: 37.39, lng: 25.27, type: 'stockade', isPort: true, troops: 10000, region: 'GREEK', buildingStyle: 'ATHENIANS', note: '[古希腊阿波罗诞辰圣岛与前478年提洛同盟金库所在提洛岛·无设防城墙之神庙圣域与前1世纪末彻底荒废岛邑] 古典时代全岛为不设城墙之净土圣地（修昔底德III.104），前88与前69年遭本都米特拉达梯军与海盗两度屠掠后彻底沦为无人牧羊废墟（斯特拉波X.5.2–4；罗马免税港瞬时商客非古典雅典阶段），定城寨。' },
@@ -3961,8 +3963,8 @@ buildingStyle: 'TIBET', troops: 10000,
     { id: 'city_tabor', name: '塔博尔', factionId: 'hussites', lat: 49.41, lng: 14.66, type: 'small_city', troops: 10000, region: 'BOHEMIANS', buildingStyle: 'BOHEMIANS', note: '[15世纪胡斯战争塔博尔派大本营·卢日尼采河半岛双重石砌棱塔城墙] 1420年扬·日什卡与胡斯派信众于河曲高台筑双重石砌城墙、前伸炮塔与地下坑道之塔博尔圣城（劳伦斯《胡斯战争编年史》），常住军民约4000–6000人<1万但具坚固石墙，定小城。' },
     { id: 'city_kljuc', name: '克柳奇', factionId: 'bosiniya', lat: 44.53, lng: 16.78, type: 'pass', troops: 10000, region: 'SERBIA', buildingStyle: 'SLAVIC', note: '[14至15世纪波斯尼亚王国·萨纳河峡谷绝壁石砌山堡] 名意「锁钥」，筑巨石城堡于萨纳河高崖控北波斯尼亚通道，1463年波斯尼亚末王斯捷潘·托马舍维奇退守此堡降穆罕默德二世（哈尔科孔狄利斯《历史》X），石堡锁钥且<1万，定险要。' },
     { id: 'city_khotyn', name: '霍京', factionId: 'moerdaweiya', lat: 48.52, lng: 26.5, type: 'pass', troops: 10000, region: 'SLAVIC_CASTLE', buildingStyle: 'SLAVIC', note: '[15至17世纪摩尔达维亚与波土战争·德涅斯特河崖巨石边防要塞] 斯特凡大公扩建40米高花岗岩与石灰岩巨堡扼德涅斯特河渡口，1621及1673年索别斯基两度于堡下大破奥斯曼军（波兰王家战报），纯渡口石堡且<1万，定险要（《罗斯编年史》及 Chandler 城市史料）。' },
-    { id: 'city_mansoura', name: '曼苏拉', factionId: 'ayoubu', lat: 31.04, lng: 31.38, type: 'stockade', troops: 10000, region: 'EGYPT', buildingStyle: 'ORIE', note: '[13世纪阿尤布抗十字军期·尼罗河支流畔泥砖急筑御营市镇] 1219年阿尤布苏丹卡米勒阻第五次十字军筑营成镇，1250年拜巴尔斯于泥砖窄巷全歼十字军阿图瓦伯爵前锋（儒安维尔《圣路易传》、马格里齐《志略》），初创期泥砖无石墙且常住未满1万确数，定城寨。' },
-    { id: 'city_damietta', name: '达米埃塔', factionId: 'ayoubu', lat: 31.42, lng: 31.81, type: 'small_city', isPort: true, troops: 10000, region: 'EGYPT', buildingStyle: 'ORIE', note: '[法蒂玛至阿尤布海防商都期·尼罗河东口三重石砖水陆城垣] 埃及地中海第二大港达米埃塔，具三重石砖城墙与封江铁链塔，1218–1219年抗第五次十字军围城时城中军民达4–6万（雅克·德·维特里书信及儒安维尔《圣路易传》），>1万定小城。' },
+    { id: 'city_mansoura', name: '曼苏拉', factionId: 'ayoubu', lat: 31.04, lng: 31.38, type: 'stockade', troops: 10000, region: 'EGYPT', buildingStyle: 'EGYPT', note: '[13世纪阿尤布抗十字军期·尼罗河支流畔泥砖急筑御营市镇] 1219年阿尤布苏丹卡米勒阻第五次十字军筑营成镇，1250年拜巴尔斯于泥砖窄巷全歼十字军阿图瓦伯爵前锋（儒安维尔《圣路易传》、马格里齐《志略》），初创期泥砖无石墙且常住未满1万确数，定城寨。' },
+    { id: 'city_damietta', name: '达米埃塔', factionId: 'ayoubu', lat: 31.42, lng: 31.81, type: 'small_city', isPort: true, troops: 10000, region: 'EGYPT', buildingStyle: 'EGYPT', note: '[法蒂玛至阿尤布海防商都期·尼罗河东口三重石砖水陆城垣] 埃及地中海第二大港达米埃塔，具三重石砖城墙与封江铁链塔，1218–1219年抗第五次十字军围城时城中军民达4–6万（雅克·德·维特里书信及儒安维尔《圣路易传》），>1万定小城。' },
     { id: 'city_qaqun', name: '卡昆', factionId: 'mamuluke', lat: 32.36, lng: 35.0, type: 'pass', troops: 10000, region: 'ORIE', buildingStyle: 'FRANKS', note: '[12至13世纪十字军与马穆鲁克期·沙仑平原十字路口石砌军堡] 医院与圣殿骑士团筑卡昆（Caco）石堡控沿海大道通纳布卢斯山口，1267年拜巴尔斯夺堡重修、1271年英王子爱德华夜袭其外营（伊本·沙达德《拜巴尔斯传》及Pringle十字军城堡考），石堡<1万，定险要。' },
     { id: 'city_mazaka', name: '凯撒利亚马扎卡', factionId: 'luoma_diguo', lat: 38.72, lng: 35.48, type: 'small_city', troops: 10000, region: 'WEST_ASIA_ANTIQUITY', buildingStyle: 'TURKS', note: '[罗马卡帕多细亚首府至罗姆塞尔柱期·黑色玄武岩双层石墙开塞利] 古马扎卡／凯撒利亚，斯特拉波XII.2.7载卡帕多细亚王都，查士丁尼与13世纪塞尔柱苏丹凯库巴德一世重筑黑色火山石城墙，13–16世纪城居约2–3万（Faroqhi奥斯曼城市考），>1万定小城。；现存城堡、清真寺为塞尔柱遗构，取 TURKS 代理' },
     { id: 'city_tephrike', name: '特夫里克', factionId: 'baizanting', lat: 39.37, lng: 38.11, type: 'pass', troops: 10000, region: 'WEST_ASIA_CASTLE', buildingStyle: 'TURKS', note: '[9世纪保罗派军事据点期·上幼发拉底峡谷巨石山顶堡塞] 843年后保罗派首领卡尔贝阿斯于拜占庭与阿拔斯边山筑特夫里克（迪夫里伊）石堡抗击东罗马，872年巴西尔一世平之（《续塞奥法尼斯编年史》IV），山地军事石塞且<1万，定险要。；现存为门居切克王朝遗构，取 TURKS 代理' },
@@ -4046,16 +4048,16 @@ buildingStyle: 'TIBET', troops: 10000,
     { id: 'city_tuile', name: '推罗', factionId: 'kanan', lat: 33.292, lng: 35.215, type: 'small_city', isPort: true, troops: 10000, region: 'ORIE', buildingStyle: 'ORIE', note: '[前10至前4世纪腓尼基海上母邦与十字军大主教坚城·高达45米海岛巨石城墙推罗] 前332年亚历山大筑跨海长堤围攻七个月破推罗岛城，阿里安II.24.4–5与狄奥多罗斯XVII.46明载城破战死八千、被卖为奴平民三万人（合逾4万）且具巨石高墙，>1万定小城。' },
 
     { id: 'city_kolossi', name: '科洛西', factionId: 'shengdian_qishi', lat: 34.664, lng: 32.934, type: 'pass', isPort: true, troops: 10000, region: 'ATHENIANS', buildingStyle: 'FRANKS', note: '[13至15世纪圣殿与医院骑士团·塞浦路斯南岸切石方形主楼军堡] 1210年吕西尼昂王赐地筑堡、1454年医院骑士团重建高21米石灰岩切石方堡控利马索尔海岸平原（大海纯军事统领驻所，Pringle考证），石堡要塞且无万人镇，定险要（区域历史地理志及考古实录）。' },
-    { id: 'city_mengfeisi', name: '孟菲斯', factionId: 'aiji', lat: 29.85, lng: 31.25, type: 'medium_city', troops: 10000, region: 'EGYPT', buildingStyle: 'ORIE' , note: '[古埃及古王国至托勒密期·白墙泥砖石庙尼罗河大都会] 埃及千年旧都孟菲斯（「白墙城」），新王国至晚埃及、托勒密时期建成区逾6平方公里，城居峰值约10–15万（斯特拉波XVII.1.32称埃及第二大城，Chandler前430年表10万、Thompson 2012考算8–15万），≥10万定中城。' },
-    { id: 'city_xiwa', name: '锡瓦绿洲', factionId: 'aiji', lat: 29.2, lng: 25.52, type: 'stockade', troops: 10000, region: 'EGYPT', buildingStyle: 'ORIE', stockadeShape: 'octagon', stockadeFence: 'FENCE', note: '[古埃及第26王朝建阿蒙神谕庙至前331年亚历山大西征问卜圣地锡瓦绿洲·利比亚大沙海盐泥块（Kershef）台丘寨村] 阿里安《远征记》III.3–4详记亚历山大穿酷旱沙漠抵阿蒙绿洲问卜，中世纪筑沙利（Shali）盐泥块密集蜂巢村寨，深漠孤立绿洲全境常住仅约2000–3000人且为盐泥墙，定城寨。' },
-    { id: 'city_wasaite', name: '瓦塞特', factionId: 'aiji', lat: 25.7, lng: 32.64, type: 'medium_city', troops: 10000, region: 'EGYPT', buildingStyle: 'ORIE', note: '[古埃及新王国第18至19王朝·泥砖石庙百门帝都底比斯] 图特摩斯三世至拉美西斯二世时期上埃及都城瓦塞特（底比斯／卢克索）尼罗河两岸连片建成区峰值约8–12万（Chandler前1400–前1200年表8–10万、Modelski估10万以上），≥8万定中城。' },
+    { id: 'city_mengfeisi', name: '孟菲斯', factionId: 'aiji', lat: 29.85, lng: 31.25, type: 'medium_city', troops: 10000, region: 'EGYPT', buildingStyle: 'EGYPT' , note: '[古埃及古王国至托勒密期·白墙泥砖石庙尼罗河大都会] 埃及千年旧都孟菲斯（「白墙城」），新王国至晚埃及、托勒密时期建成区逾6平方公里，城居峰值约10–15万（斯特拉波XVII.1.32称埃及第二大城，Chandler前430年表10万、Thompson 2012考算8–15万），≥10万定中城。' },
+    { id: 'city_xiwa', name: '锡瓦绿洲', factionId: 'aiji', lat: 29.2, lng: 25.52, type: 'stockade', troops: 10000, region: 'EGYPT', buildingStyle: 'EGYPT', stockadeShape: 'octagon', stockadeFence: 'FENCE', note: '[古埃及第26王朝建阿蒙神谕庙至前331年亚历山大西征问卜圣地锡瓦绿洲·利比亚大沙海盐泥块（Kershef）台丘寨村] 阿里安《远征记》III.3–4详记亚历山大穿酷旱沙漠抵阿蒙绿洲问卜，中世纪筑沙利（Shali）盐泥块密集蜂巢村寨，深漠孤立绿洲全境常住仅约2000–3000人且为盐泥墙，定城寨。' },
+    { id: 'city_wasaite', name: '瓦塞特', factionId: 'aiji', lat: 25.7, lng: 32.64, type: 'medium_city', troops: 10000, region: 'EGYPT', buildingStyle: 'EGYPT', note: '[古埃及新王国第18至19王朝·泥砖石庙百门帝都底比斯] 图特摩斯三世至拉美西斯二世时期上埃及都城瓦塞特（底比斯／卢克索）尼罗河两岸连片建成区峰值约8–12万（Chandler前1400–前1200年表8–10万、Modelski估10万以上），≥8万定中城。' },
     { id: 'city_yalishanda', name: '亚历山大', factionId: 'tuolemi', lat: 31.1975, lng: 29.8925, type: 'big_city', isPort: true, troops: 10000, region: 'EGYPT', buildingStyle: 'MACEDONIAN', mirror: true, note: '[托勒密晚期至罗马初期·切石海陆大城垣] 前1世纪中叶狄奥多罗斯《历史丛书》XVII.52.6明载城内自由民逾30万，合奴隶与外侨城居峰值约45–50万（Chandler／Modelski表），≥40万容差线，定大城。' },
-    { id: 'city_babilun', name: '巴比伦', factionId: 'jialedi', lat: 32.5425, lng: 44.4211, type: 'medium_city', troops: 10000, region: 'BABYLON', buildingStyle: 'ORIE', note: '[前6世纪新巴比伦尼布甲尼撒二世期·烧砖琉璃双城垣帝都] 新巴比伦帝国极盛期（前562年前后）内外烧砖大城垣围合逾850公顷，城居峰值约15–20万（希罗多德I.178及Chandler／Modelski前600–前500年表15–20万），>10万定中城。' },
+    { id: 'city_babilun', name: '巴比伦', factionId: 'jialedi', lat: 32.5425, lng: 44.4211, type: 'medium_city', troops: 10000, region: 'BABYLON', buildingStyle: 'BABYLON', note: '[前6世纪新巴比伦尼布甲尼撒二世期·烧砖琉璃双城垣帝都] 新巴比伦帝国极盛期（前562年前后）内外烧砖大城垣围合逾850公顷，城居峰值约15–20万（希罗多德I.178及Chandler／Modelski前600–前500年表15–20万），>10万定中城。' },
     { id: 'city_tademoer', name: '塔德莫尔', factionId: 'paermila', lat: 34.55, lng: 38.27, type: 'small_city', troops: 10000, region: 'ORIE_ANTIQUITY', buildingStyle: 'ORIE', note: '[2至3世纪罗马东方商贸王国帕尔米拉（芝诺比娅女王都城）·戴克里先切石城墙绿洲都会] 连接两河与地中海之沙漠商队王都塔德莫尔，公元272年奥勒良征讨前柱廊大街建成区逾120公顷，按供水与墓塔家族容量测算城居峰值约3–5万（Yon 2002《帕尔米拉贵显社会》），>1万定小城。' },
     { id: 'city_bageda', name: '巴格达', factionId: 'abasi', lat: 33.33, lng: 44.37, type: 'big_city', troops: 10000, region: 'WEST_ASIA', buildingStyle: 'ORIE' , note: '[8至9世纪阿拔斯极盛期·烧砖泥砖圆城两岸大都] 阿拔斯王朝哈伦·拉希德至马蒙时期圆城及卡尔赫、鲁萨法两岸连片城区峰值约70–90万（雅库比《列国志》及Chandler 800–900年表70–90万），>50万定大城。' },
     { id: 'city_samaila', name: '萨迈拉', factionId: 'abasi', lat: 34.206, lng: 43.880, type: 'medium_city', troops: 10000, region: 'WEST_ASIA', buildingStyle: 'ORIE' , note: '[9世纪阿拔斯迁都期·底格里斯河东岸泥砖烧砖狭长帝都] 836–892年穆阿台绥姆至穆塔瓦基勒营建阿拔斯新都萨迈拉，沿河35公里连片宫苑军营坊市峰值约15–25万（雅库比《列国志》及Northedge《萨迈拉历史地形学》考算），>10万定中城。' },
-    { id: 'city_awalisi', name: '阿瓦里斯', factionId: 'xikesuosi', lat: 30.79, lng: 31.83, type: 'medium_city', troops: 10000, region: 'EGYPT', buildingStyle: 'ORIE', note: '[前17至前13世纪喜克索斯都城与兰塞城·泥砖防墙三角洲大都] 喜克索斯第十五王朝都城阿瓦里斯（泰勒达巴遗址逾250公顷）及毗连的拉美西斯二世都城皮-拉美西斯，建成区峰值达10–16万（Bietak 1996奥地利考古队发掘测算及Modelski表10–16万），≥10万定中城（区域历史地理志及考古实录）。' },
-    { id: 'city_niniwei', name: '尼尼微', factionId: 'yashu', lat: 36.36, lng: 43.15, type: 'medium_city', troops: 10000, region: 'ASSYRIAN', buildingStyle: 'ORIE', note: '[前7世纪新亚述帝国极盛期·巨石基泥砖十五门王都] 辛那赫里布与亚述巴尼拔时期（前700–前612年）12公里石基泥砖城墙围合750公顷，城居峰值约10–15万（Stronach考古测算及Chandler／Modelski前650年表12万），>10万定中城。' },
+    { id: 'city_awalisi', name: '阿瓦里斯', factionId: 'xikesuosi', lat: 30.79, lng: 31.83, type: 'medium_city', troops: 10000, region: 'EGYPT', buildingStyle: 'EGYPT', note: '[前17至前13世纪喜克索斯都城与兰塞城·泥砖防墙三角洲大都] 喜克索斯第十五王朝都城阿瓦里斯（泰勒达巴遗址逾250公顷）及毗连的拉美西斯二世都城皮-拉美西斯，建成区峰值达10–16万（Bietak 1996奥地利考古队发掘测算及Modelski表10–16万），≥10万定中城（区域历史地理志及考古实录）。' },
+    { id: 'city_niniwei', name: '尼尼微', factionId: 'yashu', lat: 36.36, lng: 43.15, type: 'medium_city', troops: 10000, region: 'ASSYRIAN', buildingStyle: 'BABYLON', note: '[前7世纪新亚述帝国极盛期·巨石基泥砖十五门王都] 辛那赫里布与亚述巴尼拔时期（前700–前612年）12公里石基泥砖城墙围合750公顷，城居峰值约10–15万（Stronach考古测算及Chandler／Modelski前650年表12万），>10万定中城。' },
     { id: 'city_tapusakusi', name: '塔普萨库斯', factionId: 'aqimeinide', lat: 35.91, lng: 38.53, type: 'stockade', troops: 10000, region: 'ASSYRIAN', buildingStyle: 'ORIE', stockadeShape: 'rect', stockadeFence: 'ARCHAIC', note: '[前401年小居鲁士十万军与前331年亚历山大架双浮桥东渡幼发拉底河古渡镇塔普萨库斯·河岸泥砖渡津商驿] 色诺芬《长征记》I.4.11称其富裕大镇，然前331年波斯总督马泽乌斯弃守、塞琉古时期渡口北移泽乌格马后塔普萨库斯迅速湮没至连确址亦失考（普林尼V.21），无石墙实证且查无人口数字，定城寨。' },
     { id: 'city_nixibisi', name: '尼西比斯', factionId: 'luoma_diguo', lat: 37.07, lng: 41.22, type: 'small_city', troops: 10000, region: 'ASSYRIAN', buildingStyle: 'ORIE', note: '[3至4世纪罗马美索不达米亚屏障重镇·双层烧砖巨石厚墙尼西比斯] 337、346、350年三挫波斯王沙普尔二世围城，363年约维安割让该城时阿米阿努斯XXV.9与佐西姆斯明载罗马迁出城内市民数万人（约3–4万），具双层砖石城墙且逾万，定小城（区域历史地理志及考古实录）。' },
 
@@ -4069,7 +4071,7 @@ buildingStyle: 'TIBET', troops: 10000,
     { id: 'city_feiluzhabade', name: '菲鲁扎巴德', factionId: 'sashan', lat: 28.85, lng: 52.53, type: 'small_city', troops: 10000, region: 'PERSIAN', buildingStyle: 'SASANIAN', note: '[公元224年萨珊开国君主阿尔达希尔一世首建圆城古尔·直径1.95公里双道土石高墙] 萨珊王朝发祥王都阿尔达希尔-花拉（菲鲁扎巴德），以圆规规划精确直径近2公里双层高墙四门与中央石塔（塔巴里《历代先知与帝王史》），萨珊盛期圆城及外坊常住约2–4万，>1万定小城。' },
     { id: 'city_susa', name: '苏萨', factionId: 'ailan', lat: 32.1906, lng: 48.2578, type: 'small_city', troops: 10000, region: 'PERSIAN', buildingStyle: 'PERSIAN', note: '[埃兰王国千年古都至前6至前4世纪阿契美尼德冬都·大流士石柱宫台与400公顷泥砖烧砖城垣] 波斯帝国行政冬都苏萨（希罗多德V.52波斯御道东端），法国考古团发掘皇家城、工匠城等四重台城，阿契美尼德至塞琉古盛期城居约3–5万（Chandler前500年表4–5万），>1万定小城。' },
     { id: 'city_yisifahan', name: '伊斯法罕', factionId: 'safawei_d', lat: 32.65, lng: 51.66, type: 'big_city', troops: 10000, region: 'SAFAVID', buildingStyle: 'PERSIAN', note: '[17世纪萨法维阿拔斯大帝期·砖石泥砖王城与关厢] 萨法维都城伊斯法罕1620–1670年城垣内及新朱尔法等贴城关厢常住人口约40–55万（夏尔丹《波斯游记》扣除远郊村镇折算；Chandler 1650年表35–50万），≥40万容差线，定大城。' },
-    { id: 'city_wuluke', name: '乌鲁克', factionId: 'sumeier', lat: 31.32, lng: 45.64, type: 'medium_city', troops: 10000, region: 'BABYLON', buildingStyle: 'ORIE' , note: '[前29世纪苏美尔早王朝盛期·吉尔伽美什烧砖泥砖巨垣都城] 乌鲁克早王朝一期9.5公里城墙围合400–550公顷建成区，城居峰值约8万（Nissen德国考古队测算5–8万、Modelski 2003《世界城市》前2800年表8万），踩8万容差线，定中城。' },
+    { id: 'city_wuluke', name: '乌鲁克', factionId: 'sumeier', lat: 31.32, lng: 45.64, type: 'medium_city', troops: 10000, region: 'BABYLON', buildingStyle: 'BABYLON' , note: '[前29世纪苏美尔早王朝盛期·吉尔伽美什烧砖泥砖巨垣都城] 乌鲁克早王朝一期9.5公里城墙围合400–550公顷建成区，城居峰值约8万（Nissen德国考古队测算5–8万、Modelski 2003《世界城市》前2800年表8万），踩8万容差线，定中城。' },
 
     { id: 'city_alepo', name: '阿勒颇', factionId: 'ayoubu', lat: 36.2, lng: 37.16, type: 'medium_city', troops: 10000, region: 'MAMLUKS', buildingStyle: 'ORIE', note: '[阿尤布至16至17世纪奥斯曼商都期·巨石卫城与石砌城垣] 阿尤布都城及16–17世纪奥斯曼黎凡特陆上丝路枢纽，阿勒颇石墙与朱代达等关厢实测纳税户折算人口达11–13万（Raymond《奥斯曼阿拉伯大城》户籍册考证），>10万定中城。' },
     // ── 2026-08-04 新增：埃德萨（奥斯若恩国都；十字军埃德萨伯国首府）──
@@ -4079,7 +4081,7 @@ buildingStyle: 'TIBET', troops: 10000,
     { id: 'city_yifusuo', name: '以弗所', factionId: 'aiaoniya', lat: 37.94, lng: 27.34, type: 'medium_city', isPort: true, troops: 10000, region: 'GREEK', buildingStyle: 'GREECE' , note: '[希腊化至罗马帝国亚细亚省首府·利西马科斯巨石城垣] 公元1–2世纪罗马亚细亚行省首府以弗所9公里石墙围合逾400公顷，据剧场容量与水道供水及铭文公民数折算城居峰值约15–20万（Hanson 2011及Modelski表20万），>10万定中城（《古典希腊城邦名录》Hansen & Nielsen）。' },
     { id: 'city_ankala', name: '安卡拉', factionId: 'jialatai', lat: 39.9289, lng: 32.8547, type: 'small_city', troops: 10000, region: 'HITTITES', buildingStyle: 'TURKS', note: '[加拉太王国首邑、罗马奥古斯都神庙行省首府至拜占庭军区重镇·双层巨石夹砖安卡拉城墙] 罗马加拉太行省首府安基拉（7世纪赫拉克勒斯与米海尔三世嵌古大理石筑双层高耸内城外城石墙），罗马盛期及16世纪安哥拉山羊毛贸易期城居约2–3万（Faroqhi考证），>1万定小城（区域历史地理志及考古实录）。' },
     { id: 'city_buersa', name: '布尔萨', factionId: 'osman', lat: 40.18, lng: 29.06, type: 'medium_city', troops: 10000, region: 'OTTOMAN', buildingStyle: 'TURKS', note: '[14至15世纪奥斯曼第一帝国都城·石砖内堡与丝绸商坊] 巴耶济德一世至穆拉德二世及16世纪丝绸贸易盛期，布尔萨城关人口1450年约13万（Barkan奥斯曼税册考算及Chandler 1450年表13万），>10万定中城。' },
-    { id: 'city_yashucheng', name: '亚述城', factionId: 'yashu', lat: 35.46, lng: 43.26, type: 'small_city', troops: 10000, region: 'ASSYRIAN', buildingStyle: 'ORIE' , note: '[前19至前9世纪古亚述与中亚述帝国首都亚述城·底格里斯河崖双道石灰岩基烧砖泥砖高墙] 亚述民族发祥圣都与历代王陵所在（Qal\'at Sherqat），德国Andrae发掘确证内外两道石基厚墙与玄武岩门阙，中亚述至新亚述前期城居峰值约3–4万（Modelski前1200年表3–4万），>1万定小城（区域历史地理志及考古实录）。' },
+    { id: 'city_yashucheng', name: '亚述城', factionId: 'yashu', lat: 35.46, lng: 43.26, type: 'small_city', troops: 10000, region: 'ASSYRIAN', buildingStyle: 'BABYLON' , note: '[前19至前9世纪古亚述与中亚述帝国首都亚述城·底格里斯河崖双道石灰岩基烧砖泥砖高墙] 亚述民族发祥圣都与历代王陵所在（Qal\'at Sherqat），德国Andrae发掘确证内外两道石基厚墙与玄武岩门阙，中亚述至新亚述前期城居峰值约3–4万（Modelski前1200年表3–4万），>1万定小城（区域历史地理志及考古实录）。' },
 
     { id: 'city_nisa', name: '尼萨', factionId: 'ansxi', lat: 37.9, lng: 58.2, type: 'small_city', troops: 10000, region: 'CENTRAL_ASIA', buildingStyle: 'SASANIAN', note: '[前3至前1世纪安息（帕提亚）帝国初都米特拉达梯克特·新尼萨城市城垣与旧尼萨王城] 阿尔沙克一世与米特拉达梯一世营建之安息首任王都（UNESCO遗产），由旧尼萨皇家宗庙堡与新尼萨18公顷高墙贵族市民城及关厢组成（伊西多尔《帕提亚驿程志》），盛期城居约1–2万，定小城。' },
     { id: 'city_peitra', name: '佩特拉', factionId: 'nabatai', lat: 30.3, lng: 35.4, type: 'small_city', troops: 10000, region: 'NABATAEANS', buildingStyle: 'ORIE', note: '[前1世纪至公元2世纪纳巴泰王国都城与罗马阿拉伯省首府·红砂岩峡谷切石防墙与岩凿都会] 垄断乳香没药商路之纳巴泰王都佩特拉，中心谷地石筑市街、大剧场及南北两道切石城墙，公元1世纪极盛期常住人口约2–3万（斯特拉波XVI.4.21及Joukowsky考古测算），>1万定小城。' },
@@ -4100,7 +4102,7 @@ buildingStyle: 'TIBET', troops: 10000,
     { id: 'city_suomapuli', name: '索玛普利', factionId: 'boluo', lat: 25.031111, lng: 88.976944, type: 'stockade', troops: 10000, region: 'BENGALIS', buildingStyle: 'BENGALIS', note: '[8世纪末波罗帝国达磨波罗王敕建南亚最大佛教大学寺院索玛普利大寺（巴哈尔布尔）·方形烧砖僧房围院（非城市）] UNESCO世界遗产巴哈尔布尔遗址实测为边长274米正方形烧砖寺院围墙（内设177间单人僧房供约600–800名比丘修学，12世纪毁弃），系纯粹单体佛寺而非居民城镇，常住不足2000人，定城寨（区域历史地理志及考古实录）。' },
     { id: 'city_jidagang', name: '吉大港', factionId: 'gurjara', lat: 22.335, lng: 91.8325, type: 'small_city', isPort: true, troops: 10000, region: 'BENGALIS', buildingStyle: 'BENGALIS', note: '[14至17世纪孟加拉苏丹国、若开与莫卧儿争夺第一海港·卡纳普利河口砖石海防大埠吉大港] 伊本·白图泰与马欢《瀛涯胜览》（榜葛剌国「察地港」）所载入孟加拉门户大港，葡人称「大港」（Porto Grande），16–17世纪港城常住人口达2–4万（Qanungo《吉大港史》），>1万定小城。' },
         { id: 'city_danmoledi', name: '耽摩栗底', factionId: 'shunga', lat: 22.28, lng: 87.92, type: 'small_city', isPort: true, troops: 10000, region: 'BENGALIS', buildingStyle: 'BENGALIS', note: '[孔雀巽伽至5至7世纪笈多时期东印度第一海港耽摩栗底·鲁普纳拉扬河口烧砖港城遗址] 阿育王送菩提树苗出海港、法显《佛国记》住二年写经乘商舶泛海与玄奘《大唐西域记》（城周十余里）所记东印总海口，考古发掘烧砖码头与城垣，盛期城居约2–3万，>1万定小城。' },
-    { id: 'city_beileinisi', name: '贝雷尼斯', factionId: 'tuolemi', lat: 23.91, lng: 35.48, type: 'small_city', isPort: true, troops: 10000, region: 'EGYPT', buildingStyle: 'ORIE', note: '[前3世纪托勒密二世建至罗马帝国红海第一天竺商港·珊瑚石砌城区贝雷尼斯] 普林尼《自然史》VI.26与《厄立特里亚海航行记》所载埃及对印香料胡椒贸易总港，美荷Sidebotham考古队发掘珊瑚石街区与码头，1–2世纪盛期港镇约0.8–1.2万且为石构港城，定小城。' },
+    { id: 'city_beileinisi', name: '贝雷尼斯', factionId: 'tuolemi', lat: 23.91, lng: 35.48, type: 'small_city', isPort: true, troops: 10000, region: 'EGYPT', buildingStyle: 'EGYPT', note: '[前3世纪托勒密二世建至罗马帝国红海第一天竺商港·珊瑚石砌城区贝雷尼斯] 普林尼《自然史》VI.26与《厄立特里亚海航行记》所载埃及对印香料胡椒贸易总港，美荷Sidebotham考古队发掘珊瑚石街区与码头，1–2世纪盛期港镇约0.8–1.2万且为石构港城，定小城。' },
     { id: 'city_taima', name: '泰马', factionId: 'dedan', lat: 27.6, lng: 38.5, type: 'stockade', troops: 10000, region: 'ORIE_ANTIQUITY', buildingStyle: 'ORIE', note: '[前6世纪新巴比伦末王那波尼德驻跸十年与德丹利哈扬古国绿洲泰马·阿拉伯西北沙漠砂岩泥砖古墙绿洲聚落] 《那波尼德编年史》载前552–前543年巴比伦王那波尼德远驻泰马绿洲十年，虽青铜铁器时代遗有泥砖砂石沙埋矮垣，但中世纪至1850年穆卡达西等仅记为汲井枣园沙漠小驿镇（常住数千人<1万），定城寨。' },
         { id: 'city_maidina', name: '麦地那', factionId: 'maidina', lat: 24.5, lng: 39.6, type: 'small_city', troops: 10000, region: 'ORIE', buildingStyle: 'ORIE', note: '[7世纪先知穆罕默德与四大哈里发伊斯兰首任帝都·974年阿杜德道莱重筑玄武岩砖石环城墙] 伊斯兰政教发祥帝都麦地那（叶斯里卜），正统哈里发时期及中世纪阿拔斯、奥斯曼苏莱曼大帝重筑完整玄武岩石墙，常住市民（不含朝觐客）峰值约2–4万，>1万且具石墙，定小城（雅库特《地名辞典》及伊本·豪卡勒《大地之形》）。' },
         { id: 'city_maijia', name: '麦加', factionId: 'gulaishi', lat: 21.4, lng: 39.8, type: 'small_city', troops: 10000, region: 'ORIE', buildingStyle: 'ORIE', note: '[7世纪伊斯兰第一圣城至阿拔斯马穆鲁克奥斯曼谢里夫驻都·山谷石构城区麦加] 古莱什商业圣城及历代麦加谢里夫首府，扣除朝觐季数十万流动信众后，中世纪至17世纪山谷连片石屋坊区常住居民约3–5万（Faroqhi《朝觐者与苏丹》），>1万定小城。' },
@@ -4218,7 +4220,7 @@ buildingStyle: 'TIBET', troops: 10000,
     { id: 'city_jiemu', name: '杰姆', factionId: 'luoma_diguo', lat: 35.296, lng: 10.706, type: 'small_city', troops: 10000, region: 'CARTHAGE', buildingStyle: 'ROMA', note: '[2至3世纪罗马阿非利加橄榄油富豪名城蒂斯德鲁斯（杰姆）·三万五千座巨石圆形竞技场与石构城区] 238年戈尔迪安一世称帝之城，拥有罗马帝国第三大纯切石圆形竞技场（可容3.5万人，仅次罗马与卡普阿），考古探明富裕马赛克石宅城区盛期人口达3–4.5万（Slim杰姆考古），>1万定小城（李维《建城以来史》及《巴林顿希腊罗马世界图集》）。' },
     { id: 'city_yazide', name: '亚兹德', factionId: 'yilihanguo_d', lat: 31.897, lng: 54.356, type: 'small_city', troops: 10000, region: 'PERSIAN', buildingStyle: 'PERSIAN' , note: '[12至15世纪阿塔贝格、莫扎法尔与帖木儿期丝路绿洲织锦名城·高耸生土夹烧砖多塔双环城墙亚兹德] 马可·波罗《游记》盛赞之高级丝锦制造大城亚兹德，穆巴里兹丁扩筑高墙与坎儿井水系，14–17世纪萨法维丝织盛期城居达3–5万（《亚兹德新史》及Aubin伊朗城市考），>1万定小城。' },
 
-    { id: 'city_wuer', name: '乌尔城', factionId: 'wuer', lat: 30.962, lng: 46.103, type: 'small_city', troops: 10000, region: 'BABYLON', buildingStyle: 'ORIE', note: '[前21至前20世纪乌尔第三王朝帝国首都·乌尔纳姆泥砖底座包2.4米厚沥青烧砖斜坡城墙] 两河下游海贸与苏美尔复兴帝都乌尔，伦纳德·伍利爵士发掘确证烧砖包护环城河墙与高密度双层院落住宅区，乌尔第三王朝至伊辛拉尔萨期城垣与港区人口达3–6万（Woolley & Postgate折算），>1万定小城（区域历史地理志及考古实录）。' },
+    { id: 'city_wuer', name: '乌尔城', factionId: 'wuer', lat: 30.962, lng: 46.103, type: 'small_city', troops: 10000, region: 'BABYLON', buildingStyle: 'BABYLON', note: '[前21至前20世纪乌尔第三王朝帝国首都·乌尔纳姆泥砖底座包2.4米厚沥青烧砖斜坡城墙] 两河下游海贸与苏美尔复兴帝都乌尔，伦纳德·伍利爵士发掘确证烧砖包护环城河墙与高密度双层院落住宅区，乌尔第三王朝至伊辛拉尔萨期城垣与港区人口达3–6万（Woolley & Postgate折算），>1万定小城（区域历史地理志及考古实录）。' },
     // 🔴 [2026-10-25 主人令「全面修复」印度据点文化] 桑奇＝阿育王始建大佛塔（孔雀/笈多北印）→ MUGHAL；原标 PURU
     { id: 'city_sangqi', name: '桑奇', factionId: 'shunga', lat: 23.48, lng: 77.739, type: 'stockade', troops: 10000, region: 'MUGHAL', buildingStyle: 'MUGHAL', note: '[前3世纪孔雀阿育王始建至前1世纪巽伽王朝扩雕石栏之佛教圣丘桑奇大塔·砂岩孤山顶寺院塔群（无城镇）] 山顶佛塔僧院群与山脚古维迪沙城相距十公里，桑奇山本身从非世俗市镇（14世纪后更掩入荒林直至1818年重现），无城墙且常住仅比丘数百人，定城寨（《帝国印度地名录》及 Chandler 城市年表）。' },
     // 🔴 [2026-10-25 主人令「全面修复」印度据点文化] 菩提伽耶＝摩揭陀佛陀成道地（孔雀/笈多北印）→ MUGHAL；原标 PURU
@@ -4278,7 +4280,7 @@ buildingStyle: 'TIBET', troops: 10000,
     { id: 'city_zilakata', name: '兹拉卡塔', factionId: 'aqimeinide', lat: 36.84, lng: 54.43, type: 'small_city', troops: 10000, region: 'PERSIAN', buildingStyle: 'PERSIAN', note: '[前4世纪阿契美尼德与希腊化赫卡尼亚行省首府扎德拉卡塔·厄尔布尔士北麓高垣王宫省都] 前330年亚历山大受纳波斯残军与希腊雇佣兵投降并驻留十五日举行竞技之最大省城（阿里安III.23–25明确称其为赫卡尼亚最大都邑与王宫所在），里海走廊省会常住约1.5–2.5万，>1万定小城。' },
     { id: 'city_peiliang', name: '佩利昂', factionId: 'dasaleiti', lat: 40.7306, lng: 20.8625, type: 'small_city', troops: 10000, region: 'THRACIAN', buildingStyle: 'MACEDONIAN', note: '[前4世纪伊利里亚达萨雷提部设防首邑佩利昂·德沃尔河峡口干砌巨石山城垣] 前335年克莱图斯与格劳基亚斯据城抗亚历山大，阿里安I.5.5称佩利昂为全境最坚固之城，阿尔巴尼亚考古探明兹韦兹代一带伊利里亚巨石砌筑城垣，具石墙城郭，定小城。' },
     { id: 'city_peierge', name: '阿斯彭杜斯', factionId: 'aqimeinide', lat: 36.9389, lng: 31.1722, type: 'small_city', troops: 10000, region: 'GREEK', buildingStyle: 'GREECE', note: '[前5至前4世纪潘菲利亚富邦至罗马巨石剧场名城阿斯彭杜斯·欧里梅东河切石高台城墙] 前334年亚历山大课银五十塔兰特并派兵进驻其坚固高台石墙城（阿里安I.26–27），现存罗马巨石剧场、高架石水道与希腊化切石城门，古典至罗马盛期城居约1.5–2.5万，>1万定小城。' },
-    { id: 'city_baihaliye', name: '拜哈里耶', factionId: 'aiji', lat: 28.35, lng: 28.86, type: 'stockade', troops: 10000, region: 'EGYPT', buildingStyle: 'ORIE', stockadeShape: 'rect', stockadeFence: 'FENCE', note: '[古埃及第26王朝神庙商站与罗马「小绿洲」驻点拜哈里耶·西部沙漠椰枣葡萄酒绿洲泥砖村聚] 撒哈拉西部沙漠绿洲链北站（发掘第26王朝总督杰德孔苏伊乌夫安赫墓与亚历山大泥砖小庙），罗马置小队辅兵戍泉，绿洲散村泥砖墙且总常住仅数千人<1万，定城寨（区域历史地理志及考古实录）。' },
+    { id: 'city_baihaliye', name: '拜哈里耶', factionId: 'aiji', lat: 28.35, lng: 28.86, type: 'stockade', troops: 10000, region: 'EGYPT', buildingStyle: 'EGYPT', stockadeShape: 'rect', stockadeFence: 'FENCE', note: '[古埃及第26王朝神庙商站与罗马「小绿洲」驻点拜哈里耶·西部沙漠椰枣葡萄酒绿洲泥砖村聚] 撒哈拉西部沙漠绿洲链北站（发掘第26王朝总督杰德孔苏伊乌夫安赫墓与亚历山大泥砖小庙），罗马置小队辅兵戍泉，绿洲散村泥砖墙且总常住仅数千人<1万，定城寨（区域历史地理志及考古实录）。' },
     { id: 'city_kuida', name: '奎达', factionId: 'dulan_d', lat: 30.196, lng: 67.017, type: 'stockade', troops: 10000, region: 'PASHTUN', buildingStyle: 'PERSIAN', note: '[萨珊至19世纪中叶卡拉特汗国北境沙尔科特（奎达）·波兰山口北端夯土泥砖小堡聚落] 古称沙尔（Shal），1839年第一次英阿战争英军途经时记为高土丘上泥砖夯土小堡与三四百户泥屋集镇（Masson 1842亲历实录；1876年英军大要塞晚于1850年不采），常住约3000–4000人<1万且非石砖城，定城寨（区域历史地理志及考古实录）。' },
     { id: 'city_zhalange', name: '扎兰格', factionId: 'xisi', lat: 30.96, lng: 61.86, type: 'small_city', troops: 10000, region: 'PERSIAN', buildingStyle: 'PERSIAN', note: '[9世纪萨法尔王朝开国首都扎兰格（锡斯坦首府）·烧砖泥砖双重深壕五门大城] 铜匠雅库布·伊本·莱斯861年自扎兰格起兵建立萨法尔王朝，10世纪伊斯塔赫里《道路与王国志》详记内外两城周数里、引赫尔曼德河入壕、巴扎绵延，帖木儿毁城前盛期城居约3–5万，>1万定小城。' },
     { id: 'city_teerbate', name: '特尔巴特', factionId: 'dulan_d', lat: 26.00, lng: 63.05, type: 'stockade', troops: 10000, region: 'PERSIAN', buildingStyle: 'PERSIAN', note: '[阿契美尼德马卡行省至中世纪莫克兰内陆首邑凯奇（特尔巴特）·凯奇河谷坎儿井枣椰林泥砖土堡聚落] 马可·波罗与伊本·白图泰所记莫克兰（吉德罗西亚）内陆凯奇河谷绿洲集镇，山丘立泥砖米里小土堡（Miri Kalat）而镇无石砖环墙，干旱绿洲常住约4000–7000人<1万，定城寨。' },

@@ -285,9 +285,20 @@ export const LAYER3_CUSTOM_GROUPS: readonly CultureGroup[] = [
             { key: 'HUGUANG', deStyle: 'ASIA', castle: 'HUGUANG_CASTLE_AGE3', label: '🏯 湖广（湖北—湖南—广东—广西—福建）' },
         ],
     },
+    // 🔴 [2026-12-27 主人令「建立两个文化呢，巴比伦和埃及文化。69个文化」]
+    //    只管上古：古埃及各王国归埃及，苏美尔、巴比伦、亚述同属楔形文字的两河文明归巴比伦；
+    //    伊斯兰以后这两块地方的政权（法蒂玛、阿尤布、马穆鲁克、阿拔斯等）仍归 ORIE。
+    {
+        group: '🏺 尼罗河与两河',
+        deStyle: 'ORIE',
+        branches: [
+            { key: 'EGYPT', deStyle: 'ORIE', castle: 'ORIE_CASTLE_AGE3', label: '🏺 埃及（尼罗河谷地与三角洲）' },
+            { key: 'BABYLON', deStyle: 'ORIE', castle: 'PERSIAN_CASTLE_AGE3', label: '🧱 巴比伦（底格里斯河—幼发拉底河）' },
+        ],
+    },
 ];
 
-/** 全量分支字典 key → CultureBranch（含 62 文明 + 5 专属） */
+/** 全量分支字典 key → CultureBranch（含 62 文明 + 7 专属） */
 export const ALL_BRANCHES_MAP: Record<string, CultureBranch> = {};
 
 for (const g of CULTURE_62_GROUPS) {
@@ -409,9 +420,9 @@ const LEGACY_TO_CULTURE66: Record<string, string> = {
     GREEK: 'GREECE', ANDE: 'INCA', MESO: 'AMERICA', AFRI: 'AFRICA',
     // 旧文化区（RegionType）兜底
     ACHAEMENIDS: 'PERSIAN', AINU: 'JAPAN', ALMOHAD: 'BERBER', AMAZONS: 'THRACIAN',
-    ANGLO_SAXON: 'SAXONS', ARAGON: 'SPANISH', ASSYRIAN: 'ORIE', BABYLON: 'ORIE',
+    ANGLO_SAXON: 'SAXONS', ARAGON: 'SPANISH', ASSYRIAN: 'BABYLON',
     CARTHAGE: 'LATIN', CASTILE: 'SPANISH', CELTS_FEUDAL: 'CELTS', CHIMU: 'INCA',
-    CRUSADERS: 'FRANKS', DALI: 'BASHU', DELHI: 'MUGHAL', EGYPT: 'ORIE',
+    CRUSADERS: 'FRANKS', DALI: 'BASHU', DELHI: 'MUGHAL',
     FRENCH: 'FRANKS', GHANA: 'AFRICA', GOJOSEON: 'KOREA', GORYEO: 'KOREA',
     GREEK_MERCENARY: 'GREECE', HEBREWS: 'ORIE', HELLENIC: 'GREECE', HEPHTHALITES: 'CENTRAL_ASIA',
     ILKHANATE: 'PERSIAN', IMPERIAL_ROME: 'ROMA', IROQUOIS: 'AMERICA', ITALIANS: 'LATIN',

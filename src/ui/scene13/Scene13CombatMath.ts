@@ -94,13 +94,15 @@ export const RANGED_STORM_EVERY = 8;
 export const SCENE13_SKILL_FILL_SEC = 90;
 export const NO_KILL_SEC = 60;
 export const HARD_STOP_SEC = 600;
-/** 🔴 [2026-10-12 主人令] 一场战斗最长 5 分钟，到点未分胜负攻方输 */
-export const BATTLE_LIMIT_SEC = 540;   // 🔴 [2026-10-21 主人令] 战斗时间改为 9 分钟
+/** 🔴 [2026-10-21 主人令] 一场战斗最长 9 分钟；乱斗的陆战不限时（2026-12-27 主人令，见 Scene13WarInit.noTimeLimit） */
+export const BATTLE_LIMIT_SEC = 540;
 export const TOURNAMENT_LIMIT_SEC = 900;   // 🔴 [2026-12-21 主人令「把9分改为15分」] 晋级赛一场 15 分钟（一方五将五万兵）
 /** 🔴 [2026-12-22 主人令「开局是第一批，如果到3分钟必出第二批。6分钟必出第三批。9分钟必出第四批。12分必须第五批」] 晋级赛每满这么多秒，至少出到下一批（场上不足触发线、上一将败阵都会提前出） */
 export const TOURNAMENT_WAVE_FORCE_SEC = 180;
 /** 🔴 [2026-12-22 主人「变攻城武器的士兵改为，距离城门的距离，离城门近的变攻城武器，优先打门」] 晋级赛士兵离敌方要塞城门这么近（px，门面等效距离，见 bldDist2）才可变攻城器械 */
 export const TOURNAMENT_SIEGE_CONVERT_R = 150;
+/** 🔴 [2026-12-27 主人令「3个兵变一个攻城武器，上限9」] 攻城战几个兵变一件器械；距离同上 */
+export const SIEGE_CONVERT_MEN = 3;
 /** 晋级赛同一方两次变出自爆兵至少隔多久（战斗秒，与倒计时同一口径） */
 export const TOURNAMENT_BLAST_GAP_SEC = 30;
 /** 🔴 [2026-10-15 主人令「现在的建筑被击毁的又太快了，我觉得应该给每个建筑一个基础被摧毁保底时间」] */

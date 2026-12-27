@@ -22,7 +22,6 @@
  *   npm run sim:expedition -- --legion 50000 --enemy 10000 --cap 100000
  */
 import { simulateOnce, type UnitSpec, type Terrain } from './combat-model';
-import { getArmyMaxTroops } from './sim-troop-caps';
 import {
     GENERAL_PROFILES,
     STRATEGIC_SKILL_CATALOG,
@@ -46,10 +45,10 @@ function argStr(flag: string, def: string): string {
 const LEGION_TROOPS = argNum('--legion', 50000);
 const ENEMY_TROOPS = argNum('--enemy', 10000);
 const REGION = argStr('--region', 'CENTRAL'); // 统一文化区，专注比技能
-/** 未传 --cap 时按 LEGION_TROOP_CAP_TABLE[region] 推导（如中原 12 万） */
+/** 未传 --cap 时取出发兵力（同游戏里 Army.maxTroops） */
 const MAX_TROOPS = process.argv.includes('--cap')
     ? argNum('--cap', 100000)
-    : getArmyMaxTroops(REGION);
+    : LEGION_TROOPS;
 const TRIALS = argNum('--trials', 100);
 const MODE = argStr('--mode', 'general'); // general | combos | both
 const HARD_CAP_BATTLES = argNum('--maxbattles', 60); // 防无敌组合无限循环

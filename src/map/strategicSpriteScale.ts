@@ -1,5 +1,5 @@
 /**
- * 战略地图素材固定使用 9 级屏幕尺寸，地图缩放只改变地理坐标投影。
+ * 战略地图素材的 9 级基准尺寸。据点和军团在绘制时再乘 strategicZoomScale，地理坐标仍按地图投影。
  *
  * 视觉层级与铁律（ZOOM 9 下成 1 : 4 : 8 整比）：
  *   1. 据点城墙内单栋建筑（STRATEGIC_CITY_BUILDING_SCALE = 0.10）：
@@ -34,3 +34,11 @@ export const STRATEGIC_ARMY_SCALE = 0.60;
 export const STRATEGIC_SHIP_SCALE = 0.80;
 /** 军团旗比例（陆军、船队同大） */
 export const STRATEGIC_FLAG_SCALE = 0.80;
+
+/** 据点、军阵及其屏幕间距共用。8～12 级依次为 0.75、1、1.35、1.7、2 倍，连续缩放时线性过渡。 */
+export function strategicZoomScale(zoom: number): number {
+    if (zoom <= 8) return 0.75;
+    if (zoom < 9) return 1 + (zoom - 9) * 0.25;
+    if (zoom <= 11) return 1 + (zoom - 9) * 0.35;
+    return Math.min(2, 1.7 + (zoom - 11) * 0.3);
+}

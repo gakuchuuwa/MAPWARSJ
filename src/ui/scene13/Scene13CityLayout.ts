@@ -37,7 +37,7 @@ import { localSeasonAtLat } from '../../world/environment/seasonalGround';
 import { plantRegionalizeTree, plantTreeAt, ZONE_PLANTS } from '../../world/environment/plantCatalog';
 import { envZoneAt, type EnvZone } from '../../world/environment/envZones';
 import { forestCoverAt, forestPotentialAt } from '../../world/environment/forestModel';
-import { groundDecorFor, decorFits } from './DecorFit';
+import { GIANT_ROCKS, MAX_GIANT_ROCKS, groundDecorFor, decorFits } from './DecorFit';
 import { queryWinterSnow } from './WorldBaseMap';
 import { CITIES_V2 } from '../../data/cities_v2';
 import { CITY_WONDER_ASSETS, tacticalCityWonders } from '../../data/CityWonders';
@@ -800,7 +800,7 @@ export function applyDeCityToGround(this: Scene13WarLayer) {
     // 2. 【微景观种类搭配，数量克制】：
     //    · 林缘：整片森林外缘仅放 1 根倒木 (FELLED_GENERIC) 或树桩 (STUMP_GENERIC)，伴生 1 簇蕨草；
     //    · 岩伴草灌 (DE second_object)：全图仅 3~4 处单石微景（1 块石头配 1 丛草/矮灌木）；
-    //    · 悬崖地标：山巅断崖处仅 1 处风蚀柱石 (ROCK_FORMATION)，伴生孤松；
+    //    · 悬崖地标：山巅断崖处仅 1 处险石，用本地底图的地标大石，没有就用本地普通石，伴生孤松；
     //    · 浆果丛 (Forage Clump)：全图仅 1 处，4 丛野果灌木聚在山脚草地；
     //    · 向阳野花斑：开阔处仅 1~2 处小野花草甸；
     //    · 古道旧痕：远郊路旁仅 1 辆废弃破木车 (CART_BROKEN) 伴生木桶。
@@ -837,12 +837,6 @@ export function applyDeCityToGround(this: Scene13WarLayer) {
             : (themePalette?.trees ?? [])).filter((a) => !/^BUSH_TREE_/.test(a) && a !== 'DEAD_TREE');
 
     // 预热微景观素材
-    const landmarkRocks = isArid
-        ? ['ROCK_FORMATION2', 'ROCK_FORMATION3', 'ROCK3']
-        : isSnow
-            ? ['ROCK_FORMATION1', 'ROCK_LIMESTONE', 'ROCK1']
-            : ['ROCK_FORMATION1', 'ROCK_FORMATION2', 'ROCK_LIMESTONE', 'ROCK3'];
-    for (const lr of landmarkRocks) this.ensureNatureAsset(lr);
     this.ensureNatureAsset('ROCK1');
     this.ensureNatureAsset('ROCK2');
     this.ensureNatureAsset('MINE_STONE');
@@ -973,6 +967,8 @@ export function applyDeCityToGround(this: Scene13WarLayer) {
     if (highSpots.length > 0) {
         const peakSpot = [...highSpots].sort((a, b) => b.elev - a.elev)[0];
         if (peakSpot && !placedRocks.some((p) => Math.hypot(p.x - peakSpot.x, (p.y - peakSpot.y) * 1.5) < 420)) {
+            const giants = giantRockSpotOk.call(this, peakSpot.x, peakSpot.y) ? (decorSet.landmark ?? []).filter((a) => decorFits(a, decorCtx)) : [];
+            const landmarkRocks = giants.length > 0 ? giants : validSolid.length > 0 ? validSolid : ['ROCK1', 'ROCK2'];
             const rfAsset = landmarkRocks[Math.floor(mRnd() * landmarkRocks.length)];
             if (pushSafeDecor(rfAsset, peakSpot.x, peakSpot.y, 1.04 + mRnd() * 0.12, Math.floor(mRnd() * 12), mRnd() < 0.5)) {
                 placedRocks.push({ x: peakSpot.x, y: peakSpot.y });
@@ -1105,7 +1101,7 @@ export function applyDeCityToGround(this: Scene13WarLayer) {
         pushSafeDecor('BATTLEFIELD:TORCH_A', torchSpot.x, torchSpot.y, 0.95, 0, false);
     }
 
-    // ── 大城 / 中城 / 小城 / 城寨 / 险要 城内景观与 67 文化专属植被（树种与数量严格对齐 67 文化及战略/战术环境模型） ──
+    // ── 大城 / 中城 / 小城 / 城寨 / 险要 城内景观与 69 文化专属植被（树种与数量严格对齐 69 文化及战略/战术环境模型） ──
     const defCityForInterior: any = this.defenderCityRecord();
     const interiorBldStyle = defCityForInterior?.buildingStyle ?? this.environmentPlan?.buildingStyle;
     const isYurtOrNomadCity = this.buildingStyleFor(1) === 'YURT' || interiorBldStyle === 'MONGOL' || interiorBldStyle === 'MOBEI_MONGOL' || interiorBldStyle === 'YURT';
@@ -1260,10 +1256,10 @@ export function applyDeCityToGround(this: Scene13WarLayer) {
         const isSnowSite = isSnow;
 
         // 2) 🔴 [2026-11-04 主人令「根据67文化的不同，在城中添加对应的植被，和数量的多少。植被要和战略模式，战术模式保持一致」]
-        //    · 树种一致：按 67 文化各自的代表园林/乡土树种选候选池，再逐棵过 `plantRegionalizeTree(siteLat, siteLng, ...)`
+        //    · 树种一致：按 69 文化各自的代表园林/乡土树种选候选池，再逐棵过 `plantRegionalizeTree(siteLat, siteLng, ...)`
         //      与 `seasonalDeTree(..., calSeason, isSnow)`，保证城内每一棵树都与战略模式（`VegetationLayer` / `CityLifeAmbientLayer`
         //      查 `ZONE_PLANTS[envZoneAt]`）和战术模式（`TreeAssignment.pickTree` + `Scene13DeTrees`）100% 同源一致；
-        //    · 数量一致：结合 67 文化的园林/森林繁茂度档位（江南/湖广/巴蜀/日本/南洋/雨林繁茂 > 东北/北欧/凯尔特山林 >
+        //    · 数量一致：结合 69 文化的园林/森林繁茂度档位（江南/湖广/巴蜀/日本/南洋/雨林繁茂 > 东北/北欧/凯尔特山林 >
         //      中原/河朔/西欧/地中海温带适中 > 波斯/天方/西域/青藏绿洲疏朗 > 塞外游牧极疏）与战略/战术同源的
         //      `forestCoverAt` / `forestPotentialAt` 森林覆盖度，动态决定每座城内的乔灌木数量。
         const styleKey = String(interiorBldStyle || this.buildingStyleFor(1) || 'CENTRAL').toUpperCase();
@@ -1344,6 +1340,8 @@ export function applyDeCityToGround(this: Scene13WarLayer) {
             PERSIAN:      { trees: ['CYPRESS', 'PALM', 'OLIVE', 'OAK'], shrubs: ['SHRUB_GREEN', 'BUSH_TREE_A'], mult: 0.78, flowerbed: true },
             SASANIAN:     { trees: ['CYPRESS', 'PALM', 'OLIVE', 'OAK'], shrubs: ['SHRUB_GREEN', 'BUSH_TREE_A'], mult: 0.76, flowerbed: true },
             ORIE:         { trees: ['PALM', 'OLIVE', 'CYPRESS', 'ACACIA', 'DRAGON_TREE'], shrubs: ['BUSH_TREE_A', 'SHRUB_GREEN', 'GRASS_DRY'], mult: 0.65, flowerbed: true },
+            EGYPT:        { trees: ['PALM', 'ACACIA', 'PALM'], shrubs: ['BUSH_TREE_A', 'SHRUB_GREEN', 'GRASS_DRY'], mult: 0.65, flowerbed: true },
+            BABYLON:      { trees: ['PALM', 'WILLOW', 'PALM'], shrubs: ['BUSH_TREE_A', 'SHRUB_GREEN', 'GRASS_DRY'], mult: 0.65, flowerbed: true },
             BERBER:       { trees: ['PALM', 'OLIVE', 'CYPRESS', 'ACACIA'], shrubs: ['BUSH_TREE_A', 'SHRUB_GREEN', 'GRASS_DRY'], mult: 0.65, flowerbed: true },
             GURJARAS:     { trees: ['ACACIA', 'WAX_PALM', 'PALM', 'JUNGLE'], shrubs: ['BUSH_TREE_A', 'SHRUB_GREEN', 'GRASS_DRY'], mult: 0.78, flowerbed: true },
             AFRICA:       { trees: ['BAOBAB', 'ACACIA', 'PALM', 'JUNGLE'], shrubs: ['BUSH_TREE_A', 'SHRUB_GREEN', 'GRASS_DRY'], mult: 0.72, flowerbed: false },
@@ -1536,7 +1534,7 @@ export function applyDeCityToGround(this: Scene13WarLayer) {
                 [-4.2, -3.6],  // 北侧寨墙内角
                 [4.2, 3.6],    // 南侧寨墙内角
             ];
-            // 候选道具池：混入残桩、倒木、67 文化对应灌木、粮桶、碎石、破辎重车
+            // 候选道具池：混入残桩、倒木、69 文化对应灌木、粮桶、碎石、破辎重车
             const stockadeFlora = cityShrubPool[0] ?? (isAridSite ? 'GRASS_DRY' : 'SHRUB_GREEN');
             const stockadePropsPool = [
                 'BARRELS',
@@ -1641,8 +1639,7 @@ export function applyDeCityToGround(this: Scene13WarLayer) {
                 [-(ohI + 4.8), ohJ - 1.5], [ohI + 5.2, -(ohJ - 1.8)], [-(ohI - 1.6), -(ohJ + 4.6)], [ohI - 1.2, ohJ + 5.0],
                 [-(ohI + 7.5), -(ohJ - 3.0)], [ohI + 8.0, ohJ - 2.5], [-(ohI - 2.8), ohJ + 7.2], [ohI - 2.5, -(ohJ + 7.6)],
             ];
-            const cragRockAsset = isAridSite ? 'ROCK_FORMATION_DESERT' : (isSnowSite ? 'ROCK_FORMATION_SNOW' : 'ROCK_FORMATION');
-            const passRockPool = [cragRockAsset, 'ROCK1', 'ROCK2', 'ROCK3'];
+            const passRockPool = groundDecorFor(siteBaseTile).solid;
             const targetCragCount = 2 + Math.floor(mRnd() * 4); // 每张图随机 2~5 处，不再八方对称满铺
             const pickedCrags = shuffleWithMSeed(rawCragZones).slice(0, targetCragCount);
             pickedCrags.forEach(([baseI, baseJ]) => {
@@ -1668,7 +1665,7 @@ export function applyDeCityToGround(this: Scene13WarLayer) {
                 }
             });
         } else if (!isYurtOrNomadCity) {
-            // 普通定居城市（大/中/小）：都会/市井街景（按 67 文化区分是否摆放宫苑花坛 FLOWERBED 与对应园林灌木、商市绒毯 RUGS、商贸马车、货箱粮桶）
+            // 普通定居城市（大/中/小）：都会/市井街景（按 69 文化区分是否摆放宫苑花坛 FLOWERBED 与对应园林灌木、商市绒毯 RUGS、商贸马车、货箱粮桶）
             const deStyleCity = this.buildingStyleFor(1);
             const urbanCartAsset = (deStyleCity === 'ANDE' || deStyleCity === 'MESO')
                 ? 'TRADE:TRADE_CART_MESO/move_2'
@@ -1799,7 +1796,7 @@ export function applyDeCityToGround(this: Scene13WarLayer) {
                 || /^(ROMA|BYZANTINE|GREECE|GREEK|ATHENIANS|SPARTANS|MACEDONIAN|THRACIAN|SICILIANS|ITALIANS)$/.test(cultStyle));
         const isMiddleEastOutskirts = !isAmericasOutskirts
             && (deStyle === 'ORIE' || deStyle === 'PERSIAN'
-                || /^(ORIE|WEST_ASIA|PERSIAN|SASANIAN|CENTRAL_ASIA|WESTERN|BERBER|MUGHAL|ARMENIANS|GEORGIANS)$/.test(cultStyle));
+                || /^(ORIE|EGYPT|BABYLON|WEST_ASIA|PERSIAN|SASANIAN|CENTRAL_ASIA|WESTERN|BERBER|MUGHAL|ARMENIANS|GEORGIANS)$/.test(cultStyle));
         const isRiceOutskirts = !isNomadOutskirts && !isTibetOutskirts && !isAmericasOutskirts && !isArid && !isSnow
             && (/^(JIANGNAN|HUGUANG|BASHU|KOREA|VIETNAMESE|BENGALIS|BURMESE|KHMER|PURU|INDIA|MUGHAL|DIANQIAN|JAPAN|MALAY|CHAMPA|JAVANESE|SIAMESE|MON)$/.test(cultStyle)
                 || deStyle === 'SEAS' || deStyle === 'PURU' || deStyle === 'INDI');
@@ -3015,6 +3012,32 @@ const ROCK_KNOWN_FRAMES: Record<string, number> = {
     MINE_STONE: 7,
 };
 
+/** 地标大石能不能立在这里：离开两军交战的那条线。兵从石头里穿过去很假 */
+export function giantRockSpotOk(this: Scene13WarLayer, x: number, y: number): boolean {
+    const side = (f: 0 | 1) => {
+        const own = this.spawns.filter((s) => s.f === f);
+        return own.length ? { x: own.reduce((n, s) => n + s.x, 0) / own.length, y: own.reduce((n, s) => n + s.y, 0) / own.length } : { x: this.worldCX, y: this.worldCY };
+    };
+    const a = side(0), b = side(1), dx = b.x - a.x, dy = (b.y - a.y) * 1.5, px = x - a.x, py = (y - a.y) * 1.5;
+    const t = Math.max(0, Math.min(1, (px * dx + py * dy) / (dx * dx + dy * dy || 1)));
+    return Math.hypot(px - dx * t, py - dy * t) >= 700;
+}
+
+/** 各处来的地标大石合起来最多留 MAX_GIANT_ROCKS 座，留地势高、彼此离得远的；多出来的换成本地普通石头 */
+function capGiantRocks(this: Scene13WarLayer): void {
+    const giants = this.decorSprites.filter((sp) => GIANT_ROCKS.has(sp.asset)).sort((a, b) => (b.lift ?? 0) - (a.lift ?? 0));
+    const kept: DecorSprite[] = [], solid = groundDecorFor(this.environmentPlan?.baseTerrain ?? 'gr1').solid;
+    const home: any = this.defenderCityRecord(), here = { lat: home?.lat ?? this.centerLat ?? 30, lng: home?.lng ?? this.centerLng ?? 110, season: this.sceneSeason, winterSnow: false, isSiege: false };
+    for (const sp of giants) {
+        if (kept.length < MAX_GIANT_ROCKS && decorFits(sp.asset, here) && giantRockSpotOk.call(this, sp.x, sp.y) && kept.every((k) => Math.hypot(k.x - sp.x, (k.y - sp.y) * 1.5) >= 1500)) {
+            kept.push(sp);
+            continue;
+        }
+        sp.asset = solid[Math.abs(Math.round(sp.x * 13 + sp.y * 7)) % solid.length];
+        this.ensureNatureAsset(sp.asset);
+    }
+}
+
 /**
  * 战场岩石泊松盘疏化与邻域蓝噪声去重（Blue-Noise Variant & Orientation De-duplication）：
  *   1. 跨通道汇总底图烘焙（requestGroundLayerGL）、城郊三层微景（applyDeCityToGround）、首屏近郊微景（populateBattlefieldMicroDecor）
@@ -3026,6 +3049,8 @@ const ROCK_KNOWN_FRAMES: Record<string, number> = {
 export function decloneBattlefieldRocks(this: Scene13WarLayer): void {
     const isRockSprite = (sp: DecorSprite): boolean =>
         !(sp as any).cityInterior && /^(ROCK|MINE_STONE)/.test(sp.asset);
+
+    capGiantRocks.call(this);
 
     // ── 第一步：泊松盘过近石块疏化（消除多通道叠加导致的紧贴双石） ──
     const keptRocks: DecorSprite[] = [];
@@ -3536,10 +3561,7 @@ export function applyBuildingsForSide(this: Scene13WarLayer, f: 0 | 1, campFence
     // 🔴 [2026-09-23] 主将队（第 10 口，前排再往前）不是编制建筑位：不计入，否则拒马挤在主将一口前、营地城墙因 10≠9 全不生成
     const side = this.spawns.filter((s) => s.f === f && !s.playerElite && !s.commander);
     // 🔴 [2026-10-11] 新战术模式攻城战守方：城池＝该据点的 DE 建筑栈，整座摆在地图中心（不再走下面旧 13 的「右侧直墙＋九口建筑」）
-    //    小队模式的攻城战（故事块「攻破哈桑卢」）也要这座城，所以排在下面「小队模式不铺营地」之前。
     if (f === 1 && this.deCity) { buildDeCity.call(this); return; }
-    // 🔴 [2026-10-22] 小队模式（故事块小仗）没有营地：不铺营帐、不围拒马
-    if (this.isSkirmish()) return;
     const useCamp = this.battleType === 'field' || f === 0;
     // 木栅营寨已自带围栏，守城仍按原城型铺拒马。
     const skipBarricade = useCamp || (f === 1 && this.defenderCityType !== 'stockade' && !this.isMobeiMongolDefender());

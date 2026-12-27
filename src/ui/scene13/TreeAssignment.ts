@@ -437,6 +437,7 @@ function pickTreeByBuildingStyle(q: TreeQuery): string | undefined {
         if (q.lat >= 12 && q.lat <= 20 && q.lng >= 42 && q.lng <= 56) return 'DRAGON_TREE';
         return (q.baseTile === 'pal' || q.baseTile === 'des' || q.lat < 33) ? 'PALM' : 'OLIVE';
     }
+    if (sub === 'EGYPT' || sub === 'BABYLON') return 'PALM';
     if (sub === 'BERBER') return (q.baseTile === 'pal' || q.baseTile === 'des' || q.lat < 26) ? 'PALM' : 'OLIVE';
     if (sub === 'ETHIOPIANS') return 'ACACIA';
     if (sub === 'AFRICA' || sub === 'AFRI') return 'BAOBAB';

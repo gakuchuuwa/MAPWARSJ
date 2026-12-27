@@ -55,6 +55,47 @@ function splitCultures(pools: FactionPool[]): Map<string, Culture> {
     return cultures;
 }
 
+/** 四时代先后，排签位用 */
+const ERAS = ['antiquity', 'feudal', 'castle', 'imperial'];
+type EraOf = (generalId: string) => string | undefined;
+
+/**
+ * 排 64 个签位。
+ * 🔴 [2026-12-27 主人「改，按同时代排签位」] 首轮先配同一时代的，其中优先配武将在世年份有重叠、文化不同的，没有就配年代最近的；
+ * 某个时代是单数，余下那一队和别的时代余下的配。再按年代把相近的四场放进同一小区，八强以前尽量同时代，八强起各区胜者相遇。
+ * 小区之间、小区里的场次、每场攻守都随机，免得连着十几场都是同一时代。
+ */
+function seat(teams: TournamentTeam[], cultures: Map<string, Culture>, life: Life, eraOf: EraOf): TournamentTeam[] {
+    interface Seed { team: TournamentTeam; lives: (readonly [number, number])[]; era: number; mid: number }
+    const seeds = shuffle(teams).map((team): Seed => {
+        const ids = cultures.get(team.culture)!.own.get(team.factionId)!, lives = ids.map(life);
+        const middle = (list: number[]) => list.sort((a, b) => a - b)[list.length >> 1];
+        return { team, lives, era: middle(ids.map(id => Math.max(0, ERAS.indexOf(eraOf(id) ?? '')))), mid: middle(lives.map(([born, died]) => (born + died) / 2)) };
+    });
+    const pairs: [Seed, Seed][] = [];
+    const pairUp = (group: Seed[]) => {
+        // 同文化的排到最后，实在没有别家才配
+        const gaps = new Map(group.map(a => [a, new Map(group.map(b => [b, a.team.culture === b.team.culture ? Infinity
+            : Math.min(...a.lives.flatMap(p => b.lives.map(q => apart(p, q))))]))]));
+        let left = group;
+        while (left.length > 1) {
+            // 同世对手最少的先挑，免得被别人挑光
+            const choices = left.map(a => left.filter(b => gaps.get(a)!.get(b) === 0)), fewest = Math.min(...choices.map(c => c.length));
+            const at = choices.findIndex(c => c.length === fewest), a = left[at], near = gaps.get(a)!;
+            const b = fewest ? shuffle(choices[at])[0] : left.filter(o => o !== a).reduce((x, y) => near.get(y)! < near.get(x)! ? y : x);
+            pairs.push([a, b]);
+            left = left.filter(o => o !== a && o !== b);
+        }
+        return left;
+    };
+    pairUp(ERAS.flatMap((_, era) => pairUp(seeds.filter(s => s.era === era))));
+    const sum = ([a, b]: [Seed, Seed], key: 'era' | 'mid') => a[key] + b[key];
+    let blocks = pairs.sort((x, y) => sum(x, 'era') - sum(y, 'era') || sum(x, 'mid') - sum(y, 'mid')).map(pair => shuffle(pair).map(s => s.team));
+    // 相邻两块并一块，并两次成八队小区；并的时候前后随机，年代最近的仍然先碰上
+    for (let merge = 0; merge < 2; merge++) blocks = blocks.flatMap((b, i) => i % 2 ? [] : [shuffle([b, blocks[i + 1]]).flat()]);
+    return shuffle(blocks).flat();
+}
+
 export type MatchResult = 'attacker' | 'defender' | 'draw';
 export interface TournamentGeneral {
     generalId: string;
@@ -182,7 +223,7 @@ export class Tournament {
      * 合占的那一签和签里各家按开平方抽，没有名将的也抽得到。
      * 一个文化最多出「武将数 ÷ 5」队：同文化两队碰上时，双方才凑得出不重样的十将。
      */
-    static draw(pools: FactionPool[], isFamous: IsKind, isFemale: IsKind, life: Life): Tournament {
+    static draw(pools: FactionPool[], isFamous: IsKind, isFemale: IsKind, life: Life, eraOf: EraOf): Tournament {
         const teams: TournamentTeam[] = [];
         const cultures = splitCultures(pools), legions = new Map<string, FactionPool[]>();
         for (const p of pools) if (p.generalIds.length) legions.set(p.legion, [...legions.get(p.legion) ?? [], p]);
@@ -205,8 +246,7 @@ export class Tournament {
             teams.push({ culture, factionId });
         }
         if (teams.length < TEAM_COUNT) throw new Error(`仅有 ${teams.length} 支军团派得出队，未能抽签。`);
-        // 名将多的军团容易先抽中，排签位前打乱，免得强队扎堆
-        return new Tournament(shuffle(teams), pools, isFamous, isFemale, life, newSeed());
+        return new Tournament(seat(teams, cultures, life, eraOf), pools, isFamous, isFemale, life, newSeed());
     }
 
     /** 只存首轮势力、本届编号与逐场胜方。重载时按当前资料核对，并重演晋级路径。武将改了势力或撤了，下一场从现有名单里选，不废整届。 */

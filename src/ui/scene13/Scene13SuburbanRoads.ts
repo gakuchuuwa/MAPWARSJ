@@ -97,7 +97,7 @@ export function resolveMoatBridgeProfile(opts: {
     } else if (
         opts.deStyle === 'GREEK' || opts.deStyle === 'THRACIAN' || opts.deStyle === 'MEDI'
         || opts.deStyle === 'ORIE' || opts.deStyle === 'PERSIAN' || opts.deStyle === 'CEAS'
-        || /^(ROMA|BYZANTINE|GREECE|GREEK|ATHENIANS|SPARTANS|MACEDONIAN|THRACIAN|SICILIANS|ITALIANS|ORIE|WEST_ASIA|PERSIAN|SASANIAN|CENTRAL_ASIA|ARMENIANS|GEORGIANS)$/.test(opts.cultStyle)
+        || /^(ROMA|BYZANTINE|GREECE|GREEK|ATHENIANS|SPARTANS|MACEDONIAN|THRACIAN|SICILIANS|ITALIANS|ORIE|EGYPT|BABYLON|WEST_ASIA|PERSIAN|SASANIAN|CENTRAL_ASIA|ARMENIANS|GEORGIANS)$/.test(opts.cultStyle)
     ) {
         family = 'roman_stone';
     } else {

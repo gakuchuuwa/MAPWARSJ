@@ -1,0 +1,9 @@
+{
+  "name": "ROMAN_BARRACKS_AGE3",
+  "frames": 1,
+  "box_w": 324,
+  "box_h": 196,
+  "anchor_x": 141,
+  "anchor_y": 123,
+  "mod_source": "b_medi_barracks_age3.webp"
+}

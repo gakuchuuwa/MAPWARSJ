@@ -19,7 +19,7 @@ export function layoutColumn(
     dists: number[],
     gap: number,
     prevDirs: readonly number[] | null,
-): { targets: { x: number; y: number }[]; dirs: number[] } {
+): { targets: { x: number; y: number }[]; dirs: number[]; headings: { x: number; y: number }[] } {
     const cum = [0];
     for (let k = 1; k < pts.length; k++) cum.push(cum[k - 1] + Math.hypot(pts[k].x - pts[k - 1].x, pts[k].y - pts[k - 1].y));
     // 最老一段的前进方向（轨迹不够长时往后直线延伸用）；太短的段往前找一段够长的
@@ -46,17 +46,21 @@ export function layoutColumn(
     };
     const targets: { x: number; y: number }[] = [];
     const dirs: number[] = [];
+    /** 各人脚下那段路的前进方向（单位向量） */
+    const headings: { x: number; y: number }[] = [];
     dists.forEach((d, i) => {
         targets.push(at(d));
         // 朝向取「身后一个兵距 → 身前一个兵距」的弦：路网折线的小锯齿、1 公里一个的脚印交界都被平均掉
         const ahead = at(d - gap), behind = at(d + gap);
         const fx = ahead.x - behind.x, fy = ahead.y - behind.y;
         const prev = prevDirs?.[i];
-        if (Math.hypot(fx, fy) < 1e-3) { dirs.push(prev ?? 1); return; }
+        const len = Math.hypot(fx, fy);
+        headings.push(len < 1e-3 ? { x: tx, y: ty } : { x: fx / len, y: fy / len });
+        if (len < 1e-3) { dirs.push(prev ?? 1); return; }
         const ang = Math.atan2(-fy, fx) * 180 / Math.PI;   // 屏幕 y 向下 → 数学角取 -fy
         dirs.push(prev === undefined
             ? OrientationSystem.get8DirectionFromAngle(ang)
             : OrientationSystem.get8DirectionWithHysteresis(prev, ang, DIR_DEAD_ZONE_DEG));
     });
-    return { targets, dirs };
+    return { targets, dirs, headings };
 }

@@ -1,0 +1,9 @@
+{
+  "name": "BABYLON_BARRACKS_AGE3_RUBBLE",
+  "frames": 1,
+  "box_w": 409,
+  "box_h": 219,
+  "anchor_x": 205,
+  "anchor_y": 148,
+  "mod_source": "b_orie_barracks_age3_rubble.webp"
+}

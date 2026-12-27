@@ -1,7 +1,7 @@
 // 🔴 自动生成：BGM 文件夹键 → 可读曲名（F3 面板显示用）。2026-10-18
 export const BGM_TITLES: Record<string, string> = {
     AFRICA: '非洲自制鼓乐',
-    ANDE: 'Lux Aeterna',
+    // 🔴 [2026-12-27 主人令「帮我清除项目中的这两个曲子」] ANDE（Lux Aeterna，Clint Mansell）已连同 .aud 删除（YouTube 版权主张）
     BASHU: '五虎封将(暂停)',
     BERBER: '征服天堂(暂停)',
     CENTRAL_ASIA: 'Aserai Theme',
@@ -17,7 +17,7 @@ export const BGM_TITLES: Record<string, string> = {
     NORTH: '象王行',
     SLAVIC: 'Hall om mig',
     STEPPE: '草原奋进曲',
-    TIBET: '千年的祈祷(姬神)',
+    // 🔴 [2026-12-27 主人令「帮我清除项目中的这两个曲子」] TIBET（千年の祈り，姬神 Himekami）已连同 .aud 删除（YouTube 版权主张）
     // 🔴 [2026-11-22 主人令「怎么还有5个有问题，请移除」] WESTERN（伽罗 Kyara，S.E.N.S.）已删除
     WEST_ASIA: '出埃及记(暂停)',
     XIANBEI: '草原战曲 Steppe Sky',

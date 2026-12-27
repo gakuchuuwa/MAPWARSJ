@@ -24,6 +24,10 @@ import { applyLegionCultureComposition } from '../types/CultureFormations';
 import { CameraFollowUI, type HistoricalStreakRecord } from '../ui/CameraFollowUI';
 import type { PlayerSaveState } from '../player/PlayerHero';
 import { listCompletedFirstBattles, restoreCompletedFirstBattles } from '../data/GeneralFirstBattles';
+import { getMeleeSaveState, restoreMeleeWorld, type MeleeSaveState } from '../events/meleeRandomOwners';
+import { getRawGeneralByGeneralId } from '../data/FactionGenerals';
+import { isNamelessGeneralName } from '../data/namelessGenerals';
+import type { MeleeFollowState } from '../player/PlayerQuestSystem';
 import { getChronicleSaveState, restoreChronicleSaveState, type ChronicleSaveState } from '../data/chronicle/ChronicleDirector';
 
 const SAVE_PREFIX = 'mapwar-save-';
@@ -75,6 +79,9 @@ export interface ArmySnapshot {
     winStreak?: number;
     /** 🔴 [2026-10-20] 军团出身势力（历史模式下真实势力随武将，老家据点仍是出身势力） */
     homeFactionId?: string;
+    /** 乱斗：副将、这一趟败过阵的武将 */
+    staff?: string[];
+    fallen?: string[];
 }
 
 export interface GameSave {
@@ -97,6 +104,9 @@ export interface GameSave {
     completedFirstBattles?: string[];
     /** 🔴 [2026-11-13] 编年史推演进度与战事归属改写 */
     chronicle?: ChronicleSaveState;
+    /** 乱斗：本局登场过哪些势力、哪些军团等着复国补上；玩家这一轮跟随到哪 */
+    melee?: MeleeSaveState;
+    meleeFollow?: MeleeFollowState;
 }
 
 export interface SaveMeta {
@@ -148,6 +158,8 @@ export class GameSaveManager {
                 sourceCityId: a.getSourceCityId(),
                 winStreak: a.winStreak ?? 0,
                 homeFactionId: a.getHomeFactionId(),
+                staff: a.staffGeneralIds.length ? [...a.staffGeneralIds] : undefined,
+                fallen: a.fallenGeneralIds.size ? [...a.fallenGeneralIds] : undefined,
             };
         });
 
@@ -163,6 +175,8 @@ export class GameSaveManager {
             player: app.playerHero?.toSaveState(),
             completedFirstBattles: listCompletedFirstBattles(),
             chronicle: getChronicleSaveState(),
+            melee: getMeleeSaveState(),
+            meleeFollow: app.playerQuests?.getMeleeFollowState(),
         };
     }
 
@@ -174,6 +188,9 @@ export class GameSaveManager {
         if (!save || save.version !== SAVE_VERSION) {
             throw new Error(`存档版本不符（期望 ${SAVE_VERSION}，实际 ${save?.version}）`);
         }
+
+        // 0. 模式：存的时候编年史在演＝历史模式，否则＝乱斗
+        app.playerHero?.setAutoPlan(save.chronicle?.active ? 'centenarian' : 'melee');
 
         // 1. 纪年
         app.timeSystem.setYear(save.year);
@@ -202,6 +219,7 @@ export class GameSaveManager {
             }
             cityHit++;
         }
+        if (!save.chronicle?.active) restoreMeleeWorld(app.cityManager, save.melee);
         // 刷新全图据点标签（旗号 / 兵力数字），确保读档后 UI 立即可见
         for (const c of save.cities) {
             app.cityManager.updateCityLabel?.(c.id);
@@ -217,7 +235,13 @@ export class GameSaveManager {
         // 4. 重建军团 —— 绕开 createArmy 的随机与钳制，逐字段灌回
         const registry = SpatialRegistry.getInstance();
         let armyHit = 0;
+        // 乱斗里没有名字的武将不登场，旧档里带着的也不恢复
+        const nameless = (id: string): boolean => {
+            const g = save.chronicle?.active ? null : getRawGeneralByGeneralId(id);
+            return !!g && isNamelessGeneralName(g.general.generalName);
+        };
         for (const s of save.armies) {
+            if (s.generalId && nameless(s.generalId)) continue;
             const army = new Army(
                 app.map,
                 { lat: s.lat, lng: s.lng },
@@ -240,6 +264,8 @@ export class GameSaveManager {
             army.homeCityId = s.homeCityId ?? null;
             if (s.sourceCityId) army.setSourceCityId(s.sourceCityId);
             if (s.winStreak) army.winStreak = s.winStreak;
+            army.staffGeneralIds = (s.staff ?? []).filter((id) => !nameless(id));
+            for (const id of s.fallen ?? []) army.fallenGeneralIds.add(id);
             // 文化阵型烘焙：cultureSlots / cultureScales 不能为 null（渲染依赖），
             // 必须重建。legionType 会由此覆写（与存档值一致，因为同 cultureRegion）。
             applyLegionCultureComposition(army, army.cultureRegion ?? undefined);
@@ -259,6 +285,7 @@ export class GameSaveManager {
         // 6. [2026-09-05 玩家] 玩家：任务作废（军团已重建），功勋/势力/精锐/位置照存档灌回，镜头仍跟玩家
         if (app.playerHero) {
             app.playerQuests?.clearForRestore();
+            app.playerQuests?.restoreMeleeFollowState(save.meleeFollow);
             if (save.player) app.playerHero.restoreSaveState(save.player);
             else app.playerHero.detach();
             app.cameraFollowUI?.refreshPlayerFollow?.();

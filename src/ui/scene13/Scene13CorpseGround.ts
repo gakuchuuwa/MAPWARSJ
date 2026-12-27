@@ -116,8 +116,9 @@ export class CorpseGround {
         cell.at = this.clock;
         cell.laid = cell.laid.filter(c => this.clock - c.born < FADE_SEC);
         if (!cell.laid.length) { this.free(cell); this.cells.delete(key); return; }
+        const ss = Math.round(SIZE * CORPSE_SHADE_SCALE);
         cell.img.clearRect(0, 0, SIZE, SIZE);
-        cell.shade.clearRect(0, 0, SIZE, SIZE);
+        cell.shade.clearRect(0, 0, ss, ss);
         for (const c of cell.laid) this.lay(cell, c);
         this.tone(cell);
     }
@@ -169,10 +170,10 @@ export class CorpseGround {
 
     /** 剪影统一成一个颜色，见 Scene13BattleLook.drawCorpseShade */
     private tone(cell: Cell): void {
-        const s = cell.shade;
+        const s = cell.shade, ss = Math.round(SIZE * CORPSE_SHADE_SCALE);
         s.globalCompositeOperation = 'source-atop';
         s.fillStyle = CORPSE_SHADE_COLOR;
-        s.fillRect(0, 0, SIZE, SIZE);
+        s.fillRect(0, 0, ss, ss);
         s.globalCompositeOperation = 'source-over';
     }
 

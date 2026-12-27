@@ -6,6 +6,12 @@
     transform-origin: 50% 50%;
 }
 
+/* 地图倍率即时生效，攻城和停驻仍用各自的 transform 动画。旗面、文字保持原大小。 */
+.city-image-container .city-building-stack,
+.monument-in-city .monument-art {
+    scale: var(--strategic-scale, 1);
+}
+
 /* 据点旗单独一层（cityFlagPane 618）：奇观(615)挡不住旗，旗也不盖军团(620)和武将名。
    位置由 TerritorySystem.renderSingleCity 内联写死；--flag-up＝旗杆底在城心以北多少像素。
    据点放大时旗跟着北墙往上挪（倍数 −1），节奏与据点放大、缩回一致。 */
@@ -82,6 +88,10 @@
 /* 自己画的据点图里已经带了投影 */
 .city-image-container .city-building-stack.painted-stack {
     filter: none;
+}
+.painted-stack .painted-city {
+    left: 50%;
+    top: 50%;
 }
 
 /*

@@ -3,6 +3,7 @@ import { BATTLEFIELDS, battlefieldSamePointCityId, battlefieldBattleName, type B
 import { battlefieldVisible, isBattlefieldFought, onBattlefieldFought } from '../events/battlefieldState';
 import { getWonderGateYear } from '../data/wonderFoundedYears';
 import { battlefieldMarkHtml, BATTLEFIELD_MARK_SIZE } from './battlefieldMark';
+import { strategicZoomScale } from './strategicSpriteScale';
 import { deHashString } from '../systems/cityWallShared';
 import type { TerritorySystem } from '../systems/TerritorySystem';
 
@@ -136,9 +137,9 @@ export class BattlefieldLayer {
         this.scheduleLabelLayout();
     }
 
-    /** 战场标牌相对锚点的 9 级屏幕偏移。 */
+    /** 美术盒中心在锚点上方半条标签高，标牌贴着缩放后的下沿。 */
     private labelBaseY(canvasH: number): number {
-        return Math.round(canvasH / 2 - 6);
+        return Math.round(canvasH / 2 * strategicZoomScale(this.map.getZoom()) - LABEL_H / 2 + 3);
     }
 
     /**
@@ -366,7 +367,7 @@ export class BattlefieldLayer {
                 position: relative;
                 width: ${canvasW.toFixed(0)}px;
                 height: ${canvasH.toFixed(0)}px;
-                transform: scale(1);
+                transform: scale(var(--strategic-scale, 1));
                 transform-origin: 50% 50%;
                 pointer-events: auto;
                 cursor: pointer;

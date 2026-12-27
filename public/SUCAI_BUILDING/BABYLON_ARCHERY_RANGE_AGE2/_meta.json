@@ -1,0 +1,9 @@
+{
+  "name": "BABYLON_ARCHERY_RANGE_AGE2",
+  "frames": 1,
+  "box_w": 320,
+  "box_h": 203,
+  "anchor_x": 154,
+  "anchor_y": 131,
+  "mod_source": "b_orie_archery_range_age2.webp"
+}

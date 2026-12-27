@@ -110,6 +110,8 @@ export interface NavalWarInit {
     /** 是否历史/剧本模式（电脑放计 1.9 / 0.1） */
     isScriptMode?: boolean;
     title?: string | null;
+    /** 不限时（乱斗），见 NavalSimInit.noTimeLimit */
+    noTimeLimit?: boolean;
     /** 核定海战参数的场次编号；登记过新场面（naval/fleet/stages）的场次按它走新海战 */
     eventId?: string | null;
     /** 历史年份（公元前为负；供顶部玩家面板标题前缀展示） */
@@ -477,9 +479,8 @@ export class NavalWarLayer {
         return { attacker: a, defender: d, total: a + d };
     }
 
-    public isSkirmish(): boolean { return false; }
-
     public getRemainingSec(): number {
+        if (this.init?.noTimeLimit) return Infinity;
         return Math.max(0, Math.ceil(600 - this.wallT));
     }
 
@@ -801,6 +802,7 @@ export class NavalWarLayer {
                 era: eraOf(init.defender),
             },
             seed: init.seed,
+            noTimeLimit: init.noTimeLimit,
             favored: init.favored ?? null,
             isScriptMode: init.isScriptMode,
             attackerRight: !!init.followedOnDefenderSide,

@@ -2,7 +2,17 @@
  * 战场美化自检（全部战术战斗共用）：喂假坐标核战尘、调色分类和夜里的火光，不跑战斗、不开浏览器。
  * 用法：npm run -s battle:look-check
  */
-import { CLASH_DUST, CLOUD_SIZE, cloudSunMap, decorFilterOf, FOOT_DUST, LOOK_CSS_FILTER, setBattleLook, stepBattleDust, battleLookOn } from '../src/ui/scene13/Scene13BattleLook';
+import { readFileSync } from 'node:fs';
+import sharp from 'sharp';
+import {
+    bakeMissingWallShadow, CLASH_DUST, CLOUD_SIZE, cloudSunMap, decorFilterOf,
+    FIRE_SMOKE_MAX, FOOT_DUST, isTreeKeepSunSide, LOOK_CSS_FILTER, needsWallShadowCheck,
+    setBattleLook, stepBattleDust, stepFireSmoke, battleLookOn,
+} from '../src/ui/scene13/Scene13BattleLook';
+import { BattleScarGround } from '../src/ui/scene13/Scene13BattleScars';
+import { faceAngleDeg } from '../src/ui/scene13/Scene13CombatMath';
+import { Scene13GroundLayerGL } from '../src/ui/scene13/Scene13GroundLayerGL';
+import { pickCrewInfantryKey, siegeCrewSlotPos, siegeCrewSpec } from '../src/ui/scene13/Scene13SiegeCrew';
 import { resolveTimeOfDay } from '../src/ui/scene13/Scene13TimeOfDay';
 import { bakeFireVeil, FIRE_CELL, FIRE_MAX, FireVeil, NIGHT_DARK, NIGHT_DARK_WET, type FireLight } from '../src/ui/scene13/Scene13FireLight';
 
@@ -94,8 +104,140 @@ ok(ms < 6, `4K 画布点满 ${FIRE_MAX} 盏，一帧算 ${ms.toFixed(1)} 毫秒`
 ok(resolveTimeOfDay({}).phase === 'day' && resolveTimeOfDay({ weatherKind: 'SEA_STORM' }).phase === 'day', '不是史实夜战，晴天雨天都是白天');
 ok(resolveTimeOfDay({ forceNight: true }).phase === 'night', '史实夜战照旧入夜');
 
+// ── 统一右上/右下受光（山坡、要塞台地右坡亮左坡暗，乔木不镜像，无影城墙补朝左斜影） ──
+{
+    const N = 40;
+    const ctxStub: any = new Proxy({}, {
+        get: (_t, p: string) => /^[A-Z_0-9]+$/.test(p) ? 1 : (p === 'getShaderParameter' || p === 'getProgramParameter' ? () => true : p === 'getAttribLocation' ? () => 0 : () => ({})),
+    });
+    const gl: any = new (Scene13GroundLayerGL as any)(
+        { width: 800, height: 600, getContext: () => ctxStub },
+        { width: N, height: N, elev: new Float32Array(N * N), terrain: new Array(N * N).fill(0), speed: new Array(N * N).fill(100), header: {} },
+        null, null, null, null,
+    );
+    const V = gl.N + 1, midC = gl.N >> 1;
+    const eb = gl.editorBuffers();
+    eb.water.fill(0);
+    for (let y = 0; y <= gl.N; y++) for (let x = 0; x <= gl.N; x++) {
+        eb.elev[y * V + x] = Math.max(0, 6 - Math.hypot(x - midC, y - midC) * 0.6);
+    }
+    gl.markEdited(true);
+    gl.flushFoundation();
+    const westSlopeLight = gl.cornerLight[midC * V + (midC - 5)];
+    const eastSlopeLight = gl.cornerLight[midC * V + (midC + 5)];
+    ok(eastSlopeLight > westSlopeLight + 0.15, `山坡右侧受光（东坡 ${eastSlopeLight.toFixed(2)} > 西坡 ${westSlopeLight.toFixed(2)}），与兵树自带朝左斜影一致`);
+
+    gl.fort = {
+        center: 10, foot: 8, step: 3,
+        elev: (dx: number, dy: number) => Math.max(0, 6 - (Math.abs(dx) + Math.abs(dy))),
+    };
+    // 半坡腰 e = 1.5（非台面整数阶梯），比较要塞左右两侧坡腰明暗
+    const fortWest = gl.fortShade(midC + 10 - 4.5, midC, 1.5);
+    const fortEast = gl.fortShade(midC + 10 + 4.5, midC, 1.5);
+    ok(!!fortEast && !!fortWest && fortEast[0] > fortWest[0] + 0.15, `要塞台地同样右坡受光（东坡 ${fortEast?.[0].toFixed(2)} > 西坡 ${fortWest?.[0].toFixed(2)}）`);
+}
+
+ok(isTreeKeepSunSide('OAK') && isTreeKeepSunSide('SNOW_PINE') && isTreeKeepSunSide('LUSH_BAMBOO'), '乔木树保持原图右受光不水平翻转');
+ok(!isTreeKeepSunSide('ROCK1') && !isTreeKeepSunSide('FLOWER') && !isTreeKeepSunSide('BUILDING:ASIA_HOUSE_AGE3'), '岩石、贴地花草与建筑不走乔木禁翻判据');
+ok(needsWallShadowCheck('BUILDING:AFRI_WALL_FORTIFIED_NE') && !needsWallShadowCheck('BUILDINGANIM:FOUNDATION_1X1_RUBBLE'), '立面城墙走补影检查，碎石残骸不走');
+
+{
+    const loadWallRgba = async (dir: string, padL: number) => {
+        const meta = JSON.parse(readFileSync(`public/SUCAI_BUILDING/${dir}/_meta.json`, 'utf8'));
+        const { data } = await sharp(`public/SUCAI_BUILDING/${dir}/preview.png`)
+            .ensureAlpha().extract({ left: 0, top: 0, width: meta.box_w, height: meta.box_h })
+            .raw().toBuffer({ resolveWithObject: true });
+        const cw = meta.box_w + padL, ch = meta.box_h;
+        const out = new Uint8ClampedArray(cw * ch * 4);
+        for (let y = 0; y < ch; y++) {
+            out.set(data.subarray(y * meta.box_w * 4, (y + 1) * meta.box_w * 4), (y * cw + padL) * 4);
+        }
+        return { out, cw, ch, ax: padL + meta.anchor_x };
+    };
+    const noSh = await loadWallRgba('AFRI_WALL_FORTIFIED_NE', 36);
+    const added = bakeMissingWallShadow(noSh.out, noSh.cw, noSh.ch, 36);
+    let shCnt = 0, shDxSum = 0;
+    for (let y = 0; y < noSh.ch; y++) for (let x = 0; x < noSh.cw; x++) {
+        const i = (y * noSh.cw + x) * 4, a = noSh.out[i + 3];
+        if (a >= 20 && a < 200 && noSh.out[i] + noSh.out[i + 1] + noSh.out[i + 2] < 90) {
+            shCnt++;
+            shDxSum += x - noSh.ax;
+        }
+    }
+    ok(added && shCnt > 400 && shDxSum / shCnt < -15, `无影城墙自动补齐朝左斜影（${shCnt} 像素，重心偏移 ${(shDxSum / Math.max(1, shCnt)).toFixed(1)}px）`);
+
+    const hasSh = await loadWallRgba('AFRI_WALL_FORTIFIED_NE_D25', 36);
+    ok(!bakeMissingWallShadow(hasSh.out, hasSh.cw, hasSh.ch, 36), '已自带影子的破损城墙不重复叠影');
+}
+
+// ── 起火顺风黑烟（严格顺全局风向从左向右 vx > 0、向上升腾 vy < 0） ──
+{
+    const fireSrc = [
+        { x: 300, y: 400, tier: 2 as const, spread: 24 },
+        { x: 420, y: 390, tier: 1 as const, spread: 20 },
+    ];
+    let smoke = [] as ReturnType<typeof stepFireSmoke>;
+    for (let i = 0; i < 6 * 60; i++) smoke = stepFireSmoke(smoke, fireSrc, 1 / 60, rnd);
+    ok(smoke.length > 20 && smoke.length <= FIRE_SMOKE_MAX, `起火处持续冒黑烟且不超上限 ${FIRE_SMOKE_MAX}（当前 ${smoke.length}）`);
+    const moved = smoke.filter((s) => s.t > 0.25);
+    ok(moved.length > 10 && moved.every((s) => s.vx > 0 && s.vy < 0 && s.x > 280 && s.y < 405), '黑烟与火星一律顺风向右上方飘升');
+    for (let i = 0; i < 6 * 60; i++) smoke = stepFireSmoke(smoke, [], 1 / 60, rnd);
+    ok(smoke.length === 0, '火灭后黑烟自然飘散干净');
+    const many = Array.from({ length: 40 }, (_, i) => ({ x: i * 1000, y: 400, tier: 2 as const, spread: 24 }));
+    const smoked = new Set<number>();
+    for (let i = 0; i < 10 * 60; i++) {
+        smoke = stepFireSmoke(smoke, many, 1 / 60, rnd);
+        if (i > 300) for (const s of smoke) smoked.add(Math.round(s.x / 1000));
+    }
+    ok(smoked.size === 40 && smoke.length <= FIRE_SMOKE_MAX, `四十处一起着火，处处都冒烟（${smoked.size} 处，共 ${smoke.length} 团）`);
+}
+
+// ── 地面持久残箭与焦土（画一次留地上，到时渐隐） ──
+{
+    const scars = new BattleScarGround();
+    scars.addScorch(500, 420, 26, 'fire');
+    scars.addScorch(502, 421, 26, 'fire'); // 极近同级炮点防叠死黑
+    scars.addScorch(610, 420, 22, 'crater');
+    ok(scars.scorchCount === 2, `焦土与弹坑记录准确且同点不叠黑（${scars.scorchCount} 处）`);
+    for (let i = 0; i < 10; i++) scars.addArrow(400 + i * 8, 360, 0.4, i === 0);
+    ok(scars.arrowCount === 10, `落地的箭每支都插在地上，不当场消失（10 支留 ${scars.arrowCount} 支）`);
+    // 箭落得再多，也不许为一支箭重画整块
+    let redraws = 0;
+    const watched = scars as unknown as { redrawCell(c: unknown): void };
+    const redraw = watched.redrawCell;
+    watched.redrawCell = function (c) { redraws++; redraw.call(this, c); };
+    for (let i = 0; i < 600; i++) scars.addArrow(420, 360, 0.4);
+    ok(redraws === 0, `箭落得再多也不为一支箭重画整块（重画 ${redraws} 次）`);
+    scars.step(20);
+    ok(redraws === 1 && scars.arrowCount <= 240, `翻新时短留的和超出上限的一起离场（留 ${scars.arrowCount} 支，重画 ${redraws} 次）`);
+    scars.step(400);
+    scars.step(20);
+    ok(scars.scorchCount === 0 && scars.arrowCount === 0, '焦土与残箭超时后自动清空释放分块');
+}
+
+// ── 无人攻城器配推车士兵（自带炮手、战象、骆驼、单兵不重配） ──
+{
+    const unmanned = ['battering_ram', 'antiquity_siege_ram', 'mangonel', 'traction_trebuchet', 'scorpion', 'siege_tower', 'helepolis', 'rocket_cart', 'flamethrower'];
+    const mannedOrCreature = ['bombard_cannon', 'houfnice', 'organ_gun', 'siege_ballista', 'petard', 'flaming_camel', 'armored_elephant', 'ballista_elephant', 'mounted_trebuchet'];
+    ok(unmanned.every((k) => siegeCrewSpec(k) !== null), '全部无人木制攻城器均已配随行推车兵');
+    ok(mannedOrCreature.every((k) => siegeCrewSpec(k) === null), '自带炮手的火炮/风琴炮/弩炮及单兵战象绝不重配推车人');
+    const spec = siegeCrewSpec('battering_ram')!;
+    let allBehind = true;
+    for (let dir = 0; dir < 8; dir++) {
+        const rad = faceAngleDeg(dir) * (Math.PI / 180);
+        const fx = Math.cos(rad), fy = -Math.sin(rad);
+        for (const slot of [0, 1] as const) {
+            const p = siegeCrewSlotPos(100, 100, dir, spec, slot);
+            if ((p.x - 100) * fx + (p.y - 100) * fy >= -5) allBehind = false;
+        }
+    }
+    ok(allBehind, '八个朝向下两名推车兵始终对称站在器械车尾后方');
+    ok(pickCrewInfantryKey(['light_cavalry', 'monk', 'battering_ram', 'pikeman']) === 'pikeman', '推车兵只挑本军团步兵，跳过骑兵、法师与器械');
+}
+
 setBattleLook(false);
 ok(!battleLookOn(), '开关能关');
+setBattleLook(true);
 
 if (bad.length) { console.error(`\n${bad.length} 项不合格`); process.exit(1); }
 console.log('\n全部合格');

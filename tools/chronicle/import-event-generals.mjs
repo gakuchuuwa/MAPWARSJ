@@ -131,7 +131,7 @@ for (const e of rows) for (const k of ['攻方','守方']) {
     if (generic) {
         id = fid ? canonical.get(fid)?.generalId : old?.generic && !retired.has(old.generalId) ? old.generalId : undefined;
     }
-    if (!generic && old && (old.generic || old.generalName !== name)) id = undefined;
+    if (!generic && old && (old.generic || (old.sourceName ?? old.generalName) !== name)) id = undefined;
     if (id) assert(raw.has(id) || previous.has(id) || battle.has(id), '未知主将id ' + id);
     if (!id && !generic) id = existing(name, e.年, fid);
     const group = groups.get(key) ?? [];
@@ -160,7 +160,7 @@ for (const entries of groups.values()) {
         // 部分批次重新导入原始文稿时，原有编号可能全为空。先找以前补录的条目。
         if (!id) {
             const prior = [...previous.values()].filter(g => {
-                if (!!g.generic !== first.generic || g.generalName !== first.label) return false;
+                if (!!g.generic !== first.generic || (g.sourceName ?? g.generalName) !== first.label) return false;
                 if (first.generic) return !first.fid && !g.factionId && !bound.has(g.generalId) && !retired.has(g.generalId);
                 if (first.label === '王匡' && g.factionId !== first.fid) return false;
                 return first.e.年 >= g.from - 30 && first.e.年 <= g.to + 30;
@@ -212,8 +212,10 @@ for (const [generalId, members] of imported) {
         changes.push({year:m.e.年, factionId:m.fid});
         current = m.fid;
     }
+    // 原文只写了王号、职号，显示名已改成「势力＋武将」的，重新生成时保持
+    const sourceName = previous.get(generalId)?.sourceName;
     generated.set(generalId, {
-        generalId, generalName:first.label, factionId:first.fid, cityId:first.cityId,
+        generalId, generalName:sourceName ? factions.get(first.fid) + '武将' : first.label, sourceName, factionId:first.fid, cityId:first.cityId,
         from:first.e.年, to:members.at(-1).e.年, generic:first.generic || undefined,
         battlefield:battle.has(generalId) || undefined, changes:changes.length ? changes : undefined
     });

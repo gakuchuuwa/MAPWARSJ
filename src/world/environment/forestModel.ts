@@ -7,6 +7,8 @@
  *   实际森林 = 本该长的林（潜在植被）× (1 − 据点开垦程度)
  *
  * ① 潜在植被：RESOLVE 2017 生态区的群系（无人类干扰时该长什么），不再用 2000 年卫星树冠（那是现代开垦后的样子）。
+ *    例外：森林草原（东欧、匈牙利大平原、松辽、漠北、南西伯利亚、西西伯利亚）群系只有「林 / 草原」两档说不清，
+ *    另按掩膜 B 通道的天然林占比算（tools/build-forest-steppe-mask.mts）。
  * ② 开垦程度 = 历史土地利用（HYDE 3.3：该年该处耕地 + 牧场占比，随年份插值）与据点开垦圈叠加：
  *    · HYDE 管「城与城之间的乡村」——只按据点画圈会把华北、关中、恒河平原画回原始森林（2026-10-31 离线实测）；
  *    · 据点开垦圈按城型给半径，越近城砍得越多（城心最多 60%），海拔 1000–1800 米递减到 40%。
@@ -14,7 +16,7 @@
  * 战略植被层（成不成林）与战术战场（模板树木留多少）都只查 forestCoverAt()，两边同源。
  */
 import { CITIES_V2 } from '../../data/cities_v2';
-import { isStrategicForestMaskReady, queryStrategicForestBiome } from '../../map/StrategicForestMask';
+import { isStrategicForestMaskReady, queryForestSteppe, queryStrategicForestBiome } from '../../map/StrategicForestMask';
 import { isLandUseMaskReady, queryLandUseFraction } from '../../map/LandUseMask';
 
 /** RESOLVE 群系编号 → 潜在森林程度（0 = 天然无林） */
@@ -60,10 +62,22 @@ function ensureCityBuckets(): Map<string, { lat: number; lng: number; r: number 
     return m;
 }
 
-/** 潜在森林程度 0–1；掩膜未载入返回 null（调用方保持旧逻辑） */
-export function forestPotentialAt(lat: number, lng: number): number | null {
+/** 群系给的林木程度 0–1，不扣森林草原里的草地：只用来判断「附近有没有林可伐、可猎」。掩膜未载入返回 null */
+export function woodlandBiomeAt(lat: number, lng: number): number | null {
     if (!isStrategicForestMaskReady()) return null;
     return POTENTIAL_BY_RESOLVE_BIOME[queryStrategicForestBiome(lat, lng)] ?? 0;
+}
+
+/** 是不是森林草原（林子成块、草地相间）；铺树时据此成块而不是均匀变稀 */
+export function isForestSteppeAt(lat: number, lng: number): boolean {
+    return queryForestSteppe(lat, lng) > 0;
+}
+
+/** 潜在森林程度 0–1；掩膜未载入返回 null（调用方保持旧逻辑） */
+export function forestPotentialAt(lat: number, lng: number): number | null {
+    const biome = woodlandBiomeAt(lat, lng);
+    if (biome === null) return null;
+    return queryForestSteppe(lat, lng) || biome;
 }
 
 /** 据点开垦圈程度 0–CLEARING_MAX；elev 为该点海拔（米），未知按平地 */
@@ -109,9 +123,9 @@ export function landClearingAt(lat: number, lng: number, year: number, elev: num
  * 而两处都是林区）。掩膜未载入返回 null。
  */
 export function timberAvailabilityAt(lat: number, lng: number, year: number): number | null {
-    const potential = forestPotentialAt(lat, lng);
-    if (potential === null) return null;
-    return Math.max(forestCoverAt(lat, lng, year) ?? 0, potential * 0.5);
+    const biome = woodlandBiomeAt(lat, lng);
+    if (biome === null) return null;
+    return Math.max(biome * (1 - landClearingAt(lat, lng, year)), biome * 0.5);
 }
 
 /** 实际森林程度 0–1 = 潜在 × (1 − 开垦)；掩膜未载入返回 null */

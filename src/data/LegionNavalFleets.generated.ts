@@ -1,5 +1,5 @@
 /**
- * DE 老船模兜底舰队表（262 支军团；2026-12-25 起新海战与战略地图船模均改走 src/naval/ships/fleets.mjs 与 types.mjs，
+ * DE 老船模兜底舰队表（248 支军团；2026-12-25 起新海战与战略地图船模均改走 src/naval/ships/fleets.mjs 与 types.mjs，
  * 本表仅留作无 WebGL2 机器与老场面兜底）。
  */
 export interface LegionNavalFleetRoster {
@@ -144,6 +144,8 @@ export const LEGION_NAVAL_FLEET_ROSTERS: Readonly<Record<string, LegionNavalFlee
     "封建时代苏维汇铁骑军团": { flagShipKey: 'GALLEY', frontShipKey: 'MONOREME', mainShipKey: 'TRANSPORT_SHIP', backShipKey: 'TRANSPORT_SHIP', navalTier: "沿岸渔猎渡河" },
     "城堡时代葡萄牙王国军团": { flagShipKey: 'CARRACK', frontShipKey: 'CARAVEL', mainShipKey: 'WAR_GALLEY', backShipKey: 'MERCHANT_SHIP', navalTier: "远洋强权" },
     "古典时代近东军团": { flagShipKey: 'ANT_ELITE_GALLEY', frontShipKey: 'BIREME', mainShipKey: 'TRIREME', backShipKey: 'CATAPULT_SHIP', navalTier: "远洋强权" },
+    "古典时代埃及军团": { flagShipKey: 'MONOREME', frontShipKey: 'CANOE', mainShipKey: 'MONOREME', backShipKey: 'TRANSPORT_SHIP', navalTier: "近海与内河水师" },
+    "古典时代巴比伦军团": { flagShipKey: 'BIREME', frontShipKey: 'CANOE', mainShipKey: 'BIREME', backShipKey: 'TRANSPORT_SHIP', navalTier: "近海与内河水师" },
     "封建时代哈里发军团": { flagShipKey: 'WAR_GALLEY', frontShipKey: 'FIRE_GALLEY', mainShipKey: 'WAR_GALLEY', backShipKey: 'FIRE_SHIP', navalTier: "远洋强权" },
     "城堡时代撒拉森军团": { flagShipKey: 'BOARDING_GALLEY', frontShipKey: 'FAST_FIRE_SHIP', mainShipKey: 'WAR_GALLEY', backShipKey: 'CATAPULT_SHIP', navalTier: "远洋强权" },
     "帝国时代阿拉伯军团": { flagShipKey: 'GALLEON', frontShipKey: 'ELITE_CARAVEL', mainShipKey: 'GALLEON', backShipKey: 'ELITE_CANNON_GALLEON', navalTier: "远洋强权" },

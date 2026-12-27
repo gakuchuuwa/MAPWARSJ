@@ -4,15 +4,15 @@
  * 🔴 现行口径（2026-10-18 主人定 + 2026-10-24 代码现状）：
  *   · 文化 100% 归属**大战略层**，不进战斗八环 ⇒ `TIER_TABLE` / `SPEED_TABLE` **已废除（空表）**；
  *     再往里写数值不会被读取，等于死数据。
- *   · 现行文化表按 **67 文化**开键（62 二级 + 5 三级；2026-10-26 主人批准新增湖广 HUGUANG）：
+ *   · 现行文化表按 **69 文化**开键（62 二级 + 7 三级；2026-10-26 新增湖广，2026-12-27 新增埃及、巴比伦）：
  *     `RECRUIT_TABLE`（募兵）、
- *     `LEGION_TROOP_CAP_TABLE`（军团兵力上限）、`CITY_TROOP_CAP_TABLE`（据点驻军上限），
+ *     `CITY_TROOP_CAP_TABLE`（据点驻军上限），
  *     其余文化一律 ×1.00（不写键 = 1.00，属正常，不是缺键）。
  *   · 另有特性清单：山地行军免减速、海行加速、平原疾行、陆/海行军不减兵——里面的文化 ID
- *     必须是 67 之一，写错会静默失效。
+ *     必须是 69 之一，写错会静默失效。
  *
  * 本脚本检查：
- *   ① 67 文化键表：键必须在 67 文化里、不能有多余键、倍率在合理区间；
+ *   ① 69 文化键表：键必须在 69 文化里、不能有多余键、倍率在合理区间；
  *   ② TIER_TABLE / SPEED_TABLE 必须为空（已废除；若非空 = 回潮，报硬伤）；
  *   ③ 特性清单里的文化 ID 全部合法、无重复；
  *   ④ 输出每个文化吃到的战略特性（情报）。
@@ -32,7 +32,7 @@ let failed = 0;
 const fail = (msg) => { failed++; console.log('  ✗ ' + msg); };
 const info = (msg) => console.log('  · ' + msg);
 
-// ── 67 文化：62 二级 + 5 三级，全部从 CultureHierarchy.ts 读（避免第二份权威）──
+// ── 69 文化：62 二级 + 7 三级，全部从 CultureHierarchy.ts 读（避免第二份权威）──
 function grabBlock(name) {
     const i = hierSrc.indexOf('export const ' + name);
     if (i < 0) throw new Error('CultureHierarchy.ts 里找不到 ' + name);
@@ -53,10 +53,10 @@ const L2 = branchKeys(grabBlock('CULTURE_62_GROUPS'));
 const L3 = branchKeys(grabBlock('LAYER3_CUSTOM_GROUPS'));
 const CULTURES = [...L2, ...L3];
 const CULTURE_SET = new Set(CULTURES);
-console.log('=== 67 文化键（62 二级 + 5 三级）===');
+console.log('=== 69 文化键（62 二级 + 7 三级）===');
 console.log(`  二级 ${L2.length}｜三级 ${L3.length}｜合计 ${CULTURES.length}`);
-if (L2.length !== 62 || L3.length !== 5 || CULTURES.length !== 67) {
-    fail(`应为 62+5=67，实为 ${L2.length}+${L3.length}=${CULTURES.length}`);
+if (L2.length !== 62 || L3.length !== 7 || CULTURES.length !== 69) {
+    fail(`应为 62+7=69，实为 ${L2.length}+${L3.length}=${CULTURES.length}`);
 }
 
 // ── 读 GameConfig.CULTURE_COMBAT 里的表 / 清单 ──
@@ -90,7 +90,6 @@ function grabList(name, body = ccBody) {
 
 const TABLES = {
     RECRUIT_TABLE: grabTable('RECRUIT_TABLE'),
-    LEGION_TROOP_CAP_TABLE: grabTable('LEGION_TROOP_CAP_TABLE'),
     CITY_TROOP_CAP_TABLE: grabTable('CITY_TROOP_CAP_TABLE'),
 };
 const LISTS = {
@@ -99,18 +98,18 @@ const LISTS = {
     PLAIN_SPEED_BONUS_CULTURES: grabList('PLAIN_SPEED_BONUS_CULTURES'),
 };
 
-// ── ① 67 文化键表 ──
-console.log('\n=== ① 67 文化键表（67 文化开键；未写键 = ×1.00）===');
+// ── ① 69 文化键表 ──
+console.log('\n=== ① 69 文化键表（69 文化开键；未写键 = ×1.00）===');
 let bad = 0;
 for (const [tn, t] of Object.entries(TABLES)) {
     const keys = Object.keys(t);
     const unknown = keys.filter((k) => !CULTURE_SET.has(k));
     const outOfRange = keys.filter((k) => !(t[k] >= 1 && t[k] <= 2));
-    if (unknown.length) { fail(`${tn} 含非 67 文化键: ${unknown.join(', ')}`); bad++; }
+    if (unknown.length) { fail(`${tn} 含非 69 文化键: ${unknown.join(', ')}`); bad++; }
     if (outOfRange.length) { fail(`${tn} 倍率越界(1~2): ${outOfRange.map((k) => `${k}=${t[k]}`).join(', ')}`); bad++; }
     console.log(`  ${tn}: ${keys.length} 个加成键${unknown.length ? '' : ' ✓'}｜${keys.map((k) => `${k}×${t[k]}`).join('、')}`);
 }
-if (!bad) info('三张策略表键全部落在 67 文化内');
+if (!bad) info('两张策略表键全部落在 69 文化内');
 
 // ── ② 已废除的两张表必须为空 ──
 console.log('\n=== ② 已废除表必须为空（文化不进战斗八环 / 行军速度由兵种+地形决定）===');
@@ -127,7 +126,7 @@ console.log('\n=== ③ 特性清单（文化 ID 必须合法、不重复）===')
 for (const [ln, list] of Object.entries(LISTS)) {
     const unknown = list.filter((k) => !CULTURE_SET.has(k));
     const dup = list.filter((k, i) => list.indexOf(k) !== i);
-    if (unknown.length) fail(`${ln} 含非 67 文化: ${unknown.join(', ')}`);
+    if (unknown.length) fail(`${ln} 含非 69 文化: ${unknown.join(', ')}`);
     if (dup.length) fail(`${ln} 有重复: ${dup.join(', ')}`);
     if (!unknown.length && !dup.length) info(`${ln}: ${list.length} 个（${list.join('、')}）✓`);
 }
@@ -137,20 +136,28 @@ const ATTR = [
 ];
 for (const [ln, list] of ATTR) {
     const unknown = list.filter((k) => !CULTURE_SET.has(k));
-    if (unknown.length) fail(`${ln} 含非 67 文化: ${unknown.join(', ')}`);
+    if (unknown.length) fail(`${ln} 含非 69 文化: ${unknown.join(', ')}`);
     else info(`${ln}: ${list.length} 个 ✓`);
 }
+
+// ── 乱斗里七个文化各自专属的一条 ──
+const mtAt = ccBody.indexOf('MELEE_TRAITS: {');
+if (mtAt < 0) throw new Error('GameConfig 里找不到 MELEE_TRAITS');
+const MELEE_TRAITS = [...ccBody.slice(mtAt, ccBody.indexOf('PASS_GARRISON_MULT', mtAt)).matchAll(/^\s+([A-Z][A-Z_]*): \{/gm)].map((m) => m[1]).filter((k) => k !== 'MELEE_TRAITS');
+const mtBad = MELEE_TRAITS.filter((k) => !CULTURE_SET.has(k));
+if (mtBad.length) fail(`MELEE_TRAITS 含非 69 文化: ${mtBad.join(', ')}`);
+else info(`MELEE_TRAITS: ${MELEE_TRAITS.length} 个（${MELEE_TRAITS.join('、')}）✓`);
 
 // ── ④ 每个文化吃到的特性（情报）──
 console.log('\n=== ④ 文化战略特性一览（情报）===');
 const traitOf = (c) => {
     const t = [];
     if (TABLES.RECRUIT_TABLE[c]) t.push(`募兵×${TABLES.RECRUIT_TABLE[c]}`);
-    if (TABLES.LEGION_TROOP_CAP_TABLE[c]) t.push(`军团上限×${TABLES.LEGION_TROOP_CAP_TABLE[c]}`);
     if (TABLES.CITY_TROOP_CAP_TABLE[c]) t.push(`驻军上限×${TABLES.CITY_TROOP_CAP_TABLE[c]}`);
     if (LISTS.MOUNTAIN_MARCH_IMMUNE_CULTURES.includes(c)) t.push('山地行军免减速');
     if (LISTS.SEA_SPEED_BONUS_CULTURES.includes(c)) t.push('海行加速');
     if (LISTS.PLAIN_SPEED_BONUS_CULTURES.includes(c)) t.push('平原疾行');
+    if (MELEE_TRAITS.includes(c)) t.push('乱斗专属一条');
     if (ATTR[0][1].includes(c)) t.push('陆行不减兵');
     if (ATTR[1][1].includes(c)) t.push('海行不减兵');
     return t;

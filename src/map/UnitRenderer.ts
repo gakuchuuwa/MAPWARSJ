@@ -45,6 +45,8 @@ export class UnitRenderer implements IAnimatedUnit {
 
     // Battle Info
     public currentBattleType: 'siege' | 'field' | null = null;
+    public worldFront?: IAnimatedUnit['worldFront'];
+    public worldMarch?: IAnimatedUnit['worldMarch'];
     public targetPos: { lat: number; lng: number } | null = null;
     public lastDamageTime?: number; // [NEW]
     public isPlayer: boolean = false; // [NEW] Track player control
@@ -180,6 +182,8 @@ export class UnitRenderer implements IAnimatedUnit {
     }
 
     public triggerAttack(battleType: 'siege' | 'field' = 'field', targetPos?: { lat: number, lng: number }): void {
+        this.worldFront = undefined;
+        this.worldMarch = undefined;
         this.isAttacking = true;
         this.currentBattleType = battleType;
         this.targetPos = targetPos || null;
@@ -187,6 +191,8 @@ export class UnitRenderer implements IAnimatedUnit {
 
     public stopAttack(): void {
         this.isAttacking = false;
+        this.worldFront = undefined;
+        this.worldMarch = undefined;
         this.currentBattleType = null;
         this.targetPos = null;
     }

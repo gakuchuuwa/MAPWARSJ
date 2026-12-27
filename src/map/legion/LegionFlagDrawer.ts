@@ -342,12 +342,14 @@ export class LegionFlagDrawer {
         ctx.drawImage(cloth, frame * fw, 0, fw, cloth.height, left, top, this.STD_W, this.STD_H);
         const text = this.getOrLoadFactionText(factionId, flagYear);
         if (text) {
-            // 旗号图是给横旗斜着画的，这里扳正；幡布上半截几乎不动，固定用第一帧
+            // 竖幡上的字和图案要正；幡布上半截几乎不动，固定用第一帧。
+            // 字（现写的，data: 地址）：第 1 行本来就是正的，直接用。图案（现成的图）：第 1 行有的缺边，用第 5 行扳正
             const tw = text.width / this.FRAME_COLS, th = text.height / this.TEXT_ROWS, k = 1.6 * 1.2;
+            const written = text.src.startsWith('data:');
             ctx.save();
             ctx.translate(center.x, top + 22 * 1.6);
-            ctx.transform(1, 0, 0.13, 1, 0, 0);
-            ctx.drawImage(text, 0, this.TEXT_ROW * th, tw, th, -12.6 * k, -13 * k, 32 * k, 40 * k);
+            if (!written) ctx.transform(1, -0.04, 0.1, 1, 0, 0);
+            ctx.drawImage(text, 0, written ? 0 : this.TEXT_ROW * th, tw, th, (written ? -13 : -12.5) * k, -13 * k, 32 * k, 40 * k);
             ctx.restore();
         }
         if (this.standardBar?.complete && this.standardBar.naturalWidth > 0) ctx.drawImage(this.standardBar, left, top, this.STD_W, this.STD_BAR_H);

@@ -152,7 +152,7 @@ body.qb-backdrop-on :is(#viewer-live-panel, #player-panel-drawer-btn, #event-pan
 .ms-home-auto { margin: 0; height: 1.3em; font-size: calc(var(--u) * 44); font-weight: 700; color: #ffe0a0; text-shadow: 0 2px 8px #000; font-variant-numeric: tabular-nums; }
 .ms-home { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--u) * 64); }
 .ms-home > small { font-size: calc(var(--u) * 84); font-weight: 900; letter-spacing: .12em; color: #ffe6a6; text-shadow: 0 4px 18px #000; }
-.ms-home-cards { display: grid; grid-template-columns: repeat(3, calc(var(--u) * 720)); gap: calc(var(--u) * 56); }
+.ms-home-cards { display: grid; grid-template-columns: repeat(2, calc(var(--u) * 720)); gap: calc(var(--u) * 56); }
 .ms-home-card {
     --deep: 116, 30, 18;
     height: calc(var(--u) * 640); box-sizing: border-box; padding: calc(var(--u) * 60) calc(var(--u) * 56) calc(var(--u) * 48);
@@ -162,7 +162,6 @@ body.qb-backdrop-on :is(#viewer-live-panel, #player-panel-drawer-btn, #event-pan
     transition: transform .16s ease-out, border-color .16s;
 }
 .ms-home-card[data-mode="classic"] { --deep: 104, 70, 20; }
-.ms-home-card[data-mode="random"] { --deep: 20, 62, 112; }
 .ms-home-card:is(:hover, :focus-visible) { transform: translateY(calc(var(--u) * -12)); border-color: #ffe39a; outline: none; }
 .ms-home-card strong { font-size: calc(var(--u) * 104); line-height: 1.2; font-weight: 900; letter-spacing: .04em; color: #ffe6a6; white-space: nowrap; text-shadow: 0 3px 8px #000; }
 .ms-home-card p { margin: calc(var(--u) * 36) 0 0; font-size: calc(var(--u) * 42); line-height: 1.55; font-weight: 600; }

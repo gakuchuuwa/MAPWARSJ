@@ -33,6 +33,9 @@ import { isBattlefieldCharacter } from '../../data/BattlefieldCharacters';
 import { battlefieldFrontOrigin, nearestBattlefieldId } from '../../data/Battlefields';
 import { markBattlefieldFought } from '../../events/battlefieldState';
 import { isGeneralOnStage } from '../../data/generalOnStage';
+import { isMeleeWorld } from '../../events/meleeRandomOwners';
+import { meleeSideLineups, noteMeleeFallen, type RelayUnits } from '../../legion/MeleeCorps';
+import type { Scene13WarInit } from '../../ui/scene13/Scene13Types';
 
 /** [2026-08-09 镜头定稿] 取攻击方将领编队实时位置作镜头落点（渲染中心 + 推进偏移），查不到退回逻辑坐标。
  * 🔴 [2026-08-10 主人铁律] 镜头永远跟随军团（跟拍军团将领编队）——禁止改成跟战场中点/中心点。 */
@@ -289,10 +292,10 @@ const TACTICAL_TROOPS_MIN = 5000;
 const TACTICAL_TROOPS_MAX = 30000;
 
 /**
- * 进战术模式（陆战）的双方兵力：**只夹取、不改比值**。
+ * 史实战役（陆战）与海战进场的双方兵力夹取。没有史载胜方的陆战不走这里，按真实兵力打（2026-12-27 主人令）。
  *   · 🔴 [2026-11-22 主人令「海战，陆战，都统一为 5000-30000」] 历史事件（有史载胜方/平局）：
  *     每侧各自夹在 TACTICAL_TROOPS_MIN..TACTICAL_TROOPS_MAX（5000–30000），数据层已按史实胜负规则折算，运行期不改比值。
- *   · 无史载胜方（乱斗、区域战）＝游戏内生兵力：保持双方比例，整体压到上限以内。
+ *   · 无史载胜方的海战：保持双方比例，整体压到上限以内。
  * 战略地图上的真实兵力不动，战后残兵按「剩下几成」折回（见调用处）。
  */
 function tacticalTroops(
@@ -421,8 +424,11 @@ function startNavalWar(
     // 🔴 [2026-11-22 主人令] 海战与陆战统一进场兵力 5000–30000；胜方兵多双方各按史实后夹取，败方兵多双方取胜方兵力后夹取（见 cappedNavalTroops）；
     //    史实数字只在字幕「史实编制」里念。没有核定参数的海战用 capNavalPair 夹在 5000–30000。
     const navalGameTroops = param ? cappedNavalTroops(param) : undefined;
-    const navalTac = navalGameTroops
-        ?? capNavalPair(tacticalTroops(attacker.troops, defender.troops, historicalWinner));
+    // 🔴 [2026-12-27 主人令] 乱斗的海战和陆战一样：按真实兵力打，不限时；经典海战的兵力照旧
+    const melee = isMeleeWorld() && !isQuickBattleUnit(attacker) && !isQuickBattleUnit(defender);
+    const navalTac = navalGameTroops ?? (melee && !historicalWinner
+        ? { attacker: attacker.troops, defender: defender.troops }
+        : capNavalPair(tacticalTroops(attacker.troops, defender.troops, historicalWinner)));
     const attTroopsOverride = navalTac.attacker;
     const defTroopsOverride = navalTac.defender;
     // 推算出来的船数不当史实念：shipsEstimated 的场次只报兵力
@@ -452,6 +458,7 @@ function startNavalWar(
         attacker: side(attacker, attTroopsOverride),
         defender: side(defender, defTroopsOverride),
         seed,
+        noTimeLimit: melee,
         followedOnDefenderSide,
         favored: historicalWinner === 'attacker' || historicalWinner === 'defender' ? historicalWinner : null,
         // 有史实胜方就向它倾斜（六计效果倍率、充槽 1:1、绝地反击），与陆战 Scene13WarLayer.historyTilt 同一口径：
@@ -476,6 +483,16 @@ function startNavalWar(
     gameLog('battle', `⛵ [NavalWar] 海战场面启动: ${attacker.factionId} vs ${defender.factionId}`);
 }
 
+/**
+ * 🔴 [2026-12-27 主人令「可以，按这个方案执行」「能不能只保留一种模式」] 乱斗的陆战只有一种打法：双方武将逐批上场，先一员一万，多了再平均分，
+ *    最多五员；只有一员就上一员，单将对单将也走这里。
+ *    经典战、剧本军团照史实兵力，单将上阵。
+ */
+function meleeRelay(app: GameApp, units: RelayUnits | undefined, leads: [string | null, string | null]): NonNullable<Scene13WarInit['relayLineups']> | null {
+    const lineups = units ? meleeSideLineups(units, leads, app.legionManager?.getActiveGeneralIds() ?? new Set<string>()) : null;
+    return lineups?.[0].length && lineups[1].length ? lineups : null;
+}
+
 function startScene13War(
     app: GameApp,
     attacker: { factionId: string | null; troops: number; generalId?: string | null; unitType?: string; getEntity?(): any; getPosition?(): any },
@@ -497,7 +514,15 @@ function startScene13War(
     historicalWinner?: 'attacker' | 'defender' | 'draw' | null,
     /** 区域战（尤其是守城战 defender 被换为城实体时）从全员扫出的名将军团，用于解析 classicBattleId */
     classicHeroUnitOverride?: { generalId?: string | null; getEntity?(): any } | null,
+    /** 双方全部参战单位（乱斗据此排武将上场先后） */
+    relayUnits?: RelayUnits,
 ): void {
+    const relay = historicalWinner ? null : meleeRelay(app, relayUnits, [attacker.generalId ?? null, defender.generalId ?? null]);
+    if (relay) {
+        // 主将这一趟已经败过阵的，由名单上的头一位领兵
+        attacker = Object.create(attacker, { generalId: { value: relay[0][0].generalId } });
+        defender = Object.create(defender, { generalId: { value: relay[1][0].generalId } });
+    }
     // 🔴 [2026-08-19] 兜底不许再用「攻方 CENTRAL / 守方 STEPPE」这种凭空指定的常量：
     //    那等于让查不到文化区的守方平白换一套科技树（叛军城曾因此全部按草原算）。
     //    查不到就按**这场仗打在哪**判——战场坐标落在哪个文化区，双方就都用哪个，
@@ -666,13 +691,10 @@ function startScene13War(
             : (followedOnDefenderSide ? '守城' : '攻城'))
         : '野战';
     const resolvedBattleBriefing = battleBriefing || classicBackground || resolveHistoricalBattleBriefing(title, null);
-    // 🔴 [2026-11-18 主人令] 陆战进场兵力＝数据层史实兵力原样夹到 3 万以内（不再 1:1 取胜方）；
+    // 🔴 [2026-12-27 主人令] 陆战不设兵力上限，按真实兵力打；只有史书上有胜负的战役照 5000–30000（见 tacticalTroops）。
     //    战后残兵按「剩下几成」折回战略地图上的真实兵力
-    // 🔴 [2026-11-18 主人令「改为分三批，兵力上限改为 3 万」] 陆战上限现为 3 万（TACTICAL_TROOPS_MAX）。
-    // 🔴 [2026-12-04 主人令「只改这场会战，兵力就一波」] 即时战斗标了一波上场的史实战役（坎尼）：兵力按史实原数，不夹 3 万
-    const oneWave = [attacker, defender].some((u) => u.getEntity?.()?.oneWaveTroops === true);
     const tournament = attacker.getEntity?.()?.__quickBattleTournament as TournamentBattle | undefined;
-    const tac = oneWave || tournament
+    const tac = !historicalWinner || tournament
         ? { attacker: Math.max(1, Math.round(attacker.troops)), defender: Math.max(1, Math.round(defender.troops)) }
         : tacticalTroops(attacker.troops, defender.troops, historicalWinner);
     const backToReal = (sv: number, tacN: number, real: number) =>
@@ -680,6 +702,11 @@ function startScene13War(
     app.scene13War.onDecision = (winner, survivors, interrupted) => {
         if (!interrupted) tournament?.onDecision(winner, survivors);
         (app as any).live?.onTacticalBattleDecision?.(winner);
+        const fallen = relay && app.scene13War.relay?.fallen;
+        if (fallen && relayUnits) {   // 先记谁败了阵，下面的结算会撤军、换旗
+            noteMeleeFallen(relayUnits.attackers, fallen[0]);
+            noteMeleeFallen(relayUnits.defenders, fallen[1]);
+        }
         onDecision(winner, {
             attacker: backToReal(survivors.attacker, tac.attacker, attacker.troops),
             defender: backToReal(survivors.defender, tac.defender, defender.troops),
@@ -695,8 +722,9 @@ function startScene13War(
         defenderGeneralId,
         attackerTroops: tac.attacker,
         defenderTroops: tac.defender,
-        oneWave,
+        noTimeLimit: isMeleeWorld() && !tournament && !isQuickBattleUnit(attacker) && !isQuickBattleUnit(defender),
         tournamentLineups: tournament?.lineups,
+        relayLineups: relay ?? undefined,
         tournamentNames: tournament?.names,
         tournamentCultures: tournament?.cultures,
         tournamentGrounds: tournament?.grounds,
@@ -908,7 +936,8 @@ export function wireGameAppCombatUiHooks(app: GameApp): void {
                 battle.defender.id === followedId,
                 (battle as any).title ?? (battle as any).customTitle ?? null,
                 (battle as any).battleBriefing ?? (battle as any).siegeData?.battleBriefing ?? (battle as any).fieldBattleData?.battleBriefing ?? null,
-                resolveScene13HistoricalWinner([battle.attacker], [battle.defender], battle.getScriptedWinner()));
+                resolveScene13HistoricalWinner([battle.attacker], [battle.defender], battle.getScriptedWinner()),
+                undefined, { attackers: [battle.attacker], defenders: [battle.defender] });
             app.battleScene?.enter(t.id);
         }
     };
@@ -1067,6 +1096,7 @@ export function wireGameAppCombatUiHooks(app: GameApp): void {
                         (battleField as any)?.battleBriefing ?? null,
                         resolveScene13HistoricalWinner(attackers, defenders, battleField.getScriptedWinner()),
                         classicHeroUnit2,
+                        { attackers, defenders },
                     );
                 }
             }

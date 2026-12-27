@@ -9,7 +9,9 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import sharp from 'sharp';
+import { GameConfig } from '../../src/config/GameConfig';
 import { CITIES_V2 } from '../../src/data/cities_v2';
+import { CITY_FOUNDED_YEAR } from '../../src/data/cityFoundedYears';
 import { CITY_TYPE_BY_ERA } from '../../src/data/cityTypeByEra';
 import { PAINTED_CITY_DIM } from '../../src/data/paintedCitiesManifest.generated';
 import { isOpenOcean } from '../../src/world/land-sea/openOcean';
@@ -66,7 +68,10 @@ for (const { c, p } of ports) {
     const r = place(c, p) ?? place(c, p, true); if (!r) { none.push(c.name); continue; } if (r.sea < .7) thin.push(`${c.name}${Math.round(r.sea * 100)}`);
     rows.push(`    ${c.id}: [${r.dir}, ${r.coast}],`);
     const cul = c.buildingStyle ?? '', turn = CULTURES[cul]?.era as number | undefined, spans = CITY_TYPE_BY_ERA[c.id] ?? [], use = new Set<string>();
-    use.add(tierOf(c.type) + 'l'); if (turn !== undefined && !spans.length) use.add(tierOf(c.type) + 'e');
+    use.add(tierOf(c.type) + 'l');
+    // 与城图一致，首段城级之前已显示的据点也要备齐原城级的早期码头。
+    const start = Math.max(GameConfig.TIME.TIMELINE_START_YEAR, CITY_FOUNDED_YEAR[c.id]);
+    if (turn !== undefined && (!spans.length || (start < turn && start < spans[0][0]))) use.add(tierOf(c.type) + 'e');
     spans.forEach(([from, t], i) => { if (turn !== undefined && from < turn) use.add(tierOf(t) + 'e'); if (turn === undefined || (spans[i + 1]?.[0] ?? Infinity) > turn) use.add(tierOf(t) + 'l'); });
     for (const u of use) { const name = `${cul}_${u}${r.dir}`; jobs.set(name, { name, culture: cul, tier: u[0], early: u[1] === 'e', dir: r.dir }); }
 }

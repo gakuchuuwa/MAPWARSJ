@@ -4,6 +4,7 @@ import type { LegionManager } from '../../legion/LegionManager';
 import type { CityManager } from '../../world/CityManager';
 import { GameTime } from '../../app/GameTime';
 import { getEuclideanDistance } from '../../core/DistanceUtils';
+import { OrientationSystem } from '../../core/OrientationSystem';
 import { clearWorldBattlefields, markBattlefieldFought } from '../../events/battlefieldState';
 import { applyLegionCultureComposition, getCultureLegionName, resolveGeneralLegionName } from '../../types/CultureFormations';
 import { getGeneralEliteConfig } from '../ExpeditionLegions';
@@ -87,6 +88,7 @@ function send(war: War, side: Side, veteran?: WorldSimArmyTag) {
         name, isElite: true, isScriptArmy: true, scriptMarchExempt: true, exemptFromDeployHold: true,
         worldSimEventId: event.id, worldSimSide: side, worldSimGeneralName: team.name, __scriptPinned: true, chronicleKeep: true,
     });
+    const previousLine = veteran?.getRenderer()?.worldFront;
     if (veteran) {
         army.setVisualCombatPose(false);
         if (army.getFactionId() !== team.factionId) army.setFactionId(team.factionId);
@@ -97,6 +99,26 @@ function send(war: War, side: Side, veteran?: WorldSimArmyTag) {
     army.setTroops(team.troops);
     applyLegionCultureComposition(army, army.cultureRegion ?? undefined);
     if (route.seconds) army.moveAlongPath(route.path.slice(1));
+    const renderer = army.getRenderer();
+    if (renderer && event.category !== '海战') {
+        // 接战前就让画面知道最后一段来向。攻方原地起兵时取守方来向的反向。
+        const from = plan.attacker.path.findLast(p => Math.abs(p.lat - plan.field.lat) + Math.abs(p.lng - plan.field.lng) > 1e-6);
+        const defendingFrom = from ? undefined : plan.defender.path.findLast(p =>
+            Math.abs(p.lat - plan.field.lat) + Math.abs(p.lng - plan.field.lng) > 1e-6);
+        const angle = OrientationSystem.getScreenAngleDeg(defendingFrom ?? plan.field, from ?? plan.field) * Math.PI / 180;
+        const leave = plan.leave[side];
+        renderer.worldMarch = {
+            from: previousLine,
+            to: {
+                nx: Math.cos(angle), ny: -Math.sin(angle), attacker: side === 'attacker',
+                cityType: event.category === '攻城' ? deps!.cityManager.getCity(event.cityId)?.type : undefined,
+            },
+            // 先到的军队在阵位等候。原地守军只在临战时从城中列出。
+            stationed: !route.seconds,
+            seconds: route.seconds || plan.begin - leave,
+            elapsed: () => last - leave,
+        };
+    }
     war.parties[side] = { army, route, elapsed: 0 };
     if (!departed.has(event.id)) {
         departed.add(event.id);
@@ -135,13 +157,14 @@ function settle(war: War) {
     const { plan } = war;
     const { event, end } = plan;
     war.phase = 'return';
+    if (event.category === '攻城') deps!.cityManager.setWorldSiegeFire(event.cityId, null);
     if (event.transfer) {
         const { cityId } = event.transfer;
         const date = dateAtSlot(end / D);
         const factionId = ownerAt(cityId, date.year, date.season);
         if (factionId && deps!.cityManager.getCity(cityId)?.factionId !== factionId) {
             if (settled.has(event.id)) deps!.restoreOwner?.(cityId, factionId);
-            else deps!.cityManager.updateCity(cityId, { factionId }, { skipCaptureLog: true });
+            else deps!.cityManager.updateCity(cityId, { factionId }, { skipCaptureLog: true, worldBattleCapture: true });
         }
     }
     if (event.cityId?.startsWith('bf_')) markBattlefieldFought(event.cityId, true);
@@ -165,8 +188,11 @@ function settle(war: War) {
             delete war.parties[side];
             continue;
         }
+        const renderer = party.army.getRenderer();
+        const from = renderer?.worldFront;
         party.army.setVisualCombatPose(false);
         party.army.moveAlongPath(route.path.slice(1));
+        if (renderer && from) renderer.worldMarch = { from, seconds: route.seconds, elapsed: () => last - end };
         party.route = route;
         party.elapsed = 0;
     }
@@ -190,7 +216,8 @@ function run(now: number, restoring = false) {
     for (const war of [...active.values()].sort((a,b) => compareWars(a.plan.event,b.plan.event))) {
         const { plan } = war;
         const id = plan.event.id;
-        if (war.phase === 'march') {
+        const enteringBattle = war.phase === 'march';
+        if (enteringBattle) {
             for (const side of sides) {
                 const leave = plan.leave[side];
                 if (now < leave) continue;
@@ -200,14 +227,30 @@ function run(now: number, restoring = false) {
             }
             if (now < plan.begin || !war.parties.attacker || !war.parties.defender) continue;
             war.phase = 'fight';
-            for (const party of Object.values(war.parties))
-                party.army.setVisualCombatPose(true, plan.event.category === '攻城' ? 'siege' : 'field', plan.field);
+            const siege = plan.event.category === '攻城';
+            for (const side of sides) {
+                const army = war.parties[side]!.army;
+                const renderer = army.getRenderer();
+                const line = renderer?.worldMarch?.to;
+                army.setVisualCombatPose(true, siege ? 'siege' : 'field', plan.field);
+                if (renderer && line) {
+                    const opponent = war.parties[side === 'attacker' ? 'defender' : 'attacker']!.army;
+                    renderer.worldFront = { ...line, opponentId: opponent.id };
+                }
+            }
             if (!fought.has(id)) {
                 fought.add(id);
                 deps.onPhase?.(id, 'fight', plan.begin);
             }
         }
-        if (now < plan.end) continue;
+        if (now < plan.end) {
+            if ((enteringBattle || restoring) && war.phase === 'fight' && plan.event.category === '攻城') {
+                deps.cityManager.setWorldSiegeFire(plan.event.cityId, {
+                    field: plan.field, duration: plan.combatSeconds, elapsed: () => last - plan.begin,
+                });
+            }
+            continue;
+        }
         if (war.phase === 'fight') settle(war);
         for (const side of sides) {
             const party = war.parties[side];
@@ -234,6 +277,7 @@ export function startWorldSim(d: ChronicleWorldSimDeps) {
 }
 
 export function stopWorldSim() {
+    deps?.cityManager.clearWorldWarEffects();
     clearArmies();
     clearWorldBattlefields();
     settled.clear();
@@ -249,6 +293,7 @@ export function seekWorldSimToYear(year: number, season = 0) {
     if (!deps) return;
     const now = seasonSlot(year, season) * D;
     if (now === last) return;
+    deps.cityManager.clearWorldWarEffects();
     if (now < last) clearWorldBattlefields();
     // 向前跳到同一场战事中途，沿用原军团与入伍关系。
     for (const [id, war] of active) {

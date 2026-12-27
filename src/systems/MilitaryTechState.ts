@@ -73,6 +73,8 @@ const TECH_CULTURE_PARENT: Record<string, TechCulture> = {
     GEORGIANS: 'WEST_ASIA',
     TURKS: 'STEPPE',
     ORIE: 'ORIE',
+    EGYPT: 'ORIE',
+    BABYLON: 'ORIE',
     BERBER: 'BERBER',
     AFRICA: 'AFRICA',
     ETHIOPIANS: 'AFRICA',
@@ -162,7 +164,7 @@ export function yearToTechEra(year: number): TechEra {
 /**
  * 门控的外部覆盖（null = 按下面原有规则判）。
  * 🔴 [2026-11-19 主人令「和历史模式同步」] 即时战斗（?quickbattle=1）的经典战要按史实年代解锁科技，
- *    但它的 autoPlan 是 'melee'（下面原有规则会全放开），由 QuickBattle 逐场设成 true；随机/自由战斗设 false。
+ *    但它的 autoPlan 是 'melee'（下面原有规则会全放开），由 QuickBattle 逐场设成 true；晋级赛设 false。
  */
 let eraTimeGateOverride: (() => boolean | null) | null = null;
 
@@ -176,7 +178,7 @@ function isEraTimeGatedMode(): boolean {
     if (typeof override === 'boolean') return override;
     const g = (globalThis as { window?: { game?: { playerHero?: { autoPlan?: string } } } }).window?.game;
     const mode = g?.playerHero?.autoPlan;
-    // 历史模式（centenarian，现行开局默认）与剧本模式（script）开启历史四时代科技门控；乱斗模式（melee）全放开
+    // 历史模式（centenarian）与剧本模式（script）开启历史四时代科技门控；乱斗模式（melee，开局默认）全放开
     return mode ? mode !== 'melee' : true;
 }
 

@@ -13,7 +13,7 @@
 import { CITIES_V2 } from '../data/cities_v2';
 import { envZoneAt, type EnvZone } from '../world/environment/envZones';
 import { plantTreeAt } from '../world/environment/plantCatalog';
-import { forestCoverAt, forestModelReady, forestPotentialAt, treeLineAt } from '../world/environment/forestModel';
+import { forestCoverAt, forestModelReady, forestPotentialAt, isForestSteppeAt, treeLineAt } from '../world/environment/forestModel';
 import { localSeasonAtLat, type CalendarSeason4 } from '../world/environment/seasonalGround';
 import { seasonalDeTree } from '../ui/scene13/Scene13DeTrees';
 import { loadStrategicForestMask } from './StrategicForestMask';
@@ -176,30 +176,34 @@ export function preparePaintedTile(
 
     // ── ② 林子：粗格点查森林模型，坐标带扭曲，免得露出掩膜方格 ──
     const G = z >= 9 ? 16 : 8, g0 = -Math.ceil(M / G) * G, gn = (256 - 2 * g0) / G + 2;
-    const cov = new Float32Array(gn * gn), pot = new Float32Array(gn * gn), canopy = new Float32Array(gn * gn), line = new Float32Array(gn * gn);
-    let potMax = 0;
+    const cov = new Float32Array(gn * gn), pot = new Float32Array(gn * gn), canopy = new Float32Array(gn * gn), line = new Float32Array(gn * gn), steppe = new Float32Array(gn * gn);
+    let potMax = 0, steppeMax = 0;
     if (forestModelReady()) for (let j = 0; j < gn; j++) for (let i = 0; i < gn; i++) {
         const px = g0 + i * G, py = g0 + j * G, wx = (tx * 256 + px) * s9, wy = (ty * 256 + py) * s9;
         const wa = (noise(wx / 40, wy / 40, 1) - .5) * 50, wb = (noise(wx / 40, wy / 40, 2) - .5) * 50;
         const elev = b8[Math.max(0, Math.min(Q - 1, (py + P) >> 2)) * Q + Math.max(0, Math.min(Q - 1, (px + P) >> 2))];
-        let c = 0, p = 0, d = 0;
+        let c = 0, p = 0, d = 0, st = 0;
         for (const [ox, oy] of WARP_TAPS) {
             const la = latOfY(wy + oy + wb), ln = lngOfX(wx + ox + wa), pp = forestPotentialAt(la, ln) ?? 0;
             p += pp / WARP_TAPS.length;
             d += ZONE_CANOPY[envZoneAt(la, ln)] / WARP_TAPS.length;
+            if (isForestSteppeAt(la, ln)) st += 1 / WARP_TAPS.length;
             if (pp > 0) c += (forestCoverAt(la, ln, year, elev) ?? 0) / WARP_TAPS.length;
         }
         const k = j * gn + i, la = latOfY(wy), ln = lngOfX(wx);
-        cov[k] = c; pot[k] = p; canopy[k] = d;
+        cov[k] = c; pot[k] = p; canopy[k] = d; steppe[k] = st; if (st > steppeMax) steppeMax = st;
         line[k] = (treeLineAt(la - 1.2, ln) + treeLineAt(la - .4, ln) + treeLineAt(la + .4, ln) + treeLineAt(la + 1.2, ln)) / 4;
         if (p > potMax) potMax = p;
     }
     // 低频噪声 4px 一格（zoom 9 像素为尺，各级缩放图案一致）
-    const nn = rw / 4 + 2, N0 = new Float32Array(nn * nn), N1 = new Float32Array(nn * nn), NP = new Float32Array(nn * nn), NG = new Float32Array(nn * nn);
+    const nn = rw / 4 + 2, N0 = new Float32Array(nn * nn), N1 = new Float32Array(nn * nn), NP = new Float32Array(nn * nn), NG = new Float32Array(nn * nn), NS = new Float32Array(steppeMax > 0 ? nn * nn : 0);
     for (let j = 0; j < nn; j++) for (let i = 0; i < nn; i++) {
         const wx = (tx * 256 - M + i * 4) * s9, wy = (ty * 256 - M + j * 4) * s9, k = j * nn + i;
         const n1 = noise(wx / 46, wy / 46, 5), n0 = noise(wx / 13, wy / 13, 6);
         N1[k] = n1; N0[k] = n0; NG[k] = noise((tx * 256 - M + i * 4) / 19, (ty * 256 - M + j * 4) / 16, 9);
+        // 森林草原的林块：三档噪声各转一个角度，林缘才不横平竖直
+        if (steppeMax > 0) NS[k] = noise((wx * .8 + wy * .6) / 44, (wy * .8 - wx * .6) / 44, 12) * .50
+            + noise((wx * .6 - wy * .8) / 20, (wy * .6 + wx * .8) / 20, 13) * .27 + noise((wx * .95 + wy * .31) / 9, (wy * .95 - wx * .31) / 9, 14) * .11;
         NP[k] = noise(wx / 150 + n1, wy / 120 + n0 * .3, 7) * .6 + noise(wx / 58, wy / 50, 8) * .4;
     }
 
@@ -212,6 +216,8 @@ export function preparePaintedTile(
     const regionShade = new Float32Array(rw * rw), regionLit = new Float32Array(rw * rw), regionForest = new Float32Array(rw * rw);
     const flat = new Float32Array(65536), gold = new Float32Array(65536), grain = new Float32Array(65536), cliff = new Float32Array(65536), wooded = new Float32Array(65536), roughTile = new Float32Array(65536);
     let forestMax = 0;
+    const northSlope = new Float32Array(rw);
+    if (steppeMax > 0) for (let x = 0; x < rw; x++) northSlope[x] = sm(lngOfX((tx * 256 + x - M) * s9), 56, 66);
     const fine = z <= 10 ? 1 : 0.55;   // 高倍层高程自身有 1~2m 噪点，细坡度减半，免得平原像砂纸
     for (let y = 0; y < rw; y++) {
         const py = y + off, iy = qi[py], fy = qx[py], jy = hi[py], hy = hx[py];
@@ -249,11 +255,12 @@ export function preparePaintedTile(
             const n0 = N0[nk] * e00 + N0[nk + 1] * e01 + N0[nk + nn] * e10 + N0[nk + nn + 1] * e11;
             const np = NP[nk] * e00 + NP[nk + 1] * e01 + NP[nk + nn] * e10 + NP[nk + nn + 1] * e11;
             let f = 0, woodedHere = 0;
-            if (potMax > .15) {
+            if (potMax > .03) {
                 const ggx = (x - M - g0) / G, gix = ggx | 0, gfx = ggx - gix;
                 const p = up(pot, gn, gix, gfx, giy, gfy);
                 woodedHere = sm(p, .15, .45);
-                if (woodedHere > 0) {
+                const st = up(steppe, gn, gix, gfx, giy, gfy);
+                if (woodedHere > 0 || st > 0) {
                     const c = up(cov, gn, gix, gfx, giy, gfy), need = 1 - c / p;
                     const upland = sm(rg + (n1 - .5) * 16 + (n0 - .5) * 9, 7 + 9 * need, 17 + 22 * need);
                     // 没怎么开垦的地方（泰加、热带雨林、日耳曼森林）平地也是林
@@ -262,7 +269,16 @@ export function preparePaintedTile(
                     const wild = sm(c + (n1 - .5) * .40 + (n0 - .5) * .34, .50, .82) * sm(dens, .55, .92) * (1 - .92 * sm(np + (n0 - .5) * .16, .56, .68));
                     const grove = sm(n1 * .62 + n0 * .38, .70 + .10 * need, .78 + .10 * need) * .9 * (1 - need * .45);
                     const tl = up(line, gn, gix, gfx, giy, gfy) + (n0 - .5) * 260;
-                    f = Math.max(upland, wild, grove) * Math.min(1, p * 1.15) * dens * woodedHere * (1 - sm(b1[i], tl - 300, tl + 150));
+                    f = Math.max(upland, wild, grove) * Math.min(1, p * 1.15) * dens * woodedHere;
+                    // 森林草原：林子成块，块内照样郁闭，块外是草地；林占几成就圈出几成，先占沟谷坡岸和丘陵
+                    if (st > 0) {
+                        const field = NS[nk] * e00 + NS[nk + 1] * e01 + NS[nk + nn] * e10 + NS[nk + nn + 1] * e11 + sm(rg, 3, 20) * .16
+                            // 乌拉尔以东干冷，林子只在背阴的北坡站得住，南坡是草
+                            + northSlope[x] * sm(rg, 6, 24) * Math.max(-1, Math.min(1, gyy / (Math.hypot(gx, gyy) + .12))) * .20;
+                        const gate = STEPPE_GATE_TOP - STEPPE_GATE_SPAN * Math.min(1, c / .5);
+                        f += (sm(field, gate - .035, gate + .045) * dens * sm(c, .02, .10) - f) * st;
+                    }
+                    f *= 1 - sm(b1[i], tl - 300, tl + 150);
                 }
             }
             regionForest[o] = f; if (f > forestMax) forestMax = f;
@@ -288,6 +304,8 @@ export function preparePaintedTile(
         snowSummer: new Uint8Array(65536), snowWinter: new Uint8Array(65536), hasForest: forestMax > .04,
     };
 }
+/** 森林草原圈林的门槛：林占近零 → 五成，按下面 field 的实际分布取分位，圈出来的面积才等于林占的成数 */
+const STEPPE_GATE_TOP = .722, STEPPE_GATE_SPAN = .20;
 const WARP_TAPS: readonly (readonly [number, number])[] = [[0, 0], [22, 9], [-20, 12], [7, -23], [-9, -17]];
 
 // ── ③ 铺树 ─────────────────────────────────────────────

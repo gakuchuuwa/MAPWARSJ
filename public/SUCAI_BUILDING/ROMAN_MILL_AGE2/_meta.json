@@ -1,0 +1,9 @@
+{
+  "name": "ROMAN_MILL_AGE2",
+  "frames": 1,
+  "box_w": 245,
+  "box_h": 178,
+  "anchor_x": 135,
+  "anchor_y": 133,
+  "mod_source": "b_medi_mill_age2.webp"
+}

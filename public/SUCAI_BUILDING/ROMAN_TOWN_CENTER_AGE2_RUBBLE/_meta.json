@@ -1,0 +1,9 @@
+{
+  "name": "ROMAN_TOWN_CENTER_AGE2_RUBBLE",
+  "frames": 1,
+  "box_w": 333,
+  "box_h": 173,
+  "anchor_x": 167,
+  "anchor_y": 86,
+  "mod_source": "b_medi_town_center_age2_rubble.webp"
+}

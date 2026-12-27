@@ -1,0 +1,9 @@
+{
+  "name": "ROMAN_ARCHERY_RANGE_AGE3",
+  "frames": 1,
+  "box_w": 331,
+  "box_h": 218,
+  "anchor_x": 177,
+  "anchor_y": 145,
+  "mod_source": "b_medi_archery_range_age3.webp"
+}

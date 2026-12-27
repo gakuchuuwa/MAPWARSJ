@@ -1,0 +1,9 @@
+{
+  "name": "EGYPT_ARCHERY_RANGE_AGE3",
+  "frames": 1,
+  "box_w": 330,
+  "box_h": 203,
+  "anchor_x": 155,
+  "anchor_y": 132,
+  "mod_source": "b_meso_archery_range_age3.webp"
+}

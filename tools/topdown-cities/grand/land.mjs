@@ -73,10 +73,15 @@ export function basin(T,poly,col=water,reach=0) {
     if(!reach)T.water(poly,col,.97);
     else T.F.ground((x,y)=>{
         const d=sdPoly(x,y,poly);
-        if(d>0)return null;
-        const fade=1-sm(T.sd(x,y)+5*noise(x/5,y/4,23),reach*.38,reach);
+        if(d>5)return null;
+        // 城内水边有铺石的硬岸。城外临水的一端沿岸线渐隐，避免直切出一块水色。
+        const outside=T.sd(x,y),shore=sm(outside,2,9),n=noise(x/5,y/4,23);
+        const edge=1-sm(d+(n-.5)*3.74*shore,-.21-2.3*shore,.12+3.06*shore);
+        if(!edge)return null;
+        const fade=(1-sm(outside+5*n,reach*.38,reach))*edge;
         const k=.92+.13*noise(x*.34,y*2.9,9)+.07*noise(x/6,y/4,19);
-        return [col[0]*k+(d>-.64?37:0),col[1]*k+(d>-.64?19:0),col[2]*k,.95*fade];
+        const bank=d>-.64?1-shore:0;
+        return [col[0]*k+37*bank,col[1]*k+19*bank,col[2]*k,.95*fade];
     });
     const old=T.no;
     T.no=(x,y)=>inPoly(x,y,poly)||old?.(x,y);

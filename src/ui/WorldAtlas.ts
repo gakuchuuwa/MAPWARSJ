@@ -379,6 +379,11 @@ export class WorldAtlas {
         this.timeline?.sync();
         const now = performance.now(), d = this.clock?.read();
         const preview = this.timeline?.preview;
+        const placeholder = d && !d.historical ? '查找据点' : '查找当年据点';
+        if (this.search.placeholder !== placeholder) {
+            this.search.placeholder = placeholder;
+            this.search.setAttribute('aria-label', placeholder);
+        }
         const stamp = d ? (preview ? '现在 ' : '') + (d.year < 0 ? '公元前 ' : '公元 ') + Math.abs(d.year) + ' 年 · ' + '春夏秋冬'[d.season] : '';
         const dateChanged = stamp !== this.lastDate;
         if (dateChanged) {

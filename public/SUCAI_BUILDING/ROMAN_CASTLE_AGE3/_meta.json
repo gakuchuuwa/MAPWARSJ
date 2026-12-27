@@ -1,0 +1,9 @@
+{
+  "name": "ROMAN_CASTLE_AGE3",
+  "frames": 1,
+  "box_w": 399,
+  "box_h": 286,
+  "anchor_x": 210,
+  "anchor_y": 190,
+  "mod_source": "b_medi_castle_age3.webp"
+}

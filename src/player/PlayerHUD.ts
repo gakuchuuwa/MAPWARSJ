@@ -631,7 +631,7 @@ export class PlayerHUD {
         // 📜/⚔️ 自动模式玩法
         const planSel = document.createElement('select');
         planSel.className = 'player-hud-select';
-        planSel.title = '乱斗模式：全部武将恒在场、自由混战；历史模式（默认）：武将到登场年出现、满120岁（登场百年）消失，玩家自动随编年史推进';
+        planSel.title = '乱斗模式（默认）：全部武将恒在场、自由混战；历史模式：武将到登场年出现、满120岁（登场百年）消失，玩家自动随编年史推进';
         planSel.disabled = false;
         planSel.style.cssText = `
             cursor:pointer; font-family:inherit; font-size:11px; font-weight:700;
@@ -761,8 +761,12 @@ export class PlayerHUD {
         oFallback.value = 'unit:-1';
         oFallback.textContent = `🛡️ ${WAR_TYPES[fallbackKey]?.name ?? fallbackKey}`;
         oFallback.style.cssText = optCss;
-        landUnitGroup.appendChild(oFallback);
-        hero.learnedUnits.forEach((u, i) => {
+        // 随军只能穿本军团的兵模，别家的不列
+        const inHost = !!hero.getHostPost();
+        if (!inHost) landUnitGroup.appendChild(oFallback);
+        const wearable = hero.getWearableUnits();
+        wearable.forEach((i) => {
+            const u = hero.learnedUnits[i];
             const o = document.createElement('option');
             o.value = `unit:${i}`;
             o.textContent = `🛡️ ${u.unitName}`;
@@ -790,7 +794,7 @@ export class PlayerHUD {
 
         landSel.value = hero.useTourCaravan
             ? `tour:${hero.tourCaravanDir ?? ''}`
-            : `unit:${hero.selectedUnit}`;
+            : `unit:${inHost ? wearable.find((i) => hero.learnedUnits[i].unitKey === hero.heroKey) ?? -1 : hero.selectedUnit}`;
         landSel.addEventListener('change', () => {
             const v = landSel.value;
             if (v.startsWith('tour:')) {

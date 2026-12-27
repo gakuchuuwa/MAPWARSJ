@@ -1,0 +1,9 @@
+{
+  "name": "EGYPT_TOWN_CENTER_AGE4_RUBBLE",
+  "frames": 1,
+  "box_w": 454,
+  "box_h": 233,
+  "anchor_x": 227,
+  "anchor_y": 137,
+  "mod_source": "b_meso_town_center_age4_rubble.webp"
+}

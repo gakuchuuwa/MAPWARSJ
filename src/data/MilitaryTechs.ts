@@ -1242,6 +1242,26 @@ export const MILITARY_TECHS: readonly MilitaryTech[] = [
         ],
         cultures: ['HUGUANG'],
     },
+    {
+        id: 'egypt_medjay_archers', name: '麦德查弓队', de: 'Medjay Archers', year: null,
+        era: 'antiquity',
+        basis: '按史：新王国招努比亚麦德查人守边、充弓队，卡迭石战报与墓葬模型都把弓手列为主力，步弓与战车射手射程 +1、穿刺 +1',
+        effects: [
+            { attr: 'range', op: 'add', value: 1, classes: [0, 36] },
+            { attr: 'pierceAttack', op: 'add', value: 1, classes: [0, 36] },
+        ],
+        cultures: ['EGYPT'],
+    },
+    {
+        id: 'babylon_siege_corps', name: '两河攻城术', de: 'Mesopotamian Siegecraft', year: null,
+        era: 'antiquity',
+        basis: '按史：尼尼微宫中浮雕刻有大盾遮护弓手、攻城槌破拉吉城墙，步兵远防 +1、对建筑加成 +2',
+        effects: [
+            { attr: 'pierceArmor', op: 'add', value: 1, classes: [6] },
+            { attr: 'bonus', op: 'add', value: 2, classes: [6], bonusClass: 11 },
+        ],
+        cultures: ['BABYLON'],
+    },
 ];
 
 /**

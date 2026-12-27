@@ -52,6 +52,26 @@ async function servePortraitApi(pathname, req, res) {
     run(req, res);
 }
 
+/** 军团战绩：每场一行，只往后加。读走下面 GET 同名文件，与开发版同一个地址 */
+const RECORDS = path.join(PROJECT, '.local/battle-records.jsonl');
+async function saveRecords(req, res) {
+    const origin = req.headers.origin;
+    if (req.method !== 'POST' || (origin && origin !== `http://${req.headers.host}`)) { res.writeHead(req.method === 'POST' ? 403 : 405); res.end(); return; }
+    const chunks = [];
+    let size = 0;
+    for await (const chunk of req) {
+        if ((size += chunk.length) > 8e6) { res.writeHead(413); res.end(); return; }
+        chunks.push(chunk);
+    }
+    let list;
+    try { list = JSON.parse(Buffer.concat(chunks).toString('utf8')); } catch { list = null; }
+    if (!Array.isArray(list) || !list.length || list.some((r) => !r?.id || !Array.isArray(r.pairs))) { res.writeHead(400); res.end(); return; }
+    await fs.promises.mkdir(path.dirname(RECORDS), { recursive: true });
+    await fs.promises.appendFile(RECORDS, list.map((r) => `${JSON.stringify(r)}\n`).join(''));
+    res.writeHead(200, { 'cache-control': 'no-store' });
+    res.end('saved');
+}
+
 /** 先找打包目录，再找 public；越出目录或不是文件都算没有 */
 async function findFile(pathname) {
     for (const root of ROOTS) {
@@ -68,6 +88,11 @@ async function handle(req, res) {
     const url = new URL(req.url || '/', 'http://localhost');
     if (url.pathname.startsWith('/live-api/')) { proxyLiveApi(req, res); return; }
     if (url.pathname === '/__live-health') { res.writeHead(200, { 'cache-control': 'no-store' }); res.end('mapwar-live'); return; }
+    if (url.pathname === '/api/battle-records') { await saveRecords(req, res); return; }
+    if (url.pathname === '/.local/battle-records.jsonl') {
+        const text = await fs.promises.readFile(RECORDS).catch(() => '');
+        res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' }); res.end(text); return;
+    }
     if (url.pathname.startsWith('/api/')) { await servePortraitApi(url.pathname, req, res); return; }
     if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(404); res.end(); return; }
     if ((url.pathname === '/' && !url.search) || url.pathname === '/quick-battle.html') {

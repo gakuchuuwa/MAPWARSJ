@@ -1,0 +1,9 @@
+{
+  "name": "ROMAN_BLACKSMITH_AGE2",
+  "frames": 1,
+  "box_w": 347,
+  "box_h": 222,
+  "anchor_x": 180,
+  "anchor_y": 149,
+  "mod_source": "b_medi_blacksmith_age2.webp"
+}

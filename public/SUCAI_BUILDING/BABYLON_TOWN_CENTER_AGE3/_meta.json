@@ -1,0 +1,9 @@
+{
+  "name": "BABYLON_TOWN_CENTER_AGE3",
+  "frames": 1,
+  "box_w": 417,
+  "box_h": 252,
+  "anchor_x": 218,
+  "anchor_y": 156,
+  "mod_source": "b_orie_town_center_age3.webp"
+}

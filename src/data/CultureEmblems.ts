@@ -1,13 +1,13 @@
 ﻿import { ALL_BRANCHES_MAP } from '../systems/CultureHierarchy';
 /**
- * 🔴 [2026-11-10 主人令] 历史模式「文化徽章」——67 文化各一面文化旗。
+ * 🔴 [2026-11-10 主人令] 历史模式「文化徽章」——69 文化各一面文化旗。
  *
  * 口径：
  *   · 图案走 `public/culture-emblems/faction/{file}_{w|b}.png`（4×6 格、单格 128×160、透明底；深旗用 w、浅旗用 b），旗形和旗色在 `FlagShapes.ts`。
  *   · 与 `FACTION_EMBLEM`（势力专属纹章）分开登记：只在历史模式「该势力此刻无在场武将」、汉字区外没有专属纹章、或汉字区内 3 字以上非单字国号时显示。
  */
 
-/** 67 个文化键 → 图案文件名（不含 `_w.png` / `_b.png`） */
+/** 69 个文化键 → 图案文件名（不含 `_w.png` / `_b.png`） */
 export const CULTURE_EMBLEM: Readonly<Record<string, string>> = {
     // ── 东亚 / 内亚 ──────────────────────────────────────────────
     CENTRAL: 'chinese',          // 中原：华夏青铜九鼎（朱砂赤红旗）
@@ -36,6 +36,8 @@ export const CULTURE_EMBLEM: Readonly<Record<string, string>> = {
     PERSIAN: 'achaemenids',      // 🔴 [2026-11-13 主人令] 波斯/伊朗西部：纯金卡瓦神鹰金星战纛（萨珊泰尔紫红旗）
     SASANIAN: 'persians',        // 🔴 [2026-11-13 主人令] 伊朗东部/呼罗珊（阿契美尼德）：纯金法拉瓦哈万王之翼（玄铁黑旗）
     ORIE: 'saracens',            // 🔴 [2026-11-13 主人令] 近东/萨拉森：祖勒菲卡尔双刃神剑新月（萨拉森正统翠绿旗）
+    EGYPT: 'egyptians',          // 埃及：王衔里的莎草与蜜蜂，上下埃及之王（赭黄旗）
+    BABYLON: 'babylonians',      // 巴比伦：伊什塔尔门的怒蛇（青金石蓝旗）
     TURKS: 'turks',              // 🔴 [2026-11-13 主人令] 安纳托利亚：科尼亚金双头神鹰（塞尔柱深钴青旗）
     ARMENIANS: 'armenians',      // 🔴 [2026-11-13 主人令] 亚美尼亚：巴格拉提德神狮十字架（深石榴茜红旗）
     GEORGIANS: 'georgians',      // 🔴 [2026-11-13 主人令] 格鲁吉亚：玻尔尼西五十字（雪峰素白旗，偏右微调）

@@ -58,8 +58,7 @@
 
 ## 2. 兵力上限
 
-- **全兵种军团上限**：`100,000`（10 万）
-- 已取消纯骑 7 万特限（`TRIANGLE_CAVALRY_ARMY_MAX_TROOPS` 与 `ARMY_MAX_TROOPS` 同值，仅兼容旧引用）。
+- 军团不设兵力上限（2026-12-27 主人令）；据点驻军上限见 `src/config/CityConfig.ts`。
 
 ---
 

@@ -2,6 +2,7 @@ import L from 'leaflet';
 import { gameLog } from '../utils/GameLogger';
 import { displaySeasonBlend } from './seasonBlend';
 import { openCanalBits } from '../world/environment/riverCatalog';
+import { getGameMode } from '../data/generalOnStage';
 import type { RiverLinesMessage } from './paintedRivers';
 import type { PaintedWaterMessage } from '../workers/RiverWorker';
 
@@ -140,8 +141,10 @@ export class RiverOverlayLayer extends L.GridLayer {
     private startPaintedWatch = (): void => {
         this.paintedTimer ??= window.setInterval(() => {
             if (!this.painted || (this as any)._map?.getContainer()?.style?.visibility === 'hidden') return;
-            const year = (window as any).game?.timeSystem?.getYear?.();
-            if (typeof year === 'number') {
+            const g = (window as any).game;
+            const unlimited = getGameMode() === 'melee' || g?.cityManager?.getIsEditorMode?.() === true;
+            const year = unlimited ? null : g?.timeSystem?.getYear?.();
+            if (year === null || typeof year === 'number') {
                 const bits = openCanalBits(year);
                 if (bits !== this.canalBits) { this.canalBits = bits; this.rebuildPainted(); }
             }

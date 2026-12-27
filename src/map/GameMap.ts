@@ -845,7 +845,7 @@ export class GameMap {
                         <b>🌊 写实江河湖海</b>
                     </label>
 
-                    <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:#8a4b2a;margin-top:2px;margin-bottom:8px;" title="据点换成略微倾斜的俯视画法，67 种文化各有自己的城形、屋顶和地标；关掉就是原来的据点">
+                    <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:#8a4b2a;margin-top:2px;margin-bottom:8px;" title="据点换成略微倾斜的俯视画法，69 种文化各有自己的城形、屋顶和地标；关掉就是原来的据点">
                         <input type="checkbox" id="chk-painted-cities"${isPaintedCitiesEnabled() ? ' checked' : ''}> 
                         <b>🏯 写实据点</b>
                     </label>

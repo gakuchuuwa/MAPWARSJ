@@ -120,7 +120,7 @@ const MAX_ENTRY_WAIT_SEC = 8;       // 生成后最迟 8 秒进入当前视口
  *  - 海路 5 个船位（只管轮换挑哪一类，落到哪种真船由 `ships/shipChoice.tradeHull` 按当地文化和年份定）：
  *    · 中式帆船 JUNK / 欧洲柯克船 TRADE_COG / 三角帆大商船 MERCHANT_SHIP / 远洋渡运船 TRANSPORT_SHIP / 独木舟 CANOE
  *
- * 均化原则：先按最近据点的 67 建筑文化（CITIES_V2.buildingStyle）定出当地符合历史的候选池，
+ * 均化原则：先按最近据点的 69 建筑文化（CITIES_V2.buildingStyle）定出当地符合历史的候选池，
  * 再在池内按「累计出场最少优先（Shuffle-Bag 均化）」挑选，保证当地每一种合法素材均匀轮番登场。
  */
 const landUsageCount = new Map<string, number>();
@@ -156,7 +156,7 @@ function resolveLocalCulture(lat: number, lng: number): BuildingStyle | string {
 
 /** 1. 丝路·大漠·中东·北非驼商圈（双峰骆驼商车满/空 + 丝路胡商 + 骡驴驮车） */
 const SILK_CAMEL_STYLES = new Set<string>([
-    'ORIE', 'WEST_ASIA', 'PERSIAN', 'SASANIAN', 'CENTRAL_ASIA', 'WESTERN', 'HEXI',
+    'ORIE', 'EGYPT', 'BABYLON', 'WEST_ASIA', 'PERSIAN', 'SASANIAN', 'CENTRAL_ASIA', 'WESTERN', 'HEXI',
     'MONGOL', 'STEPPE', 'XIANBEI', 'HEXI', 'TURKS', 'CUMAN', 'HUNS', 'BERBER', 'MUGHAL',
 ]);
 
@@ -258,7 +258,7 @@ function shipDir(lat: number, lng: number): string {
     }
 
     // 4. 印度洋·孟加拉湾·阿拉伯海·红海·波斯湾（南亚 + 中东 + 东非）：阿拉伯三角帆商船 + 唐宋远洋福船 JUNK + 渡运船 + 近岸舟
-    if (AFRI_IND_STYLES.has(style) || style === 'ORIE' || style === 'PERSIAN' || style === 'SASANIAN') {
+    if (AFRI_IND_STYLES.has(style) || style === 'ORIE' || style === 'EGYPT' || style === 'BABYLON' || style === 'PERSIAN' || style === 'SASANIAN') {
         return pickBalanced(['MERCHANT_SHIP', 'TRANSPORT_SHIP', 'JUNK', 'CANOE'], shipUsageCount);
     }
 
@@ -301,9 +301,12 @@ export function playerTourMerchantShipDir(lat: number, lng: number): string {
     return 'MERCHANT_SHIP';
 }
 
+/** 乱斗里玩家的船取哪个时代：每局定一次，航行途中不换 */
+const meleeTourPick = Math.random();
+
 /** 玩家环球航行的商船：手选了样式就照手选的，没选随当地 */
 export function playerTourHull(lat: number, lng: number, form?: string | null): { ship: string; legion: string } {
-    return tradeHull(form || playerTourMerchantShipDir(lat, lng), String(resolveLocalCulture(lat, lng)), mapYear());
+    return tradeHull(form || playerTourMerchantShipDir(lat, lng), String(resolveLocalCulture(lat, lng)), mapYear(meleeTourPick));
 }
 
 export class TradeTrafficLayer {
@@ -588,7 +591,7 @@ export class TradeTrafficLayer {
         if (total <= 0) return;
 
         const cartDir = landAssetDir(anchor.lat, anchor.lng);
-        const hull = tradeHull(shipDir(anchor.lat, anchor.lng), String(resolveLocalCulture(anchor.lat, anchor.lng)), mapYear());
+        const hull = tradeHull(shipDir(anchor.lat, anchor.lng), String(resolveLocalCulture(anchor.lat, anchor.lng)), mapYear(Math.random()));
         this.loadAsset(cartDir);
 
         const count = UNITS_MIN + Math.floor(Math.random() * (UNITS_MAX - UNITS_MIN + 1));

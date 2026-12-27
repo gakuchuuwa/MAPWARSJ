@@ -19,6 +19,8 @@ import { generalHasStrategicEffect, emitFollowedGeneralStrategicMapFx } from '..
 import type { Army } from '../Army';
 import { CITIES_V2 } from '../../data/cities_v2';
 import { toCulture66 } from '../../systems/CultureHierarchy';
+import { meleeTraitCulture } from '../../events/meleeRandomOwners';
+import { envZoneAt } from '../../world/environment/envZones';
 
 const CITY_STYLE_BY_ID = new Map<string, string>();
 const CAPITAL_STYLE_BY_FACTION = new Map<string, string>();
@@ -91,13 +93,38 @@ export function getArmyCultureSeaSpeedMultiplier(army: Army): number {
         : 1.0;
 }
 
-/** ⑧ 平原疾行：命中 PLAIN_SPEED_BONUS_CULTURES 的文化在平原行军移速 ×1.15 */
+/** ⑦ 平原疾行：命中 PLAIN_SPEED_BONUS_CULTURES 的文化在平原行军移速 ×1.15 */
 export function getArmyCulturePlainSpeedMultiplier(army: Army): number {
     const culture66 = resolveArmyCulture66Key(army);
     if (!culture66) return 1.0;
     return GameConfig.CULTURE_COMBAT.PLAIN_SPEED_BONUS_CULTURES.includes(culture66)
         ? GameConfig.CULTURE_COMBAT.PLAIN_SPEED_BONUS_MULT
         : 1.0;
+}
+
+/** 萨拉森的军团正在热荒漠里走（不断粮、走得快），见 GameConfig MELEE_TRAITS.ORIE */
+export function isArmyAtHomeInDesert(army: Army): boolean {
+    if (army.isOnSea || meleeTraitCulture(army.getFactionId()) !== 'ORIE') return false;
+    const { lat, lng } = army.getPosition();
+    return envZoneAt(lat, lng) === 'HDS';
+}
+
+/** 波斯御道、马其顿乘胜疾追、萨拉森沙漠行军的陆上移速倍率，见 GameConfig MELEE_TRAITS */
+export function getArmyMeleeTraitSpeedMultiplier(army: Army): number {
+    const traits = GameConfig.CULTURE_COMBAT.MELEE_TRAITS;
+    switch (meleeTraitCulture(army.getFactionId())) {
+        case 'PERSIAN': return army.nearOwnCity ? traits.PERSIAN.speed : 1;
+        case 'MACEDONIAN': return army.pursuitRemaining > 0 ? traits.MACEDONIAN.speed : 1;
+        case 'ORIE': return isArmyAtHomeInDesert(army) ? traits.ORIE.desertSpeed : 1;
+        default: return 1;
+    }
+}
+
+/** 离任一己方据点是否在 km 公里以内 */
+export function isNearOwnCity(army: Army, ownCities: readonly { latitude: number; longitude: number }[], km: number): boolean {
+    const radiusDeg = km / GameConfig.MARCH_ATTRITION.KM_PER_DEGREE;
+    const pos = army.getPosition();
+    return ownCities.some((c) => getEuclideanDistance(pos, { lat: c.latitude, lng: c.longitude }) <= radiusDeg);
 }
 
 /**
@@ -126,6 +153,7 @@ export function tickMarchAttrition(army: Army, deltaTime: number): number {
 
     const troops = army.getTroops();
     if (troops <= 0) return 0;
+    if (isArmyAtHomeInDesert(army)) return 0;
 
     // 文化优势（2026-11-05 主人改：豁免→减半）：优势文化照常断粮，只是间隔拉长（陆 60 秒 / 海 120 秒）
     const chunkSec = getMarchAttritionChunkSec(army);

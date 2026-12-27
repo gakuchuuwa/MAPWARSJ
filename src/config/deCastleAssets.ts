@@ -389,8 +389,8 @@ export const REGION_TO_BRANCH: Record<string, string> = {
   ANGLO_SAXON: 'BRITONS',
   ARAGON: 'SPANISH',
   ARMENIANS: 'ARMENIANS',
-  ASSYRIAN: 'ORIE',
-  BABYLON: 'ORIE',
+  ASSYRIAN: 'BABYLON',
+  BABYLON: 'BABYLON',
   BASHU: 'BASHU',
   BENGALIS: 'BENGALIS',
   BENGALIS_ANTIQUITY: 'BENGALIS',
@@ -415,7 +415,7 @@ export const REGION_TO_BRANCH: Record<string, string> = {
   DALI: 'BASHU',
   DELHI: 'INDIA',
   EAST: 'EAST',
-  EGYPT: 'ORIE',
+  EGYPT: 'EGYPT',
   ETHIOPIANS: 'ETHIOPIANS',
   FRANKS: 'FRANKS',
   FRENCH: 'FRANKS',
@@ -605,6 +605,8 @@ export const BRANCH_CASTLE: Record<string, string> = {
   MUISCA: 'MUIS_CASTLE_AGE3',
   NORTHEAST: 'JURC_CASTLE_AGE3',
   ORIE: 'ORIE_CASTLE_AGE3',
+  EGYPT: 'ORIE_CASTLE_AGE3',
+  BABYLON: 'PERSIAN_CASTLE_AGE3',
   PERSIAN: 'PERSIAN_CASTLE_AGE3',
   POLES: 'POLE_CASTLE_AGE3',
   PORTUGUESE: 'PORT_CASTLE_AGE3',
@@ -629,7 +631,7 @@ export const BRANCH_CASTLE: Record<string, string> = {
 /** 城级城堡外观覆盖：只改城市标记的城堡图，不改 buildingStyle/文化/军团。
  *  🔴 [2026-10-18] 奥农多加（易洛魁）66 无 IROQUOIS 分支；用 VIKI_CASTLE_AGE3（诺斯长屋环形要塞）
  *     代理长屋+木栅外观，避免继续用 MESO 阿兹特克金字塔。
- *  🔴 [2026-11-10] 补入闲置的 4 座 DE 专属城堡变体（不改动 67 文化键，只做城级城堡外观精细分流）：
+ *  🔴 [2026-11-10] 补入闲置的 4 座 DE 专属城堡变体（不改动 69 文化键，只做城级城堡外观精细分流）：
  *     - 阿契美尼德专属堡 `PERSIAN_CASTLE_ACHAEMENIDS_AGE3`：里海门（波斯门险要）
  *     - 普鲁三阶科技升级堡 `PURU_CASTLE_AGE3_ATTACKUP / BOTHUP / DEFENSEUP`：白沙瓦、华氏城、拉合尔
  *  🔴 [2026-11-10 主人令「DIANQIAN_CASTLE_AGE3（滇黔城堡）与 LINGNAN_CASTLE_AGE3（岭南城堡）删除，

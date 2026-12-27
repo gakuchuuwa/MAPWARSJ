@@ -44,20 +44,19 @@ export function coverHtml(next: NextMatch | null): string {
     const [head, title, note] = next
         ? ['MAPWAR 文明晋级赛', `<span class="ms-red">${escapeHtml(next.names[0])}</span><i>对</i><span class="ms-blue">${escapeHtml(next.names[1])}</span>`,
             `${escapeHtml(next.round)}，第 ${next.no} 场，即将开战`]
-        : ['MAPWAR 即时战斗', '万国名将', '文明晋级赛　史实战役　随机战役'];
+        : ['MAPWAR 即时战斗', '万国名将', '文明晋级赛　史实战役'];
     return `<div class="ms-cover"><small>${head}</small><h1 style="font-size:calc(var(--u) * ${size})">${title}</h1><p>${note}</p></div>${LOAD_HTML}`;
 }
 
-export type HomeMode = 'tournament' | 'classic' | 'random';
-export const HOME_TITLES: Record<HomeMode, string> = { tournament: '文明晋级赛', classic: '史实战役', random: '随机战役' };
+export type HomeMode = 'tournament' | 'classic';
+export const HOME_TITLES: Record<HomeMode, string> = { tournament: '文明晋级赛', classic: '史实战役' };
 
-/** 首页：三种玩法并排 */
+/** 首页：两种玩法并排 */
 export function homeHtml(classicCount: number, next: NextMatch | null): string {
     const cards: [HomeMode, string, string, string][] = [
         ['tournament', HOME_TITLES.tournament, '64 家势力各出五将<br>单场淘汰，决出冠军',
             next ? `接着打　${next.round}，第 ${next.no} 场<br>${escapeHtml(next.names[0])} 对 ${escapeHtml(next.names[1])}` : '抽签开新一届'],
         ['classic', HOME_TITLES.classic, '从史书里挑一场仗<br>请当年的名将重打一遍', `共 ${classicCount} 场<br>按年份、战型、战役名查找`],
-        ['random', HOME_TITLES.random, '不同时代的名将对阵<br>双方可以自己挑', '攻城战、野战、海战<br>不挑就随机抽'],
     ];
     return `<div class="ms-home"><small>MAPWAR 即时战斗</small><div class="ms-home-cards">${cards.map(([mode, title, text, more]) =>
         `<button type="button" class="ms-home-card" data-mode="${mode}"><strong>${title}</strong><p>${text}</p><em>${more}</em></button>`).join('')}</div><p class="ms-home-auto"></p></div>`;

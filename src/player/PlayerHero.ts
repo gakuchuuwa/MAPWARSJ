@@ -1,5 +1,5 @@
 import { getFactionCultureRegion } from '../config/portrait_defaults';
-import { getRegionLegionComposition, getFactionCompositionSlots } from '../types/CultureFormations';
+import { getRegionLegionComposition, getFactionCompositionSlots, FORMATION_ROW_COUNTS } from '../types/CultureFormations';
 import { WAR_TYPES } from '../data/WarTypes';
 import { isShipUnitKey } from '../data/generalHeroUnits';
 import { GameConfig } from '../config/GameConfig';
@@ -46,11 +46,6 @@ import {
     type PlayerRankId,
     PLAYER_HERO_NAME,
     PLAYER_HERO_SPEED_MULT,
-    PLAYER_CHASE_SPEED_MULT,
-    PLAYER_PLAIN_SPEED_SCALE,
-    PLAYER_MOUNTAIN_SPEED_SCALE,
-    PLAYER_SEA_SPEED_SCALE,
-    PLAYER_TRADE_WIND_SEA_MULT,
     TRADE_WIND_LEG,
     PLAYER_RANKS,
     PLAYER_KILL_MERIT,
@@ -60,10 +55,11 @@ import {
 } from './PlayerConfig';
 import { moderateLiveName } from '../live/LiveNameModeration';
 import { getGeneralRecordByGeneralId } from '../data/FactionGenerals';
+import { OPENING_PLAN } from './OpeningPlan';
 import { PlayerLifeLog, type LifeEventKind, type LifeLogSave } from './PlayerLifeLog';
 import { downloadLifeStoryPack } from './PlayerLifeStoryPack';
 
-/** 自动模式的两套玩法：历史模式（默认，按登场年～百岁出现，玩家自动随编年史推进）、乱斗模式（全部武将恒在场）。 */
+/** 自动模式的两套玩法：历史模式（按登场年～百岁出现，玩家自动随编年史推进）、乱斗模式（开局默认，全部武将恒在场）。 */
 /**
  * 玩家玩法档。🔴 [2026-11-12 主人令「删除剧本模式」] 剧本模式已删除：
  * `'script'` 只作**旧存档迁移字面量**保留，任何入口进来都会被 `setAutoPlan` 迁成 `'centenarian'`；
@@ -359,7 +355,7 @@ export interface PlayerSaveState {
     rankId?: PlayerRankId;
     /** 玩家自定义名（观众竞拍或主播设定） */
     playerName?: string;
-    /** 上一次效忠势力所在据点的 67 建筑文化键（斥候/探马离职后同文化投靠依据） */
+    /** 上一次效忠势力所在据点的 69 建筑文化键（斥候/探马离职后同文化投靠依据） */
     lastCulture?: string | null;
     heroDowns: number;
     factionId: string | null;
@@ -414,6 +410,8 @@ export interface Scene13PlayerSetup {
      *  受控编队按它挑：探马 = 同兵种的**一队**，先锋 = 同兵种的**一排**。
      *  还没学到兵种时为 null → 退回旧口径（前排第一口 / 整个前排）。 */
     unitKey: string | null;
+    /** 他在本军团站哪一排：0 前 / 1 中 / 2 后 / 3 主将队；不在军中为空 */
+    heroRow?: number | null;
     onKill: (byHero: boolean) => void;
     onHeroDown: () => void;
 }
@@ -509,15 +507,15 @@ export class PlayerHero {
     public readonly horses: HorseStable;
     /**
      * 自动模式走哪套玩法（2026-11-12 删除剧本模式后只剩两档）：
-     *   · `'centenarian'` 历史模式 —— 默认；武将按年份登场/退场，玩家自动随编年史推进；
-     *   · `'melee'` 乱斗模式 —— 完全不碰历史战场，一直找武将入伍打乱斗。
+     *   · `'centenarian'` 历史模式 —— 武将按年份登场/退场，玩家自动随编年史推进；
+     *   · `'melee'` 乱斗模式 —— 开局默认；完全不碰历史战场，一直找武将入伍打乱斗。
      *
      * 旧存档里的 `'script'` 由 `setAutoPlan` 迁移为 `'centenarian'`。
      */
-    public autoPlan: PlayerAutoPlan = 'centenarian';
+    public autoPlan: PlayerAutoPlan = OPENING_PLAN;
     /** 玩家自定义名（改名功能写入；默认「探马者」） */
     private playerName: string = PLAYER_HERO_NAME;
-    /** 上一次效忠势力所在据点的 67 文化键；离职后保留，供斥候/探马同文化择主使用 */
+    /** 上一次效忠势力所在据点的 69 文化键；离职后保留，供斥候/探马同文化择主使用 */
     private lastCulture: string | null = null;
     private changeListeners = new Set<() => void>();
     /** 抵达据点回调（PlayerQuestSystem 接管对话） */
@@ -572,8 +570,46 @@ export class PlayerHero {
 
     public get id(): string { return this.army.id; }
     public get name(): string { return this.playerName; }
+    /**
+     * 🔴 [2026-12-27 主人令「乱入者如果加入军团，一定用军团的兵模，当前用什么兵模，就放在哪一排」]
+     * 随军时穿哪张兵模、站哪一排（0 前 / 1 中 / 2 后 / 3 主将队）、该排第一格的下标。不在军中返回 null。
+     * 选中的兵模不在这支军团里，就按官阶穿本军团对应那一排的。
+     */
+    public getHostPost(): { key: string; row: number; slot: number } | null {
+        const host = this.getHostLegion();
+        const slots = host?.cultureSlots;
+        if (!host || !slots?.length) return null;
+        const [front, mid] = FORMATION_ROW_COUNTS[host.formationMode ?? 'square'];
+        const starts = slots.length >= 9 ? [0, front, front + mid, 9] : [0];
+        const keys = starts.map((i) => slots[i]);
+        const rankRow = [2, 2, 1, 0, 0, 3][this.learnQuotaForRank(this.getRank().id)];
+        const picked = this.getSelectedUnit();
+        let row = -1;
+        if (picked) {
+            row = [rankRow, picked.row, 0, 1, 2, 3].find((r) => keys[r] === picked.unitKey) ?? -1;
+        }
+        // 主将没有专属兵模、与某一排相同时，元帅照旧站前排
+        if (row < 0) row = keys[rankRow] && !(rankRow === 3 && keys.indexOf(keys[3]) < 3) ? rankRow : 0;
+        return { key: keys[row], row, slot: starts[row] };
+    }
+
+    /** 陆战兵模里现在能穿哪些（learnedUnits 下标）：随军只能穿本军团的，独行随便挑。 */
+    public getWearableUnits(): number[] {
+        const slots = this.getHostLegion()?.cultureSlots;
+        if (!slots?.length) return this.learnedUnits.map((_, i) => i);
+        const out: number[] = [];
+        for (const key of new Set(slots)) {
+            let i = this.learnedUnits.findIndex((u) => u.unitKey === key && u.factionId === this.factionId);
+            if (i < 0) i = this.learnedUnits.findIndex((u) => u.unitKey === key);
+            if (i >= 0) out.push(i);
+        }
+        return out;
+    }
+
     /** 玩家当前兵模素材；13 数值取 peakStats 历史峰值，换弱兵模不会降属性。 */
     public get heroKey(): string {
+        const post = this.getHostPost();
+        if (post) return post.key;
         // 🔴 [2026-09-07 主人定「学到的兵种给玩家套用」] 优先用面板选中的本势力已学兵种；
         //    还没学到（平民/刚入伙那一瞬）才回落到官阶兜底素材（白身=古典斥候骑兵）。
         return this.getSelectedUnit()?.unitKey ?? heroKeyForRank(this.getRank().id);
@@ -609,18 +645,9 @@ export class PlayerHero {
             }
             this.selectedUnit = picked;
         }
-        // 🔴 [2026-10-28 主人令] 玩家一直是骑兵，行军大类恒为 CAVALRY
+        // 🔴 [2026-12-27 主人令「玩家的移动速度不要设计加成、减成，简单点，就按骑兵正常速度来移动」「其他以常规为准」]
+        //    玩家一直是骑兵：行军大类恒为 CAVALRY；速度只按 PLAYER_MOVE_SPEED（平原、山地、海上三档，见 GameConfig、Army.applySeaOrLandSpeed），没有其他加减。
         this.army.preferredMoveClass = 'CAVALRY';
-        // 🔴 [2026-09-11 主人定]「平地慢一小点，山地快一小点」—— 只作用于玩家这一支，
-        //    幅度见 PLAYER_PLAIN_SPEED_SCALE / PLAYER_MOUNTAIN_SPEED_SCALE 的头注。
-        // 🔴 [2026-10-22 马系统] 坐骑疲劳走得慢、没马可骑牵马步行更慢（海上不受影响）；
-        //    故事跑腿另有快慢（例：赶着马群走不快）
-        const horse = (this.horses?.speedFactor() ?? 1) * this.storyPace;
-        this.army.terrainSpeedScale = {
-            plain: PLAYER_PLAIN_SPEED_SCALE * horse,
-            mountain: PLAYER_MOUNTAIN_SPEED_SCALE * horse,
-            sea: PLAYER_SEA_SPEED_SCALE * (this.tradeWindLeg ? PLAYER_TRADE_WIND_SEA_MULT : 1),
-        };
     }
 
     /** 正在走信风航段（阿卡普尔科 → 关岛）：海上加速 + 风纹风声，到站或改道即结束 */
@@ -628,21 +655,12 @@ export class PlayerHero {
     private setTradeWindLeg(on: boolean): void {
         if (this.tradeWindLeg === on) return;
         this.tradeWindLeg = on;
-        this.syncMoveProfile();
         if (on) {
             tradeWindEffect.start();
-            this.deps.notify('⛵ 乘东北信风西航：马尼拉大帆船航线一路顺风，航速 ×1.5');
+            this.deps.notify('⛵ 乘东北信风西航：马尼拉大帆船航线一路顺风');
         } else {
             tradeWindEffect.stop();
         }
-    }
-
-    /** 故事跑腿的行军快慢系数（StoryletEngine 跑腿时设，走完回 1） */
-    private storyPace = 1;
-    public setStoryPace(f: number): void {
-        if (this.storyPace === f) return;
-        this.storyPace = f;
-        this.syncMoveProfile();
     }
 
     /** 马厩变了：坐骑状态可能变 → 行军快慢跟着变（只在系数真变了时通知面板，换季每次都会调） */
@@ -651,7 +669,7 @@ export class PlayerHero {
         if (!this.army) return;   // 构造期间（army 还没建）
         this.syncMoveProfile();
         const m = this.horses.getMount();
-        const key = `${this.horses.list().length}|${m?.id}|${m ? this.horses.statusOf(m) : ''}|${this.horses.speedFactor()}`;
+        const key = `${this.horses.list().length}|${m?.id}|${m ? this.horses.statusOf(m) : ''}`;
         if (key === this.lastHorseKey) return;
         this.lastHorseKey = key;
         this.emitChange();
@@ -1245,15 +1263,6 @@ export class PlayerHero {
     }
     public isAttached(): boolean { return this.hostLegionId != null; }
 
-    /** 单骑追军加速是否生效（见 PLAYER_CHASE_SPEED_MULT） */
-    private chaseBoost = false;
-    /** 历史模式追新军团：陆上未入伍时加速，其余一律原速；只在状态变化时改倍率 */
-    public setChaseBoost(want: boolean): void {
-        const on = want && !this.isAttached() && !this.army.isOnSea;
-        if (on === this.chaseBoost) return;
-        this.chaseBoost = on;
-        this.army.setSpeedMultiplier(PLAYER_HERO_SPEED_MULT * (on ? PLAYER_CHASE_SPEED_MULT : 1));
-    }
     /** 🔴 [2026-09-18 主人定「玩家路过自家被围攻的据点，自动参战救援」]
      *  供外部系统（SiegeManager）向玩家播报一句（如"已随守军参战"）。
      *  玩家提示统一走 deps.notify，外部拿不到私有 deps，故开这个公开口。 */
@@ -1517,20 +1526,20 @@ export class PlayerHero {
 
     /**
      * 本军团三排兵种，按 [前排, 中排, 后排] 排（不去重，两排同兵种也各占一格）。
-     * 入伍了看**所在军团实际编成**（`army.cultureSlots` 前 9 队按排连续展开，取每段连续同兵种为一排）；
+     * 入伍了看**所在军团实际编成**（`army.cultureSlots` 前 9 队按阵型分三排）；
      * 还没入伍（joinFaction 先于 attachTo）按势力专属番号编制 → 文化区默认表，与他马上要加入的军团同源。
      */
     private legionRowKeys(): string[] {
-        const expanded = this.getHostLegion()?.cultureSlots?.slice(0, 9);
-        if (expanded && expanded.length) {
-            const rows: string[] = [];
-            for (const k of expanded) if (k && rows[rows.length - 1] !== k) rows.push(k);
-            if (rows.length) return rows;
+        const host = this.getHostLegion();
+        const slots = host?.cultureSlots;
+        if (host && slots && slots.length >= 9) {
+            const [front, mid] = FORMATION_ROW_COUNTS[host.formationMode ?? 'square'];
+            return [slots[0], slots[front], slots[front + mid]];
         }
         const region = this.factionId ? getFactionCultureRegion(this.factionId) : null;
-        const slots = (this.factionId ? getFactionCompositionSlots(this.factionId) : null)
+        const defaults = (this.factionId ? getFactionCompositionSlots(this.factionId) : null)
             ?? (region ? (getRegionLegionComposition(region)?.slots ?? []) : []);
-        return (slots as Array<{ type: string }>).map((sl) => sl.type).filter(Boolean);
+        return (defaults as Array<{ type: string }>).map((sl) => sl.type).filter(Boolean);
     }
 
     /**
@@ -1620,6 +1629,7 @@ export class PlayerHero {
 
     /** 面板选陆战兵种素材 */
     public selectUnit(idx: number): void {
+        if (this.getHostPost() && !this.getWearableUnits().includes(idx)) return;   // 随军只能穿本军团的兵模
         this.selectedUnit = idx >= 0 && idx < this.learnedUnits.length ? idx : -1;
         this.useTourCaravan = false;
         this.emitChange();
@@ -1757,6 +1767,15 @@ export class PlayerHero {
             rr.targetPos = null;
         }
         this.deps.releaseCamera();
+        this.emitChange();
+    }
+
+    /** 切换历史模式、乱斗：人直接到那个模式的出生地 */
+    public teleportTo(lat: number, lng: number): void {
+        this.cancelChase();
+        this.cancelTravel();
+        this.army.setPosition(lat, lng);
+        this.army.isOnSea = false;
         this.emitChange();
     }
 
@@ -2210,24 +2229,8 @@ export class PlayerHero {
             heroName: this.name,
             heroStats: clonePlayerPeakStats(this.peakStats),
             control: rank.control,
-            unitKey: this.getSelectedUnit()?.unitKey ?? null,
-            onKill: () => this.addBattleMerit(PLAYER_KILL_MERIT),
-            onHeroDown: () => this.noteHeroDown(),
-        };
-    }
-
-    /**
-     * 🔴 [2026-10-22 主人令] 小队模式（故事块小仗）用：玩家不在军中也能上场，只以本人身份打，不指挥部队。
-     */
-    public buildScene13SkirmishSetup(side: 0 | 1): Scene13PlayerSetup {
-        this.battleMerit = 0;
-        return {
-            side,
-            heroKey: this.heroKey,
-            heroName: this.name,
-            heroStats: clonePlayerPeakStats(this.peakStats),
-            control: 'none',
-            unitKey: null,
+            unitKey: this.getHostPost()?.key ?? this.getSelectedUnit()?.unitKey ?? null,
+            heroRow: this.getHostPost()?.row ?? null,
             onKill: () => this.addBattleMerit(PLAYER_KILL_MERIT),
             onHeroDown: () => this.noteHeroDown(),
         };

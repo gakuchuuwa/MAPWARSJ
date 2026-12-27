@@ -17,7 +17,7 @@ import {
     type StrategicEffect,
     type TacticalSkillDef,
 } from '../data/GeneralSkills';
-import { getCityAnchoredGeneral } from '../data/CityGeneralBridge';
+import { getCityGuards } from '../data/CityGeneralBridge';
 import {
     buildTacticalConditionContext,
     resolveGeneralTacticalEntry,
@@ -195,7 +195,7 @@ import { getGameMode } from '../data/generalOnStage';
  * 🔴 [2026-11-18 主人令「历史模式请关闭武将战略技能」] 战略技总闸：剧本期、历史模式（centenarian）一律无战略技
  * ——效果、脉冲、技名显示全部随之消失；乱斗模式照旧。
  * 🔴 [2026-11-19 主人令「和历史模式同步」] 加一道外部闸：即时战斗（?quickbattle=1）的经典战也按史实走、
- *    军团不带战略技（由 QuickBattle 逐场设置；随机/自由战斗仍照旧放开，返回 false）。
+ *    军团不带战略技（由 QuickBattle 逐场设置；晋级赛仍照旧放开，返回 false）。
  */
 let strategicSkillsOffOverride: (() => boolean) | null = null;
 
@@ -1273,7 +1273,7 @@ export function emitFollowedCityAnchoredDefensePulse(
     opts?: { dedupeKey?: string; dedupeMs?: number },
 ): boolean {
     if (!isFollowedArmyRelatedToCity(contextArmy, cityId)) return false;
-    const anchored = getCityAnchoredGeneral(cityId);
+    const anchored = getCityGuards(cityId)[0];
     const skill = resolveGeneralStrategicSkillForEffect(anchored?.generalId, expectedEffect);
     if (!skill) return false;
     if (strategicFxShownOnce.has(`${contextArmy.id}|${skill.id}`)) return false;
@@ -1316,7 +1316,7 @@ export function emitFollowedHomeCityStrategicMapFx(
     if (army.id !== getFollowedArmyId()) return false;
     const homeId = army.homeCityId ?? army.getSourceCityId();
     if (homeId !== cityId) return false;
-    const anchored = getCityAnchoredGeneral(cityId);
+    const anchored = getCityGuards(cityId)[0];
     const skill = resolveGeneralStrategicSkillForEffect(anchored?.generalId, expectedEffect);
     if (!skill) return false;
     const color = getStrategicPulseColor(skill.id);
@@ -1335,7 +1335,7 @@ export function emitFollowedSiegeCityStrategicMapFx(
     style: 'pulse' | 'float' = 'pulse',
 ): boolean {
     if (army.id !== getFollowedArmyId()) return false;
-    const anchored = getCityAnchoredGeneral(cityId);
+    const anchored = getCityGuards(cityId)[0];
     const skill = resolveGeneralStrategicSkillForEffect(anchored?.generalId, expectedEffect);
     if (!skill) return false;
     const color = getStrategicPulseColor(skill.id);

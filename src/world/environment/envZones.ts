@@ -88,6 +88,7 @@ function classify(lat: number, lng: number): EnvZone {
         if (lng >= 129.7 && lat >= 30) return k.startsWith('Cf') ? 'EAS' : 'NCP';   // 日本列岛
         if (lat < 32.5) return 'EAS';                                            // 秦岭—淮河以南
         if (lat >= 41 && k.startsWith('D') && lng >= 120) return 'NEB';
+        if (lat >= 42 && lng < 120) return 'STP';                                // 漠北、外贝加尔、坝上以北：草原与森林草原
         if (lng < 114 && lat >= 34 && lat < 40.5) return 'LOE';
         return 'NCP';
     }

@@ -1,5 +1,6 @@
 ﻿/**
- * 攻城战前 30 秒的攻城武器发放（13 战术层用；引擎八环不读这里）。
+ * 攻城武器配置（13 战术层用；引擎八环不读这里）。每支军团配 9 件；士兵到城门前按这张表变出来，场上最多 9 件，
+ * 见 Scene13WarLayer.convertSiegeEngines。
  *
  * 🔴 [2026-09-18 主人定死 · 全军团攻城武器终极铁律]
  * 1. 全军团：16 母体 × 4 时代 + 62 二级文明各时代 + 三级 11 支。
@@ -115,7 +116,7 @@ const BASE_16_MAP: Record<string, string> = {
     GERMANIC: 'GERMANIC', FRANKS: 'GERMANIC', GOTHS: 'GERMANIC', CELTS: 'GERMANIC', VIKINGS: 'GERMANIC', TEUTONS: 'GERMANIC',
     BRITONS: 'GERMANIC', BURGUNDIANS: 'GERMANIC', GERMANIC_FEUDAL: 'GERMANIC', GERMANIC_CASTLE: 'GERMANIC', GERMANIC_IMPERIAL: 'GERMANIC',
     PURU: 'PURU', TIBET: 'PURU', TIBET_CASTLE: 'PURU', TIBET_IMPERIAL: 'PURU',
-    ORIE: 'ORIE', ORIE_ANTIQUITY: 'ORIE', WEST_ASIA: 'ORIE', WEST_ASIA_ANTIQUITY: 'ORIE', WEST_ASIA_CASTLE: 'ORIE',
+    ORIE: 'ORIE', EGYPT: 'ORIE', BABYLON: 'ORIE', ORIE_ANTIQUITY: 'ORIE', WEST_ASIA: 'ORIE', WEST_ASIA_ANTIQUITY: 'ORIE', WEST_ASIA_CASTLE: 'ORIE',
     BERBER: 'AFRICA', TANGUT: 'ORIE',
     LATIN: 'LATIN', ROMA: 'LATIN', ITALIANS: 'LATIN', SPANISH: 'LATIN', PORTUGUESE: 'LATIN', SICILIANS: 'LATIN',
     LATIN_FEUDAL: 'LATIN', LATIN_CASTLE: 'LATIN', LATIN_IMPERIAL: 'LATIN',
@@ -727,6 +728,14 @@ export const LEGION_78_SIEGE_MAP: Record<string, { age: SiegeAge; weapons: strin
         weapons: ['capped_ram', 'capped_ram', 'capped_ram', 'onager', 'onager', 'scorpion', 'scorpion', 'siege_tower', 'siege_tower'],
     },
     '古典时代近东军团': {
+        age: 'antiquity',
+        weapons: ['antiquity_siege_ram', 'antiquity_siege_ram', 'antiquity_siege_ram', 'antiquity_siege_onager', 'antiquity_siege_onager', 'antiquity_scorpion', 'antiquity_scorpion', 'antiquity_siege_tower', 'antiquity_siege_tower'],
+    },
+    '古典时代埃及军团': {
+        age: 'antiquity',
+        weapons: ['antiquity_siege_ram', 'antiquity_siege_ram', 'antiquity_siege_ram', 'antiquity_siege_onager', 'antiquity_siege_onager', 'antiquity_scorpion', 'antiquity_scorpion', 'antiquity_siege_tower', 'antiquity_siege_tower'],
+    },
+    '古典时代巴比伦军团': {
         age: 'antiquity',
         weapons: ['antiquity_siege_ram', 'antiquity_siege_ram', 'antiquity_siege_ram', 'antiquity_siege_onager', 'antiquity_siege_onager', 'antiquity_scorpion', 'antiquity_scorpion', 'antiquity_siege_tower', 'antiquity_siege_tower'],
     },

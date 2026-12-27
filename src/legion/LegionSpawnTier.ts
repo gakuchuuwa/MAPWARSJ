@@ -4,6 +4,7 @@ import {
     isCityGeneralEliteAnchor,
 } from '../data/ExpeditionLegions';
 import { getCityAnchoredGeneral, getCityAnchoredGenerals, getCityAnchoredGeneralsFast } from '../data/CityGeneralBridge';
+import { isMeleeStationing, type FactionGeneral } from '../data/FactionGenerals';
 import { isGeneralOnStage } from '../data/generalOnStage';
 import { shouldGeneralWaitInCityForFirstBattle } from '../data/GeneralFirstBattles';
 import { getGeneralProfile } from '../data/general-skills/profiles';
@@ -28,7 +29,7 @@ export function setActiveLegionGeneralIdsProvider(provider: () => ReadonlySet<st
     _activeGeneralIdsProvider = provider;
 }
 
-function getActiveLegionGeneralIds(): ReadonlySet<string> {
+export function getActiveLegionGeneralIds(): ReadonlySet<string> {
     return _activeGeneralIdsProvider ? _activeGeneralIdsProvider() : new Set<string>();
 }
 
@@ -111,13 +112,24 @@ export function noteCitySpawnTierFromLegion(
     if (army.isElite) tierState.spawnEliteUsed = true;
 }
 
+/** 谁当主将：乱斗在能出征的名将里随机一位（2026-12-27 主人令「主将为名将随机」），没有名将就在能出征的人里随机；其余模式名将在前 */
+function pickSpawnLead(cityId: string | null | undefined, excludedIds: ReadonlySet<string>): FactionGeneral | null {
+    if (isMeleeStationing()) {
+        const free = getCityAnchoredGenerals(cityId).filter((g) => !excludedIds.has(g.generalId) && isGeneralOnStage(g.generalId));
+        const famous = free.filter((g) => getGeneralProfile(g.generalId)?.tier === 'famous');
+        const pool = famous.length ? famous : free;
+        if (pool.length) return pool[Math.floor(Math.random() * pool.length)];
+    }
+    return getCityAnchoredGeneral(cityId, excludedIds);
+}
+
 /** 挂据点锚定将领（一个据点多武将时取尚未带兵在外的在场武将）。 */
 export function attachFactionGeneralToArmy(army: Army): boolean {
     if (army.generalId) return false;
     const cityId = army.homeCityId ?? army.getSourceCityId();
     if (!isCityGeneralEliteAnchor(cityId)) return false;
     const excludedIds = getExcludedGeneralIdsForSpawn(cityId);
-    const general = getCityAnchoredGeneral(cityId, excludedIds);
+    const general = pickSpawnLead(cityId, excludedIds);
     if (!general || !isGeneralOnStage(general.generalId) || excludedIds.has(general.generalId)) return false;
     army.generalId = general.generalId;
     army.portraitPath = general.portrait;

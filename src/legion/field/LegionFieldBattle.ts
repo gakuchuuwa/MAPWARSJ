@@ -20,7 +20,7 @@ import {
 } from '../LegionAnnihilationFeed';
 import { markCityGeneralDefeatedInField, FIELD_YIELD_GAME_MODES } from '../FieldDefeatRecord';
 import { isEligibleReinforcement } from '../combat/BattleReinforcementPoll';
-import { getCityGeneralsRaw } from '../../data/FactionGenerals';
+import { isGeneralAnchoredAtCity } from '../../data/CityGeneralBridge';
 import { getGameMode } from '../../data/generalOnStage';
 import type { CityManager } from '../../world/CityManager';
 import type { SpatialRegistry } from '../../world/SpatialRegistry';
@@ -382,9 +382,8 @@ function startFieldBattleBetween(
                 const generalId = defeated.generalId;
                 if (!generalId) continue;
                 const cityId = defeated.homeCityId ?? defeated.getSourceCityId();
-                // 直接用「武将条目的 cityId」判锚定（不经过乱斗的城主同势力过滤 + 只留一位），
-                // 军团外出期间城被第三方占了也不会漏记。
-                if (!cityId || !getCityGeneralsRaw(cityId).some((g) => g.generalId === generalId)) continue;
+                // 按武将的驻地判（乱斗看现驻地，其余看他自己挂的据点）；败将正在歇着也照样算这座城的
+                if (!cityId || !isGeneralAnchoredAtCity(cityId, generalId)) continue;
                 markCityGeneralDefeatedInField(cityId, winnerFactionId);
             }
         }

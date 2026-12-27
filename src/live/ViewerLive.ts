@@ -174,8 +174,8 @@ export const BET_START_CHIPS = 3;
  */
 export const TOKEN_CAP = 10;
 const TOKEN_PRESENCE_MS = 10 * 60_000;
-/** 每人每场最多出几队。🔴 [2026-12-24 主人「比的就是观众多了支持谁」] 两边各收多少队不设上限，只管一个人别顶一群人 */
-const TROOPS_PER_VIEWER = 3;
+/** 每人每场最多出几队（2026-12-27 主人令「改为10队」）。🔴 [2026-12-24 主人「比的就是观众多了支持谁」] 两边各收多少队不设上限，只管一个人别顶一群人 */
+const TROOPS_PER_VIEWER = 10;
 export const BET_SIDE_NAMES: Readonly<Record<BetSide, string>> = { att: '乱入者', def: '维序者', draw: '平局' };
 /** 快速对决开战后最多再押多少秒（战斗计时含开场 9 秒列阵）；有人阵亡就提前截止 */
 export const DUEL_BET_CLOSE_SEC = 30;
@@ -1274,7 +1274,7 @@ export class ViewerLive {
         return out.slice(0, 8).map((t, i) => ({ ...t, index: i + 1 }));
     }
 
-    /** 一个 67 文化的地质心（该文化全部据点的经纬度均值）——「相近文化」按它排距离 */
+    /** 一个 69 文化的地质心（该文化全部据点的经纬度均值）——「相近文化」按它排距离 */
     private cultureCentroidCache = new Map<string, { lat: number; lng: number } | null>();
     private cultureCentroid(culture: string): { lat: number; lng: number } | null {
         const cached = this.cultureCentroidCache.get(culture);

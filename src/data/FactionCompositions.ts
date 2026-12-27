@@ -238,11 +238,11 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
     legionType: "region",
 },   // 科特王国
 "gu_aiji": {
-    legionName: "古典时代近东军团",
+    legionName: "古典时代埃及军团",
     legionType: "region",
 },   // 古埃及
 "aiji_guwangguo": {
-    legionName: "古典时代近东军团",
+    legionName: "古典时代埃及军团",
     legionType: "region",
 },   // 埃及古王国
 "buyid": {
@@ -1084,7 +1084,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "yashu": {
-        legionName: "古典时代近东军团",
+        legionName: "古典时代巴比伦军团",
         legionType: "sub",
     },
     "adiyabeina": {
@@ -2308,11 +2308,11 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "aiji": {
-        legionName: "古典时代近东军团",
+        legionName: "古典时代埃及军团",
         legionType: "sub",
     },
     "jialedi": {
-        legionName: "古典时代近东军团",
+        legionName: "古典时代巴比伦军团",
         legionType: "sub",
     },
     "paermila": {
@@ -2320,7 +2320,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "xikesuosi": {
-        legionName: "古典时代近东军团",
+        legionName: "古典时代埃及军团",
         legionType: "sub",
     },
     "safawei_d": {
@@ -2328,7 +2328,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "sumeier": {
-        legionName: "古典时代近东军团",
+        legionName: "古典时代巴比伦军团",
         legionType: "sub",
     },
     "ailan": {
@@ -2397,7 +2397,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "wuer": {
-        legionName: "古典时代近东军团",
+        legionName: "古典时代巴比伦军团",
         legionType: "sub",
     },
     "muwaxide": {
@@ -2995,7 +2995,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "mari_ancient": {
-        legionName: "古典时代近东军团",
+        legionName: "古典时代巴比伦军团",
         legionType: "sub",
     },
     "handong": {
@@ -3016,7 +3016,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
     },
     // 🔴 [2026-11-11 GG第五轮] 新建政权的军团兜底（按主将「势力时代 × 据点文化」实际军团名对齐）
     "jiaxite": {
-        legionName: "古典时代近东军团",
+        legionName: "古典时代巴比伦军团",
         legionType: "sub",
     },
     "wu_han": {

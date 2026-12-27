@@ -59,7 +59,7 @@
    - **同一武将连战**：军团自上一战场续行（🔴 **严禁断开同将续行**，不因年份差或回朝解散脱队，详见 `docs/02-design/systems/玩家跟随军团与同将续行-单一口径-2026-11-26.md`）。
 2. **自由寻将（认人不认城）**：
    - 非编年史自由寻将时，目标武将若已率军在外，玩家直接追击该军团的落脚目标城（`PlayerHero.travelToArmy`），追上后触发野外会面直接入伍（`joinMarchingArmy`）。
-   - 面板「📍 就近寻将」开关默认关闭（同档优先集合内均匀随机，开启则取最近）。
+   - 🔴 选人先后：乱斗（2026-12-27 主人令）＝69 个文化轮换，看势力自己的文化 → 没跟过的军团 → 名将里随机一位，没有名将才在普将里随机；军团都跟过了从头再来，不要求每家势力都跟。每局第一站＝出生地：随机一个文化里的一家，玩家出生在它首都城外（`meleeBirthCityId`）。代码 `PlayerQuestSystem.pickMeleeTarget`、`MeleeFactionPick.ts`，整套玩法见 `docs/02-design/乱斗模式方案-2026-12-27.md`。其余模式＝69 类建筑风格轮换 → 名将优先、没去过的优先、最近五座随机，代码 `pickAutoCity`。
 3. **告辞＝换下一位武将接任务（`AGENTS.md §二.6`）**：
    - 点击「告辞」（含兵马不足五千时的告辞）统一调用 `PlayerQuestSystem.leaveAndFindNextGeneral(city, generalId)`：将该武将记入 `declinedGenerals` 并**立即**前往下一位在场武将。
    - `declinedGenerals` 在接下任何任务、切模式 / 关自动、读档时清空。

@@ -796,7 +796,7 @@ const FRESH_WATER_BY_STYLE: Readonly<Record<string, string>> = {
     CENTRAL: 'wt_yellow', WEI: 'wt_yellow', XIANBEI: 'wt_yellow', HEXI: 'wt_yellow',
     JIANGNAN: 'wt_green', BASHU: 'wt_green', KOREA: 'wt_green', JAPAN: 'wt_green',
     INDIA: 'wt_brown', PURU: 'wt_brown', BENGALIS: 'wt_brown', MUGHAL: 'wt_brown',
-    BURMESE: 'wt_brown', KHMER: 'wt_brown', VIETNAMESE: 'wt_brown', ORIE: 'wt_brown',
+    BURMESE: 'wt_brown', KHMER: 'wt_brown', VIETNAMESE: 'wt_brown', ORIE: 'wt_brown', EGYPT: 'wt_brown', BABYLON: 'wt_brown',
     AFRICA: 'wt_brown', ETHIOPIANS: 'wt_brown', TUPI: 'wt_brown',
 };
 

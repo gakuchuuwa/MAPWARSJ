@@ -700,7 +700,10 @@ export function tickGameAppFrame(app: GameApp, timestamp: number): void {
                         app.cameraFollowUI.tickFollowCamera(
                         (id) => resolveFollowTarget(app, id),
                         (pos) => {
-                            const target = L.latLng(pos.lat, pos.lng);
+                            // 攻城、接战时军团会走近城墙或对手，镜头跟着画面上的军团，高缩放级别下才不会走出画面
+                            const drawnId = app.playerHero?.id === followedId ? app.playerHero.getHostLegionId() : followedId;
+                            const at = (drawnId ? getGlobalUnitRenderer()?.getFollowPosition(drawnId, pos) : null) ?? pos;
+                            const target = L.latLng(at.lat, at.lng);
                             const currentZoom = lMap.getZoom();
                             const center = lMap.getCenter();
                             const dist = center.distanceTo(target);

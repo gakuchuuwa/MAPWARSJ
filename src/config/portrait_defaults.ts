@@ -2,9 +2,9 @@
  * 战斗 UI 立绘 — 主人定（2026-11-20）两步制
  *
  * 1. 武将专图（FactionGenerals.portrait）—— 清单里有该文件就用
- * 2. 找不到 → 从该武将/势力所属 **67 文化夹**随机一张（同一 generalId 定死）
+ * 2. 找不到 → 从该武将/势力所属 **69 文化夹**随机一张（同一 generalId 定死）
  *
- * 无武将据点守军：按据点 buildingStyle 对应的 67 文化夹随机。
+ * 无武将据点守军：按据点 buildingStyle 对应的 69 文化夹随机。
  * 禁止：政权专夹优先、14 区池、panjun/中原 baodi 多层回落。
  */
 import type { IBattleUnit } from '../core/CombatSystem';
@@ -16,6 +16,7 @@ import {
 } from '../systems/CultureRegion';
 import { CULTURE_62_GROUPS, LAYER3_CUSTOM_GROUPS, toCulture66 } from '../systems/CultureHierarchy';
 import { getFactionCultureAt } from '../data/FactionCulture';
+import { GENERAL_CULTURE } from '../data/GeneralCulture';
 import { getCityRegion, REGION_ORDER, type RegionType } from '../systems/RegionSystem';
 import _allPortraitPaths from 'virtual:portrait-manifest';
 
@@ -53,8 +54,8 @@ export function normalizePortraitWebPath(url: string): string {
     }
 }
 
-// ── 67 文化立绘夹（62 二级 + 5 三级；夹名＝文化键，与 public/assets/{key}/ 一一对应）──
-/** 67 文化键（62 二级 + 5 三级；顺序同 CultureHierarchy） */
+// ── 69 文化立绘夹（62 二级 + 7 三级；夹名＝文化键，与 public/assets/{key}/ 一一对应）──
+/** 69 文化键（62 二级 + 7 三级；顺序同 CultureHierarchy） */
 export const CULTURE66_KEYS: readonly string[] = (() => {
     const keys = [
         ...CULTURE_62_GROUPS.flatMap((g) => g.branches.map((b) => b.key)),
@@ -63,7 +64,7 @@ export const CULTURE66_KEYS: readonly string[] = (() => {
     return [...new Set(keys)];
 })();
 
-/** 67 文化 → 该文化唯一物理立绘夹 `/assets/{CULTURE66}/` 的 PNG 清单；湖广复用江南池。 */
+/** 69 文化 → 该文化唯一物理立绘夹 `/assets/{CULTURE66}/` 的 PNG 清单；湖广复用江南池。 */
 export const CULTURE66_PORTRAIT_POOLS: Record<string, string[]> = Object.fromEntries(
     CULTURE66_KEYS.map((key) => [
         key,
@@ -77,6 +78,14 @@ if ((CULTURE66_PORTRAIT_POOLS.HUGUANG?.length ?? 0) === 0) {
     CULTURE66_PORTRAIT_POOLS.HUGUANG = CULTURE66_PORTRAIT_POOLS.JIANGNAN;
 }
 
+// 埃及、巴比伦（2026-12-27 新增）的专图仍放在 /assets/ORIE/；自己的夹为空时，从里面挑属于本文化武将的
+for (const key of ['EGYPT', 'BABYLON']) {
+    if (CULTURE66_PORTRAIT_POOLS[key]?.length) continue;
+    CULTURE66_PORTRAIT_POOLS[key] = CULTURE66_PORTRAIT_POOLS.ORIE.filter(
+        (p) => GENERAL_CULTURE[p.slice(p.lastIndexOf('/') + 1).replace(/\.\w+$/, '')] === key,
+    );
+}
+
 // Windows 大小写不敏感：统一转小写存储，查找时也转小写
 const KNOWN_PORTRAIT_PATHS = new Set(
     _allPortraitPaths
@@ -88,7 +97,7 @@ const KNOWN_PORTRAIT_PATHS = new Set(
     const total = _allPortraitPaths.length;
     const sampleKey = CULTURE66_KEYS[0];
     const sampleSize = CULTURE66_PORTRAIT_POOLS[sampleKey]?.length ?? 0;
-    console.log('[Portrait] 清单扫描: ' + total + ' 张 | 67文化键: ' + CULTURE66_KEYS.length + ' | 样本 ' + sampleKey + ': ' + sampleSize);
+    console.log('[Portrait] 清单扫描: ' + total + ' 张 | 69文化键: ' + CULTURE66_KEYS.length + ' | 样本 ' + sampleKey + ': ' + sampleSize);
 }
 
 const _factionCultureRegionCache = new Map<string, RegionType | undefined>();
@@ -122,7 +131,7 @@ export function getFactionCultureRegion(factionId: string): RegionType | undefin
 /** 无专图武将的回落立绘：generalId → 首次定下的那张 */
 const _generalFallbackPortraits = new Map<string, string>();
 
-/** 67 文化夹：势力文化优先，否则据点 buildingStyle */
+/** 69 文化夹：势力文化优先，否则据点 buildingStyle */
 function getCulture67Pool(factionId?: string | null, cityId?: string | null): string[] | undefined {
     if (factionId) {
         const fc = getFactionCultureAt(factionId, undefined);
@@ -138,7 +147,7 @@ function getCulture67Pool(factionId?: string | null, cityId?: string | null): st
     return undefined;
 }
 
-/** 从 67 文化夹取一张；有 stableKey 则同人同图 */
+/** 从 69 文化夹取一张；有 stableKey 则同人同图 */
 function pickCulture67Path(
     factionId: string | null | undefined,
     exclude?: string,
@@ -153,7 +162,7 @@ function pickCulture67Path(
 /**
  * 武将立绘两步制：
  * 1) 专图在清单里 → 用专图
- * 2) 否则 → 67 文化夹随机（按 generalId 定死）
+ * 2) 否则 → 69 文化夹随机（按 generalId 定死）
  */
 export function resolveGeneralPortraitPath(
     dedicatedPath: string | undefined,
@@ -235,7 +244,7 @@ export function portraitUrlsEqual(a: string, b: string): boolean {
     return !!aName && aName === bName;
 }
 
-/** 无武将据点守军：据点 67 文化夹随机 */
+/** 无武将据点守军：据点 69 文化夹随机 */
 export function getCityCulturePortraitPath(
     city: { id?: string; buildingStyle?: string; region?: string } | null | undefined,
     options?: { exclude?: string },
@@ -246,7 +255,7 @@ export function getCityCulturePortraitPath(
     return pickExisting(pool, options?.exclude);
 }
 
-/** 势力 → 67 文化夹随机一张 */
+/** 势力 → 69 文化夹随机一张 */
 export function getRandomRegionPortraitPath(
     _region: RegionType = 'CENTRAL',
     options?: { factionId?: string; exclude?: string },
@@ -272,7 +281,7 @@ export function unregisterPortraitPathRuntime(path: string): void {
     if (normalized) KNOWN_PORTRAIT_PATHS.delete(normalized);
 }
 
-/** 专图（清单有）→ 否则 67 文化夹 */
+/** 专图（清单有）→ 否则 69 文化夹 */
 export function resolvePortraitAssetPath(
     requested: string | undefined,
     options?: {

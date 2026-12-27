@@ -246,7 +246,7 @@ export class CityAssetManager {
         'jilimi': '吉里',
 'luchuan': '麓川',
 'xihai_d': '吐谷',
-'guiyi': '归义',
+'guiyi': '唐',
         'joseon': '朝鲜',
         'siam': '暹罗',
 'chenla': '真腊',

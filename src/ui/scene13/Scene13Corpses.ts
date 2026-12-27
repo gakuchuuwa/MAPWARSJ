@@ -11,6 +11,7 @@ import { FLEE_SPD, UNIT_PX } from './Scene13CombatMath';
 import { Scene13GroundLayerGL, TAC_MAP_HALF_H, TAC_MAP_HALF_W, TAC_TILE_H, TAC_TILE_W } from './Scene13GroundLayerGL';
 import { DEATH_ANIM, SUICIDE_TYPES } from './Scene13ProjectilesAndFx';
 import { countsAsTroop, fewLeft } from './Scene13Finale';
+import { siegeCrewSlotPos, siegeCrewSpec } from './Scene13SiegeCrew';
 import type { WarCorpse, WarMan } from './Scene13Types';
 
 /** 每帧最多放到地面的尸体数（见 stepCorpses）：【败】一次几百具时分摊到后续几帧 */
@@ -56,6 +57,21 @@ export function pushCorpse(this: Scene13WarLayer, m: WarMan): void {
     // 🔴 [2026-09-15 主人定] 攻城武器阵亡不能逃跑，只能留下尸体（残骸），永不进 fleers 通道。
     if (m.siegeW || isSiegeMachine) {
         this.corpses.push({ x: m.x, y: m.y, f: m.f, key: m.key, dir: Math.floor(Math.random() * 8), t: 0 });
+        const crewSpec = this.battleLook ? siegeCrewSpec(m.key) : null;
+        if (crewSpec) {
+            const crewKey = this.siegeCrewKeyFor(m.f);
+            const p0 = siegeCrewSlotPos(m.x, m.y, m.dir, crewSpec, 0);
+            const p1 = siegeCrewSlotPos(m.x, m.y, m.dir, crewSpec, 1);
+            this.corpses.push({ x: p0.x, y: p0.y, f: m.f, key: crewKey, dir: Math.floor(Math.random() * 8), t: 0 });
+            const ang = Math.random() * Math.PI * 2;
+            const spd = FLEE_SPD * 0.92;
+            this.fleers.push({
+                x: p1.x, y: p1.y, f: m.f, key: crewKey,
+                dir: this.dir8(Math.cos(ang), Math.sin(ang)),
+                ph: Math.random() * 8, t: 0,
+                vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+            });
+        }
         return;
     }
     // 🔴 [2026-10-27 主人令「败战计改为全为尸体」] 被「败」计折损的兵一律留尸体，不参加一比一
@@ -128,6 +144,7 @@ function getRiverCorpseFlow(this: Scene13WarLayer, ground: Scene13GroundLayerGL)
  */
 export function stepCorpses(this: Scene13WarLayer, dt: number): void {
     this.corpseGround.step(dt);
+    this.scarGround.step(dt);
     let baked = 0;
     let drifting = 0;
     const gl = this.groundLayerGL;

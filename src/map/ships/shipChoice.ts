@@ -7,6 +7,7 @@ import { SHIPS } from '../../naval/ships/types.mjs';
 import { TRADERS } from '../../naval/ships/traders.mjs';
 import { FACTION_COMPOSITIONS } from '../../data/FactionCompositions';
 import { getCultureLegionName, getLegionNameOfGeneral } from '../../types/CultureFormations';
+import { getGameMode } from '../../data/generalOnStage';
 import type { RegionType } from '../../systems/RegionSystem';
 
 export interface FleetShips { legion: string; flag: string; front: string; main: string; back: string }
@@ -35,7 +36,7 @@ export function shipMeters(ship: string): number { return (SHIPS[ship] ?? TRADER
 const AMERICAS = new Set(['AMERICA', 'MAYANS', 'MESO']), ANDES = new Set(['ANDE', 'INCA', 'MUISCA']);
 const CHINA_SEA = new Set(['CENTRAL', 'WEI', 'JIANGNAN', 'HUGUANG', 'BASHU', 'TIBET', 'NORTHEAST', 'KOREA', 'JAPAN', 'VIETNAMESE', 'MONGOL', 'XIANBEI', 'HEXI', 'ASIA', 'CEAS']);
 const SOUTH_SEA = new Set(['KHMER', 'BURMESE', 'MALAY', 'SEAS']);
-const INDIAN_OCEAN = new Set(['INDIA', 'PURU', 'BENGALIS', 'GURJARAS', 'MUGHAL', 'ETHIOPIANS', 'ORIE', 'WEST_ASIA', 'PERSIAN', 'SASANIAN', 'INDI', 'AFRICA', 'AFRI']);
+const INDIAN_OCEAN = new Set(['INDIA', 'PURU', 'BENGALIS', 'GURJARAS', 'MUGHAL', 'ETHIOPIANS', 'ORIE', 'BABYLON', 'WEST_ASIA', 'PERSIAN', 'SASANIAN', 'INDI', 'AFRICA', 'AFRI']);
 const NORTH_SEA = new Set(['FRANKS', 'BURGUNDIANS', 'GERMANIC', 'TEUTONS', 'SAXONS', 'BRITONS', 'CELTS', 'DANES', 'VIKINGS', 'VARANGIANS', 'GOTHS', 'SLAVIC', 'POLES', 'LITHUANIANS', 'BOHEMIANS', 'WEST', 'SLAV']);
 /** 按年份取：第一个「到这年为止」盖得住的 */
 const until = (year: number, ...q: [number, string][]) => q.find(([y]) => year <= y)?.[1] ?? q[q.length - 1][1];
@@ -72,8 +73,14 @@ function liveryLegion(style: string, year: number): string {
     }
     return hit;
 }
-/** 战略地图当前年份 */
-export function mapYear(): number { const y = (window as unknown as { game?: { timeSystem?: { getYear?: () => number } } }).game?.timeSystem?.getYear?.(); return typeof y === 'number' && Number.isFinite(y) ? y : 1; }
+/** 乱斗不限年代：四个时代各取一年，古今船型同场 */
+const MELEE_YEARS = [100, 800, 1300, 1650];
+/** 取船型用的年份：历史模式＝当前年份；乱斗＝按 pick（0–1）从四个时代里挑一个 */
+export function mapYear(pick: number): number {
+    if (getGameMode() === 'melee') return MELEE_YEARS[Math.min(MELEE_YEARS.length - 1, Math.floor(pick * MELEE_YEARS.length))];
+    const y = (window as unknown as { game?: { timeSystem?: { getYear?: () => number } } }).game?.timeSystem?.getYear?.();
+    return typeof y === 'number' && Number.isFinite(y) ? y : 1;
+}
 
 /** 旧战船编号 → 自己做的船型。玩家独行时挑的船、个别认不出军团的船队用 */
 const DE_SHIP: Record<string, string> = {

@@ -149,7 +149,7 @@ export function factionlessAppearancePriority(unitKey: string): number {
  *  🔴 [2026-09-07 主人定「玩家是骑兵和步兵，还是船，在地图上的移动速度要区分」]
  *     骑兵走 CAVALRY（平原 2.0 / 山地 0.9），步兵与远程走 INFANTRY（平原 1.4 / 山地 1.1，山地之王）。
  *     船不在这里：上船后全军统一 SEA_SPEED_MULTIPLIER=1.2，兵种加成失效（既有规则，别在这补）。
- *     这三档乘在 PLAYER_HERO_SPEED_MULT 之上 → 2026-09-24 起（倍率 1.0）民兵约 1.4、乱入者约 2.0、海上约 1.2。 */
+ *     注意：战略地图行军不用这个函数，玩家恒按普通骑兵 CAVALRY 走（见 PlayerHero.syncMoveProfile）。 */
 export function moveClassForHeroKey(heroKey: string): 'CAVALRY' | 'INFANTRY' | 'ELEPHANT' {
     // 象兵单列：MOVEMENT_MATRIX 里 ELEPHANT 是平原 1.2 / 山地 0.7（战略机动笨重），
     // 光看 cls 会把战象当步兵（cls='melee'）、把象弓骑当远程，速度全给高了。
@@ -159,22 +159,14 @@ export function moveClassForHeroKey(heroKey: string): 'CAVALRY' | 'INFANTRY' | '
 // 🔴 [2026-11-07 主人定「用乱入者VS维序者」] 玩家默认称呼改为「乱入者」，战术模式敌方对峙代表为「维序者」
 export const PLAYER_HERO_NAME = '乱入者';
 export const ORDER_KEEPER_NAME = '维序者';
-/** 历史模式人物与开局镜头共用长安据点。 */
+/** 历史模式人物与开局镜头共用长安据点；乱斗的出生地每局抽，见 meleeBirthCityId。 */
 export const PLAYER_START_CITY_ID = 'city_changan';
 
 /** 零偏移，直接落在据点路网节点上。 */
 export const PLAYER_START_OFFSET = { lat: 0, lng: 0 };
 
-/** 单骑行军速度倍率（相对军团统一行军速度） */
-export const PLAYER_HERO_SPEED_MULT = 1.0;   // 🔴 [2026-09-24 主人「先1.0吧。试试看，如果不行，再查镜头跟随，并恢复」] 1.5 → 1.0（单骑行军眼晕）；不行就恢复 1.5
-/**
- * 🔴 [2026-11-24 主人「先试两倍」] 历史模式换将后，玩家单骑追新军团时的移速倍率（只在陆上、未入伍时生效，入伍即恢复）。
- * 陆上逐个吃路点、到点吸附，速度再快也不会抄近路离开道路；海上有转弯半径，故海上不加速。
- */
-// 2026-11-24 同日退回 1.0：09-24 实测单骑本来就是军团中位速度的约 4 倍（倍率 1.5 时，主人已觉眼晕才降到 1.0），
-// 再翻倍会比当时更快；「追不上」是 CC 只按移速表估算得出的，没算军团实际更慢，前提不成立。要再试只改这个数。
-// 2026-11-24 主人「1.5呢」：改试 1.5（单骑合计＝9 月眼晕前的 1.5 速度；只在陆上追新军团时生效）。
-export const PLAYER_CHASE_SPEED_MULT = 1.5;
+/** 单骑行军速度倍率（相对军团统一行军速度）：固定 1，玩家按普通骑兵速度走，不设加成减成（2026-12-27 主人令） */
+export const PLAYER_HERO_SPEED_MULT = 1.0;
 /** 玩家自带精锐编队的兵力（探马及以上，选了精锐才带） */
 export const PLAYER_ELITE_SQUAD_TROOPS = 1500;
 /** 历史任务目标搜索：沿路网最多几跳 */
@@ -200,31 +192,5 @@ export const PLAYER_CITY_ARRIVE_DIST = 0.06;
  */
 export const PLAYER_DEFEAT_HOLD_MS = 9000;
 
-/**
- * 🔴 [2026-09-11 主人定]「调整下玩家移动速度，平地慢一小点，山地快一小点。」
- *
- * 这两个系数**只乘在玩家身上**，乘在 MOVEMENT_MATRIX 查出来的地形倍率上（见 PlayerHero 设置处）。
- * 为什么不直接改 MOVEMENT_MATRIX：那张表是**全体军团共用**的，改 CAVALRY 那一行
- * 等于把全世界骑兵军团的战略机动一起改了 —— 主人要的是玩家一个人。
- *
- * 为什么做成系数而不是写死「平原 1.8 / 山地 1.05」：玩家的行军大类会随身上兵模变
- * （骑兵 2.0/0.9、步兵 1.4/1.1、象兵 1.2/0.7，见 moveClassForHeroKey），
- * 写死数值等于把凑到的兵模差别抹平；系数则让「平地略慢、山地略快」这条对每种形象一致成立。
- *
- * ⚠️ 幅度 0.90 / 1.15 是我按「一小点」定的，主人没给具体数字 —— 嫌不够/过头直接调这两行。
- *    当前玩家是古典斥候骑兵：平原 2.0 → 1.80，山地 0.90 → 1.035（两者都还要再乘
- *    PLAYER_HERO_SPEED_MULT，2026-09-24 起 = 1.0）。海上不受影响：上船走 SEA_SPEED_MULTIPLIER，兵种/地形加成整个失效。
- */
-// 🔴 [2026-10-28 主人令「玩家在战略地图上移动，因为一直是骑兵，请改为匀速，不受山地平原限制」]
-export const PLAYER_PLAIN_SPEED_SCALE = 1.0;
-export const PLAYER_MOUNTAIN_SPEED_SCALE = 1.0;
-// 🔴 [2026-10-30 主人问「玩家在海上的航行速度可以增加吗」] 1.30 → 2.0：海上 1.2×2.0=2.4，略快于陆上骑兵 2.0（原 1.56 比陆上还慢）
-export const PLAYER_SEA_SPEED_SCALE = 2.0;
-/**
- * 🔴 [2026-11-09 主人令] 信风航段（马尼拉大帆船 阿卡普尔科 → 关岛）顺风加速。
- *    史料：西行乘东北信风日行约 150~180km，比同期其他远洋航线快一些但不是数倍 → 取 1.5（1.3~1.5 属史实范围）。
- *    只乘在海上那一项；到站即恢复。画面风纹与风声见 src/map/TradeWindEffect.ts。
- */
-export const PLAYER_TRADE_WIND_SEA_MULT = 1.5;
 /** 信风航段的起止据点 */
 export const TRADE_WIND_LEG = { from: 'city_acapulco', to: 'city_hagatna' } as const;

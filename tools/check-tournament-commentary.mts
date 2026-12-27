@@ -5,7 +5,7 @@
 import { prepareSpeechText } from '../src/audio/GeneralSpeechNames';
 import { FACTIONS } from '../src/data/factions';
 import { getFactionCultureAt } from '../src/data/FactionCulture';
-import { getGeneralEraYear } from '../src/data/FactionEra';
+import { getGeneralEra, getGeneralEraYear } from '../src/data/FactionEra';
 import { getFactionGeneralsResolved, getRawGeneralByGeneralId } from '../src/data/FactionGenerals';
 import { getGeneralCulture } from '../src/data/GeneralCulture';
 import { isFemaleGeneral } from '../src/data/GeneralFemale';
@@ -104,7 +104,7 @@ for (const [id, two] of Object.entries(TOURNAMENT_FACTION_HISTORY)) for (const h
 const histories = new Map(Object.entries(TOURNAMENT_FACTION_HISTORY).flatMap(([id, two]) => two.map(h => [`${facName.get(id)}，${h}。`, id] as const)));
 const isFamous = (id: string) => getGeneralProfile(id)?.tier === 'famous';
 const life = (id: string) => [getGeneralBirthYear(id)!, getGeneralDeathYear(id)!] as const;
-const drawCup = () => Tournament.draw(pools, isFamous, isFemaleGeneral, life);
+const drawCup = () => Tournament.draw(pools, isFamous, isFemaleGeneral, life, getGeneralEra);
 const reopen = (raw: string, from: FactionPool[]) => Tournament.restore(raw, from, isFamous, isFemaleGeneral, life);
 // 每场重选五将。5 人以上的势力：女将、名将、普将 1：2：2。
 // 2026-12-25 主人定：参赛的一律是势力，打满全届；不足五人的全员先上，每场从同文化另一家补满：3 找 2、2 找 3、1 找 4 以上、4 找 1，上阵最好就两家。
@@ -164,6 +164,25 @@ console.log(`不足五将的势力抽样：两家上阵 ${houses[2] ?? 0} 场，
     }
     if (!met) fail('四百届没有一场同文化对阵，没查到');
     console.log(`同文化对阵：每届约 ${(met / 400).toFixed(1)} 场，十将都不重样`);
+}
+// 2026-12-27 主人「改，按同时代排签位」：首轮基本同时代、武将多半同世，八强以前尽量同时代；胜负各半随机。
+{
+    const cups = 200, played = [0, 0, 0, 0, 0, 0], sameEra = [0, 0, 0, 0, 0, 0], sameLife = [0, 0, 0, 0, 0, 0];
+    const eraOf = (t: TournamentTeam) => { const e = ownOf(t).map(id => ['antiquity', 'feudal', 'castle', 'imperial'].indexOf(getGeneralEra(id)!)).sort(); return e[e.length >> 1]; };
+    for (let c = 0; c < cups; c++) {
+        const cup = drawCup();
+        while (!cup.champion) {
+            const { att, def } = cup.match(cup.played), r = Math.log2(64 / cup.round.size);
+            played[r]++;
+            if (eraOf(att) === eraOf(def)) sameEra[r]++;
+            if (ownOf(att).some(a => ownOf(def).some(b => !apart(a, b)))) sameLife[r]++;
+            cup.advance((Math.random() < 0.5 ? att : def).factionId, 1000);
+        }
+    }
+    const pct = (list: number[]) => list.map((n, r) => Math.round(100 * n / played[r]));
+    const era = pct(sameEra), lived = pct(sameLife);
+    if (era[0] < 90 || lived[0] < 80 || era[1] < 65 || era[2] < 65) fail(`签位没按同时代排好：同时代 ${era.join('/')}%，同世 ${lived.join('/')}%`);
+    console.log(`同时代对阵，首轮到决赛依次：${era.join('/')}%；双方武将同世：${lived.join('/')}%`);
 }
 // 2026-12-23 主人「确保，每个文明，势力，武将都有上场的机会」：连抽四千届，一个都不能漏。
 // 2026-12-26 主人「李唐，刘汉这些势力，没有出场过」「斯巴达，图皮这种，次次都在」：名将多的大势力要常见，名将少的不许届届都在。
@@ -859,7 +878,8 @@ for (let c = 0; c < cups; c++) {
                     const up = !frame.fallen[f].includes(team.generals[k].id);
                     if (up && !x.text.includes(team.generals[k].name)) fail(`阵亡句没说清眼下谁掌帅：${x.text}`);
                     if (!team.generals.some(g => frame.fallen[f].includes(g.id) && x.text.includes(g.name))) fail(`没阵亡却报阵亡：${x.text}`);
-                } else if (team.generals.some(g => frame.fallen[f].includes(g.id) && new RegExp(`(?:主将|(?<!曾)由|领兵者乃|且看|随|与)${g.name}(?:当阵|领兵|统军|杀敌|并肩|谁能)`).test(x.text))) fail(`已阵亡的武将还在领兵：${x.text}`);
+                } else if (team.generals.some(g => frame.fallen[f].includes(g.id) && !teams.some(t => t.name === g.name)   // 武将与势力同名（比安德拉泰），说的是势力
+                    && new RegExp(`(?:主将|(?<!曾)由|领兵者乃|且看|随|与)${g.name}(?:当阵|领兵|统军|杀敌|并肩|谁能)`).test(x.text))) fail(`已阵亡的武将还在领兵：${x.text}`);
                 if (/无将可换|全系/.test(x.text) && k < 4) fail(`前面的武将还掌着帅，却说无将可换：${x.text}`);
                 if (!frame.sentry[f] && x.text.startsWith(team.name) && x.text.includes('坐镇城中')) fail(`离城后仍报守城：${x.text}`);
                 if (team.generals.slice(0, k).some(g => x.text.startsWith(g.name + '，') || x.text.startsWith(`此役，${g.name}统率`)

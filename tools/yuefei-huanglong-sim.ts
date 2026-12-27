@@ -12,7 +12,7 @@
 import { GameConfig } from '../src/config/GameConfig';
 import { simulateOnce, type Terrain, type UnitSpec } from './combat-model';
 import { applyStrategicSustainAfterVictory } from './sim-strategic-sustain';
-import { getArmyMaxTroops, getCityMaxTroops } from './sim-troop-caps';
+import { getCityMaxTroops } from './sim-troop-caps';
 import { FACTION_GENERALS } from '../src/data/FactionGenerals';
 import { GENERAL_PROFILES } from '../src/data/GeneralSkills';
 import { CITIES_V2, type CityDataV2 } from '../src/data/cities_v2';
@@ -81,7 +81,7 @@ function buildYuefeiUnit(troops: number, firstSortie: boolean): UnitSpec {
     return {
         name: '岳飞·背嵬军',
         troops,
-        maxTroops: getArmyMaxTroops(cityRegion(startCity)),
+        maxTroops: troops,
         region: cityRegion(startCity),
         role: 'field',
         eliteTier: BEIWEI_ELITE_TIER,
@@ -185,8 +185,7 @@ function runOne(
     zhongyiOff: boolean,
 ): StepLog[] {
     let troops = initialTroops;
-    const startCity = cityById(START_CITY_ID);
-    const cap = getArmyMaxTroops(cityRegion(startCity));
+    const cap = initialTroops;
     const logs: StepLog[] = [];
 
     for (let i = 0; i < routeIds.length; i++) {

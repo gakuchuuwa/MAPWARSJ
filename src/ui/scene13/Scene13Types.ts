@@ -2,6 +2,8 @@ import type { BattleType } from '../../combat/CombatSystem';
 import type { CityType } from '../../types/core';
 import type { CalendarSeason4 } from '../../world/environment/seasonalGround';
 import type { Regroup } from './Scene13Regroup';
+import type { FlankRun } from './Scene13CavalryFlank';
+import type { LineupGeneral } from '../../legion/MeleeCorps';
 
 /** 攻城战守方城墙/城门：可攻击建筑目标（士兵能打、HP 归零即破，照 DE）。不进 WarMan 网格，独立维护。 */
 export interface WarBuilding {
@@ -92,7 +94,7 @@ export interface WarSpawn {
     pop: number;
     /** [2026-09-05 玩家] 出兵口序号（= 编队 id，玩家指挥按它认队） */
     lane: number;
-    /** [2026-09-05 玩家] 所在排：0 前 / 1 中 / 2 后；-1 = 玩家自带精锐（前排之前） */
+    /** [2026-09-05 玩家] 所在排：0 前 / 1 中 / 2 后；-1 = 方阵的主将队（前排之前） */
     row: number;
     /** 🔴 [2026-10-14 主人令「第一波直接在城外列阵出生」] 攻城战守方：本口在城外阵里的前后/左右偏移（相对城外阵基点，见 defOutsideBase） */
     outFwd?: number;
@@ -103,6 +105,8 @@ export interface WarSpawn {
     commander?: boolean;
     /** 晋级赛主将队是哪位武将的（武将 id）；出来的兵都带着它，见 WarMan.leads */
     leads?: string;
+    /** 本口的兵算哪支军团的战绩，见 LegionTally */
+    tally?: number;
     /** 🔴 [2026-12-21 主人令「第二批…第五批的出兵点，能顺时针倾斜角度吗」] 晋级赛后几批绕战场中心顺时针转过的本口基座与前进/横向轴；没有＝本方 spawnBases/advanceVec/sideVec（见 tournamentWaveTurn） */
     turn?: { base: { x: number; y: number }; fwd: { x: number; y: number }; side: { x: number; y: number } };
     /** 🔴 [2026-12-21 主人令「第五批出现在城中心…使用警戒模式」] 晋级赛第五批：在自家要塞城中心出兵，兵挂 guardPost.sentry（见 tournamentSentrySpot）  */
@@ -139,6 +143,8 @@ export interface WarMan {
     vt?: ViewerTroop;
     /** 晋级赛主将队的兵：跟的是哪位武将。这位武将的主将队全部战死才换将，见 Scene13WarLayer.tickTournamentCommand */
     leads?: string;
+    /** 斩获折损算哪支军团的，倒戈也不变；观众的兵、攻城器械没有，见 LegionTally */
+    tally?: number;
     /** 出生递增序号（终身不变）：渲染 z-order 排序的稳定 tiebreaker，防拥挤时 y 抖动导致重叠兵谁在上谁在下狂闪 */
     zid: number;
     x: number;
@@ -189,6 +195,8 @@ export interface WarMan {
     avoidT?: number;
     /** 远程兵挤不进去时的绕行：当前偏角（0＝没在绕，正负＝哪一边）、下次重算时刻、从何时绕起，见 Scene13WarLayer.rangedArcDir */
     arc?: { off: number; next: number; from: number };
+    /** 第二、三排近战骑兵绕到第一排边上：从何时绕起、何时绕完，见 Scene13CavalryFlank */
+    flk?: FlankRun;
     /** 野战涉水绕行：相对目标方向的偏转角（弧度）与下次重算倒计时（秒），见 Scene13WarLayer.wadeDir */
     wadeAng?: number;
     wadeT?: number;
@@ -300,7 +308,7 @@ export interface WarMan {
     rideRun?: number;
     /** 【骑射】跑不动（撞墙、被挤住）后原地站射的剩余秒数，到零再试着跑 */
     rideHoldT?: number;
-    /** 🔴 [2026-08-23 主人定] 攻城战专用攻城武器（spawnSiegeWeapons 生成）：开战即行动，
+    /** 🔴 [2026-08-23 主人定] 攻城武器（士兵在城门前变出，见 convertSiegeEngines）：
      *  不受「双方按兵不动」限制（见 holdSiege）；普通编制里的火箭车/投石车不算（无此标记）。 */
     siegeW?: boolean;
     /** 🔴 [2026-10-12 主人令「只有城墙挡路时才打城墙」] 最近一次把本兵挡住的城墙段与时刻（battleSec） */
@@ -355,6 +363,7 @@ export function shapeMan(s: WarMan): WarMan {
         hero: s.hero,
         vt: s.vt,
         leads: s.leads,
+        tally: s.tally,
         zid: s.zid,
         x: s.x,
         y: s.y,
@@ -387,6 +396,7 @@ export function shapeMan(s: WarMan): WarMan {
         sepPad: s.sepPad,
         avoidT: s.avoidT,
         arc: s.arc,
+        flk: s.flk,
         wadeAng: s.wadeAng,
         wadeT: s.wadeT,
         dirCd: s.dirCd,
@@ -457,7 +467,7 @@ export function shapeMan(s: WarMan): WarMan {
 }
 /** 编译期校验：上面的字段必须与 WarMan 完全一致（多了少了都报错） */
 const _SHAPE_MAN_FIELDS: Record<keyof WarMan, true> = {
-    f: true, key: true, lane: true, hero: true, vt: true, leads: true, zid: true, x: true, y: true, tx: true, ty: true, hp: true, dir: true, ph: true, st: true, foe: true, reservedFoe: true, aimFoe: true, rangeWait: true, hurtBy: true, hurtAt: true, cutBy: true, cutAt: true, next: true, fightT: true, aimT: true, noFoeSec: true, rg: true, fadeT: true, fadeMax: true, atkFlip: true, sepX: true, sepY: true, sepR: true, sepLarge: true, sepPad: true, avoidT: true, arc: true, wadeAng: true, wadeT: true, dirCd: true, pendingDir: true, pendingDirT: true, idlePose: true, sortY: true, panicAng: true, panicTurnT: true, playerPanicTimer: true, casterPanic: true, casterConvertF: true, casterTurns: true, skillMaxHp: true, skillHealPerSec: true, defectInvulnTimer: true, lastObsSprite: true, lastObsAt: true, y0: true, guardPost: true, outside1: true, exitGate: true, exitViaGap: true, prevX: true, prevY: true, stepMax: true, walked: true, mvX: true, mvY: true, anchorX: true, anchorY: true, netT: true, stuckT: true, jx: true, jy: true, shot: true, slashed: true, chargeCd: true, flag: true, std: true, fo: true, march: true, kiting: true, rideShot: true, ridePh: true, rideRun: true, rideHoldT: true, siegeW: true, blockedBy: true, blockedAt: true, ownWallAt: true, ownWallStuckT: true, wallGhostT: true, port: true, dep: true, slotY: true, pop: true, claims: true, claimsNext: true, atkers: true, atkNext: true, lock: true, atkSt: true, accHit: true, hussiteSecondaryHits: true, unseen: true
+    f: true, key: true, lane: true, hero: true, vt: true, leads: true, tally: true, zid: true, x: true, y: true, tx: true, ty: true, hp: true, dir: true, ph: true, st: true, foe: true, reservedFoe: true, aimFoe: true, rangeWait: true, hurtBy: true, hurtAt: true, cutBy: true, cutAt: true, next: true, fightT: true, aimT: true, noFoeSec: true, rg: true, fadeT: true, fadeMax: true, atkFlip: true, sepX: true, sepY: true, sepR: true, sepLarge: true, sepPad: true, avoidT: true, arc: true, flk: true, wadeAng: true, wadeT: true, dirCd: true, pendingDir: true, pendingDirT: true, idlePose: true, sortY: true, panicAng: true, panicTurnT: true, playerPanicTimer: true, casterPanic: true, casterConvertF: true, casterTurns: true, skillMaxHp: true, skillHealPerSec: true, defectInvulnTimer: true, lastObsSprite: true, lastObsAt: true, y0: true, guardPost: true, outside1: true, exitGate: true, exitViaGap: true, prevX: true, prevY: true, stepMax: true, walked: true, mvX: true, mvY: true, anchorX: true, anchorY: true, netT: true, stuckT: true, jx: true, jy: true, shot: true, slashed: true, chargeCd: true, flag: true, std: true, fo: true, march: true, kiting: true, rideShot: true, ridePh: true, rideRun: true, rideHoldT: true, siegeW: true, blockedBy: true, blockedAt: true, ownWallAt: true, ownWallStuckT: true, wallGhostT: true, port: true, dep: true, slotY: true, pop: true, claims: true, claimsNext: true, atkers: true, atkNext: true, lock: true, atkSt: true, accHit: true, hussiteSecondaryHits: true, unseen: true
 };
 void _SHAPE_MAN_FIELDS;
 
@@ -788,10 +798,12 @@ export interface Scene13WarInit {
     attackerTroops: number;
     /** 守方总兵力 */
     defenderTroops: number;
-    /** 🔴 [2026-12-04 主人令] 一波上场：按兵多方折成 SIDE_CAP 模，双方全部兵力开局一次出完，不分批补兵（即时战斗坎尼） */
-    oneWave?: boolean;
+    /** 🔴 [2026-12-27 主人令] 乱斗的陆战不限时，打到分出胜负 */
+    noTimeLimit?: boolean;
     /** 晋级赛双方逐批接替的领兵武将，依次为攻方、守方。 */
     tournamentLineups?: import('../../quickbattle/Tournament').TournamentBattle['lineups'];
+    /** 乱斗：双方逐批上场的武将（攻方、守方）。用当地战场，只有出兵先后照晋级赛 */
+    relayLineups?: [readonly LineupGeneral[], readonly LineupGeneral[]];
     /** 晋级赛双方队名（文明名），依次为攻方、守方。 */
     tournamentNames?: import('../../quickbattle/Tournament').TournamentBattle['names'];
     /** 晋级赛双方所属文化键，依次为攻方、守方。 */
@@ -867,30 +879,8 @@ export interface Scene13WarInit {
     forceClearWeather?: boolean;
     /** 史实夜战：开启夜晚滤镜（与特殊天气叠加时自动防过暗） */
     isNightBattle?: boolean;
-    /**
-     * 🔴 [2026-10-22 主人令「动手做战术模式的小队模式，先用盗马贼这一仗做样板」]
-     * 小队模式：故事块触发的小仗（几十人）。传了它就不按军团编制排 10 队，
-     * 改为按这里列的小队出兵，1 个小兵＝1 个人；不传＝原来的军团战，一个像素不动。
-     */
-    skirmish?: Scene13SkirmishSpec | null;
     /** DE 剧情地图 ID（如 cam1_1 等 236 张战役地图），传入时启用方式二：加载 DE 原始地形与关隘城墙/城门/箭塔/城堡/建筑 */
     deCampaignMapId?: string | null;
-}
-
-/** 小队模式里的一支小队：兵种 + 人数（1 个小兵＝1 个人） */
-export interface Scene13SkirmishGroup {
-    key: string;
-    count: number;
-}
-
-export interface Scene13SkirmishSpec {
-    attacker: Scene13SkirmishGroup[];
-    defender: Scene13SkirmishGroup[];
-    /** 双方在战斗面板上显示的名字（如「养马人家」「盗马贼」）；不填按势力名 */
-    attackerName?: string;
-    defenderName?: string;
-    /** 玩家本人在哪一方（0 攻 / 1 守）；不填＝玩家不上场。玩家不在军中也能上场 */
-    playerSide?: 0 | 1;
 }
 
 /** 关隘山谷顺谷轴：有战略陆路时是对准道路的格空间弧度角（见 passValleyAxisFromRoads），没有路才用 8 档字母朝向。 */

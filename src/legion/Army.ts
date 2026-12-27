@@ -8,6 +8,7 @@ import {
     GameConfig,
     LAND_TERRAIN_FLIP_CONFIRM_FRAMES,
     MOVEMENT_MATRIX,
+    PLAYER_MOVE_SPEED,
     PLAYER_SPEED_TIERS,
     SEA_SPEED_MULTIPLIER,
     TERRAIN_SPEED_LERP_TAU_SEC,
@@ -38,7 +39,7 @@ import { getFactionIdOfGeneral, getGeneralOwnFactionId } from '../data/FactionGe
 import { isBlankRebelFaction } from '../data/RebelFaction';
 import { getGameMode } from '../data/generalOnStage';
 import { isDeployHeld } from './DeployGate';
-import { getArmyCulturePlainSpeedMultiplier, getArmyCultureSeaSpeedMultiplier, isArmyCultureMountainMarchImmune } from './march/MarchAttritionSystem';
+import { getArmyCulturePlainSpeedMultiplier, getArmyCultureSeaSpeedMultiplier, getArmyMeleeTraitSpeedMultiplier, isArmyCultureMountainMarchImmune } from './march/MarchAttritionSystem';
 
 /**
  * 行军路点。`sea` 是路网给的**这一段属于海路还是陆路**（RoadRegistry.GraphEdge.isSea），
@@ -266,14 +267,14 @@ export class Army implements IBattleUnit {
      *        这是既有规则，船速的区分靠的就是「上船即换成海速」这一档。 */
     public preferredMoveClass: MovementClass | null = null;
 
-    /** 地形倍率缩放：只有玩家会设（见 PLAYER_PLAIN_SPEED_SCALE / PLAYER_MOUNTAIN_SPEED_SCALE）。
-     *  🔴 [2026-09-11 主人定「玩家移动速度平地慢一小点，山地快一小点」]
-     *     不能去改 MOVEMENT_MATRIX —— 那张表全体军团共用，改一行等于改全世界同类军团。
-     *     null = 不缩放（所有 AI 军团都走这条，行为与本字段加入前完全一致）。 */
-    public terrainSpeedScale: Readonly<{ plain: number; mountain: number; sea?: number }> | null = null;
 
     // [NEW] Home City ID (One Legion Per City Rule)
     public homeCityId: string | null = null;
+
+    /** 乱斗：随军的副将（不含主将） */
+    public staffGeneralIds: string[] = [];
+    /** 乱斗：这一趟在战场上败过阵的武将，不再上场 */
+    public readonly fallenGeneralIds = new Set<string>();
 
     /**
      * 🔴 [2026-09-11 主人定] **剧本行军豁免：剧本军团赶赴战场期间的特殊放行。**
@@ -325,6 +326,13 @@ export class Army implements IBattleUnit {
     public attritionChunkSec: number = 0;
     /** 连续断粮已结算的减员跳数；补给后归零，用于让后续每跳减员率持续增加。 */
     public attritionChunkCount: number = 0;
+    /** 波斯御道：在自家据点附近（LegionManager 每帧刷新，只有波斯势力用） */
+    public nearOwnCity: boolean = false;
+    /** 马其顿乘胜疾追：还剩多少游戏秒，战后休整不算在内 */
+    public pursuitRemaining: number = 0;
+    private battleStartTroops: number = 0;
+    /** 战败那一仗开战时的兵力，罗马残部按它折算；没打过败仗是 0 */
+    public defeatedTroops: number = 0;
 
     // [NEW] Source City ID (One Legion Per City Rule)
     private sourceCityId: string | null = null;
@@ -409,6 +417,7 @@ export class Army implements IBattleUnit {
         if (wasFighting && !isFighting && this.type === 'legion' && !this.isDestroyed
             && GameConfig.SYSTEM.SANDBOX_MODE && this.troops > 0) {
             this.startPostBattleRest();
+            this.pursuitRemaining = GameConfig.CULTURE_COMBAT.MELEE_TRAITS.MACEDONIAN.pursuitSec;
             // 行军减兵：战斗胜利 = 就地进行补给，重新计时（主人裁定 2026-07-21）
             this.timeSinceSupply = 0;
             this.attritionChunkSec = 0;
@@ -763,6 +772,7 @@ export class Army implements IBattleUnit {
             }
         }
         if (this.isPostBattleResting()) return;
+        if (this.pursuitRemaining > 0) this.pursuitRemaining = Math.max(0, this.pursuitRemaining - deltaTime);
 
         // 🔴 [2026-09-26 主人定「我要的是行军播报，不是驻足播报」] **播报不许让军团停步**：
         //    —— 这道闸现在是**活的**：`PlayerQuestSystem.settleBriefingHold` 每帧重按（1.5 秒没人按自动松，永不会钉死）；
@@ -829,6 +839,8 @@ export class Army implements IBattleUnit {
         if (this.hasArrived || seconds <= 0) return;
         this.lastPosition = { lat: this.position.lat, lng: this.position.lng };
         this.advancePath(seconds * PLAYER_SPEED_TIERS.UNIFIED_MARCH_SPEED + (finish ? 1e-9 : 0));
+        // 推演不经过 update，沿用同一套剩余路程判定，到站这一帧也要收回纵队。
+        this.updateColumnMarch();
     }
 
     private advancePath(moveDist: number): void {
@@ -1337,12 +1349,11 @@ export class Army implements IBattleUnit {
             this.navalShipAssetLock = null;
         }
 
-        // 水域：登船后全军统一速度（兵种加成失效，玩家应用专属海速缩放；④ 渡海/水网机动文化 ×1.25）
+        // 水域：登船后全军统一速度（兵种加成失效；④ 渡海/水网机动文化 ×1.25）
         if (this.isOnSea) {
-            this.terrainSpeedTarget =
-                SEA_SPEED_MULTIPLIER
-                * (this.terrainSpeedScale?.sea ?? 1)
-                * getArmyCultureSeaSpeedMultiplier(this);
+            this.terrainSpeedTarget = this.type === 'hero'
+                ? PLAYER_MOVE_SPEED.sea
+                : SEA_SPEED_MULTIPLIER * getArmyCultureSeaSpeedMultiplier(this);
             this.confirmedLandKind = null;
             this.landFlipFrames = 0;
         } else {
@@ -1373,18 +1384,14 @@ export class Army implements IBattleUnit {
                 this.landFlipFrames = 0;
             }
 
+            // 玩家只按 PLAYER_MOVE_SPEED 三档走（2026-12-27 主人定），不查兵种表、不叠文化加成
             if (this.type === 'hero') {
-                // 🔴 [2026-10-28 主人令「玩家在战略地图上移动，因为一直是骑兵，请改为匀速，不受山地平原限制」]
-                // 玩家陆地行军恒为骑兵（CAVALRY），且平原与山地速度完全相同（匀速 2.0 × 缩放），不受山地平原限制
-                const horse = this.terrainSpeedScale?.plain ?? 1;
-                this.terrainSpeedTarget = MOVEMENT_MATRIX.CAVALRY.plain * horse;
-                this.confirmedLandKind = 'plain';
+                this.terrainSpeedTarget = PLAYER_MOVE_SPEED[this.confirmedLandKind];
             } else {
                 const moveClass = this.preferredMoveClass ?? this.resolveMoveClassFromSlots();
                 const base = MOVEMENT_MATRIX[moveClass][this.confirmedLandKind];
                 const plainCultureMult = this.confirmedLandKind === 'plain' ? getArmyCulturePlainSpeedMultiplier(this) : 1;
-                // 玩家专属缩放（AI 军团 terrainSpeedScale 恒为 null，走原路）
-                this.terrainSpeedTarget = base * plainCultureMult * (this.terrainSpeedScale?.[this.confirmedLandKind] ?? 1);
+                this.terrainSpeedTarget = base * plainCultureMult * getArmyMeleeTraitSpeedMultiplier(this);
             }
         }
 
@@ -1911,6 +1918,7 @@ export class Army implements IBattleUnit {
 
     public onBattleStart = (_opponent: IBattleUnit, battleType: 'siege' | 'field'): void => {
         const opponentPos = _opponent.getPosition();
+        this.battleStartTroops = this.troops;
         this.setCombatState(true, battleType, opponentPos);
         this.lockBattleSeaForm([(_opponent as { getEntity?: () => unknown }).getEntity?.() ?? _opponent]);
         // 🔴 [2026-11-09] 主角随军：记下开战那一刻的双方兵力与对手，结算时写进一生履历
@@ -1927,6 +1935,7 @@ export class Army implements IBattleUnit {
         if (result === 'victory') {
             this.winStreak = (this.winStreak || 0) + 1;
         } else {
+            this.defeatedTroops = this.battleStartTroops;
             this.winStreak = 0;
         }
 

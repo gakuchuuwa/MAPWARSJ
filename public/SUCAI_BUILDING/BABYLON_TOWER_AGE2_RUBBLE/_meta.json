@@ -1,0 +1,9 @@
+{
+  "name": "BABYLON_TOWER_AGE2_RUBBLE",
+  "frames": 1,
+  "box_w": 208,
+  "box_h": 110,
+  "anchor_x": 104,
+  "anchor_y": 86,
+  "mod_source": "b_orie_tower_age2_rubble.webp"
+}

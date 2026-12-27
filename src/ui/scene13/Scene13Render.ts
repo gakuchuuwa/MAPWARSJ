@@ -20,10 +20,11 @@ import { WAR_TYPES } from '../../data/WarTypes';
 import { getGeneralRecordByGeneralId } from '../../data/FactionGenerals';
 import { animalDeOf } from './Scene13Animals';
 import { gunpowderTrailSprite, gunSmokeSprite } from './Scene13SpriteCache';
-import { loopRate } from './Scene13UnitTables';
+import { LOOP_WINDOW_IDLE_SEC, loopRate } from './Scene13UnitTables';
 import { syncDeCityGround } from './Scene13CityLayout';
 import { drawCityPlazas, drawDecorSprite, drawFlame, renderWadingRipples } from './Scene13DecorDraw';
-import { drawBattleDust, drawCloudShade, drawFarHaze, LOOK_CSS_FILTER } from './Scene13BattleLook';
+import { drawBattleDust, drawCloudShade, drawFarHaze, drawFireSmoke, LOOK_CSS_FILTER } from './Scene13BattleLook';
+import { siegeCrewSlotPos, siegeCrewSpec } from './Scene13SiegeCrew';
 import { NIGHT_DARK, NIGHT_DARK_WET } from './Scene13FireLight';
 import { isGroundCoverVegetation } from './DecorFit';
 import {
@@ -210,6 +211,13 @@ export function render(this: Scene13WarLayer): void {
         ctx.translate(-this.worldCX, -this.worldCY);
     }
 
+    const vMargin = 320;
+    const vMinX = (0 - cx - this.tacticalPanX) / zoom + this.worldCX - vMargin;
+    const vMaxX = (cv.width - cx - this.tacticalPanX) / zoom + this.worldCX + vMargin;
+    const vMinY = (0 - cy - this.tacticalPanY) / zoom + this.worldCY - vMargin;
+    const vMaxY = (cv.height - cy - this.tacticalPanY) / zoom + this.worldCY + vMargin;
+    const viewBounds = { minX: vMinX, maxX: vMaxX, minY: vMinY, maxY: vMaxY };
+
     if (this.useGroundGL && this.groundLayerGL) {
         const _tgl0 = performance.now();
         const camZoom = zoom;
@@ -234,9 +242,9 @@ export function render(this: Scene13WarLayer): void {
             ctx.restore();
         }
         // 🔴 DE 涉水水波交互 (Wading Ripples)：涉水行军与倒在水中的士兵产生微弱同心水圈
-        drawCityPlazas.call(this, ctx);
+        drawCityPlazas.call(this, ctx, viewBounds);
         syncDeCityGround.call(this);
-        renderWadingRipples.call(this, ctx, performance.now() * 0.001);
+        renderWadingRipples.call(this, ctx, performance.now() * 0.001, viewBounds);
     } else if (!hasTransform) {
         ctx.clearRect(0, 0, cv.width, cv.height);   // GL 地面还没就绪：只清屏，不画任何旧地面
     }
@@ -253,11 +261,6 @@ export function render(this: Scene13WarLayer): void {
     // DE 式世界对象：树木、岩石、资源等不再烙进背景，按脚点 y 与单位共同排序。
     const _tcull0 = performance.now();
     const cullDecor = this.useGroundGL;
-    const vMargin = 320;
-    const vMinX = (0 - cx - this.tacticalPanX) / zoom + this.worldCX - vMargin;
-    const vMaxX = (cv.width - cx - this.tacticalPanX) / zoom + this.worldCX + vMargin;
-    const vMinY = (0 - cy - this.tacticalPanY) / zoom + this.worldCY - vMargin;
-    const vMaxY = (cv.height - cy - this.tacticalPanY) / zoom + this.worldCY + vMargin;
     let decorDrawnCount = 0;
     for (const sprite of this.decorSprites) {
         if (sprite.destroyed) continue;   // 城墙/城门已破：不再绘制
@@ -292,20 +295,24 @@ export function render(this: Scene13WarLayer): void {
     this.perfStats.decorTotal = this.decorSprites.length;
     this.perfStats.decorDrawn = decorDrawnCount;
     this.perfStats.decorCulled = this.decorSprites.length - decorDrawnCount;
-    // 留下的尸体：逐帧画死亡动画，以及河中漂行时的死亡末帧。
+    // 留下的尸体：逐帧画死亡动画，以及河中漂行时的死亡末帧（屏幕外的提前剔除不入 vis.sort）。
     for (const c of this.corpses) {
+        const cy0 = c.y - this.elevationLiftAt(c.x, c.y);
+        if (!this.perfNoCull && (c.x < vMinX - 160 || c.x > vMaxX + 160 || cy0 < vMinY - 160 || cy0 > vMaxY + 160)) continue;
         const it = take();
         it.kind = 'unit';
-        it.y = c.y - this.elevationLiftAt(c.x, c.y); it.sortY = it.y; it.x = c.x; it.f = c.f; it.key = c.key; it.dir = c.dir; it.set = 'die';
+        it.y = cy0; it.sortY = it.y; it.x = c.x; it.f = c.f; it.key = c.key; it.dir = c.dir; it.set = 'die';
         it.fr = c.t;
         it.a = this.isWaterAt(c.x, c.y) ? (1 - 0.62 * Math.min(1, c.t / DEATH_ANIM)) : 1;
         it.st = undefined; it.dizhan = 0; it.shPulse = 0; it.shArrow = false; it.z = 0; it.zid = 0; it.sprite = null;
     }
     // 溃逃兵：跑动帧 + 反向移动 + 渐隐（主人 2026-08-16）
     for (const f of this.fleers) {
+        const fy0 = f.y - this.elevationLiftAt(f.x, f.y);
+        if (!this.perfNoCull && (f.x < vMinX - 160 || f.x > vMaxX + 160 || fy0 < vMinY - 160 || fy0 > vMaxY + 160)) continue;
         const it = take();
         it.kind = 'unit';
-        it.y = f.y - this.elevationLiftAt(f.x, f.y); it.sortY = it.y; it.x = f.x; it.f = f.f; it.key = f.key; it.dir = f.dir; it.set = 'move';
+        it.y = fy0; it.sortY = it.y; it.x = f.x; it.f = f.f; it.key = f.key; it.dir = f.dir; it.set = 'move';
         it.fr = f.ph;
         it.a = Math.max(0, 1 - f.t / FLEE_DUR);
         it.st = undefined; it.dizhan = 0; it.shPulse = 0; it.shArrow = false; it.z = 0; it.zid = 0; it.sprite = null;
@@ -407,9 +414,18 @@ export function render(this: Scene13WarLayer): void {
         }
         const before = oldFacing?.get(m);
         const fade = before === undefined ? manFade(m) : 1;
+        const drawY = m.y - this.elevationLiftAt(m.x, m.y);
+        const mPanicked = (((this as any).skillPanicTimer?.[m.f] ?? 0) > 0 || (m.playerPanicTimer ?? 0) > 0) && !m.hero && !m.siegeW;
+        const inDizhanView = m.x >= vMinX - 60 && m.x <= vMaxX + 60 && drawY >= vMinY - 60 && drawY <= vMaxY + 60;
+        // 残影从杀出一直跟到时限到，交手时也不断（2026-12-27 主人报「敌战计的残影特效没有了」）
+        const dzRatio = mPanicked || !inDizhanView ? 0 : getDizhanUnitEffectRatio(m, nowSecForUnits);
+        // 屏幕外且无敌战计残影的士兵提前剔除，不塞进 vis 数组与 vis.sort
+        if (!this.perfNoCull && dzRatio <= 0.01 && (m.x < vMinX - 180 || m.x > vMaxX + 180 || drawY < vMinY - 180 || drawY > vMaxY + 180)) {
+            unitsCulled++;
+            continue;
+        }
         const it = take();
         it.kind = 'unit';
-        const drawY = m.y - this.elevationLiftAt(m.x, m.y);
         // 排序深度 sortY 带 1.8px 迟滞死区：当士兵贴墙或与队友并排受软推挤产生 ±1px 微抖时，sortY 锁定不动
         if (m.sortY === undefined || Math.abs(drawY - m.sortY) > 1.8) {
             m.sortY = drawY;
@@ -424,10 +440,6 @@ export function render(this: Scene13WarLayer): void {
         }
         // 骑射跑动帧按 ridePh 推（与走路同节奏）；ph 此刻是攻击计时、每轮出手归零，拿来推马腿会一卡一卡
         it.fr = (m.rideShot && m.st !== 0 && set === 'move') ? (m.ridePh ?? m.ph) : m.ph;
-        const mPanicked = (((this as any).skillPanicTimer?.[m.f] ?? 0) > 0 || (m.playerPanicTimer ?? 0) > 0) && !m.hero && !m.siegeW;
-        const inDizhanView = m.x >= vMinX - 60 && m.x <= vMaxX + 60 && drawY >= vMinY - 60 && drawY <= vMaxY + 60;
-        // 残影从杀出一直跟到时限到，交手时也不断（2026-12-27 主人报「敌战计的残影特效没有了」）
-        const dzRatio = mPanicked || !inDizhanView ? 0 : getDizhanUnitEffectRatio(m, nowSecForUnits);
         it.dizhan = dzRatio;
         if (dzRatio > 0.01) dizhanActiveCount++;
         if (shieldUp[m.f] > 0.02) {
@@ -443,6 +455,42 @@ export function render(this: Scene13WarLayer): void {
             it.shArrow = false;
         }
         it.z = 0; it.zid = m.zid; it.sprite = null;
+
+        // 无人攻城器械（冲车/投石车/弩炮/攻城塔/火箭车/猛火油柜）：车尾两侧各配 1 名本军团步兵随行推车操器
+        if (m.siegeW && look > 0 && m.hp > 0) {
+            const crewSpec = siegeCrewSpec(m.key);
+            if (crewSpec) {
+                const crewKey = this.siegeCrewKeyFor(m.f);
+                const crewBank = this.bank[crewKey];
+                const crewHasIdle = !!crewBank?.sets?.idle?.[m.f]?.length;
+                // 器械停下时推车兵守在车旁：不播攻击动作（那是对着空气挥刀），待命动作自己走时，不跟器械的出手计时一顿一顿
+                const crewMoving = set === 'move' || set === 'charge';
+                const crewSet = crewMoving || !crewHasIdle ? 'move' : 'idle';
+                const crewFr = crewMoving ? it.fr : crewHasIdle ? this.battleSec * 8 / LOOP_WINDOW_IDLE_SEC : 0;
+                for (const slot of [0, 1] as const) {
+                    const cp = siegeCrewSlotPos(m.x, m.y, it.dir, crewSpec, slot);
+                    const cy = cp.y - this.elevationLiftAt(cp.x, cp.y);
+                    const cit = take();
+                    cit.kind = 'unit';
+                    cit.x = cp.x;
+                    cit.y = cy;
+                    cit.sortY = cy;
+                    cit.f = m.f;
+                    cit.key = crewKey;
+                    cit.dir = it.dir;
+                    cit.set = crewSet;
+                    cit.fr = crewFr + slot * 1.8;
+                    cit.a = it.a;
+                    cit.st = 0;
+                    cit.dizhan = 0;
+                    cit.shPulse = 0;
+                    cit.shArrow = false;
+                    cit.z = 0;
+                    cit.zid = m.zid * 4 + slot + 1;
+                    cit.sprite = null;
+                }
+            }
+        }
     }
     vis.length = vi;
     const _tsort0 = performance.now();
@@ -499,15 +547,20 @@ export function render(this: Scene13WarLayer): void {
         flatEndIdx++;
     }
 
+    // 1b) 持久地面战痕（焦土弹坑与斜插残箭）：压在道路贴花之上、躺地尸体与活人之下
+    if (look > 0) {
+        this.scarGround.draw(ctx, this.worldCX - TAC_MAP_HALF_W, this.worldCY - TAC_MAP_HALF_H, viewBounds, look);
+    }
+
     // 2) 再画躺在地上的尸体（压在道路、农田、地面贴花之上，且在所有活人、立面建筑、树木之下）
-    this.corpseGround.draw(ctx, this.worldCX - TAC_MAP_HALF_W, this.worldCY - TAC_MAP_HALF_H, { minX: vMinX, maxX: vMaxX, minY: vMinY, maxY: vMaxY }, look);
+    this.corpseGround.draw(ctx, this.worldCX - TAC_MAP_HALF_W, this.worldCY - TAC_MAP_HALF_H, viewBounds, look);
 
     // 脚下的底尘：盖在地面和尸体上、活人之下
     const snowGround = this.groundLayerGL?.snowGround ?? false;
-    drawBattleDust(ctx, this.battleDust, snowGround);
+    drawBattleDust(ctx, this.battleDust, snowGround, viewBounds);
 
     // 伏兵出场的尘头铺在兵和旗下面，脚踝前的薄尘随每个兵单独画。
-    const lift = (x: number, y: number) => this.elevationLiftAt(x, y), skillView = { minX: vMinX, maxX: vMaxX, minY: vMinY, maxY: vMaxY };
+    const lift = (x: number, y: number) => this.elevationLiftAt(x, y), skillView = viewBounds;
     drawScene13SkillStatusVfx(ctx, this.men, 'ground', lift, nowSecForUnits, groundTone, skillView);
     drawScene13SkillCastVfx(ctx, this.skillVfx, 'ground', lift, performance.now(), groundTone);
 
@@ -550,11 +603,14 @@ export function render(this: Scene13WarLayer): void {
     const flagTick = performance.now(), flagWave = flagTick - this.slowLagMs;   // 慢动作时旗也飘得慢
     for (const m of this.men) {
         if (!m.flag || m.unseen) continue;
+        if (!this.perfNoCull && (m.x < vMinX - 80 || m.x > vMaxX + 80)) continue;
+        const poleY = m.y - this.elevationLiftAt(m.x, m.y);
+        if (!this.perfNoCull && (poleY < vMinY - 40 || poleY > vMaxY + 180)) continue;
         const fa = manFade(m);
         if (fa <= 0.005) continue;
         if (fa < 1) ctx.globalAlpha = fa;
         // 🔴 [2026-10-26] 旗杆也用**显示势力**：panshu 占位侧（史实内战经典战）要举主将自己的旗，不再是叛军无字旗。
-        const sway = flagSway(m), poleY = m.y - this.elevationLiftAt(m.x, m.y);
+        const sway = flagSway(m);
         if (sway) { ctx.save(); ctx.translate(m.x, poleY); ctx.rotate(sway); }
         this.drawOnePole(ctx, sway ? 0 : m.x, sway ? 0 : poleY, m.f, m.std);
         if (sway) ctx.restore();
@@ -716,11 +772,12 @@ export function render(this: Scene13WarLayer): void {
         if (perfDetail) _tDrawUnits += performance.now() - _tu0;
     }
 
-    // 战场美化：交战线上的小团尘，再让兵、树、建筑跟着地面的云影略暗；旗面在后面画，不许跟着暗（12-23 试过，土黄旗会化进地里）
+    // 战场美化：交战线上的小团尘、起火建筑的顺风黑烟，再让兵、树、建筑跟着地面的云影略暗；旗面在后面画，不许跟着暗（12-23 试过，土黄旗会化进地里）
     if (look) {
-        drawBattleDust(ctx, this.clashDust, snowGround);
+        drawBattleDust(ctx, this.clashDust, snowGround, viewBounds);
         if (this.useGroundGL && this.lookOvercast < 1) drawCloudShade(ctx, this.worldCX - TAC_MAP_N * TAC_TILE_W / 2, this.worldCY - TAC_MAP_N * TAC_TILE_H / 2,
-            TAC_MAP_N * TAC_TILE_W, TAC_MAP_N * TAC_TILE_H, performance.now() * 0.001, look * (1 - this.lookOvercast));
+            TAC_MAP_N * TAC_TILE_W, TAC_MAP_N * TAC_TILE_H, performance.now() * 0.001, look * (1 - this.lookOvercast), viewBounds);
+        drawFireSmoke(ctx, this.fireSmoke, viewBounds);
     }
 
     // ── 旗面：画在所有人之上（旗杆已在士兵层之下画过）──
@@ -730,10 +787,12 @@ export function render(this: Scene13WarLayer): void {
     //    绝不在 13 里 await 旗帜加载 —— 启动慢那次（89s→11s）就是全屏 24 面旗 await 阻塞。
     const standards: WarMan[] = [];
     const drawManFlag = (m: WarMan): void => {
+        if (!this.perfNoCull && (m.x < vMinX - 80 || m.x > vMaxX + 80)) return;
+        const flagY = m.y - this.elevationLiftAt(m.x, m.y);
+        if (!this.perfNoCull && (flagY < vMinY - 40 || flagY > vMaxY + 180)) return;
         const fa = manFade(m);
         if (fa <= 0.005) return;
         if (fa < 1) ctx.globalAlpha = fa;
-        const flagY = m.y - this.elevationLiftAt(m.x, m.y);
         const sway = flagSway(m);
         if (sway) { ctx.save(); ctx.translate(m.x, flagY); ctx.rotate(sway); this.drawOneFlag(ctx, 0, 0, m.f, flagWave + m.fo, m.std); ctx.restore(); }
         else this.drawOneFlag(ctx, m.x, flagY, m.f, flagWave + m.fo, m.std);
@@ -827,6 +886,7 @@ export function render(this: Scene13WarLayer): void {
                 ? a.towerFlight.startLift + (a.towerFlight.endLift - a.towerFlight.startLift) * p
                 : this.elevationLiftAt(x, groundY);
             const y = groundY - flightLift - arc;
+            if (!this.perfNoCull && (x < vMinX - 90 || x > vMaxX + 90 || y < vMinY - 90 || y > vMaxY + 90)) continue;
             if (FIRE_PROJ.has(a.proj)) this.fireVeil.add(x, y, 58, 0.6, a.x);
 
             // ── 💨 火枪/宋火铳/胡斯火铳车白烟弹线 (Unit 1648 Trail Smoke) ──
@@ -930,6 +990,7 @@ export function render(this: Scene13WarLayer): void {
         for (const sm of this.gunSmokes) {
             const p = Math.min(1, sm.t / sm.dur);
             const r = sm.r0 + (sm.r1 - sm.r0) * Math.sqrt(p);
+            if (!this.perfNoCull && (sm.x + r < vMinX || sm.x - r > vMaxX || sm.y + r < vMinY || sm.y - r > vMaxY)) continue;
             // 前 15% 快速显形，随后平滑淡出，避免突兀切入
             const fadeIn = p < 0.15 ? p / 0.15 : 1;
             const fadeOut = (1 - p) * (1 - p);
@@ -1009,6 +1070,7 @@ export function render(this: Scene13WarLayer): void {
             const p = Math.min(1, f.t / f.dur);
             const fr = Math.min(fd.n - 1, Math.floor(p * fd.n));
             const s = f.scale;
+            if (!this.perfNoCull && (f.x + fd.fw * s < vMinX || f.x - fd.fw * s > vMaxX || f.y + fd.fh * s < vMinY || f.y - fd.fh * s > vMaxY)) continue;
             if (/EXPLOSION|PETARD/.test(f.type)) this.fireVeil.add(f.x, f.y, 210, 1.5 * (1 - p));
             else if (/MUZZLE/.test(f.type)) this.fireVeil.add(f.x, f.y, 90, 0.9 * (1 - p));
             ctx.drawImage(fd.img, fr * fd.fw, 0, fd.fw, fd.fh, f.x - fd.hx * s, f.y - fd.hy * s, fd.fw * s, fd.fh * s);
@@ -1054,7 +1116,7 @@ export function render(this: Scene13WarLayer): void {
     this.perfStats.tTotal = +(performance.now() - _tFrameStart).toFixed(2);
 }
 
-/** 陆战与海战接舷战共用的白刃战斩击 / 突刺 / 十字星芒绘制 */
+/** 陆战与海战接舷战共用的白刃战斩击 / 突刺绘制（保留弧形刀光与突刺枪芒，去除十字星芒与扩散圆环） */
 export function drawMeleeSlashEffect(
     ctx: CanvasRenderingContext2D,
     x: number,
@@ -1071,28 +1133,6 @@ export function drawMeleeSlashEffect(
     ctx.translate(x, y);
     ctx.rotate(angle);
     ctx.globalAlpha = alpha;
-
-    // 命中瞬间十字交叉星芒 + 瞬态冲击环
-    if (p < 0.42) {
-        const fp = p / 0.42;
-        const fa = (1 - fp) * 0.95;
-        const sl = (kind === 'thrust' ? 8 : 10.5) * (radius / 20) * (1 - fp * 0.35);
-        ctx.save();
-        ctx.globalAlpha = fa;
-        ctx.strokeStyle = '#FFFFFF';
-        ctx.lineWidth = Math.max(1, 1.8 * (1 - fp));
-        ctx.beginPath();
-        ctx.moveTo(-sl, 0); ctx.lineTo(sl, 0);
-        ctx.moveTo(0, -sl); ctx.lineTo(0, sl);
-        ctx.stroke();
-
-        ctx.strokeStyle = color;
-        ctx.lineWidth = Math.max(0.8, 1.4 * (1 - fp));
-        ctx.beginPath();
-        ctx.arc(0, 0, (4 + fp * 10) * (radius / 20), 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.restore();
-    }
 
     if (kind === 'slash') {
         const halfLen = radius * (0.62 + p * 0.16);

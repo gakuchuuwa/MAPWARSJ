@@ -292,6 +292,7 @@ export function onDefBuildingHit(this: Scene13WarLayer, b: WarBuilding): void {
         sp.obstructionDisabled = true;
         if (Array.isArray((sp as any).annexSprites)) for (const ax of (sp as any).annexSprites) { ax.destroyed = true; ax.obstruction = undefined; ax.obstructionDisabled = true; }
         this.playBattleSound('building_collapse', b.x, b.y);
+        this.addBattleScorch(b.x, b.y, 26 + bldFootprintSide(name) * 11, 'fire');
         this.collapseToRubble(sp, name, b.rubbleAsset);
         if (!sp.collapse && !sp.asset.includes('_RUBBLE') && sp.asset !== b.rubbleAsset) sp.destroyed = true;
     } else if (b.hp <= b.maxHp * 0.5) {

@@ -48,7 +48,7 @@ const KIT = ['battering_ram', 'mangonel', 'trebuchet', 'bombard_cannon', 'scorpi
 function layer(): any {
     const L = Object.create(Scene13WarLayer.prototype);
     Object.assign(L, {
-        tournament: { blasts: [0, 1].map(() => ({ gid: null, used: [], nextSec: 0 })) }, battleType: 'field', worldCX: CX, worldCY: CY, battleSec: 1, men: [], wallGates: buildWalls(), wallIndex: new Scene13WallIndex(),
+        tournament: {}, siegeBlasts: [0, 1].map(() => ({ gid: null, used: [], nextSec: 0 })), siegeCrewPop: new WeakMap(), battleType: 'field', worldCX: CX, worldCY: CY, battleSec: 1, men: [], wallGates: buildWalls(), wallIndex: new Scene13WallIndex(),
         defBuildings: [], tourIntrudersSec: -1, tourIntruders: [[], []], tourOpenFoeSec: -1, tourOpenFoe: new Map(), spawns: [], siegeTeamOf: new WeakMap(), sideGeneralId: [null, null], sideCulture: ['CENTRAL', 'CENTRAL'], rosterVer: 0, manSeq: 1,
         tournamentBreach: [[false, false, false], [false, false, false]], tournamentBreachSec: -1, laneTargets: new Map(), sideVec: [{ x: 0, y: 1 }, { x: 0, y: 1 }], gr: new Map(), gm: new Map(), grNot: [new Map(), new Map()],
         siegeKitFor: () => KIT, sideLegionName: () => '', ensureType() {}, radiusOf: () => 14, leashHome: () => null, fwdOf: () => ({ x: 1, y: 0 }), sideOf: () => ({ x: 0, y: 1 }), releaseReservedTarget() {},
@@ -77,10 +77,10 @@ const gateDist = (L: any, m: any) => Math.sqrt(Math.min(...L.wallGates.filter((b
         const nx = Math.sign(g.x - CX - 38 * TW), ny = Math.sign(g.y - CY);   // 朝外
         const at = (d: number, lane: number) => man(g.x + nx * d * 0.447, g.y + ny * d * 0.894, lane);
         const far = at(140, 1), near = at(70, 1);
-        L.men = [far, near]; L.siegeTeamOf = new WeakMap(); L.convertTournamentSiege();
+        L.men = [far, near]; L.siegeTeamOf = new WeakMap(); L.convertSiegeEngines();
         assert.ok(L.men.includes(far) && !L.men.includes(near) && L.men.some((m: any) => m.siegeW && m.x === near.x), '同队没让离门最近的先变');
         L.men = Array.from({ length: 13 }, (_, i) => at(130 - i * 6, i)); L.siegeTeamOf = new WeakMap();
-        const last9 = L.men.slice(-9); L.convertTournamentSiege();
+        const last9 = L.men.slice(-9); L.convertSiegeEngines();
         assert.equal(L.men.filter((m: any) => m.siegeW).length, 9);
         assert.ok(last9.every((m: any) => !L.men.includes(m)), '变的不是离门最近的九队');
     }
@@ -88,7 +88,7 @@ const gateDist = (L: any, m: any) => Math.sqrt(Math.min(...L.wallGates.filter((b
     for (const w of outer.filter((b) => b.key === 'STONE_WALL')) {
         const m = man(w.x + Math.sign(w.x - CX - 38 * TW) * 30, w.y + Math.sign(w.y - CY) * 50, 1);
         if (gateDist(L, m) < TOURNAMENT_SIEGE_CONVERT_R) continue;
-        tried++; L.men = [m]; L.convertTournamentSiege();
+        tried++; L.men = [m]; L.convertSiegeEngines();
         assert.ok(L.men[0] === m, '贴着墙段、离门还远的兵也变了');
     }
     assert.ok(tried > 60);
@@ -104,7 +104,7 @@ const gateDist = (L: any, m: any) => Math.sqrt(Math.min(...L.wallGates.filter((b
     const play = (sec: number) => {
         for (const end = L.battleSec + sec; L.battleSec < end; L.battleSec++) {
             const before = new Set(L.men);
-            L.convertTournamentSiege();
+            L.convertSiegeEngines();
             for (const m of L.men) if (!before.has(m)) { if (SUICIDE_TYPES.has(m.key)) blasts.push(L.battleSec); else if (m.key === 'battering_ram') rams++; }
             L.men = L.men.filter((m: any) => !SUICIDE_TYPES.has(m.key));   // 炸了
         }
@@ -119,6 +119,33 @@ const gateDist = (L: any, m: any) => Math.sqrt(Math.min(...L.wallGates.filter((b
     play(200);
     assert.equal(blasts.length, 6, '换了武将没重新给自爆兵');
     assert.ok(blasts.every((t, i) => !i || t - blasts[i - 1] >= TOURNAMENT_BLAST_GAP_SEC), `自爆兵隔得太近：${blasts}`);
+}
+// ②″ 攻城战：只有攻方变，三个兵换一件，最多九件；进了城的不为旁边的门再变；最后几个兵不变；投石先退出盲区
+{
+    const L = layer(), walls = (L.wallGates as Wall[]).filter((b) => b.f === 1 && b.ring === 2), c = { x: CX + 38 * TW, y: CY - TH / 2 };
+    const cheb = (p: { x: number; y: number }) => { const [a, b] = L.tileAB(p.x, p.y), [ca, cb] = L.tileAB(c.x, c.y); return Math.max(Math.abs(a - ca), Math.abs(b - cb)); };
+    Object.assign(L, { tournament: null, battleType: 'siege', deployT: 0, wallGates: walls, deCity: {}, deCityCenter: c, siegeWithWalls: true, relay: null, insideRing: (x: number, y: number) => cheb({ x, y }) < 20 });
+    for (const g of walls.filter((b) => b.key === 'STONE_GATE')) {
+        const nx = Math.sign(g.x - c.x), ny = Math.sign(g.y - c.y);
+        const at = (d: number, lane: number, f = 0) => ({ ...man(g.x + nx * d * 0.447, g.y + ny * d * 0.894, lane), f, pop: 1 });
+        const run = (men: any[]) => { L.men = men; L.siegeTeamOf = new WeakMap(); L.convertSiegeEngines(); return L.men.filter((m: any) => m.siegeW); };
+        const far = at(90, 1);
+        const three = [at(60, 1), at(65, 1), at(70, 1)];
+        assert.equal(run([...three, far, at(80, 2)]).length, 1, '三个兵没变成一件');
+        assert.ok(three.every((m) => !L.men.includes(m)) && L.men.includes(far) && L.men.length === 3, '换下的不是离门最近的三个本队兵');
+        assert.equal(L.siegeCrewLeft(), 3);
+        assert.equal(run([at(60, 1), at(65, 1)]).length, 0, '两个兵也变了');
+        assert.equal(run([at(60, 1), at(65, 1), at(70, 1)]).length, 0, '把最后三个兵变没了');
+        assert.equal(run(Array.from({ length: 12 * 5 }, (_, i) => at(60 + (i % 5) * 8, i % 12))).length, 9, '没封顶九件');
+        assert.equal(L.men.length, 60 - 27 + 9);
+        assert.equal(run(Array.from({ length: 20 }, (_, i) => at(60, i % 4, 1))).length, 0, '守方也变了');
+        assert.equal(run(Array.from({ length: 20 }, (_, i) => at(-90, i % 4))).length, 0, '城里的兵也变了');
+        const cat = { ...at(60, -1), key: 'mangonel', siegeW: true }, d0 = Math.sqrt(L.bldDist2(cat.x, cat.y, g));
+        L.men = [cat]; L.search = () => null;
+        const aim = L.aimAtRaw(cat);
+        assert.ok(d0 < MIN_RANGE_TYPES.mangonel && Math.sqrt(L.bldDist2(aim.x, aim.y, g)) > d0, '投石贴着门没往外退');
+        delete L.search;
+    }
 }
 // ③ 目标：圈外只认外圈四门；外圈破了才认中圈，越过的门不回头打
 {

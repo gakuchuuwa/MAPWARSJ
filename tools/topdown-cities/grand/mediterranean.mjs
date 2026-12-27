@@ -1,6 +1,6 @@
 import {FACE,rect,shift,star,turn} from '../town.mjs';
 import {boat,circus,stoa,obelisk,crossDome,minaret} from '../landmarks.mjs';
-import {channel,bridge,grove,districts} from './land.mjs';
+import {basin,channel,bridge,grove,districts} from './land.mjs';
 import {ramparts,cloister,cupola,marble,lime,sand,terracotta,bronze,lead,villa,adobe,V} from './masonry.mjs';
 
 // 伊斯坦布尔半岛的铅灰穹顶、半穹和铅笔形尖塔，中央大殿与前院分开。
@@ -37,11 +37,14 @@ export function constantinople(T,year){
     const landwall=[[-41,-42],[-48,-17],[-54,5],[-57,26]];
     for(let i=1;i<landwall.length;i++)T.wallSeg(landwall[i-1],landwall[i],{t:2.36,h:3.33,c:[197,157,119]});
     for(const [x,y] of [[-41,-42],[-45,-29],[-49,-14],[-52,-5],[-55,9],[-57,22]])T.tower(x,y,4.19,4.97,{shape:'square',c:lime,rot:.24});
-    channel(T,[[-40,-51],[-19,-41],[4,-30],[24,-26],[43,-18]],3.78,[56,110,122]);
-    for(const [x,y,a] of [[-22,-42,.32],[-3,-34,.44],[13,-28,.17],[9,11,-.43],[-12,24,-.59]])boat(T,x,y,7.04,a,{sail:[215,179,126]});
-    for(const [x,y] of [[-7,-42],[3,-46],[11,-43],[23,-38]])grove(T,x,y,2.12,4,3.1);
+    // 金角湾自西北向东渐宽，在半岛东端与海峡交汇。对岸屋檐后退，留出水面。
+    basin(T,[[-43,-53],[-34,-56],[-22,-52],[-11,-47],[0,-42],[9,-39],[20,-36],[26,-36],[34,-32],[38,-35],
+        [43,-29],[41,-21],[46,-14],[43,-6],[37,1],[29,4],[22,8],[13,14],[5,13],[19,2],[34,-5],[37,-15],
+        [26,-20],[7,-23],[-12,-32],[-36,-43]],[47,105,128],25);
+    for(const [x,y,a] of [[-22,-46,.41],[-3,-37,.45],[13,-30,.17],[35,-21,.38],[9,11,-.43],[-12,24,-.59]])boat(T,x,y,7.04,a,{sail:[215,179,126]});
+    for(const [x,y] of [[-7,-50],[3,-54],[11,-51],[23,-46]])grove(T,x,y,2.12,4,3.1);
     // 加拉塔岸埠。
-    for(const [x,y] of [[2,-41],[9,-38],[16,-36],[23,-34]]){
+    for(const [x,y] of [[2,-47],[9,-44],[16,-42],[23,-40]]){
         T.block(x,y,7.18,6.59,.32,.77,lime,{c:sand,p:FACE.brick});
         T.roof(x,y,6.58,4.25,.32,3.89,1.93,terracotta,'hip',{c:marble,p:FACE.house});
     }
@@ -55,7 +58,7 @@ export function constantinople(T,year){
         T.drum(-29,5.31,1.93,9.41,marble);
         for(const x of [-38.41,-27.38])cloister(T,x,14.23,9.44,8.36,-.36,{depth:2.14});
     }else{
-        T.tower(15.84,-37.25,5.26,9.41,{c:lime,shape:'round',roof:'cone',rc:lead,rk:.91});
+        T.tower(15.84,-43.25,5.26,10.17,{c:lime,shape:'round',roof:'cone',rc:lead,rk:.91});
         cloister(T,23,-10.55,14.75,11.51,-.12,{tile:lead,depth:2.48,tree:false});
         for(const x of [18.25,27.73])T.cone(x,-6.75,1.41,4.81,3.46,bronze,{c:marble,p:FACE.columns});
         imperialMosque(T,-31.36,-16.7,14.21,2);

@@ -3,6 +3,7 @@
  */
 import { getEuclideanDistance } from '../core/DistanceUtils';
 import type { City } from '../types/core';
+import type { Army } from '../legion/Army';
 
 export interface TargetAnchorCityAccess {
     getCity(id: string): City | undefined;
@@ -29,6 +30,30 @@ export function getArmyOriginCityId(army: {
     getSourceCityId?: () => string | null;
 }): string | null {
     return army.homeCityId ?? army.getSourceCityId?.() ?? null;
+}
+
+/**
+ * 🔴 [2026-10-21 主人报「子受卡住不能动了」] 老家「算自己人」的势力：
+ * 历史模式军团随武将换了势力（子受＝商，出身朝歌时朝歌已归周 → 出身势力＝周）。
+ * 老家后来回到**武将自己的势力**手里（妇好收复朝歌＝商），也算没丢；
+ * 旧口径只认出身势力 → 判「老家失守」去收复一座己方城，到了打不了、走了又折回，原地打转。
+ */
+export function homeOwnerFactionOf(army: Army, cityManager: { getCity(id: string): { factionId: string } | undefined }): string {
+    const homeId = getArmyOriginCityId(army);
+    const owner = homeId ? cityManager.getCity(homeId)?.factionId : undefined;
+    return owner === army.getFactionId() ? owner : army.getHomeFactionId();
+}
+
+/** 老家告急：已失守（要收复），或仍是我方但正被攻城（要回援；敌军在途、迫近不算） */
+export function armyHomeNeedsHelp(
+    army: Army,
+    cityManager: { getCity(id: string): { factionId: string } | undefined },
+    isBesieged: (cityId: string) => boolean,
+): boolean {
+    const homeId = getArmyOriginCityId(army);
+    if (!homeId) return false;
+    // 🔴 [2026-10-20] 老家判定看出身势力（历史模式王离出长安是秦军，长安仍属唐 ≠ 失守）
+    return isHomeCityLost(homeId, homeOwnerFactionOf(army, cityManager), cityManager) || isBesieged(homeId);
 }
 
 /**

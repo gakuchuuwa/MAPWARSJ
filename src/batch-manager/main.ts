@@ -14,6 +14,7 @@ import { FACTIONS } from '../data/factions';
 import { HISTORICAL_EVENT_SCRIPT } from '../data/HistoricalEventScript';
 import { FACTION_GENERALS } from '../data/FactionGenerals';
 import { getGeneralCulture } from '../data/GeneralCulture';
+import { isNamelessGeneralName, namelessGeneralName } from '../data/namelessGenerals';
 import { BATTLEFIELD_CHARACTERS } from '../data/BattlefieldCharacters';
 import { PORTRAIT_CANONICAL_MAP } from '../config/portrait_canonical';
 import { getCityRegion, REGION_ORDER } from '../systems/RegionSystem';
@@ -960,6 +961,9 @@ function renderBar(pct: number): string {
 // ── ID generation helpers ──
 
 /** 人物名防重归一化：去空白、中点、连字符、引号与括注外壳 */
+/** 只有职务、没有名字的写法 */
+const TITLE_ONLY_NAME = /(首领|主将|守将|统帅|统领|头目|渠帅|豪帅)$/;
+
 function normalizePersonNameForDup(s: string): string {
     return (s ?? '').replace(/[\s·・\-—–_'’"“”()（）\[\]【】]/g, '');
 }
@@ -1033,7 +1037,7 @@ function checkNameDuplicates(cityName: string, factionName: string, generalName:
     };
     check(cityName, '据点', 'cityName', '据点');
     check(factionName, '势力', 'name', '势力');
-    if (generalName) {
+    if (generalName && !isNamelessGeneralName(generalName)) {
         const normNew = normalizePersonNameForDup(generalName);
         if (normNew) {
             for (const p of collectAllKnownPeople()) {
@@ -1058,10 +1062,10 @@ function checkFactionGeneralNameConflict(factionName: string, generalName: strin
             return `势力名重名："${factionName}" 与已有势力"${row.name}"(${row.id}) 完全同名`;
         }
     }
-    if (generalName) {
+    // 没有名字的武将同势力都叫「势力＋武将」，不算重名
+    if (generalName && !isNamelessGeneralName(generalName)) {
         const normNew = normalizePersonNameForDup(generalName);
-        const strippedNew = normNew.replace(/(首领|主将|守将|统帅|头目)$/, '');
-        const hasNewSuffix = strippedNew !== normNew && strippedNew.length >= 2;
+        if (TITLE_ONLY_NAME.test(normNew)) return `没有名字的武将统一叫「势力＋武将」："${generalName}"`;
         if (normNew) {
             for (const p of collectAllKnownPeople()) {
                 if (excludeGeneralId && p.generalId === excludeGeneralId) continue;
@@ -1069,11 +1073,6 @@ function checkFactionGeneralNameConflict(factionName: string, generalName: strin
                 if (!normEx) continue;
                 if (normNew === normEx) {
                     return `武将名重复："${generalName}" 与已有${p.sourceLabel}"${p.generalName}"(${p.generalId} @ ${p.factionId}) 重复`;
-                }
-                const strippedEx = normEx.replace(/(首领|主将|守将|统帅|头目)$/, '');
-                const hasExSuffix = strippedEx !== normEx && strippedEx.length >= 2;
-                if ((hasNewSuffix && strippedNew === normEx) || (hasExSuffix && strippedEx === normNew)) {
-                    return `武将重复："${generalName}" 与已有${p.sourceLabel}"${p.generalName}"(${p.generalId} @ ${p.factionId}) 属实名/泛指重复`;
                 }
             }
         }
@@ -2395,6 +2394,13 @@ function runNameAudit(): void {
             seenGids.set(p.generalId, desc);
         }
         if (!n) continue;
+        // 没有名字的武将：名字固定是「势力＋武将」，不查字数和重名
+        if (isNamelessGeneralName(n)) {
+            const want = namelessGeneralName(facNameOf(fid));
+            if (n !== want) problems.push({ level: 'error', msg: `没有名字的武将应叫「${want}」: ${desc}` });
+            continue;
+        }
+        if (TITLE_ONLY_NAME.test(n)) problems.push({ level: 'error', msg: `没有名字的武将应叫「${namelessGeneralName(facNameOf(fid))}」: ${desc}` });
         if (over9(n)) {
             problems.push({ level: 'error', msg: `武将名超9字: "${n}"(${n.length}字) @ ${fid}（${facNameOf(fid)}）` });
         }
@@ -2405,15 +2411,6 @@ function runNameAudit(): void {
             problems.push({ level: 'error', msg: `武将名重复: ${desc} 与 ${prev.label}"${prev.name}"(${prev.gid}) @ ${prev.fid}（${facNameOf(prev.fid)}）` });
         } else {
             genByNormName.set(norm, { name: n, gid: p.generalId, fid, label: p.sourceLabel });
-        }
-    }
-    for (const p of allPeople) {
-        const norm = normalizePersonNameForDup(p.generalName);
-        const stripped = norm.replace(/(首领|主将|守将|统帅|头目)$/, '');
-        if (stripped === norm || stripped.length < 2) continue;
-        const hit = genByNormName.get(stripped);
-        if (hit && hit.gid !== p.generalId) {
-            problems.push({ level: 'error', msg: `泛指与实名重复: ${p.sourceLabel}"${p.generalName}"(${p.generalId}@${p.factionId}) 与 ${hit.label}"${hit.name}"(${hit.gid}@${hit.fid})` });
         }
     }
 
@@ -2846,7 +2843,7 @@ function openCityPanel(cityId: string): void {
     if (!c) return;
     const factions = entityData?.factions ?? [];
     // 🔴 [2026-10-14 主人令「据点编辑中设计哪种建筑风格，就是哪种……只能在这67种中选择，显示，和其他一切无关，
-    //    一级只是一种城墙样式的备注而已」] 只留一个 67 选 1，存盘只写 buildingStyle；一级只按所选风格显示为备注。
+    //    一级只是一种城墙样式的备注而已」] 只留一个 69 选 1，存盘只写 buildingStyle；一级只按所选风格显示为备注。
     const curStyle = resolveCityHierarchy(c).branchKey ?? '';
     const wallNoteOf = (k: string): string => {
         const b = ALL_BRANCHES_MAP[k];
@@ -2868,7 +2865,7 @@ function openCityPanel(cityId: string): void {
           </select>
         </label>
         <div style="background:#16130f;padding:10px 12px;border:1px solid #3a342c;border-radius:6px;margin-bottom:12px">
-          <label><span>🏛️ 建筑风格（67 选 1：二级 62 ＋ 三级 4）</span>
+          <label><span>🏛️ 建筑风格（69 选 1：二级 62 ＋ 三级 7）</span>
             <select name="buildingStyle" id="bm-ce-style">
               <option value="" ${curStyle ? '' : 'selected'}>── 请选择 ──</option>
               ${[...CULTURE_62_GROUPS, ...LAYER3_CUSTOM_GROUPS].map(g => `
@@ -2912,7 +2909,7 @@ function openCityPanel(cityId: string): void {
           <button type="button" id="bm-city-close" class="bm-btn">关闭</button>
         </div>
         <p style="font-size:11px;color:#8a8272;margin-top:8px;line-height:1.6">
-          建筑风格只写 buildingStyle（67 选 1），地图与战场只认这一项。<br />
+          建筑风格只写 buildingStyle（69 选 1），地图与战场只认这一项。<br />
           改坐标会先做 45km 邻近检查（项目铁律），不过关则整条不写盘。
         </p>
       </form>`;
@@ -2937,9 +2934,9 @@ function openCityPanel(cityId: string): void {
 async function saveCityEdits(cityId: string, form: HTMLFormElement): Promise<void> {
     const fd = new FormData(form);
     const style = String(fd.get('buildingStyle') ?? '').trim();
-    if (!ALL_BRANCHES_MAP[style]) { showToast('请选择建筑风格（67 种之一）', true); return; }
+    if (!ALL_BRANCHES_MAP[style]) { showToast('请选择建筑风格（69 种之一）', true); return; }
 
-    // 🔴 [2026-10-14 主人令] 建筑风格只写 buildingStyle（67 选 1），不再写 region。
+    // 🔴 [2026-10-14 主人令] 建筑风格只写 buildingStyle（69 选 1），不再写 region。
     const fields: Record<string, string | number | boolean | null> = {
         name: String(fd.get('name') ?? '').trim(),
         type: String(fd.get('type') ?? ''),

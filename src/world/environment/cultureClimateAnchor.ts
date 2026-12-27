@@ -53,6 +53,8 @@ export const CULTURE_CLIMATE_ANCHOR: Readonly<Record<string, CultureClimateAncho
 
     // ── 中东与北非（干旱/荒漠/绿洲）──
     ORIE:         { lat: 33.31, lng: 44.36,  region: '巴格达美索不达米亚' },
+    EGYPT:        { lat: 29.85, lng: 31.25,  region: '孟菲斯尼罗河谷' },
+    BABYLON:      { lat: 32.54, lng: 44.42,  region: '巴比伦冲积平原' },
     PERSIAN:      { lat: 29.93, lng: 52.89,  region: '波斯波利斯高原旱地' },
     SASANIAN:     { lat: 33.09, lng: 44.58,  region: '泰西封' },
     BERBER:       { lat: 31.63, lng: -8.00,  region: '北非马拉喀什旱漠' },
@@ -174,7 +176,7 @@ export function rollTournamentClimate(
     };
 }
 
-/** 67 种文化键 → public/SUCAI_BUILDING 下实测存在的对应文明奇观目录名 */
+/** 69 种文化键 → public/SUCAI_BUILDING 下实测存在的对应文明奇观目录名 */
 export const CULTURE_WONDER_ASSET: Readonly<Record<string, string>> = {
     // 东亚
     CENTRAL:      'ASIA_WONDER_CHINESE',
@@ -207,6 +209,8 @@ export const CULTURE_WONDER_ASSET: Readonly<Record<string, string>> = {
     MAGYAR:       'SLAV_WONDER_MAGYARS',
     // 中东与非洲
     ORIE:         'ORIE_WONDER_SARACENS',
+    EGYPT:        'ANCIENT_WONDER_KARNAK',
+    BABYLON:      'ANCIENT_WONDER_ISHTAR',
     PERSIAN:      'PERSIAN_WONDER_ACHAEMENIDS',
     SASANIAN:     'ORIE_WONDER_PERSIANS',
     BERBER:       'ORIE_WONDER_BERBERS',

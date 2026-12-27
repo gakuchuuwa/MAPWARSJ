@@ -1,26 +1,26 @@
 import L from 'leaflet';
 import { GameMap } from './GameMap';
 import { getGlobalUnitRenderer } from './UnitRenderer';
+import { PAINTED_CITY_DIM } from '../data/paintedCitiesManifest.generated';
+import { strategicZoomScale } from './strategicSpriteScale';
 import { gameLog } from '../utils/GameLogger';
 // TacticalConstants 是零依赖叶子模块，map 层引入不产生循环依赖
 import { PHASE_START_RATIOS, PHASE_COLLAPSE_START } from '../combat/TacticalConstants';
 
 type TargetResolver = () => { lat: number; lng: number } | null | undefined;
 
-/** 一片火焰叠层及其归一化随机参数（地图缩放重算 bounds 时保持同一片火的位置/尺寸/翻转） */
+/** 火根相对城心的屏幕偏移，缩放时与城图保持相同的像素尺度。 */
 interface FirePatch {
     overlay: L.ImageOverlay;
-    offsetLat: number;   // 相对城心的纬度偏移（度，缩放前）
-    offsetLng: number;   // 相对城心的经度偏移（度，缩放前）
+    offsetX: number;
+    offsetY: number;
     sizeScale: number;   // 尺寸系数（相对基准火焰）
     peakOpacity: number; // 各自峰值透明度（淡入终点不同，火势有强有弱）
-    isFlipped: boolean;
 }
 
 interface ActiveSiegeEffect {
     patches: FirePatch[];
     cityLocation: { lat: number; lng: number };
-    cityType: string;
     getTarget?: TargetResolver;
     volleyIntervalId?: ReturnType<typeof setInterval>;
     fadeTimerId?: ReturnType<typeof setInterval>;
@@ -33,9 +33,8 @@ interface ActiveSiegeEffect {
 }
 
 /**
- * 攻城战视觉：火焰 APNG 叠层 + 守军向进攻军团射箭。
- * 2026-07-18 主人定：火焰不随据点放大同步放大——改为 3-4 片小火随机落在城内
- * （位置/大小/透明度/翻转各自随机，每场攻城火势布局都不同），像城中多处起火；
+ * 攻城战视觉：三处火根随战局依次点燃，暖光、烟和飞火烘焙在同一张动图里。
+ * 火势不随跟拍放大，三处烟柱各自翻卷，始终向右飘。
  * 火箭发射点：跟拍放大场按放大后城墙外推；非跟拍场按原尺寸（cityVisualZoom=1）。
  */
 export class SiegeEffectRenderer {
@@ -44,7 +43,7 @@ export class SiegeEffectRenderer {
     /** 战前对峙（等玩家会合 / 等第 1 段战略播报念完）：据点只向进攻军团齐射，不点火；真开战由 playEffect 接手 */
     private standbyVolleys = new Map<string, { cityLocation: { lat: number; lng: number }; getTarget: TargetResolver; intervalId: ReturnType<typeof setInterval> }>();
 
-    private static readonly APNG_PATH = '/effects/ezgif.com-apng-maker.png';
+    private static readonly FIRE_PATHS = ['/effects/siege-1.webp', '/effects/siege-2.webp', '/effects/siege-3.webp'];
     private static readonly FADE_DURATION_MS = 800;
     private static readonly FADE_STEPS = 20;
     /** 停战渐隐时长（2026-07-18 主人定：0.8s→5s，慢慢熄灭并遮住据点缩回原尺寸） */
@@ -55,14 +54,6 @@ export class SiegeEffectRenderer {
     private static readonly ARROWS_PER_VOLLEY = 5;
     private static readonly WALL_INSET = 0.014;
     private static readonly LAUNCH_HEIGHT = 0.032;
-    /** 火焰片散布半径（相对基准半径比例，<1 保证火落在城内） */
-    private static readonly FIRE_SPREAD_RATIO = 0.7;
-    /** 火苗群在贴图中的实测重心偏下 0.067H（2026-07-18 像素级测量：cx=0.46W、cy=0.57H）：
-        bounds 上移 0.13×halfH 精确补偿，使火苗重心落在目标点（中心放大后 = 城视觉中心）。
-        ⚠️ 勿凭感觉调大——过大火群飘到城北墙外，过小沉到城南墙根 */
-    private static readonly FIRE_ANCHOR_LIFT_RATIO = 0.13;
-    /** 火苗重心偏左 0.041W：bounds 东移 0.08×halfW 补偿；贴图镜像时火苗偏右，取反 */
-    private static readonly FIRE_ANCHOR_EAST_RATIO = 0.08;
     /** 单片火渐显时长（2026-07-18 主人定：第一坨火 5 秒渐显）——固定，不随战斗时长变 */
     private static readonly FIRE_FADE_IN_DURATION_MS = 5000;
     /** 未传战斗时长时的兜底间隔（主人定：下一坨从第 9 秒开始） */
@@ -107,26 +98,30 @@ export class SiegeEffectRenderer {
     constructor(map: GameMap) {
         this.map = map;
         this.createEffectsPane();
+        this.updateEffectScales();
         // [PERF] zoomend 而非 zoom：缩放仅在停稳后重算火焰 bounds 一次，避免动画中间帧密集 DOM 写
         this.map.getLeafletMap().on('zoomend', this.updateEffectScales.bind(this));
     }
 
     private createEffectsPane(): void {
         const leafletMap = this.map.getLeafletMap();
-        if (!leafletMap.getPane('effectsPane')) {
-            leafletMap.createPane('effectsPane');
-            const pane = leafletMap.getPane('effectsPane')!;
-            pane.style.zIndex = '630';
+        if (!leafletMap.getPane('siegeFirePane')) {
+            leafletMap.createPane('siegeFirePane');
+            const pane = leafletMap.getPane('siegeFirePane')!;
+            // 建筑之上、军阵与旗号之下，贴城交锋时烟火留在城内。
+            pane.style.zIndex = '616';
+            pane.style.pointerEvents = 'none';
         }
     }
 
     public playEffect(
         cityId: string,
         location: { lat: number; lng: number },
-        cityType: string = 'small_city',
+        cityType: string | null = 'small_city',
         getTarget?: TargetResolver,
         battleDurationSec?: number,
         cityVisualZoom: number = 1,
+        elapsedSeconds?: () => number,
     ): void {
         // 真开战：战前对峙的齐射交给正式特效，免得双份箭
         this.stopStandbyVolley(cityId);
@@ -153,54 +148,50 @@ export class SiegeEffectRenderer {
 
         gameLog('siegeEffect', `🔥 [SiegeEffect] 在城市 ${cityId} (类型: ${cityType}) 启动火焰特效`);
 
-        // 随机火片：统一 3 片——120° 三角分布天然覆盖全城无死角（2026-07-18 修：2 片丢南北）
-        const base = this.getBaseHalfSize(cityType);
-        const patchCount = 3;
+        // 城池三处，关隘收在两道关墙之间。没有城图的攻城战场只在交锋点起一处低火。
+        const base = cityType ? this.getBaseHalfSize(cityType) : null;
+        const patchCount = base ? SiegeEffectRenderer.FIRE_PATHS.length : 1;
         const igniteOffsetsMs = SiegeEffectRenderer.resolveIgniteOffsetsMs(patchCount, battleDurationSec);
         const fadeInDurationMs = SiegeEffectRenderer.resolveFadeInDurationMs(igniteOffsetsMs, battleDurationSec);
         gameLog(
             'siegeEffect',
-            `🔥 [SiegeEffect] 战斗 ${battleDurationSec ?? '?'}s · 三幕点火于 ` +
+            `🔥 [SiegeEffect] 战斗 ${battleDurationSec ?? '?'}s · 点火于 ` +
             `${igniteOffsetsMs.map((ms) => (ms / 1000).toFixed(1) + 's').join(' / ')}` +
             `（每坨渐显 ${(fadeInDurationMs / 1000).toFixed(1)}s）`,
         );
         const effect: ActiveSiegeEffect = {
             patches: [],
             cityLocation: location,
-            cityType,
             getTarget,
             igniteOffsetsMs,
             fadeInDurationMs,
             cityVisualZoom,
         };
 
-        // 风向全场统一 + 随机起始角（每次攻城火布局完全不同）
-        const windFlipped = Math.random() > 0.5;
+        const spread = (cityType === 'pass' ? 0.31 : 0.58) + Math.random() * 0.06;
+        const scale = base ? base.halfWidth * 2 / PAINTED_CITY_DIM.b.span : 0.48;
         const baseAngle = Math.random() * Math.PI * 2;
 
         for (let i = 0; i < patchCount; i++) {
             // 三角均分 + 随机起始角 + 抖动
-            const ang = baseAngle + (i / patchCount) * Math.PI * 2 + (Math.random() - 0.5) * 0.8;
-            const rad = (0.3 + Math.sqrt(Math.random()) * 0.7) * SiegeEffectRenderer.FIRE_SPREAD_RATIO;
+            const ang = baseAngle + (i / patchCount) * Math.PI * 2 + (Math.random() - 0.5) * 0.56;
+            const rad = (0.72 + Math.sqrt(Math.random()) * 0.28) * spread;
             const patch: FirePatch = {
                 overlay: null as unknown as L.ImageOverlay, // 下方立即创建
-                offsetLat: Math.sin(ang) * rad * base.halfHeight,
-                offsetLng: Math.cos(ang) * rad * base.halfWidth,
-                sizeScale: 0.6 + Math.random() * 0.4,  // 0.6 ~ 1.0
-                peakOpacity: 0.7 + Math.random() * 0.3,  // 0.7 ~ 1.0
-                isFlipped: windFlipped,
+                offsetX: base ? Math.cos(ang) * rad * base.halfWidth : 0,
+                offsetY: base ? Math.sin(ang) * rad * base.halfHeight : 0,
+                sizeScale: scale * ((i === 0 ? 0.94 : 0.76) + Math.random() * 0.14),
+                peakOpacity: 0.84 + Math.random() * 0.16,
             };
             patch.overlay = L.imageOverlay(
-                SiegeEffectRenderer.APNG_PATH,
-                this.computePatchBounds(effect.cityLocation, effect.cityType, patch),
+                SiegeEffectRenderer.FIRE_PATHS[i],
+                this.computePatchBounds(effect.cityLocation, patch),
                 {
-                    pane: 'effectsPane',
+                    pane: 'siegeFirePane',
                     interactive: false,
                     opacity: 0,
                 }
             ).addTo(this.map.getLeafletMap());
-            // 镜像：往 Leaflet 自己的 transform 后面追加翻转，不改 transform-origin
-            this.applyFlip(patch);
             effect.patches.push(patch);
         }
 
@@ -213,7 +204,7 @@ export class SiegeEffectRenderer {
         }
 
         this.activeEffects.set(cityId, effect);
-        this.fadeIn(cityId);
+        this.fadeIn(cityId, elapsedSeconds);
     }
 
     /** 中途跟拍援军编入：只抬火箭发射半宽，不重点火势 */
@@ -270,10 +261,10 @@ export class SiegeEffectRenderer {
         });
     }
 
-    public stopAll(): void {
+    public stopAll(immediate = false): void {
         for (const cityId of [...this.standbyVolleys.keys()]) this.stopStandbyVolley(cityId);
         for (const cityId of [...this.activeEffects.keys()]) {
-            this.disposeEffect(cityId, false);
+            this.disposeEffect(cityId, immediate);
         }
     }
 
@@ -300,11 +291,8 @@ export class SiegeEffectRenderer {
         this.fadeOut(cityId, effect);
     }
 
-    /**
-     * 错落渐显（2026-07-18 主人定）：第 1 坨火开战后 5 秒渐显；
-     * 第 i 坨从第 i×9 秒开始、同样 5 秒渐显——火是一处处烧起来的，不是同时冒出来
-     */
-    private fadeIn(cityId: string): void {
+    /** 推演按实际战期点燃，跳到战事中段直接恢复对应火势。 */
+    private fadeIn(cityId: string, elapsedSeconds?: () => number): void {
         const effect = this.activeEffects.get(cityId);
         if (!effect) return;
 
@@ -315,14 +303,13 @@ export class SiegeEffectRenderer {
         const fadeInMs = effect.fadeInDurationMs;
         const totalMs = (igniteOffsetsMs[igniteOffsetsMs.length - 1] ?? 0) + fadeInMs;
         let elapsed = 0;
-
-        effect.fadeTimerId = setInterval(() => {
+        const step = () => {
             if (this.activeEffects.get(cityId) !== effect) {
                 if (effect.fadeTimerId) clearInterval(effect.fadeTimerId);
                 effect.fadeTimerId = undefined;
                 return;
             }
-            elapsed += stepDuration;
+            elapsed = elapsedSeconds ? elapsedSeconds() * 1000 : elapsed + stepDuration;
             const done = elapsed >= totalMs;
             effect.patches.forEach((patch, i) => {
                 const local = (elapsed - (igniteOffsetsMs[i] ?? 0)) / fadeInMs;
@@ -333,7 +320,9 @@ export class SiegeEffectRenderer {
                 if (effect.fadeTimerId) clearInterval(effect.fadeTimerId);
                 effect.fadeTimerId = undefined;
             }
-        }, stepDuration);
+        };
+        effect.fadeTimerId = setInterval(step, stepDuration);
+        if (elapsedSeconds) step();
     }
 
     /** 连战续火：各片火从【当前】透明度 ~0.4s 升回各自峰值——接住正在淡出/渐显的旧火，不硬切、不重新 5s 渐显 */
@@ -428,7 +417,8 @@ export class SiegeEffectRenderer {
         const dy = target.lat - city.lat;
         const len = Math.hypot(dx, dy) || 1;
         // 发射点：跟拍放大场按放大城墙外推；非跟拍 = 1
-        const visualZoom = (cityVisualZoom > 0 ? cityVisualZoom : 1) * this.map.getLeafletMap().getZoomScale(9);
+        const map = this.map.getLeafletMap();
+        const visualZoom = (cityVisualZoom > 0 ? cityVisualZoom : 1) * map.getZoomScale(9) * strategicZoomScale(map.getZoom());
         return L.latLng(
             city.lat + (dy / len) * SiegeEffectRenderer.WALL_INSET * visualZoom + SiegeEffectRenderer.LAUNCH_HEIGHT * visualZoom,
             city.lng + (dx / len) * SiegeEffectRenderer.WALL_INSET * visualZoom
@@ -437,7 +427,7 @@ export class SiegeEffectRenderer {
 
     private updateEffectScales(): void {
         const zoom = this.map.getLeafletMap().getZoom();
-        const pane = this.map.getLeafletMap().getPane('effectsPane');
+        const pane = this.map.getLeafletMap().getPane('siegeFirePane');
 
         // zoom 8（俯瞰行军）不显示火焰/烟雾特效
         if (zoom <= 8) {
@@ -449,30 +439,14 @@ export class SiegeEffectRenderer {
         this.activeEffects.forEach((effect) => {
             for (const patch of effect.patches) {
                 patch.overlay.setBounds(
-                    this.computePatchBounds(effect.cityLocation, effect.cityType, patch)
+                    this.computePatchBounds(effect.cityLocation, patch)
                 );
-                // setBounds 会重置 transform，需要重新追加翻转
-                this.applyFlip(patch);
             }
         });
     }
 
-    /**
-     * 在 Leaflet 的 translate3d 后追加 translateX(100%) scaleX(-1)，
-     * 实现原地水平镜像（不改 transform-origin，不偏移）。
-     */
-    private applyFlip(patch: FirePatch): void {
-        if (!patch.isFlipped) return;
-        const img = (patch.overlay as any)._image as HTMLElement;
-        if (!img) return;
-        const t = img.style.transform;
-        if (t && !t.includes('scaleX')) {
-            img.style.transform = t + ' translateX(100%) scaleX(-1)';
-        }
-    }
-
-    /** 各城级火焰基准半径（不随据点视觉放大；isHuge 用于决定火片数量） */
-    private getBaseHalfSize(cityType: string): { halfWidth: number; halfHeight: number; isHuge: boolean } {
+    /** 城墙宽度取战略城图的实际跨度，纵向按俯视投影收窄。 */
+    private getBaseHalfSize(cityType: string): { halfWidth: number; halfHeight: number } {
         const hugeCityTypes = [
             'huge_city', 'hannan_huge_city', 'hanbei_huge_city', 'hanhuang_huge_city',
             'dian_huge_city', 'capital', 'west_huge_city', 'manchu_huge_city',
@@ -487,34 +461,24 @@ export class SiegeEffectRenderer {
             'grassland_fortress', 'western_fortress', 'tibetan_fortress', 'huangdukou',
         ];
 
-        if (imperialCityTypes.includes(cityType) || hugeCityTypes.includes(cityType)) {
-            return { halfWidth: 0.28, halfHeight: 0.18, isHuge: true };
-        }
-        if (smallCityTypes.includes(cityType)) {
-            return { halfWidth: 0.18, halfHeight: 0.12, isHuge: false };
-        }
-        return { halfWidth: 0.22, halfHeight: 0.15, isHuge: false };
+        const key = cityType === 'big_city' || imperialCityTypes.includes(cityType) || hugeCityTypes.includes(cityType) ? 'b'
+            : cityType === 'pass' ? 'p' : cityType === 'stockade' ? 'c'
+            : smallCityTypes.includes(cityType) ? 's' : 'm';
+        const halfWidth = PAINTED_CITY_DIM[key].span / 2;
+        return { halfWidth, halfHeight: halfWidth * 0.76 };
     }
 
-    /** 单片火的 bounds：城心 + 随机偏移（随缩放系数），尺寸 = 基准 × 随机系数 */
-    private computePatchBounds(
-        center: { lat: number; lng: number },
-        cityType: string,
-        patch: FirePatch
-    ): L.LatLngBounds {
-        const scaleFactor = this.map.getLeafletMap().getZoomScale(9);
-        const base = this.getBaseHalfSize(cityType);
-
-        const halfW = base.halfWidth * scaleFactor * patch.sizeScale;
-        const halfH = base.halfHeight * scaleFactor * patch.sizeScale;
-        // 火苗重心补偿：垂直上移 0.13×halfH；水平东移 0.08×halfW，贴图镜像时火苗偏右、取反
-        const flipSign = patch.isFlipped ? -1 : 1;
-        const cLat = center.lat + patch.offsetLat * scaleFactor + halfH * SiegeEffectRenderer.FIRE_ANCHOR_LIFT_RATIO;
-        const cLng = center.lng + patch.offsetLng * scaleFactor + halfW * SiegeEffectRenderer.FIRE_ANCHOR_EAST_RATIO * flipSign;
-
+    /** 96×108 画幅的火根在 (30,84)。从屏幕像素反投影，避免高纬度拉长烟柱。 */
+    private computePatchBounds(center: { lat: number; lng: number }, patch: FirePatch): L.LatLngBounds {
+        const map = this.map.getLeafletMap();
+        const pt = map.project(center);
+        const k = strategicZoomScale(map.getZoom());
+        const scale = patch.sizeScale * k;
+        const x = pt.x + patch.offsetX * k;
+        const y = pt.y + patch.offsetY * k;
         return L.latLngBounds(
-            [cLat - halfH, cLng - halfW],
-            [cLat + halfH, cLng + halfW]
+            map.unproject([x - 30 * scale, y - 84 * scale]),
+            map.unproject([x + 66 * scale, y + 24 * scale])
         );
     }
 }

@@ -1,0 +1,9 @@
+{
+  "name": "BABYLON_MONASTERY_AGE3_RUBBLE",
+  "frames": 1,
+  "box_w": 361,
+  "box_h": 175,
+  "anchor_x": 180,
+  "anchor_y": 104,
+  "mod_source": "b_orie_monastery_age3_rubble.webp"
+}

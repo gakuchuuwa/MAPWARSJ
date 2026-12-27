@@ -1,0 +1,9 @@
+{
+  "name": "EGYPT_BLACKSMITH_AGE2_RUBBLE",
+  "frames": 1,
+  "box_w": 427,
+  "box_h": 211,
+  "anchor_x": 213,
+  "anchor_y": 140,
+  "mod_source": "b_meso_blacksmith_age2_rubble.webp"
+}

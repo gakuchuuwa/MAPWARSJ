@@ -12,18 +12,20 @@ const CINEMA_LABEL_STYLE_GENERAL: UnitLabelStyle = { id: 'cgen', font: "700 13px
 const CINEMA_LABEL_STYLE_NAME: UnitLabelStyle = { id: 'cname', font: "500 11.5px 'Noto Serif SC', 'Songti SC', SimSun, serif", stroke: 'rgba(14, 11, 8, 0.88)', lineWidth: 2.8, fill: '#dcc598' };
 const CINEMA_LABEL_STYLE_TROOPS: UnitLabelStyle = { id: 'ctroops', font: "600 11px 'Noto Serif SC', 'Songti SC', SimSun, serif", stroke: 'rgba(14, 11, 8, 0.86)', lineWidth: 2.8, fill: '#cab48a' };
 import { PLAYER_FALLBACK_HERO_KEY } from '../player/PlayerConfig';
+import type { PlayerHero } from '../player/PlayerHero';
 import L from 'leaflet';
 import { GameMap } from './GameMap';
 import { OrientationSystem } from '../core/OrientationSystem';
 import { GridSystem } from '../systems/GridSystem';
 import { MAP_LAYER_ZINDEX, MAP_PANES } from '../config/MapLayers';
 import { perfDoctor } from '../debug/PerfDoctor';
-import { STRATEGIC_ARMY_SCALE, STRATEGIC_FLAG_SCALE, STRATEGIC_SHIP_SCALE } from './strategicSpriteScale';
+import { STRATEGIC_ARMY_SCALE, STRATEGIC_FLAG_SCALE, STRATEGIC_SHIP_SCALE, strategicZoomScale } from './strategicSpriteScale';
+import { CityCaptureRenderer } from './CityCaptureRenderer';
 import { deShipFleet, fleetOf, type FleetShips } from './ships/shipChoice';
 import { STRATEGIC_SPACING_Y } from '../config/LegionSpacing';
 import { isMacroMapZoom } from '../config/StrategicView';
 import { PlayerPhalanxDrawer } from './player/PlayerPhalanxDrawer'; // [NEW] Preload only
-import { LegionPhalanxDrawer, PhalanxAnimState } from './legion/LegionPhalanxDrawer'; // [AI SYSTEM]
+import { LegionPhalanxDrawer, PhalanxAnimState, type LegionRider } from './legion/LegionPhalanxDrawer'; // [AI SYSTEM]
 import { getCultureNavalShip, getNavalWeapons, type NavalShipAssetId } from '../types/NavalShipTiers';
 import { LegionPhalanxStateManager } from './legion/LegionPhalanxState';
 import { NavalPhalanxStateManager } from './legion/NavalPhalanxState';
@@ -37,13 +39,15 @@ import { WAR_TYPES } from '../data/WarTypes';
 import { BanditDrawer, BanditState } from './BanditDrawer';
 import { LegionType } from '../types/UnitTypes';
 
-import {GameConfig} from '../config/GameConfig';
+import { GameConfig, PLAYER_SPEED_TIERS } from '../config/GameConfig';
 import {
     CITY_ART_NATIVE_HEIGHT_PX,
     CITY_ART_NATIVE_WIDTH_PX,
     getCityMarkerBaseWidthPx,
+    getSiegeCityBuildingStackScale,
     getSiegeCityScreenWidthPx,
 } from '../config/city-marker-tokens';
+import { paintedCityEdge } from './paintedCities';
 import { gameLog } from '../utils/GameLogger';
 import {getGeneralProfile, STRATEGIC_SKILL_CATALOG} from '../data/GeneralSkills';
 import { getGeneralRecordByGeneralId } from '../data/FactionGenerals';
@@ -94,6 +98,14 @@ export interface IRenderable {
     worldSimGeneralName?: string;
 }
 
+/** 战场轴线指向攻方来路。城战双方在同一侧，野战双方分列。 */
+interface WorldLine {
+    nx: number;
+    ny: number;
+    attacker: boolean;
+    cityType?: string;
+}
+
 export interface IAnimatedUnit extends IRenderable {
     // Animation State
     isAttacking: boolean;
@@ -101,6 +113,16 @@ export interface IAnimatedUnit extends IRenderable {
 
     // Battle Info
     currentBattleType: 'siege' | 'field' | null;
+    /** 推演两军共享战场坐标，只在画面上按照来路分开。 */
+    worldFront?: WorldLine & { opponentId: string };
+    /** 只读本段推演时间。出征只接终点，返程只接起点，同将续行同时接两端。 */
+    worldMarch?: {
+        from?: WorldLine;
+        to?: WorldLine;
+        seconds: number;
+        elapsed: () => number;
+        stationed?: boolean;
+    };
     isSiegeAttacker?: boolean; // 攻城方才有器械
     targetPos: { lat: number; lng: number } | null;
 
@@ -156,6 +178,27 @@ interface NavalFieldBattlePose {
 /**
  * Global Unit Renderer - Manages all unit rendering using Phalanx Visuals
  */
+/** 攻城、野战时军团画面位置相对逻辑坐标的偏移（像素，沿 n；负数＝往城墙或对手走近） */
+interface VisualPush {
+    push: number; nx: number; ny: number;
+    /** 记下这个偏移时的缩放级别；换级后按比例换算 */
+    zoom: number;
+    /** 要走到的偏移，以及是否已走到 */
+    target: number; settled: boolean;
+    /** 正在走近、还没到交手的位置：画行军动作，不放箭 */
+    closing: boolean;
+    /** 定下阵位时军团的逻辑坐标：战后没挪动就留在原阵位 */
+    lat: number; lng: number;
+    /** 上一帧军团的逻辑坐标：收回阵位时按这一帧走了多远来收 */
+    at?: { lat: number; lng: number };
+    world?: boolean;
+    cityId?: string;
+    /** 城心到城墙外沿的像素 */
+    edge?: number;
+    /** 同一侧排在前面的攻城军团数，及上次清点时刻 */
+    queue?: number; queueAt?: number;
+}
+
 export class GlobalUnitRenderer {
     private map: L.Map;
     // Canvas High (Default, Field Battle, Moving) - Above Cities
@@ -598,18 +641,16 @@ export class GlobalUnitRenderer {
     /** 航迹采样步长（秒）：18 点 × 0.13s ≈ 2.3 秒尾迹，与改前时长一致 */
     private static readonly NAVAL_FIELD_TRAIL_STEP_SEC = 0.13;
     /**
-     * [2026-08-04] 攻城外推量平滑缓存：unitId → { push px, 背离城单位方向 }。
-     * 开战/停火/城缩回时目标外推量突变，直接套用 = 渲染瞬移（主人红线）。
-     * 按真实时间常数向目标逼近；离战仍用缓存方向把 push 收到 0，避免「突然弹回逻辑点」。
+     * 攻城阵位：军团按城墙实际外沿站位，前排到墙下。逻辑坐标不动，只改画面位置。
+     * 偏移按行军速度走过去、走回来，绝不瞬移。
      */
-    private siegePushCache = new Map<string, { push: number; nx: number; ny: number }>();
-    /**
-     * [2026-11-22 战略地图野战对称拉开] 陆地野战对峙/交战的视觉外推缓存：unitId → { push px, 背离对手单位方向 }。
-     * 只改渲染中心点（逻辑经纬度不动），避免两军逻辑点贴近（如等玩家会合时相距 0.03°）导致三排方阵反穿成“背对背”。
-     */
-    private fieldPushCache = new Map<string, { push: number; nx: number; ny: number }>();
+    private siegePushCache = new Map<string, VisualPush>();
+    /** 陆地野战阵位：双方以中点对称，太近拉开、太远走近，任何缩放级别前排都正好交手。 */
+    private fieldPushCache = new Map<string, VisualPush>();
     /** 战略地图（ZOOM 9）陆地野战单侧半距系数（× STRATEGIC_SPACING_Y × scale）：前排探出 1×spacingY + 兵模半身位 + 窄交锋净空 */
     private static readonly FIELD_STANDOFF_HALF_GAP_FACTOR = 1.85;
+    /** 推演已到交锋时刻，阵心各退一排半，让前排兵器相接。 */
+    private static readonly WORLD_FRONT_GAP = 1.46 * STRATEGIC_SPACING_Y * STRATEGIC_ARMY_SCALE;
     /**
      * [2026-08-10 野战出场对齐·三国群英传式] 野战参战军团对位缓存（key = unit.id）：
      * aligned = 本军团对位渲染点（屏幕）、enemy = 对方军团对位渲染点、mid = 战场中点。
@@ -631,12 +672,17 @@ export class GlobalUnitRenderer {
     private standbyNavalStartAt = new Map<string, { startedAtMs: number; lastSeenMs: number }>();
     /** 本帧 animate 的 dt（ms），供外推时间基 lerp；无则退回 16.7 */
     private frameDeltaMs = 1000 / 60;
-    /** 外推指数逼近时间常数（ms）：约 0.13s 收到 ~90%（与原「每帧 25%@60fps」同量级，且不跟帧率绑） */
-    private static readonly SIEGE_PUSH_LERP_TAU_MS = 56;
+    /** 走向阵位的缓动时间常数（秒），速度上限另按行军速度的倍数算 */
+    private static readonly STAND_TAU_S = 0.28;
+    private static readonly STAND_PACE = 1.25;
+    /** 阵心到城墙外沿：前排正好到墙下；城在南北方向时，给城名和军团名各留半排 */
+    private static readonly SIEGE_STAND_PX = 58;
+    private static readonly SIEGE_STAND_NS_PX = 40;
+    /** 同一侧后到的军团排在前一支后面 */
+    private static readonly STAND_QUEUE_PX = 118;
     private static readonly SIEGE_PUSH_EPS_PX = 0.5;
 
-    /** [2026-08-04] 攻城视觉外推：跟拍放大态各城型统一为「原图1024×0.4@zoom10」屏幕宽；
-     *  非跟拍不放大，按平时城型底宽。图 4:3。阵心对齐图片边缘。只动渲染。 */
+    /** 没有自己画的据点图时，按原建筑图 4:3 的外框估城墙外沿 */
     private static readonly CITY_ICON_HW_RATIO = CITY_ART_NATIVE_HEIGHT_PX / CITY_ART_NATIVE_WIDTH_PX;
 
 
@@ -779,6 +825,7 @@ export class GlobalUnitRenderer {
             LegionPhalanxDrawer.disposeUnit(id); // 注销：方阵 + 攻城器械状态全清
             this.siegePushCache.delete(id); // 外推量平滑缓存随单位注销清理
             this.fieldPushCache.delete(id); // 野战对称拉开缓存随单位注销清理
+            this.columnTrails.delete(id);
             this.navalSpeedTrack.delete(id); // 船速跟踪随舰队注销清理
         }
         this.units.delete(unit);
@@ -807,7 +854,9 @@ export class GlobalUnitRenderer {
         const pos = unit.getPosition();
         if (!isValidMapCoord(pos)) return false;
         const pt = this.map.latLngToContainerPoint([pos.lat, pos.lng]);
-        const m = GlobalUnitRenderer.VIEW_CULL_MARGIN_PX;
+        const off = this.visualOffset((unit as any).isPlayerHero ? (unit as any).playerHero?.getHostLegionId?.() : unit.id);
+        pt.x += off.x; pt.y += off.y;
+        const m = GlobalUnitRenderer.VIEW_CULL_MARGIN_PX * strategicZoomScale(this.map.getZoom());
         const w = this.canvas.width;
         const h = this.canvas.height;
         return pt.x >= -m && pt.x <= w + m && pt.y >= -m && pt.y <= h + m;
@@ -1167,19 +1216,11 @@ export class GlobalUnitRenderer {
         const projectilesActive = this.projectileSystem.hasActive();
         const hasArmyEditorPreview = this.hasArmyEditorPreview();
         // 外推收推未完成时必须继续重绘，否则 idle 跳帧会卡住半截再突然到位
-        let hasSiegePushSmoothing = false;
-        for (const e of this.siegePushCache.values()) {
-            if (e.push > GlobalUnitRenderer.SIEGE_PUSH_EPS_PX) {
-                hasSiegePushSmoothing = true;
-                break;
-            }
-        }
-        if (!hasSiegePushSmoothing) {
-            for (const e of this.fieldPushCache.values()) {
-                if (e.push > GlobalUnitRenderer.SIEGE_PUSH_EPS_PX) {
-                    hasSiegePushSmoothing = true;
-                    break;
-                }
+        let hasSiegePushSmoothing = LegionPhalanxDrawer.isRiderWalking();
+        for (const cache of [this.siegePushCache, this.fieldPushCache]) {
+            if (hasSiegePushSmoothing) break;
+            for (const e of cache.values()) {
+                if (!e.settled || e.world) { hasSiegePushSmoothing = true; break; }
             }
         }
         const shouldDraw =
@@ -1323,9 +1364,6 @@ export class GlobalUnitRenderer {
             this.renderSiegeDefenders(this.ctx);
         }
 
-        // [NEW] Draw Projectiles AFTER units
-        const scale = STRATEGIC_ARMY_SCALE;
-
         // [2026-08-11 13 v2] 出兵口互攻演出接管：地图上不画箭矢特效（主人实锤「射箭的特效还在」）。
         // 背景军团已被 collectVisibleUnitsInView 过滤，箭矢是独立渲染链，必须同门控。
         // 演出画布（Scene13WarLayer）自己的精灵不带箭矢，13 期间地图保持纯背景。
@@ -1333,7 +1371,8 @@ export class GlobalUnitRenderer {
         // [2026-08-16 修·残局待命闪特效] lingering 期间箭矢特效同样不画（与军团门控一致）。
         const lingeringNow = (window as any).game?.battleScene?.isLingering?.() === true;
         if (!warActiveNow && !lingeringNow) {
-            this.projectileSystem.draw(this.ctx, navalSceneFlags.unitScaleOverride ?? scale, navalSceneFlags.unitScaleOverride ?? STRATEGIC_SHIP_SCALE);
+            const k = strategicZoomScale(this.map.getZoom());
+            this.projectileSystem.draw(this.ctx, navalSceneFlags.unitScaleOverride ?? STRATEGIC_ARMY_SCALE * k, navalSceneFlags.unitScaleOverride ?? STRATEGIC_SHIP_SCALE * k);
         }
 
         this.lastFrameDrawMs = performance.now() - frameStart;
@@ -1418,7 +1457,7 @@ export class GlobalUnitRenderer {
         if (unit.isAttacking && unit.isOnSea) {
             // 海战场面接管的舰队：开火由 NavalWarLayer 按模拟发，这里不再双鱼对射
             if (!(unit.id && navalHiddenUnitIds.has(unit.id))) this.fireNavalProjectile(unit, currentPos);
-        } else if (unit.isAttacking && isValidMapCoord(unit.targetPos)) {
+        } else if (unit.isAttacking && isValidMapCoord(unit.targetPos) && !this.isClosingIn(unit.id)) {
             // 🔴 [2026-12-10 主人令] 只有编制里有远程兵的军团放箭：按兵种 DE 射程判（与战术层 isRangedWeapon 同一阈值 rng>65），不看名字。
             //    原来 legionType==='infantry'/'mixed' 也算远程，几乎所有步兵军团都在放箭。
             const isRanged = !!((unit as any).cultureSlots as string[] | null | undefined)?.some(
@@ -1436,8 +1475,11 @@ export class GlobalUnitRenderer {
                         // FIRE!
                         // [USER REQUEST] "Side-by-side lines" (Spread)
 
-                        const startJitterLat = (Math.random() - 0.5) * 0.002;
-                        const startJitterLng = (Math.random() - 0.5) * 0.002;
+                        // 把 9 级的发射高度换回经纬度，屏幕上与军阵同比例。
+                        const zoomScale = strategicZoomScale(this.map.getZoom());
+                        const k = this.map.getZoomScale(9) * zoomScale;
+                        const startJitterLat = (Math.random() - 0.5) * 0.002 * k;
+                        const startJitterLng = (Math.random() - 0.5) * 0.002 * k;
 
                         // [USER REQUEST] Adjust vertical position (Height Offset)
                         // Unit anchor is at FEET (0.9). We need arrows to spawn from CHEST/HEAD.
@@ -1449,6 +1491,7 @@ export class GlobalUnitRenderer {
                         if (unit.lastDirection === 1 || unit.lastDirection === 7) {
                             BODY_HEIGHT_OFFSET += 0.02; // Total ~0.055
                         }
+                        BODY_HEIGHT_OFFSET *= k;
 
                         let startLat = currentPos.lat;
                         let startLng = currentPos.lng;
@@ -1456,26 +1499,26 @@ export class GlobalUnitRenderer {
                         let targetLat = unit.targetPos.lat;
                         let targetLng = unit.targetPos.lng;
 
-                        // 野战战略地图对称拉开后，箭矢起落点同步对齐视觉阵位
-                        if (unit.currentBattleType === 'field' && !this.isBattleScene13() && unit.id) {
-                            const myPush = this.fieldPushCache.get(unit.id);
-                            if (myPush && myPush.push > GlobalUnitRenderer.SIEGE_PUSH_EPS_PX) {
-                                const myPt = this.latLngToContainerPointSubpixel(startLat, startLng);
-                                const shiftedStart = this.map.containerPointToLatLng(
-                                    L.point(myPt.x + myPush.nx * myPush.push, myPt.y + myPush.ny * myPush.push),
-                                );
-                                startLat = shiftedStart.lat;
-                                startLng = shiftedStart.lng;
-
-                                const opp = this.findStrategicFieldOpponent(unit, myPt, Number.POSITIVE_INFINITY);
-                                const oppPush = opp?.unit.id ? this.fieldPushCache.get(opp.unit.id) : undefined;
-                                if (opp && oppPush && oppPush.push > GlobalUnitRenderer.SIEGE_PUSH_EPS_PX) {
-                                    const shiftedEnd = this.map.containerPointToLatLng(
-                                        L.point(opp.pt.x + oppPush.nx * oppPush.push, opp.pt.y + oppPush.ny * oppPush.push),
-                                    );
-                                    targetLat = shiftedEnd.lat;
-                                    targetLng = shiftedEnd.lng;
-                                }
+                        // 推演以本场对手为准，邻近的另一场战斗不能吸走箭雨。
+                        const front = !this.isBattleScene13() ? unit.worldFront : undefined;
+                        if (front && unit.id) {
+                            const start = this.getRenderedCenter(unit.id);
+                            const end = this.getRenderedCenter(front.opponentId);
+                            if (start && end) {
+                                startLat = start.lat;
+                                startLng = start.lng;
+                                targetLat = end.lat;
+                                targetLng = end.lng;
+                            }
+                        } else if (unit.id && !this.isBattleScene13()) {
+                            // 从画面上的阵位放箭，落在画面上的对手身上
+                            const start = this.getRenderedCenter(unit.id);
+                            if (start) { startLat = start.lat; startLng = start.lng; }
+                            if (unit.currentBattleType === 'field') {
+                                const myPt = this.latLngToContainerPointSubpixel(currentPos.lat, currentPos.lng);
+                                const opp = this.findStrategicFieldOpponent(unit, myPt, this.fieldReachPx(currentPos.lat));
+                                const end = opp?.unit.id ? this.getRenderedCenter(opp.unit.id) : null;
+                                if (end) { targetLat = end.lat; targetLng = end.lng; }
                             }
                         }
 
@@ -1485,10 +1528,11 @@ export class GlobalUnitRenderer {
                         );
                         
                         // 若攻击目标为城池（攻城战），施加城墙主体视觉高度偏置
-                        if ((unit as any).isSiegeAttacker || unit.currentBattleType === 'siege') {
+                        if (!front && ((unit as any).isSiegeAttacker || unit.currentBattleType === 'siege')) {
                             const cityId = (unit as any).targetCityId || (unit as any).targetId;
                             const targetCity = cityId ? (window as any).game?.cityManager?.getCity?.(cityId) : null;
                             
+                            const stand = unit.id ? this.siegePushCache.get(unit.id) : undefined;
                             let cityHeightOffset = 0.018; // 默认小城
                             if (targetCity) {
                                 if (targetCity.type === 'big_city') cityHeightOffset = 0.038;
@@ -1502,13 +1546,25 @@ export class GlobalUnitRenderer {
                             const dLng = targetLng - currentPos.lng;
                             const len = Math.hypot(dLat, dLng) || 0.001;
                             
-                            targetLat = targetLat + cityHeightOffset - (dLat / len) * 0.006;
-                            targetLng = targetLng - (dLng / len) * 0.006;
+                            if (stand?.edge && targetCity) {
+                                // 落在近侧城墙内沿，不越城而过
+                                const c = this.latLngToContainerPointSubpixel(targetCity.latitude, targetCity.longitude);
+                                const wall = this.map.containerPointToLatLng(L.point(c.x + stand.nx * stand.edge * 0.72, c.y + stand.ny * stand.edge * 0.72 - 8 * zoomScale));
+                                targetLat = wall.lat;
+                                targetLng = wall.lng;
+                            } else {
+                                targetLat = targetLat + cityHeightOffset * k - (dLat / len) * 0.006 * k;
+                                targetLng = targetLng - (dLng / len) * 0.006 * k;
+                            }
                         }
 
                         const baseEnd = L.latLng(targetLat, targetLng);
 
-                        this.projectileSystem.spawnVolley(baseStart, baseEnd, { count: 5, spreadFactor: 0.025 });
+                        this.projectileSystem.spawnVolley(baseStart, baseEnd, {
+                            count: 5,
+                            spreadFactor: 0.025,
+                            type: front && !front.attacker && unit.currentBattleType === 'siege' ? 'fire' : 'arrow',
+                        });
 
                         // 攻城方额外发射石弹（投石机）
                         if ((unit as any).isSiegeAttacker && unit.currentBattleType === 'siege') {
@@ -1692,7 +1748,7 @@ export class GlobalUnitRenderer {
         slot: number,
         enemySlot: number,
     ): NavalFieldBattlePose {
-        const zoomScale = 0.55; // 9 级舰队环绕半径比例
+        const zoomScale = 0.55 * strategicZoomScale(this.map.getZoom());
         const deployBlend = Math.min(1, elapsed / 1.2);
         const targetRx = GlobalUnitRenderer.NAVAL_FIELD_ORBIT_RX_PX * zoomScale;
         const targetRy = GlobalUnitRenderer.NAVAL_FIELD_ORBIT_RY_PX * zoomScale;
@@ -1932,95 +1988,155 @@ export class GlobalUnitRenderer {
         return null;
     }
 
+    /** 军团画面位置相对逻辑坐标的总偏移（像素）。换级后头一帧先按比例换算。 */
+    private visualOffset(id: string | null | undefined): { x: number; y: number } {
+        let x = 0, y = 0;
+        if (id) for (const cache of [this.siegePushCache, this.fieldPushCache]) {
+            const e = cache.get(id);
+            if (!e) continue;
+            // 推演阵位是相对战场中心的屏幕距离；普通行军的地理偏移仍随投影换算。
+            const zoom = this.map.getZoom();
+            const push = e.push * (e.world ? strategicZoomScale(zoom) / strategicZoomScale(e.zoom) : 2 ** (zoom - e.zoom));
+            x += e.nx * push; y += e.ny * push;
+        }
+        return { x, y };
+    }
+
+    /** 正在走向城墙或对手，还没交上手 */
+    private isClosingIn(id: string | undefined): boolean {
+        return !!id && !!(this.siegePushCache.get(id)?.closing || this.fieldPushCache.get(id)?.closing);
+    }
+
     /**
-     * 攻城视觉外推（方案 A：阵心对齐城型图框边缘）。
-     * 只改返回的屏幕坐标；开战/城放大时推向框缘，离战按时间常数收到 0（缓存方向），防瞬移。
+     * 跟拍镜头该对准的位置：军团走近城墙或对手时，镜头跟着画面上的军团。
+     * 直接在投影坐标里加偏移，不经屏幕取整，停稳后镜头不会微颤。
      */
-    private applySiegeVisualPush(
-        unit: IAnimatedUnit,
-        centerPoint: L.Point,
-    ): L.Point {
-        const cacheKey = unit.id;
-        const cachedPush = cacheKey ? this.siegePushCache.get(cacheKey) : undefined;
-        const activelySieging = unit.currentBattleType === 'siege' && (unit as any).isSiegeAttacker === true;
-        const siegeCityId = (unit as any).targetCityId || (unit as any).targetId;
-        const siegeTargetCity = siegeCityId
-            ? (window as any).game?.cityManager?.getCity?.(siegeCityId)
-            : null;
-        const cityZoomed = !!siegeTargetCity
-            && (window as any).game?.cityManager?.getTerritorySystem?.()?.isCitySiegeZoomed?.(siegeTargetCity.id)
-                === true;
-        // 水军与陆军同一套贴边外推（2026-08-04）：原先排除水军会压进放大城图
-        const wantEdgePush = !!siegeTargetCity && (activelySieging || cityZoomed);
-        const settlingOut = !wantEdgePush && !!cachedPush
-            && cachedPush.push > GlobalUnitRenderer.SIEGE_PUSH_EPS_PX;
-
-        if (!wantEdgePush && !settlingOut) {
-            return centerPoint;
+    public getFollowPosition(unitId: string, pos: { lat: number; lng: number }): { lat: number; lng: number } {
+        const zoom = this.map.getZoom();
+        let x = 0, y = 0;
+        for (const e of [this.siegePushCache.get(unitId), this.fieldPushCache.get(unitId)]) {
+            if (!e || e.world || e.push >= 0) continue;
+            const push = e.push * 2 ** (zoom - e.zoom);
+            x += e.nx * push; y += e.ny * push;
         }
+        if (!x && !y) return pos;
+        const p = this.map.project([pos.lat, pos.lng], zoom);
+        const ll = this.map.unproject(L.point(p.x + x, p.y + y), zoom);
+        return { lat: ll.lat, lng: ll.lng };
+    }
 
-        let targetPush = 0;
-        let nx = cachedPush?.nx ?? 0;
-        let ny = cachedPush?.ny ?? 0;
+    /**
+     * 朝目标阵位走一步：起步快、临到减速，最快不超过行军速度的若干倍。
+     * 开拔收回阵位时，每帧最多收这一帧行程的六成：军团始终往前走，不倒退，也不斜着拐弯。
+     */
+    private walkPush(cached: VisualPush | undefined, target: number, instant = false, centerPoint?: L.Point): { push: number; settled: boolean } {
+        const zoom = this.map.getZoom();
+        let prev = cached?.push ?? 0;
+        if (cached && cached.zoom !== zoom) {
+            // 换级时距离整体放大，保持「已走完几成」不变
+            const done = cached.target ? Math.max(0, Math.min(1, cached.push / cached.target)) : 0;
+            prev = target && done ? target * done : prev * 2 ** (zoom - cached.zoom);
+        }
+        const dt = this.frameDeltaMs / 1000;
+        const pace = PLAYER_SPEED_TIERS.UNIFIED_MARCH_SPEED * 256 * 2 ** zoom / 360 * GlobalUnitRenderer.STAND_PACE
+            * (target > prev && target > 0 ? 2.5 : 1);   // 城图放大时让出城墙要快
+        const step = (target - prev) * (1 - Math.exp(-dt / GlobalUnitRenderer.STAND_TAU_S));
+        let delta = Math.max(-pace * dt, Math.min(pace * dt, step));
+        if (cached?.at && centerPoint && target === 0) {
+            const from = this.latLngToContainerPointSubpixel(cached.at.lat, cached.at.lng);
+            const most = 0.6 * Math.hypot(centerPoint.x - from.x, centerPoint.y - from.y);
+            if (most > 1e-3) delta = Math.max(-most, Math.min(most, delta));
+        }
+        const push = prev + delta;
+        return instant || Math.abs(target - push) < GlobalUnitRenderer.SIEGE_PUSH_EPS_PX
+            ? { push: target, settled: true } : { push, settled: false };
+    }
 
-        if (wantEdgePush && siegeTargetCity) {
-            const cityPt = this.map.latLngToContainerPoint([siegeTargetCity.latitude, siegeTargetCity.longitude]);
-            const dx = centerPoint.x - cityPt.x;
-            const dy = centerPoint.y - cityPt.y;
-            const len = Math.hypot(dx, dy);
+    /** 城心沿 (nx, ny) 到城墙外沿的屏幕像素 */
+    private cityWallEdgePx(city: any, zoomed: boolean, nx: number, ny: number): number {
+        const edge = paintedCityEdge(city, nx, ny);
+        if (edge !== null) return edge * (zoomed ? getSiegeCityBuildingStackScale(city.type) : 1);
+        const halfW = (zoomed ? getSiegeCityScreenWidthPx() : getCityMarkerBaseWidthPx(city.type)) / 2;
+        return halfW * (Math.abs(nx) + GlobalUnitRenderer.CITY_ICON_HW_RATIO * Math.abs(ny));
+    }
+
+    /** 同一座城、同一侧，有几支攻城军团排在它前面 */
+    private siegeQueueAhead(unit: IAnimatedUnit, cityId: string, cityPt: L.Point, nx: number, ny: number, len: number): number {
+        let ahead = 0;
+        for (const other of this.sortedUnitsCache) {
+            if (other === unit || other.currentBattleType !== 'siege' || !(other as any).isSiegeAttacker || other.isDestroyed) continue;
+            if (((other as any).targetCityId || (other as any).targetId) !== cityId) continue;
+            const p = other.getPosition();
+            if (!isValidMapCoord(p)) continue;
+            const pt = this.latLngToContainerPointSubpixel(p.lat, p.lng);
+            const dx = pt.x - cityPt.x, dy = pt.y - cityPt.y, d = Math.hypot(dx, dy) || 1;
+            if ((dx * nx + dy * ny) / d < 0.77) continue;
+            if (d < len - 0.01 || (Math.abs(d - len) <= 0.01 && (other.id ?? '') < (unit.id ?? ''))) ahead++;
+        }
+        return ahead;
+    }
+
+    /**
+     * 攻城阵位：阵心停在「城墙外沿 ＋ 半个军阵」处，太近让出、太远走近。
+     * 只改返回的屏幕坐标；城图放大、换缩放级别都按当时画面重算。
+     * 打完没挪动就留在原阵位，开始行军才走回真实坐标；阵亡的钉在原地。
+     */
+    private applySiegeVisualPush(unit: IAnimatedUnit, centerPoint: L.Point, instant = false): L.Point {
+        const id = unit.id;
+        const cached = id ? this.siegePushCache.get(id) : undefined;
+        const sieging = unit.currentBattleType === 'siege' && (unit as any).isSiegeAttacker === true;
+        const cityId = (unit as any).targetCityId || (unit as any).targetId;
+        if (!cached && !sieging && !cityId) return centerPoint;
+        if (cached && (unit.isDestroyed || unit.fadeOutStart !== undefined)) {
+            const push = cached.push * 2 ** (this.map.getZoom() - cached.zoom);
+            return L.point(centerPoint.x + cached.nx * push, centerPoint.y + cached.ny * push);
+        }
+        const cityManager = (window as any).game?.cityManager;
+        const city = cityId ? cityManager?.getCity?.(cityId) : null;
+        const zoomed = !!city && cityManager?.getTerritorySystem?.()?.isCitySiegeZoomed?.(city.id) === true;
+        const pos = unit.getPosition();
+        const stayed = !!cached && cached.cityId === cityId
+            && Math.abs(pos.lat - cached.lat) + Math.abs(pos.lng - cached.lng) < 1e-4;
+        const holds = sieging || stayed;
+        if (!cached && !(city && (sieging || zoomed))) return centerPoint;
+
+        let target = 0, nx = cached?.nx ?? 0, ny = cached?.ny ?? 0, edge = cached?.edge;
+        let queue = cached?.queue ?? 0, queueAt = cached?.queueAt;
+        if (city && (holds || zoomed)) {
+            const cityPt = this.latLngToContainerPointSubpixel(city.latitude, city.longitude);
+            const dx = centerPoint.x - cityPt.x, dy = centerPoint.y - cityPt.y, len = Math.hypot(dx, dy);
             if (len > 1) {
-                // 跟拍攻城沿用 9 级放大城宽，普通城使用城型底宽。
-                const screenW = cityZoomed
-                    ? getSiegeCityScreenWidthPx()
-                    : getCityMarkerBaseWidthPx(siegeTargetCity.type);
-                const halfW = screenW / 2;
-                const halfH = halfW * GlobalUnitRenderer.CITY_ICON_HW_RATIO;
-                const cosA = Math.abs(dx) / len;
-                const sinA = Math.abs(dy) / len;
-                const halfPx = halfW * cosA + halfH * sinA;
-                // [2026-08-09 13锁死+视觉对垒] 13 战斗场景：攻方恒贴城图框缘外侧——
-                // 真实距离无论多远（攻城军团可能在 20km+ 外开战）都视觉拉近到城图旁，
-                // 与守军（城图边缘）同屏对垒。旧公式 max(0, halfPx - len) 只处理
-                // 「军团在城图内」的推出；且下方 settledPush 负值被 EPS 归零 → 拉近永不生效，
-                // 城图+守军屏外不显示（主人实锤）。13 场景直接对位定位，不走缓动/缓存系统。
-                // 非 13 保持原样：阵心对齐框缘（halfPx - len 非负部分）。
-                nx = dx / len;
-                ny = dy / len;
-                if (this.isBattleScene13()) {
-                    // [2026-08-10 攻城开场留距] 动态阵心距（与野战同源）：城图半投影 +
-                    // 守军 keepOut + 守军前缘 + 净空 + 攻方前缘——阵型多大都不交叉。
-                    const dist = this.getScene13SiegeAttackerDist(
-                        unit, siegeTargetCity, nx, ny, halfPx,
-                    );
-                    return L.point(
-                        cityPt.x + nx * dist,
-                        cityPt.y + ny * dist,
-                    );
+                nx = dx / len; ny = dy / len;
+                const k = strategicZoomScale(this.map.getZoom());
+                edge = this.cityWallEdgePx(city, zoomed, nx, ny) * k;
+                let dist = edge + (GlobalUnitRenderer.SIEGE_STAND_PX + GlobalUnitRenderer.SIEGE_STAND_NS_PX * Math.abs(ny)) * k;
+                const now = performance.now();
+                if (sieging && (queueAt === undefined || now - queueAt > 400)) {
+                    queue = this.siegeQueueAhead(unit, cityId, cityPt, nx, ny, len);
+                    queueAt = now;
                 }
-                targetPush = Math.max(0, halfPx - len);
+                if (queue) dist = Math.min(dist + queue * GlobalUnitRenderer.STAND_QUEUE_PX * k, Math.max(dist, len));
+                target = dist - len;
+                // 路过放大的城只让开不靠近；船不能开上岸
+                if (!holds || unit.isOnSea || unit.forceNavalVisual) target = Math.max(0, target);
             }
         }
-
-        const alpha = 1 - Math.exp(-this.frameDeltaMs / GlobalUnitRenderer.SIEGE_PUSH_LERP_TAU_MS);
-        const prev = cachedPush?.push ?? 0;
-        let settledPush = prev + (targetPush - prev) * alpha;
-        if (settledPush < GlobalUnitRenderer.SIEGE_PUSH_EPS_PX) settledPush = 0;
-
-        if (cacheKey) {
-            if (settledPush <= 0 && targetPush <= 0) {
-                this.siegePushCache.delete(cacheKey);
-            } else {
-                this.siegePushCache.set(cacheKey, { push: settledPush, nx, ny });
-            }
+        const { push, settled } = this.walkPush(cached, target, instant, centerPoint);
+        if (id) {
+            if (push === 0 && target === 0) this.siegePushCache.delete(id);
+            else this.siegePushCache.set(id, {
+                push, nx, ny, target, settled, edge, queue, queueAt, cityId, zoom: this.map.getZoom(),
+                closing: sieging && push - target > 6,
+                lat: holds ? pos.lat : NaN, lng: holds ? pos.lng : NaN,
+                at: { lat: pos.lat, lng: pos.lng },
+            });
         }
+        return L.point(centerPoint.x + nx * push, centerPoint.y + ny * push);
+    }
 
-        if (settledPush > GlobalUnitRenderer.SIEGE_PUSH_EPS_PX && (nx !== 0 || ny !== 0)) {
-            return L.point(
-                centerPoint.x + nx * settledPush,
-                centerPoint.y + ny * settledPush,
-            );
-        }
-        return centerPoint;
+    /** 野战找对手的最远距离：接战圈 0.2° 再放宽一半，免得认到别处战场上去 */
+    private fieldReachPx(lat: number): number {
+        return 0.3 * 256 * 2 ** this.map.getZoom() / 360 / Math.max(0.3, Math.cos(lat * Math.PI / 180));
     }
 
     /** 战略地图（ZOOM 9）查找与当前陆地野战单位最近的对阵敌方军团 */
@@ -2052,10 +2168,11 @@ export class GlobalUnitRenderer {
     }
 
     /**
-     * [2026-11-22 方案 A] 战略地图（ZOOM 9）陆地野战渲染层对称拉开（不改逻辑坐标）：
+     * 陆地野战阵位（不改逻辑坐标）：
      * 对处于野战对峙（等玩家会合 / 等战略播报）或交战的两支陆地军团，
-     * 沿双方连线以中点为对称中心各向后推出至半距 `FIELD_STANDOFF_HALF_GAP_FACTOR × spacingY`，
-     * 使双方前排面对面顶在战场中线交手、三排层次分明不穿模，离战时平滑收回。
+     * 沿双方连线以中点为对称中心，太近各退、太远各进，都停在半距 `FIELD_STANDOFF_HALF_GAP_FACTOR × spacingY`，
+     * 使双方前排面对面顶在战场中线交手、三排层次分明不穿模。阵距跟兵模同比例缩放。
+     * 打完没挪动就留在原阵位，开始行军才走回真实坐标；阵亡的钉在原地。海上只拉开不靠近。
      */
     private applyStrategicFieldPush(
         unit: IAnimatedUnit,
@@ -2064,71 +2181,117 @@ export class GlobalUnitRenderer {
     ): L.Point {
         const cacheKey = unit.id;
         const cachedPush = cacheKey ? this.fieldPushCache.get(cacheKey) : undefined;
+        const land = !unit.isOnSea && !unit.forceNavalVisual && !this.isBattleScene13();
+        const front = land ? unit.worldFront : undefined;
+        const march = land ? unit.worldMarch : undefined;
+        // 阵亡、解散的军团留在旧阵位，不能在最后几帧滑走。
+        if (land && cachedPush && unit.isDestroyed) {
+            const zoom = this.map.getZoom();
+            const push = cachedPush.push * (cachedPush.world ? strategicZoomScale(zoom) / strategicZoomScale(cachedPush.zoom) : 2 ** (zoom - cachedPush.zoom));
+            return L.point(centerPoint.x + cachedPush.nx * push, centerPoint.y + cachedPush.ny * push);
+        }
         const eligible = !this.isBattleScene13()
             && !unit.isDestroyed
             && unit.visible !== false
             && !(unit as any).isPlayerHero
-            && !this.getNavalFieldBattlePose(unit)
-            && unit.isAttacking
-            && unit.currentBattleType === 'field';
+            && !this.getNavalFieldBattlePose(unit);
 
         let targetPush = 0;
         let nx = cachedPush?.nx ?? 0;
         let ny = cachedPush?.ny ?? 0;
+        const pos = unit.getPosition();
+        const fighting = eligible && unit.isAttacking && unit.currentBattleType === 'field';
+        const stayed = eligible && !!cachedPush && !cachedPush.world
+            && Math.abs(pos.lat - cachedPush.lat) + Math.abs(pos.lng - cachedPush.lng) < 1e-4;
 
-        if (eligible) {
-            const halfGap = GlobalUnitRenderer.FIELD_STANDOFF_HALF_GAP_FACTOR * STRATEGIC_SPACING_Y * scale;
-            const minCenterDist = halfGap * 2;
-            const opp = this.findStrategicFieldOpponent(unit, centerPoint, minCenterDist);
+        if (eligible && (front || march)) {
+            // 连战的两端共用一条路。只叠加各自尚未收完 / 已经展开的屏幕偏移。
+            const elapsed = march?.elapsed() ?? 0;
+            const to = front ?? march?.to;
+            const lat = unit.getPosition().lat;
+            const offset = to ? this.worldLineOffset(to, lat, (march?.seconds ?? 0) - elapsed, march) : L.point(0, 0);
+            if (march?.from) {
+                const leaving = march.stationed ? Math.max(0, elapsed - Math.max(0, march.seconds - 1.6)) : elapsed;
+                const start = this.worldLineOffset(march.from, lat, leaving, march);
+                offset.x += start.x;
+                offset.y += start.y;
+            }
+            targetPush = Math.hypot(offset.x, offset.y);
+            if (targetPush > 0) {
+                nx = offset.x / targetPush;
+                ny = offset.y / targetPush;
+            }
+        } else if (fighting) {
+            let gap = GlobalUnitRenderer.FIELD_STANDOFF_HALF_GAP_FACTOR * STRATEGIC_SPACING_Y * scale * 2;
+            const reach = land ? this.fieldReachPx(pos.lat) : gap;
+            const opp = this.findStrategicFieldOpponent(unit, centerPoint, reach);
             if (opp) {
-                const dx = centerPoint.x - opp.pt.x;
-                const dy = centerPoint.y - opp.pt.y;
-                if (opp.dist > 1e-3) {
-                    nx = dx / opp.dist;
-                    ny = dy / opp.dist;
+                // 互为最近的一对各走一半；赶来夹击的第三支走到对手身前，同一侧已有友军就排在后面
+                const partner = land ? this.findStrategicFieldOpponent(opp.unit, opp.pt, reach) : null;
+                const paired = !partner || partner.unit === unit;
+                const off = paired ? { x: 0, y: 0 } : this.visualOffset(opp.unit.id);
+                const dx = centerPoint.x - opp.pt.x - off.x;
+                const dy = centerPoint.y - opp.pt.y - off.y;
+                const dist = Math.hypot(dx, dy);
+                if (dist > 1e-3) {
+                    nx = dx / dist;
+                    ny = dy / dist;
                 } else {
-                    const sign = (unit.id ?? '') < (opp.unit.id ?? '') ? -1 : 1;
-                    nx = sign;
+                    nx = (unit.id ?? '') < (opp.unit.id ?? '') ? -1 : 1;
                     ny = 0;
                 }
-                targetPush = Math.max(0, (minCenterDist - opp.dist) / 2);
+                if (partner && !paired) {
+                    const px = partner.pt.x - opp.pt.x, py = partner.pt.y - opp.pt.y;
+                    if ((px * nx + py * ny) / (Math.hypot(px, py) || 1) > 0.77) gap = Math.min(gap + GlobalUnitRenderer.STAND_QUEUE_PX * strategicZoomScale(this.map.getZoom()), Math.max(gap, dist));
+                }
+                targetPush = (gap - dist) * (paired ? 0.5 : 1);
+                if (!land) targetPush = Math.max(0, targetPush);
+            } else if (stayed) {
+                targetPush = cachedPush!.push * 2 ** (this.map.getZoom() - cachedPush!.zoom);
             }
+        } else if (stayed) {
+            targetPush = cachedPush!.push * 2 ** (this.map.getZoom() - cachedPush!.zoom);
         }
 
-        const settlingOut = targetPush <= 0 && !!cachedPush
-            && cachedPush.push > GlobalUnitRenderer.SIEGE_PUSH_EPS_PX;
+        if (targetPush === 0 && !cachedPush) return centerPoint;
 
-        if (targetPush <= 0 && !settlingOut) {
-            if (cacheKey && cachedPush) this.fieldPushCache.delete(cacheKey);
-            return centerPoint;
-        }
-
-        // 首次进入野战对峙直接到位（避免敌军刚刷出时闪叠一帧再退开），已有缓存变化或离战收推走平滑逼近
-        let settledPush: number;
-        if (!cachedPush && targetPush > 0) {
-            settledPush = targetPush;
-        } else {
-            const alpha = 1 - Math.exp(-this.frameDeltaMs / GlobalUnitRenderer.SIEGE_PUSH_LERP_TAU_MS);
-            const prev = cachedPush?.push ?? 0;
-            settledPush = prev + (targetPush - prev) * alpha;
-        }
-        if (settledPush < GlobalUnitRenderer.SIEGE_PUSH_EPS_PX) settledPush = 0;
-
+        // 推演已按行军进度平滑位移，不能再叠一层逐帧缓动，否则暂停与跳年会错位。刚遇上就叠在一起的，直接分开。
+        const { push, settled } = this.walkPush(cachedPush, targetPush, !!(march || front) || (!cachedPush && targetPush > 0), centerPoint);
         if (cacheKey) {
-            if (settledPush <= 0 && targetPush <= 0) {
-                this.fieldPushCache.delete(cacheKey);
-            } else {
-                this.fieldPushCache.set(cacheKey, { push: settledPush, nx, ny });
-            }
+            if (push === 0 && targetPush === 0) this.fieldPushCache.delete(cacheKey);
+            else this.fieldPushCache.set(cacheKey, {
+                push, nx, ny, target: targetPush, settled, zoom: this.map.getZoom(), world: !!(front || march),
+                closing: fighting && !front && push - targetPush > 6,
+                lat: fighting || stayed ? pos.lat : NaN, lng: fighting || stayed ? pos.lng : NaN,
+                at: { lat: pos.lat, lng: pos.lng },
+            });
         }
+        return L.point(centerPoint.x + nx * push, centerPoint.y + ny * push);
+    }
 
-        if (settledPush > GlobalUnitRenderer.SIEGE_PUSH_EPS_PX && (nx !== 0 || ny !== 0)) {
-            return L.point(
-                centerPoint.x + nx * settledPush,
-                centerPoint.y + ny * settledPush,
-            );
+    /** 进阵和退阵共用同一条曲线。距战场两倍阵距时开始减速，直线进军到阵位时恰好停住。 */
+    private worldLineOffset(
+        line: WorldLine, lat: number, secondsAway: number, march?: IAnimatedUnit['worldMarch'],
+    ): L.Point {
+        const { nx, ny, attacker, cityType } = line;
+        const gap = GlobalUnitRenderer.WORLD_FRONT_GAP;
+        // 南北接战给城上方的旗和下方的城名多留半排。
+        const distance = strategicZoomScale(this.map.getZoom()) * (cityType
+            ? getCityMarkerBaseWidthPx(cityType) * 0.5 + gap * (0.45 + 0.5 * Math.abs(ny) + (attacker ? 2 : 0))
+            : gap);
+        let weight = 1;
+        if (march && secondsAway > 0 && march.seconds > 0) {
+            // 世界时钟按经纬度匀速前进，换成当前缩放与纬度下沿阵线的屏幕速度。
+            const pixelsPerDegree = 256 * 2 ** this.map.getZoom() / 360;
+            const speed = march.stationed ? 0 : PLAYER_SPEED_TIERS.UNIFIED_MARCH_SPEED * pixelsPerDegree
+                / Math.hypot(nx, ny * Math.cos(lat * Math.PI / 180));
+            const span = Math.min(march.seconds, speed ? 2 * distance / speed : 1.6);
+            const u = Math.max(0, 1 - secondsAway / span);
+            // 短途按实际行程压缩过渡，原地守军只做短距离列阵。
+            weight = u * u * (1 + (2 - speed * span / distance) * (1 - u));
         }
-        return centerPoint;
+        const push = (cityType || attacker ? 1 : -1) * distance * weight;
+        return L.point(nx * push, ny * push);
     }
 
     /**
@@ -2243,6 +2406,14 @@ export class GlobalUnitRenderer {
 
     /** 🔴 [2026-09-23] 剧本模式行军纵队：各军团走过的轨迹（头在前，[0] = 当前位置） */
     private columnTrails = new Map<string, { lat: number; lng: number }[]>();
+
+    /** 军团画面位置对应的经纬度；没有阵位偏移时就是真实坐标 */
+    private shownPosition(pos: { lat: number; lng: number }, centerPoint: L.Point): { lat: number; lng: number } {
+        const real = this.latLngToContainerPointSubpixel(pos.lat, pos.lng);
+        if (Math.hypot(centerPoint.x - real.x, centerPoint.y - real.y) < 0.01) return pos;
+        const ll = this.map.containerPointToLatLng(centerPoint);
+        return { lat: ll.lat, lng: ll.lng };
+    }
 
     /** 纵队中：更新并返回轨迹；不在纵队：丢掉轨迹、返回 null（画法据此展开回阵型） */
     private updateColumnTrail(id: string, pos: { lat: number; lng: number }, on: boolean): { lat: number; lng: number }[] | null {
@@ -2591,24 +2762,25 @@ export class GlobalUnitRenderer {
 
     /** 这支单位此刻按什么比例画：在海上按船，在陆上按士兵 */
     private unitScaleOf(unit: IAnimatedUnit): number {
-        return unit.isOnSea || unit.forceNavalVisual ? STRATEGIC_SHIP_SCALE : STRATEGIC_ARMY_SCALE;
+        const base = unit.isOnSea || unit.forceNavalVisual ? STRATEGIC_SHIP_SCALE : STRATEGIC_ARMY_SCALE;
+        return base * strategicZoomScale(this.map.getZoom());
     }
 
-    /** 屏外单位不进本帧 drawList，单独推进外推缓存（离战收推） */
+    /** 屏外单位不进本帧 drawList，阵位直接到位：镜头切过去时已经在墙下、在阵前，不会当场走一段 */
     private tickOffscreenSiegePushCaches(): void {
-        if (this.siegePushCache.size === 0 && this.fieldPushCache.size === 0) return;
         for (const unit of this.sortedUnitsCache) {
             const id = unit.id;
             if (!id) continue;
             const hasSiege = this.siegePushCache.has(id);
             const hasField = this.fieldPushCache.has(id);
-            if (!hasSiege && !hasField) continue;
+            const battle = unit.isAttacking ? unit.currentBattleType : null;
+            if (!hasSiege && !hasField && !battle) continue;
             if (this.isUnitInContainerView(unit)) continue;
             const pos = unit.getPosition();
             if (!isValidMapCoord(pos)) continue;
-            const pt = this.map.latLngToContainerPoint([pos.lat, pos.lng]);
-            if (hasSiege) this.applySiegeVisualPush(unit, pt);
-            if (hasField) this.applyStrategicFieldPush(unit, pt, this.unitScaleOf(unit) * (unit.previewScale ?? 1));
+            const pt = this.latLngToContainerPointSubpixel(pos.lat, pos.lng);
+            if (hasSiege || battle === 'siege') this.applySiegeVisualPush(unit, pt, true);
+            if (hasField || battle === 'field') this.applyStrategicFieldPush(unit, pt, this.unitScaleOf(unit) * (unit.previewScale ?? 1));
         }
     }
 
@@ -2644,7 +2816,7 @@ export class GlobalUnitRenderer {
         // （max(100, 530)=530 < 550 仍会裁掉半个精灵露头的编队——边界窄缝，主人核对指出）。
         // 场景闸门：仅 13 走新判据，战略地图（ZOOM 9）保持原中心点判据（性能不受影响）。
         // 旋转保距：squadMoveState 是旋转前空间偏移，模长 = 屏幕偏移距离。
-        let cullMargin = GlobalUnitRenderer.VIEW_CULL_MARGIN_PX;
+        let cullMargin = GlobalUnitRenderer.VIEW_CULL_MARGIN_PX * strategicZoomScale(this.map.getZoom());
         if (this.isBattleScene13()) {
             const prefix = `${unit.id}:`;
             for (const [key, off] of this.squadMoveState) {
@@ -2678,6 +2850,12 @@ export class GlobalUnitRenderer {
                 OrientationSystem.compassToMathDeg(angle * 180 / Math.PI),
             );
             unit.lastDirection = directionIndex;
+        } else if (unit.worldFront && unit.isAttacking && !unit.isOnSea && !unit.forceNavalVisual && !this.isBattleScene13()) {
+            const { nx, ny, attacker } = unit.worldFront;
+            const sign = attacker ? -1 : 1;
+            directionIndex = OrientationSystem.get8DirectionFromAngle(Math.atan2(-ny * sign, nx * sign) * 180 / Math.PI);
+            unit.lastDirection = directionIndex;
+            this.unitVisualAngles.set(unit.id || 'unknown', Math.atan2(nx * sign, -ny * sign));
         } else if (unit.isAttacking && isValidMapCoord(unit.targetPos)) {
             const dLat = Math.abs(unitPos.lat - unit.targetPos.lat);
             const dLng = Math.abs(unitPos.lng - unit.targetPos.lng);
@@ -2777,9 +2955,9 @@ export class GlobalUnitRenderer {
 
         // [2026-09-05 玩家] 单骑（乱入者）与进海变船：
         //   · 进海（isOnSea = true）：
-        //       - 若随军入伍：使用与母军团相同的船，在前排前锋引路航行；
+        //       - 若随军入伍：不单独画，只显示母军团的舰队；
         //       - 若独行：使用小船（CANOE 独木战舟）。
-        //   · 陆地：未入伍时居中画单人精灵；入伍时画在军团前排前锋。
+        //   · 陆地：未入伍时居中画单人精灵；入伍时由母军团排进同兵模那一排一起画。
         if ((unit as any).isPlayerHero) {
             const hero = (unit as any).playerHero as {
                 getHostLegion?(): {
@@ -2822,7 +3000,7 @@ export class GlobalUnitRenderer {
                     from: { lat: prevPos.lat, lng: prevPos.lng },
                     to: { lat: unitPos.lat, lng: unitPos.lng },
                     moving: !!unit.isMoving,
-                    scale: tourKind === 'ship' ? STRATEGIC_SHIP_SCALE : STRATEGIC_ARMY_SCALE,
+                    scale: (tourKind === 'ship' ? STRATEGIC_SHIP_SCALE : STRATEGIC_ARMY_SCALE) * strategicZoomScale(this.map.getZoom()),
                     tick: Date.now(),
                     name: hero?.name ?? '探马者',
                     overrideDir: hero?.getTourModelDir?.(tourKind) ?? null,
@@ -2847,30 +3025,7 @@ export class GlobalUnitRenderer {
 
             if (hostR) {
                 if (!isNaval) {
-                    // 入伍在陆地：画在军团前排前锋位置（同步母军团攻城外推与野战对称拉开偏移）
-                    let hx = centerPoint.x, hy = centerPoint.y;
-                    const dir = hostR.lastDirection ?? directionIndex;
-                    const heroState: 'IDLE' | 'MOVE' | 'ATTACK' = hostR.isAttacking ? 'ATTACK' : hostR.isMoving ? 'MOVE' : 'IDLE';
-                    // 🔴 [2026-09-23 主人「玩家和将军之间有空隙」] 剧本模式行军纵队中：乱入者就站在队首（军团中心），
-                    //    将军紧贴其后；不在纵队（方阵）时照旧画在前排之前领军
-                    const hostId = (hostLegion as unknown as { id?: string } | undefined)?.id;
-                    if (hostId) {
-                        const hostSiegePush = this.siegePushCache.get(hostId);
-                        if (hostSiegePush && hostSiegePush.push > GlobalUnitRenderer.SIEGE_PUSH_EPS_PX) {
-                            hx += hostSiegePush.nx * hostSiegePush.push;
-                            hy += hostSiegePush.ny * hostSiegePush.push;
-                        }
-                        const hostFieldPush = this.fieldPushCache.get(hostId);
-                        if (hostFieldPush && hostFieldPush.push > GlobalUnitRenderer.SIEGE_PUSH_EPS_PX) {
-                            hx += hostFieldPush.nx * hostFieldPush.push;
-                            hy += hostFieldPush.ny * hostFieldPush.push;
-                        }
-                    }
-                    const inColumn = !!hostId && LegionPhalanxDrawer.getColumnCommanderOffset(hostId) !== null;
-                    const off = HeroSpriteDrawer.forwardOffset(dir, inColumn ? 0 : 96 * scale);
-                    hx += off.x; hy += off.y;
-                    HeroSpriteDrawer.draw(ctx, hero?.heroKey ?? PLAYER_FALLBACK_HERO_KEY, { x: hx, y: hy }, heroState, dir, scale,
-                        hero?.factionId ?? null, hero?.name ?? '探马者', Date.now());
+                    // 入伍在陆地：由所在军团排进同兵模那一排一起画（见 heroRiderOf）
                     unit.lastPosition = { lat: unitPos.lat, lng: unitPos.lng };
                     return;
                 }
@@ -2938,7 +3093,7 @@ export class GlobalUnitRenderer {
             } else if (unit.lastDamageTime && Date.now() - unit.lastDamageTime < 800) {
                 state = 'DAMAGE';
             } else if (unit.isAttacking) {
-                state = 'ATTACK';
+                state = this.isClosingIn(unit.id) ? 'MOVE' : 'ATTACK';
             } else if (unit.isMoving) {
                 state = 'MOVE';
             }
@@ -2983,12 +3138,15 @@ export class GlobalUnitRenderer {
             const unitIdForGear = unit.id || 'unknown';
             const activelySieging = unit.currentBattleType === 'siege' && (unit as any).isSiegeAttacker === true;
 
+            /** 随军乱入者的名牌，画在旗面之后，免得被盖住 */
+            let heroLabel: (() => void) | null = null;
+
             // 1. Draw Flag Pole (Behind Soldiers / Ship)
             // [2026-09-05 玩家] 乱入者离队（无势力）时不画旗杆/旗帜
             const playerNoFaction = (unit as any).isPlayerHero && !(unit as any).playerHero?.factionId;
             // 🔴 [2026-09-23 主人「旗帜是不是应该和人在一起」「旗帜和旗杆没有保持统一」]
             //    剧本模式行军纵队：旗杆与旗面**同一个位置**，都跟着将军（主将队）走；此处取一次，两处共用
-            const cmdOffNow = useNavalVisual ? null : LegionPhalanxDrawer.getColumnCommanderOffset(unit.id || 'unknown');
+            const cmdOffNow = useNavalVisual ? null : LegionPhalanxDrawer.getColumnCommanderOffset(unit.id || 'unknown', scale * (unit.previewScale ?? 1));
             const flagAt = cmdOffNow
                 ? { x: centerPoint.x + cmdOffNow.x, y: centerPoint.y + cmdOffNow.y }
                 : { x: centerPoint.x, y: centerPoint.y };
@@ -3124,9 +3282,20 @@ export class GlobalUnitRenderer {
                 }
 
                 // 🔴 [2026-09-23 主人定「一条线的行军模式」] 剧本模式行军纵队：记录军团走过的轨迹，纵队中才传给画法
-                const columnTrail = this.updateColumnTrail(unit.id || 'unknown', unitPos,
+                //    脚印记画面上的位置：打完开拔时画面还停在阵位上，按真实坐标记，队伍会折回去、来回抖。
+                const columnTrail = this.updateColumnTrail(unit.id || 'unknown', this.shownPosition(unitPos, centerPoint),
                     !sceneActive && (unit as { columnMarch?: boolean }).columnMarch === true);   // 🔴 [2026-09-24] 乱斗期玩家军团同样
 
+                // 交锋处贴地扬尘，画在士兵和旗号下面。海战、开战前对峙不扬尘。
+                if (!sceneActive && unit.worldFront?.attacker && !unit.worldFront.cityType
+                    && state === 'ATTACK' && this.map.getZoom() > 8 && isValidMapCoord(unit.targetPos)) {
+                    const pt = this.latLngToContainerPointSubpixel(unit.targetPos.lat, unit.targetPos.lng);
+                    CityCaptureRenderer.drawFieldDust(ctx, pt.x, pt.y, unit.worldFront.nx, unit.worldFront.ny,
+                        GlobalUnitRenderer.WORLD_FRONT_GAP, performance.now(), strategicZoomScale(this.map.getZoom()));
+                }
+
+                const rider = sceneActive ? null : this.heroRiderOf(unit, ctx, scale);
+                if (rider) heroLabel = rider.label;
                 LegionPhalanxDrawer.draw(
                     unit.id || 'unknown',
                     ctx,
@@ -3158,6 +3327,7 @@ export class GlobalUnitRenderer {
                     squadInfo?.directions ?? null,
                     unit.formationMode ?? null,
                     columnTrail,
+                    rider,
                 );
             }
 
@@ -3176,6 +3346,7 @@ export class GlobalUnitRenderer {
                     flagPoleRatio,
                 );
             }
+            heroLabel?.();
         }
 
         // Update last position for next frame
@@ -3183,6 +3354,29 @@ export class GlobalUnitRenderer {
 
         // Draw Unit Name/Info (Optional)
         this.renderInfo(ctx, centerPoint, unit, scale * (unit.previewScale ?? 1));
+    }
+
+    /**
+     * 🔴 [2026-12-27 主人令「乱入者如果加入军团，一定用军团的兵模，当前用什么兵模，就放在哪一排」]
+     * 乱入者随这支军团时返回他的站位与画法，交给军团和士兵一起排、一起画。
+     */
+    private heroRiderOf(unit: IAnimatedUnit, ctx: CanvasRenderingContext2D, scale: number): (LegionRider & { label(): void }) | null {
+        const hero = (window as any).game?.playerHero as PlayerHero | undefined;
+        if (!hero || !unit.id || hero.getHostLegionId() !== unit.id) return null;
+        const post = hero.getHostPost();
+        const own = hero.army.getRenderer();
+        if (!post || !own || own.visible === false) return null;
+        const key = LegionPhalanxDrawer.resolveStrategicDEUnitType(post.key);
+        const state = unit.isAttacking ? (this.isClosingIn(unit.id) ? 'MOVE' : 'ATTACK') : unit.isMoving ? 'MOVE' : 'IDLE';
+        let at: { x: number; y: number } | null = null;
+        return {
+            row: post.row,
+            draw: (x, y, dir) => {
+                at = { x, y };
+                HeroSpriteDrawer.drawBody(ctx, key, at, state, dir, scale, hero.factionId, Date.now(), unit.cultureScales?.[post.slot] ?? 1);
+            },
+            label: () => { if (at) HeroSpriteDrawer.drawLabel(ctx, at, hero.name, scale); },
+        };
     }
 
     private renderInfo(ctx: CanvasRenderingContext2D, center: L.Point, unit: IAnimatedUnit, scale: number) {
@@ -3217,6 +3411,29 @@ export class GlobalUnitRenderer {
         const rawTroops = Math.floor(unit.getTroops());
         const bluffMult = getBluffMagnitude(unit.generalId);
         const displayTroops = (bluffCount && isMoving) ? Math.floor(rawTroops * bluffMult) : rawTroops;
+
+        // 推演开战后把原有军情排到阵侧，交锋处留给前排和箭雨。
+        if (unit.worldFront && inCombat && !isPlayer && !useNavalVisual && !this.isBattleScene13()) {
+            const { nx, ny } = unit.worldFront;
+            const count = String(displayTroops);
+            const nameWidth = generalText.length * 13;
+            const countWidth = count.length * 7;
+            const halfWidth = Math.max(nameWidth + countWidth + 8, eliteText.length * 12) / 2;
+            const sign = nx < 0 ? -1 : 1;
+            const k = strategicZoomScale(this.map.getZoom());
+            const dx = -sign * ny * (68 * k + halfWidth);
+            const dy = Math.abs(nx) * 84 * k;
+            const flip = center.y + dy + 18 > this.canvas.height
+                || center.x + dx - halfWidth < 0 || center.x + dx + halfWidth > this.canvas.width;
+            const x = Math.round(center.x + (flip ? -dx : dx));
+            const y = Math.round(center.y + (flip ? -dy : dy) - 16);
+            if (generalText) {
+                drawUnitLabel(ctx, generalText, x - countWidth / 2 - 4, y, CINEMA_LABEL_STYLE_GENERAL);
+            }
+            drawUnitLabel(ctx, count, x + (generalText ? nameWidth / 2 + 4 : 0), y + 1, CINEMA_LABEL_STYLE_TROOPS);
+            drawUnitLabel(ctx, eliteText, x, y + 16, CINEMA_LABEL_STYLE_NAME);
+            return;
+        }
 
         if (cinema) {
             const lines: string[] = [];
@@ -3329,12 +3546,8 @@ export class GlobalUnitRenderer {
         if (!unit) return null;
         const pos = unit.getPosition();
         if (!pos || !isValidMapCoord(pos)) return null;
-        let pt = this.map.latLngToContainerPoint([pos.lat, pos.lng]);
-        pt = this.applySiegeVisualPush(unit, pt);
-        const fieldPush = this.fieldPushCache.get(unitId);
-        if (fieldPush && fieldPush.push > GlobalUnitRenderer.SIEGE_PUSH_EPS_PX) {
-            pt = L.point(pt.x + fieldPush.nx * fieldPush.push, pt.y + fieldPush.ny * fieldPush.push);
-        }
+        const base = this.latLngToContainerPointSubpixel(pos.lat, pos.lng), off = this.visualOffset(unitId);
+        const pt = L.point(base.x + off.x, base.y + off.y);
         const ll = this.map.containerPointToLatLng(pt);
         return { lat: ll.lat, lng: ll.lng };
     }

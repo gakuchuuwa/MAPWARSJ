@@ -1,0 +1,9 @@
+{
+  "name": "ROMAN_CASTLE_AGE3_RUBBLE",
+  "frames": 1,
+  "box_w": 436,
+  "box_h": 275,
+  "anchor_x": 218,
+  "anchor_y": 180,
+  "mod_source": "b_medi_castle_age3_rubble.webp"
+}

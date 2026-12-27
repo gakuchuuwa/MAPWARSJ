@@ -19,6 +19,8 @@ import { getFollowedArmyId } from '../utils/MapFloatingText';
 
 export interface CityUpdateOptions {
     skipCaptureLog?: boolean;
+    /** 推演的实际战果只放扬尘，读档、跳年、复原旗号都不放。 */
+    worldBattleCapture?: boolean;
     /** 占城军团名（大乱斗军情用） */
     captorLegionName?: string;
     captorLegionId?: string;
@@ -109,7 +111,7 @@ export class CityManager {
         this.territorySystem.applyZoomLayerVisibility(zoom);
 
         if (isMacroMapZoom(zoom)) {
-            this.siegeEffectRenderer.stopAll();
+            // 远景由火烟图层隐藏，回到近景仍按这场战事的进度显示。
             this.territorySystem.toggleTerritoryLayer(false);
         } else {
             this.territorySystem.toggleTerritoryLayer(this.territoryLayerVisible);
@@ -481,6 +483,9 @@ export class CityManager {
     // [2026-07-11 删除死代码] updateTroops()（growthRate 自然增长管线）全仓无调用方，从未运行；
     // 城市增兵唯一活管线 = RecruitmentSystem.recruitSeasonGarrison（每季补驻军）。
 
+    /** 任何一座城换主时通知（乱斗据此迁都、判亡国） */
+    public onOwnerChanged: ((cityId: string, from: string, to: string) => void) | null = null;
+
     public updateCity(
         id: string,
         data: Partial<City>,
@@ -503,21 +508,17 @@ export class CityManager {
             if (data.factionId && data.factionId !== oldCity.factionId) {
                 updatedCity.spawnGeneralUsed = false;
                 updatedCity.spawnEliteUsed = false;
+                this.onOwnerChanged?.(id, oldCity.factionId, data.factionId);
                 if (options?.skipCaptureLog) {
                     updatedCity.fallenAtYear = undefined;
                 } else {
                     updatedCity.fallenAtYear = this.currentYear;
                 }
+                if (options?.worldBattleCapture || (!options?.skipCaptureLog && this.shouldPlayFollowedCaptureSmoke(id, options))) {
+                    this.map.getCityCaptureRenderer()?.playCaptureEffect(oldCity.latitude, oldCity.longitude, oldCity.type);
+                }
                 if (!options?.skipCaptureLog) {
                     gameLog('world', `[CityManager] City ${oldCity.name} captured by ${data.factionId}!`);
-                    // 占城烟雾：仅跟拍军团参与的那一仗（与据点放大同口径，2026-08-04）
-                    if (this.shouldPlayFollowedCaptureSmoke(id, options)) {
-                        const color = this.factionManager.getFactionColor(data.factionId);
-                        this.map.getCityCaptureRenderer()?.playCaptureEffect(
-                            oldCity.latitude, oldCity.longitude, color,
-                        );
-                    }
-
                     if (this.onCityCapturedCallback) {
                         this.onCityCapturedCallback({
                             cityId: id,
@@ -754,6 +755,26 @@ export class CityManager {
             // 仅跟拍军团参战才放大；非跟拍场立即关掉可能残留的放大态
             this.territorySystem.setCitySiegeZoom(cityId, enableCityZoom);
         }
+    }
+
+    /** 推演只控制火势。独立战场按原坐标点火，不经过据点放大和守军齐射。 */
+    public setWorldSiegeFire(id: string, battle: {
+        field: { lat: number; lng: number }; duration: number; elapsed: () => number;
+    } | null): void {
+        if (!battle) {
+            this.siegeEffectRenderer.stopEffect(id);
+            return;
+        }
+        const city = this.getCity(id);
+        this.siegeEffectRenderer.playEffect(
+            id, battle.field, city?.type ?? null, undefined, battle.duration, 1, battle.elapsed,
+        );
+    }
+
+    /** 跳年或退出推演时立即撤掉上一时间点的烟火，包括正在消散的部分。 */
+    public clearWorldWarEffects(): void {
+        this.siegeEffectRenderer.stopAll(true);
+        this.map.getCityCaptureRenderer()?.clear();
     }
 
     /** 战前对峙（军团已到城下、等玩家会合或等播报念完）：据点向进攻军团齐射，不点火、不放大 */

@@ -51,6 +51,8 @@ export const CIV_ERA_COMMANDER_248: Readonly<Record<string, CivEraRow>> = {
     '西班牙': { antiquity: ['hero_bernardarmagnac', 'hero_sforza'], feudal: ['hero_bernardarmagnac', 'hero_sforza'], castle: ['hero_bernardarmagnac', 'hero_sforza'], imperial: ['hero_bernardarmagnac', 'hero_sforza'] },
     '葡萄牙': { antiquity: ['hero_edwardlongshanks', 'hero_gilbertdeclare'], feudal: ['hero_edwardlongshanks', 'hero_gilbertdeclare'], castle: ['hero_edwardlongshanks', 'hero_gilbertdeclare'], imperial: ['hero_edwardlongshanks', 'hero_gilbertdeclare'] },
     '撒拉森': { antiquity: ['hero_tariqibnziyad', 'hero_shahismail', 'hero_shahking', 'hero_imam'], feudal: ['hero_tariqibnziyad', 'hero_shahismail', 'hero_shahking', 'hero_imam'], castle: ['hero_tariqibnziyad', 'hero_shahismail', 'hero_shahking', 'hero_imam'], imperial: ['hero_tariqibnziyad', 'hero_shahismail', 'hero_shahking', 'hero_imam'] },
+    '埃及': { antiquity: ['hero_darius', 'hero_tariqibnziyad'], feudal: ['hero_darius', 'hero_tariqibnziyad'], castle: ['hero_darius', 'hero_tariqibnziyad'], imperial: ['hero_darius', 'hero_tariqibnziyad'] },
+    '巴比伦': { antiquity: ['hero_artaphernes', 'hero_darius'], feudal: ['hero_artaphernes', 'hero_darius'], castle: ['hero_artaphernes', 'hero_darius'], imperial: ['hero_artaphernes', 'hero_darius'] },
     '匈人': { antiquity: ['hero_attila', 'hero_cumanchief'], feudal: ['hero_attila', 'hero_cumanchief'], castle: ['hero_attila', 'hero_cumanchief'], imperial: ['hero_attila', 'hero_cumanchief'] },
     '库曼': { antiquity: ['hero_cumanchief', 'hero_kotyankhan'], feudal: ['hero_cumanchief', 'hero_kotyankhan'], castle: ['hero_cumanchief', 'hero_kotyankhan'], imperial: ['hero_cumanchief', 'hero_kotyankhan'] },
     '安纳托利亚': { antiquity: ['hero_osman', 'hero_qutlugh'], feudal: ['hero_osman', 'hero_qutlugh'], castle: ['hero_osman', 'hero_qutlugh'], imperial: ['hero_osman', 'hero_qutlugh'] },
@@ -88,12 +90,12 @@ export const CIV_ERA_COMMANDER_248: Readonly<Record<string, CivEraRow>> = {
     '丹麦': { antiquity: ['hero_ulf', 'hero_harald'], feudal: ['hero_ulf', 'hero_harald'], castle: ['hero_ulf', 'hero_harald'], imperial: ['hero_ulf', 'hero_harald'] },
 };
 
-/** 据点建筑风格键 → 文化名（二级 62 + 三级 5 = 67）。一级母体键（ASIA / SLAV / WEST …）不在这里。 */
+/** 据点建筑风格键 → 文化名（二级 62 + 三级 7 = 69）。一级母体键（ASIA / SLAV / WEST …）不在这里。 */
 const STYLE_KEY_TO_CIV: Readonly<Record<string, string>> = {
     JAPAN: '日本', CENTRAL: '中原', WEI: '河朔', JIANGNAN: '江南', HUGUANG: '湖广', BASHU: '巴蜀', HEXI: '河西', NORTHEAST: '白山黑水', MONGOL: '漠北蒙古', KOREA: '高丽',
     GERMANIC: '条顿', FRANKS: '法兰克', BURGUNDIANS: '勃艮第', BRITONS: '不列颠', CELTS: '凯尔特', VIKINGS: '维京', GOTHS: '哥特',
     BYZANTINE: '拜占庭', ARMENIANS: '亚美尼亚', GEORGIANS: '格鲁吉亚', POLES: '波兰', BOHEMIANS: '波希米亚', MAGYAR: '马扎尔', SLAVIC: '斯拉夫', LITHUANIANS: '立陶宛', BULGARIANS: '保加利亚',
-    LATIN: '意大利', ROMA: '罗马', SICILIANS: '西西里', SPANISH: '西班牙', PORTUGUESE: '葡萄牙', ORIE: '撒拉森',
+    LATIN: '意大利', ROMA: '罗马', SICILIANS: '西西里', SPANISH: '西班牙', PORTUGUESE: '葡萄牙', ORIE: '撒拉森', EGYPT: '埃及', BABYLON: '巴比伦',
     HUNS: '匈人', CUMAN: '库曼', TURKS: '安纳托利亚', CENTRAL_ASIA: '中亚', INDIA: '达罗毗荼', MUGHAL: '印度斯坦', BENGALIS: '孟加拉', GURJARAS: '瞿折罗', PURU: '普鲁',
     KHMER: '高棉', BURMESE: '缅甸', VIETNAMESE: '越南', MALAY: '马来', MAYANS: '玛雅', AMERICA: '阿兹特克', INCA: '印加', MUISCA: '穆伊斯卡', MAPUCHE: '马普切', TUPI: '图皮',
     BERBER: '柏柏尔', AFRICA: '马里', ETHIOPIANS: '埃塞俄比亚', SASANIAN: '波斯',

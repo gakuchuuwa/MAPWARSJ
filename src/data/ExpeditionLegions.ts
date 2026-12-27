@@ -14,7 +14,7 @@
  */
 import { STARTING_CAPITALS } from './StartingCapitals';
 import { CITIES_V2 } from './cities_v2';
-import { FACTION_GENERALS, getDefaultCityFactionId, getRawGeneralByGeneralId } from './FactionGenerals';
+import { FACTION_GENERALS, getCityGeneralsRaw, getDefaultCityFactionId, getRawGeneralByGeneralId, isMeleeStationing } from './FactionGenerals';
 
 export type EliteTier = 0 | 1 | 2 | 3 | 4;
 export interface EliteLegionConfig {
@@ -142,6 +142,8 @@ export function getCityAnchorFactionId(cityId: string | null | undefined): strin
 
 /** 是否为有将/精录入的据点首都（募兵与守城共用） */
 export function isCityGeneralEliteAnchor(cityId: string | null | undefined): boolean {
+  // 乱斗只有首都有能领兵的武将
+  if (isMeleeStationing()) return getCityGeneralsRaw(cityId).length > 0;
   if (!getCityAnchorFactionId(cityId)) return false;
   return getCityEliteConfig(cityId) != null;
 }

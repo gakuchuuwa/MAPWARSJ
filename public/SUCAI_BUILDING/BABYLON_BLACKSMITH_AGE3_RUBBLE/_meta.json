@@ -1,0 +1,9 @@
+{
+  "name": "BABYLON_BLACKSMITH_AGE3_RUBBLE",
+  "frames": 1,
+  "box_w": 359,
+  "box_h": 174,
+  "anchor_x": 180,
+  "anchor_y": 102,
+  "mod_source": "b_orie_blacksmith_age3_rubble.webp"
+}

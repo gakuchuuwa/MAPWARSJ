@@ -1,9 +1,7 @@
 /**
- * 模拟器共用：文化区兵力上限（与 CultureTroopCaps / CityConfig 同源）
+ * 模拟器共用：据点驻军上限（与 CultureTroopCaps / CityConfig 同源）
  */
 export {
-    getArmyMaxTroops,
-    getLegionTroopCapMult,
     getCityTroopCapMult,
     scaleCityBaseMaxTroops,
 } from '../src/systems/CultureTroopCaps';

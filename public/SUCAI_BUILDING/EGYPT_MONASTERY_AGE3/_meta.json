@@ -1,0 +1,9 @@
+{
+  "name": "EGYPT_MONASTERY_AGE3",
+  "frames": 1,
+  "box_w": 336,
+  "box_h": 243,
+  "anchor_x": 167,
+  "anchor_y": 175,
+  "mod_source": "b_meso_monastery_age3.webp"
+}

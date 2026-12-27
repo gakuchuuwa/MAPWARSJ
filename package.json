@@ -33,6 +33,7 @@
     "naval:orbit-audit": "npx tsx --import ./tools/sim-preload.mjs scratch/audit_naval_orbit.mts",
     "naval:sim-check": "npx tsx --import ./tools/sim-preload.mjs tools/naval-sim-check.mts",
     "tournament:troops-check": "npx tsx --import ./tools/sim-preload.mjs tools/check-viewer-troops.mts",
+    "legion:rank-check": "npx tsx tools/check-legion-rank.mts",
     "tournament:commentary-check": "npx tsx --import ./tools/sim-preload.mjs tools/check-tournament-commentary.mts",
     "tournament:siege-route-check": "npx tsx --import ./tools/sim-preload.mjs tools/check-tournament-siege-route.mts",
     "tournament:sally-check": "npx tsx --import ./tools/sim-preload.mjs tools/check-tournament-sally.mts",
