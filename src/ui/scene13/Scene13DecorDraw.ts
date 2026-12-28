@@ -10,7 +10,8 @@ import { DE_FIRE_DELTAS } from './Scene13ProjectilesAndFx';
 import { gradedDecorFrame, gradedWallSprite, isTreeKeepSunSide, type GradedDecorSprite, type LookViewBounds } from './Scene13BattleLook';
 import { campfireLogs } from './Scene13FireLight';
 import type { DecorSprite, WarBuilding } from './Scene13Types';
-import { TOURNAMENT_FORT_X, TOURNAMENT_FORT_Y, fortPadRect } from './Scene13TournamentGround';
+import { TOURNAMENT_FORT_X, TOURNAMENT_FORT_Y, fortPadRect, fortTierOf } from './Scene13TournamentGround';
+import { passHasTerraces } from './Scene13CityLayout';
 import { DE_BUILDING_FOOTPRINT } from '../../data/battlefield/deBuildingFootprint';
 import { TAC_TILE_H, TAC_TILE_W } from './Scene13GroundLayerGL';
 
@@ -97,7 +98,7 @@ function cityPlazaTile(this: Scene13WarLayer): string | null {
     }
 }
 
-/** 竞赛要塞一栋建筑脚下的碎石垫地：la × lb 格的等轴方块，圆角，边缘按砖块参差散开。同贴图同大小共用一张 */
+/** 三圈要塞一栋建筑脚下的碎石垫地：la × lb 格的等轴方块，圆角，边缘按砖块参差散开。同贴图同大小共用一张 */
 function fortPad(this: Scene13WarLayer, tile: string, la: number, lb: number): HTMLCanvasElement | null {
     const key = `${tile}|${la.toFixed(1)}|${lb.toFixed(1)}`;
     const cached = this.plazaMasks[key];
@@ -137,14 +138,15 @@ const siegePlazaPairCache = new WeakMap<object, { n: number; spawns: unknown; sn
 
 /** 🔴 [2026-10-11 主人「底图让战略地图和战术地图一致」] 新战术模式（WebGL 地面）里，守方每栋建筑脚下垫战略地图同款
  *  `*_plaza.png` 地基底图：宽 = 建筑宽 × 2.3、高 = 宽 × 0.58，与建筑同中心（同 TerritorySystem 的 bGroundW / bGroundH）。
- *  竞赛要塞（this.tournament）另算：每栋只垫脚下一块，范围见 fortPadRect，不上坡、不到城门口。 */
+ *  竞赛要塞和三圈险要另算：每栋只垫脚下一块，范围见 fortPadRect，不上坡、不到城门口。 */
 export function drawCityPlazas(this: Scene13WarLayer, ctx: CanvasRenderingContext2D, view?: LookViewBounds): void {
-    if (this.tournament) {
+    if (this.tournament || (this.deCity && passHasTerraces.call(this))) {
         for (const d of this.decorSprites) {
             if (d.campTentSide !== undefined) continue;
             if (!d.asset.startsWith('BUILDING:') || /GATE|WALL|PALISADE|FENCE|RUBBLE|DESTR/.test(d.asset)) continue;
             if (view && (d.x < view.minX - 240 || d.x > view.maxX + 240)) continue;
-            const fx = this.worldCX + (d.x < this.worldCX ? -TOURNAMENT_FORT_X : TOURNAMENT_FORT_X), fy = this.worldCY + TOURNAMENT_FORT_Y;
+            const fx = this.worldCX + (!this.tournament ? 0 : d.x < this.worldCX ? -TOURNAMENT_FORT_X : TOURNAMENT_FORT_X);
+            const fy = this.worldCY + (this.tournament ? TOURNAMENT_FORT_Y : 0);
             const u = (d.x - fx) / TAC_TILE_W, v = (d.y - fy) / TAC_TILE_H;
             let [fa, fb] = DE_BUILDING_FOOTPRINT[d.asset.slice(9)] ?? [2, 2];
             if (d.flip) [fa, fb] = [fb, fa];
@@ -153,8 +155,8 @@ export function drawCityPlazas(this: Scene13WarLayer, ctx: CanvasRenderingContex
             const [a0, a1, b0, b1] = rect;
             const py = fy + (a0 + b0) * TAC_TILE_H / 2 - this.elevationLiftAt(d.x, d.y);
             if (view && (py < view.minY - 220 || py > view.maxY + 220)) continue;
-            const ring = Math.min(this.tournamentRingOf(0, d.x, d.y), this.tournamentRingOf(1, d.x, d.y));
-            let pad = fortPad.call(this, ring === 0 ? 'rd1' : ring === 1 ? 'rd2' : 'sr2', a1 - a0, b1 - b0);
+            const tier = fortTierOf(u + v, v - u);
+            let pad = fortPad.call(this, tier === 0 ? 'rd1' : tier === 1 ? 'rd2' : 'sr2', a1 - a0, b1 - b0);   // 内城石板、中城铺石、外城碎石
             if (!pad) continue;
             if (this.battleLook) pad = gradedDecorFrame(pad, 'DECAL_PLAZA', 0, 0, pad.width, pad.height) ?? pad;
             // 画布左上角：最左是 (a0, b1)，最上是 (a0, b0)
@@ -282,9 +284,8 @@ export function drawDecorSprite(this: Scene13WarLayer, g: CanvasRenderingContext
     // 🔴 [2026-10-16 主人令「攻城武器，打栅栏？和打城墙说75%，50%，25%就可以通行，一致吗？有残垣断壁的感觉吗？」「请执行」]
     //    木栅栏 / 强木栅栏 / 篱笆在受损或 75%/50%/25% 破口时，垫碎木/碎石底座并按 4 竖条参差截断上部桩尖，呈现高低犬牙交错的断桩残垣。
     let woodKeepH = 1;
-    let woodEffRatio = bld && bld.maxHp > 0 ? (bld.hp / bld.maxHp) : 1;
+    const woodEffRatio = bld ? this.wallLookRatio(bld) : 1;
     if (bld && bld.key === 'WOOD_WALL') {
-        if (s.obstructionDisabled) woodEffRatio = this.wallBreachRatio(bld);
         if (woodEffRatio <= 0.25) woodKeepH = 0.34;
         else if (woodEffRatio <= 0.50) woodKeepH = 0.54;
         else if (woodEffRatio <= 0.75) woodKeepH = 0.76;
@@ -339,12 +340,14 @@ export function drawDecorSprite(this: Scene13WarLayer, g: CanvasRenderingContext
     } else {
         g.drawImage(img, sx, sy, sw, sh, s.x - m.anchor_x, drawY - m.anchor_y, sw, sh);
     }
-    if (this.fireVeil.open && this.timeOfDay.isNight && !s.collapse && !s.destroyed) {
+    const litNight = this.fireVeil.open && this.timeOfDay.isNight;
+    if ((litNight || 'cityInterior' in s) && !s.collapse && !s.destroyed) {
         if (s.asset.startsWith('BATTLEFIELD:TORCH_')) {
-            // 地图上原本就插着的火把，夜里点着
+            // 城内火把昼夜都有火苗，夜里才照亮周围。
+            this.ensureFx('FX_FIRE_TORCH');
             drawFlame.call(this, g, s.x, drawY - (m.anchor_y - 8) * k, 0.7 * k, s.x + s.y);
-            this.fireVeil.add(s.x, drawY - 20 * k, 110, 0.65, s.x + s.y);
-        } else if (s.campTentSide !== undefined && Math.abs(Math.round(s.x + s.y)) % 2 === 0) {
+            if (litNight) this.fireVeil.add(s.x, drawY - 20 * k, 110, 0.65, s.x + s.y);
+        } else if (litNight && s.campTentSide !== undefined && Math.abs(Math.round(s.x + s.y)) % 2 === 0) {
             // 隔一顶帐篷生一堆营火
             const fx = s.x + 34 * k, fy = drawY + 22 * k, wood = campfireLogs();
             g.drawImage(wood, fx - wood.width / 2, fy - wood.height / 2);
@@ -361,7 +364,7 @@ export function drawDecorSprite(this: Scene13WarLayer, g: CanvasRenderingContext
         const isFence = s.asset.includes('FENCE');
         const fireRatio = (bld.key === 'WOOD_WALL' && s.obstructionDisabled)
             ? (isFence ? 1 : (woodEffRatio >= 0.50 ? woodEffRatio : 1))
-            : (bld.hp > 0 ? bld.hp / bld.maxHp : 1);
+            : (bld.hp > 0 ? woodEffRatio : 1);
         if (fireRatio > 0 && fireRatio <= 0.75) {
             const tierIdx = fireRatio <= 0.25 ? 2 : (fireRatio <= 0.50 ? 1 : 0);
             const bName = bld.bld?.name ?? s.asset;

@@ -1882,8 +1882,8 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'liao_d_yelvabaoji': 'XIANBEI',   // 契丹辽｜耶律阿保机｜据点 临潢府
     'liao_houhongyuan': 'BASHU',   // 成汉｜侯弘远｜据点 江阳
     'liaozu_saitatila': 'KHMER',   // 澜沧｜赛塔提腊｜据点 万象
-    'liberators_gen_103': 'ROMA',   // 共和派｜马库斯布鲁图斯｜据点 斯法尔德
-    'liberators_gen_104': 'ROMA',   // 共和派｜盖乌斯卡西乌斯｜据点 斯法尔德
+    'liberators_gen_103': 'ROMA',   // 罗马共和派｜马库斯布鲁图斯｜据点 斯法尔德
+    'liberators_gen_104': 'ROMA',   // 罗马共和派｜盖乌斯卡西乌斯｜据点 斯法尔德
     'liege_gen_667': 'BURGUNDIANS',   // 列日公社｜蒂埃里德佩尔韦｜据点 亚琛
     'liege_gen_681': 'BURGUNDIANS',   // 列日公社｜扬德维尔德｜据点 亚琛
     'liguo_zhaoshe': 'WEI',   // 赵国｜赵奢｜据点 邯郸
@@ -2896,6 +2896,8 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'wuhuan_rongzhugui': 'XIANBEI',   // 乌桓｜戎朱廆｜据点 集宁
     'wuhuan_shouling': 'XIANBEI',   // 乌桓｜乌桓武将｜据点 右北平
     'wuhuan_tadun': 'XIANBEI',   // 乌桓｜蹋顿｜据点 朝阳
+    'wuhuan_qiuliju': 'XIANBEI',   // 乌桓｜丘力居｜据点 朝阳
+    'wuhuan_louban': 'XIANBEI',   // 乌桓｜楼班｜据点 朝阳
     'wuhuan_wujiang': 'XIANBEI',   // 乌桓｜乌桓武将｜据点 集宁
     'wuhuan_wuzhiju': 'XIANBEI',   // 乌桓｜於秩居｜据点 集宁
     'wuji_yilizhi': 'NORTHEAST',   // 勿吉｜乙力支｜据点 伯都

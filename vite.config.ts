@@ -1247,14 +1247,14 @@ export default defineConfig({
 
                 // ========================================================
                 // /api/check-skill-coverage
-                //   当前攻防六槽 + 可分配战略技：每个技能都必须至少有一名武将佩戴
+                //   当前攻防六槽：每个在册战术技都必须至少有一名武将佩戴
                 // ========================================================
                 server.middlewares.use('/api/check-skill-coverage', (req, res) => {
                     if (req.method !== 'GET') { res.statusCode = 405; res.end('{}'); return; }
                     try {
                         const report = serverCheckGeneralSkillCoverage();
                         res.setHeader('Content-Type', 'application/json');
-                        res.end(JSON.stringify({ ok: report.unusedTactical.length === 0 && report.unusedStrategic.length === 0, ...report }));
+                        res.end(JSON.stringify({ ok: report.unusedTactical.length === 0, ...report }));
                     } catch (err: any) {
                         res.statusCode = 500;
                         res.setHeader('Content-Type', 'application/json');
@@ -3869,9 +3869,8 @@ function serverReadAllEntityData() {    const factionText = fs.readFileSync(path
     const sdnText = fs.readFileSync(path.resolve(__dirname, 'src/data/SandboxDisplayNames.ts'), 'utf-8');
     const scText = fs.readFileSync(path.resolve(__dirname, 'src/data/StartingCapitals.ts'), 'utf-8');
     const fgText = fs.readFileSync(path.resolve(__dirname, 'src/data/FactionGenerals.ts'), 'utf-8');
-    // [2026-07-13 拆分] 档案在 general-skills/profiles.ts；战略技目录在 general-skills/catalogs.ts
+    // [2026-07-13 拆分] 档案在 general-skills/profiles.ts
     const gsText = fs.readFileSync(path.resolve(__dirname, 'src/data/general-skills/profiles.ts'), 'utf-8');
-    const gsCatText = fs.readFileSync(path.resolve(__dirname, 'src/data/general-skills/catalogs.ts'), 'utf-8');
     const tscText = fs.readFileSync(path.resolve(__dirname, 'src/data/TacticalSkillCatalog.ts'), 'utf-8');
 
     // factions: { id, name }[] (ignore commented lines)
@@ -4050,10 +4049,9 @@ function serverReadAllEntityData() {    const factionText = fs.readFileSync(path
         }
     }
 
-    // generalProfiles: { [generalId]: { tier, tacticalSkillId, strategicSkillId? } }
+    // generalProfiles: { [generalId]: { tier, tacticalSkillId } }
     // [FIX 2026-07-08] 档案解析不再依赖字段顺序/单行格式：
-    //   旧正则要求 strategicSkillId 紧跟 tacticalSkillId，三格(advantage/balance/disadvantage)插在中间
-    //   或多行写法都会把战略技读丢 → 10 个名将被误报"缺战略技"。现按条目块逐字段提取。
+    //   现按条目块逐字段提取。
     //   且只认 GENERAL_PROFILES 块内的条目——粘贴到别的对象里的档案运行时不生效，单独收集报错。
     const profileEntryField = (body: string, name: string): string | undefined =>
         body.match(new RegExp(`(?:^|[,{\\s])${name}:\\s*'([^']*)'`))?.[1] || undefined;
@@ -4070,7 +4068,7 @@ function serverReadAllEntityData() {    const factionText = fs.readFileSync(path
         return null;
     })();
     const profiles: Record<string, {
-        tier: string; tacticalSkillId: string; strategicSkillId?: string;
+        tier: string; tacticalSkillId: string;
         advantageSkillId?: string; balanceSkillId?: string; disadvantageSkillId?: string; aptitude?: string;
         atkAdvantageSkillId?: string; atkBalanceSkillId?: string; atkDisadvantageSkillId?: string;
         defAdvantageSkillId?: string; defBalanceSkillId?: string; defDisadvantageSkillId?: string;
@@ -4097,7 +4095,6 @@ function serverReadAllEntityData() {    const factionText = fs.readFileSync(path
         if (gidField && gidField !== m[1]) profileIdMismatches[m[1]] = gidField;
         profiles[m[1]] = {
             tier, tacticalSkillId: tacticalSkillId ?? '',
-            strategicSkillId: profileEntryField(body, 'strategicSkillId'),
             advantageSkillId: profileEntryField(body, 'advantageSkillId'),
             balanceSkillId: profileEntryField(body, 'balanceSkillId'),
             disadvantageSkillId: profileEntryField(body, 'disadvantageSkillId'),
@@ -4114,7 +4111,7 @@ function serverReadAllEntityData() {    const factionText = fs.readFileSync(path
 
     // 🔴 [2026-11-07 主人令] 远征番号系统已删，此处同步移除（原「elites: merged from 14 files」整段）
 
-    // tactical/strategic skill catalogs for UI dropdowns
+    // tactical skill catalog for UI dropdowns
     // 战术技：ts_xxx 定义在 TacticalSkillCatalog.ts（非 GeneralSkills.ts）。
     // 名将 profile.tacticalSkillId 已全迁移为 ts_xxx；旧 tac_01–10 仅作兼容映射，不再展示。
     // grid 用 index 生成圈码字（①..㊿），仅作目录序号展示。
@@ -4169,12 +4166,6 @@ function serverReadAllEntityData() {    const factionText = fs.readFileSync(path
             });
         }
     }
-    const strategicSkills: Array<{ id: string; grid: string; displayName: string; effect: string; magnitude: number }> = [];
-    // [2026-07-13 拆分] 战略技目录已在 general-skills/catalogs.ts（profiles.ts 里没有 str_ 条目）
-    for (const m of gsCatText.matchAll(/(\w+):\s*\{\s*id:\s*'([^']+)',\s*grid:\s*'([^']+)',\s*displayName:\s*'([^']+)',\s*effect:\s*'([^']+)',\s*magnitude:\s*([\d.]+)/g)) {
-        if (m[2].startsWith('str_')) strategicSkills.push({ id: m[2], grid: m[3], displayName: m[4], effect: m[5], magnitude: parseFloat(m[6]) });
-    }
-
     const eraPath = path.resolve(__dirname, 'src/data/GeneralEra.ts');
     const eraText = fs.existsSync(eraPath) ? fs.readFileSync(eraPath, 'utf-8') : '';
     const eras: Record<string, string> = {};
@@ -4182,7 +4173,7 @@ function serverReadAllEntityData() {    const factionText = fs.readFileSync(path
         eras[m[1]] = m[2];
     }
 
-    return { factions, cities, flags, capitals, factionColors, generals, allGenerals, battlefieldCharacters, profiles, elites, eras, tacticalSkills, strategicSkills, misplacedProfiles, malformedProfiles, profileIdMismatches, regions: [] };
+    return { factions, cities, flags, capitals, factionColors, generals, allGenerals, battlefieldCharacters, profiles, elites, eras, tacticalSkills, misplacedProfiles, malformedProfiles, profileIdMismatches, regions: [] };
     // 🔴 [2026-11-07 主人令] 远征番号系统已删，此处同步移除（原 regions 取自区域番号映射表，现为空）
 }
 
@@ -4201,7 +4192,6 @@ function serverSaveGeneral(data: {
     tier: string;
     era?: string;
     tacticalSkillId: string;
-    strategicSkillId?: string;
     advantageSkillId?: string;
     balanceSkillId?: string;
     disadvantageSkillId?: string;
@@ -4359,7 +4349,6 @@ function serverSaveGeneral(data: {
         const field = (name: string): string | undefined =>
             body.match(new RegExp(`(?:^|[,{\\s])${name}:\\s*'([^']*)'`))?.[1] || undefined;
         return {
-            strategicSkillId: field('strategicSkillId'),
             advantageSkillId: field('advantageSkillId'),
             balanceSkillId: field('balanceSkillId'),
             disadvantageSkillId: field('disadvantageSkillId'),
@@ -4378,7 +4367,6 @@ function serverSaveGeneral(data: {
     const mergeField = (incoming: string | undefined, old: string | undefined): string | undefined =>
         incoming === undefined ? old : (incoming || undefined);
     const merged = {
-        strategicSkillId: mergeField(data.strategicSkillId, existingEntry.strategicSkillId),
         advantageSkillId: mergeField(data.advantageSkillId, existingEntry.advantageSkillId),
         balanceSkillId: mergeField(data.balanceSkillId, existingEntry.balanceSkillId),
         disadvantageSkillId: mergeField(data.disadvantageSkillId, existingEntry.disadvantageSkillId),
@@ -4405,7 +4393,6 @@ function serverSaveGeneral(data: {
     if (merged.defAdvantageSkillId) parts.push(`defAdvantageSkillId: '${merged.defAdvantageSkillId}'`);
     if (merged.defBalanceSkillId) parts.push(`defBalanceSkillId: '${merged.defBalanceSkillId}'`);
     if (merged.defDisadvantageSkillId) parts.push(`defDisadvantageSkillId: '${merged.defDisadvantageSkillId}'`);
-    if (merged.strategicSkillId) parts.push(`strategicSkillId: '${merged.strategicSkillId}'`);
     if (merged.aptitude) parts.push(`aptitude: '${merged.aptitude}'`);
     if (merged.attackStyle) parts.push(`attackStyle: '${merged.attackStyle}'`);
     const gsLine = `${data.generalId}: { ${parts.join(', ')} },${existingEntry.comment ? ' ' + existingEntry.comment.trim().replace(/^,\s*/, '') : ''}`;
@@ -4462,21 +4449,6 @@ function serverSaveGeneral(data: {
 //   原 serverSaveEliteLegion（把精锐番号写回区域 ExpeditionLegions 文件：跨区清重 → 替换/插入 → 落盘）
 //   整函数删除；区域番号文件已不存在，精锐番号只写在各武将条目的 eliteName/eliteTier（FactionGenerals）。
 
-/**
- * batch-manager 中允许武将佩戴、且必须至少有一名武将佩戴的战略技。
- * str_11 长驱深入是远征默认能力；据险而守与守土继绝分别是关隘、文化中心系统技。
- * 三者均不纳入武将技能覆盖检查。
- */
-const REQUIRED_STRATEGIC_SKILL_IDS = [
-    'str_01', 'str_10', 'str_12',            // 加速
-    'str_06', 'str_07', 'str_13', 'str_29',  // 续航
-    'str_16',                                // 视野（神出鬼没）
-    'str_19', 'str_20',                      // 威慑
-    'str_22', 'str_23', 'str_24',            // 纵横
-    // 防务四技 str_05/str_25/str_26/str_27 全部封存为储备技（2026-07-22 主人裁定）
-    // 视野技 str_17 偃旗息鼓 / str_18 虚张声势 封存（2026-07-27 主人裁定）
-] as const;
-
 function serverCheckGeneralSkillCoverage(data = serverReadAllEntityData()) {
     const tacticalWearers = new Map<string, number>();
 
@@ -4490,10 +4462,6 @@ function serverCheckGeneralSkillCoverage(data = serverReadAllEntityData()) {
         }
     }
 
-    // 2026-08-03 名将战略技全随机：无档案佩戴概念，14 个活跃技全部在 ACTIVE_STRATEGIC_SKILL_POOL
-    // 随机池中必然被使用（开局随机 + 攻城胜后随机换），覆盖检查恒满。
-    const unusedStrategic: { id: string; displayName: string }[] = [];
-
     const unusedTactical = data.tacticalSkills
         .filter(s => s.ownerGeneralId && (tacticalWearers.get(s.id) ?? 0) === 0) // 仅检查在册技；不在册技走随机池不需要佩戴者
         .map(s => ({ id: s.id, displayName: s.displayName }));
@@ -4503,12 +4471,7 @@ function serverCheckGeneralSkillCoverage(data = serverReadAllEntityData()) {
             total: data.tacticalSkills.filter(s => s.ownerGeneralId).length,
             used: data.tacticalSkills.filter(s => s.ownerGeneralId && (tacticalWearers.get(s.id) ?? 0) > 0).length,
         },
-        strategic: {
-            total: REQUIRED_STRATEGIC_SKILL_IDS.length,
-            used: REQUIRED_STRATEGIC_SKILL_IDS.length,
-        },
         unusedTactical,
-        unusedStrategic,
     };
 }
 
@@ -5110,20 +5073,6 @@ function serverValidateEntities(getFactionEmblemKey: (factionId: string) => stri
         }
     }
 
-    // 11.5. 武将品阶与战略技匹配校验
-    //   战术技不按品阶限制；名将与普将都按攻防六槽配置。
-    //   此处仅额外校验名将必须具有战略技。
-    for (const [fId, g] of Object.entries(data.generals)) {
-        const prof = data.profiles[g.generalId];
-        if (!prof) continue;
-        // 【主人定 2026-11-05】战术技全随机，不查「缺战术技」。
-        // 2026-08-03 名将战略技全随机：不再要求名将档案佩戴战略技（运行时随机池分配），
-        // 仅保留「普将不得有战略技」防旧数据残留。
-        if (prof.tier === 'ordinary' && prof.strategicSkillId) {
-            issues.push({ level: 'warn', msg: `普将 "${g.generalName}"(${g.generalId}) 不应有战略技（普将仅战术技）`, factionId: fId });
-        }
-    }
-
     // 11.55. [NEW 2026-07-08] 武将档案粘贴错对象：条目在 GENERAL_PROFILES 块之外，运行时不生效
     for (const key of data.misplacedProfiles) {
         issues.push({
@@ -5132,21 +5081,10 @@ function serverValidateEntities(getFactionEmblemKey: (factionId: string) => stri
         });
     }
 
-    // 合法战略武将技白名单。str_11 是远征系统默认能力，不占武将战略格；
-    // str_02/03/04/08/09 为已退役战斗乘区，不属于可分配战略技。
-    // 【主人定 2026-07-22】防务四技 str_05 坚壁清野、str_25 足食足兵、str_26 招兵买马、str_27 屯兵经略：全部封存为储备技，暂不分配、暂不要求覆盖（以后有机会再用）。
-    //   仍在白名单内 = 合法可佩戴；不入 REQUIRED 表 = 覆盖检查（11.8）不要求有人佩戴。
-    //   注：str_25 封存时仍有 21 名武将沿用旧配置持有；封存只解除「必须覆盖」要求，未剥离持有者。若要真正腾空须另行改配（避免名将战略格落空）。
-    const CANONICAL_STRATEGIC_IDS = new Set<string>([...REQUIRED_STRATEGIC_SKILL_IDS, 'str_05', 'str_25', 'str_26', 'str_27']);
-
-    // 【主人定 2026-07-13】战略技允许跨势佩戴（武将 aptitude ≠ 技三势，符合历史即可），
-    //   原「STRATEGIC_APTITUDE 三势对照表 + 跨势 warn」已删，勿再加此类校验。
-
     // 11.6. [NEW 2026-07-08] 武将技配置深检：全部技能格的悬空引用 + aptitude 缺失
     //   （原「三格类别错配」检查已按主人 2026-07-13 决定删除，见下方注释）
     {
         const tacIdSet = new Set(data.tacticalSkills.map(s => s.id));
-        // 战略技合法性统一交规则 11.7 白名单校验，此处只查战术格悬空引用
         for (const [fId, g] of Object.entries(data.generals)) {
             const prof = data.profiles[g.generalId];
             if (!prof) continue;
@@ -5178,38 +5116,13 @@ function serverValidateEntities(getFactionEmblemKey: (factionId: string) => stri
         }
     }
 
-    // 11.7. 战略技白名单校验：名将佩戴的战略技必须在白名单内。
-    // 技能是否至少有人使用统一交给规则 11.8，避免重复报错。
-    {
-        const strNameById = new Map(data.strategicSkills.map(s => [s.id, s.displayName]));
-        const nameOf = (id: string) => strNameById.get(id) ?? id;
-
-        // str_11 长驱深入（远征技）主人定：佩戴放行、不报错，也不参与覆盖检查。
-        //   【主人定 2026-07-13】战略技允许跨势佩戴（武将 aptitude ≠ 技三势，只要符合历史即可）：
-        //   不校验、不报 warn。勿再加"三势不符/跨势"类检查。
-        const WEAR_EXEMPT_IDS = new Set(['str_11']);
-        for (const [fId, g] of Object.entries(data.generals)) {
-            const prof = data.profiles[g.generalId];
-            if (!prof || prof.tier !== 'famous') continue;
-            const sid = prof.strategicSkillId;
-            if (!sid) continue; // 「名将缺战略技」已由规则 11.5 报，不重复
-            if (WEAR_EXEMPT_IDS.has(sid)) continue; // 长驱深入除外：不报非法
-            if (!CANONICAL_STRATEGIC_IDS.has(sid)) {
-                issues.push({ level: 'error', msg: `名将 "${g.generalName}"(${g.generalId}) 佩戴的 ${sid}（${nameOf(sid)}）不是合法战略技，请改配白名单内的战略技`, factionId: fId });
-            }
-        }
-    }
-
-    // 11.8. 技能覆盖：当前攻防六槽中的每个 ts_* 都必须有人佩戴；战略技由随机池驱动（见 serverCheckGeneralSkillCoverage）。
-    // 排除：长驱深入（远征）、据险而守（关隘）、守土继绝（文化中心）。
+    // 11.8. 技能覆盖：当前攻防六槽中的每个 ts_* 都必须有人佩戴（见 serverCheckGeneralSkillCoverage）。
+    // 排除：据险而守（关隘）、守土继绝（文化中心）。
     // tacticalSkillId 与旧三槽只是兼容回退，不计作“有人使用”，避免废弃字段造成假通过。
     {
         const coverage = serverCheckGeneralSkillCoverage(data);
         for (const s of coverage.unusedTactical) {
             issues.push({ level: 'error', msg: `战术技 "${s.displayName}"(${s.id}) 未出现在任何武将的攻防六槽（所有战术技都必须有人使用）` });
-        }
-        for (const s of coverage.unusedStrategic) {
-            issues.push({ level: 'error', msg: `战略技 "${s.displayName}"(${s.id}) 无任何武将佩戴（所有可分配战略技都必须有人使用）` });
         }
     }
 

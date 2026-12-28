@@ -125,7 +125,19 @@ export function endpoint(o: FlowOrigin, field: FlowField, x: number, y: number):
     return cellPoint(o, a, b);
 }
 
-/** 沿流场往前看 look 格，返回该走向的世界坐标；离终点只剩 stop 步以内 / 无路 = null */
+/** 从 (x,y) 直线走到小格 (a,b)，中途会不会压到走不通的格子；起步时脚下那一段膨胀带不算 */
+function straight(o: FlowOrigin, f: FlowField, x: number, y: number, a: number, b: number): boolean {
+    const fa = ((x - o.worldCX) / TW + (y - o.worldCY) / TH) * S + R, fb = ((y - o.worldCY) / TH - (x - o.worldCX) / TW) * S + R;
+    const n = Math.ceil(Math.max(Math.abs(a - fa), Math.abs(b - fb)) * 2);
+    let left = false;
+    for (let i = 0; i < n; i++) {
+        const free = f[Math.round(fa + (a - fa) * i / n) * N + Math.round(fb + (b - fb) * i / n)] < BLOCKED;
+        if (free) left = true; else if (left) return false;
+    }
+    return true;
+}
+
+/** 沿流场往前看 look 格（看到直线会切过墙角、房角为止，免得在门边斜着顶墙），返回该走向的世界坐标；离终点只剩 stop 步以内 / 无路 = null */
 export function waypoint(o: FlowOrigin, f: FlowField, x: number, y: number, stop: number, look: number, escape: number): Point | null {
     let a = cellA(o, x, y), b = cellB(o, x, y);
     if (a < 1 || a >= N - 1 || b < 1 || b >= N - 1) return null;
@@ -160,7 +172,7 @@ export function waypoint(o: FlowOrigin, f: FlowField, x: number, y: number, stop
     const minStop = Math.max(0, stop);
     for (let i = 0; i < look; i++) {
         const [bd, ba, bb] = best();
-        if (bd >= cur()) break;
+        if (bd >= cur() || (i > 0 && !straight(o, f, x, y, ba, bb))) break;
         a = ba; b = bb;
         if (bd <= minStop) break;
     }

@@ -3081,7 +3081,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
         { generalId: 'merkit_boyan', factionId: 'yuan_d', cityId: 'city_karakorum', generalName: '伯颜', portrait: '/assets/XIANBEI/merkit_boyan.webp', eliteName: '大元拔都儿骑', eliteTier: 1 },
 
-        { generalId: 'wuli_d_celeng', factionId: 'manzhou_d', cityId: 'city_karakorum', generalName: '策棱', portrait: '/assets/NORTHEAST/wuli_d_celeng.webp', eliteName: '超勇亲王骑', eliteTier: 1  },   // 按史：策棱（喀尔喀赛音诺颜部亲王）光显寺大捷破准噶尔（《清史稿·策棱传》）
+        { generalId: 'wuli_d_celeng', factionId: 'manzhou_d', cityId: 'city_karakorum', generalName: '策棱', portrait: '/assets/MONGOL/wuli_d_celeng.webp', eliteName: '超勇亲王骑', eliteTier: 1  },   // 按史：策棱（喀尔喀赛音诺颜部亲王）光显寺大捷破准噶尔（《清史稿·策棱传》）
 
         { generalId: 'xingan_hailancha', factionId: 'manzhou_d', cityId: 'city_shenyang', generalName: '海兰察', portrait: '/assets/NORTHEAST/xingan_hailancha.webp', eliteName: '索伦劲旅', eliteTier: 1 },
 
@@ -3573,6 +3573,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
     wuhuan: [
         { generalId: 'wuhuan_tadun', cityId: 'city_chaoyang', generalName: '蹋顿', portrait: '/assets/XIANBEI/wuhuan_tadun.webp', eliteName: '乌桓突骑', eliteTier: 4 },
+        { generalId: 'wuhuan_qiuliju', factionId: 'wuhuan', cityId: 'city_chaoyang', generalName: '丘力居', portrait: '/assets/XIANBEI/wuhuan_qiuliju.webp', eliteName: '辽西乌桓骑', eliteTier: 4 },
+        { generalId: 'wuhuan_louban', factionId: 'wuhuan', cityId: 'city_chaoyang', generalName: '楼班', portrait: '/assets/XIANBEI/wuhuan_louban.webp', eliteName: '辽西乌桓骑', eliteTier: 4 },
         { generalId: 'wuhuan_shouling', factionId: 'wuhuan', cityId: 'city_youbeiping', generalName: '乌桓武将', portrait: '/assets/XIANBEI/wuhuan_shouling.webp', eliteName: '乌桓卫戍锐卒', eliteTier: 4 },   // 原写「白山乌桓豪帅」
     ],   // 🔴 [2026-10-28 主人批迁] 蹋顿＝三郡乌桓大人，王庭柳城（今朝阳）：镇守/居住都算（史实三条依据）；白狼山＝207 败亡战场非驻地。文化随据点（朝阳＝河朔 WEI）
 
@@ -5356,8 +5358,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'osman_gen_714', factionId: 'osman', cityId: 'city_khotyn', generalName: '侯赛因帕夏', portrait: '/assets/TURKS/osman_gen_714.webp', eliteName: '奥斯征战锐卒', eliteTier: 4 },
         { generalId: 'osman_gen_717', factionId: 'osman', cityId: 'city_belgrade', generalName: '萨里苏莱曼帕夏', portrait: '/assets/TURKS/osman_gen_717.webp', eliteName: '奥斯征战锐卒', eliteTier: 4 },
         { generalId: 'osman_gen_720', factionId: 'osman', cityId: 'city_belgrade', generalName: '易卜拉欣帕夏', portrait: '/assets/TURKS/osman_gen_720.webp', eliteName: '奥斯征战锐卒', eliteTier: 4 },
-        { generalId: 'osman_gen_722', factionId: 'osman', cityId: 'city_belgrade', generalName: '科普律吕穆斯塔法', portrait: '/assets/TURKS/osman_gen_722.webp', eliteName: '维也纳远征', eliteTier: 2 },
-  // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「科普律吕·法齐尔·穆斯塔法帕夏」
+        { generalId: 'osman_gen_722', factionId: 'osman', cityId: 'city_belgrade', generalName: '科普律吕穆斯塔法', portrait: '/assets/TURKS/osman_gen_722.webp', eliteName: '塞克班火枪营', eliteTier: 2 },
+  // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「科普律吕·法齐尔·穆斯塔法帕夏」；[2026-12-28 改精锐番号：原「维也纳远征」含特指据点且不符史实，改 17 世纪各地帕夏大量招募的火枪雇佣兵「塞克班火枪营」（Sekban，不是常备军）T2]
     ],
 
     sailiugu: [
@@ -6691,7 +6693,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'liangzhou_gen_218', factionId: 'liangzhou', cityId: 'city_lintao', generalName: '马腾', portrait: '/assets/HEXI/liangzhou_gen_218.webp', eliteName: '凉州征战锐卒', eliteTier: 4 },
     ],
     dangchang_guo: [
-        { generalId: 'dangchang_liangmiding', factionId: 'dangchang_guo', cityId: 'city_dangchang', generalName: '梁弥定', portrait: '/assets/TIBET/dangchang_liangmiding.webp', eliteName: '宕昌骑兵', eliteTier: 4 },
+        { generalId: 'dangchang_liangmiding', factionId: 'dangchang_guo', cityId: 'city_dangchang', generalName: '梁弥定', portrait: '/assets/WEI/dangchang_liangmiding.webp', eliteName: '宕昌骑兵', eliteTier: 4 },
 
     ],
     sanada: [
@@ -7635,7 +7637,10 @@ export function getGeneralOwnLegionName(generalId: string | null | undefined): s
 
 /** 按 generalId 查势力表条目（F2 绑立绘 / 名牌显示） */
 
-const _generalPortraitOverrides: Record<string, string> = {};
+const _generalPortraitOverrides: Record<string, string> = {
+    wuhuan_rongzhugui: '/assets/XIANBEI/wuhuan_rongzhugui.webp',
+    wuhuan_wuzhiju: '/assets/XIANBEI/wuhuan_wuzhiju.webp',
+};
 
 /** F2 绑定后热更新（写盘完成前即时生效；HMR 后以 FactionGenerals.ts 为准） */
 
@@ -7741,8 +7746,8 @@ function buildCityGeneralIndex(): Map<string, CityGeneralRef[]> {
 }
 
 /**
- * 🔴 [2026-12-27 主人令「可以，按这个方案改」] 乱斗首都制：在场势力的武将全在首都，能领兵出征；
- *   没登场和亡国的势力，武将在老家，只替占着那座城的势力守城（getCityGuards 才查得到）。
+ * 🔴 [2026-12-28 主人令「一个势力会被安排到一个据点……此局以及所有武将就和它绑定」] 乱斗整局绑定：
+ *   每家势力和全部武将绑定一座据点；归本家时可出征也可守城，被别家占领后只替占领方守城（getCityGuards 才查得到），不能出征，除非在此复国。
  *   名单由 meleeRandomOwners 注入；不在乱斗时为 null，照旧按武将自己的 cityId 筛。
  */
 let _meleeCityGeneralsProvider: ((cityId: string) => readonly string[]) | null = null;
@@ -7896,7 +7901,7 @@ export function getFactionIdOfGeneral(generalId: string | null | undefined): str
 
  * 🔴 [2026-10-20 主人令「一个武将一个势力，哪个武将登场挂哪个势力的旗帜」]
 
- * 武将**自己的势力**；不填返回 null＝跟据点势力。
+ * 武将**自己的势力**：条目写了 `factionId` 用它，没写就是他所在名单的势力；据点被占也不变。只有查无此人才返回 null。
 
  * 🔴 [2026-10-20 主人令「历史模式，出城的军团是真归秦了，但长安这座城本身仍属唐国」]
 
@@ -7911,7 +7916,7 @@ export function getGeneralOwnFactionId(generalId: string | null | undefined): st
     if (!generalId) return null;
 
     const hit = getGeneralIdIndex().get(generalId);
-    return generalFactionInYear(generalId, hit?.general.factionId);
+    return generalFactionInYear(generalId, hit?.general.factionId ?? hit?.factionId);
 
 }
 
@@ -8024,7 +8029,6 @@ if (import.meta.hot) {
     });
 
 }
-
 
 
 

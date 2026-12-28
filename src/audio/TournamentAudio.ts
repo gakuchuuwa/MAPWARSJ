@@ -1,6 +1,6 @@
 import type { SoundKey } from './AudioManager';
 
-// 晋级赛直播。以各音效原有的音量、分类滑杆为基准，依次为解说间歇、解说开口。
+// 晋级赛与乱斗解说共用混音。以各音效原有的音量、分类滑杆为基准，依次为解说间歇、解说开口。
 // 实测六计约 -13 LUFS，弓弦约 -33 LUFS，不能按同一比例压低。密集齐射另留叠加余量。
 const LEVELS: Partial<Record<SoundKey, readonly [number, number]>> = {
     land_contact: [0.42, 0.21],
@@ -8,9 +8,17 @@ const LEVELS: Partial<Record<SoundKey, readonly [number, number]>> = {
     naval_battle_loop: [0.42, 0.21],
     march_loop: [1, 0.5],
     cavalry_march_loop: [1, 0.5],
+    player_march_loop: [1, 0.5],
+    naval_march_loop: [1, 0.5],
+    tradewind_sail_loop: [0.85, 0.45],
     arrow_fire: [1.35, 0.95],
     arrow_storm: [0.82, 0.44],
     battle_horn: [0.95, 0.60],
+    naval_horn: [0.95, 0.60],
+    naval_arrow_fire: [0.90, 0.50],
+    naval_cannon_fire: [0.78, 0.42],
+    naval_cannon_splash: [0.85, 0.48],
+    naval_ram: [0.75, 0.40],
     gun_fire: [0.95, 0.62],
     explosion: [1.30, 0.95],
     siege_launch: [0.68, 0.36],

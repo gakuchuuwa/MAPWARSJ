@@ -60,5 +60,20 @@ export function deploy(ids, key, { at = [0, 0], rot = 0, spread = 1 } = {}) {
 export function showCount(a, d, cap = 40, floor = 6) { if (!a && !d) return [18, 18]; const A = a || d, D = d || a, k = Math.min(1, cap / Math.max(A, D)), f = n => Math.min(n, Math.max(Math.round(n * k), Math.min(n, floor))); return [f(A), f(D)]; }
 /** 按舰队表配船：一条旗舰，余下前锋二成、后队二成、其余主力 */
 export function muster(fleet, n) { const f = Math.round((n - 1) * .22), b = Math.round((n - 1) * .18), o = ['flag']; for (let i = 0; i < n - 1; i++) o.push('main'); for (let i = 0; i < f; i++) o[n - 1 - i * 2 > 0 ? n - 1 - i * 2 : 1] = 'front'; let k = 0; for (let i = 2; i < n && k < b; i += 3) if (o[i] === 'main') { o[i] = 'back'; k++; } const have = {}; return o.map(role => { let id = fleet[role]; if (RARE[id]) { have[id] = (have[id] ?? 0) + 1; if (have[id] > RARE[id]) { id = fleet.main; role = 'main'; } } return { id, role }; }); }
+/**
+ * 军团船表按时代配船，一个时代有几百年；史实战要对得上当年：那年还没造出来、或已经不用了的船，换成那年同样差使的船。
+ * 每种船的通行年代在 types.mjs（y）；按次序挑头一种那年有的，一种都没有就照旧。
+ */
+export const STAND = {
+    quinquereme: ['trireme', 'liburna'], corvus: ['trireme', 'quinquereme', 'liburna'], lembos: ['penteconter', 'liburna'],
+    haihu: ['zouge', 'duojiang'], wuya: ['paijian', 'louchuan'], huanglong: ['doujian', 'songhai'], tiebi: ['songhai'],
+    genpei: ['haniwa', 'sekibune'], sekibune: ['genpei', 'haniwa'], wokou: ['genpei', 'haniwa'], kobaya: ['genpei', 'haniwa'],
+    xebec: ['galiot'], niaochuan: ['duojiang', 'paochuan'], ganzeng: ['guangchuan'], amurship: ['paochuan'],
+    fuchuan: ['songhai'], wugong: ['duojiang'],
+};
+export function inYear(fleet, year) {
+    const had = id => !SHIPS[id] || (year >= SHIPS[id].y[0] && year <= SHIPS[id].y[1]), of = id => had(id) ? id : STAND[id]?.find(had) ?? id;
+    return { ...fleet, flag: of(fleet.flag), main: of(fleet.main), front: of(fleet.front), back: of(fleet.back) };
+}
 /** 史书上本来就没几条的船：李舜臣的龟船初战不过三条，勒班陀的加莱赛一共六条，瓦萨号一类王家大舰一条 */
 export const RARE = { geobukseon: 3, galleass: 6, vasa: 1, wuya: 6, polyreme: 5 };

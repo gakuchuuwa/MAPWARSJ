@@ -122,7 +122,7 @@ export interface PaintedTile {
 }
 
 /** 逐级缩放的树：[树高倍数, 格距px, 外扩px]；zoom 7 太远不画单棵 */
-function treeStyle(z: number): { k: number; cell: number; margin: number } {
+export function treeStyle(z: number): { k: number; cell: number; margin: number } {
     if (z <= 7) return { k: 0, cell: 0, margin: 0 };
     if (z === 8) return { k: 0.6, cell: 3, margin: 12 };
     if (z === 9) return { k: 1, cell: 4, margin: 16 };
@@ -315,20 +315,29 @@ let atlas: { data: Uint8ClampedArray; w: number } | null = null;
 let assetsLoading: Promise<void> | null = null;
 const spriteCache = new Map<string, Sprite>();
 
-/** 树图集、森林掩膜、土地利用掩膜：第一次出图前载入。载不到也照常出图（只是没有树），下一块瓦片再试 */
-export function loadPaintedAssets(): Promise<void> {
-    if (atlas && forestModelReady()) return Promise.resolve();
-    return assetsLoading ??= (async () => {
-        const tree = async (): Promise<void> => {
-            if (atlas) return;
+/** 只载树图集（植被层在主线程画零星小树也用它）。返回载没载到 */
+let treeAtlasLoading: Promise<boolean> | null = null;
+export function loadPaintedTreeAtlas(): Promise<boolean> {
+    if (atlas) return Promise.resolve(true);
+    return treeAtlasLoading ??= (async () => {
+        try {
             const resp = await fetch(PAINTED_TREE_ATLAS_URL);
-            if (!resp.ok) return;
+            if (!resp.ok) return false;
             const bmp = await createImageBitmap(await resp.blob());
             const ctx = new OffscreenCanvas(bmp.width, bmp.height).getContext('2d', { willReadFrequently: true });
             if (ctx) { ctx.drawImage(bmp, 0, 0); atlas = { data: ctx.getImageData(0, 0, bmp.width, bmp.height).data, w: bmp.width }; }
             bmp.close();
-        };
-        await Promise.all([tree().catch(() => { }), loadStrategicForestMask(), loadLandUseMask()]);
+            return !!atlas;
+        } catch { return false; }
+        finally { treeAtlasLoading = null; }
+    })();
+}
+
+/** 树图集、森林掩膜、土地利用掩膜：第一次出图前载入。载不到也照常出图（只是没有树），下一块瓦片再试 */
+export function loadPaintedAssets(): Promise<void> {
+    if (atlas && forestModelReady()) return Promise.resolve();
+    return assetsLoading ??= (async () => {
+        await Promise.all([loadPaintedTreeAtlas(), loadStrategicForestMask(), loadLandUseMask()]);
         assetsLoading = null;
     })();
 }
@@ -361,6 +370,39 @@ function sprite(asset: string, frame: number, height: number, tone: TreeTone): S
     if (spriteCache.size > 3000) spriteCache.clear();
     spriteCache.set(key, out);
     return out;
+}
+
+/** 小树的高度（像素）：地面铺的树和植被层的零星树同一把尺子，roll 取 0..1 */
+export const paintedTreeHeight = (roll: number, treeK: number): number => (6.5 + 4.5 * roll) * treeK;
+
+/** 这里、这一季（当地季节）的林色 */
+export const paintedTreeTone = (lat: number, lng: number, localSeason: number): TreeTone => ZONE_TONE[envZoneAt(lat, lng)][localSeason];
+
+/** 平地上的光影系数（stampPaintedTrees 里山势光影 = 1 时的值） */
+const FLAT_TREE_SHADE = .62 + .38 * 1.30;
+const treeImages = new Map<string, OffscreenCanvas>();
+
+/** 一棵小树的成图，根部落在 (width >> 1, height - 2)；图集没载到或没有这种树时返回 null */
+export function paintedTreeImage(asset: string, frame: number, height: number, tone: TreeTone, snow: boolean): OffscreenCanvas | null {
+    const sp = sprite(asset, frame, height, tone);
+    if (!sp) return null;
+    const key = `${asset}|${frame}|${sp.h}|${tone[0]},${tone[1]},${tone[2]}|${snow ? 1 : 0}`;
+    const hit = treeImages.get(key);
+    if (hit) return hit;
+    const img = new ImageData(sp.w, sp.h), d = img.data, p = sp.px;
+    for (let i = 0; i < p.length; i += 6) {
+        const o = ((p[i + 1] + sp.h - 2) * sp.w + p[i] + (sp.w >> 1)) * 4;
+        const w = snow ? .85 * (1 - .6 * (p[i + 1] + sp.h - 2) / sp.h) : 0;
+        d[o] = (p[i + 2] + (225 - p[i + 2]) * w) * FLAT_TREE_SHADE;
+        d[o + 1] = (p[i + 3] + (232 - p[i + 3]) * w) * FLAT_TREE_SHADE;
+        d[o + 2] = (p[i + 4] + (242 - p[i + 4]) * w) * FLAT_TREE_SHADE;
+        d[o + 3] = p[i + 5] * 255;
+    }
+    const cv = new OffscreenCanvas(sp.w, sp.h);
+    cv.getContext('2d')?.putImageData(img, 0, 0);
+    if (treeImages.size > 3000) treeImages.clear();
+    treeImages.set(key, cv);
+    return cv;
 }
 
 /** 据点在 zoom 9 世界像素里的位置 */
@@ -430,7 +472,7 @@ export function stampPaintedTrees(t: PaintedTile, outs: readonly (Uint8ClampedAr
             const kind = noise(wx / 30, wy / 30, 25) * .7 + hash(qx, qy, 26) * .3;
             const base = plantTreeAt(la, ln, Math.max(0, Math.min(.999, (kind - .2) / .6)));
             const tones = ZONE_TONE[envZoneAt(la, ln)];
-            const hh = (6.5 + 4.5 * hash(qx, qy, 27)) * treeK, fr = Math.floor(hash(qx, qy, 32) * 4);
+            const hh = paintedTreeHeight(hash(qx, qy, 27), treeK), fr = Math.floor(hash(qx, qy, 32) * 4);
             const sh = Math.max(.30, Math.min(1.36, .62 + (t.regionShade[o] - .62) * 1.30)) * (.90 + .2 * hash(qx, qy, 28));
             const ci = Math.max(0, Math.min(255, y)) * 256 + Math.max(0, Math.min(255, x));
             count++;

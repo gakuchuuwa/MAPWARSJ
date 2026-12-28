@@ -250,29 +250,4 @@ img.qt-fallen { filter: grayscale(1) brightness(0.72) contrast(1.08) !important;
     opacity: 0.78;
     filter: grayscale(0.85);
 }
-/* 晋级赛战场上的观众提示条（见 QuickBattle.paintTroopStrip），两边颜色同观众兵头上的名字 */
-#qb-troop-strip {
-    position: fixed;
-    top: 40px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 9000;
-    display: grid;
-    grid-template-columns: auto auto;
-    justify-content: center;
-    column-gap: 28px;
-    padding: 3px 18px;
-    border-radius: 0 0 8px 8px;
-    background: rgba(10, 8, 5, .5);
-    font: 800 20px/1.4 'Noto Serif SC', serif;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-    text-shadow: 0 1px 3px #000;
-    color: #fff3d0;
-    pointer-events: none;
-}
-#qb-troop-strip[hidden] { display: none; }
-#qb-troop-strip .qb-ts-att { color: #ffd27a; }
-#qb-troop-strip .qb-ts-def { color: #7ae0ff; }
-#qb-troop-strip .qb-ts-note:empty { display: none; }
-#qb-troop-strip .qb-ts-note { grid-area: 2 / 1 / 3 / 3; text-align: center; }
+

@@ -1476,6 +1476,8 @@ export const GENERAL_ERA: Record<string, GeneralEra> = {
     'wugu_d_tugelile': 'castle',
     'wuhu_dukake': 'feudal',
     'wuhuan_tadun': 'antiquity',
+    'wuhuan_qiuliju': 'antiquity',
+    'wuhuan_louban': 'antiquity',
     'wuji_yilizhi': 'antiquity',
     'wula_buzhantai': 'imperial',
     'wulaertu_ajishenti': 'castle',

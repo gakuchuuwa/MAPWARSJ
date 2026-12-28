@@ -10674,24 +10674,6 @@
   ]
  },
  {
-  "idx": 733,
-  "ev": "evt_2143",
-  "title": "列日战役",
-  "year": 1468,
-  "cityId": "city_bulusaier",
-  "city": "布鲁塞尔",
-  "was": "wende",
-  "to": "bogendigongguo",
-  "until": 1472,
-  "by": "表项1472",
-  "stuck": 4,
-  "tableNow": "wende",
-  "nextRow": [
-   1472,
-   "bogendigongguo"
-  ]
- },
- {
   "idx": 735,
   "ev": "evt_2145",
   "title": "内格罗蓬特围城战",
@@ -10995,24 +10977,6 @@
   "nextRow": [
    1615,
    "tokugawa"
-  ]
- },
- {
-  "idx": 785,
-  "ev": "evt_2327",
-  "title": "山海关之战",
-  "year": 1644,
-  "cityId": "city_shenyang",
-  "city": "沈阳",
-  "was": "ming_d",
-  "to": "manzhou_d",
-  "until": 1690,
-  "by": "表项1690",
-  "stuck": 46,
-  "tableNow": "ming_d",
-  "nextRow": [
-   1690,
-   "manzhou_d"
   ]
  },
  {

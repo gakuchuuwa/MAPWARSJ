@@ -1,5 +1,6 @@
 import { GameConfig } from '../config/GameConfig';
 import { sumCultureAdjustedTroops } from '../systems/CultureCombat';
+import { meetsTacticalGate } from './TacticalGate';
 import {
     rollSideEffectivePowerWithOpeningFate,
     getBattleTerrainKind,
@@ -496,6 +497,8 @@ export class CombatSystem {
         title?: string,
         description?: string
     ): BattleField {
+        // 开局武将技在 BattleField 构造时就增减兵，够不够格进战术模式要按到场兵力先判
+        const arrivedQualified = meetsTacticalGate(attackerUnits, defenderUnits);
         const battleField = new BattleField(
             attackerFactionId,
             attackerUnits,
@@ -521,6 +524,7 @@ export class CombatSystem {
 
         // [NEW] Fire regional battle callback for UI
         if (this.onRegionalBattleStart) {
+            battleField.arrivedQualified = arrivedQualified;
             this.onRegionalBattleStart(
                 attackerUnits,
                 defenderUnits,
@@ -531,6 +535,7 @@ export class CombatSystem {
                 undefined,
                 battleField
             );
+            battleField.arrivedQualified = false;
         }
 
         return battleField;

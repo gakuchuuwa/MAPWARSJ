@@ -49,9 +49,7 @@ const OPENING_OUT = 'src/data/chronicle/ChronicleOpening.ts';
 /** B2 只读审读快照（与 generated 同源，禁手改） */
 const SNAPSHOT_OUT = '剧本模式/02_播报文案/战争编年史_主线61章_定稿_2026-11-17.json';
 const QUOTA_SRC = '剧本模式/02_播报文案/编年史主线1022场_史实日期表_2026-11-16.json';
-/** 默认兜底兵力（未填 troops 时按 30000，双方 1:1 对等）
- *  🔴 [2026-11-18 主人令「改为分三批，兵力上限改为 3 万」] 封顶 3 万（3 批 × 每批 1 万）
- *  🔴 [2026-11-22 主人令「海战，陆战，都统一为 5000-30000」] 海陆统一区间 5000–30000 */
+/** 导入表里兵力存档的上下限。进场不读这些数，一律双方各 2 万（2026-12-28 主人令，GameConfig.COMBAT.CLASSIC_BATTLE_TROOPS） */
 const TROOPS_MIN = 5000;
 const TROOPS = 30000;
 const SEASON: Record<string, 0 | 1 | 2 | 3> = { 春: 0, 夏: 1, 秋: 2, 冬: 3 };
@@ -1624,9 +1622,7 @@ for (const s of orderedScript) {
         for (const c of [city?.cityId, ...extra.map((x) => x.cityId)]) if (c && !cityIds.has(c)) errors.push(`${s.eventId} 据点 ${c} 不在库`);
         for (const f of [city?.before, city?.after, ...extra.map((x) => x.after)]) if (f && !factionName.has(f)) errors.push(`${s.eventId} 归属势力 ${f} 不在库`);
         if (city && extra.some((x) => x.cityId === city.cityId)) errors.push(`${s.eventId} 另外易手的据点和被攻城重复`);
-        // 🔴 [2026-11-22 主人令「海战，陆战，都统一为 5000-30000」] 兵力：海战、陆战统一保底 5000、封顶 3 万；
-        //    胜方史实兵力 > 败方 → 各按史实后夹取（温泉关：波斯 3 万 对 希腊 7 千）；
-        //    胜方 ≤ 败方（以少胜多／相等）→ 双方都取胜方兵力后夹取（桶狭间：史实 3 千 → 双方保底 5 千）。
+        // 兵力只作存档，进场不读
         const clampTroops = (n: number) => Math.min(TROOPS, Math.max(TROOPS_MIN, Math.round(n)));
         const winnerTroopsRaw = s.troops ?? 10000; // 🔴 [2026-12-11 主人令「推算不出按1万算」]
         const winnerTroops = clampTroops(winnerTroopsRaw);

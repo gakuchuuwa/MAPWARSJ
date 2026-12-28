@@ -69,7 +69,7 @@ export class ObstructionIndex {
     }
 }
 
-/** 晋级赛：这件挡路的是不是第 f 方自家要塞的房屋 */
+/** 这件挡路的是不是第 f 方自家的房屋 */
 function isOwnBuilding(this: Scene13WarLayer, object: DecorSprite, f: number): boolean {
     return this.defBuildings.some((b) => b.sprite === object && b.f === f);
 }
@@ -86,8 +86,8 @@ export function resolveWorldObstructions(this: Scene13WarLayer, m: WarMan, activ
     const TILE_W = TAC_TILE_W, TILE_H = TAC_TILE_H;
     this.ensureGateInfo();
     const isPanicked = this.unitHasPanic(m);
-    // 晋级赛被自家墙挡满 OWN_WALL_PASS_SEC 秒（见 step 里 ownWallStuckT 那段）：可穿自家要塞的墙和房屋；敌方的墙照旧要砍开（混乱中不穿）
-    const ghost = !!this.tournament && !isPanicked && (m.wallGhostT ?? 0) > 0;
+    // 被自家墙挡满 OWN_WALL_PASS_SEC 秒（见 step 里 ownWallStuckT 那段）：可穿自家的墙和房屋；敌方的墙照旧要砍开（混乱中不穿）
+    const ghost = !isPanicked && (m.wallGhostT ?? 0) > 0;
     // 每轮按「最大穿透深度」优先解算：当士兵沿共线相邻墙段（W1→W2）贴墙滑行时，
     // 先由正对的墙面（penX 较小但 min(penX,penY) 最大）把士兵推出墙外表面，此时已不再与 W2 重叠；
     // 避免先碰到 W2 的内部接缝侧边（penY 极小 < penX）而被沿墙面反向弹回，造成贴墙移动时在接缝处高频卡顿闪动。
@@ -158,7 +158,7 @@ export function resolveWorldObstructions(this: Scene13WarLayer, m: WarMan, activ
         if (wb && wb.f !== m.f) {
             m.blockedBy = wb;
             m.blockedAt = this.battleSec;
-        } else if (this.tournament && (wb || (m.stuckT > STUCK_IDLE_SEC && isOwnBuilding.call(this, bestObj, m.f)))) {   // 自家房屋：正面顶死了才算，擦着边滑过去不算
+        } else if (wb || (m.stuckT > STUCK_IDLE_SEC && isOwnBuilding.call(this, bestObj, m.f))) {   // 自家房屋：正面顶死了才算，擦着边滑过去不算
             m.ownWallAt = this.battleSec;
         }
         // 「碰到什么」单独计时：blockedAt 只给敌方城墙/城门用（blockedWall 靠它判「墙还挡着」），碰树碰房不许刷新它
@@ -235,8 +235,9 @@ export function resolveWorldObstructions(this: Scene13WarLayer, m: WarMan, activ
                 }
             }
             if (blockedCross) {
-                const hitOwnRing = !!this.tournament
-                    && this.tournamentRingOf(m.f as 0 | 1, m.prevX, m.prevY) !== this.tournamentRingOf(m.f as 0 | 1, px, py);
+                const hitOwnRing = this.tournament
+                    ? this.tournamentRingOf(m.f as 0 | 1, m.prevX, m.prevY) !== this.tournamentRingOf(m.f as 0 | 1, px, py)
+                    : m.f === 1;
                 px = m.prevX;
                 py = m.prevY;
                 m.lastObsAt = this.battleSec;

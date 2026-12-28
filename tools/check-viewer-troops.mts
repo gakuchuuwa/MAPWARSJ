@@ -1,4 +1,4 @@
-// 晋级赛观众出兵的自检：兵符不通胀、随到随上、不限队数、弹幕认得准、回执、输赢结算。跑法：npm run -s tournament:troops-check
+// 观众出兵的自检，晋级赛和乱斗：兵符不通胀、随到随上、不限队数、弹幕认得准、回执、输赢结算。跑法：npm run -s tournament:troops-check
 import assert from 'node:assert/strict';
 const g = globalThis as any;
 g.window ??= g;
@@ -55,13 +55,13 @@ const ledger = new Map(mem);
 // 开打后随到随上，一直收到分出胜负；前面有人排着就告诉他还有几队
 open();
 assert.match(say('g', '1'), /开战就上阵/);
-war.getTournamentLive = () => ({ over: false });
+war.viewerBattle = () => 'open';
 assert.match(say('h', '1'), /前面还有 1 队，依次上阵/);
 assert.equal(take(0), 2);
 assert.match(say('h', '1'), /即刻上阵/);
 assert.match(say('j', '支持甲国'), /前面还有 1 队/);
 assert.equal(take(0), 2);
-war.getTournamentLive = undefined;
+war.viewerBattle = undefined;
 // 弹幕认得准：左边是写法，右边是该归哪队；认错要白花兵符，拿不准的一律不认
 for (const [teams, cases] of [
     [['蜀汉', '金帐汗国'], { '1': '1', '２': '2', '发 1': '1', '「1」': '1', '投2': '2', '111': '1', '1 1 1': '1', '1加油': '1', '1 666': '1', '2！！！': '2', '1号加油': '1', '给2出兵': '2', '1 蜀汉': '1', '一': '1', '二': '2', '1🔥🔥': '1', '2 :fire:': '2',
@@ -72,9 +72,9 @@ for (const [teams, cases] of [
     [['不列颠', '匈奴'], { '支持不列颠': '1', '不列颠加油': '1', '匈奴不行': null }],
 ] as [[string, string], Record<string, string | null>][]) for (const [text, want] of Object.entries(cases)) assert.equal(parseTroopCommand(text.normalize('NFKC').trim(), teams), want, `「${text}」认成了 ${parseTroopCommand(text, teams)}`);
 // 残局停留时发的不收
-war.getTournamentLive = () => ({ over: true });
+war.viewerBattle = () => 'over';
 assert.match(say('k', '2'), /刚打完/);
-war.getTournamentLive = undefined;
+war.viewerBattle = undefined;
 // 回执在提示条上轮着亮，亮完就收
 const clock = Date.now;
 let at = clock();
@@ -88,5 +88,59 @@ mem.clear(); for (const [k, v] of ledger) mem.set(k, v);
 // 刷新页面：本场出的兵符还在账上
 const again: any = new ViewerLive({ scene13War: war } as any);
 assert.equal(again.tokensLeft('c'), TOKEN_CAP);
-console.log('观众出兵自检通过');
+
+// ── 乱斗 ──
+{
+    mem.clear();
+    g.window.location = { search: '' };
+    const { syncMeleeRandomOwners, isMeleeWorld } = await import('../src/events/meleeRandomOwners');
+    const cities = new Map<string, any>([['c1', { id: 'c1', name: '长安', factionId: null }]]);
+    const cm: any = { getCities: () => [], getCity: (id: string) => cities.get(id), updateCity() {}, getFactionName: (id: string) => ({ han: '汉', chu: '楚' } as any)[id] ?? '未知势力' };
+    syncMeleeRandomOwners(cm, true);
+    assert.ok(isMeleeWorld());
+    const land: any = { viewerTroopSource: null, on: false, aid: true, over: false, live: { factionIds: ['han', 'chu'], cityId: null },
+        isActive() { return this.on; }, viewerBattle() { return !this.aid ? null : this.on ? (this.over ? 'over' : 'open') : this.over ? 'over' : null; }, getMeleeLive() { return this.on ? this.live : null; } };
+    const sea: any = { on: false, isActive() { return this.on; } };
+    const m: any = new ViewerLive({ scene13War: land, navalWar: sea, cityManager: cm } as any);
+    const talk = (who: string, text: string): string => m.onChat(who, text, false, who), chips = (who: string): number => m.tokensLeft(who);
+    const pull = (side: 0 | 1): number => land.viewerTroopSource.take(side, 99).length;
+    const start = (over: object = {}): void => { Object.assign(land, { on: true, over: false, aid: true }, over); m.tick(); };
+    const finish = (winner: string, interrupted = false): void => { land.over = true; m.onTacticalBattleDecision(winner, interrupted); land.on = false; m.tick(); land.over = false; m.tick(); };
+    // 没在打仗：不收，提示条只亮回执
+    assert.equal(m.troopBoard(), null);
+    assert.match(talk('a', '1'), /眼下没在打仗/);
+    assert.equal(chips('a'), TOKEN_CAP);
+    assert.ok(m.troopBoard().notice && !m.troopBoard().open);
+    // 普通陆战：队名就是两家势力，一发就上
+    start();
+    assert.deepEqual([m.troopBoard().names, m.troopBoard().open], [['汉', '楚'], true]);
+    assert.match(talk('a', '1'), /助汉，即刻上阵/);
+    assert.match(talk('b', '支持楚国'), /助楚/);
+    assert.match(talk('a', '2'), /不能两边/);
+    assert.match(talk('a', '押1 5'), /不押分/);
+    assert.deepEqual([pull(0), pull(1)], [1, 1]);
+    talk('b', '2');   // 这一队没来得及上阵
+    finish('attacker');
+    assert.deepEqual([chips('a'), chips('b')], [TOKEN_CAP, TOKEN_CAP - 1]);
+    // 撤掉的旧口令一概没反应，不扣兵符也不扣积分
+    start();
+    for (const w of ['名 龙骧 4', '投1 3', '目标1 5', '攻', '兵 5', '封 长安', '国 大汉', '召 5', '威', '换像']) assert.equal(talk('a', w), '', w);
+    assert.equal(chips('a'), TOKEN_CAP);
+    // 中途点退出、打平都不收
+    talk('a', '1'); pull(0); finish('defender', true); assert.equal(chips('a'), TOKEN_CAP);
+    start(); talk('a', '1'); pull(0); finish('draw'); assert.equal(chips('a'), TOKEN_CAP);
+    // 战斗被别处直接收掉、没走判负：也归还
+    start(); talk('a', '1'); pull(0); land.on = false; m.tick(); assert.equal(chips('a'), TOKEN_CAP);
+    // 无主的城叫某某守军；同一家势力对打也分得清
+    start({ live: { factionIds: ['han', null], cityId: 'c1' } }); assert.deepEqual(m.troopBoard().names, ['汉', '长安守军']); finish('draw');
+    start({ live: { factionIds: ['han', 'han'], cityId: null } }); assert.deepEqual(m.troopBoard().names, ['攻方汉', '守方汉']); finish('draw');
+    // 经典战、海战不收，各有各的说法
+    start({ aid: false }); assert.match(talk('a', '1'), /照史书打，不收援兵/); land.on = false; m.tick();
+    sea.on = true; m.tick(); assert.match(talk('a', '1'), /海战不收援兵/); sea.on = false; m.tick();
+    assert.equal(chips('a'), TOKEN_CAP);
+    // 观众不能放计，乱斗也不发积分
+    assert.equal(m.snapshot().troopMode, true);
+    assert.ok([...m.orders.values()].every((o: any) => o.n === 0), '乱斗还在发积分');
+}
+console.log('观众出兵自检通过：晋级赛、乱斗');
 process.exit(0);

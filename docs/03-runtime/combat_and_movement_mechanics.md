@@ -51,7 +51,7 @@
 | ELEPHANT | 1.2 | 0.7 | 1.2 |
 
 - 登船后兵种加成失效，只吃水域统一倍率。
-- 战略技「如履平地」：山地按该系**平原格**查表。
+- 山地行军专精的十个文化（`MOUNTAIN_MARCH_IMMUNE_CULTURES`）：山地按该系**平原格**查表。
 - **地形切换（2026-07-09）**：目标倍率查表后，`Army` 以 `TERRAIN_SPEED_LERP_TAU_SEC≈0.5s` 指数平滑；平原/山地翻转需连续 `LAND_TERRAIN_FLIP_CONFIRM_FRAMES` 帧确认，避免 hex 边界「突然一窜」。
 
 ---

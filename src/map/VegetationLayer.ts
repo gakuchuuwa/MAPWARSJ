@@ -21,6 +21,7 @@ import { localSeasonAtLat } from '../world/environment/seasonalGround';
 import { VECTOR_ROAD_DATA } from '../data/VectorRoadData';
 import { getStrategicRiverFeatures } from './StrategicRiverProximity';
 import { STRATEGIC_TREE_SCALE } from './strategicSpriteScale';
+import { loadPaintedTreeAtlas, paintedTreeHeight, paintedTreeImage, paintedTreeTone, treeStyle } from './PaintedTerrain';
 import { getGameMode } from '../data/generalOnStage';
 
 const PANE = 'vegetationPane';
@@ -119,6 +120,14 @@ export const TREE_METAS: Record<string, TreeAssetMeta> = {
     SCENARIO_TREE_L: { boxW: 180, boxH: 144, anchorX: 112, anchorY: 120, frames: [0, 1, 2] },
 };
 
+interface SmallTree { asset: string; tone: ReturnType<typeof paintedTreeTone>; snow: boolean }
+
+/** 一处树位画成一小丛：几棵，散开的半径（ZOOM 9 像素）。半径小于离路、离水的净空，不会画到路上、水里 */
+const SMALL_CLUMP_MIN = 3;
+const SMALL_CLUMP_MAX = 5;
+const SMALL_CLUMP_RX = 9;
+const SMALL_CLUMP_RY = 6;
+
 /**
  * 一棵树的采样结果。
  * 🔴 只存**经纬度**，不存屏幕坐标、不存 Image 引用：
@@ -135,6 +144,9 @@ interface TreeDrawCommand {
     assetNext: string;
     /** 稳定分配的健康形态变体索引 */
     variant: number;
+    /** 写实山林地貌开着时画的小树（本季、下一季）：树种取无雪形态，积雪靠染白，与地面铺的树一致 */
+    small: SmallTree;
+    smallNext: SmallTree;
     /** 是否属于成团密林的主树节点 */
     inGrove?: boolean;
     /** SAMPLE_ZOOM 下的世界像素坐标（采样时算一次，paint 不再逐树 latLngToLayerPoint） */
@@ -794,8 +806,8 @@ export class VegetationLayer {
     }
 
     /**
-     * 写实山林地貌开着时，天然长林的地方由地面瓦片铺树（PaintedTerrain.ts），这里不再叠一层大树；
-     * 本层只管地面不画树的地方：绿洲、荒漠河岸、草原路边的单株。
+     * 写实山林地貌开着时，天然长林的地方由地面瓦片铺树（PaintedTerrain.ts），本层只管地面不画树的地方：
+     * 绿洲、荒漠河岸、草原路边。画的也是同一套小树、同样大小（2026-12-28 主人「有的地方树大，有的地方树小」）。
      */
     private paintedForest = false;
     public setPaintedForest(enabled: boolean): void {
@@ -803,6 +815,60 @@ export class VegetationLayer {
         this.paintedForest = enabled;
         this.invalidateCells();
         this.scheduleRender();
+    }
+
+    private atlasReady = false;
+    private atlasPending = false;
+    /** 小树图集没载到时去载，载到就补画；载失败的，下次重新采样时再试 */
+    private ensureTreeAtlas(): void {
+        if (this.atlasReady || this.atlasPending) return;
+        this.atlasPending = true;
+        void loadPaintedTreeAtlas().then((ok) => {
+            this.atlasPending = false;
+            this.atlasReady = ok;
+            if (ok) this.paint();
+        });
+    }
+
+    /** 每处树位画一小丛小树，大小、颜色与地面铺的树相同 */
+    private paintSmallTrees(zoom: number, blend: number): void {
+        if (!this.atlasReady) return;
+        const ctx = this.ctx, { k } = treeStyle(zoom);
+        const W = this.canvas.width, H = this.canvas.height;
+        const zoomScale = this.map.getZoomScale(this.map.getZoom(), SAMPLE_ZOOM);
+        const origin = this.map.getPixelOrigin();
+        const left = origin.x + this.canvasTopLeft.x, top = origin.y + this.canvasTopLeft.y;
+        const items: { x: number; y: number; h: number; fr: number; c: TreeDrawCommand; blend: number }[] = [];
+        for (const c of this.trees) {
+            const x = Math.round(c.wx * zoomScale) - left, y = Math.round(c.wy * zoomScale) - top;
+            if (x < -60 || x > W + 60 || y < -60 || y > H + 60) continue;
+            const b = blend > 0 && (c.small.asset !== c.smallNext.asset || c.small.tone !== c.smallNext.tone || c.small.snow !== c.smallNext.snow)
+                ? seasonBlend(hash(c.lat, c.lng, 99) * 0.60) : 0;
+            const n = SMALL_CLUMP_MIN + Math.floor(hash(c.wx, c.wy, 101) * (SMALL_CLUMP_MAX - SMALL_CLUMP_MIN + 1));
+            for (let i = 0; i < n; i++) {
+                const ang = hash(c.wx, c.wy, 110 + i) * Math.PI * 2, r = Math.sqrt(hash(c.wx, c.wy, 120 + i)) * k;
+                items.push({
+                    x: x + Math.round(Math.cos(ang) * r * SMALL_CLUMP_RX), y: y + Math.round(Math.sin(ang) * r * SMALL_CLUMP_RY),
+                    h: paintedTreeHeight(hash(c.wx, c.wy, 130 + i), k), fr: Math.floor(hash(c.wx, c.wy, 140 + i) * 4), c, blend: b,
+                });
+            }
+        }
+        items.sort((a, b) => a.y - b.y || a.x - b.x);
+        const draw = (t: SmallTree, it: { x: number; y: number; h: number; fr: number }, alpha: number): void => {
+            if (alpha <= 0.002) return;
+            const img = paintedTreeImage(t.asset, it.fr, it.h, t.tone, t.snow);
+            if (!img) return;
+            ctx.globalAlpha = alpha;
+            ctx.drawImage(img, it.x - (img.width >> 1), it.y - img.height + 2);
+        };
+        for (const it of items) {
+            if (it.blend <= 0) { draw(it.c.small, it, TREE_OPACITY); continue; }
+            // 先画淡出的老树，再叠新树，两层合起来始终是 TREE_OPACITY
+            const a1 = (1 - it.blend) * TREE_OPACITY;
+            draw(it.c.small, it, a1);
+            draw(it.c.smallNext, it, 1 - (1 - TREE_OPACITY) / (1 - a1));
+        }
+        ctx.globalAlpha = 1;
     }
 
     public setVisible(visible: boolean): void {
@@ -907,7 +973,8 @@ export class VegetationLayer {
     private treesHaveSeasonalChange(): boolean {
         if (this.seasonalCheckedFor !== this.trees) {
             this.seasonalCheckedFor = this.trees;
-            this.seasonalChange = this.trees.some((c) => c.assetNext !== c.asset);
+            this.seasonalChange = this.trees.some((c) => c.assetNext !== c.asset
+                || (this.paintedForest && (c.small.tone !== c.smallNext.tone || c.small.snow !== c.smallNext.snow)));
         }
         return this.seasonalChange;
     }
@@ -950,6 +1017,7 @@ export class VegetationLayer {
         const baseBlend = this.sampledGameSeason === gameSeason
             ? Math.min(1, Math.max(0, seasonBlend()))
             : 0;
+        if (this.paintedForest) { this.paintSmallTrees(zoom, baseBlend); return; }
         const treeBaseScale = STRATEGIC_TREE_SCALE;
         const W = this.canvas.width, H = this.canvas.height;
         const topLeftX = this.canvasTopLeft.x;
@@ -1125,6 +1193,7 @@ export class VegetationLayer {
         const inRange = zoom >= MIN_ZOOM && zoom <= STRATEGIC_MAX_ZOOM;
         this.canvas.style.display = inRange ? 'block' : 'none';
         if (!inRange) { this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height); this.lastRenderKey = ''; return; }
+        if (this.paintedForest) this.ensureTreeAtlas();
         // 森林模型按史实开垦随年份变化：一次渲染取一次年份（换季重绘时自然跟上新年份）
         const gameYear = currentGameYear();
 
@@ -1693,6 +1762,15 @@ export class VegetationLayer {
                         const isSnow = isPermSnowTile || (localS === 3 && hasWinterSnowGround);
                         return seasonalDeTree(baseSpecies, localS, isSnow);
                     };
+                    const smallTree = (s: TreeSeason): SmallTree => {
+                        const localS = localSeasonAtLat(s, curLatLng.lat);
+                        const a = seasonalDeTree(baseSpecies, localS, false);
+                        return {
+                            asset: a === 'BAMBOO' ? 'LUSH_BAMBOO' : a,
+                            tone: paintedTreeTone(curLatLng.lat, curLatLng.lng, localS),
+                            snow: isPermSnowTile || (localS === 3 && hasWinterSnowGround),
+                        };
+                    };
                     const asset = resolveStrategicTreeForSeason(season);
                     const assetNext = resolveStrategicTreeForSeason(nextSeason);
 
@@ -1704,8 +1782,10 @@ export class VegetationLayer {
                         }
                         return !!(treeFramesImage(targetAsset, this.onTreeImageReady) || treeImage(targetAsset, this.onTreeImageReady));
                     };
-                    if (!preloadAsset(asset)) pendingImages++;
-                    if (assetNext !== asset && !preloadAsset(assetNext)) pendingImages++;
+                    if (!this.paintedForest) {   // 小树从图集取，用不着大图
+                        if (!preloadAsset(asset)) pendingImages++;
+                        if (assetNext !== asset && !preloadAsset(assetNext)) pendingImages++;
+                    }
 
                     // DE 原生精灵帧内已自带不同高矮树形变体，严格保持 jitter = 1，不额外缩放破坏 DE 比例
                     const jitter = 1;
@@ -1716,6 +1796,8 @@ export class VegetationLayer {
                         jitter,
                         asset,
                         assetNext,
+                        small: smallTree(season),
+                        smallNext: smallTree(nextSeason),
                         variant,
                         inGrove: isDenseCanopy && placedInCell === 0,
                         wx: curPx,

@@ -5971,6 +5971,222 @@ export const SPRITE_PATHS = {
             DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/MANATARMS/attack_${dir}.png`),
             DEATH: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/MANATARMS/death_${dir}.png`),
         },
+        'rm_legionary': {
+            // 【罗马重盾军团兵特殊】[2026-12-28 主人令「古典军团套用此MOD的兵模」] Rome at War 模组，tools/import-rome-mod-units.py 导入
+            MOVE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_LEGIONARY_MELEE/move_${dir}.png`),
+            ATTACK: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_LEGIONARY_MELEE/attack_${dir}.png`),
+            IDLE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_LEGIONARY_MELEE/idle_${dir}.png`),
+            DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_LEGIONARY_MELEE/attack_${dir}.png`),
+            DEATH: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_LEGIONARY_MELEE/death_${dir}.png`),
+        },
+        'rm_pilum_skirmisher': {
+            // 【罗马标枪军团兵特殊】[2026-12-28 主人令「古典军团套用此MOD的兵模」] Rome at War 模组，tools/import-rome-mod-units.py 导入
+            MOVE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_LEGIONARY_RANGED/move_${dir}.png`),
+            ATTACK: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_LEGIONARY_RANGED/attack_${dir}.png`),
+            IDLE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_LEGIONARY_RANGED/idle_${dir}.png`),
+            DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_LEGIONARY_RANGED/attack_${dir}.png`),
+            SHOOT: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_LEGIONARY_RANGED/attack_${dir}.png`),
+            DEATH: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_LEGIONARY_RANGED/death_${dir}.png`),
+        },
+        'rm_auxiliary_cavalry': {
+            // 【罗马辅助骑兵特殊】[2026-12-28 主人令「古典军团套用此MOD的兵模」] Rome at War 模组，tools/import-rome-mod-units.py 导入
+            MOVE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_AUXILIARY_CAVALRY/move_${dir}.png`),
+            ATTACK: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_AUXILIARY_CAVALRY/attack_${dir}.png`),
+            IDLE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_AUXILIARY_CAVALRY/idle_${dir}.png`),
+            DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_AUXILIARY_CAVALRY/attack_${dir}.png`),
+            DEATH: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_AUXILIARY_CAVALRY/death_${dir}.png`),
+        },
+        'rm_chariot_archer': {
+            // 【埃及弓箭战车特殊】[2026-12-28 主人令「古典军团套用此MOD的兵模」] Rome at War 模组，tools/import-rome-mod-units.py 导入
+            MOVE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_CHARIOT_ARCHER/move_${dir}.png`),
+            ATTACK: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_CHARIOT_ARCHER/attack_${dir}.png`),
+            IDLE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_CHARIOT_ARCHER/idle_${dir}.png`),
+            DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_CHARIOT_ARCHER/attack_${dir}.png`),
+            SHOOT: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_CHARIOT_ARCHER/attack_${dir}.png`),
+            DEATH: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_CHARIOT_ARCHER/death_${dir}.png`),
+        },
+        'rm_medjay': {
+            // 【埃及麦德查卫士特殊】[2026-12-28 主人令「古典军团套用此MOD的兵模」] Rome at War 模组，tools/import-rome-mod-units.py 导入
+            MOVE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_MEDJAY_WARRIOR/move_${dir}.png`),
+            ATTACK: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_MEDJAY_WARRIOR/attack_${dir}.png`),
+            IDLE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_MEDJAY_WARRIOR/idle_${dir}.png`),
+            DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_MEDJAY_WARRIOR/attack_${dir}.png`),
+            DEATH: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_MEDJAY_WARRIOR/death_${dir}.png`),
+        },
+        'rm_egypt_bowman': {
+            // 【埃及弓手特殊】[2026-12-28 主人令「古典军团套用此MOD的兵模」] Rome at War 模组，tools/import-rome-mod-units.py 导入
+            MOVE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_IMPROVED_BOWMAN/move_${dir}.png`),
+            ATTACK: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_IMPROVED_BOWMAN/attack_${dir}.png`),
+            IDLE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_IMPROVED_BOWMAN/idle_${dir}.png`),
+            DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_IMPROVED_BOWMAN/attack_${dir}.png`),
+            SHOOT: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_IMPROVED_BOWMAN/attack_${dir}.png`),
+            DEATH: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_IMPROVED_BOWMAN/death_${dir}.png`),
+        },
+        'rm_scythed_chariot': {
+            // 【巴比伦重战车特殊】[2026-12-28 主人令「古典军团套用此MOD的兵模」] Rome at War 模组，tools/import-rome-mod-units.py 导入
+            MOVE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_ELITE_CHARIOT/move_${dir}.png`),
+            ATTACK: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_ELITE_CHARIOT/attack_${dir}.png`),
+            IDLE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_ELITE_CHARIOT/idle_${dir}.png`),
+            DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_ELITE_CHARIOT/attack_${dir}.png`),
+            DEATH: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_ELITE_CHARIOT/death_${dir}.png`),
+        },
+        'rm_tower_shield_spearman': {
+            // 【巴比伦大盾长矛手特殊】[2026-12-28 主人令「古典军团套用此MOD的兵模」] Rome at War 模组，tools/import-rome-mod-units.py 导入
+            MOVE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_IMMORTAL/move_${dir}.png`),
+            ATTACK: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_IMMORTAL/attack_${dir}.png`),
+            IDLE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_IMMORTAL/idle_${dir}.png`),
+            DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_IMMORTAL/attack_${dir}.png`),
+            DEATH: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_IMMORTAL/death_${dir}.png`),
+        },
+        'rm_composite_bowman': {
+            // 【近东复合弓手特殊】[2026-12-28 主人令「古典军团套用此MOD的兵模」] Rome at War 模组，tools/import-rome-mod-units.py 导入
+            MOVE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_COMPOSITE_BOWMAN/move_${dir}.png`),
+            ATTACK: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_COMPOSITE_BOWMAN/attack_${dir}.png`),
+            IDLE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_COMPOSITE_BOWMAN/idle_${dir}.png`),
+            DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_COMPOSITE_BOWMAN/attack_${dir}.png`),
+            SHOOT: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_COMPOSITE_BOWMAN/attack_${dir}.png`),
+            DEATH: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_COMPOSITE_BOWMAN/death_${dir}.png`),
+        },
+        'rm_ayrudzi': {
+            // 【亚美尼亚铁骑特殊】[2026-12-28 主人令「古典军团套用此MOD的兵模」] Rome at War 模组，tools/import-rome-mod-units.py 导入
+            MOVE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_AYRUDZI_MELEE/move_${dir}.png`),
+            ATTACK: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_AYRUDZI_MELEE/attack_${dir}.png`),
+            IDLE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_AYRUDZI_MELEE/idle_${dir}.png`),
+            DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_AYRUDZI_MELEE/attack_${dir}.png`),
+            DEATH: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_AYRUDZI_MELEE/death_${dir}.png`),
+        },
+        'rm_ayrudzi_archer': {
+            // 【亚美尼亚弓骑特殊】[2026-12-28 主人令「古典军团套用此MOD的兵模」] Rome at War 模组，tools/import-rome-mod-units.py 导入
+            MOVE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_AYRUDZI_RANGED/move_${dir}.png`),
+            ATTACK: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_AYRUDZI_RANGED/attack_${dir}.png`),
+            IDLE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_AYRUDZI_RANGED/idle_${dir}.png`),
+            DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_AYRUDZI_RANGED/attack_${dir}.png`),
+            SHOOT: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_AYRUDZI_RANGED/attack_${dir}.png`),
+            DEATH: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_AYRUDZI_RANGED/death_${dir}.png`),
+        },
+        'rm_caetratus': {
+            // 【伊比利亚小盾兵特殊】[2026-12-28 主人令「古典军团套用此MOD的兵模」] Rome at War 模组，tools/import-rome-mod-units.py 导入
+            MOVE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_CAETRATUS/move_${dir}.png`),
+            ATTACK: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_CAETRATUS/attack_${dir}.png`),
+            IDLE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_CAETRATUS/idle_${dir}.png`),
+            DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_CAETRATUS/attack_${dir}.png`),
+            DEATH: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_CAETRATUS/death_${dir}.png`),
+        },
+        'rm_iberian_cavalry': {
+            // 【地中海骑兵特殊】[2026-12-28 主人令「古典军团套用此MOD的兵模」] Rome at War 模组，tools/import-rome-mod-units.py 导入
+            MOVE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_GREEK_CAVALRYMAN/move_${dir}.png`),
+            ATTACK: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_GREEK_CAVALRYMAN/attack_${dir}.png`),
+            IDLE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_GREEK_CAVALRYMAN/idle_${dir}.png`),
+            DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_GREEK_CAVALRYMAN/attack_${dir}.png`),
+            DEATH: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_GREEK_CAVALRYMAN/death_${dir}.png`),
+        },
+        'rm_balearic_slinger': {
+            // 【巴利阿里投石手特殊】[2026-12-28 主人令「古典军团套用此MOD的兵模」] Rome at War 模组，tools/import-rome-mod-units.py 导入
+            MOVE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_BALEARIC_SLINGER/move_${dir}.png`),
+            ATTACK: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_BALEARIC_SLINGER/attack_${dir}.png`),
+            IDLE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_BALEARIC_SLINGER/idle_${dir}.png`),
+            DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_BALEARIC_SLINGER/attack_${dir}.png`),
+            SHOOT: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_BALEARIC_SLINGER/attack_${dir}.png`),
+            DEATH: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_BALEARIC_SLINGER/death_${dir}.png`),
+        },
+        'rm_hoplite': {
+            // 【地中海重装步兵特殊】[2026-12-28 主人令「古典军团套用此MOD的兵模」] Rome at War 模组，tools/import-rome-mod-units.py 导入
+            MOVE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_HOPLITE/move_${dir}.png`),
+            ATTACK: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_HOPLITE/attack_${dir}.png`),
+            IDLE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_HOPLITE/idle_${dir}.png`),
+            DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_HOPLITE/attack_${dir}.png`),
+            DEATH: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_HOPLITE/death_${dir}.png`),
+        },
+        'rm_numidian_cavalry': {
+            // 【努米底亚轻骑兵特殊】[2026-12-28 主人令「古典军团套用此MOD的兵模」] Rome at War 模组，tools/import-rome-mod-units.py 导入
+            MOVE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_AMAZIGH/move_${dir}.png`),
+            ATTACK: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_AMAZIGH/attack_${dir}.png`),
+            IDLE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_AMAZIGH/idle_${dir}.png`),
+            DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_AMAZIGH/attack_${dir}.png`),
+            DEATH: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_AMAZIGH/death_${dir}.png`),
+        },
+        'hero_rm_legate': {
+            // 【英雄·罗马统帅 罗马】[2026-12-28 主人令「古典军团套用此MOD的兵模」] Rome at War 模组，tools/import-rome-mod-units.py 导入
+            MOVE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_PRAETORIAN_PREFECT/move_${dir}.png`),
+            ATTACK: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_PRAETORIAN_PREFECT/attack_${dir}.png`),
+            IDLE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_PRAETORIAN_PREFECT/idle_${dir}.png`),
+            DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_PRAETORIAN_PREFECT/attack_${dir}.png`),
+            DEATH: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_PRAETORIAN_PREFECT/death_${dir}.png`),
+        },
+        'hero_rm_chariot_pharaoh': {
+            // 【英雄·法老 埃及】[2026-12-28 主人令「古典军团套用此MOD的兵模」] Rome at War 模组，tools/import-rome-mod-units.py 导入
+            MOVE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_CHARIOT/move_${dir}.png`),
+            ATTACK: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_CHARIOT/attack_${dir}.png`),
+            IDLE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_CHARIOT/idle_${dir}.png`),
+            DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_CHARIOT/attack_${dir}.png`),
+            DEATH: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_CHARIOT/death_${dir}.png`),
+        },
+        'hero_rm_chariot_king': {
+            // 【英雄·巴比伦王 巴比伦】[2026-12-28 主人令「古典军团套用此MOD的兵模」] Rome at War 模组，tools/import-rome-mod-units.py 导入
+            MOVE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_CHARIOT_ARCHER/move_${dir}.png`),
+            ATTACK: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_CHARIOT_ARCHER/attack_${dir}.png`),
+            IDLE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_CHARIOT_ARCHER/idle_${dir}.png`),
+            DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_CHARIOT_ARCHER/attack_${dir}.png`),
+            SHOOT: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_CHARIOT_ARCHER/attack_${dir}.png`),
+            DEATH: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_CHARIOT_ARCHER/death_${dir}.png`),
+        },
+        'hero_rm_armenian_king': {
+            // 【英雄·亚美尼亚王 亚美尼亚】[2026-12-28 主人令「古典军团套用此MOD的兵模」] Rome at War 模组，tools/import-rome-mod-units.py 导入
+            MOVE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_GREEK_IMPERIAL_CAVALRYMAN/move_${dir}.png`),
+            ATTACK: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_GREEK_IMPERIAL_CAVALRYMAN/attack_${dir}.png`),
+            IDLE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_GREEK_IMPERIAL_CAVALRYMAN/idle_${dir}.png`),
+            DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_GREEK_IMPERIAL_CAVALRYMAN/attack_${dir}.png`),
+            DEATH: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_GREEK_IMPERIAL_CAVALRYMAN/death_${dir}.png`),
+        },
+        'hero_rm_iberian_chief': {
+            // 【英雄·伊比利亚首领 伊比利亚】[2026-12-28 主人令「古典军团套用此MOD的兵模」] Rome at War 模组，tools/import-rome-mod-units.py 导入
+            MOVE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_GREEK_CHAMPION/move_${dir}.png`),
+            ATTACK: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_GREEK_CHAMPION/attack_${dir}.png`),
+            IDLE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_GREEK_CHAMPION/idle_${dir}.png`),
+            DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_GREEK_CHAMPION/attack_${dir}.png`),
+            DEATH: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_GREEK_CHAMPION/death_${dir}.png`),
+        },
+        'hero_rm_punic_general': {
+            // 【英雄·迦太基统帅 迦太基】[2026-12-28 主人令「古典军团套用此MOD的兵模」] Rome at War 模组，tools/import-rome-mod-units.py 导入
+            MOVE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_AUXILIARY_CAVALRY/move_${dir}.png`),
+            ATTACK: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_AUXILIARY_CAVALRY/attack_${dir}.png`),
+            IDLE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_AUXILIARY_CAVALRY/idle_${dir}.png`),
+            DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_AUXILIARY_CAVALRY/attack_${dir}.png`),
+            DEATH: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_AUXILIARY_CAVALRY/death_${dir}.png`),
+        },
+        'rm_bipennis_axeman': {
+            // 【伊比利亚双刃斧手特殊】[2026-12-28 主人令「换，意大利亚和卢西塔尼亚两支都换」] Rome at War 模组，tools/import-rome-mod-units.py 导入
+            MOVE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_BARBARIAN_SHORT_SWORDSMAN/move_${dir}.png`),
+            ATTACK: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_BARBARIAN_SHORT_SWORDSMAN/attack_${dir}.png`),
+            IDLE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_BARBARIAN_SHORT_SWORDSMAN/idle_${dir}.png`),
+            DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_BARBARIAN_SHORT_SWORDSMAN/attack_${dir}.png`),
+            DEATH: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_BARBARIAN_SHORT_SWORDSMAN/death_${dir}.png`),
+        },
+        'rm_bowman': {
+            // 【地中海弓手特殊】[2026-12-28 主人令「换，意大利亚和卢西塔尼亚两支都换」] Rome at War 模组，tools/import-rome-mod-units.py 导入
+            MOVE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_BOWMAN/move_${dir}.png`),
+            ATTACK: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_BOWMAN/attack_${dir}.png`),
+            IDLE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_BOWMAN/idle_${dir}.png`),
+            DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_BOWMAN/attack_${dir}.png`),
+            SHOOT: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_BOWMAN/attack_${dir}.png`),
+            DEATH: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_BOWMAN/death_${dir}.png`),
+        },
+        'hero_rm_etruscan_king': {
+            // 【英雄·伊特鲁里亚王 伊特鲁里亚】[2026-12-28 主人令「换，意大利亚和卢西塔尼亚两支都换」] Rome at War 模组，tools/import-rome-mod-units.py 导入
+            MOVE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_GREEK_CHAMPION/move_${dir}.png`),
+            ATTACK: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_GREEK_CHAMPION/attack_${dir}.png`),
+            IDLE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_GREEK_CHAMPION/idle_${dir}.png`),
+            DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_GREEK_CHAMPION/attack_${dir}.png`),
+            DEATH: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_GREEK_CHAMPION/death_${dir}.png`),
+        },
+        'hero_rm_lusitanian_chief': {
+            // 【英雄·卢西塔尼亚首领 卢西塔尼亚】[2026-12-28 主人令「换，意大利亚和卢西塔尼亚两支都换」] Rome at War 模组，tools/import-rome-mod-units.py 导入
+            MOVE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_GREEK_CAVALRYMAN/move_${dir}.png`),
+            ATTACK: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_GREEK_CAVALRYMAN/attack_${dir}.png`),
+            IDLE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_GREEK_CAVALRYMAN/idle_${dir}.png`),
+            DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_GREEK_CAVALRYMAN/attack_${dir}.png`),
+            DEATH: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ROMEMOD_GREEK_CAVALRYMAN/death_${dir}.png`),
+        },
     },
     // 旧 public/assets/avg/NPC 与 /assets/NPC/ 三帧 PNG 已废弃（勿引用 avg/）。
     // 沙盒/map 军团贴图统一走 LEGION + UNIT_ASSETS（S10DB 八向）。

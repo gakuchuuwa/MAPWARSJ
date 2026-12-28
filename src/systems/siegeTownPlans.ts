@@ -1,5 +1,5 @@
 import { DE_BUILDING_FOOTPRINT } from '../data/battlefield/deBuildingFootprint';
-import type { PlanBuilding, PlanProp, SiegeCityPlan } from './siegeCityPlans';
+import { SIEGE_CITY_SEG, planFreeSpots, type PlanBuilding, type PlanProp, type SiegeCityPlan } from './siegeCityPlans';
 
 /**
  * 战术攻城战的小城，43 格见方。每种文化按自己历史上的城市格局排，中间放什么也由格局定：
@@ -24,13 +24,15 @@ import type { PlanBuilding, PlanProp, SiegeCityPlan } from './siegeCityPlans';
  *   · plaza    中南美：祭祀广场居中，金字塔、宫殿临着广场，民居三五间围成院；
  *   · twin     西非：清真寺与市场居中，王家圆屋自成一片；
  *   · hamlet   埃塞俄比亚：石碑与教堂居中，圆屋一院一院散开；
+ *   · nile     古埃及（640 年前）：中轴圣道通向城北神庙圣域与圣湖，南面为正交泥砖排屋；
+ *   · ziggurat 古巴比伦（640 年前）：偏轴游行大道旁立阶梯塔庙大院，其余为曲巷合院民居；
  *   · khuree   漠北：大帐或寺居中，毡帐成环；
  *   · halfcamp 漠南、库曼、匈人：北半是宫署和帐圈，南半是街坊。
  *
  * 坐标是相对城心的等轴格；占地单数的中心落 .5，双数落整数。main 前 9 栋是出兵口。
  */
 type TownLayout = 'county' | 'lanes' | 'castle' | 'hippo' | 'villages' | 'forum' | 'market' | 'rynek' | 'piazza' | 'abbey' | 'krom' | 'gables'
-    | 'medina' | 'round' | 'oasis' | 'mandala' | 'alun' | 'barkhor' | 'plaza' | 'twin' | 'hamlet' | 'khuree' | 'halfcamp';
+    | 'medina' | 'round' | 'oasis' | 'mandala' | 'alun' | 'barkhor' | 'plaza' | 'twin' | 'hamlet' | 'nile' | 'ziggurat' | 'khuree' | 'halfcamp';
 
 interface TownStyle {
     layout: TownLayout;
@@ -77,7 +79,7 @@ const TOWN_STYLES: Readonly<Record<string, TownStyle>> = {
     THRACIAN: { layout: 'hippo', trees: ['OAK', 'BUSH_TREE_A'], shrine: TEMPLE, ornaments: ['SCEN_HERO_SHRINE'] },
     PURU: { layout: 'hippo', trees: ['BUSH_TREE_B', 'PALM'], shrine: TEMPLE, ornaments: ['SANCHI_STUPA'] },
     SPARTANS: { layout: 'villages', trees: ['OLIVE'], shrine: TEMPLE, ornaments: ['SCEN_HERO_SHRINE', 'SCEN_STATUE_ARES_MARBLE'] },
-    ROMA: { layout: 'forum', trees: MEDITERRANEAN, shrine: [[ALWAYS, 'GREEK_MONASTERY_AGE3']], ornaments: ['AMPHITHEATRE'] },
+    ROMA: { layout: 'forum', trees: MEDITERRANEAN, shrine: [[600, 'MONASTERY'], [ALWAYS, 'MONASTERY']], ornaments: ['AMPHITHEATRE'] },
     BYZANTINE: { layout: 'forum', trees: MEDITERRANEAN, shrine: TEMPLE_THEN_CHURCH },
 
     FRANKS: { layout: 'market', trees: WEST_EUROPE, shrine: church(496) },
@@ -104,6 +106,8 @@ const TOWN_STYLES: Readonly<Record<string, TownStyle>> = {
     VARANGIANS: { layout: 'gables', trees: NORTH_WOODS, shrine: church(988) },
 
     ORIE: { layout: 'medina', trees: DESERT, shrine: MOSQUE },
+    EGYPT: { layout: 'nile', trees: DESERT, shrine: [[640, 'ORIE_MONASTERY_AGE3'], [ALWAYS, 'MONASTERY']] },
+    BABYLON: { layout: 'ziggurat', trees: ['PALM', 'WILLOW'], shrine: [[640, 'ORIE_MONASTERY_AGE3'], [ALWAYS, 'MONASTERY']] },
     BERBER: { layout: 'medina', trees: DESERT, shrine: [[680, 'ORIE_MONASTERY_AGE3'], [ALWAYS, 'GREEK_MONASTERY_AGE3']] },
     TURKS: { layout: 'medina', trees: ['CYPRESS', 'BUSH_TREE_B'], shrine: [[1071, 'MONASTERY'], [ALWAYS, 'GREEK_MONASTERY_AGE3']] },
     PERSIAN: { layout: 'medina', trees: ['CYPRESS', 'BUSH_TREE_B'], shrine: [[640, 'ORIE_MONASTERY_AGE3'], [ALWAYS, 'MONASTERY']], ornaments: ['SCEN_FIRE_SHRINE'] },
@@ -134,9 +138,9 @@ const TOWN_STYLES: Readonly<Record<string, TownStyle>> = {
     HUNS: { layout: 'halfcamp', trees: STEPPE_TREES, shrine: [[ALWAYS, 'MILL']] },
 };
 
-const SEG = 19, HALF = SEG + 2.5;
+const SEG = SIEGE_CITY_SEG.small_city, HALF = SEG + 2.5;
 /** 房屋离墙留两格 */
-const EDGE = 19;
+const EDGE = SEG;
 
 export function townFootprint(b: string): number {
     return DE_BUILDING_FOOTPRINT[b]?.[0] ?? DE_BUILDING_FOOTPRINT[`WEST_${b}_AGE2`]?.[0] ?? DE_BUILDING_FOOTPRINT[`WEST_${b}_AGE3`]?.[0] ?? 2;
@@ -144,15 +148,17 @@ export function townFootprint(b: string): number {
 
 export function siegeTownPlan(o: { style: string; rnd: () => number; year?: number | null; castle?: string | null }): SiegeCityPlan {
     const { rnd } = o;
-    const s: TownStyle = TOWN_STYLES[o.style] ?? { layout: 'market', trees: WEST_EUROPE, shrine: TEMPLE };
+    const baseStyle: TownStyle = TOWN_STYLES[o.style] ?? { layout: 'market', trees: WEST_EUROPE, shrine: TEMPLE };
+    const islamicNow = (o.style === 'EGYPT' || o.style === 'BABYLON') && o.year != null && o.year >= 640;
+    const s: TownStyle = islamicNow ? { ...baseStyle, layout: 'medina' } : baseStyle;
     const plan: SiegeCityPlan = { seg: SEG, main: [], aux: [], decor: [], props: [] };
     // 整座城沿两条街互换方向；东方的城北面永远朝画面上方，其余再随机左右、上下翻
-    const eastern = ['county', 'lanes', 'oasis', 'halfcamp'].includes(s.layout);
+    const eastern = ['county', 'lanes', 'oasis', 'halfcamp', 'nile', 'ziggurat'].includes(s.layout);
     const swap = rnd() < 0.5, fx = rnd() < 0.5 ? -1 : 1, fy = !eastern && rnd() < 0.5 ? -1 : 1;
     const world = (x: number, y: number): [number, number] => swap ? [fy * y, fx * x] : [fx * x, fy * y];
 
     // 地面：街道、广场、菜园，写成格坐标的 SVG 图形
-    const roads: string[] = [], fields: string[] = [];
+    const roads: string[] = [], fields: string[] = [], waters: string[] = [];
     const rect = (x0: number, x1: number, y0: number, y1: number): string => {
         const [a0, b0] = world(x0, y0), [a1, b1] = world(x1, y1);
         return `<rect x="${Math.min(a0, a1).toFixed(2)}" y="${Math.min(b0, b1).toFixed(2)}" width="${Math.abs(a1 - a0).toFixed(2)}" height="${Math.abs(b1 - b0).toFixed(2)}" fill="#fff"/>`;
@@ -166,7 +172,7 @@ export function siegeTownPlan(o: { style: string; rnd: () => number; year?: numb
     const clear = (x0: number, x1: number, y0: number, y1: number): boolean =>
         Math.max(-x0, x1, -y0, y1) <= EDGE + 0.5 && taken.every(([a0, a1, b0, b1]) => x0 >= a1 || x1 <= a0 || y0 >= b1 || y1 <= b0);
     const snap = (v: number, size: number): number => size % 2 ? Math.floor(v) + 0.5 : Math.round(v);
-    const put = (list: PlanBuilding[], b: string, x: number, y: number, age = b === 'MONASTERY' ? 'AGE3' : 'AGE2'): boolean => {
+    const put = (list: PlanBuilding[], b: string, x: number, y: number, age = b === 'MONASTERY' || b === 'UNIVERSITY' ? 'AGE3' : 'AGE2'): boolean => {
         const size = townFootprint(b), h = size / 2, cx = snap(x, size), cy = snap(y, size);
         if (!clear(cx - h, cx + h, cy - h, cy + h)) return false;
         taken.push([cx - h, cx + h, cy - h, cy + h]);
@@ -606,6 +612,63 @@ export function siegeTownPlan(o: { style: string; rnd: () => number; year?: numb
             orchard(80);
             break;
         }
+        case 'nile': {
+            // 古埃及神庙州城（据卡洪城、阿玛纳、埃勒凡丁）：中轴圣道通城北围合神庙圣域与圣湖，两翼与南面为正交泥砖排屋
+            cross(2);
+            // 长方形圣湖先留水，再把神庙与生命之屋落入圣域内，最后铺石板与锁禁建区
+            keep(8, 16, -15, -9);
+            waters.push(rect(8.5, 15.5, -14.5, -9.5));
+            site(shrine, -3.5, -13.5);
+            site('UNIVERSITY', 4.5, -13.5);
+            put(plan.aux, 'TOWER', -3.5, -7.5);
+            put(plan.aux, 'TOWER', 3.5, -7.5);
+            roads.push(rect(-7.5, 7.5, -17.5, -8.5));
+            // 圣湖北岸两排泥砖附屋，湖边仍留通道，神庙前庭不进民居。
+            block(8, 16, -19, -15, 0, 0);
+            keep(-7.5, 16.5, -17.5, -8.5);
+            for (const y of [-5, 3, 8, 13, 17]) { tree(-3.2, y); tree(3.2, y); }
+            // 州署官邸、皇家粮仓与北翼祭司/工匠泥砖街坊
+            site('TOWN_CENTER', -12, -13);
+            site('MILL', -16, -16); site('MILL', -16, -12);
+            site('MARKET', -5, 5);
+            site('BARRACKS', 13.5, -3.5); site('STABLE', 15.5, 5.5); site('BLACKSMITH', 10.5, 5.5);
+            site('ARCHERY_RANGE', -14.5, 5.5);
+            roads.push(rect(-19, -8, -8.2, -7.0), rect(2.2, 19, -8.2, -7.0));
+            block(-19, -9, -19, -9, 0.04, 0);
+            block(-19, -9, -8, -2, 0.04, 0);
+            block(-9, -2, -7.5, -2, 0.04, 0);
+            block(2.5, 19, -7.5, -2, 0.04, 0);
+            block(16.5, 19.5, -19, -9, 0.06, 0);
+            grid(8, 4, 2, 0.04, 0, true);
+            for (const sx of [-1, 1]) for (let u = 4; u <= 18; u += 4) for (let v = 4; v <= 18; v += 4) if (rnd() < 0.12) tree(sx * u, v);
+            orchard(10);
+            break;
+        }
+        case 'ziggurat': {
+            // 两河流域神庙小城（据乌尔城、亚述城考古平面）：偏轴游行大道旁立高台塔庙大院，其余为密集曲巷内院
+            road(-1.5, 2.5, -HALF, HALF);
+            road(-HALF, HALF, -1.5, 1.5);
+            // 先落塔庙、主神殿、三角塔楼、神庙库房与祭司居舍，再铺紧致圣域石板地面并锁住禁建区
+            site('BABYLON_CASTLE_AGE3', -10, -11);
+            site(shrine, -15.5, -15.5);
+            site('MILL', -15.5, -9);
+            for (const [x, y] of [[-17.5, -4.5], [-3.5, -4.5], [-3.5, -17.5]]) put(plan.aux, 'TOWER', x, y);
+            home(-10, -16); home(-6, -15); home(-6, -7); home(-11, -7);
+            roads.push(rect(-16.5, -3.5, -17.5, -5.5));
+            keep(-16.5, -3.5, -17.5, -5.5);
+            // 王室官署、兵营与马厩
+            site('TOWN_CENTER', 9, -9);
+            site('BARRACKS', 15.5, -14.5); site('STABLE', 15.5, -8.5);
+            site('MARKET', 7, 6);
+            site('BLACKSMITH', -6.5, 5.5); site('ARCHERY_RANGE', -14.5, 14.5); site('MILL', 16, 16);
+            // 城内引水渠
+            keep(12, 16, 2, 18);
+            waters.push(rect(12.6, 14.4, 2, 17.5));
+            for (let y = 4; y <= 16; y += 3) tree(15.5, y);
+            grown(6, 1, 0.03, 0.06);
+            orchard(12);
+            break;
+        }
         case 'khuree': {
             put(plan.main, 'YURT_L', 0.5, 0.5);
             keep(-4, 4, -4, 4);
@@ -632,9 +695,13 @@ export function siegeTownPlan(o: { style: string; rnd: () => number; year?: numb
         }
     }
 
-    const paved = s.layout === 'hippo' || s.layout === 'forum' || s.layout === 'piazza';
-    plan.paths = [{ tile: 'rm2', svg: fields.join('') }, { tile: paved ? 'rd1' : 'ds5', svg: roads.join('') }].filter((p) => p.svg);
-    if (['medina', 'round', 'oasis', 'twin'].includes(s.layout)) plan.ground = 'ds3';
+    const paved = s.layout === 'hippo' || s.layout === 'forum' || s.layout === 'piazza' || s.layout === 'nile' || s.layout === 'ziggurat';
+    plan.paths = [
+        { tile: 'rm2', svg: fields.join('') },
+        { tile: paved ? 'rd1' : 'ds5', svg: roads.join('') },
+        { tile: 'wt5', svg: waters.join('') },
+    ].filter((p) => p.svg);
+    if (['medina', 'round', 'oasis', 'twin', 'nile', 'ziggurat'].includes(s.layout)) plan.ground = 'ds3';
 
     // 四角、四门内侧的箭塔
     for (const e of [-1, 1]) {
@@ -648,8 +715,6 @@ export function siegeTownPlan(o: { style: string; rnd: () => number; year?: numb
         if (plan.main.length >= 9) break;
         if (plan.main.every((m) => Math.hypot(m.a - p.a, m.bb - p.bb) > 7)) { plan.main.push(p); plan.decor.splice(plan.decor.indexOf(p), 1); }
     }
-    // 临近大街的民居隔几户驻弓手
-    const streetHomes = plan.decor.filter((p) => /HOUSE|HUT|YURT/.test(p.b) && Math.min(Math.abs(p.a), Math.abs(p.bb)) < 4);
-    streetHomes.forEach((p, k) => { if (k % 4 === 0) { plan.aux.push(p); plan.decor.splice(plan.decor.indexOf(p), 1); } });
+    plan.spots = planFreeSpots(plan, rnd, EDGE, clear, world);
     return plan;
 }

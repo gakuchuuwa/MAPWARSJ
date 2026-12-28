@@ -36,24 +36,23 @@ function main() {
 
     console.log(`\n名将+T0  n=${t0.n}  中位均胜 ${t0.med.toFixed(1)} / 20战 (${TRIALS}次MC)`);
     for (const { legion: l, avg } of t0.rows) {
-        console.log(`  ${avg.toFixed(1).padStart(4)}  ${l.name.padEnd(8)} @ ${l.city.padEnd(6)} 文化×${l.cultureField}  ${l.strategicName}  ${l.eliteName}`);
+        console.log(`  ${avg.toFixed(1).padStart(4)}  ${l.name.padEnd(8)} @ ${l.city.padEnd(6)} 文化×${l.cultureField}  ${l.eliteName}`);
     }
 
     console.log(`\n名将+T1  n=${t1.n}  中位均胜 ${t1.med.toFixed(1)} / 20战`);
     console.log('  top5:');
     for (const { legion: l, avg } of t1.rows.slice(0, 5)) {
-        console.log(`  ${avg.toFixed(1).padStart(4)}  ${l.name}  ${l.strategicName}  ${l.eliteName}`);
+        console.log(`  ${avg.toFixed(1).padStart(4)}  ${l.name}  ${l.eliteName}`);
     }
     console.log('  bottom5:');
     for (const { legion: l, avg } of t1.rows.slice(-5)) {
-        console.log(`  ${avg.toFixed(1).padStart(4)}  ${l.name}  ${l.strategicName}  ${l.eliteName}`);
+        console.log(`  ${avg.toFixed(1).padStart(4)}  ${l.name}  ${l.eliteName}`);
     }
 
     const t0avg = t0.rows.reduce((s, r) => s + r.legion.cultureField, 0) / t0.n;
     const t1avg = t1.rows.reduce((s, r) => s + r.legion.cultureField, 0) / t1.n;
     console.log(`\n文化攻均值：T0 ${t0avg.toFixed(3)} | T1 ${t1avg.toFixed(3)}`);
-    console.log(`S③ 人数：T0 ${t0.rows.filter(r => r.legion.strategicSkillId === 'str_03').length} | T1 ${t1.rows.filter(r => r.legion.strategicSkillId === 'str_03').length}`);
-    console.log('\n若 T0 中位仍低于 T1 → 下一步查 **连战续航**（S⑦/S⑬）或 **T0 样本方差**，勿先动文化表。\n');
+    console.log('\n若 T0 中位仍低于 T1 → 下一步查 **连战续航** 或 **T0 样本方差**，勿先动文化表。\n');
 }
 
 main();

@@ -89,7 +89,7 @@ export class BattleUnitFactory {
             }
         };
 
-        // 立绘：军团固定 portraitPath；城防临时将优先，无将据点按据点自己的 66 文化夹随机
+        // 立绘：军团固定 portraitPath；城防临时将优先，无将据点按当前势力文化夹随机
         let legionPortraitPath: string | undefined;
         let cityPortraitPath: string | undefined;
         if (isLegion) {
@@ -120,7 +120,7 @@ export class BattleUnitFactory {
                     region: cityRegion,
                 })
                 : undefined;
-            // 🔴 无将据点守军（本场无驻防武将）：按据点自己的 66 文化（buildingStyle）取夹随机，
+            // 🔴 无将据点守军（本场无驻防武将）：按当前势力文化夹随机，
             //    且排除跟随武将与本城外出名将立绘，避免防守无将却与跟随武将立绘一致。
             const cityHasGeneral = !!garrisonGeneralId;
             const followedExclude = resolveFollowedGeneralExclude();
@@ -132,7 +132,7 @@ export class BattleUnitFactory {
                     buildingStyle: (entity as { buildingStyle?: string }).buildingStyle,
                     region: entity.region,
                 }, {
-                    exclude: namelessCityExclude,
+                    factionId: ownerFactionId, exclude: namelessCityExclude,
                 });
             const rawPortrait = cityHasGeneral
                 ? (siegePortrait ?? anchoredPortrait ?? ensureFactionPortraitPath(ownerFactionId, { region: cityRegion }))

@@ -16,6 +16,7 @@ import { GameConfig } from '../config/GameConfig';
  *     历史模式换将、新主将仍是同一势力：功劳官职不清零（2026-12-01 主人令）。
  */
 import { Army } from '../legion/Army';
+import { hasStandbyCorps } from '../legion/MeleeCorps';
 import type { GameMap } from '../map/GameMap';
 import { getCultureNavalShip } from '../types/NavalShipTiers';
 import type { City } from '../types/core';
@@ -353,7 +354,7 @@ export interface PlayerSaveState {
     merit: number;
     /** 历史最高官职（资历）；离开势力不清此字段。旧存档缺省时按功劳与势力状态重建。 */
     rankId?: PlayerRankId;
-    /** 玩家自定义名（观众竞拍或主播设定） */
+    /** 玩家自定义名（主播设定） */
     playerName?: string;
     /** 上一次效忠势力所在据点的 69 建筑文化键（斥候/探马离职后同文化投靠依据） */
     lastCulture?: string | null;
@@ -379,7 +380,7 @@ export interface PlayerSaveState {
     /** 🔴 [2026-11-06 主人令] 面板手选的环球商队车 / 航行商船素材目录（null/缺省 = 随当地文化） */
     tourCaravanDir?: string | null;
     tourShipDir?: string | null;
-    /** 观众竞价选定的主角立绘（元帅权限）；缺省 = 还没选 */
+    /** 主角头像，旧存档里才有；缺省 = 还没选 */
     livePortrait?: string | null;
     /** 公侯/国王/皇帝：独立封邦势力名、旗号一字、主公同盟势力 ID、根据地据点 ID、自定义军团名与三排兵模、已合军武将 ID 列表 */
     ownFactionName?: string;
@@ -771,7 +772,7 @@ export class PlayerHero {
     public tourShipDir: string | null = null;
     /**
      * 🔴 [2026-11-07 主人令]「元帅…可以挑选立绘：先选择文化，然后从该文化随机选择10张让玩家挑选」
-     *    观众竞价选定的主角立绘（`/assets/<文化>/*.png` 路径）。null = 还没选，面板不显示头像。
+     *    主角头像，旧存档里才有（`/assets/<文化>/*.png` 路径）。null = 还没选，面板不显示头像。
      *    只存路径，不搬不复制任何立绘文件；换局/读档跟着存档走。
      */
     public livePortrait: string | null = null;
@@ -786,15 +787,15 @@ export class PlayerHero {
     // ── 公侯 / 国王 / 皇帝（第 7～9 阶战略权限状态） ─────────────────────
     /** 玩家封侯自立时的专属势力 ID */
     public static readonly OWN_FACTION_ID = 'player_own';
-    /** 玩家自建势力名字（国王阶观众竞拍可改，默认「探马军」） */
+    /** 玩家自建势力名字（默认「探马军」） */
     public ownFactionName: string = '探马军';
-    /** 玩家自建势力旗号单字（国王阶观众竞拍可改，默认「探」） */
+    /** 玩家自建势力旗号单字（默认「探」） */
     public ownFlagChar: string = '探';
     /** 封侯时绑定的原主公同盟势力 ID（互不攻伐；国王阶比较 3 倍实力用） */
     public alliedFactionId: string | null = null;
     /** 公侯根据地据点 ID */
     public fiefCityId: string | null = null;
-    /** 公侯自定义军团名（观众竞拍可改） */
+    /** 公侯自定义军团名 */
     public customLegionName: string = '';
     /** 公侯自定义三排兵模（前排/中坚/后排的 unitKey） */
     public customRowUnits: [string, string, string] | null = null;
@@ -1430,7 +1431,8 @@ export class PlayerHero {
         if (result === 'defeat') {
             this.battleMerit = 0;
             // 🔴 [2026-11-13 编年史] 战败如实记战败、不奖功劳不夺战利；跟谁离谁由下一场随行主将决定，不在此处削职或退队
-            if (isChronicle) {
+            // 经典战打输、后面还有待命的兵：人和功劳都留着，等 PlayerQuestSystem 让主将带余部继续
+            if (isChronicle || hasStandbyCorps(this.getHostLegion())) {
                 const battleScene = (globalThis as any).window?.game?.battleScene;
                 if (battleScene?.isActive?.() === true) {
                     battleScene.beginLingerAfterDefeat(GameConfig.LEGION.FOLLOW_SWITCH_DELAY_MS);
@@ -2102,7 +2104,9 @@ export class PlayerHero {
         const r = this.army.getRenderer();
         if (this.hostLegionId) {
             const host = this.getHostLegion();
-            if (!host || host.isDestroyed || (host.getTroops() <= 0 && !host.getIsInCombat() && !host.chronicleKeep)) {
+            const fallen = !host || host.isDestroyed || (host.getTroops() <= 0 && !host.getIsInCombat() && !host.chronicleKeep);
+            if (fallen && hasStandbyCorps(host)) return;   // 经典战打输、待命的兵马上接着打：原地等换将
+            if (!host || fallen) {
                 const lastId = this.hostLegionId;
                 // 🔴 [2026-09-11 修「玩家依然是军团一战败就移动，不等」] 停顿必须**也**落在这条路上。
                 //    原来只有 onHostBattleEnd('defeat') 里落停顿，而那个回调的触发条件是
@@ -2125,7 +2129,7 @@ export class PlayerHero {
             const p = host.getPosition();
             this.army.setPosition(p.lat, p.lng);
             this.army.isOnSea = host.isOnSea;
-            // 随军军团隐身（神出鬼没等）时玩家精灵跟着隐身/现形
+            // 随军军团隐身时玩家精灵跟着隐身/现形
             if (this.army.visible !== host.visible) this.army.setVisible(host.visible);
             const hr = host.getRenderer();
             if (host.isOnSea) {

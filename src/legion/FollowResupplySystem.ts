@@ -13,7 +13,7 @@ import { GameConfig } from '../config/GameConfig';
 import { isMeleeWorld, meleeCapitalOf } from '../events/meleeRandomOwners';
 import { getEuclideanDistance } from '../core/DistanceUtils';
 import { gameLog } from '../utils/GameLogger';
-import { generalIdHasStrategicEffect, emitFollowedGeneralStrategicMapFx } from '../combat/GeneralSkillCombat';
+import { speechAnnouncer } from '../audio/SpeechAnnouncer';
 
 export class FollowResupplySystem {
     private cityManager: CityManager;
@@ -86,15 +86,11 @@ export class FollowResupplySystem {
             const transferred = this.transferTroops(army, city);
             if (transferred > 0) {
                 supplied.add(cityId);
+                speechAnnouncer.announceResupply({ factionId, generalId: army.generalId, cityName: city.name, men: transferred });
                 gameLog(
                     'followResupply',
                     `🎒 [补兵] ${army.name} 经【${city.name}】+${transferred}（军 ${army.getTroops()} / 城 ${city.troops}）`
                 );
-                // 调兵遣将脉冲（有技时比例 100% → 脉冲）
-                if (generalIdHasStrategicEffect(army.generalId, 'full_draft_resupply', army.id)) {
-                    const pos = army.getPosition();
-                    emitFollowedGeneralStrategicMapFx(army, 'full_draft_resupply', pos.lat, pos.lng, 'pulse', { dedupeMs: 3000, dedupeKey: `${army.id}|full_draft` });
-                }
             } else {
                 supplied.add(cityId);
             }
@@ -111,10 +107,7 @@ export class FollowResupplySystem {
 
         if (cityTroops <= minCity) return 0;
 
-        const ratio = generalIdHasStrategicEffect(army.generalId, 'full_draft_resupply', army.id)
-            ? 1.0
-            : cfg.TRANSFER_RATIO;
-        const amount = Math.min(Math.floor(cityTroops * ratio), cityTroops - minCity);
+        const amount = Math.min(Math.floor(cityTroops * cfg.TRANSFER_RATIO), cityTroops - minCity);
 
         if (amount <= 0) return 0;
 

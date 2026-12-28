@@ -214,7 +214,7 @@ export class RebellionSystem {
     /** 乱斗每季最多复国几家：一次补太多，地图上会同时冒出一片新旗 */
     private static readonly MELEE_RESTORES_PER_SEASON = 3;
 
-    /** 乱斗复国：把这座城交给这家亡国势力，城里原有多少兵就是多少兵 */
+    /** 乱斗复国：把原绑定据点交还这家失守势力，城里原有多少兵就是多少兵 */
     private restoreMeleeFaction(hit: { factionId: string; cityId: string }, year: number): void {
         const city = this.cityManager.getCity(hit.cityId);
         if (!city) return;

@@ -7,7 +7,6 @@
  */
 import assert from 'node:assert/strict';
 import { buildFortifiedRectRingOnGrid, buildCornerGateRectRingOnGrid, PASS_SQUARE_RINGS } from '../src/systems/cityWallShared';
-import { TournamentFinale } from '../src/ui/scene13/Scene13Finale';
 import { shapeMan } from '../src/ui/scene13/Scene13Types';
 
 const node = (): any => ({ style: {}, dataset: {}, classList: { add() {}, remove() {}, toggle() {} }, getContext: () => null, appendChild() {}, append() {}, addEventListener() {}, removeEventListener() {}, setAttribute() {}, querySelector: () => null, querySelectorAll: () => [] });
@@ -55,7 +54,7 @@ function make(mode: 'field' | 'siege' | 'tournament', key: string): any {
         decorSprites: sprites, wallGates: walls, defBuildings: blds, spawns, troopsPerSprite: 10, canvas: {}, elevationLevelAt: () => 0,
         groundLayerGL: { isIce: false, isWaterAt: () => false, isBridgeAt: () => false, terrainSpeedAt: () => 1, elevationLevelAt: () => 0, elevationLiftAt: () => 0 },
     });
-    if (mode === 'tournament') L.tournament = { finale: new TournamentFinale(), pools: spawns, reserves: [[], []], gates: [], cultures: ['A', 'B'], waveOut: [5, 5], heirs: [[], []], standing: [new Set(), new Set()], fallen: [[], []], sentries: [0, 0], viewerSquads: [0, 0] };
+    if (mode === 'tournament') L.tournament = { pools: spawns, reserves: [[], []], gates: [], cultures: ['A', 'B'], waveOut: [5, 5], heirs: [[], []], standing: [new Set(), new Set()], fallen: [[], []], sentries: [0, 0], viewerSquads: [0, 0] };
     return L;
 }
 /** 24 名攻方从城外出发，24 名民兵守在城心。返回：几秒砍到第一刀、敌兵锁过几次没露面的、城里还有活敌兵时动过几次门墙房屋、现身几人、被还手几次 */

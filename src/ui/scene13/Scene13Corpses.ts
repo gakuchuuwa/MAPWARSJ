@@ -75,16 +75,16 @@ export function pushCorpse(this: Scene13WarLayer, m: WarMan): void {
         return;
     }
     // 🔴 [2026-10-27 主人令「败战计改为全为尸体」] 被「败」计折损的兵一律留尸体，不参加一比一
-    // 🔴 [2026-12-25 主人「不要逃跑」] 晋级赛任一方再无后援、只剩十个兵以内：双方阵亡的都倒在原地，不许溃逃。
+    // 🔴 [2026-12-25 主人「不要逃跑」] 战术场任一方再无后援、只剩十个兵以内：双方阵亡的都倒在原地，不许溃逃。
     const forceCorpse = (m as WarMan & { forceCorpse?: boolean }).forceCorpse === true
-        || (!!this.tournament && (fewLeft(0, this.men, this.troopPools) || fewLeft(1, this.men, this.troopPools)));
+        || fewLeft(0, this.men, this.troopPools) || fewLeft(1, this.men, this.troopPools);
     if (forceCorpse || this.takeCorpseSlot(m.f)) {
         if (!mk.includes('elephant') && !mk.includes('wagon') && !mk.includes('chariot') && Math.random() < 0.35) {
             this.playBattleSound(this.statsFor(m.key, m.f).cls === 'cav' ? 'death_horse' : 'death_infantry', m.x, m.y);
         }
-        // 晋级赛一方最后倒下的兵：特写里看着他倒，朝向接着生前的，不突然转身，也不随河水漂走
-        const finale = this.tournament?.finale;
-        if (finale && !this.troopPools.some(p => p.f === m.f && p.pool > 0) && !this.men.some(o => o !== m && o.f === m.f && countsAsTroop(o))) {
+        // 战术场一方最后倒下的兵：特写里看着他倒，朝向接着生前的，不突然转身，也不随河水漂走
+        const finale = this.finale;
+        if (!this.troopPools.some(p => p.f === m.f && p.pool > 0) && !this.men.some(o => o !== m && o.f === m.f && countsAsTroop(o))) {
             this.corpses.push(finale.corpse = { x: m.x, y: m.y, f: m.f, key: m.key, dir: m.dir, t: 0, drift: false });
             return;
         }

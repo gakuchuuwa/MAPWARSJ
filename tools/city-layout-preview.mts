@@ -1,9 +1,12 @@
 /**
  * 离线画战术攻城战的城池（不开游戏）：用游戏同一套排版函数生成城池，再拿素材拼成一张图。
- * 用法：npx tsx --import ./tools/sim-preload.mjs tools/city-layout-preview.mts <输出.png> <据点id[:随机种子]> ...
+ * 用法：npx tsx --import ./tools/sim-preload.mjs tools/city-layout-preview.mts <输出.png> <据点id[:随机种子][@年份]> ...
  */
 import sharp from 'sharp';
 import { existsSync, readFileSync } from 'node:fs';
+import { tintMaskPixels } from '../src/systems/tinting/MaskTintPixels.ts';
+import { HISTORICAL_FACTION_COLORS } from '../src/data/HistoricalFactionColors.ts';
+import { resolveSiegeModPrefix } from '../src/systems/siegeCityPlans.ts';
 
 // 浏览器空壳：只为能载入排版模块
 const node = (): any => ({ style: {}, dataset: {}, classList: { add() {}, remove() {}, toggle() {} }, getContext: () => null, appendChild() {}, append() {}, addEventListener() {}, removeEventListener() {}, setAttribute() {}, querySelector: () => null, querySelectorAll: () => [] });
@@ -22,12 +25,25 @@ const [out, ...specs] = process.argv.slice(2);
 const S = 0.42;   // 出图比例
 const grass = await sharp('public/SUCAI_TERRAIN/gr2.png').resize({ width: 220 }).toBuffer();
 const cache = new Map<string, Promise<{ buf: Buffer; w: number; h: number }>>();
-const art = (src: string, w: number, flip: boolean) => {
-    const key = `${src}|${w}|${flip}`;
+const art = (src: string, w: number, flip: boolean, color?: string) => {
+    const key = `${src}|${w}|${flip}|${color ?? ''}`;
     let p = cache.get(key);
     if (!p) {
         p = (async () => {
-            let im = sharp('public' + src).resize({ width: Math.max(1, w) });
+            let im = sharp('public' + src);
+            if (color) {
+                // MOD 单帧 preview 与 frames 等大。只给遮罩内的饰边上色，保留墙体原色和明暗。
+                const base = await im.ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+                const mask = await sharp('public' + src.replace('/preview.png', '/frames.pc.png')).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+                const { width, height } = base.info;
+                if (width !== mask.info.width || height !== mask.info.height) throw new Error(`势力色遮罩尺寸不符：${src}`);
+                const rgb = parseInt(color.slice(1), 16);
+                tintMaskPixels(new Uint8ClampedArray(base.data.buffer, base.data.byteOffset, base.data.length),
+                    new Uint8ClampedArray(mask.data.buffer, mask.data.byteOffset, mask.data.length),
+                    { r: rgb >> 16, g: rgb >> 8 & 255, b: rgb & 255 }, 0, 0);
+                im = sharp(base.data, { raw: { width, height, channels: 4 } });
+            }
+            im = im.resize({ width: Math.max(1, w) });
             if (flip) im = im.flop();
             const { data, info } = await im.png().toBuffer({ resolveWithObject: true });
             return { buf: data, w: info.width, h: info.height };
@@ -39,12 +55,15 @@ const art = (src: string, w: number, flip: boolean) => {
 
 const tiles: Array<{ buf: Buffer; w: number; h: number }> = [];
 for (const spec of specs) {
-    const [id, seed] = spec.split(':');
+    const [rest, yearStr] = spec.split('@');
+    const [id, seed] = rest.split(':');
+    const battleYear = yearStr !== undefined && yearStr !== '' ? Number(yearStr) : undefined;
     const city = (CITIES as any[]).find((c) => c.id === id);
     if (!city) { console.log('没有这个据点', id); continue; }
+    const mod = resolveSiegeModPrefix(city.buildingStyle, battleYear);
     let s = Number(seed ?? 1) || 1;
     Math.random = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
-    const c = strategicCityHtmlNative(city, city.type === 'pass' && process.env.FORT ? { passOuterPalisade: true } : process.env.PLAN ? { siegePlan: true } : undefined)!;
+    const c = strategicCityHtmlNative(city, { battleYear, tournamentFort: city.type === 'pass' && !!process.env.FORT })!;
     const root = /width:(\d+)px;height:(\d+)px/.exec(c.html)!;
     const W0 = +root[1], H0 = +root[2], W = Math.round(W0 * S), H = Math.round(H0 * S);
     const layers: Array<{ z: number; n: number; input: Buffer; left: number; top: number }> = [];
@@ -63,7 +82,8 @@ for (const spec of specs) {
     for (const m of c.html.matchAll(/<img src="([^"]+)"[^>]*?width:([\d.]+)px;transform:translate\(calc\(-([\d.]+)% \+ (-?[\d.]+)px\),\s*calc\(-([\d.]+)% \+ (-?[\d.]+)px\)\)([^;]*);z-index:(-?\d+)/g)) {
         if (!existsSync('public' + m[1])) { console.log('缺素材', m[1]); continue; }
         const w = Math.round(+m[2] * S);
-        const a = await art(m[1], w, /scaleX\(-1\)/.test(m[7]));
+        const color = mod && m[1].startsWith(`/SUCAI_BUILDING/${mod}_`) ? HISTORICAL_FACTION_COLORS[city.factionId] : undefined;
+        const a = await art(m[1], w, /scaleX\(-1\)/.test(m[7]), color);
         layers.push({ z: +m[8], n: n++, input: a.buf, left: Math.round(W / 2 - a.w * +m[3] / 100 + +m[4] * S), top: Math.round(H / 2 - a.h * +m[5] / 100 + +m[6] * S) });
     }
     // 摆设：取素材第一帧
@@ -84,8 +104,9 @@ for (const spec of specs) {
     layers.sort((a, b) => a.z - b.z || a.n - b.n);
     let im = await sharp({ create: { width: W, height: H, channels: 4, background: '#5b6b35' } })
         .composite([{ input: grass, tile: true }, ...layers.map(({ input, left, top }) => ({ input, left, top }))]).png().toBuffer();
-    if (city.mirror) im = await sharp(im).flop().png().toBuffer();
-    const label = Buffer.from(`<svg width="${W}" height="34"><rect width="${W}" height="34" fill="#000a"/><text x="10" y="24" font-size="20" fill="#fff" font-family="Microsoft YaHei">${city.name} ${city.type} ${city.buildingStyle ?? ''} #${seed ?? 1}</text></svg>`);
+    if (c.mirror) im = await sharp(im).flop().png().toBuffer();
+    const yearTag = battleYear !== undefined ? ` @${battleYear}` : '';
+    const label = Buffer.from(`<svg width="${W}" height="34"><rect width="${W}" height="34" fill="#000a"/><text x="10" y="24" font-size="20" fill="#fff" font-family="Microsoft YaHei">${city.name} ${city.type} ${city.buildingStyle ?? ''} #${seed ?? 1}${yearTag}</text></svg>`);
     im = await sharp(im).composite([{ input: label, left: 0, top: 0 }]).png().toBuffer();
     tiles.push({ buf: im, w: W, h: H });
     console.log(city.name, city.type, city.buildingStyle, `${W0}×${H0}`, layers.length);

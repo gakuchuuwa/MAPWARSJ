@@ -146,7 +146,7 @@ export function assignSiegeGarrisonTier(
     //    精锐按档可挂多名武将（T1 1–2、T2 1–4、T3/T4 1–8），攻守两边各有一位挂同一番号的武将是正常的，
     //    各带各的精锐。原来「攻方已有同名精锐 → 守城不发」会让守方缺精锐、进不了战术模式（萨拉曼卡：海梅 vs 拉米罗二世，同为阿拉贡骑士）。
     //    同一武将不会两边都在（见上面 attackerHasThisGeneral），所以不再拿番号同名来拦。
-    // 乱斗一城可驻多员武将，败阵的由 restMeleeGenerals 单独歇着，不套「一城一季一将」的占用与冷却
+    // 乱斗一城可驻多员武将，丢了城的由 restMeleeGenerals 单独歇着，不套「一城一季一将」的占用与冷却
     const needElite = !hasLegionElite && !!eliteName && (melee || (!city.spawnEliteUsed && !isEliteOnCooldown(city.id)));
     const needGeneral =
         !hasLegionGeneral &&

@@ -357,6 +357,18 @@ function resolveFollowTarget(app: GameApp, id: string) {
 /** 跟随中重复插队旗号优先（毫秒），避免每帧 setView 刷屏 */
 const FOLLOW_FLAG_PRIORITY_INTERVAL_MS = 600;
 let lastFollowFlagPriorityKick = 0;
+let lastHostLegionId: string | null = null;
+/** 玩家投奔的军团正在交战：与随军援军赶到同一条路，按现有兵力判要不要进战术模式 */
+function enterBattleOfNewHost(app: GameApp): void {
+    const hostId = app.playerHero?.getHostLegionId() ?? null;
+    if (hostId === lastHostLegionId) return;
+    lastHostLegionId = hostId;
+    const field = hostId ? app.combatSystem?.getActiveBattleFields().find((bf) => bf.hasUnit(hostId)) : undefined;
+    const attacker = field?.getAttackerUnits().find((u) => u.id === hostId);
+    const unit = attacker ?? field?.getDefenderUnits().find((u) => u.id === hostId);
+    if (field && unit) app.combatSystem?.onRegionalBattleReinforcement?.(field, unit, !!attacker);
+}
+
 let lastBgmFactionId: string | null | undefined = undefined;
 let lastBgmHostLegionId: string | null | undefined = undefined;
 
@@ -488,6 +500,7 @@ export function tickGameLogicOnly(app: GameApp, timestamp: number): void {
             app.playerHero?.horses.tick(false);
             // [2026-09-05 玩家] 任务跟踪：目标据点易主 → 判成功；军团覆灭 → 判失败
             app.playerQuests?.tick();
+            enterBattleOfNewHost(app);
         }
         if (app.combatSystem) {
             if (dev) {
@@ -581,6 +594,7 @@ export function tickGameAppFrame(app: GameApp, timestamp: number): void {
             app.playerHero?.horses.tick(false);
             // [2026-09-05 玩家] 任务跟踪：目标据点易主 → 判成功；军团覆灭 → 判失败
             app.playerQuests?.tick();
+            enterBattleOfNewHost(app);
                 perfMonitor.endTimer('historicalEvent');
             }
 

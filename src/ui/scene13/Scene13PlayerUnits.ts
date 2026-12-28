@@ -330,6 +330,7 @@ export function respawnRepUnit(this: Scene13WarLayer, m: WarMan, isPlayer: boole
     m.foe = null; m.aimFoe = null; m.reservedFoe = null; m.lock = 0; m.st = 0; m.fightT = 0; m.stuckT = 0; m.kiting = false;
     m.noFoeSec = LANE_REGROUP_SEC;
     m.outside1 = undefined;
+    m.post = undefined;
     m.guardPost = (m.f === 1 && this.battleType === 'siege' && !!this.deCity && !this.isDefenderGateDestroyed())
         ? { x, y }
         : undefined;

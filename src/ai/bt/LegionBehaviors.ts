@@ -1,14 +1,13 @@
 /**
  * LegionBehaviors.ts
  *
- * 军团 AI 行为树节点（收复发出点 → 附近敌军团追击 → 推进锚点方向池抽签 → 沿路推进 → 攻城）
+ * 军团 AI 行为树节点（收复发出点 → 附近敌军团追击 → 选最近最弱的敌城 → 沿路推进 → 攻城）
  *
  * 普通军团：
  *   · 本城正被攻城（真打起来的攻城战）且仍属己方 → 回援守城（reinforceHome）。
  *     仅「非战斗状态」的军团回援（交战中不脱离；排队攻城算在路上，可回）；敌军仅在途/迫近不触发。
  *   · 本城已失守（易主）→ 强制回师收复（HasTarget/FindTarget 内的 resolveRecaptureTarget，所有军团一致）
- *   · 否则 → 先扫附近敌军团（野战追击）→ 无则推进锚点**方向池**抽签
- *     （每条直连道路各取该方向最近 1 座敌城；无直连/无方向敌城才回退「全局最近 3」，见 TargetEvaluator）
+ *   · 否则 → 先扫附近敌军团（野战追击）→ 无则从最近的自家据点选眼前最近、最弱的敌城（见 TargetEvaluator）
  *     【2026-08-06】途中改追击只**挂起**攻城目标（不清 strategicTargetCityId），
  *     追击结束/失败后恢复原城，禁止半路失忆重抽导致折返。
  *     ⚠️ 这里说的是【优先级顺序】，不是【发生频率】。追击半径只有
@@ -43,7 +42,6 @@ import { getEuclideanDistance } from '../../core/DistanceUtils';
 import { clampCityTroops } from '../../config/CityConfig';
 import { roadRegistry } from '../../roads/RoadRegistry';
 import { isGeneralOnStage, isGeneralPastCentenarianAge } from '../../data/generalOnStage';
-import { getGeneralCulture } from '../../data/GeneralCulture';
 import { shouldGeneralWaitInCityForFirstBattle } from '../../data/GeneralFirstBattles';
 import type { Army } from '../../legion/Army';
 
@@ -376,7 +374,7 @@ function isEnemyFightingMyFaction(other: Army, myFaction: string): boolean {
 /**
  * 在寻敌半径内找最近可野战敌军团（排除冷却中的目标）。
  * 🔴 [2026-11-09] 只找正在和我方交战的敌军（见 isEnemyFightingMyFaction），移动中的一律不追。
- * 收复本城优先于本函数；本函数优先于方向池抽签。
+ * 收复本城优先于本函数；本函数优先于选城。
  */
 function pickNearbyEnemyLegion(
     ctx: BTContext,
@@ -500,19 +498,12 @@ function resolveHuntHomeCity(
     lastDrawCityId: string | undefined,
 ) {
     const myFaction = ctx.army.getFactionId();
-    const originId = getArmyOriginCityId(ctx.army);
-    const myStyle = getGeneralCulture(ctx.army.generalId) ?? (originId ? ctx.cityManager.getCity(originId)?.buildingStyle : undefined);
-    const hasUnunifiedSameCulture = !!myStyle && ctx.cityManager.getCities().some(
-        (c: { id: string; factionId?: string; buildingStyle?: string }) =>
-            c.factionId !== myFaction && c.buildingStyle === myStyle && !excludeTargetIds.has(c.id) && c.id !== lastDrawCityId,
-    );
     const ePos = enemy.getPosition();
     const candidates = [getArmyOriginCityId(enemy), roadRegistry.getNearestCityId(ePos.lat, ePos.lng)];
     for (const id of candidates) {
         if (!id || id === lastDrawCityId || excludeTargetIds.has(id)) continue;
         const city = ctx.cityManager.getCity(id);
         if (!city || city.factionId === myFaction) continue;
-        if (hasUnunifiedSameCulture && city.buildingStyle !== myStyle) continue;
         return city;
     }
     return null;
@@ -690,7 +681,7 @@ export const HasTarget = new Condition('HasTarget', (ctx) => {
                 }），冷却后重抽`,
             );
         }
-        // [2026-08-20 规则 3.6] 记下刚失效的这座城，供紧接着的 FindTarget 继承原方向重抽
+        // [2026-08-20 主人定] 记下刚失效的这座城，紧接着的 FindTarget 从它接着往前打
         //   —— 本来奔那个方向走了一半，别当场调头往回走（主人：「刚路过己方据点又掉头，怪别扭」）。
         ctx.army.lastLostTargetCityId = strategicId;
         clearStrategicTarget(ctx);
@@ -751,14 +742,6 @@ export const IsMoving = new Condition('IsMoving', (ctx) => !ctx.army.isIdle());
 
 const SIEGE_REACH_RADIUS = GameConfig.SIEGE.COMBAT_RADIUS + 0.1;
 /** 与 LegionFieldBattle 接触半径一致：追到此距离内等碰撞开战 */
-/**
- * 锚点切换滞回带（乘在 HOME_ANCHOR_TROOP_THRESHOLD 上）。
- * 上阈 1.1 = 2.2 万才切前线锚点，下阈 0.9 = 掉到 1.8 万才切回老家锚点。
- * 中间 1.8~2.2 万维持原状 —— 行军减兵的抖动不足以让战役方向翻转。
- */
-const ANCHOR_HYSTERESIS_HI = 1.1;
-const ANCHOR_HYSTERESIS_LO = 0.9;
-
 const FIELD_HUNT_CONTACT_RADIUS = 0.2;
 const FAILED_TARGET_COOLDOWN_MS = GameConfig.AI.FAILED_TARGET_COOLDOWN_MS;
 const MOVE_FAILURE_LOG_COOLDOWN_MS = 10_000;
@@ -885,7 +868,7 @@ export const FindTarget = new Action('FindTarget', (ctx) => {
         const ePos = nearbyEnemy.getPosition();
         // 🔴 [2026-10-30 主人令「打赢接着打」] 无城目标时起的追击，把对方老家挂起为城目标：
         //    追击路线本就通往对方所在那一带，观众看到的是「去打 A 城」；
-        //    旧代码只记追击不记城，野战一赢就失忆、方向池重抽，改打别处。
+        //    旧代码只记追击不记城，野战一赢就失忆、重新选城，改打别处。
         const huntHome = resolveHuntHomeCity(ctx, nearbyEnemy, excludeTargetIds, lastDrawCityId);
         if (huntHome) {
             setStrategicTarget(ctx, huntHome.id, { lat: huntHome.latitude, lng: huntHome.longitude });
@@ -904,63 +887,36 @@ export const FindTarget = new Action('FindTarget', (ctx) => {
         return BTStatus.SUCCESS;
     }
 
-    // 锚点规则（2026-08-07 定稿）：
-    //   规则 A（兵力 < 2 万）：锚点 = 本军出发点，向外蚕食本城周边直连敌城。
-    //   规则 B（兵力 ≥ 2 万）：锚点 = 离军团道路距离最近的前线己方城（打完的城自动前移锚点）。
+    // 从军团最近的自家据点算起。奔着去的城刚被友军拿下，就从那座城接着往前打，不当场调头
+    // （主人 2026-08-20：「刚路过己方据点又掉头，怪别扭」）。
     const armyPos = ctx.army.getPosition();
     const standCityId = roadRegistry.getNearestCityId(armyPos.lat, armyPos.lng);
-    // 🔴 [2026-08-12 加滞回] 硬阈值会让军团**中途变卦**：行军减兵让 2.1 万的军团跌破 2 万，
-    //    战略取向当场翻转（从"继续向外推"变成"回老家周边转悠"），可能直接掉头。
-    //    真实军队不会因为损失几百人就改变战役方向。改成双阈值：
-    //      涨过 上阈(×1.1) 才切「前线锚点」，掉到 下阈(×0.9) 才切回「老家锚点」，中间维持原状。
-    const thr = GameConfig.LEGION.HOME_ANCHOR_TROOP_THRESHOLD;
-    const troopsNow = ctx.army.getTroops();
-    const prevHomeAnchor = ctx.army.usingHomeAnchor ?? (troopsNow < thr);
-    const useHomeAnchor = prevHomeAnchor
-        ? troopsNow < thr * ANCHOR_HYSTERESIS_HI      // 之前用老家：涨过上阈才切前线
-        : troopsNow < thr * ANCHOR_HYSTERESIS_LO;     // 之前用前线：掉破下阈才切回老家
-    ctx.army.usingHomeAnchor = useHomeAnchor;
-    let anchorId: string;
-    if (useHomeAnchor) {
-        anchorId = originCityId;
-    } else {
-        // 锚点按「军团所在路网城」出发的道路距离选，隔海飞地不会被误选（见 resolveForwardAnchor）。
-        const roadDistances = standCityId
-            ? roadRegistry.getRoadDistancesKmFrom(standCityId)
-            : undefined;
-        anchorId = resolveForwardAnchor(
+    const lostId = ctx.army.lastLostTargetCityId;
+    ctx.army.lastLostTargetCityId = undefined;
+    const fromId = lostId && ctx.cityManager.getCity(lostId)?.factionId === myFaction
+        ? lostId
+        : resolveForwardAnchor(
             armyPos,
             myFaction,
             originCityId,
             ctx.cityManager,
-            roadDistances
+            standCityId ? roadRegistry.getRoadDistancesKmFrom(standCityId) : undefined,
         );
-    }
 
     const picked = TargetEvaluator.pickTarget(
         myFaction,
-        anchorId,
-        originCityId,
+        fromId,
         ctx.cityManager.getCities(),
-        {
-            excludeTargetIds,
-            armyStandCityId: standCityId && standCityId !== lastDrawCityId ? standCityId : undefined,
-            avoidThroughCityId: lastDrawCityId,
-            myTroops: ctx.army.getTroops(),   // 启用「打不打得过」闸门
-            preferNearCityId: ctx.army.lastLostTargetCityId,   // 规则 3.6：继承原方向
-            // 🔴 [2026-10-21 主人令] 优先同建筑文化：武将文化，无将则出发据点风格
-            myBuildingStyle: getGeneralCulture(ctx.army.generalId) ?? ctx.cityManager.getCity(originCityId)?.buildingStyle,
-        }
+        ctx.army.getTroops(),
+        excludeTargetIds,
     );
-    // 用完即清：只影响「目标失效」紧接着的这一次重抽，之后的选目标回到常规规则
-    ctx.army.lastLostTargetCityId = undefined;
 
     if (!picked) {
-        const anchorName = ctx.cityManager.getCity(anchorId)?.name ?? anchorId;
+        const fromName = ctx.cityManager.getCity(fromId)?.name ?? fromId;
         btLog(
             ctx,
             'no_enemy',
-            `[AI] ${ctx.army.name} 无可用敌城（自【${anchorName}】沿路均不可达或在冷却中）`,
+            `[AI] ${ctx.army.name} 无可用敌城（自【${fromName}】沿路均不可达或在冷却中）`,
             true
         );
         return BTStatus.FAILURE;
@@ -975,12 +931,12 @@ export const FindTarget = new Action('FindTarget', (ctx) => {
     // 停掉旧目标残留路径，立即改道新目标（2026-08-05）
     ctx.army.stopMovement?.();
 
-    const anchorName = ctx.cityManager.getCity(anchorId)?.name ?? anchorId;
+    const fromName = ctx.cityManager.getCity(fromId)?.name ?? fromId;
     btLog(
         ctx,
         `pick:${target.id}`,
         `[AI] ${ctx.army.name} 战略目标【${target.name}】` +
-            `（自【${anchorName}】沿路 ${picked.distanceKm.toFixed(0)} km，方向池抽签）`
+            `（自【${fromName}】沿路 ${picked.distanceKm.toFixed(0)} km）`
     );
     return BTStatus.SUCCESS;
 });

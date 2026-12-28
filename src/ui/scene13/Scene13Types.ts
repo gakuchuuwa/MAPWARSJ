@@ -3,6 +3,7 @@ import type { CityType } from '../../types/core';
 import type { CalendarSeason4 } from '../../world/environment/seasonalGround';
 import type { Regroup } from './Scene13Regroup';
 import type { FlankRun } from './Scene13CavalryFlank';
+import type { VolleyRun } from './Scene13Volley';
 import type { LineupGeneral } from '../../legion/MeleeCorps';
 
 /** 攻城战守方城墙/城门：可攻击建筑目标（士兵能打、HP 归零即破，照 DE）。不进 WarMan 网格，独立维护。 */
@@ -26,13 +27,17 @@ export interface WarBuilding {
     sprite: DecorSprite;
     /** 关联的附属物理屏障精灵（破门时一并标记 destroyed / obstructionDisabled 解除阻挡） */
     extraSprites?: DecorSprite[];
-    /** 参与「一处破 → 前排全倒」联动的正面体系（正面城墙段 + 城门） */
+    /** 正面防线的墙门在仍有阻挡时可以持续锁定。 */
     linked?: boolean;
-    /** 城墙破损档素材目录名数组 [D25, D50, D75]；有值 → 破墙前按 HP 比例渐进切换，破墙后切 D75 残垣；无值（木栅栏）→ 直接消失 */
+    /** 同一城门与相邻墙件。伤害、首次挨打时间和保底统一由主门结算。 */
+    section?: { gate: WarBuilding; members: WarBuilding[]; material: 'wood' | 'stone' | 'fortified' };
+    /** 石墙破损档素材目录名数组 [D25, D50, D75]。 */
     destrAssets?: string[];
     /** 🔴 [2026-10-12 主人令] 城内建筑/箭塔（DE 血量）：name = 素材名；tower = 对应箭塔（倒塌即停火） */
     bld?: { name: string; tower?: ArrowTower };
-    /** 🔴 [2026-10-12] 第一次挨打的时刻（battleSec）；10 秒坍塌按它先后排 */
+    /** 营寨的栅墙、角柱：挡路，规矩同城墙 */
+    campFence?: true;
+    /** 首次受击时间（battleSec），共用血槽的墙门从同一刻起算。 */
     hitAt?: number;
     /** 城门倒塌动画素材目录名（DESTR，50 帧），破门时播放；播完切 rubbleAsset 残骸常驻 */
     collapseAsset?: string;
@@ -65,7 +70,7 @@ export interface ArrowTower {
     down: boolean;
 }
 
-/** 🔴 [2026-09-16 主人定「防守方所有没有坍塌的建筑都可以射箭」] 守城普通建筑射手配置（🔴 2026-10-15 起与箭塔同款连弩三连发，攻/射程/装填与城墙箭塔同档） */
+/** 驻了弓手的守城房屋（🔴 2026-10-15 起与箭塔同款连弩三连发，攻/射程/装填与城墙箭塔同档） */
 export interface CityBuildingEntry {
     sprite: DecorSprite;
     name: string;
@@ -96,7 +101,7 @@ export interface WarSpawn {
     lane: number;
     /** [2026-09-05 玩家] 所在排：0 前 / 1 中 / 2 后；-1 = 方阵的主将队（前排之前） */
     row: number;
-    /** 🔴 [2026-10-14 主人令「第一波直接在城外列阵出生」] 攻城战守方：本口在城外阵里的前后/左右偏移（相对城外阵基点，见 defOutsideBase） */
+    /** 🔴 [2026-10-14 主人令「第一波直接在城外列阵出生」] 攻城战守方：本口在阵里的前后/左右偏移（相对城外阵基点，见 defOutsideBase） */
     outFwd?: number;
     outSide?: number;
     /** [2026-09-05 玩家] 玩家自带精锐编队 */
@@ -109,20 +114,22 @@ export interface WarSpawn {
     tally?: number;
     /** 🔴 [2026-12-21 主人令「第二批…第五批的出兵点，能顺时针倾斜角度吗」] 晋级赛后几批绕战场中心顺时针转过的本口基座与前进/横向轴；没有＝本方 spawnBases/advanceVec/sideVec（见 tournamentWaveTurn） */
     turn?: { base: { x: number; y: number }; fwd: { x: number; y: number }; side: { x: number; y: number } };
+    /** 攻城战攻方：营寨左右两边各一处阵位，正在打哪座门就用哪处（见 Scene13WarLayer.useSite）；x、y、turn 是当前用的那处 */
+    sites?: { x: number; y: number; turn: NonNullable<WarSpawn['turn']> }[];
     /** 🔴 [2026-12-21 主人令「第五批出现在城中心…使用警戒模式」] 晋级赛第五批：在自家要塞城中心出兵，兵挂 guardPost.sentry（见 tournamentSentrySpot）  */
     sentry?: boolean;
-    /** 晋级赛排着队还没上阵的观众兵：不是真出兵口，只为把这些人算进本方兵力（见 Scene13WarLayer.countViewerLine） */
+    /** 排着队还没上阵的观众兵：不是真出兵口，只为把这些人算进本方兵力（见 Scene13WarLayer.countViewerLine） */
     viewers?: boolean;
 }
 
-/** 晋级赛的观众兵从哪里来（ViewerLive 接上） */
+/** 观众的援兵从哪里来（ViewerLive 接上），晋级赛和乱斗同一套 */
 export interface ViewerTroopSource {
     /** f 方还没上阵的有几队 */
     waiting(f: 0 | 1): number;
     /** 按报名先后领走最多 max 队，领走就算上阵 */
     take(f: 0 | 1, max: number): ViewerTroop[];
 }
-/** 晋级赛观众花一个兵符出的一队兵 */
+/** 观众花一个兵符出的一队兵 */
 export interface ViewerTroop {
     uid: string;
     viewer: string;
@@ -139,7 +146,7 @@ export interface WarMan {
     lane: number;
     /** [2026-09-05 玩家] 玩家本人（乱入者）：不计兵力、不留尸（落马后回本方边缘重整）、按键/点击可操控 */
     hero?: boolean;
-    /** 晋级赛观众出的兵：属于哪一队（记斩敌、画名牌用） */
+    /** 观众出的兵：属于哪一队（记斩敌、画名牌用） */
     vt?: ViewerTroop;
     /** 晋级赛主将队的兵：跟的是哪位武将。这位武将的主将队全部战死才换将，见 Scene13WarLayer.tickTournamentCommand */
     leads?: string;
@@ -195,8 +202,10 @@ export interface WarMan {
     avoidT?: number;
     /** 远程兵挤不进去时的绕行：当前偏角（0＝没在绕，正负＝哪一边）、下次重算时刻、从何时绕起，见 Scene13WarLayer.rangedArcDir */
     arc?: { off: number; next: number; from: number };
-    /** 第二、三排近战骑兵绕到第一排边上：从何时绕起、何时绕完，见 Scene13CavalryFlank */
+    /** 第二、三排近战骑兵绕过两军第一排去打对方后排：从何时绕起、何时绕完，见 Scene13CavalryFlank */
     flk?: FlankRun;
+    /** 败战计的弓箭手正在齐射：何时开始、朝哪边，见 Scene13Volley */
+    volley?: VolleyRun;
     /** 野战涉水绕行：相对目标方向的偏转角（弧度）与下次重算倒计时（秒），见 Scene13WarLayer.wadeDir */
     wadeAng?: number;
     wadeT?: number;
@@ -232,11 +241,13 @@ export interface WarMan {
     lastObsAt?: number;
     /** 出生时所在的 y */
     y0: number;
-    /** 🔴 [2026-10-15 主人令] 攻城战第二波起守军的原地驻守点（本队出兵口原位槽位）：只原地打射程内的敌人。
+    /** 🔴 [2026-10-15 主人令] 攻城战城里那一批守军的原地驻守点：只原地打射程内的敌人。
      *  sentry＝晋级赛第五批警戒岗：视野内有敌就上前打，打完回岗；本方总兵力超过敌方即全军出击（见 releaseTournamentSentries） */
     guardPost?: { x: number; y: number; sentry?: true };
-    /** 🔴 [2026-10-20 主人令「攻城战第一波守军在城外，相当于野战」] 攻城战第一波城外列阵出生的守军（野战阵位拴绳用，见 leashHome） */
+    /** 攻城战：在城外列阵出生的守军（野战阵位拴绳用，见 leashHome） */
     outside1?: boolean;
+    /** 攻城战：出生时本队的阵位。出兵口每批换地方，先出来的兵仍按自己出生的那处算左右、归位 */
+    post?: { f: 0 | 1; lane: number; x: number; y: number; side: { x: number; y: number }; turn?: WarSpawn['turn'] };
     /** 🔴 [2026-10-20 主人令「城门选择加防抖」] 守方进出城时上次选定的城门：新门总路程须明显更短（见 gateExit）才换 */
     exitGate?: WarBuilding | null;
     /** 🔴 [2026-10-20 主人令「守军破墙后仍绕城门」] 守方出城上次是否走的缺口（gateExit 防两条路来回换） */
@@ -314,7 +325,7 @@ export interface WarMan {
     /** 🔴 [2026-10-12 主人令「只有城墙挡路时才打城墙」] 最近一次把本兵挡住的城墙段与时刻（battleSec） */
     blockedBy?: WarBuilding | null;
     blockedAt?: number;
-    /** 🔴 [2026-12-21 主人「出现士兵卡墙……设定个时间，还卡就自动穿墙」] 晋级赛：最近一次被自家要塞墙挡住的时刻（battleSec） */
+    /** 🔴 [2026-12-21 主人「出现士兵卡墙……设定个时间，还卡就自动穿墙」] 最近一次被自家墙或房屋挡住的时刻，所有战斗同一条（battleSec） */
     ownWallAt?: number;
     /** 要走路却被自家墙挡着的累计秒数，满 OWN_WALL_PASS_SEC 即开始穿自家墙 */
     ownWallStuckT?: number;
@@ -397,6 +408,7 @@ export function shapeMan(s: WarMan): WarMan {
         avoidT: s.avoidT,
         arc: s.arc,
         flk: s.flk,
+        volley: s.volley,
         wadeAng: s.wadeAng,
         wadeT: s.wadeT,
         dirCd: s.dirCd,
@@ -418,6 +430,7 @@ export function shapeMan(s: WarMan): WarMan {
         y0: s.y0,
         guardPost: s.guardPost,
         outside1: s.outside1,
+        post: s.post,
         exitGate: s.exitGate,
         exitViaGap: s.exitViaGap,
         prevX: s.prevX,
@@ -467,7 +480,7 @@ export function shapeMan(s: WarMan): WarMan {
 }
 /** 编译期校验：上面的字段必须与 WarMan 完全一致（多了少了都报错） */
 const _SHAPE_MAN_FIELDS: Record<keyof WarMan, true> = {
-    f: true, key: true, lane: true, hero: true, vt: true, leads: true, tally: true, zid: true, x: true, y: true, tx: true, ty: true, hp: true, dir: true, ph: true, st: true, foe: true, reservedFoe: true, aimFoe: true, rangeWait: true, hurtBy: true, hurtAt: true, cutBy: true, cutAt: true, next: true, fightT: true, aimT: true, noFoeSec: true, rg: true, fadeT: true, fadeMax: true, atkFlip: true, sepX: true, sepY: true, sepR: true, sepLarge: true, sepPad: true, avoidT: true, arc: true, flk: true, wadeAng: true, wadeT: true, dirCd: true, pendingDir: true, pendingDirT: true, idlePose: true, sortY: true, panicAng: true, panicTurnT: true, playerPanicTimer: true, casterPanic: true, casterConvertF: true, casterTurns: true, skillMaxHp: true, skillHealPerSec: true, defectInvulnTimer: true, lastObsSprite: true, lastObsAt: true, y0: true, guardPost: true, outside1: true, exitGate: true, exitViaGap: true, prevX: true, prevY: true, stepMax: true, walked: true, mvX: true, mvY: true, anchorX: true, anchorY: true, netT: true, stuckT: true, jx: true, jy: true, shot: true, slashed: true, chargeCd: true, flag: true, std: true, fo: true, march: true, kiting: true, rideShot: true, ridePh: true, rideRun: true, rideHoldT: true, siegeW: true, blockedBy: true, blockedAt: true, ownWallAt: true, ownWallStuckT: true, wallGhostT: true, port: true, dep: true, slotY: true, pop: true, claims: true, claimsNext: true, atkers: true, atkNext: true, lock: true, atkSt: true, accHit: true, hussiteSecondaryHits: true, unseen: true
+    f: true, key: true, lane: true, hero: true, vt: true, leads: true, tally: true, zid: true, x: true, y: true, tx: true, ty: true, hp: true, dir: true, ph: true, st: true, foe: true, reservedFoe: true, aimFoe: true, rangeWait: true, hurtBy: true, hurtAt: true, cutBy: true, cutAt: true, next: true, fightT: true, aimT: true, noFoeSec: true, rg: true, fadeT: true, fadeMax: true, atkFlip: true, sepX: true, sepY: true, sepR: true, sepLarge: true, sepPad: true, avoidT: true, arc: true, flk: true, volley: true, wadeAng: true, wadeT: true, dirCd: true, pendingDir: true, pendingDirT: true, idlePose: true, sortY: true, panicAng: true, panicTurnT: true, playerPanicTimer: true, casterPanic: true, casterConvertF: true, casterTurns: true, skillMaxHp: true, skillHealPerSec: true, defectInvulnTimer: true, lastObsSprite: true, lastObsAt: true, y0: true, guardPost: true, outside1: true, post: true, exitGate: true, exitViaGap: true, prevX: true, prevY: true, stepMax: true, walked: true, mvX: true, mvY: true, anchorX: true, anchorY: true, netT: true, stuckT: true, jx: true, jy: true, shot: true, slashed: true, chargeCd: true, flag: true, std: true, fo: true, march: true, kiting: true, rideShot: true, ridePh: true, rideRun: true, rideHoldT: true, siegeW: true, blockedBy: true, blockedAt: true, ownWallAt: true, ownWallStuckT: true, wallGhostT: true, port: true, dep: true, slotY: true, pop: true, claims: true, claimsNext: true, atkers: true, atkNext: true, lock: true, atkSt: true, accHit: true, hussiteSecondaryHits: true, unseen: true
 };
 void _SHAPE_MAN_FIELDS;
 
@@ -804,6 +817,8 @@ export interface Scene13WarInit {
     tournamentLineups?: import('../../quickbattle/Tournament').TournamentBattle['lineups'];
     /** 乱斗：双方逐批上场的武将（攻方、守方）。用当地战场，只有出兵先后照晋级赛 */
     relayLineups?: [readonly LineupGeneral[], readonly LineupGeneral[]];
+    /** 收观众的援兵：晋级赛、乱斗的普通陆战 */
+    viewerAid?: boolean;
     /** 晋级赛双方队名（文明名），依次为攻方、守方。 */
     tournamentNames?: import('../../quickbattle/Tournament').TournamentBattle['names'];
     /** 晋级赛双方所属文化键，依次为攻方、守方。 */
@@ -839,14 +854,6 @@ export interface Scene13WarInit {
     isNaval?: boolean;
     /** [2026-08-22] 攻城战守方城等级（big_city/medium_city/small_city/pass）——决定守城建筑池的时代。 */
     defenderCityType?: CityType | null;
-    /** [2026-10-20 主人令「东方很多险要应该都是矩形的……先做个样子」]
-     *  险要（pass）城墙形制：'rect'＝矩形 2:1（长轴屏幕↘）、'rect_mirror'＝矩形镜像（长轴屏幕↙）；
-     *  不传或 'square'＝现有方形，一个像素不动。 */
-    defenderPassShape?: 'square' | 'rect' | 'rect_mirror' | null;
-    /** [2026-10-20 主人令「你先把高地抹平了／或者把高地也改为矩形」]
-     *  险要地形：'mound'＝现状多层阶梯高台；'plateau'＝整块矩形高台（整座城同一块平顶高地）；
-     *  'flat'＝把高台抹平（城坐平地，城外只留丘陵与大山）；不传＝现状多层高台。 */
-    defenderPassTerrain?: 'mound' | 'flat' | 'plateau' | null;
     /** [2026-10-21 主人令「把道路添加一个南北走向的」]
      *  🔴 [2026-12-08 主人令「该改就改」] 关隘就卡在要道上：有战略陆路时山谷对准道路（passValleyAxisFromRoads），只有没有路的关隘才按 8 朝向随机。
      *  关隘山谷凹地朝向：数值＝对准道路的格空间弧度；字母＝8 档朝向（兼容旧 'ew' / 'ns'）。 */

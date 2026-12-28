@@ -12,7 +12,7 @@ export const TRADERS = {
     serce: { n: '拜占庭三角帆商船', y: [600, 1200], why: '亚瑟阿达（7 世纪）、塞尔切利马尼（11 世纪）两条沉船：短而宽、平底、两桅三角帆', ...round(18, 6, 2.4, { sb: 1.4, ss: 1.8, hull: [128, 88, 54] }), masts: [{ t: .34, h: 12, sail: lat(0, 12, { pat: 0 }) }, { t: -.26, h: 10, stay: .5, sail: lat(0, 9, { pat: 0 }) }], x: [['steer', { len: 5 }]], crew: M('greek', 7, { hat: 0 }) },
     knarr: { n: '北欧货船', y: [750, 1250], why: '斯库勒莱乌 1 号：长 16 米、宽 4.8 米，舷高腹宽，靠一面横帆走冰岛、格陵兰', ...long(16, 4.8, 2.1, { sb: 2.2, ss: 2.2, hull: [128, 88, 54], bands: [[.88, 1, DARK]], thwarts: 5 }), masts: [{ t: .04, h: 11, sail: sq(9.4, 7, { pat: 0 }) }], x: [['steer', { len: 4 }]], crew: M('norse', 6, { hat: 0 }) },
 };
-const DROP = new Set(['ram', 'shields', 'guns', 'trebuchet', 'eyes']);
+const DROP = new Set(['ram', 'shields', 'guns', 'trebuchet', 'ballista', 'catapult', 'eyes']);
 /** 商船的模型：legion 只用来定当地的船身漆色和水手穿着 */
 export function tradeShip(id, legion) {
     const { flag, ...q } = TRADERS[id] ?? SHIPS[id], ly = liveryOf(legion), crew = q.crew && { ...q.crew, n: Math.min(8, q.crew.n ?? 8), sh: null, sp: 0, spf: 0, bow: 0 };

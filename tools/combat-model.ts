@@ -5,7 +5,7 @@
  *   1. 单位固定系数 = 文化区(野战/守城) × 关隘拒险(仅 pass 守军) × 文化中心据险(仅 regionCenter 守军) × 精锐 tier 或 远征
  *   2. 一侧修正兵力 = Σ(兵力 × 固定系数)
  *   3. 一侧有效战力 = 修正兵力 × luck，luck ∈ [LUCK_MIN, LUCK_MAX]
- *   4. 武将技挂在有效战力上（开局③④⑤乘区 / 战略攻守地形乘区 / 逆局⑥⑦⑧⑨⑩），战力高者胜
+ *   4. 武将技挂在有效战力上（开局③④⑤乘区 / 逆局⑥⑦⑧⑨⑩），战力高者胜
  *
  * 所有 magnitude / 系数从游戏源文件 import，改游戏数值后重跑即同步。
  * ①以逸待劳 已于 2026-07-03 改为 ally_mult_1_2（战力乘区，不写真实兵力）→ 本模型自动经 catalog 生效。
@@ -22,7 +22,6 @@ import {
     resolveLoserBiteWinnerLossMult,
     resolveWinnerRecoveryBlockedByLoser,
     resolveOpeningTroopCutCounter,
-    resolveEnemyTerrainBuffCounter,
     resolveOpeningTroopEffect,
     isTacticalSkillActive,
 } from '../src/combat/TacticalSkillResolver';
@@ -39,7 +38,6 @@ const CASUALTY_EFFECTS = new Set<string>([
 import type { BattleType } from '../src/combat/CombatSystem';
 import {
     TACTICAL_SKILL_CATALOG,
-    STRATEGIC_SKILL_CATALOG,
     GENERAL_PROFILES,
     getTacticalSkillDef,
     type GeneralProfile,
@@ -52,7 +50,7 @@ import {
     FAMOUS_GENERAL_MULT,
 } from '../src/combat/TacticalConstants';
 
-export { TACTICAL_SKILL_CATALOG, STRATEGIC_SKILL_CATALOG, GENERAL_PROFILES };
+export { TACTICAL_SKILL_CATALOG, GENERAL_PROFILES };
 export type { GeneralProfile, GeneralTier };
 export { APTITUDE_POWER_MULT, APTITUDE_LOSER_BITE_FLOOR, ATTACK_STYLE_POWER_MULT, FAMOUS_GENERAL_MULT };
 
@@ -75,7 +73,7 @@ export type Terrain = 'plain' | 'mountain' | 'sea' | null;
 export type Side = 'attacker' | 'defender';
 
 /** 内联武将档（测试任意技能组合，无需真实 generalId） */
-export type InlineGeneral = { tier: GeneralTier; tacticalSkillId?: string; strategicSkillId?: string; aptitude?: 'create'|'leverage'|'reverse' };
+export type InlineGeneral = { tier: GeneralTier; tacticalSkillId?: string; aptitude?: 'create'|'leverage'|'reverse' };
 
 export interface UnitSpec {
     name?: string;
@@ -115,7 +113,6 @@ function resolveProfile(g: UnitSpec['general']): GeneralProfile | null {
         generalId: '__inline__',
         tier: g.tier,
         tacticalSkillId: g.tacticalSkillId ?? '',
-        strategicSkillId: g.strategicSkillId,
         aptitude: g.aptitude,
     };
 }
@@ -221,11 +218,6 @@ function openingTacticalActive(
     if (!entry) return true; // 10 格 tac_xx：无 v1 条件，保持原无条件行为
     return isTacticalSkillActive(entry, ctxForSide(ownU, oppU, isAtt, battleType, terrain));
 }
-function strategicOf(u: Unit | null) {
-    const id = u?.profile?.strategicSkillId;
-    return id ? (STRATEGIC_SKILL_CATALOG[id] ?? null) : null;
-}
-
 export function rollLuck(): number {
     return LUCK_MIN + Math.random() * (LUCK_MAX - LUCK_MIN);
 }
@@ -344,77 +336,14 @@ function applyOpeningRollMults(
     const d = openingTacticalActive(defUnit, defU, attU, false, battleType, terrain)
         ? openingTacticalOf(defUnit) : null;
 
-    // S④威震华夏 / S②因地制宜：战略技对战术技效果的乘区加成
-    const attTroops = attU.reduce((s, u) => s + Math.max(0, u.troops), 0);
-    const defTroops = defU.reduce((s, u) => s + Math.max(0, u.troops), 0);
-    const attStratSkill = strategicOf(attUnit);
-    const defStratSkill = strategicOf(defUnit);
-    const attStratTacMult = attStratSkill && a ? strategicTacticalMult(attStratSkill, attTroops, defTroops, terrain, attUnit) : 1;
-    const defStratTacMult = defStratSkill && d ? strategicTacticalMult(defStratSkill, defTroops, attTroops, terrain, defUnit) : 1;
-
     let oa = attRoll, od = defRoll;
-    // 与引擎一致：战略技乘区（S④/S②）只加成 ally_mult_1_2（己方增益型）。
-    // 减益型 enemy_mult_0_8 不得直乘（0.8×1.3=1.04 会把减益反转成资敌），引擎未接，模型同样不接。
-    if (a?.effect === 'ally_mult_1_2') oa *= a.magnitude * attStratTacMult;
-    if (d?.effect === 'ally_mult_1_2') od *= d.magnitude * defStratTacMult;
+    if (a?.effect === 'ally_mult_1_2') oa *= a.magnitude;
+    if (d?.effect === 'ally_mult_1_2') od *= d.magnitude;
     if (a?.effect === 'enemy_mult_0_8') od *= a.magnitude;
     if (d?.effect === 'enemy_mult_0_8') oa *= d.magnitude;
     if (a?.effect === 'ally_invincible' && a.rollEdge) oa *= a.rollEdge;
     if (d?.effect === 'ally_invincible' && d.rollEdge) od *= d.rollEdge;
     return { attRoll: oa, defRoll: od };
-}
-
-/** S④威震华夏 / S②因地制宜：战略技对战术技效果的乘区 */
-function strategicTacticalMult(
-    stratSkill: NonNullable<ReturnType<typeof strategicOf>>,
-    selfTroops: number, enemyTroops: number,
-    terrain: Terrain, u: Unit | null,
-): number {
-    let mult = 1;
-    // S④威震华夏：优势时（兵力>1.5倍）战术技效果×1.3
-    if (stratSkill.effect === 'advantage_skill_effect_mult') {
-        if (enemyTroops > 0 && selfTroops / enemyTroops > 1.5) mult *= stratSkill.magnitude;
-    }
-    // S②因地制宜：地形匹配时战术技翻倍。与引擎同口径：条件枚举只有
-    // terrain_mountain/plain/sea，直接 `terrain_${terrain}` 精确比对，不引入不存在的别名。
-    if (stratSkill.effect === 'terrain_tactical_double' && terrain) {
-        const tacId = u?.profile?.tacticalSkillId;
-        const entry = tacId ? resolveGeneralTacticalEntry(tacId) : null;
-        if (entry && entry.condition === `terrain_${terrain}`) mult *= stratSkill.magnitude;
-    }
-    return mult;
-}
-
-/** 战略技只在大地图生效，在战斗面板中始终返回 1（对齐 GeneralSkillCombat.getStrategicBattlePowerMultiplier） */
-function strategicMult(
-    _u: Unit | null, _side: Side, _terrain: Terrain,
-    _selfTroops: number, _enemyTroops: number,
-    _battleType: BattleType = 'field',
-): number {
-    return 1;
-}
-function applyStrategicRollMults(
-    attU: Unit[], defU: Unit[], attRoll: number, defRoll: number, terrain: Terrain,
-    battleType: BattleType = 'field',
-): { attRoll: number; defRoll: number } {
-    const attTroops = attU.reduce((s, u) => s + Math.max(0, u.troops), 0);
-    const defTroops = defU.reduce((s, u) => s + Math.max(0, u.troops), 0);
-    let attG = strategicMult(eligible(attU), 'attacker', terrain, attTroops, defTroops, battleType);
-    let defG = strategicMult(eligible(defU), 'defender', terrain, defTroops, attTroops, battleType);
-    // 地形对抗（#46 暗度陈仓 cancel / #47 声东击西 halve）：一方持对抗技 → 削弱对手地形增益。
-    const mkCtx = (selfT: number, enemyT: number, isAtt: boolean, selfUnits: Unit[]) =>
-        buildTacticalConditionContext({
-            battleType, terrain,
-            selfTroops: selfT, enemyTroops: enemyT,
-            selfInitialTroops: selfT, enemyInitialTroops: enemyT,
-            selfIsAttacker: isAtt,
-            isFirstSortieSinceDepart: sideIsFirstSortie(selfUnits),
-        });
-    const attId = eligible(attU)?.profile?.tacticalSkillId;
-    const defId = eligible(defU)?.profile?.tacticalSkillId;
-    defG = resolveEnemyTerrainBuffCounter(attId, defG, mkCtx(attTroops, defTroops, true, attU)).adjustedMult;
-    attG = resolveEnemyTerrainBuffCounter(defId, attG, mkCtx(defTroops, attTroops, false, defU)).adjustedMult;
-    return { attRoll: attRoll * attG, defRoll: defRoll * defG };
 }
 
 /** ⑧⑨⑩ 逆局掷色乘区（refresh 时对已触发侧生效） */
@@ -485,7 +414,6 @@ export function simulateOnce(
     let attRoll = sumAdjusted(att) * rollLuckForSide(att, def, battleType, terrain, true);
     let defRoll = sumAdjusted(def) * rollLuckForSide(def, att, battleType, terrain, false);
     ({ attRoll, defRoll } = applyOpeningRollMults(att, def, attRoll, defRoll, terrain, battleType));
-    ({ attRoll, defRoll } = applyStrategicRollMults(att, def, attRoll, defRoll, terrain, battleType));
 
     // 三势适性：势×局战力系数（对齐 GeneralSkillCombat.applyOpeningTacticalToRolls）
     attRoll *= getAptitudePowerMult(att, def);
@@ -544,7 +472,6 @@ function simulateTicks(
         let a = att[0].troops * att[0].mult;
         let d = def[0].troops * def[0].mult;
         ({ attRoll: a, defRoll: d } = applyOpeningRollMults(att, def, a, d, terrain, battleType));
-        ({ attRoll: a, defRoll: d } = applyStrategicRollMults(att, def, a, d, terrain, battleType));
         a *= getAttackStylePowerMult(att, true);
         d *= getAttackStylePowerMult(def, false);
         let r1 = applyComebackRollMult(attU(), a, d, attTriggered); a = r1.sideRoll; d = r1.oppRoll;

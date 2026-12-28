@@ -6,8 +6,7 @@
  * 🔴 [2026-11-22 主人定] 取消人为 5 秒屏间留白；多屏长行军严格按 `strategicAnchors` 途经据点触发：
  *    起点（开拔）念第 1 屏，后续各屏等军团真正进入并走出对应途经据点再开口（同时配「沿路累计里程」双保险防漏帧），
  *    做到「走到哪，说到哪」，绝不漏屏、绝不早播。
- * 🔴 [2026-11-27 定稿 R6.1] 战略播报必须念完才开战：抵战场前沿若尚有未触发／未念完屏，
- *    全部入队列阵静候，播完瞬间开战；提供 forceComplete 作防假死超时兜底（不复用旧 20 km 外卡死）。
+ * 🔴 [2026-12-28 主人定] 到了战场就直接开战，不等战略播报：正念着的一段念完即止，其余不念（stopAfterCurrent）。
  */
 
 import type { ChronicleStrategicAnchor } from '../data/chronicle/ChronicleTypes';
@@ -100,16 +99,6 @@ export class ClassicBattleBriefingRunner {
     /** 尚未入队的挂点屏数（抵战场时须一并刷入队列） */
     public pendingAnchorCount(): number {
         return Math.max(0, this.anchoredItems.length - this.nextAnchorIdx);
-    }
-
-    /** 队列中 + 正在念 + 尚未入队 的剩余战略屏数（超时兜底用） */
-    public remainingScreenCount(): number {
-        const pendingBridge = this.chaseActive && this.nextChaseBridgeIdx < this.chaseBridges.length ? 1 : 0;
-        return this.queue.length
-            + (this.speaking ? 1 : 0)
-            + this.deferredStrategicQueue.length
-            + pendingBridge
-            + this.pendingAnchorCount();
     }
 
     public hasStarted(generalId: string): boolean { return this.started.has(generalId); }
@@ -395,7 +384,7 @@ export class ClassicBattleBriefingRunner {
     }
 
     /**
-     * 军团抵达战场时调用：把尚未触发的战略屏全部入队（定稿 R6.1：必须念完才开战，严禁只补末屏截断中段）。
+     * 不打仗的叙事行军抵达时调用：把尚未触发的各屏全部入队，念完才收场。
      * 无挂点模式（开局已入满队列）此处无操作。
      */
     public onReachBattlefield(): void {

@@ -21,8 +21,11 @@ export interface HullView {
 }
 /** 泡沫：船（oar≥0，长 宽 桨长 浓淡，v 航速 0～1）或一团翻花（oar＝-1，长＝半径） */
 export interface FoamStamp { x: number; y: number; rot: number; v: number; len: number; wid: number; oar: number; k: number }
-export interface Puff { x: number; y: number; z: number; r: number; rgb: readonly [number, number, number]; a: number; seed: number; flame?: boolean; h?: number; lean?: number; churn?: number }
-export interface Dart { a: readonly [number, number, number]; b: readonly [number, number, number]; t0: number; dur: number; arc: number; fire: boolean; ball?: boolean }
+export interface Puff { x: number; y: number; z: number; r: number; rgb: readonly [number, number, number]; a: number; seed: number; flame?: boolean; /** 一团亮光：炮口、枪口、爆炸，夜里照样亮 */ glow?: boolean; h?: number; lean?: number; churn?: number }
+/** 飞着的一样东西：kind 样子，len、wid 长短粗细（米，比真的放大些，远看才认得出）；圆的只看 wid */
+export interface Dart { a: readonly [number, number, number]; b: readonly [number, number, number]; t0: number; dur: number; arc: number; kind: number; len: number; wid: number }
+/** 与着色程序里的编号一致：箭、火箭、铁弹、标枪、重弩箭、石头、火罐、火枪弹、木屑 */
+export const DART_KIND = { arrow: 0, fire: 1, iron: 2, javelin: 3, bolt: 4, stone: 5, pot: 6, ball: 7, chip: 8 } as const;
 export interface SeaLook { deep: readonly [number, number, number]; light: readonly [number, number, number]; chop: number; fine: number; wave: number; haze?: readonly [number, number, number] }
 export interface FleetGLInit {
     /** 战场范围（米）：左、上、宽、高 */
@@ -32,7 +35,7 @@ export interface FleetGLInit {
     sea: SeaLook;
 }
 
-const INST = 20, PUFF = 12, DART = 12, STAMP = 8, SHADOW = 2048, MAX_PUFF = 1400, MAX_DART = 2600, MAX_STAMP = 260;
+const INST = 20, PUFF = 12, DART = 12, STAMP = 8, SHADOW = 2048, MAX_PUFF = 1400, MAX_DART = 4200, MAX_STAMP = 260;
 interface Model { vao: WebGLVertexArrayObject; inst: WebGLBuffer; count: number; data: Float32Array; n: number; cap: number; shade: boolean }
 interface Prog { p: WebGLProgram; u: Record<string, WebGLUniformLocation | null> }
 interface Target { fb: WebGLFramebuffer; tex: WebGLTexture; w: number; h: number }
@@ -125,7 +128,7 @@ export class FleetGL {
     public shoot(d: Dart): void {
         const q = this.darts, o = q.next * DART;
         q.next = (q.next + 1) % MAX_DART;
-        q.data.set([d.a[0], d.a[1], d.a[2], d.t0, d.b[0], d.b[1], d.b[2], d.dur, d.arc, d.ball ? 1.1 : 2.3, d.ball ? 2 : d.fire ? 1 : 0, 0], o);
+        q.data.set([d.a[0], d.a[1], d.a[2], d.t0, d.b[0], d.b[1], d.b[2], d.dur, d.arc, d.len, d.kind, d.wid], o);
         q.dirty = true;
     }
 
@@ -181,7 +184,7 @@ export class FleetGL {
             const list = puffs.length > MAX_PUFF ? puffs.slice(puffs.length - MAX_PUFF) : puffs.slice();
             list.sort((a, b) => a.y - b.y);
             const d = this.puffs.data;
-            for (let i = 0; i < n; i++) { const p = list[i]; d.set([p.x, p.y, p.z, p.r, p.rgb[0], p.rgb[1], p.rgb[2], p.a, p.seed, p.flame ? 1 : 0, p.h ?? 0, p.flame ? p.lean ?? 0 : p.churn ?? .25], i * PUFF); }
+            for (let i = 0; i < n; i++) { const p = list[i]; d.set([p.x, p.y, p.z, p.r, p.rgb[0], p.rgb[1], p.rgb[2], p.a, p.seed, p.flame ? 1 : p.glow ? 2 : 0, p.h ?? 0, p.flame ? p.lean ?? 0 : p.churn ?? .25], i * PUFF); }
             gl.bindBuffer(gl.ARRAY_BUFFER, this.puffs.buf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, d, 0, n * PUFF);
             const pp = this.use('puff', cam, t);
             this.look(pp, W, H);

@@ -56,6 +56,7 @@ import {
 } from './Tournament';
 import { Backdrop, HOME_TITLES, rememberNextMatch, type BackdropMatchup } from './Backdrop';
 import { escapeHtml, fitPortraits, fitText, roadHtml, sideHtml, talesHtml, topHtml, type StageRole, type StageSide } from './MatchStage';
+import { TroopStrip } from '../live/TroopStrip';
 import './Tournament.css';
 import { TournamentCommentary, teamTales, type CommentMatch } from './TournamentCommentary';
 import { TOURNAMENT_FACTION_HISTORY } from './TournamentFacts';
@@ -64,7 +65,6 @@ import { factionSpanSummary } from '../ui/WorldAtlasHistory';
 import { speechAnnouncer } from '../audio/SpeechAnnouncer';
 import { audioManager } from '../audio/AudioManager';
 import { setEraTimeGateProvider } from '../systems/MilitaryTechState';
-import { setStrategicSkillsOffProvider } from '../combat/GeneralSkillCombat';
 import { TerrainSpeedSystem } from '../core/TerrainSpeedSystem';
 import { findBattlefieldOfGeneralEvent } from '../data/Battlefields';
 import { GameConfig } from '../config/GameConfig';
@@ -108,10 +108,10 @@ type ClassicKindFilter = 'all' | FirstBattleKind | 'naval';
 /**
  * 🔴 [2026-12-04 主人令「在即时战斗中添加坎尼会战」] 主线不补名战，只在即时战斗的史实战役里打。
  * 武将、地点取 GENERAL_FIRST_BATTLES；背景取该场已有的史料文案（ClassicBattleBriefings，出处波利比乌斯、李维）。
- *   坎尼：罗马步兵 8 万＋骑兵 6000＝8.6 万，迦太基步兵 4 万＋骑兵 1 万＝5 万（波利比乌斯·通史·第三卷）；上战场照史实战役的通用兵力规则（tacticalTroops）。
+ *   坎尼：罗马步兵 8 万＋骑兵 6000＝8.6 万，迦太基步兵 4 万＋骑兵 1 万＝5 万（波利比乌斯·通史·第三卷）；上战场照史实战役双方各 2 万（CLASSIC_BATTLE_TROOPS）。
  */
 const QUICK_EXTRA_CLASSICS = [
-    { generalId: 'gen_hannibal', season: Season.夏, myTroops: 50_000, enemyTroops: 86_000 },
+    { generalId: 'gen_hannibal', season: Season.夏 },
 ];
 function quickExtraClassicEvents() {
     return QUICK_EXTRA_CLASSICS.map((x) => {
@@ -122,7 +122,7 @@ function quickExtraClassicEvents() {
             kind: 'battle' as const,
             season: x.season as number,
             // battleId＝首战表键：开战后战术层按它取史实年份与进场播报（getClassicBattleById）
-            battle: { ...base, battleId: x.generalId, myTroops: x.myTroops, enemyTroops: x.enemyTroops } as GeneralFirstBattle,
+            battle: { ...base, battleId: x.generalId } as GeneralFirstBattle,
             strategic: [] as string[],
             tactical: [getFirstBattleBackground(x.generalId)],
         };
@@ -517,9 +517,9 @@ class QuickBattle {
             const navalParam = findNavalBattleParam(ev.id, fb.battleName) ?? undefined;
             const kind: FirstBattleKind | 'naval' = navalParam ? 'naval' : firstBattleKindOf(fb);
             const kindLabel = navalParam ? (isInlandWater(navalParam) ? '水战' : '海战') : FIRST_BATTLE_KIND_LABEL[firstBattleKindOf(fb)];
-            // 与历史模式 PlayerQuestSystem 编年史战同一口径：导入时已按史实规则算好的 myTroops / enemyTroops
-            const myTroops = Math.max(1, Math.round(fb.myTroops));
-            const enemyTroops = Math.max(1, Math.round(fb.enemyTroops));
+            // 史实战役双方兵力一样多，与历史模式、乱斗经典战同一个数
+            const myTroops = GameConfig.COMBAT.CLASSIC_BATTLE_TROOPS;
+            const enemyTroops = myTroops;
             const role = fb.role ?? 'attacker';
             const heroSide: Side = {
                 factionId: myFactionId,
@@ -1022,16 +1022,7 @@ class QuickBattle {
         this.betStrip = document.createElement('div');
         this.betStrip.className = 'qb-bet-strip';
         this.betStrip.hidden = true;
-        // 战场上的观众提示条：顶栏下面一行字，左右各对着自己那一队，中间亮回执；不接鼠标，不挡战场
-        this.troopStrip = document.createElement('div');
-        this.troopStrip.id = 'qb-troop-strip';
-        this.troopStrip.hidden = true;
-        this.troopStrip.append(...['qb-ts-att', 'qb-ts-note', 'qb-ts-def'].map((cls) => {
-            const span = document.createElement('span');
-            span.className = cls;
-            return span;
-        }));
-        document.body.appendChild(this.troopStrip);
+        this.troopStrip = new TroopStrip();
         window.setInterval(() => { this.paintBetStrip(); this.paintTroopStrip(); }, 500);
 
         p.append(header, this.classicControlsWrap, this.metaCard, sides, this.tournamentPanel, this.betStrip, actions, this.status);
@@ -1322,19 +1313,12 @@ class QuickBattle {
     /** 自动开战还剩几秒；没在倒数为 null。选队画面只有右上角一处倒数，别的面板写在开战按钮上 */
     private countdownLeft: number | null = null;
     private betStrip!: HTMLDivElement;
-    private troopStrip!: HTMLDivElement;
+    private troopStrip!: TroopStrip;
 
     /** 开打以后的观众提示条：发几助哪队、各有几队、刚才谁发了什么 */
     private paintTroopStrip(): void {
         const a = this.active, live = this.app.live;
-        const board = a?.tournament && !a.tournament.result && a.visibleAt && live?.chatOn() ? live.troopBoard() : null;
-        this.troopStrip.hidden = !board;
-        if (!board) return;
-        const side = (f: 0 | 1): string => `发 ${f + 1} 助${board.names[f]}${board.counts[f] ? ` · 已有 ${board.counts[f]} 队` : ''}`;
-        [side(0), board.notice, side(1)].forEach((text, i) => {
-            const span = this.troopStrip.children[i];
-            if (span.textContent !== text) span.textContent = text;
-        });
+        this.troopStrip.paint(a?.tournament && !a.tournament.result && a.visibleAt && live?.chatOn() ? live.troopBoard() : null);
     }
 
     private paintBetStrip(): void {
@@ -1913,7 +1897,6 @@ class QuickBattle {
     /**
      * 🔴 [2026-11-19 主人令「和历史模式同步」] 经典战照历史模式办，晋级赛（跨时代）全放开：
      *   · 军事科技按年代门控（MilitaryTechState）：经典战只算史实年代已解锁的科技，晋级赛全开；
-     *   · 武将战略技总闸（GeneralSkillCombat）：经典战不带战略技（行军/视野类全消失），晋级赛照旧；
      *   · 🔴 [2026-11-20 主人令] 同步史实年份与季节（jumpToYear + setSeason）：
      *     还原战役当年的据点形制、奇观与科技，以及当季战术地表草木、积雪与气候。
      * 每场开战前设一次，免得上一场的判定残留。
@@ -1921,7 +1904,6 @@ class QuickBattle {
     private applyHistoricalMatchRules(classic?: ClassicBattleEntry): void {
         const on = !!classic;
         setEraTimeGateProvider(() => on);
-        setStrategicSkillsOffProvider(() => on);
         if (classic) {
             this.syncBattleTime(classic.fb.battleYear, classic.season ?? 0);
         } else {

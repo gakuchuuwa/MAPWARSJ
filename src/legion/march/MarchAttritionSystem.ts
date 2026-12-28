@@ -7,7 +7,7 @@
  *   · 途经复位：距任一己方（同 factionId）据点 ≤ RESET_RADIUS_KM 即清零（不要求驻停，静止军团也生效）；
  *   · 整跳扣减（2026-11-05 改）：免费期＝整跳间隔，陆普通 15 / 陆优势文化 60 / 海普通 30 / 海优势文化 120 秒，第 N 秒首减、此后每 N 秒一减，
  *     对当前兵力按连续跳数逐次加重（当前 15%、30%、45%……），允许归零；
- *   · 豁免：战斗中暂停扣减 / 战后休整停表 / str_13 以战养战全免；
+ *   · 豁免：战斗中暂停扣减 / 战后休整停表；
  *   · 一视同仁：不分步骑水陆——同样的时间窗，速度快者走得更远，速度优势自动转为后勤优势
  *     （骑兵得补偿；海运快捷但长途航海同样断粮）。
  *
@@ -15,7 +15,6 @@
  */
 import { GameConfig } from '../../config/GameConfig';
 import { getEuclideanDistance } from '../../core/DistanceUtils';
-import { generalHasStrategicEffect, emitFollowedGeneralStrategicMapFx } from '../../combat/GeneralSkillCombat';
 import type { Army } from '../Army';
 import { CITIES_V2 } from '../../data/cities_v2';
 import { toCulture66 } from '../../systems/CultureHierarchy';
@@ -157,13 +156,6 @@ export function tickMarchAttrition(army: Army, deltaTime: number): number {
 
     // 文化优势（2026-11-05 主人改：豁免→减半）：优势文化照常断粮，只是间隔拉长（陆 60 秒 / 海 120 秒）
     const chunkSec = getMarchAttritionChunkSec(army);
-
-    // str_13 以战养战：行军减兵全免（写法照抄 Army.updateTerrainSpeed 查 mountain_march_immunity）
-    if (generalHasStrategicEffect(army, 'march_attrition_immunity')) {
-        const pos = army.getPosition();
-        emitFollowedGeneralStrategicMapFx(army, 'march_attrition_immunity', pos.lat, pos.lng, 'pulse', { dedupeMs: 8000, dedupeKey: `${army.id}|march_attrition_immunity` });
-        return 0;
-    }
 
     // 🔴 [2026-11-05 主人定] 免费期＝整跳间隔：第 N 秒首减，之后每 N 秒一减
     //    （陆普通 15 / 陆优势 60 / 海普通 30 / 海优势 120）。

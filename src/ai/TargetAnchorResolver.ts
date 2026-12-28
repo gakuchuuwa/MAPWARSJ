@@ -73,7 +73,7 @@ export function resolveRecaptureTarget(
 }
 
 /**
- * 推进锚点 A：距军团最近的己方据点；若无 → homeCityId。
+ * 军团选目标从哪座城算起：距军团最近的己方据点；若无 → homeCityId。
  *
  * [FIX 2026-08-05] 传 roadDistances（军团所在路网城出发的道路距离表）时按**道路**距离选，
  * 不在表里的城 = 走不到 → 直接排除。原先只比直线距离，会把隔海飞地（如日本的城）

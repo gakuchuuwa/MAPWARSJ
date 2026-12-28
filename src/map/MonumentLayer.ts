@@ -43,6 +43,12 @@ export class MonumentLayer {
     /** 每个已画奇观的摆法签名（城外原尺寸 / 城内按哪一档城收小），城级或开关变了就重建 */
     private markerFit: Map<string, string> = new Map();
     private browseMonuments: MonumentData[] = [];
+
+    /** 行军解说与「查看奇观」共用同一批已建成、可见的史址。 */
+    public get visibleMonuments(): readonly Readonly<MonumentData>[] {
+        return this.map.hasLayer(this.layerGroup) ? this.browseMonuments : [];
+    }
+
     private initialized = false;
     private labelLayoutScheduled = false;
 

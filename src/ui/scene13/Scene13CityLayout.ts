@@ -8,8 +8,9 @@
  * 因此本模块用到的 Scene13WarLayer 成员不再是 private。
  */
 import type { Scene13WarLayer } from '../Scene13WarLayer';
+import { campSite } from './Scene13CampSite';
 import { PASS_VALLEY_DIRS_8, passValleyDirAngle, type DecorSprite } from './Scene13Types';
-import { TAC_MAP_HALF_H, TAC_MAP_HALF_W, TAC_TILE_W, TAC_TILE_H } from './Scene13GroundLayerGL';
+import { FORT_TIERS, TAC_MAP_HALF_H, TAC_MAP_HALF_W, TAC_TILE_W, TAC_TILE_H } from './Scene13GroundLayerGL';
 import type { Scene13GroundLayerGL } from './Scene13GroundLayerGL';
 import { measureStrategicCity, strategicCityGroundElement, strategicCityHtmlNative, type StrategicCityPiece } from './Scene13StrategicCity';
 import { TOURNAMENT_FORT_X, TOURNAMENT_FORT_Y } from './Scene13TournamentGround';
@@ -45,7 +46,8 @@ import { DE_BUILDING_FOOTPRINT } from '../../data/battlefield/deBuildingFootprin
 import { isWonderFounded } from '../../data/wonderFoundedYears';
 import { resolveStockadeFenceKey, stockadeFenceCtx } from '../../data/stockadeWallStyleLookup';
 import { destrFamilyOf } from '../../data/buildingDestructionAssets';
-import { resolveTacticalWallSetup, passRingHalfExtents, buildRingWallAndGate, STOCKADE_FENCE_SETS, type StockadeFenceKey } from '../../systems/cityWallShared';
+import { resolveTacticalWallSetup, buildRingWallAndGate, STOCKADE_FENCE_SETS, type StockadeFenceKey } from '../../systems/cityWallShared';
+import { isMobeiStyle } from '../../systems/TerritorySystem';
 import { isMountainPass, EXCLUDED_PASS_IDS } from '../../systems/passMountainDecision';
 
 const TREE_FILTER_RE = /^(?!PLANT|UNDERBRUSH|ROCK|FORAGE|FALLEN_LEAVES|FELLED|STUMP|FLOWER|GRASS|WEED|SHRUB|BUSH_GREEN).*(TREE|PINE|OAK|BAMBOO|PALM|BIRCH|CYPRESS|MAPLE|WILLOW|OLIVE|BAOBAB|BRAZILWOOD|JUNGLE|RAINFOREST|ACACIA|MANGROVE|BLOSSOM|GINKGO|EUCALYPTUS|MONKEY_PUZZLE|SPRUCE)/i;
@@ -63,6 +65,19 @@ function fetchBuildingMeta(dir: string): Promise<any> {
         buildingMetaCache.set(dir, p);
     }
     return p;
+}
+
+/** 护城河两岸：离墙线到河外岸，除河宽外再加这几格（内岸约 1.85，外岸起伏约 1.05） */
+export const MOAT_BANKS = 2.9;
+/** 护城河宽几格，没有＝0：大城 3、中城 2、小城 1；毡帐营地、25 公里内没有水源的城不挖 */
+export function moatCells(this: Scene13WarLayer): number {
+    const w = this.defenderCityType === 'big_city' ? 3 : this.defenderCityType === 'medium_city' ? 2 : this.defenderCityType === 'small_city' ? 1 : 0;
+    return this.buildingStyleFor(1) !== 'YURT' && this.environmentPlan?.waterKind !== 'none' ? w : 0;
+}
+
+/** 险要是三圈台地要塞；漠北的险要是毡帐大营，只有一圈木栅，不筑台地 */
+export function passHasTerraces(this: Scene13WarLayer): boolean {
+    return this.defenderCityType === 'pass' && !isMobeiStyle(this.defenderCityRecord()?.buildingStyle);
 }
 
 export function buildDeCity(this: Scene13WarLayer): void {
@@ -83,7 +98,7 @@ export function buildDeCity(this: Scene13WarLayer): void {
                 buildingStyle: this.tournament!.cultures[side] || forts.buildingStyle,
                 latitude: this.centerLat!,
                 longitude: this.centerLng!,
-            }, { passOuterPalisade: true }),
+            }, { tournamentFort: true }),
         }));
         if (!fortSpecs.some((s) => s.html)) return;
         const gen = this.assetGen;
@@ -146,7 +161,8 @@ export function buildDeCity(this: Scene13WarLayer): void {
     const release = () => { if (released) return; released = true; if (gen === this.assetGen) this.pending--; };
     window.setTimeout(release, 8000);
     if (this.deCityGround) { this.deCityGround.remove(); this.deCityGround = null; }
-    if (this.defenderCityType !== 'stockade') {
+    // 城寨脚下就是山顶泥地；险要坐在三层台地上，平铺的地面图贴不上去，改为逐栋垫地（drawCityPlazas）
+    if (this.defenderCityType !== 'stockade' && !passHasTerraces.call(this)) {
         this.deCityGround = strategicCityGroundElement(c, this.defenderCityType);
     }
     this.deCityPiecesReady = measureStrategicCity(c).then(async (pieces) => {
@@ -169,8 +185,7 @@ export function buildDeCity(this: Scene13WarLayer): void {
             this.decorSprites.push(sprite);
             if (p.kind === 'building') {
                 if (p.aux) (sprite as any).isAux = true;
-                // 临街市镇补建的民居仅参与画面摆放，射击和胜负仍由原有建筑负责。
-                if (p.decorOnly || (p.aux && this.defenderCityType === 'small_city' && p.dir.endsWith('_HOUSE_AGE2'))) return;
+                if (p.decorOnly) return;   // 没驻弓手的那一半房屋：不射箭，也打不坏（见 siegeGarrison）
                 this.trackCityBuilding(sprite);
                 return;
             }
@@ -305,6 +320,8 @@ export function placeExteriorCityWonders(
 
     for (const { asset: dir, lat, lng } of outside) {
         const asset = 'BUILDING:' + dir;
+        // 布局已把这座地标建在城里，城外不再立第二座
+        if (this.deCity?.html.includes(`/SUCAI_BUILDING/${dir}/`)) continue;
         // 底图只有一小段地理范围，已知经纬度只用于优先选择正确的方位。
         const cityLat = city?.latitude ?? city?.lat, cityLng = city?.longitude ?? city?.lng;
         const east = typeof lng === 'number' && typeof cityLng === 'number' ? (lng - cityLng) * Math.cos((cityLat ?? 0) * Math.PI / 180) : 0;
@@ -331,7 +348,7 @@ export function placeExteriorCityWonders(
         const plot = plots.find(({ gx, gy }) => {
             if (footprints.some((p) => (p.sprite.asset !== asset || protectedSprites.has(p.sprite)) && Math.abs(p.gx - gx) < p.hx + hx + 1 && Math.abs(p.gy - gy) < p.hy + hy + 1)) return false;
             const { x, y } = gl.cellToScreen(gx, gy, width, height);
-            if (this.spawns.some((sp) => Math.hypot(sp.x - x, (sp.y - y) * 1.6) < 260 + Math.max(w, h) * 36)) return false;
+            if (this.keepClear.some((sp) => Math.hypot(sp.x - x, (sp.y - y) * 1.6) < 260 + Math.max(w, h) * 36)) return false;
             let wet = 0, total = 0, low = Infinity, high = -Infinity;
             for (let j = Math.floor(gy - hy); j <= Math.floor(gy + hy); j++) {
                 for (let i = Math.floor(gx - hx); i <= Math.floor(gx + hx); i++) {
@@ -375,13 +392,11 @@ export function placeExteriorCityWonders(
  * 🔴 [2026-12-07 主人令「营地的城门和四角有势力旗帜，请给大城，中城，小城，城寨的城门和四角也添加势力旗帜」]
  * 守方城池插势力旗（与营旗同一画法 LegionFlagDrawer.drawCampFlag）：
  *   · 每座城门两侧门塔各一面（沿门线 ±0.24×门宽，与碰撞体同一坡向）；
- *   · 城墙圈屏幕上最左、最右、最上、最下四段墙各一面（等轴菱形 / 矩形墙圈的四个角）。
+ *   · 城墙圈屏幕上最左、最右、最上、最下四段墙各一面（等轴菱形的四个角）。
  * 旗高取素材锚点以上的高度（≈墙 / 塔顶）。旗挂在 flagHost 上，那段墙 / 门塌了旗就不画。
- * 险要（山关）与毡帐城不插。
+ * 险要三圈墙的门都插，与晋级赛要塞一样。
  */
 function addDeCityFlags(this: Scene13WarLayer, pieces: StrategicCityPiece[], metas: Array<any>, origin = this.deCityCenter, side: 0 | 1 = 1): void {
-    const t = this.defenderCityType;
-    if (!this.tournament && t !== 'big_city' && t !== 'medium_city' && t !== 'small_city' && t !== 'stockade') return;
     const flagAsset = side === 0 ? 'BUILDING:SCEN_FLAG_S' : 'BUILDING:SCEN_FLAG_D';
     this.ensureNatureAsset(flagAsset);
     // 刚 push 进去的墙 / 门精灵与 pieces 一一对应：按 asset+坐标找回
@@ -468,31 +483,27 @@ export function applyDeCityToGround(this: Scene13WarLayer) {
     // 🔴 [2026-10-12 主人令「PASS与城寨分别支持专属的多层阶梯高台与多样化随机起伏小山包」]
     // 🔴 [2026-10-12 主人令「设计中城护城河，比大城窄一点，2 格就行；小城 1 格；城寨不用」] 河宽按城型：大城 3 / 中城 2 / 小城 1 / 其余不挖；
     //    毡帐营地（蒙古包那套，不是按格摆放的墙圈）跳过，免得河开错位置。
-    const moatW = this.defenderCityType === 'big_city' ? 3 : this.defenderCityType === 'medium_city' ? 2 : this.defenderCityType === 'small_city' ? 1 : 0;
+    const moatW = moatCells.call(this);
     // 🔴 [2026-10-13 主人令「护城河按史实区分，没有水的城不要挖」] 护城河要有水源：城郊 25km 内没有河 / 湖 / 海（waterKind === 'none'，
     //    即内陆干旱区的城）不挖——历史上这类城要么是干壕、要么根本无壕，凭空挖一圈水不符合地理。
-    const moatOn = moatW > 0 && this.buildingStyleFor(1) !== 'YURT' && this.environmentPlan?.waterKind !== 'none';
+    const moatOn = moatW > 0;
     const passRoadDir = this.defenderPassRoadDir ?? PASS_VALLEY_DIRS_8[(hash >>> 0) % PASS_VALLEY_DIRS_8.length];
+    const ringLm = Math.max(0, (rx - 200) / (TAC_TILE_W / 2));   // 外圈城墙的边长（格）
+    // 险要沿用晋级赛的两层内台，最外层台地伸到本关外栅外半格。漠北毡帐营只铺最外层。
+    const passTiers = this.defenderCityType !== 'pass' ? null
+        : [...(passHasTerraces.call(this) ? FORT_TIERS.slice(0, -1) : []), [ringLm / 2 + 0.5, 3] as const];
     if (this.defenderCityType === 'pass') {
-        // 🔴 [2026-10-20 主人令「东方险要改矩形」] 矩形/镜像矩形：台地边界按对应双圈算（旧方形不传，走原算法一个像素不动）
-        // 🔴 [2026-11-04 主人令「你把险要改为二层了？我以前的险要是三层」]
         // 🔴 [2026-12-08 主人令「该改就改」] 关隘就卡在要道上：有战略陆路时山谷对准道路（passValleyAxisFromRoads），只有没有路的关隘才按 8 朝向随机（GroundSetup 在城池落地前写入 defenderPassRoadDir）
-        gl.flattenPassTerraces(cx, cy, W, H, `${seedStr}_${passRoadDir}`, this.wallGates, this.defBuildings,
-            this.defenderPassShape && this.defenderPassShape !== 'square'
-                ? passRingHalfExtents(this.defenderPassShape)
-                : undefined,
-            this.defenderPassTerrain ?? 'mound',
-            passRoadDir);
+        gl.flattenPassTerraces(cx, cy, W, H, `${seedStr}_${passRoadDir}`, passTiers!, passRoadDir);
     } else if (this.defenderCityType === 'stockade') {
         // 专用高程已包含平顶岩台与绝壁，城寨照既有形制落地即可。
         if (!preservesStockadeTerrain) gl.flattenStockadeTerraces(cx, cy, W, H, seedStr, this.wallGates);
     } else {
         // 普通城市保持原有的整体地基整平
-        const ringL = Math.max(0, (rx - 200) / (TAC_TILE_W / 2));
-        let flatCells = ringL > 0 ? ringL / 2 + 0.5 : rCells;
+        let flatCells = ringLm > 0 ? ringLm / 2 + 0.5 : rCells;
         // 🔴 [2026-10-12 主人令「给大城的外围加一圈护城河」] 河在墙外 1.5~4.5 格，整平范围要盖住它（含不规则水湾外扩），河面才和城池地基同高
-        if (this.defenderCityType === 'big_city' && ringL > 0) flatCells = Math.max(flatCells, ringL / 2 + 6.5);
-        else if (moatOn && ringL > 0) flatCells = Math.max(flatCells, ringL / 2 + 1.85 + moatW + 2.8);   // 中城、小城：盖住不规则河岸与水湾外沿
+        if (this.defenderCityType === 'big_city' && ringLm > 0) flatCells = Math.max(flatCells, ringLm / 2 + 6.5);
+        else if (moatOn && ringLm > 0) flatCells = Math.max(flatCells, ringLm / 2 + 1.85 + moatW + 2.8);   // 中城、小城：盖住不规则河岸与水湾外沿
         if (this.defenderCityType === 'big_city') {
             gl.flattenBigCityTerrain(cx, cy, W, H, seedStr, flatCells);
         } else if (this.defenderCityType === 'medium_city' || this.defenderCityType === 'small_city') {
@@ -501,10 +512,14 @@ export function applyDeCityToGround(this: Scene13WarLayer) {
             gl.flattenFoundation(cx, cy, W, H, flatCells, level);
         }
     }
-    for (let py = -ry; py <= ry; py += 24) {
-        for (let px = -rx; px <= rx; px += 48) {
-            if ((px * px) / (rx * rx) + (py * py) / (ry * ry) > 1) continue;
-            gl.carveFoundation(cx + px, cy + py, W, H, 2, preservesStockadeTerrain ? 0 : undefined);
+    /** 城区：外圈城墙往外 1.5 格以内 */
+    const inCity = (x: number, y: number): boolean => {
+        if (ringLm <= 0) return ((x - cx) ** 2) / (rx * rx) + ((y - cy) ** 2) / (ry * ry) <= 1;
+        return Math.abs(x - cx) / TAC_TILE_W + Math.abs(y - cy - TAC_TILE_H / 2) / TAC_TILE_H <= ringLm / 2 + 1.5;
+    };
+    for (let py = -ry; py <= ry; py += TAC_TILE_H) {
+        for (let px = -rx; px <= rx; px += TAC_TILE_W) {
+            if (inCity(cx + px, cy + py)) gl.carveFoundation(cx + px, cy + py, W, H, 2, preservesStockadeTerrain ? 0 : undefined);
         }
     }
     // 🔴 [2026-10-12 主人令「给大城的外围加一圈护城河」＋ 答复：3 格宽、四个门前各留一座桥、只加战术地图]
@@ -512,18 +527,17 @@ export function applyDeCityToGround(this: Scene13WarLayer) {
     //    1) 消除左右尖角：等轴投影 2:1（96×48）下，墙圈左右两角夹角仅 53.13°，旧版在 (ci,cj) 格空间算 L4 会沿水平角平分线外突成 `<`、`>` 尖刺；
     //       现改为在屏幕像素空间直接向墙圈菱形线段 A=(0, half·TH)→B=(half·TW, 0) 投影求欧氏距离，左右角天然呈屏幕正圆弧包绕角楼，彻底消除尖刺。
     //    2) 多样化不规则河道：按每座城 seedStr 确定性生成不同频率/相位的内外岸独立起伏波、四段河面宽窄偏置、1~3 处天然宽阔水湾，以及门桥两侧圆弧收头。
-    const ringLm = Math.max(0, (rx - 200) / (TAC_TILE_W / 2));
     const defCityRecEarly: any = this.defenderCityRecord();
     const deStyleEarly = this.buildingStyleFor(1);
     const cultStyleEarly = String(defCityRecEarly?.buildingStyle ?? this.environmentPlan?.buildingStyle ?? this.sideCulture?.[1] ?? this.sideCulture?.[0] ?? '');
-    const atkSpawnsEarly = this.spawns.filter((s) => s.f === 0);
+    const atkSpawnsEarly = this.attackSpots();
     const atkCenEarly = atkSpawnsEarly.length > 0
         ? {
             x: atkSpawnsEarly.reduce((sum, s) => sum + s.x, 0) / atkSpawnsEarly.length,
             y: atkSpawnsEarly.reduce((sum, s) => sum + s.y, 0) / atkSpawnsEarly.length,
         }
         : null;
-    const primaryGates = selectPrimaryOuterGates(this.wallGates, cx, cy, this.defenderCityType ?? '', atkCenEarly);
+    const primaryGates = selectPrimaryOuterGates(this.wallGates, cx, cy);
     if (moatOn && ringLm > 0) {
         for (const gt of primaryGates) {
             gt.bridgeProfile = resolveMoatBridgeProfile({
@@ -720,22 +734,24 @@ export function applyDeCityToGround(this: Scene13WarLayer) {
         hash,
         cx,
         cy,
-        atkCen: atkCenEarly,
+        atkSpots: this.siegeLanes.length ? this.siegeLanes.map((l) => l.from) : atkCenEarly ? [atkCenEarly] : [],
         gl,
         inMoat,
         W,
         H,
     });
     let activeRoadCurves: RoadCurve[] = trunkRoadCurves;
-    const inCity = (x: number, y: number) => ((x - cx) ** 2) / (rx * rx) + ((y - cy) ** 2) / (ry * ry) <= 1;
     const inGateRoad = (x: number, y: number): boolean => isPointOnRoadNetwork(activeRoadCurves, x, y, 38);
     const cityCell = gl.screenToCell(cx, cy, W, H);
     const baseFlatCells = ringLm > 0 ? ringLm / 2 + (this.defenderCityType === 'big_city' ? 9.5 : 7.5) : rCells + 5.5;
     const minHillDistCells = this.defenderCityType === 'pass'
-        ? (ringLm > 0 ? ringLm / 2 + 3.2 : baseFlatCells)
+        ? (ringLm > 0 ? ringLm / 2 + 6 : baseFlatCells)   // 含山脚仰攻坡
         : this.defenderCityType === 'stockade'
             ? baseFlatCells + 3.0
             : baseFlatCells;
+    /** 交战圈外沿：城外 14 格以内算近郊 */
+    const nearFieldCells = Math.max(36, minHillDistCells + 14);
+    const passFlankCells = Math.max(12.5, ringLm / 2 + 2);   // 关隘两翼从这里起才算山地
     // 🔴 [2026-10-21 主人令「请全部和DE保持一致」]
     //    DE 的树就长在 DE 地形上——`13 Palm Desert` 的棕榈林、`110 Birch` 的桦林本来就有长在平地上的
     //    （Arabia 沙漠主题就是沙地平地上成片棕榈）；不再按「树只能长在山上」把 DE 的平地林整片删掉，
@@ -867,7 +883,7 @@ export function applyDeCityToGround(this: Scene13WarLayer) {
     ): boolean => {
         if (inCity(x, y) || inGateRoad(x, y)) return false;
         if (gl.isWaterAt(x, y, W, H) || (inMoat && inMoat(x, y))) return false;
-        for (const sp of this.spawns) {
+        for (const sp of this.keepClear) {
             if (Math.hypot(x - sp.x, (y - sp.y) * 1.5) < 320) return false;
         }
         this.ensureNatureAsset(asset);
@@ -898,7 +914,7 @@ export function applyDeCityToGround(this: Scene13WarLayer) {
     //    （沙漠图上就是「沙丘上一片棕榈密林」）。树木位置一律以 DE 烘焙图为准（见上方对象过滤）。
 
     // ── 2. 【DE 三层微景观体系（Arabia.rms SOLID_OBJECT + AESTHETIC_GROUPED/FLAT + AESTHETIC_SCATTER）】 ──
-    // 采集核心交战视野圈（半径 minHillDistCells+1.5 ~ 38 格）及外围的干燥陆地候选点，并按确定性随机洗牌
+    // 采集近郊（minHillDistCells+1.2 ~ nearFieldCells）及外围的干燥陆地候选点，并按确定性随机洗牌
     const highSpots: Array<{ gx: number; gy: number; x: number; y: number; elev: number; dist: number }> = [];
     const midSlopeSpots: Array<{ gx: number; gy: number; x: number; y: number; elev: number; dist: number }> = [];
     const midRingPlainSpots: Array<{ gx: number; gy: number; x: number; y: number; elev: number; dist: number }> = [];
@@ -915,11 +931,11 @@ export function applyDeCityToGround(this: Scene13WarLayer) {
             const item = { gx, gy, x: pt.x, y: pt.y, elev, dist: distCells };
             const passAng = passValleyDirAngle(passRoadDir);
             const passCrossV = Math.abs(-(gx - cGx) * Math.sin(passAng) + (gy - cGy) * Math.cos(passAng));
-            if (elev >= 1.8 && (!isPassType || passCrossV >= 12.5)) {
+            if (elev >= 1.8 && (!isPassType || passCrossV >= passFlankCells)) {
                 highSpots.push(item);
             } else if (elev >= 0.7 && elev < 1.8) {
                 midSlopeSpots.push(item);
-            } else if (distCells <= 36) {
+            } else if (distCells <= nearFieldCells) {
                 midRingPlainSpots.push(item);
             } else {
                 outerPlainSpots.push(item);
@@ -1058,7 +1074,7 @@ export function applyDeCityToGround(this: Scene13WarLayer) {
     let minesPlaced = 0;
     for (const ms of mineCandidates) {
         if (minesPlaced >= 2) break;
-        if (ms.dist >= minHillDistCells + 3 && ms.dist <= 36) {
+        if (ms.dist >= minHillDistCells + 3 && ms.dist <= nearFieldCells) {
             if (placedRocks.some((p) => Math.hypot(p.x - ms.x, (p.y - ms.y) * 1.5) < 480)) continue;
             if (pushSafeDecor('MINE_STONE', ms.x, ms.y, 0.96 + mRnd() * 0.12, Math.floor(mRnd() * 7), mRnd() < 0.5)) {
                 placedRocks.push({ x: ms.x, y: ms.y });
@@ -1071,7 +1087,7 @@ export function applyDeCityToGround(this: Scene13WarLayer) {
     let berriesPlaced = 0;
     for (const bc of shuffledMidPlain) {
         if (berriesPlaced >= 2) break;
-        if (bc.dist < minHillDistCells + 3 || bc.dist > 30) continue;
+        if (bc.dist < minHillDistCells + 3 || bc.dist > nearFieldCells - 4) continue;
         const berryOffsets = [[0, 0], [24, -9], [-20, 11], [14, 15], [-12, -12]];
         let anyPlaced = false;
         for (const [bx, by] of berryOffsets) {
@@ -1105,7 +1121,6 @@ export function applyDeCityToGround(this: Scene13WarLayer) {
     const defCityForInterior: any = this.defenderCityRecord();
     const interiorBldStyle = defCityForInterior?.buildingStyle ?? this.environmentPlan?.buildingStyle;
     const isYurtOrNomadCity = this.buildingStyleFor(1) === 'YURT' || interiorBldStyle === 'MONGOL' || interiorBldStyle === 'MOBEI_MONGOL' || interiorBldStyle === 'YURT';
-    const isWallLessYurtCamp = this.buildingStyleFor(1) === 'YURT' || interiorBldStyle === 'MOBEI_MONGOL' || interiorBldStyle === 'YURT';
     if (this.defenderCityType === 'big_city' || this.defenderCityType === 'medium_city' || this.defenderCityType === 'small_city' || this.defenderCityType === 'stockade' || this.defenderCityType === 'pass') {
         const TW = 96, TH = 48;
         const isoToWorld = (ci: number, cj: number): { x: number; y: number } => {
@@ -1119,130 +1134,46 @@ export function applyDeCityToGround(this: Scene13WarLayer) {
             const v = (wy - cy) / (TH * 0.5);
             return { ci: (v + u) * 0.5, cj: (v - u) * 0.5 };
         };
-        // 提取已落位城内建筑与城墙的精确等轴网格包围盒，确保城内树木与装饰物绝不压占或紧贴任何建筑
-        const interiorBldBoxes: Array<{ ti: number; tj: number; halfS: number; isWall: boolean }> = [];
+        // 城内建筑按占地、城墙按一格算避让盒，摆设一律不压
+        const interiorBldBoxes: Array<{ ti: number; tj: number; hi: number; hj: number }> = [];
         for (const sp of this.decorSprites) {
-            if (!sp.asset.startsWith('BUILDING:') || sp.asset.startsWith('BUILDING:SCEN_FLAG') || sp.asset === 'BUILDING:RUGS') continue;
-            const { ci: bti, cj: btj } = worldToIso(sp.x, sp.y);
-            const isWallPiece = /WALL|PALISADE|FENCE|GATE/.test(sp.asset);
-            const halfS = isWallPiece
-                ? 0.55
-                : /CASTLE|TOWN_CENTER|MARKET|UNIVERSITY|WONDER/.test(sp.asset)
-                    ? 2.0
-                    : /MONASTERY|SIEGE_WORKSHOP|BARRACKS|ARCHERY_RANGE|STABLE|BLACKSMITH/.test(sp.asset)
-                        ? 1.5
-                        : 1.0;
-            interiorBldBoxes.push({ ti: bti, tj: btj, halfS, isWall: isWallPiece });
+            if (!sp.asset.startsWith('BUILDING:') || sp.asset.startsWith('BUILDING:SCEN_FLAG')) continue;
+            const { ci: ti, cj: tj } = worldToIso(sp.x, sp.y);
+            if (/WALL|PALISADE|FENCE|GATE/.test(sp.asset)) { interiorBldBoxes.push({ ti, tj, hi: 0.55, hj: 0.55 }); continue; }
+            const [w, h] = DE_BUILDING_FOOTPRINT[sp.asset.slice(9)] ?? [2, 2];
+            interiorBldBoxes.push({ ti, tj, hi: w / 2, hj: h / 2 });
         }
 
         const placedInteriorPts: Array<{ x: number; y: number }> = [];
-        const MIN_INTERIOR_DECOR_DIST = 92; // 城内装饰物之间的最小等轴间距（严禁挨着或重叠）
-        const pushInteriorDecor = (asset: string, ci: number, cj: number, scale: number, z = 0, ignoreWalls = false): boolean => {
-            const padBld = 0.32;
-            const padWall = 0.25;
-            for (const b of interiorBldBoxes) {
-                if (b.isWall && ignoreWalls) continue;
-                const lim = b.halfS + (b.isWall ? padWall : padBld);
-                if (Math.abs(ci - b.ti) < lim && Math.abs(cj - b.tj) < lim) return false;
-            }
-            const pt = isoToWorld(ci, cj);
-            for (const p of placedInteriorPts) {
-                if (Math.hypot(pt.x - p.x, (pt.y - p.y) * 1.5) < MIN_INTERIOR_DECOR_DIST) return false;
-            }
-            placedInteriorPts.push({ x: pt.x, y: pt.y });
-            const lift = gl.elevationLiftAt(pt.x, pt.y, W, H);
+        const MIN_INTERIOR_DECOR_DIST = 92; // 随机补的摆设之间的最小等轴间距（严禁挨着或重叠）
+        const pushInterior = (asset: string, x: number, y: number, scale: number, z = 0, flip = mRnd() < 0.5): void => {
+            placedInteriorPts.push({ x, y });
             this.ensureNatureAsset(asset);
             const sp: DecorSprite = {
-                asset,
-                frame: Math.floor(mRnd() * 100),
-                x: pt.x,
-                y: pt.y,
-                flip: mRnd() < 0.5,
-                layer: 'world',
-                z,
-                lift,
-                scale,
-                obstruction: undefined,
-                obstructionContactSec: 0,
-                obstructionTouched: false,
-                obstructionDisabled: true,
+                asset, frame: Math.floor(mRnd() * 100), x, y, flip, layer: 'world', z, scale,
+                lift: gl.elevationLiftAt(x, y, W, H),
+                obstruction: undefined, obstructionContactSec: 0, obstructionTouched: false, obstructionDisabled: true,
             };
             (sp as any).cityInterior = true;
             this.decorSprites.push(sp);
+        };
+        /** 随机补的摆设：不压建筑，互相隔开 */
+        const pushInteriorDecor = (asset: string, ci: number, cj: number, scale: number, z = 0): boolean => {
+            if (interiorBldBoxes.some((b) => Math.abs(ci - b.ti) < b.hi + 0.32 && Math.abs(cj - b.tj) < b.hj + 0.32)) return false;
+            const { x, y } = isoToWorld(ci, cj);
+            if (placedInteriorPts.some((p) => Math.hypot(x - p.x, (y - p.y) * 1.5) < MIN_INTERIOR_DECOR_DIST)) return false;
+            pushInterior(asset, x, y, scale, z);
             return true;
         };
-        // ── 随机辅助：基于本城 mRnd 确定性洗牌（保证同一座城布局稳定不闪烁，但不同城池独一无二） ──
-        const shuffleWithMSeed = <T>(arr: readonly T[]): T[] => {
-            const list = [...arr];
-            for (let i = list.length - 1; i > 0; i--) {
-                const j = Math.floor(mRnd() * (i + 1));
-                const tmp = list[i];
-                list[i] = list[j];
-                list[j] = tmp;
-            }
-            return list;
-        };
-
-        // 1) 四座城门内侧迎宾立柱火把（无墙毡帐营地跳过）
-        if (!isWallLessYurtCamp) {
-            const baseGateTorchCoords: ReadonlyArray<readonly [number, number]> = this.defenderCityType === 'big_city'
-                ? [[-2.0, -9.2], [9.8, -1.0], [3.0, 10.2], [-8.8, 2.0]]
-                : this.defenderCityType === 'medium_city'
-                    ? [[-2.0, -8.2], [8.8, -1.0], [3.0, 9.2], [-7.8, 2.0]]
-                    : this.defenderCityType === 'small_city'
-                        ? [[-2.0, -7.2], [7.8, -1.0], [3.0, 8.2], [-6.8, 2.0]]
-                        : this.defenderCityType === 'stockade'
-                            ? [[-2.0, -6.2], [6.8, -1.0], [3.0, 7.2], [-5.8, 2.0]]
-                            : [
-                                // 险要外围 8 座城门迎宾火把（每段外墙两门）
-                                [-11.2, 6.5], [-11.2, -5.5],
-                                [-5.5, -11.2], [6.5, -11.2],
-                                [12.2, -5.5], [12.2, 6.5],
-                                [6.5, 12.2], [-5.5, 12.2],
-                            ];
-            for (const [ti, tj] of baseGateTorchCoords) {
-                const tAsset = mRnd() < 0.5 ? 'BATTLEFIELD:TORCH_A' : 'BATTLEFIELD:TORCH_B';
-                const ji = (mRnd() - 0.5) * 0.22;
-                const jj = (mRnd() - 0.5) * 0.22;
-                pushInteriorDecor(tAsset, ti + ji, tj + jj, 0.88 + mRnd() * 0.08, 0, true);
-            }
-        }
-
-        // 1b) 大城 / 中城：四座城门跨护城河桥头外侧迎宾火把与仪仗（东方/非欧洲城池门口律用立柱火把，不放西方木框竖旗）
-        if (!isWallLessYurtCamp && (this.defenderCityType === 'big_city' || this.defenderCityType === 'medium_city')) {
-            const deStyleForInterior = this.buildingStyleFor(1);
-            const isWesternGateStyle = deStyleForInterior === 'WEST'
-                || deStyleForInterior === 'EAST'
-                || deStyleForInterior === 'SLAV'
-                || deStyleForInterior === 'MEDI'
-                || deStyleForInterior === 'GREEK'
-                || deStyleForInterior === 'THRACIAN';
-            const interiorGateSideAsset = !isWesternGateStyle
-                ? 'BATTLEFIELD:TORCH_B'
-                : (deStyleForInterior === 'GREEK' || deStyleForInterior === 'THRACIAN')
-                    ? 'BUILDING:SCEN_FLAG_MACEDONIAN'
-                    : (deStyleForInterior === 'SLAV' || deStyleForInterior === 'MEDI')
-                        ? 'BUILDING:SCEN_FLAG_D'
-                        : 'BUILDING:SCEN_FLAG_E';
-            const outerBridgeTorchAndFlags: ReadonlyArray<readonly [number, number, string, number]> = this.defenderCityType === 'big_city'
-                ? [
-                    [-12.8, -1.6, interiorGateSideAsset, 0.86],
-                    [-12.8, 2.6, 'BATTLEFIELD:TORCH_A', 0.88],
-                    [13.8, -1.6, 'BATTLEFIELD:TORCH_B', 0.88],
-                    [13.8, 2.6, interiorGateSideAsset, 0.86],
-                    [-1.6, -12.8, 'BATTLEFIELD:TORCH_A', 0.88],
-                    [2.6, -12.8, interiorGateSideAsset, 0.86],
-                    [-1.6, 13.8, interiorGateSideAsset, 0.86],
-                    [2.6, 13.8, 'BATTLEFIELD:TORCH_B', 0.88],
-                ]
-                : [
-                    [-11.8, -1.6, interiorGateSideAsset, 0.84],
-                    [12.8, 2.6, interiorGateSideAsset, 0.84],
-                    [2.6, -11.8, 'BATTLEFIELD:TORCH_A', 0.86],
-                    [-1.6, 12.8, 'BATTLEFIELD:TORCH_B', 0.86],
-                ];
-            for (const [bi, bj, bAsset, bScale] of outerBridgeTorchAndFlags) {
-                pushInteriorDecor(bAsset, bi + (mRnd() - 0.5) * 0.16, bj + (mRnd() - 0.5) * 0.16, bScale, 0, true);
+        // 1) 每座外城门：门里两侧各一支火把；有护城河的城，桥头外侧再立一对
+        for (const gt of primaryGates) {
+            const torch = (out: number, side: number): void => {
+                pushInterior(mRnd() < 0.5 ? 'BATTLEFIELD:TORCH_A' : 'BATTLEFIELD:TORCH_B',
+                    gt.x + gt.stepX * out - gt.stepY * 2 * side, gt.y + gt.stepY * out + gt.stepX / 2 * side, 0.88 + mRnd() * 0.08);
+            };
+            for (const side of [-2.4, 2.4]) {
+                torch(-1.7, side);
+                if (gt.bridgeProfile) torch(gt.bridgeProfile.bridgeDOut + 1.2, side * 0.9);
             }
         }
 
@@ -1376,11 +1307,9 @@ export function applyDeCityToGround(this: Scene13WarLayer) {
         const zoneId: EnvZone = envZoneAt(siteLat, siteLng);
         const zoneMainTrees = ZONE_PLANTS[zoneId].main.map(([t]) => t);
         const rawCandidateTrees = [leadPick, ...vegProfile.trees, ...zoneMainTrees];
-        const cityTreePool: string[] = [];
-        rawCandidateTrees.forEach((rawT, idx) => {
-            if (!rawT) return;
-            // 经过植物总表 plantRegionalizeTree 校验：合本环境区的文化树种保留，不合的自动换成本区主树种
-            let regTree = plantRegionalizeTree(siteLat, siteLng, rawT, ((idx * 0.27 + mRnd() * 0.19) % 1));
+        /** 经过植物总表 plantRegionalizeTree 校验：合本环境区的文化树种保留，不合的自动换成本区主树种，再换当季样子 */
+        const localCityTree = (rawT: string, roll: number): string => {
+            let regTree = plantRegionalizeTree(siteLat, siteLng, rawT, roll);
             // 沙地/戈壁护栏：与战术模式 TreeAssignment.guardSandTree 保持一致
             if (isSandOrGobiTile && !/^(PALM|ACACIA|DRAGON_TREE|CACTUS|BUSH_TREE_A|BUSH_TREE_B|DEAD_TREE)$/.test(regTree)) {
                 regTree = isGobiTile || siteLat >= 36.0 ? 'BUSH_TREE_A' : 'PALM';
@@ -1388,12 +1317,22 @@ export function applyDeCityToGround(this: Scene13WarLayer) {
             if (regTree === 'DEAD_TREE') {
                 regTree = siteLat >= 35.0 ? 'BUSH_TREE_A' : 'PALM';
             }
-            const seasonalTree = seasonalDeTree(regTree, calSeason, isSnow);
+            return seasonalDeTree(regTree, calSeason, isSnow);
+        };
+        const cityTreePool: string[] = [];
+        rawCandidateTrees.forEach((rawT, idx) => {
+            if (!rawT) return;
+            const seasonalTree = localCityTree(rawT, (idx * 0.27 + mRnd() * 0.19) % 1);
             if (!cityTreePool.includes(seasonalTree)) {
                 cityTreePool.push(seasonalTree);
             }
         });
-        const courtyardTreeAsset = cityTreePool[0] ?? seasonalDeTree(plantTreeAt(siteLat, siteLng, mRnd()), calSeason, isSnow);
+        if (cityTreePool.length === 0) cityTreePool.push(seasonalDeTree(plantTreeAt(siteLat, siteLng, mRnd()), calSeason, isSnow));
+        const cartStyle = this.buildingStyleFor(1) ?? '';
+        const supplyCart = `TRADE:TRADE_CART_${/^(ANDE|MESO)$/.test(cartStyle) ? 'MESO'
+            : /^(ORIE|PERSIAN)$/.test(cartStyle) ? 'ORIE'
+                : /^(WEST|EAST|CEAS|SLAV|MEDI|GREEK|THRACIAN)$/.test(cartStyle) ? 'WEST'
+                    : /^(AFRI|INDI|PURU|SEAS)$/.test(cartStyle) && styleKey !== 'TIBET' ? 'AFRI' : 'ASIA'}/move_2`;
 
         // 下层伴生灌木/竹丛/草本池：与战术地面 DecorFit 及气候严格一致
         const cityShrubPool = vegProfile.shrubs.filter((sh) => {
@@ -1424,339 +1363,73 @@ export function applyDeCityToGround(this: Scene13WarLayer) {
             * (isSnowSite ? 0.78 : 1.0);
         const totalVegMult = vegProfile.mult * envDensityFactor;
 
-        // 候选植树点：精准对齐 9 组合街区十字街道（±3.0 / 3.8）、城心城堡四角、内墙环道及街坊天井，由 pushInteriorDecor 自动避开一切建筑
-        const treeCandidateSlots: ReadonlyArray<readonly [number, number]> = this.defenderCityType === 'big_city'
-            ? [
-                // 城心四角与十字街核心绿岛
-                [-2.8, -2.8], [3.8, 3.8], [-2.8, 3.8], [3.8, -2.8],
-                [-3.0, 0.5], [3.8, 0.5], [0.5, -3.0], [0.5, 3.8],
-                // 四条井字长街行道树位
-                [-3.0, -6.2], [3.8, -6.2], [-3.0, 7.2], [3.8, 7.2],
-                [-6.2, -3.0], [-6.2, 3.8], [7.2, -3.0], [7.2, 3.8],
-                // 街尾近墙游园位（避开四门 0.5）
-                [-3.0, -8.5], [3.8, -8.5], [-3.0, 9.5], [3.8, 9.5],
-                [-8.5, -3.0], [-8.5, 3.8], [9.5, -3.0], [9.5, 3.8],
-                // 四象限街坊天井位（若该象限为 4×4 大建筑则由碰撞检测自动跳过，若为 2×2 田字院或 3×3 独院则自然落入天井）
-                [-6.5, -6.5], [7.5, 7.5], [-6.5, 7.5], [7.5, -6.5],
-                [-4.5, -4.5], [5.5, 5.5], [-4.5, 5.5], [5.5, -4.5],
-            ]
-            : this.defenderCityType === 'medium_city'
-                ? [
-                    // 城心四角与十字街核心
-                    [-2.8, -2.8], [3.7, 3.7], [-2.8, 3.7], [3.7, -2.8],
-                    [-2.9, 0.5], [3.7, 0.5], [0.5, -2.9], [0.5, 3.7],
-                    // 井字街行道树位
-                    [-2.9, -5.6], [3.7, -5.6], [-2.9, 6.6], [3.7, 6.6],
-                    [-5.6, -2.9], [-5.6, 3.7], [6.6, -2.9], [6.6, 3.7],
-                    // 街尾与街坊天井位
-                    [-2.9, -7.5], [3.7, 8.5], [-7.5, 3.7], [8.5, -2.9],
-                    [-5.5, -5.5], [6.5, 6.5], [-5.5, 6.5], [6.5, -5.5],
-                    [-4.2, -7.2], [5.2, 8.2], [-7.2, 5.2], [8.2, -4.2],
-                ]
-                : this.defenderCityType === 'small_city'
-                    ? [
-                        [-2.4, -2.4], [3.4, 3.4], [-2.4, 3.4], [3.4, -2.4],
-                        [-2.6, 0.5], [3.6, 0.5], [0.5, -2.6], [0.5, 3.6],
-                        [-5.4, -2.2], [6.4, 3.2], [-2.2, 6.4], [3.2, -5.4],
-                        [-5.4, 3.2], [6.4, -2.2], [-2.2, -5.4], [3.2, 6.4],
-                    ]
-                    : this.defenderCityType === 'stockade'
-                        ? [
-                            [-2.4, -2.4], [2.8, 2.8], [-2.4, 2.8], [2.8, -2.4],
-                            [-4.8, -1.8], [5.2, 1.8], [-1.8, 5.2], [1.8, -4.8],
-                            [-4.8, 2.2], [5.2, -2.2], [-2.2, -4.8], [2.2, 5.2],
-                        ]
-                        : [
-                            // 险要内城校场与夹道空隙
-                            [-2.6, -2.6], [3.6, 3.6], [-2.6, 3.6], [3.6, -2.6],
-                            [-2.8, 0.5], [3.8, 0.5], [0.5, -2.8], [0.5, 3.8],
-                        ];
-        if (treeCandidateSlots.length > 0) {
-            const baseCount = this.defenderCityType === 'big_city'
-                ? 7.5
-                : this.defenderCityType === 'medium_city'
-                    ? 5.0
-                    : this.defenderCityType === 'small_city'
-                        ? 3.0
-                        : this.defenderCityType === 'stockade'
-                            ? 2.2
-                            : 1.4;
-            const maxCap = this.defenderCityType === 'big_city'
-                ? 15
-                : this.defenderCityType === 'medium_city'
-                    ? 10
-                    : this.defenderCityType === 'small_city'
-                        ? 6
-                        : this.defenderCityType === 'stockade'
-                            ? 5
-                            : 3;
-            const minCap = (this.defenderCityType === 'big_city' || this.defenderCityType === 'medium_city') ? 1 : 0;
-            const targetTreeCount = Math.max(
-                minCap,
-                Math.min(maxCap, Math.round(baseCount * totalVegMult + (mRnd() - 0.35) * 1.2)),
+        const planData = (name: 'props' | 'spots'): string[][] =>
+            (new RegExp(`data-${name}="([^"]*)"`).exec(c.html)?.[1] ?? '').split(';').filter(Boolean).map((v) => v.split(','));
+        const pastureSeason = isSnow || calSeason === 3 ? 'WINTER' : calSeason === 0 ? 'SPRING' : calSeason === 2 ? 'AUTUMN' : 'SUMMER';
+        // 布局图纸上的摆设照原位放；树换成本地当季的树种，牧草换当季
+        let plannedTrees = 0;
+        for (const [asset, i, j, scale, flip, flat] of planData('props')) {
+            const isTree = !asset.includes(':') && asset !== 'BARRELS';
+            if (isTree) plannedTrees++;
+            const { x, y } = isoToWorld(Number(i), Number(j));
+            pushInterior(
+                isTree ? localCityTree(asset, mRnd()) : asset.replace('PASTURE_SUMMER', `PASTURE_${pastureSeason}`),
+                x, y, Number(scale), flat === '1' ? -6 : 0, (flip === '1') !== !!c.mirror,
             );
-            const shuffledTreeSlots = shuffleWithMSeed(treeCandidateSlots);
-            let placedTrees = 0;
-            for (let sIdx = 0; sIdx < shuffledTreeSlots.length && placedTrees < targetTreeCount; sIdx++) {
-                const [ti, tj] = shuffledTreeSlots[sIdx];
-                const jx = (mRnd() - 0.5) * 0.24;
-                const jy = (mRnd() - 0.5) * 0.24;
-                // 主乔木占 70%（从本城文化+环境区合法树种池按权重轮转，保证主导树种鲜明且兼具同区伴生树），下层灌木占 30%
-                const useShrub = placedTrees > 0 && mRnd() < (totalVegMult < 0.55 ? 0.50 : 0.28);
-                const treeAsset = useShrub
-                    ? cityShrubPool[placedTrees % cityShrubPool.length]
-                    : cityTreePool[placedTrees === 0 ? 0 : (Math.floor(mRnd() * Math.min(cityTreePool.length, 3)))];
-                const scale = useShrub ? (0.72 + mRnd() * 0.14) : (0.76 + mRnd() * 0.16);
-                if (pushInteriorDecor(treeAsset, ti + jx, tj + jy, scale)) {
-                    placedTrees++;
+        }
+        // 图纸留下的空地：先按本城植被疏密补树，剩下的堆市井货物
+        const freeSpots = shuffle(planData('spots')).map(([i, j]) => [Number(i), Number(j)] as const);
+        const inTown = this.defenderCityType === 'big_city' || this.defenderCityType === 'medium_city' || this.defenderCityType === 'small_city';
+        const plantAt = (ci: number, cj: number, first: boolean): boolean => {
+            const useShrub = !first && mRnd() < (totalVegMult < 0.55 ? 0.50 : 0.28);
+            return useShrub
+                ? pushInteriorDecor(cityShrubPool[Math.floor(mRnd() * cityShrubPool.length)], ci, cj, 0.72 + mRnd() * 0.14)
+                : pushInteriorDecor(cityTreePool[first ? 0 : Math.floor(mRnd() * Math.min(cityTreePool.length, 3))], ci, cj, 0.76 + mRnd() * 0.16);
+        };
+        if (inTown) {
+            const [treeBase, goodsMax] = this.defenderCityType === 'big_city' ? [22, 12] : this.defenderCityType === 'medium_city' ? [15, 9] : [10, 6];
+            const goods = Math.min(goodsMax, Math.ceil(freeSpots.length / 3));   // 房子挤的城空地少，先紧着种树
+            let treesLeft = Math.round(treeBase * totalVegMult) - plannedTrees;
+            for (let first = true; treesLeft > 0 && freeSpots.length > goods; first = false) {
+                const [ci, cj] = freeSpots.pop()!;
+                if (plantAt(ci, cj, first)) treesLeft--;
+            }
+            if (!isYurtOrNomadCity) {
+                const flowerbed = vegProfile.flowerbed && !isSnowSite && !isSandOrGobiTile ? 'FLOWERBED' : cityShrubPool[0];
+                const goodsPool = shuffle(['BARRELS', 'BARRELS', 'BARRELS', 'BUILDING:RUGS', 'BUILDING:RUGS', flowerbed, flowerbed, supplyCart, supplyCart]);
+                for (let k = 0; k < goods && freeSpots.length > 0; k++) {
+                    const [ci, cj] = freeSpots.pop()!;
+                    const asset = goodsPool[k % goodsPool.length];
+                    pushInteriorDecor(asset, ci, cj, 0.82 + mRnd() * 0.10, asset === 'FLOWERBED' || asset === 'BUILDING:RUGS' ? -6 : 0);
                 }
+            }
+        } else if (!isYurtOrNomadCity) {
+            // 城寨、险要没有街市：只在空地上零散放些木料、粮桶、辎重车和灌木，避开十字大路和台地坡面
+            const pool = shuffle(this.defenderCityType === 'stockade'
+                ? ['BARRELS', cityShrubPool[0], 'STUMP_GENERIC', 'FELLED_GENERIC', 'BATTLEFIELD:CART_BROKEN', cityShrubPool[0]]
+                : ['BARRELS', 'BARRELS', supplyCart, 'BATTLEFIELD:CART_BROKEN', cityShrubPool[0], cityTreePool[0]]);
+            const reach = ringLm / 2 - 2;
+            for (let k = 0, placed = 0; k < 120 && placed < pool.length; k++) {
+                const ci = (mRnd() * 2 - 1) * reach + 0.5, cj = (mRnd() * 2 - 1) * reach + 0.5;
+                const r = Math.max(Math.abs(ci - 0.5), Math.abs(cj - 0.5));
+                if (Math.min(Math.abs(ci - 0.5), Math.abs(cj - 0.5)) < 3) continue;
+                if (passTiers?.some(([edge]) => r > edge - 1.2 && r < edge + 1.8)) continue;
+                if (pushInteriorDecor(pool[placed], ci, cj, 0.76 + mRnd() * 0.12)) placed++;
             }
         }
-
-        // 3) 内部生活/军备/自然细节道具库（程序化随机摆放：种类、数量、点位与缩放全面多样化）
-        if (this.defenderCityType === 'stockade') {
-            // 城寨：粗犷要塞荒野风，以伐木老桩、倒木、野灌木、破车架、粮木桶、碎石为主
-            const stockadeCandidates: ReadonlyArray<readonly [number, number]> = [
-                [-6.0, 1.2],   // 西北墙根
-                [6.0, -1.2],   // 东南墙根
-                [-1.5, 6.2],   // 西南角隅
-                [1.5, -6.2],   // 东北角隅
-                [-2.2, 2.0],   // 营舍西侧空隙
-                [2.2, -2.0],   // 营舍东侧空隙
-                [-5.5, 3.2],   // 西南木栅内缘
-                [5.5, -3.2],   // 东北木栅内缘
-                [-3.2, 5.8],   // 南侧外沿近角
-                [3.2, -5.8],   // 北侧外沿近角
-                [-6.2, -1.5],  // 西北外沿
-                [6.2, 1.5],    // 东南外沿
-                [-2.0, -2.2],  // 营舍北空隙
-                [2.0, 2.2],    // 营舍南空隙
-                [-4.2, -3.6],  // 北侧寨墙内角
-                [4.2, 3.6],    // 南侧寨墙内角
-            ];
-            // 候选道具池：混入残桩、倒木、69 文化对应灌木、粮桶、碎石、破辎重车
-            const stockadeFlora = cityShrubPool[0] ?? (isAridSite ? 'GRASS_DRY' : 'SHRUB_GREEN');
-            const stockadePropsPool = [
-                'BARRELS',
-                stockadeFlora,
-                'STUMP_GENERIC',
-                'FELLED_GENERIC',
-                'BATTLEFIELD:CART_BROKEN',
-                'ROCK1',
-                'ROCK2',
-                'BARRELS',
-                cityShrubPool[1 % cityShrubPool.length] ?? stockadeFlora,
-            ];
-            const stockadeCount = 5 + Math.floor(mRnd() * 3); // 每座城寨随机 5~7 处装饰
-            const chosenSlots = shuffleWithMSeed(stockadeCandidates);
-            const shuffledPool = shuffleWithMSeed(stockadePropsPool);
-            let placedStockadeProps = 0;
-            for (let idx = 0; idx < chosenSlots.length && placedStockadeProps < stockadeCount; idx++) {
-                const [pi, pj] = chosenSlots[idx];
-                const pAsset = shuffledPool[placedStockadeProps % shuffledPool.length];
-                const ji = (mRnd() - 0.5) * 0.24;
-                const jj = (mRnd() - 0.5) * 0.24;
-                const pScale = pAsset === 'STUMP_GENERIC' ? (0.72 + mRnd() * 0.08)
-                    : pAsset === 'FELLED_GENERIC' ? (0.75 + mRnd() * 0.10)
-                    : pAsset === 'BUSH_GREEN' || pAsset === 'SHRUB_GREEN' || pAsset.startsWith('BUSH_TREE') ? (0.74 + mRnd() * 0.12)
-                    : pAsset === 'BATTLEFIELD:CART_BROKEN' ? (0.80 + mRnd() * 0.10)
-                    : pAsset.startsWith('ROCK') ? (0.68 + mRnd() * 0.12)
-                    : (0.78 + mRnd() * 0.10); // BARRELS
-                if (pushInteriorDecor(pAsset, pi + ji, pj + jj, pScale)) {
-                    placedStockadeProps++;
-                }
-            }
-        } else if (this.defenderCityType === 'pass') {
-            // 险要（关隘）：双重石构城郭、瓮城夹道防线、内城校场细节与关外两翼险石拒马
-            const deStylePass = this.buildingStyleFor(1);
-            // 🔴 旗帜严格按外观区分文化：东方(ASIA)关口用火把或『漢』字战旗 SCEN_FLAG_N，绝不放西方十字/纹章木框竖旗(D/E/S/U)
-            const passFlagAsset = deStylePass === 'ASIA'
-                ? 'BATTLEFIELD:TORCH_B'
-                : (deStylePass === 'GREEK' || deStylePass === 'THRACIAN')
-                    ? 'BUILDING:SCEN_FLAG_MACEDONIAN'
-                    : (deStylePass === 'ANDE' || deStylePass === 'MESO' || deStylePass === 'YURT')
-                        ? 'BUILDING:SCEN_FLAG_RITUAL_A'
-                        : (deStylePass === 'SLAV' || deStylePass === 'MEDI')
-                            ? 'BUILDING:SCEN_FLAG_D'
-                            : (deStylePass === 'WEST' || deStylePass === 'EAST')
-                                ? 'BUILDING:SCEN_FLAG_E'
-                                : 'BATTLEFIELD:TORCH_B';
-            const passSupplyCart = (deStylePass === 'ANDE' || deStylePass === 'MESO')
-                ? 'TRADE:TRADE_CART_MESO/move_2'
-                : (deStylePass === 'ORIE' || deStylePass === 'PERSIAN')
-                    ? 'TRADE:TRADE_CART_ORIE/move_2'
-                    : (deStylePass === 'WEST' || deStylePass === 'EAST' || deStylePass === 'CEAS' || deStylePass === 'SLAV' || deStylePass === 'MEDI' || deStylePass === 'GREEK' || deStylePass === 'THRACIAN')
-                        ? 'TRADE:TRADE_CART_WEST/move_2'
-                        : ((deStylePass === 'AFRI' || deStylePass === 'INDI' || deStylePass === 'PURU' || deStylePass === 'SEAS') && styleKey !== 'TIBET')
-                            ? 'TRADE:TRADE_CART_AFRI/move_2'
-                            : 'TRADE:TRADE_CART_ASIA/move_2';
-
-            // 1) 内城中枢城堡四角：布置要塞战旗与火把立柱（两套城墙之间紧挨，不摆放任何物品）
-            const passCastleCorners: ReadonlyArray<readonly [number, number]> = [
-                [-2.2, -2.2], [3.2, 3.2], [-2.2, 3.2], [3.2, -2.2],
-            ];
-            passCastleCorners.forEach(([ci0, cj0], cIdx) => {
-                pushInteriorDecor(cIdx % 2 === 0 ? passFlagAsset : 'BATTLEFIELD:TORCH_A', ci0, cj0, 0.86);
-            });
-
-            // 2) 内城校场军备细节（仅限内城校场，删除两套城墙之间的摆放物品）
-            const passCandidates: ReadonlyArray<readonly [number, number]> = this.defenderPassLayoutShape === 'rect'
-                ? [
-                    [-7.5, -1.5], [8.5, 2.5], [-2.2, -3.5], [3.2, 4.5],
-                ]
-                : this.defenderPassLayoutShape === 'rect_mirror'
-                    ? [
-                        [-1.5, -7.5], [2.5, 8.5], [-3.5, -2.2], [4.5, 3.2],
-                    ]
-                    : [
-                        [-2.2, -3.2], [3.2, 4.2], [-3.2, 2.2], [4.2, -2.2],
-                    ];
-            const passFlora = cityShrubPool[0] ?? (isAridSite ? 'GRASS_DRY' : 'SHRUB_GREEN');
-            const passPropsPool = [
-                'BARRELS',
-                passSupplyCart,
-                'BATTLEFIELD:CART_BROKEN',
-                passFlora,
-            ];
-            const shuffledPassPool = shuffleWithMSeed(passPropsPool);
-            passCandidates.forEach(([pi, pj], idx) => {
-                const pAsset = shuffledPassPool[idx % shuffledPassPool.length];
-                const ji = (mRnd() - 0.5) * 0.25;
-                const jj = (mRnd() - 0.5) * 0.25;
-                const pScale = pAsset.startsWith('TRADE:') ? (0.86 + mRnd() * 0.08)
-                    : pAsset === 'BATTLEFIELD:CART_BROKEN' ? (0.80 + mRnd() * 0.10)
-                    : pAsset.startsWith('BUSH') || pAsset.startsWith('SHRUB') ? (0.74 + mRnd() * 0.12)
-                    : (0.80 + mRnd() * 0.10); // BARRELS
-                pushInteriorDecor(pAsset, pi + ji, pj + jj, pScale);
-            });
-
-            // 3) 关城外围碎石与险石（随机抽选 2~5 处不对称散落点、大范围随机偏移与随机石种，破除固定对称感）
-            const pExt = passRingHalfExtents(this.defenderPassShape ?? 'square');
-            const ohI = pExt.outerHalfI, ohJ = pExt.outerHalfJ;
-            const rawCragZones: ReadonlyArray<readonly [number, number]> = [
-                [-(ohI + 3.2), -(ohJ + 2.4)], [ohI + 4.0, -(ohJ + 3.0)], [-(ohI + 2.8), ohJ + 4.2], [ohI + 3.5, ohJ + 3.6],
-                [-(ohI + 5.5), -1.2], [ohI + 6.2, 1.8], [-1.5, -(ohJ + 5.8)], [1.8, ohJ + 6.4],
-                [-(ohI + 4.8), ohJ - 1.5], [ohI + 5.2, -(ohJ - 1.8)], [-(ohI - 1.6), -(ohJ + 4.6)], [ohI - 1.2, ohJ + 5.0],
-                [-(ohI + 7.5), -(ohJ - 3.0)], [ohI + 8.0, ohJ - 2.5], [-(ohI - 2.8), ohJ + 7.2], [ohI - 2.5, -(ohJ + 7.6)],
-            ];
-            const passRockPool = groundDecorFor(siteBaseTile).solid;
-            const targetCragCount = 2 + Math.floor(mRnd() * 4); // 每张图随机 2~5 处，不再八方对称满铺
-            const pickedCrags = shuffleWithMSeed(rawCragZones).slice(0, targetCragCount);
-            pickedCrags.forEach(([baseI, baseJ]) => {
-                const ci0 = baseI + (mRnd() - 0.5) * 3.4;
-                const cj0 = baseJ + (mRnd() - 0.5) * 3.4;
-                // 确保随机偏移后仍在城墙外至少 2.2 格以外
-                if (Math.abs(ci0 - 0.5) < ohI + 2.2 && Math.abs(cj0 - 0.5) < ohJ + 2.2) return;
-                const pt = isoToWorld(ci0, cj0);
-                if (gl.isWaterAt(pt.x, pt.y, W, H)) return;
-                const rAsset = passRockPool[Math.floor(mRnd() * passRockPool.length)];
-                pushInteriorDecor(rAsset, ci0, cj0, 0.82 + mRnd() * 0.22, 0, true);
-                if (mRnd() < 0.45) {
-                    const ang = mRnd() * Math.PI * 2;
-                    const distC = 1.3 + mRnd() * 0.8;
-                    pushInteriorDecor(
-                        mRnd() < 0.5 ? passFlora : courtyardTreeAsset,
-                        ci0 + Math.cos(ang) * distC,
-                        cj0 + Math.sin(ang) * distC,
-                        0.74 + mRnd() * 0.14,
-                        0,
-                        true,
-                    );
-                }
-            });
-        } else if (!isYurtOrNomadCity) {
-            // 普通定居城市（大/中/小）：都会/市井街景（按 69 文化区分是否摆放宫苑花坛 FLOWERBED 与对应园林灌木、商市绒毯 RUGS、商贸马车、货箱粮桶）
-            const deStyleCity = this.buildingStyleFor(1);
-            const urbanCartAsset = (deStyleCity === 'ANDE' || deStyleCity === 'MESO')
-                ? 'TRADE:TRADE_CART_MESO/move_2'
-                : (deStyleCity === 'ORIE' || deStyleCity === 'PERSIAN')
-                    ? 'TRADE:TRADE_CART_ORIE/move_2'
-                    : (deStyleCity === 'WEST' || deStyleCity === 'EAST' || deStyleCity === 'CEAS' || deStyleCity === 'SLAV' || deStyleCity === 'MEDI' || deStyleCity === 'GREEK' || deStyleCity === 'THRACIAN')
-                        ? 'TRADE:TRADE_CART_WEST/move_2'
-                        : ((deStyleCity === 'AFRI' || deStyleCity === 'INDI' || deStyleCity === 'PURU' || deStyleCity === 'SEAS') && styleKey !== 'TIBET')
-                            ? 'TRADE:TRADE_CART_AFRI/move_2'
-                            : 'TRADE:TRADE_CART_ASIA/move_2';
-            const urbanFlagAsset = deStyleCity === 'ASIA'
-                ? 'BATTLEFIELD:TORCH_A'
-                : (deStyleCity === 'GREEK' || deStyleCity === 'THRACIAN')
-                    ? 'BUILDING:SCEN_FLAG_MACEDONIAN'
-                    : (deStyleCity === 'ANDE' || deStyleCity === 'MESO' || deStyleCity === 'YURT')
-                        ? 'BUILDING:SCEN_FLAG_RITUAL_A'
-                        : (deStyleCity === 'SLAV' || deStyleCity === 'MEDI')
-                            ? 'BUILDING:SCEN_FLAG_D'
-                            : (deStyleCity === 'WEST' || deStyleCity === 'EAST')
-                                ? 'BUILDING:SCEN_FLAG_E'
-                                : 'BATTLEFIELD:TORCH_A';
-            const useFlowerbed = vegProfile.flowerbed && !isSnowSite && !isSandOrGobiTile;
-
-            // 大城 / 中城：城心城堡四角对称布置御苑花坛（或本文化灌木）与仪仗旗（一角一物，绝不叠放挨着）
-            if (this.defenderCityType === 'big_city' || this.defenderCityType === 'medium_city') {
-                const royalCorners: ReadonlyArray<readonly [number, number]> = [
-                    [-2.3, -2.3], [3.3, 3.3], [-2.3, 3.3], [3.3, -2.3],
-                ];
-                royalCorners.forEach(([ri, rj], rIdx) => {
-                    if (rIdx % 2 === 1 && useFlowerbed) {
-                        pushInteriorDecor('FLOWERBED', ri, rj, 0.84 + mRnd() * 0.08, -6);
-                    } else if (rIdx % 2 === 1 && !isSnowSite && totalVegMult >= 0.85) {
-                        pushInteriorDecor(cityShrubPool[0], ri, rj, 0.76 + mRnd() * 0.08);
-                    } else {
-                        pushInteriorDecor(urbanFlagAsset, ri, rj, 0.85);
-                    }
-                });
-            }
-
-            const cityCandidates: ReadonlyArray<readonly [number, number]> = this.defenderCityType === 'big_city'
-                ? [
-                    [-3.0, -4.5], [3.8, -4.5], [-3.0, 5.5], [3.8, 5.5],
-                    [-4.5, -3.0], [-4.5, 3.8], [5.5, -3.0], [5.5, 3.8],
-                    [-3.0, -7.5], [3.8, -7.5], [-3.0, 8.5], [3.8, 8.5],
-                    [-7.5, -3.0], [-7.5, 3.8], [8.5, -3.0], [8.5, 3.8],
-                ]
-                : this.defenderCityType === 'medium_city'
-                    ? [
-                        [-2.9, -4.4], [3.7, -4.4], [-2.9, 5.4], [3.7, 5.4],
-                        [-4.4, -2.9], [-4.4, 3.7], [5.4, -2.9], [5.4, 3.7],
-                        [-2.9, -6.8], [3.7, 7.8], [-6.8, 3.7], [7.8, -2.9],
-                    ]
-                    : [
-                        [-2.2, 2.4], [3.2, -1.4], [-1.8, -4.5], [4.5, 1.8],
-                        [-4.5, -1.8], [1.8, 4.5], [-5.2, 1.5], [5.2, -1.5],
-                        [-1.5, 5.2], [1.5, -5.2],
-                    ];
-            const primaryShrub = cityShrubPool[0] ?? 'SHRUB_GREEN';
-            const secondaryShrub = cityShrubPool[1 % cityShrubPool.length] ?? primaryShrub;
-            const cityPropsPool = [
-                'BARRELS',
-                'BARRELS',
-                'BUILDING:RUGS',
-                useFlowerbed ? 'FLOWERBED' : primaryShrub,
-                urbanCartAsset,
-                isAridSite ? 'BUILDING:RUGS' : primaryShrub,
-                'BARRELS',
-                useFlowerbed ? 'FLOWERBED' : secondaryShrub,
-            ];
-            const cityPropCount = this.defenderCityType === 'big_city'
-                ? 7 + Math.floor(mRnd() * 3) // 7~9 个街坊市井细节
-                : this.defenderCityType === 'medium_city'
-                    ? 5 + Math.floor(mRnd() * 2) // 5~6 个
-                    : 3 + Math.floor(mRnd() * 2); // 3~4 个
-            const chosenCitySlots = shuffleWithMSeed(cityCandidates);
-            const shuffledCityPool = shuffleWithMSeed(cityPropsPool);
-            let placedCityProps = 0;
-            for (let idx = 0; idx < chosenCitySlots.length && placedCityProps < cityPropCount; idx++) {
-                const [pi, pj] = chosenCitySlots[idx];
-                const pAsset = shuffledCityPool[placedCityProps % shuffledCityPool.length];
-                const ji = (mRnd() - 0.5) * 0.22;
-                const jj = (mRnd() - 0.5) * 0.22;
-                const isFlatProp = pAsset === 'FLOWERBED' || pAsset === 'BUILDING:RUGS';
-                const pScale = pAsset === 'BUSH_GREEN' || pAsset === 'SHRUB_GREEN' || pAsset.startsWith('BUSH_TREE') || pAsset === 'FERNPATCH' ? (0.74 + mRnd() * 0.12)
-                    : pAsset === 'FLOWERBED' ? (0.82 + mRnd() * 0.10)
-                    : pAsset === 'BUILDING:RUGS' ? (0.84 + mRnd() * 0.10)
-                    : pAsset.startsWith('TRADE:') ? (0.88 + mRnd() * 0.08)
-                    : (0.80 + mRnd() * 0.10); // BARRELS
-                if (pushInteriorDecor(pAsset, pi + ji, pj + jj, pScale, isFlatProp ? -6 : 0)) {
-                    placedCityProps++;
-                }
+        if (this.defenderCityType === 'pass') {
+            // 关城外围的险石：每关 3~6 处，散在山脚外
+            const rocks = groundDecorFor(siteBaseTile).solid;
+            const count = 3 + Math.floor(mRnd() * 4);
+            for (let k = 0, placed = 0; k < 60 && placed < count; k++) {
+                const t = mRnd() * Math.PI * 2, r = ringLm / 2 + 7 + mRnd() * 7;
+                const m = Math.max(Math.abs(Math.cos(t)), Math.abs(Math.sin(t)));
+                const ci = Math.cos(t) / m * r + 0.5, cj = Math.sin(t) / m * r + 0.5;
+                const pt = isoToWorld(ci, cj);
+                if (inGateRoad(pt.x, pt.y) || gl.isWaterAt(pt.x, pt.y, W, H)) continue;
+                if (!pushInteriorDecor(rocks[Math.floor(mRnd() * rocks.length)], ci, cj, 0.82 + mRnd() * 0.22)) continue;
+                placed++;
+                if (mRnd() < 0.45) plantAt(ci + 1.6, cj + (mRnd() - 0.5) * 2, false);
             }
         }
     }
@@ -1886,29 +1559,28 @@ export function applyDeCityToGround(this: Scene13WarLayer) {
                         ? ['BUILDING:SCEN_FLAG_R']
                         : ['BUILDING:SCEN_FLAG_D', 'BUILDING:SCEN_FLAG_E', 'BUILDING:SCEN_FLAG_S', 'BUILDING:SCEN_FLAG_U'];
 
-        // 计算攻方营心 → 城心的主冲锋走廊，确保附郭村落落点分布在侧翼或城后，不堵主冲锋线
-        const atkSpawns = this.spawns.filter((s) => s.f === 0);
+        // 攻方阵地 → 城门的进军路线（没有就按出兵口中心 → 城心），附郭村落落在侧翼或城后，不堵路
+        const atkSpawns = this.attackSpots();
         const atkCen = atkSpawns.length > 0
             ? {
                 x: atkSpawns.reduce((sum, s) => sum + s.x, 0) / atkSpawns.length,
                 y: atkSpawns.reduce((sum, s) => sum + s.y, 0) / atkSpawns.length,
             }
             : { x: cx - 1200, y: cy };
-        const chargeDx = cx - atkCen.x, chargeDy = cy - atkCen.y;
-        const chargeLen = Math.hypot(chargeDx, chargeDy) || 1;
-        const chargeUx = chargeDx / chargeLen, chargeUy = chargeDy / chargeLen;
+        const lanes = this.siegeLanes.length ? this.siegeLanes : [{ from: atkCen, to: { x: cx, y: cy } }];
+        /** 这一点离最近一条进军路线多远（两头各多算 100 像素） */
+        const offLane = (px: number, py: number): number => Math.min(...lanes.map(({ from, to }) => {
+            const dx = to.x - from.x, dy = to.y - from.y, len = Math.hypot(dx, dy) || 1;
+            const t = Math.max(-100, Math.min(len + 100, ((px - from.x) * dx + (py - from.y) * dy) / len));
+            return Math.hypot(px - from.x - dx / len * t, py - from.y - dy / len * t);
+        }));
 
-        const passExt = this.defenderCityType === 'pass'
-            ? passRingHalfExtents(this.defenderPassShape ?? 'square')
-            : null;
         const isInsideWallOrMoatRing = (px: number, py: number): boolean => {
             if (ringLm <= 0) return inCity(px, py);
             const u = (px - cx) / (TAC_TILE_W / 2), v = (py - cy) / (TAC_TILE_H / 2);
             const ci = (u + v) / 2 - 0.5, cj = (v - u) / 2 - 0.5;
-            const halfI = passExt ? passExt.outerHalfI : ringLm / 2;
-            const halfJ = passExt ? passExt.outerHalfJ : ringLm / 2;
-            const clearMargin = moatOn ? (1.85 + moatW + 1.05) : 1.75;
-            return Math.abs(ci) <= halfI + clearMargin && Math.abs(cj) <= halfJ + clearMargin;
+            const clearMargin = moatOn ? moatW + MOAT_BANKS : 1.75;
+            return Math.max(Math.abs(ci), Math.abs(cj)) <= ringLm / 2 + clearMargin;
         };
 
         const isPointDryAndOpen = (px: number, py: number): boolean => {
@@ -1921,7 +1593,7 @@ export function applyDeCityToGround(this: Scene13WarLayer) {
         };
 
         const isNearAnySpawn = (px: number, py: number, minDist = 480): boolean => {
-            for (const sp of this.spawns) {
+            for (const sp of this.keepClear) {
                 if (Math.hypot(px - sp.x, (py - sp.y) * 1.5) < minDist) return true;
                 if (Math.abs(px - sp.x) < 420 && Math.abs(py - sp.y) < 440) return true;
             }
@@ -2049,17 +1721,13 @@ export function applyDeCityToGround(this: Scene13WarLayer) {
                 if (isInsideWallOrMoatRing(pt.x, pt.y) || inGateRoad(pt.x, pt.y)) continue;
                 if (isNearAnySpawn(pt.x, pt.y, 460)) continue;
 
-                // 计算到攻方主冲锋轴线的横向偏离与前后投影
-                const relX = pt.x - atkCen.x, relY = pt.y - atkCen.y;
-                const along = relX * chargeUx + relY * chargeUy;
-                const perp = Math.abs(-relX * chargeUy + relY * chargeUx);
-                const onMainChargeLine = along > 0 && along < chargeLen + 100 && perp < 350;
+                const perp = offLane(pt.x, pt.y), onMainChargeLine = perp < 350;
 
                 if (!isPointDryAndOpen(pt.x, pt.y)) continue;
                 const elev0 = gl.elevationLevelAt(pt.x, pt.y, W, H);
 
                 // 矿场候选：侧翼坡地或山脚外围（平地攻城图亦放宽允许外围开阔侧翼布矿，确保能看到采矿场）
-                if (!onMainChargeLine && perp >= 260 && distCells >= innerDist + 1.2 && elev0 <= 1.85) {
+                if (!onMainChargeLine && distCells >= innerDist + 1.2 && elev0 <= 1.85) {
                     mineSiteCandidates.push({ gx, gy, x: pt.x, y: pt.y, elev: elev0 });
                 }
 
@@ -2341,10 +2009,7 @@ export function applyDeCityToGround(this: Scene13WarLayer) {
                     for (const [ox, oy] of edgeOffsets) {
                         const lx = tr.x + ox, ly = tr.y + oy;
                         if (!isPointDryAndOpen(lx, ly) || isNearAnySpawn(lx, ly, 460)) continue;
-                        const relX = lx - atkCen.x, relY = ly - atkCen.y;
-                        const along = relX * chargeUx + relY * chargeUy;
-                        const perp = Math.abs(-relX * chargeUy + relY * chargeUx);
-                        if (along > 0 && along < chargeLen + 110 && perp < 350) continue;
+                        if (offLane(lx, ly) < 350) continue;
                         if (isTooCloseOrAligned(lx, ly, 620)) continue;
                         if (forestTrees.some((ft) => Math.hypot(ft.x - lx, (ft.y - ly) * 1.5) < 120)) continue;
                         if (!pushOutskirtsSprite(lumberCampAsset, lx, ly, 0.78, 0, ox < 0, 0)) continue;
@@ -2811,7 +2476,7 @@ export function applyDeCityToGround(this: Scene13WarLayer) {
         //      · 纵向：从攻方营地前端往前 420px，一直封到城心再往外 cityR（城郭半径）＋420px；
         //      · 只有两侧远翼、攻方营地背后、城郭背后可以立山（当远景山脊用，不压兵）。
         //    关隘手工摆位（passMountainConfig 的 x/y）照旧优先，不受这条影响。
-        const corridorSpawns = this.spawns.filter((s) => s.f === 0);
+        const corridorSpawns = this.attackSpots();
         const atkFront = corridorSpawns.length > 0
             ? {
                 x: corridorSpawns.reduce((sum, s) => sum + s.x, 0) / corridorSpawns.length,
@@ -2822,7 +2487,7 @@ export function applyDeCityToGround(this: Scene13WarLayer) {
         const corrLen = Math.hypot(corrDx, corrDy) || 1;
         const corrUx = corrDx / corrLen, corrUy = corrDy / corrLen;
         let formationHalfW = 0;
-        for (const sp of this.spawns) {
+        for (const sp of [...corridorSpawns, ...this.spawns]) {
             formationHalfW = Math.max(
                 formationHalfW,
                 Math.abs(-(sp.x - atkFront.x) * corrUy + (sp.y - atkFront.y) * corrUx),
@@ -2842,19 +2507,20 @@ export function applyDeCityToGround(this: Scene13WarLayer) {
         //   2) 严格避开四门进出军大道与桥头延长线（di >= 8.5 && dj >= 8.5），只落在正北/正南/正东/正西四翼远郊高地；
         //   3) 避开左侧攻方主冲锋走廊与所有出生点（>= 780px），且山脚 3 格半径内不沾水体。
         // 🔴 [2026-10-21 主人令「不要把山离城这么近，随机放到地图的高地上去」]
-        // 1. 彻底推远大山，严禁贴城：城池外侧至少保持 980px 远距离缓冲（关隘两翼至少 |gy - cGy| >= 16.5 格），绝不堵塞城墙视野与行军走廊；
+        // 1. 彻底推远大山，严禁贴城：城池外侧至少保持 980px、离城墙至少 12 格，绝不堵塞城墙视野与行军走廊；
         // 2. 纯随机选点：在全图高地（elev >= 2.0，基座 3 级/5 级/7 级）候选点里随机洗牌抽取，自然散落各方高地。
         const isMountainSafeSpot = (gx: number, gy: number, pt: { x: number; y: number }): boolean => {
             if (inCity(pt.x, pt.y) || inGateRoad(pt.x, pt.y)) return false;
             if (inBattleCorridor(pt)) return false;
             const distFromCityCenter = Math.hypot((pt.x - cx) / 1.15, (pt.y - cy) * 1.45);
             if (distFromCityCenter < 980) return false;
+            if (ringLm > 0 && Math.abs(gx - cGx) + Math.abs(gy - cGy) < ringLm / 2 + 12) return false;
             if (this.defenderCityType === 'pass') {
                 const passAng = passValleyDirAngle(passRoadDir);
                 const passCrossV = Math.abs(-(gx - cGx) * Math.sin(passAng) + (gy - cGy) * Math.cos(passAng));
-                if (passCrossV < 14.5) return false;
+                if (passCrossV < passFlankCells + 2) return false;
             }
-            for (const sp of this.spawns) {
+            for (const sp of this.keepClear) {
                 if (Math.hypot(pt.x - sp.x, (pt.y - sp.y) * 1.5) < 700) return false;
             }
             for (const dy of [-3, 0, 3]) {
@@ -3015,7 +2681,7 @@ const ROCK_KNOWN_FRAMES: Record<string, number> = {
 /** 地标大石能不能立在这里：离开两军交战的那条线。兵从石头里穿过去很假 */
 export function giantRockSpotOk(this: Scene13WarLayer, x: number, y: number): boolean {
     const side = (f: 0 | 1) => {
-        const own = this.spawns.filter((s) => s.f === f);
+        const own = f === 0 ? this.attackSpots() : this.spawns.filter((s) => s.f === f);
         return own.length ? { x: own.reduce((n, s) => n + s.x, 0) / own.length, y: own.reduce((n, s) => n + s.y, 0) / own.length } : { x: this.worldCX, y: this.worldCY };
     };
     const a = side(0), b = side(1), dx = b.x - a.x, dy = (b.y - a.y) * 1.5, px = x - a.x, py = (y - a.y) * 1.5;
@@ -3247,7 +2913,7 @@ export function spawnMountainFoothillTrees(
     if (gl) {
         const isForbiddenForHill = (sx: number, sy: number): boolean => {
             if (opts?.inCity?.(sx, sy) || opts?.inGateRoad?.(sx, sy) || opts?.inMoat?.(sx, sy)) return true;
-            for (const sp of this.spawns) {
+            for (const sp of this.keepClear) {
                 if (Math.hypot(sx - sp.x, (sy - sp.y) * 1.45) < 280) return true;
             }
             return false;
@@ -3435,7 +3101,7 @@ export function spawnMountainFoothillTrees(
             const c = gl.screenToCell(tx, ty, W, H);
             if (!c || gl.getWaterDensityAt(c.gx, c.gy) >= 0.18) return false;
         }
-        for (const sp of this.spawns) {
+        for (const sp of this.keepClear) {
             if (Math.hypot(tx - sp.x, (ty - sp.y) * 1.45) < 300) return false;
         }
         if (!this.deCity && Math.hypot(tx - W * 0.5, (ty - H * 0.5) * 1.45) < 380) return false;
@@ -3520,6 +3186,9 @@ export function spawnMountainFoothillTrees(
     }
 }
 
+/** 上一帧的缩放，看镜头是不是正在推拉 */
+let groundZoom = 1;
+
 /** 地基层 DOM 跟着镜头走：城心屏幕位置 ＝ 画布中心 ＋ 平移 ＋ (城心 − 中心) × 缩放 */
 export function syncDeCityGround(this: Scene13WarLayer): void {
     const el = this.deCityGround, c = this.deCity, cv = this.canvas;
@@ -3542,6 +3211,9 @@ export function syncDeCityGround(this: Scene13WarLayer): void {
     } else {
         el.style.filter = '';
     }
+    // 镜头推近时整层当一张图放大，不让浏览器每帧按新倍率重画；停稳了再重画一次，照样清楚
+    el.style.willChange = z > 1 && z !== groundZoom ? 'transform' : '';
+    groundZoom = z;
     el.style.transform = `translate(${sx - (c.width / 2) * z}px, ${sy - (c.height / 2) * z}px) scale(${z})`;
 }
 
@@ -4152,7 +3824,11 @@ export function applyBuildingsForSide(this: Scene13WarLayer, f: 0 | 1, campFence
 
     if (useCamp) {
         const BASE = 640;
-        const halfSide = 7;
+        // 🔴 [2026-12-28 主人「攻方的出兵点不要和营寨重叠」] 攻城战：营寨夹在攻方两处出兵阵地中间（见 planSiegeSites）；排不出两处时扎在阵后或阵侧，大营放不下就扎小营
+        const plan = this.deCity ? this.siegeCamp : null, troops = this.deCity && !plan ? this.troopBlocks(f) : null;
+        const siteOf = (half: number) => troops && campSite(troops, (this.deCity!.width - 400) / (2 * TAC_TILE_W), BASE * 0.075 * half * 2);
+        let halfSide = plan?.half ?? 7, site = plan ?? siteOf(halfSide);
+        if (troops && !site) { halfSide = 5; site = siteOf(halfSide); }
         const middleRow = side.filter(s => s.row === 1);
         const anchors = middleRow.length ? middleRow : side;
         const centerX = anchors.reduce((sum, s) => sum + s.x, 0) / anchors.length;
@@ -4160,8 +3836,8 @@ export function applyBuildingsForSide(this: Scene13WarLayer, f: 0 | 1, campFence
         // 给栅角留足图内空间，尤其是南北对阵时靠近地图边界的一侧。
         const xExtent = TAC_MAP_HALF_W - BASE * 0.075 * halfSide * 2 - 32;
         const yExtent = TAC_MAP_HALF_H - BASE * 0.075 * halfSide - 32;
-        const ax = Math.max(this.worldCX - xExtent, Math.min(this.worldCX + xExtent, centerX));
-        const ay = Math.max(this.worldCY - yExtent, Math.min(this.worldCY + yExtent, centerY));
+        const ax = site ? this.worldCX + site.x : Math.max(this.worldCX - xExtent, Math.min(this.worldCX + xExtent, centerX));
+        const ay = site ? this.worldCY + site.y : Math.max(this.worldCY - yExtent, Math.min(this.worldCY + yExtent, centerY));
         const corners: DecorSprite[] = [];
         const campFlag = f === 0 ? 'SCEN_FLAG_S' : 'SCEN_FLAG_D';
         const fence = STOCKADE_FENCE_SETS[campFence].anchors;
@@ -4175,6 +3851,7 @@ export function applyBuildingsForSide(this: Scene13WarLayer, f: 0 | 1, campFence
         const sx = BASE * 0.075, sy = sx * 0.5;
         /** 营内格位（u、v 分别沿两条等轴栅栏走向） */
         const P = (u: number, v: number) => ({ x: ax + (u + v) * sx, y: ay + (u - v) * sy });
+        if (site) for (const u of [-0.8, -0.27, 0.27, 0.8]) for (const v of [-0.8, -0.27, 0.27, 0.8]) this.keepClear.push({ ...P(u * halfSide, v * halfSide), f });
         const drop = (pt: { x: number; y: number }, asset: string, scale = 1, flip = false): DecorSprite => {
             const sp = place(pt, asset, { scale, flip });
             const isTent = asset === 'GREEK_WAR_TENT' || asset.startsWith('YURT_');
@@ -4187,11 +3864,16 @@ export function applyBuildingsForSide(this: Scene13WarLayer, f: 0 | 1, campFence
             } else if (asset !== campFlag && /WALL|PALISADE|GATE|FENCE/.test(asset)) {
                 // 🔴 [2026-12-07 主人令「营地的建筑，栅栏，帐篷等，都和城中的建筑统一，都有血，都可以着火，被摧毁」]
                 //    栅墙、营门、角柱也登记成建筑：血甲取城墙同一档木栅（WOOD_WALL 540 血），掉血着火、血尽倒塌成残骸；
-                //    木栏篱笆的残骸用 DE 篱笆残骸（与城寨篱笆门同一件）。只加血，不加阻挡（营栅本来就不挡人）。
+                //    木栏篱笆的残骸用 DE 篱笆残骸（与城寨篱笆门同一件）。
+                // 🔴 [2026-12-28 主人「攻方营寨的栅栏添加碰撞」] 栅墙、角柱挡路，四座营门敞开；与城墙同一套规矩（见 ensureGateInfo）
                 const key = 'BLD:WOOD_WALL:' + asset;
                 WALL_GATE_STATS[key] ??= { ...WALL_GATE_STATS.WOOD_WALL, name: asset };
                 this.registerDefBuilding(sp, asset, undefined, 'WOOD_WALL', f);
                 const b = this.defBuildings[this.defBuildings.length - 1];
+                if (asset !== assetOf('GATE')) {
+                    sp.obstruction = { x: 0.58, y: 0.58 };
+                    b.campFence = true;
+                }
                 if (b?.sprite === sp && asset.startsWith('FENCE')) {
                     b.rubbleAsset = 'BATTLEFIELD:FENCE_RUBBLE';
                     this.ensureNatureAsset(b.rubbleAsset);
@@ -4261,9 +3943,9 @@ export function applyBuildingsForSide(this: Scene13WarLayer, f: 0 | 1, campFence
                 for (const vSign of [-1, 1]) {
                     const spots: Array<{ u: number; v: number }> = [];
                     for (let attempt = 0; attempt < 64 && spots.length < 4; attempt++) {
-                        const u = 1.85 + Math.random() * 3.9;
-                        const v = 1.85 + Math.random() * 3.9;
-                        if ((u > 5.15 && v > 5.15) || Math.hypot(u, v) < 3.6 || spots.some(p => Math.hypot(u - p.u, v - p.v) < 1.95)) continue;
+                        const u = 1.85 + Math.random() * (halfSide - 3.1);
+                        const v = 1.85 + Math.random() * (halfSide - 3.1);
+                        if ((u > halfSide - 1.85 && v > halfSide - 1.85) || Math.hypot(u, v) < 3.6 || spots.some(p => Math.hypot(u - p.u, v - p.v) < 1.95)) continue;
                         spots.push({ u, v });
                         const asset = MONGOL_CITY_YURTS[Math.floor(Math.random() * MONGOL_CITY_YURTS.length)];
                         drop(P(u * uSign, v * vSign), asset, SIEGE_CITY_BUILDING_SCALE, Math.random() < 0.5);
@@ -4274,7 +3956,7 @@ export function applyBuildingsForSide(this: Scene13WarLayer, f: 0 | 1, campFence
         }
         // 最外一排距栅栏一格，四角留给哨楼，中间保留通往四门的营道。
         const outerTentRow = halfSide - 1;
-        const tentOffsets = [-outerTentRow, -4, -2, 2, 4, outerTentRow];
+        const tentOffsets = [-6, -4, -2, 2, 4, 6].filter(o => Math.abs(o) <= outerTentRow);
         for (const v of tentOffsets) {
             for (const u of tentOffsets) {
                 if (Math.abs(u) === outerTentRow && Math.abs(v) === outerTentRow) continue;

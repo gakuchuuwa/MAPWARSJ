@@ -1,5 +1,4 @@
-import { PASS_SQUARE_RINGS } from '../../systems/cityWallShared';
-import { MAX_TAC_ELEV, TAC_TILE_W, TAC_TILE_H, type Scene13GroundLayerGL } from './Scene13GroundLayerGL';
+import { FORT_SLOPE, FORT_TIERS, MAX_TAC_ELEV, TAC_TILE_W, TAC_TILE_H, terraceElev, type Scene13GroundLayerGL } from './Scene13GroundLayerGL';
 
 // 两座三圈三层阶梯大要塞（内加固石墙 + 中石墙/城堡建筑 + 最外圈栅栏/封建建筑）固定在左右高坡上，上下居中。
 // 🔴 [2026-12-21 主人令「把出兵口放到这两个门外」「上门一批，下门一批」「出兵的顺序，位置，要随机」「要塞统一中间」]
@@ -34,14 +33,17 @@ const ARENA_CY = (ARENA_Y0 + ARENA_Y1) / 2;
 // 三圈等轴半距严格对应：内圈 seg=6 (r=8.5)、中圈 seg=12 (r=14.5)、最外栅栏 seg=18 (r=20.5)。
 // 高程顶点落在整数格 r 上：每圈墙横跨一对同高整数顶点（[8,9]=9、[14,15]=6、[20,21]=3），
 // 中层建筑（r∈[10.5,13.5]）与下层建筑（r∈[16.5,19.5]）均 100% 坐落在纯平阶梯台面上。
-const TIER1_TOP = PASS_SQUARE_RINGS.inner.segI + 3;   // 9 格：最上层内城与加固石墙顶台（9 级）
-const TIER2_TOP = PASS_SQUARE_RINGS.inner.segI + 9;   // 15 格：中层城堡时代建筑与石墙台地（6 级）
-const TIER3_TOP = PASS_SQUARE_RINGS.inner.segI + 15;  // 21 格：最下层封建时代建筑与栅栏台地（3 级）
-const FORT_SLOPE = 2.5;                               // 21→23.5 格：山脚外坡（平滑融入周围高地）
+const [TIER1_TOP, TIER2_TOP, TIER3_TOP] = FORT_TIERS.map(([edge]) => edge);
 // 🔴 [2026-12-23 主人「要塞改为 9、6、3 三级台」] 每道墙内外都差 3 级，墙外是平地：
 //    山脚到 25 格压到 0 级，25→32 格接回原来的山丘。
 const FORT_APRON_END = 25;
 const FORT_APRON_BLEND = 7;
+
+/** 在要塞第几层台地：0 内城、1 中城、2 外城、-1 城外 */
+export function fortTierOf(a: number, b: number): 0 | 1 | 2 | -1 {
+    const r = Math.max(Math.abs(a), Math.abs(b));
+    return r < TIER1_TOP - 0.5 ? 0 : r < TIER2_TOP - 0.5 ? 1 : r < TIER3_TOP - 0.5 ? 2 : -1;
+}
 
 /**
  * 要塞建筑脚下垫地的范围：等轴格，相对圈心，a 朝右下、b 朝左下；fa、fb 是占地格数。出了栅栏返回 null。
@@ -49,8 +51,7 @@ const FORT_APRON_BLEND = 7;
  *    只比占地宽出 0.8 格，且不出本层台面：不爬坡、不压墙；门边民居离门道 4 格，伸不到门口。
  */
 export function fortPadRect(a: number, b: number, fa: number, fb: number): [a0: number, a1: number, b0: number, b1: number] | null {
-    const r = Math.max(Math.abs(a), Math.abs(b));
-    const tier = r < TIER1_TOP - 0.5 ? 0 : r < TIER2_TOP - 0.5 ? 1 : r < TIER3_TOP - 0.5 ? 2 : -1;
+    const tier = fortTierOf(a, b);
     if (tier < 0) return null;
     const lo = tier === 0 ? 0 : (tier === 1 ? TIER1_TOP : TIER2_TOP) + 1;      // 上一层坡脚
     const hi = [TIER1_TOP, TIER2_TOP, TIER3_TOP][tier] - 1;                    // 本层墙根
@@ -622,20 +623,9 @@ export function prepareTournamentGround(
         for (let vi = 0; vi < V * V; vi++) relief[vi] = Math.min(MAX_TAC_ELEV, relief[vi] * (1 + lift * fade((low * vx(vi)) / 500)));
     }
 
-    // 🔴 [2026-12-23 主人「太棱角了吧，改圆滑些」] 台阶的四个角磨圆：每道墙往里半格的菱形向外等距扩，角上走圆弧，直边不动，墙角仍在台面上。
-    const rounded = (dx: number, dy: number, core: number): number => {
-        const ax = Math.abs(dx), ay = Math.abs(dy);
-        return Math.abs(ax - ay) <= core ? ax + ay : core + Math.SQRT2 * Math.hypot(Math.min(ax, ay), Math.max(ax, ay) - core);
-    };
-    // 三层阶梯坡高程（9 → 6 → 3 → 墙外平地 → base）：每圈防御工事与三层建筑稳立平顶台面，外麓平滑衔接中场/原野。dx/dy 离要塞中心几格
-    const terraceElev = (dx: number, dy: number, base: number, ragged = 0): number => {
-        const r1 = rounded(dx, dy, TIER1_TOP - 1);
-        if (r1 < TIER1_TOP + 1) return 9 - 3 * fade(r1 - TIER1_TOP);
-        const r2 = rounded(dx, dy, TIER2_TOP - 1);
-        if (r2 < TIER2_TOP + 1) return 6 - 3 * fade(r2 - TIER2_TOP);
-        const outside = base * fade((Math.abs(dx) + Math.abs(dy) - FORT_APRON_END - 3 * ragged) / (FORT_APRON_BLEND + 5 * ragged));
-        return outside + (3 - outside) * (1 - fade((rounded(dx, dy, TIER3_TOP - 1) - TIER3_TOP) / FORT_SLOPE));
-    };
+    // 三层阶梯坡（9 → 6 → 3 → 墙外平地 → base）：dx、dy 离要塞中心几格；外麓平滑衔接中场和原野
+    const fortElev = (dx: number, dy: number, base: number, ragged: number): number => terraceElev(FORT_TIERS, dx, dy,
+        base * fade((Math.abs(dx) + Math.abs(dy) - FORT_APRON_END - 3 * ragged) / (FORT_APRON_BLEND + 5 * ragged)));
 
     // 在地图四周与两翼外缘预置不规则自然林团（仿 DE SPAWN_FOREST / STRAGGLER_FOREST），两边各自随机
     const clumpCount = allowForest ? (fCover >= 0.55 ? 5 : fCover >= 0.30 ? 3 : 2) : 0;
@@ -657,7 +647,7 @@ export function prepareTournamentGround(
         const outerMix = fade((d - 64) / 620);
         const midH = relief[vi];
         const base = midH * (1 - outerMix) + Math.max(old, midH) * outerMix;
-        elev[vi] = terraceElev((Math.abs(x) - TOURNAMENT_FORT_X) / TAC_TILE_W, (y - TOURNAMENT_FORT_Y) / TAC_TILE_H, base,
+        elev[vi] = fortElev((Math.abs(x) - TOURNAMENT_FORT_X) / TAC_TILE_W, (y - TOURNAMENT_FORT_Y) / TAC_TILE_H, base,
             0.5 + 0.5 * wander(x / 560, y / 360, 31));   // 四周的山脚参差着落到要塞跟前，不沿菱形切一刀
 
         if (i === N || j === N) continue;
@@ -743,7 +733,7 @@ export function prepareTournamentGround(
         if (fortRadius((i - N / 2) * TAC_TILE_W, (j - N / 2) * TAC_TILE_H) <= TIER3_TOP + 1) hard[j * V + i] = 1;
     }
     gl.hardCorner = hard;
-    gl.fort = { center: TOURNAMENT_FORT_X / TAC_TILE_W, foot: TIER3_TOP + FORT_SLOPE, step: 3, elev: (dx, dy) => terraceElev(dx, dy, 0) };
+    gl.fort = { center: TOURNAMENT_FORT_X / TAC_TILE_W, foot: TIER3_TOP + FORT_SLOPE, step: 3, elev: (dx, dy) => terraceElev(FORT_TIERS, dx, dy) };
 
     gl.markEdited(true);
     const edgeFn = ((x: number, y: number) => Math.min(fieldEdge(x, y), fortEdge(x, y) * TAC_TILE_H)) as TournamentArenaEdgeFn;

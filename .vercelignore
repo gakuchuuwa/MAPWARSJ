@@ -114,6 +114,7 @@ public/SUCAI_BUILDING/**/frames.pc.png
 public/battlefields
 # 别人做的模组素材，只有本机军团编辑器和战术战斗用
 public/rome-at-war
+public/SUCAI/ROMEMOD_*
 public/SUCAI_BUILDING/EGYPT_*
 public/SUCAI_BUILDING/BABYLON_*
 public/SUCAI_BUILDING/ROMAN_*

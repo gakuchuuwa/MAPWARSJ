@@ -15,7 +15,6 @@ import { GameConfig } from '../src/config/GameConfig';
 import { T0_CAPITALS, T1_MEDIUM_CITIES, T2_STRATEGIC, PERIPHERY } from '../src/data/cities_v2';
 import { buildSimCityMetaByName } from './sim-city-meta';
 import { getCityMaxTroops } from './sim-troop-caps';
-import { applyStrategicSustainAfterVictory } from './sim-strategic-sustain';
 import type { CityType } from '../src/types/core';
 import { auditRosterGenerals, resolveAptitudeByGeneralName, parseRosterEliteTier, resolveCombatSkillIds, resolveCombatSkillLabels } from './sim-general-lookup';
 import { matchesFilters } from './sim-legion-core';
@@ -60,7 +59,7 @@ function randomTerrain(): Terrain {
 interface CityEntry {
   faction: string; city: string; lat: number; lng: number;
   generalName: string; tier: string; tacticalName: string;
-  strategicName: string; eliteName: string; eliteTier: string;
+  eliteName: string; eliteTier: string;
 }
 function parseRoster(fp: string): CityEntry[] {
   const t = fs.readFileSync(fp, 'utf-8'), e: CityEntry[] = [];
@@ -74,7 +73,7 @@ function parseRoster(fp: string): CityEntry[] {
       faction: c[0], city: c[1],
       lat: parseFloat(ls) || 0, lng: parseFloat(gs) || 0,
       generalName: c[4], tier: c[5],
-      tacticalName: c[6], strategicName: c[7],
+      tacticalName: c[6], // c[7] 是旧名册里已废除的战略技列
       eliteName: c[8], eliteTier: c[9],
     } as CityEntry);
   }
@@ -108,17 +107,17 @@ interface LegionData {
   name: string; city: string; tier: string;
   region: string; cultureField: number; cultureGarrison: number;
   eliteTier: number | null; tacticalSkillId: string | null;
-  strategicSkillId: string | null; isPass: boolean; isRegionCenter: boolean;
+  isPass: boolean; isRegionCenter: boolean;
   eliteName: string; aptitude: 'create' | 'leverage' | 'reverse';
-  tacticalName: string; strategicName: string;
+  tacticalName: string;
 }
 
 function buildLegion(e: CityEntry): LegionData {
   const region = getRegion(e.lat, e.lng);
   const cult = GameConfig.CULTURE_COMBAT.TIER_TABLE[region] ?? [1, 1];
   const ei = parseRosterEliteTier(e.eliteTier);
-  const skills = resolveCombatSkillIds(e.generalName, e.tier, e.tacticalName, e.strategicName);
-  const labels = resolveCombatSkillLabels(e.generalName, e.tier, e.tacticalName, e.strategicName);
+  const skills = resolveCombatSkillIds(e.generalName, e.tier, e.tacticalName);
+  const labels = resolveCombatSkillLabels(e.generalName, e.tier, e.tacticalName);
   const meta = SIM_CITY_META[e.city];
   const aptitude = resolveAptitudeByGeneralName(e.generalName);
 
@@ -127,12 +126,11 @@ function buildLegion(e: CityEntry): LegionData {
     tier: e.tier, region,
     cultureField: cult[0], cultureGarrison: cult[1],
     eliteTier: ei,
-    tacticalSkillId: skills.tacticalSkillId, strategicSkillId: skills.strategicSkillId,
+    tacticalSkillId: skills.tacticalSkillId,
     isPass: meta?.isPass ?? false,
     isRegionCenter: meta?.isRegionCenter ?? false,
     eliteName: e.eliteName, aptitude,
     tacticalName: labels.tacticalName,
-    strategicName: labels.strategicName,
   };
 }
 
@@ -148,7 +146,6 @@ function toUnitSpec(legion: LegionData, troops: number, role: 'field' | 'garriso
     general: {
       tier: legion.tier === '名将' ? 'famous' : 'ordinary',
       tacticalSkillId: legion.tacticalSkillId ?? undefined,
-      strategicSkillId: legion.strategicSkillId ?? undefined,
       aptitude: legion.aptitude,
     },
   };
@@ -200,11 +197,7 @@ function runCampaign(attacker: LegionData, pool: LegionData[]): BattleLog[] {
     });
 
     if (!r.attackerWon) break;
-    troops = applyStrategicSustainAfterVictory(
-      r.attSurvivors,
-      LEGION_TROOPS,
-      attacker.strategicSkillId,
-    );
+    troops = Math.min(LEGION_TROOPS, r.attSurvivors);
   }
 
   return log;
@@ -245,7 +238,7 @@ function main() {
     console.log(`━`.repeat(62));
 
     interface RankEntry {
-      name: string; city: string; elite: string; str: string; tac: string;
+      name: string; city: string; elite: string; tac: string;
       avg: number; best: number; bestCities: string;
     }
     const ranks: RankEntry[] = [];
@@ -271,7 +264,7 @@ function main() {
 
       ranks.push({
         name: att.name, city: att.city, elite: att.eliteName,
-        str: att.strategicName, tac: att.tacticalName,
+        tac: att.tacticalName,
         avg: totalBattles / TRIALS,
         best: bestRun,
         bestCities: bestCities || '-',
@@ -295,7 +288,7 @@ function main() {
     console.log(`  ━`.repeat(62));
     for (let i = 0; i < Math.min(3, ranks.length); i++) {
       const r = ranks[i];
-      console.log(`\n  ▶ ${r.name}  🏰${r.city}  ⚔${r.elite}  ${r.str}  ${r.tac}`);
+      console.log(`\n  ▶ ${r.name}  🏰${r.city}  ⚔${r.elite}  ${r.tac}`);
       console.log(`     最佳战绩: ${r.bestCities}`);
     }
   } else {

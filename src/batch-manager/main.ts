@@ -83,7 +83,6 @@ interface FactionRow {
     era?: GeneralEra;
     eraLabel?: string;
     tacticalSkillId?: string;
-    strategicSkillId?: string;
     advantageSkillId?: string;
     balanceSkillId?: string;
     disadvantageSkillId?: string;
@@ -128,7 +127,7 @@ interface EntityData {
     /** 全部战场人物（2026-11-14 加：防重检查与名称审计覆盖 BattlefieldCharacters.ts） */
     battlefieldCharacters?: Array<{ generalId: string; generalName: string; portrait: string; factionId: string }>;
     profiles: Record<string, {
-        tier: string; tacticalSkillId: string; strategicSkillId?: string;
+        tier: string; tacticalSkillId: string;
         advantageSkillId?: string; balanceSkillId?: string; disadvantageSkillId?: string;
         atkAdvantageSkillId?: string; atkBalanceSkillId?: string; atkDisadvantageSkillId?: string;
         defAdvantageSkillId?: string; defBalanceSkillId?: string; defDisadvantageSkillId?: string;
@@ -138,7 +137,6 @@ interface EntityData {
     elites: Record<string, { name: string; tier: number; region: string }>;
     eras?: Record<string, string>;
     tacticalSkills: Array<{ id: string; grid: string; displayName: string; assignTier?: string; triClass?: string; sixClass?: string }>;
-    strategicSkills: Array<{ id: string; grid: string; displayName: string; effect: string; magnitude: number }>;
     regions: string[];
 }
 
@@ -152,9 +150,7 @@ interface ValidationIssue {
 interface SkillCoverageReport {
     ok: boolean;
     tactical: { total: number; used: number };
-    strategic: { total: number; used: number };
     unusedTactical: Array<{ id: string; displayName: string }>;
-    unusedStrategic: Array<{ id: string; displayName: string }>;
     error?: string;
 }
 
@@ -213,7 +209,7 @@ app.innerHTML = `
     <a href="/portrait-tuner.html" class="bm-link">立绘调校</a>
     <button type="button" id="bm-reload" class="bm-btn">刷新数据</button>
     <button type="button" id="bm-export" class="bm-btn">导出名册</button>
-    <button type="button" id="bm-skill-coverage" class="bm-btn bm-btn-warn" title="只检查武将可佩戴技能；不含长驱深入、据险而守">检查技能覆盖</button>
+    <button type="button" id="bm-skill-coverage" class="bm-btn bm-btn-warn" title="只检查武将可佩戴技能；不含据险而守">检查技能覆盖</button>
     <button type="button" id="bm-name-audit" class="bm-btn bm-btn-warn" title="精锐番号史源名不限字数、自拟 4–8 字；旗号 1–2 字；武将/势力/据点 ≤9 字（音译名取通行简称）；全局不重名；武将名本名优先，重名用称呼">名称审计</button>
     <button type="button" id="bm-validate" class="bm-btn bm-btn-warn">运行校验</button>
   </div>
@@ -826,7 +822,6 @@ const COLUMNS: Array<{ key: string; label: string; width?: string }> = [
     { key: 'generalName', label: '武将' },
     { key: 'era', label: '时代', width: '85px' },
     { key: 'tacticalSkillId', label: '战术技', width: '70px' },
-    { key: 'strategicSkillId', label: '战略技', width: '120px' },
     { key: 'eliteName', label: '精锐' },
     { key: 'eliteTier', label: 'T', width: '30px' },
     { key: 'legionName', label: '军团', width: '130px' },
@@ -870,7 +865,6 @@ function renderTable(): void {
             <td class="cell-general">${genCell}</td>
             <td class="cell-era">${dg?.era ? `<span class="badge-era badge-era-${dg.era}">${dg.eraLabel}</span>` : (dg ? '<span class="cell-miss">✗</span>' : '—')}</td>
             <td>${dg?.tacticalSkillId ? formatSkill(dg.tacticalSkillId) : (dg ? '<span class="cell-miss">✗</span>' : '')}</td>
-            <td>${r.strategicSkillId ? formatSkill(r.strategicSkillId) : '—'}</td>
             <td>${r.eliteName ? `<span class="cell-ok">${r.eliteName}</span>` : '<span class="cell-miss">✗</span>'}</td>
             <td>${r.eliteTier != null ? `T${r.eliteTier}` : ''}</td>
             <td title="武将实际军团：${dg?.resolvedLegion ?? '—'}｜势力编制（无将守城兜底）：${r.legionName ?? '—'}">${dg?.resolvedLegion ? `<span class="cell-ok">${dg.resolvedLegion}</span>` : (r.legionName ? `<span class="cell-ok">${r.legionName}</span>` : '<span class="cell-miss">✗</span>')}</td>
@@ -925,31 +919,11 @@ function renderTable(): void {
     });
 }
 
-const EFFECT_CN: Record<string, string> = {
-    march_speed_mult: '行军加速',
-    mountain_march_immunity: '山地不减速',
-    ignore_small_city_zoc: '无视小城',
-    skip_post_battle_rest: '免休整',
-    field_resupply: '野外回血',
-    march_attrition_immunity: '行军减兵全免',
-    post_battle_troop_pct: '胜后补兵',
-    city_growth_mult: '城市增长',
-    recruit_cooldown_mult: '离城可募',
-    equal_power_mult: '均势×',
-};
-
 function formatSkill(id?: string): string {
     if (!id) return '';
     if (!entityData) return id;
     const tac = entityData.tacticalSkills.find(s => s.id === id);
     if (tac) return `<span title="${tac.displayName}">${tac.grid}</span>`;
-    const str = entityData.strategicSkills.find(s => s.id === id);
-    if (str) {
-        const cn = EFFECT_CN[str.effect] ?? str.effect;
-        const mag = str.magnitude !== 1 && str.magnitude !== 0 ? (str.magnitude > 1 ? `×${str.magnitude}` : `${(str.magnitude * 100).toFixed(0)}%`) : '';
-        const tip = `${str.displayName}｜${cn}${mag ? ' ' + mag : ''}`;
-        return `<span title="${tip}">${str.grid}${str.displayName}</span>`;
-    }
     return id;
 }
 
@@ -1186,9 +1160,6 @@ async function openEditPanel(factionId: string | null): Promise<void> {
             <img id="bm-quick-portrait-img" style="display:none" alt="立绘" />
             <div class="portrait-empty" id="bm-quick-portrait-empty">未选立绘</div>
             <div class="portrait-info"><div><b>立绘预览</b></div><div style="margin-top:4px">从筛选下拉点选后显示；留空提交时随机</div></div>
-          </div>
-          <div class="form-row" style="margin-top:8px">
-            <p style="font-size:12px;color:#9a9080;margin:4px 0">战略技已全随机（2026-08-03 起名将战略技由运行时随机池分配，不写入档案）。</p>
           </div>
           <p style="font-size:12px;color:#9a9080;margin:4px 0">战术六槽提交时按<strong>六计各一</strong>自动配齐（攻守互补；仅 common 档）；不单独选「战术技」。</p>
           <h3 style="margin-top:14px">③ 精锐（可选，写在该武将条目上）</h3>
@@ -1444,7 +1415,7 @@ async function openEditPanel(factionId: string | null): Promise<void> {
             if (gIdView) gIdView.value = newId;
             if (gHint) {
                 gHint.style.display = changed ? 'block' : 'none';
-                if (changed) gHint.textContent = `换将 → 新 ID：${newId}。请为「${nm}」重设战术技/战略技。旧武将「${origName}」的技能档会被清理。`;
+                if (changed) gHint.textContent = `换将 → 新 ID：${newId}。请为「${nm}」重设战术技。旧武将「${origName}」的技能档会被清理。`;
             }
         });
     }
@@ -1713,10 +1684,6 @@ function pickComplementarySixSlots(): Partial<Record<
     return out;
 }
 
-function pickRandomStrategicSkill(): { id: string; displayName: string } | null {
-    return pickRandom(entityData?.strategicSkills ?? []);
-}
-
 /** 随机立绘：优先挑未被任何武将占用的，避免两人共用一张脸；全占用才复用 */
 async function pickRandomUnusedPortrait(): Promise<string | null> {
     const all = await loadPortraitCatalog();
@@ -1753,7 +1720,6 @@ function updateQuickPreview(): void {
             ? `<span class="id-label">立绘:</span> <span class="id-value">${f.portrait}</span> (已选择)`
             : `<span class="id-label">立绘:</span> 未选 → <span class="id-value">提交时从未占用立绘中随机</span>`);
         lines.push(`<span class="id-label">战术:</span> <span class="id-value">提交时按六计各一配齐攻防六槽（攻守互补）</span>`);
-        lines.push(`<span class="id-label">战略技:</span> <span class="id-value">全随机（2026-08-03 起名将战略技由运行时随机池分配，不写入档案）</span>`);
     }
     if (f.eliteName) {
         lines.push(`<span class="id-label">精锐:</span> ${f.eliteName} T${f.eliteTier}`);
@@ -1813,8 +1779,6 @@ async function handleQuickSubmit(): Promise<void> {
         showToast(`立绘路径必须是 .webp: ${portrait}`, true);
         return;
     }
-    // 2026-08-03 主人定：名将战略技全随机（运行时随机池），不再写入档案 strategicSkillId
-    const strategicSkillId = '';
     const randomNotes: string[] = [];
     type SixSlotKey = 'atkAdvantageSkillId' | 'atkBalanceSkillId' | 'atkDisadvantageSkillId'
         | 'defAdvantageSkillId' | 'defBalanceSkillId' | 'defDisadvantageSkillId';
@@ -1899,7 +1863,6 @@ async function handleQuickSubmit(): Promise<void> {
                     tier: f.genTier,
                     era: (document.getElementById('bm-quick-era') as HTMLSelectElement)?.value || undefined,
                     tacticalSkillId,
-                    strategicSkillId: strategicSkillId || undefined,
                     atkAdvantageSkillId: sixSlots.atkAdvantageSkillId,
                     atkBalanceSkillId: sixSlots.atkBalanceSkillId,
                     atkDisadvantageSkillId: sixSlots.atkDisadvantageSkillId,
@@ -2050,7 +2013,6 @@ async function handleFormSubmit(e: Event): Promise<void> {
         return;
     }
     const tier = get('tier');
-    const strategicSkillId = ''; // 2026-08-03 起名将战略技全随机，不写入档案
     const sixSlots = readSixSlotsFromForm(form);
     const existingRow = rows.find(r => r.id === factionId);
     const tacticalSkillId = deriveTacticalSkillIdFromSix(sixSlots, existingRow?.tacticalSkillId);
@@ -2104,7 +2066,6 @@ async function handleFormSubmit(e: Event): Promise<void> {
                     tier,
                     era: get('era') || undefined,
                     tacticalSkillId,
-                    strategicSkillId,
                     atkAdvantageSkillId: get('atkAdvantageSkillId') || undefined,
                     atkBalanceSkillId: get('atkBalanceSkillId') || undefined,
                     atkDisadvantageSkillId: get('atkDisadvantageSkillId') || undefined,
@@ -2336,17 +2297,13 @@ async function runSkillCoverageCheck(): Promise<void> {
                 level: 'error',
                 msg: `战术技 "${s.displayName}"(${s.id}) 未被任何武将的攻防六槽使用`,
             })),
-            ...report.unusedStrategic.map(s => ({
-                level: 'error',
-                msg: `战略技 "${s.displayName}"(${s.id}) 无任何武将佩戴`,
-            })),
             {
                 level: 'info',
-                msg: `技能覆盖：战术 ${report.tactical.used}/${report.tactical.total}，战略 ${report.strategic.used}/${report.strategic.total}`,
+                msg: `技能覆盖：战术 ${report.tactical.used}/${report.tactical.total}`,
             },
             {
                 level: 'info',
-                msg: '排除：特殊持有技 str_11、关隘/文化中心系统技、不在册战术技（随机池）、已封存战略技（str_05/17/18/25/26/27）',
+                msg: '排除：关隘/文化中心系统技、不在册战术技（随机池）',
             },
         ];
 
@@ -2357,10 +2314,10 @@ async function runSkillCoverageCheck(): Promise<void> {
         renderTable();
         updateStats();
 
-        const missing = report.unusedTactical.length + report.unusedStrategic.length;
+        const missing = report.unusedTactical.length;
         showToast(
             missing === 0
-                ? `✓ 所有武将技能均有人使用（战术 ${report.tactical.total}，战略 ${report.strategic.total}）`
+                ? `✓ 所有武将技能均有人使用（战术 ${report.tactical.total}）`
                 : `技能覆盖失败：${missing} 个技能无人使用`,
             missing > 0,
         );
@@ -2610,13 +2567,11 @@ function showToast(msg: string, isError = false): void {
 
 // ── Export 名册 (Markdown) ──
 
-/** 把战术/战略技 id 解析成「格 显示名」纯文本，如「③ 侵掠如火」 */
+/** 把战术技 id 解析成「格 显示名」纯文本，如「③ 侵掠如火」 */
 function skillLabelPlain(id?: string): string {
     if (!id || !entityData) return id ?? '';
     const tac = entityData.tacticalSkills.find(s => s.id === id);
     if (tac) return `${tac.grid} ${tac.displayName}`;
-    const str = entityData.strategicSkills.find(s => s.id === id);
-    if (str) return `${str.grid} ${str.displayName}`;
     return id;
 }
 
@@ -2646,8 +2601,8 @@ function exportCatalog(): void {
         : '';
 
     const tierCn = (t?: string) => t === 'famous' ? '名将' : t === 'ordinary' ? '普将' : '';
-    const header = '| 势力 | 据点 | 坐标(lat, lng) | 旗号 | 武将 | 品阶 | 时代 | 战术技 | 战略技 | 精锐 | 级别 | 完整度 |';
-    const divider = '|---|---|---|---|---|---|---|---|---|---|---|---|';
+    const header = '| 势力 | 据点 | 坐标(lat, lng) | 旗号 | 武将 | 品阶 | 时代 | 战术技 | 精锐 | 级别 | 完整度 |';
+    const divider = '|---|---|---|---|---|---|---|---|---|---|---|';
 
     const lines: string[] = [
         '# MAPWAR 实体名册',
@@ -2671,7 +2626,6 @@ function exportCatalog(): void {
             mdCell(tierCn(r.tier)),
             mdCell(r.eraLabel),
             mdCell(skillLabelPlain(r.tacticalSkillId)),
-            mdCell(skillLabelPlain(r.strategicSkillId)),
             mdCell(r.eliteName),
             mdCell(r.eliteTier != null ? `T${r.eliteTier}` : ''),
             mdCell(`${r.completeness}%`),

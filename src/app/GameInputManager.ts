@@ -151,7 +151,7 @@ export class GameInputManager {
                 case 'd': case 'arrowright': map.panBy([step, 0]); break;
                 case 'p': PerformanceMonitor.getInstance().logSnapshot(); break;
                 case 'v':
-                    // [DEV] 三势选技+战略技实机自检浮层（生产构建因动态import在DEV分支内被Rollup剔除）
+                    // [DEV] 三势选技实机自检浮层（生产构建因动态import在DEV分支内被Rollup剔除）
                     if (import.meta.env.DEV) import('../debug/SituationalSelfCheck').then((m) => m.toggleSituationalSelfCheck()).catch(() => {});
                     break;
                 case 'h':

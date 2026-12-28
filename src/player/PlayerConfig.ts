@@ -169,8 +169,6 @@ export const PLAYER_START_OFFSET = { lat: 0, lng: 0 };
 export const PLAYER_HERO_SPEED_MULT = 1.0;
 /** 玩家自带精锐编队的兵力（探马及以上，选了精锐才带） */
 export const PLAYER_ELITE_SQUAD_TROOPS = 1500;
-/** 历史任务目标搜索：沿路网最多几跳 */
-export const PLAYER_QUEST_TARGET_MAX_HOPS = 5;
 /** 抵达据点判定半径（度） */
 export const PLAYER_CITY_ARRIVE_DIST = 0.06;
 

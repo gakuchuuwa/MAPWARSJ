@@ -1,7 +1,7 @@
 import type { WarCorpse, WarMan, WarSpawn } from './Scene13Types';
 
 /**
- * 晋级赛收场：最后一个兵怎么倒下。
+ * 战术场收场：最后一个兵怎么倒下。
  * 🔴 [2026-12-25 主人「请改为一个特写的慢动作镜头，看最后一个兵是如何倒下的，而且不要逃跑」]
  * 他快撑不住时全场放慢，看清致命一击；倒地动画慢慢播完，再停一会儿才退场。镜头本身走真实时间，不跟着慢。
  * 一方再无后援、只剩十个兵以内起，双方阵亡的都倒在原地；最后一个兵不边退边射、不乱跑（见 Scene13Corpses、stepMan）。
@@ -29,6 +29,17 @@ export function fewLeft(f: 0 | 1, men: readonly WarMan[], pools: readonly WarSpa
     let n = 0;
     for (const m of men) if (m.f === f && countsAsTroop(m) && ++n > FEW_MEN) return false;
     return true;
+}
+
+/**
+ * 慢动作里两帧之间的过渡：前一帧、后一帧各用多浓，叠着直接画上战场。k 是走到两帧之间的几成。
+ * 不透明的兵先让后一帧显出来，再收前一帧，身子始终不透；半透明的（沉在水里的）此消彼长，总浓淡不变。
+ * 🔴 [2026-12-28 主人「最后特写，拉近镜头的时候，会卡」] 别再先合成到小画布再搬回来：每个兵每帧一趟，一帧从 10 毫秒涨到 100 多毫秒。
+ */
+export function crossFade(alpha: number, k: number): [number, number] {
+    if (alpha >= 1) return [Math.min(1, 2 - 2 * k), Math.min(1, 2 * k)];
+    const a = alpha * (1 - k);
+    return [a, (alpha - a) / (1 - a)];
 }
 
 export class TournamentFinale {

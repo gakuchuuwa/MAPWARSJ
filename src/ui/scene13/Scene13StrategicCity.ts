@@ -11,6 +11,7 @@
  */
 import type { City } from '../../types/core';
 import { cityStackParams, buildCityStackInnerHtml, type CityNativeSizes } from '../../systems/TerritorySystem';
+import { hasSiegeBigPlan } from '../../systems/siegeBigPlans';
 import { resolveCastleAsset } from '../../config/deCastleAssets';
 import { DE_STONE_ANCHORS_BY_STYLE, DE_FORTIFIED_ANCHORS_BY_STYLE, DE_PALISADE_ANCHORS, DE_DARK_PALISADE_ANCHORS, DE_ARCHAIC_PALISADE_ANCHORS, DE_FENCE_ANCHORS } from '../../systems/cityWallShared';
 import { DE_SPRITE_BOX_W } from '../../systems/battlefield/deSpriteSizes';
@@ -51,7 +52,8 @@ export interface StrategicCityPiece {
 const BUILDING_RE = /\/SUCAI_BUILDING\/([^/]+)\/preview\.png/;
 
 export function pieceKind(dir: string): 'wall' | 'gate' | 'building' {
-    if (/GATE/.test(dir)) return 'gate';
+    // 城防门后面还有材质或方向，装饰用的 SCEN_TORII_GATE 不参与破门判定。
+    if (dir.includes('_GATE_')) return 'gate';
     if (/WALL|PALISADE|FENCE/.test(dir)) return 'wall';
     return 'building';
 }
@@ -122,9 +124,9 @@ function buildNativeSizes(city: City, deStyle: string, centerCastle: boolean, ba
     return { widths, castleW: castleDir ? DE_SPRITE_BOX_W[castleDir] : undefined, spriteW, battleYear };
 }
 
-/** 战术用：按 DE 原生像素生成建筑栈（**同步**，出兵口布阵要用它；战略地图走不传原生表的那个版本）
- *  🔴 [2026-10-20] opts.passShape 只对险要生效：'rect'＝矩形 2:1、'rect_mirror'＝镜像矩形（预览 opt-in）；不传＝现有方形，一个像素不动。 */
-export function strategicCityHtmlNative(city: City, opts?: { passShape?: 'square' | 'rect' | 'rect_mirror'; passOuterPalisade?: boolean; siegePlan?: boolean; battleYear?: number | null }): StrategicCityHtml | null {
+/** 战术用：按 DE 原生像素生成攻城战城池（**同步**，出兵口布阵要用它；战略地图走不传原生表的那个版本）。
+ *  opts.tournamentFort＝晋级赛两座大营；battleYear＝战役年份，决定建筑年代。 */
+export function strategicCityHtmlNative(city: City, opts?: { tournamentFort?: boolean; battleYear?: number | null }): StrategicCityHtml | null {
     const p = cityStackParams(city);
     if (!p.deStyle) return null;
     return strategicCityHtmlWith(city, p, buildNativeSizes(city, p.deStyle, p.centerCastle, opts?.battleYear), opts);
@@ -140,11 +142,12 @@ function strategicCityHtmlWith(
     city: City,
     p: { cityRegion: RegionType; centerCastle: boolean; deStyle: string | null; useStoneWall: boolean },
     native?: CityNativeSizes,
-    opts?: { passShape?: 'square' | 'rect' | 'rect_mirror'; passOuterPalisade?: boolean; siegePlan?: boolean },
+    opts?: { tournamentFort?: boolean; battleYear?: number | null },
 ): StrategicCityHtml | null {
     if (!p.deStyle) return null;
     const html = buildCityStackInnerHtml(city, TACTICAL_CITY_BASE_SIZE, p.deStyle, p.centerCastle, p.useStoneWall, p.cityRegion, native, opts);
-    const mirror = !!city.mirror;   // [2026-10-11] 险要(pass)也吃镜像（原先被排除，守军出兵口与画出的建筑左右相反）
+    // 有专门布局的名城按真实方位画，不左右翻
+    const mirror = !!city.mirror && !(native && city.type === 'big_city' && hasSiegeBigPlan(city.id, opts?.battleYear));   // [2026-10-11] 险要(pass)也吃镜像（原先被排除，守军出兵口与画出的建筑左右相反）
     const doc = new DOMParser().parseFromString(html, 'text/html');
     const root = doc.body.firstElementChild as HTMLElement | null;
     const width = root ? parseFloat(root.style.width) || 0 : 0;

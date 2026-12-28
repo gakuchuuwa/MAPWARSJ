@@ -167,6 +167,8 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'oirat_ming_boyan': 15,  // 伯颜帖木儿
     'wugu_d_tugelile': 11,                               // 图格里勒 · wugu_d · 毡的
     'wuhuan_tadun': 3,                                  // 蹋顿 · wuhuan · 白狼山
+    'wuhuan_qiuliju': 2,                                  // 丘力居 · wuhuan · 张纯之乱
+    'wuhuan_louban': 3,                                  // 楼班 · wuhuan · 白狼山
     'wuli_d_celeng': 18,                                 // 策棱 · wuli_d · 扎布汗
     'wuliangha_subutai': 13,                             // 速不台 · wuliangha · 薛灵哥
     'wulianghai_chelingwubashen': 18,                    // 车凌乌巴什 · wulianghai · 布尔根

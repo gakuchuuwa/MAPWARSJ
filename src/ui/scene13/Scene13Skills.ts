@@ -13,9 +13,10 @@ import { EFFECT_TO_SIX_SET, TACTICAL_SKILL_ENTRIES_V1, THIRTY_SIX_BY_SET, type T
 import { HIST_LOSE_MULT, HIST_SIX_LOSE, HIST_SIX_WIN, HIST_WIN_MULT, RALLY_GAP_SEC, RALLY_RATIO } from '../../naval/NavalBattleSim';
 import { AIM_JITTER, FADE_IN, FLAG_EVERY, MELEE_QUIET_SEC, faceAngleDeg } from './Scene13CombatMath';
 import { TAC_MAP_HALF_H, TAC_MAP_HALF_W } from './Scene13GroundLayerGL';
-import { SIX_FIRE_SEC, SIX_VFX_SEC, baizhanArrowTiming, type Scene13SkillVfxPoint } from './Scene13SkillVfx';
+import { SIX_FIRE_SEC, SIX_VFX_SEC, volleyArrow, type Scene13SkillVfxPoint } from './Scene13SkillVfx';
 import { type Scene13WarInit, type WarMan, shapeMan } from './Scene13Types';
 import { marchDepthSpacingOf, marchSpacingOf } from './Scene13UnitTables';
+import { bowmanOf, spawnVolleySquad } from './Scene13Volley';
 
 /**
  * 🔴 [2026-10-22 主人令「武将技能要有明显效果；减兵 8% 非常有效，其他的不是很平衡」] 六计持续类数值。
@@ -92,12 +93,6 @@ export function pickCycleSkill(
  * 放计后镜头看过去的**真实秒数**。败战计的火还会多烧几秒（SIX_FIRE_SEC），镜头不必等它烧完。
  */
 const SKILL_CAM_SEC = 4.5;
-
-/**
- * 放计后镜头停在落点的时长，单位是**场景秒**（tick 收到的 dt 已乘 SCENE13_TIME_SCALE）：
- * 换算成真实时间正好等于 SKILL_CAM_SEC。
- */
-const SKILL_CAM_HOLD_SEC = SKILL_CAM_SEC * GameConfig.COMBAT.SCENE13_TIME_SCALE;
 
 /** 初始化本场战术模式双方武将技集气槽与速率 */
 export function initScene13SkillSystem(this: Scene13WarLayer, init: Scene13WarInit): void {
@@ -246,13 +241,14 @@ function spawnSkillVfx(this: Scene13WarLayer,
     targets: WarMan[],
     points: Scene13SkillVfxPoint[],
     dir: Scene13SkillVfxPoint,
+    from?: Scene13SkillVfxPoint[],
 ): void {
     const dur = six === 'baizhan' ? SIX_FIRE_SEC : SIX_VFX_SEC;
     if (six === 'baizhan') this.ensureFx('FX_FIRE_SMALL');
     this.skillVfx.push({
         six, side: f, x, y,
         angle: Math.atan2(dir.y, dir.x),
-        startMs: performance.now(), dur, targets, points,
+        startMs: performance.now(), dur, targets, points, from,
     });
     // 正常 3.4 秒释放闸下最多同时存在一条；上限只防调试接口异常连发造成无界增长。
     if (this.skillVfx.length > 12) this.skillVfx.splice(0, this.skillVfx.length - 12);
@@ -315,6 +311,7 @@ export function getScene13SkillState(this: Scene13WarLayer) {
 /** 推进双方集气槽与六计持续状态计时（在 step 中调用） */
 export function tickScene13Skills(this: Scene13WarLayer, dt: number, deploying: boolean): void {
     for (const f of [0, 1] as const) {
+        if (this.skillRatePerSec[f] > 0) this.ensureType(bowmanOf(this, f).key, f);   // 败战计的弓箭手随放随到，兵模先备好
         if (this.skillFrenzyTimer[f] > 0) this.skillFrenzyTimer[f] = Math.max(0, this.skillFrenzyTimer[f] - dt);
         if (this.skillShieldTimer[f] > 0) this.skillShieldTimer[f] = Math.max(0, this.skillShieldTimer[f] - dt);
         if (this.skillPanicTimer[f] > 0) this.skillPanicTimer[f] = Math.max(0, this.skillPanicTimer[f] - dt);
@@ -486,7 +483,7 @@ export function drainSidePool(this: Scene13WarLayer, side: 0 | 1, quotaPop: numb
  * 🔴 [2026-10-27 主人令「增兵没有偷袭的感觉，改成从敌方第一波的 9 个出兵口出兵」]
  * 【胜】增兵的伏兵落点：本方第 i 口的兵从敌方第 i 口（不含主将队、玩家精锐）冒出来。
  *   · 攻城战攻方放计：🔴 [2026-10-27 主人令「攻方释放的地点是守方第一波的出兵口，不是墙根」]
- *     用守方第一波在城外列阵的出兵口（defOutsideBase + outFwd/outSide，与第一波守军出生点同一处），
+ *     用守方最近一批在城外列阵的出兵口（defOutsideBase + outFwd/outSide），
  *     兵在口后排开，排法同第一波守军（该阵位本就排在墙外，不会进城墙圈）；城外守军打光后阵位照样能出兵。
  *   · 野战与攻城战（攻守双方一致）：🔴 [2026-11-01 主人令「攻城战中，守军的敌战计，增兵是在城内，请修改为和攻方一致的效果，在城外」]
  *     优先从敌军斜后方（城外）伏兵杀出；无在场敌兵时回退到敌方出兵口。
@@ -652,8 +649,8 @@ export function spawnImmediateSkillReinforcements(this: Scene13WarLayer,
             }
         } else {
             [spawnX, spawnY] = this.fieldBound(
-                s.x - uFwd.x * dep + uSide.x * slotY,
-                s.y - uFwd.y * dep + uSide.y * slotY,
+                s.x - (s.turn?.fwd ?? uFwd).x * dep + (s.turn?.side ?? uSide).x * slotY,
+                s.y - (s.turn?.fwd ?? uFwd).y * dep + (s.turn?.side ?? uSide).y * slotY,
             );
             if (s.f === 1 && this.battleType === 'siege' && this.deCity) [spawnX, spawnY] = this.settleCitySpawn(spawnX, spawnY, manKey);
         }
@@ -798,6 +795,7 @@ export function triggerScene13Skill(this: Scene13WarLayer, f: 0 | 1, six: Tactic
     const vfxTargets: WarMan[] = [];
     const vfxPoints: Scene13SkillVfxPoint[] = [];
     let vfxDir = this.advanceVec[f];
+    let volleyFrom: Scene13SkillVfxPoint[] | undefined;   // 败战计的弓箭手站在哪里
     // 🔴 [2026-10-27 主人令「按三十六计史实」] 胜战计＝加防（以逸待劳）、敌战计＝偷袭（暗度陈仓），两计效果对调
     if (six === 'dizhan') {
         const addTotalPop = Math.max(Math.round(12 * famousDiffMult), this.sixInstantQuota(f, famousDiffMult, 'dizhan'));
@@ -816,19 +814,28 @@ export function triggerScene13Skill(this: Scene13WarLayer, f: 0 | 1, six: Tactic
         const enemyLiving = this.men.filter((m) => m.f === ef && m.hp > 0 && !m.hero && !m.siegeW && !m.unseen && (m.defectInvulnTimer ?? 0) <= 0);
         // 🔴 [2026-10-30 主人令「败战计，减兵，随机一个三排兵种，伤害集中，不够再用第二兵种凑数」]
         //    取代 10-27 的「远程→步兵→骑兵」顺序；主将队仍排在最后（见 orderSixVictimsByRowType）。
-        const ordered = orderSixVictimsByRowType.call(this, enemyLiving, ef);
+        const ordered = orderSixVictimsByRowType.call(this, enemyLiving, ef, true);
+        const hit: WarMan[] = [];
         let lastPickedKey: string | undefined;
         for (const victim of ordered) {
             if (quotaPop <= 0) break;
             if (victim.hp <= 0) continue;
             quotaPop -= Math.max(1, victim.pop || 1);
             lastPickedKey = victim.key;
-            const arrowIdx = vfxTargets.length;
+            hit.push(victim);
+        }
+        // 🔴 [2026-12-28 主人令「不要干放箭了，直接给一队步弓手，然后让步弓手放箭，战后直接参战」] 折损照旧按比例，箭由这一队射
+        const [vx, vy] = hit.length ? [hit[0].x, hit[0].y] : [camX, camY];
+        const core = hit.slice(0, 15).filter((m) => (m.x - vx) ** 2 + (m.y - vy) ** 2 < 400 * 400);   // 瞄最靠外的十几个，人散时不会瞄进敌阵深处
+        const aim = core.length ? { x: core.reduce((n, m) => n + m.x, 0) / core.length, y: core.reduce((n, m) => n + m.y, 0) / core.length } : { x: vx, y: vy };
+        volleyFrom = spawnVolleySquad(this, f, aim).map((m) => ({ x: m.x, y: m.y }));
+        for (const [i, victim] of hit.entries()) {
+            const at = { x: victim.x, y: victim.y };
             vfxTargets.push(victim);
-            vfxPoints.push({ x: victim.x, y: victim.y });
+            vfxPoints.push(at);
             // 🔴 [2026-10-27 主人令「可以让士兵分批阵亡」] 不同帧一起倒（几百人同帧倒下 + 3 秒后同帧烙地面 ⇒ 卡一下），
-            //    排进队列，按对应火箭的落地时刻（baizhanArrowTiming × SCENE13_TIME_SCALE）陆续倒下（见 stepSkillKills）
-            this.skillKillQueue.push({ m: victim, f: ef, t: baizhanArrowTiming(arrowIdx).land * GameConfig.COMBAT.SCENE13_TIME_SCALE });
+            //    排进队列，按射他那支火箭的落地时刻（volleyArrow × SCENE13_TIME_SCALE）陆续倒下（见 stepSkillKills）
+            this.skillKillQueue.push({ m: victim, f: ef, t: volleyArrow(i, volleyFrom, at).land * GameConfig.COMBAT.SCENE13_TIME_SCALE });
         }
         if (quotaPop > 0) this.drainSidePool(ef, quotaPop, true, lastPickedKey);
     } else if (six === 'gongzhan') {
@@ -979,21 +986,14 @@ export function triggerScene13Skill(this: Scene13WarLayer, f: 0 | 1, six: Tactic
             vfxY = vfxTargets.reduce((a, u) => a + u.y, 0) / vfxTargets.length;
         }
     } else if (vfxTargets.length > 0) {
-        const seen = this.tournament && this.canvas ? this.tournament.camera.nearby(vfxTargets, this.canvas.width, this.canvas.height) : vfxTargets;
+        const seen = this.canvas ? this.camera.nearby(vfxTargets, this.canvas.width, this.canvas.height) : vfxTargets;
         [vfxX, vfxY] = this.denseClusterCenter(seen, vfxX, vfxY);
     }
-    if (this.tournament) {
-        // 伏兵从敌后杀出：镜头跟着他们冲进战场
-        if (this.userInteractingTimer <= 0) this.tournament.camera.focus('skill', { x: vfxX, y: vfxY }, SKILL_CAM_SEC, six === 'dizhan' ? vfxTargets : undefined);
-    } else if (this.useGroundGL && this.userInteractingTimer <= 0) {
-        this.skillCamTimer = SKILL_CAM_HOLD_SEC;
-        this.skillCamReturn = 0;
-        this.skillCamX = vfxX;
-        this.skillCamY = vfxY;
-        this.skillCamFollowUnits = [];
-    }
+    // 伏兵从敌后杀出：镜头跟着他们冲进战场；败战计对着弓箭手和落箭处的中间，两头都看得见
+    const eye = volleyFrom?.length ? { x: (vfxX + volleyFrom[0].x) / 2, y: (vfxY + volleyFrom[0].y) / 2 } : { x: vfxX, y: vfxY };
+    if (this.userInteractingTimer <= 0) this.camera.focus('skill', eye, SKILL_CAM_SEC, six === 'dizhan' ? vfxTargets : undefined);
     const __castT1 = performance.now();
-    spawnSkillVfx.call(this, f, six, vfxX, vfxY, vfxTargets, vfxPoints, vfxDir);
+    spawnSkillVfx.call(this, f, six, vfxX, vfxY, vfxTargets, vfxPoints, vfxDir, volleyFrom);
     const __castT2 = performance.now();
 
     const sideKey: 'attacker' | 'defender' = f === 0 ? 'attacker' : 'defender';
@@ -1116,8 +1116,18 @@ export function orderDefectors(this: Scene13WarLayer, list: WarMan[], side: 0 | 
  * 选兵顺序：对方三排兵种随机排序，一个兵种取完才轮到下一个；三排以外的兵种（策反来的、伏兵等）排在三排之后。
  * 同一兵种内锚定同一分队、离锚点近的先（集中，不全场散抽）；锚点随机。
  * 主将队一律排在最后（10-27 主人令「主将队有毅力」）。
+ * @param raid 败战计用：锚点取敌阵侧翼的外沿，不分队只按远近取，弓箭手站在敌阵外沿就射得到
  */
-function orderSixVictimsByRowType(this: Scene13WarLayer, list: WarMan[], side: 0 | 1): WarMan[] {
+function orderSixVictimsByRowType(this: Scene13WarLayer, list: WarMan[], side: 0 | 1, raid = false): WarMan[] {
+    // 敌阵两翼随机挑一翼，沿「侧翼偏对面」的方向量，锚点取靠外的那一个；最外头的几个可能是掉队的散兵，跳过
+    let wing: { x: number; y: number } | null = null;
+    const rivals = raid ? this.men.filter((m) => m.f !== side && m.hp > 0 && !m.siegeW) : [];
+    if (raid && list.length) {
+        const mid = (a: WarMan[]) => ({ x: a.reduce((n, m) => n + m.x, 0) / a.length, y: a.reduce((n, m) => n + m.y, 0) / a.length });
+        const e = mid(list), r = rivals.length ? mid(rivals) : e, far = Math.hypot(r.x - e.x, r.y - e.y), adv = this.advanceVec[side];
+        const to = far > 40 ? { x: (r.x - e.x) / far, y: (r.y - e.y) / far } : adv, s = Math.random() < 0.5 ? 1 : -1;
+        wing = { x: -to.y * s + to.x * 0.5, y: to.x * s + to.y * 0.5 };
+    }
     const shuffle = <T,>(a: T[]): T[] => {
         for (let i = a.length - 1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
@@ -1138,13 +1148,14 @@ function orderSixVictimsByRowType(this: Scene13WarLayer, list: WarMan[], side: 0
     const out: WarMan[] = [];
     for (const k of [...rowKeys, ...otherKeys]) {
         const group = byKey.get(k)!;
-        const anchor = group[Math.floor(Math.random() * group.length)];
+        let anchor = group[Math.floor(Math.random() * group.length)];
+        if (wing) { const { x, y } = wing; anchor = [...group].sort((a, b) => (b.x - a.x) * x + (b.y - a.y) * y)[Math.floor(group.length * 0.015)]; }
         const anchorLane = anchor.lane;
         const ax = anchor.x, ay = anchor.y;
         group.sort((a, b) => {
             const la = a.lane === anchorLane ? 0 : 1;
             const lb = b.lane === anchorLane ? 0 : 1;
-            if (la !== lb) return la - lb;
+            if (la !== lb && !raid) return la - lb;
             return ((a.x - ax) ** 2 + (a.y - ay) ** 2) - ((b.x - ax) ** 2 + (b.y - ay) ** 2);
         });
         out.push(...group);

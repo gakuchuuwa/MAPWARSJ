@@ -7,7 +7,6 @@ import {
     isGeneralAnchoredAtCity,
 } from '../data/CityGeneralBridge';
 import { isGeneralOnStage } from '../data/generalOnStage';
-import {getCityAnchoredStrategicMagnitude, emitFollowedLongDriveDeepBypassFx, getLongDriveDeepBypassChance, emitFollowedCityAnchoredDefensePulse} from '../combat/GeneralSkillCombat';
 import {
     applyLegionSpawnTierToArmy,
     attachFactionGeneralToArmy,
@@ -62,7 +61,7 @@ import { gameLog } from '../utils/GameLogger';
 import { speechAnnouncer } from '../audio/SpeechAnnouncer';
 import { getGeneralRecordByGeneralId, getGeneralStationCityId } from '../data/FactionGenerals';
 import { meleeCapitalOf, meleeTraitCulture, restMeleeGenerals } from '../events/meleeRandomOwners';
-import { armyGenerals } from './MeleeCorps';
+import { armyGenerals, corpsTroops, hasStandbyCorps, rejoinCorps } from './MeleeCorps';
 import { FollowResupplySystem } from './FollowResupplySystem';
 import { tickDeploy } from './DeployGate';
 import { tickStuckLegionWatchdog } from '../debug/StuckLegionWatchdog';
@@ -498,6 +497,8 @@ export class LegionManager {
             if (army.getIsInCombat() && this.combatSystem && !this.combatSystem.hasActiveCombatParticipant(army.id)) {
                 army.clearExternalCombatState();
             }
+            // 玩家中途离队，任务已经不管这场经典战了：打完在这里会合
+            if (army.classicCorps && !army.getIsInCombat() && !(army as { isFirstBattleHero?: boolean }).isFirstBattleHero) rejoinCorps(army);
             const oldPos = army.getPosition();
 
             // Skip movement if army is in blocked cooldown
@@ -522,9 +523,6 @@ export class LegionManager {
                 !!(army as any).isFirstBattleMarch ||
                 !!army.isScriptArmy;
             if (!isExemptStoryMarch) {
-                // 坚壁清野：本城被攻击（含沿途/排队/已开战）时来犯军每秒减兵，技挂录入锚将
-                this.tickApproachAttrition(army, deltaTime);
-
                 // 行军减兵（远输困境）：断粮计时 → 途经己方据点复位 → 超时扣减
                 this.tickMarchAttritionPipeline(army, deltaTime);
             }
@@ -626,7 +624,10 @@ export class LegionManager {
             // 不再等待 CORPSE_DISPLAY_MS 的延迟 removeArmy。
             const defeatLocked = (army as Army & { _defeatCooldownLocked?: boolean })._defeatCooldownLocked;
             if (!army.wasDisbanded && !defeatLocked) {
-                restMeleeGenerals(armyGenerals(army));
+                // 经典战打输、后面还有待命的兵，军团就没散，武将都还在军中；玩家跟着的那支由 PlayerQuestSystem 收场
+                const standby = hasStandbyCorps(army);
+                if (standby && !(army as { isFirstBattleHero?: boolean }).isFirstBattleHero) this.raiseStandbyCorps(army);
+                if (!standby && !army.corpsCarriedOn) restMeleeGenerals(armyGenerals(army));
                 this.regroupRomanSurvivors(army);
                 const cityId = army.homeCityId ?? army.getSourceCityId();
                 if (cityId) {
@@ -648,6 +649,33 @@ export class LegionManager {
         }
     }
 
+    /**
+     * 经典战打输：主将回到待命的兵里，在原地接着征战，主将和副将都不换。没有待命的兵返回 null
+     * 🔴 [2026-12-28 主人「主将是谁，就打谁的史实战役」] 半路换主将，看着就成了甲的军团打乙的史实战役
+     */
+    public raiseStandbyCorps(army: Army): Army | null {
+        if (!army.isDestroyed || !hasStandbyCorps(army)) return null;
+        const troops = corpsTroops(army), busy = this.getActiveGeneralIds();
+        const generals = armyGenerals(army).filter((id) => !busy.has(id));
+        const leadId = generals[0] ?? army.generalId;
+        const pos = army.getPosition();
+        const homeId = army.homeCityId ?? army.getSourceCityId() ?? undefined;
+        const next = this.createLegion(pos, troops, army.getFactionId(), army.name, undefined, undefined, homeId, leadId ?? undefined, true);
+        if (!next) return null;
+        army.classicCorps = null;
+        army.corpsCarriedOn = true;
+        army.staffGeneralIds = [];
+        next.staffGeneralIds = generals.filter((id) => id !== leadId);
+        next.isElite = true;
+        next.name = getLegionEliteLegionName(next) ?? next.name;
+        const portrait = leadId ? getGeneralRecordByGeneralId(leadId)?.portrait : null;
+        if (portrait) next.portraitPath = portrait;
+        next.isOnSea = army.isOnSea;
+        next.setPosition(pos.lat, pos.lng);
+        gameLog('army', `🛡️ [经典战] ${army.name} 战败，待命的 ${troops} 人由 ${next.name} 接着征战`);
+        return next;
+    }
+
     /** 罗马残部重整：战败军团的一部分人逃回首都。首都正被围着就进不去，见 GameConfig MELEE_TRAITS.ROMA */
     private regroupRomanSurvivors(army: Army): void {
         const factionId = army.getFactionId();
@@ -655,7 +683,9 @@ export class LegionManager {
         const capital = this.cityManager.getCity(meleeCapitalOf(factionId) ?? '');
         if (!capital || this.isCityBeingSieged(capital.id)) return;
         const before = capital.troops || 0;
-        const survivors = Math.floor(army.defeatedTroops * GameConfig.CULTURE_COMBAT.MELEE_TRAITS.ROMA.survivorRate);
+        // 经典战照 2 万兵开战，可能比真带的兵多：按真带的折算
+        const lost = Math.min(army.defeatedTroops, army.classicCorps?.total ?? Infinity);
+        const survivors = Math.floor(lost * GameConfig.CULTURE_COMBAT.MELEE_TRAITS.ROMA.survivorRate);
         capital.troops = Math.max(before, Math.min(before + survivors, getCityMaxTroops(capital.type, capital.buildingStyle)));
         this.cityManager.updateCityLabel(capital.id);
         gameLog('army', `🛡️ [残部重整] ${army.name} 战败，${capital.troops - before} 人逃回【${capital.name}】`);
@@ -866,7 +896,7 @@ export class LegionManager {
     }
 
     /**
-     * 高速军团（骑兵×兵贵神速×高倍速）一帧步距可达 0.06+，越过 COMBAT_RADIUS 停步线
+     * 高速军团（骑兵×高倍速）一帧步距可达 0.06+，越过 COMBAT_RADIUS 停步线
      * 才被逐帧检测发现，停得离城过近甚至穿心。停步后把越线部分沿「城→军团」方向收回
      * 到线上：同一帧渲染前完成，观感即「冲到停步线停住」，所有军团停在同一条线。
      * 必须在 stopMovement(true) 之后调用——setPosition 对行军中军团会清路径，先收位会毁战前存档。
@@ -899,8 +929,6 @@ export class LegionManager {
             (army as { isFirstBattleFieldEnemy?: boolean } | null)?.isFirstBattleFieldEnemy
         ) return null;
 
-        // 长驱深入(str_11)：挂该技的武将按 magnitude 概率绕 small_city / stockade。
-        const smallCityBypassChance = army ? getLongDriveDeepBypassChance(army) : 0;
         const zoc = GameConfig.SIEGE.COMBAT_RADIUS;
         let nearest: City | null = null;
         let minDist = Infinity;
@@ -940,56 +968,12 @@ export class LegionManager {
                 lat: city.latitude,
                 lng: city.longitude,
             });
-            // 长驱深入：仅 small_city 与 stockade（2026-09-03 新增，比小城更小）可被绕过，
-            //   按 (军团id+据点id) 稳定掷点（同一军团对同一小城结果固定，
-            // 不逐帧闪烁），命中概率 = magnitude。big_city / medium_city / pass 不进此分支，恒拦截。
-            // 本军团自己的攻击目标城不适用绕过：绕过意为"路过不被拦"，若绕过自己要打的城，
-            // 军团会一直走到城中心才触发攻城，开战时贴在城头上（离城 0 而非统一的 0.1）。
-            if (
-                dist <= zoc &&
-                (city.type === 'small_city' || city.type === 'stockade') &&
-                smallCityBypassChance > 0 &&
-                army &&
-                city.id !== army.getTargetCity?.()?.id &&
-                this.rollSmallCityZocBypass(army.id, city.id, smallCityBypassChance)
-            ) {
-                const bypassedSet = (army as any).bypassedCities || ((army as any).bypassedCities = new Set<string>());
-                if (!bypassedSet.has(city.id)) {
-                    bypassedSet.add(city.id);
-                    gameLog('battle', `〔长驱深入〕${army.generalId || '将领'}无视【${city.name}】守军，长驱直入`);
-                }
-                // 进入 ZOC 且判定绕城：跟拍时在军团脚下 pulse（未跟拍不写 dedupe，开跟拍后仍可补显示）
-                emitFollowedLongDriveDeepBypassFx(
-                    army,
-                    pos.lat,
-                    pos.lng,
-                    { dedupeMs: 6000, dedupeKey: `${army.id}|str_11|${city.id}` },
-                );
-                continue;
-            }
             if (dist <= zoc && dist < minDist) {
                 minDist = dist;
                 nearest = city;
             }
         }
         return nearest;
-    }
-
-    /**
-     * 长驱深入：判定某军团是否绕过某小城的 ZOC。
-     * 用 (armyId + cityId) 做 FNV-1a 稳定哈希 → [0,1)，与 chance 比较。
-     * 同一军团对同一小城结果恒定（不逐帧随机 → 不会「这帧过、下帧被拦」），整体命中率≈chance。
-     */
-    private rollSmallCityZocBypass(armyId: string, cityId: string, chance: number): boolean {
-        if (chance <= 0) return false;
-        if (chance >= 1) return true;
-        const key = `${armyId}:${cityId}`;
-        let h = 2166136261; // FNV offset basis
-        for (let i = 0; i < key.length; i++) {
-            h ^= key.charCodeAt(i);
-            h = Math.imul(h, 16777619); // FNV prime
-        }
-        return (h >>> 0) / 4294967296 < chance;
     }
 
     public getCityManager(): CityManager {
@@ -1170,43 +1154,6 @@ export class LegionManager {
         }
     }
 
-    /**
-     * 坚壁清野（str_05）：守城据点录入锚将挂技；本城 isCityUnderAttack（1 宽）时，
-     * 来犯军团每秒 −magnitude（默认 1%），含沿途迫近、排队与已开战攻城。
-     */
-    private tickApproachAttrition(army: Army, deltaTime: number): void {
-        if (army.isDestroyed || army.getTroops() <= 0) return;
-
-        const cityId = this.resolveApproachAttritionCityId(army);
-        if (!cityId) return;
-
-        const city = this.cityManager.getCity(cityId);
-        if (!city) return;
-
-        const armyFaction = army.getFactionId();
-        if (!armyFaction || armyFaction === city.factionId) return;
-
-        if (!this.isCityUnderAttack(cityId)) return;
-        if (!this.isArmyThreateningCityUnderAttack(army, cityId)) return;
-
-        const mag = getCityAnchoredStrategicMagnitude(cityId, 'siege_approach_attrition');
-        if (mag <= 0 || mag >= 1) return;
-
-        const loss = Math.max(1, Math.floor(army.getTroops() * mag * deltaTime));
-        army.setTroops(Math.max(1, army.getTroops() - loss));
-
-        const followedId = getFollowedArmyId();
-        const pulseArmy =
-            (followedId ? this.getLegionById(followedId) : undefined) ?? army;
-        emitFollowedCityAnchoredDefensePulse(
-            cityId,
-            city.latitude,
-            city.longitude,
-            'siege_approach_attrition',
-            pulseArmy,
-        );
-    }
-
     /** 行军减兵复位查城：每帧每势力 memoize（主人复核建议；缓存在 update 开头清空，跨帧失效） */
     private getOwnCitiesForSupplyReset(factionId: string): readonly { latitude: number; longitude: number }[] {
         if (!this.ownCitiesFrameCacheReady) {
@@ -1228,7 +1175,7 @@ export class LegionManager {
      * 行军减兵（远输困境）管线（2026-07-21 主人定稿 v2：时间口径·一视同仁）：
      *   ① 计时：timeSinceSupply 每帧 += deltaTime（战斗中照走；战后休整停表）；
      *   ② 途经复位：距任一己方（同 factionId）据点 ≤ RESET_RADIUS_KM 即清零（计时器为 0 时不查城，省每帧全表过滤）；
-     *   ③ 扣减：免费窗/战斗/休整/str_13 豁免与保底 1 等守卫全在 MarchAttritionSystem 内。
+     *   ③ 扣减：免费窗/战斗/休整等守卫全在 MarchAttritionSystem 内。
      */
     private tickMarchAttritionPipeline(army: Army, deltaTime: number): void {
         if (!GameConfig.MARCH_ATTRITION.ENABLED) return;
@@ -1293,32 +1240,5 @@ export class LegionManager {
         if (now - last < LegionManager.MARCH_ATTRITION_SPEECH_GAP_MS) return;
         this.marchAttritionSpokenAt.set(army.id, now);
         speechAnnouncer.announceMarchAttrition(opts);
-    }
-
-    /** 来犯减兵锚定之城：行军 targetCity，或已开打攻城战之 siegeCityId */
-    private resolveApproachAttritionCityId(army: Army): string | null {
-        const targetCity = army.getTargetCity();
-        if (targetCity?.id) return targetCity.id;
-        return this.siegeManager?.getActiveSiegeCityIdForArmy?.(army) ?? null;
-    }
-
-    /** 该军团是否构成对本城的来犯威胁（与 isCityUnderAttack 宽口径子集对齐） */
-    private isArmyThreateningCityUnderAttack(army: Army, cityId: string): boolean {
-        if (army.getIsInCombat()) {
-            if (army.currentBattleType !== 'siege') return false;
-            const siegeCityId = this.siegeManager?.getActiveSiegeCityIdForArmy?.(army);
-            if (siegeCityId !== cityId) return false;
-            const battle = this.siegeManager?.getActiveSiege(cityId);
-            return !!battle && army.getFactionId() === battle.getAttackerFactionId();
-        }
-
-        if (army.getTargetCity()?.id !== cityId) return false;
-        if (this.isArmyWaitingSiege(army.id)) return true;
-        if (this.siegeManager?.isArmyPendingSiege?.(army.id)) return true;
-
-        const city = this.cityManager.getCity(cityId);
-        if (!city) return false;
-        const dist = getEuclideanDistance(army.getPosition(), cityToLatLng(city));
-        return dist <= GameConfig.COMBAT.BATTLE_JOIN_RADIUS;
     }
 }

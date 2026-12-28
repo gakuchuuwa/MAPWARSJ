@@ -1,6 +1,6 @@
 /**
  * DE 老船模兜底舰队表（248 支军团；2026-12-25 起新海战与战略地图船模均改走 src/naval/ships/fleets.mjs 与 types.mjs，
- * 本表仅留作无 WebGL2 机器与老场面兜底）。
+ * 本表只给大地图在新船模画不成时退回 DE 船图用）。
  */
 export interface LegionNavalFleetRoster {
     readonly flagShipKey: string;

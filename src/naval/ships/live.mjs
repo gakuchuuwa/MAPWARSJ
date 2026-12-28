@@ -8,6 +8,7 @@ import { Ship } from './build.mjs';
 import { Mesh, mul, rng } from './mesh.mjs';
 import { SHIPS } from './types.mjs';
 import { FLEETS, liveryOf } from './fleets.mjs';
+import { fitted } from './arms.mjs';
 export const STRIDE = 44, KIND = { still: 0, oar: 1, flag: 2, man: 3, arrow: 4 };
 const PALE = [186, 154, 108], SPAR = [120, 90, 58], GOLD = [214, 170, 78], WHITE = [255, 255, 255];
 const lerp = (a, b, t) => a + (b - a) * t, tagOf = i => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
@@ -78,7 +79,7 @@ export function packMesh(mesh) {
 }
 /** 某军团某位置的船（id 可另指定船型）。桨帆船打仗时收帆 */
 export function liveShip(legion, role = 'main', id, opt = {}) {
-    const key = id ?? FLEETS[legion][role], spec = specOf(key), ly = liveryOf(legion), oared = (spec.oars ?? []).length > 0;
+    const key = id ?? FLEETS[legion][role], spec = fitted(specOf(key), FLEETS[legion]?.age), ly = liveryOf(legion), oared = (spec.oars ?? []).length > 0;
     const s = new LiveShip({ id: key, ...spec }, { ...ly, seed: legion + role, sail: oared ? 0 : 1, pack: 1.15, ...opt }).build();
     return { ...packMesh(s), id: key, L: spec.L, B: spec.B, H: spec.H, oar: Math.max(0, ...(spec.oars ?? []).map(o => o.len)) };
 }

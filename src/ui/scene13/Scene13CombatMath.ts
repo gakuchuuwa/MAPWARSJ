@@ -27,10 +27,10 @@ export function dmgVs(shooter: WarType, target: WarType): number {
     const armor = shooter.dmgType === 'melee' ? target.meleeArmor : target.pierceArmor;
     let bonus = 0;
     if (shooter.bonus && target.armorTags) {
-        // DE empires2_x2_p1.dat 护甲类 11(建筑)专属护甲：加固墙 24、城门 20、石墙 16、城堡 8
+        // 建筑加成护甲：普通石门与石墙同档，避免攻城槌打门反而比打墙伤害低。
         const arm11 = target.name === '加固城墙' ? 24
-            : (target.name === '城门' || target.name === '加固城门') ? 20
-                : target.name === '石墙' ? 16
+            : target.name === '加固城门' ? 20
+                : (target.name === '城门' || target.name === '石墙') ? 16
                     : target.name.includes('CASTLE') ? 8 : 0;
         for (const tag of target.armorTags) {
             if (shooter.bonus[tag]) bonus += Math.max(0, shooter.bonus[tag] - (tag === 11 ? arm11 : 0));
@@ -99,7 +99,7 @@ export const BATTLE_LIMIT_SEC = 540;
 export const TOURNAMENT_LIMIT_SEC = 900;   // 🔴 [2026-12-21 主人令「把9分改为15分」] 晋级赛一场 15 分钟（一方五将五万兵）
 /** 🔴 [2026-12-22 主人令「开局是第一批，如果到3分钟必出第二批。6分钟必出第三批。9分钟必出第四批。12分必须第五批」] 晋级赛每满这么多秒，至少出到下一批（场上不足触发线、上一将败阵都会提前出） */
 export const TOURNAMENT_WAVE_FORCE_SEC = 180;
-/** 🔴 [2026-12-22 主人「变攻城武器的士兵改为，距离城门的距离，离城门近的变攻城武器，优先打门」] 晋级赛士兵离敌方要塞城门这么近（px，门面等效距离，见 bldDist2）才可变攻城器械 */
+/** 🔴 [2026-12-28 主人「士兵变攻城武器改为接近城墙和城门都变」] 士兵离前方城门或城墙这么近（px，墙面等效距离，见 bldDist2）才可变攻城器械 */
 export const TOURNAMENT_SIEGE_CONVERT_R = 150;
 /** 🔴 [2026-12-27 主人令「3个兵变一个攻城武器，上限9」] 攻城战几个兵变一件器械；距离同上 */
 export const SIEGE_CONVERT_MEN = 3;
@@ -109,16 +109,7 @@ export const TOURNAMENT_BLAST_GAP_SEC = 30;
 export const BLD_MIN_DESTROY_BASE = 4;
 export const BLD_MIN_DESTROY_PER_SIDE = 2;
 
-/**
- * 🔴 [2026-10-27 主人令「这个时间应该根据大城，中城，险要，小城，城寨不同的类型，设置不同的保底时间」「城墙不要保底，本来就难打，还多。整体时间下调下。太长了。」]
- * 按五种城型（据点六类中除战场外：大城 > 中城 > 险要 > 小城 > 城寨）分别设定城门保底被摧毁秒数，以及城内建筑保底时间倍率（城墙不设保底）。
- *
- * 🔴 [2026-11-01 主人令「只改城门保底时间，不要擅自改动其他」] 按**门材质**再分三档：
- *    判据 = 保底取「4 台冲车自然破门时间」的 0.65~0.75（冲车 ≈25 伤害/秒/台：
- *    石城门 2750 → 4 台 27 秒、加固城门 4000 → 40 秒、木栅/篱笆门 540 → 5.5 秒）；
- *    原来三材质共用一档，540 血的篱笆门被拉到石门的保底，手感跟石门没差别。
- *    木门约 ×0.6、加固门约 ×1.2 —— 仅此一项改动，其它数值与逻辑未动。
- */
+/** 门墙共用从首次受击算起的最低破门秒数，按城型、门材质取原档位。独立墙件不计时。 */
 export const CITY_TYPE_GATE_FLOOR_SEC: Record<
     'big_city' | 'medium_city' | 'pass' | 'small_city' | 'stockade',
     { stone: number; fortified: number; wood: number }
@@ -148,6 +139,8 @@ export const REMNANT_FRAC = 0.05;
 export const DEF_WALL_GAP = 40;
 /** 🔴 [2026-10-14] 守方城外列阵时，两军最前沿之间至少留的空地（px） */
 export const SIEGE_FIELD_GAP = 1000;
+/** 攻城战列阵推进时，正前方左右多宽以内的墙才算迎面（px，约一个军阵的半宽） */
+export const SIEGE_FRONT_HALF = 450;
 
 // ── 场景云装饰（三国群英传素材，`云/9..10.png`，927×817 大朵积云）──
 export const CLOUD_BASE_URL = '/sanguoqunying/云/';
@@ -171,10 +164,10 @@ export const MAPDATA_DIR = '/battlefields/';
 export const FALLBACK_MAPDATA_URL = '/scratch/rms-out/mapdata_vienna_danube_120.json';
 
 /**
- * 🔴 [2026-11-19 主人定] 军团陆战同屏与换算：
+ * 军团陆战分波出兵与换算：
  *   · 1 模 = 10 兵（双方共用，悬殊按真实兵力比）
- *   · 单方同屏上限 1000 模（双方合计 ≤2000）；10 队 → 满编每队 100 模
- *   · 一波 ≈ 1 万兵（1000×10）；2 万 / 3 万 = 2 / 3 批；场上 <500 补下一波
+ *   · 单波标准规模 1000 模（1 万兵，10 队满编每队 100 模）；场上 <500 模（5000 兵）时补下一波
+ *   · 注：SIDE_CAP 是单波规模，不是同屏硬上限（补兵后场上可达约 1.5 万；主将队死光或晋级赛到点强制出兵时两波叠加可达近 2 万）
  */
 export const SIDE_CAP = 1000;
 export const TRIGGER = 500;

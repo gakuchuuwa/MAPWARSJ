@@ -16,6 +16,8 @@ import { getTacticalSkillEntry, type TacticalSixSet } from "../data/TacticalSkil
 import { edgeTtsClient } from "./EdgeTtsClient";
 
 import { isGeneralOnStage } from "../data/generalOnStage";
+import { isBlankRebelFaction } from "../data/RebelFaction";
+import type { MeleeEvent } from "../player/MeleeCommentary";
 
 interface SpeakOptions {
   /** S 级大事：占住播报通道，期间常规播报直接丢弃（不打断、不排队小事） */
@@ -65,6 +67,11 @@ function getFactionNameForSpeech(factionId: string): string {
   return factionId;
 }
 
+/** 对手的势力名；无主之地没有名字 */
+function foeNameForSpeech(factionId?: string | null): string | null {
+  return factionId && !isBlankRebelFaction(factionId) ? getFactionNameForSpeech(factionId) : null;
+}
+
 /** 「某势力的军队」念法：名字本身以「军」结尾（成都王军、瓦岗军、关中联军…共 51 个）就不再加「军」，免得念成「军军」（2026-12-07 主人报） */
 export function factionTroopsName(factionName: string): string {
   return factionName.endsWith("军") ? factionName : `${factionName}军`;
@@ -74,7 +81,7 @@ function hasEliteName(name: string): boolean {
   return !!name && name !== "军团" && !name.startsWith("Army ");
 }
 
-/** 名将 = tier famous（2026-08-03 起战略技全随机，不再以 strategicSkillId 判名将）。用于攻城播报是否冠「名将」二字。 */
+/** 名将 = tier famous。用于攻城播报是否冠「名将」二字。 */
 function isFamousGeneral(generalId?: string | null): boolean {
   if (!generalId) return false;
   // 🔴 [2026-10-20] 不在世的武将叫「将军」、不算名将（2026-10-16 主人定），不冠「名将」，免得念成「名将将军」
@@ -520,12 +527,20 @@ export class SpeechAnnouncer {
     return this.isSkillVoiceIdle() && !this.isSTierBusy() && this.activeEdgeAudio === null;
   }
 
-  /** 晋级赛解说此刻能不能开口：嗓子空着，也没有别的话在排队（观众回执、大事先说） */
+  /**
+   * 乱斗解说（MeleeNarrator）。它在讲的时候，下面这些固定句都改成事件交给它，由它按民国小说笔法说；
+   * 返回 true ＝ 已接手，这里不再念。别的模式它不接手，固定句照旧。
+   */
+  private narrator: ((e: MeleeEvent) => boolean) | null = null;
+  public setNarrator(fn: ((e: MeleeEvent) => boolean) | null): void { this.narrator = fn; }
+  private told(e: MeleeEvent): boolean { return this.narrator?.(e) === true; }
+
+  /** 晋级赛、乱斗的解说此刻能不能开口：嗓子空着，也没有别的话在排队（观众回执、大事先说） */
   public canCommentate(): boolean {
     return this.enabled && this.isSkillVoiceIdle() && this.pendingSTier.length === 0 && !this.isSpeechBusy() && !this.isSTierBusy();
   }
 
-  /** 晋级赛解说念一句（云健）。先问 canCommentate()，忙的时候 speak 会把这句直接丢掉。 */
+  /** 解说念一句（云健）。先问 canCommentate()，忙的时候 speak 会把这句直接丢掉。 */
   public speakCommentary(text: string, tone: { rate: number; pitchHz: number }, onDone: () => void): void {
     this.speak(text, { ...tone, noBanner: true, maxWaitMs: 30_000, onDone: () => onDone() });
   }
@@ -675,6 +690,7 @@ export class SpeechAnnouncer {
     defenderGeneralId?: string | null;
   }): void {
     if (!this.enabled) return;
+    if (this.told({ k: 'siege', own: getFactionNameForSpeech(opts.attackerFactionId), city: opts.cityName, pass: opts.isPass, ju: opts.ju, lead: opts.attackerGeneralId ?? null, foe: foeNameForSpeech(opts.defenderFactionId), guard: opts.defenderGeneralId ?? null })) return;
     this.clearSkillQueue();
     const attGeneral = opts.attackerGeneralId
       ? getGeneralRecordByGeneralId(opts.attackerGeneralId)
@@ -725,6 +741,7 @@ export class SpeechAnnouncer {
     regionLabel?: string | null;         // 文化中心时传（S 级 + 前缀）
   }): void {
     if (!this.enabled) return;
+    if (this.told({ k: 'taken', own: getFactionNameForSpeech(opts.attackerFactionId), foe: foeNameForSpeech(opts.defenderFactionId), foeId: opts.defenderFactionId ?? null, city: opts.cityName, ju: opts.ju, guard: opts.defenderGeneralId ?? null })) return;
     this.clearSkillQueue(); // 攻占是战斗收尾，清掉未念完的技能脉冲
     this.sTierBusyUntilMs = 0;
     const att = getFactionNameForSpeech(opts.attackerFactionId);
@@ -765,6 +782,7 @@ export class SpeechAnnouncer {
     regionLabel?: string | null;
   }): void {
     if (!this.enabled) return;
+    if (this.told({ k: 'yield', own: getFactionNameForSpeech(opts.attackerFactionId), foe: foeNameForSpeech(opts.defenderFactionId), foeId: opts.defenderFactionId ?? null, city: opts.cityName })) return;
     this.clearSkillQueue();
     this.sTierBusyUntilMs = 0;
     // 🔴 [2026-11-09 主人「XX据点开城归附的时候，前面用的是势力……应该用据点」] 开城归附的主语是据点名，不是守方势力名
@@ -796,6 +814,7 @@ export class SpeechAnnouncer {
     enemyGeneralId?: string | null;
   }): void {
     if (!this.enabled) return;
+    if (this.told({ k: 'field', own: getFactionNameForSpeech(opts.followerFactionId), foe: foeNameForSpeech(opts.enemyFactionId) ?? '敌军', ju: opts.ju, lead: opts.followerGeneralId ?? null, foeLead: opts.enemyGeneralId ?? null })) return;
     this.clearSkillQueue();
     const ju: CaptureJu = opts.ju;
     // 有将→「势力，[名将，]将名」；无将→「势力军」
@@ -830,6 +849,7 @@ export class SpeechAnnouncer {
     if (!this.enabled) return;
     this.clearSkillQueue();
     this.sTierBusyUntilMs = 0;
+    if (this.told({ k: 'fieldEnd', win: opts.win, own: getFactionNameForSpeech(opts.followerFactionId), foe: foeNameForSpeech(opts.enemyFactionId), ju: opts.ju, foeLead: opts.enemyGeneralId ?? null })) return;
     const ju: CaptureJu = opts.ju;
     const fFaction = getFactionNameForSpeech(opts.followerFactionId);
     let text: string;
@@ -855,6 +875,7 @@ export class SpeechAnnouncer {
     if (!this.enabled) return;
     this.clearSkillQueue();
     this.sTierBusyUntilMs = 0;
+    if (this.told({ k: 'draw', own: getFactionNameForSpeech(followerFactionId), foe: foeNameForSpeech(enemyFactionId) ?? '敌军' })) return;
     this.speak(`${factionTroopsName(getFactionNameForSpeech(followerFactionId))}与${factionTroopsName(getFactionNameForSpeech(enemyFactionId))}，相持未决`);
   }
 
@@ -872,6 +893,7 @@ export class SpeechAnnouncer {
     if (!this.enabled) return;
     this.clearSkillQueue();
     this.sTierBusyUntilMs = 0;
+    if (this.told({ k: 'siegeFail', own: getFactionNameForSpeech(opts.attackerFactionId), city: opts.cityName, ju: opts.ju, guard: opts.defenderGeneralId ?? null })) return;
     const ju: CaptureJu = opts.ju;
     const fFaction = getFactionNameForSpeech(opts.attackerFactionId);
     const text = `${factionTroopsName(fFaction)}，${SIEGE_FAIL_PHRASE[ju]}，${SIEGE_FAIL_VERB[ju]}${opts.cityName}`;
@@ -881,10 +903,12 @@ export class SpeechAnnouncer {
 
   /** 排队旁观（第三方攻城等待）：跟随军团固定有武将和精锐。 */
   public announceQueueWait(opts: {
+    generalId?: string | null;
     generalName: string;
     eliteName: string;
   }): void {
     if (!this.enabled) return;
+    if (this.told({ k: 'wait', lead: opts.generalId ?? null, name: opts.generalName })) return;
     const text = `${opts.generalName}传令三军，原地待命。亲率${opts.eliteName}，择高地险要之处，居高以观敌阵。眼下两敌相持，正宜坐山观虎斗，待其疲态尽显、破绽毕露之时，再伺机而动，雷霆出击，一举坐收渔利！`;
     console.log("[Speech] 排队等待:", text);
     this.speak(text);
@@ -901,6 +925,7 @@ export class SpeechAnnouncer {
     eliteName?: string | null;
   }): void {
     if (!this.enabled) return;
+    if (this.told({ k: 'hunger', own: getFactionNameForSpeech(opts.factionId), lead: opts.generalId ?? null })) return;
     const lead = this.marchAttritionLead(opts);
     const text = `${lead}久离城邑，粮道不继，士卒饥疲，沿途逃散，日渐减员。`;
     console.log("[Speech] 远输减员:", text);
@@ -918,6 +943,7 @@ export class SpeechAnnouncer {
     eliteName?: string | null;
   }): void {
     if (!this.enabled) return;
+    if (this.told({ k: 'starved', own: getFactionNameForSpeech(opts.factionId), lead: opts.generalId ?? null })) return;
     const lead = this.marchAttritionLead(opts);
     const text = `${lead}粮尽援绝，饥疲交加，士卒溃散殆尽，未见敌而全军覆没于道。`;
     console.log("[Speech] 远输覆灭:", text);
@@ -932,6 +958,11 @@ export class SpeechAnnouncer {
     return `${getFactionNameForSpeech(opts.factionId)}孤军，`;
   }
 
+  /** 跟随的军团路过自家据点添了兵：只交给乱斗解说，别的模式不念 */
+  public announceResupply(opts: { factionId: string; generalId?: string | null; cityName: string; men: number }): void {
+    if (this.enabled) this.told({ k: 'resupply', own: getFactionNameForSpeech(opts.factionId), lead: opts.generalId ?? null, city: opts.cityName, men: opts.men });
+  }
+
   /** 援军参战：只有「武将+精锐」或「无将无精锐」两种；势取本场开局锁定值。 */
   public announceReinforcementJoin(opts: {
     factionId: string;
@@ -944,6 +975,7 @@ export class SpeechAnnouncer {
     battleSkillId?: string | null;       // 保留
   }): void {
     if (!this.enabled) return;
+    if (this.told({ k: 'join', own: getFactionNameForSpeech(opts.factionId), lead: opts.generalId ?? null, attack: opts.side === 'attacker', city: opts.cityName })) return;
     const ju: CaptureJu = opts.ju;
     const action = opts.side === 'attacker' ? '攻打' : '救援';
     const fFaction = getFactionNameForSpeech(opts.factionId);
@@ -981,6 +1013,8 @@ export class SpeechAnnouncer {
   }): boolean {
     if (!this.enabled) return false;
     if (!opts.generalName || !opts.skillDisplayName) return false;
+    // 返回 false：大字和音效由 CombatUI 照常出，这句话归解说
+    if (this.told({ k: 'skill', lead: opts.generalId ?? null, skill: opts.skillDisplayName })) return false;
     // 优先按明确传入的 sixSet 或 skillId 对应的六计取八字诀，保证语音词与技能真实效果严格一致；兜底才按势二选一
     const pick = (a: StratagemKey, b: StratagemKey): StratagemKey => Math.random() < 0.5 ? a : b;
     const juMap: Record<CaptureJu, StratagemKey> = {
@@ -1032,7 +1066,7 @@ export class SpeechAnnouncer {
   }
 
   /**
-   * 直播间播报：押注截止、战局揭晓、竞价成交感谢，不遮挡屏幕。
+   * 直播间播报：押注截止、战局揭晓，不遮挡屏幕。
    */
   public announceViewerNotice(text: string): void {
     if (!this.enabled) return;

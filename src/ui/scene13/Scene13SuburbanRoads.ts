@@ -162,8 +162,6 @@ export function selectPrimaryOuterGates(
     wallGates: ReadonlyArray<{ f: number; key: string; x: number; y: number; rubbleAsset?: string; sprite?: { asset: string } }>,
     cx: number,
     cy: number,
-    cityType: string,
-    atkCen?: { x: number; y: number } | null,
 ): GateDescriptor[] {
     const raw = wallGates.filter((b) => b.f === 1 && /GATE/.test(b.key));
     if (raw.length === 0) return [];
@@ -180,13 +178,10 @@ export function selectPrimaryOuterGates(
 
     const maxI = Math.max(1, ...mapped.map((g) => Math.abs(g.gi)));
     const maxJ = Math.max(1, ...mapped.map((g) => Math.abs(g.gj)));
-    let candidates = mapped;
-    if (cityType === 'pass' && mapped.length > 4) {
-        const outerOnly = mapped.filter((g) => Math.max(Math.abs(g.gi) / maxI, Math.abs(g.gj) / maxJ) >= 0.84);
-        if (outerOnly.length >= 2) candidates = outerOnly;
-    }
+    // 有内城、几圈墙的，只有最外圈的门通护城河桥和官道
+    const candidates = mapped.filter((g) => Math.max(Math.abs(g.gi) / maxI, Math.abs(g.gj) / maxJ) >= 0.95);
 
-    const withAxis: GateDescriptor[] = candidates.map((g) => {
+    return candidates.map((g) => {
         const ni = Math.abs(g.gi) / maxI;
         const nj = Math.abs(g.gj) / maxJ;
         const axis: BridgeAxis = ni >= nj ? 'i' : 'j';
@@ -201,35 +196,6 @@ export function selectPrimaryOuterGates(
             stepY: (outDi + outDj) * (TAC_TILE_H / 2),
         };
     });
-
-    if (cityType === 'pass' && withAxis.length > 4) {
-        // 每条边若开两扇门（8 门外圈），仅取面向攻方或更开阔侧的一扇作为主官道出口
-        const bySide = new Map<string, GateDescriptor[]>();
-        for (const gd of withAxis) {
-            const sk = `${gd.axis}_${gd.sign}`;
-            const arr = bySide.get(sk);
-            if (arr) arr.push(gd);
-            else bySide.set(sk, [gd]);
-        }
-        const chosen: GateDescriptor[] = [];
-        const ax = atkCen ? atkCen.x - cx : 0;
-        const ay = atkCen ? (atkCen.y - cy) * 2 : 0;
-        for (const group of bySide.values()) {
-            if (group.length === 1) {
-                chosen.push(group[0]);
-                continue;
-            }
-            group.sort((a, b) => {
-                const da = atkCen ? Math.hypot(a.x - atkCen.x, (a.y - atkCen.y) * 2) : Math.hypot(a.x - cx, (a.y - cy) * 2);
-                const db = atkCen ? Math.hypot(b.x - atkCen.x, (b.y - atkCen.y) * 2) : Math.hypot(b.x - cx, (b.y - cy) * 2);
-                return (ax === 0 && ay === 0) ? (da - db) : (da - db);
-            });
-            chosen.push(group[0]);
-        }
-        return chosen;
-    }
-
-    return withAxis;
 }
 
 /** 在护城河各门架设 AoE2 DE 实体石拱桥 / 原木栈桥并标记桥梁可行走通行格 */
@@ -320,13 +286,14 @@ export function buildCurvedGateTrunkRoads(opts: {
     hash: number;
     cx: number;
     cy: number;
-    atkCen?: { x: number; y: number } | null;
+    /** 攻方各处出兵阵地中心：城门外的官道弯向离它最近的一处 */
+    atkSpots: readonly { x: number; y: number }[];
     gl: Pick<Scene13GroundLayerGL, 'screenToCell' | 'getWaterDensityAt' | 'elevationLevelAt'>;
     inMoat: ((x: number, y: number) => boolean) | null;
     W: number;
     H: number;
 }): RoadCurve[] {
-    const { gates, cityType, moatOn, ringLm, hash, cx, cy, atkCen, gl, inMoat, W, H } = opts;
+    const { gates, cityType, moatOn, ringLm, hash, cx, cy, atkSpots, gl, inMoat, W, H } = opts;
     if (gates.length === 0) return [];
 
     const unitGroundPx = Math.hypot(TAC_TILE_W / 2, TAC_TILE_H); // 1 格对应地平面像素 (≈67.88px)
@@ -343,16 +310,17 @@ export function buildCurvedGateTrunkRoads(opts: {
     const startOffsetGround = -0.35 * unitGroundPx;
     const stepGround = 26;
 
-    const atkDx = atkCen ? (atkCen.x - cx) : 0;
-    const atkDy = atkCen ? (atkCen.y - cy) * 2 : 0;
-    const atkDist = Math.hypot(atkDx, atkDy);
-    const atkUx = atkDist > 1 ? atkDx / atkDist : 0;
-    const atkUy = atkDist > 1 ? atkDy / atkDist : 0;
-
     const curves: RoadCurve[] = [];
 
     for (let gi = 0; gi < gates.length; gi++) {
         const gt = gates[gi];
+        const far = (s: { x: number; y: number }): number => Math.hypot(s.x - gt.x, (s.y - gt.y) * 2);
+        const atkCen = atkSpots.length ? atkSpots.reduce((p, s) => far(s) < far(p) ? s : p) : null;
+        const atkDx = atkCen ? (atkCen.x - cx) : 0;
+        const atkDy = atkCen ? (atkCen.y - cy) * 2 : 0;
+        const atkDist = Math.hypot(atkDx, atkDy);
+        const atkUx = atkDist > 1 ? atkDx / atkDist : 0;
+        const atkUy = atkDist > 1 ? atkDy / atkDist : 0;
         const stepGroundLen = Math.hypot(gt.stepX, gt.stepY * 2) || unitGroundPx;
         const ux = gt.stepX / stepGroundLen;
         const uy = (gt.stepY * 2) / stepGroundLen;

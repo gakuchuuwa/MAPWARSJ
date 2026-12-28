@@ -11,7 +11,8 @@ import { getFactionCultureRegion } from '../../config/portrait_defaults';
 import { buildingStyleToRegionType, getCityRegion, getRegion } from '../../systems/RegionSystem';
 import { getFactionCultureAt } from '../../data/FactionCulture';
 import { getGeneralCulture } from '../../data/GeneralCulture';
-import { readSiegeGarrisonElite, readSiegeGarrisonEliteName } from '../../combat/SiegeGarrisonTier';
+import { readSiegeGarrisonEliteName } from '../../combat/SiegeGarrisonTier';
+import { isStoryOrFirstBattleUnit, meetsTacticalGate, sumTroops } from '../../combat/TacticalGate';
 import { getLegionEliteLegionName, getCityEliteLegionName, getGeneralEliteLegionName, getFactionEliteConfig } from '../../data/ExpeditionLegions';
 import {
     setGeneralSkillLegionManager,
@@ -21,20 +22,18 @@ import { HISTORICAL_EVENT_SCRIPT } from '../../data/HistoricalEventScript';
 import { getFirstBattleBackground } from '../../data/GeneralFirstBattleBackgrounds';
 import { getClassicBattleById } from '../../data/GeneralFirstBattles';
 import { getChronicleEventByBattleId } from '../../data/chronicle/ChronicleDirector';
-import { isBlankRebelFaction } from '../../data/RebelFaction';
 import { getCultureNavalShip } from '../../types/NavalShipTiers';
 import { getLegionNavalFleetRoster } from '../../data/LegionNavalFleets.generated';
 import { countNavalBattlesNamed, findNavalBattleParam, type NavalBattleParam } from '../../data/NavalBattleParams.generated';
-import { getCultureLegionName, getLegionNameOfGeneral } from '../../types/CultureFormations';
+import { fleetOf } from '../../map/ships/shipChoice';
 import { battleKey } from '../../naval/fleet/layout';
-import { FACTION_COMPOSITIONS } from '../../data/FactionCompositions';
 import { getGeneralRecordByGeneralId } from '../../data/FactionGenerals';
 import { isBattlefieldCharacter } from '../../data/BattlefieldCharacters';
 import { battlefieldFrontOrigin, nearestBattlefieldId } from '../../data/Battlefields';
 import { markBattlefieldFought } from '../../events/battlefieldState';
 import { isGeneralOnStage } from '../../data/generalOnStage';
 import { isMeleeWorld } from '../../events/meleeRandomOwners';
-import { meleeSideLineups, noteMeleeFallen, type RelayUnits } from '../../legion/MeleeCorps';
+import { meleeSideLineups, type RelayUnits } from '../../legion/MeleeCorps';
 import type { Scene13WarInit } from '../../ui/scene13/Scene13Types';
 
 /** [2026-08-09 镜头定稿] 取攻击方将领编队实时位置作镜头落点（渲染中心 + 推进偏移），查不到退回逻辑坐标。
@@ -91,54 +90,12 @@ function unitRegion(unit: {
     return null;
 }
 
-/**
- * 进 13 的「精锐」判据（两条路径共用）。
- * 🔴 必须带城池分支：攻城战守方是 city 单位，它的精锐挂在 `_siegeGarrisonElite` 上，
- *    不是 `entity.isElite` —— 只读后者的话**攻城战永远进不了 13**，而攻城占战斗的九成。
- *    判据与引擎战利恢复表同源（CombatSystem 的 readSiegeGarrisonElite）。
- */
-function unitHasElite(u: { unitType?: string; getEntity?(): any }): boolean {
-    const e = u.getEntity?.();
-    return !!e?.isElite || (u.unitType === 'city' && readSiegeGarrisonElite(e));
-}
-
 function unitIsNaval(u: { getEntity?(): any }): boolean {
     return u.getEntity?.()?.isOnSea === true;
 }
 
 function unitIsFortress(u: { unitType?: string }): boolean {
     return u.unitType === 'city';
-}
-
-type Scene13GateUnit = { troops?: number; generalId?: string | null; unitType?: string; factionId?: string | null; getEntity?(): any };
-
-/**
- * 🔴 [2026-10-31 主人令「对手是叛军为什么还进入战术模式了？战术模式双方必须是武将」]
- *    这一方是不是「真武将」：有实名武将（军团 generalId／经典战守将／城池守将），且不是叛军（panshu，无主状态、没有武将）。
- *    只用于普通战（区域战 / 遭遇战）进战术模式的门槛；🔴 [2026-11-13 主人令] 剧本战、经典战不再要求双方实名武将。
- */
-function sideHasRealGeneral(u: Scene13GateUnit): boolean {
-    if (isBlankRebelFaction(u.factionId) && !isStoryOrFirstBattleUnit(u)) return false;
-    const e = u.getEntity?.();
-    return !!(u.generalId || e?._firstBattleDefenderGeneralId || e?._siegeGarrisonGeneralId);
-}
-
-/** 双方都有真武将（区域战：每方至少一支） */
-function bothSidesHaveRealGenerals(attackers: Scene13GateUnit[], defenders: Scene13GateUnit[]): boolean {
-    return attackers.some(sideHasRealGeneral) && defenders.some(sideHasRealGeneral);
-}
-
-/** 区域战进 13 的普通门槛（开战与援军赶到共用）：双方合计兵力都 ≥ SCENE13_MIN_TROOPS（攻城战守方 ≥ 10000 兵）、不都是海军、双方都有真武将 */
-function regionalMeetsScene13Gate(attackers: Scene13GateUnit[], defenders: Scene13GateUnit[]): boolean {
-    const minTroops = GameConfig.COMBAT.SCENE13_MIN_TROOPS;
-    const attTroops = attackers.reduce((s, u) => s + (u.troops ?? 0), 0);
-    const defTroops = defenders.reduce((s, u) => s + (u.troops ?? 0), 0);
-    const isSiege = defenders.some(unitIsFortress) || attackers.some(unitIsFortress);
-    // 🔴 [2026-11-10 主人令「兵力上一万，+有武将，必须进入战术模式」]
-    //    攻城战守方兵力必须 ≥ 10000（未满 1 万的残城/空虚城不进战术模式），攻方 ≥ minTroops；且双方有真武将即必进（不因精锐冷却或转丸破军拦截）
-    if (attTroops < minTroops || defTroops < (isSiege ? 10000 : minTroops)) return false;
-    // 🔴 [2026-11-16 主人定] 舰队对舰队不再拦在门外：开战入口按 isNavalFleetBattle 分流进海战场面
-    return bothSidesHaveRealGenerals(attackers, defenders);
 }
 
 /**
@@ -258,12 +215,18 @@ function resolveEventBattleCategory(units: { getEntity?(): any }[]): '野战' | 
     return null;
 }
 
+function isClassicBattleUnit(u: { getEntity?(): any }): boolean {
+    const ent = u.getEntity?.();
+    return !!(ent && !ent.__quickBattleRandom && (ent.isFirstBattleHero === true || ent.classicBattleGeneralId || ent.classicBattleId));
+}
+
 /**
- * 这场仗对应哪一行核定海战参数。
+ * 这场仗对应哪一行核定海战参数。普通乱斗遭遇即使同名也不能套用史实场次。
  * 编年史战役按事件编号查（参数表里「萨拉米斯海战」「蓬扎海战」等同名不同年，只按名字会套错场）；
  * 编号查不到再按名字查，但年份要对得上。不是编年史战役：只按名字查，名字有重名就不认。
  */
 function findNavalParamForBattle(units: { getEntity?(): any }[], title: string | null): NavalBattleParam | null {
+    if (isMeleeWorld() && !units.some(isClassicBattleUnit) && !units.some(isQuickBattleUnit)) return null;
     for (const u of units) {
         const ent = u?.getEntity?.();
         if (!ent || ent.__quickBattleRandom) continue;
@@ -284,67 +247,18 @@ function findNavalParamForBattle(units: { getEntity?(): any }[], title: string |
     return countNavalBattlesNamed(clean) > 1 ? null : p;
 }
 
-/** 🔴 [2026-11-22 主人令「海战，陆战，都统一为 5000-30000」] 海战、陆战事件进场兵力统一保底 5000、封顶 3 万
- *     一波 1000 模＝1 万兵（1 模＝10 兵），3 万＝3 批。 */
-const NAVAL_TROOPS_MIN = 5000;
-const NAVAL_TROOPS_MAX = 30000;
-const TACTICAL_TROOPS_MIN = 5000;
-const TACTICAL_TROOPS_MAX = 30000;
-
 /**
- * 史实战役（陆战）与海战进场的双方兵力夹取。没有史载胜方的陆战不走这里，按真实兵力打（2026-12-27 主人令）。
- *   · 🔴 [2026-11-22 主人令「海战，陆战，都统一为 5000-30000」] 历史事件（有史载胜方/平局）：
- *     每侧各自夹在 TACTICAL_TROOPS_MIN..TACTICAL_TROOPS_MAX（5000–30000），数据层已按史实胜负规则折算，运行期不改比值。
- *   · 无史载胜方的海战：保持双方比例，整体压到上限以内。
- * 战略地图上的真实兵力不动，战后残兵按「剩下几成」折回（见调用处）。
+ * 史实战役进场兵力：陆战、海战一律双方各 2 万（见 GameConfig.COMBAT.CLASSIC_BATTLE_TROOPS）。
+ * 战略地图上的真实兵力不动，战后残兵按「剩下几成」折回。
  */
-function tacticalTroops(
-    att: number,
-    def: number,
-    historicalWinner: 'attacker' | 'defender' | 'draw' | null | undefined,
-): { attacker: number; defender: number } {
-    const a = Math.max(1, Math.round(att || 0));
-    const d = Math.max(1, Math.round(def || 0));
-    if (historicalWinner === 'attacker' || historicalWinner === 'defender' || historicalWinner === 'draw') {
-        return {
-            attacker: Math.min(TACTICAL_TROOPS_MAX, Math.max(TACTICAL_TROOPS_MIN, a)),
-            defender: Math.min(TACTICAL_TROOPS_MAX, Math.max(TACTICAL_TROOPS_MIN, d)),
-        };
-    }
-    const k = Math.min(1, TACTICAL_TROOPS_MAX / Math.max(a, d));
-    return { attacker: Math.max(1, Math.round(a * k)), defender: Math.max(1, Math.round(d * k)) };
+function classicTroops(): { attacker: number; defender: number } {
+    const n = GameConfig.COMBAT.CLASSIC_BATTLE_TROOPS;
+    return { attacker: n, defender: n };
 }
 
-/**
- * 核定海战的进场兵力（🔴 [2026-11-22 主人令] 海陆统一 5000–30000）：
- *   · 胜方史实兵力 > 败方 → 双方各按史实，各自夹在 5000–30000；
- *   · 胜方 ≤ 败方（以少胜多／相等）→ 双方都取胜方兵力后夹在 5000–30000；
- *   · 平局取少的一方 1:1。史料缺数时退回表里的游戏兵力 1:1。
- */
-function cappedNavalTroops(p: NavalBattleParam): { attacker: number; defender: number } | undefined {
-    const c = (n: number) => Math.max(NAVAL_TROOPS_MIN, Math.min(NAVAL_TROOPS_MAX, Math.round(n)));
-    const att = p.attTroops > 0 ? p.attTroops : 0;
-    const def = p.defTroops > 0 ? p.defTroops : 0;
-    if ((p.winner === 'attacker' || p.winner === 'defender') && att > 0 && def > 0) {
-        const win = p.winner === 'attacker' ? att : def;
-        const lose = p.winner === 'attacker' ? def : att;
-        if (win > lose) return { attacker: c(att), defender: c(def) };
-        return { attacker: c(win), defender: c(win) };
-    }
-    const hist = p.winner === 'attacker' ? att
-        : p.winner === 'defender' ? def
-            : Math.min(att || Infinity, def || Infinity);
-    const base = Number.isFinite(hist) && hist > 0
-        ? hist
-        : Math.max(p.gameAttTroops || 0, p.gameDefTroops || 0);
-    if (!(base > 0)) return undefined;
-    return { attacker: c(base), defender: c(base) };
-}
-
-/** 海战进场兵力夹取（5000–30000，与陆战统一） */
-function capNavalPair(t: { attacker: number; defender: number }): { attacker: number; defender: number } {
-    const c = (n: number) => Math.max(NAVAL_TROOPS_MIN, Math.min(NAVAL_TROOPS_MAX, Math.round(n)));
-    return { attacker: c(t.attacker), defender: c(t.defender) };
+/** 其余的仗照真实兵力打，不设上下限（2026-12-27 主人令） */
+function realTroops(attacker: { troops: number }, defender: { troops: number }): { attacker: number; defender: number } {
+    return { attacker: Math.max(1, Math.round(attacker.troops)), defender: Math.max(1, Math.round(defender.troops)) };
 }
 
 type NavalSideUnit = { factionId: string | null; troops: number; generalId?: string | null; name?: string; getEntity?(): any };
@@ -357,7 +271,7 @@ function fleetShipKey(u: NavalSideUnit): string {
 
 /**
  * 🔴 [2026-11-16 主人定「按这个方向做」] 舰队对舰队的海战进海战场面（NavalWarLayer）：
- *   10 船对 10 船自动打，判出胜负后与战术模式走同一条写回路（onDecision → forceScene13Result）。
+ *   史实场次和乱斗遭遇共用舰队推演，判出胜负后与战术模式走同一条写回路（onDecision → forceScene13Result）。
  */
 function startNavalWar(
     app: GameApp,
@@ -370,7 +284,7 @@ function startNavalWar(
     historicalWinner: 'attacker' | 'defender' | 'draw' | null,
     center: { lat: number; lng: number } | null,
     participantIds: string[],
-    navalParam?: NavalBattleParam | null,
+    param: NavalBattleParam | null,
     scriptedWinner?: 'attacker' | 'defender' | null,
     battleBriefing?: string | null,
     classicHeroUnitOverride?: { generalId?: string | null; getEntity?(): any } | null,
@@ -386,10 +300,7 @@ function startNavalWar(
         const fId = u.factionId ?? e?.factionId ?? '';
         const fName = fId ? app.cityManager.getFactionName(fId) : '';
         const legionName = (u.name ?? e?.name ?? null) as string | null;
-        const resolvedLegionName = (fId ? getLegionNameOfGeneral(fId, u.generalId) : undefined)
-            ?? (fId ? FACTION_COMPOSITIONS[fId]?.legionName : undefined)
-            ?? (e?.cultureRegion ? getCultureLegionName(e.cultureRegion) : undefined)
-            ?? legionName;
+        const resolvedLegionName = fleetOf(fId, u.generalId, e?.cultureRegion, legionName)?.legion;
         const roster = getLegionNavalFleetRoster(resolvedLegionName);
         return {
             factionId: fId,
@@ -409,55 +320,35 @@ function startNavalWar(
             isFamous: !!(u.generalId && (isBattlefieldCharacter(u.generalId) || isGeneralOnStage(u.generalId))),
         };
     };
-    const param = navalParam ?? findNavalParamForBattle([attacker, defender], title);
-    const classicNavalHero = classicHeroUnitOverride ?? [attacker, defender].find((u) => {
-        const ent = u?.getEntity?.();
-        return ent && !ent.__quickBattleRandom && (ent.isFirstBattleHero === true || !!ent.classicBattleGeneralId || !!ent.classicBattleId);
-    });
-    const classicNavalId = (classicNavalHero?.getEntity?.()?.classicBattleId as string | undefined)
-        ?? (classicNavalHero?.getEntity?.()?.classicBattleGeneralId as string | undefined)
-        ?? classicNavalHero?.generalId
+    const classicHeroUnit = classicHeroUnitOverride ?? [attacker, defender].find(isClassicBattleUnit);
+    const classicBattleId = (classicHeroUnit?.getEntity?.()?.classicBattleId as string | undefined)
+        ?? (classicHeroUnit?.getEntity?.()?.classicBattleGeneralId as string | undefined)
+        ?? classicHeroUnit?.generalId
         ?? null;
-    const classicNavalYear = getClassicBattleById(classicNavalId)?.battleYear ?? null;
-    const battleYear = param?.year ?? classicNavalYear ?? null;
+    const classicNavalFb = getClassicBattleById(classicBattleId);
+    const battleYear = param?.year ?? classicNavalFb?.battleYear ?? null;
     const effectiveCenter = param ? { lat: param.waterLat, lng: param.waterLng } : center;
-    // 🔴 [2026-11-22 主人令] 海战与陆战统一进场兵力 5000–30000；胜方兵多双方各按史实后夹取，败方兵多双方取胜方兵力后夹取（见 cappedNavalTroops）；
-    //    史实数字只在字幕「史实编制」里念。没有核定参数的海战用 capNavalPair 夹在 5000–30000。
-    const navalGameTroops = param ? cappedNavalTroops(param) : undefined;
-    // 🔴 [2026-12-27 主人令] 乱斗的海战和陆战一样：按真实兵力打，不限时；经典海战的兵力照旧
+    // 史实海战双方各 2 万。乱斗遭遇不套用史实兵力和场面。
+    // 🔴 [2026-12-27 主人令] 乱斗的海战和陆战一样：按真实兵力打，不限时
     const melee = isMeleeWorld() && !isQuickBattleUnit(attacker) && !isQuickBattleUnit(defender);
-    const navalTac = navalGameTroops ?? (melee && !historicalWinner
-        ? { attacker: attacker.troops, defender: defender.troops }
-        : capNavalPair(tacticalTroops(attacker.troops, defender.troops, historicalWinner)));
+    const meleeEncounter = melee && !param && !classicHeroUnit && !historicalWinner && !scriptedWinner;
+    const navalTac = param || historicalWinner ? classicTroops() : realTroops(attacker, defender);
     const attTroopsOverride = navalTac.attacker;
     const defTroopsOverride = navalTac.defender;
-    // 推算出来的船数不当史实念：shipsEstimated 的场次只报兵力
-    const showShips = !!param && !param.shipsEstimated;
-    const subtitleExtra = param && ((showShips && param.attShips > 0) || param.attTroops > 0)
-        ? `史实编制：攻方 ${showShips && param.attShips > 0 ? `${param.attShips}艘 ` : ''}${param.attTroops > 0 ? `${param.attTroops}人` : ''} 对 守方 ${showShips && param.defShips > 0 ? `${param.defShips}艘 ` : ''}${param.defTroops > 0 ? `${param.defTroops}人` : ''}`.trim()
-        : null;
     app.navalWar.onDecision = (winner, survivors) => {
         (app as any).live?.onTacticalBattleDecision?.(winner);
         onDecision(winner, survivors);
     };
-    const classicHeroUnit = classicHeroUnitOverride ?? [attacker, defender]
-        .find((u) => {
-            const ent = u.getEntity?.();
-            return ent && !ent.__quickBattleRandom && (ent.isFirstBattleHero === true || !!ent.classicBattleGeneralId || !!ent.classicBattleId);
-        });
-    const classicHeroGeneralId = (classicHeroUnit?.getEntity?.()?.classicBattleGeneralId as string | undefined)
-        ?? classicHeroUnit?.generalId
-        ?? null;
-    const classicBattleId = (classicHeroUnit?.getEntity?.()?.classicBattleId as string | undefined) ?? classicHeroGeneralId;
-    const classicNavalFb = getClassicBattleById(classicBattleId) ?? undefined;
     const resolvedNavalWeather = classicNavalFb?.weatherKind ?? param?.weatherKind ?? null;
     const isChronicleNaval = Boolean(classicBattleId?.startsWith('chron:'));
     const classicBackground = classicBattleId ? (getFirstBattleBackground(classicBattleId) || null) : null;
-    const resolvedBattleBriefing = battleBriefing || classicBackground || resolveHistoricalBattleBriefing(title, null);
+    // 🔴 [2026-12-28 主人「不能统一成直播播报一种模式吗」] 乱斗只有直播解说一种播报，长段只在历史模式念
+    const resolvedBattleBriefing = melee ? null : battleBriefing || classicBackground || resolveHistoricalBattleBriefing(title, null);
     app.navalWar.start({
         attacker: side(attacker, attTroopsOverride),
         defender: side(defender, defTroopsOverride),
         seed,
+        meleeEncounter,
         noTimeLimit: melee,
         followedOnDefenderSide,
         favored: historicalWinner === 'attacker' || historicalWinner === 'defender' ? historicalWinner : null,
@@ -475,7 +366,6 @@ function startNavalWar(
         weatherKind: resolvedNavalWeather,
         forceClearWeather: isChronicleNaval && !resolvedNavalWeather,
         isNightBattle: classicNavalFb?.isNightBattle === true,
-        subtitleExtra,
         battleBriefing: resolvedBattleBriefing,
         hiddenUnitIds: hidden,
         getYear: () => app.timeSystem.getYear(),
@@ -484,13 +374,12 @@ function startNavalWar(
 }
 
 /**
- * 🔴 [2026-12-27 主人令「可以，按这个方案执行」「能不能只保留一种模式」] 乱斗的陆战只有一种打法：双方武将逐批上场，先一员一万，多了再平均分，
- *    最多五员；只有一员就上一员，单将对单将也走这里。
- *    经典战、剧本军团照史实兵力，单将上阵。
+ * 🔴 [2026-12-27 主人令「可以，按这个方案执行」「能不能只保留一种模式」] 乱斗的陆战只有一种打法：武将一批批上阵，最多五员，
+ *    全军的兵平均分给每员；只有一员就上一员，单将对单将也走这里。
+ *    经典战、剧本军团双方各 2 万，单将上阵，返回 null。一方没有武将，那一方只有九队兵，另一方的武将照样一员员上。
  */
-function meleeRelay(app: GameApp, units: RelayUnits | undefined, leads: [string | null, string | null]): NonNullable<Scene13WarInit['relayLineups']> | null {
-    const lineups = units ? meleeSideLineups(units, leads, app.legionManager?.getActiveGeneralIds() ?? new Set<string>()) : null;
-    return lineups?.[0].length && lineups[1].length ? lineups : null;
+function meleeLineups(app: GameApp, units: RelayUnits | undefined, leads: [string | null, string | null]): NonNullable<Scene13WarInit['relayLineups']> | null {
+    return units ? meleeSideLineups(units, leads, app.legionManager?.getActiveGeneralIds() ?? new Set<string>()) : null;
 }
 
 function startScene13War(
@@ -517,11 +406,12 @@ function startScene13War(
     /** 双方全部参战单位（乱斗据此排武将上场先后） */
     relayUnits?: RelayUnits,
 ): void {
-    const relay = historicalWinner ? null : meleeRelay(app, relayUnits, [attacker.generalId ?? null, defender.generalId ?? null]);
+    const lineups = historicalWinner ? null : meleeLineups(app, relayUnits, [attacker.generalId ?? null, defender.generalId ?? null]);
+    const relay = lineups?.[0].length || lineups?.[1].length ? lineups : null;
     if (relay) {
-        // 主将这一趟已经败过阵的，由名单上的头一位领兵
-        attacker = Object.create(attacker, { generalId: { value: relay[0][0].generalId } });
-        defender = Object.create(defender, { generalId: { value: relay[1][0].generalId } });
+        // 开场由名单上的头一位领兵
+        if (relay[0].length) attacker = Object.create(attacker, { generalId: { value: relay[0][0].generalId } });
+        if (relay[1].length) defender = Object.create(defender, { generalId: { value: relay[1][0].generalId } });
     }
     // 🔴 [2026-08-19] 兜底不许再用「攻方 CENTRAL / 守方 STEPPE」这种凭空指定的常量：
     //    那等于让查不到文化区的守方平白换一套科技树（叛军城曾因此全部按草原算）。
@@ -673,11 +563,7 @@ function startScene13War(
     // 🔴 [2026-11-09 主人令「把经典战的背景介绍改为进入战术模式就播报」]
     //    经典战（带 isFirstBattleHero 的名将军团参战）：进战术模式时念这一战的历史背景，
     //    走战役播报同一条链（等行军播报念完再开口）。接任务、对话时不再念。
-    const classicHeroUnit = classicHeroUnitOverride ?? [attacker, defender]
-        .find((u) => {
-            const ent = u.getEntity?.();
-            return ent && !ent.__quickBattleRandom && (ent.isFirstBattleHero === true || !!ent.classicBattleGeneralId || !!ent.classicBattleId);
-        });
+    const classicHeroUnit = classicHeroUnitOverride ?? [attacker, defender].find(isClassicBattleUnit);
     const classicHeroGeneralId = (classicHeroUnit?.getEntity?.()?.classicBattleGeneralId as string | undefined)
         ?? classicHeroUnit?.generalId
         ?? null;
@@ -690,23 +576,17 @@ function startScene13War(
             ? (classicFb.role === 'defender' ? '守城' : '攻城')
             : (followedOnDefenderSide ? '守城' : '攻城'))
         : '野战';
-    const resolvedBattleBriefing = battleBriefing || classicBackground || resolveHistoricalBattleBriefing(title, null);
-    // 🔴 [2026-12-27 主人令] 陆战不设兵力上限，按真实兵力打；只有史书上有胜负的战役照 5000–30000（见 tacticalTroops）。
+    const melee = isMeleeWorld() && !isQuickBattleUnit(attacker) && !isQuickBattleUnit(defender);
+    const resolvedBattleBriefing = melee ? null : battleBriefing || classicBackground || resolveHistoricalBattleBriefing(title, null);   // 乱斗只有直播解说一种播报
+    // 🔴 [2026-12-27 主人令] 陆战不设兵力上限，按真实兵力打；史实战役双方各 2 万（见 classicTroops）。
     //    战后残兵按「剩下几成」折回战略地图上的真实兵力
     const tournament = attacker.getEntity?.()?.__quickBattleTournament as TournamentBattle | undefined;
-    const tac = !historicalWinner || tournament
-        ? { attacker: Math.max(1, Math.round(attacker.troops)), defender: Math.max(1, Math.round(defender.troops)) }
-        : tacticalTroops(attacker.troops, defender.troops, historicalWinner);
+    const tac = historicalWinner && !tournament ? classicTroops() : realTroops(attacker, defender);
     const backToReal = (sv: number, tacN: number, real: number) =>
         Math.max(0, Math.round(real * Math.max(0, Math.min(1, sv / Math.max(1, tacN)))));
     app.scene13War.onDecision = (winner, survivors, interrupted) => {
         if (!interrupted) tournament?.onDecision(winner, survivors);
-        (app as any).live?.onTacticalBattleDecision?.(winner);
-        const fallen = relay && app.scene13War.relay?.fallen;
-        if (fallen && relayUnits) {   // 先记谁败了阵，下面的结算会撤军、换旗
-            noteMeleeFallen(relayUnits.attackers, fallen[0]);
-            noteMeleeFallen(relayUnits.defenders, fallen[1]);
-        }
+        (app as any).live?.onTacticalBattleDecision?.(winner, interrupted === true);
         onDecision(winner, {
             attacker: backToReal(survivors.attacker, tac.attacker, attacker.troops),
             defender: backToReal(survivors.defender, tac.defender, defender.troops),
@@ -725,6 +605,7 @@ function startScene13War(
         noTimeLimit: isMeleeWorld() && !tournament && !isQuickBattleUnit(attacker) && !isQuickBattleUnit(defender),
         tournamentLineups: tournament?.lineups,
         relayLineups: relay ?? undefined,
+        viewerAid: !!tournament || !!lineups,
         tournamentNames: tournament?.names,
         tournamentCultures: tournament?.cultures,
         tournamentGrounds: tournament?.grounds,
@@ -772,30 +653,18 @@ function startScene13War(
     gameLog('battle', `🎬 [Scene13War] 出兵口互攻启动: ${attRegion} vs ${defRegion}`);
 }
 
-function isStoryOrFirstBattleUnit(u: { getEntity?(): any } | null | undefined): boolean {
-    const ent = u?.getEntity?.();
-    if (!ent) return false;
-    return ent.isScriptArmy === true
-        || ent.isFirstBattleMarch === true
-        || ent.isFirstBattleHero === true
-        || ent.isFirstBattleFieldEnemy === true
-        || ent.isFirstBattleSiegeEnemy === true
-        || ent._firstBattleLockedForHero === true
-        || !!ent._firstBattleDefenderGeneralId;
-}
-
 /**
  * 🔴 [2026-11-05 主人令「你不能直接进入战术模式，为什么非要卡在战略地图上？」]
  *    即时战斗（src/quickbattle/QuickBattle.ts）起的军团带 `__quickBattle`：这一仗**不过进场门槛**
- *    （战术模式开关 / 双方武将 / 兵力精锐），开打即进战术模式。普通对局没有这个标记，一个字不变。
+ *    （战术模式开关 / 双方武将 / 兵力），开打即进战术模式。普通对局没有这个标记，一个字不变。
  */
 function isQuickBattleUnit(u: { getEntity?(): any } | null | undefined): boolean {
     return u?.getEntity?.()?.__quickBattle === true;
 }
 
 /**
- * 🔴 [2026-10-04 主人定「按专业游戏设计」｜2026-10-19 强化] 玩家所在军团或首次随将剧情军团一开战，
- *    镜头无条件切回跟随玩家军团（解除停泊或其它军团跟拍）—— 确保首次随将触发剧情的战斗 100% 进入战术模式。
+ * 🔴 [2026-10-04 主人定「按专业游戏设计」｜2026-10-19 强化] 玩家所在军团一开战，
+ *    镜头无条件切回跟随玩家军团（解除停泊或其它军团跟拍）—— 确保史实战役 100% 进入战术模式。
  */
 function returnParkedCameraIfPlayerFights(app: GameApp, ids: string[], _forceForStory = false): void {
     const cam = app.cameraFollowUI;
@@ -831,20 +700,11 @@ export function wireGameAppCombatUiHooks(app: GameApp): void {
         if (!isInvolved) return;
         gameLog('startup', '⚔️ [GameApp] Battle Started (followed army involved) - showing Combat UI');
         app.combatUI.show(battle);
-        // [2026-08-30 主人改｜2026-09-15 门槛下调] 进 13 条件：开关开 + 双方兵力都 ≥5000 + 双方不能都是海军 + 双方都有武将+精锐。
-        //   （海军 vs 要塞仍按 siege 类型进 13）
-        const minTroops = GameConfig.COMBAT.SCENE13_MIN_TROOPS;
-        const bigEnough = battle.attacker.troops >= minTroops && battle.defender.troops >= minTroops;
-        const bothNaval = unitIsNaval(battle.attacker) && unitIsNaval(battle.defender);
+        // 普通仗的门槛见 combat/TacticalGate.ts；玩家在不在伍都一样判。海军打要塞仍按攻城进场。
+        const meetsGate = meetsTacticalGate([battle.attacker], [battle.defender]);
         const isNavalBattle = unitIsNaval(battle.attacker) || unitIsNaval(battle.defender);
         const isNavalVsFortress = (unitIsNaval(battle.attacker) || unitIsNaval(battle.defender))
             && (unitIsFortress(battle.attacker) || unitIsFortress(battle.defender));
-        const attHasElite = unitHasElite(battle.attacker);
-        const defHasElite = unitHasElite(battle.defender);
-        // 🔴 [2026-09-09 主人报障「游戏不进入战术模式」] 去掉 2026-09-05 加的 `!playerIn`。
-        //    那条写的是「玩家入伍的仗不进 13，改弹大地图战斗面板观战」，但玩家开自动模式后
-        //    基本一直在伍，等于战术模式永远进不去；与「随军必进 13」的定案也相冲。
-        //    现在玩家入伍的仗照常进 13，其余门槛（双方兵力 ≥5000 / 不都是海军 / 双方都有将+精锐）不变。
         // 🔴 [2026-11-25 主人令] 每个事件都有明确的战役属性（野战 / 攻城 / 守城 / 海战）：
         //    历史事件只认 battleCategory === '海战' 才进海战场面；野战/攻城/守城一律进陆战战术场景（绝不按海滩点或船态判海战）。
         const eventCategory1 = resolveEventBattleCategory([battle.attacker, battle.defender] as any[]);
@@ -857,7 +717,7 @@ export function wireGameAppCombatUiHooks(app: GameApp): void {
             //    （纳克索斯等场会卡在战略图 CombatUI、船队不动）。
             const navalEligible = isQuickBattleUnit(battle.attacker) || isQuickBattleUnit(battle.defender)
                 || isBattlefieldEvent || !!navalParam1
-                || (tacticalModeOn(app) && bothSidesHaveRealGenerals([battle.attacker], [battle.defender]) && bigEnough);
+                || (tacticalModeOn(app) && meetsGate);
             if (navalEligible && !battle.scene13Frozen) {
                 const centerUnit = battle.attacker.id === followedId ? battle.attacker : battle.defender;
                 const t = battleSceneTarget(centerUnit);
@@ -883,21 +743,17 @@ export function wireGameAppCombatUiHooks(app: GameApp): void {
         }
         const eligible = isQuickBattleUnit(battle.attacker) || isQuickBattleUnit(battle.defender)
             // 🔴 [2026-11-13 主人令] 剧本战不再要求双方实名武将（原规则为乱斗经典战所设，已删）
-            || (tacticalModeOn(app)
-            && (isBattlefieldEvent || (bothSidesHaveRealGenerals([battle.attacker], [battle.defender]) && bigEnough && !bothNaval
-            && (!!battle.attacker.generalId && !!battle.defender.generalId
-                && attHasElite && defHasElite))));
-        // 🔴 [2026-09-16] 「进不去战术模式」闸门归因：六道闸哪道拦的，直接落盘，别再靠猜。
+            || (tacticalModeOn(app) && (isBattlefieldEvent || meetsGate));
+        // 🔴 [2026-09-16] 「进不去战术模式」闸门归因：哪道拦的，直接落盘，别再靠猜。
         //    文档铁律：数字反常先加计数器问「每道闸各拦掉多少」。落 scene13_probe_log.jsonl（why=gateBlocked）。
         if (import.meta.env.DEV) {
             const gate = {
                 tacticalModeEnabled: tacticalModeOn(app),
-                bigEnough, minTroops,
+                meetsGate,
                 attTroops: battle.attacker.troops, defTroops: battle.defender.troops,
-                bothNaval, isNavalBattle, isNavalVsFortress,
+                isNavalBattle, isNavalVsFortress,
                 attGeneralId: battle.attacker.generalId ?? null,
                 defGeneralId: battle.defender.generalId ?? null,
-                attHasElite, defHasElite,
                 attUnitType: (battle.attacker as { unitType?: string }).unitType ?? null,
                 defUnitType: (battle.defender as { unitType?: string }).unitType ?? null,
                 battleType: battle.type,
@@ -994,18 +850,17 @@ export function wireGameAppCombatUiHooks(app: GameApp): void {
             `⚔️ [GameApp] Regional Battle (followed army involved) - ${attackers.length} vs ${defenders.length}`
         );
         const scale = 1;
-        // [2026-08-30 主人改｜2026-09-15 门槛下调] 进 13 条件：开关开 + 双方兵力都 ≥5000（含援军合计）+ 双方不能都是海军 + 双方都有武将+精锐。
-        // 兵力门槛看每方当前合计（含所有已编入的援军）；跟随军团中途加入也复用此入口。
+        // 普通仗的门槛见 combat/TacticalGate.ts，兵力看每方当前合计（含所有已编入的援军）；跟随军团中途加入也复用此入口。
         // 进入 13 后冻结战略行军，不再有在途援军赶到。
-        const attTroops = attackers.reduce((s, u) => s + (u.troops ?? 0), 0); // 攻方合计（含援军）
-        const defTroops = defenders.reduce((s, u) => s + (u.troops ?? 0), 0); // 守方合计（含援军）
+        const attTroops = sumTroops(attackers); // 攻方合计（含援军）
+        const defTroops = sumTroops(defenders); // 守方合计（含援军）
         const isNavalBattle = allUnits.some(unitIsNaval);
         const isNavalVsFortress = isNavalBattle
             && allUnits.some(unitIsFortress);
-        // 战场事件与武将首次剧情战进战术模式：HistoricalEventManager 设置 isScriptArmy，PlayerQuestSystem 设置 isFirstBattleMarch。
-        // 攻城和野战共用此入口，不受普通战斗的兵力、将领、精锐门槛阻挡。
+        // 战场事件与名将经典战进战术模式：HistoricalEventManager 设置 isScriptArmy，PlayerQuestSystem 设置 isFirstBattleMarch。
+        // 攻城和野战共用此入口，不受普通战斗的兵力、武将门槛阻挡。
         const eligible = allUnits.some(isQuickBattleUnit)
-            || (tacticalModeOn(app) && (isBattlefieldEvent || regionalMeetsScene13Gate(attackers, defenders)));
+            || (tacticalModeOn(app) && (isBattlefieldEvent || battleField?.arrivedQualified || meetsTacticalGate(attackers, defenders)));
         if (eligible && (!battleField?.scene13Frozen || isBattlefieldEvent)) {
             const followedUnit = [...attackers, ...defenders].find((u) => u.id === followedId);
             const centerUnit = followedUnit ?? attackers[0] ?? defenders[0];
@@ -1034,12 +889,9 @@ export function wireGameAppCombatUiHooks(app: GameApp): void {
                     ?? defenders.find((u) => !!u.generalId)?.generalId
                     ?? defEntity?.getEntity?.()?._firstBattleDefenderGeneralId
                     ?? defEntity?.getEntity?.()?._siegeGarrisonGeneralId;
-                const eventCategory2 = resolveEventBattleCategory([...attackers, ...defenders]);
-                const navalParam2 = findNavalParamForBattle([...attackers, ...defenders], title ?? null);
-                const classicHeroUnit2 = allUnits.find((u) => {
-                    const ent = u.getEntity?.();
-                    return ent && !ent.__quickBattleRandom && (ent.isFirstBattleHero === true || !!ent.classicBattleGeneralId || !!ent.classicBattleId);
-                }) ?? null;
+                const eventCategory2 = resolveEventBattleCategory(allUnits);
+                const navalParam2 = findNavalParamForBattle(allUnits, title ?? null);
+                const classicHeroUnit2 = allUnits.find(isClassicBattleUnit) ?? null;
                 const isEventNaval2 = eventCategory2
                     ? eventCategory2 === '海战'
                     : ((!isNavalVsFortress && !!navalParam2) || isNavalFleetBattle(attackers, defenders));
@@ -1174,7 +1026,7 @@ export function wireGameAppCombatUiHooks(app: GameApp): void {
         if (joinedUnit.id !== followedId) {
             if (!battleField.hasParticipant(followedId)) return;
             const anyStory = isStory || attackers.some(isStoryOrFirstBattleUnit) || defenders.some(isStoryOrFirstBattleUnit);
-            if (!tacticalModeOn(app) || !(anyStory || regionalMeetsScene13Gate(attackers, defenders))) return;
+            if (!tacticalModeOn(app) || !(anyStory || meetsTacticalGate(attackers, defenders))) return;
         }
 
         gameLog(
@@ -1202,8 +1054,6 @@ export function wireGeneralSkillCombat(app: GameApp, legionManager: LegionManage
     setGeneralSkillLegionManager(legionManager);
     setOnTacticalSkillTriggered((info) => {
         if (!app.combatUI.isRegionalVisible()) return;
-        // 战略技只在大地图展示，不进战斗面板
-        if (info.skillId?.startsWith('str_')) return;
         // 全图多战并行：异场技能事件不得上面板/进语音（曾借同名技能标签冒名顶替，把人名念成别场武将）
         if (!app.combatUI.isTacticalEventForBoundBattle(info)) return;
         app.combatUI.flashTacticalSkill(info.displayName, info.generalId, info.skillId);

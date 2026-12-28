@@ -1,9 +1,0 @@
-{
-  "name": "ROMAN_TOWER_AGE3_RUBBLE",
-  "frames": 1,
-  "box_w": 152,
-  "box_h": 76,
-  "anchor_x": 76,
-  "anchor_y": 50,
-  "mod_source": "b_medi_tower_age3_rubble.webp"
-}

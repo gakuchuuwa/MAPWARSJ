@@ -15,12 +15,12 @@ const t0 = Date.now(), T: number[] = [], win: Record<NavalSide, number> = { atta
 const ground: Record<string, number[]> = {};
 let land = 0, steps = 0, cost = 0;
 for (let i = look < 0 ? 0 : look; i < (look < 0 ? N : look + 1); i++) {
-    const { sim } = fleetBattle(key, { attacker: { factionId: 'a', troops: 30000, shipKey: '' }, defender: { factionId: 'd', troops: 30000, shipKey: '' }, seed: `fleet-${i}`, favored, isScriptMode: favored !== null, attackerRight: i % 2 === 0, windCode: P?.windCode ?? undefined, weatherKind: P?.weatherKind ?? undefined }, { attacker: L.att, defender: L.def })!;
+    const { sim } = fleetBattle(key, { attacker: { factionId: 'a', troops: 20000, shipKey: '' }, defender: { factionId: 'd', troops: 20000, shipKey: '' }, seed: `fleet-${i}`, favored, isScriptMode: favored !== null, attackerRight: i % 2 === 0, windCode: P?.windCode ?? undefined, weatherKind: P?.weatherKind ?? undefined }, { attacker: L.att, defender: L.def })!;
     if (T.length === 0) console.log(`${key} ${L.name ?? ''} 船 ${sim.ships.filter((s) => s.side === 'attacker').length} 对 ${sim.ships.filter((s) => s.side === 'defender').length} 应胜 ${favored}`);
     const had = new Set<string>(); let g = 0, ram = -1, next = 0;
     while (!sim.result && g++ < 20000) {
         const c0 = performance.now(); sim.step(1 / 30); cost += performance.now() - c0; steps++;
-        for (const f of sim.drainFx()) { tally[f.k] = (tally[f.k] ?? 0) + 1; had.add(f.k); if (f.k === 'ram' && ram < 0) ram = sim.time; }
+        for (const f of sim.drainFx()) { const k = f.k === 'volley' ? f.arm : f.k; tally[k] = (tally[k] ?? 0) + 1; had.add(k); if (f.k === 'ram' && ram < 0) ram = sim.time; }
         for (const e of sim.drainEvents()) { const k = e.type === 'sixSkill' ? '计' : e.type === 'capture' ? '夺船' : e.type === 'rout' ? '溃散' : e.type === 'ignite' ? '着火' : ''; if (k) { tally[k] = (tally[k] ?? 0) + 1; had.add(k); } }
         if (g % 30 === 0) for (const s of sim.ships) if (s.state === 'alive' && !sim.isWaterHere(s.x, s.y)) { land++; if (look >= 0) { const k = `${s.id}${s.side[0]}${s.routing ? '逃' : ''}`; (ground[k] ??= [sim.time | 0, Math.round(s.x / 4 - 350), Math.round(s.y / 4 - 200), 0])[3]++; } }
         if (look >= 0 && sim.time >= next) {

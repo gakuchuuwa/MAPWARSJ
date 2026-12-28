@@ -43,6 +43,13 @@ export class LegionTally {
         this.kills.set(key, (this.kills.get(key) ?? 0) + men);
     }
 
+    /** 各军团眼下斩了多少，按登记的序号，单位同 kill（乱斗解说用） */
+    slain(): number[] {
+        const out = this.legions.map(() => 0);
+        for (const [key, n] of this.kills) out[Number(key.slice(0, key.indexOf('|')))] += n;
+        return out;
+    }
+
     record(kind: string, title: string, winner: BattleRecord['winner'], left: [number, number], troopsPerMan: number): BattleRecord | null {
         const pairs: BattleRecord['pairs'] = [], of = (a: number, b: number) => Math.round((this.kills.get(`${a}|${b}`) ?? 0) * troopsPerMan);
         this.legions.forEach((x, a) => this.legions.forEach((y, b) => {

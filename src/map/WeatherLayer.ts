@@ -139,6 +139,11 @@ export function queryWeatherAt(q: TacticalWeatherContext, now = performance.now(
     return activeWeatherLayer?.queryAt(q, now) ?? null;
 }
 
+/** 只看一眼某处此刻的天气，不碰战略天气的计时：乱斗解说赶路时用 */
+export function peekWeatherAt(lat: number, lng: number, isSea: boolean, elevM: number | null = null, now = performance.now()): { kind: WeatherKind; strength: number } | null {
+    return activeWeatherLayer?.peekAt({ lat, lng, isSea, elevM }, now) ?? null;
+}
+
 export class WeatherLayer extends L.Layer {
     private map: L.Map | null = null;
     private canvas = document.createElement('canvas');
@@ -642,6 +647,12 @@ export class WeatherLayer extends L.Layer {
             isSnowGround: q.isSnowGround,
             warmStart: true,
         });
+    }
+
+    public peekAt(q: TacticalWeatherContext, now: number): { kind: WeatherKind; strength: number } | null {
+        const pausedAt = this.strategicClockPausedAt, got = this.queryAt(q, now);
+        this.strategicClockPausedAt = pausedAt;
+        return got;
     }
 
     public queryAt(q: TacticalWeatherContext, now = performance.now()): { kind: WeatherKind; strength: number; windAngle: number } | null {

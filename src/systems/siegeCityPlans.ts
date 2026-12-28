@@ -1,40 +1,119 @@
 /**
- * 战术攻城战守方据点的城内布局（大城 / 中城 / 城寨 / 游牧营地）。
+ * 战术攻城战守方据点的城内布局公共类型、城寨布局与本机 MOD 建筑套系解析。
  *
  * 🔴 [2026-12-27 主人令「优化下战术模式中，守方的城寨，小城，中城，大城，险要的样式。位置依然在中间」
  *    「要符合历史。注意游牧」「设计的一定要大，感觉整个地图都是攻城战」]
- *   · 大城＝外郭套内城：衙署、城堡在内城，街坊、市场、寺院在外郭；东亚内城偏北，其余居中；
- *   · 中城＝一圈城墙，城堡带前庭居中，四角分市场、寺院、军营、作坊；
+ *   · 中城＝按 69 文化分置，见 siegeMediumPlans；
  *   · 小城＝一圈城墙，按文化各有各的城市格局，见 siegeTownPlans；
  *   · 城寨＝一圈木栅，十字街交在中间的空场，四片里房屋成排，寨主屋、营房、马圈、粮仓各在一片，寨外插拒马；
  *   · 游牧＝大帐居中，毡帐一圈圈围着，圈里留空地；半游牧城一半街坊、一半帐圈。
- *   险要另用晋级赛三层要塞（tournamentFortLayout）。
+ *   险要沿用三层要塞的内城与中圈，外栅按险要尺寸排。漠北险要用同尺寸的单圈毡帐营。
  *
  * 坐标是等轴格、相对圈心：a 朝右下、b 朝左下。占地单数的建筑中心落在 .5，双数的落在整数。
- * main 前 9 栋是出兵口（第 1 栋在城心）；aux 是会射箭、可攻打的塔和房；decor 只做画面。
+ * main 前 9 栋是出兵口（第 1 栋在城心）；main、aux 会射箭、打得坏；decor 不射箭、打不坏。两边各占一半，排完由 siegeGarrison 统一分。
  */
-export type SiegePlanKind = 'big_city' | 'medium_city' | 'stockade';
+import { DE_SPRITE_BOX_W } from './battlefield/deSpriteSizes';
+
+export type SiegePlanKind = 'big_city' | 'medium_city' | 'pass' | 'small_city' | 'stockade';
 export interface PlanBuilding { b: string; age: string; a: number; bb: number }
 /** 摆设：素材名与战场装饰同一套前缀（BATTLEFIELD: / RESOURCE: / TRADE:） */
 export interface PlanProp { asset: string; a: number; bb: number; scale: number; flip?: boolean; flat?: boolean }
 export interface SiegeCityPlan {
     /** 外圈每段墙格数（角到角 2·seg + 5） */
     seg: number;
-    /** 内城：每段墙格数与圈心偏移（格） */
-    inner?: { seg: number; a: number; bb: number };
+    /** 内城墙圈：每段墙格数与圈心偏移（格，必须为整数）；大城可有几圈 */
+    inners?: Array<{ seg: number; segJ?: number; a: number; bb: number }>;
     main: PlanBuilding[];
     aux: PlanBuilding[];
     decor: PlanBuilding[];
     props: PlanProp[];
     /** 城内地面底图，缺省用该文化通用的 */
     ground?: string;
-    /** 街道、广场、菜园：贴图名与格坐标的 SVG 图形（x＝a，y＝bb） */
+    /** 不铺城内整片地面底图（纯游牧营地） */
+    noGround?: boolean;
+    /** 外墙改用木栅（纯游牧漠北大营） */
+    palisadeWall?: boolean;
+    /** 城里没建房、没铺路、没有水的空地；战术按当地植被和季节在这里补树、堆货 */
+    spots?: Array<[a: number, bb: number]>;
+    /** 街道、广场、菜园、水道：贴图名与格坐标的 SVG 图形（x＝a，y＝bb） */
     paths?: Array<{ tile: string; svg: string }>;
 }
 
-export const SIEGE_CITY_SEG: Readonly<Record<SiegePlanKind, number>> = { big_city: 23, medium_city: 21, stockade: 17 };
-/** 大城内城每段墙格数（角到角 21 格） */
-const BIG_CITY_INNER_SEG = 8;
+/** 在空地里随机挑几处，互相隔开，离桥头远一些 */
+export function planFreeSpots(
+    plan: SiegeCityPlan, rnd: () => number, edge: number,
+    clear: (x0: number, x1: number, y0: number, y1: number) => boolean,
+    world: (x: number, y: number) => [number, number],
+): Array<[number, number]> {
+    const out: Array<[number, number]> = [];
+    const bridges = plan.props.filter((p) => p.asset.startsWith('BRIDGE:'));
+    for (let k = 0; k < 1600 && out.length < 44; k++) {
+        const x = (rnd() * 2 - 1) * (edge - 1), y = (rnd() * 2 - 1) * (edge - 1);
+        if (!clear(x - 0.6, x + 0.6, y - 0.6, y + 0.6)) continue;
+        const [a, bb] = world(x, y);
+        if (out.some(([p, q]) => Math.hypot(p - a, q - bb) < 2.4)) continue;
+        if (bridges.some((p) => Math.hypot(p.a - a, p.bb - bb) < 3.2)) continue;
+        out.push([a, bb]);
+    }
+    return out;
+}
+
+/** 战术据点最外圈每段墙格数。角到角 2 × seg + 5，五档边长依次为 55、47、45、43、39 格。 */
+export const SIEGE_CITY_SEG: Readonly<Record<SiegePlanKind, number>> = {
+    big_city: 25, medium_city: 21, pass: 20, small_city: 19, stockade: 17,
+};
+
+/** 本机「Rome at War」模组建筑前缀：只在战术预览/本机使用，严禁写入线上战略表 */
+export type SiegeModPrefix = 'EGYPT' | 'BABYLON' | 'ROMAN' | 'CELTIC';
+
+const MOTHER_DEFAULT_CASTLES = new Set(['ORIE_CASTLE_AGE3', 'PERSIAN_CASTLE_AGE3', 'MEDI_CASTLE_AGE3']);
+
+/** 按文化与年份决定使用的本机 MOD 建筑前缀（单一口径） */
+export function resolveSiegeModPrefix(buildingStyle?: string, year?: number | null): SiegeModPrefix | null {
+    if (buildingStyle === 'EGYPT' && (year == null || year < 640)) return 'EGYPT';
+    if (buildingStyle === 'BABYLON' && (year == null || year < 640)) return 'BABYLON';
+    if (buildingStyle === 'ROMA' && (year == null || year < 600)) return 'ROMAN';
+    if (buildingStyle === 'CELTS' && (year == null || year < 1100)) return 'CELTIC';
+    return null;
+}
+
+/** 仅当原城堡为母体默认城堡时，替换为对应的 MOD 专属城堡 */
+export function resolveSiegeCastle(
+    buildingStyle: string | undefined,
+    year: number | null | undefined,
+    fallbackCastle: string | null,
+): string | null {
+    if (!fallbackCastle) return null;
+    const mod = resolveSiegeModPrefix(buildingStyle, year);
+    if (!mod || !MOTHER_DEFAULT_CASTLES.has(fallbackCastle)) return fallbackCastle;
+    const dir = `${mod}_CASTLE_AGE3`;
+    return DE_SPRITE_BOX_W[dir] ? dir : fallbackCastle;
+}
+
+/** 将计划中的通用建筑名替换为对应本机 MOD 完整目录名（存在才替换；已带时代后缀的不动） */
+export function applySiegeModBuildings(
+    plan: SiegeCityPlan,
+    buildingStyle?: string,
+    year?: number | null,
+): SiegeCityPlan {
+    const mod = resolveSiegeModPrefix(buildingStyle, year);
+    if (!mod) return plan;
+    const replaceList = (list: PlanBuilding[]): void => {
+        for (const p of list) {
+            if (/_AGE[1234]$/.test(p.b)) continue;
+            const exact = `${mod}_${p.b}_${p.age}`;
+            if (DE_SPRITE_BOX_W[exact]) { p.b = exact; continue; }
+            if (mod === 'CELTIC') {
+                const age2 = `${mod}_${p.b}_AGE2`;
+                if (DE_SPRITE_BOX_W[age2]) p.b = age2;
+            }
+        }
+    };
+    replaceList(plan.main);
+    replaceList(plan.aux);
+    replaceList(plan.decor);
+    return plan;
+}
 
 /** 占地边长（格），同 DE */
 export function planFootprint(b: string): number {
@@ -45,16 +124,12 @@ export function planFootprint(b: string): number {
 }
 
 interface PlanOptions {
-    kind: SiegePlanKind;
+    kind: 'stockade';
     rnd: () => number;
     /** 城心建筑：CASTLE＝该文化城堡 */
     center: string;
-    /** 东亚城：内城偏北（画面上方） */
-    northCourt?: boolean;
     /** settled＝定居；mixed＝半街坊半毡帐；nomad＝全毡帐 */
     life: 'settled' | 'mixed' | 'nomad';
-    /** 街坊横平竖直（东亚里坊、希腊罗马方格街）；否则街屋疏密不齐 */
-    regular?: boolean;
     /** 城寨屋舍：本文化 / 棚屋的完整素材名 */
     huts?: readonly string[];
 }
@@ -62,175 +137,7 @@ interface PlanOptions {
 const TENTS = ['YURT_E', 'YURT_F', 'YURT_G', 'YURT_I', 'YURT_J', 'YURT_K'];
 
 export function siegeCityPlan(o: PlanOptions): SiegeCityPlan {
-    if (o.kind === 'stockade') return stockadePlan(o);
-    const { rnd, kind } = o;
-    const seg = SIEGE_CITY_SEG[kind], half = seg + 2.5;
-    const plan: SiegeCityPlan = { seg, main: [], aux: [], decor: [], props: [] };
-    const placed: Array<{ a0: number; a1: number; b0: number; b1: number }> = [];
-    const pick = <T>(list: readonly T[]): T => list[Math.floor(rnd() * list.length)];
-    const shuffle = <T>(list: readonly T[]): T[] => {
-        const out = [...list];
-        for (let k = out.length - 1; k > 0; k--) { const r = Math.floor(rnd() * (k + 1)); [out[k], out[r]] = [out[r], out[k]]; }
-        return out;
-    };
-    const age = kind === 'big_city' ? 'AGE4' : 'AGE3';
-    const houseAge = 'AGE3';
-    const tent = (): string => pick(TENTS);
-
-    // 内城墙圈：墙线两侧各留一格半通道，内城四门正对的街也空着
-    const inner = kind === 'big_city' && o.life !== 'nomad'
-        ? { seg: BIG_CITY_INNER_SEG, a: o.northCourt ? -8 : 0, bb: o.northCourt ? -8 : 0 }
-        : undefined;
-    plan.inner = inner;
-    const innerHalf = inner ? inner.seg + 2.5 : 0;
-
-    /** 能不能放：离外墙两格、不占四门大街、不压内城墙和它的门前街、不与别的建筑重叠 */
-    const free = (a: number, bb: number, size: number, gap = 0, street = 2): boolean => {
-        const h = size / 2, a0 = a - h, a1 = a + h, b0 = bb - h, b1 = bb + h;
-        if (Math.max(Math.abs(a0), Math.abs(a1), Math.abs(b0), Math.abs(b1)) > half - 2) return false;
-        if (a0 < street && a1 > -street || b0 < street && b1 > -street) {
-            // 内城里的城堡、殿宇可以坐在轴线上
-            if (!inner || Math.max(Math.abs(a - inner.a), Math.abs(bb - inner.bb)) + h > innerHalf - 1.5) return false;
-        }
-        if (inner) {
-            const da0 = a0 - inner.a, da1 = a1 - inner.a, db0 = b0 - inner.bb, db1 = b1 - inner.bb;
-            const outside = da0 >= innerHalf + 1.5 || da1 <= -innerHalf - 1.5 || db0 >= innerHalf + 1.5 || db1 <= -innerHalf - 1.5;
-            const within = da0 >= -innerHalf + 1.5 && da1 <= innerHalf - 1.5 && db0 >= -innerHalf + 1.5 && db1 <= innerHalf - 1.5;
-            if (!outside && !within) return false;
-            if (da0 < 2 && da1 > -2 || db0 < 2 && db1 > -2) {
-                const centre = Math.abs(a - inner.a) < 0.1 && Math.abs(bb - inner.bb) < 0.1;
-                if (!centre) return false;
-            }
-        }
-        return placed.every(p => a0 >= p.a1 + gap || a1 <= p.a0 - gap || b0 >= p.b1 + gap || b1 <= p.b0 - gap);
-    };
-    const put = (list: PlanBuilding[], b: string, a: number, bb: number, bAge = age, force = false, gap = 0): boolean => {
-        const size = planFootprint(b);
-        if (!force && !free(a, bb, size, gap)) return false;
-        const h = size / 2;
-        placed.push({ a0: a - h, a1: a + h, b0: bb - h, b1: bb + h });
-        list.push({ b, age: bAge, a, bb });
-        return true;
-    };
-    /** 建筑中心吸附到格：单数占地落 .5，双数落整数 */
-    const snap = (v: number, size: number): number => size % 2 ? Math.floor(v) + 0.5 : Math.round(v);
-    /** 就近找空位放大建筑 */
-    const settle = (list: PlanBuilding[], b: string, a: number, bb: number, gap = 1): void => {
-        const size = planFootprint(b);
-        const spots: Array<[number, number, number]> = [];
-        for (let i = -9; i <= 9; i++) for (let j = -9; j <= 9; j++) spots.push([i, j, Math.hypot(i, j)]);
-        spots.sort((p, q) => p[2] - q[2]);
-        for (const [i, j] of spots) if (put(list, b, snap(a + i, size), snap(bb + j, size), age, false, gap)) return;
-    };
-
-    const corners = shuffle([[-1, -1], [1, -1], [1, 1], [-1, 1]] as const);
-
-    if (o.life === 'nomad') {
-        nomadCamp(0, 0, half - 3, true);
-        return plan;
-    }
-
-    // ── 城心 ──
-    const heartA = inner?.a ?? 0, heartB = inner?.bb ?? 0;
-    put(plan.main, o.center, heartA, heartB, age, true);
-
-    // ── 官署、军营、市场、寺院 ──
-    if (kind === 'big_city') {
-        // 内城：城堡两侧是大学（官学）和兵营，四角箭塔
-        const [ia, ib] = [inner!.a, inner!.bb];
-        const side = rnd() < 0.5 ? 1 : -1;
-        put(plan.main, 'UNIVERSITY', ia + side * 6, ib - 6, age);
-        put(plan.main, 'BARRACKS', ia - side * 5.5, ib - 5.5, age);
-        put(plan.main, 'STABLE', ia + side * 5.5, ib + 5.5, age);
-        put(plan.main, 'BLACKSMITH', ia - side * 5.5, ib + 5.5, age);
-        for (const s of [-1, 1]) for (const t of [-1, 1]) put(plan.aux, 'TOWER', ia + s * 8.5, ib + t * 8.5, age, true);
-        // 外郭：市场临十字街，寺院、作坊、城镇中心各占一坊
-        const far = half - 9;
-        const wards = o.northCourt
-            ? shuffle([[1, 1, 7], [1, 1, 16], [-1, 1, 14], [1, -1, 14]])
-            : corners.map(([sa, sb]) => [sa, sb, far]);
-        ['MARKET', 'MONASTERY', 'TOWN_CENTER', 'SIEGE_WORKSHOP'].forEach((b, k) => settle(plan.main, b, wards[k][0] * wards[k][2], wards[k][1] * wards[k][2]));
-    } else {
-        for (const [k, b] of ['MARKET', 'MONASTERY', 'BARRACKS', 'BLACKSMITH'].entries()) settle(plan.main, b, corners[k][0] * 7, corners[k][1] * 7);
-        for (const [k, b] of ['TOWN_CENTER', 'UNIVERSITY', 'STABLE', 'ARCHERY_RANGE'].entries()) settle(plan.main, b, corners[k][0] * 14, corners[k][1] * 14);
-    }
-    if (o.life === 'mixed') {
-        // 半游牧城：靠一边两坊住毡帐，帐圈中间是牲口空地
-        const r = kind === 'big_city' ? 5.6 : 5;
-        const at = half - 2 - r;
-        const north = [[-1, 1], [1, -1]];
-        for (const [sa, sb] of north) nomadCamp(sa * at, sb * at, r, false);
-    }
-    fillMain();
-
-    // ── 箭塔：外郭四门内两侧、四角 ──
-    for (const s of [-1, 1]) for (const t of [-1, 1]) {
-        put(plan.aux, 'TOWER', s * (half - 3), t * 2.5, houseAge, true);
-        put(plan.aux, 'TOWER', t * 2.5, s * (half - 3), houseAge, true);
-        put(plan.aux, 'TOWER', s * (half - 3), t * (half - 3), houseAge, true);
-    }
-
-    streets();
-    return plan;
-
-    /** 出兵口凑满 9 个：不够的用临街民居、毡帐补 */
-    function fillMain(): void {
-        const extra = ['MILL', 'HOUSE', 'HOUSE', 'HOUSE', 'HOUSE'];
-        for (let k = 0; plan.main.length < 9 && k < 12; k++) {
-            const [sa, sb] = corners[k % 4];
-            const at = half - 5;
-            settle(plan.main, extra[k % extra.length], sa * at, sb * (k % 2 ? 4 : at), 0);
-        }
-        plan.main.length = Math.min(9, plan.main.length);
-    }
-
-    /** 民居：两排背靠背成一条街坊，坊与坊之间留两格巷子 */
-    function streets(): void {
-        const reach = Math.floor(half - 3), full = o.regular ? 0.94 : 0.8;
-        // 街坊沿哪条轴排，每个象限随机一次
-        const alongA = [rnd() < 0.5, rnd() < 0.5, rnd() < 0.5, rnd() < 0.5];
-        for (let q = 0; q < 4; q++) {
-            const sa = q & 1 ? 1 : -1, sb = q & 2 ? 1 : -1;
-            const lane = o.regular ? alongA[0] : alongA[q];
-            for (let row = 3; row <= reach; row += 6) for (const back of [0, 2]) {
-                for (let u = 3; u <= reach; u += 2) {
-                    // 每四户一条横巷
-                    if ((u - 3) % 10 === 8) continue;
-                    const v = row + back;
-                    if (v > reach || rnd() > full) continue;
-                    const a = sa * (lane ? u : v), bb = sb * (lane ? v : u);
-                    const facing = Math.min(Math.abs(a), Math.abs(bb)) === 3;
-                    // 临大街的民居隔几户驻弓手，其余只做画面
-                    const armed = facing && (u - 3) % 8 === 0;
-                    put(armed ? plan.aux : plan.decor, 'HOUSE', a, bb, houseAge);
-                }
-            }
-        }
-    }
-
-    /** 毡帐圈：中间空地，帐门朝里一圈圈围着，四面留出入口 */
-    function nomadCamp(ca: number, cb: number, radius: number, whole: boolean): void {
-        if (whole) put(plan.main, 'YURT_L', 0.5, 0.5, 'AGE3', true);
-        else {
-            const size = 3;
-            put(plan.main, 'YURT_H', snap(ca, size), snap(cb, size), houseAge);
-        }
-        const rings: number[] = [];
-        for (let r = radius - 1; r >= (whole ? 6 : 4); r -= whole ? 4.6 : 3.4) rings.push(r);
-        if (!rings.length) rings.push(radius - 1);
-        rings.reverse().forEach((r, ri) => {
-            const count = Math.floor(2 * Math.PI * r / (whole ? 3.4 : 3));
-            const phase = rnd() * 0.3;
-            for (let k = 0; k < count; k++) {
-                const t = (k + phase) / count * Math.PI * 2;
-                const big = whole && ri === 0 && k % Math.max(1, Math.floor(count / 4)) === 0;
-                const b = big ? 'YURT_H' : tent(), size = planFootprint(b);
-                const a = snap(ca + Math.cos(t) * r, size), bb = snap(cb + Math.sin(t) * r, size);
-                const isPort = plan.main.length < 9 && (whole ? k % Math.max(1, Math.floor(count / 4)) === 0 : k === 0);
-                put(isPort ? plan.main : k % 5 === 2 && whole ? plan.aux : plan.decor, b, a, bb, 'AGE3');
-            }
-        });
-    }
+    return stockadePlan(o);
 }
 
 /**
@@ -277,7 +184,7 @@ function stockadePlan(o: PlanOptions): SiegeCityPlan {
                 const a = cell(Math.cos(t) * r, size), bb = cell(Math.sin(t) * r, size);
                 if (Math.min(Math.abs(a), Math.abs(bb)) < lane) continue;
                 const port = plan.main.length < 9 && k % Math.max(1, Math.round(count / ports)) === 0;
-                put(port ? plan.main : k % 3 === 1 ? plan.aux : plan.decor, b, a, bb);
+                put(port ? plan.main : plan.decor, b, a, bb);
             }
         };
         ring(5.6, 4, ['YURT_H'], 2, 4);
@@ -340,9 +247,8 @@ function stockadePlan(o: PlanOptions): SiegeCityPlan {
         if (themes[k] === 'tents') return;
         for (const u of lines) for (const v of lines) {
             if (u === 4 && v === 4) continue;
-            // 临空场的几户是出兵口，临大街的隔一户驻弓手，其余只做画面
-            const front = Math.min(u, v) === 4;
-            const list = front && Math.max(u, v) === 8 && plan.main.length < 9 ? plan.main : front && Math.max(u, v) % 4 === 0 ? plan.aux : plan.decor;
+            // 临空场的几户是出兵口
+            const list = Math.min(u, v) === 4 && Math.max(u, v) === 8 && plan.main.length < 9 ? plan.main : plan.decor;
             if (list === plan.decor && rnd() < 0.1) continue;
             put(list, pick(huts), sa * u, sb * v);
         }

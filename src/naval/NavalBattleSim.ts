@@ -1,14 +1,14 @@
 /**
  * 海战场面 · 基础模拟层（纯逻辑，不碰 DOM / 画布，离线可验算：tools/naval-sim-check.mts）
  *
- * 🔴 [2026-12-25 新海战接稳] 主线与经典战打得到的海上 22 场 ＋ 江湖水战 14 场已全部改走新海战（src/naval/fleet/FleetSim.ts）：
- *   · 船数按史实比例，大的一方最多 40 条（不再限每方 4–10 条）；
- *   · 阵型按逐场布阵表（src/naval/ships/battles.mjs、array.mjs，32 种阵），不再只分古典横队／帝国双列纵队；
- *   · 船型与舰队谱走 src/naval/ships/fleets.mjs、types.mjs（133 种立体船模）；
+ * 🔴 [2026-12-28 全面替换新海战] 全部海战（115 场史实海战与江湖水战、乱斗与普通遭遇战）均统一走新海战（src/naval/fleet/FleetSim.ts）：
+ *   · 船数按史实比例，大的一方最多 40 条；
+ *   · 阵型按逐场布阵表（src/naval/ships/battles.mjs、array.mjs，32 种阵）；
+ *   · 船型与舰队谱走 src/naval/ships/fleets.mjs、types.mjs（立体船模）；
  *   · 旗舰沉没或被夺只使士气大跌，不再当场全军溃散（除非该场史实如此）。
- * 本类现作新海战的基类（承载六计、天气、残兵折算、胜负回写），同时保留为随机海战与不开 WebGL2 机器的兜底老场面。
+ * 本类作为新海战 FleetSim 的基类（承载六计、天气、计谋槽、火势、残兵折算、胜负回写）。
  *
- * 坐标：世界平面 = 屏幕平面（与战略地图海战同一规矩），x 向右、y 向下；航向用屏幕数学角（弧度）。
+ * 坐标：世界平面（2800×1600，1 米＝4 单位），x 向右、y 向下；航向用屏幕数学角（弧度）。
  */
 
 import {
@@ -196,8 +196,10 @@ export interface NavalShip {
     formOy: number;
 }
 
+/** 新海战（src/naval/fleet）另有的兵器：重弩、火绳枪、拍竿、火罐。这个基类自己不放，只有 FleetSim 放 */
+export type FleetWeapon = 'bolt' | 'musket' | 'pole' | 'pot';
 export interface NavalProjectile {
-    kind: Exclude<NavalWeapon, 'ram'>;
+    kind: Exclude<NavalWeapon, 'ram'> | FleetWeapon;
     side: NavalSide;
     x0: number; y0: number;
     x1: number; y1: number;
@@ -215,8 +217,8 @@ export interface NavalProjectile {
 }
 
 export type NavalEvent =
-    | { type: 'fire'; weapon: Exclude<NavalWeapon, 'ram'>; side: NavalSide; x: number; y: number; shipId: number; tx: number; ty: number; dur: number; arrowVisual?: NavalArrowVisual }
-    | { type: 'impact'; weapon: Exclude<NavalWeapon, 'ram'>; hit: boolean; x: number; y: number }
+    | { type: 'fire'; weapon: Exclude<NavalWeapon, 'ram'> | FleetWeapon; side: NavalSide; x: number; y: number; shipId: number; tx: number; ty: number; dur: number; arrowVisual?: NavalArrowVisual }
+    | { type: 'impact'; weapon: Exclude<NavalWeapon, 'ram'> | FleetWeapon; hit: boolean; x: number; y: number }
     | { type: 'ignite'; side: NavalSide; x: number; y: number; shipId: number; isFlag: boolean }
     | { type: 'ram'; side: NavalSide; x: number; y: number }
     | { type: 'boardStart'; side: NavalSide; x: number; y: number; a: number; b: number }
@@ -292,6 +294,8 @@ export interface NavalSimInit {
     isScriptMode?: boolean;
     /** 不限时，打到分出胜负（乱斗，2026-12-27 主人令） */
     noTimeLimit?: boolean;
+    /** 乱斗遭遇按双方实际兵力折算船力，不给兵少的一方垫底。 */
+    meleeEncounter?: boolean;
     /** 每方船数（含旗舰），缺省 10 */
     shipsPerSide?: number;
     /** 攻方摆在右边（跟随军团在守方时，让跟随的舰队在左边） */
@@ -302,6 +306,8 @@ export interface NavalSimInit {
     windCode?: NavalWindCode | null;
     /** 史载天气（传入时开场即应用该天气影响） */
     weatherKind?: NavalWeatherKind | null;
+    /** 史实夜战：场面开夜幕 */
+    isNightBattle?: boolean;
 }
 
 export interface NavalResult {
@@ -460,7 +466,7 @@ export class NavalBattleSim {
         const ta = Math.max(1, init.attacker.troops);
         const td = Math.max(1, init.defender.troops);
         const avg = (ta + td) / 2;
-        const clamp = (v: number) => Math.max(0.45, Math.min(2.0, v));
+        const clamp = (v: number) => init.meleeEncounter ? v : Math.max(0.45, Math.min(2.0, v));
         this.mult = {
             attacker: { hp: clamp(Math.sqrt(ta / avg)), dmg: clamp(Math.sqrt(ta / avg)) },
             defender: { hp: clamp(Math.sqrt(td / avg)), dmg: clamp(Math.sqrt(td / avg)) },

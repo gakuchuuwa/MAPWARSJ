@@ -2024,7 +2024,7 @@ export const FACTIONS: Faction[] = [
   { id: 'vaccaei', name: '瓦凯伊部' },
   { id: 'pompeians', name: '庞培军团' },
   { id: 'antonians', name: '安东尼军团' },
-  { id: 'liberators', name: '共和派' },
+  { id: 'liberators', name: '罗马共和派' },
   { id: 'atropatene', name: '阿特罗帕特尼' },
   { id: 'bastarnae', name: '巴斯塔奈部' },
   { id: 'aquitani', name: '阿基坦诸部' },

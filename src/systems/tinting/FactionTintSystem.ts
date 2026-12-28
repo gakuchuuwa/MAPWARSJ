@@ -84,7 +84,7 @@ export class FactionTintSystem {
     /** 当前势力色 HEX（供精灵缓存键） */
     public static getTintHex(factionId: string): string | null {
         if (!factionId || isNoTintFaction(factionId)) return null;
-        const away = paintColorOf(factionId);   // 晋级赛撞色换的客场色
+        const away = paintColorOf(factionId);   // 撞色换的反差色
         if (away) return away;
         const fm = this.resolveFactionManager();
         return fm ? fm.getFactionColor(factionId) : null;

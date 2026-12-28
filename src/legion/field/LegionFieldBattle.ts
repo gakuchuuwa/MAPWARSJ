@@ -319,7 +319,7 @@ function startFieldBattleBetween(
 
     const attName = deps.getCityManager().getFactionName(attFaction);
     const defName = deps.getCityManager().getFactionName(defFaction);
-    // 🔴 [2026-10-27 主人令「成名战战败，应该军队战败，玩家脱离势力，去下一家」]
+    // 经典战不预设胜负；打输以后怎么走见 PlayerQuestSystem.failFirstBattle
     //    原来这里把经典战写死成「我方必胜」（`firstBattlePreset`）——战术里打输了也被判成打赢，
     //    军团照旧发奖励、继续打下一座城。现在经典战**不预设胜负**：打输就是打输，按战败收场
     //    （见 PlayerQuestSystem.failFirstBattle）。剧本 21 场写死胜负的历史战役走 isScriptArmy 那条链路，不受影响。

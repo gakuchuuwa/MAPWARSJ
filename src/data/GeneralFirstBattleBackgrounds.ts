@@ -18,7 +18,7 @@
  *   类型由 `GeneralFirstBattles` 的 `battleType` ＋ `role` 唯一确定，见 `firstBattleKindOf`。
  *
  * 三、硬约束（都是项目里已经踩过的坑）
- *   ① **不写兵力确数** —— 战斗面板的兵力已按 2 万上钳（`clampFirstBattleTroops`），
+ *   ① **不写兵力确数** —— 战斗面板的兵力一律双方各 2 万（`CLASSIC_BATTLE_TROOPS`），
  *      文案写「六十万对八万」就和面板打架（`battlefield-editor/eventRules.ts` ⑪ 已定此规）。
  *   ② **地名念古典名** —— 用海达斯佩斯河不用今名，与剧本播报同一口径。
  *   ③ **不用括号** —— 播报不许念出括号注释（主人 2026 定）。

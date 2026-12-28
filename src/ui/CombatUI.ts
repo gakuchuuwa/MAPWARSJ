@@ -1,10 +1,12 @@
-import { armyGenerals, meleeSideLineups, type LineupGeneral } from '../legion/MeleeCorps';
+import { armyGenerals, battleOrder, meleeSideLineups, type LineupGeneral } from '../legion/MeleeCorps';
 import { isMeleeWorld } from '../events/meleeRandomOwners';
-import {FACTION_GENERALS, formatLegionEliteName, getFactionIdOfGeneral, getGeneralRecordByGeneralId, setGeneralPortraitOverride} from '../data/FactionGenerals';
-import { isNamelessGeneralName, namelessGeneralName } from '../data/namelessGenerals';
+import {FACTION_GENERALS, getFactionIdOfGeneral, getGeneralRecordByGeneralId, setGeneralPortraitOverride} from '../data/FactionGenerals';
+import { namelessGeneralName } from '../data/namelessGenerals';
 import { isBlankRebelFaction } from '../data/RebelFaction';
 import { FACTIONS } from '../data/factions';
 import { cultureShortName, getCultureEmblemFile } from '../data/CultureEmblems';
+import { getFactionCultureAt } from '../data/FactionCulture';
+import { getGeneralCulture } from '../data/GeneralCulture';
 import { registerPortraitPathRuntime, unregisterPortraitPathRuntime } from '../config/portrait_defaults';
 import { Battle, IBattleUnit } from '../core/CombatSystem';
 import { BattleField } from '../core/BattleField';
@@ -477,7 +479,7 @@ export class CombatUI {
     private currentAttackerEliteName: string = '';
     private currentDefenderLegionName: string = '';
     private currentDefenderEliteName: string = '';
-    /** 守城无在场武将时显示「军团名＋驻军」（如荆楚驻军；此时不显示武将精锐，2026-11-11） */
+    /** 守城无在场武将时显示「据点名＋驻军」（如长安驻军；此时不显示武将精锐，2026-12-28） */
     private defenderGarrisonLabel: string = '';
 
 
@@ -576,6 +578,8 @@ export class CombatUI {
     private leftSkillBadge!: HTMLSpanElement;
     private rightSkillBadge!: HTMLSpanElement;
     private leftLegionBadge!: HTMLSpanElement;
+    /** 战术战斗攻、守两方的文化横幅，见 renderCultureBanners */
+    private readonly cultureBanners: [HTMLElement | null, HTMLElement | null] = [null, null];
     private rightLegionBadge!: HTMLSpanElement;
     private leftLuckBadge!: HTMLSpanElement;
     private rightLuckBadge!: HTMLSpanElement;
@@ -852,6 +856,9 @@ export class CombatUI {
             .combat-portrait-frame {
                 transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease;
             }
+            #combat-ui-panel.is-scene13 .combat-portrait-frame {
+                will-change: transform;
+            }
             .combat-portrait-frame.is-left {
                 transform-origin: left bottom !important;
             }
@@ -863,9 +870,6 @@ export class CombatUI {
             }
             .combat-portrait-frame.is-right.is-minimized {
                 transform: translateX(100%);
-            }
-            .combat-portrait-frame.is-vacant {
-                display: none !important;
             }
             .combat-portrait-frame.is-minimized .combat-portrait-wrap,
             .combat-portrait-frame.is-minimized .combat-general-name-tag,
@@ -1548,6 +1552,7 @@ export class CombatUI {
         if (on && this.strategicLineupKey) this.mountLineupPortraits(undefined);
 
         if (!on) {
+            this.renderCultureBanners(null);
             if (this.lineupPortraits) this.mountLineupPortraits(undefined);
             this.scene13SpeedButton?.remove();
             this.scene13SpeedButton = null;
@@ -1877,16 +1882,13 @@ export class CombatUI {
             undefined,
             'attacker',
         );
-        // 🔴 [2026-10-25 主人令「凡是没有武将的据点，看据点的文化，然后随机从该文化的文件夹里选立绘」]
-        //    战术模式这条路径没有传守方单位（unit 为 undefined），原先无将据点的守军会落到势力/叛军池、
-        //    甚至中原兜底（实测科马格雷 MUISCA 城显示中原武将）。这里直接取守方据点，按它自己的
-        //    66 文化夹随机一张当防守立绘；有武将且有其专图时仍走前面的 ②b（专图优先）。
         const attackerSrc = attackerPortrait.src || undefined;
         const defCityObj = !resolvedDefGeneralId && init.defenderCityId
             ? (window as any).game?.cityManager?.getCity?.(init.defenderCityId)
             : null;
         const defenderCityPortrait = defCityObj
             ? getCityCulturePortraitPath(defCityObj, {
+                factionId: init.defenderFactionId ?? defCityObj.factionId,
                 exclude: this.getNamelessPortraitExcludePath('defender', attackerSrc),
             })
             : undefined;
@@ -1960,7 +1962,7 @@ export class CombatUI {
         const finalDefFaction = (defFactionName && defFactionName !== '守方')
             ? defFactionName
             : (this.resolveUnitFactionDisplayName({ factionId: init.defenderFactionId } as any, 'defender', init.defenderGeneralId) || defFactionName);
-        // 🔴 [2026-12-27 主人「怎么不显示人名呀，请修复」] 有立绘就有名字：没有在场武将的一方叫「势力＋武将」；乱斗里连立绘一起收起（markVacant）
+        // 🔴 [2026-12-27 主人「怎么不显示人名呀，请修复」] 有立绘就有名字：没有在场武将的一方叫「势力＋武将」
         for (const [tag, side, faction] of [
             [attackerNameTag, 'attacker', finalAttFaction === '攻方' ? '' : finalAttFaction],
             [defenderNameTag, 'defender', finalDefFaction === '守方' ? '' : finalDefFaction],
@@ -1970,7 +1972,6 @@ export class CombatUI {
                 tag.dataset.side = side;
                 tag.style.display = 'block';
             }
-            this.markVacant(tag);
         }
         defenderLegionTag.textContent = finalDefFaction;
         defenderLegionTag.style.display = finalDefFaction ? 'block' : 'none';
@@ -1980,12 +1981,10 @@ export class CombatUI {
         this.currentAttackerEliteName = (init.attackerGeneralId ? getGeneralEliteLegionName(init.attackerGeneralId) : null) || (init.attackerEliteName && init.attackerEliteName.trim())
             || (init.attackerFactionId ? (getFactionEliteConfig(init.attackerFactionId)?.name ?? '') : '') || '';
         this.currentDefenderLegionName = defLegionName || '';
-        // 🔴 [2026-10-21 主人令] 精锐跟着武将走（一将一精锐）：守城无在场武将 → 不显示精锐，改显示「XX据点驻军」
-        //     defCityObj 已在上面取防守立绘时解析过，这里直接复用。
-        // 🔴 [2026-11-11 主人令「精锐也按军团的名字」→ 同日改定「荆楚军改为荆楚驻军」] 守城无在场武将 → 精锐栏显示「军团名＋驻军」（荆楚驻军），
-        //     取代 2026-10-21「XX据点驻军」；与守将名「荆楚将军」、势力名「荆楚」同一军团口径。
+        // 🔴 [2026-12-28 主人令「如果据点没有武将，现在显示的精锐是势力+驻军，应该改为据点+驻军的命名方式」]
+        //     守城无在场武将 → 精锐栏显示「据点名＋驻军」（defCityObj 已在上面解析，直接复用）。
         this.defenderGarrisonLabel = (!resolvedDefGeneralId && init.defenderCityId)
-            ? formatLegionEliteName(defLegionName) : '';
+            ? (defCityObj?.name ? `${defCityObj.name}驻军` : '驻军') : '';
         this.currentDefenderEliteName = this.defenderGarrisonLabel ? '' : ((resolvedDefGeneralId ? getGeneralEliteLegionName(resolvedDefGeneralId) : null) || (init.defenderEliteName && init.defenderEliteName.trim())
             || (init.defenderCityId ? getCityEliteLegionName(init.defenderCityId, resolvedDefGeneralId) : '')
             || (init.defenderFactionId ? (getFactionEliteConfig(init.defenderFactionId)?.name ?? '') : '') || '');
@@ -2586,7 +2585,7 @@ export class CombatUI {
             dizhan: '【敌】伏兵偷袭：己方在场兵力的二成从敌后杀出，至少两千人',
             hunzhan: '【混】乱敌阵：驱散敌方增益，敌军混乱10秒，不能还手、受伤加重五成，并掉一万兵一成的血量',
             bingzhan: '【并】夺敌兵：敌方在场兵力的一成临阵倒戈，至少一千人，正在交战的先倒戈',
-            baizhan: '【败】减敌兵：敌方在场兵力的二成当场折损，至少两千人',
+            baizhan: '【败】减敌兵：一队弓箭手齐射，敌方在场兵力的二成当场折损，至少两千人；射完留下参战',
         };
         const SIX_LIST: { key: TacticalSixSet; char: string; sub: string; tip: string }[] = [
             { key: 'gongzhan', char: '攻', sub: '振威', tip: '【攻】振己威：10秒内全军伤害、攻速、移速各+20%\n点击钦定/取消下次释放' },
@@ -2594,7 +2593,7 @@ export class CombatUI {
             { key: 'dizhan', char: '敌', sub: '偷袭', tip: '【敌】伏兵偷袭：立即征召10%初始兵力作为伏兵从敌方斜后方杀出\n点击钦定/取消下次释放' },
             { key: 'hunzhan', char: '混', sub: '乱阵', tip: '【混】乱敌阵：驱散敌方已生效的增益，令敌军混乱10秒（四处乱跑、无法攻击、持续掉全军10%总血量，且受到伤害×2.5）\n点击钦定/取消下次释放' },
             { key: 'bingzhan', char: '并', sub: '夺兵', tip: '【并】夺敌兵：策反敌方总兵力10%倒戈为己方，并获得3秒倒戈后无敌（正在交战的先倒戈，不够取离阵前最近的，再不够从敌方下一波继续）\n点击钦定/取消下次释放' },
-            { key: 'baizhan', char: '败', sub: '减兵', tip: '【败】减敌兵：折损敌方总兵力10%（前线敌兵当场阵亡、全部留尸，不够从敌方下一波继续）\n点击钦定/取消下次释放' },
+            { key: 'baizhan', char: '败', sub: '减兵', tip: '【败】减敌兵：来一队弓箭手齐射，折损敌方总兵力10%，射完留下参战（前线敌兵当场阵亡、全部留尸，不够从敌方下一波继续）\n点击钦定/取消下次释放' },
         ];
 
         for (const item of SIX_LIST) {
@@ -2705,7 +2704,12 @@ export class CombatUI {
     private relayPortraitLineups(relay: Scene13WarInit['relayLineups']): Scene13WarInit['tournamentLineups'] {
         if (!relay) return undefined;
         const lineups = [this.portraitLineup(relay[0]), this.portraitLineup(relay[1])] as const;
-        return lineups[0].length && lineups[1].length ? [lineups[0], lineups[1]] : undefined;
+        return lineups[0].length || lineups[1].length ? [lineups[0], lineups[1]] : undefined;
+    }
+
+    /** 战术模式里这一方有武将名单：大立绘和名牌跟着现在掌兵的那一位走 */
+    private lineupLeads(f: 0 | 1): boolean {
+        return this.scene13LayoutOn && !!this.lineupPortraits && !!this.portraitLineups?.[f].length;
     }
 
     private portraitLineup(list: readonly LineupGeneral[]) {
@@ -2726,23 +2730,19 @@ export class CombatUI {
         const units = this.currentRegionalUnits ?? (battle ? { attackers: [battle.attacker], defenders: [battle.defender] } : null);
         const army = this.followedArmy;
         const marching = !this.isVisible && army && !army.isDestroyed && army.generalId;
-        const fallen: ReadonlySet<string> = marching ? army.fallenGeneralIds : new Set<string>();
         let key = '';
         if (isMeleeWorld()) {
             if (this.isVisible && units) key = [this.scene13SidesFlipped, ...units.attackers.map((u) => u.id), 'vs', ...units.defenders.map((u) => u.id)].join('|');
-            else if (marching) key = [army.id, ...armyGenerals(army), 'x', ...fallen].join('|');
+            else if (marching) key = [army.id, ...armyGenerals(army)].join('|');
         }
         const shownOf = (f: 0 | 1): string | null =>
             this.sideElement(f === 0 ? 'attacker' : 'defender', this.leftGeneralNameTag, this.rightGeneralNameTag).dataset.generalId ?? null;
         if (key !== this.strategicLineupKey) {
             let lineups: [LineupGeneral[], LineupGeneral[]] | null = null;
-            if (key && marching) lineups = [armyGenerals(army).map((generalId) => ({ generalId })), []];
-            else if (key && units) lineups = meleeSideLineups(units, [shownOf(0), shownOf(1)], (window as any).game?.legionManager?.getActiveGeneralIds?.() ?? new Set<string>(), true);
+            if (key && marching) lineups = [battleOrder(armyGenerals(army)).map((generalId) => ({ generalId })), []];
+            else if (key && units) lineups = meleeSideLineups(units, [shownOf(0), shownOf(1)], (window as any).game?.legionManager?.getActiveGeneralIds?.() ?? new Set<string>());
             this.mountLineupPortraits(lineups ? [this.portraitLineup(lineups[0]), this.portraitLineup(lineups[1])] : undefined);
             this.strategicLineupKey = key;
-            for (const card of this.lineupPortraits?.[0].querySelectorAll<HTMLElement>('.qt-general') ?? []) {
-                card.classList.toggle('qt-fallen', fallen.has(card.dataset.generalId!));
-            }
         }
         this.lineupPortraits?.forEach((column, f) => {
             // 大立绘上是谁，上方就不再重复他；大立绘收起、藏起来时跟着收
@@ -2783,27 +2783,8 @@ export class CombatUI {
             const cultureLabel = cultureKey ? cultureShortName(cultureKey) : '';
             const teamName = names?.[f]?.trim() ?? '';
             if (cultureLabel || teamName) {
-                const banner = document.createElement('div');
-                banner.className = 'qt-team-banner';
-                const emblemFile = getCultureEmblemFile(cultureKey);
-                if (emblemFile) {
-                    const icon = document.createElement('i');
-                    icon.className = 'qt-team-emblem';
-                    icon.style.setProperty('--emblem', `url(/culture-emblems/faction/${emblemFile}_w.png)`);
-                    banner.appendChild(icon);
-                }
-                const text = document.createElement('div');
-                text.className = 'qt-team-text';
-                const cultureEl = document.createElement('span');
-                cultureEl.className = 'qt-team-culture';
-                cultureEl.textContent = cultureLabel || teamName;
-                const facEl = document.createElement('span');
-                facEl.className = 'qt-team-faction';
-                facEl.textContent = (f === 0 ? '攻方' : '守方')
-                    + (cultureLabel && teamName && teamName !== cultureLabel ? ` · ${teamName}` : '');
-                text.append(cultureEl, facEl);
-                banner.appendChild(text);
-                column.appendChild(banner);
+                column.appendChild(this.createCultureBanner(cultureKey, cultureLabel || teamName, (f === 0 ? '攻方' : '守方')
+                    + (cultureLabel && teamName && teamName !== cultureLabel ? ` · ${teamName}` : '')));
             }
             lineup.forEach((general, i) => {
                 const card = document.createElement('div');
@@ -2884,8 +2865,59 @@ export class CombatUI {
         window.addEventListener('resize', layout);
         this.lineupPortraitLayout = layout;
         if (!this.scene13LayoutOn) return;   // 战略地图上大立绘由战略面板管
-        this.highlightLineupGeneral(0, lineups[0][0].generalId);
-        this.highlightLineupGeneral(1, lineups[1][0].generalId);
+        for (const f of [0, 1] as const) if (lineups[f].length) this.highlightLineupGeneral(f, lineups[f][0].generalId);
+    }
+
+    /** 文化横幅：徽记＋大字＋小字，样式在 Tournament.css */
+    private createCultureBanner(culture: string | undefined, title: string, sub: string): HTMLDivElement {
+        const banner = document.createElement('div');
+        banner.className = 'qt-team-banner';
+        const emblemFile = getCultureEmblemFile(culture);
+        if (emblemFile) {
+            const icon = document.createElement('i');
+            icon.className = 'qt-team-emblem';
+            icon.style.setProperty('--emblem', `url(/culture-emblems/faction/${emblemFile}_w.png)`);
+            banner.appendChild(icon);
+        }
+        const text = document.createElement('div');
+        text.className = 'qt-team-text';
+        const titleEl = document.createElement('span');
+        titleEl.className = 'qt-team-culture';
+        titleEl.textContent = title;
+        const subEl = document.createElement('span');
+        subEl.className = 'qt-team-faction';
+        subEl.textContent = sub;
+        text.append(titleEl, subEl);
+        banner.appendChild(text);
+        return banner;
+    }
+
+    /**
+     * 战术战斗左上、右上各一条文化横幅，与晋级赛同一套（晋级赛的由 mountLineupPortraits 挂）。每帧调用，内容没变不重绘。
+     * 有主将按现在掌兵的主将，换将跟着换；无将守军按据点文化。
+     * 🔴 [2026-12-28 主人「该有个地方显示文化」]
+     */
+    private renderCultureBanners(war: any): void {
+        for (const f of [0, 1] as const) {
+            const side = f === 0 ? 'attacker' : 'defender';
+            const gid = this.sideElement(side, this.leftGeneralNameTag, this.rightGeneralNameTag).dataset.generalId;
+            const culture = !war || this.isCollapsed || this.tournamentNames ? undefined
+                : getGeneralCulture(gid)
+                    ?? (f === 1 ? war.defenderCityRecord?.()?.buildingStyle as string | undefined : undefined)
+                    ?? getFactionCultureAt((f ? this.defenderFactionId : this.attackerFactionId) ?? '', war.techYear ?? war.init?.battleYear);
+            const left = (f === 0) !== this.scene13SidesFlipped, sig = culture ? `${culture}|${left}` : '';
+            const old = this.cultureBanners[f];
+            if ((old?.dataset.sig ?? '') === sig) continue;
+            old?.remove();
+            this.cultureBanners[f] = null;
+            if (!culture) continue;
+            const host = document.createElement('div');
+            host.className = 'qt-roster ' + (left ? 'qt-left' : 'qt-right') + (f ? ' qt-def' : ' qt-att');
+            host.dataset.sig = sig;
+            host.appendChild(this.createCultureBanner(culture, cultureShortName(culture), f ? '守方文化' : '攻方文化'));
+            document.body.appendChild(host);
+            this.cultureBanners[f] = host;
+        }
     }
 
     private applyLineupPortraitAdjusts(): void {
@@ -2929,14 +2961,12 @@ export class CombatUI {
         nameTag.dataset.generalId = general.generalId;
         nameTag.dataset.side = side;
         nameTag.style.display = 'block';
-        this.markVacant(nameTag);
         famousBadge.style.display = getGeneralProfile(id)?.tier === 'famous' ? 'block' : 'none';
         this.portraitSourceFacing[side] = resolvePortraitSourceFacing(undefined, general.portrait);
         const nextSrc = this.portraitPickerCatalogRev
             ? `${general.portrait}?v=${this.portraitPickerCatalogRev}`
             : general.portrait;
         if (img.getAttribute('src') !== nextSrc) {
-            // setPortrait 会先藏图、等它自己的 onload 再显示；这里顶掉了那个 onload，就得由这里负责显示
             const shown = () => {
                 img.onload = null;
                 img.onerror = null;
@@ -5027,31 +5057,33 @@ export class CombatUI {
         const titleYearHint = displayYear || classicFb?.battleYear || findNavalBattleParam(null, displayTitle)?.year || null;
         this.updateInfoDirect(attName, defName, displayTitle, displayYear, description, defenders, titleYearHint);
 
+        // 接力和晋级赛由战术层按当前主将换图，区域面板不再写回开局武将；没有武将名单的那一方照旧由面板管。
         const attackerPortraitImg = this.sideElement('attacker', this.leftPortrait, this.rightPortrait);
         const defenderPortraitImg = this.sideElement('defender', this.leftPortrait, this.rightPortrait);
-        this.setPortrait(
-            attackerPortraitImg,
-            attacker,
-            attGenId,
-            attacker.factionId,
-            attGenId ? attackerPortrait : (attackerPortrait ?? attacker.portraitPath),
-            'attacker',
-        );
-        this.setPortrait(
-            defenderPortraitImg,
-            defender,
-            defGenId,
-            defender.factionId,
-            defGenId ? defenderPortrait : (defenderPortrait ?? defender.portraitPath),
-            'defender',
-            attackerPortraitImg.src || undefined,
-        );
+        if (!this.lineupLeads(0)) {
+            this.setPortrait(
+                attackerPortraitImg,
+                attacker,
+                attGenId,
+                attacker.factionId,
+                attGenId ? attackerPortrait : (attackerPortrait ?? attacker.portraitPath),
+                'attacker',
+            );
+            this.fillGeneralNameTag(this.sideElement('attacker', this.leftGeneralNameTag, this.rightGeneralNameTag), attacker, 'attacker');
+        }
+        if (!this.lineupLeads(1)) {
+            this.setPortrait(
+                defenderPortraitImg,
+                defender,
+                defGenId,
+                defender.factionId,
+                defGenId ? defenderPortrait : (defenderPortrait ?? defender.portraitPath),
+                'defender',
+                attackerPortraitImg.src || undefined,
+            );
 
-        const setGeneralName = (tag: HTMLDivElement, unit: IBattleUnit, side: 'attacker' | 'defender') => {
-            this.fillGeneralNameTag(tag, unit, side);
-        };
-        setGeneralName(this.sideElement('attacker', this.leftGeneralNameTag, this.rightGeneralNameTag), attacker, 'attacker');
-        setGeneralName(this.sideElement('defender', this.leftGeneralNameTag, this.rightGeneralNameTag), defender, 'defender');
+            this.fillGeneralNameTag(this.sideElement('defender', this.leftGeneralNameTag, this.rightGeneralNameTag), defender, 'defender');
+        }
 
         this.updateStats();
         this.isCollapsed = false;
@@ -5161,8 +5193,6 @@ export class CombatUI {
     public flashTacticalSkill(displayName: string, generalId?: string, skillId?: string): void {
         if (!displayName) return;
         if (this.scene13LayoutOn) return;
-        // 战略技（str_*）只在大地图展示，禁止战斗 Cut-in
-        if (skillId?.startsWith('str_')) return;
         // 如果战斗已经结束（胜负已分），不再响应任何新的脉冲（例如致死一击触发的逆局技）
         if (this.boundRegionalBattleField?.isOver) return;
         const bf = this.boundRegionalBattleField;
@@ -5194,8 +5224,7 @@ export class CombatUI {
         }
         if (!side) return;
         const pulseSide = side;
-        // 一将一技按 skillId 分键去重（战略技 str_* 已在本函数入口拦截，不会到这里；
-        // 分键是为同将不同战术技——如开局技与逆局技——互不误吞）
+        // 一将一技按 skillId 分键去重（分键是为同将不同战术技——如开局技与逆局技——互不误吞）
         if (generalId) {
             const genKey = `${pulseSide}|${generalId}|${skillId ?? ''}`;
             if (this.skillPulseShownKeys.has(genKey)) return;
@@ -5513,8 +5542,8 @@ export class CombatUI {
         if (!this.correctorOpen) {
             const attackerPortrait = this.sideElement('attacker', this.leftPortrait, this.rightPortrait);
             const defenderPortrait = this.sideElement('defender', this.leftPortrait, this.rightPortrait);
-            this.setPortrait(attackerPortrait, attGeneral, attGenId, attGeneral.factionId, attGeneral.portraitPath, 'attacker');
-            this.setPortrait(
+            if (!this.lineupLeads(0)) this.setPortrait(attackerPortrait, attGeneral, attGenId, attGeneral.factionId, attGeneral.portraitPath, 'attacker');
+            if (!this.lineupLeads(1)) this.setPortrait(
                 defenderPortrait,
                 defGeneral,
                 defGenId,
@@ -6242,7 +6271,7 @@ export class CombatUI {
                 applyPortraitAdjustToElement(img, bind.destPath, this.correctorData);
                 resolve();
             };
-            img.style.visibility = '';   // 接手了 setPortrait 藏着等加载的图，由这里显示
+            img.style.visibility = '';
             img.removeAttribute('src');
             img.src = bust;
             if (img.complete && img.naturalWidth > 0) done();
@@ -6873,6 +6902,7 @@ export class CombatUI {
                 ? g.scene13War
                 : (g?.navalWar?.isActive?.() === true ? g.navalWar : null);
             const is13 = !!activeWar;
+            this.renderCultureBanners(activeWar);
             if (is13) {
                 const sideTechs = activeWar?.getSideTechs?.() ?? { attacker: [], defender: [] };
                 this.renderTechSide(
@@ -7215,7 +7245,7 @@ export class CombatUI {
                 famousBadge.style.display = 'none';
             }
         } else if (factionName || nameUnit.unitType === 'city') {
-            // 🔴 [2026-12-27 主人「怎么不显示人名呀，请修复」] 有立绘就有名字：没有武将的守军、军团叫「势力＋武将」；乱斗里连立绘一起收起（markVacant）
+            // 🔴 [2026-12-27 主人「怎么不显示人名呀，请修复」] 有立绘就有名字：没有武将的守军、军团叫「势力＋武将」
             tag.textContent = factionName ? namelessGeneralName(factionName) : '武将';
             tag.style.display = 'block';
             delete tag.dataset.generalId;
@@ -7226,7 +7256,6 @@ export class CombatUI {
             delete tag.dataset.generalId;
             famousBadge.style.display = 'none';
         }
-        this.markVacant(tag);
         const eliteName = (nameUnit.unitType === 'city')
             ? readSiegeGarrisonEliteName(nameUnit.getEntity?.())
             : (nameUnit.getEntity?.() ? getLegionEliteLegionName(nameUnit.getEntity()) : null);
@@ -7237,8 +7266,15 @@ export class CombatUI {
         } else {
             if (legionName) this.currentDefenderLegionName = legionName;
             if (rec) this.defenderGarrisonLabel = '';
-            // 🔴 [2026-11-11 主人令「荆楚军改为荆楚驻军」] 本城守军无武将：精锐栏随军团名刷新
-            else if (nameUnit.unitType === 'city' && legionName) this.defenderGarrisonLabel = formatLegionEliteName(legionName);
+            // 🔴 [2026-12-28 主人令] 本城守军无武将：精锐栏显示「据点名＋驻军」
+            else if (nameUnit.unitType === 'city') {
+                const cityEnt = nameUnit.getEntity?.() as { name?: string } | undefined;
+                const cityName = cityEnt?.name?.trim()
+                    || (this.boundRegionalBattleField as any)?.getCity?.()?.name?.trim()
+                    || nameUnit.name?.replace(/(驻军|守军)$/, '').trim()
+                    || '';
+                this.defenderGarrisonLabel = cityName ? `${cityName}驻军` : '驻军';
+            }
             if (this.defenderGarrisonLabel) this.currentDefenderEliteName = '';
             else if (resolvedElite) this.currentDefenderEliteName = resolvedElite;
         }
@@ -7256,15 +7292,10 @@ export class CombatUI {
         this.refreshGeneralNameTagInteract();
     }
 
-    /** 🔴 [2026-12-27 主人「没有名字的武将，乱斗中不要登场」] 乱斗里这一方没有有名字的武将，就整框不出现：立绘、名牌、势力牌都收起 */
-    private markVacant(tag: HTMLDivElement): void {
-        tag.parentElement?.classList.toggle('is-vacant', getGameMode() === 'melee' && isNamelessGeneralName(tag.textContent));
-    }
-
     private updateGeneralNameTags(attacker: IBattleUnit, defender: IBattleUnit): void {
         if (this.tournamentNames) return;
-        this.fillGeneralNameTag(this.sideElement('attacker', this.leftGeneralNameTag, this.rightGeneralNameTag), attacker, 'attacker');
-        this.fillGeneralNameTag(this.sideElement('defender', this.leftGeneralNameTag, this.rightGeneralNameTag), defender, 'defender');
+        if (!this.lineupLeads(0)) this.fillGeneralNameTag(this.sideElement('attacker', this.leftGeneralNameTag, this.rightGeneralNameTag), attacker, 'attacker');
+        if (!this.lineupLeads(1)) this.fillGeneralNameTag(this.sideElement('defender', this.leftGeneralNameTag, this.rightGeneralNameTag), defender, 'defender');
     }
 
     /** F2 关：名牌/立绘均不可点；F2 开：仅名牌虚线可点 */
@@ -7563,7 +7594,7 @@ export class CombatUI {
             img.onerror = null;
             this.setCorrectorStatus(`⚠ 立绘预览加载失败：${sourcePath}`);
         };
-        img.style.visibility = '';   // 接手了 setPortrait 藏着等加载的图，由这里显示
+        img.style.visibility = '';
         img.removeAttribute('src');
         img.src = `${sourcePath}?v=${Date.now()}`;
         if (img.complete && img.naturalWidth > 0) onPortraitLoaded();
@@ -7930,9 +7961,6 @@ export class CombatUI {
                 return;
             }
 
-            rememberFacing(finalUrl);
-            const staged = side ? this.portraitBindStaging.find((b) => b.side === side) : undefined;
-            const adjustKey = staged?.destPath || finalUrl;
             const nextSrc = this.portraitPickerCatalogRev
                 ? `${finalUrl}?v=${this.portraitPickerCatalogRev}`
                 : finalUrl;
@@ -7942,6 +7970,7 @@ export class CombatUI {
                 loaded = true;
                 img.onload = null;
                 img.onerror = null;
+                rememberFacing(finalUrl);
                 applyFacing();
                 const curStaged = side ? this.portraitBindStaging.find((b) => b.side === side) : undefined;
                 applyPortraitAdjustToElement(img, curStaged?.destPath || finalUrl, this.correctorData);
@@ -7973,10 +8002,8 @@ export class CombatUI {
             } else {
                 img.onerror = null;
             }
-            // 切换立绘先清空旧图并隐藏，待新图解码且朝向/校准应用完毕再显影，消除闪烁
-            img.style.visibility = 'hidden';
-            img.removeAttribute('src');
-            img.src = nextSrc;
+            // 保留旧画面直到浏览器换上新图。同一张图加载中只更新回调。
+            if (curAttrSrc !== nextSrc || img.complete) img.src = nextSrc;
             if (img.complete && img.naturalWidth > 0) {
                 onLoad();
             }

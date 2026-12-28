@@ -6,6 +6,7 @@
  *      - 平时为 0.10 × DE 原生像素（boxW）；放大 4 倍后即 0.40，与城外统一素材 100% 同大。
  *   1b. 特殊建筑/奇观名胜与树木（STRATEGIC_WONDER_SCALE = STRATEGIC_TREE_SCALE = 0.20）：
  *      - 特殊建筑（奇观/名胜）及自然树木与伴生树统一为 0.20 × DE 原生像素（即统一素材的 1/2、据点城墙内单栋建筑的 2 倍）。
+ *      - 写实山林地貌开着时（默认），野外的树不用这个系数，大小一律按 PaintedTerrain.paintedTreeHeight；0.20 只管关掉时的大树和林场伴生树。
  *   2. 战略地图统一素材（STRATEGIC_SPRITE_SCALE = 0.40）：
  *      - 城外生产建筑（磨坊、房屋、船坞、牧栏、毡帐、营地）、农田/水田/牧场地块、灌木、渔船、商队/商船、采集果丛/矿石、战损尸骸残骸，
  *        共用系数 0.40 × DE 原生像素（boxW × boxH）。
@@ -24,7 +25,7 @@ export const STRATEGIC_SPRITE_SCALE = 0.40;
 export const STRATEGIC_CITY_BUILDING_SCALE = STRATEGIC_SPRITE_SCALE / 4;
 /** 战略地图特殊建筑（奇观/名胜）与城外生产建筑比例（= STRATEGIC_SPRITE_SCALE / 2 = 0.20） */
 export const STRATEGIC_WONDER_SCALE = STRATEGIC_SPRITE_SCALE / 2;
-/** 战略地图树木比例（= STRATEGIC_SPRITE_SCALE / 2 = 0.20，与城外生产建筑同尺） */
+/** 战略地图大树比例；写实山林地貌开着时野外的树改按 PaintedTerrain.paintedTreeHeight（= STRATEGIC_SPRITE_SCALE / 2 = 0.20，与城外生产建筑同尺） */
 export const STRATEGIC_TREE_SCALE = STRATEGIC_SPRITE_SCALE / 2;
 /** 生产方式人物、家畜与野生动物比例（0.60） */
 export const STRATEGIC_ACTOR_SCALE = 0.60;

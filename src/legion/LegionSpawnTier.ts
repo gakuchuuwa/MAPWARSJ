@@ -8,7 +8,6 @@ import { isMeleeStationing, type FactionGeneral } from '../data/FactionGenerals'
 import { isGeneralOnStage } from '../data/generalOnStage';
 import { shouldGeneralWaitInCityForFirstBattle } from '../data/GeneralFirstBattles';
 import { getGeneralProfile } from '../data/general-skills/profiles';
-import { pickRandomStrategicSkill, setStrategicSkillOverride } from '../combat/GeneralSkillCombat';
 import { isGeneralOnCooldown, isEliteOnCooldown } from './DefeatCooldown';
 import { applyLegionCultureComposition, getLegionNameOfGeneral } from '../types/CultureFormations';
 import type { Army } from './Army';
@@ -139,9 +138,6 @@ export function attachFactionGeneralToArmy(army: Army): boolean {
     }
     const ownLegion = getLegionNameOfGeneral(army.factionId, general.generalId);
     if (ownLegion && !army.isElite) army.name = ownLegion;
-    if (getGeneralProfile(general.generalId)?.tier === 'famous') {
-        setStrategicSkillOverride(army.id, pickRandomStrategicSkill());
-    }
     applyLegionCultureComposition(army, army.cultureRegion ?? undefined);
     return true;
 }

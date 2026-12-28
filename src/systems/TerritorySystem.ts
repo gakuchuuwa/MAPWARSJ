@@ -11,9 +11,7 @@ import { legacyFenceClip, smallCityUsesStoneWall, DE_PALISADE_ANCHORS, DE_DARK_P
     // 🔴 [M4 件表版 · 2026-10-11 主人令「按文档顺序先做①件表版」] 险要/大城的两个围墙函数与件类型
     //     **搬进共享模块**（纯搬迁、一字未改）：战术侧要直接调真函数、不许复刻一份；
     //     名字保持原样（无 alias）⇒ 本文件里的调用点一个字不用改。
-    computeRectWall, computeFortifiedWallAndGate, buildFortifiedRingOnGrid, buildCornerGateRingOnGrid,
-    // 🔴 [2026-10-20 主人令「东方险要改矩形」] 矩形形制：方形两份保留、矩形另加两份（方形真实调用点一字未改）
-    buildFortifiedRectRingOnGrid, buildCornerGateRectRingOnGrid, PASS_RECT_RINGS, PASS_RECT_MIRROR_RINGS, PASS_SQUARE_RINGS, type PassShapeMode,
+    computeRectWall, computeFortifiedWallAndGate, buildFortifiedRectRingOnGrid, buildCornerGateRectRingOnGrid, PASS_SQUARE_RINGS,
     type PalisadeGridPiece } from './cityWallShared';
 // 🔴 [2026-10-02 主人令「自助编辑器」] 玩家在围栏编辑器里存盘的样式（自动生成的数据文件）
 import { pickStockadeWallStyleByCategory, stockadeFenceCtx } from '../data/stockadeWallStyleLookup';
@@ -30,9 +28,14 @@ import { resolveCastleAsset } from '../config/deCastleAssets';
 import { DE_SPRITE_ANCHOR, DE_SPRITE_BOX_W } from './battlefield/deSpriteSizes';
 import { DE_BUILDING_FOOTPRINT } from '../data/battlefield/deBuildingFootprint';
 import { FORT_RING_CENTER, tournamentFortBuildings } from './tournamentFortLayout';
-import { siegeCityPlan, type PlanBuilding, type PlanProp, type SiegeCityPlan } from './siegeCityPlans';
+import { SIEGE_CITY_SEG, applySiegeModBuildings, resolveSiegeCastle, resolveSiegeModPrefix, siegeCityPlan, type PlanBuilding, type PlanProp, type SiegeCityPlan } from './siegeCityPlans';
 import { siegeTownPlan } from './siegeTownPlans';
-import { destrFamilyOf } from '../data/buildingDestructionAssets';
+import { siegeBigPlan } from './siegeBigPlans';
+import { siegeMediumPlan } from './siegeMediumPlans';
+import { siegePassBuildings } from './siegePassPlan';
+import { CITY_TOWERS, garrisonPlan } from './siegeGarrison';
+import { bridgePieceSequence, type BridgeFamily } from '../ui/scene13/Scene13SuburbanRoads';
+import { GAIA_BRIDGE_SPRITE_META } from '../ui/scene13/Scene13DeCampaignLoader';
 import { STRATEGIC_CITY_BUILDING_SCALE, strategicZoomScale } from '../map/strategicSpriteScale';
 import { nearestCityCulture, paintedCityKey, paintedCityLook, type PaintedCitySource } from '../map/paintedCities';
 import { BATTLEFIELDS } from '../data/Battlefields';
@@ -95,7 +98,7 @@ function deMulberry32(seed: number): () => number {
  *   ① **每开一局**（页面加载／新对局）→ 生成一个全新的「局种子」；
  *   ② 每座城的布局 = `deMulberry32(hash(cityId + '|' + 该局种子))` —— 同局内**恒定**：
  *      战略地图反复重绘、缩放、进战术再回来，都是同一套布局（不会跳、不会闪）；
- *   ③ 战略地图与战术模式**走同一个函数**（战术侧也 import 本文件）⇒ 两边天然一致。
+ *   ③ 战略地图与战术模式取同一颗局种子；布局各用各的（战略地图小图，战术攻城战见 siege*Plan*.ts）。
  *
  * ⚠️ 为什么不能直接用 `Math.random()`：战略地图会随缩放重绘，第二次调用就会换一套，
  *    建筑会在玩家眼前跳动；且与战术侧的调用时机不同 ⇒ 两边对不上。
@@ -338,7 +341,7 @@ const YURT_STOCKADE_NINE = [...MONGOL_CITY_YURTS, 'ASIA_TOWER_AGE2'];
 const MONGOL_YURT_SCALE = 0.30;
 const isYurtItem = (b: string): boolean => b.startsWith('YURT_');
 /** 漠北（MONGOL）：9 栋全是蒙古包（城心也是包），城内地基是草地 */
-const isMobeiStyle = (buildingStyle?: string): boolean => buildingStyle === 'MONGOL';
+export const isMobeiStyle = (buildingStyle?: string): boolean => buildingStyle === 'MONGOL';
 /** 漠南（XIANBEI）：文明建筑池里随机掺蒙古包（2026-09-16 原口径写在漠北名下，2026-10-18 主人纠正后归漠南） */
 const isMunanStyle = (buildingStyle?: string): boolean => buildingStyle === 'XIANBEI';
 /** 🔴 [2026-10-19 主人令] 漠南鲜卑、匈人、库曼：1500 年前仍用蒙古包 ⇒ 小城 9 栋也各一半（4 DE + 5 蒙古包）。
@@ -359,12 +362,13 @@ function isRawBuildingDir(b: string): boolean {
         || b.startsWith('DARK_')
         || b.startsWith('CAMP_')
         || b.startsWith('SCEN_')
+        || b.includes('_WONDER_')
         || b === 'SETTLEMENT'
         || b === 'OUTPOST'
         || b === 'FORTIFIED_OUTPOST'
         || b === 'GREEK_WAR_TENT'
         || CULTURAL_LANDMARK_SET.has(b)
-        || /_AGE[1234]$/.test(b);
+        || /_AGE[1234](?:_(?:ATTACKUP|BOTHUP|DEFENSEUP))?$/.test(b);
 }
 /** 城池内单栋建筑的取图路径（蒙古包/棚屋/文化地标类无风格前缀） */
 function cityBuildingSrc(style: string, b: string, age: string): string {
@@ -391,9 +395,8 @@ function strategicCityBldgWidthFromSrc(src: string, fallbackPx: number): number 
  * 🔴 [2026-10-11 主人令「你先把所有都改为1.0」＋「DE 这么设定，一定是设计好的」] **战术侧专用**的 DE 原生尺寸表。
  *
  * 战略地图的件表尺寸是**压缩值**（`DE_BUILDING_SCALES` 清一色 0.40/0.36/0.42，为一屏看清一城）；
- * 战术攻城战要 DE 原生像素（1.0）。两者共用 `buildCityStackInnerHtml`，故开这条只给战术侧的通道：
- * 传了 `widths` 就按素材原生像素逐类定宽，并让环半径按**该栋自己的放大倍数**外推（防重叠）；
- * **不传就是战略地图原样，一个像素不动**。键：`AGE2:HOUSE` / `AGE3:MARKET`（也接受裸名，两代通用）。
+ * 战术攻城战要 DE 原生像素（1.0）。两者共用 `buildCityStackInnerHtml`，传了这张表就走攻城布局、按素材原生像素逐类定宽；
+ * **不传就是战略地图**。键：`AGE2:HOUSE` / `AGE3:MARKET`（也接受裸名，两代通用）。
  */
 export interface CityNativeSizes {
     widths: Record<string, number>;
@@ -426,7 +429,7 @@ function nativeW(native: CityNativeSizes | undefined, name: string, age: 'AGE2' 
  *  9 物件 = 8 蒙古包（全用满，与战术攻城战一致）+ 1 亚洲瞭望箭塔（随机占位，中间/周围随机，不单例）。
  *  若为险要或开启城心城堡，中间耸立成吉思汗蒙古王帐城堡（MONG_CASTLE_AGE3），四周4蒙古包环卫。
  *  2026-09-03 主人定：草原**大城/中城/小城/险要**围一圈硬木栅栏（fence=true，同战术 PALISADE），城寨仍无栅栏（纯游牧驻牧）。 */
-function buildYurtCampHtml(baseSize: number, cityId: string, fence = false, centerCastle = false, factionId?: string, region?: string, native?: CityNativeSizes): string {
+function buildYurtCampHtml(baseSize: number, cityId: string, fence = false, centerCastle = false, factionId?: string, region?: string): string {
     const rnd = cityRnd(cityId);   // 🔴 [2026-10-13] 每局一次 + 局内固定（见 cityRnd 注释）
     const yurts = ['YURT_E', 'YURT_F', 'YURT_G', 'YURT_H', 'YURT_I', 'YURT_J', 'YURT_K', 'YURT_L']; // 8 蒙古包全用满（不剔，与战术一致）
     const TOWER = 'TOWER';
@@ -472,10 +475,7 @@ function buildYurtCampHtml(baseSize: number, cityId: string, fence = false, cent
         const baseAngle = rotation + i * (360 / surround.length);
         const angleJitter = centerCastle ? (rnd() * 20 - 10) : (rnd() * 30 - 15);
         const angle = (baseAngle + angleJitter) * Math.PI / 180;
-        // 🔴 [2026-10-12 主人令「漠北蒙古的建筑分布过于紧凑，请分开些」] 战术侧（native）且无栅栏（险要/城寨）时，环半径放大 1.75 倍：
-        //    原 0.36~0.44×baseSize 小于「城堡半宽 0.28 + 蒙古包半宽 0.15」，包贴着城堡甚至压叠；战略地图与有栅栏的毡帐城（栅栏圈固定）不动。
-        const spread = (native && !fence) ? 1.75 : 1;
-        const r = (centerCastle ? (0.36 + rnd() * 0.08) : (0.32 + rnd() * 0.10)) * baseSize * spread;
+        const r = (centerCastle ? (0.36 + rnd() * 0.08) : (0.32 + rnd() * 0.10)) * baseSize;
         const x = Math.cos(angle) * r;
         const yy = Math.sin(angle) * r * 0.58;
         const yw = strategicCityBldgWidthFromSrc(srcOf(y), sizeOf(y, false));
@@ -504,7 +504,7 @@ function buildYurtCampHtml(baseSize: number, cityId: string, fence = false, cent
         wallPieces.forEach((w) => {
             const anchor = palisadeSet[w.type];
             const zIndex = Math.round(100 + w.y);
-            const pieceW = spriteNativeW(native, anchor.path) ?? (baseSize * anchor.widthFactor);   // 🔴 [2026-10-11 战术侧 1.0] 毡帐营地栅栏同理
+            const pieceW = baseSize * anchor.widthFactor;
             const pctX = w.flipX ? (100 - anchor.pctX) : anchor.pctX;
             const flip = w.flipX ? ' scaleX(-1)' : '';
             parts.push(
@@ -607,139 +607,26 @@ function featheredEllipseGroundDiv(
     );
 }
 
-/** 小城 9 栋的**最坏占地组成**（`DE_SMALL_CITY_POOL` 逐类算：城镇中心/市场 4×4，兵营/靶场/马厩/铁匠铺 3×3，民居/磨坊 2×2，箭塔 1×1；
- *  🔴 掺入 `MONGOL_CITY_YURTS`（8 个 2×2 蒙古包）后，1×1 的箭塔可能**不是**第 9 栋 ⇒ 最后一位必须按 **2×2** 预留，
- *  故取 `4/4/3/3/3/3/2/2/2`（实测最坏 9 栋 ＝ 城镇中心·市场 4×4 ＋ 4 个 3×3 ＋ 3 个 2×2）。
- *  个位表按这份最坏组成求解 ⇒ 任何一座城随机抽到的 9 栋都放得下（实际占地只会更小，不会越位）。 */
-const SMALL_CITY_SLOT_SIZES: readonly number[] = [4, 4, 3, 3, 3, 3, 2, 2, 2];
-
-/** 🔴 [2026-10-12 主人「小城的建筑摆放还是不对」] 小城城内**固定骨架**（与 `SMALL_CITY_SLOT_SIZES` 一一对应，由大到小）：
- *  · **两个 4×4（城镇中心 / 市场）坐对角**（`(-3,3)` 与 `(3,-3)`），各自临街、互为 180° 对偶 ⇒ 主街两端有门面；
- *  · 其余 3×3 / 2×2 就近铺开：每栋都贴十字大道或紧邻城心，**都离墙 ≥2.5 格**；
- *  · 四象限占地 17 / 16 / 20 / 27（极差 11）—— 这是这个 23 格圈里**能搜到的最优**：
- *    实测「四象（四向）对称」不存在（D4 轨道必自撞）、「每象限强塞 ≥2 栋」反而把极差推到 14（见 `_probe_small_city_balance2.mts`）。
- *  表内每一行都在 `packSmallCitySlots` 里逐条自检（不相交 / 不压路 / 离墙 ≥ margin / 不撞墙件），不合规**自动退回**通用搜索。 */
-const SMALL_CITY_SLOT_PLAN: readonly { i: number; j: number }[] = [
-    { i: -3, j: 3 },      // 4×4 城镇中心（临街·西北）
-    { i: 3, j: -3 },      // 4×4 市场（临街·东南，与上者 180° 对偶）
-    { i: -2, j: -2 },     // 3×3（紧邻城心·西南）
-    { i: 2.5, j: 2.5 },   // 3×3（紧邻城心·东北）
-    { i: -5, j: -2 },     // 3×3
-    { i: -2, j: -5 },     // 3×3
-    { i: 2, j: 5 },       // 2×2
-    { i: 5, j: 2 },       // 2×2
-    { i: -5.5, j: 2.5 },  // 2×2
-];
-
-/**
- * 🔴 [2026-10-12 主人令「小城按 A 方案：小城墙圈 25 格、9 栋真实占地、城心不摆大建筑」→ 同日改 B 方案]
- *  把 9 个建筑位**按真实占地**摆进墙圈内，返回「与 `sizes`（由大到小）一一对应」的个位表。
- *
- *  小城不能沿用大城/中城的 near / far 个位：那套是按「2 格宽大道 + 城心一栋 4×4 + 离墙 ≥2 格」同时成立反算的，
- *  这几条在 23/25 格圈里对不上。小城改用「整体求解」：占地边长 s 的建筑，其四角到墙线 |i|+|j| = L/2 的距离都要 ≥ margin
- *  ⇒ 占地内 max(|i|+|j|) ≤ L/2 − margin − (s−1)/2；再排除压在 2 格宽大道（i∈[0,1] / j∈[0,1]）上的位置。
- *
- *  🔴 [2026-10-12 主人报「中城 88 件、小城 94 件、大城 96 件，你这样设计小城对吗？」—— 等级账反了，已修]
- *  为什么不是 seg=10（25 格）：**9 栋 + 离墙 ≥2 格 ⇒ 墙圈最小 25 格，正好与中城同大，件数还更多**。
- *  扫描结论（面板件数＝墙＋门）：seg=9 ⇒ 4 门 76 / 2 门 82；seg=10 ⇒ 4 门 84 / 2 门 90。中城（25 格、4 门）＝ 88。
- *  ⇒ 小城取 **seg=9**（23 格）并把**离墙余量放宽到 1 格**（实测最小余量 2.5 格，仍不贴墙），
- *    件数才严格小于中城，等级账为正：**城寨 < 小城 23 < 中城 25 < 大城 27**。
- */
-function packSmallCitySlots(
-    seg: number, tileW: number, tileH: number, margin: number, sizes: readonly number[],
-): Array<{ ci: number; cj: number; isCenter: boolean }> | null {
-    const half = (2 * seg + 5) / 2;
-    const limitOf = (s: number) => half - margin - (s - 1) / 2;
-    const boxesOf = (s: number, p: { i: number; j: number }) => {
-        const i0 = Math.round(p.i - (s - 1) / 2), j0 = Math.round(p.j - (s - 1) / 2);
-        return { i0, i1: i0 + s - 1, j0, j1: j0 + s - 1 };
-    };
-    const overWallLimit = (s: number, b: { i0: number; i1: number; j0: number; j1: number }) => {
-        let worst = 0;
-        for (const x of [b.i0, b.i1]) for (const y of [b.j0, b.j1]) worst = Math.max(worst, Math.abs(x) + Math.abs(y));
-        return worst - limitOf(s);
-    };
-    void tileW; void tileH;
-
-    // ── ① 固定骨架（两个 4×4 坐对角、其余铺开），落库前逐条自检，不合规就退回 ② ──
-    if (seg === 9 && margin === 1 && sizes.length === SMALL_CITY_SLOT_PLAN.length) {
-        const ringCells: Array<{ i0: number; i1: number; j0: number; j1: number }> = [];
-        for (const p of buildFortifiedRingOnGrid(seg, DE_ISO_TILE_W, DE_ISO_TILE_H, [true, true, true, true]).pieces) {
-            const i = Math.round((p.x / (DE_ISO_TILE_W / 2) + p.y / (DE_ISO_TILE_H / 2)) / 2);
-            const j = Math.round((p.y / (DE_ISO_TILE_H / 2) - p.x / (DE_ISO_TILE_W / 2)) / 2);
-            ringCells.push(boxesOf(p.type === 'GATE' ? 2 : 1, { i, j }));
-        }
-        const bs = sizes.map((s, k) => boxesOf(s, SMALL_CITY_SLOT_PLAN[k]));
-        let ok = true;
-        for (let x = 0; x < bs.length && ok; x++) {
-            if (overWallLimit(sizes[x], bs[x]) > 0) ok = false;                                    // 离墙 ≥ margin
-            if ((bs[x].i0 <= 1 && bs[x].i1 >= 0) || (bs[x].j0 <= 1 && bs[x].j1 >= 0)) ok = false;  // 不压 2 格宽大道
-            for (let y = x + 1; y < bs.length; y++) {
-                if (bs[x].i0 <= bs[y].i1 && bs[y].i0 <= bs[x].i1 && bs[x].j0 <= bs[y].j1 && bs[y].j0 <= bs[x].j1) ok = false;
-            }
-            for (const w of ringCells) if (bs[x].i0 <= w.i1 && w.i0 <= bs[x].i1 && bs[x].j0 <= w.j1 && w.j0 <= bs[x].j1) ok = false;
-        }
-        if (ok) return SMALL_CITY_SLOT_PLAN.map((p, k) => ({ ci: p.i, cj: p.j, isCenter: k === 0 }));
-    }
-
-    // ── ② 通用回退搜索（靠城心优先）──
-    const candidatesOf = (s: number): Array<{ i: number; j: number }> => {
-        const out: Array<{ i: number; j: number }> = [];
-        const span = Math.ceil(half) + 2;
-        for (let i = -span; i <= span; i += 0.5) for (let j = -span; j <= span; j += 0.5) {
-            if (Number.isInteger(i) !== Number.isInteger(j)) continue;   // i、j 必须同为整数或同为半整数
-            const b = boxesOf(s, { i, j });
-            if (overWallLimit(s, b) > 0) continue;                       // 离墙 ≥ margin
-            if ((b.i0 <= 1 && b.i1 >= 0) || (b.j0 <= 1 && b.j1 >= 0)) continue;  // 不压 2 格宽大道
-            out.push({ i, j });
-        }
-        return out.sort((a, b) => ((a.i * a.i + a.j * a.j) - (b.i * b.i + b.j * b.j)) || ((a.i + a.j) - (b.i + b.j)) || (a.i - b.i));
-    };
-    const taken = sizes.map((s) => candidatesOf(s));
-    const chosen: Array<{ i: number; j: number; s: number }> = [];
-    let steps = 0;
-    const rec = (k: number): boolean => {
-        if (k >= sizes.length) return true;
-        if (++steps > 400000) return false;
-        const s = sizes[k];
-        for (const p of taken[k]) {
-            const b = boxesOf(s, p);
-            const clash = chosen.some((c) => {
-                const o = boxesOf(c.s, c);
-                return b.i0 <= o.i1 && o.i0 <= b.i1 && b.j0 <= o.j1 && o.j0 <= b.j1;
-            });
-            if (clash) continue;
-            chosen.push({ i: p.i, j: p.j, s });
-            if (rec(k + 1)) return true;
-            chosen.pop();
-        }
-        return false;
-    };
-    if (!rec(0)) return null;
-    return chosen.map((c, k) => ({ ci: c.i, cj: c.j, isCenter: k === 0 }));
-}
-
-function buildDeSmallCityStackHtml(baseSize: number, cityId: string, style: string, useStoneWall = false, centerCastle = false, factionId?: string, region?: string, buildingStyle?: string, native?: CityNativeSizes, siegePlan = false): string {
-    if (style === 'YURT' && !native) return buildYurtCampHtml(baseSize, cityId, true, centerCastle, factionId, region, native); // 2026-09-03 主人定：草原小城也围栅栏
-    /** 本栋的原生宽（没有就回落战略压缩值） */
-    const nw = (name: string): number | null => (name === 'CASTLE' ? (native?.castleW ?? null) : nativeW(native, name, 'AGE2'));
+function buildDeSmallCityStackHtml(baseSize: number, cityId: string, style: string, useStoneWall = false, centerCastle = false, factionId?: string, region?: string, buildingStyle?: string, native?: CityNativeSizes): string {
+    if (style === 'YURT' && !native) return buildYurtCampHtml(baseSize, cityId, true, centerCastle, factionId, region); // 2026-09-03 主人定：草原小城也围栅栏
     const rnd = cityRnd(cityId);   // 🔴 [2026-10-13] 每局一次 + 局内固定（见 cityRnd 注释）
     // 🔴 [2026-10-18 主人定] 漠北（MONGOL）9 栋**全是蒙古包**（8 种各一 + 1 个重复）；城心那栋也是包（不再放王帐城堡）。
     //    漠南（XIANBEI）接手原先漠北那套「9 建筑池里随机掺蒙古包」，总数仍恒为 9。
     const isMobei = isMobeiStyle(buildingStyle);
-    if (native && siegePlan) {
-        const castle = centerCastle ? resolveCastleAsset(style, factionId, region, cityId, buildingStyle) : null;
-        const plan = siegeTownPlan({ style: buildingStyle ?? '', rnd, year: native.battleYear, castle });
+    if (native) {
+        const rawCastle = centerCastle ? resolveCastleAsset(style, factionId, region, cityId, buildingStyle) : null;
+        const castle = resolveSiegeCastle(buildingStyle, native.battleYear, rawCastle);
+        const plan = garrisonPlan(applySiegeModBuildings(siegeTownPlan({ style: buildingStyle ?? '', rnd, year: native.battleYear, castle }), buildingStyle, native.battleYear), CITY_TOWERS.small_city);
         const at = (p: PlanBuilding) => ({ ci: p.a + 0.5, cj: p.bb + 0.5 });
         const stone = DE_STONE_ANCHORS_BY_STYLE[style];
         return buildDeCityGridHtml(baseSize, cityId, style, false, factionId, region,
             plan.main.map((p): [string, string] => [p.b, p.age]), native, {
-                seg: plan.seg, near: 0, far: 0, corner: false,
+                seg: plan.seg,
                 gateEdges: [true, true, true, true],
                 wallAnchors: useStoneWall && stone ? stone : getSmallCityPalisadeAnchors(buildingStyle || style),
                 groundTile: plan.ground ?? cityGroundTile(buildingStyle, 'sr2'),
                 slotCenters: plan.main.map((p, k) => ({ ...at(p), isCenter: k === 0 })),
-                plannedSlots: true, plannedAux: true, props: plan.props, paths: plan.paths,
+                plannedSlots: true, props: plan.props, spots: plan.spots, paths: plan.paths,
                 auxBuildings: [
                     ...plan.aux.map((p) => ({ b: p.b, age: p.age, ...at(p) })),
                     ...plan.decor.map((p) => ({ b: p.b, age: p.age, ...at(p), decorOnly: true })),
@@ -758,189 +645,35 @@ function buildDeSmallCityStackHtml(baseSize: number, cityId: string, style: stri
         [ring[i], ring[j]] = [ring[j], ring[i]];
     }
     if (ring.length > 9) ring.length = 9;   // ⚠️ 掺入蒙古包后必须截到 9 栋（主人：总体不能超过 9 个）
-    if (native && isMunanStyle(buildingStyle)) {
-        for (const required of ['TOWN_CENTER', 'HOUSE']) {
-            if (ring.includes(required)) continue;
-            const replace = ring.findIndex((b) => b !== 'TOWN_CENTER' && b !== 'HOUSE' && !b.startsWith('YURT_'));
-            if (replace >= 0) ring[replace] = required;
-        }
-    }
     const rotation = rnd() * 360;
     // 混入 1 座 69 文化专属地标特征件（鸟居、佛塔、桑奇大塔、宣礼塔、战神像、木堡等），替换城心以外的一栋。
-    // 🔴 [2026-11-09 主人问「战术模式是不是应该和战略模式对齐」] 改为在分支前替换 ring，
-    //    战术与战略的 DE 建筑栈取同一座、换掉同一栋。
     const hasSettledBuildingPool = !isMobei && !(buildingStyle && STEPPE_SMALL_CITY_MIX.has(buildingStyle));
     const landmark = hasSettledBuildingPool
-        ? pickCityCulturalLandmark(cityId, buildingStyle, native?.battleYear ?? undefined, !!native)
+        ? pickCityCulturalLandmark(cityId, buildingStyle)
         : null;
     if (landmark && ring.length > 1) {
         const surroundLen = Math.min(8, ring.length - 1);
         ring[1 + deHashString(cityId + '|small_lm_slot') % surroundLen] = landmark;
     }
 
-    // 🔴 [2026-10-12 主人报件数等级反了 → 改 B 方案；同日又报「城内建筑摆放还是不对」→ 固定骨架]
-    //    战术侧（传了原生尺寸表）走**按 DE 格子摆放**：墙圈 seg=9 ⇒ 角到角 **23 格**（严格小于中城 25、大城 27）；
-    //    9 栋按 `SMALL_CITY_SLOT_PLAN` 的固定骨架摆（两个 4×4 坐对角、其余铺开，见该表注释）；
-    //    小城城心：日本风格由 `centerCastle` 摆城堡（2026-10-13 主人令），其余小城城心摆那栋建筑。
-    //    战略地图（native 缺省）走下面原写法，一个像素不动。
-    if (native) {
-        // 🔴 [2026-10-12 主人令「战术模式中，大中小城寨，一律改为四门吧」] 小城城门：原「石墙区随机双门/四门、
-        //    木栅区固定双门」→ **一律四门**（随机的那一颗掷签连同 `useFourGates` 变量一起撤掉，不再有双门款）。
-        const SMALL_CITY_SEG = 7, SMALL_CITY_WALL_MARGIN = 1;
-        // 🔴 [2026-10-12 主人令「小城，间距 1」] 9 栋排成 3×3 方阵（无城堡，正中也是建筑，取建筑顺序＝占地由大到小，最大的坐正中）。
-        const smallPos: ReadonlyArray<readonly [number, number]> = [[0, 0], [-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]];
-        if (smallPos.length > 0) {
-            // 取建筑顺序：占地由大到小（并列按池序）—— 与 packSmallCitySlots 的固定骨架一一对应
-            const ordered = ring.map((b, i) => ({ b, i })).sort((x, y) => (deBuildingFootprint(y.b) - deBuildingFootprint(x.b)) || (x.i - y.i));
-            // 🔴 [2026-10-15 主人令「小城和城寨的中间建筑改为城镇中心」] 城心（ordered[0]）固定城镇中心：
-            //    原按占地排，城镇中心与市场同为 4×4 ⇒ 城心时而是市场；蒙古小城掺蒙古包截到 9 栋时城镇中心还可能被截掉。
-            //    日本风格小城（centerCastle）城心是城堡，不动。
-            // 🔴 [2026-10-18 主人定] 漠北小城 9 栋全是蒙古包（城心也是包），不塞城镇中心。
-            if (!centerCastle && !isMobei) {
-                const k = ordered.findIndex((o) => o.b === 'TOWN_CENTER');
-                if (k > 0) ordered.unshift(ordered.splice(k, 1)[0]);
-                else if (k < 0) { ordered.pop(); ordered.unshift({ b: 'TOWN_CENTER', i: -1 }); }
-            }
-            /**
-             * 🔴 [2026-12-09 主人「小城的建筑布局，建筑不要离城墙太远，保持两个格子的距离」]
-             * 外圈 8 栋按**自身占地**贴到离墙 2 格：格距 d = 5 + (4 − s)/2
-             *   （4×4→5、3×3→5.5、2×2→6、1×1→6.5；即外沿占格统一收到离墙线 2 格）。
-             *   · 城心 (0,0) 不动，仍是城镇中心（日本小城是城堡）；
-             *   · 蒙古包 / 民居的成组聚落（munanCompounds）**整组算一个格位**，按整组外沿仍是 2 格 ⇒ 取 4×4 的 d=5；
-             *   · 箭塔在 placeBuilding 里按 2×2 落位（effS），这里也按 2 算，免得贴墙；
-             *   · 只动战术侧（native）这一份，战略地图一个像素不动。
-             */
-            const smallSlotCenters = (list: readonly string[], castleAtCenter: boolean) => smallPos.map(([bi, bj], k) => {
-                if (k === 0) return { ci: 0.5, cj: 0.5, isCenter: true };
-                const b = list[castleAtCenter ? k - 1 : k] ?? 'HOUSE';
-                const compound = isMunanStyle(buildingStyle) && (/^YURT_/.test(b) || b === 'HOUSE' || b === 'DARK_HOUSE_AGE1');
-                const s = compound ? 4 : Math.max(deBuildingFootprint(b), /TOWER/.test(b) ? 2 : 0);
-                const d = 5 + (4 - Math.min(4, s)) / 2;
-                return { ci: 0.5 + bi * d, cj: 0.5 + bj * d, isCenter: false };
-            });
-            const stoneAnchors = DE_STONE_ANCHORS_BY_STYLE[style];
-            if (style === 'YURT') {
-                // 毡帐小城：8 蒙古包 + 1 瞭望塔，栅栏仍用原来的两套随机（DARK / ARCHAIC），只改成小城同款 3×3 摆位
-                const yurtPool = [...YURT_STOCKADE_NINE];
-                for (let i = yurtPool.length - 1; i > 0; i--) {
-                    const j = Math.floor(rnd() * (i + 1));
-                    [yurtPool[i], yurtPool[j]] = [yurtPool[j], yurtPool[i]];
-                }
-                const yurtOrdered = yurtPool.sort((x, y) => deBuildingFootprint(y) - deBuildingFootprint(x));
-                // 🔴 [2026-10-15 主人令「小城和城寨的中间建筑改为城镇中心」] 毡帐系没有本风格城镇中心，城心用 DE 黑暗时代城镇中心（与城寨同一件），换掉最小的一栋，总数仍 9
-                yurtOrdered.pop(); yurtOrdered.unshift('DARK_TOWN_CENTER_AGE1');
-                return buildDeCityGridHtml(baseSize, cityId, style, false, factionId, region,
-                    yurtOrdered.map((b): [string, string] => [b, 'AGE2']), native, {
-                        seg: SMALL_CITY_SEG, near: 0, far: 0, corner: false, rawDirNames: true,
-                        gateEdges: [true, true, true, true],
-                        wallAnchors: (deHashString(cityId + '|palisade_variant') & 1) === 0 ? DE_DARK_PALISADE_ANCHORS : DE_ARCHAIC_PALISADE_ANCHORS,
-                        groundTile: 'sr2',
-                        noGround: true,
-                        slotCenters: smallSlotCenters(yurtOrdered, false),
-                    }, buildingStyle);
-            }
-            // 墙间 18 格 = 墙边 1 + 街坊 7 + 主街 2 + 街坊 7 + 墙边 1。
-            // 四块街坊只用 -7…-1、2…8；箭塔用四角的墙边格。表内记录建筑第一格及预留边长。
-            const streetCastle = centerCastle ? resolveCastleAsset(style, factionId, region, cityId, buildingStyle) : null;
-            const marketLandmark = landmark ?? 'BLACKSMITH';
-            const [landmarkWidth, landmarkDepth] = DE_BUILDING_FOOTPRINT[streetCastle ?? cityBuildingSrc(style, marketLandmark, 'AGE2').split('/')[2]] ?? [5, 5];
-            const landmarkSize = Math.max(landmarkWidth, landmarkDepth);
-            const marketTownPlan = [
-                ['TOWN_CENTER', -7, 2, 4], ['MILL', -2, 5, 2],
-                ['MARKET', 2, 3, 4], ['HOUSE', 7, 3, 2], ['HOUSE', 7, 5, 2], // 市场旁两栋民居共边，第 2 行留作前坪
-                [streetCastle ?? marketLandmark, -landmarkWidth, -landmarkDepth, streetCastle ? 7 : 5],
-                ['BARRACKS', 2, -3, 3], ['ARCHERY_RANGE', 6, -3, 3], ['STABLE', 2, -7, 3],
-            ] as const;
-            const landmarkHousing = landmarkSize <= 2
-                ? [[-7, -6], [-7, -4], [-5, -6], [-5, -4]]
-                // 🔴 [2026-12-09 主人「铁匠铺这个区，有三个民居，请分布平均」] 原来三栋沿一堵墙排成一条（-6/-4/-2），
-                //    改成外墙两端 + 另一条外墙的临街角 ⇒ 三栋分占本区三边，地标占内角，区内均布。
-                : landmarkSize <= 4 ? [[-7, -6], [-7, -2], [-2, -7]] : [];
-            const marketFootprints = marketTownPlan.map(([b]) => DE_BUILDING_FOOTPRINT[b === streetCastle ? b : cityBuildingSrc(style, b, 'AGE2').split('/')[2]]);
-            // 战术开场只生成一次城池，符合条件的小城每场在两种布局间等概率抽选。
-            const streetMarket = (useStoneWall || !!streetCastle) && hasSettledBuildingPool
-                && DE_BUILDING_FOOTPRINT[cityBuildingSrc(style, 'TOWER', 'AGE2').split('/')[2]]?.every((side) => side === 1)
-                && marketTownPlan.every(([b, , , limit], i) => !/GATE|WALL|PALISADE|FENCE/.test(b)
-                    && marketFootprints[i]?.every((side) => b === 'HOUSE' ? side === 2 : side <= limit))
-                && Math.random() < 0.5;
-            // 四块街坊整体换位。跨过主街时反射占地，给每块街坊保留原有的沿墙和临街净空。
-            const districtOrder = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
-            if (streetMarket) {
-                for (let index = districtOrder.length - 1; index > 0; index--) {
-                    const target = Math.floor(Math.random() * (index + 1));
-                    [districtOrder[index], districtOrder[target]] = [districtOrder[target], districtOrder[index]];
-                }
-            }
-            const placeInDistrict = (ci: number, cj: number): { ci: number; cj: number } => {
-                const positiveI = ci > 0.5, positiveJ = cj > 0.5;
-                const [targetI, targetJ] = districtOrder[(positiveI ? 2 : 0) + (positiveJ ? 1 : 0)];
-                return {
-                    ci: positiveI === (targetI > 0) ? ci : 1 - ci,
-                    cj: positiveJ === (targetJ > 0) ? cj : 1 - cj,
-                };
-            };
-            // 城堡使用独立的素材和出兵位，其余建筑依次消耗建筑池。
-            const buildings = streetMarket ? marketTownPlan.map(([b]) => b).filter((b) => b !== streetCastle) : ordered.map(({ b }) => b);
-            return buildDeCityGridHtml(baseSize, cityId, style, centerCastle, factionId, region,
-                buildings.map((b): [string, string] => [b, 'AGE2']), native, {
-                    seg: SMALL_CITY_SEG, near: 0, far: 0, corner: false,
-                    gateEdges: [true, true, true, true],   // 🔴 [2026-10-12 主人令「大中小城寨，一律改为四门吧」] 小城四门
-                    wallAnchors: (useStoneWall && stoneAnchors) ? stoneAnchors : getSmallCityPalisadeAnchors(buildingStyle || style),
-                    groundTile: cityGroundTile(buildingStyle, 'sr2'),
-                    slotCenters: streetMarket
-                        ? marketTownPlan.map(([b, i, j], index) => {
-                            const [width, depth] = marketFootprints[index];
-                            return { ...placeInDistrict(i + (width - 1) / 2, j + (depth - 1) / 2), isCenter: b === streetCastle };
-                        })
-                        : smallSlotCenters(buildings, centerCastle),
-                    streetMarket: streetMarket ? { mirrorI: districtOrder[3][0] < 0, mirrorJ: districtOrder[3][1] < 0 } : undefined,
-                    pairSmallBuildings: !streetMarket && hasSettledBuildingPool && !isMunanStyle(buildingStyle),
-                    munanCompounds: isMunanStyle(buildingStyle),
-                    auxBuildings: streetMarket ? [
-                        { b: 'TOWER', age: 'AGE2', ci: -8, cj: -8 },
-                        { b: 'TOWER', age: 'AGE2', ci: -8, cj: 9 },
-                        { b: 'TOWER', age: 'AGE2', ci: 9, cj: -8 },
-                        { b: 'TOWER', age: 'AGE2', ci: 9, cj: 9 },
-                        ...[[-6, 7], [-2, 2], [6, -7], ...landmarkHousing]
-                            .map(([i, j]) => ({ b: 'HOUSE', age: 'AGE2', ...placeInDistrict(i + 0.5, j + 0.5) })),
-                    ] : [
-                        // 东西固定各 1 座
-                        { b: 'TOWER', age: 'AGE2', ci: -8, cj: 9 },
-                        { b: 'TOWER', age: 'AGE2', ci: 9, cj: -8 },
-                        // 南北各 1 座：一左一右对角互补（北在左则南在右，北在右则南在左，按城 50% 随机对角）
-                        ...(((deHashString(cityId + '|small_tower_diag') & 1) === 0)
-                            ? [
-                                { b: 'TOWER', age: 'AGE2', ci: -8, cj: -4 }, // 北在左（西北）
-                                { b: 'TOWER', age: 'AGE2', ci: 9, cj: 5 },   // 南在右（东南）
-                            ]
-                            : [
-                                { b: 'TOWER', age: 'AGE2', ci: -4, cj: -8 }, // 北在右（东北）
-                                { b: 'TOWER', age: 'AGE2', ci: 5, cj: 9 },   // 南在左（西南）
-                            ]),
-                    ],
-                }, buildingStyle);
-        }
-    }
-
     // 容器尺寸（紧凑包裹闭合围墙与木大门）
-    // 🔴 [2026-10-11 战术侧 1.0] 墙圈提到 9 段/边后外接 1806×1047（实测件表），容器与地基层跟着放大
-    const W = baseSize * (native ? 3.6 : 2.3);
-    const H = baseSize * (native ? 3.1 : 2.0);
+    const W = baseSize * 2.3;
+    const H = baseSize * 2.0;
 
     const parts: string[] = [];
 
     // 🔴 [2026-10-11 主人定] 城内只留一层：用与建筑独立地基完全相同显示比例（tileW × tileH）的无缝原图 sr2.png
-    //    铺满整个城墙圈（战略 5 段/边 AX=10，战术 9 段/边 AX=18），四周边缘柔和渐变，去掉重复叠加的第二层。
+    //    铺满整个城墙圈（5 段/边 AX=10），四周边缘柔和渐变，去掉重复叠加的第二层。
     // 🔴 [2026-10-18 主人定] 漠北城内地基＝草地 gr7（不铺碎石/石板）。
     const stepX = baseSize * 0.075, stepY = stepX * 0.58;
-    const AX = native ? 18 : 10;
+    const AX = 10;
     const rX = AX * stepX, rY = AX * stepY;
     const smallTileW = baseSize * 0.32 * 2.3;
     parts.push(
         featheredPolygonGroundDiv(
             W, H, `/SUCAI_TERRAIN/${cityGroundTile(buildingStyle, 'sr2')}.png`, smallTileW,
             [[0, -rY], [rX, 0], [0, rY], [-rX, 0]],
-            stepX * (native ? 1.15 : 0.85),
+            stepX * 0.85,
         )
     );
 
@@ -949,8 +682,7 @@ function buildDeSmallCityStackHtml(baseSize: number, cityId: string, style: stri
     const centerFlip = (deHashString(cityId + '|center|' + centerB) & 1) === 1; // [2026-08-27] 建筑朝向随机镜像
     const castleDir = centerCastle ? resolveCastleAsset(style, factionId, region, cityId, buildingStyle) : null;
     const centerImgSrc = castleDir ? `/SUCAI_BUILDING/${castleDir}/preview.png` : cityBuildingSrc(style, centerB, 'AGE2');
-    // 🔴 [2026-10-11 战术侧 1.0] 传了原生尺寸表就按 DE 原生像素画；战略地图统一按 DE 原生框宽 × 0.10（放大 4 倍后即 0.40）
-    const centerW = nw(centerCastle ? 'CASTLE' : centerB) ?? strategicCityBldgWidthFromSrc(centerImgSrc, baseSize * (centerCastle ? 0.54 : cityBuildingScale(centerB, 0.4)));
+    const centerW = strategicCityBldgWidthFromSrc(centerImgSrc, baseSize * (centerCastle ? 0.54 : cityBuildingScale(centerB, 0.4)));
     parts.push(
         `<img src="${centerImgSrc}" style="position:absolute;left:50%;top:50%;width:${centerW.toFixed(1)}px;transform:translate(-50%,-65%)${centerFlip ? ' scaleX(-1)' : ''};z-index:100;" />`
     );
@@ -962,18 +694,11 @@ function buildDeSmallCityStackHtml(baseSize: number, cityId: string, style: stri
         const baseAngle = rotation + i * (360 / surround.length); // 4 建筑 = 90° 扇区，8 建筑 = 45° 扇区
         const angleJitter = centerCastle ? (rnd() * 20 - 10) : (rnd() * 30 - 15);                    // 扇区内部安全扰动
         const angle = (baseAngle + angleJitter) * Math.PI / 180;
-        // 🔴 [2026-10-11 主人令「你先把所有都改为1.0」「该扩大就扩大呀」]
-        //    建筑按 DE 原生像素画；环半径 = baseSize × 该栋**原生宽占基准的比例** × 1.12（排布密度），
-        //    再**夹到墙圈以内**（外缘不出墙）：不这么夹，城镇中心（420px）会顶穿 9 段/边的墙。
-        const bNative = nw(b);
-        const bRef = baseSize * cityBuildingScale(b, 0.32);
-        const wallInnerR = W / 2 - baseSize * 0.16;          // 墙内缘（离城心的最大可用半径）
-        const rRaw = bNative ? (0.32 + rnd() * 0.10) * baseSize * (bNative / bRef) * 1.12 : (0.32 + rnd() * 0.10) * baseSize;
-        const r = bNative ? Math.min(rRaw, wallInnerR - bNative / 2) : rRaw;
+        const r = (0.32 + rnd() * 0.10) * baseSize;
         const x = Math.cos(angle) * r;
         const y = Math.sin(angle) * r * 0.58;                     // 等轴压缩（0.58 = 2.5D 地面纵横比）
         const bSrc = cityBuildingSrc(style, b, 'AGE2');
-        const bW = bNative ?? strategicCityBldgWidthFromSrc(bSrc, baseSize * cityBuildingScale(b, 0.32));
+        const bW = strategicCityBldgWidthFromSrc(bSrc, baseSize * cityBuildingScale(b, 0.32));
         const zIndex = Math.round(100 + y);                       // 动态深度
         const bFlip = (deHashString(cityId + '|' + b + '|' + i) & 1) === 1; // [2026-08-27] 建筑朝向随机镜像
 
@@ -987,11 +712,7 @@ function buildDeSmallCityStackHtml(baseSize: number, cityId: string, style: stri
     //    （石墙沿用中城 DE_STONE_ANCHORS_BY_STYLE，锚点按风格独立、同 style='ASIA'）
     // 🔴 [主人定] 小城三套城墙：石墙区随机「双门标准 / 四门雄关」，栅栏区固定双门栅栏
     const useFourGates = useStoneWall && ((deHashString(cityId + '|small_fourgates') & 1) === 1);
-    // 🔴 [2026-10-11 主人令「该扩大就扩大呀」] 战术侧 1.0 时，5 段/边的圈装不下 DE 原生尺寸的 9 栋建筑
-    //    （实测：建筑×建筑重叠 25 对、压墙 70 对）⇒ 段数提到 **9 段/边**：
-    //    圈外接由 1003×582 涨到 **1806×1047**（城内可用面积 19.8 万→64.3 万 px²），≈ DE 小城真实的 17 格见方。
-    //    墙段本身仍是 107px 的 DE 原件、步距不变（只增加段数）。战略侧不传 native ⇒ 段数仍是 5。
-    const wallPieces = computePalisadeWallAndGate(baseSize, native ? 9 : 5, useFourGates, !!native);
+    const wallPieces = computePalisadeWallAndGate(baseSize, 5, useFourGates);
     // 城墙整体镜像（主人 2026-08-26「城门朝向多样化」）：随机沿垂直轴翻转，
     // 两门从「西北+东南」换成「东北+西南」，城门朝向随之翻转（NE ↔ SW），两门仍同向一致。
     if (rnd() < 0.5) {
@@ -1002,9 +723,7 @@ function buildDeSmallCityStackHtml(baseSize: number, cityId: string, style: stri
     wallPieces.forEach((w) => {
         const anchor = (useStoneWall && stoneAnchors) ? stoneAnchors[w.type] : palisadeAnchors[w.type];
         const zIndex = Math.round(100 + w.y);
-        // 🔴 [2026-10-11 战术侧 1.0] 墙体三类的素材框宽各不相同（墙 107 / 门 307 / 垛 163），
-        //    按同一个 widthFactor 画必然有两件偏小 ⇒ 有原生表时逐件按**素材框宽**画。
-        const pieceW = spriteNativeW(native, anchor.path) ?? (baseSize * anchor.widthFactor);
+        const pieceW = baseSize * anchor.widthFactor;
         // 镜像段：素材 anchor 翻转后落在 (100-pctX)%，故 translate 用 (100-pctX) 对齐，再 scaleX(-1)
         const pctX = w.flipX ? (100 - anchor.pctX) : anchor.pctX;
         const flip = w.flipX ? ' scaleX(-1)' : '';
@@ -1015,14 +734,6 @@ function buildDeSmallCityStackHtml(baseSize: number, cityId: string, style: stri
     });
 
     return `<div style="position:relative;width:${W.toFixed(0)}px;height:${H.toFixed(0)}px;">${parts.join('')}</div>`;
-}
-
-/** 从素材路径取目录名，再查 DE 原生框宽（拿不到就返回 null，回落战略压缩值） */
-function spriteNativeW(native: CityNativeSizes | undefined, path: string): number | null {
-    if (!native?.spriteW) return null;
-    const m = /\/SUCAI_BUILDING\/([^/]+)\/preview\.png/.exec(path);
-    if (!m) return null;
-    return native.spriteW[m[1]] ?? null;
 }
 
 /** 城寨（stockade）DE 建筑渲染：大庄园、定居点、棚屋 A~G、蒙古包 A~D 随机 9 建筑（中1+周8，DE 编织篱笆围墙）
@@ -1042,9 +753,7 @@ function buildDeStockadeStackHtml(
     explicitFence?: 'HARDWOOD' | 'DARK' | 'ARCHAIC' | 'FENCE',
     native?: CityNativeSizes,
     buildingStyle?: string,
-    centerCastle = false,
     fenceCtx?: ReturnType<typeof stockadeFenceCtx>,
-    siegePlan = false,
 ): string {
     // 🔴 [2026-09-18 主人定]「漠北蒙古的城寨的 9 建筑要和小城的 9 建筑一致，都是蒙古包」。
     //    改前只有大城/中城/小城/险要四处有 `style === 'YURT'` 分支，**唯独城寨漏了** ——
@@ -1114,70 +823,28 @@ function buildDeStockadeStackHtml(
     const customStyle = pickStockadeWallStyleByCategory(style, shapeIdx < 0 ? baseShapeIdx : shapeIdx);
     const fenceSet = customStyle ? STOCKADE_FENCE_SETS[customStyle.material] : builtinFence;
     const wallAnchors = fenceSet.anchors;
-    // 🔴 [2026-10-12 主人令「城寨用每段 6，城中建筑按 3*3，间距 1 试试」] 战术侧（传了原生尺寸表）城寨也按 DE 格摆放：
-    //    墙圈 seg=6 ⇒ 角到角 17 步、墙内 16×16 格；材质仍按建筑风格（硬木/原木/平切/篱笆）；
-    //    9 栋排 3×3 方阵，每位按 4×4 算、位间隔 1 格 ⇒ 位距 5（方阵宽 14，离墙 1 格）。形制六选一在战术侧暂不用（战略地图不变）。
-    // 🔴 [2026-10-12 主人令「所有城寨改为双门……我说的是战术模式，和战略地图无关」→「战术模式中，大中小城寨，一律改为四门吧」]
-    //    战术城寨城门：原 `[false,false,false,true]`（只左下边一扇）→ 先改双门 `[f,f,t,t]` → **现按新令一律四门 `[t,t,t,t]`**
-    //    （菱形的四条边正中各一扇，与中城/小城同一套 `buildFortifiedRingOnGrid` 口径）。
-    //    ⚠️ 只动战术这一份（`native` 分支，即 `strategicCityHtmlNative`）；**战略地图那条路（`buildStockadeShapeRing`）一个字节没动**。
-    const STOCKADE_PITCH = 4 + 1;
-    const stockadePos: ReadonlyArray<readonly [number, number]> = [[0, 0], [-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]];
-    // 🔴 [2026-10-15 主人令「小城和城寨的中间建筑改为城镇中心」] 战术城寨城心（第 1 位）固定 DE 黑暗时代城镇中心，其余 8 栋照旧随机
-    // 🔴 [2026-10-18 主人定] 漠北（MONGOL）城寨例外：9 栋**全是蒙古包**（城心也是包，不放城镇中心/王帐）。
-    const gridPool = isMobei
-        ? pool.slice(0, 9)
-        : ['DARK_TOWN_CENTER_AGE1', ...pool.filter((b) => b !== 'DARK_TOWN_CENTER_AGE1')].slice(0, 9);
-    if (native && isMunanStyle(buildingStyle) && !gridPool.includes('DARK_HOUSE_AGE1')) {
-        const index = gridPool.findIndex((b, k) => k > 0 && !isYurtItem(b));
-        if (index >= 0) gridPool[index] = 'DARK_HOUSE_AGE1';
-    }
-    if (native && siegePlan) {
+    if (native) {
         const life = isMobei ? (isMobeiHalfYurtCity(cityId) ? 'mixed' : 'nomad') : isMixedSteppeStockade ? 'mixed' : 'settled';
         // 住屋以本文化民居为主，掺几间简陋棚屋
-        const home = `${style}_HOUSE_AGE2`;
+        const mod = resolveSiegeModPrefix(buildingStyle, native.battleYear);
+        const home = `${mod ?? style}_HOUSE_AGE2`;
         const huts = [...(DE_SPRITE_BOX_W[home] ? [home, home, home, home, home] : []), 'HUT_A', 'HUT_B', 'HUT_C', 'DARK_HOUSE_AGE1'];
-        const plan = siegeCityPlan({ kind: 'stockade', rnd, center: 'DARK_TOWN_CENTER_AGE1', life, huts });
+        const plan = garrisonPlan(siegeCityPlan({ kind: 'stockade', rnd, center: 'DARK_TOWN_CENTER_AGE1', life, huts }), CITY_TOWERS.stockade);
         const at = (p: PlanBuilding) => ({ ci: p.a + 0.5, cj: p.bb + 0.5 });
         return buildDeCityGridHtml(baseSize, cityId, style, false, undefined, undefined,
             plan.main.map((p): [string, string] => [p.b, p.age]), native, {
-                seg: plan.seg, near: 0, far: 0, corner: false, rawDirNames: true,
+                seg: plan.seg, rawDirNames: true,
                 gateEdges: [true, true, true, true],
                 wallAnchors,
                 groundTile: cityGroundTile(buildingStyle, 'sr2'),
                 slotCenters: plan.main.map((p, k) => ({ ...at(p), isCenter: k === 0 })),
-                plannedSlots: true, plannedAux: true, innerRing: plan.inner, props: plan.props,
+                plannedSlots: true, innerRings: plan.inners, props: plan.props,
                 auxBuildings: [
                     ...plan.aux.map((p) => ({ b: p.b, age: p.age, ...at(p) })),
                     ...plan.decor.map((p) => ({ b: p.b, age: p.age, ...at(p), decorOnly: true })),
                 ],
             }, buildingStyle);
     }
-    const gridHtml = native ? buildDeCityGridHtml(baseSize, cityId, style, centerCastle, undefined, undefined,
-        gridPool.map((b): [string, string] => [b, 'AGE1']), native, {
-            seg: 6, near: 0, far: 0, corner: false, rawDirNames: true,
-            gateEdges: [true, true, true, true],
-            wallAnchors,
-            groundTile: cityGroundTile(buildingStyle, 'sr2'),
-            munanCompounds: isMunanStyle(buildingStyle),
-            slotCenters: stockadePos.map(([bi, bj], k) => ({ ci: 0.5 + bi * STOCKADE_PITCH, cj: 0.5 + bj * STOCKADE_PITCH, isCenter: k === 0 })),
-            auxBuildings: isMobei ? undefined : [
-                // 东西固定各 1 座
-                { b: (deHashString(cityId + '|stockade_tower|0') & 1) === 0 ? 'OUTPOST' : 'FORTIFIED_OUTPOST', age: 'AGE1', ci: -7, cj: 8 },
-                { b: (deHashString(cityId + '|stockade_tower|1') & 1) === 0 ? 'OUTPOST' : 'FORTIFIED_OUTPOST', age: 'AGE1', ci: 8, cj: -7 },
-                // 南北各 1 座：一左一右对角互补（北在左则南在右，北在右则南在左，按城 50% 随机对角）
-                ...(((deHashString(cityId + '|stockade_tower_diag') & 1) === 0)
-                    ? [
-                        { b: (deHashString(cityId + '|stockade_tower|2') & 1) === 0 ? 'OUTPOST' : 'FORTIFIED_OUTPOST', age: 'AGE1', ci: -7, cj: -4 }, // 北在左（西北）
-                        { b: (deHashString(cityId + '|stockade_tower|3') & 1) === 0 ? 'OUTPOST' : 'FORTIFIED_OUTPOST', age: 'AGE1', ci: 8, cj: 5 },   // 南在右（东南）
-                    ]
-                    : [
-                        { b: (deHashString(cityId + '|stockade_tower|2') & 1) === 0 ? 'OUTPOST' : 'FORTIFIED_OUTPOST', age: 'AGE1', ci: -4, cj: -7 }, // 北在右（东北）
-                        { b: (deHashString(cityId + '|stockade_tower|3') & 1) === 0 ? 'OUTPOST' : 'FORTIFIED_OUTPOST', age: 'AGE1', ci: 5, cj: 8 },   // 南在左（西南）
-                    ]),
-            ],
-        }, buildingStyle) : null;
-    if (gridHtml) return gridHtml;   // 用结果判而不是 if (native)：免得 TS 把后面战略版旧代码里的 native 推成 never
     const stockadeShape = shapeIdx < 0 ? baseShapeIdx : shapeIdx;   // 形制序号照旧（院内建筑槽位随形制走）；围墙与地面裁切在有自定义样式时用样式自己的
 
     const isRect = stockadeShape === 3;
@@ -1239,7 +906,7 @@ function buildDeStockadeStackHtml(
     // 中心建筑
     if (hasCenterBldg) {
         const centerB = ring[0];
-        const centerW = native?.spriteW?.[centerB] ?? strategicCityBldgWidthFromSrc(`/SUCAI_BUILDING/${centerB}/preview.png`, baseSize * (DE_STOCKADE_SCALES[centerB] || 0.25));   // 🔴 [2026-10-11 战术侧 1.0] 城寨中心建筑按素材原生宽
+        const centerW = strategicCityBldgWidthFromSrc(`/SUCAI_BUILDING/${centerB}/preview.png`, baseSize * (DE_STOCKADE_SCALES[centerB] || 0.25));
         const centerFlip = (deHashString(cityId + '|center|' + centerB) & 1) === 1;
         parts.push(
             `<img src="/SUCAI_BUILDING/${centerB}/preview.png" style="position:absolute;left:50%;top:50%;width:${centerW.toFixed(1)}px;transform:translate(-50%,calc(-50% - 15%))${centerFlip ? ' scaleX(-1)' : ''};z-index:100;" />`
@@ -1280,7 +947,7 @@ function buildDeStockadeStackHtml(
             x = Math.cos(angle) * r;
             y = Math.sin(angle) * r * 0.58;
         }
-        const bW = native?.spriteW?.[b] ?? strategicCityBldgWidthFromSrc(`/SUCAI_BUILDING/${b}/preview.png`, baseSize * (DE_STOCKADE_SCALES[b] || 0.25));   // 🔴 [2026-10-11 战术侧 1.0] 城寨环周建筑按素材原生宽
+        const bW = strategicCityBldgWidthFromSrc(`/SUCAI_BUILDING/${b}/preview.png`, baseSize * (DE_STOCKADE_SCALES[b] || 0.25));
         const zIndex = Math.round(100 + y);
         const bFlip = (deHashString(cityId + '|' + b + '|' + i) & 1) === 1;
 
@@ -1322,7 +989,7 @@ function buildDeStockadeStackHtml(
     wallPieces.forEach((w) => {
         const anchor = wallAnchors[w.type] || wallAnchors.POST;
         const zIndex = Math.round(100 + w.y);
-        const pieceW = spriteNativeW(native, anchor.path) ?? (baseSize * anchor.widthFactor);   // 🔴 [2026-10-11 战术侧 1.0] 城寨栅栏/木垛/门各按素材原生宽
+        const pieceW = baseSize * anchor.widthFactor;
         const pctX = w.flipX ? (100 - anchor.pctX) : anchor.pctX;
         const flip = w.flipX ? ' scaleX(-1)' : '';
 
@@ -1336,31 +1003,9 @@ function buildDeStockadeStackHtml(
 
 // 险要（关隘/要塞）DE 建筑渲染：中间城堡 + 兵营/靶场/民居/马厩 + 4 警戒箭塔（中1+周8，全城堡时代 AGE3，石墙绕城）。
 // 2026-08-27 主人定「中间是城堡，兵营、靶场、民居、马厩 + 4 警戒箭塔；石墙作城墙素材，rd2 碎石作建筑底图」
-function buildDePassStackHtml(baseSize: number, cityId: string, style: string, factionId?: string, region?: string, mirror?: boolean, native?: CityNativeSizes, buildingStyle?: string, passShape?: PassShapeMode, outerPalisade?: boolean): string {
-    // 2026-09-10 主人定：草原险要去掉围墙，中心耸立蒙古要塞城堡+营帐环卫 —— 🔴 [2026-10-12 主人令「漠北蒙古的 PASS 添加和其他文化同样的设计」]
-    //    现只留给**战略地图**（没传原生尺寸表）；战术侧毡帐险要也走下面按格摆放的同一套（加固墙+外圈石墙+四门+城堡+箭塔）。
-    if (style === 'YURT' && !native) return buildYurtCampHtml(baseSize, cityId, false, true, factionId, region, native);
-
-    // 🔴 [2026-10-12 主人令「所有 PASS 改为城寨的样式大小，但要用石墙；中心城堡，除了各种箭塔不要其他建筑」]
-    //    战术侧（传了原生尺寸表）：墙圈 seg=6（同城寨：角到角 17 步、墙内 16×16 格）、石墙、四门（主人定）；
-    //    正中城堡；墙圈四角保持原样的城垛（角楼）。战略地图不变。
-    //    🔴 [2026-10-12 主人令「城中 9 建筑，一律为箭塔」] 城堡居中 + 外圈 8 个位全是箭塔（AGE3×4 + AGE4×4 随机洗牌，同样按据点 id 定）；
-    //    箭塔占 1×1，位心取 −5 / 0.5 / 6（离城堡 3 格空隙，关于城心对称，吸附整格后落在 −5 / 1 / 6）。
-    //    🔴 [2026-10-18 主人定「真实的漠北 9 建筑都是蒙古包」「中间的城堡换成蒙古包」] 漠北（MONGOL）的险要：
-    //       9 栋全是蒙古包（8 种各一 + 1 个重复，城心也是包），城墙/角楼等防御件不动。
-    // 🔴 [2026-10-20 主人令「东方很多险要应该都是矩形的，不是方形的……先做个样子我看看」]
-    //    矩形是**新增形制、按 opt-in 开关**（`passShape === 'rect'`）：不传＝上面这套方形一个像素不动。
-    //    矩形 2:1：内圈 21×13 步、外圈 29×21 步（周长与方形完全相同 ⇒ 墙/门/角楼件数一分不差）；
-    //    城内仍 9 栋＝中心城堡 + 4 角塔 + 4 侧翼塔，塔位改按矩形内圈（长轴向 i，屏幕↘）重新排。
-    //    🔴 [2026-10-20 主人令「再做一个镜像的矩形」] `rect_mirror`：长/短轴对调（内 13×21、外 21×29），
-    //    矩形整体镜像到屏幕 ↙ 方向；周长、件数、塔位规则与 `rect` 完全一致。
-    const passRings = passShape === 'rect'
-        ? PASS_RECT_RINGS
-        : passShape === 'rect_mirror'
-            ? PASS_RECT_MIRROR_RINGS
-            : PASS_SQUARE_RINGS;
-    // 竞赛模式（outerPalisade）取消蒙古包，直接按 DE 对应文明的建筑组与城堡生成。
-    const isMobeiPass = !outerPalisade && isMobeiStyle(buildingStyle);
+/** 攻城战险要、晋级赛两座大营共用的三圈要塞：内圈加固墙、中圈石墙、外圈木栅。
+ *  攻城战（tournament=false）的房屋按本据点文化与年代换，中城居民在关里过日子；晋级赛是纯军营。 */
+function buildFortPassHtml(baseSize: number, cityId: string, style: string, native: CityNativeSizes, tournament: boolean, factionId?: string, region?: string, buildingStyle?: string): string {
     const passCompRnd = deMulberry32(deHashString(`${cityId}|pass_compounds|${_citySessionSeed ?? 0}`));
     // 4 组军事主建筑（从兵营、马厩、靶场、铁匠铺随机洗牌组合），各配 1 座四级高级箭塔（TOWER_AGE4）
     const militaryPool: Array<'BARRACKS' | 'STABLE' | 'ARCHERY_RANGE' | 'BLACKSMITH'> = [
@@ -1371,142 +1016,61 @@ function buildDePassStackHtml(baseSize: number, cityId: string, style: string, f
         [militaryPool[k], militaryPool[r]] = [militaryPool[r], militaryPool[k]];
     }
     const fourMilBuildings = militaryPool.slice(0, 4);
-    const passInnerBuildings: Array<[string, string]> = isMobeiPass
-        ? (isMobeiHalfYurtCity(cityId)
-            ? mixHalfYurtPool(DE_MEDIUM_CITY_POOL, deMulberry32(deHashString(cityId + '|pass_inner_mix'))).map((b): [string, string] => [b, 'AGE3'])
-            : MOBEI_YURT_RING_NINE.map((y): [string, string] => [y, 'AGE3']))
-        : [
-            // 4 座四级高级箭塔（AGE4 Keep）+ 4 座军事建筑（与中心城堡共 9 个主槽位，另配 2 组 [2×2 房屋 + 中型箭塔 AGE3] 附属组合）
-            ['TOWER', 'AGE4'], ['TOWER', 'AGE4'], ['TOWER', 'AGE4'], ['TOWER', 'AGE4'],
-            [fourMilBuildings[0], 'AGE3'], [fourMilBuildings[1], 'AGE3'], [fourMilBuildings[2], 'AGE3'], [fourMilBuildings[3], 'AGE3'],
-        ];
-    // 🔴 [2026-11-04 主人令「然后是险要，城堡是在中间吗？然后是4个建筑，各带一个高级箭塔。然后添加2组2*2的房屋带一个中型箭塔。同样是保持，最小间距1格。」「改为，2个房屋+2个中型箭塔组合」]
-    //    险要内城 7 组（共 17 栋建筑）精确网格排布：
-    //    · 中间：1 座中心城堡（4×4，严格居中在 (0.5, 0.5)，占格 [-1, 2]×[-1, 2]）；
-    //    · 四角 4 组「军事建筑（3×2）+ 1 座高级箭塔（TOWER_AGE4，2×2）」（共 8 栋）：每组内部留 1 整格空地；
-    //    · 两侧翼 2 组「2 座 2×2 房屋（HOUSE_AGE3）+ 2 座 2×2 中型箭塔（TOWER_AGE3）」（共 8 栋）：每组占 5×5 田字区块，4 个 2×2 角位之间均留 1 整格空地，位置随机洗牌；
-    //    · 所有组合之间、与中心城堡之间、与内圈石墙之间均保持 1~3 整格空地。
+    const inner: Array<[string, string]> = [
+        ['TOWER', 'AGE4'], ['TOWER', 'AGE4'], ['TOWER', 'AGE4'], ['TOWER', 'AGE4'],
+        ...fourMilBuildings.map((b): [string, string] => [b, 'AGE3']),
+    ];
     const passTowerSlots: Array<{ ci: number; cj: number }> = [];
     const passGarrisonSlots: Array<{ ci: number; cj: number }> = [];
-    const passHouseTowerAux: Array<{ b: string; age: string; ci: number; cj: number }> = [];
-    let swapAxes = false;
-
-    if (passShape === 'rect' || passShape === 'rect_mirror') {
-        const isMir = passShape === 'rect_mirror';
-        const pushCoord = <T extends { ci: number; cj: number }>(arr: T[], u: number, v: number, extra?: Omit<T, 'ci' | 'cj'>): void => {
-            arr.push({ ...(extra as any), ci: isMir ? v : u, cj: isMir ? u : v });
-        };
-        // 矩形（20×12 可用格 u ∈ [-9, 10], v ∈ [-5, 6]）：
-        // 1) 上下四组「3×2 军事建筑 + 2×2 高级箭塔」：
-        //    · 左上/左下：军事建筑占 u ∈ [-3, -1], v ∈ [-5, -3] / [4, 6]（距中心城堡 v ∈ [-1, 2] 留 v=-2 / v=3 整 1 格空地，距中轴关道 u ∈ [0, 1] 留整 2 格空地）；
-        //      高级箭塔占 u ∈ [-8..-5]（随机 [-8,-7] 或 [-6,-5]）, v ∈ [-5, -4] / [5, 6]（与军事建筑隔 u=-4 整 1~3 格空地，与中路 5×5 田字格 v ∈ [-2, 2] 隔 v=-3 / v=3,4 整 1~2 格空地）；
-        //    · 右上/右下：军事建筑占 u ∈ [2, 4], v ∈ [-5, -3] / [4, 6]；高级箭塔占 u ∈ [6..9]（随机 [6,7] 或 [8,9]）, v ∈ [-5, -4] / [5, 6]（隔 u=5 整 1~3 格空地）。
-        const rectFourCorners: ReadonlyArray<{ milU: number; milV: number; towU0: number; towU1: number; towV: number }> = [
-            { milU: -2.0, milV: -4.0, towU0: -5.5, towU1: -7.5, towV: -4.5 },
-            { milU: 3.0,  milV: -4.0, towU0: 6.5,  towU1: 8.5,  towV: -4.5 },
-            { milU: -2.0, milV: 5.0,  towU0: -5.5, towU1: -7.5, towV: 5.5 },
-            { milU: 3.0,  milV: 5.0,  towU0: 6.5,  towU1: 8.5,  towV: 5.5 },
-        ];
-        for (const c of rectFourCorners) {
-            const towU = passCompRnd() < 0.5 ? c.towU0 : c.towU1;
-            pushCoord(passTowerSlots, towU, c.towV);
-            pushCoord(passGarrisonSlots, c.milU, c.milV);
-        }
-        // 2) 左右两翼 2 组「2 座 2×2 房屋 + 2 座 2×2 中型箭塔」：
-        //    分别占左翼 5×5 田字格 u ∈ [-9, -5], v ∈ [-2, 2] 与右翼 5×5 田字格 u ∈ [6, 10], v ∈ [-2, 2]，
-        //    距上下高级箭塔（v=-4 与 v=5）留 1~2 整格空地，距上下军事建筑（u=-3 与 u=4）留 u=-4 / u=5 整 1 格空地，距中心城堡留 3 整格空地。
-        const rectWingU0s = [-9, 6];
-        for (const wu0 of rectWingU0s) {
-            const corners4: Array<[number, number]> = [
-                [wu0 + 0.5, -1.5],
-                [wu0 + 3.5, -1.5],
-                [wu0 + 0.5, 1.5],
-                [wu0 + 3.5, 1.5],
-            ];
-            for (let k = corners4.length - 1; k > 0; k--) {
-                const r = Math.floor(passCompRnd() * (k + 1));
-                [corners4[k], corners4[r]] = [corners4[r], corners4[k]];
-            }
-            pushCoord(passHouseTowerAux, corners4[0][0], corners4[0][1], { b: 'HOUSE', age: 'AGE3' });
-            pushCoord(passHouseTowerAux, corners4[1][0], corners4[1][1], { b: 'HOUSE', age: 'AGE3' });
-            pushCoord(passHouseTowerAux, corners4[2][0], corners4[2][1], { b: 'TOWER', age: 'AGE3' });
-            pushCoord(passHouseTowerAux, corners4[3][0], corners4[3][1], { b: 'TOWER', age: 'AGE3' });
-        }
-    } else {
-        // 方形（square，内圈 17×17，可用整数格 [-7, 8]×[-7, 8] 共 16×16 格）：随机沿 i 轴或 j 轴展开两翼
-        swapAxes = passCompRnd() < 0.5;
-        const pushCoord = <T extends { ci: number; cj: number }>(arr: T[], u: number, v: number, extra?: Omit<T, 'ci' | 'cj'>): void => {
-            arr.push({ ...(extra as any), ci: swapAxes ? v : u, cj: swapAxes ? u : v });
-        };
-        // 四角 6×3 区块：u ∈ [-7, -2] / [3, 8]（6 格宽 = 3 格军事建筑 + 1 格空地 + 2 格高级箭塔），v ∈ [-7, -5] / [6, 8]（3 格深）
-        const sqCornerBlocks: ReadonlyArray<readonly [number, number]> = [
-            [-7, -7], [3, -7], [-7, 6], [3, 6],
-        ];
-        for (const [u0, v0] of sqCornerBlocks) {
-            const towerFirst = passCompRnd() < 0.5;
-            const vShiftTower = passCompRnd() < 0.5 ? 0 : 1;
-            const towerU = towerFirst ? (u0 + 0.5) : (u0 + 4.5);
-            const towerV = v0 + 0.5 + vShiftTower;
-            const milU = towerFirst ? (u0 + 4.0) : (u0 + 1.0);
-            const milV = v0 + 1.0;
-            pushCoord(passTowerSlots, towerU, towerV);
-            pushCoord(passGarrisonSlots, milU, milV);
-        }
-        // 两侧翼 2 组「2 座 2×2 房屋 + 2 座 2×2 中型箭塔」：每翼占 5×5 田字区块（u ∈ [-7, -3] 与 [4, 8]，v ∈ [-2, 2]），
-        // 4 个 2×2 角位随机洗牌放置 2 座房屋 + 2 座中型箭塔，组内两两之间隔 1 整格空地（u0+2 与 v=0），
-        // 距上下角组（v=-5 与 v=6）留 2~3 整格空地，距中心城堡（u ∈ [-1, 2]）留 u=-2 / u=3 整 1 格空地。
-        const sqWingU0s = [-7, 4];
-        for (const wu0 of sqWingU0s) {
-            const corners4: Array<[number, number]> = [
-                [wu0 + 0.5, -1.5],
-                [wu0 + 3.5, -1.5],
-                [wu0 + 0.5, 1.5],
-                [wu0 + 3.5, 1.5],
-            ];
-            for (let k = corners4.length - 1; k > 0; k--) {
-                const r = Math.floor(passCompRnd() * (k + 1));
-                [corners4[k], corners4[r]] = [corners4[r], corners4[k]];
-            }
-            pushCoord(passHouseTowerAux, corners4[0][0], corners4[0][1], { b: 'HOUSE', age: 'AGE3' });
-            pushCoord(passHouseTowerAux, corners4[1][0], corners4[1][1], { b: 'HOUSE', age: 'AGE3' });
-            pushCoord(passHouseTowerAux, corners4[2][0], corners4[2][1], { b: 'TOWER', age: 'AGE3' });
-            pushCoord(passHouseTowerAux, corners4[3][0], corners4[3][1], { b: 'TOWER', age: 'AGE3' });
-        }
-    }
-
-    const passSlotCenters = [
-        { ci: 0.5, cj: 0.5, isCenter: true },
-        ...passTowerSlots.map((t) => ({ ci: t.ci, cj: t.cj, isCenter: false })),
-        ...passGarrisonSlots.map((g) => ({ ci: g.ci, cj: g.cj, isCenter: false })),
+    // 内圈 17×17，可用格 [-7, 8]×[-7, 8]：随机沿 i 轴或 j 轴展开两翼
+    const swapAxes = passCompRnd() < 0.5;
+    const pushCoord = (arr: Array<{ ci: number; cj: number }>, u: number, v: number): void => {
+        arr.push({ ci: swapAxes ? v : u, cj: swapAxes ? u : v });
+    };
+    // 四角 6×3 区块：u ∈ [-7, -2] / [3, 8]（6 格宽 = 3 格军事建筑 + 1 格空地 + 2 格高级箭塔），v ∈ [-7, -5] / [6, 8]（3 格深）
+    const sqCornerBlocks: ReadonlyArray<readonly [number, number]> = [
+        [-7, -7], [3, -7], [-7, 6], [3, 6],
     ];
-    // 晋级赛三层阶梯大要塞：民居、中层、下层的格位另有一张表（tournamentFortLayout）
-    const fortPlan = outerPalisade
-        ? tournamentFortBuildings(deMulberry32(deHashString(`${cityId}|pass_tier_blds|${_citySessionSeed ?? 0}`)), swapAxes)
-        : null;
-    const passAuxMerged = fortPlan
-        ? fortPlan.map((p) => ({ b: p.b, age: p.age as string, ci: p.a + FORT_RING_CENTER, cj: p.bb + FORT_RING_CENTER }))
-        : isMobeiPass ? [] : passHouseTowerAux;
-    const passGridHtml = native ? buildDeCityGridHtml(baseSize, cityId, style, !isMobeiPass, factionId, region,
-        passInnerBuildings, native, {
-            seg: passRings.inner.segI, segJ: passRings.inner.segJ, near: 0, far: 0, corner: false,
-            gateEdges: [true, true, true, true],
-            wallAnchors: DE_FORTIFIED_ANCHORS_BY_STYLE[style] || DE_FORTIFIED_ANCHORS_BY_STYLE['ASIA'],
-            groundTile: cityGroundTile(buildingStyle, 'rd2'),
-            buildingStyle: style === 'YURT' ? 'ASIA' : style,
-            slotCenters: passSlotCenters,
-            auxBuildings: passAuxMerged.length > 0 ? passAuxMerged : undefined,
-            plannedAux: !!fortPlan,
-            outer: {
-                seg: outerPalisade ? passRings.inner.segI + 6 : passRings.outer.segI,
-                segJ: outerPalisade ? passRings.inner.segJ + 6 : passRings.outer.segJ,
-                wallAnchors: DE_STONE_ANCHORS_BY_STYLE[style] || DE_STONE_ANCHORS_BY_STYLE['ASIA'],
-            },
-            outerPalisade: outerPalisade ? {
-                seg: passRings.inner.segI + 12, segJ: passRings.inner.segJ + 12,
-                wallAnchors: getSmallCityPalisadeAnchors(buildingStyle || style),
-            } : undefined,
-        }, buildingStyle) : null;
-    if (passGridHtml) return passGridHtml;   // 用结果判而不是 if (native)：免得 TS 把后面战略版旧代码里的 native 推成 never
+    for (const [u0, v0] of sqCornerBlocks) {
+        const towerFirst = passCompRnd() < 0.5;
+        const vShiftTower = passCompRnd() < 0.5 ? 0 : 1;
+        const towerU = towerFirst ? (u0 + 0.5) : (u0 + 4.5);
+        const towerV = v0 + 0.5 + vShiftTower;
+        const milU = towerFirst ? (u0 + 4.0) : (u0 + 1.0);
+        const milV = v0 + 1.0;
+        pushCoord(passTowerSlots, towerU, towerV);
+        pushCoord(passGarrisonSlots, milU, milV);
+    }
+    // 民居、中层、下层的格位另有一张表（tournamentFortLayout）
+    const fortAux = tournamentFortBuildings(deMulberry32(deHashString(`${cityId}|pass_tier_blds|${_citySessionSeed ?? 0}`)), swapAxes)
+        .map((p) => ({ b: p.b, age: p.age as string, ci: p.a + FORT_RING_CENTER, cj: p.bb + FORT_RING_CENTER }));
+    const siege = tournament ? null : siegePassBuildings(buildingStyle ?? '', native.battleYear ?? null, cityRnd(cityId),
+        resolveSiegeCastle(buildingStyle, native.battleYear, resolveCastleAsset(style, factionId, region, cityId, buildingStyle)) ?? 'CASTLE',
+        inner, fortAux);
+    const seg = PASS_SQUARE_RINGS.inner.segI, gateEdges = [true, true, true, true];
+    return buildDeCityGridHtml(baseSize, cityId, style, tournament, factionId, region, siege?.main ?? inner, native, {
+        seg, gateEdges,
+        wallAnchors: DE_FORTIFIED_ANCHORS_BY_STYLE[style] || DE_FORTIFIED_ANCHORS_BY_STYLE['ASIA'],
+        groundTile: cityGroundTile(buildingStyle, 'rd2'),
+        buildingStyle: style === 'YURT' ? 'ASIA' : style,   // 毡帐系没有自己的箭塔，借亚洲木塔
+        slotCenters: [
+            { ci: 0.5, cj: 0.5, isCenter: true },
+            ...[...passTowerSlots, ...passGarrisonSlots].map((t) => ({ ...t, isCenter: false })),
+        ],
+        auxBuildings: siege?.aux ?? fortAux,
+        plannedSlots: !!siege,
+        outer: { seg: seg + 6, wallAnchors: DE_STONE_ANCHORS_BY_STYLE[style] || DE_STONE_ANCHORS_BY_STYLE['ASIA'] },
+        outerPalisade: { seg: tournament ? seg + 12 : SIEGE_CITY_SEG.pass, gateEdges, wallAnchors: getSmallCityPalisadeAnchors(buildingStyle || style) },
+    }, buildingStyle);
+}
+
+function buildDePassStackHtml(baseSize: number, cityId: string, style: string, factionId?: string, region?: string, mirror?: boolean, native?: CityNativeSizes, buildingStyle?: string, tournamentFort = false): string {
+    // 攻城战的险要是三圈要塞；漠北不筑城，仍是古列延毡帐大营
+    if (native) return !tournamentFort && isMobeiStyle(buildingStyle)
+        ? siegePlanStackHtml(baseSize, `${cityId}|pass`, style, cityRnd(cityId), native, false, factionId, region, buildingStyle, 'pass')
+        : buildFortPassHtml(baseSize, cityId, style, native, tournamentFort, factionId, region, buildingStyle);
+    // 2026-09-10 主人定：草原险要去掉围墙，中心耸立蒙古要塞城堡+营帐环卫（战略地图）
+    if (style === 'YURT') return buildYurtCampHtml(baseSize, cityId, false, true, factionId, region);
 
     // 险要矩形城容器（长8段+门 × 宽4段）
     const W = baseSize * 2.6;
@@ -1529,7 +1093,7 @@ function buildDePassStackHtml(baseSize: number, cityId: string, style: string, f
     }
 
     // 中间城堡（三层选择：势力专属 → 文化区 → 风格集默认，ANDE 自动对号入座 INCA_CASTLE_AGE3）
-    // 🔴 [2026-10-18 主人定] 漠北险要战略版：城心也换成蒙古包（战术侧走上面按格摆放，城心同样是包）。
+    // 🔴 [2026-10-18 主人定] 漠北险要战略版：城心也换成蒙古包。
     if (isMobeiStyle(buildingStyle)) {
         const yurtDir = 'YURT_H';
         const centerW = strategicCityBldgWidthFromSrc(`/SUCAI_BUILDING/${yurtDir}/preview.png`, baseSize * 0.46);
@@ -1540,10 +1104,7 @@ function buildDePassStackHtml(baseSize: number, cityId: string, style: string, f
     } else {
         const castleDir = resolveCastleAsset(style, factionId, region, cityId, buildingStyle);
         // 中间城堡（统一采用 500 + y 地面深度系统；8x4城墙保持不变；比例微调至0.56并Y轴后移8px，恢复随机镜像翻转，无论如何翻转均不出圈）
-        // 🔴 [2026-10-11 战术侧 1.0] 中心城堡按素材原生宽（险要的 CHIN_CASTLE_AGE3 盒宽 492 等）
-        // 🔴 [2026-10-11 主人「你别乱改 PASS，你给我改回来」] **已回退**：中心城堡曾被我改成「按素材原生宽」——
-        //    与城墙步距不同源，同样会造成比例错位。回到原始公式。
-        const centerW = (native?.spriteW?.[castleDir] ?? null) ?? strategicCityBldgWidthFromSrc(`/SUCAI_BUILDING/${castleDir}/preview.png`, baseSize * 0.54);   // 🔴 [2026-10-12 主人令「改为0.54看看」] 0.56 → 0.54（战略地图；战术侧仍走素材原生宽）
+        const centerW = strategicCityBldgWidthFromSrc(`/SUCAI_BUILDING/${castleDir}/preview.png`, baseSize * 0.54);   // 🔴 [2026-10-12 主人令「改为0.54看看」] 0.56 → 0.54（战略地图；战术侧仍走素材原生宽）
         const centerFlip = cityBuildingFlip(cityId, 'center');
         const cOffsetY = -8;
         const castleZ = Math.round(500 + cOffsetY);
@@ -1557,22 +1118,11 @@ function buildDePassStackHtml(baseSize: number, cityId: string, style: string, f
     //   多出来的第 5 座是**门楼箭塔**，见 computeRectWall 的 extraGateTower。
     const isJpTibet = !!region && (region.includes('JAPAN') || region.includes('TIBET'));
     const passTowerRnd = deMulberry32(deHashString(cityId + '|pass_towers'));
-    // 🔴 [2026-10-11] 险要要做到「**每件 1.0 且无缝**」：墙件宽 pieceW＝素材原生宽（99/100px），
-    //    而墙件步距＝baseSize × widthFactor ⇒ 必须让 **步距的 baseSize 与原生宽同源**，
-    //    即 wallBase ＝ 原生宽 ÷ widthFactor。只改宽度不改步距就会断成一截一截（主人截图实锤）。
-    const _anchorNE = DE_STONE_ANCHORS_BY_STYLE[style]?.NE;
-    const _nativeNE = spriteNativeW(native, _anchorNE?.path);
-    const wallBase = (_nativeNE && _anchorNE?.widthFactor) ? _nativeNE / _anchorNE.widthFactor : baseSize;
-    const wallPieces = computeRectWall(wallBase, 8, 4, passTowerRnd, isJpTibet);
+    const wallPieces = computeRectWall(baseSize, 8, 4, passTowerRnd, isJpTibet);
     wallPieces.forEach((w) => {
         const anchor = DE_STONE_ANCHORS_BY_STYLE[style][w.type];
         const zIndex = Math.round(500 + w.y);
-        // 🔴 [2026-10-11 主人「你别乱改 PASS，你给我改回来」] **已回退**：险要的墙/门/箭塔曾经被我改成
-        //    「按素材原生宽（107px）」——但**墙件的步距 `computeRectWall` 是按 `baseSize × widthFactor` 算的**，
-        // 🔴 [2026-10-11 主人两令合一] 「所有都要 1.0」＋「别乱改 PASS」在这里的统一解：
-        //    宽度用**素材原生宽**（1.0），而上面 `computeRectWall` 的**步距已用同一个原生宽反推**
-        //    （`wallBase = 原生宽 ÷ widthFactor`）⇒ 宽度与步距同源，既 1.0 又无缝。
-        const pieceW = spriteNativeW(native, anchor.path) ?? (baseSize * anchor.widthFactor);
+        const pieceW = baseSize * anchor.widthFactor;
         const pctX = w.flipX ? (100 - anchor.pctX) : anchor.pctX;
         const flip = w.flipX ? ' scaleX(-1)' : '';
         parts.push(
@@ -1586,11 +1136,39 @@ function buildDePassStackHtml(baseSize: number, cityId: string, style: string, f
     return `<div style="position:relative;width:${W.toFixed(0)}px;height:${H.toFixed(0)}px;${transformStyle}">${parts.join('')}</div>`;
 }
 
-/** 中城（城堡时代）DE 建筑组合：12 种城堡建筑随机取 9（中1+周8），石墙绕城，建筑比例比小城大一些。
- *  主人 2026-08-27「一律用城堡时代建筑，磨坊/民居/兵营/铁匠铺/靶场/瞭望箭塔/城镇中心/马厩/市场+攻城武器厂+大学+修道院，这些9随机，布局中1+周8，城墙用石墙，图片比例比小城大一些」。 */
-// 中城城堡时代建筑渲染（2026-09-08 主人定：9 建筑按 3*3 网格排列，位置完全随机，独立随机镜像，尺寸统一 0.32；底层广场地基彻底覆盖城北角楼与全城；城门与城墙完全1.0x自然咬合）
+/** 大城优先用专属布局。共用文化布局时仍按各自的据点尺寸排城。 */
+function siegePlanStackHtml(baseSize: number, cityId: string, style: string, rnd: () => number, native: CityNativeSizes, fortified: boolean, factionId?: string, region?: string, buildingStyle?: string, kind: 'big_city' | 'medium_city' | 'pass' = 'medium_city'): string {
+    const castle = resolveSiegeCastle(buildingStyle, native.battleYear, resolveCastleAsset(style, factionId, region, cityId, buildingStyle));
+    const o = { style: buildingStyle ?? '', rnd, year: native.battleYear, castle, cityId };
+    const plan = garrisonPlan(applySiegeModBuildings((kind === 'big_city' && siegeBigPlan(o)) || siegeMediumPlan(o, SIEGE_CITY_SEG[kind]), buildingStyle, native.battleYear), CITY_TOWERS[kind]);
+    const at = (p: PlanBuilding) => ({ ci: p.a + 0.5, cj: p.bb + 0.5 });
+    const stone = fortified ? DE_FORTIFIED_ANCHORS_BY_STYLE : DE_STONE_ANCHORS_BY_STYLE;
+    const wallAnchors = plan.palisadeWall
+        ? ((deHashString(cityId + '|palisade_variant') & 1) === 0 ? DE_DARK_PALISADE_ANCHORS : DE_ARCHAIC_PALISADE_ANCHORS)
+        : (stone[style] || stone['ASIA']);
+    return buildDeCityGridHtml(baseSize, cityId, style, false, factionId, region,
+        plan.main.map((p): [string, string] => [p.b, p.age]), native, {
+            seg: plan.seg,
+            gateEdges: [true, true, true, true],
+            wallAnchors,
+            groundTile: plan.ground ?? cityGroundTile(buildingStyle, 'rd2'),
+            noGround: plan.noGround,
+            slotCenters: plan.main.map((p, k) => ({ ...at(p), isCenter: k === 0 })),
+            plannedSlots: true,
+            innerRings: plan.inners,
+            props: plan.props,
+            spots: plan.spots,
+            paths: plan.paths,
+            auxBuildings: [
+                ...plan.aux.map((p) => ({ b: p.b, age: p.age, ...at(p) })),
+                ...plan.decor.map((p) => ({ b: p.b, age: p.age, ...at(p), decorOnly: true })),
+            ],
+        }, buildingStyle);
+}
+
+// 战略地图中城：9 建筑按 3*3 网格排列，独立随机镜像，尺寸统一 0.32；战术攻城战走 siegePlanStackHtml
 function buildDeMediumCityStackHtml(baseSize: number, cityId: string, style: string, centerCastle = false, factionId?: string, region?: string, buildingStyle?: string, native?: CityNativeSizes): string {
-    if (style === 'YURT') return buildYurtCampHtml(baseSize, cityId, true, centerCastle, factionId, region, native); // 2026-09-03 主人定：草原中城围栅栏
+    if (style === 'YURT' && !native) return buildYurtCampHtml(baseSize, cityId, true, centerCastle, factionId, region); // 2026-09-03 主人定：草原中城围栅栏
     const rnd = cityRnd(cityId);   // 🔴 [2026-10-13] 每局一次 + 局内固定（见 cityRnd 注释）
 
     // 🔴 [2026-10-18 主人定] 漠北（MONGOL）9 栋全是蒙古包（8 种各一 + 1 个重复，城心也是包）；
@@ -1625,116 +1203,7 @@ function buildDeMediumCityStackHtml(baseSize: number, cityId: string, style: str
     const isFourGates = mediumWallStyle !== 0;
     const isFortified = mediumWallStyle === 2;
 
-    // 🔴 [2026-10-12 主人令「请继续中城」] 战术侧（传了原生尺寸表）按 DE 格子摆放，做法同大城（buildDeCityGridHtml）；战略地图不传 native，走下面原写法一个像素不动。
-    //    🔴 [2026-10-12 主人令「战术模式中，大中小城寨，一律改为四门吧」] **战术侧中城城门：原随机三款（普通双门 / 普通四门 / 加固四门）
-    //    → 一律四门**（普通四门 或 加固四门，仍按 cityId 掷签区分加固与否）；战略侧（本函数不传 native 那条路）那套三款照旧不动。
-    //    中城：每段 10 ⇒ 角到角 25（< 大城 27）；
-    //    9 栋＝城堡 + 8（每象限 2）；近 3 远 8（逐格核对：不重叠、不压大道、栋间 ≥ 1、离墙 2）。
-    //    🔴 [2026-10-18 主人定] 漠北中城 9 栋全是蒙古包（城心也是包），走同一套 3×3 个位。
-    if (native) {
-        // 中城 9 组合街坊布局（2026-11-04 主人定）：
-        // 1. 中城墙圈 seg=8（墙在 -10 与 11，墙内仅 20×20 格），若放 3×2+房屋（6 格宽）会紧贴外墙，故按主人规则取消 3×2+房屋，
-        //    只保留 1 组「1 个磨坊（2×2）+ 3 个房屋（2×2）」5×5 田字组合，其余 3×2、3×3、4×4 建筑一律单独放；
-        // 2. 组合内两两留 1 格空地，9 个组合之间留 1~2 格空地，与外墙留 1~2 格通道。
-        const isPureMobeiMed = isMobeiStyle(buildingStyle) && !isMobeiHalfYurtCity(cityId);
-        let medRingEight: Array<[string, string]>;
-        if (isPureMobeiMed) {
-            medRingEight = pool.map((b): [string, string] => [b, 'AGE3']);
-        } else if (buildingStyle === 'XIANBEI' || isMobeiHalfYurtCity(cityId)) {
-            const deOther = DE_MEDIUM_CITY_POOL.filter((b) => b !== 'MILL' && b !== 'HOUSE');
-            const yPool = [...MONGOL_CITY_YURTS];
-            for (let i = deOther.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [deOther[i], deOther[j]] = [deOther[j], deOther[i]]; }
-            for (let i = yPool.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [yPool[i], yPool[j]] = [yPool[j], yPool[i]]; }
-            const mixed = isMunanStyle(buildingStyle)
-                ? ['MILL', 'HOUSE', ...deOther.slice(0, 2), ...yPool.slice(0, 4)]
-                : ['MILL', ...deOther.slice(0, 3), ...yPool.slice(0, 4)];
-            for (let i = mixed.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [mixed[i], mixed[j]] = [mixed[j], mixed[i]]; }
-            const millIdx = mixed.indexOf('MILL');
-            if (millIdx >= 6) { const sIdx = Math.floor(rnd() * 6); [mixed[millIdx], mixed[sIdx]] = [mixed[sIdx], mixed[millIdx]]; }
-            medRingEight = mixed.map((b): [string, string] => [b, 'AGE3']);
-        } else {
-            const restMed = DE_MEDIUM_CITY_POOL.filter((b) => b !== 'MILL' && b !== 'HOUSE');
-            for (let i = restMed.length - 1; i > 0; i--) {
-                const j = Math.floor(rnd() * (i + 1));
-                [restMed[i], restMed[j]] = [restMed[j], restMed[i]];
-            }
-            const chosenEight = ['MILL', ...restMed.slice(0, 7)];
-            for (let i = chosenEight.length - 1; i > 0; i--) {
-                const j = Math.floor(rnd() * (i + 1));
-                [chosenEight[i], chosenEight[j]] = [chosenEight[j], chosenEight[i]];
-            }
-            const millIdx = chosenEight.indexOf('MILL');
-            if (millIdx >= 6) {
-                const swapIdx = Math.floor(rnd() * 6);
-                [chosenEight[millIdx], chosenEight[swapIdx]] = [chosenEight[swapIdx], chosenEight[millIdx]];
-            }
-            // 🔴 [2026-11-09 与战略地图对齐] 混入与战略中城同一座文化地标（同一个 pickCityCulturalLandmark），
-            //    替换一栋非磨坊建筑（磨坊带「磨坊＋3 民居」田字组合，不动）；只换前 6 栋——本城有奇观时奇观占位，
-            //    排在最后的建筑会被挤掉（磨坊也按同一理由限在前 6）。与本城奇观同一件素材时不放，免得重复。
-            const medTacLandmark = pickCityCulturalLandmark(cityId, buildingStyle, native.battleYear ?? undefined, true);
-            if (medTacLandmark) {
-                const nonMill = chosenEight.map((b, k) => (b === 'MILL' || k >= 6 ? -1 : k)).filter((k) => k >= 0);
-                if (nonMill.length > 0) chosenEight[nonMill[deHashString(cityId + '|med_lm_slot') % nonMill.length]] = medTacLandmark;
-            }
-            medRingEight = chosenEight.map((b): [string, string] => [b, 'AGE3']);
-        }
-        const LATTICE_PITCH = 4 + 2;
-        const ringPos: ReadonlyArray<readonly [number, number]> = [[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]];
-        const slotCenters = [{ ci: 0.5, cj: 0.5, isCenter: true },
-            ...ringPos.map(([bi, bj]) => ({ ci: 0.5 + bi * LATTICE_PITCH, cj: 0.5 + bj * LATTICE_PITCH, isCenter: false }))];
-        // 墙边留一格后，每个街坊进深 8 格，拆为外侧 4 格、巷道 1 格和内侧 3 格。
-        const courtSlots = [
-            [-6.5, -6.5], [-6.5, 7.5], [7.5, -6.5], [7.5, 7.5],
-            [-6.5, -2], [-2, 7.5], [7.5, -2], [3, -6.5], [-6.5, 3],
-        ];
-        const courtChoices = [...new Set([...medRingEight.map(([b]) => b), ...DE_MEDIUM_CITY_POOL])]
-            .filter((b) => b !== 'MILL' && b !== 'HOUSE' && !/GATE|WALL|PALISADE|FENCE/.test(b))
-            .flatMap((b) => {
-                const footprint = DE_BUILDING_FOOTPRINT[cityBuildingSrc(style, b, 'AGE3').split('/')[2]];
-                return footprint?.every((side) => side <= 4) ? [{ b, size: Math.max(...footprint) }] : [];
-            });
-        const courtEntries = [
-            ...courtChoices.filter(({ size }) => size === 4).slice(0, 3),
-            ...courtChoices.filter(({ size }) => size <= 3),
-        ].slice(0, 7);
-        const courtMill = DE_BUILDING_FOOTPRINT[cityBuildingSrc(style, 'MILL', 'AGE3').split('/')[2]];
-        const courtCastle = centerCastle ? resolveCastleAsset(style, factionId, region, cityId, buildingStyle) : null;
-        const courtCastleFootprint = courtCastle && (DE_BUILDING_FOOTPRINT[courtCastle] ?? DE_BUILDING_FOOTPRINT[destrFamilyOf(courtCastle)]);
-        const castleCourt = centerCastle && !isMunanStyle(buildingStyle)
-            && courtCastleFootprint && courtCastleFootprint.every((side) => side <= 4)
-            && DE_BUILDING_FOOTPRINT[cityBuildingSrc(style, 'HOUSE', 'AGE3').split('/')[2]]?.every((side) => side === 2)
-            && courtMill?.every((side) => side <= 3) && courtEntries.length === 7
-            && Math.random() < 0.5;
-        const courtTurns = castleCourt ? Math.floor(Math.random() * 4) : 0;
-        const courtAux: Array<{ b: string; age: string; ci: number; cj: number }> = [];
-        if (castleCourt) {
-            const used = new Set(courtEntries.map(({ b }) => b));
-            const work = courtChoices.find(({ b, size }) => size <= 3 && !used.has(b));
-            if (work) courtAux.push({ b: work.b, age: 'AGE3', ...turnCityGridPoint(-2, -6.5, courtTurns) });
-            const homes = [
-                [-2.5, -2.5], [-2.5, 3.5], [3.5, -2.5], [3.5, 3.5],
-                [2.5, 6.5], [2.5, 8.5], [6.5, 2.5], [8.5, 2.5],
-            ];
-            if (!work) homes.push([-2.5, -7.5], [-2.5, -5.5]);
-            courtAux.push(...homes.map(([ci, cj]) => ({ b: 'HOUSE', age: 'AGE3', ...turnCityGridPoint(ci, cj, courtTurns) })));
-        }
-        return buildDeCityGridHtml(baseSize, cityId, style, centerCastle, factionId, region,
-            castleCourt ? [...courtEntries.map(({ b }): [string, string] => [b, 'AGE3']), ['MILL', 'AGE3']] : medRingEight, native, {
-                seg: 8, near: 3, far: 8, corner: false,
-                slotCenters: castleCourt
-                    ? courtSlots.map(([ci, cj], index) => ({ ...turnCityGridPoint(ci, cj, courtTurns), isCenter: index === 0 }))
-                    : slotCenters,
-                gateEdges: [true, true, true, true],   // 🔴 [2026-10-12 主人令「大中小城寨，一律改为四门吧」] 中城四门（原为随机双门/四门）
-                wallAnchors: isFortified
-                    ? (DE_FORTIFIED_ANCHORS_BY_STYLE[style] || DE_FORTIFIED_ANCHORS_BY_STYLE['ASIA'])
-                    : (DE_STONE_ANCHORS_BY_STYLE[style] || DE_STONE_ANCHORS_BY_STYLE['ASIA']),
-                groundTile: cityGroundTile(buildingStyle, 'rd2'),
-                civicLayout: castleCourt ? { kind: 'castleCourt', turns: courtTurns } : undefined,
-                enableMediumCityCompounds: !isPureMobeiMed && !castleCourt && !isMunanStyle(buildingStyle),
-                munanCompounds: isMunanStyle(buildingStyle),
-                auxBuildings: castleCourt ? courtAux : undefined,
-            }, buildingStyle);
-    }
+    if (native) return siegePlanStackHtml(baseSize, cityId, style, rnd, native, isFortified, factionId, region, buildingStyle);
 
     // 🔴 [2026-10-11 主人定] 中城城内只留一层：用与建筑独立地基完全相同显示比例的无缝原图 rd2.png 铺满城墙圈（S=6, AX=12），四周边缘柔和渐变
     // 🔴 [2026-10-18 主人定] 漠北城内地基＝草地 gr7。
@@ -1770,7 +1239,7 @@ function buildDeMediumCityStackHtml(baseSize: number, cityId: string, style: str
     slots.forEach((slot, i) => {
         if (!slot.isCenter) medRingIndices.push(i);
     });
-    const medLandmark = (!native && !isMobeiStyle(buildingStyle) && buildingStyle !== 'XIANBEI')
+    const medLandmark = (!isMobeiStyle(buildingStyle) && buildingStyle !== 'XIANBEI')
         ? pickCityCulturalLandmark(cityId, buildingStyle)
         : null;
     const medLandmarkSlotIdx = (medLandmark && medRingIndices.length > 0)
@@ -1788,9 +1257,8 @@ function buildDeMediumCityStackHtml(baseSize: number, cityId: string, style: str
         } else {
             const rawB = centerCastle ? pool[otherIdx++] : pool[i];
             const b = (i === medLandmarkSlotIdx && medLandmark) ? medLandmark : rawB;
-            // 🔴 [2026-10-11 战术侧 1.0] 传了原生尺寸表就按 DE 原生像素画，否则沿用统一 0.32
             const bSrc = cityBuildingSrc(style, b, 'AGE3');
-            const bW = nativeW(native, b, 'AGE3') ?? strategicCityBldgWidthFromSrc(bSrc, baseSize * (isYurtItem(b) ? MONGOL_YURT_SCALE : 0.32) * AUTO);
+            const bW = strategicCityBldgWidthFromSrc(bSrc, baseSize * (isYurtItem(b) ? MONGOL_YURT_SCALE : 0.32) * AUTO);
             const zIndex = Math.round(500 + slot.y);
             const bFlip = cityBuildingFlip(cityId, `bldg_${i}_${b}`); // 独立随机镜像
 
@@ -1802,8 +1270,8 @@ function buildDeMediumCityStackHtml(baseSize: number, cityId: string, style: str
 
     // 城墙绕城一圈（S=6；城门与城墙自然咬合；随机三种之一：样式一普通双门 / 样式二普通四门 / 样式三加固双塔四门）
     const wallPieces = isFortified
-        ? computeFortifiedWallAndGate(baseSize, native ? 11 : 6, !!native)
-        : computePalisadeWallAndGate(baseSize, native ? 11 : 6, isFourGates, !!native);
+        ? computeFortifiedWallAndGate(baseSize, 6)
+        : computePalisadeWallAndGate(baseSize, 6, isFourGates);
     if (!isFourGates && rnd() < 0.5) {
         for (const w of wallPieces) { w.x = -w.x; w.flipX = !w.flipX; }
     }
@@ -1813,7 +1281,7 @@ function buildDeMediumCityStackHtml(baseSize: number, cityId: string, style: str
     wallPieces.forEach((w) => {
         const anchor = wallAnchors[w.type];
         const zIndex = Math.round(500 + w.y);
-        const pieceW = spriteNativeW(native, anchor.path) ?? (baseSize * anchor.widthFactor * (isFortified ? AUTO : 1.0));
+        const pieceW = baseSize * anchor.widthFactor * (isFortified ? AUTO : 1.0);
         const pctX = w.flipX ? (100 - anchor.pctX) : anchor.pctX;
         const flip = w.flipX ? ' scaleX(-1)' : '';
         parts.push(
@@ -1826,7 +1294,8 @@ function buildDeMediumCityStackHtml(baseSize: number, cityId: string, style: str
 
 // 大城帝国时代建筑渲染（2026-09-08 主人定：9 建筑按 3*3 网格排列，位置完全随机，独立随机镜像，尺寸统一 0.32；底层广场地基彻底覆盖城北角楼与全城）
 function buildDeBigCityStackHtml(baseSize: number, cityId: string, style: string, centerCastle = false, factionId?: string, region?: string, buildingStyle?: string, native?: CityNativeSizes): string {
-    if (style === 'YURT') return buildYurtCampHtml(baseSize, cityId, true, centerCastle, factionId, region, native); // 2026-09-03 主人定：草原大城围栅栏
+    if (native) return siegePlanStackHtml(baseSize, cityId, style, cityRnd(cityId), native, true, factionId, region, buildingStyle, 'big_city');
+    if (style === 'YURT') return buildYurtCampHtml(baseSize, cityId, true, centerCastle, factionId, region); // 2026-09-03 主人定：草原大城围栅栏
     const rnd = cityRnd(cityId);   // 🔴 [2026-10-13] 每局一次 + 局内固定（见 cityRnd 注释）
 
     // 🔴 [2026-10-18 主人定] 漠北（MONGOL）大城＝9 栋全是蒙古包（城心也是包）；
@@ -1857,111 +1326,6 @@ function buildDeBigCityStackHtml(baseSize: number, cityId: string, style: string
             const j = Math.floor(rnd() * (i + 1));
             [pool[i], pool[j]] = [pool[j], pool[i]];
         }
-    }
-
-    // 🔴 [2026-10-12 主人令「DE 的建筑按格子摆放，先改大城」] 战术侧（传了原生尺寸表）走**按格摆放**的版本（buildDeCityGridHtml）；
-    //    战略地图（native 缺省）继续走下面原来的写法，一个像素不动。
-    // 🔴 [2026-10-12 主人「大城可以添加所有建筑……一样一种」] 战术侧大城：建筑池 12 种**一样一栋**（另加城心城堡＝13 栋）；
-    //    战略地图仍是上面的 9 栋（主人「总体不能超过 9 个」那条只管战略，不动）。16 种风格 12 种素材均齐（已逐一核对）。
-    if (native) {
-        // 大城 9 组合街坊布局（2026-11-04 主人定）：
-        // 1. 中心城堡（4×4）单独放；
-        // 2. 周圈 8 个组合位：必含 城镇中心（4×4 单独）、市场（4×4 单独）、大学（4×4 单独）、磨坊（2×2，配 3 个房屋组成「1磨坊+3房屋」组合），
-        //    其余 4 个组合位从 3×2 建筑（兵营/靶场/马厩/铁匠铺，各配 +1 房屋）与 3×3 建筑（修道院/攻城武器厂，单独放）中随机抽取；
-        // 3. 组合内每栋建筑之间至少留 1 格空地，9 个组合之间至少留 1~2 格空地。
-        let ringEight: Array<[string, string]>;
-        if (isMobeiStyle(buildingStyle)) {
-            ringEight = pool.map(([b]): [string, string] => [b, 'AGE3']).slice(0, 9);
-        } else {
-            const mustFour: Array<[string, string]> = [
-                ['TOWN_CENTER', 'AGE4'],
-                ['MARKET', 'AGE4'],
-                ['UNIVERSITY', 'AGE4'],
-                ['MILL', 'AGE3'],
-            ];
-            const mustKeys = new Set(mustFour.map(([b]) => b));
-            const restCandidates: Array<[string, string]> = DE_IMPERIAL_CITY_POOL
-                .filter(([b]) => !mustKeys.has(b) && b !== 'HOUSE');
-            if (isMunanStyle(buildingStyle)) {
-                for (const y of MONGOL_CITY_YURTS) restCandidates.push([y, 'AGE3']);
-            }
-            for (let i = restCandidates.length - 1; i > 0; i--) {
-                const j = Math.floor(rnd() * (i + 1));
-                [restCandidates[i], restCandidates[j]] = [restCandidates[j], restCandidates[i]];
-            }
-            const firstYurt = restCandidates.find(([b]) => isYurtItem(b));
-            ringEight = isMunanStyle(buildingStyle) && firstYurt
-                ? [...mustFour, ['HOUSE', 'AGE3'], firstYurt, ...restCandidates.filter((entry) => entry !== firstYurt).slice(0, 2)]
-                : [...mustFour, ...restCandidates.slice(0, 4)];
-            for (let i = ringEight.length - 1; i > 0; i--) {
-                const j = Math.floor(rnd() * (i + 1));
-                [ringEight[i], ringEight[j]] = [ringEight[j], ringEight[i]];
-            }
-            // 确保磨坊组合位于前 6 个槽位内（即使该城有 1~2 座特殊建筑奇观占槽，1磨坊+3房屋组合也必定登场）
-            const millIdx = ringEight.findIndex(([b]) => b === 'MILL');
-            if (millIdx >= 6) {
-                const swapIdx = Math.floor(rnd() * 6);
-                [ringEight[millIdx], ringEight[swapIdx]] = [ringEight[swapIdx], ringEight[millIdx]];
-            }
-        }
-        const BIG_PITCH = 4 + 3;
-        const bigRingPos: ReadonlyArray<readonly [number, number]> = [[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]];
-        const bigSlotCenters = [{ ci: 0.5, cj: 0.5, isCenter: true },
-            ...bigRingPos.map(([bi, bj]) => ({ ci: 0.5 + bi * BIG_PITCH, cj: 0.5 + bj * BIG_PITCH, isCenter: false }))];
-        const civicBuildings = ['MILL', 'TOWN_CENTER', 'MARKET'];
-        const avenueEntries = ringEight.map(([b, age]) => ({ b, age }));
-        const avenuePool = [
-            ...civicBuildings.flatMap((kind) => avenueEntries.filter(({ b }) => b === kind)),
-            ...avenueEntries.filter(({ b }) => !civicBuildings.includes(b)),
-        ];
-        const avenueCastle = centerCastle ? resolveCastleAsset(style, factionId, region, cityId, buildingStyle) : null;
-        const imperialAvenue = centerCastle && !isMunanStyle(buildingStyle)
-            && avenueCastle && DE_BUILDING_FOOTPRINT[avenueCastle]?.every((side) => side <= 4)
-            && DE_BUILDING_FOOTPRINT[cityBuildingSrc(style, 'HOUSE', 'AGE3').split('/')[2]]?.every((side) => side === 2)
-            && avenuePool.length === 8
-            && avenuePool.every(({ b, age }) => DE_BUILDING_FOOTPRINT[cityBuildingSrc(style, b, age).split('/')[2]]?.every((side) => side <= 4))
-            && Math.random() < 0.5;
-        const avenueTurns = imperialAvenue ? Math.floor(Math.random() * 4) : 0;
-
-        // 墙内留一格巡墙道。每个 9×9 街坊分成四块 4×4 地，地块中间留一格巷道。
-        // 坐标是各地块起始格，城堡、磨坊、城镇中心和市场分布在不同街坊。
-        const avenueSlots = [
-            [-9, -9], [-9, 7], [7, 7], [2, -9],
-            [-4, -9], [-9, 2], [7, -9], [7, -4], [7, 2],
-        ];
-        const avenueAux: Array<{ b: string; age: string; ci: number; cj: number }> = [];
-        if (imperialAvenue) {
-            const workPlots = [[-9, -4], [-4, 7], [2, 7]];
-            const extraWork = DE_IMPERIAL_CITY_POOL.filter(([b, age]) =>
-                !avenuePool.some((entry) => entry.b === b) && b !== 'HOUSE'
-                && DE_BUILDING_FOOTPRINT[cityBuildingSrc(style, b, age).split('/')[2]]?.every((side) => side <= 4));
-            extraWork.slice(0, workPlots.length).forEach(([b, age], index) => {
-                const [i, j] = workPlots[index];
-                avenueAux.push({ b, age, ...turnCityGridPoint(i + 1.5, j + 1.5, avenueTurns) });
-            });
-            const housingPlots = [[-4, -4], [-4, 2], [2, -4], [2, 2]];
-            for (const [i, j] of housingPlots.concat(workPlots.slice(extraWork.length))) {
-                for (const di of [0, 2]) for (const dj of [0, 2]) {
-                    const ci = i + di + 0.5, cj = j + dj + 0.5;
-                    // 靠近路口的四个角让给广场，住宅沿街组合。
-                    if (ci >= -2 && ci <= 3 && cj >= -2 && cj <= 3) continue;
-                    avenueAux.push({ b: 'HOUSE', age: 'AGE3', ...turnCityGridPoint(ci, cj, avenueTurns) });
-                }
-            }
-        }
-        return buildDeCityGridHtml(baseSize, cityId, style, centerCastle, factionId, region,
-            imperialAvenue ? avenuePool.map(({ b, age }) => [b, age]) : ringEight, native, {
-            seg: 9, near: 3.5, far: 9, corner: true, gateEdges: [true, true, true, true],
-            slotCenters: imperialAvenue
-                ? avenueSlots.map(([i, j], index) => ({ ...turnCityGridPoint(i + 1.5, j + 1.5, avenueTurns), isCenter: index === 0 }))
-                : bigSlotCenters,
-            wallAnchors: DE_FORTIFIED_ANCHORS_BY_STYLE[style] || DE_FORTIFIED_ANCHORS_BY_STYLE['ASIA'],
-            groundTile: cityGroundTile(buildingStyle, 'rd1'),
-            civicLayout: imperialAvenue ? { kind: 'imperialAvenue', turns: avenueTurns } : undefined,
-            enableBigCityCompounds: !isMobeiStyle(buildingStyle) && !imperialAvenue && !isMunanStyle(buildingStyle),
-            munanCompounds: isMunanStyle(buildingStyle),
-            auxBuildings: imperialAvenue ? avenueAux : undefined,
-        }, buildingStyle);
     }
 
     // 容器尺寸（比中城更大，容纳更宽的布局与石城墙）
@@ -2012,9 +1376,8 @@ function buildDeBigCityStackHtml(baseSize: number, cityId: string, style: string
             );
         } else {
             const [b, age] = (centerCastle ? pool[otherIdx++] : pool[i]) as [string, 'AGE2' | 'AGE3'];
-            // 🔴 [2026-10-11 战术侧 1.0] 传了原生尺寸表就按 DE 原生像素画，否则沿用统一 0.32
             const bSrc = cityBuildingSrc(style, b, age);
-            const bW = nativeW(native, b, age) ?? strategicCityBldgWidthFromSrc(bSrc, baseSize * 0.32 * AUTO);
+            const bW = strategicCityBldgWidthFromSrc(bSrc, baseSize * 0.32 * AUTO);
             const zIndex = Math.round(500 + slot.y);
             const bFlip = cityBuildingFlip(cityId, `medium_ring_${i}_${b}`); // 独立随机镜像
 
@@ -2025,7 +1388,7 @@ function buildDeBigCityStackHtml(baseSize: number, cityId: string, style: string
     });
 
     // 加固城墙绕城一圈（S=7，比中城 6 更外扩；大城用加固垛墙体系与两翼双角楼门楼体系）
-    const wallPieces = computeFortifiedWallAndGate(baseSize, native ? 13 : 7, !!native);
+    const wallPieces = computeFortifiedWallAndGate(baseSize, 7);
     if (rnd() < 0.5) {
         for (const w of wallPieces) { w.x = -w.x; w.flipX = !w.flipX; }
     }
@@ -2033,7 +1396,7 @@ function buildDeBigCityStackHtml(baseSize: number, cityId: string, style: string
     wallPieces.forEach((w) => {
         const anchor = fortifiedAnchors[w.type];
         const zIndex = Math.round(500 + w.y);
-        const pieceW = spriteNativeW(native, anchor.path) ?? (baseSize * anchor.widthFactor * AUTO);
+        const pieceW = baseSize * anchor.widthFactor * AUTO;
         const pctX = w.flipX ? (100 - anchor.pctX) : anchor.pctX;
         const flip = w.flipX ? ' scaleX(-1)' : '';
         parts.push(
@@ -2047,16 +1410,6 @@ function buildDeBigCityStackHtml(baseSize: number, cityId: string, style: string
 
 /** DE 一格（等轴）：地面格子 96×48；建筑占地按整数格、墙段逐格沿格线走。与 Scene13GroundLayerGL 的 TAC_TILE_W/H 同值（本文件不依赖 UI 层，故此处另写，两边必须同改）。 */
 const DE_ISO_TILE_W = 96, DE_ISO_TILE_H = 48;
-
-/** 每转一档，格坐标绕四门围合的城心 (0.5, 0.5) 转四分之一圈。 */
-function turnCityGridPoint(ci: number, cj: number, turns: number): { ci: number; cj: number } {
-    switch (turns) {
-        case 1: return { ci: 1 - cj, cj: ci };
-        case 2: return { ci: 1 - ci, cj: 1 - cj };
-        case 3: return { ci: cj, cj: 1 - ci };
-        default: return { ci, cj };
-    }
-}
 
 /** DE 建筑占地（格，边长）。数据来自本机 DE 的 empires2_x2_p1.dat 里建筑的 collision_size（半边长，格）×2：
  *  城镇中心/市场/大学/攻城武器厂/城堡 2.0→4×4；兵营/靶场/马厩/铁匠铺/修道院 1.5→3×3；房屋/磨坊 1.0→2×2；箭塔 0.5→1×1。
@@ -2073,68 +1426,45 @@ function deBuildingFootprint(b: string): number {
 }
 
 /**
- * 🔴 [2026-10-12 主人令「DE 的建筑是按格子摆放的，先改大城，改动大也得改」] 大城（**战术侧专用**）：建筑按 DE 格摆放。
+ * 战术攻城战、晋级赛的城池：建筑、城墙全按 DE 格摆放。
  *   · 格坐标 (i, j)：x = (i − j)·48，y = (i + j)·24（等轴，一格 96×48）；格心在整数点；
- *     占地 s×s 的建筑中心 = 左上格 + (s−1)/2，所以 4×4 的中心在半整数点；
- *   · 3×3 个位，位距 5 格（≥ 最大占地 4 + 1 格路）；每栋按自身占地吸附到整格（不重叠由位距保证）；
- *   · 建筑用素材**锚点**（DE 里锚点 = 占地中心）对位，不再用画框中心；
- *   · 城墙按格逐件（cityWallShared.buildFortifiedRingOnGrid）：每边 角楼＋墙 11＋城门 4＋墙 11＋角楼，全在格心上；
- *   · 地面按墙圈菱形铺。
+ *   · 建筑按 DE 实际占地吸附到整格，用素材锚点（占地中心）对位；位置由布局表给（siegeCityPlans 等），本函数不再挪动；
+ *   · 城墙按格逐件：每边 角楼＋墙＋城门 4 格＋墙＋角楼，全在格心上。
  */
-/** 战术侧「按格摆放」城池的城型参数（每个数都要先逐格核对：不重叠、不压大道、两栋间 ≥ 1 格、离墙 ≥ 2 格） */
+/** 战术侧「按格摆放」城池的城型参数 */
 interface CityGridSpec {
-    /** 每段墙格数（角到角 = 2·seg + 5）；不传 segJ 时四边等长＝方形（大城/中城/小城/城寨照旧） */
+    /** 每段墙格数（角到角 = 2·seg + 5） */
     seg: number;
-    /** 🔴 [2026-10-20 主人令「东方险要改矩形」] j 向（屏幕 ↗）每段墙格数；传了就成矩形（只给险要矩形形制用） */
-    segJ?: number;
-    /** 个位中心离圈心的近 / 远距离（格） */
-    near: number;
-    far: number;
-    /** 每象限是否再放外角一栋（大城 13 栋用） */
-    corner: boolean;
     /** 四条边是否开门：[左上, 右上, 右下, 左下] */
     gateEdges: readonly boolean[];
     /** 墙段 / 角楼 / 城门素材表（加固墙或普通石墙） */
     wallAnchors: Record<string, { pctX: number; pctY: number; widthFactor: number; path: string }>;
     /** 城内地面贴图 */
     groundTile: string;
-    /** 临街市镇市场前坪随街坊换位所用的格轴反射。 */
-    streetMarket?: { mirrorI: boolean; mirrorJ: boolean };
-    /** 小城方阵的磨坊和民居各配一栋相邻民居。 */
-    pairSmallBuildings?: boolean;
-    /** 漠南城池的蒙古包、民居在各自的 4×4 格位内成组。 */
-    munanCompounds?: boolean;
-    /** 新式中城广场、大城大道的铺地与朝向。 */
-    civicLayout?: { kind: 'castleCourt' | 'imperialAvenue'; turns: number };
-    /** 🔴 [2026-10-12 主人「小城的建筑摆放还是不对」] 显式个位表（与**取建筑顺序**一一对应，第 1 个是中心位）。
-     *  不传＝按 near / far / corner 合成（大城、中城照旧、一个像素不动）。小城用 `packSmallCitySlots` 的固定骨架。 */
-    slotCenters?: ReadonlyArray<{ ci: number; cj: number; isCenter: boolean }>;
-    /** 🔴 [2026-10-12 主人令「城寨每段 6」] 城寨的建筑名本身就是完整素材目录名（HUT_A、DARK_HOUSE_AGE1…），不再拼「风格_名_时代」；宽度取 native.spriteW[目录名] */
+    /** 个位表，与取建筑顺序一一对应，第 1 个是中心位 */
+    slotCenters: ReadonlyArray<{ ci: number; cj: number; isCenter: boolean }>;
+    /** 城寨的建筑名本身就是完整素材目录名（HUT_A、DARK_HOUSE_AGE1…），不再拼「风格_名_时代」；宽度取 native.spriteW[目录名] */
     rawDirNames?: boolean;
-    /** 🔴 [2026-10-12 主人令「险要外围再套一圈普通石墙」] 外圈墙：同心、门开在四个顶点（见 buildCornerGateRingOnGrid）；不传＝只有一圈 */
-    outer?: { seg: number; segJ?: number; wallAnchors: Record<string, { pctX: number; pctY: number; widthFactor: number; path: string }> };
-    /** 最外围第三圈木栅栏（晋级赛三层阶梯要塞用）：同心、四边中点开门，与中圈 8 门错开 */
-    outerPalisade?: { seg: number; segJ?: number; gateEdges?: readonly boolean[]; wallAnchors: Record<string, { pctX: number; pctY: number; widthFactor: number; path: string }> };
-    /** 🔴 [2026-10-12 主人令「漠北蒙古的 PASS 添加和其他文化同样的设计」] 城内建筑取素材用的风格名（不传＝用 style）。毡帐系没有 `YURT_TOWER_AGE3`，箭塔借亚洲木塔：传 'ASIA'。 */
+    /** 险要中圈石墙：同心，每边两门、共八门（buildCornerGateRectRingOnGrid） */
+    outer?: { seg: number; wallAnchors: Record<string, { pctX: number; pctY: number; widthFactor: number; path: string }> };
+    /** 险要外圈木栅：同心、四边中点开门，与中圈八门错开 */
+    outerPalisade?: { seg: number; gateEdges?: readonly boolean[]; wallAnchors: Record<string, { pctX: number; pctY: number; widthFactor: number; path: string }> };
+    /** 城内建筑取素材用的风格名（不传＝用 style）。毡帐系没有 `YURT_TOWER_AGE3`，箭塔借亚洲木塔：传 'ASIA'。 */
     buildingStyle?: string;
     /** 不铺城内整片地面（游牧毡帐直接立在草地上，无地基） */
     noGround?: boolean;
-    /** 战术侧城内附属点缀建筑（四角防御塔、大城街坊民居；带 data-aux="1" 不占守军 9 个出兵槽位） */
+    /** 其余建筑（带 data-aux="1"，不占守军出兵槽位） */
     auxBuildings?: ReadonlyArray<{ b: string; age: string; ci: number; cj: number; decorOnly?: boolean }>;
     /** 出兵口建筑也已逐格排好：按 DE 实际占地落位（siegeCityPlans） */
     plannedSlots?: boolean;
-    /** 内城 / 内寨：四边正中开门；a、bb＝圈心相对外圈圈心的偏移（格） */
-    innerRing?: { seg: number; a: number; bb: number };
+    /** 内城 / 内寨：四边或指定边开门；a、bb＝圈心相对外圈圈心的偏移（格，必须为整数） */
+    innerRings?: ReadonlyArray<{ seg: number; segJ?: number; a: number; bb: number; wallAnchors?: CityGridSpec['wallAnchors'] }>;
     /** 摆设（拒马、牲口圈、大车……），写进根节点，由战术侧自己画 */
     props?: ReadonlyArray<PlanProp>;
+    /** 城里的空地（格），交给战术补树、堆货 */
+    spots?: SiegeCityPlan['spots'];
     /** 街道、广场、菜园的地面 */
     paths?: SiegeCityPlan['paths'];
-    /** 附属建筑的格位已逐格排好：按 DE 实际占地落位，允许挨着，不再查间距 */
-    plannedAux?: boolean;
-    /** 大城 9 组合街坊模式（1磨坊+3房屋组合、3×2建筑+1房屋组合、3×3及4×4以上单独放，组合内外均留 ≥1 格空地） */
-    enableBigCityCompounds?: boolean;
-    /** 中城 9 组合街坊模式（只保留 1磨坊+3房屋 5×5 组合，其余 3×2/3×3/4×4 一律单独放，组合内外均留 ≥1 格空地） */
-    enableMediumCityCompounds?: boolean;
 }
 
 function buildDeCityGridHtml(
@@ -2145,13 +1475,12 @@ function buildDeCityGridHtml(
     const hx = TW / 2, hy = TH / 2;
     // 墙圈按格逐件生成：每边 = 角楼 + 墙 seg 格 + 城门 4 格 + 墙 seg 格 + 角楼 ⇒ 角到角 2·seg + 5 步
     // （主人 2026-10-12「先计算下……每段多少个城墙」；不开门的边整边是墙）
-    // 🔴 [2026-10-20 主人令「东方险要改矩形」] 一律走**矩形泛化版**：segJ 缺省＝seg（方形输出与旧 `buildFortifiedRingOnGrid` 逐件一致）。
-    const ring = buildFortifiedRectRingOnGrid(g.seg, g.segJ ?? g.seg, TW, TH, g.gateEdges);
+    const ring = buildFortifiedRectRingOnGrid(g.seg, g.seg, TW, TH, g.gateEdges);
     const outerRing = g.outer
-        ? buildCornerGateRectRingOnGrid(g.outer.seg, g.outer.segJ ?? g.outer.seg, TW, TH)
+        ? buildCornerGateRectRingOnGrid(g.outer.seg, g.outer.seg, TW, TH)
         : null;
     const palisadeRing = g.outerPalisade
-        ? buildFortifiedRectRingOnGrid(g.outerPalisade.seg, g.outerPalisade.segJ ?? g.outerPalisade.seg, TW, TH, g.outerPalisade.gateEdges ?? [true, true, true, true])
+        ? buildFortifiedRectRingOnGrid(g.outerPalisade.seg, g.outerPalisade.seg, TW, TH, g.outerPalisade.gateEdges ?? [true, true, true, true])
         : null;
     const frame = palisadeRing ?? outerRing ?? ring;                            // 地面与容器跟最外一圈走
     // 墙圈外接框（相对容器中心 at(0,0)）：圈心恒在屏幕 (0, +TH/2)（i/j 圈心都落在 0.5），
@@ -2191,94 +1520,20 @@ function buildDeCityGridHtml(
         innerCorners,
         TW * 0.5, 0.93, 10,
     ));
-    if (g.streetMarket) {
-        // 十字街占 0、1 两列格心；前坪向市场拓宽一格，跟随市场换位。
-        const { mirrorI, mirrorJ } = g.streetMarket;
-        const iMax = ring.ai + ring.Li, jMax = ring.aj + ring.Lj;
-        const streets: Array<[number, number]> = [
-            [ring.ai, -0.5], [-0.5, -0.5], [-0.5, ring.aj], [1.5, ring.aj],
-            [1.5, -0.5], [iMax, -0.5], [iMax, 1.5], [5.5, 1.5], [5.5, 2.5],
-            [1.5, 2.5], [1.5, jMax], [-0.5, jMax], [-0.5, 1.5], [ring.ai, 1.5],
-        ];
-        parts.push(featheredPolygonGroundDiv(W, H, '/SUCAI_TERRAIN/sr2_plaza.png', TW * 2,
-            streets.map(([i, j]) => ringCorner(mirrorI ? 1 - i : i, mirrorJ ? 1 - j : j)), TW * 0.1, 1, 11));
-    }
-    if (g.civicLayout) {
-        const { kind, turns } = g.civicLayout;
-        const iMax = ring.ai + ring.Li, jMax = ring.aj + ring.Lj;
-        const bigCity = kind === 'imperialAvenue';
-        // 两格宽的十字街直连四门，中城广场宽四格，大城宽六格。
-        const lo = bigCity ? -2.5 : -1.5, hi = 1 - lo;
-        const streets: Array<[number, number]> = [
-            [ring.ai, -0.5], [lo, -0.5], [lo, lo], [-0.5, lo],
-            [-0.5, ring.aj], [1.5, ring.aj], [1.5, lo], [hi, lo], [hi, -0.5],
-            [iMax, -0.5], [iMax, 1.5], [hi, 1.5], [hi, hi], [1.5, hi],
-            [1.5, jMax], [-0.5, jMax], [-0.5, hi], [lo, hi], [lo, 1.5], [ring.ai, 1.5],
-        ];
-        const paving = bigCity ? 'rd1_plaza' : 'rd2_plaza';
-        parts.push(featheredPolygonGroundDiv(W, H, `/SUCAI_TERRAIN/${paving}.png`, TW * 2,
-            streets.map(([i, j]) => {
-                const { ci, cj } = turnCityGridPoint(i, j, turns);
-                return ringCorner(ci, cj);
-            }), TW * 0.1, 1, 11));
-    }
-
-    // 🔴 [2026-10-12 主人选「铺开成街区」] 个位按街区摆：
-    //    · 两条 2 格宽大道从四门直通城心成十字：i ∈ {0,1}、j ∈ {0,1}（门心在 0.5，正对大道）；
-    //    · 默认方阵的城堡（4×4）坐 (0.5, 0.5)，临街市镇通过显式格位将城堡移到侧边街坊；
-    //    · 其余每个象限 2 栋（大道两侧各一）或 3 栋（+ 外角一，g.corner），个位中心 = 0.5 ± (near, far)、± (far, near)[、± (far, far)]。
-    //    near / far 由调用方按墙圈大小逐格核对后给定（见 CityGridSpec 各城型取值处）。
-    const NEAR = g.near, FAR = g.far, MID = 0.5;
-    //    · 小城（g.slotCenters）例外：个位由 packSmallCitySlots 给定（第 1 个是中心位），
-    //      这里**不再**按屏幕 y 重排 —— 表序就是「取建筑的顺序」。
-    const slots: Array<{ ci: number; cj: number; isCenter: boolean; y: number }> = g.slotCenters
-        ? g.slotCenters.map((s) => ({ ci: s.ci, cj: s.cj, isCenter: s.isCenter, y: 0 }))
-        : [{ ci: MID, cj: MID, isCenter: true, y: 0 }];
-    if (!g.slotCenters) {
-        for (const si of [-1, 1]) for (const sj of [-1, 1]) {
-            slots.push({ ci: MID + si * NEAR, cj: MID + sj * FAR, isCenter: false, y: 0 });
-            slots.push({ ci: MID + si * FAR, cj: MID + sj * NEAR, isCenter: false, y: 0 });
-            if (g.corner) slots.push({ ci: MID + si * FAR, cj: MID + sj * FAR, isCenter: false, y: 0 });
-        }
-    }
-    for (const sl of slots) sl.y = (sl.ci + sl.cj) * TH / 2;
-    if (!g.slotCenters) slots.sort((a, b) => a.y - b.y);   // 按屏幕 y 升序取建筑（与战略版同一取法）
-
-    /** 已落位建筑的网格包围盒（用于强制执行建筑之间的最小间距，严禁挨着） */
-    const placedBldBoxes: Array<{ i0: number; i1: number; j0: number; j1: number; ti: number; tj: number; dir: string; houseMayTouch: boolean; compound?: number }> = [];
     // 城大到四十多格时最北一排的纵坐标低于 -1000，层级整体垫高，免得压到地面底下
     const zBase = g.plannedSlots ? 1200 : 500;
     // 格坐标直接进 SVG：横 (a−b)·48、纵 (a+b)·24
     (g.paths ?? []).forEach((p, k) => parts.push(buildFeatheredGroundDiv(W, H, `/SUCAI_TERRAIN/${p.tile}.png`, TW * 4,
         `<g transform="matrix(${hx} ${hy} ${-hx} ${hy} ${W / 2} ${H / 2 + hy})"><clipPath id="c"><rect x="${-g.seg - 2.5}" y="${-g.seg - 2.5}" width="${g.seg * 2 + 5}" height="${g.seg * 2 + 5}"/></clipPath><g clip-path="url(#c)">${p.svg}</g></g>`, 9, 12 + k)));
-    const MIN_BLD_CELL_GAP = 1; // 任意两栋建筑占地边缘之间至少留出 1 整格空地（即 | edgeA - edgeB | >= 2）
 
     /** 放一栋：给素材目录名 + 占地 s + 位中心 (ci,cj) + 是否镜像 */
-    const placeBuilding = (dir: string, src: string, boxW: number, s: number, ci: number, cj: number, flip: boolean, isAux = false, compound?: number, decorOnly = compound !== undefined): void => {
+    const placeBuilding = (dir: string, src: string, boxW: number, s: number, ci: number, cj: number, flip: boolean, isAux = false, decorOnly = false): void => {
         const effS = Math.max(s, /TOWER/.test(dir) ? 2 : s);
-        const footprint = g.plannedSlots || g.streetMarket || g.civicLayout || compound !== undefined || (isAux && g.plannedAux) ? DE_BUILDING_FOOTPRINT[dir] : undefined;
+        const footprint = g.plannedSlots || isAux ? DE_BUILDING_FOOTPRINT[dir] : undefined;
         const [sizeI, sizeJ] = footprint ?? [effS, effS];
         const halfI = (sizeI - 1) / 2, halfJ = (sizeJ - 1) / 2;
         const i0 = Math.round(ci - halfI), j0 = Math.round(cj - halfJ);
-        const i1 = i0 + sizeI - 1, j1 = j0 + sizeJ - 1;
         const ti = i0 + halfI, tj = j0 + halfJ;
-        const houseMayTouch = ((g.streetMarket || g.pairSmallBuildings) && dir.endsWith('_HOUSE_AGE2'))
-            || (!!g.civicLayout && dir.endsWith('_HOUSE_AGE3'));
-        if (isAux && !g.plannedAux) {
-            for (const b of placedBldBoxes) {
-                const sharesCompound = compound !== undefined && compound === b.compound;
-                const gap = sharesCompound || houseMayTouch && b.houseMayTouch ? 0 : MIN_BLD_CELL_GAP;
-                const exact = g.pairSmallBuildings && houseMayTouch ? DE_BUILDING_FOOTPRINT[b.dir] : undefined;
-                const otherHalfI = exact ? (exact[0] - 1) / 2 : (b.i1 - b.i0) / 2;
-                const otherHalfJ = exact ? (exact[1] - 1) / 2 : (b.j1 - b.j0) / 2;
-                const iTouch = i0 <= b.ti + otherHalfI + gap && b.ti - otherHalfI <= i1 + gap;
-                const jTouch = j0 <= b.tj + otherHalfJ + gap && b.tj - otherHalfJ <= j1 + gap;
-                if (iTouch && jTouch) {
-                    return; // 保留栋间净空，成排民居只允许共边。
-                }
-            }
-        }
-        placedBldBoxes.push({ i0, i1, j0, j1, ti, tj, dir, houseMayTouch, compound });
         const px = (ti - tj) * TW / 2, py = (ti + tj) * TH / 2;
         const anc = DE_SPRITE_ANCHOR[dir];
         const bh = anc ? anc[2] : boxW * 0.85;
@@ -2295,10 +1550,7 @@ function buildDeCityGridHtml(
     const castleDirForCenter = centerCastle ? resolveCastleAsset(style, factionId, region, cityId, buildingStyle) : null;
 
     let otherIdx = 0;
-    const compoundAuxList: Array<{ b: string; age: string; ci: number; cj: number; compound?: number }> = [];
-    const munanYurts = g.munanCompounds ? MONGOL_CITY_YURTS.filter((dir) => DE_BUILDING_FOOTPRINT[dir]?.every((side) => side === 2)) : [];
-    slots.forEach((slot, i) => {
-        const compRnd = deMulberry32(deHashString(`${cityId}|comp|${_citySessionSeed ?? 0}|${i}`));
+    g.slotCenters.forEach((slot, i) => {
         if (centerCastle && slot.isCenter && castleDirForCenter) {
             const cW = native.castleW ?? (baseSize * 0.54);   // 🔴 [2026-10-12 主人令「全世界统一」] 兜底 0.48 → 0.54（战术按格摆放；通常走 native.castleW 素材原生宽）
             const cFlip = cityBuildingFlip(cityId, 'center_castle');
@@ -2310,173 +1562,22 @@ function buildDeCityGridHtml(
             const bStyle = g.buildingStyle ?? style;
             const src = g.rawDirNames ? `/SUCAI_BUILDING/${b}/preview.png` : cityBuildingSrc(bStyle, b, age);
             const dir = dirOf(src);
-            const bW = (g.rawDirNames ? native.spriteW?.[b] : (nativeW(native, b, age) ?? DE_SPRITE_BOX_W[dir])) ?? (baseSize * 0.32 * AUTO);
+            const bW = (g.rawDirNames ? (native.spriteW?.[b] ?? DE_SPRITE_BOX_W[dir]) : (nativeW(native, b, age) ?? DE_SPRITE_BOX_W[dir])) ?? (baseSize * 0.32 * AUTO);
             const bFlip = cityBuildingFlip(cityId, `big_ring_${i}_${b}`);
-            const fp = deBuildingFootprint(b);
-            if (g.munanCompounds && (b.startsWith('YURT_') || b === 'HOUSE' || b === 'DARK_HOUSE_AGE1')) {
-                const yurt = b.startsWith('YURT_');
-                const count = yurt ? 3 + Math.floor(Math.random() * 2) : 1 + Math.floor(Math.random() * 4);
-                const corners = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
-                for (let k = corners.length - 1; k > 0; k--) {
-                    const target = Math.floor(Math.random() * (k + 1));
-                    [corners[k], corners[target]] = [corners[target], corners[k]];
-                }
-                for (let k = 0; k < count; k++) {
-                    const [di, dj] = corners[k];
-                    const member = yurt ? munanYurts[Math.floor(Math.random() * munanYurts.length)] : b;
-                    const ci = slot.ci + di, cj = slot.cj + dj;
-                    if (k > 0) {
-                        compoundAuxList.push({ b: member, age, ci, cj, compound: i });
-                    } else {
-                        const memberSrc = g.rawDirNames ? `/SUCAI_BUILDING/${member}/preview.png` : cityBuildingSrc(bStyle, member, age);
-                        const memberDir = dirOf(memberSrc);
-                        const memberWidth = nativeW(native, member, age) ?? DE_SPRITE_BOX_W[memberDir] ?? bW;
-                        placeBuilding(memberDir, memberSrc, memberWidth, 2, ci, cj, bFlip, false, i);
-                    }
-                }
-            } else if (g.enableBigCityCompounds && !slot.isCenter) {
-                const bi = Math.sign(Math.round(slot.ci - 0.5));
-                const bj = Math.sign(Math.round(slot.cj - 0.5));
-                if (b === 'MILL' || b === 'HOUSE') {
-                    // 组合 A：1 个磨坊（2×2）+ 3 个房屋（2×2），5×5 田字格 4 个角位完全随机洗牌（两两之间严格留 1 整格空地）
-                    const i0 = bi < 0 ? -9 : bi > 0 ? 5 : -2;
-                    const j0 = bj < 0 ? -9 : bj > 0 ? 5 : -2;
-                    const corners4: Array<[number, number]> = [
-                        [i0 + 0.5, j0 + 0.5],
-                        [i0 + 3.5, j0 + 0.5],
-                        [i0 + 0.5, j0 + 3.5],
-                        [i0 + 3.5, j0 + 3.5],
-                    ];
-                    for (let k = corners4.length - 1; k > 0; k--) {
-                        const r = Math.floor(compRnd() * (k + 1));
-                        [corners4[k], corners4[r]] = [corners4[r], corners4[k]];
-                    }
-                    placeBuilding(dir, src, bW, 2, corners4[0][0], corners4[0][1], bFlip);
-                    compoundAuxList.push(
-                        { b: 'HOUSE', age: 'AGE3', ci: corners4[1][0], cj: corners4[1][1] },
-                        { b: 'HOUSE', age: 'AGE3', ci: corners4[2][0], cj: corners4[2][1] },
-                        { b: 'HOUSE', age: 'AGE3', ci: corners4[3][0], cj: corners4[3][1] },
-                    );
-                } else if (b === 'BARRACKS' || b === 'ARCHERY_RANGE' || b === 'STABLE' || b === 'BLACKSMITH') {
-                    // 组合 B：3×2 建筑 + 1 个房屋（2×2），横竖朝向（四隅可横可竖）、主次前后顺序、侧向偏置全部随机，且严格留 1 整格空地
-                    const pairAlongI = bj === 0 ? true : bi === 0 ? false : (compRnd() < 0.5);
-                    const houseFirst = compRnd() < 0.5;
-                    const houseSideShift = compRnd() < 0.5 ? -0.5 : 0.5;
-                    if (pairAlongI) {
-                        const i0 = bi < 0 ? -9 : 5;
-                        const qBase = bj < 0 ? (compRnd() < 0.5 ? -7.0 : -6.0) : bj > 0 ? (compRnd() < 0.5 ? 6.0 : 7.0) : 0.0;
-                        const ciMain = houseFirst ? (i0 + 4.0) : (i0 + 1.0);
-                        const ciHouse = houseFirst ? (i0 + 0.5) : (i0 + 4.5);
-                        placeBuilding(dir, src, bW, 3, ciMain, qBase, bFlip);
-                        compoundAuxList.push({ b: 'HOUSE', age: 'AGE3', ci: ciHouse, cj: qBase + houseSideShift });
-                    } else {
-                        const j0 = bj < 0 ? -9 : 5;
-                        const qBase = bi < 0 ? (compRnd() < 0.5 ? -7.0 : -6.0) : bi > 0 ? (compRnd() < 0.5 ? 6.0 : 7.0) : 0.0;
-                        const cjMain = houseFirst ? (j0 + 4.0) : (j0 + 1.0);
-                        const cjHouse = houseFirst ? (j0 + 0.5) : (j0 + 4.5);
-                        placeBuilding(dir, src, bW, 3, qBase, cjMain, bFlip);
-                        compoundAuxList.push({ b: 'HOUSE', age: 'AGE3', ci: qBase + houseSideShift, cj: cjHouse });
-                    }
-                } else {
-                    // 组合 C：3×3（修道院/攻城武器厂）及 4×4 以上（城镇中心/市场/大学）单独放（3×3 在街坊内带随机微移）
-                    const iShift3 = compRnd() < 0.5 ? 0 : 1;
-                    const jShift3 = compRnd() < 0.5 ? 0 : 1;
-                    const ciAlone = fp >= 4
-                        ? (bi < 0 ? -6.5 : bi > 0 ? 7.5 : 0.5)
-                        : (bi < 0 ? -7.0 + iShift3 : bi > 0 ? 6.0 + iShift3 : 0.0);
-                    const cjAlone = fp >= 4
-                        ? (bj < 0 ? -6.5 : bj > 0 ? 7.5 : 0.5)
-                        : (bj < 0 ? -7.0 + jShift3 : bj > 0 ? 6.0 + jShift3 : 0.0);
-                    placeBuilding(dir, src, bW, fp, ciAlone, cjAlone, bFlip);
-                }
-            } else if (g.enableMediumCityCompounds && !slot.isCenter) {
-                const bi = Math.sign(Math.round(slot.ci - 0.5));
-                const bj = Math.sign(Math.round(slot.cj - 0.5));
-                if (b === 'MILL' || b === 'HOUSE') {
-                    // 中城只保留 1 个磨坊（2×2）+ 3 个房屋（2×2）田字组合（5×5 格，4 个角位完全随机洗牌，内部横竖各留 1 整格空地）
-                    const i0 = bi < 0 ? -8 : bi > 0 ? 5 : -2;
-                    const j0 = bj < 0 ? -8 : bj > 0 ? 5 : -2;
-                    const corners4: Array<[number, number]> = [
-                        [i0 + 0.5, j0 + 0.5],
-                        [i0 + 3.5, j0 + 0.5],
-                        [i0 + 0.5, j0 + 3.5],
-                        [i0 + 3.5, j0 + 3.5],
-                    ];
-                    for (let k = corners4.length - 1; k > 0; k--) {
-                        const r = Math.floor(compRnd() * (k + 1));
-                        [corners4[k], corners4[r]] = [corners4[r], corners4[k]];
-                    }
-                    placeBuilding(dir, src, bW, 2, corners4[0][0], corners4[0][1], bFlip);
-                    compoundAuxList.push(
-                        { b: 'HOUSE', age: 'AGE3', ci: corners4[1][0], cj: corners4[1][1] },
-                        { b: 'HOUSE', age: 'AGE3', ci: corners4[2][0], cj: corners4[2][1] },
-                        { b: 'HOUSE', age: 'AGE3', ci: corners4[3][0], cj: corners4[3][1] },
-                    );
-                } else {
-                    // 中城其余 3×2、3×3、4×4 建筑一律单独放（3×2/3×3 在街坊内带随机微移），与邻组及外墙均保持 1~2 整格净距
-                    const iShift3 = compRnd() < 0.5 ? 0 : 1;
-                    const jShift3 = compRnd() < 0.5 ? 0 : 1;
-                    const ciAlone = fp >= 4
-                        ? (bi < 0 ? -5.5 : bi > 0 ? 6.5 : 0.5)
-                        : fp === 3
-                            ? (bi < 0 ? -6.0 + iShift3 : bi > 0 ? 6.0 + iShift3 : 0.0)
-                            : (bi < 0 ? -5.5 : bi > 0 ? 6.5 : 0.5);
-                    const cjAlone = fp >= 4
-                        ? (bj < 0 ? -5.5 : bj > 0 ? 6.5 : 0.5)
-                        : fp === 3
-                            ? (bj < 0 ? -6.0 + jShift3 : bj > 0 ? 6.0 + jShift3 : 0.0)
-                            : (bj < 0 ? -5.5 : bj > 0 ? 6.5 : 0.5);
-                    placeBuilding(dir, src, bW, fp, ciAlone, cjAlone, bFlip);
-                }
-            } else {
-                // 近前角的磨坊向格位内侧让一格，给同组民居和墙边通道留空。
-                const cornerMill = g.pairSmallBuildings && b === 'MILL' && slot.ci === 5.5 && slot.cj === 5.5;
-                placeBuilding(dir, src, bW, fp, slot.ci - (cornerMill ? 1 : 0), slot.cj, bFlip);
-            }
+            placeBuilding(dir, src, bW, deBuildingFootprint(b), slot.ci, slot.cj, bFlip);
         }
     });
 
-    const allAux: ReadonlyArray<{ b: string; age: string; ci: number; cj: number; compound?: number; decorOnly?: boolean }> =
-        [...compoundAuxList, ...(g.auxBuildings ?? [])];
-    if (allAux.length > 0) {
+    if (g.auxBuildings) {
         const bStyle = g.buildingStyle ?? style;
-        allAux.forEach((aux, ai) => {
+        g.auxBuildings.forEach((aux, ai) => {
             const src = g.rawDirNames ? `/SUCAI_BUILDING/${aux.b}/preview.png` : cityBuildingSrc(bStyle, aux.b, aux.age);
             const dir = dirOf(src);
-            const bW = (g.rawDirNames ? native.spriteW?.[aux.b] : (nativeW(native, aux.b, aux.age) ?? DE_SPRITE_BOX_W[dir])) ?? (baseSize * 0.32 * AUTO);
+            const bW = (g.rawDirNames ? (native.spriteW?.[aux.b] ?? DE_SPRITE_BOX_W[dir]) : (nativeW(native, aux.b, aux.age) ?? DE_SPRITE_BOX_W[dir])) ?? (baseSize * 0.32 * AUTO);
             const bFlip = cityBuildingFlip(cityId, `aux_${ai}_${aux.b}`);
-            placeBuilding(dir, src, bW, deBuildingFootprint(aux.b), aux.ci, aux.cj, bFlip, true, aux.compound, aux.decorOnly);
+            placeBuilding(dir, src, bW, deBuildingFootprint(aux.b), aux.ci, aux.cj, bFlip, true, aux.decorOnly);
         });
     }
-    if (g.pairSmallBuildings) {
-        const src = cityBuildingSrc(style, 'HOUSE', 'AGE2');
-        const dir = dirOf(src);
-        const houseSize = DE_BUILDING_FOOTPRINT[dir];
-        if (houseSize?.every((side) => side === 2)) {
-            const houseW = nativeW(native, 'HOUSE', 'AGE2') ?? DE_SPRITE_BOX_W[dir] ?? (baseSize * 0.32 * AUTO);
-            const pairs = placedBldBoxes.filter((b) => /_(MILL|HOUSE)_AGE2$/.test(b.dir)
-                && DE_BUILDING_FOOTPRINT[b.dir]?.every((side) => side === 2));
-            pairs.forEach((b, index) => {
-                const distance = b.houseMayTouch ? 2 : 3;
-                const offsets = [
-                    [distance, 0], [-distance, 0], [0, distance], [0, -distance],
-                    [distance, 1], [distance, -1], [-distance, 1], [-distance, -1],
-                    [1, distance], [-1, distance], [1, -distance], [-1, -distance],
-                ];
-                const flip = cityBuildingFlip(cityId, `small_pair_${index}`);
-                for (const [di, dj] of offsets) {
-                    const ci = b.ti + di, cj = b.tj + dj;
-                    // 建筑占地的外缘与墙格之间保留一整格。
-                    if (ci - 0.5 < ring.ai + 2 || ci + 0.5 > ring.ai + ring.Li - 2
-                        || cj - 0.5 < ring.aj + 2 || cj + 0.5 > ring.aj + ring.Lj - 2) continue;
-                    const count = placedBldBoxes.length;
-                    placeBuilding(dir, src, houseW, 2, ci, cj, flip, true);
-                    if (placedBldBoxes.length > count) break;
-                }
-            });
-        }
-    }
-
     // 城墙：按格逐件（见上 ring）。🔴 [2026-10-12 主人「为什么只有巴黎这里缺一块」] 不镜像（原来 50% 整圈翻转，
     //    把东北向素材镜像去顶替东南向 ⇒ 门塔接墙处错位）；每件按朝向取 DE 素材，宽度、锚点都取素材原值。
     const drawWalls = (pieces: PalisadeGridPiece[], wallAnchors: CityGridSpec['wallAnchors']): void => pieces.forEach((w) => {
@@ -2501,21 +1602,42 @@ function buildDeCityGridHtml(
         return [at(-1.5, wall), at(-0.5, 'GATE'), at(0.5, 'GATE'), at(1.5, wall)];
     });
     drawWalls(closeFence(ring.pieces), g.wallAnchors);
-    if (g.innerRing) {
-        const { seg, a, bb } = g.innerRing;
+    for (const { seg, segJ, a, bb, wallAnchors } of g.innerRings ?? []) {
         const dx = (a - bb) * hx, dy = (a + bb) * hy;
-        drawWalls(closeFence(buildFortifiedRectRingOnGrid(seg, seg, TW, TH).pieces.map((w) => ({ ...w, x: w.x + dx, y: w.y + dy }))), g.wallAnchors);
+        drawWalls(
+            closeFence(buildFortifiedRectRingOnGrid(seg, segJ ?? seg, TW, TH).pieces.map((w) => ({ ...w, x: w.x + dx, y: w.y + dy }))),
+            wallAnchors ?? DE_STONE_ANCHORS_BY_STYLE[style] ?? g.wallAnchors,
+        );
     }
     if (outerRing && g.outer) drawWalls(outerRing.pieces, g.outer.wallAnchors);
     if (palisadeRing && g.outerPalisade) drawWalls(palisadeRing.pieces, g.outerPalisade.wallAnchors);
 
-    const props = g.props?.length ? ` data-props="${g.props.map((p) => [p.asset, p.a + 0.5, p.bb + 0.5, p.scale, p.flip ? 1 : 0, p.flat ? 1 : 0].join(',')).join(';')}"` : '';
+    const propData: string[] = [];
+    for (const p of g.props ?? []) {
+        if (!p.asset.startsWith('BRIDGE:')) {
+            propData.push([p.asset, p.a + 0.5, p.bb + 0.5, p.scale, p.flip ? 1 : 0, p.flat ? 1 : 0].join(','));
+            continue;
+        }
+        // 内河、内濠桥用城门桥同一套三段精灵及锚点，留在地面层，不算守城建筑或出兵口。
+        const [family, axis] = p.asset.slice(7).split('/');
+        const pieces = bridgePieceSequence(family as BridgeFamily, axis as 'i' | 'j', 1);
+        const step = (family === 'wood' ? 1 : 2) * p.scale;
+        pieces.forEach((key, i) => {
+            const { w, h, ax, ay } = GAIA_BRIDGE_SPRITE_META[key];
+            const d = (i - 1) * step;
+            const px = (p.a - p.bb + (axis === 'i' ? d : -d)) * hx;
+            const py = (p.a + p.bb + 1 + d) * hy;
+            parts.push(`<img src="/de-maps/campaign/sprites/${key}.png" class="city-ground-base" style="position:absolute;left:50%;top:50%;width:${(w * p.scale).toFixed(1)}px;transform:translate(calc(-${(ax / w * 100).toFixed(1)}% + ${px.toFixed(1)}px),calc(-${(ay / h * 100).toFixed(1)}% + ${py.toFixed(1)}px));z-index:${20 + i};pointer-events:none;" />`);
+        });
+    }
+    const props = (propData.length ? ` data-props="${propData.join(';')}"` : '')
+        + (g.spots?.length ? ` data-spots="${g.spots.map(([a, bb]) => `${(a + 0.5).toFixed(2)},${(bb + 0.5).toFixed(2)}`).join(';')}"` : '');
     return `<div style="position:relative;width:${W.toFixed(0)}px;height:${H.toFixed(0)}px;"${props}>${parts.join('')}</div>`;
 }
 
 /**
  * DE 据点建筑栈的派生参数（区域 / 城心城堡 / DE 建筑风格 / 小城石墙）。
- *    战术模式攻城战摆城、战略地图关掉「写实据点」时**同调这一份**，两边不各算各的。
+ *    战术模式攻城战摆城、战略地图关掉「写实据点」时同调这一份；战术攻城战的城心与布局由 siege*Plan*.ts 定，下面各条城心规矩管战略地图。
  */
 export function cityStackParams(city: City): { cityRegion: RegionType; centerCastle: boolean; deStyle: string | null; useStoneWall: boolean } {
     const displayLat = city.latitude;
@@ -2540,8 +1662,6 @@ export function cityStackParams(city: City): { cityRegion: RegionType; centerCas
     // 🔴 [2026-10-18 主人定「把漠北城内地基换成草地，中间的城堡换成蒙古包」] 漠北（MONGOL）**一律不放城心城堡**：
     //    大/中/小城/城寨/关隘的 9 栋全是蒙古包（城心也是包），城心王帐（MONG_CASTLE_AGE3）不再出现。
     // 🔴 [2026-10-18 主人定「吐蕃的城寨中心不能有城堡。所有的城寨中心都不能有城堡吧」] **城寨一律不放城心城堡**：
-    //    城寨城心按 2026-10-15 令摆 DE 黑暗时代城镇中心（漠北城寨摆蒙古包）；此前 `isTibet` / `isJapan` / 代表名城
-    //    那几条判据会顺带让吐蕃／日本／名册城寨也长出城心城堡，现按「城寨」这一级统一排除。
     const isMobei = isMobeiStyle(city.buildingStyle);
     const centerCastle = (isMobei || city.type === 'stockade')
         ? false
@@ -2557,8 +1677,8 @@ export function cityStackParams(city: City): { cityRegion: RegionType; centerCas
 }
 
 /** 据点建筑栈（城墙 / 城门 / 建筑 / 地基）HTML —— 战略地图与战术攻城战同一份；baseSize 由调用方给（战术按 DE 原尺寸放大）。
- *  🔴 [2026-10-20] `opts.passShape` 只给险要（pass）用：'rect'＝矩形形制（新增，战术预览 opt-in）；不传＝现有方形，一个像素不动。 */
-export function buildCityStackInnerHtml(city: City, baseSize: number, deStyle: string, centerCastle: boolean, useStoneWall: boolean, cityRegion: RegionType, native?: CityNativeSizes, opts?: { passShape?: PassShapeMode; passOuterPalisade?: boolean; siegePlan?: boolean }): string {
+ *  传原生尺寸表＝战术：五种据点各有攻城布局；`opts.tournamentFort`＝晋级赛两座大营。 */
+export function buildCityStackInnerHtml(city: City, baseSize: number, deStyle: string, centerCastle: boolean, useStoneWall: boolean, cityRegion: RegionType, native?: CityNativeSizes, opts?: { tournamentFort?: boolean }): string {
     return (city.type === 'big_city'
     ? buildDeBigCityStackHtml(baseSize, city.id, deStyle, centerCastle, city.factionId, city.region || cityRegion, city.buildingStyle, native)
     : city.type === 'medium_city'
@@ -2570,10 +1690,10 @@ export function buildCityStackInnerHtml(city: City, baseSize: number, deStyle: s
             //          ② 战术攻城战的 pass 早就一律用石墙石砌（2026-08-27 主人「险要城墙与战略一致，用石墙」），
             //             原先只有日本/青藏走小城分支，是战略自己跟战术打架。
             //    中心城堡仍按 resolveCastleAsset 对号：青藏=TIBET_CASTLE_AGE3 藏式金顶宗堡，日本=ASIA_CASTLE_AGE3 天守阁。
-            ? buildDePassStackHtml(baseSize, city.id, deStyle, city.factionId, city.region || cityRegion, city.mirror, native, city.buildingStyle, opts?.passShape, opts?.passOuterPalisade)
+            ? buildDePassStackHtml(baseSize, city.id, deStyle, city.factionId, city.region || cityRegion, city.mirror, native, city.buildingStyle, opts?.tournamentFort)
             : city.type === 'stockade'
-                ? buildDeStockadeStackHtml(baseSize, city.id, deStyle, city.stockadeShape, city.stockadeFence, native, city.buildingStyle, centerCastle, stockadeFenceCtx(city.id, city.latitude, city.longitude), opts?.siegePlan)
-                : buildDeSmallCityStackHtml(baseSize, city.id, deStyle, useStoneWall, centerCastle, city.factionId, city.region || cityRegion, city.buildingStyle, native, opts?.siegePlan));
+                ? buildDeStockadeStackHtml(baseSize, city.id, deStyle, city.stockadeShape, city.stockadeFence, native, city.buildingStyle, stockadeFenceCtx(city.id, city.latitude, city.longitude))
+                : buildDeSmallCityStackHtml(baseSize, city.id, deStyle, useStoneWall, centerCastle, city.factionId, city.region || cityRegion, city.buildingStyle, native));
 }
 
 /**
@@ -3705,7 +2825,7 @@ export class TerritorySystem {
                 return buildDePassStackHtml(baseSize, bf.id, deStyle, faction, region, false);
             }
             if (cityType === 'stockade') {
-                return buildDeStockadeStackHtml(baseSize, bf.id, deStyle, undefined, undefined, undefined, undefined, false, stockadeFenceCtx(bf.id, bf.lat, bf.lng));
+                return buildDeStockadeStackHtml(baseSize, bf.id, deStyle, undefined, undefined, undefined, undefined, stockadeFenceCtx(bf.id, bf.lat, bf.lng));
             }
             return buildDeSmallCityStackHtml(baseSize, bf.id, deStyle, useStoneWall, centerCastle, faction, region, undefined);
         }

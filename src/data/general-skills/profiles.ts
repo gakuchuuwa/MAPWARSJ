@@ -17,9 +17,7 @@ import { isGeneralOnStage } from '../generalOnStage';
 
  * 分配依据：史实战役证据 + TacticalSkillCatalog 的六种/三类标签
 
- * 现行装配：攻方优/均/劣三槽 + 守方优/均/劣三槽；名将另有战略技
-
- * 注：S②攻城拔寨已并入 S③所向披靡（2026-06-27），原 str_02 将领统一改挂 str_03（进攻方专精）
+ * 现行装配：攻方优/均/劣三槽 + 守方优/均/劣三槽
 
  */
 
@@ -497,6 +495,8 @@ export const GENERAL_PROFILES: Record<string, GeneralProfile> = {
     murong_murongke: { generalId: 'murong_murongke', tier: 'famous', tacticalSkillId: 'ts_236', advantageSkillId: 'ts_086', balanceSkillId: 'ts_1107', disadvantageSkillId: 'ts_606', atkAdvantageSkillId: 'ts_086', defBalanceSkillId: 'ts_507', defDisadvantageSkillId: 'ts_236', atkBalanceSkillId: 'ts_1107', atkDisadvantageSkillId: 'ts_606', defAdvantageSkillId: 'ts_120', aptitude: 'create' , attackStyle: 'balanced'}, // 野战攻守兼备 → 双行
 
     wuhuan_tadun: { generalId: 'wuhuan_tadun', tier: 'ordinary', tacticalSkillId: 'ts_213', advantageSkillId: 'ts_213', balanceSkillId: 'ts_675', disadvantageSkillId: 'ts_209', atkAdvantageSkillId: 'ts_213', atkBalanceSkillId: 'ts_675', atkDisadvantageSkillId: 'ts_209', defAdvantageSkillId: 'ts_301', defBalanceSkillId: 'ts_1108', defDisadvantageSkillId: 'ts_1132', aptitude: 'leverage' , attackStyle: 'defense'},
+    wuhuan_qiuliju: { generalId: 'wuhuan_qiuliju', tier: 'ordinary', tacticalSkillId: 'ts_213', advantageSkillId: 'ts_213', balanceSkillId: 'ts_705', disadvantageSkillId: 'ts_209', atkAdvantageSkillId: 'ts_213', atkBalanceSkillId: 'ts_705', atkDisadvantageSkillId: 'ts_209', defAdvantageSkillId: 'ts_301', defBalanceSkillId: 'ts_1108', defDisadvantageSkillId: 'ts_1132', aptitude: 'leverage' , attackStyle: 'defense'},
+    wuhuan_louban: { generalId: 'wuhuan_louban', tier: 'ordinary', tacticalSkillId: 'ts_339', advantageSkillId: 'ts_339', balanceSkillId: 'ts_705', disadvantageSkillId: 'ts_714', atkAdvantageSkillId: 'ts_339', atkBalanceSkillId: 'ts_705', atkDisadvantageSkillId: 'ts_714', defAdvantageSkillId: 'ts_270', defBalanceSkillId: 'ts_1113', defDisadvantageSkillId: 'ts_409', aptitude: 'leverage' , attackStyle: 'defense'},
 
     yuan_d_hubilie: { generalId: 'yuan_d_hubilie', tier: 'famous', tacticalSkillId: 'ts_1654', advantageSkillId: 'ts_591', balanceSkillId: 'ts_252', disadvantageSkillId: 'ts_1131', atkAdvantageSkillId: 'ts_591', atkBalanceSkillId: 'ts_252', atkDisadvantageSkillId: 'ts_207', defAdvantageSkillId: 'ts_178', defBalanceSkillId: 'ts_273', defDisadvantageSkillId: 'ts_123', aptitude: 'create' , attackStyle: 'attack'},
 

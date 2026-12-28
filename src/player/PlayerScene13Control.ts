@@ -47,7 +47,6 @@ export class PlayerScene13Control {
     private btnAttack: HTMLButtonElement | null = null;
     private btnHold: HTMLButtonElement | null = null;
     private btnExit: HTMLButtonElement | null = null;
-    private btnVeto: HTMLButtonElement | null = null;
     private hint: HTMLSpanElement | null = null;
     private btnLook: HTMLButtonElement | null = null;
     private zoomSlider: HTMLInputElement | null = null;
@@ -58,12 +57,9 @@ export class PlayerScene13Control {
     constructor(
         private hero: PlayerHero,
         private scene: Scene13PlayerApi,
-        /** 直播观众改名的主播一键否决（战略地图 HUD 在打仗时隐藏，战术顶栏也要有）；
-         *  🔴 [2026-11-10 主人令「乱入者前面有一个旗帜旗号，请删除，改为玩家加入的势力名」]
+        /** 🔴 [2026-11-10 主人令「乱入者前面有一个旗帜旗号，请删除，改为玩家加入的势力名」]
          *     顶栏不再画旗，改显示玩家所属势力全名 —— 名字从 CityManager/FactionManager 取 */
         private hud?: {
-            hasViewerRename(): boolean;
-            vetoViewerRename(): void;
             getFactionName?(id: string): string;
         },
     ) {
@@ -177,18 +173,6 @@ export class PlayerScene13Control {
         info.className = 's13-bar-info';
         info.style.cssText = 'order:3; display:inline-flex; align-items:center; gap:4px; padding:0 8px; border-left:1px solid rgba(212,175,55,0.28); border-right:1px solid rgba(212,175,55,0.28); height:22px; font-variant-numeric:tabular-nums;';
         bar.appendChild(info);
-        const btnVeto = document.createElement('button');
-        btnVeto.className = 's13-bar-veto';
-        btnVeto.textContent = '否决';
-        btnVeto.title = '一键否决观众改名，恢复上一个名字，出价积分不退';
-        btnVeto.style.cssText = 'order:4; display:none; cursor:pointer; background:linear-gradient(180deg, rgba(132,34,32,0.92), rgba(74,16,16,0.96)); border:1px solid rgba(235,110,110,0.68); color:#ffe2de; font-family:inherit; font-weight:800; font-size:11.5px; padding:2px 8px; border-radius:4px;';
-        btnVeto.addEventListener('click', (e) => {
-            e.stopPropagation();
-            this.hud?.vetoViewerRename();
-            this.refresh();
-        });
-        bar.appendChild(btnVeto);
-        this.btnVeto = btnVeto;
         const countdown = document.createElement('span');
         countdown.className = 's13-bar-countdown';
         countdown.title = '战术模式 9 分钟倒计时（到时未攻下城池则算打平）';
@@ -424,7 +408,6 @@ export class PlayerScene13Control {
             this.btnExit.style.display = 'inline-flex';
             this.btnExit.style.alignItems = 'center';
         }
-        if (this.btnVeto) this.btnVeto.style.display = this.hud?.hasViewerRename() ? 'inline-block' : 'none';
     }
 
     public dispose(): void {

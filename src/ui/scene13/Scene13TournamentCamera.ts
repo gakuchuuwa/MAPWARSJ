@@ -8,10 +8,8 @@ type CloseUp = 'skill' | 'breach' | 'last' | 'viewer';
 type Side = 0 | 1;
 type Watching = 'melee' | 'ranged' | 'siege' | 'march';
 
-/** 🔴 [2026-12-23 主人定] 放计拉远、中圈城门被毁拉近、最后一个兵战死特写。平时一律 100%，看观众的兵也不缩放 */
+/** 🔴 [2026-12-23 主人定] 放计拉远、城门首次被毁拉近（晋级赛认中圈，攻城战认守方头一座）、最后一个兵战死特写。平时一律 100%，看观众的兵也不缩放 */
 const ZOOM: Record<CloseUp, number> = { skill: 0.8, breach: 1.4, last: 1.8, viewer: 1 };
-/** 🔴 [2026-12-25 主人「一个特写的慢动作镜头」「240% 够近，兵模会发糊。改为200%」] 最后一个兵快倒下时，随慢动作再推近 */
-const FALL_ZOOM = 2.0;
 /** 开局远景停几秒 */
 const OPEN_SEC = 3;
 /** 🔴 [2026-12-23 主人「拉近，拉远，都要慢慢来，最后都回到100」] 推拉最快每秒变约三成半，起步收尾都放缓 */
@@ -63,7 +61,7 @@ function fighting(m: WarMan): boolean {
 }
 
 /**
- * 每局一台导播镜头。只读战场，所有时长均按观众看到的秒数计算。
+ * 每局一台导播镜头，所有战术战斗同一套（2026-12-28 主人令「请统一」）。只读战场，所有时长均按观众看到的秒数计算。
  * 🔴 [2026-12-23 主人「看的是交战」] 锁一块战场，不锁人：先近战，再对射，再攻城，同一等里哪一屏动手的兵最多就看哪里，
  * 乱入者、维序者、主将都只算一个兵；没人交战跟大部队。
  * 🔴 [2026-12-26 主人「第二批，第三批等出阵的时候，需要运镜吗，需要请改」] 后几批出阵：没人交战才平移过去看新主将带队走几秒，不缩放；
@@ -116,7 +114,7 @@ export class TournamentCamera {
 
     /**
      * 🔴 [2026-12-23 主人「武将技能释放的时候，怎么不运镜呀」] 每放一计都平移过去看；两计挨得近，头一计看满三秒就转过去。
-     * 破门一座城只有一次（中圈城门第一次被毁，见 Scene13WarLayer.collapseOneWall），遇上放计就先让放计、看完再补；最后一个兵打断一切。units 给出就跟着这些人走。
+     * 破门一座城只有一次（见 Scene13WarLayer.collapseOneWall），遇上放计就先让放计、看完再补；最后一个兵打断一切。units 给出就跟着这些人走。
      */
     focus(kind: CloseUp, at: Point, seconds: number, units?: WarMan[]): void {
         if (this.finishing) return;
@@ -160,15 +158,15 @@ export class TournamentCamera {
     }
 
     /** 每秒取景五次，平移每帧推进一次，不随推演倍速重复。 */
-    update(view: Scene13WarLayer, dt: number, ending: boolean, controlled: WarMan | null): void {
-        const cv = view.canvas, match = view.tournament;
-        if (!cv?.width || !cv.height || !match) return;
+    update(view: Scene13WarLayer, dt: number, ending: boolean): void {
+        const cv = view.canvas;
+        if (!cv?.width || !cv.height) return;
         const w = cv.width, h = cv.height, first = !this.target;
         this.since += dt;
         this.still += dt;
         if (ending && !this.finishing) {
             // 收场停在最后倒下的兵那里。自爆的不留尸体，看他炸开的地方
-            const fallen = match.finale.corpse ?? this.lastFallen(view) ?? (this.close?.kind === 'last' ? this.close : undefined);
+            const fallen = view.finale.corpse ?? this.lastFallen(view) ?? (this.close?.kind === 'last' ? this.close : undefined);
             this.release();
             this.finishing = true;
             // 🔴 [2026-12-23 主人「最后以特写收场」] 一直停在特写到退场，不拉回
@@ -187,12 +185,9 @@ export class TournamentCamera {
         for (const a of this.arrivals) a.wait -= dt;
         this.sampleIn -= dt;
         this.shown = { x: view.worldCX - view.tacticalPanX / view.tacticalZoom, y: view.worldCY - view.tacticalPanY / view.tacticalZoom };
-        if (!this.finishing && this.opening <= 0) this.visitViewers(dt, view.tacticalZoom, w, h, !!controlled);
-        if (controlled && !ending) {
-            this.go(controlled, 'march', w, h);
-            this.sampleIn = 0;
-        } else if (first || (!this.finishing && this.sampleIn <= 0)) {
-            this.watchLast(view.men, match.pools, match.finale.dying);
+        if (!this.finishing && this.opening <= 0) this.visitViewers(dt, view.tacticalZoom, w, h);
+        if (first || (!this.finishing && this.sampleIn <= 0)) {
+            this.watchLast(view.men, view.troopPools, view.finale.dying);
             this.look(view.men, { x: view.worldCX, y: view.worldCY }, w, h);
             this.sampleIn = 0.2;
         }
@@ -213,7 +208,7 @@ export class TournamentCamera {
 
     /** 这一刻画面该对着哪里、多大 */
     private frame(view: Scene13WarLayer): Point & { zoom: number } {
-        if (this.close) return { x: this.close.x, y: this.close.y, zoom: this.close.kind === 'last' && view.tournament!.finale.slow ? FALL_ZOOM : ZOOM[this.close.kind] };
+        if (this.close) return { x: this.close.x, y: this.close.y, zoom: ZOOM[this.close.kind] };
         if (this.opening > 0) return { x: view.worldCX, y: view.worldCY, zoom: view.tacticalMinZoom };
         return { x: this.target!.x, y: this.target!.y, zoom: 1 };
     }
@@ -303,7 +298,7 @@ export class TournamentCamera {
      * 观众的兵上阵，过去看几秒，让发弹幕的人看见自己的名字。先来的先看，挨得近的几队一趟看完；
      * 本来就在画面里的算看过，不为他挪镜头。每人每场专看一次；有交战时两趟至少隔 VIEWER_GAP，放计、破门、最后一个兵都排在前面。
      */
-    private visitViewers(dt: number, zoom: number, w: number, h: number, busy: boolean): void {
+    private visitViewers(dt: number, zoom: number, w: number, h: number): void {
         this.sinceVisit += dt;
         this.sinceClose += dt;
         const visiting = this.close?.kind === 'viewer', at = this.shown!;
@@ -323,7 +318,7 @@ export class TournamentCamera {
             return;
         }
         const next = spots.find(s => !s.seen);
-        if (!next || busy || this.close || (this.watching !== 'march' && (this.sinceVisit < VIEWER_GAP || this.sinceClose < VIEWER_REST))) return;
+        if (!next || this.close || (this.watching !== 'march' && (this.sinceVisit < VIEWER_GAP || this.sinceClose < VIEWER_REST))) return;
         const group = spots.filter(s => within([s.at], next.at, w / 2, h / 2).length);
         this.close = { ...centroid(group.map(s => s.at)), kind: 'viewer', left: VIEWER_TRIP, units: group.flatMap(s => s.r.units) };
         this.sampleIn = 0;

@@ -30,10 +30,10 @@ const wave = (f: 0 | 1, n: number, back = 0): any[] => { const out: any[] = [];
 // 强方先打垮弱方，弱方的第二批再从远处来
 const S = SWAP ? 1 : 0, W = 1 - S as 0 | 1;
 const A = wave(S as 0 | 1, 80), B = wave(W, 50);
-if (CUP) { const { TournamentFinale } = await import('../src/ui/scene13/Scene13Finale') as any;
+if (CUP) {
   Object.assign(L, { canvas: {}, stepArrowTowers() {}, stepEffects() {}, tickScene13Skills() {}, convertSiegeEngines() {}, tickTournamentCommand() {}, tickViewerTroops() {},
     groundLayerGL: { isIce: false, isWaterAt: () => false, terrainSpeedAt: (x: number, y: number) => ((x - CX) / 260) ** 2 + ((y - CY + 350) / 200) ** 2 < 1 ? .35 : 1, elevationLevelAt: () => 0, elevationLiftAt: () => 0 },
-    tournament: { finale: new TournamentFinale(), pools: spawns, reserves: [[], []], gates: [], cultures: ['A', 'B'], waveOut: [5, 5], heirs: [[], []], standing: [new Set(), new Set()], fallen: [[], []], sentries: [0, 0], viewerSquads: [[], []] } }); }
+    tournament: { pools: spawns, reserves: [[], []], gates: [], cultures: ['A', 'B'], waveOut: [5, 5], heirs: [[], []], standing: [new Set(), new Set()], fallen: [[], []], sentries: [0, 0], viewerSquads: [[], []] } }); }
 L.spawns = spawns; L.men = SWAP ? [...B, ...A] : [...A, ...B];
 const alive = (f: number): any[] => L.men.filter((m: any) => m.hp > 0 && m.f === f);
 const rows: string[] = [];

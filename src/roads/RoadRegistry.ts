@@ -1124,6 +1124,34 @@ export class RoadRegistry {
         return endCityId;
     }
 
+    /**
+     * 从 start 出发一路不隔着别的敌城就能到的敌城。逐城结果与 resolveFirstHostileCityOnPath 相同，
+     * 全图一次算完：每个节点「前面有没有敌城」只算一次，不必为每座城回溯整条路。
+     */
+    public getFrontierCityIds(startCityId: string, isHostile: (cityId: string) => boolean): Set<string> {
+        const front = new Set<string>();
+        const prev = this.adjacencyList.has(startCityId) ? this.getDijkstraFrom(startCityId)?.prev : undefined;
+        if (!prev) return front;
+        /** 走到这个节点（含它自己）为止，路上有没有敌城 */
+        const met = new Map<string, boolean>([[startCityId, false]]);
+        for (const id of prev.keys()) {
+            const chain: string[] = [];
+            let at: string | undefined = id;
+            while (at !== undefined && !met.has(at)) {
+                chain.push(at);
+                at = prev.get(at)?.nodeId;
+            }
+            let seen = at === undefined ? true : met.get(at)!;
+            for (let i = chain.length - 1; i >= 0; i--) {
+                const hostile = isHostile(chain[i]);
+                if (hostile && !seen) front.add(chain[i]);
+                seen = seen || hostile;
+                met.set(chain[i], seen);
+            }
+        }
+        return front;
+    }
+
     /** 查找距坐标最近、且已接入路网的城市节点 */
     public getNearestCityId(lat: number, lng: number, maxDistDeg: number = 0.5): string | undefined {
         return this.findNearestCityId(lat, lng, maxDistDeg);

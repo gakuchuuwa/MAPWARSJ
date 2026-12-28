@@ -3,8 +3,8 @@ import type { NavalShip, NavalSide } from '../NavalBattleSim';
 import { FLEETS } from '../ships/fleets.mjs';
 import { barriers, flotsam, liveShip, rigging, shields, specOf } from '../ships/live.mjs';
 import { NAVAL_WORLD_H, NAVAL_WORLD_W } from '../NavalBattleSim';
-import { FleetGL, type FoamStamp, type HullView, type Puff } from './FleetGL';
-import { M, type FleetFx, type FleetSim } from './FleetSim';
+import { DART_KIND, FleetGL, type FoamStamp, type HullView, type Puff } from './FleetGL';
+import { M, type FleetFx, type FleetShot, type FleetSim } from './FleetSim';
 import { shoreModel } from './shoreModel';
 import { SKIFF, Skiffs } from './skiffs';
 import type { FleetStage } from './stages';
@@ -31,6 +31,12 @@ interface Look { x: number; y: number; rot: number; model: number; flag: number;
     stow: boolean;
     /** 人都下到走舸上去了，桨停在哪儿 */
     still?: number }
+/** 飞出去的东西画多长、多粗（米）：比真的放大些，直播画面缩小三倍也认得出是标枪还是石头 */
+const SHAFT: Record<FleetShot, readonly [kind: number, len: number, wid: number]> = {
+    arrow: [DART_KIND.arrow, 2.8, .16], fire: [DART_KIND.fire, 3.1, .22], ball: [DART_KIND.ball, 3.4, .16], javelin: [DART_KIND.javelin, 4.2, .34],
+    rock: [DART_KIND.stone, 0, .62], bolt: [DART_KIND.bolt, 6.2, .5], stone: [DART_KIND.stone, 0, 1.5], pot: [DART_KIND.pot, 0, .85],
+};
+const POWDER: RGB = [222, 219, 210], WATER: RGB = [224, 235, 239], CHIP: RGB = [150, 122, 88];
 interface Junk { v: HullView; vx: number; vy: number; spin: number; age: number }
 interface Spray { p: Puff; vx: number; vy: number; vz: number; age: number; life: number; a: number; grow: number; g: number }
 
@@ -79,7 +85,8 @@ export class FleetView {
     private blank(): HullView { return { model: 0, x: 0, y: 0, z: 0, rot: 0, roll: 0, pitch: 0, phase: 0, crew: 1, brokeL: 0, brokeR: 0, char: 0, hits: 0, color: [1, 1, 1], seed: .5, scale: 1, holeX: 0, holeSide: 0, holeR: 0 }; }
     private modelOf(legion: string, role: string, type: string, stow = false): number {
         const k = `${legion}|${type}|${role === 'flag' ? 'flag' : 'main'}${stow ? '|收帆' : ''}`; let m = this.models.get(k);
-        if (m === undefined) { m = this.gl.addModel(liveShip(legion, role === 'flag' ? 'flag' : 'main', type, stow ? { sail: 0 } : undefined), 48); this.models.set(k, m); }
+        // 乱斗可能双方同军团，同型船共用一个模型，须容下两边各 40 条和伏兵。
+        if (m === undefined) { m = this.gl.addModel(liveShip(legion, role === 'flag' ? 'flag' : 'main', type, stow ? { sail: 0 } : undefined), 96); this.models.set(k, m); }
         return m;
     }
     private look(s: NavalShip): Look { const h = this.sim.hullOf(s); return this.looks[s.id] ??= { x: s.x, y: s.y, rot: s.heading, model: this.modelOf(h.legion, h.fleetRole, h.type, h.tie || h.moor), flag: this.rnd(), crew: 1, guard: 0, mist: 0, dash: 0, side: s.side, turn: -1, stow: h.tie || h.moor }; }
@@ -144,7 +151,7 @@ export class FleetView {
         for (const q of this.sprays) { q.age += dt; const u = q.age / q.life; q.p.x += q.vx * dt; q.p.y += q.vy * dt; q.p.z = Math.max(0, q.p.z + q.vz * dt); q.vz -= q.g * dt; q.p.r += q.grow * dt; q.p.a = q.a * (1 - u) * Math.min(1, u * 8); puffs.push(q.p); }
         this.sprays = this.sprays.filter((q) => q.age < q.life);
         this.track(dt);
-        const dawn = this.stage.dawn ?? 0; this.gl.gale = sim.gale; this.gl.night = Math.max(NIGHT * cl((dawn - sim.time) / 16), this.stage.dusk === undefined ? 0 : NIGHT * .8 * cl((sim.time - this.stage.dusk) / 40), .16 * sim.gale);
+        const dawn = this.stage.dawn ?? 0; this.gl.gale = sim.gale; this.gl.night = Math.max(this.stage.night ? NIGHT : 0, NIGHT * cl((dawn - sim.time) / 16), this.stage.dusk === undefined ? 0 : NIGHT * .8 * cl((sim.time - this.stage.dusk) / 40), .16 * sim.gale);
         this.gl.windAng = sim.windAng; this.gl.cam.x = this.cam.x; this.gl.cam.y = this.cam.y; this.gl.cam.scale = cw / this.cam.span;
         this.gl.draw(hulls, foams, puffs, t, dt); this.tris = this.gl.triangles;
     }
@@ -238,26 +245,24 @@ export class FleetView {
     private play(f: FleetFx): void {
         const at = (x: number, y: number): [number, number] => [(x - CX) / M, (y - CY) / M];
         if (f.k === 'volley') {
-            const [ax, ay] = at(f.ax, f.ay), [bx, by] = at(f.bx, f.by), a = f.from >= 0 ? this.sim.ships[f.from] : null, b = this.sim.ships[f.to], ah = a ? a.heading : Math.atan2(by - ay, bx - ax) + Math.PI / 2, la = a ? this.sim.halfLen(a) / M * 1.2 : 12, lb = this.sim.halfLen(b) / M * 1.5, far = Math.hypot(bx - ax, by - ay);
-            for (let i = 0; i < f.n; i++) { const u = (this.rnd() - .5) * la, v = (this.rnd() - .5) * lb, w = (this.rnd() - .5) * 7; this.gl.shoot({ a: [ax + Math.cos(ah) * u, ay + Math.sin(ah) * u, a ? 3.6 : 5.2], b: [bx + Math.cos(b.heading) * v - Math.sin(b.heading) * w, by + Math.sin(b.heading) * v + Math.cos(b.heading) * w, Math.abs(w) < 2.4 ? 2.4 : 0], ball: f.shot, t0: this.t + this.rnd() * .5, dur: f.dur * (.92 + this.rnd() * .2), arc: f.shot ? .3 : far * (.10 + this.rnd() * .07) + 1, fire: f.fire }); }
-            // 火绳枪：一溜白烟
-            if (f.shot) { const to = Math.atan2(by - ay, bx - ax); for (let i = 0; i < 4; i++) { const u = (this.rnd() - .5) * la; this.smoke(ax + Math.cos(ah) * u + Math.cos(to) * 2.4, ay + Math.sin(ah) * u + Math.sin(to) * 2.4, 3.4, to, 2.6, .7, .26, 2); } }
-            return;
+            this.volley(f, ...at(f.ax, f.ay), ...at(f.bx, f.by)); return;
         }
         if (f.k === 'gun') { this.gun(f, ...at(f.ax, f.ay), ...at(f.bx, f.by)); return; }
+        if (f.k === 'flame') { this.flame(f); return; }
+        if (f.k === 'pole') { this.smash(f, ...at(f.x, f.y)); return; }
         if (f.k === 'six') {
             const [x, y] = at(f.x, f.y); this.focus = { x, y, until: this.t + 5.5 };
             if (f.six === 'dizhan') for (const id of f.ids) { this.look(this.sim.ships[id]).dash = this.t + AMBUSH_SEC; }
             return;
         }
         if (f.k === 'cut') { const s = this.sim.ships[f.id], [x, y] = at(s.x, s.y); for (let i = 0; i < 3; i++) this.drop(1, x, y, 5); return; }
-        if (f.k === 'sink') { const s = this.sim.ships[f.id], h = this.sim.hullOf(s), [x, y] = at(s.x, s.y); for (let i = 0; i < 9; i++) { const u = (this.rnd() - .5) * h.L / M * .8, w = (this.rnd() < .5 ? -1 : 1) * (h.B / M * .7 + this.rnd() * 5); this.drop(i % 3 ? 4 : this.rnd() * 4 | 0, x + Math.cos(s.heading) * u - Math.sin(s.heading) * w, y + Math.sin(s.heading) * u + Math.cos(s.heading) * w, 1); } return; }
+        if (f.k === 'sink') { const s = this.sim.ships[f.id], h = this.sim.hullOf(s), [x, y] = at(s.x, s.y); if (f.boom) this.blast(x, y, h.L / M); for (let i = 0; i < 9; i++) { const u = (this.rnd() - .5) * h.L / M * .8, w = (this.rnd() < .5 ? -1 : 1) * (h.B / M * .7 + this.rnd() * 5); this.drop(i % 3 ? 4 : this.rnd() * 4 | 0, x + Math.cos(s.heading) * u - Math.sin(s.heading) * w, y + Math.sin(s.heading) * u + Math.cos(s.heading) * w, 1); } return; }
         const [x, y] = at(f.x, f.y);
         if (f.k === 'ram') {
             this.hits.push({ x, y, t: this.t }); this.rings.push({ x, y, r: 5 + f.p * 3, age: 0, k: 1 });
             for (let i = 0; i < 14; i++) { const a = this.rnd() * TAU, v = 2 + this.rnd() * 5 * f.p; this.spray(x, y, .6, a, v, 4 + this.rnd() * 6 * f.p, .7 + this.rnd() * .8, [206, 222, 228], .6, 1.1 + this.rnd() * .5); }
             for (let i = 0; i < 4; i++) this.spray(x, y, 2, this.rnd() * TAU, 1.5, 1.6, 1.6 + this.rnd(), [150, 136, 116], .30, 1.8);
-            for (let i = 0; i < 6; i++) this.drop(i % 2 ? 0 : 2, x, y, 5); for (let i = 0; i < 4; i++) this.drop(1, x, y, 4);
+            this.chips(x, y, 1.6, 16, 1.1); for (let i = 0; i < 6; i++) this.drop(i % 2 ? 0 : 2, x, y, 5); for (let i = 0; i < 4; i++) this.drop(1, x, y, 4); if (this.rnd() < .7) this.drop(4, x, y, 4);
         } else if (f.k === 'oars') {
             this.hits.push({ x, y, t: this.t }); for (let i = 0; i < Math.min(9, f.n * .6); i++) this.drop(1, x + Math.cos(f.ang) * (this.rnd() - .5) * 16, y + Math.sin(f.ang) * (this.rnd() - .5) * 16, 2.5);
             for (let i = 0; i < 6; i++) this.spray(x + Math.cos(f.ang) * (this.rnd() - .5) * 14, y + Math.sin(f.ang) * (this.rnd() - .5) * 14, .4, this.rnd() * TAU, 1.5, 3 + this.rnd() * 3, .5 + this.rnd() * .5, [206, 222, 228], .45, .8);
@@ -265,22 +270,89 @@ export class FleetView {
         else this.hits.push({ x, y, t: this.t });
     }
     /** 硝烟：先喷出去，再顺风散开 */
-    private smoke(x: number, y: number, z: number, a: number, v: number, r: number, al: number, life: number): void { const w = this.sim.windAng; this.sprays.push({ p: { x, y, z, r, rgb: [216, 214, 208], a: 0, seed: this.rnd() * 50, churn: .35 }, vx: Math.cos(a) * v + Math.cos(w) * 1.6, vy: Math.sin(a) * v + Math.sin(w) * 1.6, vz: .5, age: 0, life, a: al, grow: r * .5 + 4 / (life + 2), g: .1 }); }
-    /** 放炮：一门接一门吐火冒烟，铁弹飞过去，中了木屑横飞，没中溅起水柱 */
-    private gun(f: Extract<FleetFx, { k: 'gun' }>, ax: number, ay: number, bx: number, by: number): void {
-        const s = f.from >= 0 ? this.sim.ships[f.from] : null, h = s && this.sim.hullOf(s), t = this.sim.ships[f.to], q = this.sim.hullOf(t), L = h ? h.L / M : 14, B = h ? h.B / M : 2, tl = q.L / M, tb = q.B / M, c = Math.cos(f.ang), n = Math.sin(f.ang), z = s ? 3 : 6;
-        if (this.sim.phase !== 'approach') this.hits.push({ x: bx, y: by, t: this.t });
+    private smoke(x: number, y: number, z: number, a: number, v: number, r: number, al: number, life: number, rgb: RGB = POWDER): void { const w = this.sim.windAng; this.sprays.push({ p: { x, y, z, r, rgb, a: 0, seed: this.rnd() * 50, churn: .35 }, vx: Math.cos(a) * v + Math.cos(w) * 1.6, vy: Math.sin(a) * v + Math.sin(w) * 1.6, vz: .5, age: 0, life, a: al, grow: r * .5 + 4 / (life + 2), g: .1 }); }
+    /** 炮口、枪口的一团火光：一闪就没 */
+    private flash(x: number, y: number, z: number, r: number, life: number, rgb: RGB = [255, 176, 84], vx = 0, vy = 0): void { this.sprays.push({ p: { x, y, z, r, rgb, a: 0, seed: 0, glow: true }, vx, vy, vz: 0, age: life * .1, life, a: 1, grow: r * 1.2 / life, g: 0 }); }
+    /** 木屑：从打中的地方往四面飞 */
+    private chips(x: number, y: number, z: number, n: number, k: number): void { for (let i = 0; i < n; i++) { const a = this.rnd() * TAU, d = (1.5 + this.rnd() * 5) * k; this.gl.shoot({ a: [x, y, z], b: [x + Math.cos(a) * d, y + Math.sin(a) * d, 0], t0: this.t + this.rnd() * .08, dur: .5 + this.rnd() * .5, arc: (1 + this.rnd() * 2.6) * k, kind: DART_KIND.chip, len: .6 + this.rnd() * .9, wid: .24 }); } }
+    /** 砸进水里：一根水柱，落下来再荡开一圈。k 多大：标枪 .3、铁弹 1、石弹 1.6 */
+    private splash(x: number, y: number, k: number): void {
+        const v = Math.sqrt(k); for (let i = 0; i < 3 + k * 4; i++) this.spray(x, y, .3, this.rnd() * TAU, (.2 + this.rnd() * .9) * v, (4.5 + this.rnd() * 6) * v, (.55 + this.rnd() * .6) * v, WATER, .85, (.8 + this.rnd() * .5) * v);
+        if (k > .5) this.rings.push({ x, y, r: 3 * v, age: 0, k: .8 });
+    }
+    /** 放出去一轮：弓箭、火枪、标枪、石块沿船舷一排；重弩、投石从架着的地方单发；落下来各有各的动静 */
+    private volley(f: Extract<FleetFx, { k: 'volley' }>, ax: number, ay: number, bx: number, by: number): void {
+        const a = f.from >= 0 ? this.sim.ships[f.from] : null, b = this.sim.ships[f.to], h = a && this.sim.hullOf(a), q = this.sim.hullOf(b), far = Math.hypot(bx - ax, by - ay), to = Math.atan2(by - ay, bx - ax), c = Math.cos(to), n = Math.sin(to), t = this.t, [kind, len, wid] = SHAFT[f.arm];
+        const ah = a ? a.heading : to + Math.PI / 2, bc = Math.cos(b.heading), bn = Math.sin(b.heading), lb = q.L / M, deck = specOf(q.type).H, heavy = f.arm === 'bolt' || f.arm === 'stone', close = f.arm === 'javelin' || f.arm === 'rock' || f.arm === 'pot';
+        const la = heavy ? 0 : close ? Math.min(12, h ? h.L / M * .4 : 8) : a ? h!.L / M * .6 : 12, z = f.z ?? (h ? specOf(h.type).H + 1.6 : 5.2);
         for (let i = 0; i < f.n; i++) {
-            const hit = i < f.hits, wait = (f.bow ? .12 : .5) * this.rnd() + i * .03, u = f.bow ? 0 : ((i + .5) / f.n - .5) * L * .62, w = f.bow ? (i - (f.n - 1) / 2) * .8 : 0, out = f.bow ? 0 : B * .5 + .6, gx = ax + c * out - n * (u + w), gy = ay + n * out + c * (u + w);
+            // 分得清中没中的，落点跟着推演走：中了落在甲板上，没中落在船边水里
+            const known = f.hits !== undefined, hit = known ? i < f.hits! : this.rnd() < .7, u = (this.rnd() - .5) * la, v = (this.rnd() - .5) * lb * (close ? .35 : .75), w = hit ? (this.rnd() - .5) * q.B / M * .8 : (this.rnd() < .5 ? -1 : 1) * (q.B / M * .5 + 1.5 + this.rnd() * (heavy ? 8 : 4));
+            const gx = ax + Math.cos(ah) * u, gy = ay + Math.sin(ah) * u, hx = bx + bc * v - bn * w, hy = by + bn * v + bc * w, wait = heavy ? 0 : this.rnd() * (f.arm === 'ball' ? .35 : .5), dur = f.dur * (heavy ? 1 : .92 + this.rnd() * .2);
+            const arc = f.arm === 'ball' ? .2 : f.arm === 'bolt' ? far * .035 : f.arm === 'stone' ? far * .26 + 4 : close ? far * .10 + 1.4 : far * (.10 + this.rnd() * .07) + 1;
+            this.gl.shoot({ a: [gx, gy, z], b: [hx, hy, hit ? deck : 0], t0: t + wait, dur, arc, kind, len, wid });
+            if (f.arm === 'arrow' || f.arm === 'fire') continue;
+            if (f.arm === 'ball') {   // 火绳枪：枪口一点火，一小团白烟
+                if (i % 2 === 0) this.later.push({ t: t + wait, f: () => { this.flash(gx + c * 1.2, gy + n * 1.2, z, .8, .11); this.smoke(gx + c * 2, gy + n * 2, z, to, 2.4 + this.rnd(), .8, .62, 1.5 + this.rnd() * .8); } });
+                continue;
+            }
+            this.later.push({ t: t + wait + dur, f: () => {
+                if (f.arm === 'pot') {
+                    if (!hit) { this.splash(hx, hy, .4); return; }
+                    this.flash(hx, hy, deck + .4, 1.5, .3, [255, 150, 60]); for (let k = 0; k < 2; k++) this.sprays.push({ p: { x: hx + (this.rnd() - .5) * 2, y: hy + (this.rnd() - .5) * 2, z: deck, r: 1 + this.rnd() * .6, rgb: [0, 0, 0], a: 0, seed: this.rnd() * 50, flame: true, h: 3 + this.rnd() * 2, lean: 0 }, vx: 0, vy: 0, vz: 0, age: 0, life: 1.1 + this.rnd() * .7, a: .9, grow: 0, g: 0 });
+                    this.spray(hx, hy, deck + 1, this.rnd() * TAU, .6, 1.4, 1.3, [96, 90, 86], .5, 1.8); return;
+                }
+                if (!hit) { this.splash(hx, hy, f.arm === 'stone' ? 1.7 : f.arm === 'bolt' ? .6 : .22); return; }
+                if (f.arm === 'stone') { this.chips(hx, hy, deck, 14, 1.15); for (let k = 0; k < 3; k++) this.spray(hx, hy, deck, this.rnd() * TAU, 1.5 + this.rnd() * 2, 2 + this.rnd() * 2, .9 + this.rnd() * .5, CHIP, .6, .8 + this.rnd() * .4); this.drop(this.rnd() < .5 ? 0 : 2, hx, hy, 4); if (this.rnd() < .5) this.drop(4, hx, hy, 4); }
+                else if (f.arm === 'bolt') { this.chips(hx, hy, deck, 5, .7); if (this.rnd() < .3) this.drop(4, hx, hy, 4); }
+                else if (this.rnd() < .05) this.drop(4, hx, hy, 3.5);
+            } });
+        }
+        // 一排枪放完，船舷外头罩上一层烟
+        if (f.arm === 'ball') { const m = a ? (h!.B / M) * .5 + 2 : 2; this.smoke(ax + c * m, ay + n * m, z, to, 1.6, 2.6, .34, 4 + this.rnd() * 2); }
+        if (f.arm === 'stone' && f.from < 0) this.smoke(ax, ay, 1.5, to, .4, 2, .2, 1.6);
+    }
+    /** 希腊火、猛火油：船首铜管喷出一道火，烧到对面，水面上也着着火 */
+    private flame(f: Extract<FleetFx, { k: 'flame' }>): void {
+        const s = this.sim.ships[f.from], t = this.sim.ships[f.to], L = this.sim.halfLen(s) / M, H = specOf(this.sim.hullOf(s).type).H + .8;
+        for (let i = 0; i < 40; i++) this.later.push({ t: this.t + i / 40 * f.dur, f: () => {
+            const a = this.look(s), b = this.look(t), x = (a.x - CX) / M + Math.cos(a.rot) * L * .95, y = (a.y - CY) / M + Math.sin(a.rot) * L * .95, tx = (b.x - CX) / M, ty = (b.y - CY) / M, d = Math.max(4, Math.min(20, Math.hypot(tx - x, ty - y) - this.sim.hullOf(t).B / M * .3)), g = Math.atan2(ty - y, tx - x) + (this.rnd() - .5) * .16, v = d / .55;
+            this.sprays.push({ p: { x, y, z: H, r: .7, rgb: i % 3 ? [255, 138, 40] : [255, 196, 92], a: 0, seed: 0, glow: true }, vx: Math.cos(g) * v, vy: Math.sin(g) * v, vz: 1.6 + this.rnd(), age: .04, life: .62, a: .95, grow: 3.6, g: 7 });
+            if (i % 3 === 0) this.smoke(x + Math.cos(g) * d * .6, y + Math.sin(g) * d * .6, H + 1.5, g, 3, 1.8, .4, 2.6, [70, 62, 58]);
+            if (i % 4 === 2) { const u = d * (.6 + this.rnd() * .45), e = (this.rnd() - .5) * 5; this.sprays.push({ p: { x: x + Math.cos(g) * u - Math.sin(g) * e, y: y + Math.sin(g) * u + Math.cos(g) * e, z: .1, r: 1.1 + this.rnd() * .7, rgb: [0, 0, 0], a: 0, seed: this.rnd() * 50, flame: true, h: 3 + this.rnd() * 2.4, lean: Math.cos(this.sim.windAng) * .5 }, vx: 0, vy: 0, vz: 0, age: 0, life: 2.4 + this.rnd() * 1.6, a: .95, grow: 0, g: 0 }); }
+        } });
+    }
+    /** 拍竿：杆头大石从高处砸下来，船板碎裂、人掉进水里 */
+    private smash(f: Extract<FleetFx, { k: 'pole' }>, x: number, y: number): void {
+        const s = this.sim.ships[f.from], sx = (s.x - CX) / M, sy = (s.y - CY) / M, d = Math.hypot(x - sx, y - sy) || 1, ux = (x - sx) / d, uy = (y - sy) / d, deck = specOf(this.sim.hullOf(this.sim.ships[f.to]).type).H;
+        this.gl.shoot({ a: [x - ux * 3, y - uy * 3, 14], b: [x + ux * 1.5, y + uy * 1.5, deck], t0: this.t + .1, dur: .45, arc: 1.2, kind: DART_KIND.stone, len: 0, wid: 1.9 });
+        this.later.push({ t: this.t + .55, f: () => { this.hits.push({ x, y, t: this.t }); this.chips(x, y, deck, 26, 1.4); this.splash(x + ux * 3, y + uy * 3, 1.4); this.rings.push({ x, y, r: 6, age: 0, k: 1 }); for (let i = 0; i < 4; i++) this.spray(x, y, deck, this.rnd() * TAU, 2, 2.5, 1.2, CHIP, .6, 1.1); for (let i = 0; i < 4; i++) this.drop([0, 2, 4, 1][i], x, y, 5); } });
+    }
+    /** 火药舱炸了：一团火光冲上去，碎木、黑烟、水柱 */
+    private blast(x: number, y: number, L: number): void {
+        this.hits.push({ x, y, t: this.t }); this.flash(x, y, 4, L * .55, .55, [255, 150, 60]); this.flash(x, y, 7, L * .3, .9, [255, 196, 110]);
+        for (let i = 0; i < 9; i++) { const a = this.rnd() * TAU, r = this.rnd() * L * .3; this.sprays.push({ p: { x: x + Math.cos(a) * r, y: y + Math.sin(a) * r, z: 3 + this.rnd() * 4, r: 3 + this.rnd() * 2, rgb: [66, 60, 56], a: 0, seed: this.rnd() * 50, churn: .5 }, vx: Math.cos(a) * 3, vy: Math.sin(a) * 3, vz: 5 + this.rnd() * 5, age: 0, life: 4 + this.rnd() * 3, a: .8, grow: 2.4, g: 1.4 }); }
+        this.chips(x, y, 4, 46, 3); for (let i = 0; i < 5; i++) { const a = this.rnd() * TAU; this.splash(x + Math.cos(a) * L * .5, y + Math.sin(a) * L * .4, 1.2); } for (let i = 0; i < 9; i++) this.drop(i % 5, x, y, L * .4);
+    }
+    /** 放炮：从船头到船尾一门接一门吐火，白烟成片往外滚、顺风漂；铁弹中了木屑横飞，没中溅起水柱 */
+    private gun(f: Extract<FleetFx, { k: 'gun' }>, ax: number, ay: number, bx: number, by: number): void {
+        const s = f.from >= 0 ? this.sim.ships[f.from] : null, h = s && this.sim.hullOf(s), t = this.sim.ships[f.to], q = this.sim.hullOf(t), L = h ? h.L / M : 14, B = h ? h.B / M : 2, tl = q.L / M, tb = q.B / M, c = Math.cos(f.ang), n = Math.sin(f.ang), z = s ? specOf(h!.type).H * .55 + .8 : 6, deck = specOf(q.type).H;
+        if (this.sim.phase !== 'approach') this.hits.push({ x: bx, y: by, t: this.t });
+        // 一舷的炮排成一条线，从船头挨个放到船尾；中了的混在里头，不是前几门全中
+        const step = Math.min(.11, 1.7 / f.n), fore = this.rnd() < .8 ? 1 : -1, lucky = Array.from({ length: f.n }, (_, i) => i).sort(() => this.rnd() - .5).slice(0, f.hits), bank = f.n > 9 ? 3 : 2, big = f.bow || !s ? 1.35 : 1;
+        for (let i = 0; i < f.n; i++) {
+            const hit = lucky.includes(i), wait = i * step + this.rnd() * .05, u = f.bow ? 0 : fore * (.5 - (i + .5) / f.n) * L * .66, w = f.bow ? (i - (f.n - 1) / 2) * .8 : 0, out = f.bow ? 0 : B * .5 + .8, sg = s ? 1 : 0, gx = ax + c * out + (sg ? Math.cos(s!.heading) : -n) * u - n * w, gy = ay + n * out + (sg ? Math.sin(s!.heading) : c) * u + c * w;
             const along = (this.rnd() - .5) * tl * .7, off = hit ? (this.rnd() - .5) * tb * .5 : (this.rnd() < .5 ? -1 : 1) * (tb * .5 + 2 + this.rnd() * 9), hx = bx + Math.cos(t.heading) * along - Math.sin(t.heading) * off, hy = by + Math.sin(t.heading) * along + Math.cos(t.heading) * off;
             this.later.push({ t: this.t + wait, f: () => {
-                this.sprays.push({ p: { x: gx + c * 1.4, y: gy + n * 1.4, z, r: 1.5, rgb: [255, 214, 130], a: 0, seed: this.rnd() * 50 }, vx: c * 7, vy: n * 7, vz: 0, age: .03, life: .2, a: 1, grow: 5, g: 0 });
-                this.smoke(gx + c * 2.2, gy + n * 2.2, z, f.ang + (this.rnd() - .5) * .3, 7 + this.rnd() * 4, 2.2, .8, 1.8); this.smoke(gx + c * 5.5, gy + n * 5.5, z, f.ang + (this.rnd() - .5) * .8, 2.2 + this.rnd() * 1.4, 3.2, .44, 5 + this.rnd() * 3);
-                this.gl.shoot({ a: [gx, gy, z], b: [hx, hy, hit ? 2 : 0], t0: this.t, dur: f.dur, arc: 1.2, fire: false, ball: true });
+                for (const [e, r] of [[1, 1.5], [2.9, 1.15], [4.6, .75]] as const) this.flash(gx + c * e * big, gy + n * e * big, z, r * big, .17, e < 2 ? [255, 206, 120] : [255, 150, 58], c * 5, n * 5);
+                this.smoke(gx + c * 2.4, gy + n * 2.4, z, f.ang + (this.rnd() - .5) * .3, 8 + this.rnd() * 5, 1.7 * big, .9, 1.5 + this.rnd() * .6);
+                if (i % bank === 0) this.smoke(gx + c * 5.5, gy + n * 5.5, z + .4, f.ang + (this.rnd() - .5) * .7, 2.4 + this.rnd() * 1.6, 3.4 * big, .62, 7 + this.rnd() * 4);
+                this.gl.shoot({ a: [gx, gy, z], b: [hx, hy, hit ? deck * .6 : 0], t0: this.t, dur: f.dur, arc: 1.2, kind: DART_KIND.iron, len: 3.6, wid: .62 });
             } });
             this.later.push({ t: this.t + wait + f.dur, f: () => {
-                if (hit) { for (let k = 0; k < 4; k++) this.spray(hx, hy, 2.2, this.rnd() * TAU, 2 + this.rnd() * 3, 2.4 + this.rnd() * 3, .7 + this.rnd() * .5, [142, 116, 84], .75, .7 + this.rnd() * .4); if (this.rnd() < .5) this.drop(this.rnd() < .5 ? 0 : 2, hx, hy, 4); }
-                else { for (let k = 0; k < 5; k++) this.spray(hx, hy, .4, this.rnd() * TAU, .5 + this.rnd(), 6 + this.rnd() * 6, .8 + this.rnd() * .6, [222, 234, 238], .72, 1.1 + this.rnd() * .4); this.rings.push({ x: hx, y: hy, r: 3, age: 0, k: .7 }); }
+                if (!hit) { this.splash(hx, hy, 1.05); return; }
+                this.chips(hx, hy, deck * .8, 9, 1); for (let k = 0; k < 2; k++) this.spray(hx, hy, deck * .8, this.rnd() * TAU, 2 + this.rnd() * 2, 2 + this.rnd() * 2, .9 + this.rnd() * .5, CHIP, .7, .7 + this.rnd() * .4);
+                if (this.rnd() < .4) this.drop(this.rnd() < .5 ? 0 : 2, hx, hy, 4); if (this.rnd() < .16) this.drop(4, hx, hy, 4);
             } });
         }
     }

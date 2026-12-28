@@ -27,6 +27,7 @@ import { drawBattleDust, drawCloudShade, drawFarHaze, drawFireSmoke, LOOK_CSS_FI
 import { siegeCrewSlotPos, siegeCrewSpec } from './Scene13SiegeCrew';
 import { NIGHT_DARK, NIGHT_DARK_WET } from './Scene13FireLight';
 import { isGroundCoverVegetation } from './DecorFit';
+import { crossFade } from './Scene13Finale';
 import {
     drawDizhanUnitContinuousDust,
     drawScene13SkillCastVfx,
@@ -129,26 +130,6 @@ function spriteFrameOf(b: WarBank | undefined, set: string, f: number, dir: numb
     if (wholeSpriteSet(mine)) return mine[dir];
     if (wholeSpriteSet(other)) return other[dir];
     return mine?.[dir] ?? other?.[dir];
-}
-
-let blendInk: CanvasRenderingContext2D | null = null;
-
-/** 横排帧图里两帧之间的样子：前一帧渐退、后一帧渐显，叠出来不透不亮。at 是带小数的帧号；正好落在一帧上时返回 null，照原样画 */
-function blendFrames(img: CanvasImageSource, w: number, h: number, n: number, at: number, loops: boolean): CanvasImageSource | null {
-    const whole = Math.floor(at), k = at - whole;
-    const a = loops ? whole % n : Math.min(n - 1, whole), b = loops ? (a + 1) % n : Math.min(n - 1, a + 1);
-    if (a === b || k < 0.02) return null;
-    blendInk ??= document.createElement('canvas').getContext('2d');   // 整局只建一块
-    if (!blendInk) return null;
-    const cv = blendInk.canvas;
-    if (cv.width < w || cv.height < h) { cv.width = Math.max(cv.width, Math.ceil(w)); cv.height = Math.max(cv.height, Math.ceil(h)); }
-    blendInk.globalCompositeOperation = 'copy';
-    blendInk.globalAlpha = 1 - k;
-    blendInk.drawImage(img, a * w, 0, w, h, 0, 0, w, h);
-    blendInk.globalCompositeOperation = 'lighter';
-    blendInk.globalAlpha = k;
-    blendInk.drawImage(img, b * w, 0, w, h, 0, 0, w, h);
-    return cv;
 }
 
 /** 自己会发光的箭弹 */
@@ -367,8 +348,8 @@ export function render(this: Scene13WarLayer): void {
         //    marchTick 也 return，所以部署期全军（含列阵兵、攻城武器）都静止，应统一播 idle。
         //    之前误加 !m.march && !m.siegeW，让静止的列阵兵播走路帧 = 原地踏步/滑步。
         //    攻城武器真正开动是 deployT 归零后开打阶段，由下面 !m.siegeW 单独管。
-        // 晋级赛最后一个兵倒下：正在挥刀拉弓的把这一下做完再收势，慢动作里不突然立正
-        const followThrough = this.lingering && !!this.tournament?.finale.fallen && m.st !== 0 && m.ph < 8 && !m.rideShot;
+        // 战术场最后一个兵倒下：正在挥刀拉弓的把这一下做完再收势，慢动作里不突然立正
+        const followThrough = this.lingering && this.finale.fallen && m.st !== 0 && m.ph < 8 && !m.rideShot;
         if ((this.lingering && !followThrough) || this.deployT > 0) {
             set = hasIdle ? 'idle' : 'move';
         }
@@ -631,7 +612,7 @@ export function render(this: Scene13WarLayer): void {
     ];
 
     // 慢动作特写：画面当中的兵补上两帧之间的过渡，动作放慢了也不一跳一跳
-    const slowMotion = !!this.tournament?.finale.slow;
+    const slowMotion = this.finale.slow;
     const focusX = this.worldCX - this.tacticalPanX / zoom, focusY = this.worldCY - this.tacticalPanY / zoom;
     for (let vi2 = flatEndIdx; vi2 < vis.length; vi2++) {
         const v = vis[vi2];
@@ -747,10 +728,18 @@ export function render(this: Scene13WarLayer): void {
                 // 🔴 [2026-10-11 检查回滚] 上一版把这里改成 `s = 1.0`（顺手删掉 size 乘数 sz），已恢复：
                 //   UNIT_PX = 64 ⇒ 基准缩放本来就是 1.0（DE 原生），`sz` 是**兵种之间的相对尺子**
                 //   （骑兵 1.15~1.2、战象 0.7~0.8、法师 0.55，共 25 支），删掉它等于把战象凭空放大 25~43%。
-                const mid = slowMotion && Math.abs(v.x - focusX) < 320 && Math.abs(v.y - focusY) < 220 ? blendFrames(img, dm.fw, dm.fh, n, drawSet === 'die' ? v.fr / DEATH_ANIM * n
-                    : loops ? v.fr * n * loopRate(b, drawSet) / 8 : v.fr * n / 8, loops) : null;
-                if (mid) ctx.drawImage(mid, 0, 0, dm.fw, dm.fh, drawX, drawY, drawWidth, drawHeight);
-                else ctx.drawImage(img, fr * dm.fw, 0, dm.fw, dm.fh, drawX, drawY, drawWidth, drawHeight);
+                const at = !slowMotion || Math.abs(v.x - focusX) >= 320 || Math.abs(v.y - focusY) >= 220 ? fr
+                    : drawSet === 'die' ? v.fr / DEATH_ANIM * n : loops ? v.fr * n * loopRate(b, drawSet) / 8 : v.fr * n / 8;
+                const k = at - Math.floor(at), next = loops ? (fr + 1) % n : Math.min(n - 1, fr + 1);
+                if (k < 0.02 || next === fr) ctx.drawImage(img, fr * dm.fw, 0, dm.fw, dm.fh, drawX, drawY, drawWidth, drawHeight);
+                else {
+                    const [now, then] = crossFade(v.a, k);
+                    ctx.globalAlpha = now;
+                    ctx.drawImage(img, fr * dm.fw, 0, dm.fw, dm.fh, drawX, drawY, drawWidth, drawHeight);
+                    ctx.globalAlpha = then;
+                    ctx.drawImage(img, next * dm.fw, 0, dm.fw, dm.fh, drawX, drawY, drawWidth, drawHeight);
+                    ctx.globalAlpha = 1;
+                }
             } else {
                 // S10DB 正方形帧（原逻辑不变）
                 ctx.drawImage(img, fr * b.fh, 0, b.fh, b.fh, drawX, drawY, drawWidth, drawHeight);
@@ -841,9 +830,10 @@ export function render(this: Scene13WarLayer): void {
     const keeperTag = !!this.keeperMan && this.keeperMan.hp > 0;
     // 观众出的兵：每队领头那个兵（倒了就换下一个）头上写观众名和斩敌数（阵营被策反的不写）
     const troopTags = new Map<object, WarMan>();
-    if (this.tournament) for (const m of this.men) if (m.vt && m.hp > 0 && m.f === m.vt.side && !troopTags.has(m.vt)) troopTags.set(m.vt, m);
-    // 晋级赛将旗上方写武将名；其他模式场上每方只有一位武将，不写
-    const namedStds = this.tournament ? standards.filter(m => m.leads && stdNameOf(m.leads)) : [];
+    if (this.viewerAid) for (const m of this.men) if (m.vt && m.hp > 0 && m.f === m.vt.side && !troopTags.has(m.vt)) troopTags.set(m.vt, m);
+    // 将旗上方写武将名，所有陆战同一套（2026-12-28 主人「怎么又和晋级赛不一样呢，请统一」）。只有一员武将的仗，兵身上不记 leads，就写本方主将
+    const stdName = (m: WarMan): string => stdNameOf(m.leads ?? (this.lineup ? '' : this.sideGeneralId[m.f] ?? ''));
+    const namedStds = standards.filter(stdName);
     if (heroTag || keeperTag || troopTags.size || namedStds.length) {
         if (!repTagInk && typeof OffscreenCanvas !== 'undefined') {
             repTagInk = new OffscreenCanvas(256, 32).getContext('2d');
@@ -857,13 +847,13 @@ export function render(this: Scene13WarLayer): void {
             const fa = manFade(m);
             if (fa <= 0.005) continue;
             ctx.globalAlpha = fa;
-            drawRepTagText(ctx, stdNameOf(m.leads!), m.x, m.y - this.elevationLiftAt(m.x, m.y) - LegionFlagDrawer.STD_POLE_TOP - 2, m.f === 0 ? '#ffd27a' : '#7ae0ff', STD_NAME_FONT);
+            drawRepTagText(ctx, stdName(m), m.x, m.y - this.elevationLiftAt(m.x, m.y) - LegionFlagDrawer.STD_POLE_TOP - 2, m.f === 0 ? '#ffd27a' : '#7ae0ff', STD_NAME_FONT);
         }
         ctx.globalAlpha = 1;
         // 晋级赛两名代表兵头顶写两队文明名（repTagNames 按 [攻方, 守方]），与「发 1／发 2」对应
         if (heroTag) drawRepTag(this.heroMan, this.repTagNames?.[this.heroMan!.f] ?? (this.playerSetup!.heroName || '乱入者'), '#ffd27a', '#e04a3a');
         if (keeperTag) drawRepTag(this.keeperMan, this.repTagNames?.[this.keeperMan!.f] ?? '维序者', '#7ae0ff', '#3a9ee0');
-        for (const m of troopTags.values()) drawRepTag(m, m.vt!.kills ? `${m.vt!.viewer} 斩敌${m.vt!.kills}` : `${m.vt!.viewer} 领兵`, m.f === 0 ? '#ffd27a' : '#7ae0ff', m.f === 0 ? '#e04a3a' : '#3a9ee0', this.tournament!.camera.isFresh(m.vt!.uid) ? FRESH_TAG_FONT : REP_TAG_FONT);
+        for (const m of troopTags.values()) drawRepTag(m, m.vt!.kills ? `${m.vt!.viewer} 斩敌${m.vt!.kills}` : `${m.vt!.viewer} 领兵`, m.f === 0 ? '#ffd27a' : '#7ae0ff', m.f === 0 ? '#e04a3a' : '#3a9ee0', this.camera.isFresh(m.vt!.uid) ? FRESH_TAG_FONT : REP_TAG_FONT);
         ctx.restore();
     }
 

@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import { GENERAL_PROFILES, STRATEGIC_SKILL_CATALOG } from '../src/data/GeneralSkills';
+import { GENERAL_PROFILES } from '../src/data/GeneralSkills';
 import { TACTICAL_SKILL_BY_ID } from '../src/data/TacticalSkillCatalog';
 
 const content = fs.readFileSync('C:/Users/GAKU/Downloads/MAPWAR名册_2026-07-12 (1).md', 'utf-8');
@@ -57,10 +57,9 @@ for (const tier of ['T0', 'T1', 'T2', 'T3', 'T4']) {
     
     let outContent = `# ${tier} 级精锐 (${arr.length} 支)\n\n`;
     outContent += `> 此卷收录所有 ${tier} 级别精锐部队。\n\n`;
-    outContent += `| 势力 | 据点 | 旗号 | 武将 | 精锐部队 | 战略技 | 优势技 | 均势技 | 劣势技 |\n`;
-    outContent += `|---|---|---|---|---|---|---|---|---|\n`;
+    outContent += `| 势力 | 据点 | 旗号 | 武将 | 精锐部队 | 优势技 | 均势技 | 劣势技 |\n`;
+    outContent += `|---|---|---|---|---|---|---|---|\n`;
     for (const e of arr) {
-        let stratName = '—';
         let advName = '—';
         let balName = '—';
         let disName = '—';
@@ -71,10 +70,6 @@ for (const tier of ['T0', 'T1', 'T2', 'T3', 'T4']) {
         if (matchedGenId) {
             const profile = GENERAL_PROFILES[matchedGenId];
             if (profile) {
-                if (profile.strategicSkillId && STRATEGIC_SKILL_CATALOG[profile.strategicSkillId]) {
-                    const str = STRATEGIC_SKILL_CATALOG[profile.strategicSkillId];
-                    stratName = `${str.grid} ${str.displayName}`;
-                }
                 if (profile.advantageSkillId && TACTICAL_SKILL_BY_ID[profile.advantageSkillId]) {
                     advName = TACTICAL_SKILL_BY_ID[profile.advantageSkillId].displayName;
                 }
@@ -87,7 +82,7 @@ for (const tier of ['T0', 'T1', 'T2', 'T3', 'T4']) {
             }
         }
         
-        outContent += `| ${e.faction} | ${e.city} | ${e.flag} | ${e.general} | ${e.elite} | ${stratName} | ${advName} | ${balName} | ${disName} |\n`;
+        outContent += `| ${e.faction} | ${e.city} | ${e.flag} | ${e.general} | ${e.elite} | ${advName} | ${balName} | ${disName} |\n`;
     }
     
     const filename = `精锐_${tier}.md`;

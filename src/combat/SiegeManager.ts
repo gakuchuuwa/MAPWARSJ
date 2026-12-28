@@ -9,15 +9,14 @@ import { HISTORICAL_LEGIONS } from '../data/legions';
 import { Army } from '../legion/Army';
 import { BattleUnitFactory } from './BattleUnitFactory';
 import { BattleField } from './BattleField';
+import { meetsTacticalGate, sumTroops } from './TacticalGate';
 import { GameConfig } from '../config/GameConfig';
 import { gameLog } from '../utils/GameLogger';
 import {getGeneralRecordByGeneralId, getFactionIdOfGeneral} from '../data/FactionGenerals';
 import { isBlankRebelFaction } from '../data/RebelFaction';
 import { BATTLEFIELDS } from '../data/Battlefields';
-import { getGeneralProfile } from '../data/general-skills/profiles';
 import { getUnitEliteTier } from '../systems/CultureCombat';
 import { getLegionEliteLegionName } from '../data/ExpeditionLegions';
-import {generalHasStrategicEffect, getGeneralStrategicMagnitude, emitFollowedGeneralStrategicMapFx, pickRandomStrategicSkill, setStrategicSkillOverride, getEffectiveStrategicSkillId, scaleIntimidateChance} from './GeneralSkillCombat';
 import { getFollowedArmyId } from '../utils/MapFloatingText';
 import { getGlobalUnitRenderer } from '../map/UnitRenderer';
 import { getGameMode } from '../data/generalOnStage';
@@ -81,7 +80,7 @@ export class SiegeManager {
 
     /** 看门狗（2026-07-17）：等候队列所在城首次被发现「无进行中攻城」的时刻（cityId → ms）。
      *  正常流转下队列只在攻城进行中存在；无战超时 = 某条结束路径漏调 processSiegeThirdPartyWaiters
-     *  （如曾经的不战而屈泄漏），排队者会被 BT 的 IsWaitingSiege 永久冻结——自动直播不可接受，超时整队放行兜底。 */
+     *  （如曾经的不战而降泄漏），排队者会被 BT 的 IsWaitingSiege 永久冻结——自动直播不可接受，超时整队放行兜底。 */
     private waiterQueueOrphanSince: Map<string, number> = new Map();
 
     /** 看门狗超时：160 秒真实时间（主人 2026-07-17 定；正常"唤醒者走向城下开新战"的空窗只有几秒到十几秒，160s 远在其外） */
@@ -378,11 +377,6 @@ export class SiegeManager {
     public hasActiveSiegeAt(cityId: string): boolean {
         const battle = this.activeSieges.get(cityId);
         return !!battle && !battle.isOver;
-    }
-
-    /** 军团是否在 pending 攻城队列（已触发、尚未抵达开打） */
-    public isArmyPendingSiege(armyId: string): boolean {
-        return this.pendingSieges.has(armyId);
     }
 
     /** 已开打攻城战中 targetCity 可能已清，按参战军团反查 siegeCityId */
@@ -1004,48 +998,6 @@ export class SiegeManager {
             );
         }
 
-        // ── 纵横技（必须在守城加成 applySiegeGarrisonBoostIfNeeded 前执行，确保 spawnUsed 优先消耗）──
-        // 🔴 [2026-11-10 主人令「恢复，转丸破军，纵横捭阖，飞箝擒王，不战而屈。加一条，兵力上一万，+有武将，必须进入战术模式」]
-        //    守方兵力 ≥ 10000 时禁止触发废将（纵横捭阖/飞箝擒王），确保兵力上一万+有武将的据点必保留守将并进入战术模式
-        const preDefTroops = (targetCity.troops || 0) + nearbyDefenderLegions.reduce((s, l) => s + (l.getTroops() || 0), 0);
-        if (!isFirstBattleSiege) {
-            if (preDefTroops < 10000) {
-                // 纵横捭阖：攻城前按 magnitude 概率消耗守城将/精出场配额
-                if (generalHasStrategicEffect(army, 'sabotage_garrison')) {
-                    const chance = getGeneralStrategicMagnitude(army, 'sabotage_garrison', 0.10);
-                    if (Math.random() < chance) {
-                        targetCity.spawnGeneralUsed = true;
-                        targetCity.spawnEliteUsed = true;
-                        army.markPendingPostBattleDiplomacyFx('sabotage_garrison');
-                        emitFollowedGeneralStrategicMapFx(army, 'sabotage_garrison', cityPos.lat, cityPos.lng, 'pulse');
-                        siegeLog(`[纵横] 纵横捭阖触发：【${targetCity.name}】将/精出场配额已消耗`);
-                    }
-                }
-
-                // 飞箝擒王：攻城前按 magnitude 概率消耗守城将出场配额
-                if (generalHasStrategicEffect(army, 'sabotage_general')) {
-                    const chance = getGeneralStrategicMagnitude(army, 'sabotage_general', 0.15);
-                    if (Math.random() < chance) {
-                        targetCity.spawnGeneralUsed = true;
-                        army.markPendingPostBattleDiplomacyFx('sabotage_general');
-                        emitFollowedGeneralStrategicMapFx(army, 'sabotage_general', cityPos.lat, cityPos.lng, 'pulse');
-                        siegeLog(`[纵横] 飞箝擒王触发：【${targetCity.name}】守将出场配额已消耗`);
-                    }
-                }
-            }
-
-            // 转丸破军：攻城前按 magnitude 概率消耗守城精锐出场配额
-            if (generalHasStrategicEffect(army, 'sabotage_elite')) {
-                const chance = getGeneralStrategicMagnitude(army, 'sabotage_elite', 0.15);
-                if (Math.random() < chance) {
-                    targetCity.spawnEliteUsed = true;
-                    army.markPendingPostBattleDiplomacyFx('sabotage_elite');
-                    emitFollowedGeneralStrategicMapFx(army, 'sabotage_elite', cityPos.lat, cityPos.lng, 'pulse');
-                    siegeLog(`[纵横] 转丸破军触发：【${targetCity.name}】精锐出场配额已消耗`);
-                }
-            }
-        }
-
         // 守城城防加成：传入攻方军团列表，防止攻守双方出现同一武将
         applySiegeGarrisonBoostIfNeeded(
             targetCity as typeof targetCity & SiegeGarrisonBoostFields,
@@ -1076,7 +1028,7 @@ export class SiegeManager {
             landNavalLegionForSiege(legion, cityPos);
         }
 
-        // 🔴 [2026-10-27 主人令「成名战战败，应该军队战败，玩家脱离势力，去下一家」]
+        // 经典战不预设胜负；打输以后怎么走见 PlayerQuestSystem.failFirstBattle
         //    原来经典战攻城写死了我方必胜（`isFirstBattleSiegeEnemy → defender_win` / `isFirstBattleSiege → attacker_win`），
         //    战术里守不住 / 攻不下都被判成「打赢」，军团照旧占城、继续打下一座。现在只有剧本事件自带的结果
         //    （`siegeData.result`）算写死胜负，经典战一律按实际战果结算。
@@ -1146,19 +1098,6 @@ export class SiegeManager {
 
                 army.ignoreCityCollision = false;
                 army.ignoreUnitCollision = false;
-
-                // 战后随机换技：仅【跟拍 + 名将】攻城胜后，从活跃池随机抽一个新战略技。
-                //   · 限名将：普将也随机拿技会冲淡「三闸定名将」的分级；且镜头本就优先跟拍名将。
-                //   · 排除当前技：否则 1/14≈7% 抽回原技，观众看到换技却毫无变化。
-                //   · 换技瞬间【不】脉冲（2026-07-31 主人定，禁换技专用脉冲）；
-                //     新技触发时经 setStrategicSkillOverride 清 strategicFxShownOnce 记录照常报一次。
-                if (army.id === getFollowedArmyId() && army.generalId
-                    && getGeneralProfile(army.generalId)?.tier === 'famous') {
-                    const curId = getEffectiveStrategicSkillId(army.id);
-                    const newSkillId = pickRandomStrategicSkill(curId);
-                    setStrategicSkillOverride(army.id, newSkillId);
-                    siegeLog(`🎲 [战略技] ${army.name} 战后换技 ${curId ?? '(无)'} → ${newSkillId}`);
-                }
 
                 // 延迟执行战后逻辑（留1秒给视觉展示）
                 setTimeout(() => {
@@ -1289,19 +1228,8 @@ export class SiegeManager {
         const finalTitle = siegeData.title || firstBattleTitle || `${targetCity.name} 攻防战`;
 
         const defenderHasGeneral = defenderUnits.some((u) => !!u.generalId);
-        const mustEnterTactical = defenderHasGeneral && preDefTroops >= 10000;
-
-        // ── 威慑·望风披靡：战前削守方城防（仅据点，不动附近援军；若满足「≥1万+有武将」必进战术，则保底 10000 不跌破战术门槛）──
-        if (!isFirstBattleSiege && generalHasStrategicEffect(army, 'pre_battle_intimidate')) {
-            const pct = getGeneralStrategicMagnitude(army, 'pre_battle_intimidate', 0.10);
-            const before = finalDefender.troops;
-            const rawAfter = Math.max(1, Math.floor(before * (1 - pct)));
-            const after = (mustEnterTactical && before >= 10000) ? Math.max(10000, rawAfter) : rawAfter;
-            finalDefender.setTroops(after);
-            siegeLog(`[威慑] 望风披靡：${finalDefender.name} ${before} → ${after} (-${Math.round(pct * 100)}%)`);
-            const pos = army.getPosition();
-            emitFollowedGeneralStrategicMapFx(army, 'pre_battle_intimidate', pos.lat, pos.lng, 'pulse');
-        }
+        // 够格进战术模式的仗（连援军一起算）不许不战而降
+        const mustFight = meetsTacticalGate(attackerUnits, defenderUnits);
 
         // ── 乱斗/历史模式·野战余威受降（2026-11-10 主人定「野战被打败的武将，必须是该据点武将，那么该据点可以不战而降」）──
         const fieldDefeat = getCityFieldDefeat(targetCity.id);
@@ -1359,10 +1287,11 @@ export class SiegeManager {
             }
         }
 
-        // ── 同文化无将5倍兵力100%投降 / 威慑·不战而屈（50%） / 优势兵力攻无将据点（30%）：跳过战斗直接占城（守方≥1万+有武将必进战术模式，禁止跳过！）──
-        if (!isFirstBattleSiege && !mustEnterTactical) {
-            const myTroops = army.getTroops();
-            const enemyTroops = targetCity.troops;
+        // ── 同文化无将5倍兵力100%投降 / 优势兵力攻无将据点（30%）：跳过战斗直接占城；兵力都连援军一起比。
+        //    够格进战术模式的仗必须打
+        if (!isFirstBattleSiege && !mustFight) {
+            const myTroops = sumTroops(attackerUnits);
+            const enemyTroops = sumTroops(defenderUnits);
             if (myTroops > enemyTroops) {
                 const originCityId = army.homeCityId ?? army.getSourceCityId();
                 const myCulture = getGeneralCulture(army.generalId) ?? (originCityId ? this.cityManager.getCity(originCityId)?.buildingStyle : undefined);
@@ -1371,22 +1300,15 @@ export class SiegeManager {
                     !!myCulture &&
                     myCulture === (targetCity as { buildingStyle?: string }).buildingStyle &&
                     myTroops >= enemyTroops * 5;
-                const hasStr19 = generalHasStrategicEffect(army, 'intimidate_instant_win');
                 const ratio = myTroops / Math.max(1, enemyTroops);
                 const chance = isSameCulture5xNoGeneral
                     ? 1.0
-                    : hasStr19
-                        ? scaleIntimidateChance(getGeneralStrategicMagnitude(army, 'intimidate_instant_win', 0.50), ratio)
-                        : !defenderHasGeneral
-                            ? 0.30
-                            : 0;
+                    : !defenderHasGeneral
+                        ? 0.30
+                        : 0;
                 if (chance > 0 && (chance >= 1.0 || Math.random() < chance)) {
                     if (isSameCulture5xNoGeneral) {
                         siegeLog(`[威慑] 同文化5倍兵力望风归附！${army.name} 不战占领无将据点【${targetCity.name}】（兵力比 ${ratio.toFixed(2)}，100% 投降）`);
-                    } else if (hasStr19) {
-                        siegeLog(`[威慑] 不战而屈触发！${army.name} 不战而胜，占【${targetCity.name}】（兵力比 ${ratio.toFixed(2)}，概率 ${(chance * 100).toFixed(0)}%）`);
-                        const pos = army.getPosition();
-                        emitFollowedGeneralStrategicMapFx(army, 'intimidate_instant_win', pos.lat, pos.lng, 'pulse');
                     } else {
                         siegeLog(`[威慑] 优势兵力免战！${army.name} 兵临无将据点【${targetCity.name}】直接占领（兵力比 ${ratio.toFixed(2)}，概率 30%）`);
                     }
@@ -1583,6 +1505,7 @@ export class SiegeManager {
         const eliteName = getLegionEliteLegionName(army);
         if (!genRec || !eliteName) return;
         speechAnnouncer.announceQueueWait({
+            generalId: army.generalId,
             generalName: genRec.generalName,
             eliteName,
         });

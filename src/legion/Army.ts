@@ -21,17 +21,7 @@ import { IBattleUnit } from '../combat/CombatSystem';
 import { gameLog } from '../utils/GameLogger';
 import { normalizeLongitude, shortestLongitudeDelta } from '../utils/GeoLongitude';
 import { getRandomFactionPortrait } from '../config/portrait_defaults';
-import type { StrategicEffect } from '../data/GeneralSkills';
-import {
-    getGeneralMarchSpeedMultiplier,
-    generalHasStrategicEffect,
-    emitFollowedGeneralStrategicMapFx,
-    emitFollowedVisionStrategicFxOnMarch,
-    tryEmitPostBattleResumeStrategicFx,
-    clearStrategicSkillOverride,
-} from '../combat/GeneralSkillCombat';
 import { captureMarchSaveSnapshot, emptyMarchSaveSnapshot } from './march/marchStopPolicy';
-import { getFollowedArmyId } from '../utils/MapFloatingText';
 import { applyLegionCultureComposition, getCultureMovementClass, isCultureCavalryOnly, type FormationMode, type MovementClass } from '../types/CultureFormations';
 import { WAR_TYPES } from '../data/WarTypes';
 import { getNavalShipAssetId, type NavalShipAssetId } from '../types/NavalShipTiers';
@@ -127,8 +117,6 @@ export class Army implements IBattleUnit {
 
     /** 战后驻留剩余时间（游戏秒，随 timeScale 流逝） */
     private postBattleRestRemaining: number = 0;
-    /** 本战攻城前已触发的纵横技，战后开拔前 pulse */
-    private pendingPostBattleDiplomacyFx: StrategicEffect[] = [];
 
     // [NEW] IAnimatedUnit Interface Compatibility
     public isAttacking: boolean = false;
@@ -208,14 +196,7 @@ export class Army implements IBattleUnit {
     private static readonly NAVAL_FINAL_SNAP_DEG = 0.02;
 
     /**
-     * 锚点滞回状态：上一次决策用的是「老家锚点」吗（见 LegionBehaviors 的 ANCHOR_HYSTERESIS_*）。
-     * undefined = 还没决策过，按当前兵力直接判。
-     */
-    public usingHomeAnchor?: boolean;
-    /**
-     * 【目标失效重抽·继承原方向】刚刚失效（被友军抢占/消失）的目标城 id。
-     * HasTarget 判定失效时写入，紧接着那一次 FindTarget 用完即清（见 AGENTS.md 规则 3.6）。
-     * 作用：本来奔那个方向走了一半，目标没了就打那附近的，别当场调头往回走。
+     * 奔着去的城刚被友军拿下（HasTarget 写入，紧接着那一次 FindTarget 用完即清）：从那座城接着往前打，不当场调头。
      */
     public lastLostTargetCityId?: string;
     /** 当前位置是否在海域 hex（WATER/OCEAN），用于海上船贴图（已去抖，见 updateTerrainSpeed） */
@@ -273,8 +254,10 @@ export class Army implements IBattleUnit {
 
     /** 乱斗：随军的副将（不含主将） */
     public staffGeneralIds: string[] = [];
-    /** 乱斗：这一趟在战场上败过阵的武将，不再上场 */
-    public readonly fallenGeneralIds = new Set<string>();
+    /** 正在打经典战：战前全军多少兵、主将带去多少。其余的在后待命，见 MeleeCorps.detachForClassic */
+    public classicCorps: { total: number; sent: number } | null = null;
+    /** 经典战打输，主将已回到待命的兵里接着征战（另一支军团）：这一支只剩战场上的尸体，不再标名字，武将也不歇 */
+    public corpsCarriedOn = false;
 
     /**
      * 🔴 [2026-09-11 主人定] **剧本行军豁免：剧本军团赶赴战场期间的特殊放行。**
@@ -298,7 +281,7 @@ export class Army implements IBattleUnit {
     public scriptMarchExempt: boolean = false;
     /**
      * 🔴 [2026-09-12 主人定] 剧本军团**身份**标记：true = 剧本导演（HistoricalEventManager）创建的军团，
-     *   其武将即「剧本武将」，可在大地图使用战略技（豁免「仅跟拍军团」平衡规则）。
+     *   其武将即「剧本武将」。
      *   与 scriptMarchExempt（行军豁免）严格分开：那个只管赶路期间不交战/不掉兵，
      *   这个只标身份、不豁免任何行为。
      */
@@ -386,12 +369,6 @@ export class Army implements IBattleUnit {
             : null;
         this.targetPos = validTarget;
 
-        // 神出鬼没：战斗开始现形；战斗结束不立即隐藏，等再次移动时隐身（与脉冲同步）
-        if (isFighting && generalHasStrategicEffect(this, 'hide_during_peacetime')) {
-            this.setVisible(true);
-            getGlobalUnitRenderer()?.invalidateView();
-        }
-
         // Update marker style if exists
         if (this.marker) {
             const element = this.marker.getElement();
@@ -422,9 +399,6 @@ export class Army implements IBattleUnit {
             this.timeSinceSupply = 0;
             this.attritionChunkSec = 0;
             this.attritionChunkCount = 0;
-            if (!this.isPostBattleResting()) {
-                this.tryEmitPostBattleResumeFx();
-            }
             this.onCombatEndedCallback?.(this);
         }
     }
@@ -456,7 +430,6 @@ export class Army implements IBattleUnit {
         if (this.renderer) {
             this.renderer.stopAttack();
         }
-        // 神出鬼没：等再次移动时隐身，此处不立即隐藏
     }
 
     /**
@@ -551,10 +524,6 @@ export class Army implements IBattleUnit {
     public startPostBattleRest(durationSec: number = GameTime.POST_BATTLE_REST): void {
         if (this.isDestroyed || this.troops < 1) return;
         if (this.postBattleRestRemaining > 0) return;
-        if (generalHasStrategicEffect(this, 'skip_post_battle_rest')) {
-            gameLog('army', `🏃 [Army] ${this.name} 【乘胜追击】胜后免休整，立即开拔`);
-            return;
-        }
         this.postBattleRestRemaining = durationSec;
         gameLog('army', `⏸️ [Army] ${this.name} 战胜驻留 ${durationSec}s 游戏时间`);
     }
@@ -565,30 +534,6 @@ export class Army implements IBattleUnit {
 
     public clearPostBattleRest(): void {
         this.postBattleRestRemaining = 0;
-    }
-
-    /** 攻城战前纵横技已触发，战后开拔前再 pulse */
-    public markPendingPostBattleDiplomacyFx(effect: StrategicEffect): void {
-        if (!this.pendingPostBattleDiplomacyFx.includes(effect)) {
-            this.pendingPostBattleDiplomacyFx.push(effect);
-        }
-    }
-
-    private drainPendingPostBattleDiplomacyFx(): StrategicEffect[] {
-        const pending = this.pendingPostBattleDiplomacyFx;
-        this.pendingPostBattleDiplomacyFx = [];
-        return pending;
-    }
-
-    /** 战后休整结束或免休整：纵横技 pulse；视野技统一在实际恢复行军时触发 */
-    private tryEmitPostBattleResumeFx(): void {
-        const { lat, lng } = this.position;
-        tryEmitPostBattleResumeStrategicFx(
-            this,
-            lat,
-            lng,
-            this.drainPendingPostBattleDiplomacyFx(),
-        );
     }
 
     public getMaxTroops(): number {
@@ -759,17 +704,6 @@ export class Army implements IBattleUnit {
 
         if (this.postBattleRestRemaining > 0) {
             this.postBattleRestRemaining = Math.max(0, this.postBattleRestRemaining - deltaTime);
-            if (this.postBattleRestRemaining === 0) {
-                if (this.id === getFollowedArmyId()) {
-                    const { lat, lng } = this.position;
-                    if (generalHasStrategicEffect(this, 'march_speed_mult')) {
-                        emitFollowedGeneralStrategicMapFx(this, 'march_speed_mult', lat, lng, 'pulse', { dedupeMs: 5000, dedupeKey: `${this.id}|march_speed|rest_end` });
-                    } else if (generalHasStrategicEffect(this, 'mountain_march_immunity')) {
-                        emitFollowedGeneralStrategicMapFx(this, 'mountain_march_immunity', lat, lng, 'pulse', { dedupeMs: 5000, dedupeKey: `${this.id}|mountain|rest_end` });
-                    }
-                    this.tryEmitPostBattleResumeFx();
-                }
-            }
         }
         if (this.isPostBattleResting()) return;
         if (this.pursuitRemaining > 0) this.pursuitRemaining = Math.max(0, this.pursuitRemaining - deltaTime);
@@ -1363,11 +1297,11 @@ export class Army implements IBattleUnit {
             this.navalPrevDistToNext = null;
             this.navalOrbitAngle = 0;
             this.navalPrevBearingToDest = null;
-            // 陆地：四系 × 平原/山地；如履平地或 ③ 山地行军专精文化 → 山地按平原格查表
+            // 陆地：四系 × 平原/山地；③ 山地行军专精文化 → 山地按平原格查表
             const rawLand = LandTerrainSystem.classifyAt(pos) ?? 'mountain';
             const desiredKind: 'plain' | 'mountain' =
                 rawLand === 'mountain'
-                && (generalHasStrategicEffect(this, 'mountain_march_immunity') || isArmyCultureMountainMarchImmune(this))
+                && isArmyCultureMountainMarchImmune(this)
                     ? 'plain'
                     : rawLand === 'plain'
                         ? 'plain'
@@ -1457,7 +1391,6 @@ export class Army implements IBattleUnit {
         return (
             PLAYER_SPEED_TIERS.UNIFIED_MARCH_SPEED
             * this.speedMultiplier
-            * getGeneralMarchSpeedMultiplier(this)
         );
     }
 
@@ -1577,9 +1510,6 @@ export class Army implements IBattleUnit {
             return;
         }
         this.isDestroyed = true;
-        // 清掉运行时战略技 override 与「已脉冲」记录：否则 Map/Set 只增不减，
-        // 且军团 id 若被复用，新军团会继承前任随机到的技。
-        clearStrategicSkillOverride(this.id);
         this.isExternalCombat = false;
         this.isAttacking = false;
         this.currentBattleType = null;
@@ -1605,7 +1535,7 @@ export class Army implements IBattleUnit {
         }
         if (this.renderer) {
             const rendererRef = this.renderer;
-            // 尸体必须可见：战败前 resume/神出鬼没可能已把 visible 关掉
+            // 尸体必须可见：战败前可能已把 visible 关掉
             rendererRef.setVisible(true);
             rendererRef.destroyTime = Date.now();
             getGlobalUnitRenderer()?.invalidateView();
@@ -1834,13 +1764,6 @@ export class Army implements IBattleUnit {
         this.savedPathQueue = [];
         this.savedTargetCity = null;
 
-        // 三种视野技统一于恢复行军时起效并 pulse
-        if (generalHasStrategicEffect(this, 'hide_during_peacetime')) {
-            this.setVisible(false);
-            getGlobalUnitRenderer()?.invalidateView();
-        }
-        emitFollowedVisionStrategicFxOnMarch(this, this.position.lat, this.position.lng);
-
         this.updateMarkerPosition();
         return true;
     }
@@ -1870,13 +1793,6 @@ export class Army implements IBattleUnit {
         this.hasArrived = false;
         // 上路即收起「只摆姿态」的攻击形态（setVisualCombatPose 残留会让军团边走边摆攻击兵模）
         if (!this.isExternalCombat) this.renderer?.stopAttack();
-
-        // 三种视野技统一于开始行军时起效并 pulse
-        if (generalHasStrategicEffect(this, 'hide_during_peacetime')) {
-            this.setVisible(false);
-            getGlobalUnitRenderer()?.invalidateView();
-        }
-        emitFollowedVisionStrategicFxOnMarch(this, this.position.lat, this.position.lng);
 
         // Update marker rotation immediately
         this.updateMarkerPosition();
@@ -1974,7 +1890,7 @@ export class Army implements IBattleUnit {
         return 'army'; // 明确作为 army 类型
     }
 
-    /** 战略技门禁需由 IBattleUnit 取回实际军团实体。 */
+    /** 由 IBattleUnit 取回实际军团实体。 */
     public getEntity(): Army {
         return this;
     }

@@ -1,4 +1,5 @@
 import { FACTIONS } from '../factions';
+import { GameConfig } from '../../config/GameConfig';
 
 /** 唯一输入为各批事件表。资料目录保留原文，日程只收满足起兵条件的记录。 */
 type PartyRow = {
@@ -51,7 +52,7 @@ function side(team: PartyRow, from: string): WorldWarSide {
     return {
         factionId: team.势力id!, factionName,
         generalId: team.主将id ?? undefined, name: team.主将名 || factionName,
-        from, troops: Math.max(5000, Math.min(30000, team.兵力 ?? 10000)),
+        from, troops: GameConfig.COMBAT.CLASSIC_BATTLE_TROOPS,   // 双方一样多；事件表的兵力只作史料
         // 败方由胜负结果判定原地解散。去向另记主将战死、被俘或全军覆没。
         destination: team.去向?.trim().startsWith('无') ? team.去向.trim() : null,
     };

@@ -3,7 +3,7 @@
  * 用法：npm run -s tournament:camera-check
  */
 import { TournamentCamera } from '../src/ui/scene13/Scene13TournamentCamera';
-import { countsAsTroop, FINALE_LINGER_MS, fewLeft, TournamentFinale } from '../src/ui/scene13/Scene13Finale';
+import { countsAsTroop, crossFade, FINALE_LINGER_MS, fewLeft, TournamentFinale } from '../src/ui/scene13/Scene13Finale';
 
 const bad: string[] = [];
 const ok = (cond: boolean, what: string) => { console.log(`${cond ? '合格' : '不合格'}  ${what}`); if (!cond) bad.push(what); };
@@ -15,7 +15,7 @@ let zoomOff = 0, zoomFast = 0;
 function stage(open = false) {
     const view: any = {
         canvas: { width: W, height: H }, worldCX: CX, worldCY: CY, tacticalZoom: 1, tacticalMinZoom: 0.25, tacticalPanX: 0, tacticalPanY: 0,
-        men: [], tournament: { pools: [{ f: 0, pool: 1 }, { f: 1, pool: 1 }], finale: new TournamentFinale() }, corpses: [], elevationLiftAt: () => 0,
+        men: [], tournament: {}, troopPools: [{ f: 0, pool: 1 }, { f: 1, pool: 1 }], finale: new TournamentFinale(), corpses: [], elevationLiftAt: () => 0,
     };
     const cam = new TournamentCamera();
     if (!open) cam.release();
@@ -25,7 +25,7 @@ function stage(open = false) {
         for (let i = 0; i < sec * fps; i++) {
             each?.();
             const z = view.tacticalZoom, first = !(cam as any).target;
-            cam.update(view, 1 / fps, ending, null);
+            cam.update(view, 1 / fps, ending);
             if (!first) zoomFast = Math.max(zoomFast, Math.abs(Math.log(view.tacticalZoom / z)) * fps);
             calm = cam.shot === 'mid' && !ending ? calm + 1 / fps : 0;
             if (calm > 7 && view.tacticalZoom !== 1 ) zoomOff++;
@@ -57,12 +57,26 @@ function volley(x: number, y: number, r: number, n: number): any[] {
 const wreck = (side: 0 | 1, x: number, y: number, r: number, n: number) => clump(side, n, x, y, r).map(m => Object.assign(m, { st: 1, foe: { x: m.x, y: m.y, hp: 1, sprite: {} } }));
 const near = (s: ReturnType<typeof stage>, x: number, y: number) => Math.hypot(s.at().x - x, s.at().y - y + 32);
 
+{
+    const cup = stage(true), battle = stage(true);
+    const hero = { ...clump(0, 1, CX, CY + 1900, 1)[0], hero: true };
+    Object.assign(battle.view, { tournament: null, heroMan: hero, heroInput: { dx: 1, dy: 0 } });
+    cup.view.men = battle.view.men = [hero, ...clump(0, 200, CX - 2000, CY, 400), ...clump(1, 200, CX + 2000, CY, 400)];
+    let same = true;
+    for (let i = 0; i < 900; i++) {
+        if (i === 540) cup.view.men = battle.view.men = [hero, ...fight(CX + 900, CY, 400, 20)];
+        const a = cup.run(1 / 60), b = battle.run(1 / 60);
+        if (a.x !== b.x || a.y !== b.y || a.z !== b.z) same = false;
+    }
+    ok(same, '战术模式操控玩家时，开局至接战的镜头位置和缩放逐帧与晋级赛一致');
+}
+
 { // 开局：没人交战，跟一方大部队走，直到接战
     const s = stage(true);
     const L = clump(0, 200, CX - 2600, CY, 400), R = clump(1, 200, CX + 2600, CY, 400);
     const hero = Object.assign(clump(0, 1, CX - 2600, CY + 1900, 1)[0], { hero: true });
     s.view.men = [hero, ...L, ...R];
-    s.cam.update(s.view, 0, false, null);
+    s.cam.update(s.view, 0, false);
     const open = s.at(), held = s.run(2.8);
     ok(open.z === 0.25 && held.z === 0.25 && near(s, CX, CY) < 1, '开局第一帧就是全场远景 25%，停三秒');
     s.run(2.5);
@@ -294,10 +308,10 @@ const near = (s: ReturnType<typeof stage>, x: number, y: number) => Math.hypot(s
     const win = s.view.men.filter((m: any) => m.f === 0), last = clump(1, 1, CX + 800, CY + 300, 1)[0];
     last.st = 1; last.foe = win[0]; win.forEach((m: any) => { m.foe = null; m.st = 0; }); win[0].foe = last; win[0].st = 1;
     s.view.men = [...win, last];
-    s.view.tournament.pools = [{ f: 0, pool: 0 }, { f: 1, pool: 1 }];
+    s.view.troopPools = [{ f: 0, pool: 0 }, { f: 1, pool: 1 }];
     s.run(0.5);
     ok(s.cam.shot === 'mid', '后面还有援军，只剩一个兵也不盯');
-    s.view.tournament.pools[1].pool = 0;
+    s.view.troopPools[1].pool = 0;
     s.run(4);
     ok(near(s, last.x, last.y) < 60 && s.at().z > 1.7, `再无后援，镜头移到最后一个兵，拉近到 ${Math.round(s.at().z * 100)}%`);
     const rescue = clump(1, 50, CX + 3000, CY, 40);
@@ -322,9 +336,10 @@ const near = (s: ReturnType<typeof stage>, x: number, y: number) => Math.hypot(s
     ok(Math.abs(end.x - CX + 580) < 60 && end.z > 1.7, '一计清场没有预兆，也以最后倒下的兵特写收场');
 }
 { // 最后一个兵的慢动作：掉血快慢不同、镜头还在远处，都要看得清
-    for (const [name, sec, away] of [['单挑慢慢磨', 6, 300], ['众人围上来', 0.8, 300], ['在战场另一头被一下打死', 0.05, 2600]] as const) {
-        const s = stage(), cut = s.view.tournament.finale as TournamentFinale, pools = [{ f: 0, pool: 0 }, { f: 1, pool: 0 }] as any;
-        s.view.tournament.pools = pools;
+    for (const cup of [true, false]) for (const [name, sec, away] of [['单挑慢慢磨', 6, 300], ['众人围上来', 0.8, 300], ['在战场另一头被一下打死', 0.05, 2600]] as const) {
+        const s = stage(), cut = s.view.finale as TournamentFinale, pools = [{ f: 0, pool: 0 }, { f: 1, pool: 0 }] as any;
+        if (!cup) s.view.tournament = null;
+        s.view.troopPools = pools;
         const win = clump(0, 60, CX, CY, 300), last = Object.assign(clump(1, 1, CX + away, CY + 200, 1)[0], { hp: 100 });
         last.st = 1; last.foe = win[0]; win[0].foe = last; win[0].st = 1;
         s.view.men = [...win, last];
@@ -348,10 +363,10 @@ const near = (s: ReturnType<typeof stage>, x: number, y: number) => Math.hypot(s
                 if (fall < 3 && s.at().z > 1.6 && near(s, last.x, last.y) < 200) seen += dt;
             }
             cut.update(s.view.men, pools, dt, REAL, s.view.tacticalZoom);
-            s.cam.update(s.view, REAL, dead >= 0, null);
+            s.cam.update(s.view, REAL, dead >= 0);
         }
-        ok(!early && fall > 3.3 && seen > 2 && s.at().z > 1.95 && s.at().z <= 2.01 && (sec < 0.8 || slowBefore > 0.5),
-            `${name}：倒下前慢动作 ${slowBefore.toFixed(1)} 秒，倒地过程 ${Math.round(seen / 3 * 100)}% 在特写里，退场前早已倒完，拉近到 ${Math.round(s.at().z * 100)}%`);
+        ok(!early && fall > 3.3 && seen > 2 && Math.abs(s.at().z - 1.8) < 0.01 && (sec < 0.8 || slowBefore > 0.5),
+            `${cup ? "晋级赛" : "普通战斗"} ${name}：倒下前慢动作 ${slowBefore.toFixed(1)} 秒，倒地过程 ${Math.round(seen / 3 * 100)}% 在特写里，退场前早已倒完，拉近到 ${Math.round(s.at().z * 100)}%`);
     }
     const cut = new TournamentFinale(), none = [{ f: 0, pool: 0 }, { f: 1, pool: 0 }] as any;
     const a = clump(0, 11, CX, CY, 50), b = clump(1, 200, CX, CY, 300);
@@ -439,6 +454,20 @@ const near = (s: ReturnType<typeof stage>, x: number, y: number) => Math.hypot(s
         s.view.men = [...war, ...a]; s.run(8); s.cam.focus('last', war[0], 30, [war[0]]); s.cam.enlist('甲', a);
         ok(visit(s, 15, FAR) === 0, '盯最后一个兵时不去看观众');
     }
+}
+{ // 慢动作里两帧之间的过渡：不透明的兵身子不透，半透明的总浓淡不变，一路连着不跳
+    let thin = 0, jump = 0;
+    for (const alpha of [1, 0.7, 0.38]) {
+        let was = crossFade(alpha, 0);
+        for (let k = 0; k <= 1.0001; k += 0.01) {
+            const now = crossFade(alpha, Math.min(1, k));
+            thin = Math.max(thin, Math.abs(1 - (1 - now[0]) * (1 - now[1]) - alpha));
+            jump = Math.max(jump, Math.abs(now[0] - was[0]), Math.abs(now[1] - was[1]));
+            was = now;
+        }
+        ok(crossFade(alpha, 0)[1] === 0 && crossFade(alpha, 1)[0] === 0, `浓淡 ${alpha}：起头只有前一帧，末了只有后一帧`);
+    }
+    ok(thin < 1e-9 && jump < 0.03, '两帧过渡不透不亮、不跳');
 }
 { // 手动缩放后平滑回到 100%；帧率
     ok(zoomOff === 0, '以上所有场面，看完都回到 100%，平时一直是 100%');

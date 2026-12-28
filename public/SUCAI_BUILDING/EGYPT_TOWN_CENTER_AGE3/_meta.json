@@ -1,9 +1,0 @@
-{
-  "name": "EGYPT_TOWN_CENTER_AGE3",
-  "frames": 1,
-  "box_w": 416,
-  "box_h": 256,
-  "anchor_x": 209,
-  "anchor_y": 160,
-  "mod_source": "b_meso_town_center_age3.webp"
-}

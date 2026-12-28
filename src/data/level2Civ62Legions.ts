@@ -39,12 +39,12 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         //    onager 本是罗马扭力抛石机的名字；凯撒《高卢战记》4.25 登陆不列颠时令战舰以投射器（tormenta）压制岸上，
         //    阿格里帕在瑙洛库斯、亚克兴之战亦以舰载投石器作战。三列桨舰仍由古典时代东罗马军团使用。
         shipId: 'ONAGER_SHIP',
-        commanderUnit: 'hero_belisarius',
-        // 🔴 [2026-10-16 主人令「13 支军团的主力4档，请都套用城堡精锐」] 主力4档＝罗马城堡兵【百夫长精锐】。
+        // [2026-12-28 主人令「古典军团套用此MOD的兵模」] 三排与主将全用 Rome at War 模组兵模，看样子挑：方形大盾重步兵、辅助骑兵、投枪军团兵
+        commanderUnit: 'hero_rm_legate',
         slots: [
-            { type: 'legionary', count: 4 },
-            { type: 'elite_centurion', count: 2 },
-            { type: 'cretan_archer', count: 3 },
+            { type: 'rm_legionary', count: 4 },
+            { type: 'rm_auxiliary_cavalry', count: 2 },
+            { type: 'rm_pilum_skirmisher', count: 3 },
         ],
     },
     {
@@ -529,8 +529,8 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         commanderUnit: 'hero_liubei',
         slots: [
             { type: 'elite_white_feather_guard', count: 4 },
-            { type: 'chukonu', count: 2 },
-            { type: 'fire_archer', count: 3 },
+            { type: 'fire_archer', count: 2 },
+            { type: 'chukonu', count: 3 },
         ],
     },
     // ── 巴蜀 · 封建时代 · 封建时代剑南军团　（本次新建）────────────────
@@ -1143,9 +1143,9 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         shipId: 'GALLEY',
         commanderUnit: 'hero_robinhood',
                 slots: [
-            { type: 'spearman', count: 3 },
+            { type: 'pikeman', count: 3 },
             { type: 'huskarl', count: 4 },
-            { type: 'bowman', count: 2 },
+            { type: 'laminated_bowman', count: 2 },
         ],
     },
     // ── 不列颠 · 城堡时代 · 城堡时代英格兰军团　（本次新建）────────────────
@@ -1273,7 +1273,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         shipId: 'LONGBOAT',
         commanderUnit: 'hero_ulf',   // 🔴 [2026-10-19 主人令「古典军团的必须套用古典时代的英雄和精英兵」] 原 hero_harald（主将队须为古典时代的英雄或精英兵）
                 slots: [
-            { type: 'maceman', count: 3 },
+            { type: 'levy', count: 3 },   // [2026-12-28] 古典意大利亚军团换下来的短衣棍棒兵；原 maceman 另有三支军团在用
             { type: 'woad_raider', count: 4 },
             { type: 'antiquity_skirmisher', count: 2 },
         ],
@@ -1579,7 +1579,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         shipId: 'DROMON',
         commanderUnit: 'hero_gilbertdeclare',
         slots: [
-            { type: 'equites', count: 2 },
+            { type: 'elite_centurion', count: 2 },   // [2026-12-28] 古典罗马军团换下来的金鳞甲人马重骑，样子合拜占庭铁骑；原 equites 仍在古典意大利亚军团
             { type: 'elite_cataphract', count: 3 },
             { type: 'crossbowman', count: 4 },
         ],
@@ -1613,13 +1613,14 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         name: '古典时代大亚美尼亚军团', civ: '亚美尼亚', age: 'antiquity', deStyle: 'EAST', region: 'ARMENIANS' as RegionType,
         buildingStyle: 'ARMENIANS',
         castleId: 'ARME_CASTLE_AGE3', castleName: '亚美尼亚 埃奇米阿津石砌山顶堡',
-        formationMode: 'balance_yoke',
+        formationMode: 'crane_wing',
         shipId: 'BIREME',
-        commanderUnit: 'hero_perdiccas',   // 🔴 [2026-10-19 主人令「古典军团的必须套用古典时代的英雄和精英兵」] 原 hero_thoros（主将队须为古典时代的英雄或精英兵）
+        // [2026-12-28 主人令「古典军团套用此MOD的兵模」] 三排与主将全用 Rome at War 模组兵模，看样子挑：人马披甲的铁骑与弓骑为主，步弓手居中
+        commanderUnit: 'hero_rm_armenian_king',
         slots: [
-            { type: 'antiquity_spearman', count: 4 },
-            { type: 'cataphract', count: 2 },
-            { type: 'composite_bowman', count: 3 },
+            { type: 'rm_ayrudzi', count: 2 },
+            { type: 'rm_composite_bowman', count: 4 },
+            { type: 'rm_ayrudzi_archer', count: 3 },
         ],
     },
     // ── 亚美尼亚 · 封建时代 · 封建时代巴格拉图尼军团　（本次新建）────────────────
@@ -1630,13 +1631,13 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         name: '封建时代巴格拉图尼军团', civ: '亚美尼亚', age: 'feudal', deStyle: 'EAST', region: 'ARMENIANS' as RegionType,
         buildingStyle: 'ARMENIANS',
         castleId: 'ARME_CASTLE_AGE3', castleName: '亚美尼亚 埃奇米阿津石砌山顶堡',
-        formationMode: 'fish_scale',
+        formationMode: 'crescent',
         shipId: 'GALLEY',
-        commanderUnit: 'hero_stephan',
+        commanderUnit: 'hero_ivane',
         slots: [
-            { type: 'knight', count: 3 },
+            { type: 'warrior_priest', count: 3 },
+            { type: 'monaspa', count: 2 },
             { type: 'elite_composite_bowman', count: 4 },
-            { type: 'warrior_priest', count: 2 },
         ],
     },
     // ── 亚美尼亚 · 城堡时代 · 城堡时代奇里乞亚军团　（本次新建）────────────────
@@ -1647,13 +1648,13 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         name: '城堡时代奇里乞亚军团', civ: '亚美尼亚', age: 'castle', deStyle: 'EAST', region: 'ARMENIANS' as RegionType,
         buildingStyle: 'ARMENIANS',
         castleId: 'ARME_CASTLE_AGE3', castleName: '亚美尼亚 埃奇米阿津石砌山顶堡',
-        formationMode: 'fish_scale',
+        formationMode: 'crescent',
         shipId: 'WAR_GALLEY',
         commanderUnit: 'hero_emperorsigismund',
         slots: [
-            { type: 'frankish_paladin', count: 3 },
+            { type: 'warrior_priest', count: 3 },
+            { type: 'elite_monaspa', count: 2 },
             { type: 'composite_bowman', count: 4 },
-            { type: 'warrior_priest', count: 2 },
         ],
     },
     // ── 亚美尼亚 · 帝国时代 · 帝国时代亚美尼亚军团　（本次新建）────────────────
@@ -1664,13 +1665,13 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         name: '帝国时代亚美尼亚军团', civ: '亚美尼亚', age: 'imperial', deStyle: 'EAST', region: 'ARMENIANS' as RegionType,
         buildingStyle: 'ARMENIANS',
         castleId: 'ARME_CASTLE_AGE3', castleName: '亚美尼亚 埃奇米阿津石砌山顶堡',
-        formationMode: 'fish_scale',
+        formationMode: 'crescent',
         shipId: 'DROMON',
         commanderUnit: 'hero_thoros',
         slots: [
-            { type: 'paladin', count: 3 },
+            { type: 'warrior_priest', count: 3 },
+            { type: 'monaspa', count: 2 },
             { type: 'elite_composite_bowman', count: 4 },
-            { type: 'warrior_priest', count: 2 },
         ],
     },
 
@@ -1705,10 +1706,10 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         castleId: 'GEOR_CASTLE_AGE3', castleName: '格鲁吉亚 高加索斯万石塔古堡',
         formationMode: 'echelon',
         shipId: 'GALLEY',
-        commanderUnit: 'hero_ivane',
+        commanderUnit: 'hero_stephan',
                 slots: [
             { type: 'pikeman', count: 4 },
-            { type: 'composite_bowman', count: 3 },
+            { type: 'elite_composite_bowman', count: 3 },
             { type: 'cav_archer', count: 2 },
         ],
     },
@@ -1726,7 +1727,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         slots: [
             { type: 'elite_guardsman', count: 4 },
             { type: 'elite_monaspa', count: 2 },
-            { type: 'recurve_bowman', count: 3 },
+            { type: 'composite_bowman', count: 3 },
         ],
     },
     // ── 高加索 · 帝国时代 · 帝国时代高加索军团　（本次新建）────────────────
@@ -1743,7 +1744,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         slots: [
             { type: 'elite_guardsman', count: 4 },
             { type: 'monaspa', count: 2 },
-            { type: 'recurve_bowman', count: 3 },
+            { type: 'elite_composite_bowman', count: 3 },
         ],
     },
 
@@ -2120,11 +2121,12 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         castleId: 'MEDI_CASTLE_AGE3', castleName: '地中海/意大利 威尼斯总督红顶宫',
         formationMode: 'balance_yoke',
         shipId: 'ONAGER_SHIP',
-        commanderUnit: 'hero_aristides',
+        // [2026-12-28 主人令「换，意大利亚和卢西塔尼亚两支都换」] 三排与主将全用 Rome at War 模组兵模：只有伊特鲁里亚在用，其重步兵即大圆盾长矛装束，不用几百年后的帝国罗马装备
+        commanderUnit: 'hero_rm_etruscan_king',
         slots: [
-            { type: 'levy', count: 4 },
-            { type: 'equites', count: 2 },
-            { type: 'cretan_archer', count: 3 },
+            { type: 'rm_hoplite', count: 4 },
+            { type: 'rm_iberian_cavalry', count: 2 },
+            { type: 'rm_bowman', count: 3 },
         ],
     },
     // ── 伦巴第 · 封建时代 · 封建时代伦巴第军团　（本次新建）────────────────
@@ -2140,7 +2142,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         commanderUnit: 'hero_guglielmoembriaco',
         slots: [
             { type: 'pikeman', count: 4 },
-            { type: 'knight', count: 2 },
+            { type: 'equites', count: 2 },   // [2026-12-28] 古典意大利亚军团换下来的红十字盾枪骑兵，中世纪样子，放这里合适；原 knight 另有五支军团在用
             { type: 'genoese_crossbowman', count: 3 },
         ],
     },
@@ -2316,11 +2318,12 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         castleId: 'SPAN_CASTLE_AGE3', castleName: '西班牙 塞戈维亚阿尔卡萨堡',
         formationMode: 'balance_yoke',
         shipId: 'GALLEY',
-        commanderUnit: 'hero_sieurdemetz',
+        // [2026-12-28 主人令「古典军团套用此MOD的兵模」] 三排与主将全用 Rome at War 模组兵模，看样子挑：小圆盾弯刀兵、骑兵、巴利阿里投石手
+        commanderUnit: 'hero_rm_iberian_chief',
         slots: [
-            { type: 'spearman', count: 4 },
-            { type: 'shock_cavalry', count: 2 },
-            { type: 'bowman', count: 3 },
+            { type: 'rm_caetratus', count: 4 },
+            { type: 'rm_iberian_cavalry', count: 2 },
+            { type: 'rm_balearic_slinger', count: 3 },
         ],
     },
     // ═══════════════════════════════════════════════════════════════════
@@ -2390,13 +2393,14 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         name: '古典时代卢西塔尼亚军团', civ: '葡萄牙', age: 'antiquity', deStyle: 'MEDI', region: 'PORTUGUESE' as RegionType,
         buildingStyle: 'PORTUGUESE',
         castleId: 'PORT_CASTLE_AGE3', castleName: '葡萄牙 贝伦塔大西洋海堡',
-        formationMode: 'balance_yoke',
+        formationMode: 'fish_scale',
         shipId: 'BIREME',
-        commanderUnit: 'hero_nearchos',   // 🔴 [2026-10-19 主人令「古典军团的必须套用古典时代的英雄和精英兵」] 原 hero_edwardlongshanks（主将队须为古典时代的英雄或精英兵）
+        // [2026-12-28 主人令「换，意大利亚和卢西塔尼亚两支都换」] 三排与主将全用 Rome at War 模组兵模：小圆盾弯刀兵为主，短衣斧手、投石手为辅
+        commanderUnit: 'hero_rm_lusitanian_chief',
         slots: [
-            { type: 'manatarms', count: 4 },
-            { type: 'scout_cavalry', count: 2 },
-            { type: 'archer', count: 3 },
+            { type: 'rm_bipennis_axeman', count: 3 },
+            { type: 'rm_caetratus', count: 4 },
+            { type: 'rm_balearic_slinger', count: 2 },
         ],
     },
     // ── 卢西塔尼亚 · 封建时代 · 封建时代苏维汇铁骑军团　（本次新建）────────────────
@@ -2526,7 +2530,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         castleId: 'HUNS_CASTLE_AGE3', castleName: '匈奴/匈人 简易木石混合要塞',
         formationMode: 'triangle',
         shipId: 'GALLEY',
-        commanderUnit: 'hero_attila',
+        commanderUnit: 'hero_bledathehun',
         slots: [
             { type: 'tarkan', count: 2 },
             { type: 'cav_archer', count: 3 },
@@ -2543,10 +2547,10 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         castleId: 'HUNS_CASTLE_AGE3', castleName: '匈奴/匈人 简易木石混合要塞',
         formationMode: 'triangle',
         shipId: 'DEMO_RAFT',
-        commanderUnit: 'hero_bledathehun',   // 🔴 [2026-10-19 主人令「古典军团的必须套用古典时代的英雄和精英兵」] 原 hero_attila（主将队须为古典时代的英雄或精英兵）
+        commanderUnit: 'hero_attila',   // 🔴 [2026-10-19 主人令「古典军团的必须套用古典时代的英雄和精英兵」] 原 hero_attila（主将队须为古典时代的英雄或精英兵）
         // 🔴 [2026-10-16 主人令] 匈人只有古典一档：4 档＝城堡精锐【匈奴答剌罕骑兵精锐】；无封建军团，普通档不另放。
         slots: [
-            { type: 'scythian_scout', count: 2 },
+            { type: 'lancer', count: 2 },
             { type: 'elite_tarkan', count: 3 },
             { type: 'antiquity_heavy_cavalry_archer', count: 4 },
         ],
@@ -2567,7 +2571,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         shipId: 'DEMO_RAFT',
         commanderUnit: 'hero_guacolda',   // 🔴 [2026-10-19 主人令「古典军团的必须套用古典时代的英雄和精英兵」] 原 hero_cumanchief（主将队须为古典时代的英雄或精英兵）
         slots: [
-            { type: 'scythian_wild_woman', count: 2 },
+            { type: 'scythian_axe_cavalry', count: 2 },
             { type: 'amazon_warrior', count: 4 },
             { type: 'amazon_archer', count: 3 },
         ],
@@ -3689,18 +3693,18 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
     //    评级：【精锐】｜核心兵种：战象、轻骑兵、远程为主
     //    描述正文（主人原文，一字未改）：（迦太基、乌提卡；迦太基双重圆形人造军港石造船坞、布尔萨山六层砂岩干砌防御要塞；伊比利亚精钢短剑（Falcata）、巴利阿里编织投石索、战象前导与努米底亚轻骑兵双翼包抄大阵）
     //    英雄队（第 10 队·主将队）：hero_tariqibnziyad / hero_sumanguru　— 按 248 主将表取，不进三排兵种编制
-    // 🔴 [2026-10-26 主人令「确保所有兵模都被套用在二级、三级军团」·按兵模样子] 古典重装圆盾长矛兵样（迦太基的希腊式重步兵）
     {
         name: '古典时代迦太基军团', civ: '柏柏尔', age: 'antiquity', deStyle: 'AFRI', region: 'BERBER' as RegionType,
         buildingStyle: 'BERBER',
         castleId: 'BERB_CASTLE_AGE3', castleName: '柏柏尔 撒哈拉泥砖防御碉堡',
-        formationMode: 'echelon',
+        formationMode: 'balance_yoke',
         shipId: 'LEVIATHAN',
-        commanderUnit: 'hero_richarddeclare',
+        // [2026-12-28 主人令「古典军团套用此MOD的兵模」] 三排与主将全用 Rome at War 模组兵模，看样子挑：大圆盾重步兵、努米底亚轻骑、巴利阿里投石手
+        commanderUnit: 'hero_rm_punic_general',
         slots: [
-            { type: 'lysander_raider', count: 4 },
-            { type: 'antiquity_skirmisher', count: 3 },
-            { type: 'tarantine_cavalry', count: 2 },
+            { type: 'rm_hoplite', count: 4 },
+            { type: 'rm_numidian_cavalry', count: 2 },
+            { type: 'rm_balearic_slinger', count: 3 },
         ],
     },
     // ── 马格里布 · 封建时代 · 封建时代柏柏尔军团　（本次新建）────────────────
@@ -4312,7 +4316,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         castleId: 'MONG_CASTLE_AGE3', castleName: '漠南 塞外王帐石堡',
         formationMode: 'triangle',
         shipId: 'DEMO_RAFT',
-        commanderUnit: 'hero_genghiskhan',
+        commanderUnit: 'hero_zhaoyun',
         slots: [
             { type: 'elite_keshik', count: 2 },
             { type: 'khan', count: 3 },
@@ -4436,11 +4440,12 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         castleId: 'ORIE_CASTLE_AGE3', castleName: '埃及 尼罗河石堡',
         formationMode: 'crane_wing',
         shipId: 'MONOREME',
-        commanderUnit: 'hero_darius',
+        // [2026-12-28 主人令「古典军团套用此MOD的兵模」] 三排与主将全用 Rome at War 模组兵模，看样子挑：弓箭战车、条纹头巾弯刀卫士、赤膊弓手
+        commanderUnit: 'hero_rm_chariot_pharaoh',
         slots: [
-            { type: 'war_chariot', count: 2 },
-            { type: 'sickle_warrior', count: 4 },
-            { type: 'bowman', count: 3 },
+            { type: 'rm_chariot_archer', count: 2 },
+            { type: 'rm_medjay', count: 4 },
+            { type: 'rm_egypt_bowman', count: 3 },
         ],
     },
     {
@@ -4449,11 +4454,12 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         castleId: 'PERSIAN_CASTLE_AGE3', castleName: '巴比伦 两河砖堡',
         formationMode: 'crane_wing',
         shipId: 'BIREME',
-        commanderUnit: 'hero_artaphernes',
+        // [2026-12-28 主人令「古典军团套用此MOD的兵模」] 三排与主将全用 Rome at War 模组兵模，看样子挑：重战车、高盾长矛手护着弓手；国王乘车射箭，同两河浮雕
+        commanderUnit: 'hero_rm_chariot_king',
         slots: [
-            { type: 'elite_war_chariot', count: 2 },
-            { type: 'sparabara', count: 4 },
-            { type: 'composite_bowman', count: 3 },
+            { type: 'rm_scythed_chariot', count: 2 },
+            { type: 'rm_tower_shield_spearman', count: 4 },
+            { type: 'rm_composite_bowman', count: 3 },
         ],
     },
 ];

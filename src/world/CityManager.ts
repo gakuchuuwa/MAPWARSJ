@@ -483,7 +483,7 @@ export class CityManager {
     // [2026-07-11 删除死代码] updateTroops()（growthRate 自然增长管线）全仓无调用方，从未运行；
     // 城市增兵唯一活管线 = RecruitmentSystem.recruitSeasonGarrison（每季补驻军）。
 
-    /** 任何一座城换主时通知（乱斗据此迁都、判亡国） */
+    /** 任何一座城换主时通知（乱斗据此让被占绑定据点里的武将休整或复国归位） */
     public onOwnerChanged: ((cityId: string, from: string, to: string) => void) | null = null;
 
     public updateCity(
@@ -553,7 +553,7 @@ export class CityManager {
     /**
      * 占城烟雾是否播出：仅跟拍军团相关。
      * - 跟拍军为本城攻城战参战者；或
-     * - 跟拍军即占城军团（含不战而屈等未进 BattleField 的路径）
+     * - 跟拍军即占城军团（含不战而降等未进 BattleField 的路径）
      */
     private shouldPlayFollowedCaptureSmoke(cityId: string, options?: CityUpdateOptions): boolean {
         const followedId = getFollowedArmyId();
@@ -777,7 +777,7 @@ export class CityManager {
         this.map.getCityCaptureRenderer()?.clear();
     }
 
-    /** 战前对峙（军团已到城下、等玩家会合或等播报念完）：据点向进攻军团齐射，不点火、不放大 */
+    /** 战前对峙（军团已到城下、等玩家会合）：据点向进攻军团齐射，不点火、不放大 */
     public playSiegeStandbyVolley(cityId: string, getAttackerPos: () => { lat: number; lng: number } | null | undefined): void {
         const city = this.getCity(cityId);
         if (!city) return;

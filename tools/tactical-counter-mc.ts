@@ -18,7 +18,7 @@ import type { BattleType } from '../src/combat/CombatSystem';
 
 const N = 40000;
 
-function spec(troops: number, tacticalId = '', strategicId = ''): UnitSpec {
+function spec(troops: number, tacticalId = ''): UnitSpec {
     return {
         troops,
         region: 'CENTRAL', // ×1.0，令 base 比 = 兵力比
@@ -26,18 +26,17 @@ function spec(troops: number, tacticalId = '', strategicId = ''): UnitSpec {
         general: {
             tier: 'famous',
             ...(tacticalId ? { tacticalSkillId: tacticalId } : {}),
-            ...(strategicId ? { strategicSkillId: strategicId } : {}),
         },
     };
 }
 
 function attWin(
     att: number, def: number, terrain: Terrain, battleType: BattleType,
-    attTac: string, defTac: string, defStr: string,
+    attTac: string, defTac: string,
 ): number {
     let w = 0;
     for (let i = 0; i < N; i++) {
-        const r = simulateOnce([spec(att, attTac)], [spec(def, defTac, defStr)], terrain, false, battleType);
+        const r = simulateOnce([spec(att, attTac)], [spec(def, defTac)], terrain, false, battleType);
         if (r.attackerWon) w++;
     }
     return w / N;
@@ -93,23 +92,12 @@ function main(): void {
     console.log(`══ 对抗系 A/B 层 MC（N=${N}/格）══\n`);
     unitSelfCheck();
 
-    console.log('【② 地形对抗整场（plain，def 挂长驱直入 +50% 平原）—— att 胜率】');
-    {
-        const base = attWin(20000, 20000, 'plain', 'field', '', '', 'str_04');
-        const cancel = attWin(20000, 20000, 'plain', 'field', 'ts_046', '', 'str_04');
-        const halve = attWin(20000, 20000, 'plain', 'field', 'ts_047', '', 'str_04');
-        console.log(`   基线（att 无对抗，被 def 地利压制）  att 胜率 ${(base * 100).toFixed(1)}%`);
-        console.log(`   att 暗度陈仓 cancel（取消 def 地利）  att 胜率 ${(cancel * 100).toFixed(1)}%`);
-        console.log(`   att 声东击西 halve（def 地利减半）    att 胜率 ${(halve * 100).toFixed(1)}%`);
-    }
-    console.log('');
-
     // 兼容性对照仍用旧 ID tac_02（避实击虚，减 16.7%）；
     // 该测试只验证旧存档桥接，不代表现行技能分配口径。
-    console.log('【③ 诱敌深入整场（siege，att 挂避实击虚 减 def 16.7%）—— att 胜率】');
+    console.log('【② 诱敌深入整场（siege，att 挂避实击虚 减 def 16.7%）—— att 胜率】');
     {
-        const base = attWin(20000, 20000, null, 'siege', 'tac_02', '', '');
-        const reflect = attWin(20000, 20000, null, 'siege', 'tac_02', 'ts_045', '');
+        const base = attWin(20000, 20000, null, 'siege', 'tac_02', '');
+        const reflect = attWin(20000, 20000, null, 'siege', 'tac_02', 'ts_045');
         console.log(`   基线（def 无对抗，被减兵→att 占优）    att 胜率 ${(base * 100).toFixed(1)}%`);
         console.log(`   def 诱敌深入 reflect（反弹→att 被减）  att 胜率 ${(reflect * 100).toFixed(1)}%`);
     }

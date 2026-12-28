@@ -5,6 +5,7 @@
 import { FLEETS } from '../../naval/ships/fleets.mjs';
 import { SHIPS } from '../../naval/ships/types.mjs';
 import { TRADERS } from '../../naval/ships/traders.mjs';
+import { enginesOf, fitted } from '../../naval/ships/arms.mjs';
 import { FACTION_COMPOSITIONS } from '../../data/FactionCompositions';
 import { getCultureLegionName, getLegionNameOfGeneral } from '../../types/CultureFormations';
 import { getGameMode } from '../../data/generalOnStage';
@@ -29,6 +30,18 @@ export function fleetOf(factionId: string, generalId?: string | null, region?: s
 }
 /** 单独一条指定的船（玩家独行的独木舟） */
 export function soloFleet(ship: string, legion: string): FleetShips { return { legion, flag: ship, front: ship, main: ship, back: ship }; }
+
+/** 旗舰船模上架着什么，大地图对射就放什么；跟正式海战同一条规矩（ships/arms.mjs），开火的画面和声音都问这里 */
+export interface FleetWeapons { cannon: boolean; stone: boolean; flame: boolean }
+const weapons = new Map<string, FleetWeapons>();
+export function fleetWeapons(f: FleetShips): FleetWeapons {
+    const key = `${f.legion}|${f.flag}`; let w = weapons.get(key);
+    if (!w) {
+        const spec = SHIPS[f.flag], e = spec ? enginesOf(fitted(spec, FLEETS[f.legion]?.age)) : null;
+        weapons.set(key, w = { cannon: !!e && e.side + e.bow > 0, stone: !!e && e.stones.length > 0, flame: !!e && e.flame > 0 });
+    }
+    return w;
+}
 
 /** 船长（米） */
 export function shipMeters(ship: string): number { return (SHIPS[ship] ?? TRADERS[ship])?.L ?? 24; }

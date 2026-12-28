@@ -52,14 +52,15 @@ found, miss = {}, []
 for folder in sorted(p.name for p in SUCAI.iterdir() if p.is_dir()):
     meta = SUCAI / folder / "_meta.json"
     sld = norm(json.loads(meta.read_text(encoding="utf-8")).get("sld_source")) if meta.exists() else ""
-    hit = by_file.get(sld)
-    if not hit and folder.startswith("SCEN_"):
+    hit = by_file.get(sld) if sld else None
+    if not hit and sld and folder.startswith("SCEN_"):
         hit = by_scen.get(sld)
     if not hit:   # 废墟/残骸/破损档与原建筑同占地：按去掉后缀的原建筑查
         base = re.sub(r"_(RUBBLE|DESTR|DAMAGED)$", "", folder)
         bm = SUCAI / base / "_meta.json"
         if base != folder and bm.exists():
-            hit = by_file.get(norm(json.loads(bm.read_text(encoding="utf-8")).get("sld_source")))
+            bsld = norm(json.loads(bm.read_text(encoding="utf-8")).get("sld_source"))
+            hit = by_file.get(bsld) if bsld else None
     if not hit:
         miss.append(folder)
         continue
@@ -77,6 +78,10 @@ for f, v in found.items():
     by_kind[kind(f)][v] += 1
 still = []
 for f in miss:
+    own = json.loads((SUCAI / f / "_meta.json").read_text(encoding="utf-8")).get("footprint") if (SUCAI / f / "_meta.json").exists() else None
+    if own:   # 模组单件地标自带占地
+        found[f] = tuple(own)
+        continue
     if by_kind.get(kind(f)):
         found[f] = by_kind[kind(f)].most_common(1)[0][0]
     else:

@@ -13278,7 +13278,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 24.284,
             "myTroops": 30000,
             "enemyFactionId": "liberators",
-            "enemyFactionName": "共和派",
+            "enemyFactionName": "罗马共和派",
             "enemyGeneralId": "liberators_gen_103",
             "enemyTroops": 30000,
             "introLines": []

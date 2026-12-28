@@ -163,10 +163,11 @@ void main(){
 /** 烟、水花、火舌 */
 export const PUFF_VS = HEAD + QUAD + `
 layout(location=0) in vec4 a0; layout(location=1) in vec4 a1; layout(location=2) in vec4 a2; out vec2 vP; flat out vec4 vC; flat out vec4 vK;
-void main(){ vec2 q=QV[gl_VertexID]; vP=vec2(q.x,-q.y); vC=a1; vK=a2; vec4 c=project(a0.xyz); vec2 R=a2.y>.5?vec2(a0.w*2.2,a2.z*.62):vec2(a0.w); if(a2.y>.5) c.y+=a2.z*.5*uCam.w; c.xy+=q*R*uCam.zw; c.z-=R.x*.5/900.; gl_Position=c; }`;
+void main(){ vec2 q=QV[gl_VertexID]; vP=vec2(q.x,-q.y); vC=a1; vK=a2; vec4 c=project(a0.xyz); bool fl=a2.y>.5&&a2.y<1.5; vec2 R=fl?vec2(a0.w*2.2,a2.z*.62):vec2(a0.w); if(fl) c.y+=a2.z*.5*uCam.w; c.xy+=q*R*uCam.zw; c.z-=R.x*.5/900.; gl_Position=c; }`;
 export const PUFF_FS = HEAD + GRADE + `
 in vec2 vP; flat in vec4 vC; flat in vec4 vK; out vec4 o;
 void main(){ float s=vK.x; vec2 p=vP;
+  if(vK.y>1.5){ float g=clamp(1.-length(p),0.,1.); g*=g; vec3 c=mix(vC.rgb,vec3(255.,248.,222.),smoothstep(.30,.72,g))/255.; o=vec4(c*min(1.,g*2.2)*vC.a,g*vC.a); return; }
   if(vK.y>.5){ float H=vK.z,q=(1.-p.y)*.5*1.24-.06,lean=vK.w,u=p.x*2.2-lean*(q*1.5-.5),l=1.-u*u; float gl=pow(clamp(1.-length(p*vec2(1.,.9)),0.,1.),2.)*.34; vec3 c=vec3(200.,88.,20.)/255.*gl; float al=0.;
     if(l>0.&&q>-.02){ float n=fbm(vec2(u*2.1+s*3.,q*3.1*H/6.+s*1.7+u*.3-uT*1.9),50.),foot=smoothstep(-.02,.20,q-(nz(vec2(u*5.+s,s+uT*.6),52.)-.3)*.16-u*u*.10),I=(l*(1.12-q*1.35)+(n-.52)*2.2*(.35+q*.9))*foot;
       if(I>.08){ vec3 k=I<.30?mix(vec3(96.,34.,20.),vec3(206.,78.,26.),(I-.08)/.22):I<.52?mix(vec3(206.,78.,26.),vec3(246.,138.,44.),(I-.30)/.22):I<.78?mix(vec3(246.,138.,44.),vec3(255.,196.,88.),(I-.52)/.26):mix(vec3(255.,196.,88.),vec3(255.,238.,178.),min(1.,(I-.78)/.27)); al=smoothstep(.08,.46,I)*(.94-q*.3); c=mix(c,k/255.,al); } }
@@ -174,10 +175,25 @@ void main(){ float s=vK.x; vec2 p=vP;
   float e=length(p); if(e>=1.) discard; float n=fbm(p*2.2+vec2(s*3.1,s+uT*vK.w),40.),k=smoothstep(1.,.15,e+(n-.5)*.9)*smoothstep(1.,.62,e)*vC.a; if(k<.004) discard;
   vec3 c=vC.rgb*(.80+.60*(n-.5)-.26*(p.x*.55+p.y*.75)); o=vec4(grade(c)*k,k); }`;
 
-/** 箭：抛物线上的一小段，粗细按屏幕给，远看也看得见 */
+/**
+ * 飞着的东西，编号见 FleetGL 的 DART_KIND。长的（箭、标枪、重弩箭、铁弹拖影、木屑）沿抛物线画一小段，圆的（石头、火罐）画个球。
+ * 粗细按米给，太细时按画布宽托住一个最小值，远看也看得见。
+ */
 export const DART_VS = HEAD + QUAD + `
-layout(location=0) in vec4 a0; layout(location=1) in vec4 a1; layout(location=2) in vec4 a2; uniform vec2 uRes; out float vS; flat out float vF;
+layout(location=0) in vec4 a0; layout(location=1) in vec4 a1; layout(location=2) in vec4 a2; uniform vec2 uRes; out vec2 vQ; flat out float vF;
 vec3 at(float t){ return mix(a0.xyz,a1.xyz,t)+vec3(0.,0.,4.*a2.x*t*(1.-t)); }
-void main(){ float u=(uT-a0.w)/a1.w; if(u<0.||u>1.){ gl_Position=vec4(2.,2.,2.,1.); return; } float l=a2.y/max(1.,distance(a0.xyz,a1.xyz)); vec4 A=project(at(u)),B=project(at(u+l)); vec2 q=QV[gl_VertexID],d=(B.xy-A.xy)*uRes; d/=max(1e-4,length(d)); vS=q.x*.5+.5; vF=a2.z; vec4 c=mix(A,B,vS); c.xy+=vec2(-d.y,d.x)/uRes*q.y*max(.085*uCam.z*uRes.x*.5,1.15)*(vS<.3?1.7:1.); gl_Position=c; }`;
+void main(){ float u=(uT-a0.w)/a1.w; if(u<0.||u>1.){ gl_Position=vec4(2.,2.,2.,1.); return; } float k=a2.z,px=uCam.z*uRes.x*.5; vec2 q=QV[gl_VertexID]; vF=k; vQ=q;
+  if(k>4.5&&k<6.5){ vec4 c=project(at(u)); c.xy+=q*max(a2.w*px,uRes.x*.0014)/uRes; gl_Position=c; return; }
+  float l=a2.y/max(1.,distance(a0.xyz,a1.xyz)),w=k<.5?.00062:k<1.5?.0008:k<2.5?.0012:k<3.5?.00085:k<4.5?.0012:.0006; vec4 A=project(at(u)),B=project(at(u+l)); vec2 d=(B.xy-A.xy)*uRes; d/=max(1e-4,length(d)); vec4 c=mix(A,B,q.x*.5+.5);
+  float s=q.x*.5+.5, fat=k<1.5?(s<.3?1.7:1.):1.; c.xy+=vec2(-d.y,d.x)/uRes*q.y*max(a2.w*px,uRes.x*w)*fat; gl_Position=c; }`;
 export const DART_FS = HEAD + GRADE + `
-in float vS; flat in float vF; out vec4 o; void main(){ vec3 c=vS<.3?vec3(222.,216.,200.):vS>.9?vec3(150.,150.,152.):vec3(84.,64.,46.); if(vF>1.5) c=vec3(34.,32.,32.); else if(vF>.5&&vS>.7) c=vec3(255.,190.,90.); o=vec4(grade(c),1.); }`;
+in vec2 vQ; flat in float vF; out vec4 o;
+void main(){ float s=vQ.x*.5+.5,v=abs(vQ.y); vec3 c;
+  if(vF<1.5){ c=s<.3?vec3(228.,222.,206.):s>.9?vec3(156.,156.,158.):vec3(92.,70.,50.); if(vF>.5&&s>.62){ o=vec4(mix(vec3(1.,.55,.16),vec3(1.,.93,.62),1.-v),1.); return; } }
+  else if(vF<2.5){ if(v>.35+.65*s) discard; c=mix(vec3(120.,118.,114.),vec3(30.,28.,28.),smoothstep(.35,.7,s)); }
+  else if(vF<3.5){ if(s>.84){ if(v>(1.-s)*6.25) discard; c=vec3(196.,198.,202.); } else { if(v>.62) discard; c=vec3(186.,150.,102.)*(1.-.35*v); } }
+  else if(vF<4.5){ if(s>.86){ if(v>(1.-s)*7.1) discard; c=vec3(178.,180.,186.); } else { if(v>(s<.24?1.:.52)) discard; c=s<.24?vec3(206.,176.,120.):vec3(126.,90.,56.); } }
+  else if(vF<6.5){ float r=dot(vQ,vQ); if(r>1.) discard; float l=clamp(.62-.34*vQ.x+.40*vQ.y,0.,1.)*(1.-.35*r); if(vF>5.5){ o=vec4(mix(vec3(.62,.20,.06),vec3(1.,.86,.46),clamp(1.1-r+.3*vQ.y,0.,1.)),1.); return; } c=mix(vec3(70.,68.,66.),vec3(198.,192.,180.),l); }
+  else if(vF<7.5){ if(v>s) discard; o=vec4(mix(vec3(.72,.62,.44),vec3(1.,.95,.76),s),1.); return; }
+  else { if(v>1.-abs(s-.5)*1.4) discard; c=mix(vec3(206.,168.,116.),vec3(126.,92.,58.),v); }
+  o=vec4(grade(c),1.); }`;

@@ -5,7 +5,7 @@
  * 现行分配依据：TacticalSkillCatalog.ts 的六种/三类 + GeneralProfile 攻防六槽。
  */
 
-import { GENERAL_PROFILES, STRATEGIC_SKILL_CATALOG, type GeneralTier, type GeneralProfile } from './GeneralSkills';
+import { GENERAL_PROFILES, type GeneralTier, type GeneralProfile } from './GeneralSkills';
 import {
     TACTICAL_SKILL_BY_ID,
     getTacticalAssignTier,
@@ -342,61 +342,6 @@ export function auditAssignTierConstraints(
     };
 }
 
-// ── 战略技分配闸门（2026-07-03 v1 重设计随行）────────────────────
-/** 战略限量技上限（因敌制胜=战略层均势战斗乘区，防重蹈攻其不备 123 人覆辙） */
-export const STRATEGIC_LIMITED_CAPS: Readonly<Record<string, number>> = { str_03: 30 };
-/** 退役/封印战略技：str_17 偃旗息鼓、str_18 虚张声势 及 防务类 4 技（str_05 坚壁清野、str_25 足食足兵、str_26 招兵买马、str_27 屯兵经略），禁止分配给任何武将 */
-export const RETIRED_STRATEGIC_IDS: readonly string[] = [
-    'str_05', 'str_17', 'str_18', 'str_25', 'str_26', 'str_27',
-];
-
-/** 特殊战略技（str_11 长驱深入只按武将档案持有，不进入随机配技池，不参与空置配技审计） */
-export const SPECIAL_EXCLUDED_STRATEGIC_IDS: readonly string[] = ['str_11'];
-
-export interface StrategicAssignAuditResult {
-    ok: boolean;
-    capViolations: { skillId: string; displayName: string; count: number; max: number }[];
-    retiredHolders: { skillId: string; count: number }[];
-    unknownIds: string[];
-    emptySkills: { skillId: string; displayName: string }[];
-}
-
-export function auditStrategicAssignment(
-    profiles: Record<string, { tier: GeneralTier; strategicSkillId?: string }> = GENERAL_PROFILES,
-): StrategicAssignAuditResult {
-    const holders: Record<string, number> = {};
-    const unknown = new Set<string>();
-    for (const p of Object.values(profiles)) {
-        const id = p.strategicSkillId;
-        if (!id) continue;
-        holders[id] = (holders[id] ?? 0) + 1;
-        if (!STRATEGIC_SKILL_CATALOG[id] && !RETIRED_STRATEGIC_IDS.includes(id)) unknown.add(id);
-    }
-    const capViolations: StrategicAssignAuditResult['capViolations'] = [];
-    for (const [skillId, max] of Object.entries(STRATEGIC_LIMITED_CAPS)) {
-        const n = holders[skillId] ?? 0;
-        if (n > max) {
-            capViolations.push({
-                skillId, displayName: STRATEGIC_SKILL_CATALOG[skillId]?.displayName ?? skillId, count: n, max,
-            });
-        }
-    }
-    const retiredHolders = RETIRED_STRATEGIC_IDS
-        .filter((id) => (holders[id] ?? 0) > 0)
-        .map((id) => ({ skillId: id, count: holders[id] }));
-    const emptySkills = Object.values(STRATEGIC_SKILL_CATALOG)
-        .filter((s) => s.engineStatus !== 'retired' && !RETIRED_STRATEGIC_IDS.includes(s.id) && !SPECIAL_EXCLUDED_STRATEGIC_IDS.includes(s.id))
-        .filter((s) => (holders[s.id] ?? 0) === 0)
-        .map((s) => ({ skillId: s.id, displayName: s.displayName }));
-    return {
-        ok: capViolations.length === 0 && retiredHolders.length === 0 && unknown.size === 0,
-        capViolations,
-        retiredHolders,
-        unknownIds: [...unknown],
-        emptySkills,
-    };
-}
-
 /** 首选证据：理由必须引用正史具体战役，禁止空泛套话 */
 export const ASSIGNMENT_EVIDENCE_RULE = {
     required: '至少一场正史可考的具体战役（战役名 + 关键行动）',
@@ -646,44 +591,6 @@ export const ORDINARY_ARCHETYPE_POOL: Readonly<Record<SkillArchetype, readonly s
     stratagem_weaken: ['ts_039', 'ts_008'],
 };
 
-/** 26 战略技简要标签（名将专用；配将见 STRATEGIC_SKILL_CATALOG） */
-export const STRATEGIC_SKILL_TAGS = [
-    // ── 以下 5 个对应已注释的战略技（catalogs.ts 已移除，因为战略技=大地图）──
-    // { id: 'str_02', grid: 'S②', name: '因地制宜', tags: ['地形', '战术加成'], terrain: '战斗' },
-    // { id: 'str_03', grid: 'S③', name: '因敌制胜', tags: ['均势', '会战', '正面决战'], terrain: '战斗' },
-    // { id: 'str_04', grid: 'S④', name: '威震华夏', tags: ['优势', '威慑', '心理压制'], terrain: '战斗' },
-    // { id: 'str_08', grid: 'S⑧', name: '固若金汤', tags: ['守城', '城防', '据守'], terrain: '战斗' },
-    // { id: 'str_09', grid: 'S⑨', name: '以寡击众', tags: ['劣势', '逆转', '背水'], terrain: '战斗' },
-    // ── 加速类 ──
-    { id: 'str_01', grid: 'S①', name: '兵贵神速', tags: ['急行军', '闪击', '远征机动'], terrain: '行军' },
-    { id: 'str_10', grid: 'S⑩', name: '如履平地', tags: ['山地', '迂回', '奇袭'], terrain: '行军' },
-    { id: 'str_12', grid: 'S⑫', name: '乘胜追击', tags: ['连胜', '连续行军'], terrain: '行军' },
-    // ── 加兵类 ──
-    { id: 'str_07', grid: 'S⑦', name: '因粮于敌', tags: ['胜后补兵', '以战养战'], terrain: '补给' },
-    { id: 'str_13', grid: 'S⑬', name: '以战养战', tags: ['行军减兵全免', '远征续航'], terrain: '补给' },
-    { id: 'str_29', grid: 'S㉙', name: '调兵遣将', tags: ['过城补兵', '行军补给'], terrain: '补给' },
-    // ── 视野类 ──
-    { id: 'str_16', grid: 'S⑯', name: '神出鬼没', tags: ['隐身', '奇袭'], terrain: '隐蔽' },
-    { id: 'str_17', grid: 'S⑰', name: '偃旗息鼓', tags: ['藏兵', '疑兵'], terrain: '隐蔽' },
-    { id: 'str_18', grid: 'S⑱', name: '虚张声势', tags: ['虚兵', '造势'], terrain: '隐蔽' },
-    // ── 威慑类 ──
-    { id: 'str_06', grid: 'S⑥', name: '招降纳叛', tags: ['纳降', '收编', '化敌'], terrain: '战后' },
-    { id: 'str_19', grid: 'S⑲', name: '不战而屈', tags: ['不战而胜', '威压'], terrain: '攻城' },
-    { id: 'str_20', grid: 'S⑳', name: '望风披靡', tags: ['战前削敌', '震慑'], terrain: '攻城' },
-    { id: 'str_21', grid: 'S㉑', name: '越城而走', tags: ['跳城', '避战'], terrain: '行军' },
-    // ── 纵横类 ──
-    { id: 'str_22', grid: 'S㉒', name: '纵横捭阖', tags: ['废将', '废精'], terrain: '攻城' },
-    { id: 'str_23', grid: 'S㉓', name: '飞箝擒王', tags: ['废将', '破防'], terrain: '攻城' },
-    { id: 'str_24', grid: 'S㉔', name: '转丸破军', tags: ['废精', '破防'], terrain: '攻城' },
-    // ── 防务类（已封印退役） ──
-    { id: 'str_05', grid: 'S⑤', name: '坚壁清野', tags: ['焦土', '清野', '逼近减兵'], terrain: '据点防' },
-    { id: 'str_25', grid: 'S㉕', name: '足食足兵', tags: ['产兵', '增长'], terrain: '据点' },
-    { id: 'str_26', grid: 'S㉖', name: '招兵买马', tags: ['募兵', '冷却'], terrain: '据点' },
-    { id: 'str_27', grid: 'S㉗', name: '屯兵经略', tags: ['留兵', '屯田'], terrain: '据点' },
-    // ── 特殊行军技（只按武将档案持有，不进入随机配技池） ──
-    { id: 'str_11', grid: 'S⑪', name: '长驱深入', tags: ['行军', '绕城', 'ZOC'], terrain: '行军' },
-] as const;
-
 /** 按 tacticalId 查标签 */
 export function getTacticalSkillTags(tacticalId: string): TacticalSkillTagEntry | null {
     return TACTICAL_SKILL_TAGS.find((e) => e.tacticalId === tacticalId) ?? null;
@@ -693,7 +600,7 @@ export function getTacticalSkillTags(tacticalId: string): TacticalSkillTagEntry 
 /**
  * @deprecated 旧 archetype 批量分配提示已停用。
  * 新武将必须按据点史实与具体战役证据，在攻/守 × 优/均/劣六槽中分别选取
- * TacticalSkillCatalog.ts 的 ts_* 技；名将才可另配一个战略技。
+ * TacticalSkillCatalog.ts 的 ts_* 技。
  */
 export const SKILL_ASSIGNMENT_PROMPT =
     '旧 archetype 分配流程已停用；请按现行攻防六槽、三势与六种/三类规则配技。';

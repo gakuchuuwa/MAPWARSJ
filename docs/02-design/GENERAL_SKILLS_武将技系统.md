@@ -29,7 +29,6 @@
 ## 一、技能分层
 
 - **战术技**：发生在具体战斗中，数据唯一来源为 `src/data/TacticalSkillCatalog.ts` 的 `ts_*` 条目。
-- **战略技**：作用于行军、补给、据点、防务等大地图规则；仅名将可配置一个。
 - **系统加成**：文化、精锐、关隘、援军等，不属于武将技。
 
 ## 二、战术技装配
@@ -78,14 +77,13 @@
 
 - `aptitude`：造势 / 借势 / 逆势，决定势×局战力系数；不是技能。
 - `attackStyle`：善攻 / 善防 / 双行标签；不是技能。
-- `tier`：名将 / 普将。名将可额外配置一个战略技。
+- `tier`：名将 / 普将。
 
 ## 五、代码入口
 
 - 类型与六槽：`src/data/general-skills/types.ts`
 - 武将装配：`src/data/general-skills/profiles.ts`
 - 战术技目录：`src/data/TacticalSkillCatalog.ts`
-- 战略技目录：`src/data/general-skills/catalogs.ts`
 - 按攻守与局势选技：`src/combat/GeneralSkillCombat.ts`
 - 开战判局：`src/combat/BattleField.ts`
 - 六种/三类说明：`docs/02-design/武将技-分类逻辑说明.md`

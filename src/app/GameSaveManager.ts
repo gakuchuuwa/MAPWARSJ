@@ -25,6 +25,7 @@ import { CameraFollowUI, type HistoricalStreakRecord } from '../ui/CameraFollowU
 import type { PlayerSaveState } from '../player/PlayerHero';
 import { listCompletedFirstBattles, restoreCompletedFirstBattles } from '../data/GeneralFirstBattles';
 import { getMeleeSaveState, restoreMeleeWorld, type MeleeSaveState } from '../events/meleeRandomOwners';
+import { corpsTroops } from '../legion/MeleeCorps';
 import { getRawGeneralByGeneralId } from '../data/FactionGenerals';
 import { isNamelessGeneralName } from '../data/namelessGenerals';
 import type { MeleeFollowState } from '../player/PlayerQuestSystem';
@@ -79,9 +80,8 @@ export interface ArmySnapshot {
     winStreak?: number;
     /** 🔴 [2026-10-20] 军团出身势力（历史模式下真实势力随武将，老家据点仍是出身势力） */
     homeFactionId?: string;
-    /** 乱斗：副将、这一趟败过阵的武将 */
+    /** 乱斗：副将 */
     staff?: string[];
-    fallen?: string[];
 }
 
 export interface GameSave {
@@ -146,7 +146,7 @@ export class GameSaveManager {
             return {
                 name: a.name,
                 factionId: a.factionId,
-                troops: a.troops,
+                troops: corpsTroops(a),   // 正在打经典战的，连待命的一起存
                 lat: pos.lat,
                 lng: pos.lng,
                 generalId: a.generalId,
@@ -159,7 +159,6 @@ export class GameSaveManager {
                 winStreak: a.winStreak ?? 0,
                 homeFactionId: a.getHomeFactionId(),
                 staff: a.staffGeneralIds.length ? [...a.staffGeneralIds] : undefined,
-                fallen: a.fallenGeneralIds.size ? [...a.fallenGeneralIds] : undefined,
             };
         });
 
@@ -265,7 +264,6 @@ export class GameSaveManager {
             if (s.sourceCityId) army.setSourceCityId(s.sourceCityId);
             if (s.winStreak) army.winStreak = s.winStreak;
             army.staffGeneralIds = (s.staff ?? []).filter((id) => !nameless(id));
-            for (const id of s.fallen ?? []) army.fallenGeneralIds.add(id);
             // 文化阵型烘焙：cultureSlots / cultureScales 不能为 null（渲染依赖），
             // 必须重建。legionType 会由此覆写（与存档值一致，因为同 cultureRegion）。
             applyLegionCultureComposition(army, army.cultureRegion ?? undefined);

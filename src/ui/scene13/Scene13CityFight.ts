@@ -36,80 +36,65 @@ function defBuildingShooters(name: string): number {
     return 1;
 }
 
-/**
- * 🔴 [2026-10-20 主人令「城门至城垛为一段。城门坍塌，同时也坍塌一段城墙」「并可以通行士兵，这样可以避免AI寻路」]
- * 城门倒塌时，**两侧**从城门到第一座城垛（`_POST` / 篱笆转角 `CORNER`，城垛本身不塌）之间的城墙一起坍塌：
- *   · 每块按各自随机破口档（wallBreachRatio）定格成 75/50/25/0 四种破损样子之一，全部解除阻挡可通行；
- *   · 沿城门所在那条墙线找：走向按城门附近墙件的实际位置判（不靠素材名），偏离墙线太远的不算；
- *   · 墙件间距取全场墙件最近邻距离的中位数；门心到第一块墙最远放宽到 4 格（门本身占 4 格），之后相邻两块隔得太远（墙线断开/拐角）就停；
- *   · 那一侧门与城垛之间没有墙，就换另一侧；
- *   · 倒塌音只播一次（城门那一下已播），这一段静音塌。
- */
-export function collapseGateSideSegment(this: Scene13WarLayer, gate: WarBuilding): void {
-    const walls = this.wallGates.filter((b) => b !== gate && b.key !== 'STONE_GATE' && !b.bld);
-    if (walls.length < 2) return;
-    // 墙件间距：全场墙件最近邻距离的中位数（DE 墙按格逐件摆 ⇒ ≈ 一格斜距）
-    const nn: number[] = [];
-    for (const a of walls) {
-        let best = Infinity;
-        for (const b of walls) {
-            if (a === b) continue;
-            const d = Math.hypot(a.x - b.x, a.y - b.y);
-            if (d > 0.5 && d < best) best = d;
-        }
-        if (best < Infinity) nn.push(best);
-    }
-    nn.sort((p, q) => p - q);
-    const spacing = nn[Math.floor(nn.length / 2)] ?? 40;
-    // 🔴 [2026-10-20 修] 墙线走向按**墙件实际位置**判，不靠素材名：木栅栏/篱笆门（如 DARK_GATE_PALISADE）
-    //    名字里没有 _SE/_NE，按名字判会判反方向。两条等轴斜线（↘ / ↗）里，取城门附近落在线上墙件多的那条。
-    const ul = Math.hypot(24, 12);
-    const lines = [{ x: 24 / ul, y: 12 / ul }, { x: 24 / ul, y: -12 / ul }];
-    let best = lines[0], bestHits = -1;
-    for (const d of lines) {
-        let hits = 0;
-        for (const b of walls) {
-            const vx = b.x - gate.x, vy = b.y - gate.y;
-            if (Math.abs(vx * d.x + vy * d.y) > spacing * 5) continue;
-            if (Math.abs(vx * d.y - vy * d.x) <= spacing * 0.35) hits++;
-        }
-        if (hits > bestHits) { bestHits = hits; best = d; }
-    }
-    // 城垛判定：按墙件**原始**素材名（城垛先塌过会换成残骸贴图，看现贴图会认不出、越过它塌进下一条边）
-    const isPost = (b: WarBuilding): boolean => /_POST|CORNER/.test(this.wallOrigAsset.get(b) ?? b.sprite.asset);
-    // 沿一侧走：城门本身占 4 格（门 2 + 门塔 2），门心到第一块墙 ≈ 2.5 格 ⇒ 第一步放宽到 4 格，之后每步 ≤ 2.2 格
-    const walk = (side: 1 | -1): number => {
-        const ux = best.x * side, uy = best.y * side;
-        const visited = new Set<WarBuilding>();
-        let px = gate.x, py = gate.y, fell = 0;
-        for (let n = 0; n < 24; n++) {
-            const maxStep = spacing * (n === 0 ? 4 : 2.2);
-            let next: WarBuilding | null = null, nextAlong = Infinity;
-            for (const b of walls) {
-                if (visited.has(b)) continue;
-                const vx = b.x - px, vy = b.y - py;
-                const along = vx * ux + vy * uy;
-                if (along <= 0.5 || along > maxStep) continue;
-                if (Math.abs(vx * uy - vy * ux) > spacing * 0.5) continue;   // 偏离墙线（拐角另一条边、内外圈）不算
-                if (along < nextAlong) { nextAlong = along; next = b; }
+/** 按战场的等轴格沿墙线划段。城垛、转角、另一道门和断墙都截断本段，两门间的墙归较近的一门。 */
+export function bindWallSections(this: Scene13WarLayer): void {
+    const pieces = this.wallGates.map(b => ({ b, ab: this.tileAB(b.x, b.y) }));
+    const nearest = new Map<WarBuilding, { gate: WarBuilding; distance: number }>();
+    for (const { b: gate, ab } of pieces) {
+        if (gate.key !== 'STONE_GATE') continue;
+        // 在两条格轴中选门旁有连续墙件的一条。素材锚点有亚像素误差，按格留少量余量。
+        const lines: { b: WarBuilding; offset: number }[][] = [[], []];
+        const hits = [0, 0];
+        for (const { b, ab: pos } of pieces) {
+            if (b === gate || b.f !== gate.f) continue;
+            for (let axis = 0; axis < 2; axis++) {
+                if (Math.abs(pos[1 - axis] - ab[1 - axis]) > 0.25) continue;
+                const offset = pos[axis] - ab[axis];
+                lines[axis].push({ b, offset });
+                if (Math.abs(offset) <= 4) hits[axis]++;
             }
-            if (!next || isPost(next)) break;   // 墙线断了 / 到城垛了 → 这一段到此为止
-            visited.add(next);
-            if (this.wallStanding(next)) {
-                // 从城门向外逐节塌：每节间隔 0.1 秒；先解除阻挡，保证士兵随时可通行
-                this.pendingWallFalls.push({ b: next, at: this.battleSec + 0.1 * (fell + 1) });
-                next.sprite.obstruction = undefined;
-                next.sprite.obstructionDisabled = true;
-                if (next.extraSprites) for (const sp of next.extraSprites) { sp.obstruction = undefined; sp.obstructionDisabled = true; }
-                fell++;
-            }
-            px = next.x; py = next.y;
         }
-        return visited.size + fell;
-    };
-    // 🔴 [2026-10-21 主人令「城门到城门算一段，城门到城垛也算一段，城门坍塌改为两边城墙都坍塌」] 两侧都塌
-    walk(1);
-    walk(-1);
+        const line = lines[hits[1] > hits[0] ? 1 : 0];
+        line.sort((a, b) => Math.abs(a.offset) - Math.abs(b.offset));
+        // 一格宽的篱笆门以相邻两扇合成一个门洞。
+        if (!gate.section && gate.sprite.asset.includes('FENCE_GATE')) {
+            const twin = line.find(p => Math.abs(p.offset) <= 1.25 && p.b.sprite.asset.includes('FENCE_GATE'));
+            if (twin) gate.section = twin.b.section;
+        }
+        if (!gate.section) {
+            const material = gate.maxHp >= WALL_GATE_STATS.FORTIFIED_GATE.hp ? 'fortified'
+                : gate.maxHp <= WALL_GATE_STATS.WOOD_WALL.hp ? 'wood' : 'stone';
+            gate.section = { gate, members: [], material };
+            gate.maxHp *= 1.5;
+            gate.hp *= 1.5;
+        }
+        gate.section.members.length = 0;
+        for (const sign of [-1, 1]) {
+            let prev = 0;
+            for (const { b, offset } of line) {
+                const distance = offset * sign;
+                if (distance <= 0) continue;
+                // 四格门洞的门心到第一节墙为 2.5 格，之后每格一节。
+                if (distance - prev > (prev ? 1.25 : 2.75) || b.key === 'STONE_GATE' || /_POST|CORNER/.test(b.sprite.asset)) break;
+                if (distance < (nearest.get(b)?.distance ?? Infinity)) nearest.set(b, { gate, distance });
+                prev = distance;
+            }
+        }
+    }
+    for (const { b } of pieces) {
+        if (b.key !== 'STONE_GATE') b.section = nearest.get(b)?.gate.section;
+        if (!b.section) continue;
+        b.section.members.push(b);
+        b.hp = b.section.gate.hp;
+        b.maxHp = b.section.gate.maxHp;
+    }
+}
+
+/** 解除阻挡，士兵随即可以通行。 */
+function openWall(b: WarBuilding): void {
+    b.sprite.obstruction = undefined;
+    b.sprite.obstructionDisabled = true;
+    if (b.extraSprites) for (const sp of b.extraSprites) { sp.obstruction = undefined; sp.obstructionDisabled = true; if (sp.asset.startsWith('DECAMP:')) sp.destroyed = true; }
 }
 
 /** 单个墙/门/垛段坍塌（严格对齐 DE empires2_x2_p1.dat）：
@@ -119,18 +104,14 @@ export function collapseGateSideSegment(this: Scene13WarLayer, gate: WarBuilding
  *  - 城门(Unit 64)：必须 0 血完全摧毁，照播 DE 独立 100 帧倒塌动画（`*_GATE_*_DESTR` → `*_GATE_*_RUBBLE`）。 */
 export function collapseOneWall(this: Scene13WarLayer, b: WarBuilding, quiet = false): void {
     // 🔴 [2026-12-23 主人「中间的城门被毁才拉近，而且只拉一次。其他不用拉镜头。因为中间城门被毁意味着城中的士兵要全军出击了」]
-    //    与第五批撤岗出击同一判据（tournamentMidGateDown）：这座城的中圈第一次有城门被毁。要在下面改状态之前判
-    if (this.tournament && b.key === 'STONE_GATE' && this.tournamentWallRing(b) === 1 && !this.tournamentMidGateDown(b.f) && this.userInteractingTimer <= 0) {
-        this.tournament.camera.focus('breach', b, 5.2);
+    //    晋级赛认这座城的中圈（tournamentMidGateDown），攻城战认守方头一座城门（isDefenderGateDestroyed）：都是城里守军全军出击的那一刻。要在下面改状态之前判
+    if (!quiet && b.key === 'STONE_GATE' && this.userInteractingTimer <= 0
+        && (this.tournament ? this.tournamentWallRing(b) === 1 && !this.tournamentMidGateDown(b.f) : b.f === 1 && !this.isDefenderGateDestroyed())) {
+        this.camera.focus('breach', b, 5.2);
     }
-    if (!this.wallOrigAsset.has(b)) this.wallOrigAsset.set(b, b.sprite.asset);
-    b.sprite.obstruction = undefined;
-    b.sprite.obstructionDisabled = true;
-    if (b.extraSprites) for (const sp of b.extraSprites) { sp.obstruction = undefined; sp.obstructionDisabled = true; if (sp.asset.startsWith('DECAMP:')) sp.destroyed = true; }
+    openWall(b);
     // 🔴 [2026-10-15] 墙/门/垛塌都走这里 → 只在这一处播倒塌音，避免重复播放（城门带塌的那一段传 quiet，不重复播）
     if (!quiet) this.playBattleSound('wall_collapse', b.x, b.y);
-    // 🔴 [2026-10-20 主人令「城门坍塌，同时也坍塌一段城墙」] 必须在下面改贴图之前调：要按城门原贴图判墙线走向
-    if (b.key === 'STONE_GATE') this.collapseGateSideSegment(b);
     this.lastCollapseAt = performance.now();
     const br = this.wallBreachRatio(b);
     if (b.sprite.asset.includes('FENCE') || b.rubbleAsset === 'BATTLEFIELD:FENCE_RUBBLE') {
@@ -239,34 +220,60 @@ export function pickCenterBuilding(this: Scene13WarLayer): WarBuilding | null {
     return pick;
 }
 
-/**
- * 城墙/城门的「保底被摧毁时间」：从第一次挨打算起，血量不低于按保底时间线性掉到 0 的那条线 ⇒ 人再多也快不过保底。
- * 🔴 [2026-10-22 主人「现在城门有点好打，请略微加点难度。或者像建筑一样，设计一个时间点」]
- *    自爆兵（爆破手等）那条伤害路也吃保底；两条伤害路都吃（另一处在正面攻击的 dmg 结算里）。
- * 🔴 [2026-10-27 主人令「按大城/中城/险要/小城/城寨设不同保底时间」「城墙不要保底…整体时间下调」]
- *    保底改由 CITY_TYPE_GATE_FLOOR_SEC 按据点类型取；**城墙不设保底**（非城门在这里直接 return）。
- * 🔴 [2026-11-01] 同表再按**门材质**分三档（木栅/篱笆门 · 石城门 · 加固城门），
- *    现行值见 Scene13CombatMath.CITY_TYPE_GATE_FLOOR_SEC（大城 26/32/15、中城 20/24/12、
- *    险要 20/24/11、小城 14/16/9、城寨 8/9/6 秒）；本函数只按 maxHp 认出三档。
- *    （城内建筑的保底在 onDefBuildingHit，按占地 + 城型倍率。）
- */
-export function applyWallGateFloor(this: Scene13WarLayer, b: WarBuilding): void {
-    if (b.bld || b.hitAt === undefined || b.key !== 'STONE_GATE') return;
-    const ct = this.defenderCityType;
-    let floorSec = 14;
-    if (b.key === 'STONE_GATE') {
-        // 🔴 [2026-11-01 主人令「只改城门保底时间」] 按门材质取档（木栅/篱笆门 / 石城门 / 加固城门）
-        const row = ct ? CITY_TYPE_GATE_FLOOR_SEC[ct] : undefined;
-        floorSec = row
-            ? (b.maxHp >= WALL_GATE_STATS.FORTIFIED_GATE.hp ? row.fortified
-                : b.maxHp <= WALL_GATE_STATS.WOOD_WALL.hp ? row.wood
-                    : row.stone)
-            : (b.maxHp >= WALL_GATE_STATS.FORTIFIED_GATE.hp ? 42
-                : b.maxHp <= WALL_GATE_STATS.WOOD_WALL.hp ? 20
-                    : 35);
+// 木门保留木墙的护甲类别，近防、远防各比木墙低一点。石门与加固门原本就比各自的墙低。
+const WOOD_GATE = { ...WALL_GATE_STATS.WOOD_WALL, name: '木栅门', meleeArmor: 1, pierceArmor: 4 };
+export function buildingDefense(part: WarBuilding) {
+    if (part.key === 'STONE_GATE') {
+        if (part.section?.material === 'wood') return WOOD_GATE;
+        if (part.section?.material === 'fortified') return WALL_GATE_STATS.FORTIFIED_GATE;
     }
-    const minHp = b.maxHp * (1 - (this.battleSec - b.hitAt) / floorSec);
-    if (b.hp < minHp) b.hp = minHp;
+    return WALL_GATE_STATS[part.key] ?? WALL_GATE_STATS.STONE_WALL;
+}
+
+/** 正面攻击和爆破共用结算。先按实际挨打部件的护甲算伤害，再扣所属城门的血。 */
+export function hitBuilding(this: Scene13WarLayer, part: WarBuilding, damage: number): void {
+    const section = part.section;
+    const b = section?.gate ?? part;
+    if (damage <= 0 || b.hp <= 0 || !this.wallStanding(b)) return;
+    const firstHit = b.hitAt === undefined;
+    b.hitAt ??= this.battleSec;
+    const before = b.hp;
+    b.hp -= damage;
+    if (b.bld) {
+        onDefBuildingHit.call(this, b);
+        return;
+    }
+    if (section) {
+        const row = this.defenderCityType ? CITY_TYPE_GATE_FLOOR_SEC[this.defenderCityType] : undefined;
+        const floorSec = (row ?? { wood: 20, stone: 35, fortified: 42 })[section.material];
+        const minHp = b.maxHp * (1 - (this.battleSec - b.hitAt) / floorSec);
+        b.hp = Math.max(b.hp, minHp);
+    }
+    if (b.hp <= b.maxHp * this.wallBreachRatio(b)) {
+        this.collapseOneWall(b);
+        if (section) for (const member of section.members) {
+            if (member === b) continue;
+            if (member.key === 'STONE_GATE') { this.collapseOneWall(member, true); continue; }
+            // 整段当场放行，墙体从门向两侧每 0.1 秒倒一节，各停在自己的随机破口档
+            openWall(member);
+            member.hp = 0;
+            const tiles = Math.hypot(member.x - b.x, member.y - b.y) / Math.hypot(48, 24);
+            this.pendingWallFalls.push({ b: member, at: this.battleSec + 0.1 * Math.max(0, tiles - 1.5) });
+        }
+        return;
+    }
+    if (!firstHit && b.hp === before) return;
+    // 血量共用，破损各走各的：每节墙按自己的完好程度换档，只在跨档时换贴图。
+    for (const member of section?.members ?? [b]) {
+        member.hp = b.hp;
+        member.hitAt = b.hitAt;
+        if (!member.destrAssets) continue;
+        const stage = Math.ceil(this.wallLookRatio(member) * 4);
+        if (stage < Math.ceil(this.wallLookRatio(member, before) * 4)) {
+            member.sprite.asset = 'BUILDINGANIM:' + member.destrAssets[3 - stage];
+            member.sprite.frame = 0;
+        }
+    }
 }
 
 /** 建筑挨打后的表现：血≤50% 换破损贴图；血≤0 倒塌成残骸并停火。 */
@@ -342,8 +349,8 @@ export function stepArrowTowers(this: Scene13WarLayer, dt: number): void {
     if (this.battleType !== 'siege' && !this.deCampaignMapId && !this.tournament) return;
     for (const t of this.arrowTowers) stepTowerShoot.call(this, t, dt);
     for (const c of this.castleTowers) stepTowerShoot.call(this, c, dt);
-    // 🔴 [2026-09-16 主人定「战术模式中防守方所有没有坍塌的建筑都可以射箭」]：
-    //    普通未坍塌建筑（兵营/磨坊/民居/马厩/TC等）窗台民兵冷箭；晋级赛双方要塞建筑均按所属阵营射箭
+    // 🔴 [2026-12-28 主人令「一半为可以射箭，可以被摧毁的。只有射箭的设计为可以被摧毁的」]：
+    //    驻了弓手的房屋（哪些驻见 siegeGarrison）没坍塌就放箭；晋级赛双方要塞建筑均按所属阵营射箭
     for (const b of this.cityBuildings) stepCityBuildingShoot.call(this, b, dt);
 }
 
@@ -365,7 +372,7 @@ function stepTowerShoot(this: Scene13WarLayer, t: ArrowTower, dt: number): void 
 }
 
 /**
- * 🔴 [2026-11-04 主人令「所有据点的建筑都可以射击，射击才用火箭连射」+ 同日「不要做连续一个点射 5 箭，
+ * 🔴 [2026-11-04 主人令「射击才用火箭连射」+ 同日「不要做连续一个点射 5 箭，
  *    除了弩不符合历史」] 守方建筑一轮齐射 = **建筑里几名弓手各从一个射口放一支火箭**：
  *    · 射口沿建筑上沿横向排开（按占地宽度），不是同一点连发；
  *    · 几支差不多同时松弦，每支随机错开 0~DEF_BLD_RELEASE_JITTER 秒；
@@ -437,8 +444,7 @@ export function fireDefBuildingVolley(this: Scene13WarLayer, baseX: number, base
 }
 
 /**
- * 🔴 [2026-09-16 主人定「战术模式中防守方所有没有坍塌的建筑都可以射箭」]：
- *    普通未坍塌建筑（兵营/磨坊/民居/马厩/TC等）齐射火箭（2026-11-04 起，见 fireDefBuildingVolley），
+ * 驻了弓手、还没坍塌的房屋齐射火箭（2026-11-04 起，见 fireDefBuildingVolley），
  *    攻击/射程/装填与城墙内侧箭塔同档（瞭望 5/320/2.2、警戒 6/360/2.0、高级 7/400/1.8）。
  *    关键规则：坍塌即停火。未坍塌时正常射击；一旦切为残骸或被投石车砸毁，立即熄火！
  *    （注：旧版城池的城堡已在 castleTowers 中射击，这里跳过避免重复）。

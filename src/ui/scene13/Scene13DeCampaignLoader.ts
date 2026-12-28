@@ -912,7 +912,7 @@ export function populateDeCampaignObjects(
                 layer.registerDefBuilding(bldSp, famName, undefined, bldInfo.kind, 0);
                 layer.ensureDestrAssetsFor(famName);
             } else {
-                // 🔴 [2026-11-04 主人令「所有据点的建筑都可以射击」] 守方一侧的建筑一律登记为射击建筑
+                // 会战专图照 DE 原图，守方一侧的建筑一律登记为射击建筑，都能放箭、都打得坏
                 //    （原来 shootCapable=false 的哨站 / 营帐只挨打不射）。
                 layer.trackCityBuilding(bldSp, bldInfo.kind, famName);
             }

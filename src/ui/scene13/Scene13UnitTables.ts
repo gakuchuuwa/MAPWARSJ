@@ -8,7 +8,7 @@ import type { WarBank } from './Scene13Types';
 // ── 帧族（与 __war.html / docs/03-runtime/s10db-frame-layout.md 一致）──
 // 远程/弓骑的「第 2 组 = 近战抡砸、第 5 组 = 射击」，UNIT_ASSETS 已按组拆分：
 //   ATTACK = 近战（+8）  SHOOT = 射击（+40）  —— 直接取数组，不再手算偏移。
-export const RANGED_TYPES = new Set(['archer', 'crossbow', 'ballista', 'horse_archer', 'fire_archer', 'kipchak', 'longbowman_elite', 'cav_archer', 'cav_archer_heavy', 'chukonu', 'rattan_archer', 'elite_fire_archer', 'elite_chukonu', 'imperial_skirmisher', 'elite_composite_bowman', 'composite_bowman', 'crossbowman', 'arbalest', 'throwing_axeman', 'arambai', 'mangudai', 'mangudai_elite', 'elite_kipchak', 'pattiyoda_longbowman', 'ballista_elephant', 'elephant_archer', 'dagnajan_elephant', 'rattan_archer_elite', 'amazon_archer', 'bactrian_archer', 'blackwood_archer', 'bolas_rider', 'bombard_cannon', 'camel_archer', 'chakram_thrower', 'conquistador', 'cretan_archer', 'elite_arambai', 'elite_ballista_elephant', 'elite_blackwood_archer', 'elite_bolas_rider', 'elite_camel_archer', 'elite_chakram_thrower', 'elite_conquistador', 'elite_elephant_archer', 'elite_gbeto', 'elite_genitour', 'elite_genoese_crossbowman', 'elite_guecha_warrior', 'elite_hussite_wagon', 'elite_janissary', 'elite_mameluke', 'elite_organ_gun', 'elite_plumed_archer', 'elite_ratha_ranged', 'elite_scythian_horse_archer', 'elite_skirmisher', 'elite_throwing_axeman', 'elite_war_wagon', 'gbeto', 'genitour', 'genoese_crossbowman', 'grenadier', 'guecha_warrior', 'hand_cannoneer', 'heavy_rocket_cart', 'heavy_scorpion', 'houfnice', 'hussite_wagon', 'immortal_ranged', 'elite_immortal_ranged', 'elite_pattiyoda_longbowman', 'janissary', 'longbowman', 'mameluke', 'mangonel', 'mounted_trebuchet', 'onager', 'organ_gun', 'plumed_archer', 'ratha_ranged', 'rhodian_slinger', 'rocket_cart', 'royal_janissary', 'scorpion', 'scythian_horse_archer', 'siege_onager', 'skirmisher', 'slinger', 'tarantine_cavalry', 'hero_harald', 'hero_arariboiaranged', 'varangian_jarl', 'elite_varangian_jarl', 'thracian_peltast', 'traction_trebuchet', 'war_chariot_ranged', 'war_wagon', 'xianbei_raider', 'gastraphetes', 'laminated_bowman', 'recurve_bowman', 'elite_peltast', 'bowman', 'antiquity_skirmisher', 'elite_antiquity_skirmisher', 'antiquity_cavalry_archer', 'antiquity_heavy_cavalry_archer', 'antiquity_scorpion', 'antiquity_heavy_scorpion', 'antiquity_mangonel', 'antiquity_onager', 'antiquity_siege_onager', 'flamethrower', 'siege_ballista', 'mounted_crossbowman', 'mounted_crossbowman_heavy', 'heavy_crossbowman', 'khan', 'outlaw', 'hero_artaphernes', 'hero_girgenkhan', 'hero_kotyankhan', 'hero_lubu', 'hero_osman', 'hero_prithviraj', 'hero_qutlugh', 'hero_subotai', 'hero_sunquan', 'hero_tariqibnziyad', 'hero_yodit', 'priestess', 'missionary', 'priest', 'pagan_priest', 'monk']);
+export const RANGED_TYPES = new Set(['archer', 'crossbow', 'ballista', 'horse_archer', 'fire_archer', 'kipchak', 'longbowman_elite', 'cav_archer', 'cav_archer_heavy', 'chukonu', 'rattan_archer', 'elite_fire_archer', 'elite_chukonu', 'imperial_skirmisher', 'elite_composite_bowman', 'composite_bowman', 'crossbowman', 'arbalest', 'throwing_axeman', 'arambai', 'mangudai', 'mangudai_elite', 'elite_kipchak', 'pattiyoda_longbowman', 'ballista_elephant', 'elephant_archer', 'dagnajan_elephant', 'rattan_archer_elite', 'amazon_archer', 'bactrian_archer', 'blackwood_archer', 'bolas_rider', 'bombard_cannon', 'camel_archer', 'chakram_thrower', 'conquistador', 'cretan_archer', 'elite_arambai', 'elite_ballista_elephant', 'elite_blackwood_archer', 'elite_bolas_rider', 'elite_camel_archer', 'elite_chakram_thrower', 'elite_conquistador', 'elite_elephant_archer', 'elite_gbeto', 'elite_genitour', 'elite_genoese_crossbowman', 'elite_guecha_warrior', 'elite_hussite_wagon', 'elite_janissary', 'elite_mameluke', 'elite_organ_gun', 'elite_plumed_archer', 'elite_ratha_ranged', 'elite_scythian_horse_archer', 'elite_skirmisher', 'elite_throwing_axeman', 'elite_war_wagon', 'gbeto', 'genitour', 'genoese_crossbowman', 'grenadier', 'guecha_warrior', 'hand_cannoneer', 'heavy_rocket_cart', 'heavy_scorpion', 'houfnice', 'hussite_wagon', 'immortal_ranged', 'elite_immortal_ranged', 'elite_pattiyoda_longbowman', 'janissary', 'longbowman', 'mameluke', 'mangonel', 'mounted_trebuchet', 'onager', 'organ_gun', 'plumed_archer', 'ratha_ranged', 'rhodian_slinger', 'rocket_cart', 'royal_janissary', 'scorpion', 'scythian_horse_archer', 'siege_onager', 'skirmisher', 'slinger', 'tarantine_cavalry', 'hero_harald', 'hero_arariboiaranged', 'varangian_jarl', 'elite_varangian_jarl', 'thracian_peltast', 'traction_trebuchet', 'war_chariot_ranged', 'war_wagon', 'xianbei_raider', 'gastraphetes', 'laminated_bowman', 'recurve_bowman', 'elite_peltast', 'bowman', 'antiquity_skirmisher', 'elite_antiquity_skirmisher', 'antiquity_cavalry_archer', 'antiquity_heavy_cavalry_archer', 'antiquity_scorpion', 'antiquity_heavy_scorpion', 'antiquity_mangonel', 'antiquity_onager', 'antiquity_siege_onager', 'flamethrower', 'siege_ballista', 'mounted_crossbowman', 'mounted_crossbowman_heavy', 'heavy_crossbowman', 'khan', 'outlaw', 'hero_artaphernes', 'hero_girgenkhan', 'hero_kotyankhan', 'hero_lubu', 'hero_osman', 'hero_prithviraj', 'hero_qutlugh', 'hero_subotai', 'hero_sunquan', 'hero_tariqibnziyad', 'hero_yodit', 'priestess', 'missionary', 'priest', 'pagan_priest', 'monk', 'rm_pilum_skirmisher', 'rm_chariot_archer', 'rm_egypt_bowman', 'rm_composite_bowman', 'rm_ayrudzi_archer', 'rm_balearic_slinger', 'rm_bowman', 'hero_rm_chariot_king']);
 
 /**
  * 攻城战守方城墙/城门属性 —— 照 DE 本机 empires2_x2_p1.dat 实测（2026-08-22）：
@@ -83,6 +83,32 @@ export function deBuildingStats(name: string, forceKind?: string): WarType {
 
 
 export const SIGHT_MAP: Record<string, number> = {
+    rm_legionary: 200,
+    rm_pilum_skirmisher: 240,
+    rm_auxiliary_cavalry: 200,
+    rm_chariot_archer: 240,
+    rm_medjay: 200,
+    rm_egypt_bowman: 280,
+    rm_scythed_chariot: 200,
+    rm_tower_shield_spearman: 200,
+    rm_composite_bowman: 280,
+    rm_ayrudzi: 200,
+    rm_ayrudzi_archer: 260,
+    rm_caetratus: 200,
+    rm_iberian_cavalry: 200,
+    rm_balearic_slinger: 280,
+    rm_hoplite: 200,
+    rm_numidian_cavalry: 200,
+    hero_rm_legate: 200,
+    hero_rm_chariot_pharaoh: 200,
+    hero_rm_chariot_king: 280,
+    hero_rm_armenian_king: 200,
+    hero_rm_iberian_chief: 200,
+    hero_rm_punic_general: 200,
+    rm_bipennis_axeman: 200,
+    rm_bowman: 280,
+    hero_rm_etruscan_king: 200,
+    hero_rm_lusitanian_chief: 200,
     // ── [2026-08-18 补齐] 新补录兵种：同族继承其基准单位；无同族者远程取射程+80、骑兵200、象/攻城280、步兵160（对齐 DE 规律：视野必须 ≥ 射程） ──
     antiquity_battering_ram: 120,
     antiquity_capped_ram: 120,
@@ -877,6 +903,32 @@ export function marchDepthSpacingOf(key: string): number {
 }
 
 export const UNIT_RADIUS: Record<string, number> = {
+    rm_legionary: 8.0,
+    rm_pilum_skirmisher: 8.0,
+    rm_auxiliary_cavalry: 10.0,
+    rm_chariot_archer: 18.0,
+    rm_medjay: 8.0,
+    rm_egypt_bowman: 8.0,
+    rm_scythed_chariot: 18.0,
+    rm_tower_shield_spearman: 8.0,
+    rm_composite_bowman: 8.0,
+    rm_ayrudzi: 10.0,
+    rm_ayrudzi_archer: 10.0,
+    rm_caetratus: 8.0,
+    rm_iberian_cavalry: 10.0,
+    rm_balearic_slinger: 8.0,
+    rm_hoplite: 8.0,
+    rm_numidian_cavalry: 10.0,
+    hero_rm_legate: 10.0,
+    hero_rm_chariot_pharaoh: 18.0,
+    hero_rm_chariot_king: 18.0,
+    hero_rm_armenian_king: 10.0,
+    hero_rm_iberian_chief: 8.0,
+    hero_rm_punic_general: 10.0,
+    rm_bipennis_axeman: 8.0,
+    rm_bowman: 8.0,
+    hero_rm_etruscan_king: 8.0,
+    hero_rm_lusitanian_chief: 10.0,
     // [2026-09-05 玩家] 玩家（骑马英雄）按骑兵档 10.0，与 knight/paladin 同口径。
     //   漏登记会落到 `SEP_DIST / 2 = 8.5` 的步兵档，质量随之从 1.56 掉到 1.13 —— 被小兵推得更动。
     guanyu: 10.0,

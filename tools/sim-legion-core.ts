@@ -8,7 +8,6 @@ import { GameConfig } from '../src/config/GameConfig';
 import { T0_CAPITALS, T1_MEDIUM_CITIES, T2_STRATEGIC, PERIPHERY } from '../src/data/cities_v2';
 import { buildSimCityMetaByName } from './sim-city-meta';
 import { getCityMaxTroops } from './sim-troop-caps';
-import { applyStrategicSustainAfterVictory } from './sim-strategic-sustain';
 import type { CityType } from '../src/types/core';
 import { resolveAptitudeByGeneralName, parseRosterEliteTier, resolveCombatSkillIds, resolveCombatSkillLabels } from './sim-general-lookup';
 
@@ -22,7 +21,6 @@ export interface RosterEntry {
     generalName: string;
     tier: string;
     tacticalName: string;
-    strategicName: string;
     eliteName: string;
     eliteTier: string;
 }
@@ -36,13 +34,11 @@ export interface LegionData {
     cultureGarrison: number;
     eliteTier: number | null;
     tacticalSkillId: string | null;
-    strategicSkillId: string | null;
     isPass: boolean;
     isRegionCenter: boolean;
     eliteName: string;
     aptitude: 'create' | 'leverage' | 'reverse';
     tacticalName: string;
-    strategicName: string;
 }
 
 export interface BattleLog {
@@ -80,7 +76,7 @@ export function parseRoster(fp: string): RosterEntry[] {
             faction: c[0], city: c[1],
             lat: parseFloat(ls) || 0, lng: parseFloat(gs) || 0,
             generalName: c[4], tier: c[5],
-            tacticalName: c[6], strategicName: c[7],
+            tacticalName: c[6], // c[7] 是旧名册里已废除的战略技列
             eliteName: c[8], eliteTier: c[9],
         });
     }
@@ -125,8 +121,8 @@ export function buildLegion(e: RosterEntry): LegionData {
     const region = getRegion(e.lat, e.lng);
     const cult = GameConfig.CULTURE_COMBAT.TIER_TABLE[region] ?? [1, 1];
     const meta = SIM_CITY_META[e.city];
-    const skills = resolveCombatSkillIds(e.generalName, e.tier, e.tacticalName, e.strategicName);
-    const labels = resolveCombatSkillLabels(e.generalName, e.tier, e.tacticalName, e.strategicName);
+    const skills = resolveCombatSkillIds(e.generalName, e.tier, e.tacticalName);
+    const labels = resolveCombatSkillLabels(e.generalName, e.tier, e.tacticalName);
     return {
         name: e.generalName,
         city: e.city,
@@ -136,13 +132,11 @@ export function buildLegion(e: RosterEntry): LegionData {
         cultureGarrison: cult[1],
         eliteTier: parseRosterEliteTier(e.eliteTier),
         tacticalSkillId: skills.tacticalSkillId,
-        strategicSkillId: skills.strategicSkillId,
         isPass: meta?.isPass ?? false,
         isRegionCenter: meta?.isRegionCenter ?? false,
         eliteName: e.eliteName,
         aptitude: resolveAptitudeByGeneralName(e.generalName),
         tacticalName: labels.tacticalName,
-        strategicName: labels.strategicName,
     };
 }
 
@@ -158,7 +152,6 @@ export function toUnitSpec(legion: LegionData, troops: number, role: 'field' | '
         general: {
             tier: legion.tier === '名将' ? 'famous' : 'ordinary',
             tacticalSkillId: legion.tacticalSkillId ?? undefined,
-            strategicSkillId: legion.strategicSkillId ?? undefined,
             aptitude: legion.aptitude,
         },
     };
@@ -216,11 +209,7 @@ export function runCampaign(
         });
 
         if (!r.attackerWon) break;
-        troops = applyStrategicSustainAfterVictory(
-            r.attSurvivors,
-            opts.legionTroops,
-            attacker.strategicSkillId,
-        );
+        troops = Math.min(opts.legionTroops, r.attSurvivors);
     }
 
     return log;

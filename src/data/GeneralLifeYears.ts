@@ -1159,6 +1159,8 @@ liang_d_zhuyouning: { birth: 865, death: 903, kaoju: '推定' },  // 朱友宁�
     kiyad_yesugai: { birth: 1134, death: 1171, kaoju: '推定' },  // 也速该
     xiajiasi_are: { birth: 800, death: 850, kaoju: '推定' },  // 阿热
     wuhuan_tadun: { birth: 168, death: 207, kaoju: '推定' },  // 蹋顿
+    wuhuan_qiuliju: { birth: 150, death: 192, kaoju: '推定' },  // 丘力居《后汉书·乌桓鲜卑列传》初平中卒，取中段，生年推定
+    wuhuan_louban: { birth: 182, death: 207, kaoju: '推定' },  // 楼班《三国志·乌丸传》父卒尚幼，生年推定，建安十二年死于辽东
     mengwu_hebulehan: { birth: 1085, death: 1148, kaoju: '推定' },  // 合不勒
     shaodang_mitang: { birth: 50, death: 105, kaoju: '推定' },  // 迷唐
     xueyantuo_yinan: { birth: 590, death: 645, kaoju: '推定' },  // 夷男

@@ -56,6 +56,7 @@ import { GarrisonCityZoom } from './GarrisonCityZoom'; // 停驻放大据点
 import { ZoomPerfProbe } from '../debug/ZoomPerfProbe'; // 缩放卡顿自动采样（仅 DEV）
 import { StreamModeToggle } from '../ui/StreamModeToggle'; // 直播模式（隐藏开发 UI）
 import { CinemaMode } from '../ui/CinemaMode'; // 纯净电影摄影模式（?cinema=1 或 H 键）
+import { MeleeNarrator } from '../player/MeleeNarrator';
 import { initUnattendedStream, isQuickBattleMode } from './UnattendedStream'; // 无人值守直播（?stream=1）
 import { GameSaveManager } from './GameSaveManager'; // 世界存档（跨天续摊）
 // [2026-09-05 玩家] 乱入者：单骑 / 据点任务 / 面板 / 战术模式操控
@@ -94,7 +95,7 @@ import { onBattlefieldFought } from '../events/battlefieldState';
 import { setCityStyleSessionSeed } from '../systems/cityWallShared';
 import { ViewerLive } from '../live/ViewerLive';
 import { OPENING_PLAN } from '../player/OpeningPlan';
-import { meleeBirthCityId, setMeleeAfieldSource, setMeleeTimeSource, syncMeleeRandomOwners } from '../events/meleeRandomOwners';
+import { isMeleeWorld, meleeBirthCityId, setMeleeAfieldSource, setMeleeTimeSource, syncMeleeRandomOwners } from '../events/meleeRandomOwners';
 import { clearAllFieldDefeats } from '../legion/FieldDefeatRecord';
 import { setCityOwnerProvider, getFactionIdOfGeneral } from '../data/FactionGenerals';
 import { isBlankRebelFaction } from '../data/RebelFaction';
@@ -633,7 +634,8 @@ export class GameApp {
                 onChronicleEventConcluded((ev) => this.brawlFeedPanel?.pushChronicleEvent(ev));
                 this.cityManager.setOnCityCaptured((event) => {
                     const prevEliminable = BrawlFeedPanel.isEliminableFaction(event.previousFactionId);
-                    const isFall = prevEliminable
+                    const isFall = !isMeleeWorld()
+                        && prevEliminable
                         && this.cityManager.getCitiesByFaction(event.previousFactionId).length === 0;
                     const isCenter = isRegionCenter(event.cityId);
 
@@ -992,9 +994,9 @@ export class GameApp {
         territory.refreshFactionTerritoryColors(changedSet);
     }
 
-    /** 🔴 [2026-10-23] 直播观众互动（F9 测试面板；控制台 `game.live.onChat('某某', '投1', true)`） */
+    /** 🔴 [2026-10-23] 直播观众互动（F9 测试面板；控制台 `game.live.onChat('某某', '1')`） */
     //  🔴 [2026-11-05 主人「直播控将选势力这套模式没必要上传到 mapwar.vercel.app」]
-    //     线上构建（PROD）不建弹幕控将三件套；本地开发照旧。
+    //     线上构建（PROD）不建直播弹幕三件套；本地开发照旧。
     //     🔴 [2026-12-04] 乱入者已恢复进线上（setupPlayer），否则编年史无法推进。
     //     🔴 [2026-12-25] 本机的晋级赛直播版（tools/live-server，mode=live）也是打包版，但要接弹幕，照建。
     public readonly live: ViewerLive | null = import.meta.env.PROD && import.meta.env.MODE !== 'live' ? null : new ViewerLive(this);
@@ -1046,7 +1048,7 @@ export class GameApp {
 
     private setupPlayer(legionManager: LegionManager): void {
         // 🔴 [2026-12-04 主人改] 线上也要乱入者：编年史剧情推进、镜头跟随、历年归属都靠这条链。
-        //    弹幕控将仍仅本地（见上方 `live` 的 PROD 闸门）。
+        //    直播弹幕仍仅本地（见上方 `live` 的 PROD 闸门）。
         const allCities = this.cityManager.getCities();
         if (allCities.length === 0) return;
         // 🔴 [2026-10-21 主人令「历史模式开局必须在欧亚，因为美洲哪里都没武将」「能排除的都排除」]
@@ -1265,7 +1267,7 @@ export class GameApp {
             // 🔴 [2026-09-11 主人定 A 方案] 剧本军的真实历史目标（任务条显示用）
         });
         this.playerQuests = quests;
-        quests.onLiveJoinResolved = (res) => this.live?.onJoinResolved(res);
+        new MeleeNarrator(this);
 
         this.playerHUD = new PlayerHUD(hero, quests, {
             getFactionName: (id) => this.cityManager.getFactionName(id),
@@ -1287,8 +1289,6 @@ export class GameApp {
                 const got = this.jumpToYear(year);
                 return got === null ? null : quests.onUserYearJump(got);
             },
-            hasViewerRename: () => this.live?.hasActiveViewerRename() ?? false,
-            onVetoViewerRename: () => this.live?.vetoPlayerName() ?? '',
             setCompanionPanelsExpanded: (expanded) => {
                 // 🔴 [2026-11-02 主人令「环球和航行模式，自动把控制，控将，军情，军团全部最小化」]
                 if (this.playerHero?.isTourMode()) {
@@ -1345,8 +1345,6 @@ export class GameApp {
             setBattleLook: (on: boolean) => { setBattleLook(on); },
         };
         this.playerScene13Control = new PlayerScene13Control(hero, tacticalPlayerApi, {
-            hasViewerRename: () => this.live?.hasActiveViewerRename() ?? false,
-            vetoViewerRename: () => { this.live?.vetoPlayerName(); },
             // 🔴 [2026-11-10 主人令「乱入者前面的旗号请删除，改为玩家加入的势力名」]
             getFactionName: (id) => this.cityManager.getFactionName(id),
         });

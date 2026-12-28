@@ -5546,6 +5546,7 @@ export class AudioManager {
     private adjustDirectSpeech?: (volume: number) => void;
     /** 进入晋级赛签表时启用，离开时释放。 */
     private commentaryMix: TournamentAudio | null = null;
+    private commentaryMixOwners = new Set<'tournament' | 'melee'>();
     /** 战事两段播报进行中（含念完后 1.5 秒延迟），背景音乐压到 DUCK.bgmUnderSpeech */
     private briefingBgmDuck = false;
 
@@ -8229,8 +8230,10 @@ export class AudioManager {
 
 
         // 跟着的这支军团刚接战才吹号。镜头切到早已开打的军团、音频重开后补播都不算；晋级赛的号角由战术层吹
+        // 乱斗解说走 commentaryMix，号角已按解说开口降到 0.60，照常吹响而不盖人声。
         const justEngaged = !this.followedAudioState.inCombat && this.followedAudioState.armyId === state.armyId
-            && !this.commentaryMix && !this.speechDucking && !this.briefingBgmDuck;
+            && !this.commentaryMixOwners.has('tournament') && !this.briefingBgmDuck
+            && (this.commentaryMixOwners.has('melee') || !this.speechDucking);
         this.followedAudioState = { ...state, isCavalry, isNaval, isPlayer, inScene13 };
 
 
@@ -8909,14 +8912,17 @@ export class AudioManager {
 
 
 
-    /** 晋级赛从签表到赛后共用同一份混音，语音关闭时仍保留战场方位。 */
-    public setCommentaryMix(active: boolean): void {
-        if (!!this.commentaryMix === active) return;
+    /** 晋级赛与乱斗解说共用同一套混音总线（按 owner 独立开关，切模式互不误关）。 */
+    public setCommentaryMix(active: boolean, owner: 'tournament' | 'melee' = 'tournament'): void {
+        if (active) this.commentaryMixOwners.add(owner);
+        else this.commentaryMixOwners.delete(owner);
+        const want = this.commentaryMixOwners.size > 0;
+        if (!!this.commentaryMix === want) return;
         if (this.commentaryMix) {
             this.stopOneShots();
             this.commentaryMix.dispose();
         }
-        this.commentaryMix = active ? new TournamentAudio() : null;
+        this.commentaryMix = want ? new TournamentAudio() : null;
         if (this.unlocked && this.settings.enabled) this.commentaryMix?.unlock(this.settings.masterVolume);
         this.refreshLoopVolumes(1000);
     }
@@ -13376,7 +13382,8 @@ export class AudioManager {
 
 
         if (this.commentaryMix) {
-            return { factor: this.speechDucking ? DUCK.bgmUnderCommentary : DUCK.bgmInCommentary * SHOT_LEVELS[this.commentaryMix.shot][0], reason: '晋级赛解说' };
+            const reason = this.commentaryMixOwners.has('tournament') ? '晋级赛解说' : '乱斗解说';
+            return { factor: this.speechDucking ? DUCK.bgmUnderCommentary : DUCK.bgmInCommentary * SHOT_LEVELS[this.commentaryMix.shot][0], reason };
         }
         if (this.briefingBgmDuck) return { factor: DUCK.bgmUnderSpeech, reason: '战事播报' };
         if (this.speechDucking) return { factor: 1, reason: '播报' };

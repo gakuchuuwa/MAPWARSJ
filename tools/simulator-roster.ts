@@ -8,7 +8,6 @@
 import {
     GENERAL_PROFILES,
     TACTICAL_SKILL_CATALOG,
-    STRATEGIC_SKILL_CATALOG,
 } from '../src/data/GeneralSkills';
 import { FACTION_GENERALS } from '../src/data/FactionGenerals';
 // 注：FactionGenerals 间接 import portrait_defaults（virtual:portrait-manifest），
@@ -48,10 +47,6 @@ function fname(fid: string | undefined): string {
 function tacName(id: string): string {
     return TACTICAL_SKILL_CATALOG[id]?.displayName ?? id ?? '—';
 }
-function strName(id: string | undefined): string {
-    if (!id) return '—';
-    return STRATEGIC_SKILL_CATALOG[id]?.displayName ?? id;
-}
 function displayName(generalId: string): string {
     return generalNameById.get(generalId) ?? generalId;
 }
@@ -64,7 +59,7 @@ function pad(s: string, width: number): string {
 }
 
 // ══ 名将清单 ══
-type GRow = { general: string; gid: string; faction: string; tac: string; str: string };
+type GRow = { general: string; gid: string; faction: string; tac: string };
 const generals: GRow[] = [];
 for (const p of Object.values(GENERAL_PROFILES)) {
     if (p.tier !== 'famous') continue;
@@ -74,18 +69,17 @@ for (const p of Object.values(GENERAL_PROFILES)) {
         gid: p.generalId,
         faction: fname(fid),
         tac: tacName(p.tacticalSkillId),
-        str: strName(p.strategicSkillId),
     });
 }
 generals.sort((a, b) => a.faction.localeCompare(b.faction, 'zh') || a.general.localeCompare(b.general, 'zh'));
 
 console.log('\n══════════════ 名将清单（tier: famous） ══════════════');
 console.log(`共 ${generals.length} 名\n`);
-console.log(`${pad('#', 4)}${pad('名将', 12)}${pad('势力', 12)}${pad('战术技', 12)}${pad('战略技', 12)}${'generalId'}`);
+console.log(`${pad('#', 4)}${pad('名将', 12)}${pad('势力', 12)}${pad('战术技', 12)}${'generalId'}`);
 console.log('─'.repeat(78));
 generals.forEach((g, i) => {
     console.log(
-        `${pad(String(i + 1), 4)}${pad(g.general, 12)}${pad(g.faction, 12)}${pad(g.tac, 12)}${pad(g.str, 12)}${g.gid}`,
+        `${pad(String(i + 1), 4)}${pad(g.general, 12)}${pad(g.faction, 12)}${pad(g.tac, 12)}${g.gid}`,
     );
 });
 

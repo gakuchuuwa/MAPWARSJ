@@ -6,7 +6,7 @@ import type { WarMan } from './Scene13Types';
  * 六计在战场上的样子。🔴 [2026-12-25 主人令「要和陆战和海战的风格统一」]
  * 只用战场上本来就有的东西：尘土、烟、火箭、火、盾牌、旗。不画图标、光圈、光柱、罩子、旋涡，计名大字只在立绘上（CombatUI）。
  *   攻：旗杆前压，步下扬尘、溅水；胜：举起盾牌，箭插在盾上；敌：尘头散开，伏兵杀出；
- *   混：烟尘罩住敌阵，兵乱转、旗东倒西歪；并：旧旗倒下，转身举起新旗；败：一阵火箭落下，地上起火冒烟。
+ *   混：烟尘罩住敌阵，兵乱转、旗东倒西歪；并：旧旗倒下，转身举起新旗；败：一队弓箭手齐射火箭，落下的地方起火冒烟。
  * 海战新场面（FleetView）自己画同一套，这里末尾只管还没重做的老海战。
  */
 export interface Scene13SkillVfxPoint { x: number; y: number }
@@ -28,6 +28,8 @@ export interface Scene13SkillVfx {
     kills?: number;
     targets: WarMan[];
     points: Scene13SkillVfxPoint[];
+    /** 败战计：放箭的弓箭手各站在哪里，火箭从这里飞出去；没有（老海战）就从半空落下 */
+    from?: Scene13SkillVfxPoint[];
 }
 
 export interface Scene13SkillVisualState {
@@ -50,8 +52,17 @@ const easeOut = (p: number) => 1 - (1 - p) ** 3;
 const hash01 = (k: number) => { const s = Math.sin(k * 12.9898) * 43758.5453; return s - Math.floor(s); };
 
 /** 一计的画面演多久（秒）；败战计的火要烧一阵 */
-export const SIX_VFX_SEC = 4.5, SIX_FIRE_SEC = 9;
-/** 败战计火箭齐射：首箭落地前最短飞行时长与齐射铺开时长（真实秒），与折损队列共用同一口径 */
+export const SIX_VFX_SEC = 4.5, SIX_FIRE_SEC = 45;
+/** 败战计弓箭手齐射几轮、第一轮何时离弦、隔多久一轮（真实秒） */
+export const VOLLEYS = 3, VOLLEY_FIRST_SEC = 0.45, VOLLEY_GAP_SEC = 0.6;
+/** 弓箭手射出的第 i 支火箭：第几个人射的、起飞、飞行与落地时刻（真实秒）。画面和折损队列共用；to＝落点 */
+export function volleyArrow(i: number, from: readonly Scene13SkillVfxPoint[], to: Scene13SkillVfxPoint): { who: Scene13SkillVfxPoint; t0: number; fly: number; land: number } {
+    const who = from[i % from.length], round = Math.floor(i / from.length) % VOLLEYS;
+    const t0 = VOLLEY_FIRST_SEC + round * VOLLEY_GAP_SEC + hash01(i * 19 + 5) * 0.16;
+    const fly = Math.max(BAIZHAN_FLY_MIN_SEC, Math.min(1.4, Math.hypot(to.x - who.x, to.y - who.y) / 850)) + hash01(i * 37 + 13) * 0.12;
+    return { who, t0, fly, land: t0 + fly };
+}
+/** 败战计火箭（没有弓箭手时）：首箭落地前最短飞行时长与齐射铺开时长（真实秒），与折损队列共用同一口径 */
 export const BAIZHAN_FLY_MIN_SEC = 0.75, BAIZHAN_SPREAD_SEC = 1.55;
 /** 第 i 支火箭（及对应受击士兵）的起飞、飞行与落地时刻（真实秒） */
 export function baizhanArrowTiming(i: number): { t0: number; fly: number; land: number } {
@@ -480,7 +491,7 @@ function fireArrowSprite(): HTMLCanvasElement {
     }
     return fireArrow = cv;
 }
-/** 一阵火箭落下，落点起火冒烟。来箭沿放计方真实朝向齐射，火顺着风（全场从左往右）一处接一处烧开 */
+/** 一阵火箭落下，落点起火冒烟。箭从弓箭手手里飞出（没有弓箭手时沿放计方朝向从半空落下），火顺着风（全场从左往右）一处接一处烧开 */
 function drawFireVolley(ctx: CanvasRenderingContext2D, v: Scene13SkillVfx, sec: number, layer: SkillVfxLayer, lift: Lift, flame?: FlameDrawer): void {
     const src = v.targets.length ? v.targets : v.points, n = src.length;
     const vx = Math.cos(v.angle), vy = Math.sin(v.angle);
@@ -489,35 +500,37 @@ function drawFireVolley(ctx: CanvasRenderingContext2D, v: Scene13SkillVfx, sec: 
         if (!n) { const a = hash01(i + 2) * TAU, r = Math.sqrt(hash01(i + 9)) * 120; return [v.x + Math.cos(a) * r, v.y + Math.sin(a) * r * 0.55]; }
         const p = src[i % n]; return [p.x + (hash01(i * 5 + 1) - 0.5) * 34, p.y - lift(p.x, p.y) + (hash01(i * 3 + 7) - 0.5) * 22];
     };
+    const from = v.from?.length ? v.from : null, target = (i: number): Scene13SkillVfxPoint => v.points[i % Math.max(1, v.points.length)] ?? v;
+    const first = from ? volleyArrow(0, from, target(0)).land : BAIZHAN_FLY_MIN_SEC;
     const fires = Math.min(16, Math.max(6, Math.ceil(n / 5))), step = n ? Math.max(1, Math.floor(n / fires)) : 1;
     if (layer === 'ground') {
         // 烧焦的地
-        for (let i = 0; i < fires; i++) { const [x, y] = at(i * step), t = sec - (BAIZHAN_FLY_MIN_SEC + 0.1) - hash01(i * 17) * BAIZHAN_SPREAD_SEC; if (t > 0) puff(ctx, 'smoke', x, y, 34, 0.55 * clamp01(t / 1.5) * clamp01((v.dur - sec) / 1.5), 0.45); }
+        for (let i = 0; i < fires; i++) { const [x, y] = at(i * step), t = sec - (first + 0.1) - hash01(i * 17) * BAIZHAN_SPREAD_SEC; if (t > 0) puff(ctx, 'smoke', x, y, 34, 0.55 * clamp01(t / 1.5) * clamp01((v.dur - sec) / 4.0), 0.45); }
         return;
     }
     // 火和烟：先远后近
-    const list = Array.from({ length: fires }, (_, i) => { const [x, y] = at(i * step); return { x, y, t: sec - (BAIZHAN_FLY_MIN_SEC + 0.05) - hash01(i * 17) * BAIZHAN_SPREAD_SEC - clamp01((x - v.x + 120) / 240) * 0.6, i }; }).filter((q) => q.t > 0).sort((a, b) => a.y - b.y);
+    const list = Array.from({ length: fires }, (_, i) => { const [x, y] = at(i * step); return { x, y, t: sec - (first + 0.05) - hash01(i * 17) * BAIZHAN_SPREAD_SEC - clamp01((x - v.x + 120) / 240) * 0.6, i }; }).filter((q) => q.t > 0).sort((a, b) => a.y - b.y);
     for (const q of list) {
-        const left = v.dur - sec, k = clamp01(q.t / 0.8) * clamp01(left / 2.2), big = 0.95 + hash01(q.i * 11) * 0.6;
+        const left = v.dur - sec, k = clamp01(q.t / 0.8) * clamp01(left / 4.5), big = 0.95 + hash01(q.i * 11) * 0.6;
         for (let s = 0; s < 6; s++) { const u = (sec * 0.32 + s / 6 + q.i * 0.37) % 1; if (u * 3 > q.t) continue; puff(ctx, 'smoke', q.x + u * 46 + Math.sin(s * 3 + q.i) * 6, q.y - 14 - u * 92, 14 + u * 34, 0.78 * k * Math.sin(Math.PI * Math.min(1, u * 1.1 + 0.08)), 0.9); }
         flame?.(q.x, q.y + 4, big * (0.55 + 0.45 * k), q.i * 13 + 1, k);
         if (big > 1.2) flame?.(q.x + 17, q.y + 9, big * 0.6, q.i * 7 + 5, k);
     }
     const img = fireArrowSprite();
-    const count = Math.max(70, Math.min(150, n * 2)), S = 0.5;
+    const count = from ? from.length * VOLLEYS : Math.max(70, Math.min(150, n * 2)), S = 0.5;
     for (let i = 0; i < count; i++) {
         const h2 = hash01(i * 37 + 13), h3 = hash01(i * 53 + 29);
-        const { t0, fly } = baizhanArrowTiming(i);
+        const shot = from ? volleyArrow(i, from, target(i)) : null, { t0, fly } = shot ?? baizhanArrowTiming(i);
         const t = (sec - t0) / fly;
-        if (t < 0 || t > 3.6) continue;
+        if (t < 0 || t > 12) continue;
         const [tx, ty] = at(i);
         const dist = 300 * (0.85 + h3 * 0.3);
         const spread = (h3 - 0.5) * 44;
-        const sx = tx - vx * dist + sxPerp * spread;
-        const sy = ty - vy * dist * 0.65 + syPerp * spread * 0.5 - 125 * (0.85 + h2 * 0.3);
-        const arc = 105, q = Math.min(1, t), x = sx + (tx - sx) * q, y = sy + (ty - sy) * q - 4 * arc * q * (1 - q), ang = Math.atan2(ty - sy - 4 * arc * (1 - 2 * q), tx - sx);
+        const sx = shot ? shot.who.x : tx - vx * dist + sxPerp * spread;
+        const sy = shot ? shot.who.y - lift(shot.who.x, shot.who.y) - 26 : ty - vy * dist * 0.65 + syPerp * spread * 0.5 - 125 * (0.85 + h2 * 0.3);
+        const arc = shot ? 50 + Math.hypot(tx - sx, ty - sy) * 0.2 : 105, q = Math.min(1, t), x = sx + (tx - sx) * q, y = sy + (ty - sy) * q - 4 * arc * q * (1 - q), ang = Math.atan2(ty - sy - 4 * arc * (1 - 2 * q), tx - sx);
         if (t < 1) for (let s = 1; s <= 3; s++) puff(ctx, 'smoke', x - Math.cos(ang) * s * 9, y - Math.sin(ang) * s * 9, 4 + s * 1.8, 0.44 - s * 0.08, 1);
-        ctx.globalAlpha = t < 1 ? Math.min(1, t * 6) : clamp01((3.6 - t) / 1.2) * 0.95;
+        ctx.globalAlpha = t < 1 ? Math.min(1, t * 6) : clamp01((12 - t) / 2.5) * 0.95;
         ctx.translate(x, y); ctx.rotate(ang);
         ctx.drawImage(img, (i + Math.floor(sec * 12)) % 3 * 64, 0, 64, 24, -52 * S, -12 * S, 64 * S, 24 * S);
         ctx.rotate(-ang); ctx.translate(-x, -y);

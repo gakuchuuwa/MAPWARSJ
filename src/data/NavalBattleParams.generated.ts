@@ -2,11 +2,8 @@
  * 全库核定海战与江湖水战参数表（115 场：海上 101 场 ＋ 江上湖上 14 场；2026-12-25 补入 14 场江湖水战）
  * 依据：GG 第 1-5 批水战核定 ＋ 海战兵力配比交付 ＋ 江湖水战 14 场核定（src/naval/ships/battles.mjs RIVER）
  *
- * 兵力铁律（2026-11-22 主人定）：海战与陆战统一进场区间 5000–30000；胜方兵多各按史实后夹取；败方兵多双方取胜方兵力后夹取。
- * 史实兵力/船数只在字幕「史实编制」念；进场兵力由运行期 cappedNavalTroops(attTroops/defTroops) 重算。
- *
- * gameAttTroops / gameDefTroops：已与 cappedNavalTroops 口径对齐的进场存档值；运行期有胜方+双方史实兵力时不读这两字段，
- * 仅缺胜方/缺兵力时作兜底。勿再把未封顶的史实万人级数字写进这两列。
+ * 进场兵力一律双方各 2 万（2026-12-28 主人令，GameConfig.COMBAT.CLASSIC_BATTLE_TROOPS）。
+ * attTroops / defTroops 是史实数，只作史料；gameAttTroops / gameDefTroops / troopRule 是旧存档，运行期不读。
  *
  * 覆盖：主线按 eventId 命中海上 22 场 ＋ 江湖水战 14 场；其余供经典战/快战按名命中（#018/#268 等非 evt_ 号主线接不到）。
  * 🔴 [2026-12-25] 14 场江湖水战（荆门、沙羡、夏口、赤壁、西陵、左里、狼尾滩、迎銮镇、黄天荡、采石、丁家洲、焦山、鄱阳湖、湖口）
@@ -40,11 +37,11 @@ export interface NavalBattleParam {
     readonly weatherKind: NavalWeatherKind | null;
     readonly attShips: number;
     readonly defShips: number;
-    /** 船数史书没有明载、是按兵力推算的（2026-11-17 审核报告指出 14 场）：字幕不当史实编制念出 */
+    /** 船数史书没有明载、是按兵力推算的（2026-11-17 审核报告指出 14 场）：不当史实数字用 */
     readonly shipsEstimated?: true;
     readonly attTroops: number;
     readonly defTroops: number;
-    /** 与 cappedNavalTroops 对齐的进场兵力；有胜方+双方史实兵力时运行期不读 */
+    /** 旧存档，运行期不读 */
     readonly gameAttTroops: number;
     /** 同上 */
     readonly gameDefTroops: number;

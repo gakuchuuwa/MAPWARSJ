@@ -1,11 +1,11 @@
 /**
  * 放计时机自检（2026-12-26 主人报「怎么武将技都不放呢」）：槽满以后，隔墙拆打、弓弩对射、肉搏都要放得出来；两军没碰上时攒着不放。
+ * 另查败战计：来一队弓箭手（本军团有弓箭手就用本军团的），像偷袭兵一样出现在敌阵侧翼、射程以内齐射，折损人数照旧按比例，射完参战。
  * 直接推进 Scene13WarLayer 的真实 step，不开画面。
  * 用法：npx tsx --import ./tools/sim-preload.mjs tools/check-skill-engaged.mts
  */
 import assert from 'node:assert/strict';
 import { buildFortifiedRectRingOnGrid, buildCornerGateRectRingOnGrid, PASS_SQUARE_RINGS } from '../src/systems/cityWallShared';
-import { TournamentFinale } from '../src/ui/scene13/Scene13Finale';
 import { shapeMan } from '../src/ui/scene13/Scene13Types';
 
 const node = (): any => ({ style: {}, dataset: {}, classList: { add() {}, remove() {}, toggle() {} }, getContext: () => null, appendChild() {}, append() {}, addEventListener() {}, removeEventListener() {}, setAttribute() {}, querySelector: () => null, querySelectorAll: () => [] });
@@ -53,7 +53,7 @@ function make(mode: 'field' | 'siege' | 'tournament', key: string): any {
         decorSprites: sprites, wallGates: walls, defBuildings: blds, spawns, troopsPerSprite: 10, canvas: {}, elevationLevelAt: () => 0,
         groundLayerGL: { isIce: false, isWaterAt: () => false, isBridgeAt: () => false, terrainSpeedAt: () => 1, elevationLevelAt: () => 0, elevationLiftAt: () => 0 },
     });
-    if (mode === 'tournament') L.tournament = { finale: new TournamentFinale(), pools: spawns, reserves: [[], []], gates: [], cultures: ['A', 'B'], waveOut: [5, 5], heirs: [[], []], standing: [new Set(), new Set()], fallen: [[], []], sentries: [0, 0], viewerSquads: [0, 0] };
+    if (mode === 'tournament') L.tournament = { pools: spawns, reserves: [[], []], gates: [], cultures: ['A', 'B'], waveOut: [5, 5], heirs: [[], []], standing: [new Set(), new Set()], fallen: [[], []], sentries: [0, 0], viewerSquads: [0, 0] };
     return L;
 }
 
@@ -74,4 +74,69 @@ const squad = (f: 0 | 1, key: string, x: number, y: number, n: number) => Array.
 run('弓弩对射、不肉搏', make('field', 'archer'), [...squad(0, 'archer', CX - 150, CY, 20), ...squad(1, 'archer', CX + 150, CY, 20)], 8, true);
 run('肉搏', make('field', 'militia'), [...squad(0, 'militia', CX - 100, CY, 20), ...squad(1, 'militia', CX + 100, CY, 20)], 12, true);
 run('两军相隔很远', make('field', 'militia'), [...squad(0, 'militia', CX - 3000, CY, 20), ...squad(1, 'militia', CX + 3000, CY, 20)], 5, false);
+// 败战计：弓箭手从哪来、站得对不对、杀伤变没变、射完打不打
+const FOES = 400;
+function volley(name: string, mode: 'field' | 'siege' | 'tournament', key: string, own: [number, number], foe: [number, number], want: string): void {
+    const L = make(mode, key); delete L.triggerScene13Skill;
+    const men = [...squad(0, key, ...own, 120), ...squad(1, 'militia', ...foe, FOES)];
+    for (const m of men) m.hp = 1e6;
+    Object.assign(L, { men, initPool: [120, FOES], skillRatePerSec: [0, 0], over: false });
+    L.step(DT);
+    const quota = L.sixInstantQuota(1, 1, 'baizhan'), was = new Set(L.men);
+    L.triggerScene13Skill(0, 'baizhan');
+    const bows = L.men.filter((m: any) => !was.has(m)), x = bows.reduce((a: number, m: any) => a + m.x, 0) / bows.length, y = bows.reduce((a: number, m: any) => a + m.y, 0) / bows.length;
+    const live = () => L.men.filter((m: any) => m.f === 1 && m.hp > 0).length, near = Math.min(...bows.map((m: any) => Math.min(...L.men.filter((o: any) => o.f === 1 && o.hp > 0).map((o: any) => Math.hypot(o.x - m.x, o.y - m.y)))));
+    assert.deepEqual([bows.length, [...new Set(bows.map((m: any) => m.key))].join(), bows.every((m: any) => m.f === 0 && m.volley)], [50, want, true], name);
+    assert.ok(near >= 140, name + '：弓箭手出在敌兵堆里');
+    const v = L.skillVfx.at(-1), far = Math.hypot(x - v.points[0].x, y - v.points[0].y);
+    assert.equal(v.from.length, 50); assert.equal(L.skillKillQueue.length, quota, name + '：折损人数变了');
+    let moved = 0, shot = 0;
+    const at = bows.map((m: any) => [m.x, m.y]);
+    for (let t = 0; t < 2.4; t += DT) { L.step(DT); shot = Math.max(shot, bows.filter((m: any) => m.volley && m.st === 1).length); }
+    bows.forEach((m: any, i: number) => { moved = Math.max(moved, Math.hypot(m.x - at[i][0], m.y - at[i][1])); });
+    for (let t = 0; t < 6; t += DT) L.step(DT);
+    const left = live(), dead = FOES - left;
+    assert.equal(shot, 50, name + '：没站着放箭'); assert.ok(moved < 30, name + '：放箭时被挪走 ' + moved);
+    assert.ok(bows.every((m: any) => !m.volley), name + '：射完还站着');
+    assert.equal(dead, quota, name + '：实际倒下的人数不对');
+    let fight = 0;
+    for (let t = 0; t < 25; t += DT) { L.step(DT); fight = Math.max(fight, bows.filter((m: any) => m.foe && m.st !== 0).length); }
+    console.log(`${name}：来 ${bows.length} 名 ${want}，离落箭处 ${Math.round(far)}，最近敌兵 ${Math.round(near)}，折损 ${dead}，射完参战 ${fight} 人`);
+    if (mode === 'field') assert.ok(fight > 25, name + '：射完没有参战');
+}
+// 站位：几种阵势、多次随机，逐个弓箭手量离敌兵多远、整队离落箭处多远
+{
+    const block = (f: 0 | 1, key: string, x: number, y: number, n: number, cols: number, gap = 26) => Array.from({ length: n }, (_, i) => man(f, key, x + (i % cols) * gap, y + Math.floor(i / cols) * gap, f, 1e6));
+    const foeRows = (x: number) => ['militia', 'archer', 'knight'].flatMap((k, r) => block(1, k, x + r * 220, CY - 500, 270, 7, 28));
+    const cases: Record<string, () => any[]> = {
+        两军对阵: () => [...block(0, 'militia', CX - 500, CY - 400, 400, 12), ...foeRows(CX)],
+        短兵相接: () => [...block(0, 'militia', CX - 280, CY - 400, 400, 12), ...foeRows(CX)],
+        混战交错: () => [...Array.from({ length: 300 }, () => man(0, 'militia', CX - 350 + Math.random() * 600, CY - 400 + Math.random() * 800, 0, 1e6)), ...Array.from({ length: 500 }, () => man(1, 'militia', CX - 200 + Math.random() * 900, CY - 400 + Math.random() * 800, 1, 1e6))],
+        己方被围: () => [...block(0, 'militia', CX - 60, CY - 60, 30, 6), ...Array.from({ length: 700 }, (_, i) => { const a = i * 2.4, r = 200 + (i % 9) * 30; return man(1, 'militia', CX + Math.cos(a) * r, CY + Math.sin(a) * r, 1, 1e6); })],
+    };
+    for (const [name, build] of Object.entries(cases)) {
+        let near = Infinity, far = 0, cost = 0, wings = 0, fly = 0; const sides = new Set<number>();
+        for (let k = 0; k < 12; k++) {
+            const L = make('field', 'militia'); delete L.triggerScene13Skill;
+            const men = build();
+            Object.assign(L, { men, initPool: [400, 810], skillRatePerSec: [0, 0], over: false });
+            const was = new Set(men), t0 = performance.now();
+            L.triggerScene13Skill(0, 'baizhan'); cost = Math.max(cost, performance.now() - t0);
+            const bows = L.men.filter((m: any) => !was.has(m)), foes = men.filter((m) => m.f === 1), r = bows[0].volley;
+            near = Math.min(near, ...bows.map((m: any) => Math.min(...foes.map((o) => Math.hypot(o.x - m.x, o.y - m.y)))));
+            far = Math.max(far, Math.hypot(r.dx, r.dy));
+            const v = L.skillVfx.at(-1), shots = v.points.map((p: any, i: number) => Math.hypot(p.x - v.from[i % v.from.length].x, p.y - v.from[i % v.from.length].y)).sort((p: number, q: number) => p - q);
+            fly = Math.max(fly, shots[shots.length >> 1]);
+            const top = Math.min(...foes.map((o) => o.y)), low = Math.max(...foes.map((o) => o.y)), y = bows.reduce((n: number, m: any) => n + m.y, 0) / bows.length;
+            if (y < top + 200 || y > low - 200) { wings++; sides.add(Math.sign(y - (top + low) / 2)); }
+        }
+        console.log(`败战计站位·${name}：离最近敌兵至少 ${Math.round(near)}，离落箭处最远 ${Math.round(far)}，火箭一般飞 ${Math.round(fly)} 以内，12 次里 ${wings} 次在侧翼，放计最慢 ${cost.toFixed(0)} 毫秒`);
+        assert.ok(near >= 90, name + '：弓箭手出在敌兵堆里'); assert.ok(far <= 330 && fly <= 460, name + '：弓箭手离得太远');
+        if (name === '两军对阵' || name === '短兵相接') assert.deepEqual([wings, sides.size], [12, 2], name + '：没出现在敌阵两翼');
+    }
+}
+volley('败战计·野战·军团没有弓箭手', 'field', 'militia', [CX - 200, CY - 200], [CX + 60, CY - 300], 'archer');
+volley('败战计·野战·用本军团弓箭手', 'field', 'longbowman', [CX - 260, CY - 200], [CX + 60, CY - 300], 'longbowman');
+volley('败战计·攻城', 'siege', 'militia', [CX - 1600, CY - 200], [CX - 1300, CY - 300], 'archer');
+volley('败战计·晋级赛·贴着敌方要塞', 'tournament', 'militia', [CX + FX - 2450, CY + FY - 200], [CX + FX - 2200, CY + FY - 300], 'archer');
 console.log('全部合格');

@@ -34,6 +34,9 @@
  */
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { CITIES_V2 } from '../src/data/cities_v2';
+import { CITY_FOUNDED_YEAR } from '../src/data/cityFoundedYears';
+import { resolveSiegeModPrefix } from '../src/systems/siegeCityPlans';
 
 let fail = 0;
 const ok = (m: string) => console.log(`  ✅ ${m}`);
@@ -104,7 +107,9 @@ const styles = [...new Set(dirs.filter((d) => d.endsWith('_BARRACKS_AGE2')).map(
     .sort((a, b) => b.length - a.length);
 const regStyles = new Set([...table('REGION_BUILDING_STYLE').matchAll(/'([A-Z]+)'/g)].map((m) => m[1]));
 const facStyles = new Set([...table('FACTION_BUILDING_STYLE').matchAll(/:\s*'([A-Z]+)'/g)].map((m) => m[1]));
-const live = new Set([...regStyles, ...facStyles]);
+// 攻城战按据点文化和年份换整套建筑（古埃及、巴比伦、罗马）：拿每座据点建城那年去问游戏自己的函数
+const siegeStyles = CITIES_V2.map((c) => resolveSiegeModPrefix((c as any).buildingStyle, CITY_FOUNDED_YEAR[c.id])).filter((s) => s !== null);
+const live = new Set<string>([...regStyles, ...facStyles, ...siegeStyles]);
 
 console.log('风格集覆盖：');
 const idleStyles = styles.filter((s) => !live.has(s));

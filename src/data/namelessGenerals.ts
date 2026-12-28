@@ -5,7 +5,7 @@
  *   · 史书就用王号、封号称呼的具体人物算有名字：浑邪王、休屠王、呼衍王、北单于、将军摎、黑太子、萨福克伯爵。
  * 🔴 [2026-12-27 主人令「乱斗中，没有名字的武将，不要登场」]
  *   只管乱斗：不进乱斗名册（meleeSeating.buildMeleeRoster），读档时也不恢复；历史模式的事件武将照旧。
- *   城里没有武将时，乱斗不出立绘和名牌；其余模式立绘照出，名牌写「势力＋武将」（CombatUI.markVacant）。
+ *   城里没有武将时，仍显示随机立绘和「势力＋武将」名牌。
  */
 export function isNamelessGeneralName(name: string | null | undefined): boolean {
     return !name || name.trim().endsWith('武将');

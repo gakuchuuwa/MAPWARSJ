@@ -14,7 +14,6 @@
  */
 
 import {IBattleUnit, BattleType} from './CombatSystem';
-import type { CityType } from '../types/core';
 import { gameLog } from '../utils/GameLogger';
 import { audioManager } from '../audio/AudioManager';
 import { spawnMapFloatingSmallText } from '../utils/MapFloatingText';
@@ -40,9 +39,7 @@ import {
     applyGeneralSkillSideRollMultipliers,
     applyOpeningTacticalPreRoll,
     applyOpeningTacticalToRolls,
-    applyPostBattleStrategicBonus,
     applyPostBattleConscription,
-    applyStrategicRollMultipliersOnly,
     applyComebackRollMultipliersForSide,
     tryApplyComebackTacticalForSide,
     tryEmitOpeningTacticalOnReinforcementJoin,
@@ -126,6 +123,8 @@ export class BattleField implements IOpeningPulseSink {
      * 胜负等演出判负后经 forceScene13Result 写回。8/9/10 永不置位，行为不变。
      */
     public scene13Frozen = false;
+    /** 开战那一刻按到场兵力够不够格进战术模式（只在开战回调期间有效，见 CombatSystem.startRegionalBattle） */
+    public arrivedQualified = false;
 
     /**
      * [2026-08-11 13 v2] 演出判负 → 写死胜负并立即结算（跳过八环推演，走 presetResult + forceResolve 通道）。
@@ -964,13 +963,7 @@ export class BattleField implements IOpeningPulseSink {
             this.attackerCommander,
             this.defenderCommander,
         );
-        let withSkills = applyStrategicRollMultipliersOnly(
-            attUnits,
-            defUnits,
-            reopened.attRoll,
-            reopened.defRoll,
-            this.type,
-        );
+        let withSkills = reopened;
         const attComeback = applyComebackRollMultipliersForSide(
             attUnits,
             defUnits,
@@ -1462,19 +1455,6 @@ export class BattleField implements IOpeningPulseSink {
                 gameLog('battle', `🦂 [BattleField] ${bu.unit.name} 被咬 -${extraBite}（保底存活 ${survivalFloor}）`);
             }
 
-            const siegeCity = this.getSiegeGarrisonCityEntity();
-            const defenderCityType = (siegeCity as { type?: CityType } | null)?.type ?? null;
-            const strategicBonus = applyPostBattleStrategicBonus(
-                bu.unit,
-                this.type,
-                loserGroup.initialTotalTroops,
-                defenderCityType,
-                winnerGroup === this.attackerGroup,
-            );
-            if (strategicBonus > 0) {
-                gameLog('battle', `🌾 [BattleField] ${bu.unit.name} 战略增兵 +${strategicBonus}`);
-            }
-
             // 找一个失败方单位作为对手
             const opponent = loserGroup.units[0]?.unit;
             if (opponent) {
@@ -1485,7 +1465,7 @@ export class BattleField implements IOpeningPulseSink {
         });
 
         // 整编归伍（全员通用，静默）：收编败军，以少胜多×2；全侧分摊 + 统一封顶军团上限
-        // （封顶同时兜底上面招降纳叛等逐将加兵的溢出）。以少胜多按开战兵力口径判定。
+        // 以少胜多按开战兵力口径判定。
         // 🔴 13 判的仗同样要整编（scene13Decided）：它也是「战后兵力」的一部分，
         //    只修恢复不修整编，战术和战略的结果依然对不上。
         if (!this.presetResult || this.scene13Decided) {

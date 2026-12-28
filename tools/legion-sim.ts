@@ -1,7 +1,7 @@
 /**
  * MAPWAR 攻城模拟器 v2
  * 三轮：劣势1万 / 均势2万 / 优势3万，vs 城市真实驻军。
- * 717势力真实数据，文化+战略+战术+精锐+关隘+三势+地形。
+ * 717势力真实数据，文化+战术+精锐+关隘+三势+地形。
  * 底层接 combat-model，完整复刻游戏引擎战斗数学。
  *
  * 用法:
@@ -49,7 +49,7 @@ function randomTerrain(): Terrain {
 interface CityEntry {
   faction: string; city: string; lat: number; lng: number;
   generalName: string; tier: string; tacticalName: string;
-  strategicName: string; eliteName: string; eliteTier: string;
+  eliteName: string; eliteTier: string;
 }
 function parseRoster(fp: string): CityEntry[] {
   const t = fs.readFileSync(fp, 'utf-8'), e: CityEntry[] = [];
@@ -63,7 +63,7 @@ function parseRoster(fp: string): CityEntry[] {
       faction: c[0], city: c[1],
       lat: parseFloat(ls) || 0, lng: parseFloat(gs) || 0,
       generalName: c[4], tier: c[5],
-      tacticalName: c[6], strategicName: c[7],
+      tacticalName: c[6], // c[7] 是旧名册里已废除的战略技列
       eliteName: c[8], eliteTier: c[9],
     } as CityEntry);
   }
@@ -75,7 +75,7 @@ interface UnitData {
   city: string; generalName: string; tier: string;
   region: string; cultureField: number; cultureGarrison: number;
   eliteTier: number | null; tacticalSkillId: string | null;
-  strategicSkillId: string | null; isPass: boolean; isRegionCenter: boolean;
+  isPass: boolean; isRegionCenter: boolean;
   aptitude: 'create' | 'leverage' | 'reverse';
 }
 
@@ -83,14 +83,14 @@ function precalc(e: CityEntry): UnitData {
   const region = getRegion(e.lat, e.lng);
   const cult = GameConfig.CULTURE_COMBAT.TIER_TABLE[region] ?? [1, 1];
   const ei = parseRosterEliteTier(e.eliteTier);
-  const skills = resolveCombatSkillIds(e.generalName, e.tier, e.tacticalName, e.strategicName);
+  const skills = resolveCombatSkillIds(e.generalName, e.tier, e.tacticalName);
   const meta = CITY_META[e.city];
   const aptitude = resolveAptitudeByGeneralName(e.generalName);
   return {
     city: e.city, generalName: e.generalName, tier: e.tier,
     region, cultureField: cult[0], cultureGarrison: cult[1],
     eliteTier: ei,
-    tacticalSkillId: skills.tacticalSkillId, strategicSkillId: skills.strategicSkillId,
+    tacticalSkillId: skills.tacticalSkillId,
     isPass: meta?.isPass ?? false,
     isRegionCenter: meta?.isRegionCenter ?? false,
     aptitude,
@@ -111,7 +111,6 @@ function simOneBattle(
     general: {
       tier: att.tier === '名将' ? 'famous' : 'ordinary',
       tacticalSkillId: att.tacticalSkillId ?? undefined,
-      strategicSkillId: att.strategicSkillId ?? undefined,
       aptitude: att.aptitude,
     },
   };
@@ -125,7 +124,6 @@ function simOneBattle(
     general: {
       tier: def.tier === '名将' ? 'famous' : 'ordinary',
       tacticalSkillId: def.tacticalSkillId ?? undefined,
-      strategicSkillId: def.strategicSkillId ?? undefined,
       aptitude: def.aptitude,
     },
   };

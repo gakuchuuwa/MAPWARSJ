@@ -1798,7 +1798,7 @@ export class CityAssetManager {
         this.flagProcessingPromises.set(factionId, promise);
     }
 
-    /** 马上染好这面旗，不排队：后台队列在战场画面里是停着的，晋级赛临时换的客场色等不到它 */
+    /** 马上染好这面旗，不排队：后台队列在战场画面里是停着的，撞色临时换的反差色等不到它 */
     public static async dyeFactionFlagNow(factionId: string): Promise<void> {
         await this.ensureNeutralFlags();
         await this.processStandardFaction(factionId);
@@ -2009,7 +2009,7 @@ export class CityAssetManager {
         buildingStyle?: string,
         flagYear = getCurrentStageYear(),
     ): { factionId: string; variantKey: string; text: string; fill: string; stroke: string; emblemPath?: string } {
-        const factionId = baseFactionId(shownId);   // 换了客场色的，字和图案仍是本势力的，只有黑白字跟着旗色走
+        const factionId = baseFactionId(shownId);   // 换了反差色的，字和图案仍是本势力的，只有黑白字跟着旗色走
         if (this.isBlankRebelFlagFaction(factionId)) {
             // 🔴 [2026-11-20 主人「历史模式没有叛军」「前550年，所有没有势力的据点，看文化，用文化旗帜」]
             //   历史模式无主据点：旗面不挂势力色，贴**本据点建筑文化**的文化符号（口径同 idle 势力）

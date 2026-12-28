@@ -1,6 +1,7 @@
 /**
- * 客场色：晋级赛两家势力色撞了，攻方这一场换一种和守方分得开的颜色；旗上的字和图案不变。
- * 🔴 [2026-12-26 主人「改，撞色时攻方换客场色」] 守方是主场（地图、天气也取守方），保留本色。
+ * 战术战斗反差色：两家势力色撞了，乱入者一方保留本色，对手这一场换一种分得开的颜色；旗上的字和图案不变。
+ * 🔴 [2026-12-28 主人「应该把主色调改为乱入者，对手的势力色用反差色，不看攻方和守方，看乱入者」]
+ *    无乱入者时默认攻方保留本色、守方换反差色。
  *
  * 换了色的势力用「势力编号＋颜色」当新编号（paintId）去取染好的兵和旗，各处按编号存的缓存自然分开，原来那套不动、下一场照用。
  */
@@ -8,10 +9,10 @@
 type Lab = [number, number, number];
 
 /**
- * 客场色只备朱红、靛蓝两种：古代旗帜、衣甲最常见的染料，草地、沙土、雪地上都看得清，彼此也差得最远，守方是什么颜色都有一种分得开。
+ * 反差色只备朱红、靛蓝两种：古代旗帜、衣甲最常见的染料，草地、沙土、雪地上都看得清，彼此也差得最远，保留本色的一方是什么颜色都有一种分得开。
  * 明黄在沙土上、白在雪地上、绿在草地上会糊，黑的看不出衣甲，紫是贵重染料，都不用。
  */
-const AWAY_COLORS: readonly string[] = ['#D0281E', '#1F4FB0'];
+const CONTRAST_COLORS: readonly string[] = ['#D0281E', '#1F4FB0'];
 
 /** 色差小于这么多，算撞色 */
 const CLASH_DIST = 35;
@@ -40,24 +41,24 @@ export function colorsClash(a: string, b: string): boolean {
     return Math.min(turn, 360 - turn) < CLASH_HUE;
 }
 
-/** 攻方这一场该换的客场色；不撞就不换，返回 null */
-export function awayColorFor(attacker: string, defender: string): string | null {
-    const home = lab(defender);
-    if (!home || !colorsClash(attacker, defender)) return null;
-    const gap = (hex: string) => dist(lab(hex)!, home);
-    return AWAY_COLORS.filter((c) => !colorsClash(c, defender)).reduce((a, b) => (gap(b) > gap(a) ? b : a));
+/** 对手这一场该换的反差色；不撞就不换，返回 null。keptColor 是保留本色的一方（乱入者），awayColor 是对手 */
+export function contrastColorFor(keptColor: string, awayColor: string): string | null {
+    const kept = lab(keptColor);
+    if (!kept || !colorsClash(keptColor, awayColor)) return null;
+    const gap = (hex: string) => dist(lab(hex)!, kept);
+    return CONTRAST_COLORS.filter((c) => !colorsClash(c, keptColor)).reduce((a, b) => (gap(b) > gap(a) ? b : a));
 }
 
-/** 换了客场色的势力，取兵和旗用的编号 */
+/** 换了反差色的势力，取兵和旗用的编号 */
 export function paintId(factionId: string, hex: string): string {
     return `${factionId}${MARK}${hex.slice(1)}`;
 }
-/** 去掉客场色，还原成势力编号 */
+/** 去掉反差色，还原成势力编号 */
 export function baseFactionId(id: string): string {
     const i = id.indexOf(MARK);
     return i < 0 ? id : id.slice(0, i);
 }
-/** 编号里带的客场色；没换色返回 null */
+/** 编号里带的反差色；没换色返回 null */
 export function paintColorOf(id: string): string | null {
     const i = id.indexOf(MARK);
     return i < 0 ? null : `#${id.slice(i + MARK.length)}`;

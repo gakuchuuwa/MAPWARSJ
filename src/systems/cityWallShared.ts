@@ -1569,7 +1569,7 @@ export function computeRectWall(baseSize: number, LSeg: number, WSeg: number, rn
 /** 大城加固城墙与双塔门楼体系：
  *  加固城门采用 AoE2 DE 标准关闭状态双塔城门（closed + gate corner），左右自带门塔，
  *  在西北与东南墙段中部各设一门（k = S-1..S+1 留空让给双塔门楼），两端城墙严丝合缝咬入门塔外壁。 */
-export function computeFortifiedWallAndGate(baseSize: number, S: number = 7, narrowGate: boolean = false): PalisadeGridPiece[] {
+export function computeFortifiedWallAndGate(baseSize: number, S: number = 7): PalisadeGridPiece[] {
     const stepX = baseSize * 0.075;
     const stepY = stepX * 0.58;
     const AX = 2 * S;
@@ -1588,28 +1588,28 @@ export function computeFortifiedWallAndGate(baseSize: number, S: number = 7, nar
 
     // 西北边：西角→北角（NE右上走向），k=S-1..S+1 让给城门（嵌墙中部）
     for (let k = 1; k < AX; k++) {
-        if (narrowGate ? k === S : (k >= S - 1 && k <= S + 1)) continue;
+        if (k >= S - 1 && k <= S + 1) continue;
         pieces.push({ x: westX + k * stepX, y: -k * stepY, type: 'NE' });
     }
     pieces.push({ x: westX + S * stepX, y: -S * stepY, type: 'GATE' });   // 西北墙中部双塔加固城门（原门，东北西南走向）
 
     // 东北边：北角→东角（SE右下走向），[2026-09-08 主人定] 添加西北东南走向城门（镜像）
     for (let k = 1; k < AX; k++) {
-        if (narrowGate ? k === S : (k >= S - 1 && k <= S + 1)) continue;
+        if (k >= S - 1 && k <= S + 1) continue;
         pieces.push({ x: k * stepX, y: northY + k * stepY, type: 'SE' });
     }
     pieces.push({ x: S * stepX, y: northY + S * stepY, type: 'GATE', flipX: true }); // 东北墙中部双塔加固城门（镜像门）
 
     // 东南边：东角→南角（SE左下走向，带镜像），k=S-1..S+1 让给城门
     for (let k = 1; k < AX; k++) {
-        if (narrowGate ? k === S : (k >= S - 1 && k <= S + 1)) continue;
+        if (k >= S - 1 && k <= S + 1) continue;
         pieces.push({ x: eastX - k * stepX, y: k * stepY, type: 'SE', flipX: true });
     }
     pieces.push({ x: eastX - S * stepX, y: S * stepY, type: 'GATE' });    // 东南墙中部双塔加固城门（原门，东北西南走向）
 
     // 西南边：南角→西角（NE左上走向，带镜像），[2026-09-08 主人定] 添加西北东南走向城门（镜像）
     for (let k = 1; k < AX; k++) {
-        if (narrowGate ? k === S : (k >= S - 1 && k <= S + 1)) continue;
+        if (k >= S - 1 && k <= S + 1) continue;
         pieces.push({ x: -k * stepX, y: southY - k * stepY, type: 'NE', flipX: true });
     }
     pieces.push({ x: -S * stepX, y: southY - S * stepY, type: 'GATE', flipX: true }); // 西南墙中部双塔加固城门（镜像门）
@@ -1619,28 +1619,13 @@ export function computeFortifiedWallAndGate(baseSize: number, S: number = 7, nar
 
 /**
  * 🔴 [2026-10-12 主人「是不是应该先计算下，四个城门，四个城垛，八段城墙，每段多少个城墙？」]
- * 战术侧大城的加固墙圈，**按 DE 格子逐格生成**（不按比例缩放）。
+ * 战术侧墙圈，**按 DE 格子逐格生成**（不按比例缩放）。
  *   格坐标 (i, j)：格心在整数点，屏幕 x = (i − j)·tileW/2、y = (i + j)·tileH/2。
  *   一边 = 角楼 + 墙 seg 格 + 城门 4 格 + 墙 seg 格 + 角楼 ⇒ 角到角 L = 2·seg + 5 步；
  *   城门 4 格（门 2 + 门塔 2，DE DAT：门本体 2×1 格）⇒ 门心在两格之间（半整数点），两侧墙段等长。
  *   墙圈占 i, j ∈ [a, a + L]，a = −⌊L/2⌋（四个角楼都在格心上；圈心在 (a + L/2, a + L/2)）。
  * 🔴 [2026-10-12 主人「为什么只有巴黎这里缺一块」] **一律不镜像**：等轴素材的侧面、阴影按单一朝向绘制，镜像顶替会让门塔接墙处错位。
  *    DE 东北向、东南向的墙段与城门各有一套素材 ⇒ 左上边、右下边（走向 ↗↙）用 NE；右上边、左下边（走向 ↘↖）用 SE。
- */
-export function buildFortifiedRingOnGrid(seg: number, tileW: number, tileH: number, gateEdges: readonly boolean[] = [true, true, true, true]): { pieces: PalisadeGridPiece[]; L: number; a: number } {
-    const r = buildFortifiedRectRingOnGrid(seg, seg, tileW, tileH, gateEdges);
-    return { pieces: r.pieces, L: r.Li, a: r.ai };
-}
-
-/**
- * 🔴 [2026-10-20 主人令「东方很多险要应该都是矩形的，不是方形的……先做个样子」]
- * 方形加固墙圈的**矩形泛化**（只给「险要矩形形制」用；方形仍走上面的 `buildFortifiedRingOnGrid`，两者输出逐件一致）：
- *   · 两个方向分别算边长：i 向（屏幕 ↘）边长 `Li = 2·segI + 5`，j 向（屏幕 ↗）边长 `Lj = 2·segJ + 5`；
- *   · 一角的城垛 + 该边墙段 + 城门 4 格 + 墙段 + 下一角城垛；城门居中 ⇒ 每条边按**自己那条边**的 seg 算门位：
- *       j 向的两条边（W→N、E→S）用 segJ，i 向的两条边（N→E、S→W）用 segI；
- *   · 圈心恒在 (0.5, 0.5)：`ai = −⌊Li/2⌋`、`aj = −⌊Lj/2⌋`，Li/Lj 都是奇数 ⇒ 圈心屏幕坐标恒为 (0, +tileH/2)，
- *     与 `buildDeCityGridHtml` 的容器/铺装中心同源；
- *   · 每件坐标仍用 at(i,j) = ((i−j)·tileW/2, (i+j)·tileH/2)，与方形同一套格坐标。
  */
 export function buildFortifiedRectRingOnGrid(
     segI: number, segJ: number, tileW: number, tileH: number,
@@ -1661,7 +1646,7 @@ export function buildFortifiedRectRingOnGrid(
         { from: S, di: -1, dj: 0, dir: 'SE', seg: segI },   // 左下边：南角 → 西角（屏幕 ↖，与 ↘ 同一走向）
     ];
     edges.forEach((e, k) => {
-        const hasGate = gateEdges[k] !== false;   // 不开门的边整边是墙（中城普通双门款：只开左上、右下两边）
+        const hasGate = gateEdges[k] !== false;   // 不开门的边整边是墙
         const seg = e.seg;
         const len = e.di === 0 ? Lj : Li;         // 这条边从起点角到终点角的总步数（= 2·seg + 5）
         const gateMid = seg + 2.5;                // 从起点角楼数，门心所在的步数（半整数）
@@ -1677,24 +1662,9 @@ export function buildFortifiedRectRingOnGrid(
 
 /**
  * 🔴 [2026-10-12 主人令「险要外围再套一圈普通石墙，四门，错开，用正南北东西朝向的城门」]
- * 外圈墙：与 `buildFortifiedRingOnGrid` 同一套格坐标与走向（圈心同在 (a + L/2, a + L/2)），但**门不开在边中间，开在菱形四个顶点**
- *（屏幕正西 W / 正北 N / 正东 E / 正南 S），与内圈边中间的门自然错开。
- *   · 每个顶点：照常放城垛（两条边的墙在城垛处转角，同内圈）；🔴 [2026-10-12 主人报「下方的这个城门和城墙对不上」]
- *     原先门塔直接坐在顶点上、另一条边的墙从垂直方向顶到门塔，接不上 ⇒ 门沿「以它为起点的那条边」开，城垛与门之间隔一段墙（见下）；
- *   · 上一条边的墙一直接到该顶点的城垛（t = L−1）。
- *   · DE 门素材只有 NE / SE 两种走向（无真正朝正向的门），所以每个顶点的门只能顺着一条边开。
- */
-export function buildCornerGateRingOnGrid(seg: number, tileW: number, tileH: number): { pieces: PalisadeGridPiece[]; L: number; a: number } {
-    const r = buildCornerGateRectRingOnGrid(seg, seg, tileW, tileH);
-    return { pieces: r.pieces, L: r.Li, a: r.ai };
-}
-
-/**
- * 🔴 [2026-10-20 主人令「东方险要改矩形」] 外圈墙的**矩形泛化**（方形仍走上面的 `buildCornerGateRingOnGrid`，输出逐件一致）：
- *   · 外圈比内圈再大一圈：i 向 `Li = 2·segI + 5`、j 向 `Lj = 2·segJ + 5`；
- *   · 每条边两道门（8 门），门位按这条边的长度取 ~26% / ~74%（方形 L=25 时正好回到原来的 6.5 / 18.5，8 门间距均匀）；
- *   · 门的 4 格 = 门本体 2 + 两侧门塔各 1，故门的格位 = |t − 门心| < 2；
- *   · 圈心同样恒在 (0.5, 0.5)，坐标仍用 at(i,j)。
+ * 险要中圈墙：与 `buildFortifiedRectRingOnGrid` 同一套格坐标与走向（圈心同在 (0.5, 0.5)）。
+ *   · 每条边两道门（共 8 门），门位按这条边的长度取 ~26% / ~74%，与内圈、外圈边中间的门自然错开；
+ *   · 门的 4 格 = 门本体 2 + 两侧门塔各 1，故门的格位 = |t − 门心| < 2；顶点照常放城垛。
  */
 export function buildCornerGateRectRingOnGrid(
     segI: number, segJ: number, tileW: number, tileH: number,
@@ -1736,57 +1706,7 @@ export function buildCornerGateRectRingOnGrid(
     return { pieces, Li, Lj, ai, aj };
 }
 
-/**
- * 🔴 [2026-10-20 主人令「东方很多险要应该都是矩形的，不是方形的……先做个样子我看看」]
- * 险要（pass）双圈形制参数 —— **一处定义**，`TerritorySystem` 摆城与 `Scene13GroundLayerGL` 台地平整共用：
- *   · 方形（现状）：内圈 17×17 步、外圈 25×25 步；
- *   · 矩形（新，2:1）：内圈 21×13 步、外圈 29×21 步。两边周长与方形**完全相同**
- *     （内 2·(21+13)=68 = 2·(17+17)，外 100 = 100）⇒ 墙/门件总数不变，只把形状拉长。
- */
+/** 险要、晋级赛要塞内圈墙每边墙段数（角到角 17 步）；中圈 +6、外圈 +12 */
 export const PASS_SQUARE_RINGS = {
     inner: { segI: 6, segJ: 6 },    // Li 17 × Lj 17
-    outer: { segI: 8, segJ: 8 },    // Li 21 × Lj 21（紧挨内套，间距 2 格）
 } as const;
-export const PASS_RECT_RINGS = {
-    inner: { segI: 8, segJ: 4 },    // Li 21 × Lj 13（长轴沿 i：屏幕 ↘）
-    outer: { segI: 10, segJ: 6 },   // Li 25 × Lj 17（紧挨内套，间距 2 格）
-} as const;
-/** 🔴 [2026-10-20 主人令「再做一个镜像的矩形」] 矩形镜像：长轴换到 j 方向（屏幕 ↙），
- *  即把上面长/短轴对调（内 13×21、外 21×29）；周长、件数、9 栋塔位规则完全同矩形，只是整体镜像过去。 */
-export const PASS_RECT_MIRROR_RINGS = {
-    inner: { segI: 4, segJ: 8 },    // Li 13 × Lj 21
-    outer: { segI: 6, segJ: 10 },   // Li 17 × Lj 25（紧挨内套，间距 2 格）
-} as const;
-
-export interface PassRingHalfExtents {
-    /** 内圈 i / j 方向半边长（格） */
-    innerHalfI: number; innerHalfJ: number;
-    /** 外圈 i / j 方向半边长（格） */
-    outerHalfI: number; outerHalfJ: number;
-}
-
-/** 险要形制（square＝现状；rect＝矩形；rect_mirror＝矩形镜像） */
-export type PassShapeMode = 'square' | 'rect' | 'rect_mirror';
-
-/** 形制镜像：rect ↔ rect_mirror，square 不变。
- *  🔴 [2026-10-20 主人令「据点的有镜像的，请随机」] 险要镜像走每局随机的 `city.mirror`：
- *     视觉形制 = 镜像后的形制；建筑栈本身还要按镜像再反一次（外面还有一层 scaleX(-1) 外壳）。 */
-export function mirrorPassShape(mode: PassShapeMode): PassShapeMode {
-    return mode === 'rect' ? 'rect_mirror' : mode === 'rect_mirror' ? 'rect' : 'square';
-}
-
-/** 取险要双圈的半边长（格）；`Scene13GroundLayerGL.flattenPassTerraces` 的矩形分支用它算台地边界。
- *  兼容旧调用：传 boolean（true＝矩形 / false＝方形）仍可用。 */
-export function passRingHalfExtents(shape: PassShapeMode | boolean): PassRingHalfExtents {
-    const r = typeof shape === 'boolean'
-        ? (shape ? PASS_RECT_RINGS : PASS_SQUARE_RINGS)
-        : shape === 'rect' ? PASS_RECT_RINGS
-            : shape === 'rect_mirror' ? PASS_RECT_MIRROR_RINGS
-                : PASS_SQUARE_RINGS;
-    return {
-        innerHalfI: (2 * r.inner.segI + 5) / 2,
-        innerHalfJ: (2 * r.inner.segJ + 5) / 2,
-        outerHalfI: (2 * r.outer.segI + 5) / 2,
-        outerHalfJ: (2 * r.outer.segJ + 5) / 2,
-    };
-}

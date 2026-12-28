@@ -2,7 +2,7 @@
  * 武将技数据 · 转发壳（2026-07-13 拆分）
  * 实体已按功能模块拆到 src/data/general-skills/：
  *   types.ts     类型与效果枚举
- *   catalogs.ts  旧 tac_* 兼容定义 / 战略技 / 系统技目录
+ *   catalogs.ts  旧 tac_* 兼容定义 / 系统技目录
  *   profiles.ts  717 条武将档案（批量工具唯一该写的文件）
  *   bridge.ts    v1 桥接（getTacticalSkillDef）
  * 本文件保持原 import 路径全部可用（export *），勿在此新增数据。

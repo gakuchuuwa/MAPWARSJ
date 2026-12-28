@@ -79,6 +79,8 @@ export const POP_COST_BY_KEY: Record<string, number> = {
     war_chariot_ranged: 3.75,          // 人工指定
     war_elephant: 3,                // 人工指定（波斯战象 450 血，2026-09-01 2→3）
     war_wagon: 5,                   // 人工指定
+    rm_chariot_archer: 3.75,        // 人工指定，同双轮战车
+    rm_scythed_chariot: 3.75,        // 人工指定，同双轮战车
     siege_ballista: 3,
 };
 export function popCostOf(key: string): number {

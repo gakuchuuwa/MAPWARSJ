@@ -1,23 +1,18 @@
 /**
- * 武将技战斗挂载：门禁、开局战术、普将逆局、战后战略
+ * 武将技战斗挂载：门禁、开局战术、普将逆局、战后整编
  */
 import type { IBattleUnit, BattleType } from './CombatSystem';
 import type { Army } from '../legion/Army';
 import type { LegionManager } from '../legion/LegionManager';
-import type { CityType } from '../types/core';
 import { GameConfig } from '../config/GameConfig';
 import {
     getGeneralProfile,
-    getStrategicSkillDef,
     getTacticalSkillDef,
     CONSCRIPT_DEFEATED_SKILL,
     PASS_GARRISON_DEFENSE_SKILL,
     REINFORCEMENT_JOIN_SKILL,
-    resolvePostBattlePctByCityType,
-    type StrategicEffect,
     type TacticalSkillDef,
 } from '../data/GeneralSkills';
-import { getCityGuards } from '../data/CityGeneralBridge';
 import {
     buildTacticalConditionContext,
     resolveGeneralTacticalEntry,
@@ -39,7 +34,6 @@ import { LandSeaSystem, LandTerrainSystem, type LandTerrainKind } from '../world
 import { COMEBACK_TROOP_THRESHOLD, APTITUDE_POWER_MULT, APTITUDE_LOSER_BITE_FLOOR, ATTACK_STYLE_POWER_MULT, FAMOUS_GENERAL_MULT } from './TacticalConstants';
 import { readSiegeGarrisonEliteName } from './SiegeGarrisonTier';
 import { gameLog } from '../utils/GameLogger';
-import { spawnMapFloatingText, spawnMapPulse, getFollowedArmyId } from '../utils/MapFloatingText';
 export { COMEBACK_TROOP_THRESHOLD, APTITUDE_POWER_MULT, APTITUDE_LOSER_BITE_FLOOR, ATTACK_STYLE_POWER_MULT, FAMOUS_GENERAL_MULT };
 
 export function getActiveTacticalSkillId(unit: IBattleUnit): string | null {
@@ -189,23 +183,6 @@ export const OPENING_TACTICAL_UI_DELAY_SEC = 3;
 // 三幕分界已移至 TacticalConstants（零依赖叶子），供 map 层等直接取用；此处原样再导出保持旧引用可用
 export { PHASE_STALEMATE_START, PHASE_COLLAPSE_START } from './TacticalConstants';
 import { PHASE_STALEMATE_START, PHASE_COLLAPSE_START } from './TacticalConstants';
-import { getGameMode } from '../data/generalOnStage';
-
-/**
- * 🔴 [2026-11-18 主人令「历史模式请关闭武将战略技能」] 战略技总闸：剧本期、历史模式（centenarian）一律无战略技
- * ——效果、脉冲、技名显示全部随之消失；乱斗模式照旧。
- * 🔴 [2026-11-19 主人令「和历史模式同步」] 加一道外部闸：即时战斗（?quickbattle=1）的经典战也按史实走、
- *    军团不带战略技（由 QuickBattle 逐场设置；晋级赛仍照旧放开，返回 false）。
- */
-let strategicSkillsOffOverride: (() => boolean) | null = null;
-
-export function setStrategicSkillsOffProvider(fn: (() => boolean) | null): void {
-    strategicSkillsOffOverride = fn;
-}
-
-function strategicSkillsOff(): boolean {
-    return getGameMode() === 'centenarian' || strategicSkillsOffOverride?.() === true;
-}
 
 // 开局脉冲按本场目标时长比例后移；慢直播：短战略提早亮相留错开窗，长战对齐第一幕末。
 const OPENING_UI_DELAY_RATIO = PHASE_STALEMATE_START;
@@ -734,7 +711,7 @@ export function rollSideEffectivePowerWithOpeningFate(
 function getTacticalSkill(unit: IBattleUnit): TacticalSkillDef | null {
     const profile = getGeneralProfile(unit.generalId);
     if (!profile) return null;
-    // 有档案但无战术技（只有战略技 / 战术技未分配）时 getActiveTacticalSkillId 返回 null，
+    // 有档案但无战术技（战术技未分配）时 getActiveTacticalSkillId 返回 null，
     // 不可用 ! 强断言传入——否则 getTacticalSkillDef 对 null 调 startsWith 会崩（每帧攻城战崩溃）。
     const skillId = getActiveTacticalSkillId(unit);
     return skillId ? (getTacticalSkillDef(skillId) ?? null) : null;
@@ -806,7 +783,7 @@ function applyTroopAddToUnits(
 ): number {
     let added = 0;
     // ⑥哀兵必胜/百折不挠(openingCap>0)：逆局归队，补员基数与封顶均为【开战总兵力】，非 maxTroops 满编。
-    //   （2026-07-04 修复：原以 maxTroops 为基数→大编制军团每次触发补员过量、续航滚雪球、带任何战略技都霸榜；
+    //   （2026-07-04 修复：原以 maxTroops 为基数→大编制军团每次触发补员过量、续航滚雪球；
     //    与本技 note「封顶开战上限」不符。改为按开战兵力 × ratio 补员，且全侧不超过开战上限。）
     //   注：①以逸待劳已于 2026-07-03 改为战力乘区(ally_mult_1_2)，不再走本加兵路径。
     const openingCap = opts?.openingCap;
@@ -855,7 +832,6 @@ function canTriggerTactical(
     triggeredSkillIds: Set<string>,
 ): boolean {
     // 战术技不按品阶限制；触发时机由 skill.timing / v1 phase 与 condition 决定。
-    // 品阶只决定是否可额外携带战略技。
     if (isOncePerBattleTactical(skill) && triggeredSkillIds.has(skill.id)) return false;
     return true;
 }
@@ -995,477 +971,6 @@ export function getPlayerHostPowerMult(units: IBattleUnit[]): number {
     return 1;
 }
 
-/**
- * 战略技不再作用于战斗面板滚点（2026-07-16 定案）。
- * 全部 21 个战略技只在大地图层生效（行军/补给/征兵/视野/威慑/纵横/防务）。
- * 此函数保留以兼容 UI 调用方，始终返回 1。
- */
-export function getStrategicBattlePowerMultiplier(
-    _unit: IBattleUnit,
-    _battleType?: BattleType,
-    _terrain?: LandTerrainKind | null,
-    _side?: 'attacker' | 'defender',
-    _selfTroops?: number,
-    _enemyTroops?: number,
-): number {
-    return 1;
-}
-
-// ━━━ 战略技运行时随机池与 override ━━━
-
-/** 活跃战略技池（剔除退役/屏蔽技、特殊持有技 str_11、越城而走 str_21、视野技 str_16）；战后随机换技从此抽取 */
-export const ACTIVE_STRATEGIC_SKILL_POOL: string[] = [
-    'str_01', 'str_06', 'str_07', 'str_10', 'str_12', 'str_13',
-    'str_19', 'str_20', 'str_22', 'str_23', 'str_24', 'str_29',
-];
-
-/** 随机取一个战略技 ID */
-export function pickRandomStrategicSkill(excludeId?: string): string {
-    const pool = ACTIVE_STRATEGIC_SKILL_POOL;
-    // 排除当前技：均匀抽剔掉当前技后保证每次都真的换。
-    const usable = excludeId ? pool.filter((id) => id !== excludeId) : pool;
-    const from = usable.length > 0 ? usable : pool;
-    return from[Math.floor(Math.random() * from.length)];
-}
-
-/** unitId → 战略技 override（战后随机换技写入，优先级高于 general 档案） */
-const strategicOverrideByUnitId = new Map<string, string>();
-
-/**
- * 🔴 [2026-09-25 主人「剧本模式下不要触发战略技能，不要显示战略技能脉冲」]
- * 读军团身上的战略技**一律走这里**：剧本期恒无技（效果、脉冲、技名显示全部随之消失）。
- * 改前只有 getGeneralStrategicSkillDef 拦了剧本期，而脉冲（emitFollowed*、视野技、纵横技）
- * 与 UI 查询是直接读这张表的 → 剧本开始前或攻城换技留下的技照样触发、照样弹脉冲。
- */
-function activeStrategicOverride(unitId: string): string | undefined {
-    if (strategicSkillsOff()) return undefined;
-    const id = strategicOverrideByUnitId.get(unitId);
-    if (!id) return undefined;
-    const def = getStrategicSkillDef(id);
-    if (!def || def.engineStatus === 'retired') return undefined;
-    return id;
-}
-
-/** 「本次持有期内已脉冲过」的记录：key = `${unitId}|${skillId}`，换技/退场时清 */
-const strategicFxShownOnce = new Set<string>();
-
-
-function resetStrategicFxOnce(unitId: string): void {
-    const prefix = `${unitId}|`;
-    for (const key of strategicFxShownOnce) {
-        if (key.startsWith(prefix)) strategicFxShownOnce.delete(key);
-    }
-}
-
-export function setStrategicSkillOverride(unitId: string, skillId: string): void {
-    const def = getStrategicSkillDef(skillId);
-    if (!def || def.engineStatus === 'retired') return;
-    strategicOverrideByUnitId.set(unitId, skillId);
-    resetStrategicFxOnce(unitId);
-}
-
-/** 查询运行时 override 的战略技 ID（供 UI 显示）；无 override 返回 undefined */
-export function getStrategicSkillOverride(unitId: string): string | undefined {
-    return activeStrategicOverride(unitId);
-}
-
-/** 该军团此刻实际生效的战略技 ID（2026-08-03 起无档案固定技，只读随机 override；无则 undefined） */
-export function getEffectiveStrategicSkillId(unitId: string): string | undefined {
-    return activeStrategicOverride(unitId);
-}
-
-/** 军团覆没/退场时清掉 override，避免 Map 无限增长、以及 id 复用时继承前任的技 */
-export function clearStrategicSkillOverride(unitId: string): void {
-    strategicOverrideByUnitId.delete(unitId);
-    resetStrategicFxOnce(unitId);
-}
-
-/** 军团/城防单位当前战略技定义（无则 null）。
- *  随机 override 唯一来源（2026-08-03 起无档案固定技）。
- *  惰性兜底：存量名将军团（创建早于随机分配逻辑）首次查询时补一次随机分配，之后恒读 override，不会逐帧闪变。 */
-export function getGeneralStrategicSkillDef(unit: IBattleUnit) {
-    // 🔴 [2026-09-12 主人定] 剧本模式武将没有战略技能：剧本军团（isScriptArmy）不配战略技。
-    // 亚历山大恢复常规战略技能（2026-09-13）。
-    if ((unit as any).isScriptArmy === true && unit.generalId !== 'gen_alexander_great') return null;
-    // 🔴 [2026-09-23 主人定「军团在行军过程中使用了战略技能，这个就没有必要了吧」]
-    //    历史剧本期一律没有战略技（行军、攻城都按史实走）；乱斗模式照旧。
-    if (strategicSkillsOff()) return null;
-    let overrideId = activeStrategicOverride(unit.id);
-    if (!overrideId && canUnitUseGeneralSkills(unit)) {
-        const profile = getGeneralProfile(unit.generalId);
-        if (profile?.tier === 'famous') {
-            overrideId = pickRandomStrategicSkill();
-            strategicOverrideByUnitId.set(unit.id, overrideId);
-        }
-    }
-    if (!overrideId) return null;
-    const def = getStrategicSkillDef(overrideId);
-    if (!def || def.engineStatus === 'retired') return null;
-    return def;
-}
-
-/** 是否持有指定战略效果 */
-export function generalHasStrategicEffect(unit: IBattleUnit, effect: StrategicEffect): boolean {
-    // 平衡规则：仅跟拍军团可以使用武将战略技（剧本军团不豁免，跟拍它时照常生效）。
-    if (unit.id !== getFollowedArmyId()) return false;
-    const skill = getGeneralStrategicSkillDef(unit);
-    return skill?.effect === effect;
-}
-
-/** 轻量版：仅需 generalId（供渲染层等无 IBattleUnit 的调用方使用）。
- *  可选 unitId：传入时校验是否跟拍军团；不传则维持旧行为（适合退役技调用方）。 */
-export function generalIdHasStrategicEffect(
-    generalId: string | undefined,
-    effect: StrategicEffect,
-    unitId?: string,
-): boolean {
-    // 平衡规则：仅跟拍军团可以使用武将战略技（剧本军团不豁免，跟拍它时照常生效）。
-    if (unitId !== undefined) {
-        if (unitId !== getFollowedArmyId()) return false;
-    }
-    // 运行时 override 优先
-    if (unitId) {
-        const overrideId = activeStrategicOverride(unitId);
-        if (overrideId) {
-            const skill = getStrategicSkillDef(overrideId);
-            return skill?.effect === effect;
-        }
-    }
-    // 2026-08-03 起无档案固定技：无 unitId 的调用方（渲染层，均查已退役视野技）恒 false
-    return false;
-}
-
-/** 26 战略技大地图配色（绑 skill.id，禁止硬编码技名） */
-const STRATEGIC_PULSE_COLORS: Record<string, string> = {
-    str_01: '#55ff55',
-    str_02: '#55ff55',
-    str_03: '#ffaa00',
-    str_04: '#aa55ff',
-    str_05: '#ff5555',
-    str_06: '#55ff55',
-    str_07: '#55ff55',
-    str_08: '#44aaff',
-    str_09: '#ff5555',
-    str_10: '#55ff55',
-    str_11: '#55ff55',
-    str_12: '#ffaa00',
-    str_13: '#55ff55',
-    str_16: '#8888cc', // 神出鬼没 视野
-    str_17: '#8888cc', // 偃旗息鼓 视野
-    str_18: '#8888cc', // 虚张声势 视野
-    str_19: '#cc8844', // 不战而屈 威慑
-    str_20: '#cc8844', // 望风披靡 威慑
-    str_21: '#cc8844', // 越城而走 威慑
-    str_22: '#ccaadd', // 纵横捭阖 纵横
-    str_23: '#ccaadd', // 飞箝擒王 纵横
-    str_24: '#ccaadd', // 转丸破军 纵横
-    str_25: '#55ff55', // 足食足兵
-    str_26: '#55ff55', // 招兵买马
-    str_27: '#55ff55', // 屯兵经略
-    str_28: '#55ff55', // 调兵遣将
-};
-
-export function getStrategicPulseColor(skillId: string): string {
-    return STRATEGIC_PULSE_COLORS[skillId] ?? '#55ff55';
-}
-
-type StrategicMapFxUnit = Pick<IBattleUnit, 'id' | 'generalId'>;
-
-const strategicMapFxDedupe = new Map<string, number>();
-
-/** 防务战略技脉冲：同城同 effect 最短间隔（现实毫秒） */
-const DEFENSE_PULSE_MIN_INTERVAL_MS = 15_000;
-
-/** 变季类防务 effect：每城每游戏季至多 pulse 一次 */
-const DEFENSE_PULSE_SEASON_ONCE_EFFECTS: ReadonlySet<StrategicEffect> = new Set([
-    'city_growth_mult',
-]);
-
-const defensePulseSeasonShown = new Set<string>();
-
-function getGameSeasonDedupeTag(): string | null {
-    const ts = (window as any).game?.timeSystem as { getYear?: () => number; getSeason?: () => string } | undefined;
-    if (!ts?.getYear || !ts?.getSeason) return null;
-    return `${ts.getYear()}|${ts.getSeason()}`;
-}
-
-function resolveGeneralStrategicSkillForEffect(
-    generalId: string | null | undefined,
-    expectedEffect: StrategicEffect,
-    unitId?: string,
-) {
-    // 运行时 override 唯一来源（2026-08-03 起无档案固定技）；无 unitId（锚将场景）不脉冲
-    if (!unitId) return null;
-    const overrideId = activeStrategicOverride(unitId);
-    if (!overrideId) return null;
-    const skill = getStrategicSkillDef(overrideId);
-    if (!skill || skill.effect !== expectedEffect) return null;
-    return skill;
-}
-
-/**
- * 跟拍名将战略技大地图展示：机制 effect 须与当前生效技（随机 override）一致才上屏。
- * 保证「释放时机」与「脉冲技名」始终对应该将战略格。
- */
-export function emitFollowedGeneralStrategicMapFx(
-    unit: StrategicMapFxUnit,
-    expectedEffect: StrategicEffect,
-    lat: number,
-    lng: number,
-    style: 'pulse' | 'float' = 'pulse',
-    opts?: { dedupeMs?: number; dedupeKey?: string },
-): boolean {
-    if (unit.id !== getFollowedArmyId()) return false;
-    const skill = resolveGeneralStrategicSkillForEffect(unit.generalId, expectedEffect, unit.id);
-    if (!skill) return false;
-
-    // 【每个技只脉冲一次】主人 2026-07-31 定：不要频繁刷屏。
-    // 原来靠各调用点自带 dedupeMs（2~8 秒）去重，行军类技会每 5~8 秒重复弹一次，很吵。
-    // 现在统一改为「同一军团 + 同一个技，本次持有期内只报一次」——
-    // 战后随机换技时 setStrategicSkillOverride 会清掉该军团的记录，新技自然又能报一次。
-    const onceKey = `${unit.id}|${skill.id}`;
-    if (strategicFxShownOnce.has(onceKey)) return false;
-    strategicFxShownOnce.add(onceKey);
-
-    const color = getStrategicPulseColor(skill.id);
-    if (style === 'pulse') spawnMapPulse(lat, lng, skill.displayName, color);
-    else spawnMapFloatingText(lat, lng, skill.displayName, color);
-    return true;
-}
-
-/** 防务类据点锚将战略 effect（S⑤/S㉕/S㉖/S㉗）— 统一大地图脉冲 */
-export const DEFENSE_CITY_ANCHORED_EFFECTS = [
-    'siege_approach_attrition',
-    'city_growth_mult',
-    'recruit_cooldown_mult',
-    'garrison_reserve_troops',
-] as const satisfies readonly StrategicEffect[];
-
-type DefensePulseArmyContext = Pick<
-    Army,
-    'id' | 'homeCityId' | 'getSourceCityId' | 'getTargetCity'
->;
-
-/** 跟拍军团与据点有关联：出身/来源城 或 当前行军目标城 */
-export function isFollowedArmyRelatedToCity(
-    army: DefensePulseArmyContext,
-    cityId: string,
-): boolean {
-    if (army.id !== getFollowedArmyId()) return false;
-    const homeId = army.homeCityId ?? army.getSourceCityId?.();
-    if (homeId === cityId) return true;
-    const target = army.getTargetCity?.();
-    if (target?.id === cityId) return true;
-    return false;
-}
-
-/**
- * 防务战略技统一脉冲：据点坐标 spawnMapPulse（非战斗 Cut-in）。
- * str_05 坚壁清野 / str_25 足食足兵 / str_26 招兵买马 / str_27 屯兵经略 共用。
- * 限频：同城同 effect 间隔 ≥15s；足食足兵（变季产兵）每城每季至多 1 次。
- */
-export function emitFollowedCityAnchoredDefensePulse(
-    cityId: string,
-    cityLat: number,
-    cityLng: number,
-    expectedEffect: StrategicEffect,
-    contextArmy: DefensePulseArmyContext,
-    opts?: { dedupeKey?: string; dedupeMs?: number },
-): boolean {
-    if (!isFollowedArmyRelatedToCity(contextArmy, cityId)) return false;
-    const anchored = getCityGuards(cityId)[0];
-    const skill = resolveGeneralStrategicSkillForEffect(anchored?.generalId, expectedEffect);
-    if (!skill) return false;
-    if (strategicFxShownOnce.has(`${contextArmy.id}|${skill.id}`)) return false;
-    strategicFxShownOnce.add(`${contextArmy.id}|${skill.id}`);
-
-    const intervalKey = opts?.dedupeKey ?? `${cityId}|${expectedEffect}`;
-    const minInterval = opts?.dedupeMs ?? DEFENSE_PULSE_MIN_INTERVAL_MS;
-
-    if (DEFENSE_PULSE_SEASON_ONCE_EFFECTS.has(expectedEffect)) {
-        const seasonTag = getGameSeasonDedupeTag();
-        if (seasonTag) {
-            const seasonKey = `${intervalKey}|${seasonTag}`;
-            if (defensePulseSeasonShown.has(seasonKey)) return false;
-        }
-    }
-
-    const now = Date.now();
-    if (now - (strategicMapFxDedupe.get(intervalKey) ?? 0) < minInterval) return false;
-
-    strategicMapFxDedupe.set(intervalKey, now);
-    if (DEFENSE_PULSE_SEASON_ONCE_EFFECTS.has(expectedEffect)) {
-        const seasonTag = getGameSeasonDedupeTag();
-        if (seasonTag) {
-            defensePulseSeasonShown.add(`${intervalKey}|${seasonTag}`);
-        }
-    }
-
-    return spawnMapPulse(cityLat, cityLng, skill.displayName, getStrategicPulseColor(skill.id));
-}
-
-/** 跟拍军团出身城：据点锚将战略 effect 触发（S⑭ / S⑮ 等）。脉冲显示在据点坐标上（非军团脚下）。 */
-export function emitFollowedHomeCityStrategicMapFx(
-    army: Pick<Army, 'id' | 'homeCityId' | 'getSourceCityId' | 'getPosition'>,
-    cityId: string,
-    cityLat: number,
-    cityLng: number,
-    expectedEffect: StrategicEffect,
-    style: 'pulse' | 'float' = 'pulse',
-): boolean {
-    if (army.id !== getFollowedArmyId()) return false;
-    const homeId = army.homeCityId ?? army.getSourceCityId();
-    if (homeId !== cityId) return false;
-    const anchored = getCityGuards(cityId)[0];
-    const skill = resolveGeneralStrategicSkillForEffect(anchored?.generalId, expectedEffect);
-    if (!skill) return false;
-    const color = getStrategicPulseColor(skill.id);
-    if (style === 'pulse') spawnMapPulse(cityLat, cityLng, skill.displayName, color);
-    else spawnMapFloatingText(cityLat, cityLng, skill.displayName, color);
-    return true;
-}
-
-/** 跟拍军团参与攻城战后：该城据点锚将战略技脉冲（脉冲在据点坐标，不要求出身城） */
-export function emitFollowedSiegeCityStrategicMapFx(
-    army: Pick<Army, 'id'>,
-    cityId: string,
-    cityLat: number,
-    cityLng: number,
-    expectedEffect: StrategicEffect,
-    style: 'pulse' | 'float' = 'pulse',
-): boolean {
-    if (army.id !== getFollowedArmyId()) return false;
-    const anchored = getCityGuards(cityId)[0];
-    const skill = resolveGeneralStrategicSkillForEffect(anchored?.generalId, expectedEffect);
-    if (!skill) return false;
-    const color = getStrategicPulseColor(skill.id);
-    if (style === 'pulse') spawnMapPulse(cityLat, cityLng, skill.displayName, color);
-    else spawnMapFloatingText(cityLat, cityLng, skill.displayName, color);
-    return true;
-}
-
-const VISION_STRATEGIC_EFFECTS: StrategicEffect[] = [
-    'hide_during_peacetime',
-    'hide_troop_count',
-    'bluff_troop_count',
-];
-
-/** 三种视野技统一入口：开始/恢复行军时，效果与脉冲同时起效。 */
-export function emitFollowedVisionStrategicFxOnMarch(
-    unit: StrategicMapFxUnit,
-    lat: number,
-    lng: number,
-): void {
-    // 运行时 override 唯一来源（2026-08-03 起无档案固定技）
-    const overrideId = activeStrategicOverride(unit.id);
-    const skillId = overrideId;
-    const skill = skillId ? getStrategicSkillDef(skillId) : null;
-    if (!skill || !VISION_STRATEGIC_EFFECTS.includes(skill.effect)) return;
-    emitFollowedGeneralStrategicMapFx(
-        unit,
-        skill.effect,
-        lat,
-        lng,
-        'pulse',
-        { dedupeMs: 3000, dedupeKey: `${unit.id}|vision|march` },
-    );
-}
-
-/** 战后开拔前：本战已触发的纵横技脉冲（军团脚下） */
-export function tryEmitPostBattleResumeStrategicFx(
-    unit: StrategicMapFxUnit,
-    lat: number,
-    lng: number,
-    pendingDiplomacyEffects: readonly StrategicEffect[] = [],
-): void {
-    if (unit.id !== getFollowedArmyId()) return;
-    for (const effect of pendingDiplomacyEffects) {
-        emitFollowedGeneralStrategicMapFx(
-            unit,
-            effect,
-            lat,
-            lng,
-            'pulse',
-            { dedupeMs: 5000, dedupeKey: `${unit.id}|diplomacy|${effect}|resume` },
-        );
-    }
-}
-
-/** 据点锚将战略效果 magnitude。
- *  2026-08-03 档案战略技删除：防务类（str_05/25/26/27）早已退役封印，无任何持有者，
- *  本函数恒返回 fallback（1）；调用点（募兵/产兵/攻城防务加成）保留以待随防务技系统整体清理。 */
-export function getCityAnchoredStrategicMagnitude(
-    _cityId: string,
-    _effect: StrategicEffect,
-): number {
-    return 1;
-}
-
-/** 名将 S① 兵贵神速：行军速度乘区；视野技（S⑯⑰⑱）自带 ×1.1 加速 */
-export function getGeneralMarchSpeedMultiplier(unit: IBattleUnit): number {
-    const skill = getGeneralStrategicSkillDef(unit);
-    if (!skill) return 1;
-    if (skill.effect === 'march_speed_mult') return skill.magnitude;
-    // 视野三技：神出鬼没 / 偃旗息鼓 / 虚张声势 均带 ×1.1 加速
-    if (skill.effect === 'hide_during_peacetime'
-        || skill.effect === 'hide_troop_count'
-        || skill.effect === 'bluff_troop_count') {
-        return 1.1;
-    }
-    return 1;
-}
-
-/** 取名将战略技指定效果的 magnitude（无匹配则返回 fallback）。用于数据驱动概率/乘数，如 str_11 长驱深入 magnitude=0.5 即无视小城 ZOC 的概率。 */
-export function getGeneralStrategicMagnitude(
-    unit: IBattleUnit,
-    effect: StrategicEffect,
-    fallback = 1,
-): number {
-    const skill = getGeneralStrategicSkillDef(unit);
-    if (!skill || skill.effect !== effect) return fallback;
-    return skill.magnitude;
-}
-
-/** 「不战而屈」概率上限（2026-11-03 主人定：50%） */
-export const INTIMIDATE_CHANCE_CAP = 0.50;
-
-/**
- * 「不战而屈」触发概率：2026-11-03 主人定改为 50%（catalog magnitude=0.50）。
- */
-export function scaleIntimidateChance(base: number, _troopRatio = 1): number {
-    return Math.min(INTIMIDATE_CHANCE_CAP, base);
-}
-
-/** str_11 长驱深入：仅挂该战略技的武将触发。 */
-export function getLongDriveDeepBypassChance(
-    army: Pick<Army, 'id'> & IBattleUnit,
-): number {
-    if (strategicSkillsOff()) return 0;
-    const def = getStrategicSkillDef('str_11');
-    const catalogChance = def?.magnitude ?? 0.5;
-    if (!generalHasStrategicEffect(army, 'ignore_small_city_zoc')) return 0;
-    return getGeneralStrategicMagnitude(army, 'ignore_small_city_zoc', catalogChance);
-}
-
-/** 跟拍：长驱深入绕小城 pulse（str_11 不入随机池；坐标取军团脚下） */
-export function emitFollowedLongDriveDeepBypassFx(
-    army: { id: string },
-    lat: number,
-    lng: number,
-    _opts?: { dedupeMs?: number; dedupeKey?: string },
-): boolean {
-    if (army.id !== getFollowedArmyId()) return false;
-    if (strategicSkillsOff()) return false;   // 🔴 [2026-09-25] 剧本期不显示战略技脉冲；2026-11-18 历史模式同
-    const skill = getStrategicSkillDef('str_11');
-    if (!skill) return false;
-
-    const onceKey = `${army.id}|str_11`;
-    if (strategicFxShownOnce.has(onceKey)) return false;
-    strategicFxShownOnce.add(onceKey);
-
-    return spawnMapPulse(lat, lng, skill.displayName, getStrategicPulseColor(skill.id));
-}
-
 export function unitQualifiesForPassGarrisonDefenseSkill(unit: IBattleUnit): boolean {
     if (unit.unitType !== 'city') return false;
     const city = unit.getEntity?.() as { type?: string } | undefined;
@@ -1556,8 +1061,6 @@ export function getGeneralSkillDisplayTags(
             });
         }
     }
-
-    // [2026-07-05 Fix] 战略技作为大地图效果，已剥离战斗面板，转至战略地图 CameraFollowUI 展示。
 
     return tags;
 }
@@ -1835,7 +1338,7 @@ export function applyGeneralSkillSideRollMultipliers(
     const terrain =
         options?.terrain ??
         getBattleTerrainKind([...attackerUnits, ...defenderUnits], battleType);
-    const tactical = applyOpeningTacticalToRolls(
+    return applyOpeningTacticalToRolls(
         attackerUnits,
         defenderUnits,
         attRoll,
@@ -1846,41 +1349,6 @@ export function applyGeneralSkillSideRollMultipliers(
         attCommander,
         defCommander,
     );
-
-    return applyStrategicBattleToRolls(
-        attackerUnits,
-        defenderUnits,
-        tactical.attRoll,
-        tactical.defRoll,
-        battleType,
-        terrain,
-        emitUi,
-    );
-}
-
-/** 援军编入后强弱重算：仅战略乘区（不重发开局/逆局战术） */
-export function applyStrategicRollMultipliersOnly(
-    attackerUnits: IBattleUnit[],
-    defenderUnits: IBattleUnit[],
-    attRoll: number,
-    defRoll: number,
-    battleType: BattleType,
-    attCommander?: IBattleUnit | null,
-    defCommander?: IBattleUnit | null,
-): { attRoll: number; defRoll: number } {
-    const terrain = getBattleTerrainKind([...attackerUnits, ...defenderUnits], battleType);
-    const base = applyStrategicBattleToRolls(
-        attackerUnits,
-        defenderUnits,
-        attRoll,
-        defRoll,
-        battleType,
-        terrain,
-        false,
-        attCommander,
-        defCommander,
-    );
-    return { attRoll: base.attRoll, defRoll: base.defRoll };
 }
 
 /**
@@ -2312,57 +1780,9 @@ export function applyComebackRollMultipliersForSide(
 }
 
 /**
- * 战略技不再作用于战斗面板滚点（2026-07-16 定案）。
- * 全部 21 个战略技只在大地图层生效。
- * 此函数保留以兼容调用方，直接透传 roll 值。
- */
-export function applyStrategicBattleToRolls(
-    _attackerUnits: IBattleUnit[],
-    _defenderUnits: IBattleUnit[],
-    attRoll: number,
-    defRoll: number,
-    _battleType: BattleType,
-    _terrain?: LandTerrainKind | null,
-    _emitUi: boolean = true,
-    _attCommander?: IBattleUnit | null,
-    _defCommander?: IBattleUnit | null,
-): { attRoll: number; defRoll: number } {
-    return { attRoll, defRoll };
-}
-
-function applyPostBattleTroopPct(
-    unit: IBattleUnit,
-    skill: { displayName: string; effect: string; magnitude: number },
-    source: string,
-    emitMapText = true,
-): number {
-    if (skill.effect !== 'post_battle_troop_pct') return 0;
-    const bonus = Math.floor(unit.troops * skill.magnitude);
-    if (bonus <= 0) return 0;
-
-    unit.setTroops(unit.troops + bonus);
-    
-    // S⑦因粮于敌：数字小，仅面板小字或不刷屏的简单记录
-    gameLog(
-        'battle',
-        `🌾 [武将技] ${unit.generalId ?? '?'} ${source}【${skill.displayName}】 +${bonus}`,
-    );
-    // 飘字须与名将战略格一致（禁止用传入 skill 的 displayName 顶替 profile）
-    if (emitMapText) {
-        const army = getArmyEntity(unit);
-        if (army) {
-            const pos = army.getPosition();
-            emitFollowedGeneralStrategicMapFx(unit, 'post_battle_troop_pct', pos.lat, pos.lng, 'pulse', { dedupeMs: 3000, dedupeKey: `${unit.id}|post_battle_troop` });
-        }
-    }
-    return bonus;
-}
-
-/**
  * 整编归伍（全员通用系统技，静默不飘字）：胜方战后收编败军。
  * rate = 以少胜多 ? 30% : 15%（敌开战总兵为基数），全侧按存活军团兵力分摊，逐军团封顶 maxTroops。
- * 每支存活胜方军团都会走一遍封顶，因此顺带兜底「招降纳叛」等逐将加兵造成的溢出（不再突破军团上限）。
- * 须在恢复 + applyPostBattleStrategicBonus（招降纳叛 +10%）之后调用，作为收编与统一封顶的最后一步。
+ * 须在战后恢复之后调用，作为收编与统一封顶的最后一步。
  */
 export function applyPostBattleConscription(
     winnerSurvivingUnits: IBattleUnit[],
@@ -2382,90 +1802,11 @@ export function applyPostBattleConscription(
     for (const u of alive) {
         const share = pool > 0 ? Math.floor(pool * (u.troops / denom)) : 0;
         const before = u.troops;
-        // min(…, maxTroops)：收编不突破军团上限；share=0 时仍执行，兜底招降纳叛溢出
+        // min(…, maxTroops)：收编不突破军团上限；share=0 时仍执行封顶
         u.setTroops(Math.min(u.troops + share, u.maxTroops));
         added += u.troops - before;
     }
     return added;
-}
-
-export function applyPostBattleStrategicBonus(
-    unit: IBattleUnit,
-    battleType: BattleType,
-    enemyInitialTroops?: number,
-    defenderCityType?: CityType | null,
-    isAttacker?: boolean,
-): number {
-    let total = 0;
-
-    const army = getArmyEntity(unit);
-
-    if (canUnitUseGeneralSkills(unit)) {
-        // 必须走 getGeneralStrategicSkillDef（内置 override 优先）——直接读 profile 会与
-        // emitFollowedGeneralStrategicMapFx 的判据不一致：战后随机换技后，因粮于敌/招降纳叛
-        // 会「按旧档案补兵却不出脉冲」，或「抽到了却完全不生效」。
-        const profileSkill = getGeneralStrategicSkillDef(unit);
-        if (profileSkill) {
-            if (profileSkill && profileSkill.effect === 'post_battle_troop_pct') {
-                // S⑦因粮于敌：攻城胜后按守方城型补兵；无城型表时回退 magnitude 固定比例
-                if (isAttacker && battleType === 'siege' && profileSkill.postBattlePctByCityType && defenderCityType) {
-                    const pct = resolvePostBattlePctByCityType(profileSkill, defenderCityType);
-                    if (pct > 0) {
-                        const bonus = Math.floor(unit.troops * pct);
-                        if (bonus > 0) {
-                            unit.setTroops(unit.troops + bonus);
-                            total += bonus;
-                            gameLog(
-                                'battle',
-                                `🌾 [武将技] ${unit.generalId ?? '?'} 【${profileSkill.displayName}】 +${bonus}`,
-                            );
-                            if (army) {
-                                const pos = army.getPosition();
-                                emitFollowedGeneralStrategicMapFx(
-                                    unit,
-                                    'post_battle_troop_pct',
-                                    pos.lat,
-                                    pos.lng,
-                                    'pulse',
-                                );
-                            }
-                        }
-                    }
-                } else if (profileSkill.magnitude > 0) {
-                    total += applyPostBattleTroopPct(unit, profileSkill, '');
-                }
-            } else if (profileSkill?.effect === 'post_battle_recruit_enemy_pct' && enemyInitialTroops !== undefined && enemyInitialTroops > 0) {
-                // S⑥招降纳叛：胜后收编敌方开战总兵 10%（与战损系同用 initialTotalTroops）
-                const bonus = Math.floor(enemyInitialTroops * profileSkill.magnitude);
-                if (bonus > 0) {
-                    unit.setTroops(unit.troops + bonus);
-                    total += bonus;
-                    gameLog('battle', `〔${profileSkill.displayName}〕${unit.generalId ?? '将领'}收编降卒 ${bonus.toLocaleString()}（敌开战兵 ${enemyInitialTroops.toLocaleString()} 之 ${Math.round(profileSkill.magnitude * 100)}%）`);
-                    if (army) {
-                        const pos = army.getPosition();
-                        emitFollowedGeneralStrategicMapFx(
-                            unit,
-                            'post_battle_recruit_enemy_pct',
-                            pos.lat,
-                            pos.lng,
-                            'pulse',
-                        );
-                    }
-                }
-            }
-
-            // S⑫乘胜追击 (skip_post_battle_rest)
-            if (profileSkill?.effect === 'skip_post_battle_rest') {
-                gameLog('battle', `〔${profileSkill.displayName}〕${unit.generalId ?? '将领'}不作休整，挥师再进`);
-                if (army) {
-                    const pos = army.getPosition();
-                    emitFollowedGeneralStrategicMapFx(unit, 'skip_post_battle_rest', pos.lat, pos.lng, 'pulse');
-                }
-            }
-        }
-    }
-
-    return total;
 }
 
 /**

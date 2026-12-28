@@ -7,7 +7,7 @@ const node = (): any => ({ style: {}, dataset: {}, classList: { add() {}, remove
 Object.assign(globalThis, { window: globalThis, Image: class {}, Audio: class { addEventListener() {} }, HTMLElement: class {}, localStorage: store, sessionStorage: store,
   document: { ...node(), createElement: node, createElementNS: node, documentElement: node(), body: node(), head: node(), getElementById: () => null }, addEventListener() {}, removeEventListener() {}, screen: {}, devicePixelRatio: 1, innerWidth: 1920, innerHeight: 1080,
   location: { search: '', hostname: '', href: 'http://x/', protocol: 'http:' }, requestAnimationFrame: () => 0, matchMedia: () => ({ matches: false, addEventListener() {} }) });
-await import('../src/ui/Scene13WarLayer');
+const { Scene13WarLayer } = await import('../src/ui/Scene13WarLayer');
 const { decloneBattlefieldRocks } = await import('../src/ui/scene13/Scene13CityLayout') as any;
 
 const errors: string[] = [], fail = (s: string) => errors.push(s);
@@ -21,7 +21,7 @@ const run = (baseTerrain: string, lat: number, lng: number, asset: string) => {
     const L: any = {
         decorSprites: Array.from({ length: 40 }, (_, i) => at(i)), environmentPlan: { baseTerrain }, centerLat: lat, centerLng: lng, sceneSeason: 0,
         worldCX: 5000, worldCY: 2500, spawns: [{ f: 0, x: 2500, y: 2500 }, { f: 1, x: 7500, y: 2500 }],
-        defenderCityRecord: () => undefined, ensureNatureAsset: () => undefined,
+        attackSpots: Scene13WarLayer.prototype.attackSpots, defenderCityRecord: () => undefined, ensureNatureAsset: () => undefined,
     };
     decloneBattlefieldRocks.call(L);
     const giants = L.decorSprites.filter((s: any) => GIANT_ROCKS.has(s.asset));

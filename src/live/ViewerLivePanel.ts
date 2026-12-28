@@ -1,14 +1,14 @@
 /**
  * YouTube 单平台直播互动面板。
  * 战术模式嵌入顶部控制栏，战略模式仅在直播已连接或按 F9 测试时贴底显示。
- * 积分来自频道增长目标；真钱（Super Chat）先放一边，面板不显示。
+ * 晋级赛和乱斗只写怎么出兵；历史模式和史实战役暂时还写押注。真钱（Super Chat）先放一边，面板不显示。
  */
 import type { ViewerLive } from './ViewerLive';
+import { TroopStrip } from './TroopStrip';
 import type { YouTubeOfficialBridge } from './YouTubeOfficialBridge';
 
 const PANEL_ID = 'viewer-live-panel';
 const FONT = "'Noto Serif SC', 'SimSun', serif";
-const WORDS = ['攻', '胜', '敌', '混', '并', '败'] as const;
 const FS = { title: 15, main: 14, sub: 13, small: 12 } as const;
 const FS_S13 = { title: 13.5, main: 13, sub: 12, small: 12 } as const;
 const DESIGN_WIDTH = 1920;
@@ -26,8 +26,10 @@ export class ViewerLivePanel {
     private lastBodyHtml = '';
     private ytStatusEl: HTMLDivElement | null = null;
     private ytVideoInput: HTMLInputElement | null = null;
-    /** 即时战斗（`?quickbattle=1`）：观众自选攻守、押注——主行不按官职显示 */
+    /** 即时战斗（`?quickbattle=1`） */
     private readonly duel = new URLSearchParams(window.location.search).has('quickbattle');
+    /** 乱斗的观众提示条；晋级赛那条由 QuickBattle 画 */
+    private readonly strip = this.duel ? null : new TroopStrip();
 
     constructor(private readonly live: ViewerLive, private readonly link: YouTubeOfficialBridge) {
         this.root = document.createElement('div');
@@ -77,7 +79,7 @@ export class ViewerLivePanel {
             this.render();
         }, true); // 捕获阶段：光标在输入框里时输入框会 stopPropagation，F9 漏给 Edge 变成阅读模式
         window.addEventListener('resize', () => this.updatePosition());
-        window.setInterval(() => this.render(), 300);
+        window.setInterval(() => { this.render(); this.strip?.paint(this.live.chatOn() ? this.live.troopBoard() : null); }, 300);
         this.render();
     }
 
@@ -92,8 +94,8 @@ export class ViewerLivePanel {
         this.body.style.display = this.collapsed ? 'none' : 'block';
         this.dev.style.display = !this.collapsed && this.devOpen ? 'block' : 'none';
         if (this.collapsed) {
-            this.toggleBtn.innerHTML = this.inScene13Bar ? '<span>▼</span><span>控将</span>' : '<span>▲</span><span>控将</span>';
-            this.toggleBtn.title = '展开控将面板';
+            this.toggleBtn.innerHTML = this.inScene13Bar ? '<span>▼</span><span>弹幕</span>' : '<span>▲</span><span>弹幕</span>';
+            this.toggleBtn.title = '展开弹幕面板';
             if (!this.inScene13Bar) {
                 this.root.style.background = 'transparent';
                 this.root.style.border = 'none';
@@ -103,7 +105,7 @@ export class ViewerLivePanel {
             }
         } else {
             this.toggleBtn.innerHTML = this.inScene13Bar ? '<span>▲</span><span>收起</span>' : '<span>▼</span><span>收起</span>';
-            this.toggleBtn.title = '收起控将面板';
+            this.toggleBtn.title = '收起弹幕面板';
             if (!this.inScene13Bar) {
                 this.root.style.background = 'linear-gradient(180deg, rgba(28,22,16,0.94) 0%, rgba(12,10,8,0.96) 100%)';
                 this.root.style.border = '1px solid rgba(212,175,55,0.65)';
@@ -222,9 +224,7 @@ export class ViewerLivePanel {
         const platform = (this.devOpen && !this.inScene13Bar)
             ? `<div style="font-size:13px;color:#8fd3ff;margin-bottom:4px;text-align:center;">${esc(s.platform || '本地 YouTube 服务未连接')}　${chat}${s.yt ? '<br>' + esc(s.yt) : ''}</div>`
             : '';
-        const titleBadge = `<span style="font-size:${f.title}px;color:#ffd700;font-weight:900;letter-spacing:1px;text-shadow:0 1px 2px rgba(0,0,0,0.9);">📢 弹幕控将</span>`;
-        const nextRename = s.renameHighestBid + 1;
-        const renameCmd = `<span style="font-size:${f.sub}px;">${b(`名 名字 ${nextRename}`)} 改名(${nextRename}分起)</span>`;
+        const titleBadge = `<span style="font-size:${f.title}px;color:#ffd700;font-weight:900;letter-spacing:1px;text-shadow:0 1px 2px rgba(0,0,0,0.9);">📢 弹幕助阵</span>`;
 
         const subItems: string[] = [];
         const g = s.goal;
@@ -238,7 +238,7 @@ export class ViewerLivePanel {
                 + `<span style="display:inline-block;width:${this.inScene13Bar ? 32 : 44}px;height:5px;background:#3a2a16;border-radius:3px;overflow:hidden;vertical-align:middle;"><span style="display:block;height:5px;width:${pct}%;background:#d4af37;"></span></span></span>`
             );
         }
-        if (s.top.length && !s.bet.teams) {
+        if (s.top.length && !s.troopMode) {
             subItems.push(`<span>积分：${s.top.slice(0, this.inScene13Bar ? 2 : 3).map((t) =>
                 `<span style="white-space:nowrap;${t.n > 0 ? 'color:#ffd700;' : ''}">${esc(t.name)} <b>${t.n}</b></span>`).join('　')}</span>`);
         }
@@ -253,138 +253,33 @@ export class ViewerLivePanel {
             ? `${sep}<span style="display:inline-flex;align-items:center;gap:6px;font-size:${f.small}px;">${subItems.join(sep)}</span>`
             : '';
 
-        // 主角现在的官职与本局最高官职（资历），紧跟标题：观众一眼知道「现在能做什么」与「离开势力后的功能」
-        const civilian = s.hero.rankId === 'civilian';
-        const rankBadge = `<span style="font-size:${f.main}px;">官职 ${b(esc(s.hero.rankTitle))} · 资历 ${b(esc(s.hero.peakRankTitle))}</span>`;
-        const hint = (t: string) => `<span style="font-size:${f.sub}px;color:#dfc28c;">${t}</span>`;
+        const teams = s.bet.teams;
         let mainRow: string;
-        let joinGrid = '';
-        if (this.duel) {
+        if (s.troopMode) {
+            const how = teams ? `弹幕发 ${b('1')}，${b(esc(teams[0]))}出一队兵 · 发 ${b('2')}，${b(esc(teams[1]))}出一队兵`
+                + `<span style="font-size:${f.sub}px;color:#e0cfa9;"> 已出 ${b(String(s.bet.troops[0]))} 队对 ${b(String(s.bet.troops[1]))} 队，赢了还兵符</span>`
+                : s.on ? '这一场不收援兵' : `开战后弹幕发 ${b('1')} 帮攻方，发 ${b('2')} 帮守方，各出一队兵`;
+            mainRow = `<div style="display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;">${titleBadge}${sep}<span style="font-size:${f.main}px;">${how}</span>${liveInfoPart}</div>`;
+        } else         if (this.duel) {
             const [stakeA, stakeD, stakeT] = s.bet.stakes;
-            // 晋级赛只有出兵；其余快速对决照旧乱入者／维序者／平局
-            const teams = s.bet.teams;
+            // 即时战斗里的史实战役：乱入者／维序者／平局
             const n1 = '乱入者', n2 = '维序者';
             const betState = s.bet.open ? `${b('押1')}/${b('押2')}/${b('押平')} 押注中` : '交战中';
             const stakeTxt = `乱${b(String(stakeA))} 维${b(String(stakeD))} 平${b(String(stakeT))}`;
             const betLine = `<span style="font-size:${f.main}px;">${b(n1)} 对 ${b(n2)}（${betState}）`
                 + `<span style="font-size:${f.sub}px;color:#e0cfa9;"> ${stakeTxt}</span></span>`;
-            const troopLine = teams ? `<span style="font-size:${f.main}px;">弹幕发 ${b('1')}，${b(esc(teams[0]))}出一队兵 · 发 ${b('2')}，${b(esc(teams[1]))}出一队兵`
-                + `<span style="font-size:${f.sub}px;color:#e0cfa9;"> 已出 ${b(String(s.bet.troops[0]))} 队对 ${b(String(s.bet.troops[1]))} 队，赢了还兵符</span></span>` : '';
-            mainRow = `<div style="display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;">${titleBadge}${sep}${teams ? troopLine : betLine}${liveInfoPart}</div>`;
+            mainRow = `<div style="display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;">${titleBadge}${sep}${betLine}${liveInfoPart}</div>`;
         } else if (s.on) {
             const [stakeA, stakeD, stakeT] = s.bet.stakes;
             const phaseText = s.bet.open
                 ? `⏳ 押注 ${b(`${Math.max(1, s.bet.remainSec)}秒`)}：${b('押1 分')}/${b('押2 分')}/${b('押平 分')}`
                 : `⚔️ 乱入者(${s.counts[0]}人·押${b(String(stakeA))}) VS 维序者(${s.counts[1]}人·押${b(String(stakeD))})${stakeT > 0 ? `·平(押${b(String(stakeT))})` : ''}`;
-            if (this.inScene13Bar) {
-                const castCompact = `<span style="font-size:${f.main}px;">${phaseText} · ${b(`名 名字 ${nextRename}`)}</span>`;
-                mainRow = `<div style="display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;">${castCompact}${liveInfoPart}</div>`;
-            } else {
-                const castCmd = `<span style="font-size:${f.main}px;">${phaseText}</span>`;
-                mainRow = `<div style="display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;">${titleBadge}${sep}${rankBadge}${sep}${castCmd}${sep}${renameCmd}${liveInfoPart}</div>`;
-            }
+            mainRow = `<div style="display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;">${this.inScene13Bar ? '' : titleBadge + sep}<span style="font-size:${f.main}px;">${phaseText}</span>${liveInfoPart}</div>`;
         } else {
-            let statePart: string;
-            if (s.joinCandidates.length > 0) {
-                const total = s.joinCandidates.length;
-                const pageSize = 10;
-                const pageCount = Math.max(1, Math.ceil(total / pageSize));
-                const pageIdx = Math.floor(Date.now() / 9000) % pageCount;
-                const pageItems = s.joinCandidates.slice(pageIdx * pageSize, (pageIdx + 1) * pageSize);
-                const pageBadge = pageCount > 1
-                    ? ` · <span style="color:#ffd700;font-weight:700;">${pageIdx + 1}/${pageCount}页</span>`
-                    : '';
-                const bidFloor = s.joinHighestBid + 1;
-                const activeBadge = s.activeJoinBid
-                    ? ` · <span style="color:#7cd4a0;font-weight:700;">当前 ${esc(s.activeJoinBid.viewer)} ${s.activeJoinBid.bid}分➔${esc(s.activeJoinBid.label)}</span>`
-                    : (s.joinHighestBid > 0 && s.joinLastLabel
-                        ? ` · <span style="color:#7cd4a0;font-weight:700;">上轮 ${s.joinHighestBid}分➔${esc(s.joinLastLabel)}</span>`
-                        : '');
-                const holdBadge = s.hero.holdSec > 0
-                    ? `<span style="color:#ffd700;font-weight:800;margin-right:4px;">⏱ ${s.hero.holdSec}秒后出发</span>· `
-                    : '';
-                statePart = `<span style="font-size:${f.main}px;">${holdBadge}选去处·${b(esc(s.joinScope))}<span style="color:#dfc28c;font-size:${f.sub}px;">(共${total}位${pageBadge}，发 ${b('投编号')} 或 ${b('投名字')}，${bidFloor}分起)</span>${activeBadge}</span>`;
-                const cells = pageItems.map((c) => {
-                    const isPicked = s.activeJoinBid?.index === c.index;
-                    const boxBg = isPicked
-                        ? 'linear-gradient(180deg, rgba(36,68,48,0.96) 0%, rgba(18,38,26,0.98) 100%)'
-                        : 'linear-gradient(180deg, rgba(46,36,24,0.94) 0%, rgba(24,19,13,0.98) 100%)';
-                    const boxBorder = isPicked ? '1px solid #7cd4a0' : '1px solid rgba(212,175,55,0.48)';
-                    const boxShadow = isPicked
-                        ? '0 0 8px rgba(124,212,160,0.38), inset 0 1px 0 rgba(190,255,215,0.25)'
-                        : '0 1px 3px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,228,150,0.16)';
-                    const tagBg = isPicked ? 'rgba(124,212,160,0.22)' : 'rgba(212,175,55,0.18)';
-                    const tagBorder = isPicked ? '1px solid rgba(124,212,160,0.45)' : '1px solid rgba(212,175,55,0.35)';
-                    const tagColor = isPicked ? '#9ef5c2' : '#ffd700';
-                    const nameColor = isPicked ? '#d6ffea' : '#f7ebd2';
-                    return `<span title="发 投${c.index} 或 投 ${esc(c.label)}" style="width:132px;height:25px;box-sizing:border-box;display:inline-flex;align-items:center;background:${boxBg};border:${boxBorder};border-radius:4px;box-shadow:${boxShadow};overflow:hidden;flex-shrink:0;">`
-                        + `<span style="min-width:48px;height:100%;padding:0 5px;box-sizing:border-box;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;background:${tagBg};border-right:${tagBorder};color:${tagColor};font-size:12px;font-weight:800;letter-spacing:0.2px;white-space:nowrap;">投${c.index}</span>`
-                        + `<span style="flex:1;min-width:0;padding:0 5px;text-align:center;color:${nameColor};font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px rgba(0,0,0,0.85);">${esc(c.label)}</span>`
-                        + `</span>`;
-                }).join('');
-                joinGrid = `<div style="width:1372px;max-width:96vw;height:37px;box-sizing:border-box;display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:4px;margin:0 auto 5px;padding:5px 8px;background:linear-gradient(180deg, rgba(16,12,8,0.72) 0%, rgba(10,8,5,0.84) 100%);border:1px solid rgba(212,175,55,0.32);border-radius:6px;box-shadow:inset 0 1px 4px rgba(0,0,0,0.65);">${cells}</div>`;
-            } else if (civilian && s.hero.peakRankId === 'civilian') {
-                // 平民没有资历：只能改名，投奔武将后升斥候才开放技能
-                statePart = hint(`单骑寻访武将中`);
-            } else if (civilian) {
-                statePart = hint(`正前往投奔目标 · 官职按资历保留，不从斥候重来`);
-            } else if (s.hero.attached) {
-                statePart = hint('随军出征中');
-            } else {
-                statePart = hint('单骑赶路中');
-            }
-            mainRow = `<div style="display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;">${titleBadge}${sep}${rankBadge}${sep}${statePart}${sep}${renameCmd}${liveInfoPart}</div>`;
+            mainRow = `<div style="display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;">${titleBadge}${sep}<span style="font-size:${f.sub}px;color:#dfc28c;">开战后可以押注</span>${liveInfoPart}</div>`;
         }
 
-        // 🔴 [2026-11-07 主人令] 元帅两权：竞价选军队攻击目标 / 挑立绘（先选文化，再从凑出的 10 张里挑）
-        // 🔴 [2026-11-09 主人令「先把选立绘清除」「选目标设计为一行，固定好」] 面板里去掉挑立绘那两行（口令仍受理，只是不显示）；
-        //    选攻击目标固定成一行 8 格等宽、不换行。
-        let marshalGrid = '';
-        if (s.marshal.unlocked && !this.duel) {
-            const rows: string[] = [];
-            // 🔴 [2026-11-09 主人令] 选攻击目标只在战略地图显示，战术模式不显示
-            if (!s.on && (s.marshal.targets.length > 0 || s.marshal.targetLabel)) {
-                const SLOTS = 8;
-                const cellOf = (t: { index: number; name: string; factionName: string }): string =>
-                    `<span title="发 目标${t.index} 出分" style="display:flex;align-items:center;gap:3px;min-width:0;overflow:hidden;background:rgba(46,36,24,0.94);border:1px solid rgba(212,175,55,0.48);border-radius:4px;padding:1px 5px;font-size:${f.small}px;color:#f7ebd2;">`
-                    + `<b style="flex:0 0 auto;color:#ffd700;">目标${t.index}</b>`
-                    + `<span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(t.name)}</span>`
-                    + `<span style="flex:0 0 auto;color:#c9b382;">${esc(t.factionName)}</span></span>`;
-                const cells = Array.from({ length: SLOTS }, (_, i) => {
-                    const t = s.marshal.targets[i];
-                    return t ? cellOf(t) : '<span></span>';
-                }).join('');
-                const badge = s.marshal.targetLabel
-                    ? `<span style="color:#7cd4a0;font-weight:700;">（已定：${esc(s.marshal.targetLabel)} ${s.marshal.targetBid}分${s.marshal.targetLocked ? '·执行中' : '·待执行'}）</span>`
-                    : '';
-                rows.push(`<div style="flex:0 0 100%;width:100%;box-sizing:border-box;display:flex;align-items:center;gap:5px;min-width:0;white-space:nowrap;">`
-                    + `<span style="flex:0 0 auto;font-size:${f.small}px;color:#dfc28c;">选攻击目标${badge}：</span>`
-                    + `<div style="flex:1 1 auto;min-width:0;display:grid;grid-template-columns:repeat(${SLOTS},minmax(0,1fr));gap:4px;">${cells}</div></div>`);
-            }
-            if (s.duke.unlocked) {
-                const fiefInfo = s.duke.fiefCityName ? `根据地【${esc(s.duke.fiefCityName)}】` : '未封地';
-                const legionInfo = s.duke.legionName ? `亲军【${esc(s.duke.legionName)}】` : '亲军未命名';
-                rows.push(`<span style="font-size:${f.small}px;color:#dfc28c;">｜公侯（已收${s.duke.units.length}兵模·${fiefInfo}·${legionInfo}）：${b('兵')} 查兵模 · ${b('编 1 2 3 10')} 组三排 · ${b('军 名字 5')} 命名 · ${b('封')} / ${b('封1 30')} 择根据地</span>`);
-            }
-            if (s.king.unlocked) {
-                const kingInfo = s.king.factionName ? `国号【${esc(s.king.factionName)}】旗【${esc(s.king.flagChar)}】` : '未立国号';
-                const sumTag = s.king.threeTimesOk ? `${b('召')} / ${b('召1 30')} 征召名将合军(已合${s.king.mergedCount}将)` : `征召需>主公3倍(${esc(s.king.threeTimesText)})`;
-                rows.push(`<span style="font-size:${f.small}px;color:#dfc28c;">｜国王（${kingInfo}）：${b('国 国号 旗字 15')} 立国号旗字 · ${sumTag}</span>`);
-            }
-            if (s.emperor.unlocked) {
-                const empTag = s.emperor.activePool
-                    ? `众筹威压【${esc(s.emperor.activePool.factionName)}】${b(`${s.emperor.activePool.totalPoints}/${s.emperor.activePool.targetPoints}分`)}（发 ${b('威1 20')} 助力）`
-                    : (s.emperor.cooldownSec > 0
-                        ? `威压冷却 ${Math.ceil(s.emperor.cooldownSec / 60)} 分钟`
-                        : `${b('威')} / ${b('威1 20')} 众筹100分威压接壤1/10弱国臣服合军(可威压${s.emperor.coerceCandidates.length}国)`);
-                rows.push(`<span style="font-size:${f.small}px;color:#dfc28c;">｜皇帝：${empTag}</span>`);
-            }
-            if (rows.length > 0) {
-                marshalGrid = `<div style="width:1232px;max-width:96vw;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:5px;margin:0 auto 5px;padding:4px 8px;background:linear-gradient(180deg, rgba(16,12,8,0.72) 0%, rgba(10,8,5,0.84) 100%);border:1px solid rgba(212,175,55,0.32);border-radius:6px;">${rows.join('')}</div>`;
-            }
-        }
-
-        const nextHtml = platform + joinGrid + marshalGrid + mainRow;
+        const nextHtml = platform + mainRow;
         if (this.lastBodyHtml !== nextHtml) {
             this.lastBodyHtml = nextHtml;
             this.body.innerHTML = nextHtml;
@@ -400,9 +295,7 @@ export class ViewerLivePanel {
         name.value = '测试观众1';
         name.style.cssText = 'width:100%;box-sizing:border-box;margin-bottom:6px;background:#221a12;color:#f3e6c8;border:1px solid #6b5a3a;padding:3px 6px;';
         const cmdInput = document.createElement('input');
-        cmdInput.placeholder = this.duel
-            ? '输入弹幕口令回车发送（如：1 / 2 / 押1 5 / 攻）'
-            : '输入弹幕口令回车发送（如：1 / 2 / 名 龙骧 4 / 投1 3 / 攻）';
+        cmdInput.placeholder = '输入弹幕回车发送（如：1 / 2 / 兵符）';
         cmdInput.style.cssText = name.style.cssText;
         cmdInput.addEventListener('keydown', (e) => {
             e.stopPropagation();
@@ -461,15 +354,12 @@ export class ViewerLivePanel {
             doConnect();
         });
         ytRow.append(ytVideo, ytBtn);
-        const modeRows: (HTMLElement | Node)[] = [row(['1', '2', ...WORDS], send)];
+        const modeRows: (HTMLElement | Node)[] = [row(['1', '2', '兵符'], send)];
         if (this.duel) {
-            const sideLabel = document.createElement('div');
-            sideLabel.textContent = '即时战斗选边（1攻方 / 2守方）：';
-            sideLabel.style.cssText = 'color:#8fd3ff;font-size:12px;margin-bottom:2px;';
             const betLabel = document.createElement('div');
-            betLabel.textContent = '下注：';
+            betLabel.textContent = '史实战役下注：';
             betLabel.style.cssText = 'color:#8fd3ff;font-size:12px;margin-bottom:2px;';
-            modeRows.push(sideLabel, row(['1', '2'], send), betLabel, row(['押1 5', '押2 5', '押和 2'], send));
+            modeRows.push(betLabel, row(['押1 5', '押2 5', '押和 2'], send));
         }
         this.dev.append(
             ytLabel, ytStatus, ytRow, label, name, cmdInput,

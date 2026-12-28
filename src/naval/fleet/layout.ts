@@ -1,14 +1,14 @@
 /**
- * 其余场次的场面：按逐场布阵表（ships/battles.mjs）自动摆阵、造岸、下号令；每一场特别的地方写在 PLANS。
- * 没写进 PLANS 的场次照旧走老场面。坐标规矩同 stages.ts：米，战场中心为原点，攻方在右。
+ * 史实按逐场布阵表和 PLANS，乱斗取参战军团和交战点。共用配船、布阵、造岸和号令。
+ * 坐标规矩同 stages.ts：米，战场中心为原点，攻方在右。
  */
-import { deploy, muster, showCount } from '../ships/array.mjs';
+import { deploy, inYear, muster, showCount } from '../ships/array.mjs';
 import { BATTLES, RIVER } from '../ships/battles.mjs';
-import { FLEETS } from '../ships/fleets.mjs';
+import { FLEETS, type Fleet } from '../ships/fleets.mjs';
 import { specOf } from '../ships/live.mjs';
 import { rise, rough } from '../ships/shore.mjs';
 import { NAVAL_BATTLE_PARAMS, type NavalBattleParam } from '../../data/NavalBattleParams.generated';
-import type { NavalSide } from '../NavalBattleSim';
+import { NAVAL_WORLD_H, NAVAL_WORLD_W, type NavalSide, type NavalSimInit } from '../NavalBattleSim';
 import type { SeaLook } from './FleetGL';
 import type { FleetBerth, FleetOrder, FleetSideStage, FleetStage } from './stages';
 
@@ -86,7 +86,7 @@ export const PLANS: Record<string, Plan> = {
     /** 塞浦路斯萨拉米斯 前 450：近岸横列对撞（修昔底德卷一 112） */
     evt_0109: { shore: [SHORES.south], att: { orders: lane(3, 34), breakAt: .15 }, def: { orders: lane(2.2, 38), loose: .85, breakAt: .42 } },
     /** 特拉吉亚 前 440：伯里克利四十四条截住从米利都回航的七十条，其中二十条是运兵船（修昔底德卷一 116） */
-    evt_0117: { shore: [SHORES.north, isle(120, 300, 160, 66)], att: { orders: lane(3.2, 30), breakAt: .2 }, def: { orders: [{ t: 0, do: 'lane', v: 2.6 }, { t: 40, do: 'free' }], loose: .85, breakAt: .36 } },
+    evt_0117: { shore: [SHORES.north, isle(120, 300, 160, 66)], att: { orders: lane(3.2, 30), breakAt: .15, board: 1.7 }, def: { orders: [{ t: 0, do: 'lane', v: 2.6 }, { t: 40, do: 'free' }], loose: .85, breakAt: .44 } },
     /** 叙拉古大港 前 413：雅典船挤成一团要冲出左边的港口，叙拉古人沿岸围一圈往里打，把它们逼回岸边（修昔底德卷七 36、59、70–71） */
     evt_0142: { shore: [SHORES.harbor], camps: [[150, -262, 130, 44]], top: 34, half: 165, cap: 26, att: { orders: lane(2.2, 34), loose: .95, breakAt: .32 }, def: { orders: [{ t: 0, do: 'hold' }, { t: 16, do: 'lane', v: 1.8 }, { t: 34, do: 'free' }], loose: .2, breakAt: .2, archers: 5 } },
     /** 库梓库斯 前 410：阿尔西比亚德诱出斯巴达船队，另两队断它回港的路（色诺芬《希腊史》卷一 1） */
@@ -147,7 +147,9 @@ export const PLANS: Record<string, Plan> = {
         shore: [SHORES.south, isle(96, -236, 250, 112), isle(-250, 262, 150, 130)], sea: { ...NORTH, wave: -PI / 2 + .3 }, top: 44, storm: { from: 86, full: 112, to: 156, wind: -PI / 2 + .3 }, dawn: 92,
         tune: (a, d) => {
             const fort = a.filter((b) => b.role !== 'front'), boats = a.filter((b) => b.role === 'front');
-            fort.forEach((b, i) => { const k = i ? i - 1 : 0, slot = [...Array(24).keys()].filter((q) => q !== 11).sort((p, q) => (p % 8) - (q % 8) || p - q), q = i ? slot[k] : 11; b.x = 4 + (q / 8 | 0) * 37; b.y = -44 + (q % 8 - 3) * 14.5; b.rot = PI; b.tie = true; b.moor = false; });
+            const cols = Math.max(3, Math.ceil(fort.length / 8));
+            const slot = [...Array(cols * 8).keys()].filter((q) => q !== 11).sort((p, q) => (p % 8) - (q % 8) || p - q);
+            fort.forEach((b, i) => { const q = i ? slot[i - 1] : 11; b.x = 4 + (q / 8 | 0) * 37; b.y = -44 + (q % 8 - 3) * 14.5; b.rot = PI; b.tie = true; b.moor = false; });
             boats.forEach((b, i) => { b.x = 128 + (i % 3) * 34; b.y = -70 + (i / 3 | 0) * 74 + (i % 3) * 12; });
             d.forEach((b, i) => { b.x = -104 - (i % 3) * 26; b.y = -70 + i / (d.length - 1) * 150; b.goal = [-96 - (i % 5) * 25, 104 + (i / 5 | 0) * 24 + (i % 5) * 4]; });
         },
@@ -207,7 +209,7 @@ export const PLANS: Record<string, Plan> = {
             a.filter((b) => b.role === 'front').forEach((b, i) => { b.wave = 2; b.x = 30 + (i % 2) * 14; b.y = [0, -86, 86][i % 3]; b.rot = PI; });
         },
         att: { orders: [{ t: 0, do: 'hold' }, { t: 46, do: 'free' }], waves: [[{ t: 0, do: 'hold' }, { t: 7, do: 'flank', v: 4.4 }, { t: 56, do: 'free' }], [{ t: 0, do: 'hold' }, { t: 32, do: 'free' }]], loose: .05, breakAt: .16, archers: 6, board: .3, fire: { from: 48, share: .3 }, guns: { from: 8, range: 130, reload: 15 } },
-        def: { orders: [{ t: 0, do: 'lane', v: 3.6 }, { t: 48, do: 'free' }], loose: .8, breakAt: .2, archers: 5, board: 1.6, muskets: true },
+        def: { orders: [{ t: 0, do: 'lane', v: 3.6 }, { t: 48, do: 'free' }], loose: .8, breakAt: .2, archers: 5, board: 1.6 },
     },
     /**
      * 鸣梁 1597：李舜臣不肯背着鸣梁列阵，移到右水营前洋，十三条对一百三十三条；开头只有他一条船下锚顶着放炮，诸将远远退着，
@@ -217,7 +219,7 @@ export const PLANS: Record<string, Plan> = {
         shore: [(x, y) => Math.abs(y + Math.sin(x * .013) * 10) - 116 - Math.max(0, -x - 90) * .55 + rough(x, y) * .7], sea: { ...NORTH, chop: 1.2, wave: 0 }, exact: true, tide: { v: 1.5, turn: 78, dir: 0 },
         // 十三条全是板屋船，龟船都折在漆川梁了
         tune: (a, d) => { a.forEach((b, i) => { const c = i ? (i - 1) / 5 | 0 : 1; b.x = i ? 82 + c * 38 + ((i - 1) % 2) * 9 : 138; b.y = i ? -70 + ((i - 1) % 5) * 34 + Math.sin(i * 2.7) * 5 : 16; b.rot = PI; }); d.forEach((b, i) => { b.ship = 'panokseon'; if (!i) { b.x = -40; b.y = 4; b.moor = true; b.bulk = 4; b.rot = .5; return; } b.x = -204 - (i % 3) * 40; b.y = -104 + ((i - 1) % 6) * 40; if (i < 3) { b.wave = 1; b.x = -168; b.y = i === 1 ? -34 : 40; } }); },
-        att: { orders: lane(3.2, 26), loose: .9, breakAt: .42, archers: 4, board: .5, muskets: true },
+        att: { orders: lane(3.2, 26), loose: .9, breakAt: .42, archers: 4, board: .5 },
         def: { orders: [{ t: 0, do: 'hold' }, { t: 74, do: 'free' }], waves: [[{ t: 0, do: 'hold' }, { t: 58, do: 'free' }]], loose: 0, breakAt: .1, archers: 7, board: .2, guns: { from: 10, range: 130, reload: 11 }, fire: { from: 30, share: .3 } },
     },
     /**
@@ -233,7 +235,7 @@ export const PLANS: Record<string, Plan> = {
             d.forEach((b, i) => { b.y = b.y * .8 + 16; if (i && i % 2 === 0) { b.wave = 1; b.goal = [24 + Math.sin(i * 2.4) * 44, -222 + Math.cos(i * 1.7) * 38]; } });
         },
         att: { orders: [{ t: 0, do: 'hold' }, { t: 12, do: 'lane', v: 2.8 }, { t: 40, do: 'free' }], loose: .15, breakAt: .2, archers: 6, board: .8, fire: { from: 36, share: .4 }, guns: { from: 14, range: 125, reload: 21 } },
-        def: { orders: lane(3.4, 38), waves: [[{ t: 0, do: 'lane', v: 3.4 }, { t: 34, do: 'free' }, { t: 72, do: 'flank', v: 4 }, { t: 112, do: 'free' }]], loose: .5, breakAt: .18, archers: 5, board: 1.6, muskets: true },
+        def: { orders: lane(3.4, 38), waves: [[{ t: 0, do: 'lane', v: 3.4 }, { t: 34, do: 'free' }, { t: 72, do: 'flank', v: 4 }, { t: 112, do: 'free' }]], loose: .5, breakAt: .18, archers: 5, board: 1.6 },
     },
     /**
      * 施耐海口 1801：西山司徒武文勇拿两条定国大船和一百多条战船横堵海口，左右岸各筑一座炮台；阮军夜里截下巡船问出口令，
@@ -398,7 +400,7 @@ export const PLANS: Record<string, Plan> = {
                 if (wing) { b.wave = 1; b.x = 136 + ((i - 6) >> 1) * 42; b.y = wing * (112 + ((i - 6) >> 1) * 18); b.rot = PI - wing * .25; b.goal = [-84, wing * 136]; }
                 else { b.x = 166 + (i % 2) * 34; b.y = -72 + i * 28; b.rot = PI; }
             });
-            d.forEach((b, i) => { b.ship = i % 5 === 0 ? 'jinhai' : 'zouge'; b.bulk = .55; b.x = -124 - (i / 7 | 0) * 34 + Math.sin(i * 2.5) * 8; b.y = -126 + (i % 7) * 42 + Math.sin(i * 3.7) * 6; b.rot = Math.sin(i * 1.9) * .25; });
+            d.forEach((b, i) => { b.ship = i % 5 === 0 ? 'fangchuan' : 'zouge'; b.bulk = .55; b.x = -124 - (i / 7 | 0) * 34 + Math.sin(i * 2.5) * 8; b.y = -126 + (i % 7) * 42 + Math.sin(i * 3.7) * 6; b.rot = Math.sin(i * 1.9) * .25; });
         },
         att: { orders: [{ t: 0, do: 'lane', v: 2.0 }, { t: 48, do: 'free' }], waves: [[{ t: 0, do: 'flank', v: 2.6 }, { t: 62, do: 'free' }]], loose: .12, breakAt: .14, archers: 6, board: 2.0, dry: 1.05, hook: { to: 88 } },
         def: { orders: [{ t: 0, do: 'hold' }, { t: 28, do: 'lane', v: 2.1 }, { t: 56, do: 'free' }], loose: .48, breakAt: .14, archers: 5, board: 1.1, fire: { from: 86, share: .85 } },
@@ -415,7 +417,7 @@ export const PLANS: Record<string, Plan> = {
         tune: (a, d) => {
             a.forEach((b, i) => { b.ship = i % 6 === 0 ? 'jinhai' : 'fangchuan'; b.bulk = .45; b.x = 122 + (i / 7 | 0) * 38 + Math.sin(i * 2.9) * 8; b.y = -126 + (i % 7) * 42 + Math.sin(i * 4.1) * 7; b.rot = PI + Math.sin(i * 1.7) * .2; });
             d.forEach((b, i) => {
-                b.ship = i < 7 ? 'chechuan' : 'tiebi'; b.bulk = 2.4;
+                b.ship = i < 7 ? 'chechuan' : 'songhai'; b.bulk = 2.4;
                 if (i >= 11) { const s = i % 2 ? 1 : -1; b.wave = 1; b.x = -168 - ((i - 11) >> 1) * 36; b.y = s * 158; b.rot = -s * .35; b.goal = [44, s * 108]; }
                 else { b.x = -118 - (i / 4 | 0) * 46; b.y = -104 + (i % 4) * 68; b.rot = 0; }
             });
@@ -436,7 +438,7 @@ export const PLANS: Record<string, Plan> = {
             d.forEach((b, i) => { b.x = -86 - (i / 7 | 0) * 46; b.y = -132 + (i % 7) * 44; b.rot = 0; });
         },
         att: { orders: [{ t: 0, do: 'hold' }, { t: 20, do: 'lane', v: 2.4 }, { t: 50, do: 'free' }], loose: .1, breakAt: .16, archers: 6, board: 2.4, dry: .45, fire: { from: 40, share: .35 } },
-        def: { orders: [{ t: 0, do: 'hold' }, { t: 52, do: 'free' }], loose: .78, breakAt: .30, archers: 3, dry: .95 },
+        def: { orders: [{ t: 0, do: 'hold' }, { t: 52, do: 'free' }], loose: .78, breakAt: .42, archers: 3, dry: .95 },
     },
     /**
      * 焦山之战 1275：张世杰十舟为方、铁锁相连、下碇江心，无号令不许起碇；阿术分两翼夹射，以火箭猛射宋船篷桅，烈焰焚阵，宋军走脱不得（《元史·阿术传》《宋史·张世杰传》）。
@@ -456,14 +458,14 @@ export const PLANS: Record<string, Plan> = {
         shore: [SHORES.north, isle(-292, 256, 130, 82)], sea: { ...LAKE_SEA, wave: PI + .35 }, top: 36, run: 155, wind: PI + .35, dusk: 112, cap: 34, half: 176,
         tune: (a, d) => {
             const brands = a.slice(1, 8), squads = [a[0], ...a.slice(8)];
-            brands.forEach((b, i) => { b.brand = true; b.bulk = .12; b.ship = 'niaochuan'; b.wave = 1; b.x = 148 + (i % 2) * 26; b.y = -108 + i * 36; b.rot = PI + .2; });
-            squads.forEach((b, i) => { b.ship = i % 3 === 0 ? 'wugong' : 'niaochuan'; b.x = 196 + (i / 5 | 0) * 46; b.y = -116 + (i % 5) * 58; b.rot = PI; });
-            // 巨舰船帮挨着船帮横连成一道，随湖面略弯；后一道是小一号的楼船、车船
+            brands.forEach((b, i) => { b.brand = true; b.bulk = .12; b.ship = 'duojiang'; b.wave = 1; b.x = 148 + (i % 2) * 26; b.y = -108 + i * 36; b.rot = PI + .2; });
+            squads.forEach((b, i) => { b.ship = i % 3 === 0 ? 'songhai' : 'duojiang'; b.x = 196 + (i / 5 | 0) * 46; b.y = -116 + (i % 5) * 58; b.rot = PI; });
+            // 巨舰船帮挨着船帮横连成一道，随湖面略弯；后一道掺着小一号的海船
             const row = (q: FleetBerth[], x: number, step: number, ship: (i: number) => string) => q.forEach((b, i) => { b.ship = ship(i); b.y = -6 + (i - (q.length - 1) / 2) * step; b.x = x - (b.y / 100) ** 2 * 17 + Math.sin(i * 2.9) * 4; b.rot = -b.y / 100 * .16 + Math.sin(i * 1.9) * .035; b.tie = b.moor = true; });
             const big = Math.min(17, Math.ceil(d.length * .5)), front = d.slice(1, big), back = d.slice(big); front.splice(front.length >> 1, 0, d[0]);
-            row(front, -44, 16.5, () => 'chenhan'); row(back, -92, 15.5, (i) => i % 3 === 1 ? 'chenhan' : 'chechuan');
+            row(front, -44, 16.5, () => 'chenhan'); row(back, -92, 15.5, (i) => i % 3 === 1 ? 'chenhan' : 'songhai');
         },
-        att: { orders: [{ t: 0, do: 'lane', v: 2.3 }, { t: 46, do: 'free' }], waves: [[{ t: 0, do: 'hold' }, { t: 50, do: 'free' }]], loose: .12, breakAt: .18, archers: 5, board: 2.2, dry: .4, fire: { from: 48, share: .65 }, guns: { from: 16, reload: 22, close: true } },
+        att: { orders: [{ t: 0, do: 'lane', v: 2.3 }, { t: 46, do: 'free' }], waves: [[{ t: 0, do: 'hold' }, { t: 50, do: 'free' }]], loose: .12, breakAt: .18, archers: 5, board: 2.2, dry: .4, fire: { from: 48, share: .65 }, muskets: .3, guns: { from: 16, reload: 22, close: true } },
         def: { orders: [{ t: 0, do: 'hold' }], loose: .5, breakAt: .32, archers: 5, dry: 1.25, cut: 3 },
     },
     /**
@@ -477,11 +479,11 @@ export const PLANS: Record<string, Plan> = {
         tune: (a, d) => {
             const brands = a.slice(1, 8), boats = [a[0], ...a.slice(8)];
             brands.forEach((b, i) => { b.brand = true; b.bulk = .12; b.ship = 'paochuan'; b.wave = 1; b.x = 124 + (i % 2) * 24; b.y = -96 + i * 32; b.rot = PI; });
-            boats.forEach((b, i) => { b.ship = i % 4 === 0 ? 'niaochuan' : 'paochuan'; b.x = 158 + (i / 6 | 0) * 44 + Math.sin(i * 2.5) * 8; b.y = -114 + (i % 6) * 44; b.rot = PI; });
-            // 外江大船（右）与被水栅锁在内湖的快船（左）拦腰截成两段，均不压栅
+            boats.forEach((b, i) => { b.ship = 'paochuan'; b.x = 158 + (i / 6 | 0) * 44 + Math.sin(i * 2.5) * 8; b.y = -114 + (i % 6) * 44; b.rot = PI; });
+            // 外江大船（右）仿广东拖罟、快蟹的式样（《清史稿·兵志六》），被水栅锁在内湖的是长龙一类轻船（左）；拦腰截成两段，均不压栅
             d.forEach((b, i) => {
-                if (i < 13) { b.ship = 'ganzeng'; b.x = -36 - (i / 5 | 0) * 38; b.y = -68 + (i % 5) * 34; b.rot = 0; b.moor = i < 6; }
-                else { const k = i - 13; b.ship = 'amurship'; b.x = -194 - (k / 5 | 0) * 36; b.y = -68 + (k % 5) * 34; b.rot = 0; }
+                if (i < 13) { b.ship = 'guangchuan'; b.x = -36 - (i / 5 | 0) * 38; b.y = -68 + (i % 5) * 34; b.rot = 0; b.moor = i < 6; }
+                else { const k = i - 13; b.ship = 'paochuan'; b.x = -194 - (k / 5 | 0) * 36; b.y = -68 + (k % 5) * 34; b.rot = 0; }
             });
         },
         att: { orders: [{ t: 0, do: 'lane', v: 2.3 }, { t: 44, do: 'free' }], waves: [[{ t: 0, do: 'hold' }, { t: 36, do: 'free' }]], loose: .15, breakAt: .18, archers: 5, board: 2.4, dry: .45, fire: { from: 38, share: .55 }, guns: { from: 22, reload: 24, close: true } },
@@ -489,7 +491,49 @@ export const PLANS: Record<string, Plan> = {
     },
 };
 
-export function hasPlan(key: string): boolean { return !!PLANS[key] && PARAMS.has(key); }
+/** 乱斗从现有阵型库取可机动的阵。连锁、泊岸、预置火船等须有具体战役依据。 */
+function encounterFormation({ culture, age, main }: Fleet): string {
+    const ship = specOf(main);
+    if (age === 'i' && culture === 'KOREA') return 'crane';
+    if (culture === 'JAPAN' || main === 'wokou') return age === 'c' ? 'three' : 'swarm';
+    if (ship.w.includes('ferry') || ship.L < 18) return 'swarm';
+    if (['CENTRAL', 'WEI', 'JIANGNAN', 'BASHU', 'HUGUANG', 'XIANBEI'].includes(culture)) {
+        return { a: 'line', f: 'pincer', c: 'squads', i: 'eight' }[age];
+    }
+    if ((age === 'a' && culture === 'PERSIAN') || culture === 'TURKS') return 'crescent';
+    if (age === 'a' && ['ATHENIANS', 'GREECE', 'MACEDONIAN'].includes(culture)) return 'double';
+    if (age === 'i' && ship.w.includes('side')) return 'battleline';
+    if (age !== 'a' && ['BYZANTINE', 'ROMA', 'LATIN', 'SICILIANS', 'BERBER', 'ORIE'].includes(culture)) return 'three';
+    if (age === 'f' && ['VIKINGS', 'DANES', 'VARANGIANS'].includes(culture)) return 'swarm';
+    return 'line';
+}
+
+/** 从交战点沿八条轴线找岸。两侧有陆取最窄水道，单岸取最近的一岸，外海不造岛。
+ * 把水道转到横向供双方展开，罗盘和风向跟着转。 */
+function encounterPlan(isWater: NavalSimInit['isWater'], fa: string, fd: string): Plan {
+    const side = (formation: string): SidePlan => ({ orders: formation === 'battleline' ? [{ t: 0, do: 'free' }] : lane(2.8, 32) });
+    const plan: Plan = { shore: [], att: side(fa), def: side(fd), half: 175 };
+    if (!isWater) return plan;
+    const distance = (angle: number) => {
+        for (let r = 50; r <= 400; r += 50) {
+            if (!isWater(NAVAL_WORLD_W / 2 + r * Math.cos(angle), NAVAL_WORLD_H / 2 + r * Math.sin(angle))) return r;
+        }
+        return Infinity;
+    };
+    let nearest = Infinity, width = Infinity;
+    for (let i = 0; i < 8; i++) {
+        const angle = -PI + i * PI / 8, up = distance(angle), down = distance(angle + PI);
+        if (up + down < width) {
+            width = up + down;
+            plan.shore = [SHORES.strait];
+        } else if (width === Infinity && Math.min(up, down) < nearest) {
+            nearest = Math.min(up, down);
+            plan.shore = [up < down ? SHORES.north : SHORES.south];
+        } else continue;
+        plan.north = -PI - angle;
+    }
+    return plan;
+}
 
 /** 长列太长就并成几路；单行摆不下就减船，两边按同一比例减 */
 function form(ids: ReturnType<typeof muster>, key: string): FleetBerth[] {
@@ -502,47 +546,181 @@ function form(ids: ReturnType<typeof muster>, key: string): FleetBerth[] {
 }
 const span = (p: readonly FleetBerth[], k: 'x' | 'y') => { const v = p.map((q) => q[k]); return [Math.min(...v), Math.max(...v)]; };
 
-/** 搭一场：场面和双方各几条船 */
-export function buildStage(key: string, legions: Record<NavalSide, string>): { stage: FleetStage; counts: Record<NavalSide, number> } | null {
-    const plan = PLANS[key], row = BATTLES[key] ?? RIVER[key]?.r, p = PARAMS.get(key); if (!plan || !row || !p) return null;
-    const half = plan.half ?? 205, [fa, fd, , , , , , extra] = row, full = extra?.show ?? showCount(p.attShips, p.defShips);
-    let a: FleetBerth[] = [], d: FleetBerth[] = [], spread = 1;
-    for (let cap = plan.cap ?? 40; cap >= 12; cap--) {
-        const k = Math.min(1, cap / Math.max(...full)), n = full.map((v) => Math.max(Math.min(v, 6), Math.round(v * k)));
-        if (fd === 'tens') n[1] = Math.max(10, Math.floor(n[1] / 10) * 10);   // 十舟为方，不留零头
-        a = form(muster(FLEETS[legions.attacker], n[0]), fa); d = form(muster(FLEETS[legions.defender], n[1]), fd === 'ring' ? 'line' : fd);
-        const tall = Math.max(...[a, d].map((q, i) => { const [y0, y1] = span(q, 'y'); return i && fd === 'ring' ? 0 : y1 - y0; }));
-        spread = Math.min(1, half * 2 / tall); if (plan.exact || spread >= .82) break;
+/** 逐场布阵表里有登记但未单独手写 PLANS 的 79 场史实海战：按水面、阵型、年代、战术派生场面 */
+const TIED_ARRAYS = new Set(['lashed', 'chainlines', 'fort', 'linked', 'tens', 'barrier', 'fours']);
+const MOORED_ARRAYS = new Set(['moored', 'horseshoe', 'harbor', 'beached']);
+
+function derivePlan(
+    fa: string,
+    fd: string,
+    water: string,
+    p: NavalBattleParam,
+    extra?: { show?: [number, number]; lead?: 'a' | 'd'; x?: string[] },
+): Plan {
+    const notes = extra?.x ?? [];
+    const hasNote = (kw: string) => notes.some((s) => s.includes(kw));
+    const beached = fd === 'beached';
+    let shore: Ground[];
+    let top: number | undefined;
+    let run: number | undefined;
+    if (beached) {
+        shore = [SHORES.beach]; top = 22; run = 190;
+    } else if (fa === 'harbor') {
+        shore = [(x, y) => SHORES.bay(-x, -y)];
+    } else if (water === 'open') {
+        shore = [];
+    } else if (water === 'strait') {
+        shore = [SHORES.strait];
+    } else if (water === 'bay' || water === 'harbor') {
+        shore = [SHORES.bay];
+    } else if (water === 'mouth') {
+        shore = [SHORES.mouth]; top = 20; run = 190;
+    } else if (water === 'river') {
+        shore = [SHORES.river]; top = 30; run = 150;
+    } else if (water === 'lake') {
+        shore = [SHORES.north, SHORES.south]; top = 32; run = 155;
+    } else if (water === 'lagoon') {
+        shore = [SHORES.bay]; top = 14; run = 220;
+    } else {
+        shore = [SHORES.north];
     }
-    const top = plan.top ?? 48, run = plan.run ?? 150, height: Ground = (x, y) => Math.max(...plan.shore.map((f) => rise(f(x, y), top, run)));
+    const sea: SeaLook = water === 'river' ? RIVER_SEA
+        : water === 'lake' ? LAKE_SEA
+        : (water === 'mouth' || water === 'lagoon') ? SILT
+        : p.waterLat >= 48 ? NORTH
+        : (p.waterLng >= 105 && p.waterLat <= 38) ? SILT
+        : MED;
+    const bothTied = TIED_ARRAYS.has(fa) && TIED_ARRAYS.has(fd);
+    const makeSide = (formKey: string, isAtt: boolean): SidePlan => {
+        const tied = TIED_ARRAYS.has(formKey) && !(bothTied && isAtt);
+        const moored = MOORED_ARRAYS.has(formKey);
+        const lead = extra?.lead;
+        let orders: readonly FleetOrder[];
+        let loose = formKey === 'ragged' ? .72 : formKey === 'swarm' ? .45 : .22;
+        if (formKey === 'beached') {
+            orders = wait(64); loose = .9;
+        } else if (tied) {
+            orders = [{ t: 0, do: 'hold' }]; loose = .35;
+        } else if (moored) {
+            orders = [{ t: 0, do: 'hold' }, { t: 36, do: 'free' }]; loose = .55;
+        } else if (formKey === 'battleline') {
+            orders = [{ t: 0, do: 'free' }]; loose = .14;
+        } else if (formKey === 'circle') {
+            orders = [{ t: 0, do: 'hold' }, { t: 24, do: 'free' }]; loose = .18;
+        } else if ((lead === 'a' && isAtt) || (lead === 'd' && !isAtt)) {
+            orders = lane(3.0, 32);
+        } else if ((lead === 'a' && !isAtt) || (lead === 'd' && isAtt)) {
+            orders = [{ t: 0, do: 'hold' }, { t: 10, do: 'lane', v: 2.5 }, { t: 36, do: 'free' }];
+        } else {
+            orders = lane(2.8, 34);
+        }
+        const sp: SidePlan = { orders, loose, breakAt: tied ? .34 : .26 };
+        if (tied) sp.cut = 3;
+        if (formKey === 'beached') sp.archers = 1;
+        if (p.tactics.includes('火炮')) sp.guns = { from: 12 };
+        if (p.tactics.includes('接舷跳帮')) sp.board = 1.7;
+        const fireSide = p.winner === 'defender' ? !isAtt : isAtt;
+        if (p.tactics.includes('火攻') && fireSide) sp.fire = { from: 32, share: .45 };
+        return sp;
+    };
+    const dawn = hasNote('夜战') ? 150 : undefined;
+    const forts = hasNote('岸炮') && (water === 'bay' || water === 'harbor' || water === 'strait')
+        ? [{ x: -240, y: -250, side: 'defender' as const, n: 3 }, { x: -240, y: 250, side: 'defender' as const, n: 3 }]
+        : undefined;
+    return {
+        shore, sea, top, run, beached, dawn, forts,
+        half: water === 'harbor' ? 165 : water === 'strait' ? 175 : 195,
+        a: beached ? 48 : undefined,
+        att: makeSide(fa, true),
+        def: makeSide(fd, false),
+        tune: bothTied ? (a) => { for (const b of a) { b.tie = false; b.moor = false; } } : undefined,
+    };
+}
+
+/** 搭一场：场面、双方各几条船、是否按临场遭遇布阵 */
+export function buildStage(key: string | null, legions: Record<NavalSide, string>, init: NavalSimInit): { stage: FleetStage; counts: Record<NavalSide, number>; encounter: boolean } {
+    const river = key === null ? undefined : RIVER[key];
+    const row = key === null ? undefined : (BATTLES[key] ?? river?.r);
+    const p = key === null ? undefined : PARAMS.get(key);
+    const customPlan = key === null ? undefined : PLANS[key];
+    let plan: Plan, fa: string, fd: string, full: [number, number], encounter = false;
+    if (row && p) {
+        [fa, fd] = row;
+        plan = customPlan ?? derivePlan(fa, fd, row[2], p, row[7]);
+        full = row[7]?.show ?? showCount(p.attShips, p.defShips);
+    } else {
+        encounter = true;
+        fa = encounterFormation(FLEETS[legions.attacker]);
+        fd = encounterFormation(FLEETS[legions.defender]);
+        plan = encounterPlan(init.isWater, fa, fd);
+        // 仅折算画面船数，推演和战后写回仍用双方全部兵力。
+        const ships = (n: number) => Math.max(6, Math.round(n / 1000));
+        full = showCount(ships(init.attacker.troops), ships(init.defender.troops));
+    }
+    const half = plan.half ?? 205, year = p?.year ?? river?.y;
+    const fleetOf = (side: NavalSide): Fleet => year === undefined ? FLEETS[legions[side]] : inYear(FLEETS[legions[side]], year);
+    let a: FleetBerth[] = [], d: FleetBerth[] = [], spread = 1;
+    for (let cap = plan.cap ?? 40; cap >= (encounter ? 6 : 12); cap--) {
+        const n = showCount(full[0], full[1], cap);
+        if (fd === 'tens') n[1] = Math.max(10, Math.floor(n[1] / 10) * 10);   // 十舟为方，不留零头
+        a = form(muster(fleetOf('attacker'), n[0]), fa === 'ring' ? 'line' : fa);
+        d = form(muster(fleetOf('defender'), n[1]), fd === 'ring' ? 'line' : fd);
+        const tall = Math.max(...[a, d].map((q, i) => { const [y0, y1] = span(q, 'y'); return (i === 0 && fa === 'ring') || (i === 1 && fd === 'ring') ? 0 : y1 - y0; }));
+        spread = Math.min(1, half * 2 / Math.max(1, tall)); if (plan.exact || spread >= .82) break;
+    }
+    const top = plan.top ?? 48, run = plan.run ?? 150, height: Ground = (x, y) => Math.max(-3, ...plan.shore.map((f) => rise(f(x, y), top, run)));
+    const pushOffShore = (o: FleetBerth) => {
+        for (let i = 0; i < 80 && height(o.x, o.y) > -2.2; i++) {
+            const sgY = Math.sign(o.y), sgX = Math.sign(o.x);
+            if (Math.abs(o.y) >= 8) o.y -= sgY * 4;
+            if (height(o.x, o.y) > -2.2 && Math.abs(o.x) >= 8) o.x -= sgX * 6;
+            else if (height(o.x, o.y) > -2.2) o.x += 6;
+        }
+    };
     // 摆进战场：各自朝敌，阵头离中线 a／d 米；压着岸的往水里挪
     const place = (q: FleetBerth[], front: number, sg: 1 | -1): FleetBerth[] => {
         const [, x1] = span(q, 'x'), [y0, y1] = span(q, 'y');
-        // 拴在一起的整块搬过去，一丝不动
-        if (q.some((b) => b.tie)) return q.map((b) => ({ ...b, x: sg * (front + x1 - b.x), y: (b.y - (y0 + y1) / 2) * -sg, rot: (sg > 0 ? PI : 0) + b.rot }));
+        // 拴在一起的整块搬过去，一丝不动（未手写专场的自动派生场次再保证整块不压岸）
+        if (q.some((b) => b.tie)) {
+            const out = q.map((b) => ({ ...b, x: sg * (front + x1 - b.x), y: (b.y - (y0 + y1) / 2) * -sg, rot: (sg > 0 ? PI : 0) + b.rot }));
+            if (!customPlan) {
+                for (let step = 0; step < 50 && out.some((b) => height(b.x, b.y) > -2.2); step++) {
+                    for (const b of out) { b.x -= sg * 6; if (Math.abs(b.y) > 4) b.y *= .97; }
+                }
+            }
+            return out;
+        }
         return q.map((b) => {
             const w = b.y * .021 + b.x * .03, o = { ...b, x: sg * (front + (x1 - b.x) + Math.sin(w * 2.3 + sg) * 6 + Math.sin(b.y * .37) * 3), y: (b.y - (y0 + y1) / 2) * spread * sg * -1, rot: (sg > 0 ? PI : 0) + b.rot + Math.sin(b.y * .53 + sg) * .035 };   // 人划的船排不成一条直线
-            for (let i = 0; i < 60 && height(o.x, o.y) > -2.2; i++) { o.y -= Math.sign(o.y) * 4; if (Math.abs(o.y) < 8) o.x -= Math.sign(o.x) * 6; }
+            pushOffShore(o);
             return o;
         });
     };
     a = place(a, plan.a ?? 88, 1); d = place(d, plan.d ?? 88, -1);
-    // 被围在当中的一方挤成五路，往口子冲
-    if (fd === 'ring') a = a.map((b, i) => { const k = Math.ceil(a.length / 5); return { x: ((i / 5 | 0) - (k - 1) / 2) * 50 + Math.sin(i * 5.1) * 5 + 10, y: [0, 1, -1, 2, -2][i % 5] * 24 + Math.sin(i * 2.7) * 4, rot: PI + Math.sin(i * 1.7) * .1 }; });
-    if (fd === 'ring') d = d.map((b, i) => { const t = (i + .5) / d.length * 2 * PI, k = i % 2 ? 1 : .84, x = Math.cos(t) * 252 * k, y = Math.sin(t) * 176 * k; return { x, y, rot: Math.atan2(-y, -x) }; });
+    // 合围阵：被围在当中的一方挤成数路，外圈朝里合围
+    if (fd === 'ring') {
+        a = a.map((_, i) => { const k = Math.ceil(a.length / 5); return { x: ((i / 5 | 0) - (k - 1) / 2) * 50 + Math.sin(i * 5.1) * 5 + 10, y: [0, 1, -1, 2, -2][i % 5] * 24 + Math.sin(i * 2.7) * 4, rot: PI + Math.sin(i * 1.7) * .1 }; });
+        d = d.map((_, i) => { const t = (i + .5) / d.length * 2 * PI, k = i % 2 ? 1 : .84, x = Math.cos(t) * 252 * k, y = Math.sin(t) * 176 * k; const o: FleetBerth = { x, y, rot: Math.atan2(-y, -x) }; if (!customPlan) pushOffShore(o); return o; });
+    } else if (fa === 'ring') {
+        d = d.map((_, i) => { const k = Math.ceil(d.length / 5); return { x: ((i / 5 | 0) - (k - 1) / 2) * 48 + Math.sin(i * 5.1) * 5 - 10, y: [0, 1, -1, 2, -2][i % 5] * 24 + Math.sin(i * 2.7) * 4, rot: Math.sin(i * 1.7) * .1 }; });
+        a = a.map((_, i) => { const t = (i + .5) / a.length * 2 * PI, k = i % 2 ? 1 : .84, x = Math.cos(t) * 240 * k, y = Math.sin(t) * 165 * k; const o: FleetBerth = { x, y, rot: Math.atan2(-y, -x) }; pushOffShore(o); return o; });
+    }
     // 船尾靠岸，船头朝海：找到各自那一行的水边
     if (plan.beached) d = d.map((b, i) => { let x = -60; while (x > -420 && height(x, b.y) < -1.6) x -= 3; return { ...b, x: x + 21 + (i * 7 % 3) * 3, rot: Math.sin(i * 2.3) * .12 }; });
     plan.tune?.(a, d);
+    // 史实战：布阵没点名的，用当年有的船
+    if (year !== undefined) for (const [q, side] of [[a, 'attacker'], [d, 'defender']] as const) muster(fleetOf(side), q.length).forEach((c, i) => { q[i].ship ??= c.id; });
     // 江湖上的船队：没拴着的，前后左右都错开一点，不站方格
-    if (RIVER[key] && !plan.exact) for (const q of [a, d]) q.forEach((b, i) => { if (b.tie || b.ship === 'strawraft') return; b.x += Math.sin(i * 5.3) * 9; b.y += Math.sin(i * 3.7 + 1) * 7; b.rot += Math.sin(i * 2.1) * .09; });
+    if (river && !plan.exact) for (const q of [a, d]) q.forEach((b, i) => { if (b.tie || b.ship === 'strawraft') return; b.x += Math.sin(i * 5.3) * 9; b.y += Math.sin(i * 3.7 + 1) * 7; b.rot += Math.sin(i * 2.1) * .09; });
     // 拦江的东西两头一直接到岸上
     const bank = (x: number, y: number, s: number) => { let k = 0; while (k < 90 && height(x, y + s * k) < .3) k += 2; return k < 90 ? y + s * k : y; };
     const barriers = plan.barriers?.map((b) => ({ ...b, y0: bank(b.x, b.y0, -1), y1: bank(b.x, b.y1, 1) }));
-    const side = (s: SidePlan, at: FleetBerth[], exit: number, x: number): FleetSideStage => ({ berths: () => at, orders: s.orders, breakAt: s.breakAt ?? .3, archers: s.archers ?? 4, loose: s.loose ?? .2, board: s.board, waves: s.waves, fire: s.fire, dry: s.dry, screen: s.screen, cut: s.cut, guns: s.guns, muskets: s.muskets, scout: s.scout, hook: s.hook, exit: s.exit ?? exit, ambush: ([-70, 0, 70] as const).map((y) => [x, y, exit + PI] as const) });
+    const forts = customPlan ? plan.forts : plan.forts?.filter((f) => height(f.x, f.y) > .2);
+    const side = (s: SidePlan, at: FleetBerth[], exit: number, x: number, front?: string): FleetSideStage => ({ berths: () => at, orders: s.orders, breakAt: s.breakAt ?? .3, archers: s.archers ?? 4, loose: s.loose ?? .2, board: s.board, waves: s.waves, fire: s.fire, dry: s.dry, screen: s.screen, cut: s.cut, guns: s.guns, muskets: s.muskets, scout: s.scout ?? front, hook: s.hook, exit: s.exit ?? exit, ambush: ([-70, 0, 70] as const).map((y) => [x, y, exit + PI] as const) });
     const stage: FleetStage = {
-        world: [-440, -340, 880, 680], height, sea: plan.sea ?? MED, camps: plan.camps ?? [], north: plan.north, storm: plan.storm, dawn: plan.dawn, dusk: plan.dusk, wind: plan.wind, calm: plan.calm, part: plan.part, tide: plan.tide, forts: plan.forts, barriers, seat: plan.seat, seatOf: plan.seatOf, troops: plan.troops, sheds: !RIVER[key], campFire: plan.campFire, skiffs: plan.skiffs, wide: plan.wide,
-        rim: RIVER[key] ? Math.min(285, Math.max(half + 70, ...[...(plan.camps ?? []).map((c) => c[1]), ...(plan.troops ?? []).map((o) => o.y), plan.seat?.[1] ?? 0].map((y) => Math.abs(y) + 30))) : undefined,
-        attacker: side(plan.att, a, 0, 335), defender: side(plan.def, d, PI, -335),
+        world: [-440, -340, 880, 680], height, sea: plan.sea ?? MED, camps: plan.camps ?? [], north: plan.north, storm: plan.storm, dawn: plan.dawn, dusk: plan.dusk, wind: plan.wind, calm: plan.calm, part: plan.part, tide: plan.tide, forts, barriers, seat: plan.seat, seatOf: plan.seatOf, troops: plan.troops, sheds: !river, campFire: plan.campFire, skiffs: plan.skiffs, wide: plan.wide,
+        rim: river ? Math.min(285, Math.max(half + 70, ...[...(plan.camps ?? []).map((c) => c[1]), ...(plan.troops ?? []).map((o) => o.y), plan.seat?.[1] ?? 0].map((y) => Math.abs(y) + 30))) : undefined,
+        attacker: side(plan.att, a, 0, 335, year === undefined ? undefined : fleetOf('attacker').front), defender: side(plan.def, d, PI, -335, year === undefined ? undefined : fleetOf('defender').front),
     };
-    return { stage, counts: { attacker: a.length, defender: d.length } };
+    return { stage, counts: { attacker: a.length, defender: d.length }, encounter };
 }

@@ -4,7 +4,7 @@
  * 1. 武将专图（FactionGenerals.portrait）—— 清单里有该文件就用
  * 2. 找不到 → 从该武将/势力所属 **69 文化夹**随机一张（同一 generalId 定死）
  *
- * 无武将据点守军：按据点 buildingStyle 对应的 69 文化夹随机。
+ * 无武将据点守军：按势力文化夹随机，无势力图库时取据点文化夹。
  * 禁止：政权专夹优先、14 区池、panjun/中原 baodi 多层回落。
  */
 import type { IBattleUnit } from '../core/CombatSystem';
@@ -244,13 +244,12 @@ export function portraitUrlsEqual(a: string, b: string): boolean {
     return !!aName && aName === bName;
 }
 
-/** 无武将据点守军：据点 69 文化夹随机 */
+/** 无将守军优先用当前势力图库，无对应图库时用据点文化 */
 export function getCityCulturePortraitPath(
     city: { id?: string; buildingStyle?: string; region?: string } | null | undefined,
-    options?: { exclude?: string },
+    options?: { factionId?: string; exclude?: string },
 ): string | undefined {
-    const culture = resolveCityCulture66(city);
-    const pool = CULTURE66_PORTRAIT_POOLS[culture];
+    const pool = getCulture67Pool(options?.factionId) ?? CULTURE66_PORTRAIT_POOLS[resolveCityCulture66(city)];
     if (!pool?.length) return undefined;
     return pickExisting(pool, options?.exclude);
 }
@@ -318,7 +317,7 @@ export function ensureFactionPortraitPath(
     return pickCulture67Path(factionId, options?.exclude);
 }
 
-/** 参战单位：有 portraitPath 且清单有 → 用；城防无将 → 据点 67 夹；否则势力 67 夹 */
+/** 参战单位：有 portraitPath 且清单有 → 用；否则优先用势力文化夹 */
 export function getCombatPortraitPath(unit: IBattleUnit, excludePath?: string): string {
     if (unit.portraitPath?.trim() && !(excludePath && portraitUrlsEqual(unit.portraitPath, excludePath))) {
         if (portraitAssetExists(unit.portraitPath)) {
@@ -328,7 +327,7 @@ export function getCombatPortraitPath(unit: IBattleUnit, excludePath?: string): 
     if (unit.unitType === 'city') {
         const cityCulturePortrait = getCityCulturePortraitPath(
             unit.getEntity?.() as { id?: string; buildingStyle?: string; region?: string } | undefined,
-            { exclude: excludePath },
+            { factionId: unit.factionId ?? undefined, exclude: excludePath },
         );
         if (cityCulturePortrait) return cityCulturePortrait;
     }

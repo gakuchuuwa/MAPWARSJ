@@ -1,6 +1,6 @@
 /**
  * 新海战逐场场面：水道什么样、岸在哪、海什么颜色、谁从哪边来、先后怎么打。
- * 手工登记的在这里，按布阵表自动搭的在 layout.ts；两处都没有的场次照旧走老场面。坐标一律用米，战场中心为原点，x 东、y 南。
+ * 手工登记的在这里，按布阵表自动搭的在 layout.ts；全部海战均走新海战场面。坐标一律用米，战场中心为原点，x 东、y 南。
  * 场面按「攻方在右」登记；攻方该在左边时整张转半圈（turned），不照镜子。
  */
 import { rise, rough } from '../ships/shore.mjs';
@@ -45,8 +45,8 @@ export interface FleetSideStage {
     board?: number;
     /** 火炮：第几秒起放、打多远（米）、装填几秒；close 不留炮距、直接贴上去 */
     guns?: { from?: number; range?: number; reload?: number; close?: boolean };
-    /** 甲板上放的是铁炮（火绳枪），不是弓箭 */
-    muskets?: boolean;
+    /** 放箭的人里几成改放火枪、火铳：平常由船型和时代定（ships/arms.mjs），史书另有说法的场次才写 */
+    muskets?: number;
     /** 铁链大钩：钩住了比自己小得多的船，拽一下沉一条；到第几秒为止（风停了船动不了，就钩不着了） */
     hook?: { to: number };
     /** 伏兵用哪种船，不写就用军团的前锋船 */
@@ -76,8 +76,8 @@ export interface FleetStage {
     north?: number;
     /** 半路起的大风：第几秒起、几时最猛、几时过去，往哪边刮（方位角） */
     storm?: { from: number; full: number; to: number; wind: number };
-    /** 夜里开打，到第几秒天亮；dusk 打到第几秒天黑 */
-    dawn?: number; dusk?: number;
+    /** 夜里开打，到第几秒天亮；dusk 打到第几秒天黑；night 整场夜战 */
+    dawn?: number; dusk?: number; night?: boolean;
     /** 风一直往哪边刮（方位角）：史书只说「顺风」、没写方向的场次 */
     wind?: number;
     /** 到第几秒忽然风停（黄天荡无风日，海舟动不了） */
@@ -153,5 +153,5 @@ export const STAGES: Record<string, FleetStage> = {
 /** 整张场面转半圈（等于换到对岸去看） */
 export function turned(s: FleetStage): FleetStage {
     const [x, y, w, h] = s.world, side = (q: FleetSideStage): FleetSideStage => ({ ...q, exit: q.exit + PI, berths: (n) => q.berths(n).map((b) => ({ ...b, x: -b.x, y: -b.y, rot: b.rot + PI, goal: b.goal && [-b.goal[0], -b.goal[1]] as const })), ambush: q.ambush.map(([a, b, r]) => [-a, -b, r + PI] as const) });
-    return { from: s, north: (s.north ?? -PI / 2) + PI, storm: s.storm && { ...s.storm, wind: s.storm.wind + PI }, dawn: s.dawn, dusk: s.dusk, rim: s.rim, part: s.part, wind: s.wind === undefined ? undefined : s.wind + PI, calm: s.calm, tide: s.tide && { ...s.tide, dir: s.tide.dir + PI }, forts: s.forts?.map((f) => ({ ...f, x: -f.x, y: -f.y })), barriers: s.barriers?.map((b) => ({ ...b, x: -b.x, y0: -b.y1, y1: -b.y0 })), seat: s.seat && [-s.seat[0], -s.seat[1]], sheds: s.sheds, wide: s.wide, campFire: s.campFire, skiffs: s.skiffs, world: [-x - w, -y - h, w, h], height: (a, b) => s.height(-a, -b), sea: { ...s.sea, wave: s.sea.wave + PI }, camps: s.camps.map(([a, b, c, d]) => [-a, -b, c, d] as const), attacker: side(s.attacker), defender: side(s.defender) };
+    return { from: s, north: (s.north ?? -PI / 2) + PI, storm: s.storm && { ...s.storm, wind: s.storm.wind + PI }, dawn: s.dawn, dusk: s.dusk, night: s.night, rim: s.rim, part: s.part, wind: s.wind === undefined ? undefined : s.wind + PI, calm: s.calm, tide: s.tide && { ...s.tide, dir: s.tide.dir + PI }, forts: s.forts?.map((f) => ({ ...f, x: -f.x, y: -f.y })), barriers: s.barriers?.map((b) => ({ ...b, x: -b.x, y0: -b.y1, y1: -b.y0 })), seat: s.seat && [-s.seat[0], -s.seat[1]], sheds: s.sheds, wide: s.wide, campFire: s.campFire, skiffs: s.skiffs, world: [-x - w, -y - h, w, h], height: (a, b) => s.height(-a, -b), sea: { ...s.sea, wave: s.sea.wave + PI }, camps: s.camps.map(([a, b, c, d]) => [-a, -b, c, d] as const), attacker: side(s.attacker), defender: side(s.defender) };
 }

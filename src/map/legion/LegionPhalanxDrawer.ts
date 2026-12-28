@@ -12,7 +12,7 @@ import {getCompositionTier, expandCompositionSlots} from '../../types/LegionComp
 import { WAR_TYPES } from '../../data/WarTypes';
 import type { FormationMode } from '../../types/CultureFormations';
 import { commanderRowOf, FORMATION_ROW_COUNTS } from '../../types/LegionRowOrder';
-import { getNavalShipDrawScale, getCultureNavalShip, getNavalWeapons, getFactionCultureRegion, type NavalShipAssetId } from '../../types/NavalShipTiers';
+import { getNavalShipDrawScale, getCultureNavalShip, getFactionCultureRegion, type NavalShipAssetId } from '../../types/NavalShipTiers';
 import { getLegionNavalFleetRoster, type LegionNavalFleetRoster } from '../../data/LegionNavalFleets.generated';
 import { needsSail, getSailDeltas, getSailPartDir, getSailPart as getSharedSailPart, DE_STYLE_TO_SAIL_GROUP, type SailGroup } from '../../data/NavalSails';
 import { REGION_TO_DE_STYLE } from '../../systems/cityDeStyle';
@@ -27,7 +27,7 @@ import { NavalPhalanxStateManager, NAVAL_FADE_ONLY_MS, shipCountForTroops, type 
 import { NavalWakeDrawer, type WakeProjection } from './NavalWakeDrawer';
 import { drawShip, shipPixels, shipSprite, shipsBroken, type ShipSprite } from '../ships/ShipSprites';
 import { drawWakes } from '../ships/ShipWakes';
-import { shipMeters, type FleetShips } from '../ships/shipChoice';
+import { fleetWeapons, shipMeters, type FleetShips } from '../ships/shipChoice';
 import { FactionTintSystem } from '../../systems/tinting/FactionTintSystem';
 import { audioManager } from '../../audio/AudioManager';
 
@@ -2495,12 +2495,8 @@ export class LegionPhalanxDrawer {
                 if (nowMs - lastNavalFireAt > 1200 && audioManager.playNavalSfx(unitId, 'naval_arrow_fire')) {
                     lastNavalFireAt = nowMs;
                 }
-                // 炮声只给真装火炮的船。判据见 NavalShipTiers.getNavalWeapons（先史实、再 DE 本体）。
-                // 🔴 取船号的写法必须和 GlobalUnitRenderer.fireNavalProjectile 一模一样，
-                //    否则会出现「画面开炮、声音不开炮」。这里问的是「这支舰队开的是什么船」，
-                //    与下面 lockedShipIsAvailable 那个「素材在不在、该画哪张图」是两回事，别混用。
-                const shipIdForSfx = lockedShipId ?? getCultureNavalShip(null, factionId);
-                const hasCannon = getNavalWeapons(shipIdForSfx, factionId).includes('cannon');
+                // 炮声只给船模上架着炮的船；和 GlobalUnitRenderer.fireNavalProjectile 问同一个函数，画面开炮声音才开炮。
+                const hasCannon = !!ownFleet && fleetWeapons(ownFleet).cannon;
                 if (hasCannon && nowMs - lastNavalCannonAt > 2600 && audioManager.playNavalSfx(unitId, 'naval_cannon_fire')) {
                     lastNavalCannonAt = nowMs;
                     // 这一发是否打空：打空才排落水声，命中就没有落水

@@ -70,7 +70,11 @@ const DESTR_FAMILY: Record<string, string> = {
 
 /** 取一件素材的破坏素材族：有专属族就用专属，否则返回自身。 */
 export function destrFamilyOf(name: string): string {
-    return DESTR_FAMILY[name] ?? name;
+    if (DESTR_FAMILY[name]) return DESTR_FAMILY[name];
+    if (/^(?:EGYPT|BABYLON)_/.test(name)) return name.replace(/^(?:EGYPT|BABYLON)_/, 'ORIE_');
+    if (/^ROMAN_/.test(name)) return name.replace(/^ROMAN_/, 'MEDI_');
+    if (/^CELTIC_/.test(name)) return name.replace(/^CELTIC_/, 'WEST_');
+    return name;
 }
 
 /** 倒塌候选链（按优先级）：自身 → 同族 → DE 通用兜底。 */

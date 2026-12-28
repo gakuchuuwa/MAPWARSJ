@@ -95,9 +95,6 @@ export class PlayerHUD {
             /** 🔴 [2026-10-20 主人令] 历史模式跳年：返回实际跳到的年份，非历史模式返回 null */
             getYear?(): number;
             jumpToYear?(year: number): number | null;
-            /** 直播观众竞拍改名状态与主播一键否决（退回违规改名积分并拉黑） */
-            hasViewerRename?(): boolean;
-            onVetoViewerRename?(): string;
         },
     ) {
         this.createPanel();
@@ -435,20 +432,6 @@ export class PlayerHUD {
         });
         secLeft.appendChild(renameBtn);
 
-        if (this.deps.hasViewerRename?.()) {
-            const vetoBtn = document.createElement('button');
-            vetoBtn.type = 'button';
-            vetoBtn.className = 'player-hud-pill-btn';
-            vetoBtn.textContent = '否决';
-            vetoBtn.title = '一键否决观众改名并退回该观众积分';
-            vetoBtn.style.cssText = 'cursor:pointer; background:rgba(120,32,32,0.85); border:1px solid rgba(235,110,110,0.65); color:#ffd8d8; font-size:10.5px; padding:1px 5px; border-radius:4px; line-height:1.2; font-family:inherit;';
-            vetoBtn.addEventListener('click', () => {
-                this.deps.onVetoViewerRename?.();
-                this.refresh(true);
-            });
-            secLeft.appendChild(vetoBtn);
-        }
-
         const sep1 = document.createElement('span');
         sep1.className = 'player-hud-divider';
         sep1.textContent = '|';
@@ -462,26 +445,20 @@ export class PlayerHUD {
 
         const peakRank = hero.getPeakRank();
         // 🔴 [2026-11-07 主人令定稿] 当前官职随功劳（离队／战败归 0 → 回平民，新势力从斥候重爬、重拿兵模）；
-        //    资历只升不降，**只管战略权限**（离队后能投靠谁、元帅指派目标与挑立绘）
-        const peakScopeDesc = peakRank.id === 'civilian' ? '离队后自动寻访武将'
-            : peakRank.id === 'scout' ? '离队后可选同文化势力（武将随机）'
-            : peakRank.id === 'outrider' ? '离队后可选同文化武将（指定）'
-            : peakRank.id === 'vanguard' ? '离队后可选同文化武将＋全部势力（后者随机）'
-            : peakRank.id === 'general' ? '离队后可选全图武将（指定）'
-            : '离队后可选全图武将，并可竞价选攻击目标、挑立绘';
+        //    资历＝本局最高官职，只升不降
         const peakSpan = document.createElement('span');
         peakSpan.style.cssText = 'color:#c9b382; font-size:11px; white-space:nowrap;';
-        peakSpan.title = `本局最高官职：${peakRank.name}（${peakScopeDesc}）`;
+        peakSpan.title = `本局最高官职：${peakRank.name}`;
         peakSpan.textContent = `资历·${peakRank.title}`;
         secLeft.appendChild(peakSpan);
 
-        // 🔴 [2026-11-07 主人令] 元帅挑的立绘：观众花分选定的主角头像，选了就显示在这里
+        // 旧存档里选过主角头像的，照旧显示
         const portraitPath = hero.getLivePortrait?.() ?? null;
         if (portraitPath) {
             const face = document.createElement('img');
             face.src = portraitPath;
             face.alt = '主角立绘';
-            face.title = '主角立绘（元帅权限：观众竞价选定）';
+            face.title = '主角立绘';
             face.style.cssText = 'width:26px; height:26px; object-fit:cover; object-position:center top; border-radius:4px; border:1px solid rgba(232,199,126,0.6); margin-left:6px;';
             secLeft.appendChild(face);
         }

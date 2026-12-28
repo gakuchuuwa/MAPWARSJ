@@ -37,6 +37,7 @@ const ARCHER_CAVALRY: Readonly<Record<string, string>> = {
     antiquity_cavalry_archer: '古典骑射手',
     antiquity_heavy_cavalry_archer: '古典骑射手高级',
     khan: '蒙古可汗特殊',
+    rm_ayrudzi_archer: '亚美尼亚弓骑特殊，2026-12-28 看 attack 帧图是人马披甲、骑马拉弓',
 };
 
 interface Row { key: string; name: string; cls: string; spd: number; dmg: string }

@@ -132,7 +132,6 @@ function formatAttackerFactors(l: LegionData): string {
         `精锐${et}`,
         `文化攻×${l.cultureField}`,
         `三势${l.aptitude}`,
-        l.strategicName ? `战略${l.strategicName}` : '无战略',
         l.tacticalName ? `战术${l.tacticalName}` : '无战术',
     ].join(' | ');
 }
@@ -269,11 +268,6 @@ function main() {
         }
 
         const suspects: string[] = [];
-        if (l.strategicName?.includes('所向披靡')) suspects.push('战略「所向披靡」攻×1.5');
-        if (l.strategicName?.includes('因粮于敌')) suspects.push('战略「因粮于敌」胜后+1%');
-        if (l.strategicName?.includes('以战养战')) suspects.push('战略「以战养战」行军缓回');
-        if (l.strategicName?.includes('固若金汤')) suspects.push('战略「固若金汤」守城技，连攻侧近乎无效');
-        if (l.strategicName?.includes('坚壁清野')) suspects.push('战略「坚壁清野」守城技，连攻侧近乎无效');
         if (l.tacticalName && /^(1|2|3|4|5)\s/.test(l.tacticalName)) suspects.push(`开局战术「${l.tacticalName.split(' ').slice(1).join(' ')}」`);
         if (l.cultureField >= 1.15) suspects.push(`高文化军团攻×${l.cultureField}`);
         if (l.cultureField <= 0.85) suspects.push(`低文化军团攻×${l.cultureField}`);

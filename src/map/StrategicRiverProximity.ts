@@ -1,5 +1,8 @@
+import { RIVER_NAME_ZH } from '../data/marchGeography';
+
 export interface RiverFeatureIndex {
     bbox: [number, number, number, number];
+    name?: string;
     scalerank?: number;
     lines: ReadonlyArray<ReadonlyArray<readonly [number, number]>>;
 }
@@ -39,7 +42,7 @@ export function setStrategicRiverProximityData(geojson: any): void {
             if (lat > maxLat) maxLat = lat;
         }
         const sr = typeof feature?.properties?.scalerank === 'number' ? feature.properties.scalerank : undefined;
-        next.push({ bbox: [minLng, minLat, maxLng, maxLat], scalerank: sr, lines });
+        next.push({ bbox: [minLng, minLat, maxLng, maxLat], scalerank: sr, lines, name: RIVER_NAME_ZH[feature.properties?.rivernum] });
     }
     riverIndex = next;
     if (typeof window !== 'undefined') {
@@ -111,14 +114,15 @@ export function isNearStrategicRiver(lat: number, lng: number, maxDistanceKm = 2
  *   sideE/sideN  从据点指向河道最近点的方向（单位向量；据点正在河上时为 0,0）。
  * 没有河流数据或范围内没有河 → null。
  */
-export function nearestStrategicRiver(lat: number, lng: number, maxDistanceKm = 25):
-    { distKm: number; dirE: number; dirN: number; sideE: number; sideN: number } | null {
+export function nearestStrategicRiver(lat: number, lng: number, maxDistanceKm = 25, namedOnly = false):
+    { name?: string; distKm: number; dirE: number; dirN: number; sideE: number; sideN: number } | null {
     if (riverIndex.length === 0) return null;
     const latPad = maxDistanceKm / 111.32;
     const lngPad = latPad / Math.max(0.01, Math.cos(lat * Math.PI / 180));
     const cosLat = Math.max(0.01, Math.cos(lat * Math.PI / 180));
-    let best: { distKm: number; dirE: number; dirN: number; sideE: number; sideN: number } | null = null;
+    let best: ReturnType<typeof nearestStrategicRiver> = null;
     for (const entry of riverIndex) {
+        if (namedOnly && !entry.name) continue;
         const [minLng, minLat, maxLng, maxLat] = entry.bbox;
         if (maxLng < lng - lngPad || minLng > lng + lngPad || maxLat < lat - latPad || minLat > lat + latPad) continue;
         for (const line of entry.lines) {
@@ -132,7 +136,7 @@ export function nearestStrategicRiver(lat: number, lng: number, maxDistanceKm = 
                 const px = ax + dx * t, py = ay + dy * t, d = Math.hypot(px, py);
                 if (d > maxDistanceKm || (best && d >= best.distKm)) continue;
                 const len = Math.sqrt(len2);
-                best = { distKm: d, dirE: dx / len, dirN: dy / len, sideE: d > 1e-6 ? px / d : 0, sideN: d > 1e-6 ? py / d : 0 };
+                best = { name: entry.name, distKm: d, dirE: dx / len, dirN: dy / len, sideE: d > 1e-6 ? px / d : 0, sideN: d > 1e-6 ? py / d : 0 };
             }
         }
     }

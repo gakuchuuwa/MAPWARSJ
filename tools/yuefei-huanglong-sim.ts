@@ -11,7 +11,6 @@
  */
 import { GameConfig } from '../src/config/GameConfig';
 import { simulateOnce, type Terrain, type UnitSpec } from './combat-model';
-import { applyStrategicSustainAfterVictory } from './sim-strategic-sustain';
 import { getCityMaxTroops } from './sim-troop-caps';
 import { FACTION_GENERALS } from '../src/data/FactionGenerals';
 import { GENERAL_PROFILES } from '../src/data/GeneralSkills';
@@ -201,13 +200,7 @@ function runOne(
             'siege',
         );
         const sustained = result.attackerWon
-            ? applyStrategicSustainAfterVictory(
-                result.attSurvivors,
-                cap,
-                GENERAL_PROFILES[YUEFEI_GENERAL_ID]?.strategicSkillId,
-                undefined,
-                target.type,
-            )
+            ? Math.min(cap, result.attSurvivors)
             : 0;
         // 忠义归顺 v6：战后兵力 < 20,000 才补，一次性补到 [22222, 29000] 内随机目标（与 src/app/YuefeiExpedition.ts 同步）
         let zhongyiBonus = 0;

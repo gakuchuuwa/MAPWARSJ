@@ -15,7 +15,6 @@
 
 import { DE_TERRAIN_MANIFEST, DE_TERRAIN_BLEND, type DeTerrainManifestItem } from '../../data/battlefield/deTerrainData';
 import type { Scene13GroundTiles } from './Scene13EnvironmentGenerator';
-import type { PassRingHalfExtents } from '../../systems/cityWallShared';
 import { passValleyDirAngle, type PassValleyDir } from './Scene13Types';
 import { CLOUD_DRIFT, CLOUD_SIZE, cloudSunMap } from './Scene13BattleLook';
 import { resolveTacticalSeasonalGroundUniforms, type CalendarSeason4, type TacticalSeasonalGroundUniforms } from '../../world/environment/seasonalGround';
@@ -164,7 +163,7 @@ uniform float uSeasonDryBias;
 uniform vec3 uNightMultiply;
 uniform vec4 uNightScreen;
 uniform vec4 uLook; // 战场美化：x=力度（0＝关，夜战减半），yz=1/画布宽高，w=阴天程度（1＝没有阳光光斑）
-uniform vec2 uFort; // 竞赛图要塞：x=中心离地图中线几格（0＝没有要塞），y=山脚离中心几格
+uniform vec2 uFort; // 菱形要塞：x=中心离地图中线几格（险要是 0），y=山脚离中心几格（0＝没有要塞）
 uniform float uWet; // 地面湿到几成：0＝干，1＝湿透积水
 uniform sampler2D uMudTex;   // 每格踩成泥的程度
 uniform sampler2D uCloudTex; // 云影图，见 Scene13BattleLook.cloudSunMap
@@ -437,7 +436,7 @@ void main() {
   // 🔴 [2026-12-23 主人「最上内层的高地不明显」「改，就按这三条做」] 竞赛图要塞的坡只有一格宽，照山丘那套明暗会晕开到整座台面。
   //    要塞的 vLight、vSlope 由 fortShade 单独算好：vSlope 台面 0、坡腰 1；这里只把坡面换成土石，草皮在坡沿参差盖下来。
   float fortIn = 0.0;
-  if (uFort.x > 0.0) {
+  if (uFort.y > 0.0) {
     vec2 fd = abs(vec2(abs(vGUV.x - uMapSize * 0.5) - uFort.x, vGUV.y - uMapSize * 0.5));
     fortIn = 1.0 - smoothstep(uFort.y, uFort.y + 1.5, fd.x + fd.y);
     if (fortIn > 0.0) {
@@ -738,6 +737,25 @@ export function attachTexImage(tex: WebGLTexture, img: any, tile?: string): WebG
 }
 
 /** 0→1 的平滑插值（clamp + smoothstep），坡势场与坡面光照的连续权重都用它 */
+/** 三圈要塞的台地：[等轴半距几格以内, 高几级]。每圈墙正压在平台边上（半距 8.5、14.5、20.5） */
+export const FORT_TIERS: ReadonlyArray<readonly [edge: number, level: number]> = [[9, 9], [15, 6], [21, 3]];
+export const FORT_SLOPE = 2.5;   // 最外一层台地到山脚的坡宽（格）
+
+/**
+ * 层层台地的高程，dx、dy 是离圈心几格，outside 是墙外地面的高度。
+ * 🔴 [2026-12-23 主人「太棱角了吧，改圆滑些」] 台阶的四个角磨圆：每道墙往里半格的菱形向外等距扩，角上走圆弧，直边不动，墙角仍在台面上。
+ */
+export function terraceElev(tiers: ReadonlyArray<readonly [number, number]>, dx: number, dy: number, outside = 0): number {
+  const ax = Math.abs(dx), ay = Math.abs(dy);
+  const over = (edge: number): number => (Math.abs(ax - ay) <= edge - 1 ? ax + ay : edge - 1 + Math.SQRT2 * Math.hypot(Math.min(ax, ay), Math.max(ax, ay) - edge + 1)) - edge;
+  for (let k = 0; k + 1 < tiers.length; k++) {
+    const d = over(tiers[k][0]);
+    if (d < 1) return tiers[k][1] - (tiers[k][1] - tiers[k + 1][1]) * smooth01(d);
+  }
+  const [edge, level] = tiers[tiers.length - 1];
+  return outside + (level - outside) * (1 - smooth01(over(edge) / FORT_SLOPE));
+}
+
 function smooth01(t: number): number {
   const x = Math.min(1, Math.max(0, t));
   return x * x * (3 - 2 * x);
@@ -844,7 +862,7 @@ export class Scene13GroundLayerGL {
   private fineElev: Float32Array | null = null;
   /** 不许磨圆的角点（1＝照原高度直线连）：整平过的地基、竞赛图要塞的台阶；水面另外自动避开 */
   public hardCorner: Uint8Array | null = null;
-  /** 竞赛图左右两座菱形要塞：center=中心离地图中线几格，foot=山脚离中心几格，step=每道坡高几级，elev=横竖离中心 dx、dy 格处的高度 */
+  /** 菱形要塞（竞赛图左右两座；险要一座，center 为 0）：center=中心离地图中线几格，foot=山脚离中心几格，step=每道坡高几级，elev=横竖离中心 dx、dy 格处的高度 */
   public fort: { center: number; foot: number; step: number; elev(dx: number, dy: number): number } | null = null;
   /** 每个角点磨圆几成：0＝照原样（hardCorner 或挨着水），1＝磨圆；用到时才算 */
   private softCorner: Float32Array | null = null;
@@ -3476,13 +3494,9 @@ export class Scene13GroundLayerGL {
   }
 
   /**
-   * 🔴 [2026-10-12 主人令「PASS的布局：最中间是城堡，下一级城墙，外围城墙，城墙外围；4层随机平缓起伏 1~7 级小山包，随机多样化」]
-   * 关隘（PASS）专属 4 层阶梯高台与外围多样化小山包生成：
-   * 1. 第 1 层（核心顶台）：城堡（H_castle 4~7 级）；
-   * 2. 第 2 层（内城平台）：内圈石墙与 8 座箭塔（H_inner = H_castle - 1~2 级）；
-   * 3. 第 3 层（外城平台）：外圈石墙与四门（H_outer = H_inner - 1~2 级）；
-   * 4. 第 4 层（城墙外围）：外围原野基底（0~1 级）＋ 4 组完全随机形态与高度（1~7 级）的平缓起伏小山丘。
-   * 全程基于关隘 ID 和种子 PRNG 驱动，确保每座关隘形态、高程落差与山包分布千姿百态、绝不重样。
+   * 险要的台地：城墙几圈就几层，建筑和城墙都落在平台上，坡只在两圈之间；最外一圈往外是仰攻坡，再外是两翼夹峙的山谷。
+   * @param tiers 由内到外，每层平台的外缘（离城心几格，等轴半距）和高度（级）
+   * 🔴 [2026-12-08 主人令「该改就改」] 关隘就卡在要道上：有战略陆路时山谷对准道路（passValleyAxisFromRoads），只有没有路的关隘才按 8 朝向随机
    */
   public flattenPassTerraces(
     screenX: number,
@@ -3490,26 +3504,15 @@ export class Scene13GroundLayerGL {
     W: number,
     H: number,
     seedStr: string,
-    wallPts: ReadonlyArray<{ x: number; y: number }> = [],
-    bldPts: ReadonlyArray<{ x: number; y: number }> = [],
-    /** 🔴 [2026-10-20 主人令「东方险要改矩形」] 矩形双圈半边长（格）；传了就走下面的矩形感知台地分支，不传＝现有方形算法一个像素不动 */
-    rect?: PassRingHalfExtents,
-    /** 🔴 [2026-10-20 主人令] 地形：'mound'＝现状多层阶梯高台；'flat'＝抹平城坐平地；
-     *  'plateau'＝整块矩形高台（整座外圈城正好坐在同一块平顶高台上，内外圈同高、城堡也在同一高地上）。 */
-    terrain: 'mound' | 'flat' | 'plateau' = 'mound',
-    /** 🔴 [2026-10-21 主人令「把道路添加一个南北走向的」]
-     *  🔴 [2026-12-08 主人令「该改就改」] 关隘就卡在要道上：有战略陆路时山谷对准道路（passValleyAxisFromRoads），只有没有路的关隘才按 8 朝向随机 */
+    tiers: ReadonlyArray<readonly [edge: number, level: number]>,
     roadDir: PassValleyDir = 'e',
-  ): { castleLevel: number; innerLevel: number; outerLevel: number } {
+  ): void {
     const c = this.screenToCell(screenX, screenY, W, H);
-    if (!c) return { castleLevel: 5, innerLevel: 3, outerLevel: 2 };
+    if (!c) return;
     const prevElev = Float32Array.from(this.cornerElev);
     this.applySeedNoiseOffset(seedStr);
 
-    const N = this.N;
-    const V = N + 1;
-
-    // 1. 种子 PRNG 伪随机数流
+    const V = this.N + 1;
     let seed = 2166136261;
     for (let i = 0; i < seedStr.length; i++) seed = Math.imul(seed ^ seedStr.charCodeAt(i), 16777619);
     const rnd = () => {
@@ -3517,305 +3520,37 @@ export class Scene13GroundLayerGL {
       return (seed >>> 0) / 4294967296;
     };
 
-    // 2. 居高临下且保留微幅随机性：严格保证 城堡(6.5~7) > 内城(4.5~5) > 外墙(3~3.5) > 外围丘陵(<=2.8)
-    const castleLevel = 6.5 + (rnd() < 0.6 ? 0.5 : 0); // 6.5 或 7.0 级
-    const innerLevel = 4.5 + (rnd() < 0.6 ? 0.5 : 0);  // 4.5 或 5.0 级
-    const outerLevel = 3.0 + (rnd() < 0.5 ? 0.5 : 0);  // 3.0 或 3.5 级
-
-    // 🔴 [2026-10-20 主人令「你先把高地抹平了 / 或者把高地也改为矩形」]
-    //    「抹平」地形：城墙内外同一高度（0 级平地），城堡/箭塔/城墙/城门全部直接坐平地，没有任何高台与梯级；
-    //    只在保护圈外重新长出 2~3 级丘陵（大山候选高地照旧，所以 MOUNTAIN_* 依旧摆在城外围）。
-    //    与 rect 分支互斥：flat 优先（矩形+抹平＝「平地险要」，矩形+高台＝「矩形高台」）。
-    if (terrain === 'flat') {
-      const cgx = c.gx, cgy = c.gy;
-      let protectR = rect ? Math.max(rect.outerHalfI, rect.outerHalfJ) + 2.0 : 0;
-      if (!rect) {
-        let maxD = 0;
-        for (const p of wallPts) {
-          const q = this.screenToCell(p.x, p.y, W, H);
-          if (q) maxD = Math.max(maxD, Math.abs(q.gx - cgx) + Math.abs(q.gy - cgy));
-        }
-        protectR = (maxD > 0 ? maxD : 13.5) + 2.0;
-      }
-      this.cornerElev.fill(0);
-      this.generateDeElevationGrid(cgx, cgy, protectR, 5.0, rnd, 'pass');
-      this.mergeRealGeoOutsideSettlement(prevElev, (x, y) => Math.hypot(x - cgx, y - cgy) - protectR, 5.5);
-      this.updateCornerLight();
-      this.elevDirty = true;
-      return { castleLevel: 0, innerLevel: 0, outerLevel: 0 };
-    }
-
-    // 墙件实际中心与外廓
-    let wallCenterI = 0.5, wallCenterJ = 0.5;
-    let minWallI = Infinity, maxWallI = -Infinity;
-    let minWallJ = Infinity, maxWallJ = -Infinity;
-    for (const p of wallPts) {
-      const q = this.screenToCell(p.x, p.y, W, H);
-      if (!q) continue;
-      const ddx = q.gx - c.gx, ddy = q.gy - c.gy;
-      const I = ddx + ddy, J = ddy - ddx;
-      minWallI = Math.min(minWallI, I); maxWallI = Math.max(maxWallI, I);
-      minWallJ = Math.min(minWallJ, J); maxWallJ = Math.max(maxWallJ, J);
-    }
-    let outerHalfI = rect ? rect.outerHalfI : 10.5;
-    let outerHalfJ = rect ? rect.outerHalfJ : 10.5;
-    let innerHalfI = rect ? rect.innerHalfI : 8.5;
-    let innerHalfJ = rect ? rect.innerHalfJ : 8.5;
-    if (minWallI < maxWallI && minWallJ < maxWallJ) {
-      wallCenterI = (minWallI + maxWallI) / 2;
-      wallCenterJ = (minWallJ + maxWallJ) / 2;
-      // 🔴 严格按实测墙件尺寸定长/短轴半长（防止 I/J 方向反转导致高台与城池成十字交叉错位）
-      outerHalfI = (maxWallI - minWallI) / 2;
-      outerHalfJ = (maxWallJ - minWallJ) / 2;
-      innerHalfI = Math.max(2.0, outerHalfI - 2.0);
-      innerHalfJ = Math.max(2.0, outerHalfJ - 2.0);
-    }
-
-    // 🔴 [2026-10-20] 整块矩形高台：整座外圈城（内外圈墙）同在高台顶（5 级）
-    if (terrain === 'plateau') {
-      const PLATEAU_MARGIN = 1.0;          // 台边比外圈墙线外扩 1 格护脚，城墙与城门稳立高台，不塌角
-      const hI = outerHalfI + PLATEAU_MARGIN;
-      const hJ = outerHalfJ + PLATEAU_MARGIN;
-      const PAD = 0.6, slopeW = 3.5;
-      const plateauLevel = 5.0;
-      const R3 = Math.max(hI, hJ) + PAD;
-      const maxCheck = R3 + slopeW + 2;
-      const phase1 = rnd() * 6.28, phase2 = rnd() * 6.28;
-      const deformAmp = 0.05 + rnd() * 0.04;
-      this.cornerElev.fill(0);
-      for (let y = 0; y <= N; y++) {
-        for (let x = 0; x <= N; x++) {
-          const ddx = x - c.gx, ddy = y - c.gy;
-          const di = (ddx + ddy) - wallCenterI;
-          const dj = (ddy - ddx) - wallCenterJ;
-          const d = Math.max(Math.abs(di) - hI, Math.abs(dj) - hJ);
-          if (d > maxCheck) continue;
-          const theta = Math.atan2(dj, di);
-          const rJitter = 1.0 + deformAmp * Math.sin(2 * theta + phase1) + (deformAmp * 0.65) * Math.cos(3 * theta + phase2);
-          let targetH: number;
-          if (d <= PAD) targetH = plateauLevel;
-          else {
-            const s = Math.min(1, (d - PAD) / (slopeW * rJitter));
-            const t = s * s * (3 - 2 * s);
-            targetH = plateauLevel * (1 - t);
-          }
-          const idx = y * V + x;
-          if (targetH > this.cornerElev[idx]) this.cornerElev[idx] = targetH;
-        }
-      }
-      this.generatePassGorgeTerrain(c.gx, c.gy, wallCenterI, wallCenterJ, outerHalfI, outerHalfJ, rnd, roadDir);
-      const pTheta = passValleyDirAngle(roadDir);
-      const pCos = Math.cos(pTheta), pSin = Math.sin(pTheta);
-      const pHalfCorr = Math.max(6.5, (outerHalfI + outerHalfJ) * 0.35);
-      const pCgx = c.gx + (wallCenterI - wallCenterJ) * 0.5;
-      const pCgy = c.gy + (wallCenterI + wallCenterJ) * 0.5;
-      this.mergeRealGeoOutsideSettlement(
-        prevElev,
-        (x, y) => {
-          const ddx = x - c.gx, ddy = y - c.gy;
-          const di = (ddx + ddy) - wallCenterI;
-          const dj = (ddy - ddx) - wallCenterJ;
-          return Math.max(Math.abs(di) - (hI + PAD + slopeW * 0.5), Math.abs(dj) - (hJ + PAD + slopeW * 0.5));
-        },
-        5.5,
-        (x, y) => Math.abs(-(x - pCgx) * pSin + (y - pCgy) * pCos) < pHalfCorr ? 2.5 : null
-      );
-      this.updateCornerLight();
-      this.elevDirty = true;
-      return { castleLevel: plateauLevel, innerLevel: plateauLevel, outerLevel: plateauLevel };
-    }
-
-    // 🔴 [2026-10-20 主人令「高地也是矩形，这外围城墙都到下边了」]
-    //    矩形多层高台形制：
-    //    1. 高地也是矩形（与内城差不多大）：整座内城（城堡、广场、8 座箭塔、内圈石墙）
-    //       整座居于一整块平整的 5 级矩形平顶高地上，不再在城堡脚下画小方台，高台平顶与内城廓形制完全同构；
-    //    2. 外围城墙在下边：内墙与外墙之间（4 格夹道空当）是顺滑缓坡，平滑跌落至外城地基（2 级）；
-    //       外围城墙及 8 门稳立在山脚下平地上（「这外围城墙都到下边了」）；
-    //    3. 外城门外侧按有机缓坡跌落至 0 级谷底，远郊崇山环抱，完美再现居庸关「重关锁隘、内城高耸、外墙据谷」的险要形制。
-    if (rect) {
-      const PAD = 0.55;
-      const castleTop = 2.4;   // 第 1 层：中心城堡平顶高台半宽（6.5~7 级）
-      const castleFoot = 3.5;  // 第 1 层降到第 2 层内城平台的坡脚
-      const innerSlopeW = 0.90; // 第 2 层内城降到第 3 层外城的阶梯坡宽（内外墙间距 2 格：PAD 0.55 + 坡宽 0.90 = 1.45，到达外墙前降平）
-      const outerSlopeW = 3.2; // 第 3 层外圈城墙脚外向 0 级谷底的缓坡
-      const R3 = Math.max(outerHalfI, outerHalfJ) + PAD;
-      const maxCheck = R3 + outerSlopeW + 2;
-      const phase1 = rnd() * 6.28, phase2 = rnd() * 6.28;
-      const deformAmp = 0.05 + rnd() * 0.04;
-
-      this.cornerElev.fill(0);
-      for (let y = 0; y <= N; y++) {
-        for (let x = 0; x <= N; x++) {
-          const ddx = x - c.gx, ddy = y - c.gy;
-          const di = (ddx + ddy) - wallCenterI;
-          const dj = (ddy - ddx) - wallCenterJ;
-          const dOut = Math.max(Math.abs(di) - outerHalfI, Math.abs(dj) - outerHalfJ);
-          if (dOut > maxCheck) continue;
-
-          const dCastle = Math.max(Math.abs(di), Math.abs(dj));
-          const dIn = Math.max(Math.abs(di) - innerHalfI, Math.abs(dj) - innerHalfJ);
-          const theta = Math.atan2(dj, di);
-          const rJitter = 1.0 + deformAmp * Math.sin(2 * theta + phase1) + (deformAmp * 0.65) * Math.cos(3 * theta + phase2);
-
-          let targetH = 0;
-          if (dCastle <= castleTop) {
-            // 1) 第 1 层：中心城堡顶台（6.5~7 级）
-            targetH = castleLevel;
-          } else if (dCastle <= castleFoot) {
-            // 1->2) 中心城堡顶台滑落至第 2 层内城矩形平台
-            const s = (dCastle - castleTop) / (castleFoot - castleTop);
-            const t = s * s * (3 - 2 * s);
-            targetH = castleLevel + (innerLevel - castleLevel) * t;
-          } else if (dIn <= PAD) {
-            // 2) 第 2 层：内城矩形高台（4.5~5 级），8 座箭塔、兵营、马厩与内圈墙稳立此层
-            targetH = innerLevel;
-          } else if (dIn <= PAD + innerSlopeW) {
-            // 2->3) 内墙外侧向第 3 层外城平台平滑滑落
-            const s = (dIn - PAD) / innerSlopeW;
-            const t = s * s * (3 - 2 * s);
-            targetH = innerLevel + (outerLevel - innerLevel) * t;
-          } else if (dOut <= PAD) {
-            // 3) 第 3 层：外城瓮城高台（3.0~3.5 级），外围城墙与 8 座城门稳立此层
-            targetH = outerLevel;
-          } else {
-            // 4) 外圈城门外侧：顺缓坡跌落回 0 级谷底（攻方仰攻）
-            const s = Math.min(1, (dOut - PAD) / (outerSlopeW * rJitter));
-            const t = s * s * (3 - 2 * s);
-            targetH = outerLevel * (1 - t);
-          }
-          const idx = y * V + x;
-          if (targetH > this.cornerElev[idx]) this.cornerElev[idx] = targetH;
-        }
-      }
-      this.generatePassGorgeTerrain(c.gx, c.gy, wallCenterI, wallCenterJ, outerHalfI, outerHalfJ, rnd, roadDir);
-      const rTheta = passValleyDirAngle(roadDir);
-      const rCos = Math.cos(rTheta), rSin = Math.sin(rTheta);
-      const rHalfCorr = Math.max(6.5, (outerHalfI + outerHalfJ) * 0.35);
-      const rCgx = c.gx + (wallCenterI - wallCenterJ) * 0.5;
-      const rCgy = c.gy + (wallCenterI + wallCenterJ) * 0.5;
-      this.mergeRealGeoOutsideSettlement(
-        prevElev,
-        (x, y) => {
-          const ddx = x - c.gx, ddy = y - c.gy;
-          const di = (ddx + ddy) - wallCenterI;
-          const dj = (ddy - ddx) - wallCenterJ;
-          return Math.max(Math.abs(di) - (outerHalfI + PAD + outerSlopeW * 0.5), Math.abs(dj) - (outerHalfJ + PAD + outerSlopeW * 0.5));
-        },
-        5.5,
-        (x, y) => Math.abs(-(x - rCgx) * rSin + (y - rCgy) * rCos) < rHalfCorr ? 2.5 : null
-      );
-      this.updateCornerLight();
-      this.elevDirty = true;
-      return { castleLevel, innerLevel, outerLevel };
-    }
-    // 3. 台地边缘按实际墙件 / 建筑位置定（曼哈顿距离 |dx|+|dy|：两圈城墙在地面格里都是菱形）
-    // 🔴 [2026-10-15 主人令「险要的内墙、箭塔不平你来修」] 原写死 R1=4.0（+1.8 坡）/ R2=8.6 / R3=14.2，实测独松关：
-    //    箭塔在 5~6 格、坡到 5.8 才完 ⇒ 箭塔 5.01~6.15 级；内墙在 8~9 格、R2=8.6 切在墙上 ⇒ 内墙 3.81~5.00 级。
-    //    改为：墙件按最大间隔分内/外两圈，箭塔取城堡以外的建筑；每道坡都放进两圈之间的空当，离墙件留 PAD 给地面双线性插值。
-    const cx = c.gx, cy = c.gy;
-    const manOf = (p: { x: number; y: number }): number => {
-      const q = this.screenToCell(p.x, p.y, W, H);
-      return q ? Math.abs(q.gx - cx) + Math.abs(q.gy - cy) : -1;
-    };
-    const PAD = 0.55;
-    let castleTop = 2.6, castleFoot = 3.9;     // 城堡平顶 / 降到内城的坡脚（保证第 1 层顶台清晰露出，不缩进城堡底座内）
-    let innerEdge = 9.0, innerFoot = 9.9;      // 内城平台外缘 / 降到外城的坡脚（紧挨内套，间距 2 格）
-    let outerEdge = 11.4;                      // 外城平台外缘（往外是攻方仰攻坡）
-    const wm = wallPts.map(manOf).filter(v => v >= 0).sort((a, b) => a - b);
-    if (wm.length >= 8) {
-      let gi = 0, gap = 0;
-      for (let i = 1; i < wm.length; i++) if (wm[i] - wm[i - 1] > gap) { gap = wm[i] - wm[i - 1]; gi = i; }
-      if (gap >= 1.1) {
-        const innerMax = wm[gi - 1], outerMin = wm[gi], outerMax = wm[wm.length - 1];
-        innerEdge = innerMax + PAD;
-        innerFoot = Math.max(innerEdge + 0.55, outerMin - PAD);
-        outerEdge = outerMax + 0.85;
-      } else {
-        outerEdge = wm[wm.length - 1] + 0.85;  // 只有一圈墙：整圈放外城平台
-        innerEdge = Math.min(innerEdge, outerEdge - 2.2);
-        innerFoot = Math.min(innerFoot, outerEdge - 1.1);
+    // 城圈以 (0.5, 0.5) 格为心，比城心低半格，正落在地图中央的格角上
+    const cx = c.gx, cy = c.gy + 0.5;
+    const edge = tiers[tiers.length - 1][0], foot = edge + FORT_SLOPE;
+    const hard = this.hardCorner ??= new Uint8Array(V * V);
+    for (let y = 0; y <= this.N; y++) {
+      for (let x = 0; x <= this.N; x++) {
+        this.cornerElev[y * V + x] = terraceElev(tiers, x - cx, y - cy);
+        if (Math.abs(x - cx) + Math.abs(y - cy) <= edge + 1) hard[y * V + x] = 1;   // 台阶是墙和建筑的地基，不跟着山坡一起磨圆
       }
     }
-    const bm = bldPts.map(manOf).filter(v => v >= 4.8).sort((a, b) => a - b);   // 仅取外侧箭塔（>= 4.8），保住第 1 层中心城堡高台宽度
-    if (bm.length) {
-      castleFoot = Math.max(3.6, bm[0] - PAD - 0.2);
-      castleTop = Math.max(2.4, Math.min(castleTop, castleFoot - 1.1));
-    }
-    const R3 = outerEdge;
+    this.fort = { center: 0, foot, step: 3, elev: (dx, dy) => terraceElev(tiers, dx, dy) };
 
-    const phase1 = rnd() * 6.28;
-    const phase2 = rnd() * 6.28;
-    const deformAmp = 0.06 + rnd() * 0.05; // 外坡坡脚的起伏幅度（只作用在外城平台以外）
-
-    const maxCheckDist = R3 * 1.25 + 4.5; // 防止 rJitter 放大后坡脚被提前 continue 截断
-
-    // 🔴 [彻底根除固定底图残留] 全图基底高程重置为 0 级，确保关隘台地与外围峡谷崇山由算法纯粹驱动
-    this.cornerElev.fill(0);
-
-    for (let y = 0; y <= N; y++) {
-      for (let x = 0; x <= N; x++) {
-        const dx = x - cx, dy = y - cy;
-        const dIso = Math.abs(dx) + Math.abs(dy); // 等轴菱形曼哈顿距离
-        if (dIso > maxCheckDist) continue; // 超出外圈台地缓坡范围由外围地形接管
-
-        const theta = Math.atan2(dy, dx);
-        const rJitter = 1.0 + deformAmp * Math.sin(2 * theta + phase1) + (deformAmp * 0.65) * Math.cos(3 * theta + phase2);
-
-        let targetH = 0;
-        if (dIso <= castleTop) {
-          // 1) 顶峰城堡平顶台地 (6.5~7级)
-          targetH = castleLevel;
-        } else if (dIso <= innerEdge) {
-          // 2) castleTop→castleFoot 从城堡降到内城；之后到 innerEdge 全平（箭塔、内墙都在这一层）
-          const s = Math.min(1, Math.max(0, (dIso - castleTop) / (castleFoot - castleTop)));
-          const t = s * s * (3 - 2 * s);
-          targetH = castleLevel + (innerLevel - castleLevel) * t;
-        } else if (dIso <= R3) {
-          // 3) innerEdge→innerFoot 从内城降到外城；之后到 R3 全平（外墙与四门）
-          const s = Math.min(1, Math.max(0, (dIso - innerEdge) / (innerFoot - innerEdge)));
-          const t = s * s * (3 - 2 * s);
-          targetH = innerLevel + (outerLevel - innerLevel) * t;
-        } else {
-          // 4) 外城墙脚下在有机缓坡内顺畅滑落回 0 级谷底（攻方仰攻大斜坡，坡脚带有自然扰动）
-          const slopeW = 3.5 * rJitter;
-          const s = Math.min(1, Math.max(0, (dIso - R3) / slopeW));
-          const t = s * s * (3 - 2 * s);
-          targetH = outerLevel * (1.0 - t);
-        }
-
-        const i = y * V + x;
-        if (targetH > this.cornerElev[i]) {
-          this.cornerElev[i] = targetH;
-        }
-      }
-    }
-
-    // 4. 外围城墙外围：先构筑两翼峡谷轮廓，再与战略真实地理高程统一融合
-    this.generatePassGorgeTerrain(cx, cy, 0.5, 0.5, R3, R3, rnd, roadDir);
-    const sTheta = passValleyDirAngle(roadDir);
-    const sCos = Math.cos(sTheta), sSin = Math.sin(sTheta);
-    const sHalfCorr = Math.max(6.5, R3 * 0.55);
+    // 两翼峡谷轮廓，再与战略真实地理高程统一融合
+    this.generatePassGorgeTerrain(c.gx, c.gy, 0.5, 0.5, foot, foot, rnd, roadDir);
+    const ang = passValleyDirAngle(roadDir), cos = Math.cos(ang), sin = Math.sin(ang);
+    const halfCorridor = Math.max(6.5, edge * 0.55);
     this.mergeRealGeoOutsideSettlement(
       prevElev,
-      (x, y) => (Math.abs(x - cx) + Math.abs(y - cy)) - (R3 + 2.2),
+      (x, y) => Math.abs(x - cx) + Math.abs(y - cy) - (foot + 1),
       5.5,
-      (x, y) => Math.abs(-(x - cx) * sSin + (y - cy) * sCos) < sHalfCorr ? 2.5 : null
+      (x, y) => Math.abs(-(x - cx) * sin + (y - cy) * cos) < halfCorridor ? 2.5 : null,
     );
 
-    // 6. 重新计算等轴浮雕坡面光照并标记脏标记
     this.updateCornerLight();
     this.elevDirty = true;
-
-    return { castleLevel, innerLevel, outerLevel };
   }
 
   /**
-   * 🔴 [2026-10-12 主人令「这种感觉在山坳坳中不对吧，应该在山上」]
-   * 城寨（Stockade）真实山巅山寨生成：
-   * 1. 彻底根除凹陷山坳/盆地：城寨自身就是整座大山的主峰制高点（Mountain Summit）；
-   * 2. 寨内自顶向外层层高耸：中心大屋/首领营（5~6 级主峰顶台）-> 聚落平台（4~5 级）-> 木栅围栏（3~4 级山巅台地）；
-   * 3. 整座大山从木栅栏边缘向四周 360 度以宽幅有机山岗缓坡向山脚平原顺畅倾斜滑落（跌落至 0 级）；
-   * 4. 外围原野仅散落 1~2 级低矮草坡小丘，绝不允许超越主峰，呈现出真正的「居高临下、雄峙山巅」古代山寨质感。
+   * 🔴 [2026-10-12 主人令「这种感觉在山坳坳中不对吧，应该在山上」] 城寨坐在山头上：
+   *   寨内连木栅是一整块平台，木栅外四面是宽幅的山岗缓坡，外围只散落低矮草坡，不高过寨子。
+   * 🔴 [2026-10-15 主人报「这个地形也是中间椭圆菱形」] 平台按木栅的实际位置铺，不写死半径。
    */
   public flattenStockadeTerraces(
     screenX: number,
@@ -3823,28 +3558,24 @@ export class Scene13GroundLayerGL {
     W: number,
     H: number,
     seedStr: string,
-    fencePts: ReadonlyArray<{ x: number; y: number }> = []
-  ): { centerLevel: number; villageLevel: number; fenceLevel: number } {
+    fencePts: ReadonlyArray<{ x: number; y: number }>
+  ): void {
     const c = this.screenToCell(screenX, screenY, W, H);
-    if (!c) return { centerLevel: 5, villageLevel: 4, fenceLevel: 3 };
+    if (!c) return;
     const prevElev = Float32Array.from(this.cornerElev);
     this.applySeedNoiseOffset(seedStr);
-    // 🔴 [2026-10-15 主人报「这个地形也是中间椭圆菱形」] 实测布尔根：木栅 56 件在 |dx|+|dy|=8~9 的菱形上，
-    //    台地却是写死半径（R3≈9）且山脊/多瓣两型纵向压扁 ⇒ 同一圈木栅脚下 0~5.19 级。
-    //    改为按木栅实际位置定台地：每个方位取木栅半径 rf(θ)，木栅平台铺到 rf+1 格；寨内两层高台整体缩进木栅以内。
     const BINS = 32;
     const fenceR = new Float32Array(BINS);      // 每方位最远的木栅件（外坡从这里起）
-    const fenceRIn = new Float32Array(BINS);    // 每方位最近的木栅件（寨内台地按这里收）
     for (const p of fencePts) {
       const q = this.screenToCell(p.x, p.y, W, H);
       if (!q) continue;
       const d = Math.hypot(q.gx - c.gx, q.gy - c.gy);
       const k = ((Math.round(Math.atan2(q.gy - c.gy, q.gx - c.gx) / (2 * Math.PI) * BINS) % BINS) + BINS) % BINS;
       fenceR[k] = Math.max(fenceR[k], d);
-      fenceRIn[k] = fenceRIn[k] > 0 ? Math.min(fenceRIn[k], d) : d;
     }
-    const hasFence = fenceR.some(v => v > 0);
-    if (hasFence) for (const arr of [fenceR, fenceRIn]) {   // 空方位取两侧最近有值方位的线性插值
+    if (!fenceR.some(v => v > 0)) fenceR.fill(16);   // 木栅素材没加载出来
+    {   // 空方位取两侧最近有值方位的线性插值
+      const arr = fenceR;
       const src = Float32Array.from(arr);
       for (let k = 0; k < BINS; k++) {
         if (src[k] > 0) continue;
@@ -3860,166 +3591,46 @@ export class Scene13GroundLayerGL {
       return arr[k0] * (1 - t) + arr[k1] * t;
     };
     const fenceAt = (theta: number): number => binAt(fenceR, theta);
-    const fenceInAt = (theta: number): number => binAt(fenceRIn, theta);
-    let fenceMin = Infinity, fenceMax = 0;
-    for (let k = 0; k < BINS; k++) { fenceMin = Math.min(fenceMin, fenceR[k]); fenceMax = Math.max(fenceMax, fenceR[k]); }
+    const fenceMax = Math.max(...fenceR);
     const FENCE_PAD = 0.95;   // 木栅件本身的厚度 + 余量（格）
-    const FENCE_SLOPE = 4.6;  // 木栅外自然宽幅山岗缓坡（格），消除刀切方形底座感
+    const FENCE_SLOPE = 6;  // 木栅外自然宽幅山岗缓坡（格），消除刀切方形底座感
 
-    const N = this.N;
-    const V = N + 1;
 
-    // 1. PRNG 伪随机数流
+    const V = this.N + 1;
     let seed = 2166136261;
     for (let i = 0; i < seedStr.length; i++) seed = Math.imul(seed ^ seedStr.charCodeAt(i), 16777619);
     const rnd = () => {
       seed = (seed * 1664525 + 1013904223) >>> 0;
       return (seed >>> 0) / 4294967296;
     };
-
-    // 2. 居高临下：城寨主峰绝对制高点（7级主峰傲视全图，3层立体高台：7级 -> 5级 -> 3级）
-    const centerLevel = 7;
-    const villageLevel = 5;
-    const fenceLevel = 3;
-
-    // 🔴 [2026-10-12 主人令「可以设计圆形的高地呀，所有的据点都是一样的不合适吧」]
-    // 随机抽选 4 大高台形态原型（Terrace Shape Archetypes），保证据点千姿百态、绝不千篇一律：
-    // 1. circle: 浑圆大气的正圆形穹顶圆岗高地（主人指定）
-    // 2. diamond: 贴合木栅走向的规整等轴菱台
-    // 3. ridge: 顺应地势绵延伸展的山脊长台
-    // 4. organic: 鬼斧神工的多瓣天然岩石峰台
-    const shapeRoll = rnd();
-    let shapeMode: 'circle' | 'diamond' | 'ridge' | 'organic' = 'circle';
-    let ridgeAngle = 0;
-    let R1 = 3.6, R2 = 7.0, R3 = 9.8, stepW = 1.4;
-
-    if (shapeRoll < 0.35) {
-      shapeMode = 'circle'; // 🔴 圆形高地：浑圆壮美的正圆形山岗平台
-      R1 = 3.8; R2 = 7.2; R3 = 10.0; stepW = 1.5;
-    } else if (shapeRoll < 0.65) {
-      shapeMode = 'diamond'; // 等轴菱台：与四方木栅寨门和谐呼应
-      R1 = 2.8; R2 = 6.2; R3 = 8.8; stepW = 1.3;
-    } else if (shapeRoll < 0.85) {
-      shapeMode = 'ridge'; // 山脊长台：沿山梁主轴舒展
-      ridgeAngle = rnd() * Math.PI;
-      R1 = 3.2; R2 = 6.6; R3 = 9.4; stepW = 1.4;
-    } else {
-      shapeMode = 'organic'; // 有机多瓣山台
-      R1 = 3.0; R2 = 6.5; R3 = 9.2; stepW = 1.4;
-    }
-
-    const cosR = Math.cos(ridgeAngle), sinR = Math.sin(ridgeAngle);
-    const phase1 = rnd() * 6.28;
-    const phase2 = rnd() * 6.28;
-    const deformAmp = shapeMode === 'circle' ? 0.04 + rnd() * 0.03 : (0.09 + rnd() * 0.06);
+    const TOP = 4;   // 寨子平台高度（级）
+    // 山形三选一：浑圆、顺山梁拉长、多瓣
+    const shape = rnd(), ridge = shape >= 0.6 && shape < 0.82, lobed = shape >= 0.82;
+    const ridgeAngle = rnd() * Math.PI, phase1 = rnd() * 6.28, phase2 = rnd() * 6.28;
 
     const cx = c.gx, cy = c.gy;
-
-    // 🔴 [彻底根除固定底图残留] 全图基底高程重置为 0 级，确保山寨高台与外围丘陵由算法纯粹驱动
     this.cornerElev.fill(0);
-
-    for (let y = 0; y <= N; y++) {
-      for (let x = 0; x <= N; x++) {
+    for (let y = 0; y <= this.N; y++) {
+      for (let x = 0; x <= this.N; x++) {
         const dx = x - cx, dy = y - cy;
-        if (hasFence) {
-          // 三层台地保证所有房屋与木栅稳立平地，同时木栅外坡向圆润山岗自然舒展（消除方盒子底座感）：
-          //   q ≤ 0.18 中心 7 级 → 0.34 降到 5 级 → 聚落平台到 0.74 → 0.87 降到木栅 3 级 → 木栅外 FENCE_PAD 格起自然宽缓山坡
-          const d = Math.hypot(dx, dy), th = Math.atan2(dy, dx);
-          const rf0 = fenceAt(th), q = d / fenceInAt(th);
-          const step = (a: number, b: number, h0: number, h1: number): number => { const s = (q - a) / (b - a); return h0 + (h1 - h0) * s * s * (3 - 2 * s); };
-          let slopeMul = 1.0 + 0.28 * Math.sin(2 * th + phase1) + 0.22 * Math.cos(3 * th + phase2);
-          if (shapeMode === 'ridge') {
-            const align = Math.cos(th - ridgeAngle);
-            slopeMul *= 0.85 + 0.95 * align * align;
-          } else if (shapeMode === 'organic') {
-            slopeMul *= 1.0 + 0.32 * Math.sin(3 * th + phase1) + 0.20 * Math.cos(2 * th + phase2);
-          }
-          // 补偿木栅四边凹陷处的外坡宽度，使山脚外轮廓趋向浑圆有机的自然山体，而非生硬方形边框
-          const roundComp = Math.max(0, fenceMax - rf0) * 0.75;
-          const outerSlopeW = Math.max(3.0, FENCE_SLOPE * slopeMul + roundComp);
-          let h: number;
-          if (d > rf0 + FENCE_PAD) {
-            const s = Math.min(1, (d - rf0 - FENCE_PAD) / outerSlopeW);
-            h = fenceLevel * (1 - s * s * (3 - 2 * s));
-          } else if (q >= 0.87) h = fenceLevel;
-          else if (q > 0.74) h = step(0.74, 0.87, villageLevel, fenceLevel);
-          else if (q >= 0.34) h = villageLevel;
-          else if (q > 0.18) h = step(0.18, 0.34, centerLevel, villageLevel);
-          else h = centerLevel;
-          this.cornerElev[y * V + x] = h;
-          continue;
-        }
-        let dShape = 0;
-
-        if (shapeMode === 'circle') {
-          // 正圆形高台：平滑等径欧式圆
-          dShape = Math.hypot(dx, dy);
-        } else if (shapeMode === 'diamond') {
-          // 微圆角等轴菱形台地
-          dShape = Math.hypot(dx, dy) * 0.30 + (Math.abs(dx) + Math.abs(dy)) * 0.70;
-        } else if (shapeMode === 'ridge') {
-          // 沿山脊主轴旋转的长圆形
-          const rx = dx * cosR + dy * sinR;
-          const ry = -dx * sinR + dy * cosR;
-          dShape = Math.hypot(rx * 0.75, ry * 1.40);
-        } else {
-          // 有机多瓣形态
-          const dist = Math.hypot(dx, dy * 1.25);
-          const theta = Math.atan2(dy, dx);
-          dShape = dist / (1.0 + 0.15 * Math.sin(3 * theta + phase1) + 0.08 * Math.cos(4 * theta + phase2));
-        }
-
-        if (dShape > R3 + 4.5) continue;
-
-        const theta = Math.atan2(dy, dx);
-        const rJitter = 1.0 + deformAmp * Math.sin(2 * theta + phase1) + (deformAmp * 0.5) * Math.cos(3 * theta + phase2);
-
-        const r1 = R1 * rJitter;
-        const r2 = R2 * rJitter;
-        const r3 = R3 * rJitter;
-
-        let targetH = 0;
-        if (dShape <= r1) {
-          // 顶峰平台：核心首领大屋稳坐 7 级平顶
-          targetH = centerLevel;
-        } else if (dShape <= r1 + stepW) {
-          // 第 1 阶梯坡面：7 级陡峭滑落到 5 级
-          const s = (dShape - r1) / stepW;
-          const t = s * s * (3 - 2 * s);
-          targetH = centerLevel + (villageLevel - centerLevel) * t;
-        } else if (dShape <= r2) {
-          // 聚落平台：棚屋稳坐 5 级平顶
-          targetH = villageLevel;
-        } else if (dShape <= r2 + stepW) {
-          // 第 2 阶梯坡面：5 级陡峭滑落到 3 级
-          const s = (dShape - r2) / stepW;
-          const t = s * s * (3 - 2 * s);
-          targetH = villageLevel + (fenceLevel - villageLevel) * t;
-        } else if (dShape <= r3) {
-          // 木栅围栏台地：木栅坐落在 3 级平顶
-          targetH = fenceLevel;
-        } else {
-          // 木栅外沿险峻山坡：3 级在 2.5 格内顺畅跌落山脚 0 级平原！
-          const s = Math.min(1, Math.max(0, (dShape - r3) / 2.5));
-          const t = s * s * (3 - 2 * s);
-          targetH = fenceLevel * (1.0 - t);
-        }
-
-        const i = y * V + x;
-        this.cornerElev[i] = targetH;
+        const d = Math.hypot(dx, dy), th = Math.atan2(dy, dx), rf = fenceAt(th);
+        let mul = 1.0 + 0.28 * Math.sin(2 * th + phase1) + 0.22 * Math.cos(3 * th + phase2);
+        if (ridge) mul *= 0.85 + 0.95 * Math.cos(th - ridgeAngle) ** 2;
+        else if (lobed) mul *= 1.0 + 0.32 * Math.sin(3 * th + phase1) + 0.20 * Math.cos(2 * th + phase2);
+        // 木栅四边凹进去的地方坡放宽，山脚轮廓接近浑圆的山体
+        const slope = Math.max(3.6, FENCE_SLOPE * mul + (fenceMax - rf) * 0.75);
+        const t = Math.min(1, Math.max(0, (d - rf - FENCE_PAD) / slope));
+        this.cornerElev[y * V + x] = TOP * (1 - t * t * (3 - 2 * t));
       }
     }
 
-    // 4. 外围原野：DE 真实团块元胞生长并与战略真实地理高程统一融合
-    const stockadeProtR = hasFence ? fenceMax + FENCE_PAD + FENCE_SLOPE + 0.5 : R3 + 3.0;
-    this.generateDeElevationGrid(cx, cy, stockadeProtR, 5.0, rnd, 'stockade');
-    this.mergeRealGeoOutsideSettlement(prevElev, (x, y) => Math.hypot(x - cx, y - cy) - stockadeProtR, 5.5);
+    // 外围原野：DE 真实团块元胞生长并与战略真实地理高程统一融合
+    const protect = fenceMax + FENCE_PAD + FENCE_SLOPE + 0.5;
+    this.generateDeElevationGrid(cx, cy, protect, 5.0, rnd, 'stockade');
+    this.mergeRealGeoOutsideSettlement(prevElev, (x, y) => Math.hypot(x - cx, y - cy) - protect, 5.5);
 
-    // 5. 重新计算等轴浮雕坡面光照并标记脏标记
     this.updateCornerLight();
     this.elevDirty = true;
-
-    return { centerLevel, villageLevel, fenceLevel };
   }
 
   /**

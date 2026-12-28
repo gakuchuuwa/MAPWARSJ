@@ -4,9 +4,10 @@
  * 坐标单位沿用老场面（2800×1600，1 米＝4 单位），好让外头的面板、计谋特效照旧对得上。
  */
 import type { TacticalSixSet } from '../../data/TacticalSkillCatalog';
-import { COMBAT_PACE, FRENZY_ATKSPD, FRENZY_DMG, FRENZY_MOVE, NAVAL_WORLD_H, NAVAL_WORLD_W, NavalBattleSim, PANIC_MOVE, angDiff, type NavalPhase, type NavalRole, type NavalShip, type NavalSide, type NavalSimInit } from '../NavalBattleSim';
+import { COMBAT_PACE, FRENZY_ATKSPD, FRENZY_DMG, FRENZY_MOVE, NAVAL_WORLD_H, NAVAL_WORLD_W, NavalBattleSim, PANIC_MOVE, angDiff, type FleetWeapon, type NavalPhase, type NavalRole, type NavalShip, type NavalSide, type NavalSimInit } from '../NavalBattleSim';
 import { FLEETS, type FleetRole } from '../ships/fleets.mjs';
 import { specOf } from '../ships/live.mjs';
+import { armsOf, enginesOf, fitted, type Engines, type HandArms } from '../ships/arms.mjs';
 import { muster } from '../ships/array.mjs';
 import type { FleetBarrier, FleetBerth, FleetOrder, FleetStage } from './stages';
 
@@ -25,7 +26,16 @@ const BURN = .034, LEAP = 52;
 /** 【败】一条船从中箭到挨完，拖几秒；火往下风一条接一条烧过去，隔多远（单位）晚一秒 */
 const SCORCH = 6, CREEP = 130;
 /** 舷侧炮、船首炮打多远（米），中一门掉船身几成；大风：拴着的一对船每秒磕碰几次，磕一次掉船身几成 */
-const SIDE_RANGE = 115, BOW_RANGE = 95, GUN = .04, GRIND_RATE = .15, WRECK = .3;
+const SIDE_RANGE = 115, BOW_RANGE = 95, GUN = .034, GRIND_RATE = .15, WRECK = .3;
+/**
+ * 各样兵器够多远（单位，4 单位＝1 米）：弓、火枪 75 米，重弩 120 米，投石 16～100 米，标枪 26 米，火罐、喷火管 17 米，拍竿 10 米。
+ * 《纪效新书》卷十八操练的远近：佛狼机百步、鸟铳八十步、弩箭六十步、标枪二十步。
+ */
+const SHOT = 300, BOLT = 480, STONE = [64, 400] as const, HURL = 104, POT = 68, FLAME = 68, POLE = 40;
+/** 一下伤多少（占船身几成，再乘 GRIND 与攻守兵力）：重弩一支、船上石弹一颗、岸上回回巨炮一颗、喷一次火、拍一竿 */
+const BOLT_HIT = .022, STONE_HIT = .085, SHORE_STONE = .04, FLAME_HIT = .08, POLE_HIT = .5;
+/** 一舷过九门，多出来的每门只顶一成：战列舰一舷二三十门，照样要对轰许多轮才见分晓 */
+const thin = (n: number): number => n > 9 ? (9 + (n - 9) * .1) / n : 1;
 const cl = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v)), other = (s: NavalSide): NavalSide => s === 'attacker' ? 'defender' : 'attacker';
 
 /** 船身上的事：多大、桨断了几成、破口在哪、正在干什么 */
@@ -48,6 +58,8 @@ export interface Hull {
     adrift: boolean;
     /** 一舷几门、船首几门；左舷、右舷、船首几时装好 */
     sideGuns: number; bowGuns: number; loadAt: [number, number, number];
+    /** 甲板上的人用什么、船上架着什么（ships/arms.mjs）；armAt 下次看要不要出手，ready 各样几时能再放 */
+    arms: HandArms; engines: Engines; armAt: number; ready: Record<'jav' | 'pot' | 'bolt' | 'stone' | 'flame' | 'pole', number>;
     /** 点着了去撞的火船；raft 是冲走铁锥的草人大筏 */
     brand: boolean; raft: boolean;
     /** 棕缆横锁水口的船：被靠上多久了（砍缆要工夫） */
@@ -58,20 +70,31 @@ export interface Hull {
     tame: boolean;
     roll: number; list: number; settle: number; phase: number; beat: number; shearAt: number; volleyAt: number;
 }
+/** 从船上飞出去的东西：箭、火箭、火枪弹、标枪、手掷石块、重弩箭、石弹、火罐 */
+export type FleetShot = 'arrow' | 'fire' | 'ball' | 'javelin' | 'rock' | 'bolt' | 'stone' | 'pot';
 /** 给画面用的一次性动静（坐标为推演单位） */
 export type FleetFx =
     | { k: 'ram'; x: number; y: number; ang: number; p: number }
     | { k: 'oars'; x: number; y: number; ang: number; n: number }
     | { k: 'clash'; x: number; y: number }
-    | { k: 'sink'; id: number }
+    /** 喷火管从船首喷过去 */
+    | { k: 'flame'; from: number; to: number; dur: number }
+    /** 拍竿砸下来 */
+    | { k: 'pole'; from: number; to: number; x: number; y: number }
+    /** boom：火药舱着了，整条船炸开 */
+    | { k: 'sink'; id: number; boom?: boolean }
     | { k: 'grapple'; x: number; y: number }
     | { k: 'cut'; id: number }
     | { k: 'six'; six: TacticalSixSet; side: NavalSide; x: number; y: number; ids: number[] }
     /** 放炮：n 门里中了 hits 门；ang 炮口朝哪；from＝-1 是岸炮 */
     | { k: 'gun'; from: number; ax: number; ay: number; ang: number; bow: boolean; bx: number; by: number; to: number; n: number; hits: number; dur: number }
-    | { k: 'volley'; shot?: boolean; from: number; to: number; ax: number; ay: number; bx: number; by: number; n: number; dur: number; fire: boolean };
+    /** 放出去一轮：arm 是什么、n 几支、hits 几支打在船上（只有重弩、石弹、火罐分得清）、z 从多高放出去（米，不写按船舷） */
+    | { k: 'volley'; arm: FleetShot; from: number; to: number; ax: number; ay: number; bx: number; by: number; n: number; hits?: number; z?: number; dur: number };
 
-export interface FleetSimInit extends NavalSimInit { legions: Record<NavalSide, string>; counts: Record<NavalSide, number> }
+export interface FleetSimInit extends NavalSimInit {
+    legions: Record<NavalSide, string>;
+    counts: Record<NavalSide, number>;
+}
 
 /** 岸的深浅，开战时采一遍 */
 export class Depth {
@@ -93,9 +116,8 @@ export interface BarrierSeg {
     x: number; y: number; len: number; hp: number; maxHp: number;
     burn: boolean; blaze: number; char: number; broken: boolean; sink: number; volleyAt: number;
 }
-/** 船模上画了几门炮就放几门：guns 是一舷的，bowguns 是船首的 */
-function battery(spec: ReturnType<typeof specOf>, k: 'guns' | 'bowguns'): number { let n = 0; for (const q of (spec.x ?? []) as [string, { n?: number }?][]) if (q[0] === k) n += q[1]?.n ?? (k === 'guns' ? 10 : 3); return n; }
-interface Salvo { at: number; to: number; side: NavalSide; hits: number; dmg: number; x: number; y: number }
+/** 已经放出去、还没落下的：炮弹、石弹、重弩箭、喷出去的火、砸下来的拍竿 */
+interface Salvo { at: number; to: number; side: NavalSide; hits: number; dmg: number; x: number; y: number; by: 'cannon' | 'trebuchet' | 'greekfire' | Exclude<FleetWeapon, 'musket' | 'pot'> }
 interface Near { d: number; ta: number; tb: number; ax: number; ay: number; bx: number; by: number }
 
 export class FleetSim extends NavalBattleSim {
@@ -123,6 +145,11 @@ export class FleetSim extends NavalBattleSim {
         if (stage.wind !== undefined) { this.windLocked = true; this.windAng = stage.wind; this.windStrength = .9; }
         if (stage.storm) { this.windLocked = true; this.windAng = stage.storm.wind; this.windStrength = .3; this.setWeather(null, 0); }
         for (const side of ['attacker', 'defender'] as const) this.lineUp(side);
+        if (setup.meleeEncounter) {
+            // 临场混编的船长宽悬殊，开画前用原有碰撞解开重叠。船都静止，不推进时间或交战。
+            for (let i = 0; i < 16; i++) this.contacts(.25);
+            for (const s of this.ships) { const h = this.hullOf(s); h.hx = s.x; h.hy = s.y; h.spin = 0; }
+        }
         this.buildBarriers();
         for (const side of ['attacker', 'defender'] as const) { this.captureFormOffsets(side); this.assignRepShip(side); }
     }
@@ -171,7 +198,7 @@ export class FleetSim extends NavalBattleSim {
     }
 
     private launch(side: NavalSide, role: NavalRole, x: number, y: number, type: string, heading: number, hp: number): NavalShip {
-        const f = this.fleets[side], spec = specOf(type), reach = Math.max(0, ...(spec.oars ?? []).map((o) => o.len)) * M, id = this.ships.length, crew = role === 'flag' ? 140 : 100;
+        const f = this.fleets[side], fleet = FLEETS[this.setup.legions[side]], spec = fitted(specOf(type), fleet?.age), gear = enginesOf(spec), reach = Math.max(0, ...(spec.oars ?? []).map((o) => o.len)) * M, id = this.ships.length, crew = role === 'flag' ? 140 : 100;
         const ship: NavalShip = {
             id, side, origSide: side, role, shipKey: type, factionId: f.factionId, x, y, heading, speed: 0, speedMul: 1, mass: spec.L * spec.B, radius: spec.L * M * .32,
             hp, maxHp: hp, crew, maxCrew: crew, weapons: ['ram', 'arrow'], cooldowns: {}, targetId: null, state: 'alive', sinkAt: 0, burnT: 0, boardingWith: null, boardCd: 6 + this.rng() * 6, ramCd: 0,
@@ -183,7 +210,8 @@ export class FleetSim extends NavalBattleSim {
             type, legion: this.setup.legions[side], fleetRole: role as FleetRole, L: spec.L * M, B: spec.B * M, reach, mass: spec.L * spec.B, ram: spec.w.includes('ram'),
             hx: x, hy: y, rot0: heading, second: false, entered: Math.abs(x - CX) < CX - 60, recoil: 0, stun: 0, quit: false, passed: -1, passedAt: -99, thinkAt: this.rng() * .5, loiter: 0,
             vx: 0, vy: 0, spin: 0, brokeL: 0, brokeR: 0, char: 0, hits: 0, leak: 0, holeX: 0, holeSide: 0, holeR: 0, roll: 0, list: 0, settle: 0, phase: this.rng() * 6, beat: 0, shearAt: -9, volleyAt: this.rng() * 2,
-            tie: false, moor: false, links: [], wave: 0, goal: null, weighAt: -1, adrift: false, sideGuns: battery(spec, 'guns'), bowGuns: battery(spec, 'bowguns'), loadAt: [this.rng() * 5, this.rng() * 5, this.rng() * 3], brand: false, cable: false, hacked: 0, raft: type === 'strawraft', blaze: 0, luck: 0, tame: false,
+            tie: false, moor: false, links: [], wave: 0, goal: null, weighAt: -1, adrift: false, sideGuns: gear.side, bowGuns: gear.bow, loadAt: [this.rng() * 5, this.rng() * 5, this.rng() * 3],
+            arms: armsOf(type, fleet), engines: gear, armAt: this.rng() * .3, ready: { jav: this.rng() * 2, pot: this.rng() * 5, bolt: this.rng() * 5, stone: this.rng() * 7, flame: 0, pole: 0 }, brand: false, cable: false, hacked: 0, raft: type === 'strawraft', blaze: 0, luck: 0, tame: false,
         });
         return ship;
     }
@@ -218,7 +246,7 @@ export class FleetSim extends NavalBattleSim {
     /** 离得近的几条己船一起往那条船上放箭 */
     private shower(t: NavalShip, side: NavalSide, fire: boolean, k: number): void {
         const own = this.ships.filter((s) => s.side === side && s.state === 'alive').sort((a, b) => Math.hypot(a.x - t.x, a.y - t.y) - Math.hypot(b.x - t.x, b.y - t.y)).slice(0, 2 + k);
-        for (const s of own) for (let i = 0; i < k; i++) this.fxq.push({ k: 'volley', from: s.id, to: t.id, ax: s.x, ay: s.y, bx: t.x, by: t.y, n: 12, dur: 1.1 + i * .55 + Math.min(.6, Math.hypot(t.x - s.x, t.y - s.y) / 900), fire });
+        for (const s of own) for (let i = 0; i < k; i++) this.fxq.push({ k: 'volley', from: s.id, to: t.id, ax: s.x, ay: s.y, bx: t.x, by: t.y, n: 16, dur: 1.1 + i * .55 + Math.min(.6, Math.hypot(t.x - s.x, t.y - s.y) / 900), arm: fire ? 'fire' : 'arrow' });
     }
     private stepScorch(dt: number): void {
         for (const q of this.scorch) {
@@ -253,7 +281,7 @@ export class FleetSim extends NavalBattleSim {
             if (s.boardingWith !== null && (this.orderOf(s, h).do === 'back' || this.orderOf(s, h).do === 'post') && this.rng() < dt * .4) this.breakBoarding(s);
             if (s.boardingWith !== null) { this.updateBoarding(s, dt); this.wrench(s, h, dt); }
             else this.sail(s, h, dt);
-            if (s.state === 'alive' && !h.brand) { this.volley(s, h, windward); this.cannonade(s, h); }
+            if (s.state === 'alive' && !h.brand) { this.volley(s, h, windward); this.cannonade(s, h); this.handArms(s, h); }
         }
         if (this.stage.tide) this.flow(dt, this.stage.tide);
         if (this.barriers.length) this.stepBarriers(dt);
@@ -435,17 +463,84 @@ export class FleetSim extends NavalBattleSim {
     private salvo(from: number, side: NavalSide, x: number, y: number, ang: number, bow: boolean, n: number, t: NavalShip, hp: number, force: number): void {
         const d = Math.hypot(t.x - x, t.y - y), dur = .2 + d / 1100, p = .82 * (1 - d / 1300) * this.wx.acc, rake = Math.abs(Math.cos(Math.atan2(t.y - y, t.x - x) - t.heading)) > .8 ? 1.5 : 1; let hits = 0; for (let i = 0; i < n; i++) if (this.rng() < p) hits++;
         const bx = t.x + Math.cos(t.heading) * t.speed * dur, by = t.y + Math.sin(t.heading) * t.speed * dur;
-        this.salvos.push({ at: this.time + dur + .35, to: t.id, side, hits, dmg: Math.sqrt(hp * t.maxHp) * GUN * hits * rake * force * (bow ? 1.6 : 1), x: bx, y: by });
+        this.salvos.push({ at: this.time + dur + .35, to: t.id, side, hits, dmg: Math.sqrt(hp * t.maxHp) * GUN * hits * thin(n) * rake * force * (bow ? 1.6 : 1), x: bx, y: by, by: 'cannon' });
         this.fxq.push({ k: 'gun', from, ax: x, ay: y, ang, bow, bx, by, to: t.id, n, hits, dur }); this.events.push({ type: 'fire', weapon: 'cannon', side, x, y, shipId: from, tx: bx, ty: by, dur });
     }
     private stepSalvos(): void {
         if (!this.salvos.length) return;
         for (const q of this.salvos) {
-            if (this.time < q.at) continue; const t = this.ships[q.to], h = this.hulls[q.to]; this.events.push({ type: 'impact', weapon: 'cannon', hit: q.hits > 0, x: q.x, y: q.y }); if (!q.hits || t.state !== 'alive') continue;
-            this.hot = true; h.hits = Math.min(1, h.hits + .07 * q.hits); h.leak = Math.min(.03, h.leak + .0007 * q.hits); if (h.reach > 0 && this.rng() < .5) { if (this.rng() < .5) h.brokeL = Math.min(.9, h.brokeL + .02 * q.hits); else h.brokeR = Math.min(.9, h.brokeR + .02 * q.hits); }
+            if (this.time < q.at) continue; const t = this.ships[q.to], h = this.hulls[q.to]; this.events.push({ type: 'impact', weapon: q.by, hit: q.hits > 0, x: q.x, y: q.y }); if (!q.hits || t.state !== 'alive') continue;
+            if (q.by === 'bolt') { h.hits = Math.min(1, h.hits + .03); this.hurt(t, q.dmg, 1.6 * GRIND * 2, q.side); continue; }
+            if (q.by === 'greekfire') { this.hot = true; this.hurt(t, q.dmg, 5, q.side); if (this.rng() < .55) this.kindle(t, .30); continue; }
+            if (q.by === 'pole') { this.hot = true; h.leak = Math.min(.05, h.leak + .012); h.list = cl(h.list + (this.rng() - .5) * .16, -.3, .3); h.spin += (this.rng() - .5) * .12; this.breach(h, 1.4); this.hurt(t, q.dmg, 9, q.side); continue; }
+            if (q.by === 'trebuchet') { h.leak = Math.min(.03, h.leak + .003 * q.hits); this.breach(h, .9); this.hurt(t, q.dmg, q.hits * 1.6, q.side); continue; }
+            this.hot = true; if (q.hits > 1) this.breach(h, .5 + .08 * q.hits); h.leak = Math.min(.03, h.leak + .0007 * q.hits); if (h.reach > 0 && this.rng() < .5) { if (this.rng() < .5) h.brokeL = Math.min(.9, h.brokeL + .02 * q.hits); else h.brokeR = Math.min(.9, h.brokeR + .02 * q.hits); }
             this.hurt(t, q.dmg, q.hits * 1.3, q.side); if (t.state === 'alive' && this.rng() < q.hits * .012) this.kindle(t, .10);
         }
         this.salvos = this.salvos.filter((q) => this.time < q.at);
+    }
+    /** 船身上砸出、打出个窟窿：已经有更大的就不改 */
+    private breach(h: Hull, r: number): void { if (h.holeR >= r) return; h.holeR = r; h.holeX = (this.rng() - .5) * h.L / M * .6; h.holeSide = this.rng() < .5 ? -1 : 1; }
+
+    // ───────────── 重弩、投石、标枪、火罐、喷火管、拍竿 ─────────────
+    /** 船上除了弓箭、火炮以外的家伙：远的重弩、投石，近了掷标枪、扔火罐、喷火，贴上了拍竿砸 */
+    private handArms(s: NavalShip, h: Hull): void {
+        if (this.time < h.armAt) return; h.armAt = this.time + .2;
+        const own = this.stage[s.side]; if (this.time < (own.screen ?? 0) || this.isPanicked(s) || this.struck(s) || h.blaze > .6 || s.crew < s.maxCrew * .12) return;
+        const a = h.arms, e = h.engines, w = h.ready, rush = this.skillFrenzyTimer[s.side] > 0 ? FRENZY_ATKSPD : 1, now = this.time, wait = (sec: number) => now + sec * (.8 + this.rng() * .5) / rush;
+        // 远：重弩、投石轮着放，几架就放得几倍勤
+        if (e.bolts.length && now >= w.bolt) { const t = this.farther(s, 24, BOLT * this.wx.range); w.bolt = t ? wait(8 / e.bolts.length) : now + .6; if (t) this.engine(s, t, 'bolt', e.bolts[Math.floor(this.rng() * e.bolts.length)]); }
+        if (e.stones.length && now >= w.stone) { const t = this.farther(s, STONE[0], STONE[1] * this.wx.range); w.stone = t ? wait(10 / e.stones.length) : now + .6; if (t) this.engine(s, t, 'stone', e.stones[Math.floor(this.rng() * e.stones.length)]); }
+        if (!a.jav && !a.pot && !e.flame && !e.pole) return;
+        // 近：找船身挨得最近的那条
+        let t: NavalShip | null = null, gap = HURL, ax = 0, ay = 0, bx = 0, by = 0;
+        for (const o of this.ships) {
+            if (o.side === s.side || o.state !== 'alive' || this.struck(o)) continue; const q = this.hulls[o.id]; if (Math.abs(o.x - s.x) + Math.abs(o.y - s.y) > (h.L + q.L) * .75 + HURL * 1.5) continue;
+            const n = this.closest(s, h, o, q), g = n.d - (h.B + q.B) * .5; if (g < gap) { gap = g; t = o; ax = n.ax; ay = n.ay; bx = n.bx; by = n.by; }
+        }
+        if (!t) return; const q = this.hulls[t.id], unit = Math.sqrt(s.maxHp * t.maxHp), f = this.force(s), grip = s.boardingWith === t.id, near = Math.max(0, gap);
+        if (a.jav && now >= w.jav) {
+            w.jav = wait(grip ? 3.4 : 2.6); const n = a.jav, dur = .45 + near / 120, arm: FleetShot = this.rng() < a.rock ? 'rock' : 'javelin';
+            this.projectiles.push({ kind: 'javelin', side: s.side, x0: ax, y0: ay, x1: bx, y1: by, t: 0, dur, arc: .2, targetId: t.id, hit: this.rng() < .82, damage: unit * .0012 * n * f / COMBAT_PACE, crewDamage: .16 * n / COMBAT_PACE, splash: 0, ignite: false });
+            this.fxq.push({ k: 'volley', arm, from: s.id, to: t.id, ax, ay, bx, by, n: n + Math.floor(this.rng() * 3), dur });
+        }
+        if (a.pot && gap < POT && !grip && now >= w.pot) {
+            w.pot = wait(8 / Math.sqrt(a.pot)); const dur = .6 + near / 110, hit = this.rng() < .7;
+            this.projectiles.push({ kind: 'pot', side: s.side, x0: ax, y0: ay, x1: bx, y1: by, t: 0, dur, arc: .3, targetId: t.id, hit, damage: unit * .010 * f / COMBAT_PACE, crewDamage: 1.1 / COMBAT_PACE, splash: 0, ignite: this.rng() < .10 });
+            this.fxq.push({ k: 'volley', arm: 'pot', from: s.id, to: t.id, ax, ay, bx, by, n: a.pot, hits: hit ? a.pot : 0, dur });
+        }
+        // 喷火管在船首，得把船头对过去
+        if (e.flame && !grip && now >= w.flame) {
+            const nx = s.x + Math.cos(s.heading) * h.L * .45, ny = s.y + Math.sin(s.heading) * h.L * .45, d = Math.hypot(bx - nx, by - ny);
+            if (d < FLAME + q.B * .5 && Math.abs(angDiff(Math.atan2(by - ny, bx - nx), s.heading)) < 1) {
+                w.flame = wait(15); this.fxq.push({ k: 'flame', from: s.id, to: t.id, dur: 2.2 }); this.events.push({ type: 'fire', weapon: 'greekfire', side: s.side, x: nx, y: ny, shipId: s.id, tx: bx, ty: by, dur: 1 });
+                this.salvos.push({ at: now + 1, to: t.id, side: s.side, hits: 1, dmg: unit * FLAME_HIT * f, x: bx, y: by, by: 'greekfire' });
+            }
+        }
+        // 拍竿砸得动差不多大和更小的
+        if (e.pole && gap < POLE && q.mass < h.mass * 1.5 && now >= w.pole) {
+            w.pole = wait(18 / e.pole); this.fxq.push({ k: 'pole', from: s.id, to: t.id, x: bx, y: by });
+            this.salvos.push({ at: now + .55, to: t.id, side: s.side, hits: 1, dmg: unit * POLE_HIT * f * Math.min(1.6, h.mass / q.mass), x: bx, y: by, by: 'pole' });
+        }
+    }
+    /** 重弩、投石挑的靶子：先打正盯着的那条，再挑近的；跟自己人钩在一起的不打 */
+    private farther(s: NavalShip, min: number, max: number): NavalShip | null {
+        const ok = (o: NavalShip): boolean => o.side !== s.side && o.state === 'alive' && o.boardingWith === null && !this.struck(o) && this.hulls[o.id].blaze < .6, cur = this.getShip(s.targetId);
+        if (cur && ok(cur)) { const d = Math.hypot(cur.x - s.x, cur.y - s.y); if (d > min && d < max) return cur; }
+        let best: NavalShip | null = null, bd = max; for (const o of this.ships) { if (!ok(o)) continue; const d = Math.hypot(o.x - s.x, o.y - s.y); if (d > min && d < bd) { bd = d; best = o; } } return best;
+    }
+    /** 一架重弩、一架投石放一次：从架着它的地方出去 */
+    private engine(s: NavalShip, t: NavalShip, arm: 'bolt' | 'stone', at: readonly [number, number]): void {
+        const ax = s.x + Math.cos(s.heading) * at[0] * M, ay = s.y + Math.sin(s.heading) * at[0] * M, d = Math.hypot(t.x - ax, t.y - ay), bolt = arm === 'bolt', dur = bolt ? .35 + d / 420 : 1.1 + d / 330, hit = this.rng() < (bolt ? .8 * (1 - d / 1000) : .62 * (1 - d / 900)) * this.wx.acc;
+        const bx = t.x + Math.cos(t.heading) * t.speed * dur, by = t.y + Math.sin(t.heading) * t.speed * dur, hide = this.time < (this.stage[t.side].screen ?? 0) ? .2 : 1; s.lastFireAt = this.time;
+        this.salvos.push({ at: this.time + dur, to: t.id, side: s.side, hits: hit ? 1 : 0, dmg: Math.sqrt(s.maxHp * t.maxHp) * (bolt ? BOLT_HIT : STONE_HIT) * this.force(s) * hide, x: bx, y: by, by: bolt ? 'bolt' : 'trebuchet' });
+        this.fxq.push({ k: 'volley', arm, from: s.id, to: t.id, ax, ay, bx, by, n: 1, hits: hit ? 1 : 0, z: at[1], dur }); this.events.push({ type: 'fire', weapon: bolt ? 'bolt' : 'trebuchet', side: s.side, x: ax, y: ay, shipId: s.id, tx: bx, ty: by, dur });
+    }
+    /** 岸上的回回巨炮：配重抛石机，不冒火不冒烟，石弹走高弧 */
+    private shoreStones(side: NavalSide, x: number, y: number, n: number, t: NavalShip, force: number): void {
+        const d = Math.hypot(t.x - x, t.y - y), dur = 1.4 + d / 330, p = .7 * (1 - d / 1500) * this.wx.acc, bx = t.x + Math.cos(t.heading) * t.speed * dur, by = t.y + Math.sin(t.heading) * t.speed * dur; let hits = 0; for (let i = 0; i < n; i++) if (this.rng() < p) hits++;
+        this.salvos.push({ at: this.time + dur, to: t.id, side, hits, dmg: t.maxHp * SHORE_STONE * hits * force, x: bx, y: by, by: 'trebuchet' });
+        this.fxq.push({ k: 'volley', arm: 'stone', from: -1, to: t.id, ax: x, ay: y, bx, by, n, hits, z: 9, dur }); this.events.push({ type: 'fire', weapon: 'trebuchet', side, x, y, shipId: -1, tx: bx, ty: by, dur });
     }
     /** 岸上火力：炮台、回回巨炮、岸上投火；守的一方垮了就哑了 */
     private stepForts(): void {
@@ -455,13 +550,14 @@ export class FleetSim extends NavalBattleSim {
             if (!t) { this.fortAt[i] = this.time + 1; return; }
             if (f.kind === 'fire') {
                 this.fortAt[i] = this.time + 4.5 + this.rng() * 3; const d = Math.hypot(t.x - x, t.y - y), dur = .65 + d / 210;
-                this.fxq.push({ k: 'volley', from: -1, to: t.id, ax: x, ay: y, bx: t.x, by: t.y, n: f.n * 3, dur, fire: true });
+                this.fxq.push({ k: 'volley', from: -1, to: t.id, ax: x, ay: y, bx: t.x, by: t.y, n: f.n * 3, dur, arm: 'fire' });
                 this.hurt(t, t.maxHp * .018 * f.n * GRIND * this.mult[f.side].dmg, f.n * 1.2, f.side);
                 if (this.rng() < .32) this.kindle(t, .14);
                 return;
             }
             this.fortAt[i] = this.time + (f.kind === 'trebuchet' ? 9 : 11) + this.rng() * 5;
-            this.salvo(-1, f.side, x, y, Math.atan2(t.y - y, t.x - x), false, f.n, t, t.maxHp, GRIND * (f.kind === 'trebuchet' ? 1.55 : 1) * this.mult[f.side].dmg);
+            if (f.kind === 'trebuchet') this.shoreStones(f.side, x, y, f.n, t, GRIND * 1.7 * this.mult[f.side].dmg);
+            else this.salvo(-1, f.side, x, y, Math.atan2(t.y - y, t.x - x), false, f.n, t, t.maxHp, GRIND * this.mult[f.side].dmg);
         });
     }
 
@@ -492,7 +588,7 @@ export class FleetSim extends NavalBattleSim {
                 seg.volleyAt = this.time + 3.2 + this.rng() * 2.5;
                 let t: NavalShip | null = null, bd = 240;
                 for (const o of this.ships) { if (o.side === seg.side || o.state !== 'alive') continue; const d = Math.hypot(o.x - seg.x, o.y - seg.y); if (d < bd) { bd = d; t = o; } }
-                if (t) { this.fxq.push({ k: 'volley', from: -1, to: t.id, ax: seg.x, ay: seg.y, bx: t.x, by: t.y, n: 5, dur: .65, fire: false }); this.hurt(t, t.maxHp * .012 * GRIND, 1.5, seg.side); }
+                if (t) { this.fxq.push({ k: 'volley', from: -1, to: t.id, ax: seg.x, ay: seg.y, bx: t.x, by: t.y, n: 8, dur: .65, arm: 'arrow' }); this.hurt(t, t.maxHp * .012 * GRIND, 1.5, seg.side); }
             }
             for (const s of this.ships) {
                 if (s.state !== 'alive' || s.side === seg.side) continue;
@@ -595,8 +691,9 @@ export class FleetSim extends NavalBattleSim {
     private inside(s: NavalShip): boolean { return this.linkedOn(s).every(Boolean); }
     /** 落了旗、不再打的 */
     public struck(s: NavalShip): boolean { return s.routing && (this.hulls[s.id].tie || this.hulls[s.id].adrift); }
-    /** 连着的船：人从邻船跑过来补；旁边烧起来了，边上的砍断大索躲开 */
+    /** 连着的船：倒戈的当场砍索；人从邻船跑过来补；旁边烧起来了，边上的砍断大索躲开 */
     private bind(s: NavalShip, h: Hull, dt: number): void {
+        if (s.side !== s.origSide) { this.cast(s, h); return; }
         let hot = 0;
         for (const id of h.links) {
             const o = this.ships[id], q = this.hulls[id]; if (o.state !== 'alive') continue; hot = Math.max(hot, q.blaze); if (o.side !== s.side || !q.tie || h.blaze > .3) continue;
@@ -703,11 +800,11 @@ export class FleetSim extends NavalBattleSim {
         for (const [s, h, sx, sy] of [[a, p, nx, ny], [b, q, -nx, -ny]] as const) { const k = .05 + .13 * this.rng(); if (-sx * Math.sin(s.heading) + sy * Math.cos(s.heading) > 0) h.brokeR = Math.min(.9, h.brokeR + k); else h.brokeL = Math.min(.9, h.brokeL + k); this.hurt(s, s.maxHp * .035 * WEAR, 1, null); s.speed *= .6; }
     }
 
-    /** 甲板上的人放箭：一次一排，落点散在对方船身上下 */
+    /** 甲板上的人放箭、放火枪：一次一排，落点散在对方船身上下。画出来的支数比算伤害的多，只管看着密 */
     private volley(s: NavalShip, h: Hull, windward: NavalSide | null): void {
         if (this.time < h.volleyAt || this.isPanicked(s) || s.crew < s.maxCrew * .1) return;
         const own = this.stage[s.side]; if (this.time < (own.screen ?? 0) || this.struck(s)) { h.volleyAt = this.time + .5 + this.rng(); return; }
-        const range = 300 * this.wx.range * (windward === s.side ? 1.1 : 1), t0 = this.getShip(s.targetId); let t: NavalShip | null = null, bd = range;
+        const range = SHOT * this.wx.range * (windward === s.side ? 1.1 : 1), t0 = this.getShip(s.targetId); let t: NavalShip | null = null, bd = range;
         if (t0 && t0.state === 'alive' && t0.side !== s.side && Math.hypot(t0.x - s.x, t0.y - s.y) < range) t = t0;
         else for (const o of this.ships) { if (o.side === s.side || o.state !== 'alive' || this.struck(o)) continue; const d = Math.hypot(o.x - s.x, o.y - s.y); if (d < bd) { bd = d; t = o; } }
         if (!t) { h.volleyAt = this.time + .5; return; }
@@ -715,8 +812,9 @@ export class FleetSim extends NavalBattleSim {
         h.volleyAt = this.time + (1.8 + this.rng() * 1.6) / frenzy; s.lastFireAt = this.time;
         const hit = this.rng() < .86 * (1 - d / 760) * this.wx.acc, hide = this.time < (this.stage[t.side].screen ?? 0) ? .2 : 1, dmg = Math.sqrt(s.maxHp * t.maxHp) * .0014 * n * this.force(s) / COMBAT_PACE * hide, fire = !!own.fire && this.time >= own.fire.from && this.rng() < own.fire.share;
         this.projectiles.push({ kind: 'arrow', side: s.side, x0: s.x, y0: s.y, x1: bx, y1: by, t: 0, dur, arc: .2, targetId: t.id, hit, damage: dmg, crewDamage: .24 * n / COMBAT_PACE * hide, splash: 0, ignite: fire && this.rng() < .30 });
-        this.fxq.push({ k: 'volley', from: s.id, to: t.id, ax: s.x, ay: s.y, bx, by, n: n + Math.floor(this.rng() * 3), dur: own.muskets && !fire ? dur * .45 : dur, fire, shot: own.muskets && !fire });
-        if (hit) this.hulls[t.id].hits = Math.min(1, this.hulls[t.id].hits + .02 * n / 4); this.events.push({ type: 'fire', weapon: 'arrow', side: s.side, x: s.x, y: s.y, shipId: s.id, tx: bx, ty: by, dur });
+        const ball = !fire && this.rng() < (own.muskets ?? h.arms.gun);
+        this.fxq.push({ k: 'volley', arm: fire ? 'fire' : ball ? 'ball' : 'arrow', from: s.id, to: t.id, ax: s.x, ay: s.y, bx, by, n: (ball ? n + 2 : Math.round(n * 1.8)) + Math.floor(this.rng() * 4), dur: ball ? dur * .3 : dur });
+        if (hit && !ball) this.hulls[t.id].hits = Math.min(1, this.hulls[t.id].hits + .02 * n / 4); this.events.push({ type: 'fire', weapon: ball ? 'musket' : 'arrow', side: s.side, x: s.x, y: s.y, shipId: s.id, tx: bx, ty: by, dur });
     }
 
     /** 跳帮：两船钩在一起，人对人拼到一边没了人 */
@@ -737,8 +835,10 @@ export class FleetSim extends NavalBattleSim {
     // ───────────── 士气与收场 ─────────────
     protected override sink(s: NavalShip): void {
         if (s.state !== 'alive') return; const h = this.hulls[s.id], flag = s.role === 'flag'; s.hp = 0; s.state = 'sinking'; s.sinkAt = this.time; this.breakBoarding(s);
-        if (Math.abs(h.list) < .08) h.list = (this.rng() < .5 ? -1 : 1) * (.1 + this.rng() * .08); this.fxq.push({ k: 'sink', id: s.id });
-        this.events.push({ type: 'sink', side: s.side, x: s.x, y: s.y, shipId: s.id, isFlag: flag, explode: false }); if (flag) this.flagDown[s.origSide] = true;
+        if (Math.abs(h.list) < .08) h.list = (this.rng() < .5 ? -1 : 1) * (.1 + this.rng() * .08); 
+        // 火烧到火药舱：带舷侧炮的船着着火沉下去，多半是炸的
+        const boom = h.sideGuns >= 4 && h.blaze > .35; this.fxq.push({ k: 'sink', id: s.id, boom });
+        this.events.push({ type: 'sink', side: s.side, x: s.x, y: s.y, shipId: s.id, isFlag: flag, explode: boom }); if (flag) this.flagDown[s.origSide] = true;
     }
     /** 旗舰没了不再当场全溃，只是士气大跌；撑不住了才整队逃 */
     protected override startRout(side: NavalSide, reason: 'flag' | 'losses'): void { if (reason === 'flag') { this.flagDown[side] = true; return; } super.startRout(side, reason); this.strike(side); }

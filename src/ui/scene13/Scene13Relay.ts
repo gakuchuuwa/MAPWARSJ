@@ -1,0 +1,77 @@
+/** 出兵口分兵：一员武将整场只有一支主将队，其余的兵归九队；乱斗里几员武将平均分 */
+import type { WarSpawn } from './Scene13Types';
+
+/** 一批最多装几个满编（一万兵）：不超过就一次出完，也按它决定后面几员跟不跟着一起上 */
+export const BATCH_FULL = 1.25;
+
+/** 这些出兵口里还有多少人口没出 */
+export function poolPop(ports: readonly WarSpawn[]): number {
+    return ports.reduce((n, p) => n + Math.max(0, p.pool) * Math.max(1, p.pop), 0);
+}
+
+/** 按单波容量（1 万）与合零头上限（1.25 万），算全军一共分几批出兵 */
+export function waveCountOf(totalPop: number, sideCap: number): number {
+    if (totalPop <= 0 || sideCap <= 0) return 1;
+    const full = sideCap * BATCH_FULL;
+    return totalPop <= full ? 1 : 1 + Math.ceil((totalPop - full) / sideCap);
+}
+
+/**
+ * 先算好兵力一共 W 批，再把 G 员武将均匀安排到各批（返回每员的 0-based 批次号）：
+ * 🔴 [2026-12-28 主人令「武将上场，要有保底，要留一个武将，安排在最后一波上」
+ *    「最好是先算好兵力一共是几批，然后看有几个武将，平均分批上阵」「优先保底坐镇，然后头阵，中间」]
+ *   · G = 1：优先保底坐镇 → 放最后一批（W - 1）
+ *   · W = 1：全军只有 1 批 → 全在该批上阵
+ *   · 2 ≤ G ≤ W：头阵在第 0 批、保底在最后一批（W - 1）、中间诸将均匀分布
+ *   · G > W：按批均摊，确保第 0 批有头阵、最后一批有保底
+ */
+export function planGeneralWaves(generalCount: number, waveCount: number): number[] {
+    if (generalCount <= 0) return [];
+    const W = Math.max(1, waveCount);
+    if (generalCount === 1) return [W - 1];
+    if (W === 1) return Array(generalCount).fill(0);
+    if (generalCount <= W) {
+        return Array.from({ length: generalCount }, (_, i) =>
+            i === 0 ? 0 : i === generalCount - 1 ? W - 1 : Math.round((i * (W - 1)) / (generalCount - 1)),
+        );
+    }
+    return Array.from({ length: generalCount }, (_, i) => Math.min(W - 1, Math.floor((i * W) / generalCount)));
+}
+
+/**
+ * 把各批（连同 extra）没出的兵合起来分给每一批；一批之内各口平摊，但主将队最多装 squad 人口，也就是只够上阵一次。
+ * 若传了 waveCap（单波满编 1000 模 = 1 万兵）且有多员武将，先算全军共几批、按 planGeneralWaves 定每员上阵批次，
+ * 再按各员覆盖的批数比例分兵（确保最后一位保底将刚好带 1 批兵留到最后一波出场）。
+ * 人口守恒：零头先给主将队（主将队没人，武将就上不了阵），各批之间最多差一个大块头兵种的零头。
+ */
+export function sharePool(waves: readonly (readonly WarSpawn[])[], squad: number, extra: readonly WarSpawn[] = [], waveCap = 0): void {
+    let total = poolPop(extra) + waves.reduce((n, w) => n + poolPop(w), 0);
+    for (const p of [...extra, ...waves.flat()]) p.pool = 0;
+    const n = waves.length;
+    if (!n) return;
+    let weights: number[] | null = null;
+    if (waveCap > 0 && n > 1) {
+        const W = waveCountOf(total, waveCap);
+        if (n < W) {
+            const sched = planGeneralWaves(n, W);
+            weights = sched.map((w, i) => Math.max(1, (i === n - 1 ? W : sched[i + 1]) - w));
+        }
+    }
+    let remWeight = weights ? weights.reduce((a, b) => a + b, 0) : n;
+    waves.forEach((ports, i) => {
+        const w = weights ? weights[i] : 1;
+        const share = remWeight <= w ? total : Math.ceil((total * w) / remWeight);
+        const even = share / ports.length;
+        const leads = ports.filter(p => p.commander).length, own = Math.min(even, squad);
+        const per = (share - own * leads) / (ports.length - leads);
+        let left = share;
+        for (const p of ports) { p.pool = Math.floor((p.commander ? own : per) / p.pop); left -= p.pool * p.pop; }
+        const order = [...ports].sort((a, b) => Number(!!b.commander) - Number(!!a.commander));
+        for (let moved = true; moved;) {
+            moved = false;
+            for (const p of order) if (left >= p.pop && !(p.commander && (p.pool + 1) * p.pop > squad)) { p.pool++; left -= p.pop; moved = true; }
+        }
+        total -= share - left;
+        remWeight -= w;
+    });
+}

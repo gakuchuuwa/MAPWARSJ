@@ -4,6 +4,17 @@ import { CITIES_V2 } from '../src/data/cities_v2';
 import { CITY_WONDER, CITY_WONDER_EXTRA } from '../src/data/CityWonders';
 import { FACTION_CASTLE, REGION_CASTLE, resolveCastleAsset } from '../src/config/deCastleAssets';
 import { resolveCityDeBuildingStyle } from '../src/systems/cityDeStyle';
+import { CITY_FOUNDED_YEAR } from '../src/data/cityFoundedYears';
+import { applySiegeModBuildings, resolveSiegeCastle, resolveSiegeModPrefix, SIEGE_CITY_SEG } from '../src/systems/siegeCityPlans';
+
+// 城池布局会带进地图库，离线给它一个空页面
+const node = (): any => ({ style: {}, appendChild() {}, setAttribute() {}, getContext: () => null, addEventListener() {} });
+Object.assign(globalThis, {
+    window: globalThis, screen: {}, devicePixelRatio: 1, addEventListener() {}, requestAnimationFrame: () => 0,
+    document: { ...node(), createElement: node, createElementNS: node, documentElement: node(), body: node(), head: node() },
+});
+const { siegeMediumPlan } = await import('../src/systems/siegeMediumPlans');
+const { siegeBigPlan } = await import('../src/systems/siegeBigPlans');
 
 const DIR = 'public/SUCAI_BUILDING';
 const USER_MADE = new Set([
@@ -44,7 +55,15 @@ for (const extras of Object.values(CITY_WONDER_EXTRA)) {
 //    **明明已按势力挂好**的城堡全被判「不可达」。改：所有城、按游戏同一签名算。
 for (const city of CITIES_V2) {
     const style = resolveCityDeBuildingStyle(city.id, String(city.type), city.region, city.latitude, city.longitude);
-    reachable.add(resolveCastleAsset(style, city.factionId, city.region, city.id, (city as any).buildingStyle));
+    const own = (city as any).buildingStyle, castle = resolveCastleAsset(style, city.factionId, city.region, city.id, own);
+    reachable.add(castle);
+    // 真实显示入口三：攻城战大城、中城按年份换成古埃及、巴比伦、罗马的城堡，拿建城那年的真实布局来数
+    const year = CITY_FOUNDED_YEAR[city.id], kind = city.type;
+    if ((kind === 'big_city' || kind === 'medium_city') && resolveSiegeModPrefix(own, year)) {
+        const o = { style: own, rnd: () => 0.5, year, castle: resolveSiegeCastle(own, year, castle), cityId: city.id };
+        const plan = applySiegeModBuildings((kind === 'big_city' && siegeBigPlan(o)) || siegeMediumPlan(o, SIEGE_CITY_SEG[kind]), own, year);
+        for (const p of plan.main) reachable.add(p.b);
+    }
 }
 
 const used = allDeBase.filter((asset) => reachable.has(asset));

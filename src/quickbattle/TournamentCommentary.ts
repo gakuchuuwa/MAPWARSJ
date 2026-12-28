@@ -97,7 +97,7 @@ export interface TournamentLive {
 export interface ViewerSquad { who: string; kills: number; men: number }
 
 /** 口气：语速、音高随战况走（2026-12-23 收紧高潮音高至 +12Hz 内，防云健发尖，靠抑扬对比出评书张力） */
-const TONE = {
+export const TONE = {
     open: { rate: 0.98, pitchHz: 0 },
     story: { rate: 0.88, pitchHz: -3 },
     tease: { rate: 0.96, pitchHz: -1 },
@@ -146,7 +146,8 @@ export function cnYear(y: number): string {
 
 // ───────────────────────────── 史料 ─────────────────────────────
 
-interface Clash { year: number; name: string; a: string; b: string }
+/** 交战地点只给乱斗用（据点旁打过哪一仗） */
+export interface Clash { year: number; name: string; a: string; b: string; lat?: number; lng?: number }
 let clashTable: Clash[] | null = null;
 
 /** 历史上真交过手的两位（经典战表＋编年史主线），首次用到时建一次 */
@@ -154,7 +155,7 @@ export function clashes(): readonly Clash[] {
     if (clashTable) return clashTable;
     const seen = new Set<string>();
     const out: Clash[] = [];
-    const add = (year: number, name: string, a?: string, b?: string) => {
+    const add = (year: number, name: string, a?: string, b?: string, lat?: number, lng?: number) => {
         if (!a || !b || a === b) return;
         const na = realName(a), nb = realName(b);
         if (!na || !nb || [name, shortBattle(name)].some(w => TOURNAMENT_SKIP_CLASHES.has(`${w} ${na} ${nb}`) || TOURNAMENT_SKIP_CLASHES.has(`${w} ${nb} ${na}`))) return;
@@ -165,23 +166,23 @@ export function clashes(): readonly Clash[] {
         const key = [year, ...[a, b].sort()].join('|');
         if (seen.has(key)) return;
         seen.add(key);
-        out.push({ year, name: shortBattle(name), a, b });
+        out.push({ year, name: shortBattle(name), a, b, lat, lng });
     };
     for (const id of Object.keys(GENERAL_FIRST_BATTLES)) {
-        for (const b of getGeneralClassicBattles(id)) add(b.battleYear, b.battleName, id, b.enemyGeneralId);
+        for (const b of getGeneralClassicBattles(id)) add(b.battleYear, b.battleName, id, b.enemyGeneralId, b.targetLat, b.targetLng);
     }
-    for (const ev of CHRONICLE_MAINLINE) add(ev.year, ev.title, ev.battle?.generalId, ev.battle?.enemyGeneralId);
+    for (const ev of CHRONICLE_MAINLINE) add(ev.year, ev.title, ev.battle?.generalId, ev.battle?.enemyGeneralId, ev.battle?.targetLat, ev.battle?.targetLng);
     return clashTable = out;
 }
 
 /** 「黑山破突厥之战、金陵灭南唐之战」念出来拗口，只留地名：黑山之战、金陵之战 */
-const shortBattle = (name: string): string => name
+export const shortBattle = (name: string): string => name
     .replace(/^(?:马隆平凉州|忽必烈围攻)/, '')
     .replace(/^(秦灭[楚燕]).+战$/, '$1之战')
     .replace(/^(.{2,}?)(?:水陆|前秦|反击|攻克|五路|突围|祖逖)?(?:[灭破擒斩御阻讨定伐夹抗]|平(?!原))(?!之战|战役).+战$/, '$1之战');
 
 /** 有名有姓才念；「守将、弩手」这类占位名、「呼衍王二」这类编号名不算人名 */
-function realName(id: string): string | null {
+export function realName(id: string): string | null {
     const name = getRawGeneralByGeneralId(id)?.general.generalName;
     return name && !/[A-Za-z0-9]|(?:守将|统帅|守帅|督帅|统领|主将|武将|领主|盟主|首领|守丞|弩手|骑将|渠帅|豪帅|大豪|酋长|族长|头目|长老|长官|战酋|战帅|余党|讨捕军|(?<!十)二)$/.test(name) ? name : null;
 }
@@ -211,7 +212,7 @@ export function teamTales(t: Pick<CommentTeam, 'factionId' | 'generals'>): strin
 }
 
 /** 两人都有确切生卒、又碰不上面：早的那位去世多少年后，晚的那位才出生 */
-function lifeGap(x: CommentGeneral, y: CommentGeneral): { early: string; late: string; years: number } | null {
+export function lifeGap(x: CommentGeneral, y: CommentGeneral): { early: string; late: string; years: number } | null {
     const lx = GENERAL_LIFE_YEARS[x.id], ly = GENERAL_LIFE_YEARS[y.id];
     if (!lx || !ly || lx.kaoju || ly.kaoju) return null;
     const between = (death: number, birth: number) => birth - death - (death < 0 && birth > 0 ? 1 : 0);   // 没有公元零年
@@ -226,7 +227,7 @@ const ROUND_NAME: Record<number, string> = { 64: '六十四进三十二', 32: '�
 const NEXT_NAME: Record<number, string> = { 64: '三十二强', 32: '十六强', 16: '八强', 8: '四强', 4: '决赛' };
 
 /** 六计放出来画面上看得见的效果 */
-const SIX_EFFECT: Record<TacticalSixSet, readonly string[]> = {
+export const SIX_EFFECT: Record<TacticalSixSet, readonly string[]> = {
     gongzhan: ['全军气势大振', '攻势骤然如潮', '阵中士气大盛'],
     shengzhan: ['军阵愈发稳固', '守备严丝合缝', '阵脚立如磐石'],
     dizhan: ['伏兵骤然杀出', '奇兵斜刺里杀到', '冷不防伏兵四起'],
@@ -236,7 +237,7 @@ const SIX_EFFECT: Record<TacticalSixSet, readonly string[]> = {
 };
 
 /** 天气：开战时一句，战到中途再提一句 */
-const SKY: Record<WeatherKind, { open: readonly string[]; still: string }> = {
+export const SKY: Record<WeatherKind, { open: readonly string[]; still: string }> = {
     SNOW: { open: ['漫天大雪纷飞，两军顶风冒雪摆开阵势。', '彤云密布，大雪落满两军旌旗。'], still: '大雪未歇' },
     BLIZZARD: { open: ['朔风卷雪扑面而来，两军迎风接战。', '风雪大作，天地一色，偏要在此分个高下。'], still: '风雪未歇' },
     DRIZZLE_MIST: { open: ['细雨如烟，两军就在这迷蒙雨幕里动起手来。', '烟雨迷蒙，旌旗半湿，战鼓却已敲响。'], still: '细雨未歇' },
@@ -250,8 +251,8 @@ const SKY: Record<WeatherKind, { open: readonly string[]; still: string }> = {
 };
 
 /** 天气拖累的是谁：坐骑、弓弩、火器，或两军全体 */
-type SkyHit = 'horse' | 'bow' | 'gun' | 'all';
-const SKY_ARMS: Record<SkyHit, readonly LegionRowClass[]> = { horse: ['骑兵', '弓骑'], bow: ['弓手', '弩手'], gun: ['火器'], all: [] };
+export type SkyHit = 'horse' | 'bow' | 'gun' | 'all';
+export const SKY_ARMS: Record<SkyHit, readonly LegionRowClass[]> = { horse: ['骑兵', '弓骑'], bow: ['弓手', '弩手'], gun: ['火器'], all: [] };
 
 /**
  * 天气对战事的影响（2026-12-23 主人「把天气效果的影响添加到战争播报中，以民国时期小说风格笔法」）。
@@ -317,7 +318,7 @@ export const SKY_HIT: Record<WeatherKind, Partial<Record<SkyHit, readonly string
     },
 };
 
-const CORPS: Partial<Record<LegionRowClass, string>> = {
+export const CORPS: Partial<Record<LegionRowClass, string>> = {
     战象: '战象', 战车: '战车', 步兵: '步兵', 骑兵: '骑兵', 投掷: '投掷手', 弩手: '弩手', 弓手: '弓手', 弓骑: '弓骑兵', 火器: '火器手',
 };
 
@@ -328,13 +329,13 @@ type Mood = 'even' | 'behind' | 'ahead' | 'breached';
 const listNames = (names: readonly string[]): string => names.map(n => n.length === 1 ? `${n}军` : n).join('、');
 
 /** 观众点名：同一人发几队只念一遍，人多了只点头两个 */
-const callNames = (all: readonly string[]): string => {
+export const callNames = (all: readonly string[]): string => {
     const names = [...new Set(all)];
     return names.length > 2 ? `${names[0]}、${names[1]}等${cnInt(names.length)}位` : names.join('、');
 };
 
 // 观众的兵，每队五百人（VIEWER_TROOPS）
-const SQUAD_OUT: readonly ((who: string, n: string, own: string, general: string) => string)[] = [
+export const SQUAD_OUT: readonly ((who: string, n: string, own: string, general: string) => string)[] = [
     (who, n, own, g) => `好个义气！${who}领兵${n}队，随${g}助阵${own}！`,
     (who, n, own, g) => `${own}阵中又添援手，正是${who}所领${n}队人马，与${g}同战！`,
     (who, n, own, g) => `${g}麾下忽添生力军，却是${who}率${n}队赶到，同助${own}！`,
@@ -361,7 +362,7 @@ const SQUAD_TURN: typeof SQUAD_OUT = [
     (who, n, own, g) => `变数来了！${who}领${n}队人马，直扑战团，来助${own}${g}！`,
     (who, n, own, g) => `都说底牌已尽，偏有${who}领${n}队来援，${own}${g}军心大振！`,
 ];
-const SQUAD_KILL_500: readonly ((who: string, own: string) => string)[] = [
+export const SQUAD_KILL_500: readonly ((who: string, own: string) => string)[] = [
     who => `好样的！${who}这一队，斩敌已过五百，一人换一人，不曾亏本！`,
     (who, own) => `${who}所部斩敌过五百，${own}阵前立下一功！`,
     who => `莫小看台下来客，${who}一队，斩敌已有五百余！`,
@@ -369,7 +370,7 @@ const SQUAD_KILL_500: readonly ((who: string, own: string) => string)[] = [
     who => `${who}这一支奇兵果然骁勇，阵前斩敌已逾五百！`,
     (who, own) => `${own}得此悍卒，${who}一队鏖战至今，斩敌过五百！`,
 ];
-const SQUAD_KILL_1000: readonly ((who: string, own: string) => string)[] = [
+export const SQUAD_KILL_1000: readonly ((who: string, own: string) => string)[] = [
     who => `了不得！${who}一队斩敌过千，五百之众，当千人之用！`,
     (who, own) => `${who}所部愈战愈勇，斩敌已逾千人，${own}上下无不称快！`,
     who => `好个骁勇之士！${who}一队竟已斩敌过千，真乃奇功一件！`,
@@ -377,7 +378,7 @@ const SQUAD_KILL_1000: readonly ((who: string, own: string) => string)[] = [
     who => `岂容小觑！${who}仅凭五百人马，硬生生斩敌千人以上！`,
     (who, own) => `战功赫赫！${who}领兵助阵${own}，斩敌数已然过千！`,
 ];
-const SQUAD_GONE: readonly ((who: string, kills: string, own: string) => string)[] = [
+export const SQUAD_GONE: readonly ((who: string, kills: string, own: string) => string)[] = [
     (who, n) => `${who}那一队力战到最后一人，斩敌${n}，虽败犹荣！`,
     (who, n, own) => `${own}阵中，${who}所部已拼光了，临了斩敌${n}，端的硬气！`,
     (who, n, own) => `可叹${who}一队人马尽付沙场，斩敌${n}，这份义气，${own}记下了！`,
@@ -412,7 +413,25 @@ interface Line<Text extends LiveText = string> {
     fell?: Side;
 }
 
-const COOL_FACT_MS = 40 * 60_000;
+export const COOL_FACT_MS = 40 * 60_000;
+
+/** 晋级赛与乱斗共用的陆战交锋播报。 */
+export const contactLines = (a: string, b: string): string[] => [
+    `${a}与${b}两路人马，已在阵前交兵！`,
+    `战端既开，${a}与${b}就此一决高下！`,
+    `号角声落，${a}前锋已与${b}撞作一处！`,
+    `说话间，${a}、${b}两军已在旷野接战！`,
+    `鼓声震天，${a}与${b}短兵相接，硬仗打响！`,
+    `两阵相逢，${a}直扑${b}，杀声立震四野！`,
+    `旌旗相接，${a}与${b}前军已然交锋！`,
+    `不由分说，${a}与${b}已在阵前摆开血战！`,
+    `尘头大起，${a}兵马与${b}前阵猛然相撞！`,
+    `刀枪并举，${a}与${b}就此展开厮杀！`,
+    `两路兵锋相接，${a}与${b}霎时搅作一团！`,
+    `才刚照面，${a}、${b}便已杀到一处！`,
+    `一声呐喊震动沙场，${a}与${b}正面交锋！`,
+    `鼓噪声中，${a}与${b}前阵已然交上了手！`,
+];
 
 /** 欧洲人来以前美洲没有马，这几家的将不能拍马、跃马。马普切后来学会了骑马，卡塔里、布兰特是十八世纪人，都不算 */
 const NO_HORSE = new Set<string>(['AMERICA', 'INCA', 'MAYANS', 'MUISCA', 'TUPI']);
@@ -421,7 +440,9 @@ const ON_FOOT: readonly (readonly [string, string])[] = [
     ['拍马迎敌', '挺身迎敌'], ['拍马出阵', '昂然出阵'], ['拍马率军', '率军'], ['拍马领兵', '领兵'],
     ['横刀跃马', '挺身当先'], ['挺枪跃马', '挺身赴敌'], ['跃马提兵', '提兵'], ['马蹄疾响', '鼓声疾响'],
 ];
-const onFoot = (text: string, generalId: string): string => NO_HORSE.has(getGeneralCulture(generalId) ?? '') && !HORSE_AGE.has(generalId)
+/** 这位武将的军中没有马（乱斗解说共用） */
+export const isHorseless = (generalId: string): boolean => NO_HORSE.has(getGeneralCulture(generalId) ?? '') && !HORSE_AGE.has(generalId);
+const onFoot = (text: string, generalId: string): string => isHorseless(generalId)
     ? ON_FOOT.reduce((s, [horse, foot]) => s.replace(horse, foot), text) : text;
 
 export class TournamentCommentary {
@@ -568,22 +589,7 @@ export class TournamentCommentary {
         }
         if (s.blooded && !p.blooded) {
             const [a, b] = m.teams;
-            this.push(this.say('contact', [
-                `${a.name}与${b.name}两路人马，已在阵前交兵！`,
-                `战端既开，${a.name}与${b.name}就此一决高下！`,
-                `号角声落，${a.name}前锋已与${b.name}撞作一处！`,
-                `说话间，${a.name}、${b.name}两军已在旷野接战！`,
-                `鼓声震天，${a.name}与${b.name}短兵相接，硬仗打响！`,
-                `两阵相逢，${a.name}直扑${b.name}，杀声立震四野！`,
-                `旌旗相接，${a.name}与${b.name}前军已然交锋！`,
-                `不由分说，${a.name}与${b.name}已在阵前摆开血战！`,
-                `尘头大起，${a.name}兵马与${b.name}前阵猛然相撞！`,
-                `刀枪并举，${a.name}与${b.name}就此展开厮杀！`,
-                `两路兵锋相接，${a.name}与${b.name}霎时搅作一团！`,
-                `才刚照面，${a.name}、${b.name}便已杀到一处！`,
-                `一声呐喊震动沙场，${a.name}与${b.name}正面交锋！`,
-                `鼓噪声中，${a.name}与${b.name}前阵已然交上了手！`,
-            ]), TONE.tense, 7, 8);
+            this.push(this.say('contact', contactLines(a.name, b.name)), TONE.tense, 7, 8);
         }
         this.watchClimax(m, s);
         for (const f of [0, 1] as const) {

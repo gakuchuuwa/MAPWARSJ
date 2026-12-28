@@ -21,12 +21,12 @@ import { MAP_LAYER_ZINDEX, MAP_PANES } from '../config/MapLayers';
 import { perfDoctor } from '../debug/PerfDoctor';
 import { STRATEGIC_ARMY_SCALE, STRATEGIC_FLAG_SCALE, STRATEGIC_SHIP_SCALE, strategicZoomScale } from './strategicSpriteScale';
 import { CityCaptureRenderer } from './CityCaptureRenderer';
-import { deShipFleet, fleetOf, type FleetShips } from './ships/shipChoice';
+import { deShipFleet, fleetOf, fleetWeapons, type FleetShips } from './ships/shipChoice';
 import { STRATEGIC_SPACING_Y } from '../config/LegionSpacing';
 import { isMacroMapZoom } from '../config/StrategicView';
 import { PlayerPhalanxDrawer } from './player/PlayerPhalanxDrawer'; // [NEW] Preload only
 import { LegionPhalanxDrawer, PhalanxAnimState, type LegionRider } from './legion/LegionPhalanxDrawer'; // [AI SYSTEM]
-import { getCultureNavalShip, getNavalWeapons, type NavalShipAssetId } from '../types/NavalShipTiers';
+import type { NavalShipAssetId } from '../types/NavalShipTiers';
 import { LegionPhalanxStateManager } from './legion/LegionPhalanxState';
 import { NavalPhalanxStateManager } from './legion/NavalPhalanxState';
 import {
@@ -49,9 +49,7 @@ import {
 } from '../config/city-marker-tokens';
 import { paintedCityEdge } from './paintedCities';
 import { gameLog } from '../utils/GameLogger';
-import {getGeneralProfile, STRATEGIC_SKILL_CATALOG} from '../data/GeneralSkills';
 import { getGeneralRecordByGeneralId } from '../data/FactionGenerals';
-import { generalIdHasStrategicEffect } from '../combat/GeneralSkillCombat';
 import {
     expandCompositionScales,
     expandCompositionSlots,
@@ -70,16 +68,6 @@ interface SquadHit {
     /** 目标方的单兵渲染宽 / 高（像素） */
     dw: number;
     dh: number;
-}
-
-/** 虚张声势倍率：从武将的战略技 catalog 读取 magnitude，fallback 2 */
-function getBluffMagnitude(generalId: string | undefined): number {
-    if (!generalId) return 2;
-    const profile = getGeneralProfile(generalId);
-    if (!profile?.strategicSkillId) return 2;
-    const skill = STRATEGIC_SKILL_CATALOG[profile.strategicSkillId];
-    if (skill?.effect !== 'bluff_troop_count') return 2;
-    return skill.magnitude;
 }
 
 /** Leaflet LatLng 拒收 NaN；坐标无效时跳过渲染/投影，避免整页崩溃 */
@@ -144,6 +132,8 @@ export interface IAnimatedUnit extends IRenderable {
 
     // [NEW] Corpse Persistence
     destroyTime?: number;
+    /** 见 Army.corpsCarriedOn */
+    corpsCarriedOn?: boolean;
     /** 非战死消失的渐隐参数 */
     fadeOutStart?: number;
     fadeOutDurationMs?: number;
@@ -882,7 +872,7 @@ export class GlobalUnitRenderer {
         }
     }
 
-    /** 视口内可见单位（已做屏幕裁剪 + 战略视野技判定） */
+    /** 视口内可见单位（已做屏幕裁剪） */
     private collectVisibleUnitsInView(): IAnimatedUnit[] {
         // [2026-08-09 13裁剪·第二处] 每帧刷新参战集合（13 场景攻守双方放行裁剪）
         this.refreshBattleSceneCombatants();
@@ -900,7 +890,7 @@ export class GlobalUnitRenderer {
         const list: IAnimatedUnit[] = [];
         for (let i = 0; i < this.sortedUnitsCache.length; i++) {
             const unit = this.sortedUnitsCache[i];
-            // 阵亡尸体必须画出（神出鬼没等可能在 destroy 前把 visible 关掉）
+            // 阵亡尸体必须画出（destroy 前 visible 可能已关掉）
             if ((unit as any).visible === false && !unit.isDestroyed) continue;
             // 🔴 [2026-11-16] 海战场面接管的舰队由 NavalWarLayer 画，这里不再画一份
             if (navalHiddenUnitIds.size > 0 && unit.id && navalHiddenUnitIds.has(unit.id)) continue;
@@ -1173,7 +1163,7 @@ export class GlobalUnitRenderer {
                 if (Date.now() - unit.fadeOutStart <= duration && this.isUnitInContainerView(unit)) {
                     hasVisibleCorpses = true;
                 }
-                // 解散单位保持原地淡出；神出鬼没属于仍在行军的非战死渐隐，
+                // 解散单位保持原地淡出；仍在行军的非战死渐隐单位
                 // 必须继续更新位移方向与 MOVE 动画，否则会以待命姿态滑行消失。
                 if (unit.isDestroyed) continue;
             }
@@ -1659,11 +1649,9 @@ export class GlobalUnitRenderer {
         const start = L.latLng(startPos.lat, startPos.lng);
         const end = L.latLng(enemy.lat, enemy.lng);
 
-        // 🔴 [2026-09-02] 开什么火按船的武器表走，判据是「先史实、再 DE 本体」，见
-        //    NavalShipTiers.getNavalWeapons。箭是所有船都有的基础层。
-        const shipAsset = unit.navalShipAssetLock ?? getCultureNavalShip(null, unit.factionId);
-        const weapons = getNavalWeapons(shipAsset, unit.factionId);
-        const hasCannon = weapons.includes('cannon');
+        // 开什么火看画出来的这条旗舰上架着什么；箭是所有船都有的基础层。
+        const weapons = fleetWeapons(this.ownFleetOf(unit) ?? deShipFleet('CANOE'));
+        const hasCannon = weapons.cannon;
 
         // 火炮：2.6s 节流（与 drawNaval 内 naval_cannon_fire 同频，音画同步）
         if (hasCannon
@@ -1680,7 +1668,7 @@ export class GlobalUnitRenderer {
             });
         }
         // 抛石重器：3.4s 一轮，比炮慢 —— 绞盘上弦的抛石机本来就比炮慢。石弹一样会砸出水花。
-        if (weapons.includes('trebuchet')
+        if (weapons.stone
             && (!maneuver || maneuver.broadsideReady)
             && now - (this.navalStoneAt.get(id) ?? 0) >= 3400) {
             this.navalStoneAt.set(id, now);
@@ -1693,7 +1681,7 @@ export class GlobalUnitRenderer {
             });
         }
         // 希腊火 / 喷火：1.6s 一轮，近距连发，没有炮声
-        if (weapons.includes('greekfire')
+        if (weapons.flame
             && now - (this.navalGreekFireAt.get(id) ?? 0) >= 1600) {
             this.navalGreekFireAt.set(id, now);
             this.projectileSystem.spawnVolley(start, end, {
@@ -1708,7 +1696,7 @@ export class GlobalUnitRenderer {
         // 箭雨：1.2s 节流（与 naval_arrow_fire 同频）。没有重武器的船靠箭撑场面，射得更密。
         if (now - (this.navalArrowAt.get(id) ?? 0) >= 1200) {
             this.navalArrowAt.set(id, now);
-            const heavy = hasCannon || weapons.includes('trebuchet');
+            const heavy = hasCannon || weapons.stone;
             this.projectileSystem.spawnVolley(start, end, {
                 count: heavy ? 3 : 5,
                 spreadFactor: heavy ? 0.04 : 0.05,
@@ -3382,12 +3370,10 @@ export class GlobalUnitRenderer {
     private renderInfo(ctx: CanvasRenderingContext2D, center: L.Point, unit: IAnimatedUnit, scale: number) {
         if (!this.showLabels) return;
         if (!unit.name) return;
+        // 主将已带着余部在原地接着征战，尸体上不再标同一个名字
+        if (unit.corpsCarriedOn) return;
 
-        const hideCount = generalIdHasStrategicEffect(unit.generalId, 'hide_troop_count');
         const inCombat = !!(unit as any).isAttacking;
-        const isMoving = !!(unit as any).destination && !(unit as any).hasArrived && !inCombat;
-        // 偃旗息鼓：生效时整组军情隐藏——武将名、精锐番号、兵力均不显示。
-        if (hideCount && isMoving) return;
 
         let generalText = '';
         let eliteText = unit.name || '';
@@ -3407,10 +3393,7 @@ export class GlobalUnitRenderer {
         // 电影模式：替换荧光青/纯黄粗体为克制的纪录片风宣纸白 + 暗金宋楷衬线铭牌与窄底衬
         const cinema = CinemaMode.isActive();
         const isPlayer = !!((unit as any).isPlayerHero || (unit as any).playerHero);
-        const bluffCount = generalIdHasStrategicEffect(unit.generalId, 'bluff_troop_count');
-        const rawTroops = Math.floor(unit.getTroops());
-        const bluffMult = getBluffMagnitude(unit.generalId);
-        const displayTroops = (bluffCount && isMoving) ? Math.floor(rawTroops * bluffMult) : rawTroops;
+        const displayTroops = Math.floor(unit.getTroops());
 
         // 推演开战后把原有军情排到阵侧，交锋处留给前排和箭雨。
         if (unit.worldFront && inCombat && !isPlayer && !useNavalVisual && !this.isBattleScene13()) {
@@ -3475,7 +3458,7 @@ export class GlobalUnitRenderer {
             currentY += cinema ? 16 : 13 + 4;
         }
 
-        // 3. Draw Troops（虚张声势 ×2；与其他视野技同步——非战移动时生效）
+        // 3. Draw Troops
         // 🔴 [2026-09-05] 玩家英雄（乱入者）不显示兵力数字（无需显示"1"）
         if (isPlayer) return;
 
