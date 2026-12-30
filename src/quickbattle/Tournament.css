@@ -181,6 +181,11 @@
 /* 当前正在出战的主将已在底部原版 1V1 大立绘展示，上方队列只显示其余 4 人 */
 .qt-general.qt-leading { display: none; }
 
+/* 战略地图上跟随军团的副将：点一下就当主将；只有这一格响应，立绘溢出去的部分不挡地图 */
+.qt-general.qt-pick { pointer-events: auto; cursor: pointer; }
+.qt-pick .qt-stage, .qt-pick .qt-stage * { pointer-events: none !important; }
+.qt-pick:hover .qt-caption { border-color: #ffe18c; }
+
 .qt-stage {
     position: absolute; inset: 0; overflow: visible;
     transition: filter .28s ease, opacity .28s ease;

@@ -72,7 +72,7 @@ export const LEAD_FACTION_REGISTRY: readonly LeadFactionRegistryEntry[] = [
     {
         eventId: 'evt_0791',
         archiveFactionId: 'xiliangjun',
-        leadFactionId: 'han_d',
+        leadFactionId: 'donghan',
         coalitionKind: '易帜直属',
         yearAffiliation: '189 董卓西凉系仍挂汉廷旗号作战',
         armyCommanded: '西凉军（汉廷名义）',
@@ -81,7 +81,7 @@ export const LEAD_FACTION_REGISTRY: readonly LeadFactionRegistryEntry[] = [
     {
         eventId: 'evt_0795',
         archiveFactionId: 'lvbu',
-        leadFactionId: 'han_d',
+        leadFactionId: 'donghan',
         coalitionKind: '易帜直属',
         yearAffiliation: '192 长安之战吕布一方汉廷旗号',
         armyCommanded: '吕布部（汉廷名义）',

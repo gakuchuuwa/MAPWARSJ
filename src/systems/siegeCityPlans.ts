@@ -15,7 +15,8 @@
 import { DE_SPRITE_BOX_W } from './battlefield/deSpriteSizes';
 
 export type SiegePlanKind = 'big_city' | 'medium_city' | 'pass' | 'small_city' | 'stockade';
-export interface PlanBuilding { b: string; age: string; a: number; bb: number }
+/** great＝大型箭塔：同一张塔图放大，占两格见方，见 siegeGarrison */
+export interface PlanBuilding { b: string; age: string; a: number; bb: number; great?: boolean }
 /** 摆设：素材名与战场装饰同一套前缀（BATTLEFIELD: / RESOURCE: / TRADE:） */
 export interface PlanProp { asset: string; a: number; bb: number; scale: number; flip?: boolean; flat?: boolean }
 export interface SiegeCityPlan {

@@ -3,6 +3,7 @@
  *   · 每家势力都有唯一绑定据点，每座据点都归一家与它有关系的势力；
  *   · 几家争的城按「占据年数 × 名气」分占比；10 将以上大势力每局都在自己的起家地或国都；
  *   · 符合历史在先：不论大小先回国都，国都全被别家占着才去退路；同等条件下大城、中城、小城、城寨依次先排，关隘要塞最后；不锁死多候选大势力；
+ *   · 知名势力（武将十员以上或名将三员以上）先占知名据点：国都里有大城、中城的，占着它的普通势力若另有空着的国都，就得让出来；
  *   · 绑定据点归本家时可出征也可守城；被占领后不迁都、不亡国、不能出征，本家武将留城替占领方守城，直到原地复国；
  *   · 复国只在玩家找上门时发生：歇好了的本家武将才能据城起兵，换旗后马上能出征；只有普鲁势力会自己复国；
  *   · 没有势力落脚的关隘要塞各有一员武将把守，归他的势力；他只守关不出征，失守后替占领方守；
@@ -13,7 +14,7 @@ import assert from 'node:assert/strict';
 
 const store = { getItem: () => null, setItem() {}, removeItem() {} };
 Object.assign(globalThis, { localStorage: store, window: globalThis });
-const { buildMeleeRoster, fillMeleeOwners, hasFamousGeneral, rollMeleePassGuards, rollMeleeSeats } = await import('../src/events/meleeSeating');
+const { MELEE_PINNED_SEATS, buildMeleeRoster, fillMeleeOwners, hasFamousGeneral, isKnownFaction, rollMeleePassGuards, rollMeleeSeats } = await import('../src/events/meleeSeating');
 const {
     captiveMeleeGenerals,
     getMeleeSaveState,
@@ -73,6 +74,15 @@ const rank = (id: string): number => RANKS.indexOf(cityById.get(id)!.type);
 const capitals = new Map<string, Map<string, number>>();
 const seatsByFaction = new Map<string, Set<string>>();
 let guardCount = 0;
+const pinnedCities = new Set(Object.values(MELEE_PINNED_SEATS));
+/** 国都里有未锁大城、中城的知名势力（不含明确绑死在小城的），和它们真的落在大城、中城的次数 */
+const knownWithCity = [...roster.factions.values()].filter((f) => {
+    if (!isKnownFaction(f)) return false;
+    const pin = MELEE_PINNED_SEATS[f.id];
+    if (pin) return rank(pin) <= 1;
+    return f.seats.some((s) => !pinnedCities.has(s.cityId) && rank(s.cityId) <= 1);
+});
+let knownSeated = 0;
 /** 没用上守关表、临时找人去守的关隘 */
 const offList = new Map<string, number>();
 const emptyByType: Record<string, number> = { big_city: 0, medium_city: 0, pass: 0, small_city: 0, stockade: 0 };
@@ -93,15 +103,31 @@ for (let i = 0; i < ROUNDS; i++) {
             const free = fac.seats.filter((s) => !used.has(s.cityId)).map((s) => cityName(s.cityId));
             assert.deepEqual(free, [], `${facName(f)}的国都空着，却落在${cityName(c)}`);
         }
-        // 🔴 [2026-12-29 主人「优先大城，然后中城，然后小城，城寨。要符合历史」] 能去的国都或据守过的地方，不许有更高一档的空着
+        // 🔴 [2026-12-29 主人「优先大城，然后中城，然后小城，城寨。要符合历史」] 能去的国都或据守过的地方，不许有更高一档的空着（固定绑定除外）
         const better = (fac.seats.some((s) => s.cityId === c) ? fac.seats : fac.posts).filter((s) => !used.has(s.cityId) && rank(s.cityId) < rank(c));
-        if (!((f === 'han_d' && c === 'city_hanzhong') || (f === 'tang' && c === 'city_taiyuan'))) {
+        if (MELEE_PINNED_SEATS[f] !== c) {
             assert.deepEqual(better.map((s) => cityName(s.cityId)), [], `${facName(f)}有更高一档的据点空着，却落在${cityName(c)}`);
         }
         const m = capitals.get(c) ?? new Map<string, number>();
         capitals.set(c, m.set(f, (m.get(f) ?? 0) + 1));
         const fs = seatsByFaction.get(f) ?? new Set<string>();
         seatsByFaction.set(f, fs.add(c));
+    }
+    // 🔴 [2026-12-30 主人「要不然把据点和势力直接绑定吧」] 固定绑定名单里每家必在指定据点
+    for (const [f, c] of Object.entries(MELEE_PINNED_SEATS)) {
+        assert.equal(seats.get(f), c, `固定绑定失效：${facName(f)} 应在 ${cityName(c)}，却落在 ${cityName(seats.get(f) ?? '')}`);
+    }
+    // 🔴 [2026-12-30 主人「既是知名据点，又是知名势力……更加符合历史，也游戏合理」]
+    const holderOf = new Map([...seats].map(([f, c]) => [c, f]));
+    for (const f of knownWithCity) {
+        const at = seats.get(f.id)!;
+        if (rank(at) <= 1) { knownSeated++; continue; }
+        if (MELEE_PINNED_SEATS[f.id] === at) continue;
+        for (const s of f.seats.filter((x) => !pinnedCities.has(x.cityId) && rank(x.cityId) <= 1)) {
+            const h = roster.factions.get(holderOf.get(s.cityId)!)!;
+            const free = (isKnownFaction(h) || MELEE_PINNED_SEATS[h.id]) ? [] : h.seats.filter((x) => !used.has(x.cityId)).map((x) => cityName(x.cityId));
+            assert.deepEqual(free, [], `${facName(h.id)}另有空着的国都，却占着${facName(f.id)}的${cityName(s.cityId)}`);
+        }
     }
     const guards = rollMeleePassGuards(roster, seats);
     guardCount += guards.size;
@@ -119,8 +145,11 @@ for (let i = 0; i < ROUNDS; i++) {
 }
 
 const avgEmpty = Object.fromEntries(Object.entries(emptyByType).map(([k, v]) => [k, +(v / ROUNDS).toFixed(1)]));
+const knownShare = knownSeated / ROUNDS / knownWithCity.length;
+assert.ok(knownShare > 0.66, // 城不够分，69 家最多排得进 55 家；旧规则 63%，现在 69%
+    `国都里有大城、中城的知名势力只有 ${(knownShare * 100).toFixed(0)}% 落在那里`);
 assert.ok(avgEmpty.big_city < 0.5, `大城空缺过多：${JSON.stringify(avgEmpty)}`);
-for (const name of ['刘汉', '北宋', '朱明', '罗马帝国']) {
+for (const name of ['秦国', '曹魏', '杨隋', '西晋', '东晋']) {
     const fid = FACTIONS.find((f) => f.name === name && roster.factions.has(f.id))?.id;
     assert.ok(fid, `找不到势力：${name}`);
     const seen = seatsByFaction.get(fid!)?.size ?? 0;
@@ -181,15 +210,15 @@ for (const c of cities.values()) {
     const { pickCorpsStaff } = await import('../src/legion/MeleeCorps');
     const { isFamousGeneral } = await import('../src/legion/CorpsLineup');
     const shu = FACTIONS.find((f) => f.name === '蜀汉')!.id, seat = meleeSeatOf(shu)!, seen = new Set<string>();
-    const lead = idleMeleeGenerals(seat, none)[0], famed = idleMeleeGenerals(seat, none).filter(isFamousGeneral);
+    const famed = idleMeleeGenerals(seat, none).filter(isFamousGeneral);
     for (let i = 0; i < 200; i++) {
         const now = idleMeleeGenerals(seat, none);
         assert.deepEqual([idleMeleeGenerals(seat, none), idleMeleeGuards(seat, none)], [now, now], '还没起兵、没打完仗，先后却变了');
         assert.ok(now.slice(0, famed.length).every(isFamousGeneral), '重排以后名将不在前');
-        for (const id of pickCorpsStaff(lead, now)) seen.add(id);
+        for (const id of pickCorpsStaff(now[0], now)) seen.add(id);
         if (i % 2) remixMeleeGuards(seat); else remixMeleeGenerals(shu);
     }
-    assert.deepEqual(famed.filter((id) => id !== lead && !seen.has(id)), [], '有名将一次副将都没当上');
+    assert.deepEqual(famed.filter((id) => !seen.has(id)), [], '有名将一次副将都没当上');
 }
 
 // 北宋并掉东经 60° 以东大片据点：有绑定据点的原势力武将替北宋守城、不能出征；无绑定据点仍无武将

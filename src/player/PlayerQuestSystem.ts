@@ -26,8 +26,10 @@ import { getGlobalUnitRenderer } from '../map/UnitRenderer';
 import { LandSeaSystem } from '../world/land-sea/LandSeaSystem';
 import { findNavalBattleParam } from '../data/NavalBattleParams.generated';
 import { getCityRegion } from '../systems/RegionSystem';
+import { cultureShortName } from '../data/CultureEmblems';
+import { isBlankRebelFaction } from '../data/RebelFaction';
 import { applyLegionCultureComposition } from '../types/CultureFormations';
-import { markSpawnTierConsumed, setReservedGeneralIdsProvider } from '../legion/LegionSpawnTier';
+import { markSpawnTierConsumed, setAwaitedCityProvider, setReservedGeneralIdsProvider } from '../legion/LegionSpawnTier';
 import { trimPathFromEnd } from '../legion/LegionMarchPath';
 import { getEuclideanDistance, joinStartToRoadPolyline, minDistanceToPolyline, nearestPointOnPolyline } from '../core/DistanceUtils';
 import { CITY_FOUNDED_YEAR } from '../data/cityFoundedYears';
@@ -38,7 +40,7 @@ import { findPathFromPoint, pruneRouteStopsOnTheWay, buildChronicleLeg, type Chr
 import { gameLog } from '../utils/GameLogger';
 import { speechAnnouncer } from '../audio/SpeechAnnouncer';
 import type { PlayerHero } from './PlayerHero';
-import { pickMeleeGeneral } from './MeleeFactionPick';
+import { MELEE_LEAD_FACTIONS, pickLeadFaction, pickMeleeGeneral } from './MeleeFactionPick';
 import { EXPEDITION_GENERALS, EXPEDITION_TROOPS, HUAXIA, HUAXIA_DYNASTIES, pickExpeditionCity, pickExpeditionTeam } from '../events/expedition';
 import {
     captiveMeleeGenerals,
@@ -47,13 +49,15 @@ import {
     isMeleeFamous,
     isMeleeWorld,
     meleeBoundFactionOf,
+    meleeCapitalOf,
     meleeCultureOfFaction,
     meleeLegionOfGeneral,
     meleeSeatOf,
+    meleeTargetSeats,
     remixMeleeGenerals,
 } from '../events/meleeRandomOwners';
 import { pickLead } from '../legion/CorpsLineup';
-import { musterMeleeCorps } from '../legion/MeleeCorps';
+import { changeLead, musterMeleeCorps } from '../legion/MeleeCorps';
 import { PLAYER_CITY_ARRIVE_DIST, PLAYER_START_CITY_ID, PLAYER_START_OFFSET } from './PlayerConfig';
 import { BATTLEFIELDS, battlefieldBattleName, getBattlefield, type BattlefieldData } from '../data/Battlefields';
 import { EVENT_SITES, findEventSite } from '../data/eventSites';
@@ -87,14 +91,13 @@ const ROUTE_CLAIM_RADIUS_DEG = 0.08;
 export type PlayerQuestKind = 'restore' | 'campaign' | 'first_battle';
 
 /** 乱斗：这一轮跟随过的文化，和跟过的势力、军团 */
-export interface MeleeFollowState { cultures: string[]; legions: string[]; /** 远征正要去打的城 */ expeditionCityId?: string }
+export interface MeleeFollowState { cultures: string[]; legions: string[]; /** 开局先找的几家里已经跟过的 */ leads?: string[]; /** 十六家接力出征，已经打下的文化 */ beaten?: string[]; /** 远征正要去打的城 */ expeditionCityId?: string }
 
 /**
- * 🔴 [2026-10-25 主人令「不新增出发点，攻城战就去攻打的城，野战就去战场，防守战就原地」]
- * 远距经典战（武将本城→战场 >300km）的接任务地点 —— **不新增任何地图实体**：
- *   · 攻城战攻方＝去被攻的那座城（targetCityId）；
- *   · 野战（不论攻守）＝去战场坐标（targetLat/targetLng）；
- *   · 守城战守方＝原地（返回 null，走旧的城中对话）。
+ * 🔴 [2026-12-30 主人令「史实战役改为直接奔赴战场，在战场触发」]
+ * 史实战役的战场触发点（不再区分 300km 远近、不再新增地图实体）：
+ *   · 攻城战 / 守城战＝被攻／被守的那座城（targetCityId）；
+ *   · 野战 / 海战＝战场坐标（targetLat / targetLng）。
  */
 type FirstBattleFrontSpot =
     | { kind: 'city'; cityId: string; label: string }
@@ -394,6 +397,11 @@ export class PlayerQuestSystem {
             const id = this.quest?.kind === 'first_battle' ? this.quest.firstBattle?.enemyGeneralId : undefined;
             return id ? new Set([id]) : new Set<string>();
         });
+        setAwaitedCityProvider(() => {
+            if (!isMeleeWorld() || isExpedition() || !deps.hero.isTraveling()) return null;
+            const id = this.huntingGeneralId();
+            return id ? this.generalCityId(id) : null;
+        });
         // 🔴 [2026-09-09 主人定] 在野外追上带兵的武将 → 直接谈随军（见 onMeetArmy）
         deps.hero.onMeetArmy = (army) => this.onMeetArmy(army);
         deps.hero.onHostLost = (lastId) => this.onHostLost(lastId);
@@ -539,6 +547,7 @@ export class PlayerQuestSystem {
             this.quest = null;
         }
         this.pendingFrontGeneralId = null;
+        this.frontBriefedGeneralId = null;
         this.declinedGenerals.clear();   // 切模式/关自动 = 这一轮「告辞过谁」作废
         this.chaseCityId = null;
         const hero = this.deps.hero;
@@ -585,15 +594,41 @@ export class PlayerQuestSystem {
     }
 
     /**
-     * 玩家随军期间，实时返回所随军团的当前目标文案（供顶部玩家面板展示）。
+     * 据点写成「文化·势力·据点」，如 日本·德川·江户城；无主据点只写文化和据点。
+     * 🔴 [2026-12-30 主人令「没有说文化，势力，请标注」「要显示当前目标是什么。例如打日本，目标，德川家，江户城」]
+     */
+    public placeText(cityId: string, factionId?: string | null): string {
+        const city = this.deps.cityManager.getCity(cityId);
+        if (!city) return '';
+        const f = factionId ?? city.factionId;
+        const culture = (factionId ? meleeCultureOfFaction(factionId) : null) ?? style62OfCity(city);
+        return [culture ? cultureShortName(culture) : '', isBlankRebelFaction(f) ? '' : this.deps.cityManager.getFactionName(f), city.name].filter(Boolean).join('·');
+    }
+
+    /** 出征目标：写目标的那家势力；城已被别家占了就补一句现归谁 */
+    private goalText(cityId: string): string {
+        const bound = meleeBoundFactionOf(cityId), owner = this.deps.cityManager.getCity(cityId)?.factionId;
+        const now = bound && owner && owner !== bound && !isBlankRebelFaction(owner) ? `，现归${this.deps.cityManager.getFactionName(owner)}` : '';
+        return `目标【${this.placeText(cityId, bound)}】${now}`;
+    }
+
+    /** 顶部玩家面板的目标：有出征目标的先写目标，再写眼下在做什么 */
+    public getHostTargetText(): string | null {
+        const goal = this.deps.hero.getHostLegion()?.expeditionCityId, doing = this.hostActionText(goal);
+        return goal && doing ? `${this.goalText(goal)} ${doing}` : doing;
+    }
+
+    /**
+     * 玩家随军期间，实时返回所随军团的当前目标文案。
      * 即使首座目标城已攻克（`this.quest` 已结算清空），只要玩家仍在军团中，就持续显示军团的下一个目标。
      */
-    public getHostTargetText(): string | null {
+    private hostActionText(goal?: string | null): string | null {
+        const at = (cityId: string): string => cityId === goal ? this.deps.cityManager.getCity(cityId)?.name ?? '' : this.placeText(cityId);
         const host = this.deps.hero.getHostLegion();
         if (!host || host.isDestroyed) return null;
         const q = this.quest;
         if (q?.kind === 'restore') {
-            return `助${q.generalName}复国【${q.cityName}】`;
+            return `助${q.generalName}复国【${at(q.cityId)}】`;
         }
         if (q?.kind === 'first_battle' && q.firstBattle) {
             return `随${q.generalName}赴【${q.firstBattle.battleName}】`;
@@ -606,15 +641,15 @@ export class PlayerQuestSystem {
 
         if (host.getIsInCombat() && host.siegeTargetCityId) {
             const c = this.deps.cityManager.getCity(host.siegeTargetCityId);
-            if (c) return `随${generalName}攻【${c.name}】`;
+            if (c) return `随${generalName}攻【${at(c.id)}】`;
         }
 
         const aiTarget = this.deps.getArmyTargetInfo?.(host.id);
         if (aiTarget?.strategicArmyId) {
             const enemy = this.deps.legionManager.getLegionById(aiTarget.strategicArmyId);
             const stratCity = aiTarget.strategicCityId ? this.deps.cityManager.getCity(aiTarget.strategicCityId) : null;
-            if (enemy && stratCity && stratCity.factionId !== myFaction) {
-                return `随${generalName}追击【${enemy.name}】→【${stratCity.name}】`;
+            if (enemy && stratCity && stratCity.id !== goal && stratCity.factionId !== myFaction) {
+                return `随${generalName}追击【${enemy.name}】→【${at(stratCity.id)}】`;
             }
             if (enemy) {
                 return `随${generalName}追击【${enemy.name}】`;
@@ -625,37 +660,37 @@ export class PlayerQuestSystem {
         if (hop?.id && !host.isRetreatingHome) {
             const latestHop = this.deps.cityManager.getCity(hop.id) ?? hop;
             if (latestHop.factionId !== myFaction) {
-                return `随${generalName}攻【${latestHop.name}】`;
+                return `随${generalName}攻【${at(latestHop.id)}】`;
             }
         }
 
         if (aiTarget?.strategicCityId) {
             const c = this.deps.cityManager.getCity(aiTarget.strategicCityId);
             if (c) {
-                if (host.isRetreatingHome) return `随${generalName}撤回【${c.name}】`;
-                if (c.factionId === myFaction) return `随${generalName}回援【${c.name}】`;
-                return `随${generalName}攻【${c.name}】`;
+                if (host.isRetreatingHome) return `随${generalName}撤回【${at(c.id)}】`;
+                if (c.factionId === myFaction) return `随${generalName}回援【${at(c.id)}】`;
+                return `随${generalName}攻【${at(c.id)}】`;
             }
         }
 
         if (hop?.id) {
             const latest = this.deps.cityManager.getCity(hop.id) ?? hop;
-            if (host.isRetreatingHome) return `随${generalName}撤回【${latest.name}】`;
-            if (latest.factionId === myFaction) return `随${generalName}前往【${latest.name}】`;
-            return `随${generalName}攻【${latest.name}】`;
+            if (host.isRetreatingHome) return `随${generalName}撤回【${at(latest.id)}】`;
+            if (latest.factionId === myFaction) return `随${generalName}前往【${at(latest.id)}】`;
+            return `随${generalName}攻【${at(latest.id)}】`;
         }
 
         if (q?.targetCityName) {
             const qc = this.deps.cityManager.getCity(q.targetCityId);
             if (!qc || qc.factionId !== myFaction) {
-                return `随${generalName}攻【${q.targetCityName}】`;
+                return `随${generalName}攻【${at(q.targetCityId) || q.targetCityName}】`;
             }
         }
 
         if (host.isRetreatingHome) {
             const homeId = host.homeCityId ?? host.getSourceCityId?.();
             const home = homeId ? this.deps.cityManager.getCity(homeId) : null;
-            return home ? `随${generalName}撤回【${home.name}】` : `随${generalName}撤回本城`;
+            return home ? `随${generalName}撤回【${at(home.id)}】` : `随${generalName}撤回本城`;
         }
         if (host.getIsInCombat()) return `随${generalName}交战中`;
         if (host.isPostBattleResting?.()) return `随${generalName}战后休整`;
@@ -726,6 +761,9 @@ export class PlayerQuestSystem {
         const hero = this.deps.hero;
         if (hero.isAttached()) return;
         if (isExpedition()) { this.onArriveExpedition(city); return; }
+        const muster = this.borderMuster;
+        this.borderMuster = null;
+        if (muster?.cityId === city.id && !this.quest) { this.meetAtBorder(city, muster); return; }
         // 🔴 [2026-11-20 编年史] 同路跟进攻城：到了被攻之城 → 够近入伍／否则等军团（勿弹城中对话）
         if (this.awaitingPlayerLegionId && this.quest?.kind === 'first_battle' && this.quest.firstBattle) {
             const fb = this.quest.firstBattle;
@@ -746,8 +784,8 @@ export class PlayerQuestSystem {
             this.showFirstBattleDialogue(city, lead.general, portrait, this.deps.cityManager.getFactionName(fid), leadFb, null);
             return;
         }
-        // 🔴 [2026-10-25 主人令「攻城战就去攻打的城」] 远距经典战：玩家自己走到了被攻的城（接任务点）
-        //    → 先弹这位名将的经典战，不让该城的守将抢先。
+        // 🔴 [2026-12-30 主人令「史实战役改为直接奔赴战场，在战场触发」]
+        //    抵达奔赴的战场城 → 触发这位名将的史实战役，不让该城其他守将抢先。
         if (this.pendingFrontGeneralId) {
             const frontGid = this.pendingFrontGeneralId;
             const spot = this.firstBattleFrontSpot(frontGid);
@@ -756,14 +794,32 @@ export class PlayerQuestSystem {
                 return;
             }
             this.pendingFrontGeneralId = null;
+            this.frontBriefedGeneralId = null;
         }
         const restored = this.quest ? null : this.raiseMeleeRestoration(city);
         if (restored) city = restored.city;
         const intended = this.pickCityGeneralForPlayer(city.id, { requireInCity: false, preferUnvisited: true });
         this.headingTargetGeneralId = null;
+        // 🔴 [2026-12-30 主人令「史实战役改为直接奔赴战场，在战场触发」]
+        //    有待打的史实战役（无论该将是否在城或已率军在外）：战场就在本城则就地触发，在别处则指路直奔战场。
+        const intendedFb = intended && !this.quest ? this.hasPendingFirstBattle(intended.generalId) : null;
+        const intendedSpot = intendedFb && intended ? this.firstBattleFrontSpot(intended.generalId) : null;
+        if (intended && intendedFb && intendedSpot) {
+            this.rememberVisit(city, intended.generalId);
+            const original = getFactionIdOfGeneral(intended.generalId) ?? this.initialFaction.get(city.id) ?? city.factionId;
+            const factionName = this.deps.cityManager.getFactionName(original);
+            const portrait = resolveGeneralPortraitPath(intended.portrait, {
+                factionId: original,
+                region: getCityRegion(city),
+            });
+            if (intendedSpot.kind === 'city' && intendedSpot.cityId === city.id) {
+                this.showFirstBattleDialogue(city, intended, portrait, factionName, intendedFb, null, { metAtFront: true });
+            } else {
+                this.showFirstBattleFrontRedirect(city, intended, portrait, factionName, intendedFb);
+            }
+            return;
+        }
         // 🔴 [2026-09-09 主人定「找武将：认人不认城，如果武将出征，就直接去找出征的武将」]
-        //    哪怕这座城是一据点多武将（城里还有别的留守副将），只要玩家原本要找的这位主将（intended）
-        //    已经率军出征在外，就优先追去他军中会面，绝不因为城里还有别人或有远距经典战而放弃追击。
         const intendedArmy = intended ? this.armyOfGeneral(intended.generalId) : null;
         if (intended && intendedArmy) {
             this.chaseCityId = city.id;
@@ -774,31 +830,8 @@ export class PlayerQuestSystem {
         }
         const g = (intended && !intendedArmy) ? intended : this.generalInCity(city.id);
         if (!g) {
-            const anchored = intended;
-            // 🔴 [2026-10-25 主人令「不去武将所在点」] 他本人没带军团在外，且经典战场离本城 >300km：
-            //    本城只指路（去被攻的城／去战场），不在这儿原地触发经典战。
-            if (anchored && this.firstBattleFrontSpot(anchored.generalId)) {
-                const fb = this.hasPendingFirstBattle(anchored.generalId);
-                if (fb) {
-                    const rec = getGeneralRecordByGeneralId(anchored.generalId);
-                    const portrait = resolveGeneralPortraitPath(rec?.portrait ?? '', {
-                        factionId: getFactionIdOfGeneral(anchored.generalId) ?? this.initialFaction.get(city.id) ?? city.factionId,
-                        region: getCityRegion(city),
-                    });
-                    const factionName = this.deps.cityManager.getFactionName(getFactionIdOfGeneral(anchored.generalId) ?? this.initialFaction.get(city.id) ?? city.factionId);
-                    this.rememberVisit(city, anchored.generalId);
-                    this.showFirstBattleFrontRedirect(
-                        city,
-                        { generalId: anchored.generalId, generalName: anchored.generalName, portrait: rec?.portrait ?? '' },
-                        portrait,
-                        factionName,
-                        fb,
-                    );
-                    return;
-                }
-            }
-            this.deps.notify(anchored
-                ? `抵达【${city.name}】：${anchored.generalName}已率军在外，且无从追及`
+            this.deps.notify(intended
+                ? `抵达【${city.name}】：${intended.generalName}已率军在外，且无从追及`
                 : `抵达【${city.name}】：${isMeleeWorld() ? '没有能领兵的武将' : '城中无将可谈'}`);
             return;
         }
@@ -816,16 +849,15 @@ export class PlayerQuestSystem {
             region: getCityRegion(city),
         });
 
-        // 武将首次会面·历史经典战：第一次找到武将时触发真实历史场景对话，配备历史兵力直奔战场
+        // 武将首次会面·历史经典战：在战场触发；战场在别处时指路直奔战场
         const fb = this.hasPendingFirstBattle(g.generalId);
         if (fb) {
-            // 🔴 [2026-10-25 主人令「不去武将所在点」] 经典战场离本城 >300km → 他已在打仗的地方，
-            //    本城不再原地触发，只把玩家指过去（攻城战＝被攻的城；野战＝战场）。
-            if (this.firstBattleFrontSpot(g.generalId)) {
-                this.showFirstBattleFrontRedirect(city, g, portrait, this.deps.cityManager.getFactionName(original), fb);
+            const spot = this.firstBattleFrontSpot(g.generalId);
+            if (spot && !(spot.kind === 'city' && spot.cityId === city.id)) {
+                this.showFirstBattleFrontRedirect(city, g, portrait, factionName, fb);
                 return;
             }
-            this.showFirstBattleDialogue(city, g, portrait, factionName, fb, null);
+            this.showFirstBattleDialogue(city, g, portrait, factionName, fb, null, spot ? { metAtFront: true } : undefined);
             return;
         }
 
@@ -857,7 +889,7 @@ export class PlayerQuestSystem {
             });
             return;
         }
-        const target = this.pickCampaignTarget(city, city.troops);
+        const target = this.leadTargetCity(city.factionId) ?? this.pickCampaignTarget(city, city.troops);
         if (!target) {
             this.deps.showDialogue({
                 speaker: g.generalName,
@@ -932,6 +964,8 @@ export class PlayerQuestSystem {
         this.releaseDialoguePinnedArmy();
         this.deps.closeDialogue();
         this.chronicleMeetCityId = null;
+        this.pendingFrontGeneralId = null;
+        this.frontBriefedGeneralId = null;
         if (this.preferredLiveGeneralId) {
             const failedId = this.preferredLiveGeneralId;
             this.preferredLiveGeneralId = null;
@@ -1240,14 +1274,20 @@ export class PlayerQuestSystem {
         city: City,
         g: { generalId: string; generalName: string; portrait: string },
         target: City,
+        /** 从边境出征：兵和将都是首都的，人在这座城下集结 */
+        border?: City,
     ): void {
         this.deps.closeDialogue();
         this.declinedGenerals.clear();   // 接了任务 = 「告辞过谁」这一轮作废
         if (!isGeneralOnStage(g.generalId)) return;
-        const army = this.raiseLegion(city, city.factionId, g, target.id);
+        const army = this.raiseLegion(city, city.factionId, g, target.id, !!border, true);
         if (!army) {
             this.deps.notify('起兵失败（军团未能建立）');
             return;
+        }
+        if (border) {
+            army.setPosition(border.latitude, border.longitude);
+            this.deps.legionManager.moveLegionToCity(army, target.id, border.id);
         }
         const factionName = this.deps.cityManager.getFactionName(city.factionId);
         this.quest = {
@@ -1267,7 +1307,7 @@ export class PlayerQuestSystem {
         this.deps.kickLegionAi(army.id);
         this.deps.feed?.pushExpedition?.({ legionName: army.name, generalId: army.generalId, cityName: target.name, kind: 'depart' });
         this.deps.notify(`🐎 随${g.generalName}出征【${target.name}】`);
-        gameLog('expedition', `[玩家] 出征任务：${g.generalName} 率 ${army.name} 自 ${city.name} 远征 ${target.name}`);
+        gameLog('expedition', `[玩家] 出征任务：${g.generalName} 率 ${army.name} 自 ${(border ?? city).name} 远征 ${target.name}`);
         this.emitChange();
     }
 
@@ -1284,16 +1324,11 @@ export class PlayerQuestSystem {
     }
 
     /**
-     * 🔴 [2026-10-25 主人令「不新增出发点，攻城战就去攻打的城，野战就去战场，防守战就原地」]
-     * **远距经典战的接任务地点**（只判 >300km 的；300km 以内照旧去武将本城接、短线行军过去）：
-     *   · 攻城战攻方 → 被攻的那座城（targetCityId）；
-     *   · 野战（攻守都算）→ 战场坐标（targetLat/targetLng）；
-     *   · 防守战（siege/defender）→ **被守的那座据点**：被守城就是他本城 → null（原地触发）；
-     *     被守城在别处（例：李世民本城长安、虎牢关之战守虎牢关）→ 去被守城接任务。
-     * 这样玩家不必先跑去武将本城（跑完再被瞬移到战场），而是直接去打仗的地方接任务。
-     * 🔴 [2026-11-08 修「防守战被瞬移」] 原先守城战一律 `return null`（原地）：本城≠被守城的那 18 位名将，
-     *    玩家在本城接完任务，军团被 `setPosition` 直接摆到被守城、玩家随军瞬移过去 —— 正是 2026-10-25
-     *    「不再把玩家瞬移过去」要禁的。防守战「原地」指的是**他守的那座据点**，不是他平时住的那座。
+     * 🔴 [2026-12-30 主人令「史实战役改为直接奔赴战场，在战场触发」]
+     * 史实战役的战场触发点（不再区分 300km 远近、不再先去武将本城起兵再长途行军）：
+     *   · 攻城战 / 守城战（siege）→ 被攻／被守的那座城（targetCityId）；
+     *   · 野战 / 海战（field）→ 战场坐标（targetLat / targetLng）。
+     * 编年史之战由历史模拟器按史载路线起兵行军，不走此处。
      */
     private firstBattleFrontSpot(generalId: string | null | undefined): FirstBattleFrontSpot | null {
         if (!generalId) return null;
@@ -1301,28 +1336,31 @@ export class PlayerQuestSystem {
         if (!fb) return null;
         // 🔴 [2026-11-13 历史模拟器] 编年史之战一律从主将出发据点起兵、按史载路线行军，不去前线就地会合
         if (isChronicleBattleId(battleIdOf(fb))) return null;
-        const role = fb.role ?? 'attacker';
-        const home = this.generalHomeCity(generalId);
-        if (!home) return null;
-        const targetCity = fb.targetCityId ? this.deps.cityManager.getCity(fb.targetCityId) : null;
-        // 防守战：被守城＝接任务点；与武将本城同一座 → 原地触发（null，他本就在城里守）
-        if (fb.battleType === 'siege' && role === 'defender') {
-            if (!targetCity || targetCity.id === home.id) return null;
-            return { kind: 'city', cityId: targetCity.id, label: targetCity.name };
+        if (fb.battleType === 'siege') {
+            const targetCity = fb.targetCityId ? this.deps.cityManager.getCity(fb.targetCityId) : null;
+            if (targetCity) return { kind: 'city', cityId: targetCity.id, label: targetCity.name };
         }
-        // 攻城战「打的那座城」＝目标城；野战＝史实战场坐标
-        const targetPos = fb.battleType === 'field'
-            ? { lat: fb.targetLat, lng: fb.targetLng }
-            : (targetCity
-                ? { lat: targetCity.latitude, lng: targetCity.longitude }
-                : { lat: fb.targetLat, lng: fb.targetLng });
-        const distanceKm = PlayerQuestSystem.distKm(
-            { lat: home.latitude, lng: home.longitude }, targetPos);
-        if (distanceKm <= PlayerQuestSystem.FIRST_BATTLE_FAR_KM) return null;
-        if (fb.battleType === 'field') {
-            return { kind: 'point', lat: fb.targetLat, lng: fb.targetLng, label: fb.targetName };
+        return { kind: 'point', lat: fb.targetLat, lng: fb.targetLng, label: fb.targetName || fb.battleName };
+    }
+
+    /** 统一出发奔赴史实战役战场（城用 travelToCity，野战/海战用 travelToPoint） */
+    private travelToFirstBattleSpot(generalId: string, spot: FirstBattleFrontSpot, briefed = false): boolean {
+        const hero = this.deps.hero;
+        this.chaseCityId = null;
+        this.pendingFrontGeneralId = generalId;
+        this.frontBriefedGeneralId = briefed ? generalId : null;
+        const ok = spot.kind === 'city'
+            ? hero.travelToCity(spot.cityId, false, { allowNoGeneral: true })
+            : hero.travelToPoint(
+                { lat: spot.lat, lng: spot.lng },
+                spot.label,
+                () => this.onArriveFirstBattleFront(generalId),
+            );
+        if (!ok) {
+            this.pendingFrontGeneralId = null;
+            this.frontBriefedGeneralId = null;
         }
-        return targetCity ? { kind: 'city', cityId: targetCity.id, label: targetCity.name } : null;
+        return ok;
     }
 
     /** 这位武将的本城（City 对象）；挂在 bf_* 上视为无本城 */
@@ -1351,27 +1389,43 @@ export class PlayerQuestSystem {
     }
 
     /**
-     * 玩家走到「野战战场」这个点：在这儿接该将经典战。
-     * 🔴 [2026-10-25 主人令] 野战就去战场 —— 军团就地就位，不再把玩家瞬移回本城。
+     * 玩家抵达史实战役战场：在战场触发该将史实战役。
+     * 若此前在本城已弹出过指路对话（frontBriefedGeneralId 命中），则直接会合开战，不重复弹第二遍对话；
+     * 若直接奔赴战场，则弹出名将史实战役对话，确认后在战场就地开战。
      */
     private onArriveFirstBattleFront(generalId: string): void {
+        const alreadyBriefed = this.frontBriefedGeneralId === generalId;
         this.pendingFrontGeneralId = null;
+        this.frontBriefedGeneralId = null;
         if (this.deps.hero.isAttached() || this.quest) return;
         const fb = this.hasPendingFirstBattle(generalId);
-        const home = this.generalHomeCity(generalId);
-        if (!fb || !home) return;
+        if (!fb) return;
+        const home =
+            this.generalHomeCity(generalId)
+            ?? (fb.targetCityId ? this.deps.cityManager.getCity(fb.targetCityId) ?? null : null)
+            ?? this.nearestDisplayedRealCity(fb.targetLat, fb.targetLng);
+        if (!home) return;
         const rec = getGeneralRecordByGeneralId(generalId);
-        // 🔴 [2026-10-29 主人「现在好像有两段对话，是不是重复了」] 在本城那段已经答应「前往会合」，
-        //    到了前线不再问第二遍（原来这里又弹一次经典战对话），直接会合开拔。
         const generalName = rec?.generalName ?? '将军';
-        const spotLabel = this.firstBattleFrontSpot(generalId)?.label ?? home.name;
-        this.deps.notify(`⚔ 于【${spotLabel}】与${generalName}会合，同赴${fb.battleName}`);
-        this.startFirstBattle(home, { generalId, generalName, portrait: rec?.portrait ?? '' }, fb, null, { metAtFront: true });
+        const g = { generalId, generalName, portrait: rec?.portrait ?? '' };
+        this.rememberVisit(home, generalId);
+        if (alreadyBriefed) {
+            const spotLabel = this.firstBattleFrontSpot(generalId)?.label ?? fb.targetName ?? home.name;
+            this.deps.notify(`⚔ 于【${spotLabel}】与${generalName}会合，同赴${fb.battleName}`);
+            this.startFirstBattle(home, g, fb, null, { metAtFront: true });
+            return;
+        }
+        const factionId = getFactionIdOfGeneral(generalId) ?? this.initialFaction.get(home.id) ?? home.factionId;
+        const factionName = this.deps.cityManager.getFactionName(factionId);
+        const portrait = resolveGeneralPortraitPath(g.portrait, {
+            factionId,
+            region: getCityRegion(home),
+        });
+        this.showFirstBattleDialogue(home, g, portrait, factionName, fb, null, { metAtFront: true });
     }
 
     /**
-     * 武将已率军赴前线：在他的本城只**指路**（去被攻的城／去战场），不在原地接经典战。
-     * 否则玩家跑到本城接任务，又会被旧逻辑把整支军团瞬移到战场。
+     * 玩家在别处（本城或野外）遇见有待打史实战役的武将：只指路前往战场会合，不在非战场原地起兵行军。
      */
     private showFirstBattleFrontRedirect(
         city: City,
@@ -1385,7 +1439,7 @@ export class PlayerQuestSystem {
             this.showFirstBattleDialogue(city, g, portrait, factionName, fb, null);
             return;
         }
-        // 经典战的史实台词并到这一段里讲完：到了前线不再弹第二段对话（见 onArriveFirstBattleFront）
+        // 经典战的史实台词并到这一段里讲完：到了战场不再弹第二段对话（见 onArriveFirstBattleFront）
         const generalLines = fb.introLines.filter((l) => l.speaker === 'general').map((l) => l.text);
         const gather = `某已传令三军向【${spot.label}】集结，壮士先往【${spot.label}】与某会合，同赴此战。`;
         this.deps.showDialogue({
@@ -1404,27 +1458,16 @@ export class PlayerQuestSystem {
         });
     }
 
-    /** 玩家出发去远距经典战的接任务点（攻城＝被攻的城；野战＝战场坐标） */
+    /** 玩家从指路对话出发，奔赴史实战役战场 */
     private travelToFirstBattleFront(generalId: string): void {
         this.deps.closeDialogue();
         const hero = this.deps.hero;
         if (hero.isAttached() || this.quest || hero.isHeld?.()) return;
         const spot = this.firstBattleFrontSpot(generalId);
         if (!spot) return;
-        this.pendingFrontGeneralId = generalId;
-        const ok = spot.kind === 'city'
-            ? hero.travelToCity(spot.cityId, false, { allowNoGeneral: true })
-            : hero.travelToPoint(
-                { lat: spot.lat, lng: spot.lng },
-                spot.label,
-                () => this.onArriveFirstBattleFront(generalId),
-            );
-        if (ok) {
-
+        if (this.travelToFirstBattleSpot(generalId, spot, true)) {
             this.emitChange();
-            return;
         }
-        this.pendingFrontGeneralId = null;
     }
 
     private showFirstBattleDialogue(
@@ -1473,6 +1516,7 @@ export class PlayerQuestSystem {
         this.chronicleMeetCityId = null;
         this.declinedGenerals.clear();   // 接了任务 = 「告辞过谁」这一轮作废
         this.pendingFrontGeneralId = null;
+        this.frontBriefedGeneralId = null;
         const metAtFront = !!opts?.metAtFront;
         // 🔴 [2026-11-11 主人令「连战遇到守城也改成开过去」] 连战不走开局摆位那三处瞬移，军团自己走过去。
         const chained = !!opts?.chained;
@@ -1597,6 +1641,7 @@ export class PlayerQuestSystem {
             host.setPosition(defended.latitude, defended.longitude);
         } else if (!opts?.spawnPos && metAtFront) {
             host.setPosition(targetPos.lat, targetPos.lng);
+            if (fb.battleCategory !== '海战') host.isOnSea = false;
         }
         const isOnTheSpot = getEuclideanDistance(host.getPosition(), targetPos) <= 0.12;
 
@@ -2543,7 +2588,7 @@ export class PlayerQuestSystem {
         const nextTarget =
             homeCity && homeCity.factionId !== q.factionId
                 ? homeCity
-                : (anchorCity ? this.pickCampaignTarget(anchorCity, host.getTroops(), q.factionId) : null);
+                : this.leadTargetCity(q.factionId, host) ?? (anchorCity ? this.pickCampaignTarget(anchorCity, host.getTroops(), q.factionId) : null);
         this.quest = nextTarget ? {
             kind: 'campaign',
             cityId: q.cityId,
@@ -4289,6 +4334,7 @@ export class PlayerQuestSystem {
             return;
         }
         if (isExpedition()) this.tickExpedition();
+        else this.tickLeadTarget();
         // 🔴 [2026-09-19 主人定] **武将优先**：未入伍时若身上还有一场没打完的武将史实战役，
         //    接着赶赴那个战场（赶路途中解散/失败/改道后能自动续上），而不是另选一座城。
         //    判据只有一条：这场战役还没打过（`isBattlefieldFought`）—— 主人定「第一次触发……然后就随机」。
@@ -4308,18 +4354,31 @@ export class PlayerQuestSystem {
             && !isChronicleActive() && !isExpedition()) {
             const targetCityId = this.deps.hero.getTravelCityId();
             const chaseArmyId = this.deps.hero.getChaseArmyId();
-            // 🔴 [2026-10-25] 正去远距经典战的接任务城（被攻的城）时，那城本来就可能没有在场武将，
-            //    不许按「目标城无将」把行程掐掉。
             const frontSpot = this.pendingFrontGeneralId ? this.firstBattleFrontSpot(this.pendingFrontGeneralId) : null;
-            const headingFrontCity = frontSpot?.kind === 'city' && frontSpot.cityId === targetCityId;
-            const targetHasOnStage = headingFrontCity
+            // 若玩家中途手动改点别的城或追别的军团，放下先前的战场行程，不误掐新行程
+            if (this.pendingFrontGeneralId && (
+                chaseArmyId
+                || (frontSpot?.kind === 'point' && targetCityId)
+                || (frontSpot?.kind === 'city' && targetCityId && targetCityId !== frontSpot.cityId)
+            )) {
+                this.pendingFrontGeneralId = null;
+                this.frontBriefedGeneralId = null;
+            }
+            const headingFront = !!this.pendingFrontGeneralId && !!frontSpot && isGeneralOnStage(this.pendingFrontGeneralId)
+                && (frontSpot.kind === 'point' || frontSpot.cityId === targetCityId);
+            const frontLost = !!this.pendingFrontGeneralId && !headingFront;
+            // 去边境会合：人在首都，看首都
+            const generalCityId = targetCityId && this.borderMuster?.cityId === targetCityId ? this.borderMuster.seatId : targetCityId;
+            const targetHasOnStage = frontLost
+                ? false
+                : headingFront
                 || (chaseArmyId
                     ? (() => {
                         const gid = this.deps.legionManager.getLegionById(chaseArmyId)?.generalId;
                         return !!gid && isGeneralOnStage(gid);
                     })()
-                    : targetCityId
-                        ? getCityAnchoredGenerals(targetCityId).some((g) => isGeneralOnStage(g.generalId)) || this.meleeRebelsAt(targetCityId).length > 0
+                    : generalCityId
+                        ? getCityAnchoredGenerals(generalCityId).some((g) => isGeneralOnStage(g.generalId)) || this.meleeRebelsAt(generalCityId).length > 0
                         : true);
             if (!targetHasOnStage) {
                 if (this.preferredLiveGeneralId) {
@@ -4328,20 +4387,24 @@ export class PlayerQuestSystem {
                     this.onLiveJoinResolved?.({ ok: false, factionId: null, generalId: lostId, reason: '目标武将已离场，积分已退回' });
                 }
                 this.headingTargetGeneralId = null;
+                this.pendingFrontGeneralId = null;
+                this.frontBriefedGeneralId = null;
                 this.deps.hero.cancelChase();
                 this.deps.hero.cancelTravel();
-            } else if (targetCityId && !chaseArmyId && !headingFrontCity) {
+            } else if (generalCityId && !chaseArmyId && !headingFront) {
                 // 🔴 [2026-09-09 主人定「如果武将出征，就直接去找出征的武将」]
-                //    玩家在前往据点的半路上（或刚手点据点），目标武将若已率军出征，当场改道直追其军团，不必先傻走到空城再转追。
+                //    玩家在前往据点的半路上（或刚手点据点），目标武将若已率军出征且无待打史实战役，当场改道直追其军团。
                 const headingGen = this.headingTargetGeneralId
-                    ? getCityAnchoredGenerals(targetCityId).find(
-                        (g) => g.generalId === this.headingTargetGeneralId && isGeneralOnStage(g.generalId),
+                    ? getCityAnchoredGenerals(generalCityId).find(
+                        (g) => g.generalId === this.headingTargetGeneralId && isGeneralOnStage(g.generalId) && !this.isStaffAfield(g.generalId),
                     ) ?? null
                     : null;
-                const targetGen = headingGen ?? this.pickCityGeneralForPlayer(targetCityId, { requireInCity: false, preferUnvisited: true });
-                const marchingArmy = targetGen ? this.armyOfGeneral(targetGen.generalId) : null;
+                const targetGen = headingGen ?? this.pickCityGeneralForPlayer(generalCityId, { requireInCity: false, preferUnvisited: true });
+                // 要找的人已经找不成，换了同城别人：记下来，免得解说还说在找原来那位、到了城下又另换一位
+                if (isMeleeWorld() && !headingGen && targetGen && !this.borderMuster) this.headingTargetGeneralId = targetGen.generalId;
+                const marchingArmy = targetGen && !this.firstBattleFrontSpot(targetGen.generalId) ? this.armyOfGeneral(targetGen.generalId) : null;
                 if (targetGen && marchingArmy) {
-                    this.chaseCityId = targetCityId;
+                    this.chaseCityId = generalCityId;
                     if (this.deps.hero.travelToArmy(marchingArmy.id, targetGen.generalName)) {
                         this.deps.notify(`🐎 ${targetGen.generalName}已率军在外，前往其军中相见`);
                         return;
@@ -4442,17 +4505,19 @@ export class PlayerQuestSystem {
         // 对话开着就等它：人在城下时再「前往」一次会把对话重开，3 秒倒计时永远走不完
         if (document.getElementById('player-dialogue-overlay')) return;
         if (isExpedition()) { this.seekExpedition(); return; }
+        this.borderMuster = null;
         const queued = this.pickOpeningQueueGeneral();
         // 🔴 [2026-11-13 编年史] 主线推演中只去找当前这一场的随行主将；叙事中或找不到就原地等
         if (isChronicleActive() && !queued) return;
         const target = !queued && isMeleeWorld() ? this.pickMeleeTarget() : null;
         const city = queued?.city ?? (isMeleeWorld() ? target?.city : this.pickAutoCity());
         if (!city) return;
-        if (target) this.headingTargetGeneralId = target.generalId;   // 下面按这一位选人
+        if (target) this.headingTargetGeneralId = this.lastHuntId = target.generalId;   // 下面按这一位选人
         if (target?.rebel) {
             // 他正替别家守城：先到城下助他复国。有史实战役的，也等城换了旗再去战场
             this.chaseCityId = null;
             this.pendingFrontGeneralId = null;
+            this.frontBriefedGeneralId = null;
             this.deps.hero.travelToCity(city.id);
             return;
         }
@@ -4463,42 +4528,36 @@ export class PlayerQuestSystem {
         if (isChronicleActive() && queued) {
             return;
         }
+        // 🔴 [2026-12-30 主人令「史实战役改为直接奔赴战场，在战场触发」]
+        //    有待打的史实战役：不论距离远近、不论武将是否在城或率军在外，一律直接奔赴战场，在战场触发。
+        if (g) {
+            const front = this.firstBattleFrontSpot(g.generalId);
+            if (front) {
+                if (this.travelToFirstBattleSpot(g.generalId, front)) {
+                    return;
+                }
+                this.deps.hero.travelToCity(city.id, false, { allowNoGeneral: true });
+                return;
+            }
+        }
         // 🔴 [2026-09-09 主人定「找武将：认人不认城，如果武将出征，就直接去找出征的武将」]
-        //    先看选中的这位武将本人（g）是不是已经率军在外：
-        //    （修 2026-10-19 一据点多武将后 `!inCityGen` 因同城有其他副将而恒为 false 的 bug，
-        //     以及 2026-10-25 `firstBattleFrontSpot` 排在前面把追击出征军团截断的 bug。）
         const army = g ? this.armyOfGeneral(g.generalId) : null;
         if (g && army) {
             this.chaseCityId = city.id;
             this.pendingFrontGeneralId = null;
+            this.frontBriefedGeneralId = null;
             if (this.deps.hero.travelToArmy(army.id, g.generalName)) {
                 this.deps.notify(`🐎 ${g.generalName}已率军在外，前往其军中相见`);
                 return;
             }
         }
-        // 🔴 [2026-10-25 主人令「不去武将所在点」] 他本人没率军在外，且经典战场离本城 >300km：
-        //    直接去**接任务点**（攻城战＝被攻的城；野战＝战场坐标），不跑他本城。
-        if (g) {
-            const front = this.firstBattleFrontSpot(g.generalId);
-            if (front) {
-                this.chaseCityId = null;
-                this.pendingFrontGeneralId = g.generalId;
-                const ok = front.kind === 'city'
-                    ? this.deps.hero.travelToCity(front.cityId, false, { allowNoGeneral: true })
-                    : this.deps.hero.travelToPoint(
-                        { lat: front.lat, lng: front.lng },
-                        front.label,
-                        () => this.onArriveFirstBattleFront(g.generalId),
-                    );
-                if (ok) {
-                    return;
-                }
-                this.pendingFrontGeneralId = null;
-                this.deps.hero.travelToCity(city.id, false, { allowNoGeneral: true });
-                return;
-            }
-        }
         this.chaseCityId = null;
+        const border = g ? this.borderCityFor(city, g.generalId) : null;
+        if (g && border) {
+            this.borderMuster = { cityId: border.id, seatId: city.id, generalId: g.generalId };
+            if (this.deps.hero.travelToCity(border.id, false, { allowNoGeneral: true })) return;
+            this.borderMuster = null;
+        }
         this.deps.hero.travelToCity(city.id);
     }
 
@@ -4506,11 +4565,16 @@ export class PlayerQuestSystem {
     private chaseCityId: string | null = null;
     /** 自动寻将选定的目标武将 ID（防止出发时记入 visitedGenerals 后，到城时在一据点多武将下换成了同城另一人） */
     private headingTargetGeneralId: string | null = null;
+    /** 乱斗：上一次选定要找、还没跟成的那位。行程断了重新选人时，只要还找得到他就接着找他 */
+    private lastHuntId: string | null = null;
+    private lastHuntTries = 0;
     /**
-     * 🔴 [2026-10-25 主人令] 玩家正去「远距经典战接任务点」途中 —— 那位的 generalId；
-     * 抵达触发点（被攻的城／战场坐标）时据此弹出**他的**经典战，而不是该地别人的对话。
+     * 🔴 [2026-12-30 主人令「史实战役改为直接奔赴战场，在战场触发」]
+     * 玩家正奔赴某将史实战役战场途中 —— 那位的 generalId；抵达战场时据此触发该将的史实战役。
      */
     private pendingFrontGeneralId: string | null = null;
+    /** 此前已在城中/野外指路对话里讲过史实台词的 generalId（抵达战场后直接开战，不弹第二遍重复对话） */
+    private frontBriefedGeneralId: string | null = null;
     /** 已经播过赶路背景的战场：同一个战场只播一次，改道或再次触发都不重播 */
     private briefedBattlefields = new Set<string>();
     private briefingTimer: number | null = null;
@@ -4642,8 +4706,13 @@ export class PlayerQuestSystem {
 
     /** 玩家眼下要去找的那位武将（没在随军、没任务时才有） */
     public huntingGeneralId(): string | null {
-        if (this.quest || this.deps.hero.isAttached()) return null;
-        return this.pendingFrontGeneralId ?? this.preferredLiveGeneralId ?? this.headingTargetGeneralId ?? null;
+        const hero = this.deps.hero;
+        if (this.quest || hero.isAttached()) return null;
+        const id = this.pendingFrontGeneralId ?? this.preferredLiveGeneralId ?? this.headingTargetGeneralId ?? null;
+        // 玩家手点了别的城，就不是去找他了
+        const to = hero.getTravelCityId();
+        if (id && to && !this.pendingFrontGeneralId && !this.borderMuster && !hero.getChaseArmyId() && !isGeneralAnchoredAtCity(to, id)) return null;
+        return id;
     }
 
     /**
@@ -4829,6 +4898,19 @@ export class PlayerQuestSystem {
         });
         const fb = this.hasPendingFirstBattle(gid);
         if (fb) {
+            const spot = this.firstBattleFrontSpot(gid);
+            const gObj = { generalId: gid, generalName, portrait: rec?.portrait ?? '' };
+            if (spot) {
+                const spotCity = spot.kind === 'city' ? this.deps.cityManager.getCity(spot.cityId) : null;
+                const spotPos = spot.kind === 'city'
+                    ? (spotCity ? { lat: spotCity.latitude, lng: spotCity.longitude } : null)
+                    : { lat: spot.lat, lng: spot.lng };
+                const atSpot = !!spotPos && getEuclideanDistance(hero.getPosition(), spotPos) <= PLAYER_CITY_ARRIVE_DIST;
+                if (!atSpot) {
+                    this.showFirstBattleFrontRedirect(city, gObj, portrait, factionName, fb);
+                    return;
+                }
+            }
             this.releaseDialoguePinnedArmy();
             this.deps.legionManager.disconnectArmyFromCombat?.(army.id);
             (army as Army & { __scriptPinned?: boolean }).__scriptPinned = true;
@@ -4837,11 +4919,12 @@ export class PlayerQuestSystem {
             if (!army.isScriptArmy) this.dialoguePinnedArmyId = army.id;
             this.showFirstBattleDialogue(
                 city,
-                { generalId: gid, generalName, portrait: rec?.portrait ?? '' },
+                gObj,
                 portrait,
                 factionName,
                 fb,
                 army,
+                spot ? { metAtFront: true } : undefined,
             );
             return;
         }
@@ -4855,7 +4938,7 @@ export class PlayerQuestSystem {
             });
             return;
         }
-        const target = this.resolveHostAttackCity(army) ?? this.pickCampaignTarget(city, army.getTroops(), factionId);
+        const target = this.leadTargetCity(factionId, army) ?? this.resolveHostAttackCity(army) ?? this.pickCampaignTarget(city, army.getTroops(), factionId);
         if (!target) {
             this.deps.showDialogue({
                 speaker: generalName,
@@ -4894,7 +4977,7 @@ export class PlayerQuestSystem {
         }
         const factionId = army.getFactionId() || city.factionId;
         const factionName = this.deps.cityManager.getFactionName(factionId);
-        const target = this.resolveHostAttackCity(army) ?? this.pickCampaignTarget(city, army.getTroops(), factionId);
+        const target = this.leadTargetCity(factionId, army) ?? this.resolveHostAttackCity(army) ?? this.pickCampaignTarget(city, army.getTroops(), factionId);
         if (!target) {
             this.deps.notify(`${generalName}所部暂无战事，另寻他人`);
             this.leaveAndFindNextGeneral(city, army.generalId);
@@ -4943,6 +5026,22 @@ export class PlayerQuestSystem {
             (a) => !a.isDestroyed && a.getTroops() > 0 && a.generalId === generalId && !a.isScriptArmy
                 && !this.chronicleDeparting.has(a.id),   // 正在班师、即将解散的旧军团不算「带兵在外」
         ) ?? null;
+    }
+
+    /** 点副将立绘换主将（见 changeLead）；任务条、随军记录一起换成新主将 */
+    public changeArmyLead(army: Army, generalId: string): void {
+        const name = getGeneralRecordByGeneralId(generalId)?.generalName ?? '';
+        if (army.getIsInCombat()) { this.deps.notify('正在交战，打完这一仗才能换主将'); return; }
+        if (!changeLead(army, generalId)) return;
+        const q = this.quest;
+        if (q && q.kind !== 'first_battle' && q.legionId === army.id) {
+            q.generalId = generalId;
+            q.generalName = name;
+        }
+        if (this.deps.hero.getHostLegion()?.id === army.id) this.deps.hero.syncHostLead();
+        this.deps.notify(`${name}接掌军团，出任主将`);
+        gameLog('expedition', `[玩家] ${army.name} 换主将：${name}`);
+        this.emitChange();
     }
 
     /** 乱斗：他正随别人的军团出征（副将），不在城里，也不能单独去找他 */
@@ -4996,7 +5095,8 @@ export class PlayerQuestSystem {
 
     /**
      * 🔴 [2026-12-27 主人令「没有必要每个势力都跟一次，但是每个军团应该都有机会」「优先名将，优先每个军团」]
-     *   乱斗的跟随：每轮 69 个文化各跟随一次。
+     *   乱斗的跟随：开局先把 MELEE_LEAD_FACTIONS 那几家各跟一次（2026-12-30 主人令），再按文化轮，每轮 69 个文化各跟随一次；
+     *   开局跟过的那几家，所属文化这一轮就算轮到过。某家眼下找不到人（城里的兵不够出征），先跟别家，等它能找了再去。
      *   轮到一个文化（势力自己的文化，不看据点样式）→ 没跟过的军团 → 名将里随机一位，没有名将才在普将里随机。不看跟没跟过哪家势力。
      *   据点丢了、正替别家守城的武将也在其中，一样的机会；选中他，玩家到城下他就复国（rebel）。
      */
@@ -5020,6 +5120,13 @@ export class PlayerQuestSystem {
         const me = this.deps.hero.getPosition();
         const km = (c: City): number => me && typeof me.lat === 'number'
             ? PlayerQuestSystem.distKm(me, { lat: c.latitude, lng: c.longitude }) : 0;
+        const candidates = (cities: readonly City[]) => cities.flatMap((city) => found.get(city)!.ids.map((generalId) => ({
+            city,
+            generalId,
+            rebel: found.get(city)!.rebel,
+            legion: meleeLegionOfGeneral(generalId) ?? '',
+            famous: isMeleeFamous(generalId),
+        })));
         // 刚打败仗要离开战场：去掉近处的城
         let cities = [...found.keys()];
         if (this.postDefeatHunt) {
@@ -5027,34 +5134,148 @@ export class PlayerQuestSystem {
             if (far.length) cities = far;
         }
         this.postDefeatHunt = false;
+        // 上回说好要找的那位还找得到，就接着找他，不另抽一位；连着几次都到不了才换人
+        const kept = this.lastHuntId && this.lastHuntTries < 5
+            ? candidates([...found.keys()]).find((x) => x.generalId === this.lastHuntId) ?? null : null;
+        this.lastHuntTries = kept ? this.lastHuntTries + 1 : 0;
+        if (kept) {
+            if (this.headingCulture) this.visitedStyles.add(this.headingCulture);
+            return kept;
+        }
+        // 开局先找的几家还没跟完：先尽远处的，远处没有就不避了
+        if (this.headingLead && this.headingLeadTries >= 5) this.joinedLeads.add(this.headingLead);   // 连着几次都没跟成，跳过
+        const leadIn = (list: readonly City[]): string | null =>
+            pickLeadFaction(new Set(list.map((c) => meleeBoundFactionOf(c.id)!)), this.joinedLeads, this.headingLead);
+        const lead = leadIn(cities) ?? leadIn([...found.keys()]);
+        this.headingLeadTries = lead && lead === this.headingLead ? this.headingLeadTries + 1 : 0;
+        this.headingLead = lead;
+        if (lead) {
+            this.headingCulture = null;
+            return pickMeleeGeneral(candidates([...found.keys()].filter((c) => meleeBoundFactionOf(c.id) === lead)), new Set());
+        }
         const pool = this.pickStyle62Pool(cities, me, cultureOf);
         const culture = pool[0] ? cultureOf(pool[0]) : null;
         this.headingCultureTries = culture === this.headingCulture ? this.headingCultureTries + 1 : 0;
         this.headingCulture = culture;
-        return pickMeleeGeneral(
-            pool.flatMap((city) => found.get(city)!.ids.map((generalId) => ({
-                city,
-                generalId,
-                rebel: found.get(city)!.rebel,
-                legion: meleeLegionOfGeneral(generalId) ?? '',
-                famous: isMeleeFamous(generalId),
-            }))),
-            this.joinedLegions,
-        );
+        return pickMeleeGeneral(candidates(pool), this.joinedLegions);
     }
 
     /** 乱斗跟随到哪了（存档用） */
     public getMeleeFollowState(): MeleeFollowState {
-        return { cultures: [...this.visitedStyles], legions: [...this.joinedLegions], expeditionCityId: this.expeditionCityId ?? undefined };
+        return { cultures: [...this.visitedStyles], legions: [...this.joinedLegions], leads: [...this.joinedLeads], beaten: [...this.beatenCultures], expeditionCityId: this.expeditionCityId ?? undefined };
     }
 
     public restoreMeleeFollowState(s?: MeleeFollowState): void {
         const refill = (set: Set<string>, ids?: string[]): void => { set.clear(); for (const id of ids ?? []) set.add(id); };
         refill(this.visitedStyles, s?.cultures);
         refill(this.joinedLegions, s?.legions);
+        refill(this.joinedLeads, s?.leads);
+        refill(this.beatenCultures, s?.beaten);
+        this.firstTargets.clear();
+        this.borderMuster = null;
+        this.lastHuntId = null;
+        this.leadHostId = null;
         this.headingCulture = null;
+        this.headingLead = null;
         this.lastStyleAnchor = null;
         this.expeditionCityId = s?.expeditionCityId ?? null;
+    }
+
+    // ── 乱斗·跟随十六家时的出征目标 ──────────────────────────
+    /**
+     * 十六家（MELEE_LEAD_FACTIONS）的军团只要有玩家跟着，就挨个去打 69 座城：每个文化一座，大城、中城优先，武将多的势力更容易抽中，整局不变，十六家自己的据点不选，路过照打（meleeTargetSeats）。
+     *   · 出征的第一座，从离首都最近的三座里随机挑；大军出去以后，下一座打离军团最近的，都按路程算；
+     *   · 打下一座换下一座，沿路遇到的敌城照打，不回头守；军团打光了，下一家接着打剩下的，都打过再从头轮；
+     *   · 出征可以从边境出：首都的兵将在离目标最近的自家据点集结，见 borderCityFor。
+     * 🔴 [2026-12-30 主人令「目标选择的范围是69个据点，优先打近的。这样虽然会走回头路，但是也真实」「以本势力首都为中心，优先打近的，但是出征，可以从边境出」]
+     * 🔴 [2026-12-30 主人「以军团为定位好，还是以首都定位？」听了建议说「好」] 第一座按首都定，之后按军团定。
+     * 🔴 [2026-12-30 主人令「改，第一座从最近的三座里随机挑」]
+     */
+    private readonly beatenCultures = new Set<string>();
+    /** 势力 → 抽中的第一座。选集结的城、会面、起兵要说同一座，大军出发后作废 */
+    private readonly firstTargets = new Map<string, string>();
+    /** 眼下奔着这类目标去的那支军团；玩家不跟了，它就和别的军团一样自己找仗打 */
+    private leadHostId: string | null = null;
+    /** 说好在边境会合：到这座城下见首都的这位武将 */
+    private borderMuster: { cityId: string; seatId: string; generalId: string } | null = null;
+
+    /** army：已经在外的军团，从它脚下算远近；没给就从首都算 */
+    private leadTargetCity(factionId: string | null | undefined, army?: Army): City | null {
+        const seat = !isExpedition() && factionId && MELEE_LEAD_FACTIONS.includes(factionId) ? meleeSeatOf(factionId) : null;
+        if (!seat || !factionId) return null;
+        const p = army?.getPosition();
+        const road = roadRegistry.getRoadDistancesKmFrom((p && roadRegistry.getNearestCityId(p.lat, p.lng, 30)) || seat);
+        const all = meleeTargetSeats()
+            .map((t) => ({ culture: t.culture, city: this.deps.cityManager.getCity(t.cityId), km: road.get(t.cityId) ?? Infinity }))
+            .filter((t) => t.city && t.city.factionId !== factionId && t.km < Infinity)
+            .sort((a, b) => a.km - b.km);
+        const left = all.filter((t) => !this.beatenCultures.has(t.culture));
+        if (!left.length && all.length) this.beatenCultures.clear();   // 都打过了，从头轮
+        const near = (left.length ? left : all).slice(0, army ? 1 : 3);
+        if (army || !near.length) return near[0]?.city ?? null;
+        const kept = this.firstTargets.get(factionId);
+        const pick = (near.find((t) => t.city!.id === kept) ?? near[Math.floor(Math.random() * near.length)]).city!;
+        this.firstTargets.set(factionId, pick.id);
+        return pick;
+    }
+
+    /** 目标打下了就换下一座 */
+    private tickLeadTarget(): void {
+        const found = isMeleeWorld() ? this.deps.hero.getHostLegion() : undefined;
+        const busy = this.quest?.kind === 'first_battle' || this.quest?.kind === 'restore';
+        const host = found && !found.isDestroyed && !found.classicBand && !busy && MELEE_LEAD_FACTIONS.includes(found.getFactionId()) ? found : null;
+        if (this.leadHostId && this.leadHostId !== host?.id) {
+            const old = this.deps.legionManager.getLegionById(this.leadHostId);
+            if (old) old.expeditionCityId = null;
+        }
+        this.leadHostId = host?.id ?? null;
+        if (!host) return;
+        const factionId = host.getFactionId(), now = host.expeditionCityId ? this.deps.cityManager.getCity(host.expeditionCityId) : null;
+        if (now && now.factionId !== factionId) return;
+        if (!now && !meleeCapitalOf(factionId)) return;   // 入伍时首都还在别家手里：先收复
+        // 目标，和沿路顺手打下的别的目标，都算打过
+        for (const t of meleeTargetSeats()) if (this.deps.cityManager.getCity(t.cityId)?.factionId === factionId) this.beatenCultures.add(t.culture);
+        // 会面时说好的那座还没打，就去打它
+        const told = !now && this.quest?.kind === 'campaign' ? this.quest.targetCityId : null;
+        const next = (told && meleeTargetSeats().some((t) => t.cityId === told && !this.beatenCultures.has(t.culture)) ? this.deps.cityManager.getCity(told) : null)
+            ?? this.leadTargetCity(factionId, host);
+        host.expeditionCityId = next?.id ?? null;
+        this.firstTargets.delete(factionId);
+        if (next) gameLog('expedition', `[出征] ${host.name} 下一座【${next.name}】，已打下 ${this.beatenCultures.size} 个文化`);
+    }
+
+    /** 离目标最近的自家据点；就是首都、或主将还有史实战役要先打，返回 null */
+    private borderCityFor(seat: City, generalId: string): City | null {
+        const factionId = getFactionIdOfGeneral(generalId);
+        if (seat.factionId !== factionId || seat.id !== meleeSeatOf(factionId) || this.hasPendingFirstBattle(generalId)) return null;
+        const target = this.leadTargetCity(factionId);
+        if (!target) return null;
+        const road = roadRegistry.getRoadDistancesKmFrom(target.id), km = (c: City): number => road.get(c.id) ?? Infinity;
+        const near = this.deps.cityManager.getCities()
+            .filter((c) => c.factionId === factionId && km(c) < Infinity && !this.deps.legionManager.isCityBeingSieged(c.id))
+            .sort((a, b) => km(a) - km(b))[0];
+        return near && near.id !== seat.id ? near : null;
+    }
+
+    /** 到了边境城下：首都的武将领兵在此等候。这期间出了变故就作罢，下一拍重新找人 */
+    private meetAtBorder(border: City, m: { seatId: string; generalId: string }): void {
+        this.headingTargetGeneralId = null;
+        const seat = this.deps.cityManager.getCity(m.seatId), factionId = getFactionIdOfGeneral(m.generalId);
+        const rec = getGeneralRecordByGeneralId(m.generalId), target = this.leadTargetCity(factionId);
+        if (!seat || !rec || !target || seat.factionId !== factionId || border.factionId !== factionId || !this.cityCanSortie(seat)
+            || this.deps.legionManager.getActiveGeneralIds().has(m.generalId)) return;
+        const g = { generalId: m.generalId, generalName: rec.generalName, portrait: rec.portrait };
+        const factionName = this.deps.cityManager.getFactionName(factionId);
+        this.deps.showDialogue({
+            speaker: g.generalName,
+            portrait: resolveGeneralPortraitPath(g.portrait, { factionId, region: getCityRegion(seat) }),
+            factionName,
+            text: `壮士远来。【${target.name}】为${this.deps.cityManager.getFactionName(target.factionId)}所据，某奉命出征，大军已在【${border.name}】集结，愿请壮士同行。`,
+            options: [
+                { label: `⚔ 随军出征【${target.name}】`, accent: true, onPick: () => this.startCampaign(seat, g, target, border) },
+                { label: '告辞', onPick: () => this.leaveAndFindNextGeneral(border, g.generalId) },
+            ],
+        });
     }
 
     // ── 远征（规则见 events/expedition.ts）──────────────────────────
@@ -5161,7 +5382,7 @@ export class PlayerQuestSystem {
         this.emitChange();
     }
 
-    /** 切进、切出远征：15 家的军团与华夏的军团不能同时在图上，不该在的收走 */
+    /** 切进、切出远征：16 家的军团与华夏的军团不能同时在图上，不该在的收走 */
     private dismissForeignEraArmies(): void {
         const lm = this.deps.legionManager;
         for (const a of [...lm.getArmies()]) {
@@ -5276,12 +5497,6 @@ export class PlayerQuestSystem {
         return ranked[Math.floor(Math.random() * ranked.length)]?.c ?? best;
     }
 
-    /**
-     * 🔴 [2026-10-25 主人令「300呀」] 远距经典战分界线（km）：武将本城→战场超过 300km，
-     * 玩家就改去**接任务点**（攻城战＝被攻的城；野战＝战场），不再先跑去武将本城。
-     * 与 2026-10-24「战场和出发点太远」那条旧摆位阈值同一条线。
-     */
-    private static readonly FIRST_BATTLE_FAR_KM = 300;
     /** 「最近 K 座里随机」的 K。摸到多少位与 K 无关（那是排除已访问决定的），K 只管每趟路程：
      *  实测 K=1→436km、3→519km、5→554km、8→649km。取 5 是在「路程短」和「别太可预测」之间。 */
     private static readonly NEAR_K = 5;
@@ -5305,6 +5520,10 @@ export class PlayerQuestSystem {
     private readonly visitedStyles = new Set<string>();
     /** 🔴 [2026-12-27 主人令] 乱斗里已经跟过的势力、军团（真正入伍才算）；同一文化里都跟过了就从头再来。 */
     private readonly joinedLegions = new Set<string>();
+    /** 开局先找的几家里已经跟过的（见 MELEE_LEAD_FACTIONS）；正要去找哪一家，连着几次没跟成 */
+    private readonly joinedLeads = new Set<string>();
+    private headingLead: string | null = null;
+    private headingLeadTries = 0;
     /** 乱斗里正要去跟随的文化，跟成了清空；连着几次选中它都没跟成 */
     private headingCulture: string | null = null;
     private headingCultureTries = 0;
@@ -5482,6 +5701,7 @@ export class PlayerQuestSystem {
         if (!seekChronicleToYear(year)) return year;
         this.leaveHost({ forceAbort: true, keepMerit: true });   // 跳年＝换将不换势力，功劳留着（2026-12-02）
         this.pendingFrontGeneralId = null;
+        this.frontBriefedGeneralId = null;
         this.clearJourneyBriefing();
         this.classicBriefing.reset();
         marchTimeRecorder.reset();
@@ -5600,6 +5820,7 @@ export class PlayerQuestSystem {
 
     private recordJoinAndAttach(factionId: string, host: Army, generalId: string | null, city: City | null): void {
         const culture = this.resolveJoinCulture(generalId, city, factionId);
+        this.lastHuntId = null;
         this.preferredLiveGeneralId = null;
         this.cachedLiveCandidatesKey = '';
         this.cachedLiveCandidates = [];
@@ -5610,6 +5831,8 @@ export class PlayerQuestSystem {
             if (this.headingCulture && this.headingCulture !== joined) this.visitedStyles.delete(this.headingCulture);
             if (joined) this.visitedStyles.add(joined);
             this.headingCulture = null;
+            this.joinedLeads.add(factionId);
+            if (this.headingLead === factionId) this.headingLead = null;
         }
         this.deps.hero.joinFaction(factionId, culture, true);
         this.deps.hero.attachTo(host);   // 兵模在这里按 host 实际编成学并换上
@@ -5949,7 +6172,7 @@ export class PlayerQuestSystem {
         return { ok: false, reason: '当前位置无路可达该目标，未扣积分' };
     }
 
-    /** 改道前往投奔指定武将：有在外军团就追军团，有经典战前线就去前线，否则去武将所在据点。成功返回 true。 */
+    /** 改道前往投奔指定武将：有待打史实战役就直奔战场，否则有在外军团追军团，否则去武将所在据点。成功返回 true。 */
     private routeToJoinGeneral(city: City, generalId: string, generalName: string): boolean {
         const hero = this.deps.hero;
         this.releaseDialoguePinnedArmy();
@@ -5957,25 +6180,17 @@ export class PlayerQuestSystem {
         this.preferredLiveGeneralId = generalId;
         this.chaseCityId = null;
         this.pendingFrontGeneralId = null;
+        this.frontBriefedGeneralId = null;
 
+        const front = this.firstBattleFrontSpot(generalId);
+        if (front && this.travelToFirstBattleSpot(generalId, front)) {
+            return true;
+        }
         const army = this.armyOfGeneral(generalId);
         if (army) {
             this.chaseCityId = city.id;
             if (hero.travelToArmy(army.id, generalName)) return true;
             this.chaseCityId = null;
-        }
-        const front = this.firstBattleFrontSpot(generalId);
-        if (front) {
-            this.pendingFrontGeneralId = generalId;
-            const ok = front.kind === 'city'
-                ? hero.travelToCity(front.cityId, false, { allowNoGeneral: true })
-                : hero.travelToPoint(
-                    { lat: front.lat, lng: front.lng },
-                    front.label,
-                    () => this.onArriveFirstBattleFront(generalId),
-                );
-            if (ok) return true;
-            this.pendingFrontGeneralId = null;
         }
         if (hero.travelToCity(city.id, false, { allowNoGeneral: true })) return true;
         this.preferredLiveGeneralId = null;
@@ -6045,6 +6260,7 @@ export class PlayerQuestSystem {
         this.quest = null;
         this.declinedGenerals.clear();      // 读档 = 这一轮「告辞过谁」作废
         this.pendingFrontGeneralId = null;
+        this.frontBriefedGeneralId = null;
         clearCompletedFirstBattles();
         this.clearJourneyBriefing();
         this.briefedBattlefields.clear();   // 读档后重走的场次照常播报

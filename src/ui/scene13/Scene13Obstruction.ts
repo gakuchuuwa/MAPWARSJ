@@ -12,6 +12,11 @@ import { type DecorSprite, type WarMan, isNinja } from './Scene13Types';
 
 const CELL = 192;
 const LARGE_EXT = 2.5;
+/** 墙在画面上是斜的（2:1），沿地图格的一条轴推出去，画面上就带了一截顺墙的位移：围门的兵被身后的人正面挤上墙，
+ *  每秒顺着墙根滑二十来 px，滑出一百多 px 又绕回来（2026-12-30 主人报「走一点，又掉头反复」）。
+ *  顺墙补 SQUARE_K 倍，推出的方向在画面上就正对墙面。陷得深的（出生压在墙里）照旧直推 */
+const SQUARE_K = 0.6;
+const WALL_SQUARE_MAX = 0.25;
 
 /**
  * [性能 2026-11-23] 障碍物空间索引。实测攻城战「边界收口」每帧 4～8ms：每个兵对全场所有障碍物逐个算，最多四遍。
@@ -152,14 +157,18 @@ export function resolveWorldObstructions(this: Scene13WarLayer, m: WarMan, activ
         const stableSign = (m.zid & 1) ? 1 : -1;
         const signX = Math.abs(prevMapX) > 0.02 ? Math.sign(prevMapX) : (Math.abs(mapX) > 0.01 ? Math.sign(mapX) : stableSign);
         const signY = Math.abs(prevMapY) > 0.02 ? Math.sign(prevMapY) : (Math.abs(mapY) > 0.01 ? Math.sign(mapY) : stableSign);
+        const wb = this.wallBySprite?.get(bestObj);
         const enteredFromX = Math.abs(prevMapX) >= bestLimitX - 0.05 && Math.abs(prevMapY) < bestLimitY - 0.05;
         const enteredFromY = Math.abs(prevMapY) >= bestLimitY - 0.05 && Math.abs(prevMapX) < bestLimitX - 0.05;
         if (enteredFromX || (!enteredFromY && penX < penY)) {
-            mapX = signX * bestLimitX;
+            const d = signX * bestLimitX - mapX;
+            mapX += d;
+            if (wb && Math.abs(d) < WALL_SQUARE_MAX) mapY += d * SQUARE_K;
         } else {
-            mapY = signY * bestLimitY;
+            const d = signY * bestLimitY - mapY;
+            mapY += d;
+            if (wb && Math.abs(d) < WALL_SQUARE_MAX) mapX += d * SQUARE_K;
         }
-        const wb = this.wallBySprite?.get(bestObj);
         if (wb && wb.f !== m.f) {
             m.blockedBy = wb;
             m.blockedAt = this.battleSec;

@@ -15478,7 +15478,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_handan",
                 "before": "wanglang_han",
-                "after": "han_d"
+                "after": "donghan"
             },
             "routeVia": [
                 {
@@ -15631,7 +15631,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_luoyang",
                 "before": "gengshi",
-                "after": "han_d"
+                "after": "donghan"
             },
             "routeVia": [
                 {
@@ -15723,7 +15723,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_shangqiu",
                 "before": "liuyong_liang",
-                "after": "han_d"
+                "after": "donghan"
             },
             "routeVia": [
                 {
@@ -15896,7 +15896,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_mianchi",
                 "before": "chimei",
-                "after": "han_d"
+                "after": "donghan"
             },
             "routeFinalLeg": {
                 "mode": "land",
@@ -15963,7 +15963,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_wuzhong",
                 "before": "yan_pengchong",
-                "after": "han_d"
+                "after": "donghan"
             },
             "routeVia": [
                 {
@@ -16100,7 +16100,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_linzi",
                 "before": "qi_zhangbu",
-                "after": "han_d"
+                "after": "donghan"
             },
             "routeVia": [
                 {
@@ -16300,7 +16300,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_longcheng",
                 "before": "shuoning",
-                "after": "han_d"
+                "after": "donghan"
             },
             "routeVia": [
                 {
@@ -16391,7 +16391,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_longxi",
                 "before": "shuoning",
-                "after": "han_d"
+                "after": "donghan"
             },
             "routeVia": [
                 {
@@ -16488,7 +16488,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_yiling",
                 "before": "chengjia",
-                "after": "han_d"
+                "after": "donghan"
             },
             "routeFinalLeg": {
                 "mode": "land",
@@ -16557,7 +16557,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_chengdu",
                 "before": "chengjia",
-                "after": "han_d"
+                "after": "donghan"
             },
             "routeVia": [
                 {
@@ -16669,7 +16669,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_ganquanyi",
                 "before": "canlang_qiang",
-                "after": "han_d"
+                "after": "donghan"
             },
             "routeVia": [
                 {
@@ -16839,7 +16839,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_shenglong",
                 "before": "luoyue",
-                "after": "han_d"
+                "after": "donghan"
             },
             "routeVia": [
                 {
@@ -17094,8 +17094,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetCityId": "city_wuling",
             "chronicleCity": {
                 "cityId": "city_wuling",
-                "before": "han_d",
-                "after": "han_d"
+                "before": "donghan",
+                "after": "donghan"
             },
             "chronicleFrom": "city_wuling",
             "targetLat": 29.03,
@@ -17256,7 +17256,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "bf_wulingshan",
                 "before": "wuling",
-                "after": "han_d"
+                "after": "donghan"
             },
             "routeVia": [
                 {
@@ -17404,7 +17404,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_balikun",
                 "before": "xiongnu",
-                "after": "han_d"
+                "after": "donghan"
             },
             "routeVia": [
                 {
@@ -17693,8 +17693,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetCityId": "city_bieshibali",
             "chronicleCity": {
                 "cityId": "city_bieshibali",
-                "before": "han_d",
-                "after": "han_d"
+                "before": "donghan",
+                "after": "donghan"
             },
             "chronicleFrom": "city_bieshibali",
             "targetLat": 43.989,
@@ -18674,7 +18674,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetCityId": "city_hamiwei",
             "chronicleCity": {
                 "cityId": "city_hamiwei",
-                "before": "han_d",
+                "before": "donghan",
                 "after": "xiongnu"
             },
             "chronicleFrom": "city_hamiwei",
@@ -18738,7 +18738,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_yiluolucheng",
                 "before": "xiongnu",
-                "after": "han_d"
+                "after": "donghan"
             },
             "routeVia": [
                 {
@@ -19199,8 +19199,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetCityId": "city_lingju",
             "chronicleCity": {
                 "cityId": "city_lingju",
-                "before": "han_d",
-                "after": "han_d"
+                "before": "donghan",
+                "after": "donghan"
             },
             "chronicleFrom": "city_lingju",
             "targetLat": 36.68,
@@ -19325,8 +19325,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetCityId": "city_meiji",
             "chronicleCity": {
                 "cityId": "city_meiji",
-                "before": "han_d",
-                "after": "han_d"
+                "before": "donghan",
+                "after": "donghan"
             },
             "chronicleFrom": "city_meiji",
             "targetLat": 39.75,
@@ -19388,7 +19388,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "北地郡射姑山险谷",
             "chronicleCity": {
                 "cityId": "city_binzhou2",
-                "before": "han_d",
+                "before": "donghan",
                 "after": "qiedong_qiang"
             },
             "routeVia": [
@@ -19771,7 +19771,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_fuhan",
                 "before": "shaodang",
-                "after": "han_d"
+                "after": "donghan"
             },
             "routeVia": [
                 {
@@ -19846,7 +19846,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_fuhan",
                 "before": "shaodang",
-                "after": "han_d"
+                "after": "donghan"
             },
             "routeFinalLeg": {
                 "mode": "land",
@@ -20008,7 +20008,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_xiaoguan",
                 "before": "xianlingqiang",
-                "after": "han_d"
+                "after": "donghan"
             },
             "routeVia": [
                 {
@@ -20117,7 +20117,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_xiaoguan",
                 "before": "xianlingqiang",
-                "after": "han_d"
+                "after": "donghan"
             },
             "routeVia": [
                 {
@@ -20367,7 +20367,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_xinzheng",
                 "before": "baibo",
-                "after": "han_d"
+                "after": "donghan"
             },
             "routeVia": [
                 {
@@ -20444,7 +20444,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_nanyang",
                 "before": "baibo",
-                "after": "han_d"
+                "after": "donghan"
             },
             "routeVia": [
                 {
@@ -20618,8 +20618,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetCityId": "city_lingzhou",
             "chronicleCity": {
                 "cityId": "city_lingzhou",
-                "before": "han_d",
-                "after": "han_d"
+                "before": "donghan",
+                "after": "donghan"
             },
             "chronicleFrom": "city_lingzhou",
             "targetLat": 38.25,
@@ -20682,7 +20682,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetCityId": "city_tianshui",
             "chronicleCity": {
                 "cityId": "city_tianshui",
-                "before": "han_d",
+                "before": "donghan",
                 "after": "liangzhou"
             },
             "chronicleFrom": "city_tianshui",
@@ -20746,8 +20746,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetCityId": "city_qishan",
             "chronicleCity": {
                 "cityId": "city_qishan",
-                "before": "han_d",
-                "after": "han_d"
+                "before": "donghan",
+                "after": "donghan"
             },
             "chronicleFrom": "city_qishan",
             "targetLat": 34.36,
@@ -20781,7 +20781,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "lng": 111.41
         },
         "leadGeneralId": "xiliangjun_gen_220",
-        "leadFactionId": "han_d",
+        "leadFactionId": "donghan",
         "strategic": [
             "黄巾起义主力虽遭东汉朝廷扑灭，但各地饥民与残部余烬犹存，河东、太原一带流民蜂起。公元一八九年冬，黄巾余部首领郭太等在西河白波谷重举义旗，迅速聚众攻掠河东郡襄陵与周边城邑，董卓急遣女婿牛辅统领西凉精骑星夜赶赴河东镇压，谷口大战一触即发。"
         ],
@@ -20813,7 +20813,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": []
             },
             "chronicleFrom": "city_hanguguan",
-            "leadFactionId": "han_d",
+            "leadFactionId": "donghan",
             "targetLat": 35.78,
             "targetLng": 111.41,
             "myTroops": 30000,
@@ -20903,6 +20903,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "lng": 112.82
         },
         "leadGeneralId": "ruzhou_sunjian",
+        "leadFactionId": "donghan",
         "strategic": [
             "关东诸侯各自观望之际，长沙太守孙坚作为袁术前锋独力北上，连克南阳逼近洛阳，令董卓深感忌惮。公元一九一年春，董卓急遣大督护胡轸、骑督吕布与都督华雄自洛阳南出迎敌。然而西凉诸将内部猜忌不和，大军行至梁县阳人聚，军心已隐伏暗流。"
         ],
@@ -20934,6 +20935,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": []
             },
             "chronicleFrom": "city_nanyang",
+            "leadFactionId": "donghan",
             "targetLat": 34.18,
             "targetLng": 112.82,
             "myTroops": 10000,
@@ -21027,7 +21029,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "lng": 108.93
         },
         "leadGeneralId": "pizhou_lvbu",
-        "leadFactionId": "han_d",
+        "leadFactionId": "donghan",
         "strategic": [
             "公元一九二年夏，司徒王允联手吕布诛杀董卓，却拒绝赦免凉州旧部。原驻陕东的董卓部将李傕、郭汜、张济采纳贾诩之谋，合兵自函谷关西进，沿途收拢西凉兵马反攻长安。京师城外铁骑滚滚，关中政局再度陷入血火浩劫。"
         ],
@@ -21061,7 +21063,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "after": "xiliangjun"
             },
             "chronicleFrom": "city_changan",
-            "leadFactionId": "han_d",
+            "leadFactionId": "donghan",
             "targetLat": 34.27,
             "targetLng": 108.93,
             "myTroops": 30000,
@@ -22808,7 +22810,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetCityId": "city_mianyang",
             "chronicleCity": {
                 "cityId": "city_mianyang",
-                "before": "han_d",
+                "before": "donghan",
                 "after": "shu"
             },
             "routeFinalLeg": {
@@ -22819,8 +22821,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLat": 31.47,
             "targetLng": 104.74,
             "myTroops": 30000,
-            "enemyFactionId": "han_d",
-            "enemyFactionName": "刘汉",
+            "enemyFactionId": "donghan",
+            "enemyFactionName": "东汉",
             "enemyGeneralId": "baishui_yanghuai",
             "enemyTroops": 30000,
             "introLines": []

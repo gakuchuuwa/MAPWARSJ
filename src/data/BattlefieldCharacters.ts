@@ -66,7 +66,7 @@ export const BATTLEFIELD_CHARACTERS: Readonly<Record<string, BattlefieldCharacte
     bfe_cb_caowei_4: { generalId: 'bfe_cb_caowei_4', generalName: '钟会', factionId: 'caowei', portrait: '/assets/WEI/bfe_cb_caowei_4.webp', note: '🔴 [经典战导入] 剑阁之战敌方主将' },
     bfe_cb_sunwu_d_2: { generalId: 'bfe_cb_sunwu_d_2', generalName: '周贺', factionId: 'sunwu_d', portrait: '/assets/JIANGNAN/bfe_cb_sunwu_d_2.webp', note: '🔴 [经典战导入] 成山之战敌方主将' },
     bfe_cb_caowei_2: { generalId: 'bfe_cb_caowei_2', generalName: '朱光', factionId: 'caowei', portrait: '/assets/WEI/bfe_cb_caowei_2.webp', note: '🔴 [经典战导入] 皖城之战敌方主将' },
-    bfe_cb_han_d_1: { generalId: 'bfe_cb_han_d_1', generalName: '王朗', factionId: 'han_d', portrait: '/assets/CENTRAL/bfe_cb_han_d_1.webp', note: '🔴 [经典战导入] 会稽之战敌方主将' },
+    bfe_cb_han_d_1: { generalId: 'bfe_cb_han_d_1', generalName: '王朗', factionId: 'donghan', portrait: '/assets/CENTRAL/bfe_cb_han_d_1.webp', note: '🔴 [经典战导入] 会稽之战敌方主将' },
     bfe_cb_baibo_2: { generalId: 'bfe_cb_baibo_2', generalName: '赵弘', factionId: 'baibo', portrait: '/assets/WEI/bfe_cb_baibo_2.webp', note: '🔴 [经典战导入] 宛城之战敌方主将' },
     bfe_cb_shanshan_1: { generalId: 'bfe_cb_shanshan_1', generalName: '国王广', factionId: 'shanshan', portrait: '/assets/WESTERN/bfe_cb_shanshan_1.webp', note: '🔴 [经典战导入] 鄯善之战敌方主将' },
     bfe_cb_chagatai_1: { generalId: 'bfe_cb_chagatai_1', generalName: '安得', factionId: 'chagatai', portrait: '/assets/WESTERN/bfe_cb_chagatai_1.webp', note: '🔴 [经典战导入] 车师之战敌方主将' },
@@ -104,7 +104,7 @@ export const BATTLEFIELD_CHARACTERS: Readonly<Record<string, BattlefieldCharacte
     bfe_cb_xila_1: { generalId: 'bfe_cb_xila_1', generalName: '安提奥库斯', factionId: 'xila', portrait: '/assets/ATHENIANS/bfe_cb_xila_1.webp', note: '🔴 [经典战导入] 诺提姆之战敌方主将' },
     // 🔴 [2026-12-14] 阖闾 bfe_cb_wu_1、国书 bfe_cb_qi_1 已升级为正式据点武将（战争事件目录 1–13 号），本表不再保留
     bfe_cb_aiji_1: { generalId: 'bfe_cb_aiji_1', generalName: '尼科二世', factionId: 'aiji', portrait: '/assets/ORIE/bfe_cb_aiji_1.webp', note: '🔴 [经典战导入] 卡基米什之战敌方主将' },
-    bfe_cb_qin_1: { generalId: 'bfe_cb_qin_1', generalName: '孟明视', factionId: 'qin', portrait: '/assets/CENTRAL/bfe_cb_qin_1.webp', note: '🔴 [经典战导入] 殽之战敌方主将' },
+    bfe_cb_qin_1: { generalId: 'bfe_cb_qin_1', generalName: '孟明视', factionId: 'qin', portrait: '/assets/CENTRAL/bfe_cb_qin_1_v2.webp', note: '🔴 [经典战导入] 殽之战敌方主将' },
     bfe_cb_jialedi_1: { generalId: 'bfe_cb_jialedi_1', generalName: '米罗达巴拉旦', factionId: 'jialedi', portrait: '/assets/ORIE/bfe_cb_jialedi_1.webp', note: '🔴 [经典战导入] 巴比伦之战敌方主将' },
     bfe_cb_yalan_1: { generalId: 'bfe_cb_yalan_1', generalName: '伊卢比迪', factionId: 'yalan', portrait: '/assets/ORIE/bfe_cb_yalan_1.webp', note: '🔴 [经典战导入] 卡尔卡尔之战敌方主将' },
     bfe_cb_libiya_1: { generalId: 'bfe_cb_libiya_1', generalName: '斯彭迪乌斯', factionId: 'libiya', portrait: '/assets/BERBER/bfe_cb_libiya_1.webp', note: '🔴 [经典战导入] 利比亚名将：第一次布匿战争后北非利比亚诸城与雇佣兵反迦太基联军统帅' },

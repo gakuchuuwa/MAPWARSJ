@@ -43,6 +43,7 @@ import { getFactionEliteConfig } from '../data/ExpeditionLegions';
 import { WAR_TYPES, type WarType } from '../data/WarTypes';
 import { LEGION_NAVAL_FLEET_ROSTERS } from '../data/LegionNavalFleets.generated';
 import { DE_UNIT_SOURCE_TYPE, DE_SOURCE_TYPE_LABEL, DE_SOURCE_TYPE_ORDER, type DeSourceType } from '../data/deUnitSourceTypes';
+import { heroRowsOf, isHeroUnit, legionStyleKey, sameStyleGroups, type StyledLegion } from '../data/LegionStyleRules';
 import { getCombatPower, getPowerRefs, getLegionPower, invalidateCombatPowerCache } from '../data/CombatPower';
 import { listNavalShipWeapons, listCultureNavalShips, type NavalWeapon, getCultureNavalShip, getNavalShipChineseName, getNavalWeapons } from '../types/NavalShipTiers';
 import { STRATEGIC_SPACING_X, STRATEGIC_SPACING_Y, SPRITE_BASE_H } from '../config/LegionSpacing';
@@ -54,7 +55,7 @@ import {
     LEVEL_2_CIV_62_MAP,
     isCivEraLegion,
 } from '../data/level2Civ62Legions';
-import { LEVEL_3_LEGION_NAMES, LEVEL_3_LEGIONS } from '../data/level3CustomLegions';
+import { LEVEL_3_LEGION_NAMES, LEVEL_3_LEGIONS, LEVEL_4_LEGION_NAMES } from '../data/level3CustomLegions';
 import { LEGION_78_SIEGE_MAP } from '../data/SiegeWeaponsByCulture';
 import { getUnitLookNote } from '../data/UnitLookNotes';
 import { mountLegionPanel } from '../legion-panel/main';
@@ -349,7 +350,7 @@ export const DE_UNITS_CATALOG: DeUnitDef[] = [
     { id: 'elite_varangian_guard', name: '瓦良格卫队高级', category: 'infantry', age: 'imperial', pathPrefix: '/SUCAI/ELITEVARANGIANGUARD/' },
     { id: 'varangian_jarl', name: '瓦良格首领', category: 'cavalry', age: 'castle', pathPrefix: '/SUCAI/JARL/' },
     { id: 'elite_varangian_jarl', name: '瓦良格首领精锐', category: 'cavalry', age: 'castle', pathPrefix: '/SUCAI/ELITEJARL/' },
-    { id: 'elite_hussite_wagon', name: '波希米亚胡斯战车精锐', category: 'cavalry', age: 'castle', pathPrefix: '/SUCAI/ELITEHUSSITEWAGON/' },
+    { id: 'elite_hussite_wagon', name: '波希米亚胡斯战车精锐', category: 'siege', age: 'castle', pathPrefix: '/SUCAI/ELITEHUSSITEWAGON/' },
     { id: 'elite_ibirapema_warrior', name: '图皮战棍勇士高级', category: 'infantry', age: 'imperial', pathPrefix: '/SUCAI/ELITEIBIRAPEMAWARRIOR/' },
     { id: 'elite_iron_pagoda', name: '女真铁浮屠精锐', category: 'cavalry', age: 'castle', pathPrefix: '/SUCAI/ELITEIRONPAGODA/' },
     { id: 'elite_jaguar_warrior', name: '阿兹特克豹勇士精锐', category: 'infantry', age: 'castle', pathPrefix: '/SUCAI/ELITEJAGUARWARRIOR/' },
@@ -409,7 +410,7 @@ export const DE_UNITS_CATALOG: DeUnitDef[] = [
     { id: 'houfnice', name: '手推榴弹炮', category: 'siege', age: 'imperial', pathPrefix: '/SUCAI/HOUFNICE/' },
     { id: 'huskarl', name: '哥特近卫军', category: 'infantry', age: 'feudal', pathPrefix: '/SUCAI/HUSKARL/' },
     { id: 'hussar', name: '骠骑兵', category: 'cavalry', age: 'imperial', pathPrefix: '/SUCAI/HUSSAR/' },
-    { id: 'hussite_wagon', name: '波希米亚胡斯战车', category: 'cavalry', age: 'castle', pathPrefix: '/SUCAI/HUSSITEWAGON/' },
+    { id: 'hussite_wagon', name: '波希米亚胡斯战车', category: 'siege', age: 'castle', pathPrefix: '/SUCAI/HUSSITEWAGON/' },
     { id: 'ibirapema_warrior', name: '图皮战棍勇士', category: 'infantry', age: 'castle', pathPrefix: '/SUCAI/IBIRAPEMAWARRIOR/' },
     { id: 'immortal', name: '波斯长生军', category: 'infantry', age: 'antiquity', pathPrefix: '/SUCAI/IMMORTAL/' },
     { id: 'elite_immortal', name: '波斯长生军精锐', category: 'infantry', age: 'antiquity', pathPrefix: '/SUCAI/IMMORTAL/' },
@@ -512,7 +513,7 @@ export const DE_UNITS_CATALOG: DeUnitDef[] = [
     { id: 'siege_tower', name: '攻城塔', category: 'siege', age: 'castle', pathPrefix: '/SUCAI/SIEGETOWER/' },
     { id: 'halberdier', name: '长戟兵', category: 'infantry', age: 'imperial', pathPrefix: '/SUCAI/HALBERDIER/' },
     { id: 'norse_warrior', name: '维京北欧战士特殊', category: 'infantry', age: 'feudal', pathPrefix: '/SUCAI/NORSE_WARRIOR/' },
-    { id: 'sosso_guard', name: '西非索索禁卫高级', category: 'hero', age: 'feudal', pathPrefix: '/SUCAI/SOSSO_GUARD/' },
+    { id: 'sosso_guard', name: '西非索索禁卫高级', category: 'infantry', age: 'feudal', pathPrefix: '/SUCAI/SOSSO_GUARD/' },
     { id: 'levy', name: '古典民兵', category: 'infantry', age: 'antiquity', pathPrefix: '/SUCAI/LEVY/' },
     { id: 'gastraphetes', name: '腹弩兵', category: 'ranged', age: 'antiquity', pathPrefix: '/SUCAI/GASTRAPHETES/' },
     { id: 'laminated_bowman', name: '复合弓手', category: 'ranged', age: 'antiquity', pathPrefix: '/SUCAI/LAMINATED_BOWMAN/' },
@@ -664,12 +665,12 @@ export const DE_UNITS_CATALOG: DeUnitDef[] = [
     { id: 'hero_yodit', name: '英雄 尤迪特 埃塞俄比亚', category: 'hero', age: 'feudal', pathPrefix: '/SUCAI/YODIT/' },
     { id: 'hero_zhangfei', name: '英雄 张飞 巴蜀', category: 'hero', age: 'antiquity', pathPrefix: '/SUCAI/ZHANGFEI/' },
     { id: 'manatarms', name: '武装剑士', category: 'infantry', age: 'feudal', pathPrefix: '/SUCAI/MANATARMS/' },
-    { id: 'sunda_royal_fighter', name: '爪哇巽他皇家战士高级', category: 'hero', age: 'antiquity', pathPrefix: '/SUCAI/SUNDA_ROYAL_FIGHTER/' },
+    { id: 'sunda_royal_fighter', name: '爪哇巽他皇家战士高级', category: 'infantry', age: 'antiquity', pathPrefix: '/SUCAI/SUNDA_ROYAL_FIGHTER/' },
     { id: 'envoy', name: '英雄 柏朗嘉宾 意大利', category: 'hero', age: 'feudal', pathPrefix: '/SUCAI/ENVOY/' },   // [2026-09-08 主人定·通用形象改挂真实人物] 1245–47 教皇派往蒙古汗庭的正式使节，字面意义的「欧洲使者」
     { id: 'lancer', name: '古典枪骑兵', category: 'cavalry', age: 'antiquity', pathPrefix: '/SUCAI/LANCER/' },
     { id: 'scout_cavalry', name: '斥候骑兵', category: 'cavalry', age: 'feudal', pathPrefix: '/SUCAI/SCOUTCAVALRY/' },
     { id: 'light_cavalry', name: '轻骑兵', category: 'cavalry', age: 'castle', pathPrefix: '/SUCAI/LIGHTCAVALRY/' },
-    { id: 'frankish_paladin', name: '中世纪枪骑兵', category: 'hero', age: 'castle', pathPrefix: '/SUCAI/FRANKISHPALADIN/' },
+    { id: 'frankish_paladin', name: '中世纪枪骑兵', category: 'cavalry', age: 'castle', pathPrefix: '/SUCAI/FRANKISHPALADIN/' },
     { id: 'siege_ballista', name: '古典波斯攻城弩炮', category: 'siege', age: 'antiquity', pathPrefix: '/SUCAI/SIEGE_BALLISTA/' },
     { id: 'monoreme', name: '单列桨座战船', category: 'naval', age: 'antiquity', pathPrefix: '/SUCAI/MONOREME/' },
     { id: 'bireme', name: '双列桨座战船', category: 'naval', age: 'antiquity', pathPrefix: '/SUCAI/BIREME/' },
@@ -722,12 +723,10 @@ export const DE_UNITS_CATALOG: DeUnitDef[] = [
     { id: 'monk', name: '僧侣', category: 'ranged', age: 'castle', pathPrefix: '/SUCAI/MONK_WEST/' },   // [2026-10-19 补入] DE「Monk」dat#125；借用「英雄·塔克修士·不列颠」兵模
     { id: 'priestess', name: '女祭司', category: 'ranged', age: 'antiquity', pathPrefix: '/SUCAI/PRIESTESS/' },   // [2026-10-19 补入] DE「Priestess」dat#125；素材 /SUCAI/PRIESTESS/
     { id: 'trade_cart', name: '贸易车', category: 'civilian', age: 'feudal', pathPrefix: '/SUCAI_TRADE/TRADE_CART_WEST/' },   // [2026-10-19 补入] DE「Trade Cart」dat#204；素材 /SUCAI_TRADE/TRADE_CART_WEST/
-    { id: 'trebuchet_packed', name: '巨型投石机（打包）', category: 'siege', age: 'imperial', pathPrefix: '/SUCAI/SIE_PACKED_TREBUCHET/' },   // [2026-10-19 补入] DE「Trebuchet (Packed)」dat#331；素材 /SUCAI/SIE_PACKED_TREBUCHET/
     { id: 'villager', name: '村民', category: 'civilian', age: 'feudal', pathPrefix: '/SUCAI/VIL_MALE_VILLAGER/' },   // [2026-10-19 补入] DE「Villager」dat#1810；素材 /SUCAI/VIL_MALE_VILLAGER/
     { id: 'hero_aethelfrith', name: '英雄 艾特尔弗里思 撒克逊', category: 'hero', age: 'antiquity', pathPrefix: '/SUCAI/ELITEWOADRAIDER/' },   // [2026-10-19 补入] DE「Aethelfrith」dat#169；借用「凯尔特靛蓝突袭者精锐」兵模
     { id: 'archbishop', name: '大主教', category: 'hero', age: 'castle', pathPrefix: '/SUCAI/MONK_WEST/' },   // [2026-10-19 补入] DE「Archbishop」dat#177；借用「英雄·塔克修士·不列颠」兵模
-    { id: 'archer_of_the_eyes', name: '神眼步弓手', category: 'hero', age: 'castle', pathPrefix: '/SUCAI/ARBALEST/' },   // [2026-10-19 补入] DE「Archer of the Eyes」dat#686；借用「劲弩手高级」兵模
-    { id: 'bad_neighbor', name: '坏邻居', category: 'siege', age: 'castle', pathPrefix: '/SUCAI/SIE_UNPACKED_TREBUCHET/' },   // [2026-10-19 补入] DE「Bad Neighbor」dat#682；素材 /SUCAI/SIE_UNPACKED_TREBUCHET/
+    { id: 'archer_of_the_eyes', name: '神眼步弓手', category: 'ranged', age: 'castle', pathPrefix: '/SUCAI/ARBALEST/' },   // [2026-10-19 补入] DE「Archer of the Eyes」dat#686；借用「劲弩手高级」兵模
     { id: 'hero_belisarius', name: '英雄 贝利撒留 拜占庭', category: 'hero', age: 'antiquity', pathPrefix: '/SUCAI/IMPERIALCENTURION/' },   // [2026-10-19 补入] DE「Belisarius」dat#167；借用「罗马帝国百夫长特殊」兵模
     { id: 'hero_charlemagne', name: '英雄 查理曼 法兰克', category: 'hero', age: 'feudal', pathPrefix: '/SUCAI/ELITETHROWINGAXEMAN/' },   // [2026-10-19 补入] DE「Charlemagne」dat#165；借用「法兰克掷斧兵精锐」兵模
     { id: 'hero_charlesmartel', name: '英雄 查理马特 法兰克', category: 'hero', age: 'feudal', pathPrefix: '/SUCAI/ELITETHROWINGAXEMAN/' },   // [2026-10-19 补入] DE「Charles Martel」dat#424；借用「法兰克掷斧兵精锐」兵模
@@ -738,7 +737,6 @@ export const DE_UNITS_CATALOG: DeUnitDef[] = [
     { id: 'hero_erikthered', name: '英雄 红胡子艾里克 维京', category: 'hero', age: 'feudal', pathPrefix: '/SUCAI/ELITEBERSERK/' },   // [2026-10-19 补入] DE「Erik the Red」dat#171；借用「维京狂战士精锐」兵模
     { id: 'hero_gawain', name: '英雄 高文爵士 不列颠', category: 'hero', age: 'castle', pathPrefix: '/SUCAI/CAVALIER/' },   // [2026-10-19 补入] DE「Gawain」dat#175；借用「骑士高级」兵模
     { id: 'hero_genghiskhan', name: '英雄 成吉思汗 漠北蒙古', category: 'hero', age: 'feudal', pathPrefix: '/SUCAI/MANGUDAI_ELITE/' },   // [2026-10-19 补入] DE「Genghis Khan」dat#731；借用「蒙古突骑精锐」兵模
-    { id: 'gods_own_sling', name: '神之弓', category: 'siege', age: 'castle', pathPrefix: '/SUCAI/SIE_UNPACKED_TREBUCHET/' },   // [2026-10-19 补入] DE「God's Own Sling」dat#683；素材 /SUCAI/SIE_UNPACKED_TREBUCHET/
     { id: 'hero_guyjosselyne', name: '英雄 盖佐斯尔立 法兰克', category: 'hero', age: 'castle', pathPrefix: '/SUCAI/PALADIN/' },   // [2026-10-19 补入] DE「Guy Josselyne」dat#648；借用「骑士游侠高级」兵模
     { id: 'hero_hrolftheganger', name: '英雄 首领罗夫 维京', category: 'hero', age: 'feudal', pathPrefix: '/SUCAI/BERSERK/' },   // [2026-10-19 补入] DE「Hrolf the Ganger」dat#428；借用「维京狂战士」兵模
     { id: 'hunting_wolf', name: '猎狼', category: 'hero', age: 'feudal', pathPrefix: '/SUCAI_ANIMAL/WOLF/' },   // [2026-10-19 补入] DE「Hunting Wolf」dat#700；素材 /SUCAI_ANIMAL/WOLF/
@@ -749,7 +747,7 @@ export const DE_UNITS_CATALOG: DeUnitDef[] = [
     { id: 'hero_lahire', name: '英雄 拉海尔 法兰克', category: 'hero', age: 'imperial', pathPrefix: '/SUCAI/CHAMPION/' },   // [2026-10-19 补入] DE「La Hire」dat#640；借用「冠军剑士」兵模
     { id: 'hero_lancelot', name: '英雄 兰斯洛特 不列颠', category: 'hero', age: 'castle', pathPrefix: '/SUCAI/PALADIN/' },   // [2026-10-19 补入] DE「Lancelot」dat#174；借用「骑士游侠高级」兵模
     { id: 'hero_lorddegraville', name: '英雄 格拉维尔领主 法兰克', category: 'hero', age: 'feudal', pathPrefix: '/SUCAI/ARBALEST/' },   // [2026-10-19 补入] DE「Lord de Graville」dat#642；借用「劲弩手高级」兵模
-    { id: 'master_of_the_templar', name: '圣殿骑士团', category: 'hero', age: 'castle', pathPrefix: '/SUCAI/FRANKISHPALADIN/' },   // [2026-10-19 补入] DE「Master of the Templar」dat#680；借用「中世纪枪骑兵高级」兵模
+    { id: 'master_of_the_templar', name: '圣殿骑士团', category: 'cavalry', age: 'castle', pathPrefix: '/SUCAI/FRANKISHPALADIN/' },   // [2026-10-19 补入] DE「Master of the Templar」dat#680；借用「中世纪枪骑兵高级」兵模
     { id: 'hero_minamoto', name: '英雄 源赖朝 日本', category: 'hero', age: 'castle', pathPrefix: '/SUCAI/SAMURAI_ELITE/' },   // [2026-10-19 补入] DE「Minamoto」dat#196；借用「日本武士精锐」兵模
     { id: 'hero_mordred', name: '英雄 莫特列德 不列颠', category: 'hero', age: 'castle', pathPrefix: '/SUCAI/PALADIN/' },   // [2026-10-19 补入] DE「Mordred」dat#176；借用「骑士游侠高级」兵模
     { id: 'ornlu_the_wolf', name: '灰狼欧鲁', category: 'hero', age: 'feudal', pathPrefix: '/SUCAI_ANIMAL/WOLF/' },   // [2026-10-19 补入] DE「Ornlu the Wolf」dat#707；素材 /SUCAI_ANIMAL/WOLF/
@@ -775,14 +773,14 @@ export const DE_UNITS_CATALOG: DeUnitDef[] = [
     { id: 'hero_kingsancho', name: '英雄 桑丘国王 西班牙', category: 'hero', age: 'castle', pathPrefix: '/SUCAI/KING_WEST/' },   // [2026-10-19 补入] DE「King Sancho」dat#838；借用「英雄·贝拉四世国王·马扎尔」兵模
     { id: 'hero_nobunaga', name: '英雄 织田信长 日本', category: 'hero', age: 'castle', pathPrefix: '/SUCAI/SAMURAI_ELITE/' },   // [2026-10-19 补入] DE「Nobunaga」dat#845；借用「日本武士精锐」兵模
     { id: 'hero_popeleoi', name: '英雄 教皇利奥一世 罗马', category: 'hero', age: 'castle', pathPrefix: '/SUCAI/MONK_WEST/' },   // [2026-10-19 补入] DE「Pope Leo I」dat#781；借用「英雄·塔克修士·不列颠」兵模；DE 官方中文「罗马教皇里奥一世」，改用通行译名
-    { id: 'scythian_scout', name: '斯基泰斥候', category: 'hero', age: 'antiquity', pathPrefix: '/SUCAI/LIGHTCAVALRY/' },   // [2026-10-19 补入] DE「Scythian Scout」dat#852；借用「轻骑兵」兵模
+    { id: 'scythian_scout', name: '斯基泰斥候', category: 'cavalry', age: 'antiquity', pathPrefix: '/SUCAI/LIGHTCAVALRY/' },   // [2026-10-19 补入] DE「Scythian Scout」dat#852；借用「轻骑兵」兵模
     { id: 'scythian_wild_woman', name: '斯基泰野女人', category: 'hero', age: 'antiquity', pathPrefix: '/SUCAI/JOANTHEMAID/' },   // [2026-10-19 补入] DE「Scythian Wild Woman」dat#783；借用「英雄·少女战士·法兰克」兵模
     { id: 'hero_williamtheconqueror', name: '英雄 征服者威廉 法兰克', category: 'hero', age: 'castle', pathPrefix: '/SUCAI/FRANKISHPALADIN/' },   // [2026-10-19 补入] DE「William the Conqueror」dat#849；借用「中世纪枪骑兵高级」兵模
     { id: 'hero_cuauhtemoc', name: '英雄 瓜特穆斯 阿兹特克', category: 'hero', age: 'feudal', pathPrefix: '/SUCAI/ELITEEAGLEWARRIOR/' },   // [2026-10-19 补入] DE「Cuauhtemoc」dat#307；借用「鹰战士」兵模
     { id: 'hero_franciscodeorellana', name: '英雄 弗朗西斯科 德 奥雷利亚纳 西班牙', category: 'hero', age: 'imperial', pathPrefix: '/SUCAI/CONQUISTADOR/' },   // [2026-10-19 补入] DE「Francisco de Orellana」dat#425；借用「西班牙征服者」兵模
     { id: 'hero_frederickbarbarossa', name: '英雄 腓特烈 巴巴罗萨 条顿', category: 'hero', age: 'castle', pathPrefix: '/SUCAI/TEUTONICKNIGHT/' },   // [2026-10-19 补入] DE「Frederick Barbarossa」dat#429；借用「条顿武士」兵模
     { id: 'hero_gonzalopizarro', name: '英雄 贡萨洛 皮萨罗 西班牙', category: 'hero', age: 'imperial', pathPrefix: '/SUCAI/ELITECONQUISTADOR/' },   // [2026-10-19 补入] DE「Gonzalo Pizarro」dat#427；借用「西班牙征服者精锐」兵模
-    { id: 'norse_chieftain', name: '北欧酋长', category: 'hero', age: 'feudal', pathPrefix: '/SUCAI/JARL/' },   // [2026-10-19 补入] DE「Norse Chieftain」dat#931；借用「瓦良格首领」兵模
+    { id: 'norse_chieftain', name: '北欧酋长', category: 'cavalry', age: 'feudal', pathPrefix: '/SUCAI/JARL/' },   // [2026-10-19 补入] DE「Norse Chieftain」dat#931；借用「瓦良格首领」兵模
     { id: 'hero_khosrau', name: '英雄 霍斯劳 波斯', category: 'hero', age: 'feudal', pathPrefix: '/SUCAI/ELITEELEPHANTARCHER/' },   // [2026-10-19 补入] DE「Khosrau」dat#930；借用「象弓骑兵高级」兵模
     { id: 'hero_prithvi', name: '英雄 普里特维拉杰（步战） 瞿折罗', category: 'hero', age: 'feudal', pathPrefix: '/SUCAI/CROSSBOWMAN/' },   // [2026-10-19 补入] DE「Prithvi」dat#926；借用「劲弩手」兵模
     { id: 'queen', name: '皇后', category: 'hero', age: 'castle', pathPrefix: '/SUCAI/QUEEN_WEST/' },   // [2026-10-19 补入] DE「Queen」dat#923；素材 /SUCAI/QUEEN_WEST/
@@ -823,7 +821,6 @@ export const DE_UNITS_CATALOG: DeUnitDef[] = [
     { id: 'hero_uruskhan', name: '英雄 兀鲁思汗 鞑靼', category: 'hero', age: 'feudal', pathPrefix: '/SUCAI/ELITE_KIPCHAK/' },   // [2026-10-19 补入] DE「Urus Khan」dat#1276；借用「库曼钦察弓骑精锐」兵模
     { id: 'hero_vascodagama', name: '英雄 瓦斯科 达 伽马 葡萄牙', category: 'hero', age: 'castle', pathPrefix: '/SUCAI/ELITE_CARAVEL/' },   // [2026-10-19 补入] DE「Vasco da Gama」dat#203；借用「卡拉维尔帆船高级」兵模
     { id: 'hero_jacquelineofhainaut', name: '英雄 埃诺的杰奎琳 勃艮第', category: 'hero', age: 'castle', pathPrefix: '/SUCAI/QUEEN_WEST/' },   // [2026-10-19 补入] DE「Jacqueline of Hainaut」dat#1692；素材 /SUCAI/QUEEN_WEST/
-    { id: 'warwolf_trebuchet', name: '战狼号巨型投石机', category: 'siege', age: 'castle', pathPrefix: '/SUCAI/SIE_UNPACKED_TREBUCHET/' },   // [2026-10-19 补入] DE「Warwolf Trebuchet」dat#1690；素材 /SUCAI/SIE_UNPACKED_TREBUCHET/
     { id: 'hero_dmitryofmoscow', name: '英雄 莫斯科的德米特里 斯拉夫', category: 'hero', age: 'castle', pathPrefix: '/SUCAI/CAVALIER/' },   // [2026-10-19 补入] DE「Dmitry of Moscow」dat#1730；借用「骑士高级」兵模
     { id: 'hero_emperorsigismund', name: '英雄 西吉斯蒙德皇帝 条顿', category: 'hero', age: 'castle', pathPrefix: '/SUCAI/FRANKISHPALADIN/' },   // [2026-10-19 补入] DE「Emperor Sigismund」dat#1729；借用「中世纪枪骑兵高级」兵模
     { id: 'hero_mikhailoftver', name: '英雄 特维尔亲王米哈伊尔 斯拉夫', category: 'hero', age: 'castle', pathPrefix: '/SUCAI/ELITEBOYAR/' },   // [2026-10-19 补入] DE「Mikhail of Tver」dat#1731；借用「斯拉夫贵族铁骑精锐」兵模
@@ -921,11 +918,11 @@ export const UNIT_SUBCATEGORY: Record<string, SubCategory> = {
     manatarms: 'sword_shield',
     
     
-    sunda_royal_fighter: 'foot_hero',
+    sunda_royal_fighter: 'spear',
     lancer: 'melee_cav',
     scout_cavalry: 'melee_cav',
     light_cavalry: 'melee_cav',
-    frankish_paladin: 'mounted_hero',
+    frankish_paladin: 'melee_cav',
     siege_ballista: 'mechanical',
     monoreme: 'galley',
     bireme: 'galley',
@@ -980,7 +977,7 @@ export const UNIT_SUBCATEGORY: Record<string, SubCategory> = {
     elite_kamayuk: 'spear', flemish_pikeman: 'spear', flemish_pikeman_f: 'spear',
     halberdier: 'spear', hippeus: 'spear', elite_hippeus: 'spear', hoplite: 'spear', elite_hoplite: 'spear', immortal: 'spear', elite_immortal: 'spear', mercenary_hoplite: 'spear',
     lysander_raider: 'spear',
-    phalangite: 'spear', elite_phalangite: 'spear', sosso_guard: 'foot_hero', sparabara: 'spear', spearman: 'spear',
+    phalangite: 'spear', elite_phalangite: 'spear', sosso_guard: 'spear', sparabara: 'spear', spearman: 'spear',
     sacred_band: 'spear', amazon_warrior: 'spear', polemarch: 'spear',
     temple_guard: 'spear', elite_temple_guard: 'spear', hill_tribesman: 'spear', indian_tribesman: 'spear',
     guardsman: 'spear', elite_guardsman: 'spear', antiquity_spearman: 'spear',
@@ -1061,7 +1058,7 @@ export const UNIT_SUBCATEGORY: Record<string, SubCategory> = {
     houfnice: 'gunpowder_siege', rocket_cart: 'gunpowder_siege', heavy_rocket_cart: 'gunpowder_siege',
     flamethrower: 'gunpowder_siege', petard: 'mechanical', flaming_camel: 'mechanical',
     hero_jeanbureau: 'gunpowder_siege', hero_jeandelorrain: 'gunpowder_siege',
-    hussite_wagon: 'chariot', elite_hussite_wagon: 'chariot',
+    hussite_wagon: 'gunpowder_siege', elite_hussite_wagon: 'gunpowder_siege',
     // 冷兵器（机械/扭力/重力）
     ballista_elephant: 'mechanical', elite_ballista_elephant: 'mechanical', battering_ram: 'mechanical',
     capped_ram: 'mechanical', heavy_scorpion: 'mechanical',
@@ -1071,7 +1068,7 @@ export const UNIT_SUBCATEGORY: Record<string, SubCategory> = {
     antiquity_scorpion: 'mechanical', antiquity_heavy_scorpion: 'mechanical', antiquity_mangonel: 'mechanical',
     antiquity_onager: 'mechanical', antiquity_siege_onager: 'mechanical', antiquity_siege_ram: 'mechanical',
     antiquity_siege_tower: 'mechanical',
-    bad_neighbor: 'mechanical', gods_own_sling: 'mechanical', warwolf_trebuchet: 'mechanical', saboteur: 'mechanical',
+    saboteur: 'mechanical',
 
     // ── 船只 ──
     galley: 'galley', war_galley: 'galley', ant_galley: 'galley', ant_war_galley: 'galley', ant_elite_galley: 'galley',
@@ -1127,10 +1124,9 @@ export const UNIT_SUBCATEGORY: Record<string, SubCategory> = {
     // ── 英雄：象驾（3 位）──
     porus_elephant: 'elephant_hero', dagnajan_elephant: 'elephant_hero', bayinnaung_elephant: 'elephant_hero',
     // ── 2026-10-19 补入的 DE 单位 ──
-    trebuchet_packed: 'mechanical',
     hero_aethelfrith: 'foot_hero',
     archbishop: 'magic_hero',
-    archer_of_the_eyes: 'foot_archer_hero',
+    archer_of_the_eyes: 'crossbow',
     hero_belisarius: 'mounted_hero',
     hero_charlemagne: 'foot_hero',
     hero_charlesmartel: 'foot_hero',
@@ -1149,7 +1145,7 @@ export const UNIT_SUBCATEGORY: Record<string, SubCategory> = {
     hero_lahire: 'foot_hero',
     hero_lancelot: 'mounted_hero',
     hero_lorddegraville: 'foot_archer_hero',
-    master_of_the_templar: 'mounted_hero',
+    master_of_the_templar: 'melee_cav',
     hero_minamoto: 'foot_hero',
     hero_mordred: 'mounted_hero',
     ornlu_the_wolf: 'foot_hero',
@@ -1174,14 +1170,14 @@ export const UNIT_SUBCATEGORY: Record<string, SubCategory> = {
     hero_kingsancho: 'magic_hero',
     hero_nobunaga: 'foot_hero',
     hero_popeleoi: 'magic_hero',
-    scythian_scout: 'mounted_hero',
+    scythian_scout: 'melee_cav',
     scythian_wild_woman: 'foot_hero',
     hero_williamtheconqueror: 'mounted_hero',
     hero_cuauhtemoc: 'foot_hero',
     hero_franciscodeorellana: 'horse_archer_hero',
     hero_frederickbarbarossa: 'foot_hero',
     hero_gonzalopizarro: 'horse_archer_hero',
-    norse_chieftain: 'mounted_hero',
+    norse_chieftain: 'horse_archer',
     hero_khosrau: 'elephant_hero',
     hero_prithvi: 'foot_archer_hero',
     queen: 'magic_hero',
@@ -1325,6 +1321,17 @@ const ARMOR_CLASS_LABEL: Record<number, string> = {
 const armorClassName = (c: number): string => ARMOR_CLASS_LABEL[c] ?? `类${c}`;
 
 const getUnitStats = (unitId: string): WarType | undefined => WAR_TYPES[unitId];
+
+/** 渲染单兵同类战力徽章（如「远程骑兵 237」）；非战斗/彩蛋返回空串。 */
+function formatUnitPowerBadge(unitId: string | undefined): string {
+    if (!unitId) return '';
+    const pw = getCombatPower(unitId);
+    if (!pw) return '';
+    const color = pw.index >= 200 ? '#e08a5a' : pw.index >= 100 ? '#e0c060' : '#8fae8f';
+    const bg = pw.index >= 200 ? '#3a1f16' : pw.index >= 100 ? '#2f2614' : '#1b241c';
+    const border = pw.index >= 200 ? '#8c4428' : pw.index >= 100 ? '#6e5822' : '#354837';
+    return `<span style="display:inline-block;padding:0 5px;border-radius:3px;background:${bg};border:1px solid ${border};color:${color};font-size:10px;font-weight:bold;white-space:nowrap;" title="${pw.categoryLabel}类战力 ${pw.index}（该类 ${pw.groupBaseCount} 个常规兵中位数 = 100）">${pw.categoryLabel} ${pw.index}</span>`;
+}
 
 /** 射程：WAR_TYPES 存像素（DE 格 ×40），鉴赏按 DE 的「格」显示更好读。 */
 const rangeInTiles = (rngPx: number): string => rngPx > 0 ? String(+(rngPx / 40).toFixed(1)) : '—';
@@ -1526,7 +1533,7 @@ app.innerHTML = `
     <a href="/portrait-tuner.html" class="le-link">立绘调校</a>
     <a href="/skill-editor.html" class="le-link">技能管理</a>
     <button type="button" id="le-reload" class="le-btn">刷新数据</button>
-    <button type="button" id="le-check-legions" class="le-btn">🧹 检查军团命名</button>
+    <button type="button" id="le-check-legions" class="le-btn">🧹 检查军团</button>
   </div>
 </header>
 <aside id="le-composition-rule" style="flex-shrink:0;padding:2px 16px;border-bottom:1px solid #8a6038;background:#302016;color:#9c8a6e;font-size:10px;line-height:1.35;">🔴 铁律：一个军团只能有一种编制，严禁同一军团多种编制 —— 前排/中排/后排兵种一致且阵型一样即同一种编制；武将换军团只改归属，编辑军团编制时所有使用者全部同步。</aside>
@@ -2231,7 +2238,7 @@ function renderTable(): void {
           <th data-col="capitalCityName">据点首都${sortArrow('capitalCityName')}</th>
           <th data-col="region" style="width:88px;">文化区${sortArrow('region')}</th>
           <th data-col="formationMode" style="width:100px;">阵型${sortArrow('formationMode')}</th>
-          <th data-col="legionPower" style="width:64px;" title="军团战力：按格位人数加权平均的兵种战力，口径与单兵战力一致（中位兵=100）。不含相克与阵型战术收益">战力${sortArrow('legionPower')}</th>
+          <th data-col="legionPower" style="width:64px;" title="军团战力：每排先按自身兵种类别归一化（8 类各自常规中位=100），再按格位人数加权平均。不含相克与阵型战术收益">战力${sortArrow('legionPower')}</th>
           <th data-col="row1Type">前排${sortArrow('row1Type')}</th>
           <th data-col="row2Type">中坚${sortArrow('row2Type')}</th>
           <th data-col="row3Type">后排${sortArrow('row3Type')}</th>
@@ -2260,7 +2267,7 @@ function renderTable(): void {
             <td>${(() => {
                 const lp = getLegionPower(r.slots);
                 if (!lp) return '<span style="color:#5a5348;">—</span>';
-                const detail = lp.rows.map((x, i) => `${['前排', '中坚', '后排'][i] ?? '第' + (i + 1) + '排'} ${getUnitDisplayName(x.type)}×${x.count} = ${x.index ?? '?'}`).join('\n');
+                const detail = lp.rows.map((x, i) => `${['前排', '中坚', '后排'][i] ?? '第' + (i + 1) + '排'} ${getUnitDisplayName(x.type)}×${x.count} = ${x.categoryLabel ? `${x.categoryLabel} ` : ''}${x.index ?? '?'}`).join('\n');
                 const color = lp.index >= 200 ? '#e08a5a' : lp.index >= 100 ? '#e0c060' : '#8fae8f';
                 return `<b style="color:${color};font-family:monospace;font-size:13px;" title="${detail}${lp.unknownCount ? '\n（有 ' + lp.unknownCount + ' 人查不到战力，未计入平均）' : ''}">${lp.index}</b>`;
             })()}</td>
@@ -2726,7 +2733,7 @@ function fallbackLegionNameOf(r: { region?: RegionType | null; factionName: stri
     return getCultureLegionName(r.region as RegionType) || `${r.factionName}军团`;
 }
 
-/** 🔴 [2026-09-11 主人定] **三级军团分类**（2026-10-02 加四级剧本军团） */
+/** 🔴 [2026-09-11 主人定] **三级军团分类** */
 export type LegionLayer = 'culture' | 'sub' | 'custom';
 
 export { isCivEraLegion, LEVEL_2_CIV_62_LEGIONS, LEVEL_2_CIV_62_NAMES, LEVEL_2_CIV_62_MAP };
@@ -3313,9 +3320,10 @@ function renderStrategicPanel(row: FactionLegionRow): void {
       <div style="display:flex;align-items:center;gap:12px;">
         <span class="cell-flag" style="background:${row.flagColor};width:36px;height:36px;line-height:36px;font-size:18px;">${row.flagText}</span>
         <div>
-          <div style="font-size:17px;font-weight:bold;color:#f5e6c8;display:flex;align-items:center;gap:8px;">
+          <div style="font-size:17px;font-weight:bold;color:#f5e6c8;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <span>${currentLegionName}</span>
-            <span style="font-size:11px;padding:2px 6px;border-radius:3px;background:#3a2c10;color:#f5d78e;border:1px solid #7a6224;">战力: ${power}</span>
+            <span style="font-size:11px;padding:2px 6px;border-radius:3px;background:#3a2c10;color:#f5d78e;border:1px solid #7a6224;" title="${power ? power.rows.map((x, i) => `${['前排', '中坚', '后排'][i] ?? '第' + (i + 1) + '排'} ${getUnitDisplayName(x.type)}×${x.count} = ${x.categoryLabel ? x.categoryLabel + ' ' : ''}${x.index ?? '?'}`).join('\n') : ''}">⚔ 战力: ${power ? power.index : '—'}</span>
+            ${power ? power.rows.map((x, i) => `<span style="font-size:10px;padding:1px 5px;border-radius:3px;background:#1e1b16;color:#c9b896;border:1px solid #3a342a;">${['前', '中', '后'][i] ?? i + 1}:${x.categoryLabel || '—'} ${x.index ?? '—'}</span>`).join('') : ''}
           </div>
           <div style="font-size:11px;color:#a89f8f;margin-top:3px;">
             据点：${row.capitalCityName || '无'} | 势力：${row.factionName} | 文化区：${row.regionLabel} | 守将：<span style="color:#d8b888;">${row.generalName || '无'}</span>
@@ -3813,6 +3821,13 @@ function renderEditPanel(row: FactionLegionRow): void {
     <div style="background:#141210;border:1px solid #2a2620;border-radius:6px;padding:8px 12px;margin-bottom:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
       <span style="font-size:11px;color:#a89f8f;">当前军团：</span>
       <b style="color:#f5d78e;font-size:13px;">【${currentEditingLegion?.legionName?.trim() || (curLayer === 'culture' ? getCultureLegionName(row.region) : row.factionName + '军团')}】</b>
+      ${(() => {
+          const lp = getLegionPower(slots);
+          if (!lp) return '';
+          const color = lp.index >= 200 ? '#e08a5a' : lp.index >= 100 ? '#e0c060' : '#8fae8f';
+          const detail = lp.rows.map((x, i) => `${['前排', '中坚', '后排'][i] ?? '第' + (i + 1) + '排'} ${getUnitDisplayName(x.type)}×${x.count} = ${x.categoryLabel ? x.categoryLabel + ' ' : ''}${x.index ?? '?'}`).join('\n');
+          return `<span style="font-size:11px;padding:2px 7px;background:#2a2214;border:1px solid #6b5424;color:${color};border-radius:3px;font-weight:bold;" title="军团战力（三排同类相对战力加权平均，同类常规中位=100）&#10;${detail}">⚔ 战力 ${lp.index}</span>`;
+      })()}
       <span style="font-size:11px;color:#8ab4c4;">${LAYER_FULL_LABEL[curLayer]} · ${legionSummary(mode, slots)}</span>
       <span style="font-size:11px;padding:2px 7px;background:#182635;border:1px solid #284766;color:#7ec0ee;border-radius:3px;">🚢 套用战舰：${getNavalShipChineseName(getCultureNavalShip(row.region, row.factionId))}</span>
     </div>
@@ -3873,7 +3888,7 @@ function renderEditPanel(row: FactionLegionRow): void {
 
       <div class="le-row-picker" style="border-color:#5a4622;background:#1f1a12;">
         <div class="le-row-header">
-          <span class="le-row-title" style="color:#f5d78e;">👑 英雄主力队（第 10 队 · 全阵矛头）</span>
+          <span class="le-row-title" style="color:#f5d78e;display:inline-flex;align-items:center;gap:6px;">👑 英雄主力队（第 10 队 · 全阵矛头） ${formatUnitPowerBadge(currentEditingLegion.commanderUnit)}</span>
           ${currentEditingLegion.commanderUnit ? `<button type="button" id="le-commander-clear" class="le-btn le-btn-sm" style="padding:1px 6px;font-size:10px;" title="清空军团专属英雄兵模，回退默认英雄">✕ 清空</button>` : `<span style="font-size:10px;color:#8a8070;">未指定则按武将/文明默认</span>`}
         </div>
         <button type="button" class="le-unit-select-btn" data-row="-1">
@@ -3884,7 +3899,7 @@ function renderEditPanel(row: FactionLegionRow): void {
 
       <div class="le-row-picker">
         <div class="le-row-header">
-          <span class="le-row-title">${rowLabels[0]}</span>
+          <span class="le-row-title" style="display:inline-flex;align-items:center;gap:6px;">${rowLabels[0]} ${formatUnitPowerBadge(row1Type)}</span>
           <div class="le-row-scale-wrap">
             缩放: <input type="number" step="0.1" min="0.5" max="2.5" value="${row1Scale}" class="le-scale-input" data-row="0" />
           </div>
@@ -3897,7 +3912,7 @@ function renderEditPanel(row: FactionLegionRow): void {
 
       <div class="le-row-picker">
         <div class="le-row-header">
-          <span class="le-row-title">${rowLabels[1]}</span>
+          <span class="le-row-title" style="display:inline-flex;align-items:center;gap:6px;">${rowLabels[1]} ${formatUnitPowerBadge(row2Type)}</span>
           <div class="le-row-scale-wrap">
             缩放: <input type="number" step="0.1" min="0.5" max="2.5" value="${row2Scale}" class="le-scale-input" data-row="1" />
           </div>
@@ -3910,7 +3925,7 @@ function renderEditPanel(row: FactionLegionRow): void {
 
       <div class="le-row-picker">
         <div class="le-row-header">
-          <span class="le-row-title">${rowLabels[2]}</span>
+          <span class="le-row-title" style="display:inline-flex;align-items:center;gap:6px;">${rowLabels[2]} ${formatUnitPowerBadge(row3Type)}</span>
           <div class="le-row-scale-wrap">
             缩放: <input type="number" step="0.1" min="0.5" max="2.5" value="${row3Scale}" class="le-scale-input" data-row="2" />
           </div>
@@ -4271,6 +4286,8 @@ function bindPanelEvents(row: FactionLegionRow): void {
         }
         const slots = currentEditingLegion.slots.map(s => ({ ...s }));
         const formationMode = currentEditingLegion.formationMode;
+        const styleError = legionStyleSaveError(legionName, slots);
+        if (styleError) { showToast(`❌ 没有保存：${styleError}`, true); return; }
         const commanderUnit = currentEditingLegion.commanderUnit?.trim() || null;
         try {
             const res = await fetch('/api/save-legion-composition', {
@@ -4317,6 +4334,8 @@ function bindPanelEvents(row: FactionLegionRow): void {
         //    「势力指向不存在的军团」，三排兵种全丢。
         const slots = currentEditingLegion.slots.map(s => ({ ...s }));
         const formationMode = currentEditingLegion.formationMode;
+        const styleError = legionStyleSaveError(newName, slots);
+        if (styleError) { showToast(`❌ 没有保存：${styleError}`, true); return; }
         const commanderUnit = currentEditingLegion.commanderUnit?.trim() || null;
         try {
             const res = await fetch('/api/save-legion-composition', {
@@ -4452,9 +4471,9 @@ function renderLegionCardGrid(row: FactionLegionRow): void {
           ${(() => {
             const lp = getLegionPower(opt.slots);
             if (!lp) return '';
-            const detail = lp.rows.map((x, i) => `${['前排', '中坚', '后排'][i] ?? '第' + (i + 1) + '排'} ${getUnitDisplayName(x.type)}×${x.count} = ${x.index ?? '?'}`).join('\n');
+            const detail = lp.rows.map((x, i) => `${['前排', '中坚', '后排'][i] ?? '第' + (i + 1) + '排'} ${getUnitDisplayName(x.type)}×${x.count} = ${x.categoryLabel ? x.categoryLabel + ' ' : ''}${x.index ?? '?'}`).join('\n');
             const color = lp.index >= 200 ? '#e08a5a' : lp.index >= 100 ? '#e0c060' : '#8fae8f';
-            return `<span class="lc-power" style="color:${color};" title="军团战力 ${lp.index}（按格位人数加权平均，中位兵=100）&#10;${detail}">⚔ ${lp.index}</span>`;
+            return `<span class="lc-power" style="color:${color};" title="军团战力 ${lp.index}（三排同类相对战力加权平均，8 类各自常规中位=100）&#10;${detail}">⚔ ${lp.index}</span>`;
           })()}
         </div>
         <div class="lc-meta">${opt.description}</div>
@@ -4545,9 +4564,9 @@ const COMBAT_CATEGORIES: UnitCategory[] = ['infantry', 'cavalry', 'ranged', 'sie
 function collectUnitUsage(): Map<string, string[]> {
     const usage = new Map<string, string[]>();
     // 🔴 [2026-10-26 主人令「套用也包含了错误的剧本四级军团和一级军团，这不能算，只有二级和三级才算」]
-    //    一级 16 母体只是素材底座、四级剧本军团已无剧本可用 —— 只有二级、三级军团里的兵模算「套用」。
+    //    一级 16 母体只是素材底座、四级自定义军团不受规则限制 —— 只有二级、三级军团里的兵模算「套用」。
     //    势力副本、攻城发放表也只认挂在二级/三级军团名下的那些。
-    const l23 = new Set<string>([...LEVEL_2_CIV_62_NAMES, ...LEVEL_3_LEGION_NAMES]);
+    const l23 = new Set<string>([...LEVEL_2_CIV_62_NAMES, ...LEVEL_3_LEGION_NAMES].filter((n) => !LEVEL_4_LEGION_NAMES.has(n)));
     const add = (id: string | undefined | null, label: string) => {
         if (!id || !l23.has(label)) return;
         const list = usage.get(id);
@@ -4573,26 +4592,68 @@ function collectUnitUsage(): Map<string, string[]> {
     return usage;
 }
 
-// 🔴 [2026-10-28／2026-11-19 主人定] 战狼号／坏邻居／神之弓／打包投石机需打包流程，自动模式无法执行 → 不挂军团、不算未套用错误。
 // 🔴 [2026-11-07 主人令「【步兵】1 个兵模未被套用：战犬（war_dog）… 狗不用报错」] 战犬一律不参与「未被套用」报错。
 const UNUSED_EXEMPT_UNIT_IDS = new Set([
-    'trebuchet_packed',
-    'bad_neighbor',
-    'gods_own_sling',
-    'warwolf_trebuchet',
     'war_dog',
     'elite_war_dog',
 ]);
 
 function computeCombatUnitCoverage(): { total: number; summary: string; unused: DeUnitDef[] } {
     const used = collectUnitUsage();
-    const combat = DE_UNITS_CATALOG.filter((u) => COMBAT_CATEGORIES.includes(u.category) && !UNUSED_EXEMPT_UNIT_IDS.has(u.id));
+    const combat = DE_UNITS_CATALOG.filter((u) => COMBAT_CATEGORIES.includes(u.category) && !isHeroUnit(u.id) && !UNUSED_EXEMPT_UNIT_IDS.has(u.id));
     const summary = COMBAT_CATEGORIES.map((c) => `${CATEGORY_LABEL[c]} ${combat.filter((u) => u.category === c).length}`).join('、');
     return { total: combat.length, summary, unused: combat.filter((u) => !used.has(u.id)) };
 }
 
+/** 士兵兵模（步兵、骑兵、远程）里没被任何军团三排套用的；战犬照主人令不查 */
+function computeUnusedSoldiers(): { total: number; unused: DeUnitDef[] } {
+    const used = collectUnitUsage();
+    const soldiers = DE_UNITS_CATALOG.filter((u) => !UNUSED_EXEMPT_UNIT_IDS.has(u.id) && !isHeroUnit(u.id)
+        && (u.category === 'infantry' || u.category === 'cavalry' || u.category === 'ranged'));
+    return { total: soldiers.length, unused: soldiers.filter((u) => !used.has(u.id)) };
+}
+
+/** 兵模图：同一套图的两个兵种算同一个样子 */
+const spriteOfUnit = (id: string): string => DE_UNITS_MAP.get(id)?.pathPrefix ?? id;
+
+/** 全部二级、三级军团的现行编制（编辑器刚保存的也算）；四级自定义军团不受限制，不列 */
+function allStyledLegions(): StyledLegion[] {
+    return [...LEVEL_2_CIV_62_NAMES, ...LEVEL_3_LEGION_NAMES].filter((n) => !LEVEL_4_LEGION_NAMES.has(n)).flatMap((name) => {
+        const c = getLegionCompositionByName(name);
+        return c ? [{ name, slots: c.slots }] : [];
+    });
+}
+
+/**
+ * 保存前拦截：三排有英雄、或样式与别的军团一样，返回原因；可以保存返回 null。
+ * 三排兵种没动过（只改主将、战船、阵型）时不拦样式。
+ */
+export function legionStyleSaveError(name: string, slots: readonly { type: string }[]): string | null {
+    if (LEVEL_4_LEGION_NAMES.has(name)) return null;
+    const heroes = heroRowsOf({ name, slots });
+    if (heroes.length > 0) return `三排必须是兵，不能是英雄：${heroes.map((h) => `${h.row} ${getUnitDisplayName(h.unitId)}`).join('、')}`;
+    const key = legionStyleKey({ name, slots }, spriteOfUnit);
+    const now = getLegionCompositionByName(name);
+    if (now && legionStyleKey({ name, slots: now.slots }, spriteOfUnit) === key) return null;
+    const twin = allStyledLegions().find((l) => l.name !== name && legionStyleKey(l, spriteOfUnit) === key);
+    return twin ? `三排兵模与【${twin.name}】一样，军团样式不能一样` : null;
+}
+
 function computeLegionNameViolations(): string[] {
     const violations: string[] = [];
+
+    const styled = allStyledLegions();
+    for (const l of styled) {
+        const heroes = heroRowsOf(l);
+        if (heroes.length > 0) violations.push(`【${l.name}】三排里有英雄（三排必须是兵）：${heroes.map((h) => `${h.row} ${getUnitDisplayName(h.unitId)}`).join('、')}`);
+    }
+    for (const g of sameStyleGroups(styled, spriteOfUnit)) {
+        violations.push(`【军团样式一样】${g.map((l) => l.name).join(' ＝ ')}：${g[0].slots.map((s) => getUnitDisplayName(s.type)).join('、')}`);
+    }
+    const soldiers = computeUnusedSoldiers();
+    if (soldiers.unused.length > 0) {
+        violations.push(`【士兵兵模】共 ${soldiers.total} 个，${soldiers.unused.length} 个没有套用：${soldiers.unused.map((u) => `${u.name}（${u.id}）`).join('、')}`);
+    }
 
     // 每势力 → { 军团名, 编制签名 }（覆盖自定义与文化区默认）
     const eff = allRows.map(r => ({
@@ -4671,7 +4732,7 @@ function computeLegionNameViolations(): string[] {
     const cov = computeCombatUnitCoverage();
     if (cov.unused.length > 0) {
         violations.push(
-            `【兵模】战斗兵模共 ${cov.total} 个（${cov.summary}），${cov.unused.length} 个没有被任何军团套用，已套用 ${cov.total - cov.unused.length} 个`,
+            `【战斗兵模】共 ${cov.total} 个（${cov.summary}），${cov.unused.length} 个没有被任何军团套用，已套用 ${cov.total - cov.unused.length} 个`,
         );
         for (const cat of COMBAT_CATEGORIES) {
             const list = cov.unused.filter((u) => u.category === cat);
@@ -4750,7 +4811,7 @@ function computeLegionNameViolations(): string[] {
     const seenEleChariot = new Set<string>();
     for (const r of allRows) {
         const n = effectiveLegionName(r);
-        if (!n || seenEleChariot.has(n)) continue;
+        if (!n || seenEleChariot.has(n) || LEVEL_4_LEGION_NAMES.has(n)) continue;
         seenEleChariot.add(n);
         const ele = r.slots.filter(s => getUnitSubcategory(s.type) === 'elephant').length;
         const cha = r.slots.filter(s => getUnitSubcategory(s.type) === 'chariot').length;
@@ -4859,7 +4920,7 @@ function openLegionViolationsModal(violations: string[]): void {
         <button type="button" class="le-btn le-btn-sm" id="le-viol-close">✕</button>
       </div>
       <div class="le-modal-body" style="grid-template-columns:1fr;gap:8px;max-height:70vh;">
-        <div style="font-size:12px;color:#a89f8f;margin-bottom:4px;">① 一个军团只能有一种编制（同名同编）；② 战斗兵模（步兵、骑兵、远程、攻城、船只）都要被军团套用；③ 所有军团必须都被武将套用；④ 一个军团只能一排象兵或一排战车（不能同时出现）；⑤ 二级、三级军团都要在攻城武器发放表里有自己的配置。以下违规请查看：</div>
+        <div style="font-size:12px;color:#a89f8f;margin-bottom:4px;">① 一个军团只能有一种编制（同名同编）；② 战斗兵模（步兵、骑兵、远程、攻城、船只）都要被军团套用；③ 所有军团必须都被武将套用；④ 一个军团只能一排象兵或一排战车（不能同时出现）；⑤ 二级、三级军团都要在攻城武器发放表里有自己的配置；⑥ 三排必须是兵，不能是英雄；⑦ 军团样式（三排兵模）不能一样；⑧ 士兵兵模都要套用（战犬除外）。四级自定义军团不受编制限制。以下违规请查看：</div>
         ${violations.map(v => `<div style="background:#2a1616;border:1px solid #5a2a2a;border-radius:4px;padding:8px 10px;font-size:12px;color:#ffd0c0;">${v}</div>`).join('')}
         <button type="button" class="le-btn le-btn-primary" id="le-auto-fix" style="width:100%;font-size:13px;padding:9px;margin-top:4px;">🛠 一键修复（同名不同编：后来的自动改名）</button>
       </div>
@@ -4938,7 +4999,6 @@ function openUnitPickerModal(row: FactionLegionRow, rowIdx: number): void {
         if (u.category !== 'hero') return false;
         const sub = getUnitSubcategory(u.id);
         if (sub === 'naval_hero' || sub === 'noncombat_hero') return false;
-        if (['scythian_scout', 'norse_chieftain', 'sosso_guard', 'master_of_the_templar', 'sunda_royal_fighter'].includes(u.id)) return false;
         return true;
     };
 
@@ -5066,7 +5126,10 @@ function openUnitPickerModal(row: FactionLegionRow, rowIdx: number): void {
               <div class="le-unit-card" data-uid="${u.id}" title="${esc(usedTooltip)}" style="${checked && isApplied ? 'background:#162218;border-color:#2d5a38;' : ''}">
                 <canvas class="le-unit-thumb" data-uid="${u.id}" width="64" height="64"></canvas>
                 <div class="le-unit-card-text" style="min-width:0;flex:1;">
-                  <div class="le-unit-card-name" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${u.name}</div>
+                  <div class="le-unit-card-name" style="display:flex;align-items:center;justify-content:space-between;gap:4px;">
+                    <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${u.name}</span>
+                    ${formatUnitPowerBadge(u.id)}
+                  </div>
                   <div class="le-unit-card-cat">${CATEGORY_LABEL[u.category]}${subText}${tierText}</div>
                   ${look ? `<div style="font-size:10px;color:#b8a77e;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">样貌：${esc(look)}</div>` : ''}
                   ${!checked ? '' : isApplied ? `
@@ -5451,7 +5514,7 @@ function renderCatalogTable(): void {
           <th data-col="category" style="width:100px;">类别${arrow('category')}</th>
           <th data-col="subcategory" style="width:90px;">子类${arrow('subcategory')}</th>
           <th data-col="source" style="width:80px;" title="DE 来源：城堡兵、文化兵、区域兵、特殊兵、普通兵、英雄、精英兵">来源${arrow('source')}</th>
-          <th data-col="power" style="width:62px;" title="综合战力指数：√(有效输出 × 有效血)，全表中位数=100。只作粗排序，不含相克">战力${arrow('power')}</th>
+          <th data-col="power" style="width:96px;" title="同类战力指数：8 类兵种各自比，常规兵中位数 = 100（近战/远程不混比）。不含相克">战力${arrow('power')}</th>
           <th data-col="hp" style="width:52px;" title="DE hit_points">血${arrow('hp')}</th>
           <th data-col="atk" style="width:52px;" title="DE displayed_attack 基础攻击">攻${arrow('atk')}</th>
           <th style="width:62px;" title="近防 / 远防（DE melee armor / pierce armor）">防</th>
@@ -5489,7 +5552,7 @@ function renderCatalogTable(): void {
             <td><span class="cat-tag">${CATEGORY_LABEL[u.category]}</span></td>
             <td>${sub ? `<span class="sub-tag">${SUBCATEGORY_LABEL[sub]}</span>` : `<span style="color:#7a7266;">—</span>`}</td>
             <td><span class="sub-tag"${getUnitSource(u.id) === 'none' ? ' style="opacity:.6;"' : ''}>${srcLabel(getUnitSource(u.id))}</span></td>
-            <td class="stat-cell">${pw ? `<b style="color:${pw.index >= 200 ? '#e08a5a' : pw.index >= 100 ? '#e0c060' : '#8fae8f'};font-size:13px;">${pw.index}</b>` : dash}</td>
+            <td class="stat-cell">${pw ? `<span title="${pw.categoryLabel}类（${pw.groupBaseCount} 个常规兵中位数=100）" style="display:inline-flex;align-items:center;gap:4px;white-space:nowrap;"><span style="font-size:10px;color:#9a9080;">${pw.categoryLabel}</span><b style="color:${pw.index >= 200 ? '#e08a5a' : pw.index >= 100 ? '#e0c060' : '#8fae8f'};font-size:13px;">${pw.index}</b></span>` : dash}</td>
             <td class="stat-cell">${st ? `<b style="color:#d98a7a;">${st.hp}</b>` : dash}</td>
             <td class="stat-cell">${st ? `<b style="color:#e0c060;">${st.atk}</b>` : dash}</td>
             <td class="stat-cell">${st ? `<span style="color:#9fb8c8;">${st.meleeArmor}/${st.pierceArmor}</span>` : dash}</td>
@@ -5789,10 +5852,10 @@ function renderUnitStatsSection(u: DeUnitDef): string {
           if (!pw) return '';
           const refs = getPowerRefs();
           return `<div class="le-power-bar">
-            <div><span class="le-power-num">${pw.index}</span><span class="le-power-unit">战力指数</span></div>
+            <div><span class="le-power-num">${pw.index}</span><span class="le-power-unit">${pw.categoryLabel}战力</span></div>
             <div class="le-power-note">
-              √(有效输出 ${pw.dps.toFixed(1)} × 有效血 ${Math.round(pw.ehp)})，全表中位数 = 100<br>
-              护甲折算参考敌方攻击：近战 ${refs.melee} / 穿刺 ${refs.pierce}（DE 护甲是减法，换参考值排名会变）<br>
+              按【<b>${pw.categoryLabel}</b>】同类基准换算（该类 ${pw.groupBaseCount} 个常规兵中位数 = 100，近战与远程不混比）<br>
+              √(有效输出 ${pw.dps.toFixed(1)} × 有效血 ${Math.round(pw.ehp)})；护甲参考敌攻：近战 ${refs.melee} / 穿刺 ${refs.pierce}<br>
               <b>不含相克</b>——长枪对骑兵那类加成只在特定对手身上兑现，看下面「加成伤害」
             </div>
           </div>`;
@@ -7094,7 +7157,7 @@ els.btnReload.addEventListener('click', () => {
     showToast('🔄 已重新载入势力军团数据');
 });
 
-// 「检查军团命名」：手动触发命名铁律校验（自动报错）
+// 「检查军团」：手动触发命名铁律校验（自动报错）
 document.getElementById('le-check-legions')?.addEventListener('click', () => {
     buildRows();
     applyFilter();

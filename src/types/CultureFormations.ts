@@ -630,7 +630,7 @@ export const HAN_DYNASTY_GENERAL_IDS = new Set([
 
 /** 汉朝势力 ID 集合 */
 export const HAN_DYNASTY_FACTION_IDS = new Set([
-    'han', 'han_d', 
+    'han', 'han_d', 'donghan',
     
     'you', 'shu', 
     'liu'
@@ -1051,7 +1051,7 @@ export function findLegionNameByCultureAndEra(buildingStyle: string, age: string
 
 /**
  * 武将此刻该用的军团名。🔴 [2026-12-29 主人令「一个势力一个军团」] 全家同一支，不看武将本人的年代：
- *   ① 名将专属的三级军团（岳家军、苏丹亲兵等，条目手写 legionName）→ ② 战国前立国的势力用先秦军团 →
+ *   ① 名将专属的三级、四级军团（苏丹亲兵、岳家军等，条目手写 legionName）→ ② 战国前立国的势力用先秦军团 →
  *   ③ 势力时代 × 势力文化那一支二级军团 → ④ 势力表挂的军团兜底。
  */
 export function getLegionNameOfGeneral(factionId: string, generalId?: string | null): string | undefined {

@@ -29,6 +29,19 @@ function getPathDistance(path: LatLng[]): number {
     return total;
 }
 
+/** 路径只留到这座城为止 */
+function cutPathAtCity(
+    path: Array<{ lat: number; lng: number; sea?: boolean }>,
+    city: City,
+): Array<{ lat: number; lng: number; sea?: boolean }> {
+    const at = { lat: city.latitude, lng: city.longitude };
+    const proj = nearestPointOnPolyline(at, path);
+    if (!proj) return path;
+    const sea = path[proj.segmentIndex + 1]?.sea;
+    const end = { lat: proj.point.lat, lng: proj.point.lng, ...(sea !== undefined ? { sea } : {}) };
+    return dedupeLatLngPath([...path.slice(0, proj.segmentIndex + 1), end, at]);
+}
+
 function orderRoadMarchStartCandidates(
     army: Army,
     currentPos: LatLng,
@@ -84,29 +97,25 @@ function resolveMarchTarget(
         return targetCityId;
     }
 
-    const lastDrawCityId = (army as any).lastDrawCityId as string | undefined;
     if (startCityId) {
         marchTargetId = resolveMarchTargetOnPath(
             factionId,
             startCityId,
             targetCityId,
             marchPath,
-            (id) => (lastDrawCityId && id === lastDrawCityId ? factionId : deps.cityManager.getCity(id)?.factionId),
+            (id) => deps.cityManager.getCity(id)?.factionId,
             deps.cityManager,
             (fid, start, target, getFaction) =>
                 roadRegistry.resolveFirstHostileCityOnPath(fid, start, target, getFaction),
-            lastDrawCityId,
         );
         checkedPolyline = marchPath.length >= 2;
     }
     if (!checkedPolyline && marchPath.length >= 2) {
-        const polylineOpts = { excludeCityId: lastDrawCityId };
         marchTargetId = findFirstHostileAlongPolyline(
             factionId,
             marchPath,
             marchTargetId,
             deps.cityManager,
-            polylineOpts,
         );
     }
     return marchTargetId;
@@ -253,12 +262,18 @@ export function moveLegionToCity(
             const reverseIsShorter =
                 normalPath.length < 2 || getPathDistance(full) < getPathDistance(normalPath);
             if (full.length >= 2 && reverseIsShorter) {
-                army.setTargetCity(retreatTarget);
+                // 🔴 [2026-12-30 主人「怎么军团去目标城的时候，路过不开战呀」「不要留任何跳据点的逻辑」]
+                //    折返也先打沿路头一座敌城：这一程只铺到那座城
+                const hopId = resolveMarchTarget(deps, army, factionId, undefined, targetCityId, full);
+                const hop = deps.cityManager.getCity(hopId) ?? retreatTarget;
+                const route = hopId === targetCityId ? full : cutPathAtCity(full, hop);
+                army.setTargetCity(hop);
                 gameLog(
                     'legionMarch',
-                    `🛤️ ${army.name} 来路折返 →【${retreatTarget.name}】路径点 ${full.length}（跳过城锚点回头路）`
+                    `🛤️ ${army.name} 来路折返 →【${hop.name}】路径点 ${route.length}（不回城锚点）`
                 );
-                army.moveAlongPath(full.slice(1));
+                army.lastPath = [...route];
+                army.moveAlongPath(route.slice(1));
                 notePathfinding();
                 return true;
             }
@@ -326,12 +341,11 @@ export function moveLegionToCity(
     }
 
     const targetCity = deps.cityManager.getCity(marchTargetId);
-    const lastDrawCityId = (army as any).lastDrawCityId as string | undefined;
-    if (targetCity && targetCity.id !== lastDrawCityId) {
+    if (targetCity) {
         army.setTargetCity(targetCity);
     }
 
-    const isHostile = targetCity && targetCity.factionId !== factionId && targetCity.id !== lastDrawCityId;
+    const isHostile = targetCity && targetCity.factionId !== factionId;
     const siegeReach = GameConfig.SIEGE.COMBAT_RADIUS + 0.1;
     if (targetCity && isHostile) {
         const distToCity = getEuclideanDistance(currentPos, {

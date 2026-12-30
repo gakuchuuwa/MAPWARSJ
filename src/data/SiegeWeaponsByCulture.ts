@@ -83,10 +83,6 @@ export const SIEGE_UNITS: Record<string, { name: string; age: SiegeAge; isRam?: 
     houfnice: { name: '手推榴弹炮', age: 'castle' },
     grenadier: { name: '掷弹兵', age: 'castle' },
 
-    // 🔴 [2026-10-19] DE 专名投石机（拆包／打包态）—— 自动模式无法执行打包流程，禁止挂军团发放（见 UNUSED_EXEMPT）
-    warwolf_trebuchet: { name: '战狼号巨型投石机', age: 'castle' },
-    bad_neighbor: { name: '坏邻居', age: 'castle' },
-    gods_own_sling: { name: '神之弓', age: 'castle' },
     // 法兰西专属借用件（已在法兰西骑士／法兰西军团发放；无需打包，可留）
     saboteur: { name: '破坏者', age: 'castle' },
     hero_jeanbureau: { name: '英雄 让 彼罗 法兰克', age: 'imperial' },
@@ -94,7 +90,6 @@ export const SIEGE_UNITS: Record<string, { name: string; age: SiegeAge; isRam?: 
 
     // ── 帝国时代 ──
     bombard_cannon: { name: '手推攻城火炮', age: 'imperial' },
-    trebuchet_packed: { name: '巨型投石机（打包）', age: 'imperial' }, // 打包态；同禁挂军团
     organ_gun: { name: '葡萄牙风琴炮', age: 'imperial' },
     elite_organ_gun: { name: '葡萄牙风琴炮精锐', age: 'imperial' },
 };

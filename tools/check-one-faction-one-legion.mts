@@ -2,7 +2,7 @@
  * 🔴 2026-12-29 主人令：「一个势力一个军团。」「战国前的势力用先秦军团，韩赵魏楚秦统一用古典军团。」
  *
  * 逐家核：时代、文化各只有一个；全家武将（含主线战场武将）算出来是同一支军团；势力表挂的也是这一支。
- * 唯一例外：名将专属的三级军团（岳家军、苏丹亲兵等，武将条目手写 legionName）。
+ * 唯一例外：名将专属的三级、四级军团（苏丹亲兵、岳家军等，武将条目手写 legionName）。
  * 用法：npx tsx --import ./tools/sim-preload.mjs tools/check-one-faction-one-legion.mts [--list]
  */
 import { FACTIONS } from '../src/data/factions';

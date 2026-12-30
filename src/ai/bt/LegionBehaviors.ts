@@ -328,17 +328,6 @@ function refreshHuntArmyTarget(ctx: BTContext): Army | null {
 function buildExcludeTargetIds(ctx: BTContext): Set<string> {
     const now = performance.now();
     const excludeTargetIds = new Set<string>();
-    const lastDrawCityId = (ctx.army as any).lastDrawCityId as string | undefined;
-    if (lastDrawCityId) {
-        excludeTargetIds.add(lastDrawCityId);
-    }
-    // 🔴 [2026-10-20 主人令「历史模式，出城的军团是真归秦了，但长安这座城本身仍属唐国」]
-    //    军团真实势力随武将、与出身势力不同时，老家据点（仍属出身势力）不许当成敌城去打。
-    const originId = getArmyOriginCityId(ctx.army);
-    const homeFaction = ctx.army.getHomeFactionId();
-    if (originId && homeFaction !== ctx.army.getFactionId()) {
-        if (ctx.cityManager.getCity(originId)?.factionId === homeFaction) excludeTargetIds.add(originId);
-    }
     for (const [targetId, failedAt] of ctx.recentFailedTargets.entries()) {
         if (now - failedAt <= FAILED_TARGET_COOLDOWN_MS) {
             excludeTargetIds.add(targetId);
@@ -489,20 +478,19 @@ function pickNearbyEnemyLegion(
 }
 
 /**
- * 追击对象的老家（出发据点）：仍是敌城、不在冷却、不是刚打平的城才算；
+ * 追击对象的老家（出发据点）：仍是敌城、不在冷却才算；
  * 否则退到「离敌军最近的路网城」（即追击路线的终点），同样要求是敌城。
  */
 function resolveHuntHomeCity(
     ctx: BTContext,
     enemy: Army,
     excludeTargetIds: Set<string>,
-    lastDrawCityId: string | undefined,
 ) {
     const myFaction = ctx.army.getFactionId();
     const ePos = enemy.getPosition();
     const candidates = [getArmyOriginCityId(enemy), roadRegistry.getNearestCityId(ePos.lat, ePos.lng)];
     for (const id of candidates) {
-        if (!id || id === lastDrawCityId || excludeTargetIds.has(id)) continue;
+        if (!id || excludeTargetIds.has(id)) continue;
         const city = ctx.cityManager.getCity(id);
         if (!city || city.factionId === myFaction) continue;
         return city;
@@ -607,23 +595,6 @@ export const HasTarget = new Condition('HasTarget', (ctx) => {
     }
 
     const myFaction = ctx.army.getFactionId();
-    const lastDrawCityId = (ctx.army as any).lastDrawCityId as string | undefined;
-    if ((ctx.army as any).needsRetargetAfterDraw) {
-        (ctx.army as any).needsRetargetAfterDraw = false;
-        if (lastDrawCityId) {
-            markTargetCooldown(ctx, lastDrawCityId, 'siege_draw_retarget');
-        }
-        const prevStrategicId = getStrategicTargetId(ctx);
-        if (prevStrategicId && prevStrategicId !== lastDrawCityId) {
-            markTargetCooldown(ctx, prevStrategicId, 'siege_draw_retarget');
-        }
-        ctx.army.lastLostTargetCityId = undefined;
-        clearStrategicTarget(ctx);
-        ctx.army.setTargetCity(null);
-        ctx.army.stopMovement?.();
-        return false;
-    }
-
     if (!ctx.army.expeditionCityId) {
         const originCityId = getArmyOriginCityId(ctx.army) ?? '';
         const recaptureId = resolveRecaptureTarget(homeOwnerFactionOf(ctx.army, ctx.cityManager), originCityId, ctx.cityManager);
@@ -661,15 +632,6 @@ export const HasTarget = new Condition('HasTarget', (ctx) => {
 
     const strategicId = getStrategicTargetId(ctx);
     if (!strategicId) return false;
-
-    if (lastDrawCityId && strategicId === lastDrawCityId) {
-        markTargetCooldown(ctx, strategicId, 'siege_draw_retarget');
-        ctx.army.lastLostTargetCityId = undefined;
-        clearStrategicTarget(ctx);
-        ctx.army.setTargetCity(null);
-        ctx.army.stopMovement?.();
-        return false;
-    }
 
     const city = ctx.cityManager.getCity(strategicId);
     if (!city || city.factionId === ctx.army.getFactionId()) {
@@ -777,8 +739,6 @@ export const IsNearTarget = new Condition('IsNearTarget', (ctx) => {
     }
     const target = resolveSiegeCity(ctx);
     if (!target || target.factionId === ctx.army.getFactionId()) return false;
-    const lastDrawCityId = (ctx.army as any).lastDrawCityId as string | undefined;
-    if (lastDrawCityId && target.id === lastDrawCityId) return false;
     const armyPos = ctx.army.getPosition();
     const dist = getEuclideanDistance(armyPos, { lat: target.latitude, lng: target.longitude });
     return dist <= SIEGE_REACH_RADIUS;
@@ -818,7 +778,6 @@ export const FindTarget = new Action('FindTarget', (ctx) => {
 
     const myFaction = ctx.army.getFactionId();
     const excludeTargetIds = buildExcludeTargetIds(ctx);
-    const lastDrawCityId = (ctx.army as any).lastDrawCityId as string | undefined;
 
     const originCityId = getArmyOriginCityId(ctx.army);
     if (!originCityId) {
@@ -832,7 +791,7 @@ export const FindTarget = new Action('FindTarget', (ctx) => {
 
     if (!ctx.army.expeditionCityId) {
         const recaptureId = resolveRecaptureTarget(homeOwnerFactionOf(ctx.army, ctx.cityManager), originCityId, ctx.cityManager);
-        if (recaptureId && recaptureId !== lastDrawCityId && !excludeTargetIds.has(recaptureId)) {
+        if (recaptureId && !excludeTargetIds.has(recaptureId)) {
             const recaptureCity = ctx.cityManager.getCity(recaptureId);
             if (!recaptureCity) {
                 return BTStatus.FAILURE;
@@ -860,7 +819,7 @@ export const FindTarget = new Action('FindTarget', (ctx) => {
     if (nearbyEnemy) {
         const siegeCityId = ctx.legionManager?.getActiveSiegeCityIdForArmy?.(nearbyEnemy);
         const siegeCity = siegeCityId ? ctx.cityManager.getCity(siegeCityId) : undefined;
-        if (siegeCity && siegeCity.factionId !== myFaction && siegeCity.id !== lastDrawCityId && !excludeTargetIds.has(siegeCity.id)) {
+        if (siegeCity && siegeCity.factionId !== myFaction && !excludeTargetIds.has(siegeCity.id)) {
             setStrategicTarget(ctx, siegeCity.id, { lat: siegeCity.latitude, lng: siegeCity.longitude });
             clearHuntTarget(ctx);
             ctx.army.setTargetCity(null);
@@ -876,7 +835,7 @@ export const FindTarget = new Action('FindTarget', (ctx) => {
         // 🔴 [2026-10-30 主人令「打赢接着打」] 无城目标时起的追击，把对方老家挂起为城目标：
         //    追击路线本就通往对方所在那一带，观众看到的是「去打 A 城」；
         //    旧代码只记追击不记城，野战一赢就失忆、重新选城，改打别处。
-        const huntHome = questCity ?? resolveHuntHomeCity(ctx, nearbyEnemy, excludeTargetIds, lastDrawCityId);
+        const huntHome = questCity ?? resolveHuntHomeCity(ctx, nearbyEnemy, excludeTargetIds);
         if (huntHome) {
             setStrategicTarget(ctx, huntHome.id, { lat: huntHome.latitude, lng: huntHome.longitude });
         }
@@ -894,8 +853,8 @@ export const FindTarget = new Action('FindTarget', (ctx) => {
         return BTStatus.SUCCESS;
     }
 
-    // 远征军直奔目标城，沿路遇到的敌城由行军时先打（moveLegionToCity）。刚打不动的那座照样先避一避，改打近处的
-    if (questCity && questCity.id !== lastDrawCityId && !excludeTargetIds.has(questCity.id)) {
+    // 远征军直奔目标城，沿路遇到的敌城由行军时先打（moveLegionToCity）
+    if (questCity && !excludeTargetIds.has(questCity.id)) {
         setStrategicTarget(ctx, questCity.id, { lat: questCity.latitude, lng: questCity.longitude });
         ctx.army.stopMovement?.();
         btLog(ctx, `expedition:${questCity.id}`, `[AI] ${ctx.army.name} 远征【${questCity.name}】`);
@@ -1003,11 +962,9 @@ export const MoveToTarget = new Action('MoveToTarget', (ctx) => {
     const strategicId = getStrategicTargetId(ctx);
     if (!strategicId) return BTStatus.FAILURE;
 
-    const lastDrawCityId = (ctx.army as any).lastDrawCityId as string | undefined;
     const strategicCity = ctx.cityManager.getCity(strategicId);
     if (
         strategicCity &&
-        strategicCity.id !== lastDrawCityId &&
         strategicCity.factionId !== ctx.army.getFactionId() &&
         ctx.army.isIdle()
     ) {

@@ -1,10 +1,9 @@
 /**
  * 军团三排的两套排序 + 主将队站位（战略地图方阵与战术模式共用的唯一口径）。
  *
- * 🔴 主人 2026-11-02：
- *   「战象，战车，步兵，骑兵，投掷，弩手，弓手，弓骑，法术，火器。这是占位排序。前面的靠前站」
- *   「法术，战象，战车，火器，骑兵，弓骑，投掷，步兵，弩手，弓手，这是挡位排序。前面的挡位少」
- * 🔴 主人 2026-11-09 改档位排序（取代上一行）：「法术，战象，战车，火器，骑兵，弓骑，投掷，弩手，弓手，步兵」——步兵挪到最后，步兵档最多。
+ * 🔴 主人 2026-12-30 新定（取代旧版排序）：
+ *   「象狗，战车，步兵，骑兵，投掷，弩手，弓手，法术，火器，弓骑，这是占位排序。前面的靠前站。同兵种占位普通兵前于特俗兵前于地区兵前于城堡兵」
+ *   「法术，象狗，战车，火器，弓骑，骑兵，投掷，弓手，弩手，步兵，这是挡位排序。前面的挡位少，同兵种挡位城堡兵高于地区兵高于特殊兵高于普通兵」
  * 🔴 主人 2026-11-04：「战略地图上主将和阵型的位置请和战术一致。主将在2档之间。」
  *
  * - 占位排序：三排从前往后按此表摆（slots[0] 前排 → slots[2] 后排）。
@@ -17,28 +16,30 @@ import type { CompositionSlot } from './LegionComposition';
 import type { FormationMode } from './CultureFormations';
 
 export type LegionRowClass =
-    | '战象' | '战车' | '步兵' | '骑兵' | '投掷' | '弩手' | '弓手' | '弓骑' | '法术' | '火器';
+    | '战象' | '战犬' | '战车' | '步兵' | '骑兵' | '投掷' | '弩手' | '弓手' | '法术' | '火器' | '弓骑';
 
-/** 占位排序：越靠前越站前排 */
+/** 占位排序（2026-12-30 新规则）：越靠前越站前排；战象与战犬合称「象狗」同排最前 */
 export const ROW_PLACEMENT_ORDER: readonly LegionRowClass[] =
-    ['战象', '战车', '步兵', '骑兵', '投掷', '弩手', '弓手', '弓骑', '法术', '火器'];
+    ['战象', '战犬', '战车', '步兵', '骑兵', '投掷', '弩手', '弓手', '法术', '火器', '弓骑'];
 
-/** 档位排序：越靠前档越少（第一拿 2 档，最后拿 4 档） */
+/** 档位排序（2026-12-30 新规则）：越靠前档越少（第一拿 2 档，最后拿 4 档）；战象与战犬同属「象狗」 */
 export const ROW_TIER_COUNT_ORDER: readonly LegionRowClass[] =
-    ['法术', '战象', '战车', '火器', '骑兵', '弓骑', '投掷', '弩手', '弓手', '步兵'];
+    ['法术', '战象', '战犬', '战车', '火器', '弓骑', '骑兵', '投掷', '弓手', '弩手', '步兵'];
 
 /** 🔴 2026-11-09 主人「写着象呢，看样子」：id 里没有 elephant 但兵模是战象的 */
 const ELEPHANT = new Set(['sannahya', 'elite_sannahya']);
-const SPELL = new Set(['monk', 'priest', 'priestess', 'pagan_priest', 'missionary', 'warrior_priest']);
+const WAR_DOG = new Set(['war_dog', 'elite_war_dog']);
+const SPELL = new Set(['monk', 'priest', 'priestess', 'pagan_priest', 'missionary']);
 const GUNPOWDER = new Set(['hand_cannoneer', 'janissary', 'elite_janissary', 'royal_janissary', 'grenadier', 'conquistador', 'elite_conquistador', 'organ_gun', 'elite_organ_gun', 'bombard_cannon', 'rocket_cart', 'heavy_rocket_cart', 'houfnice', 'flamethrower']);
 const THROW = /skirmisher|peltast|sling|throwing_axeman|chakram|gbeto|javelin/;
 const CROSSBOW = /crossbow|arbalest|gastraphetes|chukonu|archer_of_the_eyes/;
 const BOW = /archer|bowman|longbow|recurve|laminated/;
 
-/** 兵种归入十类之一（与 2026-11-02 两次落库所用判据一致） */
+/** 兵种归入十类之一（战象与战犬排序同属「象狗」，解说分称战象/战犬） */
 export function rowClassOf(unitKey: string): LegionRowClass {
     const t = unitKey;
     if (t.includes('elephant') || ELEPHANT.has(t)) return '战象';
+    if (WAR_DOG.has(t)) return '战犬';
     if (t.includes('chariot') || t.includes('ratha') || t.includes('wagon')) return '战车';
     if (SPELL.has(t)) return '法术';
     if (GUNPOWDER.has(t)) return '火器';
@@ -88,14 +89,15 @@ function isSameCulture(deCiv: string, region: string): boolean {
 export function arrangeLegionRows(slots: readonly CompositionSlot[], region?: string): { slots: CompositionSlot[]; formationMode: FormationMode | null } {
     if (slots.length !== 3) return { slots: slots.map((s) => ({ ...s })), formationMode: null };
     const rows = slots.map((s, i) => ({ s, i, cls: rowClassOf(s.type), rank: sameClassRank(s.type, region) }));
+    const groupOf = (c: LegionRowClass): LegionRowClass => (c === '战犬' ? '战象' : c);
     type Row = typeof rows[number];
     const tie = (a: Row, b: Row) => (a.rank !== null && b.rank !== null && a.rank !== b.rank ? a.rank - b.rank : a.i - b.i);
     const byTier = [...rows].sort((a, b) =>
-        ROW_TIER_COUNT_ORDER.indexOf(a.cls) - ROW_TIER_COUNT_ORDER.indexOf(b.cls) || tie(a, b));
+        ROW_TIER_COUNT_ORDER.indexOf(groupOf(a.cls)) - ROW_TIER_COUNT_ORDER.indexOf(groupOf(b.cls)) || tie(a, b));
     const count = new Map<number, number>();
     byTier.forEach((r, k) => count.set(r.i, k + 2));   // 2 / 3 / 4
     const byPlace = [...rows].sort((a, b) =>
-        ROW_PLACEMENT_ORDER.indexOf(a.cls) - ROW_PLACEMENT_ORDER.indexOf(b.cls) || tie(a, b));
+        ROW_PLACEMENT_ORDER.indexOf(groupOf(a.cls)) - ROW_PLACEMENT_ORDER.indexOf(groupOf(b.cls)) || tie(a, b));
     const out = byPlace.map((r) => ({ ...r.s, count: count.get(r.i)! }));
     return { slots: out, formationMode: PATTERN_TO_FORMATION[out.map((s) => s.count).join('-')] ?? null };
 }

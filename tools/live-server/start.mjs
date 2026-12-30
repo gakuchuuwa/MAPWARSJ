@@ -9,6 +9,7 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { reconcileAndReport } from '../lib/portrait_adjust_ledger.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '../..');
@@ -43,6 +44,7 @@ function sourceStamp() {
 }
 
 async function buildIfNeeded() {
+    reconcileAndReport(ROOT);   // 打包前按账本核对立绘手调，直播画面不带走样的立绘
     const stamp = sourceStamp();
     const built = path.join(BUILD, STAMP);
     if (fs.existsSync(built) && fs.readFileSync(built, 'utf8') === stamp) { say('程序没有改动，直接用上次打包好的。'); return; }

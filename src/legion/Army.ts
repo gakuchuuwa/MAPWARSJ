@@ -609,7 +609,7 @@ export class Army implements IBattleUnit {
     public isRetreatingHome: boolean = false;
     /** 编年史之战玩家随行军团：输赢都按史收场，战败不覆灭（destroy 只脱离战斗），由 PlayerQuestSystem 收场后清除 */
     public chronicleKeep: boolean = false;
-    /** 远征军：正奔着去打的那座城。有它在，不回援、不收复、不因兵少撤退，一直打到打光（见 events/expedition.ts） */
+    /** 正奔着去打的那座城：玩家跟随的十六家军团（见 PlayerQuestSystem.leadTargetCity）、远征军。有它在，不回援、不收复、不因兵少撤退，一直打到打光 */
     public expeditionCityId: string | null = null;
     /**
      * 残兵判定闸：只有**刚打完一仗**才置 true，行为树 IsWeakLegion 判过即消耗掉。

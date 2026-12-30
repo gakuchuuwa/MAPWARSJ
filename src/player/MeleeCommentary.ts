@@ -395,6 +395,8 @@ export class MeleeCommentary {
 
     // 路上
     private seekKey = '';
+    /** 单骑路上说过要去投的那位，入伍以后清空 */
+    private seekWas = '';
     private hostId = '';
     private hostSince = 0;
     private hostSeen: MeleeArmy | null = null;
@@ -482,7 +484,7 @@ export class MeleeCommentary {
         this.queue = [];
         this.nextFill = null;
         this.live = null;
-        this.liveKey = this.seekKey = this.hostId = this.goalKey = '';
+        this.liveKey = this.seekKey = this.seekWas = this.hostId = this.goalKey = '';
         this.hostSeen = null;
         this.done.clear();
         this.at.clear();
@@ -837,6 +839,19 @@ export class MeleeCommentary {
         const g = realName(s.generalId), fid = getFactionIdOfGeneral(s.generalId), f = fid && this.factionName(fid);
         if (!g || !f) return;
         const F = fac(f), c = s.city?.name;
+        // 半路换了人：先交代原来那位没投成，旧的起行说明作废
+        const old = this.seekWas && this.seekWas !== s.generalId ? realName(this.seekWas) : null;
+        this.seekWas = s.generalId;
+        this.queue = this.queue.filter(l => l.kind !== '起行说明');
+        if (old && old !== g) {
+            const where = c ? `往${c}去寻${F}的${g}` : `去追${F}的${g}`;
+            this.push(this.say('seekTurn', [
+                `原说要投${old}，不想中途有变，未能成行。如今改了主意，${where}。`,
+                `${old}那里去不成了，只得另作打算，${where}。`,
+                `本是奔着${old}去的，怎奈缘分未到。拨转马头，${where}。`,
+            ]), TONE.open, 6.5, 30, 'road', { kind: '起行说明' });
+            return;
+        }
         const guest = s.city?.factionName && s.city.factionId !== fid ? fac(s.city.factionName) : null;
         const text = c ? guest ? this.say('seekGuest', [
             `单人独骑，取道往${c}去。${g}原是${F}旧将，如今在${guest}帐下听用。`,
@@ -910,6 +925,7 @@ export class MeleeCommentary {
         this.hostSince = this.now();
         this.goalKey = '';
         this.seekKey = '';
+        this.seekWas = '';
         this.tally = { fights: 0, wins: 0, cities: 0 };
         const lead = realName(h.generals[0] ?? ''), F = fac(h.factionName), men = cnTroops(h.troops);
         const with_ = this.staffOf(h);

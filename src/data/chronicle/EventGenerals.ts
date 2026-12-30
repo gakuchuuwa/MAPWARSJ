@@ -14,10 +14,12 @@ export interface EventGeneral {
     battlefield?: boolean;
     /** 专属立绘；不填＝用同文化通用立绘 */
     portrait?: string;
+    eliteName?: string;
+    eliteTier?: 0 | 1 | 2 | 3 | 4;
     changes?: { year: number; factionId: string }[];
 }
 
-export const eventGenerals: readonly EventGeneral[] = data;
+export const eventGenerals: readonly EventGeneral[] = data as readonly EventGeneral[];
 export const eventGeneralById = new Map(eventGenerals.map(g => [g.generalId, g]));
 
 export function eventFactionAt(id: string, year: number | null): string | undefined {

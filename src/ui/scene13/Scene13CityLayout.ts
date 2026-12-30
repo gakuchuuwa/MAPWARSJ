@@ -192,6 +192,7 @@ export function buildDeCity(this: Scene13WarLayer): void {
             }
             if (p.kind === 'building') {
                 if (p.aux) (sprite as any).isAux = true;
+                if (p.great) sprite.greatTower = true;
                 if (p.decorOnly) return;   // 没驻弓手的那一半房屋：不射箭，也打不坏（见 siegeGarrison）
                 this.trackCityBuilding(sprite);
                 return;
@@ -1155,7 +1156,7 @@ export function applyDeCityToGround(this: Scene13WarLayer) {
             if (!sp.asset.startsWith('BUILDING:') || sp.asset.startsWith('BUILDING:SCEN_FLAG')) continue;
             const { ci: ti, cj: tj } = worldToIso(sp.x, sp.y);
             if (/WALL|PALISADE|FENCE|GATE/.test(sp.asset)) { interiorBldBoxes.push({ ti, tj, hi: 0.55, hj: 0.55 }); continue; }
-            const [w, h] = DE_BUILDING_FOOTPRINT[sp.asset.slice(9)] ?? [2, 2];
+            const [w, h] = sp.greatTower ? [2, 2] : DE_BUILDING_FOOTPRINT[sp.asset.slice(9)] ?? [2, 2];
             interiorBldBoxes.push({ ti, tj, hi: w / 2, hj: h / 2 });
         }
 

@@ -2,6 +2,7 @@
  * PlayerHUD —— 玩家面板（右侧）、据点对话框、提示条。纯 DOM，不碰引擎。
  */
 import type { PlayerHero, PlayerAutoPlan, PlayerPlayMode } from './PlayerHero';
+import { EXPEDITION_OPEN } from './OpeningPlan';
 import type { PlayerQuestSystem } from './PlayerQuestSystem';
 import type { DialoguePayload } from './PlayerQuestSystem';
 import { heroKeyForRank, nextRankAfter, PLAYER_RANKS } from './PlayerConfig';
@@ -382,15 +383,15 @@ export class PlayerHUD {
             ? (hostTargetText ?? `随军 ${host.name}`)
             : quest
                 ? (quest.kind === 'restore'
-                    ? `助${quest.generalName}复国【${quest.cityName}】`
+                    ? `助${quest.generalName}复国【${this.quests.placeText(quest.cityId) || quest.cityName}】`
                     : quest.kind === 'first_battle' && quest.firstBattle
                         ? `随${quest.generalName}赴【${quest.firstBattle.battleName}】`
-                        : `随${quest.generalName}攻【${quest.targetCityName}】`)
+                        : `随${quest.generalName}攻【${this.quests.placeText(quest.targetCityId) || quest.targetCityName}】`)
                 : chasing
                     ? `追击武将${chaseName ? `【${chaseName}】` : ''}`
                     : travelPoint
                         ? `前往【${travelPoint}】`
-                        : travel ? `前往【${this.deps.getCityName(travel)}】` : '独行，点据点前往';
+                        : travel ? `前往【${this.quests.placeText(travel) || this.deps.getCityName(travel)}】` : '独行，点据点前往';
         this.body.innerHTML = '';
 
         // ═══════════════════════════════════════════════════════════════
@@ -628,7 +629,7 @@ export class PlayerHUD {
         // 📜/⚔️ 自动模式玩法
         const planSel = document.createElement('select');
         planSel.className = 'player-hud-select';
-        planSel.title = '乱斗模式（默认）：全部武将恒在场、自由混战；远征模式：随五员华夏名将挨个文化打过去；历史模式：武将到登场年出现、满120岁（登场百年）消失，玩家自动随编年史推进';
+        planSel.title = '乱斗模式（默认）：全部武将恒在场、自由混战；历史模式：武将到登场年出现、满120岁（登场百年）消失，玩家自动随编年史推进';
         planSel.disabled = false;
         planSel.style.cssText = `
             cursor:pointer; font-family:inherit; font-size:11px; font-weight:700;
@@ -637,6 +638,7 @@ export class PlayerHUD {
             box-shadow:inset 0 1px 0 rgba(255,235,180,0.12), 0 1px 3px rgba(0,0,0,0.35); outline:none;
         `;
         for (const [val, text] of [['melee', '⚔️ 乱斗'], ['expedition', '🚩 远征'], ['centenarian', '⏳ 历史']] as const) {
+            if (val === 'expedition' && !EXPEDITION_OPEN) continue;
             const opt = document.createElement('option');
             opt.value = val;
             opt.textContent = text;

@@ -31,6 +31,8 @@ export interface Level3LegionDef {
     shipId: string;
     buildingStyle: BuildingStyle;
     commanderUnit?: string;
+    /** true＝四级自定义军团：主人自己配的，不受编制规则限制（三排可用英雄，不查样式、排序、象车），兵模也不计入「已套用」 */
+    level4?: boolean;
 }
 
 export const LEVEL_3_LEGIONS: Level3LegionDef[] = [
@@ -72,6 +74,7 @@ export const LEVEL_3_LEGIONS: Level3LegionDef[] = [
     //    该文化区默认军团改指「封建时代新罗军团」。白山黑水（满洲）那条线：原改名来的「封建时代白山黑水军团」已按主人令删除，封建节点归新名单的「封建时代渤海军团」（`MOHE` 指针已改指它）。
     {
         name: '岳家军',
+        level4: true,   // [2026-12-30 主人令「岳家军改为四级军团，属于自定义军团，不受限制」]
         formationMode: 'balance_yoke',
         slots: [
             { type: 'liao_dao', count: 4 },
@@ -120,11 +123,11 @@ export const LEVEL_3_LEGIONS: Level3LegionDef[] = [
     },
     {
         name: '帝国时代安第斯游击军团',
-        formationMode: 'balance_yoke',
+        formationMode: 'echelon',
         slots: [
             { type: 'champi_warrior', count: 4 },
-            { type: 'kona', count: 2 },
-            { type: 'bolas_rider', count: 3 },
+            { type: 'kona', count: 3 },
+            { type: 'bolas_rider', count: 2 },
         ],
         regions: ['MAPUCHE'],
         parentLegion: '帝国时代阿劳卡尼亚军团',
@@ -134,11 +137,11 @@ export const LEVEL_3_LEGIONS: Level3LegionDef[] = [
     },
     {
         name: '帝国时代苏丹亲兵军团',
-        formationMode: 'echelon',
+        formationMode: 'balance_yoke',
         slots: [
             { type: 'eastern_swordsman', count: 4 },
-            { type: 'cav_archer_heavy', count: 3 },
             { type: 'janissary', count: 2 },
+            { type: 'cav_archer_heavy', count: 3 },
         ],
         regions: ['OTTOMAN'],
         parentLegion: '帝国时代斯帕希军团',
@@ -168,8 +171,8 @@ export const LEVEL_3_LEGIONS: Level3LegionDef[] = [
         name: '城堡时代易洛魁军团',
         formationMode: 'fish_scale',
         slots: [
-            { type: 'champi_scout', count: 3 },
-            { type: 'iroquois_warrior', count: 4 },
+            { type: 'iroquois_warrior', count: 3 },
+            { type: 'champi_scout', count: 4 },
             { type: 'slinger', count: 2 },
         ],
         regions: ['IROQUOIS'],
@@ -205,3 +208,7 @@ export const LEVEL_3_LEGION_MAP: ReadonlyMap<string, Level3LegionDef> =
 
 export const LEVEL_3_LEGION_NAMES: ReadonlySet<string> =
     new Set(LEVEL_3_LEGIONS.map(l => l.name));
+
+/** 四级自定义军团（与三级同表存放，取编制走同一条路） */
+export const LEVEL_4_LEGION_NAMES: ReadonlySet<string> =
+    new Set(LEVEL_3_LEGIONS.filter(l => l.level4).map(l => l.name));

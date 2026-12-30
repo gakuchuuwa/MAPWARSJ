@@ -8,7 +8,7 @@
  */
 import { gateAB, type PassGate, GATE_HALF } from './passGate';
 import { applySiegeModBuildings, type PlanBuilding, type PlanProp, type SiegeCityPlan } from './siegeCityPlans';
-import { CITY_TOWERS, garrisonPlan } from './siegeGarrison';
+import { garrisonPlan } from './siegeGarrison';
 import { siegeCultureLook } from './siegeMediumPlans';
 import { YURT_GARRISON, YURTS } from './siegePassPlan';
 import { planBuildingFootprint } from './siegePlanKit';
@@ -80,5 +80,5 @@ export function siegeGatePlan(o: { gate: PassGate; style: string; year: number |
         }
     }
     plan.paths = [{ tile: paved ? 'rd1' : 'ds5', svg: roads.join('') }];
-    return garrisonPlan(applySiegeModBuildings(plan, o.style, o.year), CITY_TOWERS.pass);
+    return garrisonPlan(applySiegeModBuildings(plan, o.style, o.year), 'pass');
 }

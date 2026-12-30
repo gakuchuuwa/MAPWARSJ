@@ -740,6 +740,57 @@ export const GENERAL_ERA: Record<string, GeneralEra> = {
     'tang_lixiaogong': 'feudal', // 李孝恭
     'tang_yuchijingde': 'feudal', // 尉迟敬德
     'tang_zhangrenyuan': 'feudal', // 张仁愿
+    'dangxiang_yebeima': 'castle', // 叶悖麻
+    'qifu_d_guoren': 'antiquity', // 乞伏国仁
+    'qifu_d_qiangui': 'antiquity', // 乞伏乾归
+    'qifu_d_tanda': 'antiquity', // 乞伏昙达
+    'nanqi_yuanchongzu': 'feudal', // 垣崇祖
+    'nanqi_zhoupanlong': 'feudal', // 周盘龙
+    'nanqi_chenxianda': 'feudal', // 陈显达
+    'yangwu_lishenfu': 'feudal', // 李神福
+    'yangwu_zhouben': 'feudal', // 周本
+    'yangwu_xuwen': 'feudal', // 徐温
+    'tokugawa_honda_tadakatsu': 'imperial', // 本多忠胜
+    'tokugawa_ii_naomasa': 'imperial', // 井伊直政
+    'tokugawa_sakakibara': 'imperial', // 榊原康政
+    'nidelan_maurits': 'imperial', // 毛里茨
+    'nidelan_tromp': 'imperial', // 特龙普
+    'nidelan_ruyter': 'imperial', // 鲁伊特
+    'boximiya_otakar_ii': 'castle', // 奥托卡二世
+    'boximiya_jiri': 'castle', // 伊日
+    'boximiya_jan_luxembourg': 'castle', // 卢森堡的约翰
+    'danmai_valdemar_i': 'castle', // 瓦尔德马一世
+    'danmai_valdemar_ii': 'castle', // 瓦尔德马二世
+    'danmai_margrete_i': 'castle', // 玛格丽特一世
+    'kongque_bindusara': 'antiquity', // 宾头娑罗
+    'kongque_ashoka': 'antiquity', // 阿育王
+    'guishuang_yangaozhen': 'antiquity', // 阎膏珍
+    'kanata_krishnadevaraya': 'castle', // 克里希纳德瓦拉亚
+    'kanata_bukka_i': 'castle', // 布卡一世
+    'kanata_devaraya_ii': 'castle', // 提婆罗耶二世
+    'gujarat_mahmud_begada': 'castle', // 马茂德贝格达
+    'gujarat_bahadur_shah': 'castle', // 巴哈杜尔沙
+    'gujarat_malik_ayaz': 'castle', // 马利克阿亚兹
+    'gu_aiji_ahmose_i': 'antiquity', // 雅赫摩斯一世
+    'gu_aiji_seti_i': 'antiquity', // 塞提一世
+    'gu_aiji_horemheb': 'antiquity', // 霍伦海布
+    'florence_hawkwood': 'castle', // 霍克伍德
+    'florence_ferrucci': 'castle', // 费鲁奇
+    'jiatailuoniya_ramon_iii': 'feudal', // 拉蒙·贝伦格尔三世
+    'jiatailuoniya_ramon_iv': 'feudal', // 拉蒙·贝伦格尔四世
+    'jiatailuoniya_lauria': 'feudal', // 罗杰·德·劳里亚
+    'corinth_timoleon': 'antiquity', // 提莫莱昂
+    'corinth_periander': 'antiquity', // 佩里安德
+    'corinth_aristeus': 'antiquity', // 阿里斯特乌斯
+    'taimier_shivaji': 'imperial', // 希瓦吉
+    'taimier_bajirao': 'imperial', // 巴吉拉奥一世
+    'taimier_mahadaji': 'imperial', // 马哈达吉·辛迪亚
+    'siam_uthong': 'imperial', // 乌通王
+    'siam_samphraya': 'imperial', // 波隆摩罗阇二世
+    'siam_kosalek': 'imperial', // 科沙勒
+    'machu_xudexun': 'feudal', // 许德勋
+    'machu_qinyanhui': 'feudal', // 秦彦晖
+    'machu_liqiong': 'feudal', // 李琼
     'gen_cuchacique': 'imperial',
     'gen_dandolo': 'castle',
     'gen_daniel_galitsky': 'castle',
@@ -2641,6 +2692,7 @@ export const GENERAL_ERA: Record<string, GeneralEra> = {
     'lvbu_gen_228': 'antiquity',
     'lvlin_gen_128': 'antiquity',
     'lvlin_gen_129': 'antiquity',
+    'lvlin_wangkuang': 'antiquity',
     'maerta_qishi_gen_693': 'imperial',
     'malatya_gen_530': 'feudal',
     'mamuluke_gen_630': 'castle',

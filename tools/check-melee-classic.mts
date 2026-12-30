@@ -164,5 +164,55 @@ reset();
 reset();
 for (const afield of [false, true]) assert.equal(!!quests({ isStaffAfield: () => afield }).hasPendingFirstBattle(field), !afield);
 
-console.log(`乱斗史实战役通过：${famous.length} 位名将各打赢、打输一次（${[...kinds].map(([k, n]) => `${k} ${n / 2}`).join('，')}），2 万对 2 万、打完就散、不论输赢都入伍点大军，城池照战前还，每人只一场。`);
+// 直接奔赴战场，在战场触发：不论攻城／守城／野战、不论本城离战场多近、不论主将是否率军在外
+{
+    const defend = famous.find((g) => { const fb = getPendingClassicBattle(g, null); return fb?.battleType === 'siege' && fb.role === 'defender'; })!;
+    for (const gid of [field, attack, defend]) {
+        reset();
+        const fb = getPendingClassicBattle(gid, null)!, f0 = getFactionIdOfGeneral(gid)!, seatId = meleeSeatOf(f0)!, seat = manager.getCity(seatId);
+        // 即使主将正率军在外，也直接奔赴战场而不去追军团
+        const out = army(25000, f0, seatId, gid, { lat: 10, lng: 20 });
+        armies.push(out);
+        let travelCity: string | null = null, travelPoint: any = null, travelArmy = false, dialogue: any = null;
+        const self = quests({
+            headingTargetGeneralId: null, pendingFrontGeneralId: null, frontBriefedGeneralId: null, chaseCityId: null, borderMuster: null,
+            visited: new Set(), visitedStyles: new Set(), joinedLegions: new Set(), joinedLeads: new Set(), beatenCultures: new Set(), firstTargets: new Map(),
+            pickOpeningQueueGeneral: () => null,
+            pickMeleeTarget: () => ({ city: seat, generalId: gid, rebel: false }),
+            deps: {
+                legionManager: lm, cityManager: manager, notify: noop, closeDialogue: noop, ensureUnpaused: noop, kickLegionAi: noop,
+                showDialogue: (d: any) => { dialogue = d; },
+                hero: {
+                    autoPlan: 'melee', getHostLegionId: () => hostId, isAttached: () => hostId != null, getHostLegion: () => lm.getLegionById(hostId),
+                    getPosition: () => ({ lat: 0, lng: 0 }), setTravelPointLabel: noop, addMerit: noop, detach: noop, cancelChase: noop, cancelTravel: noop,
+                    travelToCity: (id: string) => { travelCity = id; return true; },
+                    travelToPoint: (pt: any, _label: string, onArrive?: () => void) => { travelPoint = { ...pt, onArrive }; return true; },
+                    travelToArmy: () => { travelArmy = true; return true; },
+                },
+            },
+        });
+        self.autoTravelToBestCity();
+        assert.equal(travelArmy, false, `${fb.battleName}：有史实战役时不应先追野外军团`);
+        assert.equal(self.pendingFrontGeneralId, gid, `${fb.battleName}：未登记奔赴战场`);
+        if (fb.battleType === 'siege') {
+            assert.equal(travelCity, fb.targetCityId, `${fb.battleName}：攻守城应直奔目标城`);
+            self.onArrive(manager.getCity(fb.targetCityId!));
+        } else {
+            assert.ok(travelPoint && travelPoint.lat === fb.targetLat && travelPoint.lng === fb.targetLng, `${fb.battleName}：野战应直奔战场坐标`);
+            travelPoint.onArrive();
+        }
+        assert.ok(dialogue, `${fb.battleName}：抵达战场应弹出史实战役对话`);
+        dialogue.options.find((o: any) => o.accent).onPick();
+        const band = lm.getLegionById(self.quest.legionId);
+        const expectPos = fb.battleType === 'siege'
+            ? { lat: manager.getCity(fb.targetCityId!).latitude, lng: manager.getCity(fb.targetCityId!).longitude }
+            : { lat: fb.targetLat, lng: fb.targetLng };
+        const dist = Math.hypot(band.at.lat - expectPos.lat, band.at.lng - expectPos.lng);
+        assert.ok(dist <= 0.12, `${fb.battleName}：应在战场就地开战（当前偏离 ${dist.toFixed(3)}°）`);
+        assert.equal(out.isDestroyed, true, `${fb.battleName}：开战前应撤回在外的旧军团`);
+        restore(was);
+    }
+}
+
+console.log(`乱斗史实战役通过：${famous.length} 位名将各打赢、打输一次（${[...kinds].map(([k, n]) => `${k} ${n / 2}`).join('，')}），2 万对 2 万、打完就散、不论输赢都入伍点大军，城池照战前还，每人只一场，全部直接奔赴战场触发。`);
 process.exit(0);

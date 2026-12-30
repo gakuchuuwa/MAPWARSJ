@@ -16,7 +16,12 @@ assert.ok(!gate([legion(30000, 'a')], [city(30000)]), '守方无将不进');
 assert.ok(!gate([legion(30000)], [city(30000, 'b')]), '攻方无将不进');
 assert.ok(!gate([legion(30000, 'a')], [city(30000, 'b', 'panshu')]), '无主据点不进');
 assert.ok(gate([legion(9000, 'a')], [city(3000), legion(2000, 'b')]), '援军的兵和武将都要算');
-console.log('进战术模式门槛 8 项通过');
+// 2026-12-30 主人令：打玩家随军的出征目标城，守军再少、没有武将也进；路上别的城照旧
+const goer = (troops: number, goal: string) => ({ ...legion(troops, 'a'), getEntity: () => ({ expeditionCityId: goal }) });
+assert.ok(gate([goer(3000, 'c1')], [{ ...city(800), id: 'c1' }]), '出征目标城没进战术模式');
+assert.ok(!gate([goer(30000, 'c2')], [{ ...city(800), id: 'c1' }]), '不是目标的小城也进了战术模式');
+assert.ok(!gate([goer(30000, 'c1')], [{ ...city(0), id: 'c1' }]), '空城没得打，不该进');
+console.log('进战术模式门槛 11 项通过');
 
 // 开局武将技会先增减兵：够不够格按到场兵力判，不许因为开局被削了兵就进不去
 const g = globalThis as any;

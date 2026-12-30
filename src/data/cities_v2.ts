@@ -240,7 +240,7 @@ export const T0_CAPITALS: CityDataV2[] = [
 export const T1_MEDIUM_CITIES: CityDataV2[] = [
     // ── 蜀道沿线 (长安→成都 的中城) ──
         // ── 关中平原历史名城 ──
-        { id: 'city_anding', name: '安定', factionId: 'han_d', lat: 35.327451, lng: 107.358398, type: 'small_city', troops: 10000, region: 'CENTRAL', buildingStyle: 'CENTRAL' , note: '[西汉高平至隋唐泾州保定郡治安定·泾水南岸夯土包砖州郡重城] 汉安定郡、隋唐泾州彰义军节度使治所保定县（今泾川，《新唐书·地理志》泾州辖泾原防秋大军），关陇孔道军政州城与附郭坊市常住约1.5–2.5万，>1万定小城。' },
+        { id: 'city_anding', name: '安定', factionId: 'donghan', lat: 35.327451, lng: 107.358398, type: 'small_city', troops: 10000, region: 'CENTRAL', buildingStyle: 'CENTRAL' , note: '[西汉高平至隋唐泾州保定郡治安定·泾水南岸夯土包砖州郡重城] 汉安定郡、隋唐泾州彰义军节度使治所保定县（今泾川，《新唐书·地理志》泾州辖泾原防秋大军），关陇孔道军政州城与附郭坊市常住约1.5–2.5万，>1万定小城。' },
 
     { id: 'city_hanzhong', name: '南郑', factionId: 'han_d', lat: 33.07, lng: 107.02, type: 'small_city', troops: 10000, region: 'CENTRAL', buildingStyle: 'CENTRAL', note: '[楚汉刘邦王汉中至蜀汉唐宋兴元府治南郑·汉水北岸夯土包砖帅府城] 汉中郡治、唐山南西道节度与南宋利州西路帅府兴元府（《史记·高祖本纪》《宋史·地理志》兴元府户六万余），秦巴盆地首邑在城坊厢人口约3–5万，>1万定小城。' },
 
@@ -346,7 +346,7 @@ export const T1_MEDIUM_CITIES: CityDataV2[] = [
 buildingStyle: 'CENTRAL', troops: 10000,
         note: '[战国齐国东方副都即墨大邑·胶东沽河畔周十余里夯土坚城] 齐威王封即墨大夫与前284–279年田单据即墨火牛阵复齐七十余城（《战国策·齐策六》《史记·田单列传》载城中丁壮与老弱妇孺数万乘城），战国西汉胶东国都期城居达3–5万，>1万定小城。',
     },
-    { id: 'city_boyang', name: '奉高', factionId: 'han_d', lat: 36.15, lng: 117.05, type: 'small_city', troops: 10000, region: 'CENTRAL', buildingStyle: 'CENTRAL' , note: '[两汉泰山郡治奉高至金明泰安州城·泰山南麓条石包砖封禅重邑] 汉武帝元封元年置泰山郡治奉高掌岱宗封禅，金置泰安州、明洪武嘉靖改筑条石包砖泰安州城并聚泰山香税关厢（《汉书·武帝纪》《泰安州志》），城关常住约1.5–2.5万且具石砖墙，定小城。' },
+    { id: 'city_boyang', name: '奉高', factionId: 'donghan', lat: 36.15, lng: 117.05, type: 'small_city', troops: 10000, region: 'CENTRAL', buildingStyle: 'CENTRAL' , note: '[两汉泰山郡治奉高至金明泰安州城·泰山南麓条石包砖封禅重邑] 汉武帝元封元年置泰山郡治奉高掌岱宗封禅，金置泰安州、明洪武嘉靖改筑条石包砖泰安州城并聚泰山香税关厢（《汉书·武帝纪》《泰安州志》），城关常住约1.5–2.5万且具石砖墙，定小城。' },
 
 
     {
@@ -478,7 +478,7 @@ buildingStyle: 'JIANGNAN', troops: 10000, mirror: true,
 
     { id: 'city_longzhou', name: '汧源', factionId: 'yuwen', lat: 34.89, lng: 106.86, type: 'small_city', troops: 10000, region: 'CENTRAL', buildingStyle: 'CENTRAL' , note: '[秦汉汧县至西魏北周隋唐陇州汧阳郡·关陇西门汧水畔夯土包砖防秋军州城] 北周韦孝宽经营关西、唐代京师西屏防吐蕃第一军镇陇州治汧源（《元和郡县图志》卷二、《新唐书·地理志》驻防秋神策军），军州城内驻兵与坊民逾1.5–2万，>1万定小城。' },
 
-    { id: 'city_longxi', name: '襄武', factionId: 'han_d', lat: 35.032229, lng: 104.587097, type: 'small_city', troops: 10000, region: 'CENTRAL', buildingStyle: 'CENTRAL' , note: '[东汉隗嚣都西城襄武至唐渭州北宋巩州通远军·渭河上游夯土包砖陇右郡府城] 汉陇西郡治襄武、东汉建武隗嚣王元据守抗汉，北宋熙宁置通远军升巩州、元巩昌府总帅汪世显驻都（《后汉书·隗嚣传》《元史·汪世显传》），州府城居达2–3万，>1万定小城。' },
+    { id: 'city_longxi', name: '襄武', factionId: 'donghan', lat: 35.032229, lng: 104.587097, type: 'small_city', troops: 10000, region: 'CENTRAL', buildingStyle: 'CENTRAL' , note: '[东汉隗嚣都西城襄武至唐渭州北宋巩州通远军·渭河上游夯土包砖陇右郡府城] 汉陇西郡治襄武、东汉建武隗嚣王元据守抗汉，北宋熙宁置通远军升巩州、元巩昌府总帅汪世显驻都（《后汉书·隗嚣传》《元史·汪世显传》），州府城居达2–3万，>1万定小城。' },
 
 
     { id: 'city_wuwei', name: '姑臧', factionId: 'qianliang', lat: 37.93, lng: 102.64, type: 'small_city', troops: 10000, region: 'HEXI', buildingStyle: 'HEXI' , note: '[两汉武威郡治至十六国前凉后凉南凉北凉四朝王都姑臧·卧龙七城夯土包砖凉都] 张轨前凉及吕光后凉定都姑臧，筑七城相连象北斗，河西避乱衣冠士庶云集，五凉极盛期城居峰值约5–7万（《晋书·张轨传》及齐陈骏《河西史研究》，未满8万），定小城。' },
@@ -708,7 +708,7 @@ buildingStyle: 'CENTRAL', troops: 10000, mirror: true,
         note: '[春秋成皋至北魏隋唐·汜水虎牢夯土包砖关城] 踞嵩山北麓黄河绝岸，北魏毛德祖坚守二百余日、唐武德四年李世民凭虎牢擒窦建德（《魏书》《旧唐书·太宗纪》），带「关」字且具关城垣，未成万人城，定险要。',
     },
     // ── 洛阳周边防御关隘群 ──
-    { id: 'city_guangchengguan', name: '广成关', factionId: 'han_d', lat: 34.139089, lng: 112.887268, type: 'pass', branch: '险要关隘', troops: 10000, region: 'CENTRAL', buildingStyle: 'CENTRAL', mirror: true, note: '[东汉末洛阳八关·汝水宛洛道夯土关城] 中平元年何进奏置八关都尉，广成关扼洛阳南通荆宛孔道，孙坚曾破胡轸、华雄于此一带（《后汉书·灵帝纪》《资治通鉴》），带「关」字且具夯土关垣，未成万人城，定险要。' },
+    { id: 'city_guangchengguan', name: '广成关', factionId: 'donghan', lat: 34.139089, lng: 112.887268, type: 'pass', branch: '险要关隘', troops: 10000, region: 'CENTRAL', buildingStyle: 'CENTRAL', mirror: true, note: '[东汉末洛阳八关·汝水宛洛道夯土关城] 中平元年何进奏置八关都尉，广成关扼洛阳南通荆宛孔道，孙坚曾破胡轸、华雄于此一带（《后汉书·灵帝纪》《资治通鉴》），带「关」字且具夯土关垣，未成万人城，定险要。' },
 
 
     
@@ -964,11 +964,11 @@ buildingStyle: 'WESTERN', troops: 10000,
     { id: 'city_wuzhousai', name: '善无', factionId: 'zhao', lat: 39.998214, lng: 112.420349, type: 'stockade', troops: 10000, region: 'NORTH', buildingStyle: 'WEI', note: '[战国赵武灵王置雁门郡治善无至两汉善无县·晋北右玉南河盆地夯土塞下县城] 战国李牧守雁门郡驻节及两汉雁门郡治善无故城（右玉威远镇西古城村夯土城址，《史记·廉颇蔺相如列传》《汉书·地理志》），秦汉边塞夯土郡县城居无确数且<1万，定城寨。' },
 
     // ── 2026-06-18 新增：李靖@恶阳岭（贞观四年定襄夜袭）──
-    { id: 'city_jilusai', name: '鸡鹿塞', factionId: 'han_d', lat: 40.775, lng: 106.501, type: 'pass', branch: '堡垒要塞', troops: 10000, region: 'STEPPE', buildingStyle: 'HEXI', note: '[西汉太初至东汉·阴山哈隆格乃峡口石砌障塞] 汉朔方郡窳浑县西北石塞，前51年呼韩邪单于入朝由鸡鹿塞、永元元年窦宪出鸡鹿塞北伐，现存方形片石塞城高墙（《汉书·匈奴传》《后汉书·窦宪传》），具石墙且未成万人城，定险要。' },
+    { id: 'city_jilusai', name: '鸡鹿塞', factionId: 'donghan', lat: 40.775, lng: 106.501, type: 'pass', branch: '堡垒要塞', troops: 10000, region: 'STEPPE', buildingStyle: 'HEXI', note: '[西汉太初至东汉·阴山哈隆格乃峡口石砌障塞] 汉朔方郡窳浑县西北石塞，前51年呼韩邪单于入朝由鸡鹿塞、永元元年窦宪出鸡鹿塞北伐，现存方形片石塞城高墙（《汉书·匈奴传》《后汉书·窦宪传》），具石墙且未成万人城，定险要。' },
     { id: 'city_lulong_pass', name: '卢龙塞', factionId: 'caowei', lat: 40.42, lng: 118.35, type: 'pass', branch: '险要关隘', troops: 10000, region: 'NORTH', buildingStyle: 'WEI', note: '[战国燕至东汉建安北伐·燕山喜峰口潘家口石砌边塞关隘] 建安十二年曹操出卢龙塞奇袭乌桓白狼山（《三国志·武帝纪》），扼燕山南北孔道，历代筑石垒关墙而未成万人居民城，定险要。' },
     { id: 'city_shoujiangcheng', name: '受降城', factionId: 'han_d', lat: 42.1, lng: 107.1, type: 'pass', branch: '堡垒要塞', troops: 10000, region: 'STEPPE', buildingStyle: 'HEXI', note: '[西汉太初元年公孙敖筑至东汉北伐·阴山北麓夯土边塞障城] 汉武帝遣公孙敖筑受降城于塞外，东汉窦宪、耿夔征北匈奴亦由此出塞（《汉书·武帝纪》《后汉书·南匈奴传》），夯土塞垒驻军未成万人城，定险要。' },
     { id: 'city_guanglu_pass', name: '高台梁', factionId: 'han_d', lat: 41.4, lng: 109.2, type: 'pass', branch: '堡垒要塞', troops: 10000, region: 'STEPPE', buildingStyle: 'HEXI', note: '[西汉五原郡北出石门障故址·阴山北麓高台梁障城] 《汉书·地理志》五原郡「北出石门障得光禄城」，石门水出阴山之塞口障城，遗址今名高台梁；夯土障城、未成万人城，定险要。🔴 [2026-11-23 主人核定] 原登记「石门障」，按主人原话改作高台梁，坐标沿用 41.4,109.2。' },
-    { id: 'city_wusun_beisai', name: '乌孙北塞', factionId: 'han_d', lat: 46.0641, lng: 90.1301, type: 'pass', branch: '堡垒要塞', troops: 10000, region: 'STEPPE_ANTIQUITY', buildingStyle: 'WESTERN', note: '[东汉永元三年耿夔北伐·天山北麓东段边防塞垒] 汉和帝时耿夔出塞击北匈奴所经乌孙北塞（《后汉书·窦宪传》），扼漠西天山通道，系军事塞垒且未成万人城，定险要。' },
+    { id: 'city_wusun_beisai', name: '乌孙北塞', factionId: 'donghan', lat: 46.0641, lng: 90.1301, type: 'pass', branch: '堡垒要塞', troops: 10000, region: 'STEPPE_ANTIQUITY', buildingStyle: 'WESTERN', note: '[东汉永元三年耿夔北伐·天山北麓东段边防塞垒] 汉和帝时耿夔出塞击北匈奴所经乌孙北塞（《后汉书·窦宪传》），扼漠西天山通道，系军事塞垒且未成万人城，定险要。' },
     { id: 'city_tanggu', name: '傥谷', factionId: 'shu', lat: 33.82, lng: 107.68, type: 'pass', branch: '险要关隘', troops: 10000, region: 'CENTRAL', buildingStyle: 'CENTRAL', note: '[三国蜀汉至魏·秦岭傥骆道南口险隘关垒] 曹魏正始五年曹爽伐蜀与蜀汉王平、费祎相持于兴势傥谷（《三国志·王平传》），扼秦岭险峻山道，历设关垒戍守且无万人居民城，定险要。' },
     { id: 'city_liugu', name: '柳谷', factionId: 'tang', lat: 42.92, lng: 90.35, type: 'pass', branch: '堡垒要塞', troops: 10000, region: 'WESTERN_FEUDAL', buildingStyle: 'WESTERN', note: '[唐贞观十四年侯君集平高昌·天山白水谷道戍守军镇] 唐交河道行军大总管侯君集经柳谷进军高昌，后唐廷设军镇戍守天山北道口（《旧唐书·侯君集传》《新唐书·地理志》），系山谷戍垒且无万人城，定险要。' },
     { id: 'city_fankou', name: '樊口', factionId: 'sunwu_d', lat: 30.4, lng: 114.88, type: 'pass', branch: '堡垒要塞', troops: 10000, region: 'JIANGNAN', buildingStyle: 'HUGUANG', note: '[东汉末至三国孙吴·武昌西长江水军要塞渡口] 建安十三年孙权、周瑜屯水军于樊口以御曹操（《三国志·吴主传》），筑水寨坞垒扼长江中游津渡，非万人居民城，定险要。' },
@@ -982,7 +982,7 @@ buildingStyle: 'WESTERN', troops: 10000,
     {
         id: 'city_guyangsai',
         name: '怀朔镇',
-        factionId: 'han_d',
+        factionId: 'donghan',
         lat: 41.0941, lng: 110.0428,
         type: 'pass', branch: '堡垒要塞',
         region: 'CENTRAL',
@@ -1824,7 +1824,7 @@ buildingStyle: 'JIANGNAN', troops: 10000,
         note: '[战国至东汉左江流域西瓯骆越祭祀盟誓中心宁明花山·明江断崖朱红岩画圣地与干栏竹木江寨] UNESCO左江花山岩画文化景观核心，系先秦两汉骆越部族铜鼓水战誓师祭江圣崖及沿岸干栏式木竹村寨（《汉书·地理志》交趾苍梧南境），无城墙且聚落人口<1万，定城寨。',
     },
     // 🔴 [2026-09-18 主人定「据点必须二级 62+3 选 1（套城堡素材）」] 原「VIETNAMESE」推出的二级与史实不符 → 归 CENTRAL：海门（广西合浦）：合浦郡治，汉地海疆
-    { id: 'city_hepu', name: '海门', factionId: 'han_d', lat: 21.663, lng: 109.207, type: 'small_city', isPort: true, troops: 10000, region: 'JIANGNAN', buildingStyle: 'JIANGNAN' , note: '[西汉元鼎置合浦郡海上丝路始发港至唐宋明廉州府·南流江入海口包砖石基采珠商埠] 《汉书·地理志》详载自合浦徐闻乘船入南海通黄支国贸易（合浦汉墓群逾万座印证汉港繁盛），东汉孟尝还珠、马援经略，明洪武包砖修筑廉州府城（《廉州府志》），汉港及明府城居约1.5–2.5万，>1万定小城。' },
+    { id: 'city_hepu', name: '海门', factionId: 'donghan', lat: 21.663, lng: 109.207, type: 'small_city', isPort: true, troops: 10000, region: 'JIANGNAN', buildingStyle: 'JIANGNAN' , note: '[西汉元鼎置合浦郡海上丝路始发港至唐宋明廉州府·南流江入海口包砖石基采珠商埠] 《汉书·地理志》详载自合浦徐闻乘船入南海通黄支国贸易（合浦汉墓群逾万座印证汉港繁盛），东汉孟尝还珠、马援经略，明洪武包砖修筑廉州府城（《廉州府志》），汉港及明府城居约1.5–2.5万，>1万定小城。' },
 
 
 
@@ -2026,7 +2026,7 @@ buildingStyle: 'WEI', troops: 10000, tier: 2,
 
     { id: 'city_xiushan', name: '秀山', factionId: 'ming_d', lat: 28.379316, lng: 109.061279, type: 'stockade', troops: 10000, region: 'BASHU', buildingStyle: 'BASHU', note: '[五代宋元至明代酉阳平茶邑梅石耶四洞土司地（助征倭征播代表期）·武陵山区木石土司洞寨] 性质锁定明代平茶、邑梅长官司土兵基地阶段（无县城石墙，《明史·四川土司传》；乾隆元年1736改流后山邑在城至1850年亦仅约4000–6000人<1万），定城寨。' },
 
-    { id: 'city_qianshan', name: '潜山', factionId: 'han_d', lat: 30.616642, lng: 116.485291, type: 'small_city', region: 'JIANGNAN', buildingStyle: 'JIANGNAN', troops: 10000, note: '[春秋皖国、汉末陆康守庐江郡皖城（孙策周瑜克皖取二乔）至唐舒州北宋安庆军·潜水畔包砖石城] 东汉末庐江太守陆康据皖城拒袁术近两年、建安四年孙策攻拔皖城（《后汉书·陆康传》《三国志·孙策传》），唐至南宋嘉定迁宜城前久为舒州同安郡治，明筑包砖县城，盛期州郡城居约1.5–2.5万，>1万定小城。' },
+    { id: 'city_qianshan', name: '潜山', factionId: 'donghan', lat: 30.616642, lng: 116.485291, type: 'small_city', region: 'JIANGNAN', buildingStyle: 'JIANGNAN', troops: 10000, note: '[春秋皖国、汉末陆康守庐江郡皖城（孙策周瑜克皖取二乔）至唐舒州北宋安庆军·潜水畔包砖石城] 东汉末庐江太守陆康据皖城拒袁术近两年、建安四年孙策攻拔皖城（《后汉书·陆康传》《三国志·孙策传》），唐至南宋嘉定迁宜城前久为舒州同安郡治，明筑包砖县城，盛期州郡城居约1.5–2.5万，>1万定小城。' },
 
     // ── 2026-05-27 新增：青衣(雅州) ──
     // ── 2026-05-27 新增：五溪(八面山) ──
@@ -2052,7 +2052,7 @@ buildingStyle: 'BASHU', troops: 10000,
 
 
     // ── 2026-05-27 新增：蒯(房陵) ──
-    { id: 'city_fangling', name: '房陵', factionId: 'han_d', lat: 32.043007, lng: 110.692749, type: 'stockade', troops: 10000, region: 'CENTRAL', buildingStyle: 'CENTRAL', note: '[战国秦迁赵王迁于房陵、东汉末孟达刘封争房陵至唐废帝庐陵王流放州·武当南麓粉水夯土山州小邑] 秦汉流放王侯险僻山邑，建安二十四年刘封孟达自汉中顺流攻拔申耽房陵（《史记·秦始皇本纪》《三国志·刘封传》），唐房州全州四县仅一万余户，汉唐山谷夯土小城在城不足6000人，定城寨。' },
+    { id: 'city_fangling', name: '房陵', factionId: 'donghan', lat: 32.043007, lng: 110.692749, type: 'stockade', troops: 10000, region: 'CENTRAL', buildingStyle: 'CENTRAL', note: '[战国秦迁赵王迁于房陵、东汉末孟达刘封争房陵至唐废帝庐陵王流放州·武当南麓粉水夯土山州小邑] 秦汉流放王侯险僻山邑，建安二十四年刘封孟达自汉中顺流攻拔申耽房陵（《史记·秦始皇本纪》《三国志·刘封传》），唐房州全州四县仅一万余户，汉唐山谷夯土小城在城不足6000人，定城寨。' },
 
 
     // ── 2026-05-27 新增：庸(上庸) ──
@@ -2672,7 +2672,7 @@ export const CITIES_V2: CityDataV2[] = [
     { id: 'city_pengze', name: '彭泽', factionId: 'dongjin', lat: 29.9, lng: 116.55, type: 'small_city', troops: 10000, region: 'JIANGNAN', buildingStyle: 'JIANGNAN', note: '[两汉置县至明清皖赣长江锁钥彭泽（含宿松）·小孤山南岸石砌县城] 明万历筑条石砖城垣控鄱阳湖口下游江面，定小城（《读史方舆纪要》及地方府县志）。' },
     { id: 'city_fangzi', name: '房子', factionId: 'zhao', lat: 37.65, lng: 114.43, type: 'small_city', troops: 10000, region: 'NORTH', buildingStyle: 'WEI', note: '[战国赵邑至东汉常山高邑房子城（赞皇—高邑）·冀南太行东麓夯土包砖郡县城] 刘秀即位鄗南千秋亭所在，明清高邑砖城，定小城（《读史方舆纪要》及地方府县志）。' },
     { id: 'city_qinqiu', name: '寝丘', factionId: 'chuguo', lat: 33.25, lng: 115.05, type: 'small_city', troops: 10000, region: 'CENTRAL', buildingStyle: 'CENTRAL', note: '[春秋楚孙叔敖封邑寝丘（固始—沈丘）·淮北平原古城邑] 秦末楚汉争夺淮北重邑，明清沈丘砖石城垣，定小城（《读史方舆纪要》及地方府县志）。' },
-    { id: 'city_shuofang', name: '朔方', factionId: 'han_d', lat: 40.75, lng: 108.65, type: 'small_city', troops: 10000, region: 'NORTH', buildingStyle: 'HEXI', note: '[前127年卫青收复河南地筑朔方城（含唐西受降城）·河套北岸汉唐边防大城] 汉朔方郡治与唐朔方三受降城西城，城垣宏阔军民逾万，定小城（《读史方舆纪要》及地方府县志）。' },
+    { id: 'city_shuofang', name: '朔方', factionId: 'donghan', lat: 40.75, lng: 108.65, type: 'small_city', troops: 10000, region: 'NORTH', buildingStyle: 'HEXI', note: '[前127年卫青收复河南地筑朔方城（含唐西受降城）·河套北岸汉唐边防大城] 汉朔方郡治与唐朔方三受降城西城，城垣宏阔军民逾万，定小城（《读史方舆纪要》及地方府县志）。' },
     { id: 'city_huling', name: '胡陵', factionId: 'han_d', lat: 34.78, lng: 116.65, type: 'stockade', troops: 10000, region: 'CENTRAL', buildingStyle: 'CENTRAL', note: '[秦汉山阳郡胡陵县（今鱼台东南）·泗水湖畔夯土古县邑] 秦末楚汉争雄要邑，汉代夯土小县城，定城寨（《读史方舆纪要》及地方府县志）。' },
     { id: 'city_loufan', name: '楼烦', factionId: 'zhao', lat: 38.768, lng: 111.7379, type: 'stockade', troops: 10000, region: 'NORTH', buildingStyle: 'WEI', note: '[战国赵楼烦至隋唐岚州静乐楼烦关监·晋西北管涔山牧马军镇] 控雁门西南谷道，历代土石军镇牧监，常住数千人，定城寨（《读史方舆纪要》及地方府县志）。' },
     { id: 'city_juli', name: '巨里', factionId: 'qi', lat: 36.73, lng: 117.65, type: 'small_city', troops: 10000, region: 'CENTRAL', buildingStyle: 'CENTRAL', note: '[齐汉巨里聚至明清章丘城·泰沂北麓包砖县城] 楚汉韩信齐地进军途经重镇（今章丘），明清包砖城垣且人口逾万，定小城（《读史方舆纪要》及地方府县志）。' },
@@ -3165,7 +3165,7 @@ buildingStyle: 'WEI', troops: 10000,
 
     { id: 'city_changze', name: '长泽', factionId: 'liangshidu', lat: 39.1, lng: 107.98, type: 'stockade', troops: 10000, region: 'HEXI', buildingStyle: 'XIANBEI', note: '[北魏置阐熙长泽县、隋末梁师都永隆政权西翼至唐元和复置宥州治长泽·毛乌素西缘白城子夯土州县城] 唐开元及元和十五年移宥州治长泽县安置党项降户，《旧唐书·地理志》天宝宁朔郡（宥州）全州合计仅户7,083，沙地夯土小州城内常住仅两三千人<1万，定城寨。' },
 
-    { id: 'city_linrong', name: '临戎', factionId: 'han_d', lat: 40.3, lng: 107, type: 'stockade', troops: 10000, region: 'HEXI', buildingStyle: 'XIANBEI', note: '[西汉元朔二年卫青筑朔方城（东汉朔方郡治临戎县）·磴口补隆淖黄河故道旁夯土方城] 汉武帝遣苏建十万人筑朔方城，至东汉羌胡内迁《续汉书·郡国志》明载朔方全郡六城合计仅余「户千九百八十七，口七千八百四十三」，临戎夯土故城（600×450米）常住不足5000人，定城寨。' },
+    { id: 'city_linrong', name: '临戎', factionId: 'donghan', lat: 40.3, lng: 107, type: 'stockade', troops: 10000, region: 'HEXI', buildingStyle: 'XIANBEI', note: '[西汉元朔二年卫青筑朔方城（东汉朔方郡治临戎县）·磴口补隆淖黄河故道旁夯土方城] 汉武帝遣苏建十万人筑朔方城，至东汉羌胡内迁《续汉书·郡国志》明载朔方全郡六城合计仅余「户千九百八十七，口七千八百四十三」，临戎夯土故城（600×450米）常住不足5000人，定城寨。' },
 
 
     { id: 'city_aowei', name: '媪围', factionId: 'han_d', lat: 37.396289, lng: 104.111938, type: 'stockade', troops: 10000, region: 'HEXI', buildingStyle: 'HEXI', note: '[西汉置武威郡媪围县·景泰白墩子腾格里沙漠南缘黄河渡道夯土边塞小县] 控武威东渡黄河赴朔方捷径之汉代边县，东汉省入武威郡武威姑臧（《汉书·地理志》），干旱戈壁绿洲夯土小县址狭小且人口无载<1万，定城寨。' },
@@ -3237,7 +3237,7 @@ buildingStyle: 'CENTRAL', troops: 10000,
 
 
     // 🔴 [2026-09-18 主人定「据点必须二级 62+3 选 1（套城堡素材）」] 原「CEAS」推出的二级与史实不符 → 归 CENTRAL_ASIA：巴里坤：天山北路，汉—准噶尔通道
-    { id: 'city_balikun', name: '巴里坤', factionId: 'han_d', lat: 43.6, lng: 93, type: 'small_city', troops: 10000, region: 'WESTERN', buildingStyle: 'WESTERN' , note: '[两汉蒲类国至清雍正乾隆筑巴里坤汉满双城镇西府治·天山北路东门高垣重镇] 雍正九年（1731）岳钟琪筑巴里坤绿营汉城、乾隆三十七年（1772）增筑会宁满城并升镇西府（《镇西厅乡土志》《西域图志》），乾嘉道间（≤1850年）满汉驻兵家口与晋商驼帮常住达1.2–1.8万，>1万定小城。' },
+    { id: 'city_balikun', name: '巴里坤', factionId: 'donghan', lat: 43.6, lng: 93, type: 'small_city', troops: 10000, region: 'WESTERN', buildingStyle: 'WESTERN' , note: '[两汉蒲类国至清雍正乾隆筑巴里坤汉满双城镇西府治·天山北路东门高垣重镇] 雍正九年（1731）岳钟琪筑巴里坤绿营汉城、乾隆三十七年（1772）增筑会宁满城并升镇西府（《镇西厅乡土志》《西域图志》），乾嘉道间（≤1850年）满汉驻兵家口与晋商驼帮常住达1.2–1.8万，>1万定小城。' },
 
     { id: 'city_buergenjuntai', name: '布尔根', factionId: 'duerbote', lat: 46.09, lng: 91.53, type: 'stockade', region: 'STEPPE_IMPERIAL', buildingStyle: 'MONGOL', troops: 10000,
         note: '[蒙元至清代准噶尔杜尔伯特与新土尔扈特牧地·阿尔泰南麓布尔根河谷牧营卡伦] 科布多南境布尔根河谷乌梁海与卫拉特游牧驻地，乾隆后期仅设毡帐卡伦台站（《朔方备乘》），≤1850年无任何城墙且单营人口不足2000人，定城寨。',
@@ -3755,8 +3755,8 @@ buildingStyle: 'BASHU', troops: 10000,
 
 
     { id: 'city_mengcheng', name: '蒙城', factionId: 'song', lat: 33.27, lng: 116.56, type: 'stockade', region: 'CENTRAL', buildingStyle: 'CENTRAL', troops: 10000, note: '[两汉沛郡山桑至唐天宝蒙城县·涡水畔夯土县城] 汉山桑县、唐天宝元年改蒙城县，北宋为亳州属县（《新唐书·地理志》《宋史·地理志》），唐宋代表阶段为夯土小县城且查无城居破万史料，定城寨。' },
-    { id: 'city_yongcheng', name: '永城', factionId: 'han_d', lat: 33.93, lng: 116.37, type: 'stockade', region: 'CENTRAL', buildingStyle: 'CENTRAL', troops: 10000, note: '[秦汉芒砀二县至隋唐永城县·芒砀山南麓夯土县邑] 汉高祖隐于芒砀山泽、萧何起沛丰旁邑，隋大业六年置永城县（《史记·高祖本纪》《隋书·地理志》），汉唐阶段为夯土县城且城居不足1万，定城寨。' },
-    { id: 'city_kunyang', name: '昆阳', factionId: 'han_d', lat: 33.62, lng: 113.35, type: 'stockade', region: 'CENTRAL', buildingStyle: 'CENTRAL', troops: 10000, note: '[新莽地皇四年昆阳大战·汝坟南道夯土小县城] 《后汉书·光武帝纪》明载王寻、王邑率大军围昆阳时「城中唯有八九千人」（含守军与全城吏民合计八九千口），按1万整不设容差硬线，<1万且为汉代夯土墙，定城寨。' },
+    { id: 'city_yongcheng', name: '永城', factionId: 'han_d', lat: 33.93, lng: 116.37, type: 'small_city', region: 'CENTRAL', buildingStyle: 'CENTRAL', troops: 10000, note: '[秦汉芒砀二县至明清永城县·归德府包砖县城] 隋大业六年置永城县（《隋书·地理志》），明嘉靖《永城县志·城池》载城围一千一百六十步、高一丈三尺、有四门，正德七年知县乔岱「伐石为基，垒砖为垣」；按≤1850年包砖墙定小城（2026-12-30主人拍板）。' },
+    { id: 'city_kunyang', name: '昆阳', factionId: 'donghan', lat: 33.62, lng: 113.35, type: 'stockade', region: 'CENTRAL', buildingStyle: 'CENTRAL', troops: 10000, note: '[新莽地皇四年昆阳大战·汝坟南道夯土小县城] 《后汉书·光武帝纪》明载王寻、王邑率大军围昆阳时「城中唯有八九千人」（含守军与全城吏民合计八九千口），按1万整不设容差硬线，<1万且为汉代夯土墙，定城寨。' },
     { id: 'city_yucheng', name: '虞城', factionId: 'hou_liang', lat: 34.7758, lng: 116.0678, type: 'stockade', region: 'CENTRAL', buildingStyle: 'CENTRAL', troops: 10000, note: '[夏商虞国故邑至汉唐五代虞城县·豫东黄河故道夯土县城] 汉梁国虞县、隋唐五代宋州虞城县（《汉书·地理志》《旧五代史》），五代以前为夯土小县城且查无城居逾万史料，定城寨。' },
     { id: 'city_bengbu', name: '钟离', factionId: 'ming_d', lat: 32.92, lng: 117.38, type: 'small_city', troops: 10000, region: 'JIANGNAN', buildingStyle: 'JIANGNAN' , note: '[春秋钟离国、南朝梁天监六年韦睿曹景宗钟离大捷至唐宋濠州及明洪武中都凤阳皇城·淮河南岸包砖巨石中都城] 梁韦睿守钟离破北魏元英八十万众（《梁书·韦睿传》），朱元璋龙兴濠州，洪武二年至八年建中都大明皇城与周五十里外郭砖石城垣（《明史·地理志》《中都志》），明代凤阳府卫同城达4–6万，>1万定小城。' },
 
@@ -3815,7 +3815,7 @@ buildingStyle: 'TIBET', troops: 10000,
 
     { id: 'city_fengtian', name: '奉天', factionId: 'tang', lat: 34.53, lng: 108.24, type: 'small_city', region: 'CENTRAL', buildingStyle: 'CENTRAL', troops: 10000, note: '[唐光宅置奉天县拱护乾陵、建中四年唐德宗奉天之难浑瑊死守行在至后唐乾州·梁山南麓夯土包砖子母双城] 建中四年（783）泾原兵变德宗奔奉天，浑瑊率神策军与城民拒朱泚十万大军围攻月余，战后扩筑罗城升赤县（《旧唐书·浑瑊传》《奉天录》），唐行在赤县及宋明乾州城居约1.5–2.5万，>1万定小城。' },
     // 🔴 [2026-09-18 主人定「据点必须二级 62+3 选 1（套城堡素材）」] 原「CEAS」推出的二级与史实不符 → 归 CENTRAL_ASIA：它乾城：东汉西域都护治所，塔里木
-    { id: 'city_taqian', name: '它乾城', factionId: 'han_d', lat: 41.875, lng: 83.59, type: 'stockade', troops: 10000, region: 'WESTERN', buildingStyle: 'WESTERN', mirror: true , note: '[东汉永元西域都护班超驻治·龟兹境夯土驻戍屯城] 《后汉书·西域传》《班超传》载永元三年复置西域都护居龟兹它乾城（新和通古斯巴什夯土古城周仅约1公里），系汉军驻防夯土小城且人口不足5000，定城寨。' },
+    { id: 'city_taqian', name: '它乾城', factionId: 'donghan', lat: 41.875, lng: 83.59, type: 'stockade', troops: 10000, region: 'WESTERN', buildingStyle: 'WESTERN', mirror: true , note: '[东汉永元西域都护班超驻治·龟兹境夯土驻戍屯城] 《后汉书·西域传》《班超传》载永元三年复置西域都护居龟兹它乾城（新和通古斯巴什夯土古城周仅约1公里），系汉军驻防夯土小城且人口不足5000，定城寨。' },
 
     { id: 'city_shaozhou', name: '邵州', factionId: 'machu', lat: 27.24, lng: 111.47, type: 'small_city', troops: 10000, region: 'JIANGNAN', buildingStyle: 'JIANGNAN' , note: '[三国吴昭陵郡、五代马楚敏州至南宋理宗潜邸升宝庆府及明宝庆府·资水邵水汇口青石条砌包砖铁打宝庆城] 素有「铁打宝庆」之誉，南宋绍定升府，明洪武六年指挥黄荣临资水采巨青条石包砖修筑周九里宝庆府坚城（顺治间屡经腾蛟与清军拉锯，《宝庆府志》），湘中水陆重镇城居达2.5–3.5万，>1万定小城。' },
 
@@ -3986,7 +3986,7 @@ buildingStyle: 'TIBET', troops: 10000,
     { id: 'city_guizhou', name: '龟州', factionId: 'goryeo', lat: 39.967, lng: 125.252, type: 'small_city', troops: 10000, region: 'KOREA', buildingStyle: 'KOREA', note: '[高丽成宗十三年（994）徐熙筑城称龟州，江东六州之一；高宗十八年（1231）朴犀死守抗蒙·平安北道龟城石筑山城] 《高丽史》与韩国民族文化大百科「구주」；韩方乡土百科记石筑山城。按 AGENTS §五.1 石墙为小城。距最近据点息谷 52km（超过 50km 代表半径，故另立）。' },
     { id: 'city_chanthaburi', name: '尖竹汶', factionId: 'siam', lat: 12.61, lng: 102.1, type: 'stockade', isPort: true, troops: 10000, region: 'KHMER', buildingStyle: 'KHMER', note: '[阿瑜陀耶至1767年郑信破城整军复国基地尖竹汶·暹罗湾东岸红土垒木栅港邑] 1767年阿瑜陀耶陷落后郑信率五百义兵东取尖竹汶造战船整军复国（《吞武里纪年》），1830年代拉玛三世移筑土石小垒，≤1850年港镇常住仅约5000–7000人<1万，定城寨。；取吞武里 KHMER 代理' },
     { id: 'city_guankou', name: '灌口', factionId: 'song', lat: 30.99, lng: 103.62, type: 'stockade', troops: 10000, region: 'BASHU', buildingStyle: 'BASHU', note: '[唐灌口镇至北宋平蜀之役·都江堰岷江出山口军商镇寨] 扼岷江出山入川西平原水口，乾德四年（966）宋军破蜀地全师雄乱军于灌口寨（《宋史·太祖纪》《元丰九域志》永康军导江县灌口镇），宋代为镇寨无砖石县城墙且人口<1万，定城寨。' },
-    { id: 'city_longcheng', name: '陇城', factionId: 'han_d', lat: 35.03, lng: 105.91, type: 'stockade', troops: 10000, region: 'CENTRAL', buildingStyle: 'CENTRAL', note: '[东汉来歙袭略阳至北魏隋唐陇城县·清水河谷夯土县城] 建武八年（32）来歙伐山开道奇袭隗嚣略阳城坚守待援，北魏改置陇城县（《后汉书·来歙传》《魏书·地形志》），夯土山谷小县城且城居无破万记载，定城寨。' },
+    { id: 'city_longcheng', name: '陇城', factionId: 'donghan', lat: 35.03, lng: 105.91, type: 'stockade', troops: 10000, region: 'CENTRAL', buildingStyle: 'CENTRAL', note: '[东汉来歙袭略阳至北魏隋唐陇城县·清水河谷夯土县城] 建武八年（32）来歙伐山开道奇袭隗嚣略阳城坚守待援，北魏改置陇城县（《后汉书·来歙传》《魏书·地形志》），夯土山谷小县城且城居无破万记载，定城寨。' },
     { id: 'city_giadinh', name: '嘉定', factionId: 'yuenan', lat: 10.78, lng: 106.7, type: 'small_city', troops: 10000, region: 'HUAXIA_IMPERIAL', buildingStyle: 'VIETNAMESE', note: '[18世纪末至19世纪上半叶越南南方首府嘉定城（西贡）·1790年阮福映八门砖石沃邦棱堡巨城与堤岸商埠] 1790年阮福映聘法工程师奥利维耶修筑周4公里完整红石青砖八角星形棱堡大城（八卦城），1820年代白泰博（John White）等亲历记嘉定与紧邻华人堤岸（Cholon）连片城居达5–6万（《大南一统志》），>1万定小城。' },
     { id: 'city_zhennanguan', name: '镇南关', factionId: 'ming_d', lat: 21.97, lng: 106.75, type: 'pass', branch: '险要关隘', troops: 10000, region: 'JIANGNAN', buildingStyle: 'JIANGNAN', note: '[汉鸡陵关至宋大南关明镇南关·凭祥两山夹峙条石关城] 扼广西入交趾陆路第一咽喉，永乐五年（1407）张辅大军由此出关平定安南胡氏，明筑条石包砖关楼城垣（《明史·安南传》《广西通志》），带「关」字且具石砖关墙，未成万人城，定险要。；取最近花山 JIANGNAN 代理' },
     { id: 'city_baoanjun', name: '保安军', factionId: 'song', lat: 36.82, lng: 108.77, type: 'pass', branch: '堡垒要塞', troops: 10000, region: 'SONG', buildingStyle: 'WEI', note: '[北宋太平兴国至康定庆历御夏期·洛河上游夯土边防军寨] 宋改永康镇置保安军扼延州西北入西夏孔道，宝元至康定间狄青驻此四年中流矢屡破夏兵（《宋史·地理志》《狄青传》），纯西北边防夯土军城且常住不足1万，定险要。' },
@@ -4332,7 +4332,7 @@ buildingStyle: 'TIBET', troops: 10000,
     { id: 'city_quito', name: '基多', factionId: 'inca', lat: -0.18, lng: -78.47, type: 'small_city', troops: 10000, region: 'ANDE', buildingStyle: 'INCA', note: '[16世纪初印加北部阿塔瓦尔帕王都至西属皇家听审区首府·安第斯火山石修院棋盘城基多] 印加北方军事都城，1534年贝纳尔卡萨尔重建西属首府，1650–1700年城内西班牙市民与印第安教区常住人口达2.5–3万（Minchom《基多人民史》教会与市政户口考算），>1万定小城。' },
     { id: 'city_oristano', name: '奥里斯塔诺', factionId: 'aboerleiya', lat: 39.9, lng: 8.59, type: 'small_city', isPort: true, troops: 10000, region: 'SICILIANS', buildingStyle: 'SICILIANS', note: '[11至15世纪撒丁岛阿尔博雷亚判官国首都·马里亚诺二世切石高塔环城墙] 埃莱奥诺拉女判官颁《宪章》之都奥里斯塔诺，1290年筑完整石灰岩切石环城墙与28座方塔（圣克里斯托弗石塔现存），中世纪盛期城居约5000–8000人，<1万具完整石墙，定小城。' },
     { id: 'city_jinju', name: '晋州', factionId: 'joseon', lat: 35.19, lng: 128.1, type: 'small_city', troops: 10000, region: 'JOSEON', buildingStyle: 'KOREA', note: '[高丽晋州牧至朝鲜庆尚右道首邑·南江绝壁周4.3公里花岗岩石筑晋州城] 壬辰倭乱万历二十年（1592）金时敏以三千八百兵凭石城大捷、次年第二次晋州城之战《宣祖实录》与日方战报载城破军民死难数万人，具完整巨石城垣且盛期城居逾1.5–3万，定小城。' },
-    { id: 'city_xindu', name: '信都', factionId: 'han_d', lat: 37.55, lng: 115.57, type: 'small_city', troops: 10000, region: 'NORTH', buildingStyle: 'WEI', note: '[战国赵信都、西汉信都国安平国、东汉光武发祥任光守信都拒王郎至北魏唐宋冀州·滏阳漳水夯土包砖河北首藩州城] 更始二年刘秀奔信都得太守任光开城精兵四千遂破王郎定河北（《后汉书·光武帝纪》《任光传》），西汉信都国领十七县、北魏冀州户逾十二万，汉魏唐宋州国治城人口达3–5万，>1万定小城。' },
+    { id: 'city_xindu', name: '信都', factionId: 'donghan', lat: 37.55, lng: 115.57, type: 'small_city', troops: 10000, region: 'NORTH', buildingStyle: 'WEI', note: '[战国赵信都、西汉信都国安平国、东汉光武发祥任光守信都拒王郎至北魏唐宋冀州·滏阳漳水夯土包砖河北首藩州城] 更始二年刘秀奔信都得太守任光开城精兵四千遂破王郎定河北（《后汉书·光武帝纪》《任光传》），西汉信都国领十七县、北魏冀州户逾十二万，汉魏唐宋州国治城人口达3–5万，>1万定小城。' },
     { id: 'city_hangai', name: '杭爱山', factionId: 'kaerka', lat: 47, lng: 101, type: 'stockade', troops: 10000, region: 'STEPPE', buildingStyle: 'MONGOL', tier: 4, note: '[匈奴突厥回鹘至17世纪喀尔喀中路三音诺颜部图蒙肯汗裔核心夏牧场杭爱山·鄂尔浑塔米尔河源高山草甸王帐] 漠北水草最丰美之森林草原牧场，清封三音诺颜部盟旗牧地（《蒙古游牧记》卷七），纯毡帐游牧营盘无城郭且单营<1万，定城寨。' },
     { id: 'city_norwich', name: '诺里奇', factionId: 'danren', lat: 52.63, lng: 1.3, type: 'small_city', troops: 10000, region: 'ANGLO_SAXON', buildingStyle: 'BRITONS', note: '[诺曼至17世纪仅次伦敦之英格兰第二大城·4公里燧石夹砖十二门环城墙诺里奇] 东盎格利亚毛纺制造之都，1297–1344年建成完整燧石砖砌环城墙，1670–1700年实居人口达2.8–3万（de Vries 1984 p.270及Pound诺里奇炉灶税考证），>1万定小城。' },
     // 🔴 [2026-11-03 主人批准超长陆路增补中间据点]

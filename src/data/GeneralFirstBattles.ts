@@ -3,8 +3,7 @@
  *
  * 规则：
  * 1. 玩家首次找到该武将时，触发符合其真实历史战役的对话场景。
- * 2. 对话结束后，玩家加入该势力，武将按史实配备兵力，
- *    无视沿途其他城池与军团（scriptMarchExempt + __scriptPinned），直奔历史战场。
+ * 2. 玩家自己走到历史战场，军团就在战场上列阵开打，不行军（2026-12-30 主人令「史实战役改为直接奔赴战场，在战场触发」）。
  * 3. 对手设定：
  *    - 若史料明确记载对手武将姓名，则将战场敌帅设为该对手；
  *    - 若史料未载具体姓名，则按其历史所属势力设为「{势力名}武将」。
@@ -1307,7 +1306,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 113.3,
         myTroops: 20000,
         enemyFactionId: 'han_d',
-        enemyFactionName: '刘汉',
+        enemyFactionName: '西汉',
         enemyGeneralId: 'han_d_liubang',
         enemyTroops: 16000,
         introLines: [
@@ -1330,7 +1329,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 117.18,
         myTroops: 12000,
         enemyFactionId: 'han_d',
-        enemyFactionName: '刘汉',
+        enemyFactionName: '西汉',
         enemyGeneralId: 'han_d_liubang',
         enemyTroops: 20000,
         introLines: [
@@ -7566,26 +7565,26 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
 
     // #404 阿拔斯 (1571 ~ 1629) — 公元1605年苏菲扬战役
 
-    // #405 秦良玉 (1574 ~ 1648) — 公元1621年浑河之战
+    // #405 秦良玉 (1574 ~ 1648) — 公元1622年解成都之围
+    // 🔴 [2026-12-30] 原为 1621 年浑河之战：《明史》卷二七〇写渡浑河的是她兄弟邦屏、民屏，她本人不在场，改成她亲自领兵打赢的这一场
     tujia_d_qinliangyu: {
         generalId: 'tujia_d_qinliangyu',
-        battleName: '浑河之战',
-        battleYear: 1621,
+        battleName: '解围成都之战',
+        battleYear: 1622,
         battleType: 'field',
-        // 🔴 [2026-10-25 主人令「秦良玉从石柱带兵跑 1899 公里去沈阳救援，这是攻方，跑出城的都是攻方……努尔哈赤才是防守」]
-        role: 'attacker',
-        targetName: '沈阳浑河两岸',
-        targetCityId: 'city_shenyang',
-        targetLat: 41.80203,
-        targetLng: 123.43689,
-        myTroops: 10000,
-        enemyFactionId: 'manzhou_d',
-        enemyFactionName: '满清',
-        enemyGeneralId: 'manzhou_nuerhachi',
+        role: 'attacker',   // 自石柱出兵，西上解围
+        targetName: '成都城外',
+        targetCityId: 'city_chengdu',
+        targetLat: 30.57,
+        targetLng: 104.07,
+        myTroops: 20000,
+        enemyFactionId: 'she',
+        enemyFactionName: '奢安',
+        enemyGeneralId: 'she_shechongming',
         enemyTroops: 20000,
         introLines: [
-            { speaker: 'general', text: '辽左陷落沈阳垂危，白杆兵万里勤王岂惜一死！长矛钩镰勾连结阵抗建州重骑，土家壮士，随某佩刀死战，报国显千秋忠烈！' },
-            { speaker: 'player', text: '愿随秦良玉将军共赴浑河之战，大破后金敌军！' },
+            { speaker: 'general', text: '奢崇明围困成都，朱巡抚传檄求援，诸路兵马却逗留不进。我石柱白杆兵先收新都，再赴成都解围，你可愿同往？' },
+            { speaker: 'player', text: '愿随秦良玉将军西上，解成都之围！' },
         ],
     },
 
@@ -9459,7 +9458,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLng: 104,
         myTroops: 20000,
         enemyFactionId: 'han_d',
-        enemyFactionName: '刘汉',
+        enemyFactionName: '西汉',
         enemyGeneralId: 'ningkou_liling',
         enemyTroops: 10000,
         introLines: [
@@ -11656,8 +11655,8 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 28.85,
         targetLng: 111.15,
         myTroops: 20000,
-        enemyFactionId: 'han_d',
-        enemyFactionName: '刘汉',
+        enemyFactionId: 'donghan',
+        enemyFactionName: '东汉',
         enemyGeneralId: 'bfe_liu_shang',
         enemyTroops: 10000,
         introLines: [

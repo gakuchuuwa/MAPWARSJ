@@ -11,7 +11,7 @@ import { arrangeLegionRows, rowClassOf } from '../src/types/LegionRowOrder';
 type Def = { name: string; slots: { type: string; count: number }[]; formationMode?: string };
 const groups: [string, Def[]][] = [
     ['二级', LEVEL_2_CIV_62_LEGIONS as any],
-    ['三级', LEVEL_3_LEGIONS as any],
+    ['三级', LEVEL_3_LEGIONS.filter((l) => !l.level4) as any],   // 四级自定义军团不受限制
     ['势力专属', Object.entries(FACTION_COMPOSITIONS).map(([k, v]: any) => ({ name: v.name ?? k, ...v }))],
 ];
 let bad = 0;

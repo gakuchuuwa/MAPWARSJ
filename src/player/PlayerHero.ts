@@ -55,7 +55,7 @@ import {
 } from './PlayerConfig';
 import { moderateLiveName } from '../live/LiveNameModeration';
 import { getGeneralRecordByGeneralId } from '../data/FactionGenerals';
-import { OPENING_PLAN } from './OpeningPlan';
+import { EXPEDITION_OPEN, OPENING_PLAN } from './OpeningPlan';
 import { PlayerLifeLog, type LifeEventKind, type LifeLogSave } from './PlayerLifeLog';
 import { downloadLifeStoryPack } from './PlayerLifeStoryPack';
 
@@ -509,7 +509,7 @@ export class PlayerHero {
      * 自动模式走哪套玩法：
      *   · `'centenarian'` 历史模式 —— 武将按年份登场/退场，玩家自动随编年史推进；
      *   · `'melee'` 乱斗模式 —— 开局默认；完全不碰历史战场，一直找武将入伍打乱斗；
-     *   · `'expedition'` 远征模式 —— 世界规则同乱斗，玩家随华夏名将挨个文化打过去（见 events/expedition.ts）。
+     *   · `'expedition'` 远征模式（12-30 起关闭，见 OpeningPlan.ts 的 EXPEDITION_OPEN） —— 世界规则同乱斗，玩家随华夏名将挨个文化打过去（见 events/expedition.ts）。
      *
      * 旧存档里的 `'script'` 由 `setAutoPlan` 迁移为 `'centenarian'`。
      */
@@ -1249,13 +1249,13 @@ export class PlayerHero {
         return [];
     }
     /**
-     * 切换自动模式的玩法（历史模式 / 乱斗 / 远征）。
+     * 切换自动模式的玩法（历史模式 / 乱斗；远征已关闭，要求切进去的一律落到乱斗，见 OpeningPlan.ts）。
      * 🔴 [2026-11-12 删除剧本模式] 旧存档里的 `'script'` 一律迁移为历史模式；不再有剧本档。
      * 切玩法时，若人正走在奔赴战场的路上，**必须把这趟行程掐掉** —— 否则新玩法会被一趟已经出发的行程架空。
      * `travelPointLabel` 只在 `travelToPoint` 里设，全项目只有战场引导会调它。
      */
     public setAutoPlan(plan: PlayerAutoPlan | 'script'): void {
-        const next: PlayerAutoPlan = plan === 'script' ? 'centenarian' : plan;
+        const next: PlayerAutoPlan = plan === 'script' ? 'centenarian' : plan === 'expedition' && !EXPEDITION_OPEN ? 'melee' : plan;
         if (this.autoPlan === next) return;
         this.autoPlan = next;
         if (this.travelPointLabel !== null) this.cancelTravel();
@@ -1725,6 +1725,16 @@ export class PlayerHero {
         this.emitChange();
     }
 
+    /** 所在军团换了主将：人还在原军团，只把记着的恩主、军团名换成新的 */
+    public syncHostLead(): void {
+        const host = this.getHostLegion();
+        if (!host) return;
+        this.hostGeneralId = host.generalId ?? null;
+        this.hostGeneralName = this.generalNameOf(host.generalId);
+        this.hostLegionName = host.name || null;
+        this.emitChange();
+    }
+
     /** 换将离营、准备投下一位主将时留着的功劳属于哪个势力；null＝没有留着的功劳 */
     private keptMeritFactionId: string | null = null;
 
@@ -1793,8 +1803,8 @@ export class PlayerHero {
     public travelToCity(
         cityId: string,
         keepChase = false,
-        /** 🔴 [2026-10-25 主人令「攻城战就去攻打的城」] 远距经典战的接任务城（被攻的城）不一定有在场武将，
-         *  但玩家必须能自己走过去 —— 只给经典战触发流程开这个口子，不全局放开。 */
+        /** 🔴 [2026-12-30 主人令「史实战役改为直接奔赴战场，在战场触发」] 史实战役的战场城不一定有在场武将，
+         *  但玩家必须能自己走过去 —— 只给史实战役／边境集结等流程显式放行，不全局放开。 */
         opts?: { allowNoGeneral?: boolean },
     ): boolean {
         if (!keepChase) this.cancelChase();
@@ -1806,8 +1816,7 @@ export class PlayerHero {
         const city = this.deps.cityManager.getCity(cityId);
         if (!city) return false;
         // 🔴 [2026-10-18 主人定「玩家只能找在场的武将接任务」] 直接找据点武将时（非追击续航锚点城），目标据点必须有在场武将
-        // 🔴 [2026-10-25 主人令「攻城战就去攻打的城」] 例外：远距经典战的接任务城（被攻的城）由
-        //    PlayerQuestSystem 显式传 allowNoGeneral 放行，只有这一条路能去「此刻无将」的城。
+        // 🔴 [2026-12-30 主人令] 例外：史实战役战场城／边境集结城由 PlayerQuestSystem 显式传 allowNoGeneral 放行。
         if (!keepChase && !opts?.allowNoGeneral) {
             const hasOnStage = getCityAnchoredGenerals(cityId).some((g) => isGeneralOnStage(g.generalId));
             if (!hasOnStage && !this.hasRebelsAt?.(cityId)) {

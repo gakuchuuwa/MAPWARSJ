@@ -35,7 +35,7 @@ import { siegeMediumPlan } from './siegeMediumPlans';
 import { siegePassBuildings } from './siegePassPlan';
 import { siegeGatePlan } from './siegeGatePlan';
 import { GATE_SEG, passGateOf } from './passGate';
-import { CITY_TOWERS, garrisonPlan } from './siegeGarrison';
+import { garrisonPlan, GREAT_TOWER_SCALE } from './siegeGarrison';
 import { bridgePieceSequence, type BridgeFamily } from '../ui/scene13/Scene13SuburbanRoads';
 import { GAIA_BRIDGE_SPRITE_META } from '../ui/scene13/Scene13DeCampaignLoader';
 import { STRATEGIC_CITY_BUILDING_SCALE, strategicZoomScale } from '../map/strategicSpriteScale';
@@ -618,7 +618,7 @@ function buildDeSmallCityStackHtml(baseSize: number, cityId: string, style: stri
     if (native) {
         const rawCastle = centerCastle ? resolveCastleAsset(style, factionId, region, cityId, buildingStyle) : null;
         const castle = resolveSiegeCastle(buildingStyle, native.battleYear, rawCastle);
-        const plan = garrisonPlan(applySiegeModBuildings(siegeTownPlan({ style: buildingStyle ?? '', rnd, year: native.battleYear, castle }), buildingStyle, native.battleYear), CITY_TOWERS.small_city);
+        const plan = garrisonPlan(applySiegeModBuildings(siegeTownPlan({ style: buildingStyle ?? '', rnd, year: native.battleYear, castle }), buildingStyle, native.battleYear), 'small_city');
         const at = (p: PlanBuilding) => ({ ci: p.a + 0.5, cj: p.bb + 0.5 });
         const stone = DE_STONE_ANCHORS_BY_STYLE[style];
         return buildDeCityGridHtml(baseSize, cityId, style, false, factionId, region,
@@ -630,7 +630,7 @@ function buildDeSmallCityStackHtml(baseSize: number, cityId: string, style: stri
                 slotCenters: plan.main.map((p, k) => ({ ...at(p), isCenter: k === 0 })),
                 plannedSlots: true, props: plan.props, spots: plan.spots, paths: plan.paths,
                 auxBuildings: [
-                    ...plan.aux.map((p) => ({ b: p.b, age: p.age, ...at(p) })),
+                    ...plan.aux.map((p) => ({ b: p.b, age: p.age, ...at(p), great: p.great })),
                     ...plan.decor.map((p) => ({ b: p.b, age: p.age, ...at(p), decorOnly: true })),
                 ],
             }, buildingStyle);
@@ -831,7 +831,7 @@ function buildDeStockadeStackHtml(
         const mod = resolveSiegeModPrefix(buildingStyle, native.battleYear);
         const home = `${mod ?? style}_HOUSE_AGE2`;
         const huts = [...(DE_SPRITE_BOX_W[home] ? [home, home, home, home, home] : []), 'HUT_A', 'HUT_B', 'HUT_C', 'DARK_HOUSE_AGE1'];
-        const plan = garrisonPlan(siegeCityPlan({ kind: 'stockade', rnd, center: 'DARK_TOWN_CENTER_AGE1', life, huts }), CITY_TOWERS.stockade);
+        const plan = garrisonPlan(siegeCityPlan({ kind: 'stockade', rnd, center: 'DARK_TOWN_CENTER_AGE1', life, huts }), 'stockade');
         const at = (p: PlanBuilding) => ({ ci: p.a + 0.5, cj: p.bb + 0.5 });
         return buildDeCityGridHtml(baseSize, cityId, style, false, undefined, undefined,
             plan.main.map((p): [string, string] => [p.b, p.age]), native, {
@@ -842,7 +842,7 @@ function buildDeStockadeStackHtml(
                 slotCenters: plan.main.map((p, k) => ({ ...at(p), isCenter: k === 0 })),
                 plannedSlots: true, innerRings: plan.inners, props: plan.props,
                 auxBuildings: [
-                    ...plan.aux.map((p) => ({ b: p.b, age: p.age, ...at(p) })),
+                    ...plan.aux.map((p) => ({ b: p.b, age: p.age, ...at(p), great: p.great })),
                     ...plan.decor.map((p) => ({ b: p.b, age: p.age, ...at(p), decorOnly: true })),
                 ],
             }, buildingStyle);
@@ -1086,7 +1086,7 @@ function buildGatePassHtml(baseSize: number, cityId: string, style: string, nati
         slotCenters: plan.main.map((p, k) => ({ ...at(p), isCenter: k === 0 })),
         plannedSlots: true, props: plan.props, paths: plan.paths,
         auxBuildings: [
-            ...plan.aux.map((p) => ({ b: p.b, age: p.age, ...at(p) })),
+            ...plan.aux.map((p) => ({ b: p.b, age: p.age, ...at(p), great: p.great })),
             ...plan.decor.map((p) => ({ b: p.b, age: p.age, ...at(p), decorOnly: true })),
         ],
     }, buildingStyle);
@@ -1169,7 +1169,7 @@ function buildDePassStackHtml(baseSize: number, cityId: string, style: string, f
 function siegePlanStackHtml(baseSize: number, cityId: string, style: string, rnd: () => number, native: CityNativeSizes, fortified: boolean, factionId?: string, region?: string, buildingStyle?: string, kind: 'big_city' | 'medium_city' | 'pass' = 'medium_city'): string {
     const castle = resolveSiegeCastle(buildingStyle, native.battleYear, resolveCastleAsset(style, factionId, region, cityId, buildingStyle));
     const o = { style: buildingStyle ?? '', rnd, year: native.battleYear, castle, cityId };
-    const plan = garrisonPlan(applySiegeModBuildings((kind === 'big_city' && siegeBigPlan(o)) || siegeMediumPlan(o, SIEGE_CITY_SEG[kind]), buildingStyle, native.battleYear), CITY_TOWERS[kind]);
+    const plan = garrisonPlan(applySiegeModBuildings((kind === 'big_city' && siegeBigPlan(o)) || siegeMediumPlan(o, SIEGE_CITY_SEG[kind]), buildingStyle, native.battleYear), kind);
     const at = (p: PlanBuilding) => ({ ci: p.a + 0.5, cj: p.bb + 0.5 });
     const stone = fortified ? DE_FORTIFIED_ANCHORS_BY_STYLE : DE_STONE_ANCHORS_BY_STYLE;
     const wallAnchors = plan.palisadeWall
@@ -1189,7 +1189,7 @@ function siegePlanStackHtml(baseSize: number, cityId: string, style: string, rnd
             spots: plan.spots,
             paths: plan.paths,
             auxBuildings: [
-                ...plan.aux.map((p) => ({ b: p.b, age: p.age, ...at(p) })),
+                ...plan.aux.map((p) => ({ b: p.b, age: p.age, ...at(p), great: p.great })),
                 ...plan.decor.map((p) => ({ b: p.b, age: p.age, ...at(p), decorOnly: true })),
             ],
         }, buildingStyle);
@@ -1487,7 +1487,7 @@ interface CityGridSpec {
     /** 不铺城内整片地面（游牧毡帐直接立在草地上，无地基） */
     noGround?: boolean;
     /** 其余建筑（带 data-aux="1"，不占守军出兵槽位） */
-    auxBuildings?: ReadonlyArray<{ b: string; age: string; ci: number; cj: number; decorOnly?: boolean }>;
+    auxBuildings?: ReadonlyArray<{ b: string; age: string; ci: number; cj: number; decorOnly?: boolean; great?: boolean }>;
     /** 出兵口建筑也已逐格排好：按 DE 实际占地落位（siegeCityPlans） */
     plannedSlots?: boolean;
     /** 内城 / 内寨：四边或指定边开门；a、bb＝圈心相对外圈圈心的偏移（格，必须为整数） */
@@ -1560,9 +1560,10 @@ function buildDeCityGridHtml(
         `<g transform="matrix(${hx} ${hy} ${-hx} ${hy} ${W / 2} ${H / 2 + hy})"><clipPath id="c"><rect x="${-g.seg - 2.5}" y="${-(g.segJ ?? g.seg) - 2.5}" width="${g.seg * 2 + 5}" height="${(g.segJ ?? g.seg) * 2 + 5}"/></clipPath><g clip-path="url(#c)">${p.svg}</g></g>`, 9, 12 + k)));
 
     /** 放一栋：给素材目录名 + 占地 s + 位中心 (ci,cj) + 是否镜像 */
-    const placeBuilding = (dir: string, src: string, boxW: number, s: number, ci: number, cj: number, flip: boolean, isAux = false, decorOnly = false): void => {
+    const placeBuilding = (dir: string, src: string, boxW: number, s: number, ci: number, cj: number, flip: boolean, isAux = false, decorOnly = false, great = false): void => {
+        if (great) boxW *= GREAT_TOWER_SCALE;
         const effS = Math.max(s, /TOWER/.test(dir) ? 2 : s);
-        const footprint = g.plannedSlots || isAux ? DE_BUILDING_FOOTPRINT[dir] : undefined;
+        const footprint = great ? [2, 2] : g.plannedSlots || isAux ? DE_BUILDING_FOOTPRINT[dir] : undefined;
         const [sizeI, sizeJ] = footprint ?? [effS, effS];
         const halfI = (sizeI - 1) / 2, halfJ = (sizeJ - 1) / 2;
         const i0 = Math.round(ci - halfI), j0 = Math.round(cj - halfJ);
@@ -1570,11 +1571,11 @@ function buildDeCityGridHtml(
         const px = (ti - tj) * TW / 2, py = (ti + tj) * TH / 2;
         const anc = DE_SPRITE_ANCHOR[dir];
         const bh = anc ? anc[2] : boxW * 0.85;
-        const pctX0 = anc ? anc[0] / boxW * 100 : 50;
+        const pctX0 = anc ? anc[0] / (great ? boxW / GREAT_TOWER_SCALE : boxW) * 100 : 50;
         const pctY = anc ? anc[1] / bh * 100 : 65;
         const pctX = flip ? 100 - pctX0 : pctX0;
         parts.push(
-            `<img src="${src}"${isAux ? ' data-aux="1"' : ''}${isAux && decorOnly ? ' data-decor-only="1"' : ''} style="position:absolute;left:50%;top:50%;width:${boxW.toFixed(1)}px;transform:translate(calc(-${pctX.toFixed(1)}% + ${px.toFixed(1)}px),calc(-${pctY.toFixed(1)}% + ${py.toFixed(1)}px))${flip ? ' scaleX(-1)' : ''};z-index:${Math.round(zBase + py)};" />`
+            `<img src="${src}"${isAux ? ' data-aux="1"' : ''}${isAux && decorOnly ? ' data-decor-only="1"' : ''}${great ? ' data-great="1"' : ''} style="position:absolute;left:50%;top:50%;width:${boxW.toFixed(1)}px;transform:translate(calc(-${pctX.toFixed(1)}% + ${px.toFixed(1)}px),calc(-${pctY.toFixed(1)}% + ${py.toFixed(1)}px))${flip ? ' scaleX(-1)' : ''};z-index:${Math.round(zBase + py)};" />`
         );
     };
     const dirOf = (src: string): string => /\/SUCAI_BUILDING\/([^/]+)\/preview\.png/.exec(src)?.[1] ?? '';
@@ -1608,7 +1609,7 @@ function buildDeCityGridHtml(
             const dir = dirOf(src);
             const bW = (g.rawDirNames ? (native.spriteW?.[aux.b] ?? DE_SPRITE_BOX_W[dir]) : (nativeW(native, aux.b, aux.age) ?? DE_SPRITE_BOX_W[dir])) ?? (baseSize * 0.32 * AUTO);
             const bFlip = cityBuildingFlip(cityId, `aux_${ai}_${aux.b}`);
-            placeBuilding(dir, src, bW, deBuildingFootprint(aux.b), aux.ci, aux.cj, bFlip, true, aux.decorOnly);
+            placeBuilding(dir, src, bW, deBuildingFootprint(aux.b), aux.ci, aux.cj, bFlip, true, aux.decorOnly, aux.great);
         });
     }
     // 城墙：按格逐件（见上 ring）。🔴 [2026-10-12 主人「为什么只有巴黎这里缺一块」] 不镜像（原来 50% 整圈翻转，

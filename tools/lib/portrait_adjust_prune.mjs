@@ -9,6 +9,7 @@
  */
 import fs from 'fs';
 import path from 'path';
+import { parseImages, serializeImages } from './portrait_adjust_migrate.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const ADJ = path.join(ROOT, 'src', 'data', 'portrait_adjust.ts');
@@ -17,47 +18,6 @@ const BACKUP_DIR = path.join(ROOT, 'src', 'data', 'portrait_adjust_backups');
 
 // 默认 dry-run：只有显式 --apply 才写盘（与顶部用法说明一致；改表脚本绝不默认动盘）
 const DRY = !process.argv.includes('--apply');
-
-const IMAGES_OPEN = '    "images": {';
-
-function parseImages(text) {
-    const openIdx = text.indexOf(IMAGES_OPEN);
-    if (openIdx < 0) throw new Error('找不到 "images" 段');
-    const bodyStart = openIdx + IMAGES_OPEN.length;
-    let depth = 1, i = bodyStart;
-    for (; i < text.length; i++) {
-        const c = text[i];
-        if (c === '"') {
-            i++;
-            while (i < text.length && text[i] !== '"') {
-                if (text[i] === '\\') i++;
-                i++;
-            }
-            continue;
-        }
-        if (c === '{') depth++;
-        else if (c === '}') { depth--; if (depth === 0) break; }
-    }
-    const body = text.slice(bodyStart, i);
-    const entries = [];
-    const re = /"((?:[^"\\]|\\.)*)":\s*\{\s*"scale":\s*(-?[\d.]+),\s*"offsetX":\s*(-?[\d.]+),\s*"offsetY":\s*(-?[\d.]+)\s*\}/g;
-    let m;
-    while ((m = re.exec(body))) {
-        entries.push({ key: JSON.parse(`"${m[1]}"`), scale: m[2], offsetX: m[3], offsetY: m[4] });
-    }
-    return { head: text.slice(0, bodyStart), entries, tail: text.slice(i) };
-}
-
-function serializeImages(head, entries, tail) {
-    const lines = entries.map((e) =>
-        `        ${JSON.stringify(e.key)}: {\n` +
-        `            "scale": ${e.scale},\n` +
-        `            "offsetX": ${e.offsetX},\n` +
-        `            "offsetY": ${e.offsetY}\n` +
-        `        }`,
-    );
-    return `${head}\n${lines.join(',\n')}\n    ${tail}`;
-}
 
 // 磁盘上真实存在的 png 路径集合
 function buildDiskSet() {
@@ -79,7 +39,7 @@ function buildDiskSet() {
 
 function main() {
     const text = fs.readFileSync(ADJ, 'utf-8');
-    const { head, entries, tail } = parseImages(text);
+    const { table, entries } = parseImages(text);
     const disk = buildDiskSet();
 
     const orphans = entries.filter((e) => !disk.has(e.key));
@@ -124,7 +84,7 @@ function main() {
 
     const orphanSet = new Set(orphans.map((o) => o.key));
     const kept = entries.filter((e) => !orphanSet.has(e.key));
-    fs.writeFileSync(ADJ, serializeImages(head, kept, tail), 'utf-8');
+    fs.writeFileSync(ADJ, serializeImages(table, kept), 'utf-8');
     console.log(`✅ 已清理 ${orphans.length} 条死键，保留 ${kept.length} 条有效调校`);
 }
 

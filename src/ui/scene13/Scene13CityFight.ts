@@ -21,6 +21,8 @@ const DEF_BLD_RELEASE_JITTER = 0.4;
 
 /** 城堡 / 奇观一轮齐射支数（驻守弓手最多） */
 const DEF_BLD_SHOOTERS_CASTLE = 5;
+/** 大型箭塔：一轮四箭；射程、攻击比小塔高，装填慢一点，免得守方太强 */
+const GREAT_TOWER = { shooters: 4, range: 440, reload: 2.4, atk: 7 };
 
 /**
  * 守方建筑一轮齐射支数 = 里面的弓手数：照 DE「驻军越多箭越多」按建筑大小分档
@@ -289,6 +291,8 @@ export function hitBuilding(this: Scene13WarLayer, part: WarBuilding, damage: nu
     }
 }
 
+const bldSide = (sp: DecorSprite, name: string): number => sp.greatTower ? 3 : bldFootprintSide(name);
+
 /** 建筑挨打后的表现：血≤50% 换破损贴图；血≤0 倒塌成残骸并停火。 */
 export function onDefBuildingHit(this: Scene13WarLayer, b: WarBuilding): void {
     const sp = b.sprite, name = b.bld!.name;
@@ -300,7 +304,7 @@ export function onDefBuildingHit(this: Scene13WarLayer, b: WarBuilding): void {
     if (b.hitAt !== undefined) {
         const ct = this.defenderCityType;
         const cityMult = (ct && CITY_TYPE_BLD_FLOOR_MULT[ct]) ? CITY_TYPE_BLD_FLOOR_MULT[ct] : 1.0;
-        const floorSec = (BLD_MIN_DESTROY_BASE + BLD_MIN_DESTROY_PER_SIDE * bldFootprintSide(name)) * cityMult;
+        const floorSec = (BLD_MIN_DESTROY_BASE + BLD_MIN_DESTROY_PER_SIDE * bldSide(sp, name)) * cityMult;
         const minHp = b.maxHp * (1 - (this.battleSec - b.hitAt) / floorSec);
         if (b.hp < minHp) b.hp = minHp;
     }
@@ -312,7 +316,7 @@ export function onDefBuildingHit(this: Scene13WarLayer, b: WarBuilding): void {
         sp.obstructionDisabled = true;
         if (Array.isArray((sp as any).annexSprites)) for (const ax of (sp as any).annexSprites) { ax.destroyed = true; ax.obstruction = undefined; ax.obstructionDisabled = true; }
         this.playBattleSound('building_collapse', b.x, b.y);
-        this.addBattleScorch(b.x, b.y, 26 + bldFootprintSide(name) * 11, 'fire');
+        this.addBattleScorch(b.x, b.y, 26 + bldSide(sp, name) * 11, 'fire');
         this.collapseToRubble(sp, name, b.rubbleAsset);
         if (!sp.collapse && !sp.asset.includes('_RUBBLE') && sp.asset !== b.rubbleAsset) sp.destroyed = true;
     } else if (b.hp <= b.maxHp * 0.5) {
@@ -336,6 +340,7 @@ export function trackCityBuilding(this: Scene13WarLayer, sp: DecorSprite, kind?:
                 : (this.defenderCityType === 'medium_city' || this.defenderCityType === 'pass')
                     ? { range: 360, reload: 2.0, atk: 6 }
                     : { range: 400, reload: 1.8, atk: 7 };
+    if (sp.greatTower) { Object.assign(towerProfile, GREAT_TOWER); kind = 'GREAT_TOWER'; }
     this.cityBuildings.push({
         sprite: sp,
         name,
@@ -479,8 +484,9 @@ function stepCityBuildingShoot(this: Scene13WarLayer, b: CityBuildingEntry, dt: 
 
     // 窗台/屋檐开火点：贴图锚点在底基，抬到建筑中上部
     const shooterF: 0 | 1 = b.f ?? 1;
-    const shooters = defBuildingShooters(b.name);
-    if (!this.fireDefBuildingVolley(b.sprite.x, b.sprite.y, UNIT_PX * 0.6, b.range ?? 320, b.atk ?? 5, shooters, b.name, shooterF)) {
+    const great = b.sprite.greatTower;
+    const shooters = great ? GREAT_TOWER.shooters : defBuildingShooters(b.name);
+    if (!this.fireDefBuildingVolley(b.sprite.x, b.sprite.y, UNIT_PX * (great ? 1.8 : 0.6), b.range ?? 320, b.atk ?? 5, shooters, b.name, shooterF)) {
         b.cd = 0.3;   // 无目标或超出射程，稍后再寻
         return;
     }

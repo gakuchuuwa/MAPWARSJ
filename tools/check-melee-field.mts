@@ -74,7 +74,9 @@ console.log(`两翼攻方所占（左、右）：${wings.filter((_, i) => i % 8 
 assert.ok(gaps.length > 1 && gaps.every((g, i) => !i || g <= gaps[i - 1] + 5), '两军走近，相隔却没缩小');
 assert.ok(fronts.length && fronts[0] > 0.2 && fronts[0] < 0.8, '初交手的战线不在两军中间');
 assert.ok(flank > 200 && hunt > 100, '骑兵绕侧没数到');
-assert.ok(wings.length > 3 && wings.slice(0, 6).every(w => w[0] > w[1]), '攻方左翼人多，却没数出来：左右可能说反了');
+// 看头二十次的平均：初交手那几下两翼都只有几十人在打，单次会擦着线（换随机种子新旧代码都遇到过），平均下来差一成以上才算数对
+const early = wings.slice(0, 20), share = (i: 0 | 1): number => early.reduce((n, w) => n + w[i], 0) / early.length;
+assert.ok(early.length > 3 && share(0) > share(1) + 0.1, '攻方左翼人多，却没数出来：左右可能说反了');
 assert.ok(cost / shots < 2, '点一次数太慢');
 console.log('全部合格');
 process.exit(0);

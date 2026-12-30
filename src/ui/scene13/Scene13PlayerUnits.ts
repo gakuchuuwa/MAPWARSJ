@@ -10,6 +10,7 @@ import type { Scene13PlayerSetup } from '../../player/PlayerHero';
 import { HERO_SPEED_MULT, LANE_REGROUP_SEC } from './Scene13CombatMath';
 import { FIRE_LANCER_TYPES, PROJ_TYPE } from './Scene13ProjectilesAndFx';
 import { SKILL_FRENZY_MOVE } from './Scene13Skills';
+import { squadOf } from './Scene13Squads';
 import { type Scene13WarInit, type WarMan } from './Scene13Types';
 import { marchDepthSpacingOf, marchSpacingOf } from './Scene13UnitTables';
 
@@ -270,48 +271,58 @@ export function heroDown(this: Scene13WarLayer, m: WarMan): void {
 
 export function syncRepToLiveSquad(this: Scene13WarLayer, m: WarMan | null, isPlayer: boolean): void {
     if (!m || m.hp <= 0 || this.marching || m.march) return;
-    const laneStats = new Map<number, { x: number; y: number; n: number }>();
+    const laneStats = new Map<number, { x: number; y: number; n: number; lane: number }>();
     for (const u of this.men) {
         if (u.hp <= 0 || u.f !== m.f || u.hero || u.siegeW || u.lane < 0 || u.guardPost) continue;
-        const cur = laneStats.get(u.lane);
+        const sq = squadOf(u), cur = laneStats.get(sq);
         if (cur) { cur.x += u.x; cur.y += u.y; cur.n++; }
-        else laneStats.set(u.lane, { x: u.x, y: u.y, n: 1 });
+        else laneStats.set(sq, { x: u.x, y: u.y, n: 1, lane: u.lane });
     }
     if (laneStats.size === 0) {
         for (const u of this.men) {
             if (u.hp <= 0 || u.f !== m.f || u.hero || u.siegeW || u.lane < 0) continue;
-            const cur = laneStats.get(u.lane);
+            const sq = squadOf(u), cur = laneStats.get(sq);
             if (cur) { cur.x += u.x; cur.y += u.y; cur.n++; }
-            else laneStats.set(u.lane, { x: u.x, y: u.y, n: 1 });
+            else laneStats.set(sq, { x: u.x, y: u.y, n: 1, lane: u.lane });
         }
     }
     if (laneStats.size === 0) return;
     for (const st of laneStats.values()) { st.x /= st.n; st.y /= st.n; }
-    const curSt = laneStats.get(m.lane);
+    const curSq = squadOf(m);
+    const curSt = laneStats.get(curSq);
     const curDist = curSt ? Math.hypot(curSt.x - m.x, curSt.y - m.y) : Infinity;
     if (curSt && curDist <= 550 && !this.remnantLanes.has(m.lane)) return;
-    let bestLane = m.lane;
+    let bestSq = curSq;
     let bestDist = curDist;
-    for (const [lane, st] of laneStats) {
-        if (this.remnantLanes.has(lane) && curSt && !this.remnantLanes.has(m.lane)) continue;
+    for (const [sq, st] of laneStats) {
+        if (this.remnantLanes.has(st.lane) && curSt && !this.remnantLanes.has(m.lane)) continue;
         const d = Math.hypot(st.x - m.x, st.y - m.y);
         if (!curSt || d + 180 < bestDist) {
             bestDist = d;
-            bestLane = lane;
+            bestSq = sq;
         }
     }
-    if (bestLane !== m.lane && bestLane >= 0) {
-        m.lane = bestLane; this.rosterVer++;
-        const port = this.spawns[bestLane];
-        if (port) {
-            const files = this.filesOfSide(port.key, m.f as 0 | 1);
-            const sp = marchSpacingOf(port.key);
-            const spDep = marchDepthSpacingOf(port.key);
-            m.dep = spDep;
-            m.slotY = (Math.floor(files / 2) - (files - 1) / 2) * sp;
-        }
-        if (isPlayer && this.playerSetup && this.playerSetup.control === 'one') {
-            this.rebuildPlayerCtlLanes(this.playerSetup);
+    if (bestSq !== curSq) {
+        const bestSt = laneStats.get(bestSq);
+        if (bestSt && bestSt.lane >= 0) {
+            const bestLane = bestSt.lane;
+            const laneChanged = bestLane !== m.lane;
+            m.lane = bestLane;
+            m.sq = bestSq === bestLane ? undefined : bestSq;
+            this.rosterVer++;
+            if (laneChanged) {
+                const port = this.spawns[bestLane];
+                if (port) {
+                    const files = this.filesOfSide(port.key, m.f as 0 | 1);
+                    const sp = marchSpacingOf(port.key);
+                    const spDep = marchDepthSpacingOf(port.key);
+                    m.dep = spDep;
+                    m.slotY = (Math.floor(files / 2) - (files - 1) / 2) * sp;
+                }
+                if (isPlayer && this.playerSetup && this.playerSetup.control === 'one') {
+                    this.rebuildPlayerCtlLanes(this.playerSetup);
+                }
+            }
         }
     }
 }
@@ -361,22 +372,26 @@ export function keepRepWithTroops(this: Scene13WarLayer, m: WarMan | null, isPla
     const manualBusy = isPlayer && (!!this.heroInput || !!this.heroClickOrder);
     const stranded = nearest > HERO_STRAY_DIST && !manualBusy && !m.foe;
     if (!stranded) return false;
-    const stats = new Map<number, { x: number; y: number; n: number; dep: number }>();
+    const stats = new Map<number, { x: number; y: number; n: number; dep: number; lane: number }>();
     for (const u of this.men) {
         if (u.hp <= 0 || u.hero || u.f !== f || u.lane < 0 || u.siegeW) continue;
-        const cur = stats.get(u.lane) ?? { x: 0, y: 0, n: 0, dep: 0 };
+        const sq = squadOf(u);
+        const cur = stats.get(sq) ?? { x: 0, y: 0, n: 0, dep: 0, lane: u.lane };
         cur.x += u.x; cur.y += u.y; cur.dep += u.dep; cur.n++;
-        stats.set(u.lane, cur);
+        stats.set(sq, cur);
     }
     if (!stats.size) return true;
-    let bestLane = -1, bestD = Infinity;
-    for (const [lane, st] of stats) {
+    let bestSq = -1, bestD = Infinity;
+    for (const [sq, st] of stats) {
         const d = Math.hypot(st.x / st.n - m.x, st.y / st.n - m.y);
-        if (d < bestD) { bestD = d; bestLane = lane; }
+        if (d < bestD) { bestD = d; bestSq = sq; }
     }
-    const st = stats.get(bestLane);
+    const st = stats.get(bestSq);
     if (!st) return true;
-    m.lane = bestLane; this.rosterVer++;
+    const bestLane = st.lane;
+    m.lane = bestLane;
+    m.sq = bestSq === bestLane ? undefined : bestSq;
+    this.rosterVer++;
     m.dep = Math.round(st.dep / st.n);
     m.slotY = 0;
     m.port = m.march ? (this.spawns[bestLane] ?? null) : null;

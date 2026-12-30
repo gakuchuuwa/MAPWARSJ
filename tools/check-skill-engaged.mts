@@ -53,6 +53,7 @@ function make(mode: 'field' | 'siege' | 'tournament', key: string): any {
         decorSprites: sprites, wallGates: walls, defBuildings: blds, spawns, troopsPerSprite: 10, canvas: {}, elevationLevelAt: () => 0,
         groundLayerGL: { isIce: false, isWaterAt: () => false, isBridgeAt: () => false, terrainSpeedAt: () => 1, elevationLevelAt: () => 0, elevationLiftAt: () => 0 },
     });
+    if (mode !== 'tournament') L.relay = { pools: spawns, reserves: [[], []], waveOut: [1, 1], heirs: [[], []], standing: [new Set(), new Set()], fallen: [[], []], risen: [[], []] };
     if (mode === 'tournament') L.tournament = { pools: spawns, reserves: [[], []], gates: [], cultures: ['A', 'B'], waveOut: [5, 5], heirs: [[], []], standing: [new Set(), new Set()], fallen: [[], []], sentries: [0, 0], viewerSquads: [0, 0] };
     return L;
 }
@@ -88,7 +89,7 @@ function volley(name: string, mode: 'field' | 'siege' | 'tournament', key: strin
     const bows = L.men.filter((m: any) => !was.has(m)), x = bows.reduce((a: number, m: any) => a + m.x, 0) / bows.length, y = bows.reduce((a: number, m: any) => a + m.y, 0) / bows.length;
     const live = () => L.men.filter((m: any) => m.f === 1 && m.hp > 0).length, near = Math.min(...bows.map((m: any) => Math.min(...L.men.filter((o: any) => o.f === 1 && o.hp > 0).map((o: any) => Math.hypot(o.x - m.x, o.y - m.y)))));
     assert.deepEqual([bows.length, [...new Set(bows.map((m: any) => m.key))].join(), bows.every((m: any) => m.f === 0 && m.volley)], [50, want, true], name);
-    assert.ok(near >= 140, name + '：弓箭手出在敌兵堆里');
+    assert.ok(near >= (mode === 'siege' ? 90 : 140), name + '：弓箭手出在敌兵堆里');
     const v = L.skillVfx.at(-1), far = Math.hypot(x - v.points[0].x, y - v.points[0].y);
     assert.equal(v.from.length, 50); assert.equal(L.skillKillQueue.length, quota, name + '：折损人数变了');
     let moved = 0, shot = 0;

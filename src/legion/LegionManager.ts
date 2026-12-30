@@ -30,6 +30,7 @@ import { GameConfig } from '../config/GameConfig';
 import { getCityMaxTroops } from '../config/CityConfig';
 import { City, LatLng, SiegeData } from '../types/core';
 import { cityToLatLng, getEuclideanDistance } from '../core/DistanceUtils';
+import { interpolateLongitudeShortest } from '../utils/GeoLongitude';
 import { getFollowedArmyId, spawnMapFloatingSmallText } from '../utils/MapFloatingText';
 import {
     releaseFieldBattleCombatState,
@@ -65,6 +66,9 @@ import { armyGenerals } from './MeleeCorps';
 import { FollowResupplySystem } from './FollowResupplySystem';
 import { tickDeploy } from './DeployGate';
 import { tickStuckLegionWatchdog } from '../debug/StuckLegionWatchdog';
+
+/** 查沿路敌城的取样间隔（度）：比攻城圈小得多，再快也不会从圈里穿过去 */
+const ZOC_SWEEP_DEG = 0.03;
 
 export class LegionManager {
     private cityManager: CityManager;
@@ -537,7 +541,7 @@ export class LegionManager {
                 !army.isIdle() &&
                 !army.isPostBattleResting?.()
             ) {
-                const zocCity = this.findHostileCityInZOC(army);
+                const zocCity = this.findHostileCityInZOC(army, oldPos);
                 if (zocCity) {
                     gameLog(
                         'legionSiege',
@@ -565,7 +569,7 @@ export class LegionManager {
                     // [FIX] targetCity 可能是旧引用（城市易手后 factionId 过期），每帧用 CityManager 最新数据校正
                     const latestTargetCity = this.cityManager.getCity(targetCity.id) || targetCity;
                     const isAllied = (globalThis as any).window?.game?.playerHero?.isAlliedPair?.(latestTargetCity.factionId, army.getFactionId()) === true;
-                    const isHostile = latestTargetCity.factionId !== army.getFactionId() && !isAllied && latestTargetCity.id !== (army as any).lastDrawCityId;
+                    const isHostile = latestTargetCity.factionId !== army.getFactionId() && !isAllied;
                     if (isHostile) {
                         const dist = getEuclideanDistance(newPos, { lat: latestTargetCity.latitude, lng: latestTargetCity.longitude });
                         // Arrival threshold
@@ -802,14 +806,6 @@ export class LegionManager {
             return 'skipped';
         }
 
-        // 战术模式 300s 倒计时打平后，攻击军团需换一个目标攻击，不再原地复攻刚打平的城
-        if ((army as any).lastDrawCityId) {
-            if (targetCity.id === (army as any).lastDrawCityId) {
-                return 'skipped';
-            }
-            (army as any).lastDrawCityId = null;
-        }
-
         if (targetCity.factionId === army.getFactionId() || (globalThis as any).window?.game?.playerHero?.isAlliedPair?.(targetCity.factionId, army.getFactionId())) {
             army.setTargetCity(null);
             army.stopMovement(true);
@@ -854,19 +850,22 @@ export class LegionManager {
     }
 
 
-    /** 当前位置是否已进入敌方/叛军据点攻城圈 */
-    private findHostileCityInZOC(army: Army): City | null {
-        // 🔴 [2026-08-26 主人「军团走海路无法上岸，一会卡着」] 海上军团免疫 ZOC 拦截。
-        //    findHostileCityNear 只按经纬距离找敌城，**完全不分海陆**。军团走海路时
-        //    只要漂进沿岸任一敌方港口的 COMBAT_RADIUS，就会被强制停船、
-        //    clampArmyToSiegeRing 收到环上（人还在海里）、triggerSiege 开打 ——
-        //    舰队就此卡死在海面，永远走不到对岸。海路两端本就是港口城，
-        //    途经敌港被拦是必然事件，所以跨海行军几乎注定卡住。
-        //    按常理与史实：舰队路过敌方港口不会被强拉上岸攻城，到目标港才登陆。
-        //    上岸后 isOnSea 转 false，ZOC 立即恢复正常；抵达目标城的攻城由
-        //    下方 isIdle() 的 arrival 分支照常触发，不走 ZOC 这条路。
-        if (army.isOnSea) return null;
-        return this.findHostileCityNear(army.getPosition(), army.getFactionId(), army);
+    /**
+     * 这一帧走过的路是否进了敌方/叛军据点攻城圈，海路陆路一样。
+     * 🔴 [2026-12-30 主人「怎么军团去目标城的时候，路过不开战呀」「不要留任何跳据点的逻辑」]
+     *    船开进敌港范围也就地攻城；开战时强制登陆（landNavalLegionForSiege），不会漂在海上。
+     *    倍速下一帧能走很远，所以沿途隔 ZOC_SWEEP_DEG 查一次，不只看落脚点。
+     */
+    private findHostileCityInZOC(army: Army, from: LatLng): City | null {
+        const to = army.getPosition(), factionId = army.getFactionId();
+        const step = getEuclideanDistance(from, to);
+        const n = step > 1 ? 1 : Math.max(1, Math.ceil(step / ZOC_SWEEP_DEG));   // 一帧挪 1° 以上是换场瞬移，不连线
+        for (let i = 1; i < n; i++) {
+            const at = { lat: from.lat + (to.lat - from.lat) * i / n, lng: interpolateLongitudeShortest(from.lng, to.lng, i / n) };
+            const city = this.findHostileCityNear(at, factionId, army);
+            if (city) return city;
+        }
+        return this.findHostileCityNear(to, factionId, army);
     }
 
     /**
@@ -918,20 +917,9 @@ export class LegionManager {
         //    阵营/城型一律回 cityManager 取实时对象。城的坐标是静态的，位置永远不会过期。
         const nearbyIds = this.spatialRegistry.getCitiesInRadius(pos.lat, pos.lng, zoc);
         for (const entry of nearbyIds) {
-            if (army && (army as any).lastDrawCityId && entry.id === (army as any).lastDrawCityId) continue;
             const city = this.cityManager.getCity(entry.id);
             if (!city) continue;
             if (!city.factionId || city.factionId === factionId || (globalThis as any).window?.game?.playerHero?.isAlliedPair?.(city.factionId, factionId)) continue;
-            // 🔴 [2026-10-21 主人报「子受卡住不能动了」] 历史模式不打自己老家：军团随武将换了势力（子受＝商），
-            //    出身据点仍属出身势力（牧野后朝歌归周）时，这座城不算拦路敌城——否则一出城就被 ZOC 钉在城下反复攻自己老家。
-            if (
-                army &&
-                army.getHomeFactionId() !== army.getFactionId() &&
-                city.factionId === army.getHomeFactionId() &&
-                city.id === (army.homeCityId ?? army.getSourceCityId())
-            ) {
-                continue;
-            }
             if (army && (army as any).isFirstBattleHero && (army as any).firstBattleTargetCityId && city.id !== (army as any).firstBattleTargetCityId) {
                 continue;
             }

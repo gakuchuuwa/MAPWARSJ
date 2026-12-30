@@ -17,7 +17,7 @@ for(const m of src.matchAll(/\{\s*id:\s*'([^']+)',\s*name:\s*'([^']+)',\s*catego
 const used=new Set<string>();
 for(const r of REGION_ORDER as any[]) for(const s of ((CULTURE_TIERS_MAP as any)[r]?.[0]?.slots??[])) used.add(s.type);
 // 🔴 [2026-10-25] 编制已不存 FACTION_COMPOSITIONS（纯指针表），改从军团真源表取已套用兵种
-for(const L of [...(LEVEL_2_CIV_62_LEGIONS as any[]), ...(LEVEL_3_LEGIONS as any[])]) for(const s of (L.slots ?? [])) used.add(s.type);
+for(const L of [...(LEVEL_2_CIV_62_LEGIONS as any[]), ...(LEVEL_3_LEGIONS as any[]).filter((l) => !l.level4)]) for(const s of (L.slots ?? [])) used.add(s.type);
 const s13=fs.readFileSync('src/ui/Scene13WarLayer.ts','utf8');
 const i=s13.indexOf('getColdSiegeWeaponsForCulture');
 for(const m of s13.slice(i,i+6000).matchAll(/items\.push\(([^)]*)\)/g)) for(const q of m[1].matchAll(/'([^']+)'/g)) used.add(q[1]);

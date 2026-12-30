@@ -261,6 +261,7 @@ export const STARTING_CAPITALS: Record<string, string> = {
 'song': 'city_bianliang',
 'han': 'city_xinzheng',
 'han_d': 'city_hanzhong',
+'donghan': 'city_luoyang',
     'shu': 'city_chengdu',
 'juqu_d': 'city_biaoshi',
 'tufa_d': 'city_qingtang',

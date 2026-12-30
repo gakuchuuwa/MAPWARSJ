@@ -10,8 +10,7 @@ import { getFactionCultureAt } from '../src/data/FactionCulture';
 import { getGeneralEra, getGeneralEraYear } from '../src/data/FactionEra';
 import { getFactionGeneralsResolved, getRawGeneralByGeneralId } from '../src/data/FactionGenerals';
 import { getGeneralCulture } from '../src/data/GeneralCulture';
-import { isFemaleGeneral } from '../src/data/GeneralFemale';
-import { getGeneralBirthYear, getGeneralDeathYear } from '../src/data/GeneralLifeYears';
+import { getGeneralBirthYear, getGeneralDebutYear, getGeneralDeathYear } from '../src/data/GeneralLifeYears';
 import { GENERAL_FIRST_BATTLES } from '../src/data/GeneralFirstBattles';
 import { GENERAL_EXTRA_CLASSIC_BATTLES } from '../src/data/GeneralExtraClassicBattles';
 import { CHRONICLE_MAINLINE } from '../src/data/chronicle/ChronicleMainline.generated';
@@ -114,12 +113,17 @@ const isFamous = (id: string) => getGeneralProfile(id)?.tier === 'famous';
 const life = (id: string) => [getGeneralBirthYear(id)!, getGeneralDeathYear(id)!] as const;
 const drawCup = () => Tournament.draw(pools, life, getGeneralEra);
 const reopen = (raw: string, from: FactionPool[]) => Tournament.restore(raw, from, life);
-// 每场重选五将。5 人以上的势力：3 名将、1 女将、1 普将，不满五员依次用名将、女将、普将补，与乱斗同一套（2026-12-29 主人令）。
+// 每场重选五将。5 人以上的势力：一律名将，不分男女，名将不够才用普将补；同是名将先挑和领头的同一代的，与乱斗同一套（2026-12-30 主人令「改回一律名将，优先名将，然后才是年龄」）。
 // 2026-12-25 主人定：参赛的一律是势力，打满全届；不足五人的全员先上，每场从同文化另一家补满：3 找 2、2 找 3、1 找 4 以上、4 找 1，上阵最好就两家。
 const ofCulture = (culture: string) => pools.filter(p => p.culture === culture).flatMap(p => p.generalIds);
 const allTeams = (cup: Tournament) => Array.from({ length: 32 }, (_, i) => cup.match(i)).flatMap(m => [m.att, m.def]);
 const ownOf = (t: TournamentTeam) => houseOf.get(`${t.culture}|${t.factionId}`)!.generalIds;
 const apart = (a: string, b: string) => { const [x, y] = [life(a), life(b)]; return Math.max(0, x[0] - y[1], y[0] - x[1]); };
+// 生年，没有的按登场年倒推 20 年
+const born = (id: string) => getGeneralBirthYear(id) ?? getGeneralDebutYear(id)! - 20;
+// 跟着 h 上阵的先后：先名将后普将；同一档里，生年相差 30 年内算同一代，再远的由近到远
+const rank = (h: string, id: string) => h === id ? -1 : Math.max(30, Math.abs(born(id) - born(h))) + (isFamous(id) ? 0 : 1e5);
+const crew = (h: string, own: string[]) => [...own].sort((a, b) => rank(h, a) - rank(h, b));
 const ordered = [0, 0, 0];
 const spans: number[] = [], houses: Record<number, number> = {}, fillers = new Map<string, Set<string>>();
 for (let c = 0; c < 20; c++) {
@@ -147,10 +151,8 @@ for (let c = 0; c < 20; c++) {
             fillers.set(key, (fillers.get(key) ?? new Set()).add(from.map(p => p.factionId).join()));
         }
         if (own.length >= 5) {
-            const count = (ids: string[]) => [ids.filter(id => !isFemaleGeneral(id) && isFamous(id)).length, ids.filter(isFemaleGeneral).length, ids.filter(id => !isFemaleGeneral(id) && !isFamous(id)).length];
-            const have = count(own), want = [3, 1, 1].map((n, k) => Math.min(n, have[k]));
-            for (const k of [0, 1, 2]) want[k] = Math.min(have[k], want[k] + 5 - want.reduce((a, b) => a + b));
-            if (count(g).join() !== want.join()) fail(`名将女将普将配比不对：${t.factionId} 该 ${want} 却 ${count(g)}`);
+            const heads = own.some(isFamous) ? g.filter(isFamous) : g;
+            if (!heads.some(h => crew(h, own).every((id, k) => k < 5 ? g.includes(id) || rank(h, id) === rank(h, crew(h, own)[4]) : !g.includes(id) || rank(h, id) === rank(h, crew(h, own)[4])))) fail(`没有先挑名将、再挑同一代的：${t.factionId} ${g.map(id => genName.get(id))}`);
         }
     }
 }
@@ -214,12 +216,19 @@ console.log(`不足五将的势力抽样：两家上阵 ${houses[2] ?? 0} 场，
     const everyone = new Set(pools.flatMap(p => p.generalIds)), pct = (name: string) => 100 * times.get(FACTIONS.find(f => f.name === name)!.id)! / cups;
     for (const [id, n] of times) if (!n) fail(`四千届一次都没参赛：${facName.get(id)}`);
     for (const { culture } of pools) if (!seen.has(culture)) fail(`四千届一次都没参赛的文化：${culture}`);
-    for (const id of everyone) if (!faced.has(id)) fail(`两千届一次都没上场：${genName.get(id)}`);
-    for (const name of ['李唐', '刘汉']) if (pct(name) < 35 || pct(name) < pct('斯巴达') || pct(name) < pct('图皮')) fail(`${name}还是难得一见：${pct(name).toFixed(0)}%`);
+    // 一律名将、再看年龄（2026-12-30 主人令）：不管哪位名将领头都排不进前五的普将，轮不上
+    const benched = new Set(teams.filter(p => p.generalIds.length > 5 && p.generalIds.some(isFamous)).flatMap(p => p.generalIds.filter(id => !isFamous(id) && !p.generalIds.filter(isFamous).some(h => rank(h, id) <= rank(h, crew(h, p.generalIds)[4])))));
+    console.log(`轮不上的普将 ${benched.size} 员，给别家助阵时上过场的 ${[...benched].filter(id => faced.has(id)).length} 员`);
+    for (const id of everyone) if (!faced.has(id) && !benched.has(id)) fail(`两千届一次都没上场：${genName.get(id)}`);
+    // 2026-12-30 刘汉拆成西汉、东汉：两家同用一支军团，一届只来一家，合起来算「汉」来不来
+    for (const names of [['李唐'], ['西汉', '东汉']]) {
+        const p = names.reduce((sum, n) => sum + pct(n), 0);
+        if (p < 35 || p < pct('斯巴达') || p < pct('图皮')) fail(`${names.join('、')}还是难得一见：${p.toFixed(0)}%`);
+    }
     const odds = [...times].map(([id, n]) => ({ name: facName.get(id)!, pct: 100 * n / cups })).sort((a, b) => a.pct - b.pct);
     if (odds.at(-1)!.pct > 80) fail(`${odds.at(-1)!.name}几乎届届都在：${odds.at(-1)!.pct.toFixed(0)}%`);
     const show = (list: typeof odds) => list.map(o => `${o.name}${o.pct.toFixed(o.pct < 5 ? 1 : 0)}%`).join('、');
-    console.log(`每届上场机会最低：${show(odds.slice(0, 3))}；最高：${show(odds.slice(-4))}；` + ['李唐', '刘汉', '朱明', '蜀汉', '罗马帝国', '斯巴达', '图皮', '匈牙利'].map(k => `${k}${pct(k).toFixed(0)}%`).join('、'));
+    console.log(`每届上场机会最低：${show(odds.slice(0, 3))}；最高：${show(odds.slice(-4))}；` + ['李唐', '西汉', '东汉', '朱明', '蜀汉', '罗马帝国', '斯巴达', '图皮', '匈牙利'].map(k => `${k}${pct(k).toFixed(0)}%`).join('、'));
     console.log(`连抽 ${cups} 届：${new Set(pools.map(p => p.legion)).size} 支军团、${times.size} 家势力、${faced.size}/${everyone.size} 员武将；平均每届 ${(cultures / cups).toFixed(0)} 个文化，${(smallTeams / cups).toFixed(1)} 支要找人助阵`);
 }
 // 赛到一半武将改了势力（2026-12-22 公孙衍由秦归魏，整届签表打不开）：战绩照旧，下一场只从现有的人里选
@@ -721,7 +730,6 @@ for (let c = 0; c < cups; c++) {
             const troops: [number, number] = [left[0], left[1]];
             const order = troops.map(n => Math.min(4, Math.max(0, Math.floor((50000 - n + 4000) / 10000))));
             for (const f of [0, 1] as const) {
-                while (order[f] < 4 && teams[f].generals.slice(0, order[f] + 1).every(g => dead[f].includes(g.id))) order[f]++;   // 上一将败阵，下一将马上上场
                 for (const g of teams[f].generals.slice(0, order[f] + 1)) if (!outAt.has(g.id)) outAt.set(g.id, t); else if (!dead[f].includes(g.id) && t - outAt.get(g.id)! > 20_000 && rnd() < fall) { dead[f].push(g.id); deaths.push({ t, name: g.name, from: log.length }); }
                 if (dead[f].includes(teams[f].generals[cmd[f]].id)) {
                     const out = teams[f].generals.slice(0, order[f] + 1).map(g => g.id), next = nextCommander(out, new Set(out.filter(id => !dead[f].includes(id))));
@@ -905,8 +913,8 @@ for (let c = 0; c < cups; c++) {
                 && (/昔年|再逢|辞世|此役，|开战时半数|方才还多|这一阵过后/.test(x.text) || [...facts].some(f => x.text.includes(f)))) fail(`决胜时插讲掌故或回顾：${x.text}`);
             for (const f of [0, 1] as const) {
                 const team = teams[f], k = team.generals.findIndex(g => g.id === frame.generalId[f]);
-                // 「罗斯」对「俄罗斯帝国」：先抠掉包着本队名的对手名，免得当成本队
-                const foeName = teams[1 - f].name, mine_ = foeName.includes(team.name) ? x.text.split(foeName).join('') : x.text;
+                // 「罗斯」对「俄罗斯帝国」：先抠掉包着本队名的对手名，免得当成本队；对手武将「路易二世德波旁」包着「波旁」也一样
+                const foeName = teams[1 - f].name, mine_ = [foeName, ...teams[1 - f].generals.map(g => g.name)].filter(n => n.includes(team.name)).reduce((t, n) => t.split(n).join(''), x.text);
                 if (BEATEN.test(x.text) && mine_.includes(team.name)
                     && !(x.text.includes(foeName) && teams[1 - f].generals.some(g => g.name === team.name))) {   // 对手有位武将恰好与本队同名（奥斯曼），说的是他
                     const up = !frame.fallen[f].includes(team.generals[k].id);
@@ -915,7 +923,7 @@ for (let c = 0; c < cups; c++) {
                 } else if (team.generals.some(g => frame.fallen[f].includes(g.id) && !teams.some(t => t.name === g.name)   // 武将与势力同名（比安德拉泰），说的是势力
                     && new RegExp(`(?:主将|(?<!曾)由|领兵者乃|且看|随|与)${g.name}(?:当阵|领兵|统军|杀敌|并肩|谁能)`).test(x.text))) fail(`已阵亡的武将还在领兵：${x.text}`);
                 if (/无将可换|全系/.test(x.text) && frame.fallen[f].length < 4) fail(`前面的武将还掌着帅，却说无将可换：${x.text}`);
-                if (!frame.sentry[f] && x.text.startsWith(team.name) && x.text.includes('坐镇城中')) fail(`离城后仍报守城：${x.text}`);
+                if (!frame.sentry[f] && mine_.startsWith(team.name) && x.text.includes('坐镇城中')) fail(`离城后仍报守城：${x.text}`);
                 if (team.generals.slice(0, k).some(g => x.text.startsWith(g.name + '，') || x.text.startsWith(`此役，${g.name}统率`)
                     || x.text.startsWith(`${team.name}阵中，${g.name}，`))) fail(`仍在介绍上一将：${x.text}`);
             }

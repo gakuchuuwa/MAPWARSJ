@@ -65,3 +65,24 @@ assert.ok(fallback.sim.ships.length >= 12, '未知场次与缺军团须兜底进
 assert.ok(fleetBattle('evt_0820', init, legions).stage.skiffs, '赤壁仍按专场布置火船和走舸');
 assert.ok(fleetBattle('无_406', { ...init, isNightBattle: true }, legions).stage.night, '夜战标记须透传到新海战');
 console.log(`海战全覆盖通过：${names.length} 支军团、${NAVAL_BATTLE_PARAMS.length} 场史实水海战、外海/近岸/海峡、兵力、朝向、收场及兜底。`);
+// 旗舰沉了或被夺，武将就下阵：清空集气、不能再放计，剩下的船接着打；没有武将的一方不集气
+for (const how of ['沉没', '被夺', '无将'] as const) {
+    const side = (generalId: string | null) => ({ factionId: generalId ?? 'x', troops: 20000, shipKey: '', generalId });
+    const { sim } = fleetBattle(null, { ...init, attacker: side(how === '无将' ? null : 'jiujiang_zhouyu'), defender: side('gen_julius_caesar') }, legions)!, S = sim as any;
+    assert.deepEqual([sim.generalAfield('attacker'), sim.generalAfield('defender')], [how !== '无将', true], how);
+    const flag = sim.flagship('attacker')!;
+    sim.skillGauge.attacker = 80;
+    if (how === '沉没') S.sink(flag); else if (how === '被夺') { flag.side = 'defender'; flag.role = 'main'; }
+    sim.step(1 / 30);
+    assert.deepEqual([sim.generalAfield('attacker'), sim.skillGauge.attacker], [false, 0], `${how}：还在集气`);
+    for (let i = 0; i < 900 && !sim.result; i++) sim.step(1 / 30);
+    assert.deepEqual([sim.skillCastSeq.attacker, sim.countAlive('attacker') > 0], [0, true], `${how}：还放了计，或余船没接着打`);
+}
+// 史实胜方的旗舰打不沉、夺不走；败方的照常沉
+{
+    const side = (generalId: string) => ({ factionId: generalId, troops: 20000, shipKey: '', generalId });
+    const { sim } = fleetBattle(null, { ...init, noTimeLimit: false, isScriptMode: true, favored: 'attacker', attacker: side('jiujiang_zhouyu'), defender: side('gen_julius_caesar') }, legions)!, S = sim as any;
+    S.sink(sim.flagship('attacker')); S.sink(sim.flagship('defender')); S.defectShips('defender', 'attacker', 1e9);
+    assert.deepEqual([sim.generalAfield('attacker'), sim.generalAfield('defender')], [true, false], '史实胜方丢了旗舰，或败方旗舰沉了还在阵');
+}
+console.log('海战：旗舰沉没或被夺即下阵，不集气不放计，余船接着打');

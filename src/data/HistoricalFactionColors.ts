@@ -19,7 +19,8 @@ const _FIXED: Record<string, string> = {
     yalan: '#6E4A6B', // 亚兰·大马士革（紫）
     huaxia: '#DE2910', // 华夏（远征模式·中国红，2026-12-29 主人令）
     // ── 红·尚赤 / 火德 / 复明 / 起义 ──
-    han_d: '#C41E1E', // 汉（赤旗黑字，史料固定；见 FLAG_TEXT_BLACK_STYLE_FACTIONS）
+    donghan: '#E0452C', // 东汉（丹红，光武复汉仍尚赤；黑字同西汉）
+    han_d: '#C41E1E', // 西汉（赤旗黑字，史料固定；见 FLAG_TEXT_BLACK_STYLE_FACTIONS）
     shu: '#2E7D32', // 蜀（绿）
     wu: '#C03520', // 吴
     sui: '#B83030', // 隋
@@ -147,7 +148,7 @@ desheng: '#2E6B7A', // 荆襄义军·刘通
     // 🔴 [2026-11-05 按A执行] wuzhou_yijun（婺州义军）已并入隋国，固定色删除
     tianxiong: '#6A4838', // 魏博·牙兵（大名河朔褐）
     huaixi: '#5B7F6A', // 淮西镇·骡军（蔡州，灰青绿）
-    gengshi: '#7A5C9E', // 更始
+    gengshi: '#2E8B3C', // 绿林军（更始）·绿林深绿
     shierShijun: '#3E7C8C', // 十二使君
     xishan: '#C47A9B', // 西山
     malla: '#9A6B2F', // 加德满都
@@ -699,7 +700,7 @@ desheng: '#2E6B7A', // 荆襄义军·刘通
     'anga': '#7C9A3E', // 鸯伽·瞻波（恒河下游稻绿）
     'shunga': '#9E2A6B', // 巽伽王朝·阿逾陀（孔雀后继绛紫）
     'antigonid': '#7B1E3A', // 安提柯·凯莱奈（弗里吉亚酒红）
-    hou_han: '#C88A22', // 沙陀汉（太原沙陀琥珀金；与刘汉赤红 #C41E1E 区分）
+    hou_han: '#C88A22', // 沙陀汉（太原沙陀琥珀金；与西汉赤红 #C41E1E 区分）
     yuan_shao: '#8E5A3C', // 袁绍
     hou_jin: '#D8A828', // 沙陀晋（河东沙陀明金；与晋国赤红 #C4342A、东晋纯白 #FFFFFF 区分）
     hou_zhao: '#6B4F86', // 后赵
@@ -1095,7 +1096,7 @@ export const FLAG_TEXT_LUM_THRESHOLD = 128;
 export const FLAG_TEXT_WHITE_STYLE_FACTIONS: ReadonlySet<string> = new Set(['yue_d']);
 
 /** 强制黑字（无视 lum；史料可考）— 汉赤旗黑字等 */
-export const FLAG_TEXT_BLACK_STYLE_FACTIONS: ReadonlySet<string> = new Set(['han_d']);
+export const FLAG_TEXT_BLACK_STYLE_FACTIONS: ReadonlySet<string> = new Set(['han_d', 'donghan']);
 
 // @ts-ignore
 if (import.meta.hot) {

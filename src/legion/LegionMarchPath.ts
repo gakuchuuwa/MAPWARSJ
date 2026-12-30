@@ -27,7 +27,6 @@ export function resolveMarchTargetOnPath(
         targetCityId: string,
         getFaction: (id: string) => string | undefined
     ) => string,
-    excludeCityId?: string,
 ): string {
     let marchTargetId = targetCityId;
     if (startCityId) {
@@ -41,9 +40,7 @@ export function resolveMarchTargetOnPath(
         }
     }
     if (marchPath.length >= 2) {
-        marchTargetId = findFirstHostileAlongPolyline(factionId, marchPath, marchTargetId, cities, {
-            excludeCityId,
-        });
+        marchTargetId = findFirstHostileAlongPolyline(factionId, marchPath, marchTargetId, cities);
     }
     return marchTargetId;
 }
@@ -53,11 +50,10 @@ export function findFirstHostileAlongPolyline(
     path: LatLng[],
     fallbackTargetId: string,
     cities: MarchCityAccess,
-    options?: { minAlong?: number; excludeCityId?: string },
+    options?: { minAlong?: number },
 ): string {
     const zoc = GameConfig.SIEGE.COMBAT_RADIUS;
     const minAlong = options?.minAlong ?? 0;
-    const excludeCityId = options?.excludeCityId;
     let bestId = fallbackTargetId;
     const fallbackCity = cities.getCity(fallbackTargetId);
     const fallbackProjection = fallbackCity
@@ -85,7 +81,6 @@ export function findFirstHostileAlongPolyline(
 
     for (const city of cities.getCities()) {
         if (!city.factionId || city.factionId === factionId) continue;
-        if (excludeCityId && city.id === excludeCityId) continue;
         if (useBox) {
             if (city.latitude < minLat - zoc || city.latitude > maxLat + zoc) continue;
             const dLng = shortestLongitudeDelta(lng0, city.longitude);

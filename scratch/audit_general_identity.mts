@@ -194,9 +194,18 @@ for (const r of rows) {
     (byNormName.get(norm) ?? byNormName.set(norm, []).get(norm)!).push(r);
 }
 let dupNameCount = 0;
+// 与 tools/chronicle/import-mainline.mts 同一套口径：已核过史源的同名异人，不算重名
+const HOMONYMS = new Set([
+    'bfe_liu_shang|han_d_liushang',       // 刘尚：建武武威将军（卒于47）与永元征西将军（97）
+    'dixiang_wangkuang|jibei_wangkuang',  // 王匡：新莽太师、绿林首领、东汉末河内太守，三人
+    'jibei_wangkuang|lvlin_wangkuang',
+    'dixiang_wangkuang|lvlin_wangkuang',
+]);
+const isHomonymPair = (a: string, b: string): boolean => HOMONYMS.has([a, b].sort().join('|'));
 for (const [, list] of byNormName) {
     const ids = [...new Set(list.map((r) => r.id))];
     if (ids.length > 1) {
+        if (ids.every((a, i) => ids.slice(i + 1).every((b) => isHomonymPair(a, b)))) continue;
         dupNameCount++;
         errors++;
         const exactSame = new Set(list.map((r) => r.name)).size === 1;

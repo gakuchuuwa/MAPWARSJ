@@ -71,6 +71,7 @@ import {
     type SiegeGarrisonBoostFields,
 } from './SiegeGarrisonTier';
 import type { Army } from '../legion/Army';
+import { endMeleeDuty } from '../legion/MeleeCorps';
 // ==================== 类型定义 ====================
 
 export interface BattleFieldUnit {
@@ -147,12 +148,13 @@ export class BattleField implements IOpeningPulseSink {
      * 🔴 [2026-10-15 主人令] 战术模式 300 秒倒计时到点未攻下城池 → 算打平：
      *   · 攻击军团不解散（不走 defeat / destroy）
      *   · 扣除部分士兵，扣除数量与 15 秒减兵（ATTRITION_CHUNK_RATE = 15%）一致
-     *   · 退回战略地图后换一个目标攻击（记录 lastDrawCityId 并清空当前城目标）
+     *   · 退回战略地图歇一口气，接着攻同一座城（2026-12-30 主人「不要留任何跳据点的逻辑」）
      */
     public forceScene13Draw(): void {
         this.scene13Frozen = false;
         if (this.isOver) return;
         this.isOver = true;
+        this.endCorpsDuty();
         this.isDraw = true;
         this.winnerFactionId = null;
 
@@ -179,10 +181,6 @@ export class BattleField implements IOpeningPulseSink {
             if (army) {
                 army.isSiegeAttacker = false;
                 army.siegeTargetCityId = null;
-                if (this.siegeCityId) {
-                    army.lastDrawCityId = this.siegeCityId;
-                    army.needsRetargetAfterDraw = true;
-                }
                 army.clearExternalCombatState?.();
                 army.setVisible?.(true);
                 army.setSpeedMultiplier?.(1.0);
@@ -195,6 +193,7 @@ export class BattleField implements IOpeningPulseSink {
                 army.clearSavedMarchState?.();
                 army.stopMovement?.(false);
                 army.weakCheckAfterBattle = false;
+                army.startPostBattleRest?.();
             }
         }
 
@@ -206,7 +205,7 @@ export class BattleField implements IOpeningPulseSink {
             }
         }
 
-        gameLog('battle', `⚖️ [BattleField] 300秒攻城未克，战斗打平！攻方扣除 15% 兵力并换目标攻击`);
+        gameLog('battle', `⚖️ [BattleField] 到时未克，战斗打平！攻方扣除 15% 兵力，歇过再攻`);
         this.onBattleComplete?.(this.defenderGroup.factionId);
     }
 
@@ -1353,11 +1352,17 @@ export class BattleField implements IOpeningPulseSink {
         });
     }
 
+    /** 乱斗、远征：打完一场，双方的头阵、坐镇换人 */
+    private endCorpsDuty(): void {
+        endMeleeDuty(this.attackerGroup.units.map((bu) => bu.unit), this.defenderGroup.units.map((bu) => bu.unit));
+    }
+
     /**
      * 战斗结束处理
      */
     private resolve(winnerGroup: FactionGroup, loserGroup: FactionGroup): void {
         this.isOver = true;
+        this.endCorpsDuty();
         this.winnerFactionId = winnerGroup.factionId;
 
         // 跟拍军团胜负音效

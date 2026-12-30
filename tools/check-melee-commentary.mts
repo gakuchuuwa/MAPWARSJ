@@ -155,7 +155,7 @@ function hear(text: string): void {
     const own = commentary.lastTag === null || !['own', 'foe', 'pair', 'faction', 'foeFaction', 'city', 'capital', 'general'].includes(commentary.lastTag);
     if (own && !riders && /马队|马蹄|马鞍|征马|车马滚滚|的坐骑|快马/.test(text)) fail(`没有骑兵却说到马：${text}（宿主${current?.host ? `随军 cavalry=${current.host.cavalry}` : current?.live ? `战 rows=${JSON.stringify(current.live.rows)}` : '单人'}）`);
     if (/按下不提|单说(眼前|这)?(这)?一[程路]|单看(这|脚下)|且听下回|下回分解|下回自见|后文自有|留待后文|稍后便知/.test(text)) fail(`挑起话头没下文的废话：${text}`);
-    if (nohorse && /探马|勒马|勒住|单人独骑|一人一骑|这一骑|快马加鞭|铁马|匹马|一人一马|马背|上马|(?<!放)下马/.test(text)) fail(`美洲军中没有马：${text}`);
+    if (nohorse && /探马|勒马|勒住|单人独骑|一人一骑|这一骑|快马加鞭|铁马|匹马|一人一马|马背|上马|(?<![放攻拿夺打])下马/.test(text)) fail(`美洲军中没有马：${text}`);
     if (ended && ended.left < 0.39 && /稳扎稳打|不出所料|稳稳取下/.test(text) || ended && ended.left < 0.39 && VERSES.winAdv.includes(text)) fail(`惨胜说成轻取：${text}`);
     if (endedJu) for (const [k, ju] of Object.entries(VERSE_JU)) if (VERSES[k as Outcome].includes(text) && ju !== endedJu) fail(`对句与兵力对不上（${endedJu}）：${text}`);
     if (h && LONE.test(text)) fail(`大队人马说成一个人：${text}`);
@@ -294,6 +294,7 @@ function fight(host: MeleeArmy, foe: MeleeArmy, city: MeleeCity | null, view: (l
         for (const f of [0, 1] as const) if (left[f] < left[other(f)] * 0.8) behind[f] = true;
         if (sea && chance(0.004)) live.weather = pick(SKY);
         for (const f of [0, 1] as const) {
+            if (left[other(f)] <= 0) break;   // 一方已打光就收场，不许两边同时归零还算谁赢
             if (chance(0.02)) rate[f] = slow * (0.003 + rnd() * 0.012);
             const cut = Math.min(left[f], total[f] * rate[f] * rnd() * (f === strong ? 0.25 : 1)), hero = live.lead[f ? 0 : 1];
             left[f] -= cut;
@@ -487,6 +488,29 @@ function generalsOfFaction(f: string): string {
     const n = log.length;
     step(15_000, soloView);
     if (log.length !== n) fail(`随军转单人后还念了旧话：${log.slice(n).join('｜')}`);
+}
+
+// 单骑去投人，半路换了一位：要交代原来那位没投成
+{
+    let t = 0, finish: (() => void) | null = null, freeAt = 0;
+    const log: string[] = [];
+    const v = new MeleeCommentary({
+        ready: () => t >= freeAt, prefetch: () => {},
+        speak: (text, tone, done) => { log.push(text); finish = done; freeAt = t + 600 + text.length * 215 / (tone.pace ?? tone.rate); },
+    }, factionName, () => t, () => 0.1);
+    const raw = CITIES_V2.find(c => c.id === 'city_hanzhong')!;
+    const at: MeleeCity = { id: raw.id, name: raw.name, pass: false, lat: raw.lat, lng: raw.lng, factionId: 'shu', factionName: factionName('shu')!, capital: false, guards: [], troops: 20000 };
+    const ride = (generalId: string | null): void => {
+        for (let i = 0; i < 40; i++) {
+            t += 400;
+            if (finish && t >= freeAt) { const f = finish; finish = null; f(); }
+            v.update({ hush: false, classic: null, seek: generalId ? { generalId, city: at } : null, host: null, goal: null, near: [], around: [], capital: null, fighting: false, live: null });
+        }
+    };
+    ride('langzhou_zhangfei'); ride(null); ride('huizhou_zhugeliang');
+    if (!log[0]?.includes('张飞')) fail(`没说要找张飞：${log.join('｜')}`);
+    if (!log.some(x => x.includes('张飞') && x.includes('诸葛亮'))) fail(`换了人没交代：${log.join('｜')}`);
+    console.log(`半路换人：${log.find(x => x.includes('张飞') && x.includes('诸葛亮'))}`);
 }
 
 // 势力不能说错：半路上城换了主人要改口；守将不是城主自家的人要交代出身

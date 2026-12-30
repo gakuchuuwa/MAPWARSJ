@@ -1,7 +1,7 @@
 /**
  * 远征：中国名将组成的华夏大军，挨个文化打过去。世界规则与乱斗完全一样，只多下面这几条。
  * 🔴 [2026-12-29 主人令]
- *   · 「只合并正统王朝，别把农民起义等也合并进来」「还有北朝，五胡」并剔除建文、武周、郭周、姬周、南明、明郑、殷商、萧齐：15 家合成一家「华夏」，其余势力照旧独立登场；
+ *   · 「只合并正统王朝，别把农民起义等也合并进来」「还有北朝，五胡」并剔除建文、武周、郭周、姬周、南明、明郑、殷商、萧齐：16 家合成一家「华夏」（西汉、东汉 12-30 起各算一家），其余势力照旧独立登场；
  *     只在远征里合并，各家武将带的仍是本朝的兵，乱斗、历史、晋级赛的势力一家不动；
  *   · 五员名将带五万兵出征，兵不从城里抽；选将优先同势力（优先够 5 名将的，其次 4+1、3+2 搭配）；军团打光了换五员名将、再带五万，从最近的华夏据点出发，接着打同一座；
  *   · 「69个对手，轮番换，优先打对手的大城，中城，小城，城寨，打下就算完成目标，下一个文化」「有关隘要塞也行」：
@@ -11,9 +11,9 @@
 import type { MeleeFaction, MeleeGeneral, MeleeRoster } from './meleeSeating';
 
 export const HUAXIA = 'huaxia';
-/** 合成华夏的 15 家正统王朝（已剔除建文、武周、郭周、姬周、南明、明郑、殷商、萧齐，改独立登场） */
+/** 合成华夏的 16 家正统王朝（已剔除建文、武周、郭周、姬周、南明、明郑、殷商、萧齐，改独立登场） */
 export const HUAXIA_DYNASTIES: ReadonlySet<string> = new Set([
-    'qin', 'han_d', 'caowei', 'shu', 'sunwu_d', 'xijin', 'dongjin', 'liusong', 'nan_liang', 'chen',
+    'qin', 'han_d', 'donghan', 'caowei', 'shu', 'sunwu_d', 'xijin', 'dongjin', 'liusong', 'nan_liang', 'chen',
     'sui', 'tang', 'song', 'nansong', 'ming_d',
 ]);
 /** 一支远征军的武将数与兵力 */
@@ -26,7 +26,7 @@ const CAPITAL = 'city_changan';
 
 export const inHuaxia = (factionId: string): string => (HUAXIA_DYNASTIES.has(factionId) ? HUAXIA : factionId);
 
-/** 乱斗名册 → 远征名册：15 家并成一家，其余原样 */
+/** 乱斗名册 → 远征名册：16 家并成一家，其余原样 */
 export function toExpeditionRoster(base: MeleeRoster): MeleeRoster {
     const merged = [...base.factions.values()].filter((f) => HUAXIA_DYNASTIES.has(f.id));
     const generals = new Map<string, MeleeGeneral>();
@@ -52,7 +52,7 @@ export function toExpeditionRoster(base: MeleeRoster): MeleeRoster {
     return { factions, generals, usersOfLegion, kinOfCity };
 }
 
-/** 15 家抽到的据点里挑一座当华夏的首都：先长安，再按城的大小；其余各家照旧 */
+/** 16 家抽到的据点里挑一座当华夏的首都：先长安，再按城的大小；其余各家照旧 */
 export function toExpeditionSeats(seats: ReadonlyMap<string, string>, typeOf: (cityId: string) => string | undefined): Map<string, string> {
     const ours = [...seats].filter(([f]) => HUAXIA_DYNASTIES.has(f)).map(([, c]) => c);
     const out = new Map([...seats].filter(([f]) => !HUAXIA_DYNASTIES.has(f)));

@@ -1086,7 +1086,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_yinshan_beiyuan',
-        name: '左贤王庭', battleName: '漠南破北庭之战',
+        name: '阴山北原', battleName: '漠南破北庭之战',
         lat: 42.35,
         lng: 107.8,
         scriptYear: 49,

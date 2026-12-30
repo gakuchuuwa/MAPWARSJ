@@ -1,4 +1,4 @@
-import { battleOrder } from '../legion/CorpsLineup';
+import { rotatedOrder } from '../legion/CorpsLineup';
 import { armyGenerals, meleeSideLineups, type LineupGeneral } from '../legion/MeleeCorps';
 import { isMeleeWorld } from '../events/meleeRandomOwners';
 import {FACTION_GENERALS, getFactionIdOfGeneral, getGeneralRecordByGeneralId, setGeneralPortraitOverride} from '../data/FactionGenerals';
@@ -433,6 +433,8 @@ export class CombatUI {
     private lineupPortraitLayout: (() => void) | null = null;
     /** 战略地图上现在挂着谁的立绘栏；空＝没挂 */
     private strategicLineupKey = '';
+    /** 这一场双方的名单：打完头阵、坐镇就换人了，收场画面还得照开打时的先后摆 */
+    private boutLineups: { bout: object; key: string; lineups: [LineupGeneral[], LineupGeneral[]] | null } | null = null;
     private leftGeneralNameTag!: HTMLDivElement;
     private rightGeneralNameTag!: HTMLDivElement;
     private leftLegionTag!: HTMLDivElement;
@@ -664,6 +666,8 @@ export class CombatUI {
     private static readonly LEGACY_GENERIC_PORTRAIT_KEYS = new Set(['区域冲突']);
 
     /** 暂停钩子（GameApp 注入 timeSystem），游戏内校正立绘时暂停推演 */
+    /** 战略地图上点了跟随军团某员副将的立绘：换他当主将 */
+    public leadPickHook?: (army: Army, generalId: string) => void;
     public pauseHook?: { setPaused(p: boolean): void; isGamePaused(): boolean };
     /** 立绘校正面板（游戏内一键校正 + 方向键微调 + 保存） */
     private correctorOpen = false;
@@ -1554,7 +1558,7 @@ export class CombatUI {
 
         if (!on) {
             this.renderCultureBanners(null);
-            if (this.lineupPortraits) this.mountLineupPortraits(undefined);
+            this.mountLineupPortraits(undefined);
             this.scene13SpeedButton?.remove();
             this.scene13SpeedButton = null;
             this.scene13TechSizeObserver?.disconnect();
@@ -2740,8 +2744,14 @@ export class CombatUI {
             this.sideElement(f === 0 ? 'attacker' : 'defender', this.leftGeneralNameTag, this.rightGeneralNameTag).dataset.generalId ?? null;
         if (key !== this.strategicLineupKey) {
             let lineups: [LineupGeneral[], LineupGeneral[]] | null = null;
-            if (key && marching) lineups = [battleOrder(armyGenerals(army)).map((generalId) => ({ generalId })), []];
-            else if (key && units) lineups = meleeSideLineups(units, [shownOf(0), shownOf(1)], (window as any).game?.legionManager?.getActiveGeneralIds?.() ?? new Set<string>());
+            if (key && marching) lineups = [rotatedOrder(armyGenerals(army)).map((generalId) => ({ generalId })), []];
+            else if (key && units) {
+                const bout = this.boundRegionalBattleField ?? units;
+                if (this.boutLineups?.bout !== bout || this.boutLineups.key !== key) {
+                    this.boutLineups = { bout, key, lineups: meleeSideLineups(units, [shownOf(0), shownOf(1)], (window as any).game?.legionManager?.getActiveGeneralIds?.() ?? new Set<string>()) };
+                }
+                lineups = this.boutLineups.lineups;
+            }
             this.mountLineupPortraits(lineups ? [this.portraitLineup(lineups[0]), this.portraitLineup(lineups[1])] : undefined);
             this.strategicLineupKey = key;
         }
@@ -2838,6 +2848,13 @@ export class CombatUI {
                 captionRow.appendChild(caption);
 
                 card.append(stage, captionRow);
+                if (!this.scene13LayoutOn && this.followedArmy?.staffGeneralIds?.includes(general.generalId)) {
+                    card.classList.add('qt-pick');
+                    card.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        this.pickLead(general.generalId);
+                    });
+                }
                 column.appendChild(card);
             });
             document.body.appendChild(column);
@@ -2867,6 +2884,16 @@ export class CombatUI {
         this.lineupPortraitLayout = layout;
         if (!this.scene13LayoutOn) return;   // 战略地图上大立绘由战略面板管
         for (const f of [0, 1] as const) if (lineups[f].length) this.highlightLineupGeneral(f, lineups[f][0].generalId);
+    }
+
+    /** 点副将的小立绘：他当主将，换到底部大立绘；原主将回到上方小立绘。F2 调校开着时不响应 */
+    private pickLead(generalId: string): void {
+        const army = this.followedArmy;
+        if (!army || army.isDestroyed || this.correctorOpen || this.scene13LayoutOn) return;
+        this.leadPickHook?.(army, generalId);
+        if (army.generalId !== generalId) return;
+        this.setFollowedArmy(army);
+        this.syncStrategicLineups();
     }
 
     /** 文化横幅：徽记＋大字＋小字，样式在 Tournament.css */
@@ -2933,11 +2960,11 @@ export class CombatUI {
 
     /** 阵亡（主将队死光）的武将立绘变灰：上方小立绘，和还没人接掌时底部那张大立绘 */
     private grayFallenGenerals(f: 0 | 1, id: string, fallen: readonly string[]): void {
-        const column = this.lineupPortraits?.[f], key = `${id}|${fallen.length}`;
-        if (!column || column.dataset.fallen === key) return;
+        const column = this.lineupPortraits?.[f], key = `${id}|${fallen.length}`, big = this.sideElement(f === 0 ? 'attacker' : 'defender', this.leftPortrait, this.rightPortrait);
+        if (big.classList.contains('qt-fallen') !== fallen.includes(id)) big.classList.toggle('qt-fallen');
+        if (!column || column.dataset.fallen === key) return;   // 单将上阵没有上方小立绘，只灰大立绘
         column.dataset.fallen = key;
         for (const card of column.querySelectorAll<HTMLElement>('.qt-general')) card.classList.toggle('qt-fallen', fallen.includes(card.dataset.generalId!));
-        this.sideElement(f === 0 ? 'attacker' : 'defender', this.leftPortrait, this.rightPortrait).classList.toggle('qt-fallen', fallen.includes(id));
     }
 
     private highlightLineupGeneral(f: 0 | 1, id: string): void {
@@ -3054,8 +3081,8 @@ export class CombatUI {
             const isAtt = sideKey === 'attacker';
             if (this.lineupPortraits && s.generalId) {
                 this.highlightLineupGeneral(isAtt ? 0 : 1, s.generalId);
-                this.grayFallenGenerals(isAtt ? 0 : 1, s.generalId, s.fallen);
             }
+            if (s.generalId) this.grayFallenGenerals(isAtt ? 0 : 1, s.generalId, s.fallen);
             const nextSix: TacticalSixSet = s.queuedSkill ?? s.autoNextSkill;
             const isManual = s.queuedSkill !== null;
             // 对方刚放、我还没回应的那一计（只用来显示武将接下来按顺序放哪一计）
@@ -6362,8 +6389,10 @@ export class CombatUI {
             let result!: { ok: boolean; error?: string; backupFile?: string };
             for (let attempt = 0; ; attempt++) {
                 const res = await fetch('/api/portrait-adjust');
-                const baseMtime = res.ok ? (res.headers.get('X-Adjust-Mtime') ?? '') : '';
-                disk = res.ok ? await res.json() : structuredClone(DEFAULT_PORTRAIT_ADJUST);
+                // 读不到盘上最新数据就不写：拿内存里的旧数据整份写回，会盖掉别处刚存的手调
+                if (!res.ok) throw new Error(`读取最新调校失败（HTTP ${res.status}），没有保存，请再按一次`);
+                const baseMtime = res.headers.get('X-Adjust-Mtime') ?? '';
+                disk = await res.json();
                 disk.images = disk.images ?? {};
                 for (const path of this.correctorDirtyPaths) {
                     const adj = this.correctorData.images?.[path];

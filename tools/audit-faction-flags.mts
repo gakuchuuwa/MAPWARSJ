@@ -43,7 +43,7 @@ const byFlag = new Map<string, string[]>();
 for (const f of used) {
     if (f === 'panshu') continue;   // 叛军（panshu，无字旗）不显示旗号
     const g = flagOf(f);
-    if (wantsCultureSymbol(f, names.get(f) ?? f, g, getFactionCultureAt(f, undefined))) continue;   // 图案旗，没有字
+    if (wantsCultureSymbol(f, getFactionCultureAt(f, undefined))) continue;   // 图案旗，没有字
     byFlag.set(g, [...(byFlag.get(g) ?? []), f]);
 }
 const dup = [...byFlag].filter(([, v]) => v.length > 1 && v.some((f) => !flags.has(f)));

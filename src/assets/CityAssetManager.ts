@@ -3,7 +3,6 @@ import { getFactionFlagTextAt } from '../data/SandboxDisplayNames';
 import { getCurrentStageYear } from '../data/generalOnStage';
 import { isFactionIdle } from '../data/eraFactionDisplay';
 import { CULTURE_TEXT_FLAG, getCultureEmblemFile } from '../data/CultureEmblems';
-import { FACTIONS } from '../data/factions';
 import { getFactionCultureAt } from '../data/FactionCulture';
 import { baseFactionId, paintColorOf } from '../data/AwayColors';
 import { FLAG_TEXT_WHITE_STYLE_FACTIONS, FLAG_TEXT_BLACK_STYLE_FACTIONS, HISTORICAL_FACTION_COLORS, FLAG_TEXT_LUM_THRESHOLD } from '../data/HistoricalFactionColors';
@@ -56,7 +55,7 @@ export class CityAssetManager {
         'heruli': '赫鲁',   // 赫鲁利（经典战导入）
         'huanchu': '楚',   // 桓楚（经典战导入）
         'gallic_empire': '高卢',   // 高卢帝国（经典战导入）
-        'jingzhou': '刘',   // 荆州（经典战导入）
+        'jingzhou': '荆',   // 荆州（经典战导入）
         'libiya': '利比',   // 利比亚（经典战导入）
         'jiaxite': '加喜',   // 加喜特（经典战导入）
         'sesali': '色萨',
@@ -108,7 +107,7 @@ export class CityAssetManager {
 
 'maqidun': '马其',
         'taino_d': '泰诺',
-'gaogouli': '高句',
+'gaogouli': '高丽',
         'xinluo': '新罗',
 
         'shu': '汉',
@@ -144,6 +143,7 @@ export class CityAssetManager {
 'caowei': '魏',
 'han': '韩',
 'han_d': '汉',
+'donghan': '汉',
 'juqu_d': '凉',
 'tufa_d': '凉',
 'qiuchi': '仇池',
@@ -444,8 +444,8 @@ export class CityAssetManager {
         'xiye': '西夜',
     'panshu': 'RANDOM',   // 无主据点：灰布旗＋本据点文化图案
         // 🔴 [2026-10-24] 恢复 2026-10-23 归并时被并入占位势力的各家政权（旗面照常染色；起义势力不特殊处理）
-        'qiufu': '裘甫',
-        'chendiaoyan': '畲汉',
+        'qiufu': '罗平',
+        'chendiaoyan': '漳',
         'yezongliu': '处',
         'qianhui': '回',   // 🔴 [2026-10-28 势力改名「回军→回民」，旗号同步单字「回」]
         'miaomin': '苗',
@@ -812,7 +812,7 @@ export class CityAssetManager {
         'florence': '佛罗',
         'tuitonga': '汤加',
         'rapanui': '拉帕',
-        'later_baekje': '后百',
+        'later_baekje': '百济',
         'arverni': '阿维',
         'aksum': '阿克',
         'milan_duchy': '米兰',
@@ -1050,7 +1050,7 @@ export class CityAssetManager {
     'hulan_jun': '桂阳',
     'xuchang_yijun': '阳明',
     'lianglong_jun': '乌浒',
-    'yizhou_mu': '刘',
+    'yizhou_mu': '益',
     'liuyao_jun': '刘',
     'nanzhong_yijun': '南中',
     'jiuzhen_yijun': '九真',
@@ -2039,17 +2039,6 @@ export class CityAssetManager {
         keys.add(variantKey);
     }
 
-    private static factionNameMap: Map<string, string> | null = null;
-    private static getFactionFullName(factionId: string): string {
-        if (!this.factionNameMap) {
-            this.factionNameMap = new Map();
-            for (const f of FACTIONS) {
-                this.factionNameMap.set(f.id, f.name);
-            }
-        }
-        return this.factionNameMap.get(factionId) ?? (window as any).game?.factionManager?.getFactionName(factionId) ?? factionId;
-    }
-
     /** 旗号文字的渲染参数（文字内容 + 配色 + 缓存键），生成与查缓存共用一份，避免两处算歪 */
     private static resolveFlagTextSpec(
         shownId: string,
@@ -2141,11 +2130,10 @@ export class CityAssetManager {
             textToRender = toFlagText(textToRender, factionId, buildingStyle);
         }
 
-        // 🔴 势力旗帜规则（口径见 FlagOneChar.wantsCultureSymbol）：汉字区外一律图案；汉字区内两字以内写字，三字以上贴文化符号。
+        // 🔴 势力旗帜规则（口径见 FlagOneChar.wantsCultureSymbol）：汉字区外一律图案；汉字区内用汉字的写字，不用汉字的部族贴文化符号。
         //   符号为透明底 `/culture-emblems/faction/{key}_{w|b}.png`，保留各势力独立旗色。
-        const fullName = this.getFactionFullName(factionId);
         const flagCulture = getFactionCultureAt(factionId, undefined) ?? buildingStyle;
-        if (!idle && wantsCultureSymbol(factionId, fullName, textToRender, flagCulture)) {
+        if (!idle && wantsCultureSymbol(factionId, flagCulture)) {
             const culture = flagCulture;
             const cultureEmblem = getCultureEmblemFile(culture);
             if (cultureEmblem) {

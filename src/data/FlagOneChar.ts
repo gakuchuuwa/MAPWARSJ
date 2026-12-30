@@ -13,7 +13,7 @@
  *   ③ 那一个字没被别的势力当一字旗号用（撞了就照旧两字，例：匈人≠匈牙利的「匈」）。
  * 不满足就照旧取前两字。同一家可共用一字的（源氏＝源），直接在 SANDBOX_DISPLAY_NAMES 写一字，不走这里。
  */
-import { HISTORICAL_FACTION_FLAG_TEXT, SANDBOX_DISPLAY_NAMES } from './SandboxDisplayNames';
+import { SANDBOX_DISPLAY_NAMES } from './SandboxDisplayNames';
 import { CITIES_V2 } from './cities_v2';
 import { getFactionCultureAt } from './FactionCulture';
 
@@ -23,11 +23,8 @@ const ONE_CHAR_SUFFIXES = new Set(['州', '国', '族', '氏', '家', '部', '�
 /** ② 单字代表不了势力的两字名（照旧写两字） */
 const NO_ONE_CHAR = new Set(['土家', '五部', '南部', '南朝', '萨朝', '中国', '濊族', '成家', '仲家', '左部']);
 
-/**
- * 3 字以上势力名中允许保留单字旗号的中国/东亚历史国号、姓氏军号与专属单字简称。
- * 供 FactionTier（是否图案旗）与 CityAssetManager（3字以上转符号判定）共用同一真源。
- */
-export const HISTORICAL_SINGLE_CHAR_FLAGS: ReadonlySet<string> = new Set([
+/** 史上通行的单字国号、姓氏军号：几家同用也照样缩成这一个字 */
+const HISTORICAL_SINGLE_CHAR_FLAGS: ReadonlySet<string> = new Set([
     '夏', '商', '周', '秦', '汉', '魏', '蜀', '吴', '晋', '隋', '唐', '宋',
     '齐', '梁', '陈', '辽', '金', '元', '明', '清', '燕', '赵', '韩', '楚', '凉', '越',
     '鲁', '巴', '滇', '成', '代', '郑', '许',
@@ -35,48 +32,9 @@ export const HISTORICAL_SINGLE_CHAR_FLAGS: ReadonlySet<string> = new Set([
 ]);
 
 /**
- * 有明确史载名号或按史推定的势力旗字，保留文字（含按年份切换的旗号）。
- * 供 FactionTier（是否图案旗）与 CityAssetManager（3字以上转符号判定）共用同一真源。
- */
-export const HISTORICAL_TEXT_FLAG_FACTIONS: ReadonlySet<string> = new Set([
-    'zhongshan', // 中山国 → 「中山」二字旗（2026-11-22 主人定）    'zhonghang_shi',
-    'zhenggong_jun',
-    'suling_jun',
-    'lufang_han',
-    'dengfeng_jun',
-    'pangmeng_jun',
-    'zhangying_jun',
-    'chenjing_jun',
-    'zhuda_jun',
-    'buyang_jun',
-    'hulan_jun',
-    'xuchang_yijun',
-    'lianglong_jun',
-    'liuyao_jun',
-    'nanzhong_yijun',
-    'jiuzhen_yijun',
-    'jiaozhi_yijun',
-    'zhangfeng_jun',
-    'xiliangjun',
-    'chengdu_ying',
-    'hejian_yong',
-    'fuliu_jun',
-    'yangxuangan_jun',
-    'lihuaiguang_jun',
-    'dachanghe',
-    'xingguo_jun',
-    'nan_xiongnu',
-]);
-
-export function keepsHistoricalFlagText(factionId: string, text: string): boolean {
-    return Object.hasOwn(HISTORICAL_FACTION_FLAG_TEXT, factionId)
-        || HISTORICAL_TEXT_FLAG_FACTIONS.has(factionId)
-        || HISTORICAL_SINGLE_CHAR_FLAGS.has(text);
-}
-
-/**
  * 🔴 [2026-12-24 主人「除了汉字区，其他都用图案」「第一标准是符合历史」]
  * 只有自己用汉字立号书写的政权、义军才在旗上写字，其余一律图案旗（专属纹章优先，没有就用本文化符号）。
+ * 写不写字只看用不用汉字，与势力全名几个字无关（旗面本来就只取 1–2 字）。
  * 先按势力文化给默认值，再按史实逐家例外。
  */
 const HANZI_STYLES: ReadonlySet<string> = new Set([
@@ -97,13 +55,16 @@ const NON_HANZI_EXCEPTIONS: ReadonlySet<string> = new Set([
     'heishui', 'fuyu', 'xibo_d', 'haixi_nvzhen', 'jilimi', 'yilou', 'wuji', 'wure', 'yehe', 'wula', // 东北
     'hui', 'mahan', // 朝鲜
     'luoyue', 'lianglong_jun', // 越南
+    'ganzhou_huihu', // 回鹘文
+    'wuguobu', 'suolun', 'eluoke', 'ewenki', 'elunchunzu', 'yeren_nvzhen', 'nikan_wailan', // 东北诸部
+    'tumed', 'wuzhumuqin', 'sunite', 'keerqin', 'yongxiebu', // 蒙古诸部
+    'yizhi', // 邪马台：《隋书·倭国传》「无文字，唯刻木结绳」
 ]);
 
 /** 没有专属纹章的在场势力，是否改贴文化符号 */
-export function wantsCultureSymbol(factionId: string, fullName: string, rendered: string, culture: string | undefined): boolean {
-    if (NON_HANZI_EXCEPTIONS.has(factionId)) return true;
-    if (culture && !HANZI_STYLES.has(culture) && !HANZI_EXCEPTIONS.has(factionId)) return true;
-    return (Array.from(fullName).length >= 3 || EXONYM_SYMBOL_FLAG_FACTIONS.has(factionId)) && !keepsHistoricalFlagText(factionId, rendered);
+export function wantsCultureSymbol(factionId: string, culture: string | undefined): boolean {
+    if (NON_HANZI_EXCEPTIONS.has(factionId) || EXONYM_SYMBOL_FLAG_FACTIONS.has(factionId)) return true;
+    return !!culture && !HANZI_STYLES.has(culture) && !HANZI_EXCEPTIONS.has(factionId);
 }
 
 /**

@@ -34,7 +34,7 @@ import { roadRegistry } from '../roads/RoadRegistry';
 import { RebellionSystem } from '../systems/RebellionSystem';
 import { initializeTradeTrafficLayer } from '../map/TradeTrafficLayer'; // [2026-08-31] 战略地图商贸交通层
 import { initializeAnimalAmbientLayer } from '../map/AnimalAmbientLayer'; // [2026-08-31] 战略地图野生动物生态层
-import { initializeCityLifeAmbientLayer, setCityLifePresenceFilter } from '../map/CityLifeAmbientLayer'; // 据点民生层：港口、炉火 ZOOM 9 起，生产方式 ZOOM 11 起
+import { initializeCityLifeAmbientLayer, setCityLifePresenceFilter } from '../map/CityLifeAmbientLayer'; // 据点民生层：港口 ZOOM 9 起，生产方式 ZOOM 11 起
 
 // [NEW] Visual Renderers
 import { GameUIManager } from './GameUIManager';
@@ -1265,6 +1265,7 @@ export class GameApp {
             // 🔴 [2026-09-11 主人定 A 方案] 剧本军的真实历史目标（任务条显示用）
         });
         this.playerQuests = quests;
+        this.combatUI.leadPickHook = (army, generalId) => quests.changeArmyLead(army, generalId);
         new MeleeNarrator(this);
 
         this.playerHUD = new PlayerHUD(hero, quests, {

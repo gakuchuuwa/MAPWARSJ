@@ -212,12 +212,15 @@ for (const [generalId, members] of imported) {
         changes.push({year:m.e.年, factionId:m.fid});
         current = m.fid;
     }
-    // 原文只写了王号、职号，显示名已改成「势力＋武将」的，重新生成时保持
-    const sourceName = previous.get(generalId)?.sourceName;
+    // 原文只写了王号、职号，显示名已改成「势力＋武将」的，重新生成时保持；立绘与精锐一并保留
+    const prev = previous.get(generalId);
+    const sourceName = prev?.sourceName;
     generated.set(generalId, {
         generalId, generalName:sourceName ? factions.get(first.fid) + '武将' : first.label, sourceName, factionId:first.fid, cityId:first.cityId,
         from:first.e.年, to:members.at(-1).e.年, generic:first.generic || undefined,
-        battlefield:battle.has(generalId) || undefined, changes:changes.length ? changes : undefined
+        battlefield:battle.has(generalId) || undefined, portrait:prev?.portrait,
+        eliteName:prev?.eliteName, eliteTier:prev?.eliteTier,
+        changes:changes.length ? changes : undefined
     });
 }
 const data = [...generated.values()].sort((a,b) => a.generalId.localeCompare(b.generalId,'en'));

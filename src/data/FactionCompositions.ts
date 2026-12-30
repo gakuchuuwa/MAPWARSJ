@@ -657,6 +657,10 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionName: "古典时代华夏军团",
         legionType: "region",
     },
+    "donghan": {
+        legionName: "古典时代华夏军团",
+        legionType: "region",
+    },
     "you": {
         legionName: "古典时代太行军团",
         legionType: "region",
@@ -3219,7 +3223,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
     "shifa_rouran": { legionName: "封建时代突厥军团", legionType: "region" },
     "maoyi": { legionName: "帝国时代海峡军团", legionType: "region" },
     "xifalanji": { legionName: "封建时代法兰克军团", legionType: "region" },
-    "dongfalanji": { legionName: "封建时代东法兰克军团", legionType: "region" },    "xijin": { legionName: "古典时代吴越军团", legionType: "region" },
+    "dongfalanji": { legionName: "封建时代东法兰克军团", legionType: "region" },    "xijin": { legionName: "古典时代华夏军团", legionType: "region" },
     "nanzhong_yijun": { legionName: "古典时代巴蜀军团", legionType: "region" },
     "jiuzhen_yijun": { legionName: "古典时代交趾军团", legionType: "region" },
     "jiaozhi_yijun": { legionName: "古典时代交趾军团", legionType: "region" },

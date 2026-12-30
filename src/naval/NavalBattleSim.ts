@@ -5,7 +5,7 @@
  *   · 船数按史实比例，大的一方最多 40 条；
  *   · 阵型按逐场布阵表（src/naval/ships/battles.mjs、array.mjs，32 种阵）；
  *   · 船型与舰队谱走 src/naval/ships/fleets.mjs、types.mjs（立体船模）；
- *   · 旗舰沉没或被夺只使士气大跌，不再当场全军溃散（除非该场史实如此）。
+ *   · 旗舰沉没或被夺：士气大跌，武将下阵、不能再放武将技，余船接着打（见 generalAfield）；史实胜方的旗舰打不沉夺不走（见 holdsFast）。
  * 本类作为新海战 FleetSim 的基类（承载六计、天气、计谋槽、火势、残兵折算、胜负回写）。
  *
  * 坐标：世界平面（2800×1600，1 米＝4 单位），x 向右、y 向下；航向用屏幕数学角（弧度）。
@@ -387,6 +387,7 @@ export class NavalBattleSim {
     /** 【混】敌方每秒掉血比例（占各船满血） */
     protected readonly skillPanicBleedRate: Record<NavalSide, number> = { attacker: 0, defender: 0 };
     protected readonly fleets: Record<NavalSide, NavalFleetInit>;
+    private readonly hasGeneral: Record<NavalSide, boolean>;
     public readonly skillGauge: Record<NavalSide, number> = { attacker: 0, defender: 0 };
     public readonly skillRateMult: Record<NavalSide, number> = { attacker: 1, defender: 1 };
     public readonly skillRatePerSec: Record<NavalSide, number> = { attacker: 6.25, defender: 6.25 };
@@ -422,10 +423,12 @@ export class NavalBattleSim {
             attacker: profA ? profA.tier === 'famous' : !!init.attacker.isFamous,
             defender: profD ? profD.tier === 'famous' : !!init.defender.isFamous,
         };
+        const led = (f: NavalFleetInit): boolean => !!(f.generalId || f.hasGeneral || f.isFamous);
+        this.hasGeneral = { attacker: led(init.attacker), defender: led(init.defender) };
         const BASE_RATE = 100 / SCENE13_SKILL_FILL_SEC;
         for (const s of ['attacker', 'defender'] as const) {
             const sideInit = init[s];
-            // 与陆战一致：没有武将的一方也按普将基准充槽（名将 ×1.25、精锐按档另乘）
+            // 与陆战一致：普将按基准充槽（名将 ×1.25、精锐按档另乘）；没有武将的一方不集气，见 generalAfield
             const genMult = this.isFamous[s] ? 1.25 : 1.0;
             const tier = sideInit.eliteTier;
             const eliteMult = (tier != null && ELITE_RATE_MULTS[tier] !== undefined) ? ELITE_RATE_MULTS[tier] : 1.0;
@@ -745,6 +748,14 @@ export class NavalBattleSim {
         return this.ships.find((s) => s.role === 'flag' && s.origSide === side);
     }
 
+    /**
+     * 有武将在阵：他的旗舰还在本方手里、没沉没逃。集气、放计、名将压制都看它。
+     * 🔴 [2026-12-30 主人「同意，海战也照这条改」] 与陆战主将队打光同一条：旗舰沉了或被夺，武将就下阵，不能再放武将技。海战每方只有一员武将，没有人可换。
+     */
+    public generalAfield(side: NavalSide): boolean {
+        return this.hasGeneral[side] && this.ships.some((s) => s.role === 'flag' && s.side === side && s.state === 'alive');
+    }
+
     /** 上风方：风从它那边吹向对方 */
     public windwardSide(): NavalSide | null {
         const ca = this.centroid('attacker');
@@ -811,7 +822,8 @@ export class NavalBattleSim {
             return this.favored === side ? HIST_SIX_WIN : HIST_SIX_LOSE;
         }
         const opp: NavalSide = side === 'attacker' ? 'defender' : 'attacker';
-        if (this.isFamous[side] !== this.isFamous[opp]) {
+        const oppFamous = this.isFamous[opp] && this.generalAfield(opp);   // 对方名将不在阵上，压不住这一计
+        if (this.isFamous[side] !== oppFamous) {
             return this.isFamous[side] ? 1.5 : 0.5;
         }
         return 1.0;
@@ -978,7 +990,7 @@ export class NavalBattleSim {
     protected defectShips(side: NavalSide, opp: NavalSide, quota: number): number[] {
         let left = quota;
         const ids: number[] = [];
-        const victims = this.sixVictims(opp, true);
+        const victims = this.sixVictims(opp, true).filter((v) => !this.holdsFast(v));
         for (const v of victims) {
             if (left <= 0) break;
             if (v.hp <= left) {
@@ -1133,7 +1145,7 @@ export class NavalBattleSim {
         if (this.rallyCd > 0) this.rallyCd = Math.max(0, this.rallyCd - dt);
         if (this.routSide !== null) return;
         // 历史模式绝地反击：史实胜方船力落后到对方 0.8 倍 → 技能槽立刻充满
-        if (this.isScriptMode && this.favored !== null && this.rallyCd <= 0 && this.phase !== 'approach') {
+        if (this.isScriptMode && this.favored !== null && this.rallyCd <= 0 && this.phase !== 'approach' && this.generalAfield(this.favored)) {
             const fav = this.favored;
             const los: NavalSide = fav === 'attacker' ? 'defender' : 'attacker';
             let hf = 0, hl = 0;
@@ -1149,6 +1161,7 @@ export class NavalBattleSim {
         }
         for (const side of ['attacker', 'defender'] as const) {
             if (this.skillRatePerSec[side] <= 0) continue;
+            if (!this.generalAfield(side)) { this.skillGauge[side] = 0; this.queuedSkill[side] = null; continue; }
             this.skillGauge[side] = Math.min(100, this.skillGauge[side] + this.skillRatePerSec[side] * dt);
         }
         if (this.phase === 'approach' || this.skillCastCooldown > 0) return;
@@ -1528,8 +1541,17 @@ export class NavalBattleSim {
         if (s.hp <= 0) this.sink(s);
     }
 
+    /**
+     * 史实战役里胜方的旗舰：打得再伤也不沉、不被夺（鸣梁的李舜臣、鄱阳湖的朱元璋，旗舰都没丢）。
+     * 旗舰一丢武将就下阵、放不了计，史实胜方会反过来打输，所以必须守住；乱斗、平局不管。
+     */
+    protected holdsFast(s: NavalShip): boolean {
+        return this.isScriptMode && this.favored !== null && s.role === 'flag' && s.side === this.favored;
+    }
+
     protected sink(s: NavalShip): void {
         if (s.state !== 'alive') return;
+        if (this.holdsFast(s)) { s.hp = s.maxHp * 0.05; return; }
         s.hp = 0;
         s.state = 'sinking';
         s.sinkAt = this.time;
@@ -1670,7 +1692,7 @@ export class NavalBattleSim {
         lose.boardCd = 10;
         // 打光了船上的人：船还完好就夺下来换旗，否则败兵点火弃船并推开脱离
         const captureP = lose.role === 'flag' ? 0.7 : 0.4;
-        if (lose.hp > lose.maxHp * 0.35 && this.rng() < captureP) this.capture(lose, win);
+        if (!this.holdsFast(lose) && lose.hp > lose.maxHp * 0.35 && this.rng() < captureP) this.capture(lose, win);
         else {
             this.ignite(lose);
             this.damage(lose, lose.maxHp * 0.3, 0, win.side);

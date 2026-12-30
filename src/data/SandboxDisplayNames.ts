@@ -34,7 +34,7 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
     'heruli': '赫鲁', // 赫鲁利
     'huanchu': '楚', // 桓楚
     'gallic_empire': '高卢', // 高卢帝国
-    'jingzhou': '刘', // 荆州
+    'jingzhou': '荆', // 荆州
     'libiya': '利比', // 利比亚
     'jiaxite': '加喜', // 加喜特
     'hulumusi': '忽鲁',
@@ -191,6 +191,7 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
     'syracuse': '叙拉',
     'hamdanid': '哈姆',
     'wiman_joseon': '卫',   // 🔴 [2026-11-09 主人令「改成卫」] 原「卫满」是武将名（旗下有卫满、卫右渠），人名不许当旗号 → 取国号「朝鲜」的家族称首字「卫」（史称卫氏朝鲜）
+    'gija_joseon': '箕',   // 箕氏朝鲜，与卫氏朝鲜「卫」同一口径
     'gusiluo': '唃厮',
     'old_saxons': '古撒',
     'alamanni': '阿勒',
@@ -198,7 +199,7 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
     'florence': '佛罗',
     'tuitonga': '汤加',
     'rapanui': '拉帕',
-    'later_baekje': '后百',
+    'later_baekje': '百济',   // 甄萱立国号百济，「后」是史家所加
     'arverni': '阿维',
     'aksum': '阿克',
     'milan_duchy': '米兰',
@@ -257,6 +258,7 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
 'caowei': '魏', // 三国曹魏（与战国魏同字重旗，靠势力色区分）
 'han': '韩',
 'han_d': '汉',
+'donghan': '汉',
 'huaxia': '华', // 远征模式的华夏
     'shu': '汉',
 'juqu_d': '凉',  // 🔴 [2026-11-03] 北凉国号凉，不用姓
@@ -311,7 +313,7 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
 'qiuci': '龟兹',
 'yanqi': '焉耆',
 
-'gaogouli': '高句',
+'gaogouli': '高丽',   // 高句丽自称高丽（忠州高句丽碑「高丽大王」）
     'xinluo': '新罗',
     'luoyue': '骆越',
     'ba': '巴',
@@ -563,8 +565,8 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
     'zhuerqi': '主儿',
     // 🔴 [2026-10-25 主人令「删除起义势力」] `panjun`（势力名「起义」）占位势力的旗号登记已删除。
     // 🔴 [2026-10-24 主人令「义军的旗号是势力简称」] 恢复被并入占位势力的各家政权（旗号取自归并前原值/势力简称）
-    'qiufu': '裘甫',
-    'chendiaoyan': '畲汉',
+    'qiufu': '罗平',   // 《资治通鉴》卷250：裘甫改元罗平；人名不上旗
+    'chendiaoyan': '漳',
     'yezongliu': '处',
     'qianhui': '回',   // 🔴 [2026-10-28] 势力改名「回军→回民」，旗号用简称单字「回」（库里无重）
     'miaomin': '苗',
@@ -854,7 +856,7 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
 'taifa_sevilla': '塞维',
 'taifa_zaragoza': '萨戈',  // 「萨拉」已被萨拉卡那加拉占用；取萨拉戈萨专名「萨戈」
 'shensheng': '神罗',  // 神圣罗马帝国通行二字简称（非汉族区二字；非截「神圣」）
-'fangguozhen': '浙东',
+'fangguozhen': '方',   // 🔴 [2026-12-30 主人令「用方」] 方国珍从未建国号，无国号割据军阀按主帅姓氏旗写单字「方」，势力全名仍留「浙东」
 'liang_shuofang': '梁',  // 🔴 [2026-11-04] 势力改「鸣凤」（萧铣政权，国号梁），旗号仍写国号字「梁」
 'liangshidu': '梁',      // 🔴 [2026-11-04 主人令「按历史修复」] 梁师都政权（国号梁、年号永隆）单立一家，与萧铣同国号，按 10-28「同一国号同字重旗」也写「梁」，靠势力色区分
 'qianliang': '凉',  // 🔴 [2026-11-03 主人令「前凉旗号应该用凉，和其他凉用颜色区分」] 国号「凉」，与阳关、凉州同字重旗，靠势力色区分
@@ -1110,7 +1112,7 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
     'hulan_jun': '桂阳', // 据史载军众、活动地或主将姓氏推定
     'xuchang_yijun': '阳明',
     'lianglong_jun': '乌浒',
-    'yizhou_mu': '刘',
+    'yizhou_mu': '益',
     'liuyao_jun': '刘', // 据史载军众、活动地或主将姓氏推定
     'nanzhong_yijun': '南中',
     'jiuzhen_yijun': '九真',

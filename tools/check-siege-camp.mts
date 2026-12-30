@@ -226,8 +226,8 @@ if (part === 0) {
         const lead = all.filter((p: any) => p.commander), out = L.men.filter((m: any) => m.f === 0 && L.spawns[m.lane]?.commander && !m.hero);
         if (lead.length !== n || lead.some((p: any) => p.f !== 0)) note(`${tag} 主将队 ${lead.length} 支`);
         if (out.reduce((s: number, m: any) => s + m.pop, 0) > squad || lead.some((p: any) => p.pool * p.pop > squad)) note(`${tag} 主将队不止一批`);
-        // 单将带兵不止一批：主将队留到最后一批保底，首批不上；几员武将则头一员首批就上
-        if ((out.length > 0) !== (n > 1) || L.spawns.some((p: any) => p.f === 0 && p.commander && p.pool > 0) !== (n === 1)) note(`${tag} 主将队上场先后不对`);
+        // 不论几员武将，头一员的主将队首批就上
+        if (!out.length || L.spawns.some((p: any) => p.f === 0 && p.commander && p.pool > 0)) note(`${tag} 主将队上场先后不对`);
         if (Math.abs(live.attacker - 50000) > 500 || Math.abs(live.defender - 28000) > 500) note(`${tag} 兵力不对 ${live.attacker}/${live.defender}`);
         if (!L.men.some((m: any) => m.f === 1) || L.spawns.filter((p: any) => p.f === 1).length !== 9) note(`${tag} 无将一方没出兵或不是九队`);
         if (lineups && L.relay.reserves[0].length !== n - 1) note(`${tag} 后面候着 ${L.relay.reserves[0].length} 员`);

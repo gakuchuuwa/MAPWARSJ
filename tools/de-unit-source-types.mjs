@@ -23,7 +23,7 @@
 import fs from 'node:fs';
 
 const CASTLE_BUILDINGS = new Set([82, 1251]);
-const PERSON_MOUNTS = new Set(['porus_elephant', 'bayinnaung_elephant', 'dagnajan_elephant']);
+const PERSON_MOUNTS = new Set(['porus_elephant', 'bayinnaung_elephant', 'dagnajan_elephant', 'queen', 'archbishop']); // 2026-12-30 主人令：皇后、大主教归英雄
 const RANK = { castle: 7, culture: 6, regional: 5, normal: 4, elite: 3, hero: 2, special: 1, noncombat: 0 };
 const LABEL = { castle: '城堡兵', culture: '文化兵', regional: '区域兵', special: '特殊兵', normal: '普通兵', hero: '英雄', elite: '精英兵', noncombat: '非战斗' };
 
@@ -43,7 +43,7 @@ const type = new Map();          // 兵种 id → 类别
 const civsOf = new Map();        // 兵种 id → 出现的 DE 文明
 // 🔴 [2026-10-19 主人令「优先英雄，哪是城堡兵，是兵」] 兵模是具体人物的（名字以「英雄·」开头或人物御驾战象），
 //    一律归英雄，哪怕 DE 里能在城堡训练（魏蜀吴的曹操、刘备、孙坚）。
-const isPerson = (id) => PERSON_MOUNTS.has(id) || (catById.get(id)?.name ?? '').startsWith('英雄·');
+const isPerson = (id) => PERSON_MOUNTS.has(id) || /^英雄[·\s]/.test(catById.get(id)?.name ?? '');
 const set = (id, t) => {
     if (isPerson(id)) t = 'hero';
     // 🔴 [2026-10-19 主人令] 村民、渔船、贸易车、僧侣、女祭司、传教士（兵种鉴赏类别＝非战斗）一律归非战斗
@@ -101,7 +101,7 @@ for (const u of offArr) {
         claimed.add(cid);
         const c = catById.get(cid);
         const t = u.bucket === 'hero'
-            ? (c.name.startsWith('英雄·') || PERSON_MOUNTS.has(c.id) ? 'hero' : 'elite')
+            ? (isPerson(c.id) ? 'hero' : 'elite')
             : 'special';
         set(c.id, t);
     } else {
@@ -149,7 +149,7 @@ for (const [cid, deName] of Object.entries(DE_NAME_OF)) {
     } else if (treeTypeByName.has(deName)) t = treeTypeByName.get(deName);
     else if (offByName.has(deName)) {
         const u = offByName.get(deName);
-        t = u.bucket === 'hero' ? (c.name.startsWith('英雄·') || PERSON_MOUNTS.has(c.id) ? 'hero' : 'elite') : 'special';
+        t = u.bucket === 'hero' ? (isPerson(c.id) ? 'hero' : 'elite') : 'special';
     }
     if (!t) { console.warn('⚠️ 登记的 DE 名在数据里没找到：', cid, deName); continue; }
     set(cid, t);

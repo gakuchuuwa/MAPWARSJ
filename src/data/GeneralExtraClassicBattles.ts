@@ -271,7 +271,7 @@ export const GENERAL_EXTRA_CLASSIC_BATTLES: Readonly<Record<string, readonly Gen
             "targetLng": 106.5,
             "myTroops": 15000,
             "enemyFactionId": "han_d",
-            "enemyFactionName": "刘汉",
+            "enemyFactionName": "西汉",
             "enemyGeneralId": "bfe3_36",
             "enemyTroops": 15000,
             "introLines": [
@@ -2653,8 +2653,8 @@ export const GENERAL_EXTRA_CLASSIC_BATTLES: Readonly<Record<string, readonly Gen
             "targetLat": 29.987,
             "targetLng": 120.582,
             "myTroops": 15000,
-            "enemyFactionId": "han_d",
-            "enemyFactionName": "刘汉",
+            "enemyFactionId": "donghan",
+            "enemyFactionName": "东汉",
             "enemyGeneralId": "bfe_cb_han_d_1",
             "enemyTroops": 15000,
             "introLines": [
@@ -3231,8 +3231,8 @@ export const GENERAL_EXTRA_CLASSIC_BATTLES: Readonly<Record<string, readonly Gen
             "targetLat": 29.117,
             "targetLng": 110.467,
             "myTroops": 15000,
-            "enemyFactionId": "han_d",
-            "enemyFactionName": "刘汉",
+            "enemyFactionId": "donghan",
+            "enemyFactionName": "东汉",
             "enemyGeneralId": "li_s_mayuan",
             "enemyTroops": 15000,
             "introLines": [
@@ -3561,7 +3561,7 @@ export const GENERAL_EXTRA_CLASSIC_BATTLES: Readonly<Record<string, readonly Gen
             "targetLng": 117.614,
             "myTroops": 15000,
             "enemyFactionId": "han_d",
-            "enemyFactionName": "刘汉",
+            "enemyFactionName": "西汉",
             "enemyGeneralId": "xianyu_hanxin",
             "enemyTroops": 15000,
             "introLines": [

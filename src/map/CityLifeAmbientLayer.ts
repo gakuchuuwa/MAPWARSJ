@@ -34,7 +34,7 @@ const VILLAGER_SCARE_RADIUS_DEG = 0.025;
  * CityLifeAmbientLayer — 战略地图「67 文化据点民生生态 & 战火破坏/尸骸渐变」环境层（2026-10-26 主人定稿）。
  *
  * 🔴 2026-12-25 主人令「改为ZOOM11再显示生产方式」：田块、草场、人畜、林场、渔船、生产建筑和它们的战后残骸 zoom 11 起才出现，
- *    选址与摆放也按 zoom 11 的像素来（PRODUCTION_ZOOM）；zoom 9、10 只画港口码头、城内炉火和搁浅鲸。
+ *    选址与摆放也按 zoom 11 的像素来（PRODUCTION_ZOOM）；zoom 9、10 只画港口码头和搁浅鲸。
  * 🔴 2026-12-25 主人「港口没有设计」：码头换成自己画的（paintedPorts.ts，跟「写实据点」同一个开关），DE 船坞只在关掉开关时用。
  *
  * 功能特性：
@@ -158,16 +158,13 @@ interface CityLifeActor {
     desiredAction: string;     // 当前季节对应的目标动作名
 }
 
-const MIN_ZOOM = 9;            // 整层起始级：港口码头、城内炉火、搁浅鲸
+const MIN_ZOOM = 9;            // 整层起始级：港口码头、搁浅鲸
 /** 生产方式从这一级起显示；田块、人畜、渔船的摆位也按这一级的像素算 */
 const PRODUCTION_ZOOM = 11;
 const PLOT_PANE_ZINDEX = 330;  // 生产方式地皮（农田、水田、牧场等）位于矢量河流(335)与水域河流(340)下层，不遮挡河流
 const PANE_ZINDEX = 568;       // 高于陆地动物(560)/植被(565)，低于商队(570)/攻城底层军团(580)/据点(610)/主军团(620)
-const FLIPBOOK_PANE_ZINDEX = 612; // 位于静态据点建筑层(610)之上、行军军团(620)与据点名牌旗帜(660)之下，专绘据点动态 Flipbook
 
-type StripFolder = 'SUCAI_BATTLEFIELD' | 'SUCAI_NATURE' | 'SUCAI_RESOURCE' | 'SUCAI_BUILDING' | 'SUCAI_FX';
-/** 工坊炉火，与战场火苗同一套图（tools/fire/bake-flames.mjs；图烤得密，画时乘 2/3） */
-const FORGE_FLAME = 'FLAME/SMALL/dir00';
+type StripFolder = 'SUCAI_BATTLEFIELD' | 'SUCAI_NATURE' | 'SUCAI_RESOURCE' | 'SUCAI_BUILDING';
 
 interface CityPortDock {
     pos: Pt;
@@ -625,8 +622,6 @@ export class CityLifeAmbientLayer {
     private riverWaitUntilMs = 0;
     private canvas: HTMLCanvasElement;
     private ctx: CanvasRenderingContext2D;
-    private fxCanvas: HTMLCanvasElement;
-    private fxCtx: CanvasRenderingContext2D;
     private running = false;
     private lastTime = 0;
     /** 限帧闸：静止时 30 帧，缩放/大幅平移立刻重画（见 AmbientFrameGate） */
@@ -649,7 +644,7 @@ export class CityLifeAmbientLayer {
     private groveCache = new Map<string, CityForestProp[]>();
     private activeActors = new Map<string, CityLifeActor>();
     private endangeredCities = new Set<string>();
-    /** 每城的战损进度，港口、炉火、树丛、生产组合共用这一份；城恢复原样后删掉 */
+    /** 每城的战损进度，港口、树丛、生产组合共用这一份；城恢复原样后删掉 */
     private cityDamage = new Map<string, CityDamage>();
     /** 生产方式随缩放级别进退场的系数 0..1（搁浅鲸旁的人和船用） */
     private productionAlpha = 0;
@@ -710,20 +705,6 @@ export class CityLifeAmbientLayer {
         if (!ctx) throw new Error('CityLifeAmbientLayer: 2d context unavailable');
         this.ctx = ctx;
 
-        let fxPane = map.getPane('cityFlipbookPane');
-        if (!fxPane) {
-            fxPane = map.createPane('cityFlipbookPane');
-            fxPane.style.zIndex = String(FLIPBOOK_PANE_ZINDEX);
-            fxPane.style.pointerEvents = 'none';
-        }
-        this.fxCanvas = document.createElement('canvas');
-        this.fxCanvas.className = 'leaflet-zoom-animated';
-        this.fxCanvas.style.pointerEvents = 'none';
-        fxPane.appendChild(this.fxCanvas);
-        const fxCtx = this.fxCanvas.getContext('2d');
-        if (!fxCtx) throw new Error('CityLifeAmbientLayer: fx 2d context unavailable');
-        this.fxCtx = fxCtx;
-
         this.paintedPorts = new PaintedPortMarkers(map);
         this.resize();
         map.on('resize', () => this.resize());
@@ -751,8 +732,6 @@ export class CityLifeAmbientLayer {
         this.plotCanvas.height = s.y;
         this.canvas.width = s.x;
         this.canvas.height = s.y;
-        this.fxCanvas.width = s.x;
-        this.fxCanvas.height = s.y;
         this.reposition();
     }
 
@@ -763,7 +742,6 @@ export class CityLifeAmbientLayer {
         const topLeft = L.point(-Math.round(panePos.x), -Math.round(panePos.y));
         L.DomUtil.setPosition(this.plotCanvas, topLeft);
         L.DomUtil.setPosition(this.canvas, topLeft);
-        L.DomUtil.setPosition(this.fxCanvas, topLeft);
     }
 
     /** 精确容器画布坐标：与整数锚点 topLeft 配合，既保持慢速走动牲畜的连续平滑，又让静态树木/竹林在画布上锁定整数像素不闪烁 */
@@ -803,11 +781,9 @@ export class CityLifeAmbientLayer {
         if (v) {
             this.plotCanvas.style.display = 'block';
             this.canvas.style.display = 'block';
-            this.fxCanvas.style.display = 'block';
         } else if (!this.running) {
             this.plotCanvas.style.display = 'none';
             this.canvas.style.display = 'none';
-            this.fxCanvas.style.display = 'none';
         }
     }
 
@@ -818,7 +794,6 @@ export class CityLifeAmbientLayer {
         const val = clamped >= 0.999 ? '' : clamped.toFixed(3);
         this.plotCanvas.style.opacity = val;
         this.canvas.style.opacity = val;
-        this.fxCanvas.style.opacity = val;
         this.paintedPorts.setOpacity(val);
         if (clamped <= 0) this.paintedPorts.clear();
     }
@@ -2328,7 +2303,7 @@ export class CityLifeAmbientLayer {
         return a.ready ? a : undefined;
     }
 
-    /** 加载单行精灵条资产（支持 SUCAI_BATTLEFIELD / SUCAI_NATURE / SUCAI_RESOURCE / SUCAI_BUILDING / SUCAI_FX） */
+    /** 加载单行精灵条资产（支持 SUCAI_BATTLEFIELD / SUCAI_NATURE / SUCAI_RESOURCE / SUCAI_BUILDING） */
     private loadStripAsset(folder: StripFolder, name: string): void {
         const key = `${folder}/${name}`;
         if (this.stripAssets.has(key)) return;
@@ -2363,18 +2338,15 @@ export class CityLifeAmbientLayer {
                     st.readyAtMs = performance.now();
                 };
                 img.onerror = () => {
-                    // 部分 DE 小屋只保留单帧 preview.png，SUCAI_FX 备用 frames.png
+                    // 部分 DE 小屋只保留单帧 preview.png
                     if (folder === 'SUCAI_BUILDING' && !triedFallback) {
                         triedFallback = true;
                         img.src = `${basePath}/preview.png`;
-                    } else if (folder === 'SUCAI_FX' && !triedFallback) {
-                        triedFallback = true;
-                        img.src = `${basePath}/frames.png`;
                     } else {
                         st.ready = false;
                     }
                 };
-                img.src = folder === 'SUCAI_FX' ? `${basePath}/fly_0.png` : `${basePath}/frames.png`;
+                img.src = `${basePath}/frames.png`;
                 st.sheet = img;
             })
             .catch(() => {});
@@ -2594,7 +2566,7 @@ export class CityLifeAmbientLayer {
             const cityNextSeason = (citySeason + nextSeason - season + 4) % 4;
             const cityActionSeason = seasonBlend > 0 ? cityNextSeason : citySeason;
 
-            // 预热港口码头与据点动态 Flipbook 序列帧
+            // 预热港口码头素材
             const painted = isPaintedCitiesEnabled(), portDock = painted ? null : this.getOrCreateCityPortDock(city);
             if (portDock || (painted && city.isPort)) {
                 if (portDock) this.loadStripAsset('SUCAI_BUILDING', portDock.asset);
@@ -2603,7 +2575,6 @@ export class CityLifeAmbientLayer {
                     this.loadStripAsset('SUCAI_BATTLEFIELD', 'BARRICADE_RUBBLE_A');
                 }
             }
-            this.loadStripAsset('SUCAI_FX', FORGE_FLAME);
 
             // 同时预热当前季与下一季，保证季末五秒交叉渐变不会闪空。
             for (const fp of forestProps) {
@@ -2724,7 +2695,7 @@ export class CityLifeAmbientLayer {
         }
     }
 
-    /** 绘制单行精灵条中的指定帧（破坏残骸、灌丛浆果、海鱼群、砍伐树桩、据点动态 Flipbook 等） */
+    /** 绘制单行精灵条中的指定帧（破坏残骸、灌丛浆果、海鱼群、砍伐树桩等） */
     private drawStripSprite(
         folder: StripFolder,
         name: string,
@@ -2750,7 +2721,7 @@ export class CityLifeAmbientLayer {
         targetCtx.save();
         targetCtx.imageSmoothingEnabled = true;
         targetCtx.imageSmoothingQuality = 'high';
-        const fade = this.assetFadeAlpha(st.readyAtMs, folder === 'SUCAI_FX' ? 0.4 : ASSET_READY_FADE_IN_SEC);
+        const fade = this.assetFadeAlpha(st.readyAtMs, ASSET_READY_FADE_IN_SEC);
         targetCtx.globalAlpha = Math.max(0, Math.min(1, alpha * fade));
         if (mirror) {
             // 以锚点竖线为轴左右翻转：落脚点不动，只换朝向
@@ -2893,7 +2864,6 @@ export class CityLifeAmbientLayer {
         const ctx = this.ctx;
         this.plotCtx.clearRect(0, 0, this.plotCanvas.width, this.plotCanvas.height);
         ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-        this.fxCtx.clearRect(0, 0, this.fxCanvas.width, this.fxCanvas.height);
 
         const m = 64;
         const tSec = this.nowMs / 1000;
@@ -3265,12 +3235,12 @@ export class CityLifeAmbientLayer {
             }
         }
 
-        // 3. 沿海/沿河据点专属港口码头船坞（cityLifePane）+ 据点 Flipbook 动态序列帧元素（cityFlipbookPane：铁匠炉火，战火统一由 SiegeEffectRenderer 绘制）
+        // 3. 沿海/沿河据点专属港口码头船坞（cityLifePane）
         const cityScale = strategicZoomScale(this.map.getZoom());
-        const fxScale = 0.28 * cityScale, paintedPorts = isPaintedCitiesEnabled();
+        const paintedPorts = isPaintedCitiesEnabled();
         this.paintedPorts.begin();
         for (const city of this.visibleCitiesCache) {
-            // 🔴 [2026-11-24 主人] 这一年还没有的据点：港口与炉火都不画（生产方式 1、2 段照画），切年时平滑渐显/渐隐
+            // 🔴 [2026-11-24 主人] 这一年还没有的据点：港口不画（生产方式 1、2 段照画），切年时平滑渐显/渐隐
             const presence = smoothstep01(this.cityPresenceAlpha.get(city.id) ?? 0);
             if (presence <= 0.01) continue;
             const cPt = this.toContainerPt(city.lat, city.lng);
@@ -3306,17 +3276,6 @@ export class CityLifeAmbientLayer {
                     }
                 }
             }
-
-            // 3B. 和平期据点 Flipbook 动态细节：小城/中城/大城（非漠北纯毡帐）城内工坊铁匠炉火。
-            //     🔴 [2026-11-24 主人令「删除火把」] 险要、城寨城门两侧的火把台与火苗、城内火盆火把一律不画。
-            if (peaceAlpha > 0.05 && city.type !== 'pass' && city.type !== 'stockade' && city.buildingStyle !== 'MONGOL') {
-                const r = (city.type === 'big_city' ? 18 : city.type === 'medium_city' ? 15 : 12) * cityScale;
-                const ang = ((h & 7) / 8) * Math.PI * 2;
-                const fxX = cPt.x + Math.cos(ang) * r;
-                const fxY = cPt.y + Math.sin(ang) * r * 0.58 - 4 * cityScale;
-                const forgeFrame = Math.floor(tSec * 18.75 + (h & 63));
-                this.drawStripSprite('SUCAI_FX', FORGE_FLAME, forgeFrame, fxX, fxY, fxScale * 0.85 * 2 / 3, peaceAlpha * 0.82, this.fxCtx);
-            }
         }
         this.paintedPorts.end();
     }
@@ -3337,7 +3296,6 @@ export class CityLifeAmbientLayer {
             if (!this.clearedWhileHidden) {
                 this.plotCtx.clearRect(0, 0, this.plotCanvas.width, this.plotCanvas.height);
                 this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-                this.fxCtx.clearRect(0, 0, this.fxCanvas.width, this.fxCanvas.height);
                 this.clearedWhileHidden = true;
             }
             requestAnimationFrame(this.tick.bind(this));
@@ -3353,11 +3311,9 @@ export class CityLifeAmbientLayer {
                     this.applyCanvasOpacity(0);
                     this.plotCtx.clearRect(0, 0, this.plotCanvas.width, this.plotCanvas.height);
                     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-                    this.fxCtx.clearRect(0, 0, this.fxCanvas.width, this.fxCanvas.height);
                     if (!this.layerVisible) {
                         this.plotCanvas.style.display = 'none';
                         this.canvas.style.display = 'none';
-                        this.fxCanvas.style.display = 'none';
                     }
                     this.clearedWhileHidden = true;
                 } else {
@@ -3372,11 +3328,9 @@ export class CityLifeAmbientLayer {
                 this.applyCanvasOpacity(0);
                 this.plotCtx.clearRect(0, 0, this.plotCanvas.width, this.plotCanvas.height);
                 this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-                this.fxCtx.clearRect(0, 0, this.fxCanvas.width, this.fxCanvas.height);
                 if (!this.layerVisible) {
                     this.plotCanvas.style.display = 'none';
                     this.canvas.style.display = 'none';
-                    this.fxCanvas.style.display = 'none';
                 }
                 this.clearedWhileHidden = true;
             }
@@ -3388,7 +3342,6 @@ export class CityLifeAmbientLayer {
         if (this.plotCanvas.style.display === 'none') {
             this.plotCanvas.style.display = 'block';
             this.canvas.style.display = 'block';
-            this.fxCanvas.style.display = 'block';
         }
         this.layerAlpha = Math.min(1, this.layerAlpha + dt / LAYER_FADE_SEC);
 
@@ -3410,7 +3363,7 @@ export class CityLifeAmbientLayer {
 let singleton: CityLifeAmbientLayer | null = null;
 let visible = true;
 
-/** 据点这一年在不在（历史模式按建城年）；不在的据点不画港口、火把、炉火等附着物。null＝不过滤 */
+/** 据点这一年在不在（历史模式按建城年）；不在的据点不画港口等附着物。null＝不过滤 */
 let cityLifePresenceFilter: ((cityId: string) => boolean) | null = null;
 export function setCityLifePresenceFilter(fn: ((cityId: string) => boolean) | null): void {
     cityLifePresenceFilter = fn;

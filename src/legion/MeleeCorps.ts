@@ -2,14 +2,14 @@
  * 乱斗的军团。
  *   · 出征：武将和兵都从首都出，首都留 10%，其余全部建成一支军团，最多五员；
  *     不按兵数定几员，有几员上几员；进战术模式时，武将按批出阵，兵按各自管几批来分。
- *     五员＝3 名将、1 女将、1 普将，主将优先名将；缺的依次用名将、女将、普将补，都是本势力的人；同一档里每次随机，挑法和晋级赛共用 CorpsLineup。
+ *     五员一律名将，名将不够才用普将补，都是本势力的人；同是名将，先挑和主将同一代的；同一档里每次随机，挑法和晋级赛共用 CorpsLineup。
  *     🔴 [2026-12-27 主人令「留10%，其余建立军团……最多五个武将。AI自己形成军团也是这个逻辑」
- *     「只要军团主将，优先名将。军团设计为3名将，1女将，1普将」]
- *     🔴 [2026-12-29 主人令「正规的武将配比是3名将+1女将+1普将，如果不够了优先名将补，女将补，普将补」]
+ *     「只要军团主将，优先名将」]
+ *     🔴 [2026-12-30 主人令「改回一律名将，优先名将，然后才是年龄」]
  *     🔴 [2026-12-28 主人令「一个军团可以带五个武将」「上场应该是平均分配兵马。不然其他人怎么上阵呀」]
  *   · 守城：绑定据点的武将守（归本家替本家守，被占领替占领方守），最多五员；空着的关隘要塞由派来的那一员守；其余没有绑定势力的城整局无武将，靠驻军；
  *     人多时同样按五员编制挑，几支军团会战也合起来挑五员。
- *   · 进战术模式：先算全军分几批（一批一万），名将打头阵、名将保底最后一批，其余匀在中间，见 battleOrder、Scene13WarLayer.relayBatch。
+ *   · 进战术模式：先算全军分几批（一批一万），一员打头阵、一员坐镇保底最后一批，其余匀在中间；谁在第几批开打时就排定，前面的败了也不提前来；这两位先尽名将，打完一场就换人，见 rotatedOrder、Scene13WarLayer.relayBatch。
  *     兵先给主将队，满编一千人，但不超过这员武将名下的一半，其余归九队（见 Scene13Relay.sharePool）；不管带多少兵，每员武将只有一支主将队，打光他就败阵，余下的兵接着打；
  *     败阵只在这一场里不再上阵，仗打完军团还在，武将一员不少，下一场照样全上。军团溃败，武将才回城。
  *     🔴 [2026-12-28 主人「为什么军团的武将还会减少呢？武将跟着军团走，军团溃败武将才回城待命」]
@@ -18,7 +18,8 @@
  *     🔴 [2026-12-29 主人「触发史实事件后，再触发加入势力，才能加入多武将军团」]
  * 敌我同一套。只在乱斗里起作用。
  */
-import { getFactionIdOfGeneral, getGeneralOwnFactionId } from '../data/FactionGenerals';
+import { getLegionEliteLegionName } from '../data/ExpeditionLegions';
+import { getFactionIdOfGeneral, getGeneralOwnFactionId, getGeneralRecordByGeneralId } from '../data/FactionGenerals';
 import {
     idleMeleeGenerals,
     idleMeleeGuards,
@@ -27,13 +28,31 @@ import {
 } from '../events/meleeRandomOwners';
 import type { City } from '../types/core';
 import type { Army } from './Army';
-import { battleOrder, fillCorps } from './CorpsLineup';
+import { designateVanguard, endDuty, fillCorps, isVanguard, rotatedOrder } from './CorpsLineup';
 
 export interface LineupGeneral { generalId: string; factionId?: string | null }
 
 /** 军中全部武将，主将在前 */
 export function armyGenerals(army: Pick<Army, 'generalId' | 'staffGeneralIds'>): string[] {
     return army.generalId ? [army.generalId, ...army.staffGeneralIds] : [];
+}
+
+/**
+ * 换主将：军中一员副将接掌，原主将退为副将，人数不变。立绘、旗下名牌、主将队兵模、军团名跟着新主将走，下一场由他打头阵。
+ * 正在打的仗不能换：战场上的名单开打时就定了。返回换没换成。
+ * 🔴 [2026-12-30 主人令「我发现一支军团主将一直是固定的，请添加一个点击立绘，换军团主将的功能」]
+ */
+export function changeLead(army: Army, generalId: string): boolean {
+    const old = army.generalId, at = army.staffGeneralIds.indexOf(generalId);
+    if (!old || at < 0 || army.isDestroyed || army.getIsInCombat()) return false;
+    const nameOf = (id: string): string => getLegionEliteLegionName(army) ?? `${getGeneralRecordByGeneralId(id)?.generalName ?? ''}部`;
+    const renamed = army.name !== nameOf(old);   // 玩家自己起的军团名不动
+    army.staffGeneralIds = army.staffGeneralIds.map((id, i) => (i === at ? old : id));
+    army.generalId = generalId;
+    designateVanguard(armyGenerals(army), generalId);
+    army.portraitPath = getGeneralRecordByGeneralId(generalId)?.portrait || undefined;   // 还没有立绘的不许留着原主将的脸
+    if (!renamed) army.name = nameOf(generalId);
+    return true;
 }
 
 /** 给主将配齐一支军团，返回副将，连主将最多五员。编制和补缺见 CorpsLineup */
@@ -45,6 +64,7 @@ export function pickCorpsStaff(leadId: string, idle: readonly string[]): string[
 export function musterMeleeCorps(army: Army, capital: City, busy: ReadonlySet<string>): void {
     if (!isMeleeWorld() || !army.generalId || capital.factionId !== army.getFactionId()) return;
     army.staffGeneralIds = pickCorpsStaff(army.generalId, idleMeleeGenerals(capital.id, new Set([...busy, army.generalId])));
+    designateVanguard(armyGenerals(army));   // 上一支军团里点过名、没打成的，不带到这一支来
     remixMeleeGenerals(capital.factionId);   // 下次出征换一批人
 }
 
@@ -53,8 +73,8 @@ interface SideUnit { generalId?: string | null; factionId: string | null; unitTy
 function isLegionUnit(u: SideUnit): boolean { return u.unitType !== 'city'; }
 
 /**
- * 这一方进战术模式的武将，按上场先后（见 battleOrder）。没有武将返回空。
- * 有几员上几员，最多五员；多了按 3 名将、1 女将、1 普将挑，领兵的必在其中。守城、几支军团会战同一套。
+ * 这一方进战术模式的武将，按上场先后（见 rotatedOrder）。没有武将返回空。
+ * 有几员上几员，最多五员；多了先挑名将，领兵的必在其中。守城、几支军团会战同一套。
  * @param foes 对面有哪些势力：降将不替别人打自己的势力
  */
 export function meleeLineup(units: readonly SideUnit[], leadGeneralId: string | null, busy: ReadonlySet<string>, foes: ReadonlySet<string | null>): LineupGeneral[] {
@@ -73,8 +93,8 @@ export function meleeLineup(units: readonly SideUnit[], leadGeneralId: string | 
         }
     }
     if (!list.length) return list;
-    const lead = (list.find((g) => g.generalId === leadGeneralId) ?? list[0]).generalId;
-    return battleOrder([lead, ...pickCorpsStaff(lead, list.map((g) => g.generalId))]).map((id) => list.find((g) => g.generalId === id)!);
+    const lead = (list.find((g) => isVanguard(g.generalId)) ?? list.find((g) => g.generalId === leadGeneralId) ?? list[0]).generalId;
+    return rotatedOrder([lead, ...pickCorpsStaff(lead, list.map((g) => g.generalId))]).map((id) => list.find((g) => g.generalId === id)!);
 }
 
 /** 参战一方的单位，按攻守分好 */
@@ -95,4 +115,12 @@ export function meleeSideLineups(units: RelayUnits, leads: readonly [string | nu
     const side = (list: RelayUnits['attackers'], lead: string | null, foes: RelayUnits['attackers']): LineupGeneral[] =>
         meleeLineup(list, lead, busy, new Set(foes.map((u) => u.factionId)));
     return [side(units.attackers, leads[0], units.defenders), side(units.defenders, leads[1], units.attackers)];
+}
+
+/** 一场打完（分出胜负或打平），双方的头阵、坐镇换下。要在清兵、换旗之前调，这时名单还和开打时一样 */
+export function endMeleeDuty(attackers: RelayUnits['attackers'], defenders: RelayUnits['defenders']): void {
+    if (!isMeleeWorld()) return;
+    const busy: ReadonlySet<string> = (globalThis as any).game?.legionManager?.getActiveGeneralIds?.() ?? new Set<string>();
+    const leadOf = (units: RelayUnits['attackers']): string | null => units.find((u) => u.generalId)?.generalId ?? null;
+    for (const side of meleeSideLineups({ attackers, defenders }, [leadOf(attackers), leadOf(defenders)], busy) ?? []) endDuty(side.map((g) => g.generalId));
 }

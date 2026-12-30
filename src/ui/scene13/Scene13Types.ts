@@ -148,6 +148,8 @@ export interface WarMan {
     /** [2026-09-05 玩家] 所属出兵口（WarSpawn.lane）；-1 = 攻城武器
      *  🔴 [2026-10-03 主人令「玩家的兵模是什么就和那一队锚定」] 玩家本人不再是 -1，见 setupPlayerUnits */
     lane: number;
+    /** 分队号：同队后来的一批自成一队，走到老兵跟前才并进去；取用一律走 squadOf，见 Scene13Squads */
+    sq?: number;
     /** [2026-09-05 玩家] 玩家本人（乱入者）：不计兵力、不留尸（落马后回本方边缘重整）、按键/点击可操控 */
     hero?: boolean;
     /** 观众出的兵：属于哪一队（记斩敌、画名牌用） */
@@ -377,6 +379,7 @@ export function shapeMan(s: WarMan): WarMan {
         f: s.f,
         key: s.key,
         lane: s.lane,
+        sq: s.sq,
         hero: s.hero,
         vt: s.vt,
         leads: s.leads,
@@ -487,7 +490,7 @@ export function shapeMan(s: WarMan): WarMan {
 }
 /** 编译期校验：上面的字段必须与 WarMan 完全一致（多了少了都报错） */
 const _SHAPE_MAN_FIELDS: Record<keyof WarMan, true> = {
-    f: true, key: true, lane: true, hero: true, vt: true, leads: true, tally: true, zid: true, x: true, y: true, tx: true, ty: true, hp: true, dir: true, ph: true, st: true, foe: true, reservedFoe: true, aimFoe: true, rangeWait: true, hurtBy: true, hurtAt: true, answer: true, cutBy: true, cutAt: true, next: true, fightT: true, aimT: true, noFoeSec: true, rg: true, fadeT: true, fadeMax: true, atkFlip: true, sepX: true, sepY: true, sepR: true, sepLarge: true, sepPad: true, avoidT: true, arc: true, flk: true, volley: true, wadeAng: true, wadeT: true, dirCd: true, pendingDir: true, pendingDirT: true, idlePose: true, sortY: true, panicAng: true, panicTurnT: true, playerPanicTimer: true, casterPanic: true, casterConvertF: true, casterTurns: true, skillMaxHp: true, skillHealPerSec: true, defectInvulnTimer: true, lastObsSprite: true, lastObsAt: true, y0: true, guardPost: true, outside1: true, post: true, exitGate: true, exitViaGap: true, prevX: true, prevY: true, stepMax: true, walked: true, mvX: true, mvY: true, anchorX: true, anchorY: true, netT: true, stuckT: true, jx: true, jy: true, shot: true, slashed: true, chargeCd: true, flag: true, std: true, fo: true, march: true, kiting: true, rideShot: true, ridePh: true, rideRun: true, rideHoldT: true, siegeW: true, blockedBy: true, blockedAt: true, ownWallAt: true, ownWallStuckT: true, wallGhostT: true, port: true, dep: true, slotY: true, pop: true, claims: true, claimsNext: true, atkers: true, atkNext: true, lock: true, atkSt: true, accHit: true, hussiteSecondaryHits: true, unseen: true
+    f: true, key: true, lane: true, sq: true, hero: true, vt: true, leads: true, tally: true, zid: true, x: true, y: true, tx: true, ty: true, hp: true, dir: true, ph: true, st: true, foe: true, reservedFoe: true, aimFoe: true, rangeWait: true, hurtBy: true, hurtAt: true, answer: true, cutBy: true, cutAt: true, next: true, fightT: true, aimT: true, noFoeSec: true, rg: true, fadeT: true, fadeMax: true, atkFlip: true, sepX: true, sepY: true, sepR: true, sepLarge: true, sepPad: true, avoidT: true, arc: true, flk: true, volley: true, wadeAng: true, wadeT: true, dirCd: true, pendingDir: true, pendingDirT: true, idlePose: true, sortY: true, panicAng: true, panicTurnT: true, playerPanicTimer: true, casterPanic: true, casterConvertF: true, casterTurns: true, skillMaxHp: true, skillHealPerSec: true, defectInvulnTimer: true, lastObsSprite: true, lastObsAt: true, y0: true, guardPost: true, outside1: true, post: true, exitGate: true, exitViaGap: true, prevX: true, prevY: true, stepMax: true, walked: true, mvX: true, mvY: true, anchorX: true, anchorY: true, netT: true, stuckT: true, jx: true, jy: true, shot: true, slashed: true, chargeCd: true, flag: true, std: true, fo: true, march: true, kiting: true, rideShot: true, ridePh: true, rideRun: true, rideHoldT: true, siegeW: true, blockedBy: true, blockedAt: true, ownWallAt: true, ownWallStuckT: true, wallGhostT: true, port: true, dep: true, slotY: true, pop: true, claims: true, claimsNext: true, atkers: true, atkNext: true, lock: true, atkSt: true, accHit: true, hussiteSecondaryHits: true, unseen: true
 };
 void _SHAPE_MAN_FIELDS;
 
@@ -607,6 +610,8 @@ export interface DecorSprite {
     densityHash?: number;
     /** 奇观、城堡等特殊建筑：任何随机破损、倒塌与残骸入口都不得处理。 */
     indestructible?: boolean;
+    /** 城里的大型箭塔：图放大、占两格见方，射程、箭数、血量另算 */
+    greatTower?: boolean;
     /**
      * 倒塌动画状态（城门/城墙破墙时置入）：破墙后本 sprite 不立即 destroyed，
      * 而是切到倒塌动画素材（asset 已指向 collapseAsset），按 t 推进帧，
@@ -818,8 +823,6 @@ export interface Scene13WarInit {
     attackerTroops: number;
     /** 守方总兵力 */
     defenderTroops: number;
-    /** 🔴 [2026-12-27 主人令] 乱斗的陆战不限时，打到分出胜负 */
-    noTimeLimit?: boolean;
     /** 晋级赛双方逐批接替的领兵武将，依次为攻方、守方。 */
     tournamentLineups?: import('../../quickbattle/Tournament').TournamentBattle['lineups'];
     /** 乱斗：双方逐批上场的武将（攻方、守方）。用当地战场，只有出兵先后照晋级赛 */

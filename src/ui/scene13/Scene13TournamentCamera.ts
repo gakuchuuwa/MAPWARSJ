@@ -8,11 +8,14 @@ type CloseUp = 'skill' | 'breach' | 'last' | 'viewer';
 type Side = 0 | 1;
 type Watching = 'melee' | 'ranged' | 'siege' | 'march';
 
-/** 🔴 [2026-12-23 主人定] 放计拉远、城门首次被毁拉近（晋级赛认中圈，攻城战认守方头一座）、最后一个兵战死特写。平时一律 100%，看观众的兵也不缩放 */
-const ZOOM: Record<CloseUp, number> = { skill: 0.8, breach: 1.4, last: 1.8, viewer: 1 };
+/** 🔴 [2026-12-30 主人定] 每次跨屏移动镜头（开局除外）先拉远到 80%，到位后越推越慢、用 120 秒推到 180%（一分钟、一分半主人都嫌快）；放计保持 80%，首次破石门 140%，最后一个兵 180% */
+const ZOOM: Record<Exclude<CloseUp, 'viewer'>, number> = { skill: 0.8, breach: 1.4, last: 1.8 };
+const PUSH_FROM = 0.8, PUSH_TO = 1.8, PUSH_SEC = 120, PUSH_POWER = 2;
 /** 开局远景停几秒 */
 const OPEN_SEC = 3;
-/** 🔴 [2026-12-23 主人「拉近，拉远，都要慢慢来，最后都回到100」] 推拉最快每秒变约三成半，起步收尾都放缓 */
+/** 🔴 [2026-12-30 主人「开局全景推的也快」] 开局从全景推到 80% 约 10 秒（原约 4 秒）：每秒变约一成七，快到时放缓，收到与慢推起步同速，两段接得上 */
+const OPEN_RATE = 0.16, OPEN_EASE = 0.5, PUSH_RATE = (PUSH_TO - PUSH_FROM) * PUSH_POWER / PUSH_SEC / PUSH_FROM;
+/** 推拉最快每秒变约三成半，起步收尾都放缓，不猛推猛拉 */
 const ZOOM_RATE = 0.35;
 /** 一处交战至少多少个兵在动手；场上人少时按人少的一方降 */
 const BATTLE_MEN = 20;
@@ -65,10 +68,12 @@ function fighting(m: WarMan): boolean {
  * 🔴 [2026-12-23 主人「看的是交战」] 锁一块战场，不锁人：先近战，再对射，再攻城，同一等里哪一屏动手的兵最多就看哪里，
  * 乱入者、维序者、主将都只算一个兵；没人交战跟大部队。
  * 🔴 [2026-12-29 主人「开局的跟随镜头要跟乱入者这一方」] 开局到两军头一回交手，只跟乱入者那一方的大部队；晋级赛没有乱入者，随机先看一方。
- * 🔴 [2026-12-26 主人「第二批，第三批等出阵的时候，需要运镜吗，需要请改」] 后几批出阵：没人交战才平移过去看新主将带队走几秒，不缩放；
+ * 🔴 [2026-12-26 主人「第二批，第三批等出阵的时候，需要运镜吗，需要请改」] 后几批出阵：没人交战才平移过去看新主将带队走几秒；
  * 有交战就不离开，等打完那一批还在路上再去看；一开打马上回战场。
  * 🔴 [2026-12-26 主人「观众应该知道自己上阵了才好吧？当然，不能太频繁换」] 观众的兵上阵，正交战也平移过去看几秒再回战场，见 visitViewers。
- * 平时 100%，只平移；开局、放计拉远，中圈城门被毁、最后一个兵拉近，看完都慢慢回到 100%，只有最后一个兵以慢动作特写收场（见 Scene13Finale）。
+ * 🔴 [2026-12-30 主人「每次移动镜头的时候，拉远到80%（开局除外）然后慢慢推进到180%，要用越推越慢的模式」；试看两轮后「还是快，改为120秒」]
+ * 开局远景停 3 秒，再用约 10 秒慢慢推到 80%，接着慢推；此后每次跨屏移动镜头（换战场、追援军、看观众、跨屏回战场）先拉远到 80%，到位后按 120 秒缓出曲线越推越慢地推到 180%（同战区微调、行军跟随不拉远）；
+ * 放计保持 80% 看全特效，破门拉近到 140%，最后一个兵直接 180% 慢动作特写收场（见 Scene13Finale）。
  */
 export class TournamentCamera {
     /** 平时看的地方。看放计、破门时不动它，看完好拉回来 */
@@ -97,12 +102,23 @@ export class TournamentCamera {
     private sinceVisit = Infinity;
     private sinceClose = Infinity;
     private finishing = false;
-    /** 画面此刻正中 */
+    /** 画面此刻正中与缩放 */
     private shown?: Point;
+    private shownZoom = 1;
+    /** 镜头正中最远到得了哪里：画面不许露出地图边，见 Scene13WarLayer.clampTacticalPan */
+    private reach = { x: 0, y: 0, dx: Infinity, dy: Infinity };
     private panSpeed = 0;
     private zoomSpeed = 0;
+    /** 跨屏移动途中先拉远到 80%，拉到位且落位到目标附近后再开始慢推 */
+    private pulling = false;
+    /** 当前这一处已经慢推了多少秒（0 → PUSH_SEC，对应 80% → 180%） */
+    private pushT = 0;
+    /** 手动接管刚放开，第一帧顺着当前倍率接着慢推 */
+    private released = false;
     /** 开局远景还剩多久 */
     private opening = OPEN_SEC;
+    /** 开局正从全景往 80% 推，还没推到 */
+    private entering = true;
     /** 行军时先看哪一方：乱入者那一方；没有乱入者就每场随机 */
     private readonly lead: Side;
     /** 两军交过手没有。没交手以前只跟乱入者一方 */
@@ -133,6 +149,8 @@ export class TournamentCamera {
         else if (now?.kind === 'breach') { if (now.left > 2) this.later = now; }
         else if (now && !(now.kind === 'skill' && now.left <= 1.5)) return;
         this.close = next;
+        this.pulling = false;
+        if (kind === 'skill') this.pushT = 0;
         this.sampleIn = 0;
     }
 
@@ -162,7 +180,23 @@ export class TournamentCamera {
         this.close = this.later = this.leaving = undefined;
         this.arrivals = [];
         this.recruits = [];
+        this.pulling = this.entering = false;
+        this.released = true;
         this.sampleIn = this.panSpeed = this.zoomSpeed = this.opening = 0;
+    }
+
+    /** 越推越慢：80% → 180%，共 PUSH_SEC 秒 */
+    private pushZoom(t: number): number {
+        const u = Math.max(0, Math.min(1, t / PUSH_SEC));
+        return PUSH_FROM + (PUSH_TO - PUSH_FROM) * (1 - (1 - u) ** PUSH_POWER);
+    }
+
+    /** 由当前倍率反推慢推已走过几秒，供原地接续慢推 */
+    private pushTimeOf(z: number): number {
+        if (z <= PUSH_FROM) return 0;
+        if (z >= PUSH_TO) return PUSH_SEC;
+        const p = (z - PUSH_FROM) / (PUSH_TO - PUSH_FROM);
+        return PUSH_SEC * (1 - (1 - p) ** (1 / PUSH_POWER));
     }
 
     /** 每秒取景五次，平移每帧推进一次，不随推演倍速重复。 */
@@ -172,43 +206,75 @@ export class TournamentCamera {
         const w = cv.width, h = cv.height, first = !this.target;
         this.since += dt;
         this.still += dt;
+        if (this.released) {
+            this.released = false;
+            this.pushT = this.pushTimeOf(view.tacticalZoom);
+        }
         if (ending && !this.finishing) {
             // 收场停在最后倒下的兵那里。自爆的不留尸体，看他炸开的地方
             const fallen = view.finale.corpse ?? this.lastFallen(view) ?? (this.close?.kind === 'last' ? this.close : undefined);
             this.release();
+            this.released = false;
             this.finishing = true;
             // 🔴 [2026-12-23 主人「最后以特写收场」] 一直停在特写到退场，不拉回
             if (fallen) this.close = { x: fallen.x, y: fallen.y, kind: 'last', left: Infinity };
         }
         if (this.close && (this.close.left -= dt) <= 0) {
             // 🔴 [2026-12-23 主人「释放武将技后，镜头不拉回呀？放武将技的地方都没人了」] 看完马上重新判断：那里还热闹才留，否则拉回
+            const endedKind = this.close.kind;
             this.leaving = { x: this.close.x, y: this.close.y };
             // 这一趟时间用满仍没露够的（贴着战场边、镜头对不正），也算看过，不反复去
-            if (this.close.kind === 'viewer') for (const r of this.recruits) if (this.close.units!.includes(r.units[0])) this.greeted.add(r.uid);
+            if (endedKind === 'viewer') for (const r of this.recruits) if (this.close.units!.includes(r.units[0])) this.greeted.add(r.uid);
             this.close = this.later;
             this.later = undefined;
+            if (!this.close) {
+                if (endedKind === 'skill') { this.pulling = false; this.pushT = 0; }
+                else if (endedKind === 'last') { this.pulling = true; this.pushT = 0; }
+                else if (endedKind === 'breach') { this.pulling = false; this.pushT = this.pushTimeOf(view.tacticalZoom); }
+            }
             this.sampleIn = this.sinceClose = 0;
         }
         this.opening -= dt;
         for (const a of this.arrivals) a.wait -= dt;
         this.sampleIn -= dt;
         this.shown = { x: view.worldCX - view.tacticalPanX / view.tacticalZoom, y: view.worldCY - view.tacticalPanY / view.tacticalZoom };
+        this.shownZoom = view.tacticalZoom;
+        const [mapW, mapH] = view.fieldSize();
+        this.reach = { x: view.worldCX, y: view.worldCY, dx: Math.max(0, mapW - w / this.shownZoom) / 2, dy: Math.max(0, mapH - h / this.shownZoom) / 2 };
         if (!this.finishing && this.opening <= 0) this.visitViewers(dt, view.tacticalZoom, w, h);
         if (first || (!this.finishing && this.sampleIn <= 0)) {
             this.watchLast(view.men, view.troopPools, view.finale.dying);
             this.look(view.men, { x: view.worldCX, y: view.worldCY }, w, h);
             this.sampleIn = 0.2;
         }
-        const target = this.frame(view), z = view.tacticalZoom;
+        const z = view.tacticalZoom;
         const x = view.worldCX - view.tacticalPanX / z, y = view.worldCY - view.tacticalPanY / z;
-        const dx = target.x - x, dy = target.y - view.elevationLiftAt(target.x, target.y) - 32 - y;
+        const aim = this.close ?? (this.opening > 0 ? { x: view.worldCX, y: view.worldCY } : this.target!);
+        // 贴着地图边的地方对不正，移到能到的最近处就算到位，否则会一直停在 80%
+        const goal = this.reachable({ x: aim.x, y: aim.y - view.elevationLiftAt(aim.x, aim.y) - 32 });
+        const dx = goal.x - x, dy = goal.y - y;
+        const pushing = !this.finishing && this.opening <= 0 && (!this.close || this.close.kind === 'viewer');
+        if (this.pulling && z <= PUSH_FROM + 0.02 && Math.abs(dx) <= w * 0.2 && Math.abs(dy) <= h * 0.2) {
+            this.pulling = false;
+            this.pushT = 0;
+        }
+        if (this.entering && this.opening <= 0 && z >= PUSH_FROM) {
+            this.entering = false;
+            // 画面总比目标慢一点点，先让出这一点，免得接上慢推时顿一下
+            this.pushT = 1 / 1.5;
+        }
+        if (pushing && !this.pulling && !this.entering) this.pushT = Math.min(PUSH_SEC, this.pushT + dt);
+        const target = this.frame(view);
         const distance = Math.hypot(dx, dy) * z, quick = !!this.close || this.finishing;
         const speed = Math.min(w * (quick ? 1 : 0.55), distance * (quick ? 2.8 : 1.2));
         this.panSpeed += (speed - this.panSpeed) * (1 - Math.exp(-9 * dt));
         const step = first || !distance ? 1 : Math.min(1, this.panSpeed * dt / distance);
         const off = Math.log(target.zoom / z);
-        this.zoomSpeed += (Math.max(-ZOOM_RATE, Math.min(ZOOM_RATE, off * 1.5)) - this.zoomSpeed) * (1 - Math.exp(-6 * dt));
-        const zoom = first || Math.abs(off) < 0.002 ? target.zoom : Math.max(view.tacticalMinZoom, z * Math.exp(this.zoomSpeed * dt));
+        // 放计、破门、最后一个兵不等，照平常的快慢过去
+        const slow = this.entering && this.opening <= 0 && pushing;
+        const rate = slow ? Math.min(OPEN_RATE, PUSH_RATE + off * OPEN_EASE) : Math.max(-ZOOM_RATE, Math.min(ZOOM_RATE, off * 1.5));
+        this.zoomSpeed += (rate - this.zoomSpeed) * (1 - Math.exp(-6 * dt));
+        const zoom = first || (!slow && Math.abs(off) < 0.002) ? target.zoom : Math.max(view.tacticalMinZoom, z * Math.exp(this.zoomSpeed * dt));
         view.tacticalZoom = zoom;
         view.tacticalPanX = (view.worldCX - x - dx * step) * zoom;
         view.tacticalPanY = (view.worldCY - y - dy * step) * zoom;
@@ -216,14 +282,35 @@ export class TournamentCamera {
 
     /** 这一刻画面该对着哪里、多大 */
     private frame(view: Scene13WarLayer): Point & { zoom: number } {
-        if (this.close) return { x: this.close.x, y: this.close.y, zoom: ZOOM[this.close.kind] };
+        if (this.close) {
+            const zoom = this.close.kind === 'viewer' ? (this.pulling || this.entering ? PUSH_FROM : this.pushZoom(this.pushT)) : ZOOM[this.close.kind];
+            return { x: this.close.x, y: this.close.y, zoom };
+        }
         if (this.opening > 0) return { x: view.worldCX, y: view.worldCY, zoom: view.tacticalMinZoom };
-        return { x: this.target!.x, y: this.target!.y, zoom: 1 };
+        return { x: this.target!.x, y: this.target!.y, zoom: this.pulling || this.entering ? PUSH_FROM : this.pushZoom(this.pushT) };
     }
 
-    /** 换个地方看。挪出半屏以上，或行军变成开打，才算另一处，重新计时 */
+    private reachable(p: Point): Point {
+        const { x, y, dx, dy } = this.reach;
+        return { x: Math.max(x - dx, Math.min(x + dx, p.x)), y: Math.max(y - dy, Math.min(y + dy, p.y)) };
+    }
+
+    /** 这一步算不算跨屏移动镜头：超过当前视口半屏（至少三成基础屏，避免高倍时微调误触发） */
+    private isFarMove(from: Point, dest: Point, w: number, h: number, zoom: number): boolean {
+        const to = this.reachable(dest);
+        const z = Math.max(1, zoom);
+        return Math.abs(to.x - from.x) > Math.max(w * 0.3, w / (2 * z))
+            || Math.abs(to.y - from.y) > Math.max(h * 0.3, h / (2 * z));
+    }
+
+    /** 换个地方看。挪出半屏以上，或行军变成开打，才算另一处，重新计时；跨屏移动（开局除外）先拉远到 80% */
     private go(at: Point, watching: Watching, w: number, h: number): void {
         const from = this.target;
+        const ref = this.shown ?? from;
+        if (from && ref && this.opening <= 0 && this.isFarMove(ref, at, w, h, this.shownZoom)) {
+            this.pulling = true;
+            this.pushT = 0;
+        }
         if (!from || watching !== this.watching || Math.abs(at.x - from.x) > w / 2 || Math.abs(at.y - from.y) > h / 2) this.since = 0;
         this.target = { x: at.x, y: at.y };
         this.watching = watching;
@@ -329,7 +416,12 @@ export class TournamentCamera {
         const next = spots.find(s => !s.seen);
         if (!next || this.close || (this.watching !== 'march' && (this.sinceVisit < VIEWER_GAP || this.sinceClose < VIEWER_REST))) return;
         const group = spots.filter(s => within([s.at], next.at, w / 2, h / 2).length);
-        this.close = { ...centroid(group.map(s => s.at)), kind: 'viewer', left: VIEWER_TRIP, units: group.flatMap(s => s.r.units) };
+        const dest = centroid(group.map(s => s.at));
+        this.close = { ...dest, kind: 'viewer', left: VIEWER_TRIP, units: group.flatMap(s => s.r.units) };
+        if (this.isFarMove(at, dest, w, h, zoom)) {
+            this.pulling = true;
+            this.pushT = 0;
+        }
         this.sampleIn = 0;
     }
 

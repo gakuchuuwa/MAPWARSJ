@@ -4049,6 +4049,29 @@ function serverReadAllEntityData() {    const factionText = fs.readFileSync(path
         }
     }
 
+    // eventGenerals: 编年史事件补录武将（供 portrait-tuner 显示与检索；不混入 allGenerals，以免影响 batch-manager 写回与防重校验）
+    const eventGenerals: Array<{ generalId: string; generalName: string; portrait: string; factionId: string; cityId: string }> = [];
+    {
+        const egPath = path.resolve(__dirname, 'src/data/chronicle/EventGenerals.generated.json');
+        if (fs.existsSync(egPath)) {
+            const bfPortraitById = new Map(battlefieldCharacters.map((g) => [g.generalId, g.portrait]));
+            const parsed = JSON.parse(fs.readFileSync(egPath, 'utf-8'));
+            if (Array.isArray(parsed)) {
+                for (const entry of parsed) {
+                    if (!entry || !entry.generalId) continue;
+                    const generalId = String(entry.generalId);
+                    const generalName = String(entry.generalName ?? '');
+                    const factionId = String(entry.factionId ?? '');
+                    const cityId = String(entry.cityId ?? '');
+                    const portrait = entry.battlefield
+                        ? (bfPortraitById.get(generalId) ?? '')
+                        : String(entry.portrait ?? '');
+                    eventGenerals.push({ generalId, generalName, portrait, factionId, cityId });
+                }
+            }
+        }
+    }
+
     // generalProfiles: { [generalId]: { tier, tacticalSkillId } }
     // [FIX 2026-07-08] 档案解析不再依赖字段顺序/单行格式：
     //   现按条目块逐字段提取。
@@ -4173,7 +4196,7 @@ function serverReadAllEntityData() {    const factionText = fs.readFileSync(path
         eras[m[1]] = m[2];
     }
 
-    return { factions, cities, flags, capitals, factionColors, generals, allGenerals, battlefieldCharacters, profiles, elites, eras, tacticalSkills, misplacedProfiles, malformedProfiles, profileIdMismatches, regions: [] };
+    return { factions, cities, flags, capitals, factionColors, generals, allGenerals, battlefieldCharacters, eventGenerals, profiles, elites, eras, tacticalSkills, misplacedProfiles, malformedProfiles, profileIdMismatches, regions: [] };
     // 🔴 [2026-11-07 主人令] 远征番号系统已删，此处同步移除（原 regions 取自区域番号映射表，现为空）
 }
 

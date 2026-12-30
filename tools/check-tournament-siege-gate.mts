@@ -555,19 +555,19 @@ for (const key of Object.keys(MIN_RANGE_TYPES).filter((k) => RANGE[k])) {
 }
 // ⑩ 双方同时集满：晋级赛谁先放随机，别的模式照旧攻方先
 {
-    const first = (tournament: object | null) => {
+    const first = (tournament: object | null, relay: object | null = null) => {
         const n = [0, 0], L = layer();
         Object.defineProperty(L, 'effSpeed', { value: 1 });
         Object.assign(L, {
-            tournament, skillFrenzyTimer: [0, 0], skillShieldTimer: [0, 0], skillPanicTimer: [0, 0], skillRatePerSec: [0, 0], queuedSkill: [null, null],
+            tournament, relay, skillFrenzyTimer: [0, 0], skillShieldTimer: [0, 0], skillPanicTimer: [0, 0], skillRatePerSec: [0, 0], queuedSkill: [null, null],
             over: false, engagedQuietSec: 0, historyTilt: false, rallyCd: 0, rallyCheckT: 1, stepSkillKills() {}, resolveAutoNextSkill: () => 'gongzhan', triggerScene13Skill: (f: number) => n[f]++,
         });
         for (let i = 0; i < 400; i++) { L.skillGauge = [100, 100]; L.skillCastCooldown = 0; L.skillCastWallUntil = 0; L.tickScene13Skills(0.01, false); }
         return n;
     };
-    const n = first({ fallen: [[], []], standing: [new Set(['甲']), new Set(['戊'])], reserves: [[], []] });
+    const lineup = { fallen: [[], []], standing: [new Set(['甲']), new Set(['戊'])], reserves: [[], []] }, n = first(lineup);
     assert.equal(n[0] + n[1], 400); assert.ok(Math.abs(n[0] - 200) < 60, `同时集满先后不均：${n}`);
-    assert.deepEqual(first(null), [400, 0]);
+    assert.deepEqual(first(null, lineup), [400, 0]);
 }
 // ⑪ 卡死巡查：一直在走不算，推演报错或没人推才算；第一次重赛，再卡按剩余兵力判，兵力相同仍重赛
 {
@@ -652,7 +652,7 @@ for (const key of Object.keys(MIN_RANGE_TYPES).filter((k) => RANGE[k])) {
     assert.ok(L.men.every((m: any) => m.x > CX - 1700 && !m.guardPost && m.march && m.port.x === CX - 1500 + 80 && m.port.y === CY - 600 + 20 && !m.port.sentry), '第五将守城时援军没从城外来');
     assert.ok(post.sentry && post.x === CX - 3000 + 40, '改动了城里站岗的出兵口');
 }
-// ⑫ 出兵照旧、换将另算：兵到了旧将还掌帅；主将队死光才由已上场、主将队还有人的下一位接掌；没人可接，下一位不看场上人数马上领兵来接；乱入者不算主将队的兵
+// ⑫ 出兵照旧、换将另算：兵到了旧将还掌帅；主将队死光才由已上场、主将队还有人的下一位接掌；没人可接，下一位也不提前来，等场上减半或到点；乱入者不算主将队的兵
 {
     const L = layer(), squad = (leads: string, n: number, over = {}) => Array.from({ length: n }, () => ({ ...man(CX, CY), f: 0, pop: 1, leads, ...over }));
     const port = (gid: string, commander: boolean) => ({ f: 0, key: 'militia', x: CX - 2000, y: CY, row: 0, lane: commander ? 9 : 0, pop: 1, pool: 50, spawned: 0, slotN: 0, commander, leads: commander ? gid : undefined });
@@ -677,25 +677,26 @@ for (const key of Object.keys(MIN_RANGE_TYPES).filter((k) => RANGE[k])) {
     L.men.filter((m: any) => m.leads === '甲').slice(1).forEach((m: any) => { m.hp = 0; });
     tick(); assert.equal(lead(), '甲', '主将队还剩一个兵就换将');
     fell('乙'); fell('甲'); L.men.push({ ...man(CX, CY), f: 0, pop: 1, hero: true });
-    tick(); assert.deepEqual([lead(), L.skillGauge[0]], ['丙', 60], '没跳过主将队已打光的那位，或换将丢了集气');
+    tick(); assert.deepEqual([lead(), L.skillGauge[0]], ['丙', 0], '没跳过主将队已打光的那位，或换将没有重新集气');
     assert.deepEqual(new Set(L.tournament.fallen[0]), new Set(['甲', '乙']), '主将队死光的没记阵亡');
     fell('丙'); tick(); assert.deepEqual([out(), lead()], [3, '丙'], '没人可接却换了将');
-    const full = L.men.filter((m: any) => m.hp > 0 && !m.hero).length; assert.ok(full >= 500, `场上只有 ${full} 个，测不出不看人数`);
-    tick(); assert.deepEqual([out(), lead()], [4, '丁'], '上一将败阵，下一将没有马上上场接掌');
+    const full = L.men.filter((m: any) => m.hp > 0 && !m.hero).length; assert.ok(full >= 500, `场上只有 ${full} 个，测不出提没提前`);
+    tick(); assert.deepEqual([out(), L.noGeneralLeft(0)], [3, true], '上一将败阵，下一将没等自己那一波就提前上场');
+    L.battleSec = 541; tick(); assert.deepEqual([out(), lead()], [4, '丁'], '到了自己那一波，下一将没上场接掌');
     tick(); assert.equal(out(), 4, '有武将在阵又多出一批');
-    // 武将皆败不放计：还有下一将要来，攒的气留着；五将败尽就清空、不再集气。对面照放
+    // 武将皆败不放计：攒的气当场清空；五将败尽不再集气。对面照放
     const cast: number[] = [], skills = () => { L.engagedQuietSec = 0; L.skillCastCooldown = 0; L.skillCastWallUntil = -1; L.tickScene13Skills(0.1, false); };
     Object.assign(L, { triggerScene13Skill: (f: number) => cast.push(f), resolveAutoNextSkill: () => 'gongzhan', stepSkillKills() {}, over: false, skillFrenzyTimer: [0, 0], skillShieldTimer: [0, 0], skillPanicTimer: [0, 0], historyTilt: false, rallyCd: 0, rallyCheckT: 1 });
     Object.defineProperty(L, 'effSpeed', { value: 1 });
     L.skillGauge = [100, 0]; skills(); assert.deepEqual(cast, [0], '主将在阵，满了却不放');
     fell('丁'); tick(); assert.equal(lead(), '丁', '最后一位主将队打光后没了主将');
     const rest = L.tournament.reserves[0]; L.tournament.reserves[0] = [wave('戊')];
-    L.skillGauge = [100, 0]; skills(); assert.deepEqual([cast.length, L.skillGauge[0]], [1, 100], '下一将还没到就放了计，或攒的气没留住');
+    L.skillGauge = [100, 0]; skills(); assert.deepEqual([cast.length, L.skillGauge[0]], [1, 0], '下一将还没到就放了计，或败阵武将攒的气没清空');
     L.tournament.reserves[0] = rest; skills(); assert.deepEqual([cast.length, L.skillGauge[0], L.generalsSpent(0)], [1, 0, true], '五将败尽还在集气放计');
     L.skillGauge = [0, 100]; skills(); assert.deepEqual(cast, [0, 1], '对面的计也放不出来了');
     assert.deepEqual([L.tournament.fallen[0].slice(2), L.tournament.fallen[0].length, L.tournament.fallen[1]], [['丙', '丁'], 4, []], '阵亡名单漏记或重记');
     assert.equal(L.sideGeneralId[1], '戊');
     assert.deepEqual(shown, ['乙50', '丙50', '丁50'], '每批出阵没把主将队交给镜头，或交重了');
 }
-console.log('全部合格：主将队死光才换将、上一将败阵下一将马上上场、武将皆败不放计、观众兵随到随上、一百队照收、圈号、按离门墙远近变、自爆兵不连着变、破门镜头只拉中圈第一次、先打前方城门、远程器械退出盲区、进城拆建筑、有兵先打兵、砸墙挨箭会去追弓手、落石只伤弹着点、六计一万保底、混战计乱满十秒、同时集满先后随机、卡死能收场');
+console.log('全部合格：主将队死光才换将、上一将败阵下一将等自己那一波、武将皆败不放计、观众兵随到随上、一百队照收、圈号、按离门墙远近变、自爆兵不连着变、破门镜头只拉中圈第一次、先打前方城门、远程器械退出盲区、进城拆建筑、有兵先打兵、砸墙挨箭会去追弓手、落石只伤弹着点、六计一万保底、混战计乱满十秒、同时集满先后随机、卡死能收场');
 process.exit(0);

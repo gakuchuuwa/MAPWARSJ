@@ -13,6 +13,7 @@ const { Scene13WarLayer } = await import('../src/ui/Scene13WarLayer') as any;
 const ROWS: Record<string, string[][]> = {
     mid: [['militia', 'cavalier', 'archer'], ['militia', 'archer', 'archer']], back: [['militia', 'archer', 'cavalier'], ['militia', 'archer', 'archer']],
     both: [['militia', 'cavalier', 'archer'], ['militia', 'cavalier', 'archer']], bare: [['militia', 'cavalier', 'archer'], ['militia', 'militia', 'militia']],
+    ha: [['militia', 'cav_archer', 'cav_archer'], ['militia', 'archer', 'archer']],
 };
 const run = (MODE: string, SEED: number): any => {
     let seed = SEED;
@@ -33,15 +34,15 @@ const run = (MODE: string, SEED: number): any => {
     }
     for (let l = 0; l < 20; l++) spawns[l] ??= { f: l < 10 ? 0 : 1, key: 'militia', x: base[l < 10 ? 0 : 1].x, y: CY, pool: 0, pop: 1, lane: l, row: 0, spawned: 0, slotN: 0 };
     Object.assign(L, { spawns, men });
-    const riders = men.filter(m => m.key === 'cavalier'), alive = (f: number): number => L.men.filter((m: any) => m.hp > 0 && m.f === f).length;
-    const r = { 绕过: 0, 首个后排: 0, 首个前排: 0, 砍后排: 0, 砍前排: 0, 绕用时: 0, 时长: 0, 剩: '', 每步ms: 0, 干顶: 0, 绕秒: 0, 左右绕过: [0, 0] };
+    const riders = men.filter(m => m.key === (MODE === 'ha' ? 'cav_archer' : 'cavalier')), alive = (f: number): number => L.men.filter((m: any) => m.hp > 0 && m.f === f).length;
+    const r = { 绕过: 0, 首个后排: 0, 首个前排: 0, 砍后排: 0, 砍前排: 0, 绕用时: 0, 时长: 0, 剩: '', 每步ms: 0, 干顶: 0, 绕秒: 0, 左右绕过: [0, 0], 上下两翼: [0, 0] };
     const T0 = performance.now(); let n = 0;
     for (let t = 0; t < 150; t += DT, n++) {
         L.step(DT);
         for (const m of riders) {
             if (m.hp > 0 && m.flk && m.flk.done === undefined) { r.绕秒 += DT; if (m.stuckT > 0.4) r.干顶 += DT; }
             if (m.hp <= 0 || !m.flk || m.flk.done === undefined) continue;
-            if (m._d !== m.flk.done) { m._d = m.flk.done; m._hit = false; r.绕过++; r.左右绕过[m.f]++; r.绕用时 += m.flk.done - m.flk.from; }
+            if (m._d !== m.flk.done) { m._d = m.flk.done; m._hit = false; r.绕过++; r.左右绕过[m.f]++; r.上下两翼[m.y < CY ? 0 : 1]++; r.绕用时 += m.flk.done - m.flk.from; }
             if (m.st === 0 || !m.foe || 'sprite' in m.foe || L.battleSec - m._d > 15) continue;
             const back = spawns[m.foe.lane].row > 0;
             if (!m._hit) { m._hit = true; back ? r.首个后排++ : r.首个前排++; }
@@ -59,7 +60,8 @@ for (const mode of modes) for (const seed of seeds) {
     const r = run(mode, seed), n = r.首个后排 + r.首个前排;
     console.log(mode, '种子', seed, JSON.stringify(r));
     assert.ok(r.绕过 > 20, '骑兵没绕');
-    if (mode !== 'bare') assert.ok(r.首个前排 < n * 0.15, '绕过去的骑兵还在打前排');
+    if (mode === 'ha') assert.ok(r.上下两翼[0] > 30 && r.上下两翼[1] > 30, '弓骑兵没有从两边包抄');
+    else if (mode !== 'bare') assert.ok(r.首个前排 < n * 0.15, '绕过去的骑兵还在打前排');
     assert.ok(r.干顶 < r.绕秒 * 0.05, '绕的路上被顶住走不动');
 }
 console.log('全部合格');

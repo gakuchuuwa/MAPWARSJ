@@ -1030,7 +1030,11 @@ async function loadGenerals(): Promise<void> {
         const bfGenerals: Array<{ generalId: string; generalName: string; portrait: string; factionId: string; cityId?: string }> =
             ((data.battlefieldCharacters ?? []) as Array<{ generalId: string; generalName: string; portrait: string; factionId: string; cityId?: string }>)
                 .filter((g) => g.generalId && !seenGeneralIds.has(g.generalId));
-        const rawGenerals = [...baseGenerals, ...bfGenerals];
+        for (const g of bfGenerals) seenGeneralIds.add(g.generalId);
+        const evGenerals: Array<{ generalId: string; generalName: string; portrait: string; factionId: string; cityId?: string }> =
+            ((data.eventGenerals ?? []) as Array<{ generalId: string; generalName: string; portrait: string; factionId: string; cityId?: string }>)
+                .filter((g) => g.generalId && !seenGeneralIds.has(g.generalId));
+        const rawGenerals = [...baseGenerals, ...bfGenerals, ...evGenerals];
         generals = rawGenerals
             .map((g) => {
                 const cityId = g.cityId || capitals[g.factionId] || '';
@@ -1279,6 +1283,7 @@ function checkMissingPortraits(): void {
     for (const g of generals) {
         const p = (g.portrait ?? '').trim();
         if (!p) {
+            // 事件补录武将不填 portrait 时按设计使用同文化通用立绘，不当作缺失立绘报错
             missing.push({ gen: g, reason: '未配置立绘路径' });
         } else if (!/\.webp$/i.test(p)) {
             missing.push({ gen: g, reason: `立绘格式非 PNG：${p}` });

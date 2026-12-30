@@ -339,7 +339,8 @@ export const FACTION_ERA: Readonly<Record<string, GeneralEra>> = {
     'haixi_nvzhen': 'imperial',   // 海西女真
     'hamade': 'castle',   // 哈马德王朝
     'han': 'antiquity',   // 韩国
-    'han_d': 'antiquity',   // 汉国
+    'han_d': 'antiquity',   // 西汉
+    'donghan': 'antiquity',   // 东汉
     'handong': 'feudal',   // 汉东
     'douxia': 'feudal',   // 窦夏
     'mari_ancient': 'antiquity',   // 幼发拉底马里

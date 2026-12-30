@@ -1,6 +1,6 @@
 /**
  * 重新整队（2026-12-26 主人令「做，从重新整队开始」）：打完眼前这批敌人、下一批还没到的空档，本方就近重排成阵，再一起压上。
- *   · 什么时候整：本方接过战，满 QUIET_SEC 秒没人在打，最近的敌人也在 START_GAP 以外。有人接敌或挨打，当场散开迎战。
+ *   · 什么时候整：本方接过战，满 QUIET_SEC 秒没人在打，最近的敌人也在 START_GAP 以外。附近自己人还在打也不整；接敌或挨打的超过几个人就当场散开迎战，零星一两个不散（2026-12-30）。
  *   · 往哪里整：主将队居中，其他队在两侧，前后排照原编制；阵位放在人群前方，谁也不往回走（10-27 主人令「不要往回找队」）。
  *   · 怎么补位：活着的人重新分位，前排站满，最后一排居中，不留死人空位；新位子写回 dep/slotY，之后归队也按它。
  *   · 整多久：最多 FORM_MAX_SEC 秒，没排齐也走；走的时候迁就最慢的兵，掉队的人多就放慢等一等。
@@ -11,10 +11,11 @@ import type { Scene13WarLayer } from '../Scene13WarLayer';
 import type { WarMan } from './Scene13Types';
 import { TAC_TILE_W } from './Scene13GroundLayerGL';
 import { marchDepthSpacingOf, marchSpacingOf } from './Scene13UnitTables';
+import { squadOf } from './Scene13Squads';
 import { teamOf } from './Scene13SquadFlag';
 
 const QUIET_SEC = 0.8;
-const START_GAP = 480;
+const START_GAP = 580;
 const FORM_MAX_SEC = 7;
 const COOLDOWN_SEC = 8;
 const MIN_MEN = 60;
@@ -52,7 +53,7 @@ export function stepRegroup(w: Scene13WarLayer, dt: number): void {
     }
     for (const f of [0, 1] as const) {
         const st = w.regroupState[f], g = w.regroup[f];
-        if (hot[f] >= Math.max(3, n[f] * 0.03)) {
+        if (hot[f] > Math.min(4, Math.max(1, Math.floor(n[f] * 0.005)))) {
             st.fought = true;
             st.hotAt = now;
             if (g) release(w, f);
@@ -164,6 +165,12 @@ function start(w: Scene13WarLayer, f: 0 | 1, n: number[]): void {
         men = men.filter(m => (m.x - cx) ** 2 + (m.y - cy) ** 2 < GATHER_R * GATHER_R);
     }
     if (men.length < MIN_MEN) return;
+    // 大队范围 GATHER_R 内只要仍有任一友军正在交战或刚挨打，绝不触发全军整队
+    for (const m of w.men) {
+        if (m.f !== f || m.hp <= 0 || m.siegeW || m.guardPost) continue;
+        if ((m.x - cx) ** 2 + (m.y - cy) ** 2 >= GATHER_R * GATHER_R) continue;
+        if (m.foe || (m.hurtAt !== undefined && w.battleSec - m.hurtAt < 0.6)) return;
+    }
     // 先按大队四至外扩筛一遍，真近的才逐个量
     let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
     for (const m of men) { x0 = Math.min(x0, m.x); x1 = Math.max(x1, m.x); y0 = Math.min(y0, m.y); y1 = Math.max(y1, m.y); }
@@ -211,8 +218,27 @@ function start(w: Scene13WarLayer, f: 0 | 1, n: number[]): void {
     const g: Regroup = { phase: 'forming', since: w.battleSec, x, y, ux, uy, vx: ux, vy: uy, dir: w.dir8(ux, uy), spd: 0, checkAt: w.battleSec, guide: null, lagging: false };
     w.regroup[f] = g;
     let off = 0;
+    // 整队合编时同步合并入列士兵的分队号 m.sq（全员入列则归回基础队号），防散开后 dep/slotY 与分队错位
+    const joined = new Set(slots.map(s => s.m));
+    const minSqByLane = new Map<number, number>();
+    const allInByLane = new Map<number, boolean>();
+    for (const s of slots) {
+        const l = s.m.lane, sq = squadOf(s.m), cur = minSqByLane.get(l);
+        if (cur === undefined || sq < cur) minSqByLane.set(l, sq);
+        allInByLane.set(l, true);
+    }
+    for (const m of w.men) {
+        if (m.f === f && m.hp > 0 && m.lane >= 0 && !m.siegeW && !m.hero && allInByLane.has(m.lane) && !joined.has(m)) {
+            allInByLane.set(m.lane, false);
+        }
+    }
+    let sqChanged = false;
     // 横向轴在本方口径里可能反着：写回 slotY 时按它的正负
     for (const s of slots) {
+        const l = s.m.lane;
+        const nextSq = allInByLane.get(l) ? undefined : minSqByLane.get(l);
+        const normSq = nextSq === l ? undefined : nextSq;
+        if (s.m.sq !== normSq) { s.m.sq = normSq; sqChanged = true; }
         const side = w.sideOf(s.m), fwd = w.fwdOf(s.m);
         s.m.dep = s.inDep;
         s.m.slotY = side.x * -fwd.y + side.y * fwd.x < 0 ? -s.inLat : s.inLat;
@@ -223,6 +249,7 @@ function start(w: Scene13WarLayer, f: 0 | 1, n: number[]): void {
         s.m.stuckT = 0;
         s.m.netT = 0;
     }
+    if (sqChanged) w.rosterVer++;
     if (off <= slots.length * 0.1) g.phase = 'advance';   // 本来就齐的（刚列阵来的新一批）不停步
     w.regroupState[f].fought = false;
 }

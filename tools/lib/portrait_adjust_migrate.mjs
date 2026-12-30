@@ -17,57 +17,27 @@
  *   · 搬过去时覆盖 to 键上的历史遗留值，且 from 键随即删除（② 解决）
  *   · 一批内 a→b、b→c 这类链式/交换改名不会串（先整体读出再整体写回，不做顺序替换）
  *
- * 只重写 "images" 段，文件其余部分（folders / folderGuides / 类型定义）逐字节保留。
+ * 只改 images，文件其余部分（folders / folderGuides / 类型定义）原样保留。
  * 写盘前落一份备份到 src/data/portrait_adjust_backups/，与 /api/save-portrait-adjust 同目录。
  */
 import fs from 'fs';
 import path from 'path';
+import { parseTable } from './portrait_adjust_ledger.mjs';
 
-const IMAGES_OPEN = '    "images": {';
-
-/** 解析 images 段：返回 { head, entries, tail }，entries 保持原顺序 */
-function parseImages(text) {
-    const openIdx = text.indexOf(IMAGES_OPEN);
-    if (openIdx < 0) throw new Error('portrait_adjust.ts 中找不到 "images" 段');
-    const bodyStart = openIdx + IMAGES_OPEN.length;
-
-    // 从 "images": { 之后逐字符找配对的闭合花括号
-    let depth = 1;
-    let i = bodyStart;
-    for (; i < text.length; i++) {
-        const c = text[i];
-        if (c === '"') {                       // 跳过字符串（键名里有中文/括号也安全）
-            i++;
-            while (i < text.length && text[i] !== '"') {
-                if (text[i] === '\\') i++;
-                i++;
-            }
-            continue;
-        }
-        if (c === '{') depth++;
-        else if (c === '}') { depth--; if (depth === 0) break; }
-    }
-    if (depth !== 0) throw new Error('portrait_adjust.ts 的 "images" 段花括号不配对');
-
-    const body = text.slice(bodyStart, i);
-    const entries = [];
-    const re = /"((?:[^"\\]|\\.)*)":\s*\{\s*"scale":\s*(-?[\d.]+),\s*"offsetX":\s*(-?[\d.]+),\s*"offsetY":\s*(-?[\d.]+)\s*\}/g;
-    let m;
-    while ((m = re.exec(body))) {
-        entries.push({ key: JSON.parse(`"${m[1]}"`), scale: m[2], offsetX: m[3], offsetY: m[4] });
-    }
-    return { head: text.slice(0, bodyStart), entries, tail: text.slice(i) };
+/**
+ * 读出 images 全部条目，保持原顺序。
+ * 必须整份按 JSON 解析：旧版用正则逐条匹配，offsetX 是 null 的条目匹配不上，
+ * 写回时就整条丢了（2026-12-27 丢过巴西达斯、尼科洛科斯两张的手调）。
+ */
+export function parseImages(text) {
+    const table = parseTable(text);
+    const entries = Object.entries(table.data.images).map(([key, v]) => ({ key, scale: v.scale ?? 1, offsetX: v.offsetX ?? 0, offsetY: v.offsetY ?? 0 }));
+    return { table, entries };
 }
 
-function serializeImages(head, entries, tail) {
-    const lines = entries.map((e) =>
-        `        ${JSON.stringify(e.key)}: {\n` +
-        `            "scale": ${e.scale},\n` +
-        `            "offsetX": ${e.offsetX},\n` +
-        `            "offsetY": ${e.offsetY}\n` +
-        `        }`,
-    );
-    return `${head}\n${lines.join(',\n')}\n    ${tail}`;
+export function serializeImages({ data, head, tail }, entries) {
+    const images = Object.fromEntries(entries.map(({ key, scale, offsetX, offsetY }) => [key, { scale, offsetX, offsetY }]));
+    return `${head}${JSON.stringify({ ...data, images }, null, 4)}${tail}`;
 }
 
 function backup(adjustPath) {
@@ -93,7 +63,7 @@ export function migratePortraitAdjustKeys(root, moves, opts = {}) {
     if (!fs.existsSync(adjustPath)) return result;
 
     const text = fs.readFileSync(adjustPath, 'utf-8');
-    const { head, entries, tail } = parseImages(text);
+    const { table, entries } = parseImages(text);
 
     const byKey = new Map(entries.map((e) => [e.key, e]));
     const byBasename = new Map(entries.map((e) => [path.basename(e.key).toLowerCase(), e]));
@@ -146,7 +116,7 @@ export function migratePortraitAdjustKeys(root, moves, opts = {}) {
 
     if (opts.dryRun) return result;
     result.backupFile = backup(adjustPath);
-    fs.writeFileSync(adjustPath, serializeImages(head, out, tail), 'utf-8');
+    fs.writeFileSync(adjustPath, serializeImages(table, out), 'utf-8');
     return result;
 }
 
@@ -166,7 +136,7 @@ export function syncMovedAndDuplicatePortraitAdjust(root, candidates, opts = {})
     if (!fs.existsSync(adjustPath)) return result;
 
     const text = fs.readFileSync(adjustPath, 'utf-8');
-    const { head, entries, tail } = parseImages(text);
+    const { table, entries } = parseImages(text);
 
     const byKey = new Map(entries.map((e) => [e.key, e]));
     const byBasename = new Map(entries.map((e) => [path.basename(e.key).toLowerCase(), e]));
@@ -200,6 +170,6 @@ export function syncMovedAndDuplicatePortraitAdjust(root, candidates, opts = {})
 
     if (result.synced === 0 || opts.dryRun) return result;
     result.backupFile = backup(adjustPath);
-    fs.writeFileSync(adjustPath, serializeImages(head, entries, tail), 'utf-8');
+    fs.writeFileSync(adjustPath, serializeImages(table, entries), 'utf-8');
     return result;
 }

@@ -1,6 +1,6 @@
 /**
  * 女将名单（史实上是女性的武将）。武将档案里没有性别一项，这里单列。
- * 晋级赛、乱斗军团的女将名额都由 legion/CorpsLineup.ts 分配。
+ * 主将队用女英雄兵模时查它，见 generalHeroUnits.ts；挑将不分男女（见 CorpsLineup）。
  * 新增女将武将时同步加一行。
  */
 export const FEMALE_GENERAL_IDS: ReadonlySet<string> = new Set([

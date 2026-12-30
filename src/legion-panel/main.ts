@@ -23,12 +23,12 @@ import {
     type FormationMode,
 } from '../types/CultureFormations';
 import { LEVEL_2_CIV_62_LEGIONS } from '../data/level2Civ62Legions';
-import { LEVEL_3_LEGIONS } from '../data/level3CustomLegions';
+import { LEVEL_3_LEGIONS, LEVEL_4_LEGION_NAMES } from '../data/level3CustomLegions';
 import { WAR_TYPES } from '../data/WarTypes';
 import {
     DE_UNITS_CATALOG, CATEGORY_LABEL, SUBCATEGORY_LABEL,
     getUnitSubcategory, getUnitTier, observeThumbs, drawUnitThumb,
-    attachUnitThumbZoom, hideThumbZoom, sortHeroesByModel,
+    attachUnitThumbZoom, hideThumbZoom, sortHeroesByModel, legionStyleSaveError,
 } from '../legion-editor/main';
 import { getNavalShipChineseName } from '../types/NavalShipTiers';
 import { getUnitLookNote } from '../data/UnitLookNotes';
@@ -58,7 +58,8 @@ const MODE_LABEL: Record<FormationMode, string> = {
     balance_yoke: '衡轭 4+2+3',
 };
 
-type Layer = '一级' | '二级' | '三级';
+/** 四级＝自定义军团，不受编制规则限制；与三级同存 level3CustomLegions.ts */
+type Layer = '一级' | '二级' | '三级' | '四级';
 interface LegionRow {
     name: string;
     layer: Layer;
@@ -69,9 +70,9 @@ interface LegionRow {
     shipId: string;
     /** 隶属的建筑风格文化（62+4之一） */
     buildingStyle?: string;
-    /** 四级剧本军团的主队（第 10 队）英雄兵模（前三层为空） */
+    /** 主队（第 10 队）英雄兵模 */
     commanderUnit: string;
-    /** 四级剧本军团的史料出处（前三层为空） */
+    /** 史料出处（现在都为空） */
     source: string;
 }
 
@@ -165,7 +166,7 @@ function buildRows(): LegionRow[] {
         //    原来只按 name（新名）查，.find() 落空 → buildingStyle 变 ''，
         //    右栏「建筑文化」下拉就跳回第一项（主人报「改军团名字的时候，建筑文化也会改」）。
         const l2 = layer === '二级' ? LEVEL_2_CIV_62_LEGIONS.find(l => l.name === rawName || l.name === name) : undefined;
-        const l3 = layer === '三级' ? LEVEL_3_LEGIONS.find(l => l.name === rawName || l.name === name) : undefined;
+        const l3 = layer === '三级' || layer === '四级' ? LEVEL_3_LEGIONS.find(l => l.name === rawName || l.name === name) : undefined;
         const buildingStyle = l2?.buildingStyle ?? l3?.buildingStyle ?? '';
         out.push({
             name, layer, mode: c.formationMode,
@@ -180,7 +181,7 @@ function buildRows(): LegionRow[] {
     // 🔴 [2026-11-09 主人令「删除所有的一级军团」] 不再列一级母体军团
     void BASE_16_LEGION_NAMES;
     for (const l of LEVEL_2_CIV_62_LEGIONS) push(l.name, '二级');
-    for (const l of LEVEL_3_LEGIONS) push(l.name, '三级');
+    for (const l of LEVEL_3_LEGIONS) push(l.name, LEVEL_4_LEGION_NAMES.has(l.name) ? '四级' : '三级');
     // 🔴 [2026-09-16] 本次会话里新建的三级军团：静态表要等 HMR 才有它，
     //    先从内存补进列表，新建完立刻能看见、能接着编（与保存编制「不等 HMR」同一套路）。
     for (const n of runtimeCreated) if (!out.some(r => r.name === n)) push(n, '三级');
@@ -364,7 +365,7 @@ function openUnitPicker(rowIdx: number, onPick?: (unitId: string) => void, picke
 
     // 预计算二级、三级军团的兵种/战船使用情况
     // 🔴 [2026-10-26 主人令「套用也包含了错误的剧本四级军团和一级军团，这不能算，只有二级和三级才算」]
-    //    一级 16 母体只是素材底座、四级剧本军团已无剧本可用，都不计入「已套用」。
+    //    一级 16 母体只是素材底座、四级自定义军团不受规则限制，都不计入「已套用」。
     const allRows = (rows.length ? rows : buildRows()).filter(r => r.layer === '二级' || r.layer === '三级');
     const usageMap = new Map<string, string[]>();
     const addUse = (id: string, legion: string): void => {
@@ -375,7 +376,7 @@ function openUnitPicker(rowIdx: number, onPick?: (unitId: string) => void, picke
     for (const r of allRows) {
         const curDraft = (draft && r.name === selected) ? draft : null;
         // 兵种与战船一起数：选兵弹窗切到「船只」分类时也要看得到哪些船已被军团套用
-        // 船模以海军编排的舰队表为准（旗舰＋前中后三排），与「检查军团命名」同一口径
+        // 船模以海军编排的舰队表为准（旗舰＋前中后三排），与「检查军团」同一口径
         const fleet = LEGION_NAVAL_FLEET_ROSTERS[r.name];
         if (fleet) for (const k of [fleet.flagShipKey, fleet.frontShipKey, fleet.mainShipKey, fleet.backShipKey]) addUse(shipUnitId(k), r.name);
         const types = curDraft ? curDraft.types : r.slots.map(s => s.type);
@@ -398,7 +399,6 @@ function openUnitPicker(rowIdx: number, onPick?: (unitId: string) => void, picke
                 if (u.category !== 'hero') return false;
                 const sub = getUnitSubcategory(u.id);
                 if (sub === 'naval_hero' || sub === 'noncombat_hero') return false;
-                if (['scythian_scout', 'norse_chieftain', 'sosso_guard', 'master_of_the_templar', 'sunda_royal_fighter'].includes(u.id)) return false;
             }
             if (pickerCat !== 'all' && u.category !== pickerCat) return false;
             return true;
@@ -643,7 +643,7 @@ function render(): void {
     if (sel && !draft) {
         draft = { mode: sel.mode, types: [sel.slots[0]?.type ?? '', sel.slots[1]?.type ?? '', sel.slots[2]?.type ?? ''], shipId: sel.shipId ?? '', commanderUnit: sel.commanderUnit ?? '', source: sel.source ?? '' };
     }
-    const counts = { 一级: 0, 二级: 0, 三级: 0 } as Record<Layer, number>;
+    const counts = { 一级: 0, 二级: 0, 三级: 0, 四级: 0 } as Record<Layer, number>;
     for (const r of rows) counts[r.layer]++;
     const rowCnt = draft ? MODE_ROWS[draft.mode] : [0, 0, 0];
     const dirty = !!(sel && draft && (draft.mode !== sel.mode
@@ -661,7 +661,7 @@ function render(): void {
       <input id="lp-search" placeholder="搜军团名 / 兵种 / 建筑风格" value="${esc(keyword)}"
         style="width:230px;background:#151310;border:1px solid #3a342c;color:#e8e0d0;border-radius:4px;padding:6px 9px;">
       <select id="lp-layer" style="background:#151310;border:1px solid #3a342c;color:#e8e0d0;border-radius:4px;padding:6px 9px;">
-        ${(['全部', '一级', '二级', '三级'] as const).map(l =>
+        ${(['全部', '一级', '二级', '三级', '四级'] as const).map(l =>
             `<option value="${l}" ${layerFilter === l ? 'selected' : ''}>${l}${l === '全部' ? `（${rows.length} 支）` : `（${counts[l as Layer]} 支）`}</option>`).join('')}
       </select>
       <span style="color:#8a8378;font-size:12px;">列出 ${list.length} 支</span>
@@ -759,7 +759,7 @@ function render(): void {
               style="flex:0 0 auto;padding:5px 11px;background:#243246;border:1px solid #4a5568;color:#cbd5e1;border-radius:4px;font-size:12px;cursor:pointer;white-space:nowrap;">📋 一键复制</button>
           </div>
 
-          ${sel.layer === '二级' || sel.layer === '三级' ? `
+          ${sel.layer !== '一级' ? `
             <div style="font-size:12px;color:#a89f8f;margin-bottom:5px;">建筑文化 <span style="color:#6a6358;font-size:11px;">（决定该军团跟哪套建筑 / 皮肤风格绑定）</span></div>
             <div style="display:flex;gap:6px;margin-bottom:14px;">
               <select id="lp-style" style="flex:1;min-width:0;background:#151310;border:1px solid #3a342c;color:#e8e0d0;border-radius:4px;padding:7px 9px;">
@@ -857,7 +857,7 @@ function render(): void {
           <button id="lp-reset" style="width:100%;padding:7px;margin-top:8px;background:#243246;border:1px solid #4a5568;color:#cbd5e1;border-radius:4px;font-size:12px;cursor:pointer;">
             ↺ 放弃改动
           </button>
-          ${sel.layer === '三级' ? `
+          ${sel.layer === '三级' || sel.layer === '四级' ? `
             <button id="lp-delete" style="width:100%;padding:7px;margin-top:18px;background:#3a1a1a;border:1px solid #7a3a3a;color:#e0a0a0;border-radius:4px;font-size:12px;cursor:pointer;">
               🗑 删除这支军团${sel.users ? `（${sel.users} 家势力在用，删除后按格位重套）` : ''}
             </button>` : `
@@ -1025,7 +1025,7 @@ async function saveBuildingStyle(): Promise<void> {
         const res = await fetch('/api/save-legion-building-style', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ legionName: sel.name, layer: sel.layer, buildingStyle: next }),
+            body: JSON.stringify({ legionName: sel.name, layer: sel.layer === '四级' ? '三级' : sel.layer, buildingStyle: next }),   // 四级与三级同一张表
         });
         const json = await res.json();
         if (!res.ok || !json.ok) throw new Error(json.error ?? `HTTP ${res.status}`);
@@ -1067,7 +1067,7 @@ async function rename(raw: string): Promise<void> {
         const json = await res.json();
         if (!res.ok || !json.ok) throw new Error(json.error ?? `HTTP ${res.status}`);
         renameLegionInMemory(oldName, newName);
-        // 攻城武器发放表也按军团名查：内存里同步换键，「检查军团命名」⑤ 不用等 HMR 就认新名
+        // 攻城武器发放表也按军团名查：内存里同步换键，「检查军团」⑤ 不用等 HMR 就认新名
         if (LEGION_78_SIEGE_MAP[oldName] && !LEGION_78_SIEGE_MAP[newName]) {
             LEGION_78_SIEGE_MAP[newName] = LEGION_78_SIEGE_MAP[oldName];
             delete LEGION_78_SIEGE_MAP[oldName];
@@ -1312,6 +1312,8 @@ async function createLegion(
     // 兵种用弹窗里选好的那三个；人数按阵型走（三排总和恒 9，与选兵种无关）
     const slots = [0, 1, 2].map(i => ({ type: types[i], count: cnt[i] }));
     if (slots.some(sl => !sl.type)) { toast('❌ 三排兵种要选全', true); return; }
+    const styleError = legionStyleSaveError(name, slots);
+    if (styleError) { toast(`❌ 没有新建：${styleError}`, true); return; }
     try {
         const res = await fetch('/api/create-legion', {
             method: 'POST',
@@ -1329,7 +1331,7 @@ async function createLegion(
         const json = await res.json();
         if (!res.ok || !json.ok) throw new Error(json.error ?? `HTTP ${res.status}`);
         patchLegionComposition(name, slots, mode, pickedShipId || parent.shipId || undefined, pickedCommanderUnit || null);   // 不等 HMR，立刻可见可编
-        // 服务端已把归属军团的攻城配置照抄给新军团；内存里同步一份，「检查军团命名」⑤ 不用等 HMR
+        // 服务端已把归属军团的攻城配置照抄给新军团；内存里同步一份，「检查军团」⑤ 不用等 HMR
         const ageKey = ({ 古典时代: 'antiquity', 封建时代: 'feudal', 城堡时代: 'castle', 帝国时代: 'imperial' } as Record<string, string>)[name.slice(0, 4)];
         const parentSiege = LEGION_78_SIEGE_MAP[parentName] ?? (ageKey ? LEGION_78_SIEGE_MAP[`${parentName}_${ageKey}`] : undefined);
         if (json.siegeAdded && parentSiege && !LEGION_78_SIEGE_MAP[name]) {
@@ -1383,6 +1385,8 @@ async function save(): Promise<void> {
     if (!selected || !draft) return;
     const counts = MODE_ROWS[draft.mode];
     const slots = draft.types.map((type, i) => ({ type, count: counts[i] }));
+    const styleError = legionStyleSaveError(selected, slots);
+    if (styleError) { toast(`❌ 没有保存：${styleError}`, true); return; }
     const prevShip = currentRow()?.shipId ?? '';
     const shipChanged = (draft.shipId ?? '') !== prevShip;
     try {

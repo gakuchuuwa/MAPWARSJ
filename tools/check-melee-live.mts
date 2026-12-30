@@ -45,6 +45,20 @@ L.start({ attackerRegion: 'WEI', defenderRegion: 'WEI', attackerFactionId: wave(
     relayLineups: [wave(A), wave(D)], defenderCityId: c.id, defenderCityType: c.type, defenderCityLat: c.lat, defenderCityLng: c.lng, centerLat: c.lat, centerLng: c.lng,
     attackerFromLat: c.lat, attackerFromLng: c.lng + 1, ...(type === 'field' ? { defenderFromLat: c.lat, defenderFromLng: c.lng - 1 } : {}), battleYear: 1450 });
 
+if (type === 'field') {   // 史实战役没给名单，照样同一套：主将队打光就败阵、清空集气、不能放计，余下的兵还在
+    const S = new Scene13WarLayer();
+    Object.assign(S, { canvas: node(), ctx: ctx(), attach() {}, restoreStrategyMap() {}, prepareEntryFade() {} });
+    S.start({ attackerRegion: 'WEI', defenderRegion: 'WEI', attackerFactionId: wave(A)[0].factionId, defenderFactionId: wave(D)[0].factionId, attackerGeneralId: A[0], defenderGeneralId: D[0], attackerTroops: 20000, defenderTroops: 20000, battleType: 'field', historicalWinner: 'attacker',
+        centerLat: c.lat, centerLng: c.lng, attackerFromLat: c.lat, attackerFromLng: c.lng + 1, defenderFromLat: c.lat, defenderFromLng: c.lng - 1, battleYear: 1450 });
+    const sides = () => [0, 1].map(f => S.generalAfield(f));
+    for (let i = 0; i < 5; i++) S.step(1 / 30);
+    assert.deepEqual([sides(), S.men.filter((m: any) => m.leads === A[0]).length > 0], [[true, true], true], '史实战役主将没上阵');
+    S.skillGauge = [80, 80]; for (const m of S.men) if (m.leads === A[0]) m.hp = 0;
+    for (let i = 0; i < 400; i++) S.step(1 / 30);
+    assert.deepEqual([sides()[0], S.generalsSpent(0), S.skillGauge[0], S.skillCastSeq[0]], [false, true, 0, 0], '史实战役主将队打光了还在集气放计');
+    assert.ok(S.men.some((m: any) => m.f === 0 && m.hp > 0), '余下的兵没接着打');
+    console.log('史实战役：主将队打光即败阵，不再集气放计，余部接着打');
+}
 await L.deCityPiecesReady;
 if (type === 'siege') console.log(`城池：墙门 ${L.wallGates.length} 件（门 ${L.wallGates.filter((b: any) => b.key === 'STONE_GATE').length}）、守方建筑 ${L.defBuildings.filter((b: any) => b.f === 1).length} 座`);
 const SCALE = GameConfig.COMBAT.SCENE13_TIME_SCALE, DT = 1 / 30;

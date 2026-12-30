@@ -17,6 +17,8 @@
  */
 import type { GameApp } from './GameApp';
 import { Army } from '../legion/Army';
+import { designateVanguard, isVanguard } from '../legion/CorpsLineup';
+import { armyGenerals } from '../legion/MeleeCorps';
 import { SpatialRegistry } from '../world/SpatialRegistry';
 import { gameLog } from '../utils/GameLogger';
 import { clearAllFieldDefeats } from '../legion/FieldDefeatRecord';
@@ -28,6 +30,7 @@ import { getMeleeSaveState, restoreMeleeWorld, type MeleeSaveState } from '../ev
 import { getRawGeneralByGeneralId } from '../data/FactionGenerals';
 import { isNamelessGeneralName } from '../data/namelessGenerals';
 import type { MeleeFollowState } from '../player/PlayerQuestSystem';
+import { EXPEDITION_OPEN } from '../player/OpeningPlan';
 import { getChronicleSaveState, restoreChronicleSaveState, type ChronicleSaveState } from '../data/chronicle/ChronicleDirector';
 
 const SAVE_PREFIX = 'mapwar-save-';
@@ -83,6 +86,8 @@ export interface ArmySnapshot {
     maxTroops?: number;
     /** 乱斗：副将 */
     staff?: string[];
+    /** 主将是玩家刚点名换上的，下一场由他打头阵 */
+    vanguard?: boolean;
     /** 远征军正要去打的那座城 */
     expeditionCityId?: string;
 }
@@ -122,6 +127,8 @@ export interface SaveMeta {
     /** true = 自动存档档位（独立于手动日期档） */
     isAuto: boolean;
 }
+
+const isClosedExpeditionSave = (save: GameSave): boolean => !EXPEDITION_OPEN && !!save.melee?.expedition;
 
 export class GameSaveManager {
     private app: GameApp;
@@ -165,6 +172,7 @@ export class GameSaveManager {
                 winStreak: a.winStreak ?? 0,
                 homeFactionId: a.getHomeFactionId(),
                 staff: a.staffGeneralIds.length ? [...a.staffGeneralIds] : undefined,
+                vanguard: (!!a.generalId && isVanguard(a.generalId)) || undefined,
                 expeditionCityId: a.expeditionCityId ?? undefined,
             };
         });
@@ -194,6 +202,9 @@ export class GameSaveManager {
         if (!save || save.version !== SAVE_VERSION) {
             throw new Error(`存档版本不符（期望 ${SAVE_VERSION}，实际 ${save?.version}）`);
         }
+
+        // 远征关闭后不读它的存档：据点归的是「华夏」，当乱斗读会把华夏带进乱斗。在动世界之前就停，眼前这局不受影响
+        if (isClosedExpeditionSave(save)) throw new Error('这是远征模式的存档，远征模式已关闭');
 
         // 0. 模式：存的时候编年史在演＝历史模式，否则＝乱斗或远征
         app.playerHero?.setAutoPlan(save.chronicle?.active ? 'centenarian' : save.melee?.expedition ? 'expedition' : 'melee');
@@ -272,7 +283,8 @@ export class GameSaveManager {
             if (s.sourceCityId) army.setSourceCityId(s.sourceCityId);
             if (s.winStreak) army.winStreak = s.winStreak;
             army.staffGeneralIds = (s.staff ?? []).filter((id) => !nameless(id));
-            army.expeditionCityId = s.expeditionCityId ?? null;
+            designateVanguard(armyGenerals(army), s.vanguard ? army.generalId : undefined);
+            army.expeditionCityId = (save.melee?.expedition && s.expeditionCityId) || null;   // 乱斗里读档后玩家要重新入伍，入伍时再定
             // 文化阵型烘焙：cultureSlots / cultureScales 不能为 null（渲染依赖），
             // 必须重建。legionType 会由此覆写（与存档值一致，因为同 cultureRegion）。
             applyLegionCultureComposition(army, army.cultureRegion ?? undefined);
@@ -346,7 +358,8 @@ export class GameSaveManager {
             const key = autoSlotKey(i);
             const s = this.readAutoSlot(key);
             slots.push({ key, save: s });
-            if (s && (!newest || s.savedAt > newest.save.savedAt)) newest = { key, save: s };
+            // 读不了的远征档不算进度，免得它的年份挡住乱斗自动存档
+            if (s && !isClosedExpeditionSave(s) && (!newest || s.savedAt > newest.save.savedAt)) newest = { key, save: s };
         }
         if (newest) {
             const ahead = GameSaveManager.progressOrd(newest.save) - GameSaveManager.progressOrd(save);

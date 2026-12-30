@@ -16,6 +16,7 @@ import { TAC_MAP_HALF_H, TAC_MAP_HALF_W } from './Scene13GroundLayerGL';
 import { SIX_FIRE_SEC, SIX_VFX_SEC, volleyArrow, type Scene13SkillVfxPoint } from './Scene13SkillVfx';
 import { type Scene13WarInit, type WarMan, shapeMan } from './Scene13Types';
 import { marchDepthSpacingOf, marchSpacingOf } from './Scene13UnitTables';
+import { joinSquadNear, squadOf } from './Scene13Squads';
 import { bowmanOf, spawnVolleySquad } from './Scene13Volley';
 
 /**
@@ -137,7 +138,6 @@ export function initScene13SkillSystem(this: Scene13WarLayer, init: Scene13WarIn
             gid,
         );
         this.setCommand(f, gid, tier);
-        this.skillGauge[f] = 0;
         this.lastCastSkill[f] = null;
         this.recentCastSkills[f] = [];
         this.lastCastSkillName[f] = '';
@@ -273,10 +273,10 @@ export function getScene13SkillState(this: Scene13WarLayer) {
         // 对方「刚放、我还没回应」的那一计（= 自动选计真正会去克的目标）；已回应过就不再算新招
         const oppNew = this.skillCastSeq[1 - f] > this.skillAnsweredSeq[f] ? this.lastCastSkill[1 - f] : null;
         return {
-            // 无充能速率（不集气、不放武将技）不显示武将技栏
-            hasGeneral: this.skillRatePerSec[f] > 0,
+            // 没有武将、或无充能速率（不集气、不放武将技）不显示武将技栏
+            hasGeneral: this.skillRatePerSec[f] > 0 && !!this.sideGeneralId[f],
             generalId: this.sideGeneralId[f],
-            /** 本方已阵亡（主将队死光）的武将，晋级赛与乱斗接力才有 */
+            /** 本方已阵亡（主将队死光）的武将 */
             fallen: this.lineup?.fallen[f] ?? [],
             isFamous: this.sideIsFamous[f],
             // 🔴 [2026-11-03] 档位名走五级制（传奇/战略/战术/知名/存在），不再显示 T0–T4 代号
@@ -337,9 +337,9 @@ export function tickScene13Skills(this: Scene13WarLayer, dt: number, deploying: 
     this.stepSkillKills(dt);
     for (const f of [0, 1] as const) {
         if (this.skillRatePerSec[f] <= 0) continue;
-        // 🔴 [2026-12-26 主人「武将皆败，就不能放武将技了」] 没有武将在阵（还没出阵也算，见 generalAfield）就不集气、不放计；还有下一将要来，攒的气留给他，武将败尽就清空
+        // 🔴 [2026-12-26 主人「武将皆败，就不能放武将技了」] 没有武将在阵（还没出阵也算，见 generalAfield）就不集气、不放计；武将败了阵，攒的气当场清空，下一位从零攒起（12-30 主人令）
         if (!this.generalAfield(f)) {
-            if (this.generalsSpent(f)) { this.skillGauge[f] = 0; this.queuedSkill[f] = null; }
+            if (this.noGeneralLeft(f)) { this.skillGauge[f] = 0; this.queuedSkill[f] = null; }
             continue;
         }
         this.skillGauge[f] = Math.min(100, this.skillGauge[f] + this.skillRatePerSec[f] * dt);
@@ -349,7 +349,7 @@ export function tickScene13Skills(this: Scene13WarLayer, dt: number, deploying: 
     if (this.rallyCd > 0) this.rallyCd = Math.max(0, this.rallyCd - dt);
     this.rallyCheckT -= dt;
     if (this.rallyCheckT <= 0 && this.rallyCd <= 0 && this.historyTilt && this.historicalWinnerSide !== null
-        && this.skillRatePerSec[this.historicalWinnerSide] > 0) {
+        && this.skillRatePerSec[this.historicalWinnerSide] > 0 && this.generalAfield(this.historicalWinnerSide)) {
         this.rallyCheckT = 0.5;
         const live = this.getLiveTroops();
         const w = this.historicalWinnerSide;
@@ -817,6 +817,28 @@ export function triggerScene13Skill(this: Scene13WarLayer, f: 0 | 1, six: Tactic
         // 🔴 [2026-10-30 主人令「败战计，减兵，随机一个三排兵种，伤害集中，不够再用第二兵种凑数」]
         //    取代 10-27 的「远程→步兵→骑兵」顺序；主将队仍排在最后（见 orderSixVictimsByRowType）。
         const ordered = orderSixVictimsByRowType.call(this, enemyLiving, ef, true);
+        // 🔴 [2026-12-28 主人令「不要干放箭了，直接给一队步弓手，然后让步弓手放箭，战后直接参战」] 折损照旧按比例，箭由这一队射
+        const [vx, vy] = ordered.length ? [ordered[0].x, ordered[0].y] : [camX, camY];
+        const core = ordered.slice(0, 15).filter((m) => (m.x - vx) ** 2 + (m.y - vy) ** 2 < 400 * 400);   // 瞄最靠外的十几个，人散时不会瞄进敌阵深处
+        const aim = core.length ? { x: core.reduce((n, m) => n + m.x, 0) / core.length, y: core.reduce((n, m) => n + m.y, 0) / core.length } : { x: vx, y: vy };
+        const squad = spawnVolleySquad(this, f, aim);
+        const bx = squad.reduce((n, m) => n + m.x, 0) / Math.max(1, squad.length), by = squad.reduce((n, m) => n + m.y, 0) / Math.max(1, squad.length);
+        const lx = -(aim.y - by), ly = aim.x - bx;
+        volleyFrom = squad.map((m) => ({ x: m.x, y: m.y })).sort((p, q) => (p.x * lx + p.y * ly) - (q.x * lx + q.y * ly));
+        const nearBow2 = (m: WarMan): number => {
+            let best = Infinity;
+            for (const b of volleyFrom!) { const d = (m.x - b.x) ** 2 + (m.y - b.y) ** 2; if (d < best) best = d; }
+            return best;
+        };
+        const bucketOf = (m: WarMan): string => this.spawns[m.lane]?.commander ? '__cmd__' : m.key;
+        for (let s = 0; s < ordered.length;) {
+            const bk = bucketOf(ordered[s]);
+            let e = s + 1;
+            while (e < ordered.length && bucketOf(ordered[e]) === bk) e++;
+            const seg = ordered.slice(s, e).sort((a, b) => nearBow2(a) - nearBow2(b));
+            ordered.splice(s, seg.length, ...seg);
+            s = e;
+        }
         const hit: WarMan[] = [];
         let lastPickedKey: string | undefined;
         for (const victim of ordered) {
@@ -826,11 +848,11 @@ export function triggerScene13Skill(this: Scene13WarLayer, f: 0 | 1, six: Tactic
             lastPickedKey = victim.key;
             hit.push(victim);
         }
-        // 🔴 [2026-12-28 主人令「不要干放箭了，直接给一队步弓手，然后让步弓手放箭，战后直接参战」] 折损照旧按比例，箭由这一队射
-        const [vx, vy] = hit.length ? [hit[0].x, hit[0].y] : [camX, camY];
-        const core = hit.slice(0, 15).filter((m) => (m.x - vx) ** 2 + (m.y - vy) ** 2 < 400 * 400);   // 瞄最靠外的十几个，人散时不会瞄进敌阵深处
-        const aim = core.length ? { x: core.reduce((n, m) => n + m.x, 0) / core.length, y: core.reduce((n, m) => n + m.y, 0) / core.length } : { x: vx, y: vy };
-        volleyFrom = spawnVolleySquad(this, f, aim).map((m) => ({ x: m.x, y: m.y }));
+        const step = Math.max(1, volleyFrom.length);
+        for (let s = 0; s < hit.length; s += step) {
+            const seg = hit.slice(s, s + step).sort((a, b) => (a.x * lx + a.y * ly) - (b.x * lx + b.y * ly));
+            hit.splice(s, seg.length, ...seg);
+        }
         for (const [i, victim] of hit.entries()) {
             const at = { x: victim.x, y: victim.y };
             vfxTargets.push(victim);
@@ -877,13 +899,13 @@ export function triggerScene13Skill(this: Scene13WarLayer, f: 0 | 1, six: Tactic
             let gsx = 0, gsy = 0;
             for (const m of vfxTargets) {
                 gsx += m.x; gsy += m.y;
-                const entry = laneSum.get(m.lane);
+                const sq = squadOf(m), entry = laneSum.get(sq);
                 if (entry) { entry.sx += m.x; entry.sy += m.y; entry.n++; }
-                else laneSum.set(m.lane, { sx: m.x, sy: m.y, n: 1 });
+                else laneSum.set(sq, { sx: m.x, sy: m.y, n: 1 });
             }
             const gcx = gsx / vfxTargets.length, gcy = gsy / vfxTargets.length;
             for (const m of vfxTargets) {
-                const le = laneSum.get(m.lane);
+                const le = laneSum.get(squadOf(m));
                 const cx = le && le.n > 1 ? le.sx / le.n : gcx;
                 const cy = le && le.n > 1 ? le.sy / le.n : gcy;
                 let vx = m.x - cx, vy = m.y - cy;
@@ -934,7 +956,7 @@ export function triggerScene13Skill(this: Scene13WarLayer, f: 0 | 1, six: Tactic
                     sharedLaneByKey.set(m.key, assignedLane);
                 }
             }
-            if (assignedLane !== undefined) { m.lane = assignedLane; this.rosterVer++; }
+            if (assignedLane !== undefined) joinSquadNear(this, m, assignedLane);
             if (f === 0 && this.battleType === 'siege' && (m.guardPost || !m.outside1 || this.insideRing(m.x, m.y))) {
                 this.defenderGarrisonDefected = true;
             }

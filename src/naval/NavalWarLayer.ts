@@ -303,7 +303,7 @@ export class NavalWarLayer {
             lead: [a.generalId ?? null, d.generalId ?? null],
             lineup: [a.generalId ? [a.generalId] : [], d.generalId ? [d.generalId] : []],
             out: [1, 1],
-            fallen: [[], []],
+            fallen: [a.generalId && !sim.generalAfield('attacker') ? [a.generalId] : [], d.generalId && !sim.generalAfield('defender') ? [d.generalId] : []],
             gate: false,
             casts: [...this.castSeq],
             lastSix: [...this.lastSix],
@@ -413,8 +413,11 @@ export class NavalWarLayer {
             const cfg = getGeneralEliteConfig(sInit.generalId ?? undefined) ?? getFactionEliteConfig(sInit.factionId);
             const eliteTier = cfg ? (getEliteTierDisplayName(cfg.tier) || null) : null;
             const oppNew = sim.skillCastSeq[opp] > sim.skillAnsweredSeq[side] ? sim.lastCastSkill[opp] : null;
-            const last = sim.lastCastSkill[side];
+            const last = sim.lastCastSkill[side], down = !sim.generalAfield(side);   // 旗舰沉了或被夺，武将下阵
             return {
+                fallen: down && sInit.generalId ? [sInit.generalId] : [],
+                spent: down,
+                absent: down,
                 hasGeneral: !!(sInit.generalId || sInit.generalName || sInit.isFamous),
                 generalId: sInit.generalId ?? null,
                 isFamous: !!sInit.isFamous,

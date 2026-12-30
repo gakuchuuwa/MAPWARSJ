@@ -829,12 +829,13 @@ export class FleetSim extends NavalBattleSim {
         s.crew = Math.max(0, s.crew - ls); o.crew = Math.max(0, o.crew - lo); s.lastHitAt = o.lastHitAt = this.time;
         const so = s.crew <= s.maxCrew * .08, oo = o.crew <= o.maxCrew * .08; if (!so && !oo) return;
         const [win, lose] = so && !oo ? [o, s] : !so && oo ? [s, o] : s.crew >= o.crew ? [s, o] : [o, s]; win.boardingWith = lose.boardingWith = null; win.boardCd = lose.boardCd = BOARD_CD;
-        if (lose.hp > lose.maxHp * .3 && this.rng() < .35) { this.capture(lose, win); this.hulls[lose.id].quit = true; } else this.hurt(lose, lose.maxHp, 0, win.side);
+        if (!this.holdsFast(lose) && lose.hp > lose.maxHp * .3 && this.rng() < .35) { this.capture(lose, win); this.hulls[lose.id].quit = true; } else this.hurt(lose, lose.maxHp, 0, win.side);
     }
 
     // ───────────── 士气与收场 ─────────────
     protected override sink(s: NavalShip): void {
-        if (s.state !== 'alive') return; const h = this.hulls[s.id], flag = s.role === 'flag'; s.hp = 0; s.state = 'sinking'; s.sinkAt = this.time; this.breakBoarding(s);
+        if (s.state !== 'alive') return; if (this.holdsFast(s)) { s.hp = s.maxHp * .05; return; }
+        const h = this.hulls[s.id], flag = s.role === 'flag'; s.hp = 0; s.state = 'sinking'; s.sinkAt = this.time; this.breakBoarding(s);
         if (Math.abs(h.list) < .08) h.list = (this.rng() < .5 ? -1 : 1) * (.1 + this.rng() * .08); 
         // 火烧到火药舱：带舷侧炮的船着着火沉下去，多半是炸的
         const boom = h.sideGuns >= 4 && h.blaze > .35; this.fxq.push({ k: 'sink', id: s.id, boom });

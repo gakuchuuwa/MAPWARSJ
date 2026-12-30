@@ -69,7 +69,7 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'arakan_mingbin': 16,  // 明彬 · arakan · 妙乌
     'dusong_zhangru': 13,  // 张濡 · song · 独松关
     'xianxia_zhengcai': 17,  // 郑彩 · longwu · 仙霞关
-    'tianjing_wangliang': 1,  // 王梁 · han_d · 天井关
+    'tianjing_wangliang': 1,  // 王梁 · donghan · 天井关
     'zijing_hanqing': 15,  // 韩青 · ming_d · 紫荆关
     'ningwu_zhouyuji': 17,  // 周遇吉 · ming_d · 宁武关
     // 🔴 [2026-10-25 补、与 GeneralEra 同步] 明末 4 将原先没有成名世纪（era 被默认成城堡时代）
@@ -81,7 +81,7 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'putaoya_afonso': 15,  // 阿方索 · putaoya · 布拉干萨
     'montereau_pressy': 15,  // 普雷西 · bogendigongguo · 蒙特罗
     'guyan_jiaolian': 17,  // 焦琏 · longwu · 古严关
-    'yumen_suoban': 2,  // 索班 · han_d · 玉门关
+    'yumen_suoban': 2,  // 索班 · donghan · 玉门关
     'yangguan_lixi': -2,  // 李息 · han_d · 阳关
     'wusheng_dongxian': 12,  // 董先 · song · 武胜关
 
@@ -958,7 +958,7 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     // ══════ WESTERN（42 人，已标 0）══════
     'adao_d_mafushou': 19,                               // 马福寿 · adao_d · 昆岗
     'bailong_suomai': 4,                                // 索劢 · bailong · 三陇沙
-    'chagatai_genggong': 1,                             // 耿恭 · han_d · 玉门关
+    'chagatai_genggong': 1,                             // 耿恭 · donghan · 玉门关
     'chagatai_gouju': 1,                                // 姑句 · chagatai · 务涂城（元始中＝1 世纪）
     'chagatai_chexie': 5,  // 车歇
     'chagatai_cheyiluo': 5,  // 车伊洛
@@ -1067,7 +1067,7 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'liangzhou_zhanggui': 4,                            // 张轨 · liangzhou · 姑臧
     'ningkou_liling': -1,                                // 李陵 · ningkou · 遮虏障
     'pugu_puguhuaien': 8,                               // 仆固怀恩 · lingzhou · 回乐
-    'pulei_dougu': 1,                                   // 窦固 · han_d · 敦煌
+    'pulei_dougu': 1,                                   // 窦固 · donghan · 敦煌
     'shazhou_zhangyichao': 9,                           // 张议潮 · shazhou · 敦煌
     'shuofang_weiqing': -2,                              // 卫青 · shuofang · 延恩
     'suzhou_huoqubing': -2,                              // 霍去病 · suzhou · 嘉峪关
@@ -1426,16 +1426,67 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'yue_fanli': -5,   // 范蠡 · yue
     'han_d_zhangliang': -3,   // 张良 · han_d
     'han_d_caocan': -3,   // 曹参 · han_d
-    'han_d_kouxun': 1,   // 寇恂 · han_d
-    'han_d_jiafu': 1,   // 贾复 · han_d
+    'han_d_kouxun': 1,   // 寇恂 · donghan
+    'han_d_jiafu': 1,   // 贾复 · donghan
     'sunwu_d_lukang': 3,   // 陆抗 · sunwu_d
     'xijin_yanghu': 3,   // 羊祜 · xijin
     'dongjin_taokan': 4,   // 陶侃 · dongjin
     'liusong_wangzhene': 5,   // 王镇恶 · liusong
     'nan_liang_wangsengbian': 6,   // 王僧辩 · nan_liang
+    'dangxiang_yebeima': 11,   // 叶悖麻 · dangxiang
     'tang_lixiaogong': 7,   // 李孝恭 · tang
     'tang_yuchijingde': 7,   // 尉迟敬德 · tang
     'tang_zhangrenyuan': 8,   // 张仁愿 · tang
+    'qifu_d_guoren': 4,   // 乞伏国仁 · qifu_d
+    'qifu_d_qiangui': 4,   // 乞伏乾归 · qifu_d
+    'qifu_d_tanda': 5,   // 乞伏昙达 · qifu_d
+    'nanqi_yuanchongzu': 5,   // 垣崇祖 · nanqi
+    'nanqi_zhoupanlong': 5,   // 周盘龙 · nanqi
+    'nanqi_chenxianda': 5,   // 陈显达 · nanqi
+    'yangwu_lishenfu': 9,   // 李神福 · yangwu
+    'yangwu_zhouben': 10,   // 周本 · yangwu
+    'yangwu_xuwen': 10,   // 徐温 · yangwu
+    'tokugawa_honda_tadakatsu': 16,   // 本多忠胜 · tokugawa
+    'tokugawa_ii_naomasa': 16,   // 井伊直政 · tokugawa
+    'tokugawa_sakakibara': 16,   // 榊原康政 · tokugawa
+    'nidelan_maurits': 16,   // 毛里茨 · nidelan
+    'nidelan_tromp': 17,   // 特龙普 · nidelan
+    'nidelan_ruyter': 17,   // 鲁伊特 · nidelan
+    'boximiya_otakar_ii': 13,   // 奥托卡二世 · boximiya
+    'boximiya_jiri': 15,   // 伊日 · boximiya
+    'boximiya_jan_luxembourg': 14,   // 卢森堡的约翰 · boximiya
+    'danmai_valdemar_i': 12,   // 瓦尔德马一世 · danmai
+    'danmai_valdemar_ii': 13,   // 瓦尔德马二世 · danmai
+    'danmai_margrete_i': 14,   // 玛格丽特一世 · danmai
+    'kongque_bindusara': -3,   // 宾头娑罗 · kongque
+    'kongque_ashoka': -3,   // 阿育王 · kongque
+    'guishuang_yangaozhen': 1,   // 阎膏珍 · guishuang
+    'kanata_krishnadevaraya': 16,   // 克里希纳德瓦拉亚 · kanata
+    'kanata_bukka_i': 14,   // 布卡一世 · kanata
+    'kanata_devaraya_ii': 15,   // 提婆罗耶二世 · kanata
+    'gujarat_mahmud_begada': 15,   // 马茂德贝格达 · gujarat
+    'gujarat_bahadur_shah': 16,   // 巴哈杜尔沙 · gujarat
+    'gujarat_malik_ayaz': 16,   // 马利克阿亚兹 · gujarat
+    'gu_aiji_ahmose_i': -16,   // 雅赫摩斯一世 · gu_aiji
+    'gu_aiji_seti_i': -13,   // 塞提一世 · gu_aiji
+    'gu_aiji_horemheb': -14,   // 霍伦海布 · gu_aiji
+    'florence_hawkwood': 14,   // 霍克伍德 · florence
+    'florence_ferrucci': 16,   // 费鲁奇 · florence
+    'jiatailuoniya_ramon_iii': 12,   // 拉蒙·贝伦格尔三世 · jiatailuoniya
+    'jiatailuoniya_ramon_iv': 12,   // 拉蒙·贝伦格尔四世 · jiatailuoniya
+    'jiatailuoniya_lauria': 13,   // 罗杰·德·劳里亚 · jiatailuoniya
+    'corinth_timoleon': -4,   // 提莫莱昂 · corinth
+    'corinth_periander': -6,   // 佩里安德 · corinth
+    'corinth_aristeus': -5,   // 阿里斯特乌斯 · corinth
+    'taimier_shivaji': 17,   // 希瓦吉 · taimier
+    'taimier_bajirao': 18,   // 巴吉拉奥一世 · taimier
+    'taimier_mahadaji': 18,   // 马哈达吉·辛迪亚 · taimier
+    'siam_uthong': 14,   // 乌通王 · siam
+    'siam_samphraya': 15,   // 波隆摩罗阇二世 · siam
+    'siam_kosalek': 17,   // 科沙勒 · siam
+    'machu_xudexun': 10,   // 许德勋 · machu
+    'machu_qinyanhui': 10,   // 秦彦晖 · machu
+    'machu_liqiong': 9,   // 李琼 · machu
     'gen_lautaro':                       16,    // 劳塔罗 · mapuche · 马普切抗西班牙反殖民统帅（1553年图卡佩尔战役）
     'gen_arariboia':                     16,    // 阿拉里博亚 · tupi · 图皮南巴部落酋长（16世纪）
     'gen_tibirica':                      16,    // 蒂巴里萨 · 巴西图皮尼金酋长（16世纪）
@@ -2329,6 +2380,7 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'lvbu_gen_228': 2,
     'lvlin_gen_128': 1,
     'lvlin_gen_129': 1,
+    'lvlin_wangkuang': 1,
     'maerta_qishi_gen_693': 16,
     'malatya_gen_530': 9,
     'mamuluke_gen_630': 13,

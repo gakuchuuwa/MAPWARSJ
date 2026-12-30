@@ -51,6 +51,8 @@ export interface StrategicCityPiece {
     flip: boolean;
     aux?: boolean;
     decorOnly?: boolean;
+    /** 大型箭塔 */
+    great?: boolean;
     /** 关墙两头接上山、伸进水的那几格：只挡路，打不坏，不算城墙 */
     wing?: boolean;
 }
@@ -212,6 +214,7 @@ export async function measureStrategicCity(c: StrategicCityHtml): Promise<Strate
                 flip: ownFlip !== c.mirror,
                 aux: im.getAttribute('data-aux') === '1',
                 decorOnly: im.getAttribute('data-decor-only') === '1',
+                great: im.getAttribute('data-great') === '1',
                 wing: im.getAttribute('data-wing') === '1',
             });
         }

@@ -39,6 +39,21 @@ export function setReservedGeneralIdsProvider(provider: () => ReadonlySet<string
     _reservedGeneralIdsProvider = provider;
 }
 
+let _awaitedCityProvider: (() => string | null) | null = null;
+
+/** 乱斗：玩家正赶去投奔的那位武将所在的据点 */
+export function setAwaitedCityProvider(provider: () => string | null): void {
+    _awaitedCityProvider = provider;
+}
+
+/**
+ * 玩家正赶来投奔这座城里的武将：城里先不自行起兵，兵和将都留着等他到。
+ * 不然一家的武将全在这一座城，半路上别人领兵走了，要找的人成了副将，或者城里的兵不够出征，玩家只好改投别人。
+ */
+export function isCityAwaitingPlayer(cityId: string): boolean {
+    return _awaitedCityProvider?.() === cityId;
+}
+
 /** 排除已在外领兵的武将 + 经典战预占的敌将 + 尚未打完本城就地/防守经典战、需留在城中等候玩家的武将 */
 function getExcludedGeneralIdsForSpawn(cityId?: string | null): ReadonlySet<string> {
     let activeIds = getActiveLegionGeneralIds();

@@ -42,6 +42,7 @@ import crypto from 'crypto';
 import { fileURLToPath } from 'url';
 import { execSync } from 'child_process';
 import { migratePortraitAdjustKeys, syncMovedAndDuplicatePortraitAdjust } from './lib/portrait_adjust_migrate.mjs';
+import { reconcileAndReport } from './lib/portrait_adjust_ledger.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ASSETS = path.join(ROOT, 'public/assets');
@@ -61,11 +62,14 @@ const IDLE_RE = /^__闲置__(.+)_(\d+)\.webp$/i;
 const HOLD_RE = /^__暂留__(.+)_(\d+)\.webp$/i;
 const SURPLUS_RE = /^__多余__(.+)_(\d+)\.webp$/i;
 
+// 改名前后各按账本核对一次：先把被改坏的手调还原，再让它们跟着新名字走
+if (!DRY) reconcileAndReport(ROOT);
 try {
     main();
 } catch (e) {
     console.error('[立绘分类改名] 异常（不阻塞启动）:', e?.message ?? e);
 }
+if (!DRY) reconcileAndReport(ROOT);
 process.exit(0);
 
 function main() {

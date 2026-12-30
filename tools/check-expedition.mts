@@ -1,9 +1,10 @@
 /**
  * 远征模式：走真的开局、起兵、换目标、选路代码，把 69 个文化打一轮。
- *   · 只合并 15 家正统王朝，其余势力照旧；武将带的仍是本朝的兵；乱斗、远征来回切互不留痕；
+ *   · 只合并 16 家正统王朝，其余势力照旧；武将带的仍是本朝的兵；乱斗、远征来回切互不留痕；
  *   · 五员名将五万兵，不从城里抽；从最近的华夏据点出发；
  *   · 每个文化先打大城，再中城、小城、城寨、关隘；打下才换下一个；69 个都打过才从头轮；
  *   · 打光了换人再打同一座；首都丢了也不回头；沿路的敌城照打。
+ *   · 远征已关闭（2026-12-30）：下拉没有、切不进去、远征存档不读；玩法照查，重开时能直接用。
  * 用法：npm test -- expedition
  */
 import assert from 'node:assert/strict';
@@ -15,7 +16,7 @@ Object.assign(globalThis, { window: globalThis, devicePixelRatio: 1, screen: { d
     document: { ...node(), createElement: node, createElementNS: node, documentElement: node(), body: node(), head: node(), getElementById: (id: string) => id === 'player-dialogue-overlay' && dialog ? node() : null }, addEventListener() {}, removeEventListener() {},
     location: { search: '', hostname: '', href: 'http://x/', protocol: 'http:' }, requestAnimationFrame: () => 0, matchMedia: () => ({ matches: false, addEventListener() {} }) });
 const { PlayerQuestSystem, style62OfCity } = await import('../src/player/PlayerQuestSystem');
-const { OPENING_PLAN } = await import('../src/player/OpeningPlan');
+const { OPENING_PLAN, EXPEDITION_OPEN } = await import('../src/player/OpeningPlan');
 const { setGameModeProvider } = await import('../src/data/generalOnStage');
 const melee = await import('../src/events/meleeRandomOwners');
 const { HUAXIA, HUAXIA_DYNASTIES, pickExpeditionTeam } = await import('../src/events/expedition');
@@ -27,7 +28,19 @@ const { roadRegistry } = await import('../src/roads/RoadRegistry');
 const { FindTarget, HasTarget, IsHomeUnderAttack, IsWeakLegion } = await import('../src/ai/bt/LegionBehaviors');
 
 assert.equal(OPENING_PLAN, 'melee', '开局默认不是乱斗');
-assert.equal(HUAXIA_DYNASTIES.size, 15);
+assert.equal(EXPEDITION_OPEN, false, '远征模式应当关闭');
+{
+    const { PlayerHero } = await import('../src/player/PlayerHero');
+    const { GameSaveManager } = await import('../src/app/GameSaveManager');
+    const h: any = { autoPlan: 'centenarian', travelPointLabel: null, emitChange() {} };
+    PlayerHero.prototype.setAutoPlan.call(h, 'expedition');
+    assert.equal(h.autoPlan, 'melee', '远征关闭后还能切进去');
+    let touched = false;
+    const app: any = new Proxy({}, { get: () => { touched = true; return undefined; } });
+    assert.throws(() => new GameSaveManager(app).restore({ version: 1, melee: { expedition: true } } as never), /远征模式已关闭/);
+    assert.ok(!touched, '拒读远征存档时已经动了眼前这局');
+}
+assert.equal(HUAXIA_DYNASTIES.size, 16);
 for (const f of ['jianwen', 'wuzhou_d', 'hou_zhou', 'zhou', 'longwu', 'ming_zheng', 'shang', 'nanqi']) {
     assert.ok(!HUAXIA_DYNASTIES.has(f), `${f}应从华夏剔除`);
 }
@@ -84,7 +97,7 @@ const lm: any = {
 };
 const hero: any = { autoPlan: 'expedition', getPosition: () => me, isAttached: () => hostId != null, travelToCity: (id: string) => { going = id; return true; }, travelToArmy: (id: string) => { going = id; return true; }, joinFaction: noop, attachTo: (a: any) => { hostId = a.id; } };
 const make = (): any => Object.assign(Object.create(PlayerQuestSystem.prototype), {
-    quest: null, changeListeners: new Set(), declinedGenerals: new Set(), visitedGenerals: new Set(), visited: new Set(), visitedStyles: new Set(), joinedLegions: new Set(), initialFaction: new Map(),
+    quest: null, changeListeners: new Set(), declinedGenerals: new Set(), visitedGenerals: new Set(), visited: new Set(), visitedStyles: new Set(), joinedLegions: new Set(), joinedLeads: new Set(), beatenCultures: new Set(), firstTargets: new Map(), leadHostId: null, borderMuster: null, headingLead: null, headingLeadTries: 0, initialFaction: new Map(),
     lastStyleAnchor: null, expeditionCityId: null, emitChange: noop,
     deps: { legionManager: lm, cityManager: manager, hero, notify: noop, closeDialogue: () => { dialog = null; }, ensureUnpaused: noop, kickLegionAi: noop, showDialogue: (d: any) => { dialog = d; } },
 });
@@ -181,6 +194,24 @@ assert.notEqual(style62OfCity(cities.get(army.expeditionCityId)), order[68], '�
     assert.ok(t32.filter((x) => fac(x) === 'c').length === 2, '3+2 没优先配 2 人势力');
     // 只有 <=2 人势力时按人数从多到少凑满
     assert.deepEqual(counts(pickExpeditionTeam(['a_1', 'a_2', 'b_1', 'b_2', 'c_1', 'd_1'], fac)), [2, 2, 1]);
+}
+
+// —— 头阵、坐镇：每打完一场（赢、输、打平都算）就换人 ——
+{
+    const { BattleField } = await import('../src/combat/BattleField'), { meleeSideLineups } = await import('../src/legion/MeleeCorps');
+    const unit = (id: string, f: string, ent: any): any => ({ id, name: id, factionId: f, generalId: ent.generalId, unitType: 'army', troops: 50000, isDestroyed: false, getEntity: () => ent, getPosition: () => me,
+        setTroops(n: number) { this.troops = n; }, destroy: noop });
+    const us = [army.generalId, ...army.staffGeneralIds], posts: string[][] = [];
+    for (let i = 0; i < 12; i++) {
+        const a = unit('us', HUAXIA, { generalId: us[0], staffGeneralIds: us.slice(1) }), d = unit('foe', 'x', { generalId: us[0], staffGeneralIds: [] });
+        const names = (): string[] => meleeSideLineups({ attackers: [a], defenders: [d] }, [us[0], null], new Set())![0].map((g) => g.generalId);
+        const before = names(), field = new BattleField(HUAXIA, [a], 'x', [d]) as any;
+        assert.deepEqual(names(), before, '仗还没打完，先后就变了');
+        if (i % 3 === 2) field.forceScene13Draw(); else field.forceScene13Result(i % 3 ? 'defender' : 'attacker', 30000);
+        posts.push([before[0], before[4]]);
+    }
+    posts.slice(1).forEach((p, i) => assert.ok(!p.some((g) => posts[i].includes(g)), `第 ${i + 1} 场打完没换下`));
+    assert.equal(new Set(posts.flat()).size, 5, '五员里有人一直没轮到');
 }
 
 // —— 存读档 ——

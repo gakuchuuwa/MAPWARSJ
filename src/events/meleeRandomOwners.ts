@@ -14,13 +14,14 @@
  *     🔴 [2026-12-29 主人令「先不要现在的复国系统……等以后玩家正好要去找这个武将的时候，就可以让这个武将的势力复国」]
  *   · 离开乱斗：还挂着本模块所给势力的城还原成原主；
  *   · 不走占城流程（`skipCaptureLog`）：不播报、不冒烟。
- * 远征模式用同一套，只是 15 家正统王朝的武将、据点都并进华夏一家（见 expedition.ts）。
+ * 远征模式用同一套，只是 16 家正统王朝的武将、据点都并进华夏一家（见 expedition.ts）。
  */
 import { getCityMaxTroops } from '../config/CityConfig';
 import { GameConfig } from '../config/GameConfig';
 import { CITIES_V2 } from '../data/cities_v2';
 import { getDefaultCityFactionId, getFactionIdOfGeneral, setFactionMerge, setMeleeCityGeneralsProvider } from '../data/FactionGenerals';
-import type { City } from '../types/core';
+import { MELEE_LEAD_FACTIONS } from '../player/MeleeFactionPick';
+import type { City, CityType } from '../types/core';
 import type { CityManager } from '../world/CityManager';
 import { HUAXIA, inHuaxia, toExpeditionRoster, toExpeditionSeats } from './expedition';
 import {
@@ -58,6 +59,8 @@ let active = false;
 const applied = new Map<string, string>();
 /** 势力 → 本局绑定据点（整局固定，不随易主改变） */
 const seatOf = new Map<string, string>();
+/** 本局的目标城，见 meleeTargetSeats */
+let targets: { culture: string; cityId: string }[] | null = null;
 /** 据点 → 本局绑定在此的势力（至多一家，整局固定） */
 const boundOf = new Map<string, string>();
 /** 关隘要塞 → 派去把守的武将（整局固定） */
@@ -79,7 +82,7 @@ export function isExpedition(): boolean { return active && expedition; }
 function baseRoster(): MeleeRoster { return (roster ??= buildMeleeRoster()); }
 function rosterOf(): MeleeRoster { return expedition ? (expeditionRoster ??= toExpeditionRoster(baseRoster())) : baseRoster(); }
 
-/** 走不走远征：换名册，15 家的武将改算华夏的人 */
+/** 走不走远征：换名册，16 家的武将改算华夏的人 */
 function setExpedition(on: boolean): void {
     expedition = on;
     rankedIds.clear();
@@ -165,6 +168,7 @@ function cityGuards(cityId: string): readonly string[] { return guardsAt(cityId,
 
 function bind(factionId: string, cityId: string): void {
     seatOf.set(factionId, cityId);
+    targets = null;
     boundOf.set(cityId, factionId);
 }
 
@@ -186,6 +190,7 @@ function takeOver(cityManager: CityManager, seats: Iterable<readonly [string, st
     manager = cityManager;
     active = true;
     seatOf.clear();
+    targets = null;
     boundOf.clear();
     guardOf.clear();
     postOf.clear();
@@ -223,8 +228,7 @@ function takeOver(cityManager: CityManager, seats: Iterable<readonly [string, st
 }
 
 function expeditionSeats(seats: ReadonlyMap<string, string>): Map<string, string> {
-    const typeOf = new Map(CITIES_V2.map((c) => [c.id, c.type]));
-    return toExpeditionSeats(seats, (id) => typeOf.get(id));
+    return toExpeditionSeats(seats, (id) => TYPE_OF.get(id));
 }
 
 /** mode：null 离开；乱斗、远征互换时先还原再重抽 */
@@ -248,7 +252,7 @@ export function syncMeleeRandomOwners(cityManager: CityManager, mode: 'melee' | 
     const r = baseRoster();
     const seats = rollMeleeSeats(r);
 
-    // 远征也先照各家分好城，再把 15 家的并给华夏
+    // 远征也先照各家分好城，再把 16 家的并给华夏
     const guards = rollMeleePassGuards(r, seats);
     const owners = fillMeleeOwners(r, seats, guards);
     if (exp) for (const [c, f] of owners) owners.set(c, inHuaxia(f));
@@ -345,6 +349,46 @@ export function meleeCultureOfFaction(factionId: string | null | undefined): str
 /** 乱斗里这家势力的文化，用来查七个文化各自专属的特长（GameConfig MELEE_TRAITS）；不在乱斗里是空 */
 export function meleeTraitCulture(factionId: string | null | undefined): string | null {
     return active ? meleeCultureOfFaction(factionId) : null;
+}
+
+/** 只管海外领地的势力（2026-12-29 主人令本土与海外分家）。打西班牙、葡萄牙要打本土那家，不去利马、果阿（2026-12-30 主人点头） */
+const OVERSEAS_FACTIONS = new Set(['putaoya_diguo', 'xishu_meizhou', 'xishu_dongyin', 'helan_dongyin', 'helan_xiyin', 'yingshu_yindu', 'yingshu_meizhou', 'fashu_meizhou', 'faguo_dongyin']);
+
+/** 目标城先挑大的，大城、中城算同一档 */
+const CITY_SIZE: Record<CityType, number> = { big_city: 4, medium_city: 4, small_city: 3, pass: 2, stockade: 1 };
+/** 同档里抽目标城的分量：一员武将算 1，名将算 3 */
+const FAMOUS_WEIGHT = 3;
+const TYPE_OF = new Map(CITIES_V2.map((c) => [c.id, c.type]));
+
+/**
+ * 每个文化一座目标城：在各家的绑定据点里先看城型，大城、中城同一档，其后是小城、关隘、城寨；同档按武将多少加权抽一座，整局不变。
+ * 随机数从各家登场据点算出来：每局登场不同，抽中的就不同；读档以后登场据点照旧，抽中的也照旧，不用另存。
+ * 优先跟的十六家（MELEE_LEAD_FACTIONS）和海外领地不算。
+ * 🔴 [2026-12-30 主人令「作为目标城，就设计一个标准，要么优先大城，中城，小城。要么优先武将多少」，听了建议后定按城型；同日「同级的就随机呗。这样才有多样性」「改，大城中城同档，按武将多少加权抽」]
+ * 🔴 [2026-12-30 主人令「打69文化目标据点的时候，不选这16家的势力据点，但是路过该打还打，只是不选了」]
+ */
+export function meleeTargetSeats(): readonly { culture: string; cityId: string }[] {
+    if (!active) return [];
+    if (targets) return targets;
+    const roll = hashOf([...seatOf].map(([f, c]) => f + c).sort().join());
+    const top = new Map<string, { size: number; luck: number; cityId: string }>();
+    for (const f of rosterOf().factions.values()) {
+        const cityId = seatOf.get(f.id);
+        if (!cityId || MELEE_LEAD_FACTIONS.includes(f.id) || OVERSEAS_FACTIONS.has(f.id)) continue;
+        const size = CITY_SIZE[TYPE_OF.get(cityId)!], best = top.get(f.culture);
+        const weight = f.generals.reduce((n, g) => n + (g.famous ? FAMOUS_WEIGHT : 1), 0);
+        const luck = Math.log((hashOf(cityId + roll) + 1) / 2 ** 32) / weight;   // 各抽一个数、取最大，抽中的机会正好与分量成正比
+        if (!best || size > best.size || (size === best.size && luck > best.luck)) top.set(f.culture, { size, luck, cityId });
+    }
+    return targets = [...top].map(([culture, t]) => ({ culture, cityId: t.cityId }));
+}
+
+function hashOf(text: string): number {
+    let h = 2166136261;
+    for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
+    h = Math.imul(h ^ (h >>> 16), 0x85ebca6b);
+    h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35);
+    return (h ^ (h >>> 16)) >>> 0;
 }
 
 /** 本局绑在这座据点的势力，不论据点现在归谁 */

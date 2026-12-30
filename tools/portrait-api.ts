@@ -9,6 +9,7 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { pinyin } from 'pinyin-pro';
 import sharp from 'sharp';
+import { keepReplacedValue, reconcileAndReport, recordManualSave, recordPaths } from './lib/portrait_adjust_ledger.mjs';
 
 // Windows：sharp 默认按路径缓存打开的文件，源 webp 会被占住，绑定改名必报 EBUSY。
 try { sharp.cache({ files: 0 }); } catch { /* 旧版 sharp 无此参数时忽略 */ }
@@ -23,11 +24,17 @@ export function createPortraitApi(root: string, onWrite: () => void = () => { })
     // ========================================================
     const portraitAdjustPath = path.resolve(root, 'src/data/portrait_adjust.ts');
 
+    // 开调校页、开 F2、开战都会读这张表，顺便按账本核对（全库约 0.1 秒，20 秒内不重复）。
+    let lastReconcileAt = 0;
     api['/api/portrait-adjust'] = (req, res) => {
         if (req.method !== 'GET') {
             res.statusCode = 405;
             res.end(JSON.stringify({ ok: false, error: 'Method not allowed' }));
             return;
+        }
+        if (Date.now() - lastReconcileAt > 20_000) {
+            lastReconcileAt = Date.now();
+            reconcileAndReport(root, { beforeWrite: onWrite });
         }
         try {
             // [2026-08-03 乐观锁] 先取 mtime 再读内容：万一两步之间有人写入，
@@ -205,9 +212,10 @@ export function createPortraitApi(root: string, onWrite: () => void = () => { })
                 // 与当前文件 mtime 不符 = 读盘到写盘之间有别人（另一个标签页/F2）写过，
                 // 直接整份写会把对方的键顶掉 → 409 让客户端重拉重合并。
                 // 本回调内从校验到写盘全程同步无 await，同一事件循环 tick 内原子，不会误放行。
-                // 不带此头的旧客户端照旧放行（向后兼容）。
+                // 不带此头的一律拒收：没先读盘就整份写，会把别处刚存的手调盖回旧值。
                 const baseMtime = req.headers['x-adjust-base-mtime'];
-                if (typeof baseMtime === 'string' && baseMtime !== '' && fs.existsSync(portraitAdjustPath)) {
+                if (typeof baseMtime !== 'string' || baseMtime === '') throw new Error('没有先读取最新调校表，拒绝保存');
+                if (fs.existsSync(portraitAdjustPath)) {
                     const curMtime = String(fs.statSync(portraitAdjustPath).mtimeMs);
                     if (curMtime !== baseMtime) {
                         res.statusCode = 409;
@@ -219,29 +227,26 @@ export function createPortraitApi(root: string, onWrite: () => void = () => { })
                 const payload = JSON.parse(body);
                 // backup 标志已废弃（兼容旧客户端仍剥离）：现在每次保存都滚动备份
                 const { backup: _legacyBackupFlag, ...data } = payload as { backup?: boolean; [k: string]: unknown };
-                const content = serverFormatPortraitAdjustFile(data);
-
-                // [2026-07-06 全量滚动备份] 写盘前先备份旧文件（防坏 payload 整份覆盖后无可回滚）；
-                // 同一分钟只存首份（保留该分钟起点状态）；只保留最近 30 份，旧的自动清理。
-                let backupFile: string | undefined;
-                const backupDir = path.resolve(root, 'src/data/portrait_adjust_backups');
-                if (fs.existsSync(portraitAdjustPath)) {
-                    if (!fs.existsSync(backupDir)) fs.mkdirSync(backupDir, { recursive: true });
-                    const ts = new Date().toISOString().replace(/[-:T]/g, '').slice(0, 12); // YYYYMMDDHHmm
-                    backupFile = path.join(backupDir, `portrait_adjust_${ts}.ts`);
-                    if (!fs.existsSync(backupFile)) {
-                        fs.copyFileSync(portraitAdjustPath, backupFile);
-                        console.log(`📦 [PortraitAdjust] Backup → ${backupFile}`);
-                        // [2026-08-03] 保留份数 30→120：主人手动逐张精调是主工作流，
-                        // 30 份在密集调校时只够半小时史。120 份 ≈ 21MB，白菜价保险。
-                        const stale = fs.readdirSync(backupDir)
-                            .filter((f: string) => /^portrait_adjust_\d{12}\.ts$/.test(f))
-                            .sort()
-                            .reverse()
-                            .slice(120);
-                        for (const f of stale) fs.unlinkSync(path.join(backupDir, f));
-                    }
+                // 存盘只能加和改，不能少：送来的数据缺了哪条，就保留盘上原来那条
+                const disk = serverParsePortraitAdjustExport(fs.readFileSync(portraitAdjustPath, 'utf-8'));
+                const before = (disk.images ?? {}) as Record<string, PortraitValue>;
+                const images = { ...before, ...(data.images as Record<string, PortraitValue> | undefined) };
+                for (const [web, v] of Object.entries(images)) {
+                    const old = before[web];
+                    images[web] = {
+                        scale: Number.isFinite(v?.scale) ? v.scale : old?.scale ?? 1,
+                        offsetX: Number.isFinite(v?.offsetX) ? v.offsetX : old?.offsetX ?? 0,
+                        offsetY: Number.isFinite(v?.offsetY) ? v.offsetY : old?.offsetY ?? 0,
+                    };
                 }
+                const content = serverFormatPortraitAdjustFile({
+                    folders: { ...disk.folders, ...(data.folders as Record<string, unknown> | undefined) },
+                    images,
+                    folderGuides: { ...disk.folderGuides, ...(data.folderGuides as Record<string, unknown> | undefined) },
+                });
+                const backupFile = serverBackupPortraitAdjust(portraitAdjustPath);
+                // 先记账再写表：万一写表失败，下次核对会按账本补上
+                recordManualSave(root, before, images);
 
                 serverSafeWriteFileSync(portraitAdjustPath, content);
                 onWrite();
@@ -549,6 +554,22 @@ function serverAssertWritable(file: string): void {
     } finally {
         if (fd !== undefined) fs.closeSync(fd);
     }
+}
+
+type PortraitValue = { scale: number; offsetX: number; offsetY: number };
+
+/** 写调校表前滚动备份：同一分钟只存首份，只留最近 120 份。更早的看账本和 git */
+function serverBackupPortraitAdjust(portraitAdjustPath: string): string {
+    const backupDir = path.join(path.dirname(portraitAdjustPath), 'portrait_adjust_backups');
+    fs.mkdirSync(backupDir, { recursive: true });
+    const ts = new Date().toISOString().replace(/[-:T]/g, '').slice(0, 12); // YYYYMMDDHHmm
+    const backupFile = path.join(backupDir, `portrait_adjust_${ts}.ts`);
+    if (!fs.existsSync(backupFile)) {
+        fs.copyFileSync(portraitAdjustPath, backupFile);
+        const stale = fs.readdirSync(backupDir).filter((f: string) => /^portrait_adjust_\d{12}\.ts$/.test(f)).sort().reverse().slice(120);
+        for (const f of stale) fs.unlinkSync(path.join(backupDir, f));
+    }
+    return backupFile;
 }
 
 /** 从 portrait_adjust.ts 解析 DEFAULT_PORTRAIT_ADJUST 对象 */
@@ -1128,6 +1149,7 @@ function serverBindGeneralPortrait(
         }
     }
 
+    const root = path.resolve(publicAssetsRoot, '../..');
     // 绑定后同步 portrait_adjust 调校数据：改名跟随迁移 + 源图调校 → 目标路径（防位置/缩放丢失）
     try {
         const portraitAdjustPath = path.resolve(path.dirname(factionGeneralsPath), 'portrait_adjust.ts');
@@ -1139,9 +1161,17 @@ function serverBindGeneralPortrait(
             // 文件改名（旧图转闲置 / 闲置图认领改名）→ 调校记录跟着新名字走：
             // 以前只复制源图调校，被顶掉的旧图调校留在死路径下成孤儿，下次选用该闲置图时位置丢失
             const migrated = new Set<string>();
+            // 搬来的图从没调过，新名字上却压着别的图的旧数值：留底后让位，不能套到它头上
+            const dropForeign = (web: string) => {
+                const old = adjData.images![web];
+                if (old === undefined) return;
+                keepReplacedValue(root, web, old as PortraitValue);
+                delete adjData.images![web];
+                changed = true;
+            };
             for (const mv of adjustMoves) {
                 const v = adjData.images[mv.from];
-                if (v === undefined) continue;
+                if (v === undefined) { dropForeign(mv.to); continue; }
                 adjData.images[mv.to] = v;
                 delete adjData.images[mv.from];
                 migrated.add(mv.from);
@@ -1157,12 +1187,15 @@ function serverBindGeneralPortrait(
                     adjData.images[destWeb] = { ...(srcAdj as object) };
                     changed = true;
                     console.log(`  📐 [BindPortrait] 已同步调校数据: ${sourceWebPath} → ${destWeb}`);
-                }
+                } else if (sourceWebPath !== destWeb) dropForeign(destWeb);
             }
             if (changed) {
                 const content = serverFormatPortraitAdjustFile(adjData);
+                serverBackupPortraitAdjust(portraitAdjustPath);
+                recordPaths(root, adjData.images, [destWeb, ...adjustMoves.map((mv) => mv.to)]);
                 serverSafeWriteFileSync(portraitAdjustPath, content);
             }
+            reconcileAndReport(root);   // 源图以前在别的名字下调过，这里补上
         }
     } catch (e) {
         console.warn(`  ⚠ [BindPortrait] 无法同步调校数据:`, e);

@@ -76,7 +76,7 @@
 | **适用范围** | 固定色（`HistoricalFactionColors.ts`）与每局随机色（`FactionManager.getFactionColor`）**同一阈值**，禁止固定色另设 `<50` 等第二套 |
 | **亮度来源** | 优先 `HistoricalFactionColors[factionId]`；否则 `FactionManager.getFactionColor(factionId)` |
 | **强制白字例外** | `FLAG_TEXT_WHITE_STYLE_FACTIONS`：`yue_d` 岳（黑旗白字，戚继光《纪效新书》等可考） |
-| **强制黑字例外** | `FLAG_TEXT_BLACK_STYLE_FACTIONS`：`han_d` 汉（赤旗黑字，史料可考） |
+| **强制黑字例外** | `FLAG_TEXT_BLACK_STYLE_FACTIONS`：`han_d` 西汉、`donghan` 东汉（赤旗黑字，史料可考） |
 | **单一真理** | 常量 `FLAG_TEXT_LUM_THRESHOLD` @ `HistoricalFactionColors.ts`；逻辑 `CityAssetManager.resolveFlagTextIsDark` |
 | **审计** | `npm run flag-text:check` → 列出全部固定色势力 lum 与黑白判定；新增固定色须过审 |
 

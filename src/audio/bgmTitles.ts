@@ -93,7 +93,7 @@ export const BGM_TITLES: Record<string, string> = {
     khitan_a: 'Cinematic Mongol War Battle',
     korea_a: 'Korean Epic Music - 壬辰呐喊',
     litang: '李唐 秦王破阵乐',
-    liuhan: '刘汉 十面埋伏',
+    liuhan: '西汉 十面埋伏',
     macedonian_a: '亚历山大 征服世界',
     macedonian_b: '远方号角',
     manqing: '满清 江山风雨情(暂停)',

@@ -2,6 +2,7 @@
  * 乱斗复国自检：走真的选人、赶路、到城、起兵代码。
  *   · 据点丢了、替别家守城的武将和别家一样能被选中；玩家到了城下，城换回本家旗，他当场带兵出征，城里留一成；
  *   · 城正被围攻、兵不够一支军团、武将都在歇，就不能去找，也不会复国；
+ *   · 开局先把主人点名的几家各跟一次（MELEE_LEAD_FACTIONS），没跟成接着找同一家，一时找不到人的先放一放；
  *   · 半个地图都丢了，一轮仍能把 69 个文化各跟一次；手上还有任务时路过不复国。
  * 用法：npm test -- melee-restore
  */
@@ -13,6 +14,7 @@ Object.assign(globalThis, { window: globalThis, Image: class {}, Audio: class { 
   document: { ...node(), createElement: node, createElementNS: node, documentElement: node(), body: node(), head: node(), getElementById: () => null }, addEventListener() {}, removeEventListener() {}, screen: {}, devicePixelRatio: 1, innerWidth: 1920, innerHeight: 1080,
   location: { search: '', hostname: '', href: 'http://x/', protocol: 'http:' }, requestAnimationFrame: () => 0, matchMedia: () => ({ matches: false, addEventListener() {} }) });
 const { PlayerQuestSystem } = await import('../src/player/PlayerQuestSystem');
+const { MELEE_LEAD_FACTIONS } = await import('../src/player/MeleeFactionPick');
 const { setGameModeProvider } = await import('../src/data/generalOnStage');
 const { captiveMeleeGenerals, meleeBoundFactionOf, meleeCultureOfFaction, meleeSeatOf, setMeleeTimeSource, syncMeleeRandomOwners } = await import('../src/events/meleeRandomOwners');
 const { getFactionIdOfGeneral } = await import('../src/data/FactionGenerals');
@@ -55,7 +57,7 @@ const lm: any = {
 };
 const self: any = Object.assign(Object.create(PlayerQuestSystem.prototype), {
     quest: null, changeListeners: new Set(), initialFaction: new Map(), declinedGenerals: new Set(), visited: new Set(), visitedGenerals: new Set(), visitedStyles: new Set(), joinedLegions: new Set(),
-    headingCulture: null, headingCultureTries: 0, headingTargetGeneralId: null, pendingFrontGeneralId: null, lastStyleAnchor: null, preferredLiveGeneralId: null, postDefeatHunt: false, briefedBattlefields: new Set(),
+    headingCulture: null, headingCultureTries: 0, joinedLeads: new Set(), beatenCultures: new Set(), firstTargets: new Map(), leadHostId: null, borderMuster: null, headingLead: null, headingLeadTries: 0, headingTargetGeneralId: null, pendingFrontGeneralId: null, lastStyleAnchor: null, preferredLiveGeneralId: null, postDefeatHunt: false, briefedBattlefields: new Set(),
     pickOpeningQueueGeneral: () => null, firstBattleFrontSpot: () => null, hasPendingFirstBattle: () => null, nearestDisplayedRealCity: () => null,
     pickCampaignTarget: (c: any) => [...cities.values()].find((x) => x.factionId !== c.factionId),
     deps: {
@@ -81,13 +83,62 @@ function hunt(): { city: any; target: string | null; before: string } {
 }
 const join = (): any => { const n = armies.length; met.options.find((o: any) => o.accent).onPick(); assert.equal(armies.length, n + 1, '没能起兵'); return armies.at(-1); };
 
-// 开局谁都没丢城：不许有复国
+// 开局谁都没丢城：不许有复国。先把点名的几家各跟一次，先后随机
 {
-    const { city, target } = hunt();
-    assert.equal(city.factionId, getFactionIdOfGeneral(target));
+    const order: string[] = [];
+    cities.get(meleeSeatOf('tang')!).troops = 100;   // 李唐兵不够：先跟别家，兵养够了再去
+    for (let i = 0; i < MELEE_LEAD_FACTIONS.length; i++) {
+        if (i === MELEE_LEAD_FACTIONS.length - 1) cities.get(meleeSeatOf('tang')!).troops = 30000;
+        const { city, target } = hunt(), own = getFactionIdOfGeneral(target)!;
+        assert.equal(city.factionId, own);
+        if (!i) assert.equal(getFactionIdOfGeneral(hunt().target), own, '还没跟成，就换了一家');
+        join();
+        order.push(own);
+        self.quest = null;
+    }
+    assert.deepEqual([[...order].sort(), order.at(-1)], [[...MELEE_LEAD_FACTIONS].sort(), 'tang'], '开局没先把点名的几家各跟一次');
     assert.deepEqual(restored, []);
-    join();
-    self.quest = null;
+    const s = self.getMeleeFollowState();
+    self.restoreMeleeFollowState(JSON.parse(JSON.stringify(s)));
+    assert.deepEqual(self.getMeleeFollowState(), s, '读档后跟随进度不对');
+    self.restoreMeleeFollowState();
+    const firsts = new Set(Array.from({ length: 40 }, () => { self.headingLead = null; return getFactionIdOfGeneral(self.pickMeleeTarget().generalId); }));
+    assert.ok(firsts.size > 5 && [...firsts].every((f) => MELEE_LEAD_FACTIONS.includes(f!)), `重开一局，头一家不在名单里或总是那几家：${[...firsts]}`);
+    self.restoreMeleeFollowState(s);
+}
+
+// 说好要找谁就一直找谁：行程断了不另抽一位；他的城在玩家赶路时不自行起兵
+{
+    self.lastHuntId = null; self.lastHuntTries = 0;
+    const s = self.getMeleeFollowState();
+    self.restoreMeleeFollowState();
+    armies.length = 0;
+    cities.get(meleeSeatOf('shu')!).troops = 30000;   // 前面跟过一次，兵已带走
+    for (let i = 0; i < 30; i++) {
+        self.lastHuntId = null; self.lastHuntTries = 0; self.headingLead = 'shu'; self.headingLeadTries = 0;
+        self.autoTravelToBestCity();
+        const first = self.headingTargetGeneralId;
+        assert.equal(getFactionIdOfGeneral(first), 'shu');
+        self.headingTargetGeneralId = null;
+        self.autoTravelToBestCity();
+        assert.equal(self.headingTargetGeneralId, first, '行程断了一下，就另找了一位');
+    }
+    // 他成了别人的副将，才换人
+    const gone = self.headingTargetGeneralId, seat = meleeSeatOf('shu')!;
+    armies.push({ id: 'x', isDestroyed: false, generalId: 'x', staffGeneralIds: [gone], getTroops: () => 9000, getFactionId: () => 'shu' });
+    self.autoTravelToBestCity();
+    assert.notEqual(self.headingTargetGeneralId, gone, '已随别人出征，还去找他');
+    armies.length = 0;
+    const { RecruitmentSystem } = await import('../src/ai/RecruitmentSystem');
+    const { setAwaitedCityProvider } = await import('../src/legion/LegionSpawnTier');
+    const rs: any = Object.assign(Object.create(RecruitmentSystem.prototype), { legionManager: lm, cityManager: manager, siegeManager: null, isCityGarrisonCommitted: () => false });
+    const spawns = (): boolean => rs.collectSpawnCandidates([cities.get(seat)]).length > 0;
+    cities.get(seat).troops = 30000;
+    assert.ok(spawns(), '平时该能起兵');
+    setAwaitedCityProvider(() => seat);
+    assert.ok(!spawns(), '玩家正赶来，城里却先起兵了');
+    setAwaitedCityProvider(() => null);
+    self.restoreMeleeFollowState(s);
 }
 
 // 赵宋占了大半个地图

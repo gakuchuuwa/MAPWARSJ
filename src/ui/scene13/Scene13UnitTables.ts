@@ -54,6 +54,8 @@ export const DE_BLD_TABLE: Record<string, Array<[number, number, number]>> = {
     TOWER: [[850, 1, 7], [850, 1, 7], [1500, 2, 8], [2250, 3, 9]],
     GUARD_TOWER: [[850, 1, 7], [850, 1, 7], [1500, 2, 8], [2250, 3, 9]],
     KEEP: [[850, 1, 7], [850, 1, 7], [1500, 2, 8], [2250, 3, 9]],
+    // 大型箭塔：高级塔与城堡之间，木塔（AGE2）低一档
+    GREAT_TOWER: [[1800, 2, 8], [1800, 2, 8], [3200, 3, 10], [3200, 3, 10]],
     BOMBARD_TOWER: [[2220, 3, 9], [2220, 3, 9], [2220, 3, 9], [2220, 3, 9]],
     OUTPOST: [[500, 0, 0], [500, 0, 0], [500, 0, 0], [500, 0, 0]],
     CASTLE: [[4800, 8, 11], [4800, 8, 11], [4800, 8, 11], [4800, 8, 11]],
@@ -72,7 +74,7 @@ export function deBuildingStats(name: string, forceKind?: string): WarType {
     const rows = DE_BLD_TABLE[kind] ?? DE_BLD_TABLE.HOUSE;
     const [hp, melee, pierce] = rows[dark && !forceKind ? 0 : age] ?? rows[1];
     const armorTags = kind === 'CASTLE' ? [11, 21, 26]
-        : (kind === 'TOWER' || kind === 'GUARD_TOWER' || kind === 'KEEP' || kind === 'BOMBARD_TOWER') ? [11, 13, 21]
+        : (kind === 'TOWER' || kind === 'GUARD_TOWER' || kind === 'KEEP' || kind === 'GREAT_TOWER' || kind === 'BOMBARD_TOWER') ? [11, 13, 21]
             : kind === 'WONDER' ? [11]
                 : [11, 21];
     return { name, cls: 'melee', sz: 1, hp, atk: 0, meleeArmor: melee, pierceArmor: pierce, rng: 0, reload: 1, spd: 0, dmgType: 'melee', armorTags };

@@ -95,12 +95,14 @@ export const RANGED_STORM_EVERY = 8;
  */
 export const SCENE13_SKILL_FILL_SEC = 90;
 export const NO_KILL_SEC = 60;
-export const HARD_STOP_SEC = 600;
-/** 🔴 [2026-10-21 主人令] 一场战斗最长 9 分钟；乱斗的陆战不限时（2026-12-27 主人令，见 Scene13WarInit.noTimeLimit） */
-export const BATTLE_LIMIT_SEC = 540;
+export const HARD_STOP_SEC = 660;
+/** 🔴 [2026-12-30 主人令「现在把战术改为10分钟一场」] 战术一场最长 10 分钟（乱斗、历史、即时陆海战统一） */
+export const BATTLE_LIMIT_SEC = 600;
 export const TOURNAMENT_LIMIT_SEC = 900;   // 🔴 [2026-12-21 主人令「把9分改为15分」] 晋级赛一场 15 分钟（一方五将五万兵）
-/** 🔴 [2026-12-22 主人令「开局是第一批，如果到3分钟必出第二批。6分钟必出第三批。9分钟必出第四批。12分必须第五批」] 晋级赛每满这么多秒，至少出到下一批（场上不足触发线、上一将败阵都会提前出） */
+/** 🔴 [2026-12-22 主人令「开局是第一批，如果到3分钟必出第二批。6分钟必出第三批。9分钟必出第四批。12分必须第五批」] 晋级赛每满这么多秒，至少出到下一批 */
 export const TOURNAMENT_WAVE_FORCE_SEC = 180;
+/** 🔴 [2026-12-30 主人令「军团1分钟上一波，无论战场有多少兵」] 乱斗/常规战术每满 1 分钟至少上一波（1 万兵） */
+export const WAVE_FORCE_SEC = 60;
 /** 🔴 [2026-12-28 主人「士兵变攻城武器改为接近城墙和城门都变」] 士兵离前方城门或城墙这么近（px，墙面等效距离，见 bldDist2）才可变攻城器械 */
 export const TOURNAMENT_SIEGE_CONVERT_R = 150;
 /** 🔴 [2026-12-27 主人令「3个兵变一个攻城武器，上限9」] 攻城战几个兵变一件器械；距离同上 */
@@ -342,6 +344,10 @@ export const CAVALRY_CHARGE_MOVE = 1.5;
 /** 会冲锋的：近战骑兵。战象、步战的英雄也挂着骑兵类，按表里移速（48 = DE 1.2 格/秒，最慢的斥候）排除 */
 export function canCharge(t: WarType | null | undefined): boolean {
     return !!t && isCavalryType(t) && !isRangedWeapon(t) && t.spd >= 48;
+}
+/** 弓骑兵（远程快骑）：骑兵类、远程兵器、且移速 ≥ 48（排除慢速象弓/驼炮/步战英雄）。用于两翼包抄（Scene13CavalryFlank） */
+export function isHorseArcher(t: WarType | null | undefined): boolean {
+    return !!t && isCavalryType(t) && isRangedWeapon(t) && t.spd >= 48;
 }
 /** 8 向朝向 → 方位角（度）。与 dir8() 的映射互逆：dir1=E(0°) dir0=NE(45°) dir7=N(90°) dir5=W(180°) …。导出=供离线自检 */
 export function faceAngleDeg(dir: number): number {

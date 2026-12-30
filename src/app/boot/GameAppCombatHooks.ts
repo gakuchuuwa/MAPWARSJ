@@ -349,7 +349,6 @@ function startNavalWar(
         defender: side(defender, defTroopsOverride),
         seed,
         meleeEncounter,
-        noTimeLimit: melee,
         followedOnDefenderSide,
         favored: historicalWinner === 'attacker' || historicalWinner === 'defender' ? historicalWinner : null,
         // 有史实胜方就向它倾斜（六计效果倍率、充槽 1:1、绝地反击），与陆战 Scene13WarLayer.historyTilt 同一口径：
@@ -466,7 +465,8 @@ function startScene13War(
                     enemyGeneralId: foeGeneralId,
                     battleType: battleType ?? 'field',
                     isCity: foe.unitType === 'city',
-                    patronId: me.generalId ?? null,
+                    // 恩主是所随军团的主将；me.generalId 在乱斗里是这一场打头阵的，场场换人
+                    patronId: app.legionManager?.getLegionById(heroHostId)?.generalId ?? me.generalId ?? null,
                 });
             }
         }
@@ -602,7 +602,6 @@ function startScene13War(
         defenderGeneralId,
         attackerTroops: tac.attacker,
         defenderTroops: tac.defender,
-        noTimeLimit: isMeleeWorld() && !tournament && !isQuickBattleUnit(attacker) && !isQuickBattleUnit(defender),
         tournamentLineups: tournament?.lineups,
         relayLineups: relay ?? undefined,
         viewerAid: !!tournament || !!lineups,

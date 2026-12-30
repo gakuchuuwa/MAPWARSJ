@@ -25,7 +25,7 @@ import { getCityAnchoredGenerals, getCityAnchoredGeneralsFast } from '../data/Ci
 import { isGeneralOnStage } from '../data/generalOnStage';
 import { compareGeneralsByPriority } from '../data/generalSelection';
 import { isGeneralOnCooldown } from '../legion/DefeatCooldown';
-import { hasAvailableCityGeneral } from '../legion/LegionSpawnTier';
+import { hasAvailableCityGeneral, isCityAwaitingPlayer } from '../legion/LegionSpawnTier';
 import { armDeploy } from '../legion/DeployGate';
 import { toBase16, STYLE_TO_BASE16, type Base16Culture } from '../systems/CultureBase16';
 import { toCulture66 } from '../systems/CultureHierarchy';
@@ -419,6 +419,7 @@ export class RecruitmentSystem {
             if (isExpedition() && city.factionId === HUAXIA) continue;   // 华夏只有玩家随行的那一支远征军
             if (!spawnTypes.includes(city.type)) continue;
             if (city.spawnGeneralUsed) continue;
+            if (isCityAwaitingPlayer(city.id)) continue;
             const baseArmySize = Math.floor((city.troops || 0) * 0.9);
             const minTroops = this.getCityMinSpawnTroops(city);
             if (baseArmySize < minTroops) continue;
@@ -532,7 +533,7 @@ export class RecruitmentSystem {
     }
 
     private spawnCandidate(city: RecruitmentCity, armySize: number) {
-        if (city.spawnGeneralUsed || isGeneralOnCooldown(city.id) || !hasAvailableCityGeneral(city.id)) return null;
+        if (city.spawnGeneralUsed || isCityAwaitingPlayer(city.id) || isGeneralOnCooldown(city.id) || !hasAvailableCityGeneral(city.id)) return null;
         const anchoredGenerals = getCityAnchoredGenerals(city.id);
         if (!anchoredGenerals.some((g) => isGeneralOnStage(g.generalId))) return null;
         const region = this.getCityRegion(city);

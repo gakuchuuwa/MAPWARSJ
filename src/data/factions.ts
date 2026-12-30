@@ -471,8 +471,9 @@ export const FACTIONS: Faction[] = [
     { id: 'wei', name: '魏国' },
     { id: 'caowei', name: '曹魏' },
     { id: 'han', name: '韩国' },
-    { id: 'han_d', name: '刘汉' },
-    { id: 'huaxia', name: '华夏' },   // 只在远征模式里登场：15 家正统王朝合成一家，名单见 events/expedition.ts（2026-12-29 主人令）
+    { id: 'han_d', name: '西汉' },
+    { id: 'donghan', name: '东汉' },   // 2026-12-30 主人令「把刘汉分为西汉和东汉」
+    { id: 'huaxia', name: '华夏' },   // 只在远征模式里登场：16 家正统王朝合成一家，名单见 events/expedition.ts（2026-12-29 主人令）
     { id: 'handong', name: '汉东' },   // 2026-10-25 按史补：刘黑闼汉东王（622 洺水之战敌将）
 
 

@@ -14,6 +14,7 @@ import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
 import { execSync } from 'child_process';
+import { parseImages, serializeImages } from './portrait_adjust_migrate.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const ADJ = path.join(ROOT, 'src', 'data', 'portrait_adjust.ts');
@@ -24,47 +25,6 @@ const BACKUP_DIR = path.join(ROOT, 'src', 'data', 'portrait_adjust_backups');
 const DRY = !process.argv.includes('--apply');
 
 // ── 1. 解析调校表 images 段 ──
-const IMAGES_OPEN = '    "images": {';
-
-function parseImages(text) {
-    const openIdx = text.indexOf(IMAGES_OPEN);
-    if (openIdx < 0) throw new Error('找不到 "images" 段');
-    const bodyStart = openIdx + IMAGES_OPEN.length;
-    let depth = 1, i = bodyStart;
-    for (; i < text.length; i++) {
-        const c = text[i];
-        if (c === '"') {
-            i++;
-            while (i < text.length && text[i] !== '"') {
-                if (text[i] === '\\') i++;
-                i++;
-            }
-            continue;
-        }
-        if (c === '{') depth++;
-        else if (c === '}') { depth--; if (depth === 0) break; }
-    }
-    const body = text.slice(bodyStart, i);
-    const entries = [];
-    const re = /"((?:[^"\\]|\\.)*)":\s*\{\s*"scale":\s*(-?[\d.]+),\s*"offsetX":\s*(-?[\d.]+),\s*"offsetY":\s*(-?[\d.]+)\s*\}/g;
-    let m;
-    while ((m = re.exec(body))) {
-        entries.push({ key: JSON.parse(`"${m[1]}"`), scale: m[2], offsetX: m[3], offsetY: m[4] });
-    }
-    return { head: text.slice(0, bodyStart), entries, tail: text.slice(i) };
-}
-
-function serializeImages(head, entries, tail) {
-    const lines = entries.map((e) =>
-        `        ${JSON.stringify(e.key)}: {\n` +
-        `            "scale": ${e.scale},\n` +
-        `            "offsetX": ${e.offsetX},\n` +
-        `            "offsetY": ${e.offsetY}\n` +
-        `        }`,
-    );
-    return `${head}\n${lines.join(',\n')}\n    ${tail}`;
-}
-
 // ── 2. 收集改名日志（全部历史）──
 function collectRenameLogs() {
     const map = new Map(); // fromPath -> toPath
@@ -129,7 +89,7 @@ function buildDiskMd5() {
 // ── 5. 追回 ──
 function main() {
     const text = fs.readFileSync(ADJ, 'utf-8');
-    const { head, entries, tail } = parseImages(text);
+    const { table, entries } = parseImages(text);
     const byKey = new Map(entries.map((e) => [e.key, e]));
 
     const diskMd5 = buildDiskMd5();
@@ -250,7 +210,7 @@ function main() {
             }
             out.push(e);
         }
-        fs.writeFileSync(ADJ, serializeImages(head, out, tail), 'utf-8');
+        fs.writeFileSync(ADJ, serializeImages(table, out), 'utf-8');
         console.log(`✅ 已写盘：${remap.size} 条孤儿 key 接回新路径`);
     }
 }

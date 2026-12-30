@@ -301,7 +301,8 @@ export const FACTION_CULTURE: Record<string, BuildingStyle> = {
     "wei": 'WEI',   // 魏国
     "caowei": 'WEI',   // 曹魏
     "han": 'CENTRAL',   // 韩国
-    "han_d": 'CENTRAL',   // 刘汉
+    "han_d": 'CENTRAL',   // 西汉
+    "donghan": 'CENTRAL',   // 东汉
     "huaxia": 'CENTRAL',   // 华夏（远征模式）
     "handong": 'WEI',   // 汉东
     "shu": 'BASHU',   // 蜀汉
@@ -733,7 +734,7 @@ export const FACTION_CULTURE: Record<string, BuildingStyle> = {
     "hou_liang": 'CENTRAL',   // 朱梁
     "han_zhao": 'WEI',   // 汉赵
     "dongjin": 'JIANGNAN',   // 东晋
-    "xijin": 'JIANGNAN',   // 西晋
+    "xijin": 'CENTRAL',   // 西晋｜🔴 [2026-12-30 主人令「西晋改成中原文化，军团用华夏军团」] 都洛阳，司马氏河内温县人；偏安江南的是东晋
     "nan_liang": 'JIANGNAN',   // 萧梁
     "hou_qin": 'CENTRAL',   // 姚秦
     "yiqu": 'HEXI',   // 义渠
@@ -926,7 +927,7 @@ export const FACTION_CULTURE: Record<string, BuildingStyle> = {
     "nan_xiongnu": 'XIANBEI',
     "shifa_rouran": 'MONGOL',
     "maoyi": 'MALAY',
-    // 2026-12-13 第一段中国新增势力补文化（按都城据点文化），三字以上名走文化符号旗、军团按此文化
+    // 2026-12-13 第一段中国新增势力补文化（按都城据点文化），军团按此文化
     "dali_rong": 'CENTRAL',   // 大荔戎（都同州）
     "lizhong_man": 'BASHU',   // 澧中蛮（都慈利）
     "yizhou_yi": 'BASHU',   // 益州诸夷（都滇池）

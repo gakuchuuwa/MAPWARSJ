@@ -4577,14 +4577,6 @@ export const SPRITE_PATHS = {
             DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI_TRADE/TRADE_CART_WEST/idle_${dir}.png`),
             DEATH: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI_TRADE/TRADE_CART_WEST/death_${dir}.png`),
         },
-        'trebuchet_packed': {
-            // 【巨型投石机（打包）】[2026-10-19 补入] DE「Trebuchet (Packed)」，素材 /SUCAI/SIE_PACKED_TREBUCHET/
-            MOVE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/SIE_PACKED_TREBUCHET/move_${dir}.png`),
-            ATTACK: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/SIE_PACKED_TREBUCHET/attack_${dir}.png`),
-            IDLE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/SIE_PACKED_TREBUCHET/idle_${dir}.png`),
-            DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/SIE_PACKED_TREBUCHET/attack_${dir}.png`),
-            DEATH: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/SIE_PACKED_TREBUCHET/death_${dir}.png`),
-        },
         'villager': {
             // 【村民】[2026-10-19 补入] DE「Villager」，素材 /SUCAI/VIL_MALE_VILLAGER/
             MOVE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/VIL_MALE_VILLAGER/move_${dir}.png`),
@@ -4616,14 +4608,6 @@ export const SPRITE_PATHS = {
             IDLE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ARBALEST/idle_${dir}.png`),
             DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ARBALEST/attack_${dir}.png`),
             DEATH: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ARBALEST/death_${dir}.png`),
-        },
-        'bad_neighbor': {
-            // 【坏邻居】[2026-10-19 补入] DE「Bad Neighbor」，素材 /SUCAI/SIE_UNPACKED_TREBUCHET/
-            MOVE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/SIE_UNPACKED_TREBUCHET/move_${dir}.png`),
-            ATTACK: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/SIE_UNPACKED_TREBUCHET/attack_${dir}.png`),
-            IDLE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/SIE_UNPACKED_TREBUCHET/idle_${dir}.png`),
-            DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/SIE_UNPACKED_TREBUCHET/attack_${dir}.png`),
-            DEATH: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/SIE_UNPACKED_TREBUCHET/death_${dir}.png`),
         },
         'hero_belisarius': {
             // 【英雄·贝利沙鲁斯·拜占庭】[2026-10-19 补入] DE「Belisarius」，借用「罗马帝国百夫长特殊」兵模
@@ -4704,14 +4688,6 @@ export const SPRITE_PATHS = {
             IDLE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/MANGUDAI_ELITE/idle_${dir}.png`),
             DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/MANGUDAI_ELITE/attack_${dir}.png`),
             DEATH: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/MANGUDAI_ELITE/death_${dir}.png`),
-        },
-        'gods_own_sling': {
-            // 【神之弓】[2026-10-19 补入] DE「God's Own Sling」，素材 /SUCAI/SIE_UNPACKED_TREBUCHET/
-            MOVE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/SIE_UNPACKED_TREBUCHET/move_${dir}.png`),
-            ATTACK: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/SIE_UNPACKED_TREBUCHET/attack_${dir}.png`),
-            IDLE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/SIE_UNPACKED_TREBUCHET/idle_${dir}.png`),
-            DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/SIE_UNPACKED_TREBUCHET/attack_${dir}.png`),
-            DEATH: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/SIE_UNPACKED_TREBUCHET/death_${dir}.png`),
         },
         'hero_guyjosselyne': {
             // 【英雄·盖佐斯尔立·法兰克】[2026-10-19 补入] DE「Guy Josselyne」，借用「骑士游侠高级」兵模
@@ -5384,14 +5360,6 @@ export const SPRITE_PATHS = {
             IDLE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/QUEEN_WEST/idle_${dir}.png`),
             DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/QUEEN_WEST/attack_${dir}.png`),
             DEATH: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/QUEEN_WEST/death_${dir}.png`),
-        },
-        'warwolf_trebuchet': {
-            // 【战狼号巨型投石机】[2026-10-19 补入] DE「Warwolf Trebuchet」，素材 /SUCAI/SIE_UNPACKED_TREBUCHET/
-            MOVE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/SIE_UNPACKED_TREBUCHET/move_${dir}.png`),
-            ATTACK: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/SIE_UNPACKED_TREBUCHET/attack_${dir}.png`),
-            IDLE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/SIE_UNPACKED_TREBUCHET/idle_${dir}.png`),
-            DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/SIE_UNPACKED_TREBUCHET/attack_${dir}.png`),
-            DEATH: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/SIE_UNPACKED_TREBUCHET/death_${dir}.png`),
         },
         'hero_dmitryofmoscow': {
             // 【英雄·莫斯科的德米特里·斯拉夫】[2026-10-19 补入] DE「Dmitry of Moscow」，借用「骑士高级」兵模
