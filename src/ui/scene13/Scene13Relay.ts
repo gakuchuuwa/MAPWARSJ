@@ -1,4 +1,4 @@
-/** 出兵口分兵：一员武将整场只有一支主将队，其余的兵归九队；乱斗里几员武将平均分 */
+/** 出兵口分兵：一员武将整场只有一支主将队，兵先给主将队，其余的归九队；乱斗里几员武将平均分 */
 import type { WarSpawn } from './Scene13Types';
 
 /** 一批最多装几个满编（一万兵）：不超过就一次出完，也按它决定后面几员跟不跟着一起上 */
@@ -39,10 +39,11 @@ export function planGeneralWaves(generalCount: number, waveCount: number): numbe
 }
 
 /**
- * 把各批（连同 extra）没出的兵合起来分给每一批；一批之内各口平摊，但主将队最多装 squad 人口，也就是只够上阵一次。
+ * 把各批（连同 extra）没出的兵合起来分给每一批；一批之内主将队先拿，装满 squad 人口（一千人）为止，但不超过这员武将名下的一半；其余九队平摊。
+ * 🔴 [2026-12-29 主人令「兵力应该优先兑换主将队」「做，按最多占一半来改」]
  * 若传了 waveCap（单波满编 1000 模 = 1 万兵）且有多员武将，先算全军共几批、按 planGeneralWaves 定每员上阵批次，
  * 再按各员覆盖的批数比例分兵（确保最后一位保底将刚好带 1 批兵留到最后一波出场）。
- * 人口守恒：零头先给主将队（主将队没人，武将就上不了阵），各批之间最多差一个大块头兵种的零头。
+ * 人口守恒：主将队至少一人（没人武将就上不了阵），零头归九队，各批之间最多差一个大块头兵种的零头。
  */
 export function sharePool(waves: readonly (readonly WarSpawn[])[], squad: number, extra: readonly WarSpawn[] = [], waveCap = 0): void {
     let total = poolPop(extra) + waves.reduce((n, w) => n + poolPop(w), 0);
@@ -61,15 +62,14 @@ export function sharePool(waves: readonly (readonly WarSpawn[])[], squad: number
     waves.forEach((ports, i) => {
         const w = weights ? weights[i] : 1;
         const share = remWeight <= w ? total : Math.ceil((total * w) / remWeight);
-        const even = share / ports.length;
-        const leads = ports.filter(p => p.commander).length, own = Math.min(even, squad);
+        const leads = ports.filter(p => p.commander).length, own = leads ? Math.min(share / 2 / leads, squad) : 0;
         const per = (share - own * leads) / (ports.length - leads);
         let left = share;
         for (const p of ports) { p.pool = Math.floor((p.commander ? own : per) / p.pop); left -= p.pool * p.pop; }
         const order = [...ports].sort((a, b) => Number(!!b.commander) - Number(!!a.commander));
         for (let moved = true; moved;) {
             moved = false;
-            for (const p of order) if (left >= p.pop && !(p.commander && (p.pool + 1) * p.pop > squad)) { p.pool++; left -= p.pop; moved = true; }
+            for (const p of order) if (left >= p.pop && !(p.commander && p.pool > 0 && (p.pool + 1) * p.pop > own)) { p.pool++; left -= p.pop; moved = true; }
         }
         total -= share - left;
         remWeight -= w;

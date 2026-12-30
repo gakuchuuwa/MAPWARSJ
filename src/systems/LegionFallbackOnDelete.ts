@@ -25,7 +25,6 @@ import { getGeneralEra } from '../data/FactionEra';
 import { LEVEL_2_CIV_62_LEGIONS } from '../data/level2Civ62Legions';
 import { FACTION_COMPOSITIONS } from '../data/FactionCompositions';
 import { FACTION_GENERALS, getFactionGeneral, getFactionGenerals } from '../data/FactionGenerals';
-import { getGeneralEraSubtagLegion, getGeneralEraSubtagLabel } from '../data/GeneralEraSubtags';
 import { getGeneralCulture } from '../data/GeneralCulture';
 
 export interface FallbackPlanItem {
@@ -113,17 +112,6 @@ export function resolveFallbackForFaction(factionId: string, generalId?: string 
         cityName: city?.name ?? '（无据点，按武将文化）',
         buildingStyle: style,
     };
-
-    // 🔴 [2026-10-16 主人令] 例外：**武将细分标签**（如「古典 · 先秦」）优先于「风格 × 时代」命中 ——
-    //    这批武将挂细分专属军团（先秦 → 古典时代先秦军团，属三级表）。这条与一级无关，是主人单独定的。
-    const subtagLegion = getGeneralEraSubtagLegion(general.generalId);
-    if (subtagLegion) {
-        return {
-            ...base,
-            newLegionName: subtagLegion,
-            note: `${base.generalName}（${era}）带细分标签【${getGeneralEraSubtagLabel(general.generalId)}】→ 套【${subtagLegion}】`,
-        };
-    }
 
     // 二级：同建筑风格（l.buildingStyle）× 同武将时代
     const hit = LEVEL_2_CIV_62_LEGIONS.find((l) => String(l.buildingStyle) === style && l.age === era);

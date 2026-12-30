@@ -20,6 +20,7 @@ import { getLegionEliteLegionName } from '../data/ExpeditionLegions';
 import { getFollowedArmyId } from '../utils/MapFloatingText';
 import { getGlobalUnitRenderer } from '../map/UnitRenderer';
 import { getGameMode } from '../data/generalOnStage';
+import { remixMeleeGuards } from '../events/meleeRandomOwners';
 import { getCityFieldDefeat, consumeCityFieldDefeat, canYieldCityFromFieldDefeat } from '../legion/FieldDefeatRecord';
 import { getGeneralCulture } from '../data/GeneralCulture';
 
@@ -1460,6 +1461,7 @@ export class SiegeManager {
                 }
             }
             clearSiegeGarrisonBoost(targetCity as typeof targetCity & SiegeGarrisonBoostFields);
+            remixMeleeGuards(targetCity.id);
             // 特效停止/据点缩回由 BattleField.resolve() 的软停负责（火焰淡出 + 延迟缩回）；
             // 此处不得再立即硬停——否则会把淡出和"缩小藏进烟雾"杀死，战斗中据点提前恢复（2026-07-18 修复）
             this.activeSieges.delete(targetCity.id);

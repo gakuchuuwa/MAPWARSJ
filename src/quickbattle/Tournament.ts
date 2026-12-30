@@ -1,6 +1,8 @@
+import { CORPS_MAX, battleOrder, fillCorps, isFamousGeneral } from '../legion/CorpsLineup';
+
 /** 签位 0–63 是首轮球队，第 i 场由签位 2i、2i+1 对阵，胜者进入 64+i。 */
 export const TEAM_COUNT = 64;
-export const GENERAL_COUNT = 5;
+export const GENERAL_COUNT = CORPS_MAX;
 /** v7：参赛的一律是势力，不足五将的每场找一家助阵。 */
 export const TOURNAMENT_KEY = 'mapwar.quickbattle.tournament.v7';
 export const LEGACY_TOURNAMENT_KEYS = ['v1', 'v2', 'v3', 'v4', 'v5', 'v6'].map(v => 'mapwar.quickbattle.tournament.' + v);
@@ -26,7 +28,6 @@ export interface TournamentTeam {
     culture: string;
     factionId: string;
 }
-type IsKind = (generalId: string) => boolean;
 /** 生年、卒年 */
 type Life = (generalId: string) => readonly [number, number];
 
@@ -144,40 +145,23 @@ function seededRandom(cupSeed: number, matchIndex: number, factionId: string): (
     };
 }
 
-/** 五人以上的势力：1 女将、2 名将、2 普将，每人只占一档；缺哪一档，从本势力余下的人随机补。 */
-function pickFive(own: string[], isFamous: IsKind, isFemale: IsKind, rnd: () => number): string[] {
-    const quotas: [IsKind, number][] = [
-        [isFemale, 1], [id => !isFemale(id) && isFamous(id), 2], [id => !isFemale(id) && !isFamous(id), 2], [() => true, GENERAL_COUNT],
-    ];
-    const picked: string[] = [];
-    const ids = shuffle(own, rnd);
-    for (const [kind, quota] of quotas) for (const id of ids) {
-        if (picked.length === GENERAL_COUNT || picked.filter(kind).length >= quota) break;
-        if (kind(id) && !picked.includes(id)) picked.push(id);
-    }
-    return shuffle(picked, rnd);
-}
-
 /**
- * 五将的出场次序。
- * 🔴 [2026-12-26 主人「优先名将上场，其次名将保底」] 名将打头阵；还有名将，就留一位排第五压阵；再有的紧跟在头阵后面。
- * 主势力的人排在助阵势力前面，只有压阵那一位不论哪家。同一档里照抽到的先后。
+ * 五将的出场先后，与乱斗同一套（CorpsLineup.battleOrder）：名将打头阵、名将保底。
+ * 主势力有名将就由主势力的打头阵；两家都没有名将，主势力在前、助阵势力在后。
  */
-function lineUp(picked: string[], own: string[], isFamous: IsKind): string[] {
-    const rank = (id: string) => (own.includes(id) ? 0 : 2) + (isFamous(id) ? 0 : 1);
-    const line = picked.slice().sort((a, b) => rank(a) - rank(b));
-    const anchor = line.slice(1).filter(isFamous).pop();
-    return anchor ? [...line.filter(id => id !== anchor), anchor] : line;
+function lineUp(picked: string[], own: string[]): string[] {
+    const rank = (id: string) => (own.includes(id) ? 0 : 2) + (isFamousGeneral(id) ? 0 : 1);
+    return battleOrder(picked.slice().sort((a, b) => rank(a) - rank(b)));
 }
 
 /**
- * 不足五人的势力全员上阵，再从同文化的另一家补满。
+ * 不足五人的势力全员上阵，再从同文化的另一家补满，补谁也照 3 名将、1 女将、1 普将凑。
  * 🔴 [2026-12-25 主人「3将的优先补2个武将的势力；2将的补3个的；1将的补4个以上的；4将的补1个的……尽量从一个势力补，上阵的最好就两个势力」]
  * 每场重挑：人数合适的几家里，同时代的随机挑一家，同时代的不到两家就在年代最近的两家里挑。没有人数合适的，找一家够补的；都不够补才找第三家。
  * foe：同文化的对手。他家的人留给他，别家全补上还不够，才动他没上场的人；taken：对手这一场已经选走的人。
  */
 function fillUp(own: string[], c: Culture, life: Life, rnd: () => number, foe?: string, taken: readonly string[] = []): string[] {
-    const picked = shuffle(own, rnd);
+    let picked = shuffle(own, rnd);
     const from = (f: string, ids: string[]) => ids.filter(id => !own.includes(id) && !taken.includes(id));
     let others = shuffle([...c.own].filter(([f]) => f !== foe).map(([f, ids]) => from(f, ids)).filter(ids => ids.length), rnd);
     const spare = foe ? from(foe, c.own.get(foe) ?? []) : [];
@@ -188,7 +172,7 @@ function fillUp(own: string[], c: Culture, life: Life, rnd: () => number, foe?: 
         const gap = new Map((fit.length ? fit : enough.length ? enough : others.filter(o => o.length === most)).map(o => [o, between(o, own, life)]));
         const years = [...gap.values()].sort((a, b) => a - b), line = Math.max(LEND_GAP, years[Math.min(1, years.length - 1)]);
         const from = [...gap].find(([, y]) => y <= line)![0];
-        picked.push(...shuffle(from, rnd).slice(0, need));
+        picked = fillCorps(picked, shuffle(from, rnd));
         others = others.filter(o => o !== from);
     }
     return picked;
@@ -206,8 +190,6 @@ export class Tournament {
     private constructor(
         private readonly slots: TournamentTeam[],
         pools: FactionPool[],
-        private readonly isFamous: IsKind,
-        private readonly isFemale: IsKind,
         private readonly life: Life,
         /** 本届编号：各场重选武将的随机源 */
         private readonly seed: number,
@@ -223,12 +205,12 @@ export class Tournament {
      * 合占的那一签和签里各家按开平方抽，没有名将的也抽得到。
      * 一个文化最多出「武将数 ÷ 5」队：同文化两队碰上时，双方才凑得出不重样的十将。
      */
-    static draw(pools: FactionPool[], isFamous: IsKind, isFemale: IsKind, life: Life, eraOf: EraOf): Tournament {
+    static draw(pools: FactionPool[], life: Life, eraOf: EraOf): Tournament {
         const teams: TournamentTeam[] = [];
         const cultures = splitCultures(pools), legions = new Map<string, FactionPool[]>();
         for (const p of pools) if (p.generalIds.length) legions.set(p.legion, [...legions.get(p.legion) ?? [], p]);
         const pick = (ballots: FactionPool[][], power: (b: FactionPool[]) => number): FactionPool[] => {
-            const weights = ballots.map(b => (b.length + b.flatMap(p => p.generalIds).filter(isFamous).length) ** power(b));
+            const weights = ballots.map(b => (b.length + b.flatMap(p => p.generalIds).filter(isFamousGeneral).length) ** power(b));
             let at = Math.random() * weights.reduce((sum, w) => sum + w, 0);
             return ballots[weights.findIndex(w => (at -= w) < 0)] ?? ballots[ballots.length - 1];
         };
@@ -246,11 +228,11 @@ export class Tournament {
             teams.push({ culture, factionId });
         }
         if (teams.length < TEAM_COUNT) throw new Error(`仅有 ${teams.length} 支军团派得出队，未能抽签。`);
-        return new Tournament(seat(teams, cultures, life, eraOf), pools, isFamous, isFemale, life, newSeed());
+        return new Tournament(seat(teams, cultures, life, eraOf), pools, life, newSeed());
     }
 
     /** 只存首轮势力、本届编号与逐场胜方。重载时按当前资料核对，并重演晋级路径。武将改了势力或撤了，下一场从现有名单里选，不废整届。 */
-    static restore(raw: string, pools: FactionPool[], isFamous: IsKind, isFemale: IsKind, life: Life): Tournament | null {
+    static restore(raw: string, pools: FactionPool[], life: Life): Tournament | null {
         try {
             const { teams, winners, left, seed, grounds } = JSON.parse(raw);
             if (!Array.isArray(teams) || teams.length !== TEAM_COUNT ||
@@ -265,7 +247,7 @@ export class Tournament {
                 factions.add(team.factionId);
                 slots.push({ culture: culture!, factionId: team.factionId });
             }
-            const cup = new Tournament(slots, pools, isFamous, isFemale, life, Number.isInteger(seed) ? seed : newSeed());
+            const cup = new Tournament(slots, pools, life, Number.isInteger(seed) ? seed : newSeed());
             for (const [i, factionId] of winners.entries()) if (!cup.advance(factionId, left?.[i])) return null;
             if (Array.isArray(grounds)) cup.grounds.push(...grounds.slice(0, TEAM_COUNT).map(g => typeof g === 'string' ? g : ''));
             return cup;
@@ -286,8 +268,8 @@ export class Tournament {
 
     /**
      * 这一队第 matchIndex 场的五将，按出场先后。同一届同一场恒定。
-     * 🔴 [2026-12-22 主人「五个武将比例是，女将，名将，普将，1：2：2。每一场都从本势力重选武将。可以重复」]；
-     *    不足五人的势力全员上阵，再找一家补满（见 fillUp）。出场次序见 lineUp。
+     * 🔴 [2026-12-22 主人「每一场都从本势力重选武将。可以重复」]；配比和出场先后与乱斗共用 CorpsLineup；
+     *    不足五人的势力全员上阵，再找一家补满（见 fillUp）。
      * 同文化两队碰上，本势力人多的一方先选，另一方避开他选走的人，同一位武将不会两边都上。
      */
     lineup(team: TournamentTeam, matchIndex: number): string[] {
@@ -305,8 +287,8 @@ export class Tournament {
 
     private choose(team: TournamentTeam, matchIndex: number, foe?: string, taken: readonly string[] = []): string[] {
         const rnd = seededRandom(this.seed, matchIndex, team.factionId), own = this.ownOf(team);
-        return lineUp(own.length >= GENERAL_COUNT ? pickFive(own, this.isFamous, this.isFemale, rnd)
-            : fillUp(own, this.cultures.get(team.culture)!, this.life, rnd, foe, taken), own, this.isFamous);
+        return lineUp(own.length >= GENERAL_COUNT ? fillCorps([], shuffle(own, rnd))
+            : fillUp(own, this.cultures.get(team.culture)!, this.life, rnd, foe, taken), own);
     }
 
     get played(): number { return this.slots.length - TEAM_COUNT; }

@@ -234,7 +234,7 @@ assert.ok(reader.look().near.some(p => p.name === '河西走廊' && p.kind === '
         prefetch: () => {},
         speak: (text, tone, done) => {
             log.push({ sec: +(t / 1000).toFixed(1), text });
-            busyUntil = t + 600 + text.length * 215 / tone.rate;
+            busyUntil = t + 600 + text.length * 215 / (tone.pace ?? tone.rate);
             finish = done;
         },
     }, id => id === 'shu' ? '蜀汉' : id === 'wei' ? '曹魏' : id, () => t, () => 0.1);
@@ -286,7 +286,7 @@ assert.ok(reader.look().near.some(p => p.name === '河西走廊' && p.kind === '
         const log: string[] = [];
         const c = new MeleeCommentary({
             ready: () => t >= free, prefetch: () => {},
-            speak: (text, tone, done) => { log.push(text); free = t + 600 + text.length * 215 / tone.rate; finish = done; },
+            speak: (text, tone, done) => { log.push(text); free = t + 600 + text.length * 215 / (tone.pace ?? tone.rate); finish = done; },
         }, id => id === wu ? '东吴' : id === wei ? '曹魏' : null, () => t, () => 0.1);
         const view = (sec: number, v: Partial<MeleeView>) => {
             const from = log.length;

@@ -150,6 +150,7 @@ WINTER_SNOW_TC = -7.0
 #    此前只有「有雪／无雪」两态，这一带被判成完全无雪，冬天和夏天一个样，不真实。
 #    标志位 4：底图仍用非冬季那张，但引擎会在上面铺少量雪斑（见 §5.6.17）。
 SPARSE_SNOW_TC = 0.5
+RARE_SNOW_TC = 3.0
 # 深雪只给终年冰冻的极地与高山。
 # 🔴 -25°C 太宽，会把整个西伯利亚和加拿大北部判成深雪（实测占陆地 48%），
 #    那些地方冬天是普通积雪，深雪应当罕见。
@@ -319,6 +320,8 @@ def main():
     in_hexi_badain = (lat >= 38.5) & (lat < 42.6) & (lng > 101.5) & (lng <= 106.6) & (s == 1) & np.isin(f, [9, 10, 11])
     hyper_arid_rain_shadow = land & (s != 7) & (f != 13) & (in_tarim | in_turpan_hami_hexi_west | in_hexi_badain)
     wflag[hyper_arid_rain_shadow & (wflag > 0)] = 4
+    # 5 = 偶尔飘雪：冬天以雨为主，一年也下几场雪（马德里、巴黎、长沙）。只有天气用，地面按不积雪
+    wflag[land & (wflag == 0) & (t_cold >= SPARSE_SNOW_TC) & (t_cold < RARE_SNOW_TC)] = 5
 
     rgb = np.zeros((H, W, 3), dtype=np.uint8)
     rgb[:, :, 0] = s        # 攻城战（非冬季）
@@ -328,7 +331,7 @@ def main():
     Image.fromarray(rgb, mode="RGB").save(OUT / "world-base.png", optimize=True)
 
     (OUT / "world-base.json").write_text(json.dumps({
-        "note": "任意经纬度 → 底图查找图。R=攻城战(非冬) G=野战(非冬) B=冬季状态(0无雪/1雪地/2深雪/3雪林/4零星残雪)。"
+        "note": "任意经纬度 → 底图查找图。R=攻城战(非冬) G=野战(非冬) B=冬季状态(0无雪/1雪地/2深雪/3雪林/4零星残雪/5偶尔飘雪)。"
                 "⚠ 数据不能放 alpha 通道——canvas getImageData 的 alpha 预乘会毁掉 RGB。"
                 "经纬度→像素：x=(lng+180)/360*2160, y=(90-lat)/180*1080。"
                 "数据源 WorldClim v2.1 (CC BY 4.0)。",

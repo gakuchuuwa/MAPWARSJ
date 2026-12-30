@@ -1,7 +1,7 @@
 import { isWaterPixel } from '../world/land-sea/WaterMask';
 import { TERRARIUM_TILE_URL } from '../world/land-sea/TerrariumCodec';
 import { loadStrategicWaterTexture, renderStrategicWater, type WaterTileMask } from '../map/StrategicWaterMaterial';
-import { neighborChangesTile, renderPaintedWater, setOpenCanals, setPaintedRiverLines, waitPaintedRivers, WATER_PAD, type WaterFields } from '../map/PaintedWater';
+import { neighborChangesTile, renderPaintedWater, setOpenCanals, setAncientLakes, setPaintedRiverLines, waitPaintedRivers, WATER_PAD, type WaterFields } from '../map/PaintedWater';
 import { loadModernReservoirs } from '../map/modernReservoirs';
 import { loadRiverIce } from '../world/environment/riverIce';
 import type { RiverLinesMessage } from '../map/paintedRivers';
@@ -20,7 +20,7 @@ export interface RiverWorkerResponse {
     cacheKey?: string;
 }
 /** 写实水面开关与通水运河；切换后主线程会清缓存、整层重建 */
-export interface PaintedWaterMessage { type: 'paintedWater'; on: boolean; canalBits: number }
+export interface PaintedWaterMessage { type: 'paintedWater'; on: boolean; canalBits: number; lakeEpoch: number }
 let painted = false;
 const tiles = new Map<string, WaterTileMask>();
 const MAX_TILES_CACHE = 320;
@@ -116,7 +116,7 @@ function computeCoastalNeighborMask(tile: WaterTileMask): number {
 self.onmessage = async (e: MessageEvent<RiverWorkerRequest | RiverLinesMessage | PaintedWaterMessage | { removeId: number } | { rebindId: number; x: number; y: number; z: number }>) => {
     if ('type' in e.data) {
         if (e.data.type === 'riverLines') setPaintedRiverLines(e.data.lines);
-        else { painted = e.data.on; setOpenCanals(e.data.canalBits); tiles.clear(); dirty.clear(); }
+        else { painted = e.data.on; setOpenCanals(e.data.canalBits); setAncientLakes(e.data.lakeEpoch); tiles.clear(); dirty.clear(); }
         return;
     }
     if ('removeId' in e.data) {
@@ -200,6 +200,8 @@ const DEPTH_Z = 6;
 const FULL_DEPTH_M = 3000;
 /** 里海湖面约 −28 m：盆地内高程要加回这个值，否则浅岸也会被算成 28 m 深 */
 const CASPIAN_SURFACE_M = -28;
+/** 咸海满湖约 53 m，湖底高程全在 0 以上：不减掉湖面就算不出深浅，整片一个蓝 */
+const ARAL_SURFACE_M = 53;
 const demCache = new Map<string, Promise<Float32Array | null>>();
 
 function fetchDem(z: number, x: number, y: number): Promise<Float32Array | null> {
@@ -286,6 +288,7 @@ async function computeCoarse(x: number, y: number, z: number, w: number, h: numb
             if (inCaspianLat) {
                 const lng = (gx + 0.5) / coarseWorldPx * 360 - 180;
                 if (lng > 46.4 && lng < 55.6) e -= CASPIAN_SURFACE_M;
+                else if (lat > 43.2 && lng > 57.9 && lng < 62.3) e -= ARAL_SURFACE_M;
             }
             if (land) land[rowOff + (gx - gx0)] = Math.max(0, e);
             const depth = -e;

@@ -20,6 +20,8 @@ import { GridSystem } from '../systems/GridSystem';
 import { MAP_LAYER_ZINDEX, MAP_PANES } from '../config/MapLayers';
 import { perfDoctor } from '../debug/PerfDoctor';
 import { STRATEGIC_ARMY_SCALE, STRATEGIC_FLAG_SCALE, STRATEGIC_SHIP_SCALE, strategicZoomScale } from './strategicSpriteScale';
+import { marchPace } from '../app/JoinLegionZoom';
+import { getGameMode } from '../data/generalOnStage';
 import { CityCaptureRenderer } from './CityCaptureRenderer';
 import { deShipFleet, fleetOf, fleetWeapons, type FleetShips } from './ships/shipChoice';
 import { STRATEGIC_SPACING_Y } from '../config/LegionSpacing';
@@ -132,8 +134,8 @@ export interface IAnimatedUnit extends IRenderable {
 
     // [NEW] Corpse Persistence
     destroyTime?: number;
-    /** 见 Army.corpsCarriedOn */
-    corpsCarriedOn?: boolean;
+    /** 见 Army.classicBand */
+    classicBand?: boolean;
     /** 非战死消失的渐隐参数 */
     fadeOutStart?: number;
     fadeOutDurationMs?: number;
@@ -2027,6 +2029,7 @@ export class GlobalUnitRenderer {
         }
         const dt = this.frameDeltaMs / 1000;
         const pace = PLAYER_SPEED_TIERS.UNIFIED_MARCH_SPEED * 256 * 2 ** zoom / 360 * GlobalUnitRenderer.STAND_PACE
+            * (getGameMode() === 'melee' ? marchPace(zoom) : 1)   // 推近后行军放慢，走近城墙那几步也跟着慢
             * (target > prev && target > 0 ? 2.5 : 1);   // 城图放大时让出城墙要快
         const step = (target - prev) * (1 - Math.exp(-dt / GlobalUnitRenderer.STAND_TAU_S));
         let delta = Math.max(-pace * dt, Math.min(pace * dt, step));
@@ -3370,8 +3373,8 @@ export class GlobalUnitRenderer {
     private renderInfo(ctx: CanvasRenderingContext2D, center: L.Point, unit: IAnimatedUnit, scale: number) {
         if (!this.showLabels) return;
         if (!unit.name) return;
-        // 主将已带着余部在原地接着征战，尸体上不再标同一个名字
-        if (unit.corpsCarriedOn) return;
+        // 史实战役打输，主将马上在原地另带大军，尸体上不再标同一个名字
+        if (unit.classicBand && unit.isDestroyed) return;
 
         const inCombat = !!(unit as any).isAttacking;
 

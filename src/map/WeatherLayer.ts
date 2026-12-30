@@ -1,6 +1,8 @@
 import L from 'leaflet';
+import { SnowCover, type SnowSource } from './SnowCover';
 import { STRATEGIC_MAX_ZOOM } from '../config/StrategicView';
 import { perfDoctor } from '../debug/PerfDoctor';
+import { marchPace } from '../app/JoinLegionZoom';
 import { audioManager, type SoundKey } from '../audio/AudioManager';
 import { LandSeaSystem } from '../world/land-sea/LandSeaSystem';
 import type { CalendarSeason4 } from '../world/environment/seasonalGround';
@@ -63,6 +65,10 @@ interface WeatherCell {
     /** 连续与当前视口气候不兼容的起始时间（用于防抖并平滑淡出） */
     mismatchSince?: number;
 }
+
+const isSnowKind = (kind: WeatherKind): boolean => kind === 'SNOW' || kind === 'BLIZZARD';
+const snowSourceOf = (c: WeatherCell): SnowSource =>
+    ({ id: c.id, lat: c.lat, lng: c.lng, radiusDeg: c.radiusDeg, locked: c.lockedKind === true });
 
 interface Particle {
     u: number;      // 0..1 归一化水平种子
@@ -144,6 +150,11 @@ export function peekWeatherAt(lat: number, lng: number, isSea: boolean, elevM: n
     return activeWeatherLayer?.peekAt({ lat, lng, isSea, elevM }, now) ?? null;
 }
 
+/** 这一仗开打时地面该不该是雪地：正在下雪，或战略地图上这里刚下过还白着 */
+export function snowGroundAtBattleStart(q: TacticalWeatherContext, now = performance.now()): boolean {
+    return activeWeatherLayer?.battleSnowAt(q, now) ?? false;
+}
+
 export class WeatherLayer extends L.Layer {
     private map: L.Map | null = null;
     private canvas = document.createElement('canvas');
@@ -156,6 +167,7 @@ export class WeatherLayer extends L.Layer {
     private lastTickAt = -Infinity;
     private nextCellId = 1;
     private cells: WeatherCell[] = [];
+    private snowCover: SnowCover | null = null;
     private nextSpawnAllowedAt = 0;
     private addedAt = 0;
     /** 进晴朗战术/海战覆盖层期间暂扣战略气团计时起点，回战略图后顺延，不白白消耗天气时长 */
@@ -241,6 +253,7 @@ export class WeatherLayer extends L.Layer {
         this.syncCanvas();
         this.map.on('resize', this.resize);
         activeWeatherLayer = this;
+        this.snowCover = new SnowCover(map, (lat, lng) => LandSeaSystem.getSampler().getElevationSync(lat, lng));
         const now = performance.now();
         this.addedAt = now;
         this.nextSpawnAllowedAt = now + 2_500;
@@ -255,6 +268,8 @@ export class WeatherLayer extends L.Layer {
         this.rafId = null;
         this.canvas.remove();
         this.cells = [];
+        this.snowCover?.clear();
+        this.snowCover = null;
         audioManager.syncWeatherAudio(null, 0);
         if (activeWeatherLayer === this) activeWeatherLayer = null;
         return this;
@@ -263,6 +278,7 @@ export class WeatherLayer extends L.Layer {
     public setVisible(visible: boolean): void {
         this.visible = visible;
         this.canvas.style.display = visible ? 'block' : 'none';
+        this.snowCover?.setVisible(visible);
         if (!visible) {
             audioManager.syncWeatherAudio(null, 0);
             if (this.ctx) {
@@ -322,6 +338,8 @@ export class WeatherLayer extends L.Layer {
     ): number {
         const timeA = this.cellTimeAlpha(cell, now);
         if (timeA <= 0.001) return 0;
+        // 🔴 [2026-12-29 主人「下雪的时候，地面怎么不是雪地呢」] 地面开打时就铺定了：不是雪地（明确为 false）就不飘雪
+        if (isSnowGround === false && !cell.lockedKind && isSnowKind(cell.kind)) return 0;
         // 🔴 [2026-11-02 优化] 雨雪分界线阻断：降雪与暴风雪气团绝不侵入亚热带/南方温暖视口（史载天气 cell.lockedKind 豁免，严格遵循历史第一）
         if (
             !cell.lockedKind && cell.mismatchSince === undefined &&
@@ -389,6 +407,7 @@ export class WeatherLayer extends L.Layer {
         const _t0 = performance.now();
         try {
             this.stepCells(now, dt);
+            this.snowCover?.step(dt, this.cells.filter((c) => isSnowKind(c.kind) && now < c.expiresAt).map(snowSourceOf), this.getCalendarSeason());
             this.render(now);
         } finally {
             perfDoctor.note('WeatherLayer.tick(战略动态天气层)', performance.now() - _t0, 'src/map/WeatherLayer.ts:tick');
@@ -410,10 +429,11 @@ export class WeatherLayer extends L.Layer {
         // 1. 推进现有天气气团漂移、季节/地域兼容性检查与闪电计时，清理过期或远离视口的气团
         const viewCosLat = Math.max(0.25, Math.cos((center.lat * Math.PI) / 180));
         const successors: WeatherCell[] = [];
+        const drift = dt * marchPace(zoom);   // 推近后云团随军团一起放慢
         this.cells = this.cells.filter((c) => {
             if (now >= c.expiresAt) return false;
-            c.lat += c.vLat * dt;
-            c.lng += c.vLng * dt;
+            c.lat += c.vLat * drift;
+            c.lng += c.vLng * drift;
 
             // 跨气候带或季节更替时，不原地硬改 c.kind（避免秒切），而是防抖后旧气团淡出、
             // 换成当地相容的天气淡入，续满原定时长；史载锁定气团（编年史强制天气）豁免。
@@ -535,7 +555,11 @@ export class WeatherLayer extends L.Layer {
             elevM,
             calendarSeason,
         });
-        const rawKind = pickWeightedWeather(pool, Math.random());
+        // 仗打到一半才起的天气：地面不是雪地就只抽雨雾风沙
+        const bareGroundPool = opts?.isSnowGround === false
+            ? pool.filter((c) => !isSnowKind(c.kind))
+            : pool;
+        const rawKind = pickWeightedWeather(bareGroundPool.length > 0 ? bareGroundPool : pool, Math.random());
         const kind = opts?.forceKind ?? coerceWeatherKindForLocation(rawKind, {
             lat: centerLat,
             lng: centerLng,
@@ -647,6 +671,21 @@ export class WeatherLayer extends L.Layer {
             isSnowGround: q.isSnowGround,
             warmStart: true,
         });
+    }
+
+    public battleSnowAt(q: TacticalWeatherContext, now: number): boolean {
+        if (q.forceKind && !isSnowKind(q.forceKind)) return false;
+        if (!q.forceKind && !this.visible) return false;
+        const elevM = q.elevM ?? LandSeaSystem.getSampler().getElevationSync(q.lat, q.lng);
+        if (!q.forceKind && !canSustainSnowAt(q.lat, q.lng, this.getCalendarSeason(), elevM)) return false;
+        const cosLat = Math.max(0.25, Math.cos((q.lat * Math.PI) / 180));
+        const falling = q.forceClear && !q.forceKind ? undefined : this.cells.find((c) =>
+            isSnowKind(c.kind)
+            && c.expiresAt - now > FADE_OUT_MS
+            && Math.hypot(q.lat - c.lat, (q.lng - c.lng) * cosLat) < c.radiusDeg * 0.75);
+        // 仗在雪里打：记到战略地图上，打完回去那里也是白的
+        if (falling) this.snowCover?.add(snowSourceOf(falling), true);
+        return Boolean(falling || q.forceKind || this.snowCover?.whiteAt(q.lat, q.lng));
     }
 
     public peekAt(q: TacticalWeatherContext, now: number): { kind: WeatherKind; strength: number } | null {

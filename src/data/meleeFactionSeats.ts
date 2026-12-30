@@ -5,7 +5,18 @@ export const MELEE_FACTION_LANDS: Readonly<Record<string, readonly string[]>> = 
 };
 
 /**
- * 乱斗登场据点候选：每家势力史上的首都、起家地、据守过的地方。每局按权重抽一座当首都，见 events/meleeSeating.ts。
+ * 本国在乱斗里不分到的海外据点。🔴 [2026-12-29 主人令「本土的和海外的分开……其他势力也是」]
+ * 史上由本国直辖过，所以历年归属表照写；乱斗开局不看年份，不排除就会又把海外的城分给本土。
+ */
+export const MELEE_HOMELAND_SKIPS: Readonly<Record<string, readonly string[]>> = {
+    dabuliedian: ['city_mauritius', 'city_kelunpo', 'city_jiale', 'city_cape_town', 'city_sainthelena'],
+    bobang: ['city_mauritius', 'city_giadinh'],
+    nidelan: ['city_elmina'],
+    xibanya: ['city_xiuta'],
+};
+
+/**
+ * 乱斗登场据点候选：每家势力史上的首都、起家地、据守过的地方。每局先回关系最近的一档（国都或起家地），都被别家占了才去其余的，见 events/meleeSeating.ts。
  * 一家势力有多座相关据点；只有孤岛、荒漠一类附近没有别的相关据点的才只列一座。
  * 🔴 [2026-12-28 主人「应该是一个势力有多个相关据点」] 只有一座的会把那座城占死，别家永远轮不到。
  * 数字＝与据点的关系：3 起家地或国都，2 据守过，1 邻近。
@@ -28,6 +39,12 @@ export const MELEE_FACTION_SEATS: Readonly<Record<string, ReadonlyArray<readonly
     etruria: [['city_bologna', 2], ['city_perusia', 3]], // 伊特鲁里亚：博诺尼亚、佩鲁西亚
     wuguobu: [['city_wuguo', 3], ['city_pennuli', 2], ['city_lahasusu', 1]], // 五国部：五国城、盆奴里、拉哈苏苏
     jienei: [['city_jienei', 3]], // 杰内：杰内城
+    kaabu: [['city_juffure', 3]], // 卡布：朱富雷（冈比亚河口，近处没有别的相关据点）
+    kano: [['city_kano', 3]], // 卡诺王国：卡诺
+    zazzau: [['city_zaria', 3]], // 扎扎乌：扎里亚
+    bornu: [['city_ngazargamu', 3]], // 博尔努：恩加扎加穆
+    ayier: [['city_agadez', 3]], // 阿伊尔：阿加德兹
+    banbala: [['city_segou', 3]], // 班巴拉：塞古
     balti: [['city_puticheng', 3], ['city_nieduo', 2], ['city_kajier', 2], ['city_leh', 2]], // 巴尔蒂：菩提营、孽多、喀吉尔、列城
     zhenghe_yijun: [['city_zhenghe', 3], ['city_jianning', 2], ['city_chongan', 2]], // 头陀军：政和、建宁、崇安
     cueva: [['city_comagre', 3], ['city_banama', 2]], // 库埃瓦：科马格雷、巴拿马
@@ -49,8 +66,8 @@ export const MELEE_FACTION_SEATS: Readonly<Record<string, ReadonlyArray<readonly
     teweierqie: [['city_sanjulian', 3], ['city_felipe', 2]], // 特维尔切：圣胡利安港、菲利普王城
     manzheboyi: [['city_teluowulan', 3]], // 满者伯夷：特罗武兰
     zhelouqi: [['city_ajiemier', 3], ['city_deli', 2], ['city_bathinda', 2]], // 乔汉：阿杰梅尔、德里、巴廷达
-    suosuo: [['city_kangaba', 2], ['city_kumubi', 2]], // 索索：康加巴、库姆比萨利赫
-    ghana_diguo: [['city_kumubi', 3]], // 加纳帝国：库姆比萨利赫
+    suosuo: [['city_kangaba', 2], ['city_kumubi', 2], ['city_niani', 1]], // 索索：康加巴、库姆比萨利赫、尼亚尼（苏曼古鲁征服曼丁诸部）
+    ghana_diguo: [['city_kumubi', 3], ['city_kangaba', 1]], // 加纳帝国：库姆比萨利赫、康加巴（曼丁地方十二世纪前统属加纳）
     antiaokegongguo: [['city_niniwei', 3], ['city_alepo', 3], ['city_latajiya', 1], ['city_singara', 2]], // 赞吉：尼尼微、阿勒颇、拉塔基亚、辛加拉
     saimien: [['city_saimien', 3], ['city_fasil_fort', 2]], // 塞米恩：塞米恩、法西尔堡
     kaliya: [['city_halikanasu', 3], ['city_kaunos', 2], ['city_rhodes', 2]], // 卡里亚：哈利卡纳苏斯、考诺斯、罗得城
@@ -70,7 +87,7 @@ export const MELEE_FACTION_SEATS: Readonly<Record<string, ReadonlyArray<readonly
     xixiliwangguo: [['city_meierfei', 3], ['city_messina', 2], ['city_palermo', 3]], // 西西里：梅尔菲、梅西纳、巴勒莫
     yipilusi: [['city_anbulajiya', 3], ['city_kefu', 2], ['city_talanduo', 2], ['city_pelina', 1]], // 伊庇鲁斯：安布拉基亚、科孚、塔兰托、佩利纳
     barakzai_afghan: [['city_gaofu', 3], ['city_dinggucheng', 2], ['city_jiaseni', 2], ['city_kandaha', 3], ['city_baishawa', 2]], // 巴拉克宰：喀布尔、难揭、哥疾宁、坎大哈、白沙瓦
-    zand_dynasty: [['city_kangavar', 2], ['city_yisifahan', 3], ['city_bosibolisi', 2], ['city_bashila', 2]], // 赞德：坎加瓦尔、伊斯法罕、波斯波利斯、巴士拉
+    zand_dynasty: [['city_kangavar', 2], ['city_yisifahan', 3], ['city_bosibolisi', 3], ['city_bashila', 2]], // 赞德：坎加瓦尔、伊斯法罕、波斯波利斯、巴士拉
     aq_qoyunlu: [['city_amida', 3], ['city_dabulishi', 3]], // 白羊土库曼：阿米达、大不里士
     kelite_amier: [['city_knossos', 3]], // 克里特：干地亚要塞
     tahirid: [['city_nishabuer', 3], ['city_merv', 3], ['city_helate_city', 2], ['city_tusi', 1]], // 塔希尔：尼沙布尔、木鹿、赫拉特、图斯
@@ -125,7 +142,7 @@ export const MELEE_FACTION_SEATS: Readonly<Record<string, ReadonlyArray<readonly
     sesali: [['city_pelina', 3], ['city_deerfei', 2]], // 色萨利：佩利纳、德尔斐
     lagusa: [['city_salona', 3], ['city_ragusa', 2], ['city_kljuc', 1]], // 达尔马提亚：萨洛纳、拉古萨、克柳奇
     meikelunbao: [['city_rostock', 3]], // 文德：罗斯托克
-    didi: [['city_bruges', 3]], // 佛兰德：布鲁日
+    didi: [['city_bruges', 3], ['city_lier', 3], ['city_calais', 2]], // 佛兰德：布鲁日、里尔、加莱
     yidelisi: [['city_feisi', 3], ['city_danjier', 2], ['city_teleimusen', 2]], // 摩洛哥：非斯、丹吉尔、特莱姆森
     malin: [['city_feisi', 3], ['city_danjier', 2]], // 马林苏丹国：非斯、丹吉尔
     baojialiya: [['city_puleisilafu', 3], ['city_sofia', 2], ['city_skopje', 2]], // 多瑙保加利亚：普雷斯拉夫、索非亚、斯科普里
@@ -145,7 +162,7 @@ export const MELEE_FACTION_SEATS: Readonly<Record<string, ReadonlyArray<readonly
     nidelan: [['city_hague', 3], ['city_amsterdam', 3]], // 荷兰：海牙、阿姆斯特丹
     pomeilaniya: [['city_shiqieqing', 3], ['city_wolgast', 3]], // 波美拉尼亚：什切青、沃尔加斯特
     talanduo: [['city_talanduo', 3], ['city_brundisium', 1]], // 塔兰托：塔兰托、布林迪西
-    safuyi: [['city_shangbeili', 3]], // 萨伏伊：尚贝里
+    safuyi: [['city_shangbeili', 3], ['city_turin', 3]], // 萨伏伊：尚贝里、都灵
     jiatailuoniya: [['city_barcelona', 3], ['city_biliniusi_pass', 2]], // 加泰罗尼亚：巴塞罗那、比利牛斯隘
     muwaxide: [['city_labate', 3], ['city_malajiashen', 3], ['city_seville', 3], ['city_feisi', 2], ['city_xiuta', 2]], // 穆瓦希德：拉巴特、马拉喀什、塞维利亚、非斯、休达
     nasier: [['city_granada', 3], ['city_obulco', 2], ['city_xiuta', 2]], // 格拉纳达：格拉纳达、奥布尔科、休达
@@ -175,7 +192,7 @@ export const MELEE_FACTION_SEATS: Readonly<Record<string, ReadonlyArray<readonly
     piketai: [['city_yinfeineisi', 3], ['city_aidingbao', 1]], // 皮克特：因弗内斯、爱丁堡
     mangsite: [['city_kasheer', 3], ['city_limerick', 2]], // 芒斯特：卡舍尔、利默里克
     tuomengde: [['city_limerick', 3], ['city_kasheer', 2]], // 托蒙德：利默里克、卡舍尔
-    bulietani: [['city_rennes', 3]], // 布列塔尼：雷恩
+    bulietani: [['city_rennes', 3], ['city_nantes', 3]], // 布列塔尼：雷恩、南特
     saierweiya: [['city_krusevac', 3], ['city_skopje', 3], ['city_prilep', 1]], // 塞尔维亚：克鲁舍瓦茨、斯科普里、普里莱普
     jiaohuangguo: [['city_luoma', 3], ['city_avignon', 3], ['city_ancona', 2]], // 教皇国：罗马、阿维尼翁、安科纳
     luoma_diguo: [['city_luoma', 3], ['city_lyon', 2], ['city_milan', 3], ['city_teerier', 3], ['city_sirmium', 3], ['city_junshitandingbao', 3], ['city_ravenna', 3]], // 罗马帝国：罗马、里昂、米兰、特里尔、西尔米乌姆、君士坦丁堡、拉文纳
@@ -184,11 +201,11 @@ export const MELEE_FACTION_SEATS: Readonly<Record<string, ReadonlyArray<readonly
     xiongren: [['city_saigede', 3], ['city_budapeisi', 2], ['city_belgrade', 2], ['city_sirmium', 2], ['city_viminacium', 2]], // 匈人：塞格德、布达佩斯、贝尔格莱德、西尔米乌姆、维米纳基乌姆
     putaoya: [['city_boertu', 3], ['city_coimbra', 3], ['city_lisiben', 3]], // 葡萄牙：波尔图、科英布拉、里斯本
     habusibao: [['city_basaier', 3], ['city_weiyeena', 3], ['city_bulage', 3]], // 哈布斯堡：巴塞尔、维也纳、布拉格
-    boximiya: [['city_bulage', 3]], // 波西米亚：布拉格
+    boximiya: [['city_bulage', 3], ['city_aoermuci', 2], ['city_canburg', 2]], // 波西米亚：布拉格、奥尔穆茨、卡努尔格
     damolaweiya: [['city_aoermuci', 2], ['city_buernuo', 2], ['city_bedzin', 1]], // 摩拉维亚：奥尔穆茨、布尔诺、本津堡
     mazhaer: [['city_eger', 3], ['city_szekesfehervar', 3], ['city_budapeisi', 3]], // 匈牙利：维雷茨基、白堡、布达佩斯
     koln: [['city_kelong', 3], ['city_eresburg', 2], ['city_yachen', 1], ['city_lahexiuyuan', 1]], // 科隆大主教区：科隆、埃雷斯堡、亚琛、拉赫修院
-    wende: [['city_magedebao', 3], ['city_bulunruike', 2]], // 萨克森：马格德堡、不伦瑞克
+    wende: [['city_magedebao', 3], ['city_bulunruike', 3]], // 萨克森：马格德堡、不伦瑞克
     shiwaben: [['city_ulm', 2], ['city_aogesibao', 2], ['city_brenner_pass', 1]], // 施瓦本：乌尔姆、奥格斯堡、布雷诺隘
     asikanani: [['city_bolandengbao', 3]], // 勃兰登堡：勃兰登堡
     xinbuli: [['city_ribe', 2], ['city_jelling', 2]], // 辛布里：里伯、耶灵
@@ -197,17 +214,17 @@ export const MELEE_FACTION_SEATS: Readonly<Record<string, ReadonlyArray<readonly
     tuoerkete: [['city_tenochtitlan', 2], ['city_tlaxcala', 1]], // 托尔特克：特诺奇提特兰、特拉斯卡拉
     yadian_gongguo: [['city_yadian', 3], ['city_thebes', 3], ['city_deerfei', 2], ['city_kalisituosi', 2]], // 雅典公国：雅典、底比斯、德尔斐、卡里斯托斯（1317 年法德里克联姻得之，1366 年售予威尼斯）
     mayapan: [['city_champoton', 1], ['city_uxmal', 2], ['city_chichenitza', 1]], // 玛雅潘：钱波通、乌斯马尔、奇琴伊察
-    songhai: [['city_timbuktu', 2], ['city_jienei', 2]], // 桑海：廷巴克图、杰内城
-    shahi: [['city_atuoke', 3], ['city_baishawa', 2], ['city_gaofu', 2]], // 沙希：阿托克、白沙瓦、喀布尔
+    songhai: [['city_gao', 3], ['city_timbuktu', 2], ['city_jienei', 2], ['city_taghaza', 2]], // 桑海：国都加奥、廷巴克图、杰内城、塔加扎（十六世纪初阿斯基亚取盐矿）
+    shahi: [['city_atuoke', 3], ['city_baishawa', 2], ['city_gaofu', 3]], // 沙希：阿托克、白沙瓦、喀布尔
     xisa: [['city_suomunate', 2], ['city_surat', 2], ['city_sangqi', 2]], // 西萨特拉普：索姆纳特、苏拉特、桑奇
     ante: [['city_bila_tserkva', 2], ['city_peilieyasilafu', 2]], // 安特：白采尔科维、佩列斯拉夫
     suweihui: [['city_boertu', 3], ['city_braganca', 2], ['city_coimbra', 2], ['city_lisiben', 2], ['city_merida', 3]], // 苏维汇：波尔图、布拉干萨、科英布拉、里斯本、梅里达
     yibiluliya: [['city_dibilisi', 3], ['city_akhaltsikhe', 2]], // 伊比利亚：第比利斯、阿哈尔齐赫
-    yicha: [['city_chichenitza', 3]], // 伊察：奇琴伊察
+    yicha: [['city_chichenitza', 3], ['city_uxmal', 2]], // 伊察：奇琴伊察、乌斯马尔
     mengjiala: [['city_gaodacheng', 3], ['city_jidagang', 2]], // 孟加拉：高达城、吉大港
     yili: [['city_peiliang', 2], ['city_antiwali', 3], ['city_ragusa', 2]], // 伊利里亚：佩利昂、安提瓦里、拉古萨
     daqiya: [['city_huneiduolala', 3]], // 达契亚：胡内多阿拉
-    qiajia: [['city_zilakata', 3], ['city_kamanniya', 1], ['city_bam_citadel', 2]], // 卡扎尔：兹拉卡塔、卡曼尼亚、巴姆
+    qiajia: [['city_zilakata', 3], ['city_kamanniya', 1], ['city_bam_citadel', 2], ['city_leiyi', 3]], // 卡扎尔：兹拉卡塔、卡曼尼亚、巴姆、雷伊
     arevaci: [['city_numantia', 3], ['city_ocilis', 1], ['city_certima', 1]], // 阿雷瓦西：努曼提亚、奥基利斯、克尔蒂马
     belli: [['city_contrebia', 3], ['city_certima', 2]], // 贝利部族：孔特雷比亚、克尔蒂马
     epirus_despotate: [['city_anbulajiya', 3], ['city_kefalonia', 2], ['city_kefu', 1]], // 伊庇鲁斯专制国：安布拉基亚、凯法利尼亚、科孚
@@ -247,7 +264,7 @@ export const MELEE_FACTION_SEATS: Readonly<Record<string, ReadonlyArray<readonly
     lombard_league: [['city_tortona', 2], ['city_milan', 3], ['city_brescia', 2]], // 伦巴第联盟：托尔托纳、米兰、布里克西亚
     cilicia_armenia: [['city_waka', 3], ['city_adana', 2]], // 奇里乞亚亚美尼亚：瓦卡、阿达纳
     armenia_arsacid: [['city_ailiwen', 3], ['city_rhandeia', 2], ['city_taron', 2]], // 阿萨息斯亚美尼亚：埃里温、兰德亚、塔龙
-    armenia_artaxiad: [['city_tigranocerta', 3], ['city_ailiwen', 2]], // 亚美尼亚王国：提格拉诺塞塔、埃里温
+    armenia_artaxiad: [['city_tigranocerta', 3], ['city_ailiwen', 3]], // 亚美尼亚王国：提格拉诺塞塔、埃里温
     syunik_bek: [['city_nakhchivan', 2], ['city_ailiwen', 1]], // 休尼克：纳希切万、埃里温
     northumbria: [['city_york', 2], ['city_carlisle', 2], ['city_aidingbao', 2]], // 诺森布里亚：约克、卡莱尔、爱丁堡
     subroman_britain: [['city_geluosite', 2], ['city_kanafeng', 2], ['city_plymouth', 2]], // 布立吞：格洛斯特、卡那封、普利茅斯
@@ -257,8 +274,8 @@ export const MELEE_FACTION_SEATS: Readonly<Record<string, ReadonlyArray<readonly
     taluma: [['city_batavia', 3], ['city_wandan', 2]], // 塔鲁玛迦拉：巴达维亚、万丹
     bafaliya: [['city_leigensibao', 3], ['city_passau', 1]], // 巴伐利亚：雷根斯堡、帕绍
     ruishi: [['city_basaier', 3], ['city_lausanne', 2], ['city_hericourt', 2], ['city_geneva', 1]], // 瑞士：巴塞尔、洛桑、埃里库尔、日内瓦
-    luosi: [['city_ladoga', 3], ['city_nuofugeerdede', 3], ['city_jifu', 3]], // 罗斯：拉多加、诺夫哥罗德、基辅
-    eluosi_diguo: [['city_mosike', 3], ['city_shengpidebao', 3]], // 俄罗斯：莫斯科、圣彼得堡
+    luosi: [['city_nuofugeerdede', 3], ['city_jifu', 3], ['city_ladoga', 2]], // 罗斯：诺夫哥罗德、基辅、拉多加
+    eluosi_diguo: [['city_shengpidebao', 3], ['city_mosike', 3]], // 俄罗斯：圣彼得堡、莫斯科
     daniebo: [['city_simolengsike', 3], ['city_weijiebusike', 2]], // 斯摩棱斯克：斯摩棱斯克、维捷布斯克
     litaowan: [['city_weierniwusi', 3], ['city_kawunas', 2], ['city_geluodenuo', 2]], // 立陶宛：维尔纽斯、卡乌纳斯、格罗德诺
     qiernigeweifu_gongguo: [['city_qiernigeweifu', 3], ['city_jifu', 2], ['city_peilieyasilafu', 1]], // 切尔尼戈夫：切尔尼戈夫、基辅、佩列斯拉夫
@@ -270,25 +287,25 @@ export const MELEE_FACTION_SEATS: Readonly<Record<string, ReadonlyArray<readonly
     baojiaer: [['city_bolghar', 3]], // 伏尔加保加利亚：保加尔
     bosi_puluosi: [['city_pantika', 3]], // 博斯普鲁斯：潘提卡彭
     kelimiya: [['city_genoa', 3]], // 热那亚共和国：热那亚
-    bolan: [['city_poznan', 3], ['city_kelakefu', 3], ['city_huasha', 3]], // 波兰：波兹南、克拉科夫、华沙
+    bolan: [['city_kelakefu', 3], ['city_poznan', 3], ['city_liweifu', 2]], // 波兰：克拉科夫、波兹南、利沃夫
     baojian_qishi: [['city_liga', 3]], // 宝剑骑士团：里加
     teweier_gongguo: [['city_teweier', 3], ['city_fulajimier', 2], ['city_mosike', 1]], // 特维尔：特维尔、弗拉基米尔、莫斯科
     suzidaer: [['city_fulajimier', 3], ['city_xianuofugeerdede', 2]], // 苏兹达尔：弗拉基米尔、下诺城
     gesake: [['city_zhapoluore', 3], ['city_cherkasy', 3], ['city_weishen', 2], ['city_saerkeer', 1]], // 哥萨克：塞契、切尔卡瑟、维申斯卡亚、萨尔克尔
     moerdaweiya: [['city_suceava', 3], ['city_yaxi', 3], ['city_khotyn', 2]], // 摩尔达维亚：苏恰瓦、雅西、霍京
     walajiyia: [['city_agesi', 3], ['city_teergewishite', 3], ['city_bucharest', 3]], // 瓦拉几亚：库尔泰亚、特尔戈维、布加勒斯特
-    tiaodun_qishi: [['city_kenisibao', 3], ['city_gdansk', 2], ['city_lidzbark', 2], ['city_ake', 3]], // 条顿骑士团：柯尼斯堡、格但斯克、利兹巴克、阿卡
+    tiaodun_qishi: [['city_kenisibao', 3], ['city_gdansk', 2], ['city_lidzbark', 2], ['city_ake', 1]], // 条顿骑士团：柯尼斯堡、格但斯克、利兹巴克、阿卡
     seljuq: [['city_zhande', 3], ['city_nishabuer', 3], ['city_leiyi', 3], ['city_yisifahan', 3], ['city_merv', 3]], // 塞尔柱帝国：毡的、尼沙布尔、雷伊、伊斯法罕、木鹿
     xierhe: [['city_yangjigan', 3]], // 乌古斯叶护国：养吉干
     peilieya_gongguo: [['city_peilieyasilafu', 3], ['city_jifu', 2], ['city_cherkasy', 1]], // 佩列亚斯拉夫：佩列斯拉夫、基辅、切尔卡瑟
     qin: [['city_tianshui', 3], ['city_longzhou', 3], ['city_qishan', 3], ['city_weinan', 2], ['city_changan', 3]], // 秦国：天水、汧源、岐山、渭南、长安
     han_d: [['city_huling', 3], ['city_hanzhong', 3], ['city_changan', 3], ['city_zaoyang', 3], ['city_luoyang', 3]], // 刘汉：胡陵、南郑、长安、枣阳、洛阳
     gaoqi_d: [['city_jingzhou2', 3], ['city_taiyuan', 3], ['city_anyang', 3]], // 高齐：蓨城、晋阳、安阳
-    song: [['city_bianliang', 3], ['city_shangqiu', 3], ['city_hangzhou', 3], ['city_luoyang', 2]], // 赵宋：开封、商丘、杭州、洛阳
+    song: [['city_bianliang', 3], ['city_shangqiu', 3], ['city_luoyang', 2]], // 北宋：开封、商丘、洛阳
     yong_zhanghan: [['city_fengtian', 2], ['city_changan', 2], ['city_dasanguan', 2], ['city_wuguan', 1], ['city_tanggu', 1]], // 雍国：奉天、长安、大散关、武关、傥谷
     tang: [['city_taiyuan', 3], ['city_changan', 3], ['city_luoyang', 3], ['city_lingzhou', 2]], // 李唐：晋阳、长安、洛阳、回乐
-    yangwu: [['city_hefei', 3], ['city_yangzhou', 2], ['city_jingkou', 2]], // 杨吴：合肥、广陵、濡须口
-    gengshi: [['city_dangyang', 3], ['city_jingling', 2], ['city_nanyang', 3], ['city_changan', 2]], // 绿林军：当阳、竟陵、宛城、长安
+    yangwu: [['city_hefei', 3], ['city_yangzhou', 3], ['city_jingkou', 2]], // 杨吴：合肥、广陵、濡须口
+    gengshi: [['city_dangyang', 3], ['city_jingling', 2], ['city_nanyang', 3], ['city_changan', 3]], // 绿林军：当阳、竟陵、宛城、长安
     dixiang: [['city_xinye', 3], ['city_changan', 3]], // 新莽：新野、长安
     da_qin: [['city_changan', 3], ['city_fengtian', 3]], // 大秦：长安、奉天
     sui: [['city_suizhou', 3], ['city_changan', 3], ['city_luoyang', 3], ['city_yangzhou', 2]], // 杨隋：随州、长安、洛阳、广陵
@@ -304,13 +321,13 @@ export const MELEE_FACTION_SEATS: Readonly<Record<string, ReadonlyArray<readonly
     shunde: [['city_hongzhou', 3], ['city_chaisang', 2], ['city_raozhou', 1]], // 宁王军：豫章、柴桑、鄱阳
     longwu: [['city_nanjing', 3], ['city_fuzhou', 3], ['city_zhaoqing', 3], ['city_kuaiji', 3]], // 南明：金陵、冶城、肇庆、会稽
     fushi: [['city_longcheng', 3], ['city_zhaoge', 3], ['city_changan', 3]], // 苻秦：陇城、朝歌、长安
-    da_yan: [['city_fanyang', 3], ['city_beijing', 3], ['city_luoyang', 3], ['city_anyang', 2]], // 大燕：范阳、北京、洛阳、安阳
-    hou_qin: [['city_binzhou2', 3], ['city_weirong', 1], ['city_tianshui', 2], ['city_anding', 3], ['city_changan', 2], ['city_xiaoguan', 2]], // 姚秦：新平、威戎、天水、安定、长安、萧关
+    da_yan: [['city_fanyang', 3], ['city_beijing', 3], ['city_luoyang', 3], ['city_anyang', 3]], // 大燕：范阳、北京、洛阳、安阳
+    hou_qin: [['city_binzhou2', 3], ['city_weirong', 1], ['city_tianshui', 2], ['city_anding', 3], ['city_changan', 3], ['city_xiaoguan', 2]], // 姚秦：新平、威戎、天水、安定、长安、萧关
     caowei: [['city_qiaojun', 3], ['city_xuchang', 3], ['city_anyang', 3], ['city_luoyang', 3]], // 曹魏：谯县、许昌、安阳、洛阳
     wuzhou_d: [['city_daling', 3], ['city_luoyang', 3]], // 武周：大陵、洛阳
     zhou: [['city_binzhou2', 3], ['city_qishan', 3], ['city_changan', 3], ['city_luoyang', 3]], // 姬周：新平、岐山、长安、洛阳
     tuoba: [['city_shengle', 3], ['city_datong', 3], ['city_luoyang', 3]], // 拓跋魏：盛乐、大同、洛阳
-    hou_zhou: [['city_puyang', 3], ['city_daming', 3], ['city_bianliang', 2]], // 郭周：濮阳、大名、开封
+    hou_zhou: [['city_puyang', 3], ['city_daming', 3], ['city_bianliang', 3]], // 郭周：濮阳、大名、开封
     jianwen: [['city_nanjing', 3], ['city_licheng', 3]], // 建文：金陵、历下
     yang_bozhou: [['city_hailongtun', 3], ['city_piandaoshui', 2], ['city_qielancheng', 1]], // 播州杨氏：海龙屯、偏刀水、且兰
     wumeng: [['city_weixian2', 3], ['city_luoxiong', 2], ['city_shengjingguan', 1], ['city_shimenguan', 1]], // 越州蛮：曲靖、罗雄、胜境关、石门关
@@ -329,7 +346,7 @@ export const MELEE_FACTION_SEATS: Readonly<Record<string, ReadonlyArray<readonly
     daxi_ming: [['city_chengdu', 3], ['city_guozhou', 3], ['city_chongqing', 1], ['city_mianyang', 1], ['city_diaoyucheng', 1]], // 大西：成都、南充、重庆、涪城、钓鱼城
     pagan: [['city_pagan', 3], ['city_ava', 2], ['city_srikshetra', 2], ['city_bago', 2]], // 蒲甘：蒲甘、因瓦、室利差罗、勃固
     qiuci: [['city_yiluolucheng', 3], ['city_taqian', 3], ['city_luntai', 2], ['city_bohuancheng', 2]], // 龟兹：伊逻卢、它乾城、轮台、拨换城
-    tubo: [['city_pibo', 3], ['city_luoxie', 3]], // 吐蕃：匹播、逻些
+    tubo: [['city_luoxie', 3], ['city_pibo', 3]], // 吐蕃：逻些、匹播
     ganden: [['city_luoxie', 3], ['city_jiangzi', 2]], // 甘丹颇章：逻些、江孜
     menggu_d: [['city_sangguer', 3], ['city_qudiaoalan', 3], ['city_karakorum', 3]], // 蒙古：温都尔汗、曲雕阿兰、哈拉和林
     bohai: [['city_aodongcheng', 3], ['city_ningan', 2]], // 渤海：敖东城、龙泉府
@@ -354,7 +371,7 @@ export const MELEE_FACTION_SEATS: Readonly<Record<string, ReadonlyArray<readonly
     bulidi: [['city_damasikusi', 3], ['city_baalbek', 2]], // 布里迪：大马士革、巴勒贝克
     bahemani: [['city_bidar', 3], ['city_golconda', 2], ['city_bijiabuer', 2], ['city_guoa', 2]], // 巴赫曼尼：比达尔、戈尔康达、比贾布尔、果阿
     ansxi: [['city_nisa', 3], ['city_damugan', 3], ['city_hamadan', 3], ['city_bageda', 3]], // 安息帝国：尼萨、达姆甘、哈马丹、巴格达
-    chenla: [['city_sanpu', 2], ['city_angkor', 3]], // 真腊：三菩、吴哥
+    chenla: [['city_sanpu', 3], ['city_angkor', 1]], // 真腊：三菩、吴哥
     date_d: [['city_xiantai', 3], ['city_tsuruga', 2], ['city_yanaginogosho', 1]], // 伊达家：青叶馆、鹤之城、柳之御所
     chosokabe: [['city_okafu', 3], ['city_songshan', 2]], // 土佐：冈丰城、松山
     otomo_d: [['city_funei', 3]], // 大友家：府内
@@ -369,7 +386,7 @@ export const MELEE_FACTION_SEATS: Readonly<Record<string, ReadonlyArray<readonly
     omura: [['city_nagasaki', 3]], // 大村：长崎
     joseon: [['city_hamhung', 3], ['city_kaesong', 3], ['city_hanseong', 3]], // 朝鲜：咸兴、开城、汉城
     gaogouli: [['city_tongjiajiang', 3], ['city_guoneicheng', 3], ['city_pyongyang', 3]], // 高句丽：浑江、国内城、平壤
-    baiji: [['city_hanseong', 3], ['city_sabi', 2]], // 百济：汉城、泗沘
+    baiji: [['city_hanseong', 3], ['city_sabi', 3]], // 百济：汉城、泗沘
     danluo: [['city_xingzhuting', 3]], // 耽罗：星主厅
     gaya: [['city_gimhae', 3], ['city_jinju', 2]], // 伽倻：金海、晋州
     ewenki: [['city_nibuchu', 3], ['city_shilekahe', 2]], // 鄂温克：尼布楚、石勒喀堡
@@ -399,7 +416,7 @@ export const MELEE_FACTION_SEATS: Readonly<Record<string, ReadonlyArray<readonly
     geluolu: [['city_almaliq', 2], ['city_beiluocheng', 1], ['city_tacheng', 1]], // 葛逻禄：弓月城、孛罗营、塔城
     tumed: [['city_guihua', 3], ['city_shengle', 2], ['city_jingzhou', 1]], // 土默特：归化城、盛乐、净州塞
     xiongnu: [['city_toumancheng', 3], ['city_karakorum', 2]], // 匈奴：头曼城、哈拉和林
-    xushouhui: [['city_qichun', 3], ['city_fankou', 2]], // 陈汉：蕲春、樊口
+    xushouhui: [['city_qichun', 3], ['city_fankou', 2], ['city_chaisang', 3], ['city_wuchang', 3]], // 陈汉：蕲春、樊口、柴桑、武昌
     han_xin: [['city_canhe', 3], ['city_datong', 1]], // 西汉韩国：参合、大同
     murong: [['city_jicheng', 3], ['city_chaoyang', 3], ['city_anyang', 3], ['city_zhongshan', 3]], // 慕容燕：棘城、朝阳、安阳、中山
     wuhuan: [['city_chaoyang', 3], ['city_youbeiping', 2], ['city_ningyuan', 1]], // 乌桓：朝阳、右北平、宁远城
@@ -441,14 +458,14 @@ export const MELEE_FACTION_SEATS: Readonly<Record<string, ReadonlyArray<readonly
     yarkand: [['city_yinai', 3], ['city_shache', 3], ['city_shule', 2], ['city_yiluolucheng', 2], ['city_gaochangcheng', 2]], // 叶尔羌：英吉沙尔、渠莎、盘橐、伊逻卢、高昌
     gaochang: [['city_gaochangcheng', 3], ['city_chiting', 2], ['city_liugu', 2]], // 麴氏高昌：高昌、赤亭关、柳谷
     yuchi: [['city_yutian2', 3]], // 于阗：于阗
-    kala: [['city_talas', 3], ['city_suiye', 3], ['city_shule', 2], ['city_aoshen', 2]], // 喀喇汗国：怛罗斯、碎叶、盘橐、奥什
+    kala: [['city_talas', 3], ['city_suiye', 3], ['city_shule', 3], ['city_aoshen', 2]], // 喀喇汗国：怛罗斯、碎叶、盘橐、奥什
     an: [['city_zhande', 2], ['city_samaerhan', 2], ['city_bukhara', 2]], // 乌兹别克：毡的、撒马尔罕、布哈拉
     saman: [['city_bukhara', 3], ['city_samaerhan', 3], ['city_amucheng', 1]], // 萨曼：布哈拉、撒马尔罕、阿母城
     wusun: [['city_chigucheng', 3], ['city_almaliq', 2], ['city_yili', 2], ['city_suiye', 1]], // 乌孙：赤谷城、弓月城、固尔札、碎叶
     tujishi: [['city_suiye', 3], ['city_talas', 3]], // 突骑施：碎叶、怛罗斯
     jiazini: [['city_jiaseni', 3], ['city_laheer', 3]], // 伽色尼：哥疾宁、拉合尔
     guzigan: [['city_fariyab', 3], ['city_taliqan', 2], ['city_malulude', 1]], // 古兹甘：法里亚布、塔里干、马尔夫鲁德
-    danmai: [['city_jelling', 3], ['city_ribe', 2], ['city_hedeby', 2], ['city_gebenhagen', 3]], // 丹麦：耶灵、里伯、海瑟比、哥本哈根
+    danmai: [['city_gebenhagen', 3], ['city_ribe', 2], ['city_jelling', 2]], // 丹麦：哥本哈根、里伯、耶灵
     ruidian_si: [['city_wupusala', 3], ['city_sidedegelmo', 3]], // 瑞典：乌普萨拉、斯德哥尔摩
     xibanya: [['city_toledo', 3], ['city_madeli', 3], ['city_seville', 2]], // 西班牙：托莱多、马德里、塞维利亚
     teluoyi: [['city_teluoyi', 3], ['city_gelanikusi', 1], ['city_yanghe', 1]], // 特洛伊：特洛伊、格拉尼库斯、羊河
@@ -500,7 +517,7 @@ export const MELEE_FACTION_SEATS: Readonly<Record<string, ReadonlyArray<readonly
     suke: [['city_shuanghe', 3], ['city_thaton', 2], ['city_ayutthaya', 1]], // 素可泰：素可泰、直通、阿瑜陀耶
     luchuan: [['city_mengmao', 3]], // 麓川：勐卯
     cuanshi: [['city_weixian2', 3], ['city_tuodongcheng', 2]], // 爨族：曲靖、滇池
-    champa: [['city_myson', 3], ['city_xianglin', 3], ['city_dupan', 3]], // 占婆：美山、象林、阇槃
+    champa: [['city_dupan', 3], ['city_myson', 3], ['city_xianglin', 2]], // 占婆：阇槃、美山、象林
     ketagalan: [['city_mengjia', 3]], // 凯达格兰：艋舺
     ryukyu: [['city_shuri', 3]], // 琉球：首里
     dengmaoqi: [['city_shaxian', 3], ['city_yanping', 2], ['city_jianning', 2], ['city_tingzhou', 1]], // 铲平军：沙戍堡、延平、建宁、黄连
@@ -518,7 +535,7 @@ export const MELEE_FACTION_SEATS: Readonly<Record<string, ReadonlyArray<readonly
     luoyue: [['city_huashan', 3], ['city_shenglong', 3], ['city_zhennanguan', 1]], // 骆越：花山、昇龙、镇南关
     dacheng: [['city_tanzhong', 2], ['city_zhaoqing', 2], ['city_yongan', 1]], // 大成：潭中、肇庆、永安
     dayue: [['city_hoalu', 3], ['city_shenglong', 3], ['city_yuntun', 2], ['city_qinzhan', 2]], // 大越：华闾、昇龙、云屯、芹站
-    shierShijun: [['city_hoalu', 3]], // 十二使君：华闾
+    shierShijun: [['city_hoalu', 1]], // 十二使君：华闾
     liren: [['city_gaoliang', 3], ['city_yazhou', 2]], // 俚族：高凉、珠崖
     yelang: [['city_puding', 3]], // 夜郎：普定
     ba: [['city_chongqing', 3], ['city_fuling', 3], ['city_dangqu', 2], ['city_guozhou', 2], ['city_yiling', 1], ['city_diaoyucheng', 2]], // 巴国：重庆、涪陵、宕渠、南充、夷陵、钓鱼城
@@ -527,7 +544,7 @@ export const MELEE_FACTION_SEATS: Readonly<Record<string, ReadonlyArray<readonly
     dashun: [['city_shangluo', 3], ['city_xiangyang', 3], ['city_changan', 3]], // 大顺：商邑、襄阳、长安
     guiyi: [['city_dunhuang', 3], ['city_jinchangcheng', 2], ['city_yumenguan', 2], ['city_xingxingxia', 1], ['city_chijin', 1]], // 归义军：敦煌、晋昌、玉门关、五峰燧、赤金堡
     helian: [['city_tongwancheng', 3], ['city_jingbianbao', 2]], // 胡夏：统万城、靖边堡
-    juqu_d: [['city_biaoshi', 3], ['city_chijin', 1], ['city_jianshuijinguan', 1]], // 北凉：表氏、赤金堡、肩水金关
+    juqu_d: [['city_biaoshi', 3], ['city_chijin', 1], ['city_jianshuijinguan', 1], ['city_zhangye', 3], ['city_wuwei', 3]], // 北凉：表氏、赤金堡、肩水金关、张掖、姑臧
     tianxiong: [['city_daming', 3], ['city_anyang', 2], ['city_liaocheng', 2], ['city_puyang', 2], ['city_linqing', 2]], // 魏博：大名、安阳、聊城、濮阳、临清
     ranwei_d: [['city_anyang', 3], ['city_puyang', 2], ['city_daming', 2], ['city_liyang', 1], ['city_linqing', 2], ['city_liaozhou', 1], ['city_tongdi', 1], ['city_yuxian_sx', 1], ['city_duanshi', 1]], // 冉魏：安阳、濮阳、大名、巨鹿、临清、辽州、铜鞮、盂县、端氏
     jin: [['city_quwo', 3]], // 晋国：曲沃
@@ -619,8 +636,8 @@ export const MELEE_FACTION_SEATS: Readonly<Record<string, ReadonlyArray<readonly
     yalan: [['city_damasikusi', 3], ['city_resaina', 3]], // 亚兰：大马士革、雷萨伊纳
     xibolai: [['city_qaqun', 3], ['city_yelusaleng', 3]], // 以色列：卡昆、耶路撒冷
     yelusalengwg: [['city_yelusaleng', 3], ['city_tuile', 3], ['city_ake', 3]], // 耶路撒冷王国：耶路撒冷、推罗、阿卡
-    shengdian_qishi: [['city_kolossi', 3], ['city_yelusaleng', 1], ['city_ake', 3], ['city_jiasa', 2]], // 圣殿骑士团：科洛西、耶路撒冷、阿卡、加沙
-    maerta_qishi: [['city_malta', 3]], // 圣约翰：马耳他
+    shengdian_qishi: [['city_kolossi', 3], ['city_yelusaleng', 1], ['city_ake', 1], ['city_jiasa', 2]], // 圣殿骑士团：科洛西、耶路撒冷、阿卡、加沙
+    maerta_qishi: [['city_rhodes', 3], ['city_ake', 2], ['city_halikanasu', 2]], // 圣约翰：罗得城、阿卡、哈利卡纳苏斯
     aiji: [['city_wasaite', 2], ['city_mansoura', 3], ['city_mengfeisi', 3], ['city_peiluximu', 2]], // 埃及：瓦塞特、曼苏拉、孟菲斯、佩鲁西姆
     tuolemi: [['city_mengfeisi', 3], ['city_yalishanda', 3]], // 托勒密：孟菲斯、亚历山大
     mari_ancient: [['city_rahba', 3], ['city_anate', 2]], // 马里王国：拉赫巴、阿纳特
@@ -667,7 +684,7 @@ export const MELEE_FACTION_SEATS: Readonly<Record<string, ReadonlyArray<readonly
     salai: [['city_salaichuke', 3], ['city_yidier', 2], ['city_uralsk', 2], ['city_salai', 2]], // 诺盖汗国：萨莱楚克、伊蒂尔、乌拉尔斯克、萨莱
     aztec: [['city_tenochtitlan', 3], ['city_veracruz', 2], ['city_acapulco', 2]], // 阿兹特克：特诺奇提特兰、韦拉克鲁斯、阿卡普尔科
     inca: [['city_cusco', 3], ['city_quito', 3], ['city_tumebamba', 3]], // 印加：库斯科、基多、托梅班巴
-    maya: [['city_tikal', 3], ['city_palenque', 3], ['city_copan', 3]], // 玛雅：蒂卡尔、帕伦克、科潘
+    maya: [['city_palenque', 3], ['city_copan', 3]], // 玛雅：帕伦克、科潘
     mapuche: [['city_tucapel', 3], ['city_kelipuli', 2]], // 马普切：图卡佩尔、科利普利
     muisca: [['city_bacata', 3], ['city_hongsa', 3]], // 穆伊斯卡：巴卡塔、洪萨
     tupi: [['city_guanabara', 3], ['city_kabufoliwu', 2], ['city_angra_dos_reis', 2], ['city_ubatuba', 2], ['city_saopaulo', 2], ['city_salvador', 2]], // 图皮：瓜纳巴拉、卡布弗里乌、安格拉杜斯雷斯、乌巴图巴、圣保罗、萨尔瓦多
@@ -694,7 +711,7 @@ export const MELEE_FACTION_SEATS: Readonly<Record<string, ReadonlyArray<readonly
     adile: [['city_bijiabuer', 3], ['city_guoa', 2], ['city_bidar', 2], ['city_jinqi', 2]], // 比贾普尔：比贾布尔、果阿、比达尔、金奇
     yilisi: [['city_aolinpiya', 3], ['city_zakynthos', 1]], // 埃利斯：奥林匹亚、扎金索斯
     nuowei: [['city_boergong', 2], ['city_beiergen', 2], ['city_oslo', 3]], // 挪威：博尔贡、卑尔根、奥斯陆
-    keernuwaye: [['city_kanpeier', 3], ['city_carhaix', 1], ['city_rennes', 1]], // 康沃尔：坎佩尔、卡赖、雷恩
+    keernuwaye: [['city_kanpeier', 1], ['city_carhaix', 1], ['city_rennes', 1]], // 康沃尔：坎佩尔、卡赖、雷恩
     wuer: [['city_wuer', 3], ['city_wuluke', 3], ['city_susa', 2], ['city_babilun', 2], ['city_wasit', 1]], // 新苏美尔帝国：乌尔城、乌鲁克、苏萨、巴比伦、瓦西特
     yilaka: [['city_suojiamosuo', 3]], // 伊拉卡：索加莫索
     gualani: [['city_yiguasu', 3], ['city_buenosaires', 1]], // 瓜拉尼：伊瓜苏、布宜诺斯艾利斯
@@ -723,10 +740,10 @@ export const MELEE_FACTION_SEATS: Readonly<Record<string, ReadonlyArray<readonly
     kosala: [['city_sheweicheng', 3], ['city_ayuta', 3], ['city_walanaxi', 2]], // 拘萨罗：舍卫城、阿逾陀、瓦拉纳西
     kalinga: [['city_danta', 3], ['city_puli', 2]], // 羯陵伽：丹塔普拉、普里
     anga: [['city_zhanbo', 3]], // 鸯伽：瞻波
-    shunga: [['city_sangqi', 3], ['city_ayuta', 2], ['city_huashicheng', 2]], // 巽伽：桑奇、阿逾陀、华氏城
+    shunga: [['city_sangqi', 3], ['city_ayuta', 2], ['city_huashicheng', 3]], // 巽伽：桑奇、阿逾陀、华氏城
     sumo: [['city_danmoledi', 3], ['city_kolkata', 1]], // 苏摩国：耽摩栗底、加尔各答
     antigonid: [['city_kailaina', 3], ['city_salonica', 3], ['city_antiejiya', 2], ['city_corinth', 2]], // 安提柯：凯莱奈、佩拉、安提俄基亚、科林斯
-    hou_jin: [['city_taiyuan', 3], ['city_luoyang', 2], ['city_bianliang', 3], ['city_yanmenguan', 2], ['city_zhangguojuncheng', 2]], // 沙陀晋：晋阳、洛阳、开封、雁门关、彰国军城
+    hou_jin: [['city_taiyuan', 3], ['city_luoyang', 3], ['city_bianliang', 3], ['city_yanmenguan', 2], ['city_zhangguojuncheng', 2]], // 沙陀晋：晋阳、洛阳、开封、雁门关、彰国军城
     han_zhao: [['city_lishi', 3], ['city_linfen', 3], ['city_changan', 3]], // 汉赵：离石、临汾、长安
     dongjin: [['city_langya', 3], ['city_nanjing', 3], ['city_ying', 2]], // 东晋：琅琊、金陵、江陵
     yiqu: [['city_xingqing', 3], ['city_weirong', 1], ['city_fangqu', 3], ['city_xiaoguan', 1]], // 义渠：合水、威戎、方渠、萧关
@@ -740,13 +757,13 @@ export const MELEE_FACTION_SEATS: Readonly<Record<string, ReadonlyArray<readonly
     machu: [['city_changsha', 3], ['city_guyanguan', 2]], // 马楚：长沙、古严关
     nanhan: [['city_panyu', 3], ['city_cangwu', 3], ['city_huangxiguan', 1]], // 南汉：番禺、苍梧、湟溪关
     fangguozhen: [['city_taizhou_zj', 3], ['city_qingyuan_zj', 2]], // 浙东：临海、宁波
-    liang_shuofang: [['city_xiangyin', 3], ['city_baling', 3], ['city_ying', 2]], // 江陵梁：湘阴、巴陵、江陵
+    liang_shuofang: [['city_xiangyin', 3], ['city_baling', 3], ['city_ying', 3]], // 江陵梁：湘阴、巴陵、江陵
     liangshidu: [['city_tongwancheng', 3], ['city_changze', 2], ['city_jingbianbao', 2]], // 朔方梁：统万城、长泽、靖边堡
     qianliang: [['city_wuwei', 3]], // 前凉：姑臧
     liangzhou: [['city_lanzhou', 3], ['city_lintao', 2], ['city_lingju', 2]], // 凉州军：皋兰、狄道、令居
     dangchang_guo: [['city_diezhou', 3]], // 宕昌：迭部
     sanada: [['city_ueda', 3], ['city_osaka', 2]], // 真田家：上田城、大阪
-    tokugawa: [['city_hamamatsu', 3], ['city_edo', 2]], // 德川家：浜松城、江户城
+    tokugawa: [['city_hamamatsu', 3], ['city_edo', 3]], // 德川家：浜松城、江户城
     amago: [['city_izumo', 3], ['city_himeji', 1], ['city_guizhicheng', 1]], // 尼子：月山富田、姬路城、备中高松城
     shimazu: [['city_satsuma', 3]], // 岛津家：鹿儿岛城
     mori: [['city_yoshida', 3]], // 毛利家：吉田郡山
@@ -773,7 +790,7 @@ export const MELEE_FACTION_SEATS: Readonly<Record<string, ReadonlyArray<readonly
     kalbids: [['city_palermo', 3], ['city_lilybaeum', 2], ['city_malta', 2]], // 卡尔比德：巴勒莫、利利拜乌姆、马耳他
     achaea: [['city_patras', 3], ['city_corinth', 2]], // 亚该亚同盟：帕特雷、科林斯
     aitolia: [['city_patras', 1], ['city_deerfei', 2], ['city_kefalonia', 2], ['city_apollonia_illyria', 1]], // 埃托利亚同盟：帕特雷、德尔斐、凯法利尼亚、阿波罗尼亚
-    akechi: [['city_kitanosho', 3], ['city_kyoto', 2]], // 明智家：北之庄城、京都
+    akechi: [['city_kitanosho', 1], ['city_kyoto', 2]], // 明智家：北之庄城、京都
     alans: [['city_madjar', 3]], // 阿兰部：马贾尔
     antioch_principality: [['city_antiejiya', 3], ['city_latajiya', 2], ['city_apamea', 2], ['city_magarsos', 2]], // 安条克公国：安提俄基亚、拉塔基亚、阿帕梅亚、马加尔索斯
     antonians: [['city_perusia', 2], ['city_yalishanda', 1]], // 安东尼军团：佩鲁西亚、亚历山大
@@ -911,6 +928,8 @@ export const MELEE_FACTION_SEATS: Readonly<Record<string, ReadonlyArray<readonly
     dai_chenyu: [['city_daixian', 3], ['city_eyu', 2]], // 西楚代国：灵仙、阏与
     dali_rong: [['city_shayuan', 3]], // 大荔戎：同州
     dengfeng_jun: [['city_xinye', 3], ['city_nanyang', 1]], // 淯阳军：新野、宛城
+    zhi_shi: [['city_yuxian_sx', 3], ['city_hedong', 1]], // 智氏：盂县、安邑
+    dongxian_jun: [['city_tancheng', 3], ['city_ju', 1]], // 东海军：郯城、莒城
     fan_shi: [['city_linqiu', 3], ['city_zhaoge', 3]], // 范氏：廪丘、朝歌
     hulan_jun: [['city_guiyang', 3], ['city_qujiang', 1], ['city_yangshanguan', 1]], // 桂阳义军：桂阳、韶关、阳山关
     gumo: [['city_bohuancheng', 3]], // 姑墨：拨换城
@@ -933,4 +952,46 @@ export const MELEE_FACTION_SEATS: Readonly<Record<string, ReadonlyArray<readonly
     zhao_liusui: [['city_handan', 3], ['city_zhending', 2], ['city_jingxingguan', 2], ['city_fangzi', 2]], // 西汉赵国：邯郸、真定、井陉关、房子
     zhenggong_jun: [['city_mianzhuguan', 3], ['city_zizhou_d', 2]], // 广汉山君义军：鹿头关、梓州
     zhonghang_shi: [['city_zhaoge', 3], ['city_fangzi', 2], ['city_luze', 2], ['city_liaozhou', 2], ['city_linqing', 1]], // 中行氏：朝歌、房子、陆泽、辽州、临清
+    pisha: [['city_mazhatage', 3], ['city_yutian2', 3]], // 毗沙
+    linyi: [['city_xianglin', 3], ['city_myson', 2]], // 林邑
+    wuge: [['city_angkor', 3], ['city_sanpu', 2]], // 吴哥
+    mosike_gongguo: [['city_mosike', 3], ['city_kolomna', 2], ['city_xieerpuhuofu', 2]], // 莫斯科大公国
+    pulushi: [['city_kenisibao', 3], ['city_magedebao', 2], ['city_bolandengbao', 2]], // 普鲁士
+    nansong: [['city_hangzhou', 3], ['city_huaiyin', 2], ['city_xiangyang', 2]], // 南宋
+    putaoya_diguo: [['city_guoa', 3], ['city_salvador', 3], ['city_aomen', 2], ['city_mozambique', 2]], // 葡萄牙帝国
+    bobang: [['city_bali', 3], ['city_lansi', 2]], // 波旁
+    dabuliedian: [['city_lundun', 3], ['city_aidingbao', 2]], // 大不列颠
+    xishu_meizhou: [['city_lima', 3], ['city_havana', 3], ['city_tenochtitlan', 2], ['city_shengduomingge', 2], ['city_katachena', 2]], // 西属美洲
+    xishu_dongyin: [['city_cebu', 3], ['city_manila', 2]], // 西属东印度
+    helan_dongyin: [['city_batavia', 3], ['city_ambon', 2], ['city_cape_town', 2], ['city_tainan', 2]], // 荷兰东印度公司
+    helan_xiyin: [['city_newamsterdam', 3], ['city_elmina', 2], ['city_olinda', 1]], // 荷兰西印度公司
+    yingshu_yindu: [['city_kolkata', 3], ['city_mumbai', 3], ['city_madras', 3]], // 英属印度
+    yingshu_meizhou: [['city_jamestown', 3], ['city_portroyal', 2], ['city_bermuda', 2]], // 英属美洲
+    fashu_meizhou: [['city_quebec', 3], ['city_martinique', 2]], // 法属美洲
+    faguo_dongyin: [['city_mauritius', 3]], // 法国东印度公司
+    ruidian_diguo: [['city_sidedegelmo', 3], ['city_gothenburg', 3], ['city_liga', 2]], // 瑞典帝国
+    sakexun: [['city_hamburg', 3], ['city_bremen', 2]], // 撒克逊
+    jifu_luosi: [['city_jifu', 3], ['city_ladoga', 3], ['city_nuofugeerdede', 3]], // 基辅罗斯
+    danren: [['city_jelling', 3], ['city_hedeby', 3], ['city_ribe', 2]], // 丹人
+    danmai_nuowei: [['city_gebenhagen', 3], ['city_oslo', 3], ['city_beiergen', 2]], // 丹麦挪威
+    kartli_kakheti: [['city_dibilisi', 3]], // 卡特利卡赫季
+    bolan_gongguo: [['city_poznan', 3], ['city_lugidunum', 2]], // 波兰公国
+    bolan_litaowan: [['city_huasha', 3], ['city_liweifu', 2], ['city_kelakefu', 2]], // 波兰立陶宛
+    mazhaer_buluo: [['city_eger', 3], ['city_szekesfehervar', 3]], // 马扎尔
+    malta_qishi: [['city_malta', 3], ['city_deliboli', 1]], // 马耳他骑士团
+    kasidiliya_boguo: [['city_burgos', 3]], // 卡斯蒂利亚伯国
+    wagadu: [['city_kumubi', 3], ['city_jienei', 1]], // 瓦加杜：库姆比萨利赫、杰内城（传说丁加先居杰内）
+    yarlung: [['city_pibo', 3], ['city_nichi', 2]], // 雅砻
+    menggu_wushi: [['city_sangguer', 3], ['city_qudiaoalan', 2]], // 蒙兀室韦
+    saxony_electorate: [['city_magedebao', 3], ['city_lugidunum', 1]], // 萨克森选侯国
+    litaowan_buzu: [['city_kawunas', 3], ['city_weierniwusi', 3]], // 立陶宛部族
+    peiteng_yicha: [['city_tikal', 3]], // 佩滕伊察
+    tikal: [['city_tikal', 3]], // 蒂卡尔
+    gente: [['city_bruges', 3], ['city_bulusaier', 1]], // 根特共和国
+    zhanmusi_dang: [['city_yinfeineisi', 3]], // 詹姆斯党
+    boximiya_banglian: [['city_bulage', 3], ['city_cheb', 2], ['city_aoermuci', 2]], // 波西米亚邦联
+    dong_xiongyali: [['city_budapeisi', 3], ['city_lugoj', 3], ['city_saigede', 2]], // 东匈牙利王国
+    luomaniya: [['city_ravenna', 3], ['city_bologna', 2]], // 罗马涅公国
+    laqiweiwu: [['city_kawunas', 3], ['city_weierniwusi', 2]], // 拉齐维乌
+    sibolaituo: [['city_perusia', 3], ['city_ancona', 3]], // 斯波莱托公国
 };

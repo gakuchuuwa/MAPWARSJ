@@ -865,6 +865,8 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'bfe_siyaj_kak': 4,                      // 西亚赫卡克
     'bfe_spearthrower_owl': 4,               // 掷矛鸮
     'bfe_netimeras': 11,                     // 内蒂梅尔
+    'laqiweiwu_yanushi': 17,                     // 雅努什拉齐维乌
+    'sibolaituo_guido': 9,                     // 圭多三世
     'bfe_agallianos': 8,                     // 阿加利诺斯
     'bfe_krakus': 4,                         // 克拉库斯
     'bfe_dinga_cisse': 4,                    // 丁加西塞
@@ -1419,6 +1421,21 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'aztec_moctezuma_ii': 16,   // 蒙特祖玛二世 · aztec
     'kong_d_ranqiu': -5,   // 冉求 · kong_d
     'gengshi_liuyan': 1,   // 刘縯 · gengshi
+    'jiangqi_jiangziya': -11,   // 姜子牙 · jiangqi
+    'jiangqi_guanzhong': -7,   // 管仲 · jiangqi
+    'yue_fanli': -5,   // 范蠡 · yue
+    'han_d_zhangliang': -3,   // 张良 · han_d
+    'han_d_caocan': -3,   // 曹参 · han_d
+    'han_d_kouxun': 1,   // 寇恂 · han_d
+    'han_d_jiafu': 1,   // 贾复 · han_d
+    'sunwu_d_lukang': 3,   // 陆抗 · sunwu_d
+    'xijin_yanghu': 3,   // 羊祜 · xijin
+    'dongjin_taokan': 4,   // 陶侃 · dongjin
+    'liusong_wangzhene': 5,   // 王镇恶 · liusong
+    'nan_liang_wangsengbian': 6,   // 王僧辩 · nan_liang
+    'tang_lixiaogong': 7,   // 李孝恭 · tang
+    'tang_yuchijingde': 7,   // 尉迟敬德 · tang
+    'tang_zhangrenyuan': 8,   // 张仁愿 · tang
     'gen_lautaro':                       16,    // 劳塔罗 · mapuche · 马普切抗西班牙反殖民统帅（1553年图卡佩尔战役）
     'gen_arariboia':                     16,    // 阿拉里博亚 · tupi · 图皮南巴部落酋长（16世纪）
     'gen_tibirica':                      16,    // 蒂巴里萨 · 巴西图皮尼金酋长（16世纪）
@@ -1779,6 +1796,13 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'etruria_tolumnius': -5,
     'wuguobu_hunchang': 11,   // 浑敞
     'jienei_keyikongboluo': 13,   // 科伊孔博罗
+    'kaabu_dilamakan': 13,   // 蒂拉马坎
+    'songhai_sonni_ali': 15,   // 索尼·阿里
+    'kano_kanajeji': 14,   // 卡纳杰吉
+    'zazzau_amina': 16,   // 阿米娜
+    'bornu_aluma': 16,   // 伊德里斯·阿卢马
+    'ayier_agaba': 17,   // 阿加巴
+    'banbala_bidun': 18,   // 比顿·库利巴利
     'balti_alixieerhan': 17,   // 阿里谢尔汗
     'qingyuan_yijun_ounanxi': 13,   // 欧南喜
     'zhenghe_yijun_huanghua': 13,   // 黄华

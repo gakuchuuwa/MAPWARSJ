@@ -1,5 +1,9 @@
 /**
- * 乱斗多将军团打经典战：主将率史实兵力去打，其余待命；战损从全军扣；打输主将带余部接着征战，还有史实战役先打史实。
+ * 乱斗名将的史实战役：走真的起兵、收场代码，本局每位有史实战役的名将各打赢、打输一次。
+ *   · 只他一员带 2 万人去打，对面也 2 万；这 2 万人不从势力里抽，打完就散；
+ *   · 不论输赢都正式入伍，他从首都另点大军（配副将，最多五员），就在战场上集结；
+ *   · 打下的城归他的势力，没打赢就照战前还回去；每位名将只有最出名的一场，打过不再触发；
+ *   · 半路离队不拉回来；还没开打就离队，兵散城还；首都丢了，他在外的那支接着由他带；副将不单独开战。
  * 用法：npm test -- melee-classic
  */
 import assert from 'node:assert/strict';
@@ -9,107 +13,156 @@ const store = { getItem: () => null, setItem() {}, removeItem() {} };
 Object.assign(globalThis, { window: globalThis, Image: class {}, Audio: class { addEventListener() {} }, HTMLElement: class {}, localStorage: store, sessionStorage: store,
   document: { ...node(), createElement: node, createElementNS: node, documentElement: node(), body: node(), head: node(), getElementById: () => null }, addEventListener() {}, removeEventListener() {}, screen: {}, devicePixelRatio: 1, innerWidth: 1920, innerHeight: 1080,
   location: { search: '', hostname: '', href: 'http://x/', protocol: 'http:' }, requestAnimationFrame: () => 0, matchMedia: () => ({ matches: false, addEventListener() {} }) });
-const { corpsTroops, detachForClassic, hasStandbyCorps, rejoinCorps } = await import('../src/legion/MeleeCorps');
-const { LegionManager } = await import('../src/legion/LegionManager');
 const { PlayerQuestSystem } = await import('../src/player/PlayerQuestSystem');
-const { getNextClassicBattle } = await import('../src/data/GeneralFirstBattles');
+const { setGameModeProvider } = await import('../src/data/generalOnStage');
+const { idleMeleeGenerals, meleeSeatOf, setMeleeTimeSource, syncMeleeRandomOwners } = await import('../src/events/meleeRandomOwners');
+const { getPendingClassicBattle, clearCompletedFirstBattles } = await import('../src/data/GeneralFirstBattles');
+const { getGeneralRecordByGeneralId, getFactionIdOfGeneral } = await import('../src/data/FactionGenerals');
+const { CITIES_V2 } = await import('../src/data/cities_v2');
 
+setGameModeProvider(() => 'melee');
 const noop = (): void => {};
-const fake = (id: string, troops: number, generalId: string, staff: string[] = []): any => ({
-    id, troops, generalId, staffGeneralIds: staff, classicCorps: null,
-    isDestroyed: false, wasDisbanded: false, isOnSea: false, homeCityId: 'home', name: id, combat: false,
-    getTroops() { return this.troops; }, setTroops(n: number) { this.troops = Math.max(0, n); },
-    getPosition: () => ({ lat: 55, lng: -3 }), setPosition: noop, getFactionId: () => 'yingelan', getSourceCityId: () => 'home',
-    getIsInCombat() { return this.combat; }, destroy() { this.isDestroyed = true; }, disband() { this.isDestroyed = this.wasDisbanded = true; },
-    clearExternalCombatState: noop, clearPostBattleRest: noop, stopMovement: noop, startPostBattleRest: noop, setVisualCombatPose: noop,
+const cities = new Map<string, any>(CITIES_V2.map((c) => [c.id, { ...c, latitude: c.lat, longitude: c.lng, troops: 0 }]));
+const manager: any = {
+    getCities: () => [...cities.values()], getCity: (id: string) => cities.get(id), getFactionName: (id: string) => id, updateCityLabel: noop,
+    updateCity: (id: string, patch: any) => { cities.set(id, { ...cities.get(id), ...patch }); },
+};
+setMeleeTimeSource(() => 0);
+syncMeleeRandomOwners(manager, 'melee');
+for (const c of cities.values()) c.troops = 40000;
+
+let armies: any[] = [], hostId: string | null = null, merit = 0, log: string[] = [];
+const army = (troops: number, factionId: string, homeCityId: string, generalId?: string, at = { lat: 0, lng: 0 }): any => ({
+    id: `a${armies.length}`, type: 'legion', name: '军', troops, factionId, homeCityId, generalId, staffGeneralIds: [], classicBand: false, isDestroyed: false, wasDisbanded: false, isOnSea: false, at, combat: false,
+    getTroops() { return this.troops; }, setTroops(n: number) { this.troops = n; }, getFactionId() { return this.factionId; }, getSourceCityId() { return this.homeCityId; },
+    getPosition() { return this.at; }, setPosition(lat: number, lng: number) { this.at = { lat, lng }; }, getIsInCombat() { return this.combat; },
+    disband() { this.isDestroyed = this.wasDisbanded = true; }, destroy() { this.isDestroyed = true; },
+    stopMovement: noop, clearExternalCombatState: noop, clearPostBattleRest: noop, startPostBattleRest: noop, setVisualCombatPose: noop, isMarching: () => true, setCultureSlots: noop, setTargetCity: noop, setFormationMode: noop,
 });
+const lm: any = {
+    getArmies: () => armies, getLegionById: (id: string) => armies.find((a) => a.id === id),
+    getActiveGeneralIds: () => new Set(armies.filter((a) => !a.isDestroyed).flatMap((a) => [a.generalId, ...a.staffGeneralIds])),
+    createLegion: (p: any, troops: number, f: string, _n: string, _a: unknown, _t: unknown, home: string, g: string) => { const a = army(troops, f, home, g, { ...p }); armies.push(a); return a; },
+    moveLegionToCity: (_a: any, id: string) => log.push(`→${id}`),
+};
+const quests = (extra: any = {}): any => Object.assign(Object.create(PlayerQuestSystem.prototype), {
+    quest: null, changeListeners: new Set(), declinedGenerals: new Set(), visitedGenerals: new Set(), initialFaction: new Map(), chronicleDeparting: new Map(),
+    releaseDialoguePinnedArmy: noop, beginClassicStrategicBriefing: noop, marchHostToFirstBattle: noop, applyFirstBattleStandbyCombatPose: noop, clearJourneyBriefing: noop, findNextGeneralNow: () => log.push('另寻'),
+    pickCampaignTarget: () => ({ id: 'foe', name: '敌城' }),
+    recordJoinAndAttach: (_f: string, a: any) => { hostId = a.id; },
+    deps: {
+        legionManager: lm, cityManager: manager, notify: noop, closeDialogue: noop, ensureUnpaused: noop, kickLegionAi: noop,
+        hero: { autoPlan: 'melee', getHostLegionId: () => hostId, isAttached: () => hostId != null, getHostLegion: () => lm.getLegionById(hostId), setTravelPointLabel: noop, addMerit: (n: number) => { merit += n; }, resetMerit: () => { merit = 0; }, detach: () => { hostId = null; }, cancelChase: noop, cancelTravel: noop },
+    },
+    ...extra,
+});
+const reset = (): void => { armies = []; hostId = null; merit = 300; log = []; clearCompletedFirstBattles(); };
+const snapshot = (): Map<string, string> => new Map([...cities].map(([id, c]) => [id, `${c.factionId}|${c.troops}`]));
+const changed = (was: Map<string, string>): string[] => [...cities].filter(([id, c]) => was.get(id) !== `${c.factionId}|${c.troops}`).map(([id]) => id);
+const restore = (was: Map<string, string>): void => { for (const [id, s] of was) { const [f, n] = s.split('|'), c = cities.get(id); if (`${c.factionId}|${c.troops}` !== s) cities.set(id, { ...c, factionId: f, troops: +n }); } };
 
-// 战损：五万人的军团派两万去打，剩 7100 → 会合 37100；八千人照史实打两万，扣到 0 为止
-for (const [total, sent, left, want] of [[50000, 20000, 7100, 37100], [8000, 20000, 15000, 3000], [8000, 20000, 7100, 0], [50000, 20000, 0, 30000]]) {
-    const a = fake('a', total, 'g1');
-    detachForClassic(a, sent);
-    assert.equal(a.troops, sent);
-    assert.equal(corpsTroops(a), total, '没开打时全军一个不少');
-    a.troops = left;
-    rejoinCorps(a);
-    assert.deepEqual([a.troops, a.classicCorps], [want, null]);
+/** 起兵：g 从自家首都出发去打他那一场 */
+function start(generalId: string, own: any = null): { q: any; self: any; band: any; foe: any; fb: any; seat: any } {
+    const fb = getPendingClassicBattle(generalId, null)!, seat = manager.getCity(meleeSeatOf(getFactionIdOfGeneral(generalId))), rec = getGeneralRecordByGeneralId(generalId)!, self = quests();
+    self.startFirstBattle(seat, { generalId, generalName: rec.generalName, portrait: '' }, fb, own);
+    const q = self.quest;
+    return { q, self, band: lm.getLegionById(q.legionId), foe: lm.getLegionById(q.firstBattle.enemyArmyId), fb, seat };
 }
 
-// 走真的收场代码，默认打输
-function lose(total: number, staff: string[], opts: { destroyed: boolean; left?: number; follow?: boolean; won?: boolean; more?: { battleName: string; battleYear: number } }) {
-    const host = fake('host', total, 'g1', staff);
-    detachForClassic(host, 20000);
-    host.isFirstBattleHero = true;
-    host.troops = opts.left ?? 0;
-    host.isDestroyed = opts.destroyed;
-    const armies = [host], log: string[] = [];
-    const lm: any = {
-        getActiveGeneralIds: () => new Set(armies.filter((a) => !a.isDestroyed).flatMap((a) => [a.generalId, ...a.staffGeneralIds])),
-        createLegion: (_p: unknown, troops: number, _f: string, _n: string, _a: unknown, _t: unknown, _c: string, g: string) => { const a = fake('next', troops, g); armies.push(a); return a; },
-        getLegionById: (id: string) => armies.find((a) => a.id === id),
-        moveLegionToCity: (a: any, id: string) => log.push(`${a.id}→${id}`),
-        raiseStandbyCorps: (a: any) => LegionManager.prototype.raiseStandbyCorps.call(lm, a),
-    };
-    let hostId: string | null = opts.follow === false ? null : 'host';
-    const home = { id: 'home', factionId: 'yingelan', troops: 5000, latitude: 51, longitude: 0 }, foe = { id: 'foe', name: '敌城', factionId: 'x', troops: 1, latitude: 55, longitude: -3 };
-    const q: any = { kind: 'first_battle', cityId: 'home', cityName: '', factionId: 'yingelan', factionName: '英格兰', generalId: 'g1', generalName: '甲', legionId: 'host',
-        firstBattle: { battleId: 'g1', battleName: '试', battleType: 'field', engaged: true, targetLat: 55, targetLng: -3 } };
-    const self: any = Object.assign(Object.create(PlayerQuestSystem.prototype), {
-        quest: q, changeListeners: new Set(), declinedGenerals: new Set(),
-        deps: {
-            legionManager: lm, notify: (m: string) => log.push(m), kickLegionAi: noop,
-            cityManager: { getCity: (id: string) => (id === 'home' ? home : id === 'foe' ? foe : undefined) },
-            hero: { getHostLegionId: () => hostId, setTravelPointLabel: noop, holdAfterDefeat: noop, addMerit: noop, detach: () => { hostId = null; } },
-        },
-        pickCampaignTarget: () => foe,
-        recordJoinAndAttach: (_f: string, a: any) => { hostId = a.id; },
-        finishQuest: () => { log.push('离队'); self.quest = null; hostId = null; },
-        findNextGeneralNow: noop,
-        nextClassicBattleForChaining: (id: string) => (id === 'g1' ? opts.more ?? null : null),
-        startClassicChain: (cq: any, army: any, fb: any) => { log.push(`连战${fb.battleName}`); self.quest = cq; hostId = army.id; },
-    });
-    assert.equal(hasStandbyCorps(host), corpsTroops(host) > 0);
-    if (opts.won) self.completeFirstBattleAndContinueCampaign(q, host);
-    else self.failFirstBattle(q, host);
-    return { armies, log, quest: self.quest, hostId, host };
+const famous = [...cities.values()].filter((c) => c.factionId && meleeSeatOf(c.factionId) === c.id)
+    .flatMap((c) => idleMeleeGenerals(c.id, new Set())).filter((id) => getPendingClassicBattle(id, null));
+assert.ok(famous.length > 100, `本局只有 ${famous.length} 位名将有史实战役`);
+const kinds = new Map<string, number>();
+let withStaff = 0;
+for (const g of famous) for (const won of [true, false]) {
+    reset();
+    const was = snapshot(), { q, self, band, foe, fb, seat } = start(g), who = `${q.generalName}【${fb.battleName}】${won ? '赢' : '输'}`;
+    const f = q.firstBattle, siege = f.battleType === 'siege' ? f.targetCityId : null, home = seat.id;
+    kinds.set(`${f.battleType} ${f.role}`, (kinds.get(`${f.battleType} ${f.role}`) ?? 0) + 1);
+    assert.ok(band.classicBand && !band.staffGeneralIds.length, `${who}：只他一员去打`);
+    assert.equal(band.troops + (f.role === 'defender' && siege ? manager.getCity(siege).troops : 0), 20000, `${who}：我方两万`);
+    if (siege) assert.equal(foe ? foe.troops : manager.getCity(siege).troops, 20000, `${who}：对面两万`);
+    assert.deepEqual(changed(was).filter((id) => id !== siege), [], `${who}：别处的城不该动`);
+    assert.equal(getPendingClassicBattle(g, null), null, `${who}：只打一场`);
+    // 打出结果
+    if (!won) { band.troops = 0; band.isDestroyed = true; if (siege) manager.updateCity(siege, { factionId: f.enemyFactionId, troops: 7000 }); } else {
+        band.troops = 6000;
+        if (foe) { foe.troops = 0; foe.isDestroyed = true; }
+        if (siege) manager.updateCity(siege, { factionId: q.factionId, troops: 900 });
+        if (f.battleType === 'field') { f.enemySpawnPending = false; }
+    }
+    const at = { ...band.at };
+    f.engaged = true;
+    self.tickFirstBattle(q);
+    const next = lm.getLegionById(hostId);
+    assert.ok(band.isDestroyed && !foe?.combat, `${who}：打完就散`);
+    assert.ok(next && next !== band && !next.classicBand, `${who}：打完要正式入伍`);
+    assert.deepEqual([next.generalId, next.factionId, next.at, self.quest.kind, self.quest.legionId], [g, q.factionId, at, 'campaign', next.id], `${who}：他带大军在战场上集结`);
+    const mates = idleMeleeGenerals(home, new Set([g])).length;
+    assert.ok(next.staffGeneralIds.length <= 4 && (next.staffGeneralIds.length > 0 || !mates), `${who}：配副将`);
+    if (next.staffGeneralIds.length) withStaff++;
+    assert.equal(merit, won ? 800 : 300, `${who}：战功带进去`);
+    assert.equal(next.troops, 36000, `${who}：首都四万出九成`);
+    assert.equal(manager.getCity(home).troops, 4000, `${who}：首都留一成`);
+    assert.ok(log.includes('→foe') && !log.includes('另寻'), who);
+    if (siege && siege !== home) {
+        const [f0, n0] = was.get(siege)!.split('|'), c = manager.getCity(siege);
+        assert.equal(c.factionId, won ? q.factionId : f0, `${who}：城的归属`);
+        if (c.factionId === f0) assert.equal(c.troops, +n0, `${who}：城兵照战前`);
+        else assert.ok(c.troops >= 3000, `${who}：打下的城要有守军`);
+    }
+    assert.deepEqual(changed(was).filter((id) => id !== siege && id !== home), [], `${who}：别处的城不该动`);
+    restore(was);
 }
+assert.ok(withStaff > famous.length, '多数名将该配得上副将');
 
-const five = lose(50000, ['g2', 'g3', 'g4', 'g5'], { destroyed: true });
-const next = five.armies[1];
-assert.deepEqual([next.troops, next.generalId, next.staffGeneralIds], [30000, 'g1', ['g2', 'g3', 'g4', 'g5']], '待命三万还由原来的主将带，副将一个不换');
-assert.deepEqual([five.quest.kind, five.quest.legionId, five.quest.generalId, five.hostId], ['campaign', 'next', 'g1', 'next'], '玩家照旧跟着这位主将');
-assert.deepEqual([five.host.staffGeneralIds, five.host.corpsCarriedOn], [[], true], '副将不在败军名单里，败军不标名字、主将不歇');
-assert.ok(five.log.includes('next→foe') && !five.log.includes('离队'));
+const field = famous.find((g) => getPendingClassicBattle(g, null)?.battleType === 'field')!, attack = famous.find((g) => { const fb = getPendingClassicBattle(g, null); return fb?.battleType === 'siege' && fb.role !== 'defender'; })!;
+reset();
+const was = snapshot();
 
-// 主将还有没打的史实战役：打输打赢都先打史实
-for (const won of [false, true]) {
-    const more = lose(50000, ['g2'], { destroyed: !won, left: won ? 7100 : 0, won, more: { battleName: '下一场', battleYear: -200 } });
-    assert.ok(more.log.includes('连战下一场') && !more.log.some((l) => l.endsWith('→foe')), '还有史实战役却先去打别处');
-    assert.deepEqual([more.quest.generalId, more.quest.legionId, more.hostId], ['g1', won ? 'host' : 'next', won ? 'host' : 'next']);
+// 还没开打就离队：兵散，城照旧
+{
+    const { self, band } = start(attack);
+    self.leaveHost();
+    assert.deepEqual([band.wasDisbanded, self.quest, hostId, changed(was)], [true, null, null, []], '没开打就离队，兵散城还');
 }
-
-const stuck = lose(50000, ['g2'], { destroyed: false, left: 17000 });
-assert.deepEqual([stuck.armies.length, stuck.host.troops, stuck.quest.generalId, stuck.hostId], [1, 47000, 'g1', 'host'], '到点未克：原班人马接着打');
-
-const alone = lose(50000, ['g2'], { destroyed: true, follow: false });
-assert.deepEqual([alone.armies[1].troops, alone.quest, alone.hostId], [30000, null, null], '中途离队的玩家不拉回来，军团照样接着打');
-
-const gone = lose(8000, [], { destroyed: true });
-assert.deepEqual([gone.armies.length, gone.quest], [1, null], '没有待命的兵才算覆灭');
-assert.ok(gone.log.includes('离队'));
-
-const win = lose(50000, ['g2', 'g3', 'g4', 'g5'], { destroyed: false, left: 7100, won: true });
-assert.deepEqual([win.host.troops, win.host.staffGeneralIds.length, win.quest.kind, win.hostId], [37100, 4, 'campaign', 'host'], '打赢会合，五将继续出征');
-
-const spent = lose(8000, [], { destroyed: false, left: 7100, won: true });
-assert.deepEqual([spent.host.wasDisbanded, spent.quest, spent.hostId], [true, null, null], '赢了但全军扣光，军团解散');
-
+// 正打着离队：打完自行散去，不拉回来
+reset();
+{
+    const { q, self, band } = start(field);
+    band.combat = true;
+    self.leaveHost();
+    assert.ok(!band.isDestroyed && self.quest === q && hostId === null);
+    band.combat = false;
+    self.finishClassicBattle(q, band, true);
+    assert.deepEqual([band.wasDisbanded, self.quest, hostId, armies.filter((a) => !a.isDestroyed).length, changed(was)], [true, null, null, 0, []], '半路离队不拉回来');
+}
+// 他正带着大军在外：先撤回，兵回城，打完重新点兵；首都丢了撤不回去，就还带那一支
+for (const lost of [false, true]) {
+    reset();
+    const f0 = getFactionIdOfGeneral(field)!, seat = meleeSeatOf(f0)!, mate = idleMeleeGenerals(seat, new Set([field]))[0], out = army(30000, f0, seat, field, { lat: 33, lng: 44 });
+    if (mate) out.staffGeneralIds = [mate];
+    armies.push(out);
+    if (lost) manager.updateCity(seat, { factionId: 'someone_else' });
+    const before = manager.getCity(seat).troops, { q, self, band } = start(field, out);
+    assert.deepEqual([out.isDestroyed, band.at, manager.getCity(seat).troops], [true, { lat: 33, lng: 44 }, before + (lost ? 0 : 30000)], '在外的那支先撤');
+    self.finishClassicBattle(q, band, false);
+    const next = lm.getLegionById(hostId);
+    if (lost) assert.deepEqual([next.troops, next.staffGeneralIds, self.quest.targetCityId, manager.getCity(seat).troops], [30000, out.staffGeneralIds, seat, before], '首都丢了，带原来那支打回去');
+    else assert.equal(next.troops, Math.floor((before + 30000) * 0.9));
+    restore(was);
+}
+// 历史模式打完就辞别
+reset();
+{
+    const { q, self, band } = start(field);
+    self.deps.hero.autoPlan = 'centenarian';
+    self.finishClassicBattle(q, band, true);
+    assert.deepEqual([self.quest, hostId, log], [null, null, ['另寻']]);
+}
 // 他正给别人当副将：史实战役留着，等他自己当主将再打
-const lead = 'baizanting_belisarius';
-assert.ok(getNextClassicBattle(lead, null), '换一位有史实战役的名将来测');
-for (const afield of [false, true]) {
-    const self: any = Object.assign(Object.create(PlayerQuestSystem.prototype), { isStaffAfield: () => afield });
-    assert.equal(!!self.hasPendingFirstBattle(lead), !afield);
-}
+reset();
+for (const afield of [false, true]) assert.equal(!!quests({ isStaffAfield: () => afield }).hasPendingFirstBattle(field), !afield);
 
-console.log('乱斗经典战通过：分兵、会合、扣到零为止，打输主将带余部续征、玩家跟随，还有史实先打史实，未克续征，全军覆灭离队，副将不单独开战。');
+console.log(`乱斗史实战役通过：${famous.length} 位名将各打赢、打输一次（${[...kinds].map(([k, n]) => `${k} ${n / 2}`).join('，')}），2 万对 2 万、打完就散、不论输赢都入伍点大军，城池照战前还，每人只一场。`);
+process.exit(0);

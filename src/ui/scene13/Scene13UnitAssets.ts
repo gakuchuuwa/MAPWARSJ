@@ -168,7 +168,8 @@ export function ensureType(this: Scene13WarLayer, key: string, side: 0 | 1): voi
                     // 🔴 不能自己「盖一层半透明势力色」——那会把贴图洗白、和素材底色混成脏色
                     //    （主人 2026-08-11 截图实锤「色不正」，一军发紫一军发黄）。
                     // SpriteTinter 限制在途位图数量，避免大批素材同时复制占满内存。
-                    return SpriteTinter.getTintedSpriteReady(clean, faction, blocking).then((tinted) => {
+                    // 影子拆出来另画，见 Scene13UnitShade
+                    return SpriteTinter.getTintedSpriteReady(clean, faction, blocking, isDE).then((tinted) => {
                         if (gen !== this.assetGen) return;
                         b.sets[slot][side][d] = tinted;
                     }).catch((e) => {

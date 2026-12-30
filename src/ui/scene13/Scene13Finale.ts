@@ -15,6 +15,8 @@ const CLOSE_ENOUGH = 1.6;
 const DOOMED_SEC = 1.2, SAFE_SEC = 2.4;
 /** 只剩几个兵起不许溃逃 */
 const FEW_MEN = 10;
+/** 只剩几个兵起镜头推近特写，解说也跟着收口 */
+export const LAST_FEW = 3;
 /** 他倒下后到退场的真实毫秒：等镜头约两秒、倒地约五秒，余下看结果 */
 export const FINALE_LINGER_MS = 9000;
 
@@ -23,11 +25,11 @@ export function countsAsTroop(m: WarMan): boolean {
     return m.hp > 0 && !m.siegeW && m.pop > 0;
 }
 
-/** 这一方再无后援、场上只剩十个兵以内 */
-export function fewLeft(f: 0 | 1, men: readonly WarMan[], pools: readonly WarSpawn[]): boolean {
+/** 这一方再无后援、场上只剩十个兵（或 max 个）以内 */
+export function fewLeft(f: 0 | 1, men: readonly WarMan[], pools: readonly WarSpawn[], max = FEW_MEN): boolean {
     if (pools.some(p => p.f === f && p.pool > 0)) return false;
     let n = 0;
-    for (const m of men) if (m.f === f && countsAsTroop(m) && ++n > FEW_MEN) return false;
+    for (const m of men) if (m.f === f && countsAsTroop(m) && ++n > max) return false;
     return true;
 }
 

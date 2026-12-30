@@ -12,12 +12,12 @@ const CX = 1280, CY = 720, W = 2560, H = 1440;
 let zoomOff = 0, zoomFast = 0;
 
 /** 默认跳过开局远景，直接看平时 */
-function stage(open = false) {
+function stage(open = false, mine?: 0 | 1) {
     const view: any = {
         canvas: { width: W, height: H }, worldCX: CX, worldCY: CY, tacticalZoom: 1, tacticalMinZoom: 0.25, tacticalPanX: 0, tacticalPanY: 0,
         men: [], tournament: {}, troopPools: [{ f: 0, pool: 1 }, { f: 1, pool: 1 }], finale: new TournamentFinale(), corpses: [], elevationLiftAt: () => 0,
     };
-    const cam = new TournamentCamera();
+    const cam = new TournamentCamera(mine);
     if (!open) cam.release();
     let calm = 0;
     const at = () => ({ x: CX - view.tacticalPanX / view.tacticalZoom, y: CY - view.tacticalPanY / view.tacticalZoom, z: view.tacticalZoom as number });
@@ -58,7 +58,7 @@ const wreck = (side: 0 | 1, x: number, y: number, r: number, n: number) => clump
 const near = (s: ReturnType<typeof stage>, x: number, y: number) => Math.hypot(s.at().x - x, s.at().y - y + 32);
 
 {
-    const cup = stage(true), battle = stage(true);
+    const cup = stage(true, 0), battle = stage(true, 0);
     const hero = { ...clump(0, 1, CX, CY + 1900, 1)[0], hero: true };
     Object.assign(battle.view, { tournament: null, heroMan: hero, heroInput: { dx: 1, dy: 0 } });
     cup.view.men = battle.view.men = [hero, ...clump(0, 200, CX - 2000, CY, 400), ...clump(1, 200, CX + 2000, CY, 400)];
@@ -92,6 +92,17 @@ const near = (s: ReturnType<typeof stage>, x: number, y: number) => Math.hypot(s
         if (Math.abs(s.at().x - mid) > 500) lost++;
     });
     ok(!lost, '行军一直跟着同一队，不来回换边');
+}
+for (const mine of [0, 1] as const) { // 乱入者一方人少、离得远、还站着没动，开局照样跟他们；接战后回到交战处
+    const s = stage(true, mine), few = clump(mine, 60, CX - 2600, CY, 300), many = clump(mine ? 0 : 1, 300, CX + 1500, CY, 400);
+    for (const m of few) m.idlePose = true;
+    s.view.men = [...many, ...few];
+    s.run(9);
+    let lost = 0;
+    s.run(8, () => { for (const m of many) m.x -= 1; if (near(s, CX - 2600, CY) > 300) lost++; });
+    s.view.men = fight(CX + 900, CY, 400);
+    s.run(8);
+    ok(!lost && near(s, CX + 900, CY) < 400, `开局一直跟乱入者一方（${mine ? '守方' : '攻方'}），接战后看交战处`);
 }
 { // 混战抖动
     const s = stage();

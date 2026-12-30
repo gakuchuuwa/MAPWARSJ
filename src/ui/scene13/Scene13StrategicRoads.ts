@@ -411,8 +411,14 @@ export function routeAroundHills(
     return [...line.slice(0, from + 1), ...smooth.slice(1), exit];
 }
 
+/** 关隘：大路从图心顺着谷道往两头出图，穿过前后关门。真实道路的方位和斜着排的城墙差着角度，照搬会翻过两边的山 */
+export function valleyRoads(size: number, axis: 'a' | 'b'): Point[][] {
+    const c = size / 2, sx = axis === 'a' ? 1 : -1;
+    return [1, -1].map(end => [0, 0.5, 1].map(t => new Point(c + sx * end * c * t, c + end * c * t)));
+}
+
 /**
- * 关隘山谷对准战略路（关隘就卡在要道上）：取各条路的出图方向（图心 → 离图心最远的端点），
+ * 要塞、漠北大营的山谷对准战略路（关隘的谷道见 passGate）：取各条路的出图方向（图心 → 离图心最远的端点），
  * 两条以上时挑最接近一条直线的两条，山谷沿这条线开；只有一条路就顺着它。返回格空间弧度，没有路返回 null。
  */
 export function passValleyAxisFromRoads(paths: ReadonlyArray<ReadonlyArray<{ x: number; y: number }>>, size: number): number | null {

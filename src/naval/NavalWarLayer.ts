@@ -43,7 +43,7 @@ import { getFactionGeneral } from '../data/FactionGenerals';
 import { CITIES_V2 } from '../data/cities_v2';
 import type { RegionType } from '../systems/RegionSystem';
 import { getGeneralEliteConfig, getFactionEliteConfig, getEliteTierDisplayName } from '../data/ExpeditionLegions';
-import { getGeneralEra, getFactionEraAt } from '../data/FactionEra';
+import { getGeneralEra, FACTION_ERA } from '../data/FactionEra';
 
 const SIX_NAME_BY_KEY: Readonly<Record<TacticalSixSet, string>> = {
     gongzhan: '攻战计',
@@ -530,7 +530,7 @@ export class NavalWarLayer {
         const eraOf = (s: NavalWarSideInit): NavalFleetEra | null => {
             const byGen = getGeneralEra(s.generalId ?? null, s.factionId);
             if (byGen) return byGen;
-            return getFactionEraAt(s.factionId, init.battleYear ?? null) ?? null;
+            return (s.factionId ? FACTION_ERA[s.factionId] : undefined) ?? null;
         };
         const simInit: NavalSimInit = {
             attacker: {

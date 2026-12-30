@@ -2938,7 +2938,7 @@ export class LegionPhalanxDrawer {
         }
 
         if (own) {
-            if (wakeProjection) drawWakes(ctx, unitId, ownShips, tick, state === 'MOVE', wakeProjection);
+            if (wakeProjection) drawWakes(ctx, unitId, ownShips, tick, wakeProjection);
             // 靠北的先画，靠南的压在上头
             ownShips.sort((a, b) => a.y - b.y);
             for (const s of ownShips) drawShip(ctx, s.s, s.x, s.y, s.deg, s.len, s);

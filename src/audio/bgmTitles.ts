@@ -7,7 +7,7 @@ export const BGM_TITLES: Record<string, string> = {
     CENTRAL_ASIA: 'Aserai Theme',
     GERMANIC: 'The Mass(暂停)',
     GREECE: '希腊战鼓 ΜΟΛΩΝ ΛΑΒΕ',
-    HEXI: '天地孤影任我行',
+    // 🔴 [2026-12-30 主人令「剔除这些曲子」] HEXI（天地孤影任我行，群星）已连同 .aud 删除（YouTube 版权主张）
     // 🔴 [2026-11-22 主人令「怎么还有5个有问题，请移除」] INDIA（Nijamena）已删除
     JAPAN: 'Ona Hei(幕府将军2)',
     JIANGNAN: '英雄的黎明',
@@ -98,10 +98,10 @@ export const BGM_TITLES: Record<string, string> = {
     macedonian_b: '远方号角',
     manqing: '满清 江山风雨情(暂停)',
     mexica_ritual: '阿兹特克战祭',
-    mohicans: '最后的莫西干人',
+    // 🔴 [2026-12-29 主人令「删除这个曲子」] mohicans（最后的莫西干人 Promentory，Trevor Jones）已连同 .aud 删除（YouTube 版权主张）
     mughal_b: '塔布拉鼓 纯节奏',
     muisca_a: '穆伊斯卡 前哥伦布',
-    nobunaga: '信长之野望 OVERTURE',
+    // 🔴 [2026-12-30 主人令「剔除这些曲子」] nobunaga（信长之野望 OVERTURE；YouTube 版权主张「06. Haou Kumikyoku -Warsaw Edition-」）已连同 .aud 删除
     ottoman_drums: '奥斯曼战鼓',
     poles_b: '斯拉夫异教战鼓 Svetovid',
     pugan: '蒲甘 The Furious Wild',
@@ -125,7 +125,7 @@ export const BGM_TITLES: Record<string, string> = {
     victory: 'Victory(暂停)',
     viking_war_drums: '维京战鼓',
     vikings_a: '维京战鼓 北欧',
-    xianbei_a: '蒙古战舞(纯音乐)',
+    // 🔴 [2026-12-30 主人令「剔除这些曲子」] xianbei_a（蒙古战舞(纯音乐)，原调音乐）已连同 .aud 删除（YouTube 版权主张）
     xianbei_b: 'Chono Borig 蒙古战乐',
     xianqin: '先秦 大秦',
     zhaosong: '赵宋 兰陵王入阵曲',

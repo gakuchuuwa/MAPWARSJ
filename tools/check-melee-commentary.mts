@@ -10,10 +10,13 @@ import { FACTIONS } from '../src/data/factions';
 import { getFactionGeneralsResolved, getFactionIdOfGeneral } from '../src/data/FactionGenerals';
 import type { TacticalSixSet } from '../src/data/TacticalSkillCatalog';
 import { MeleeCommentary, cityTales, factionTales, type FieldReport, type Ju, type MeleeArmy, type MeleeCity, type MeleeLive, type MeleeView, type Side } from '../src/player/MeleeCommentary';
-import { type Clime, type Way } from '../src/player/MeleeStorytelling';
+import { CLASH, VERSES, VERSES_CITY, clashKind, titleLines, type Clime, type Outcome, type Way } from '../src/player/MeleeStorytelling';
+import { pinyin } from 'pinyin-pro';
 import { BEASTS, CROP_SCENES, LAND_SCENES, ROAD_SKY, SEA_SKY, TREE_SCENES, type CropKey, type Trade, type Tree } from '../src/player/MeleeScenery';
 import type { Heading } from '../src/player/MeleeSurroundings';
-import { generalFacts, isHorseless, realName } from '../src/quickbattle/TournamentCommentary';
+import { generalFacts, isHorseless, losingSide, realName } from '../src/quickbattle/TournamentCommentary';
+import { PACE_DOWN, PACE_UP } from '../src/quickbattle/SpeechPace';
+import type { Tone } from '../src/quickbattle/TournamentCommentary';
 import { TOURNAMENT_FACTION_FACTS, TOURNAMENT_FACTION_HISTORY, TOURNAMENT_GENERAL_FACTS } from '../src/quickbattle/TournamentFacts';
 import type { LegionRowClass } from '../src/types/LegionRowOrder';
 import type { WeatherKind } from '../src/world/environment/weatherCatalog';
@@ -95,25 +98,68 @@ const SOLO = names.size ? new RegExp(`(^|[，。！？])(${[...names].join('|')}
 
 /** 没有骑兵的军中不许说马队、马蹄；美洲军中连探马、勒马都不许说 */
 /** 这一仗真打成什么样，收场的话要对得上 */
-let ended: { left: number; turned: boolean } | null = null;
+let ended: { left: number; turned: boolean } | null = null, endedJu: Ju | null = null;
+/** 每组收场对句，只该在哪种兵力对比下念 */
+const VERSE_JU: Partial<Record<Outcome, Ju>> = { winLow: 'disadvantage', winHard: 'advantage', winEven: 'balance', winAdv: 'advantage', loseAdv: 'advantage' };
+
+// ── 对句、回目须押韵 ──
+/** 韵脚归类：介音不论，前后鼻音、i 与 zhi chi shi 的韵分开算 */
+const rhymeOf = (line: string): { rhyme: string; tone: number } => {
+    const last = pinyin(line.replace(/[，。！？：]/g, ''), { toneType: 'num', type: 'array', v: true }).at(-1)!, tone = Number(last.at(-1)), py = last.slice(0, -1);
+    if (/^(zh|ch|sh|r|z|c|s)i$/.test(py)) return { rhyme: '知', tone };
+    const f = py.replace(/^yu/, 'v').replace(/^yi?/, 'i').replace(/^wu?/, 'u').replace(/^(zh|ch|sh|[bpmfdtnlgkhjqxrzcs])/, '');
+    const same: Record<string, string> = { ia: 'a', ua: 'a', uai: 'ai', ui: 'ei', uei: 'ei', iao: 'ao', iu: 'ou', iou: 'ou', ian: 'an', uan: 'an', van: 'an', un: 'en', iang: 'ang', uang: 'ang', iong: 'ong', uo: 'o' };
+    return { rhyme: same[f] ?? f, tone };
+};
+for (const [book, lines] of [...Object.entries(VERSES), ['城', VERSES_CITY] as const]) for (const v of lines) {
+    const halves = v.replace(/^正是：/, '').replace(/[。！]$/, '').split('，'), [a, b] = halves.map(rhymeOf);
+    if (halves.length !== 2 || halves.some(h => h.length !== 7)) fail(`对句不是七言两句：${v}`);
+    else if (a.rhyme !== b.rhyme || a.tone > 2 || b.tone > 2) fail(`对句不押韵（${book} ${a.rhyme}${a.tone}/${b.rhyme}${b.tone}）：${v}`);
+    if (halves[0].at(-1) === halves[1]?.at(-1)) fail(`对句两个韵脚用了同一个字：${v}`);
+}
+for (const [x, y] of [['韩信', '项羽'], ['诸葛亮', '司马懿']]) for (const city of [null, '襄阳']) for (const t of titleLines(x, y, city)) {
+    const halves = t.replace(/^.*?：/, '').replace(/。$/, '').split('，'), [a, b] = halves.map(rhymeOf);
+    if (halves[0].length !== halves[1].length || a.rhyme !== b.rhyme || a.tone < 3 || b.tone > 2) fail(`回目不成对：${t}`);
+}
+// 交锋词：兵种名已在句里，不许再说一遍；步兵追弓骑，不能说成骑着马
+for (const [kind, forms] of Object.entries(CLASH)) for (const f of forms) if (/的(战车|火器)/.test(f('甲', '乙'))) fail(`兵种说了两遍（${kind}）：${f('甲', '乙')}`);
+if (clashKind('步兵', '弓骑') !== 'footChase' || CLASH.footChase.some(f => /纵马|勒|马头|拍马/.test(f('甲', '乙')))) fail('步兵追弓骑，说成骑着马');
+/** 只合一个人的动作，大队人马说不得 */
+const LONE = /抖一抖湿衣|紧一紧腰带|长长舒了|卷起裤脚|攥紧|心里倒静|呵一呵手|这双腿/;
 const seen = new Map<string, number>(), count = (k: string): void => { seen.set(k, (seen.get(k) ?? 0) + 1); };
 const MARKS: [string, RegExp][] = [
     ['改道', /搁过一边|便迎了上去。$|当即改道去寻|转寻|改了方向，要会|仍照原路|回到正路上|改道去取|转过旗号，奔|不必再去|便不停留|只得改道|来迟一步|军令忽改|却改了主意|拨转方向|中途折返|掉过头来|不再前进|收住脚步/],
-    ['添兵', /人随军|分出.+并入|自家地面，添得|出来相随/], ['会合', /赶来会合|后队到了/],
+    ['复国', /旧部，就此复国|而起，重树|旗号，重上城头/],
+    ['添兵', /人随军|分出.+并入|自家地面，添得|出来相随/], ['先打史实', /走一遭|这一趟|他马后/], ['入伙', /正式投了|收入军中|自此一同征战/],
     ['撞船', /拦腰撞上|船头直扎进|撞个正着|狠狠撞了上去/], ['船队散阵', /船队阵势已散|各船自寻去路/], ['水上天气', /弓箭哪里还有准头|弓弦受了潮|只剩个影子|把船往近处靠|便是一个火字|疾风劲吹|水面上刮起大风/],
     ['收场·反转', /中途反叫|险些失手|先落下风|扳了回来|先占了上风|开头是.+占先|一度落在下风|先吃了亏|一度占了上风|眼看有望/],
     ['收场·惨胜', /胜是胜了|胜得并不轻松|来得何等不易|打得只余|却也拼得|也只余|来得并不便宜|守军之顽强|竟把.+攻了下来|偏偏得了|城里却也只剩|守军只余/],
     ['收场·轻取', /却是.+占尽上风|越战越顺|处处落后|已撑持不住|攻得顺手|没能久守|守得严实|已无力再攻/],
 ];
 
+/** 败局已定时报大势的话。镜头推近、胜负已明，只许说这一句（2026-12-29 主人） */
+const LAST_CALL = /四面围拢上来|大势已去|败局已定|再也撑不下去/;
+let lastCalls = 0;
+
 function hear(text: string): void {
+    const n = current?.live;
+    if (n && !n.over && n.blooded) {
+        const lost = losingSide(n.troops, Math.min(...n.initial)) !== null, last = LAST_CALL.test(text);
+        if (last) lastCalls++;
+        if ((lost || n.closing) && !last && !text.startsWith('正是：')) fail(`败局已定，还在说战况：${text}（${n.troops.join('：')}）`);
+        if (!lost && last) fail(`胜负未分，先说了大势已去：${text}（${n.troops.join('：')}）`);
+    }
     for (const [k, re] of MARKS) if (re.test(text)) count(k);
     const h = current?.host, live = current?.live, riders = live ? [...live.rows.flat(), ...(live.report?.corps ?? []).flatMap(c => Object.keys(c))].some(r => r === '骑兵' || r === '弓骑' || r === '战车') : h?.cavalry !== false;
     const nohorse = live ? live.lead.every(id => !!id && isHorseless(id)) : h ? isHorseless(h.generals[0]) : !!current?.seek && isHorseless(current.seek.generalId);
     const own = commentary.lastTag === null || !['own', 'foe', 'pair', 'faction', 'foeFaction', 'city', 'capital', 'general'].includes(commentary.lastTag);
     if (own && !riders && /马队|马蹄|马鞍|征马|车马滚滚|的坐骑|快马/.test(text)) fail(`没有骑兵却说到马：${text}（宿主${current?.host ? `随军 cavalry=${current.host.cavalry}` : current?.live ? `战 rows=${JSON.stringify(current.live.rows)}` : '单人'}）`);
-    if (nohorse && /探马|勒马|勒住|单人独骑|一人一骑|这一骑|快马加鞭|铁马|匹马|一人一马|马背|上马|下马/.test(text)) fail(`美洲军中没有马：${text}`);
-    if (ended && ended.left < 0.39 && /稳扎稳打|不出所料|稳稳取下|所向不须疑|稳取功名/.test(text)) fail(`惨胜说成轻取：${text}`);
+    if (/按下不提|单说(眼前|这)?(这)?一[程路]|单看(这|脚下)|且听下回|下回分解|下回自见|后文自有|留待后文|稍后便知/.test(text)) fail(`挑起话头没下文的废话：${text}`);
+    if (nohorse && /探马|勒马|勒住|单人独骑|一人一骑|这一骑|快马加鞭|铁马|匹马|一人一马|马背|上马|(?<!放)下马/.test(text)) fail(`美洲军中没有马：${text}`);
+    if (ended && ended.left < 0.39 && /稳扎稳打|不出所料|稳稳取下/.test(text) || ended && ended.left < 0.39 && VERSES.winAdv.includes(text)) fail(`惨胜说成轻取：${text}`);
+    if (endedJu) for (const [k, ju] of Object.entries(VERSE_JU)) if (VERSES[k as Outcome].includes(text) && ju !== endedJu) fail(`对句与兵力对不上（${endedJu}）：${text}`);
+    if (h && LONE.test(text)) fail(`大队人马说成一个人：${text}`);
+    if (!h && /这一骑的?(坐骑|脚|快马)/.test(text)) fail(`单人的话不通：${text}`);
     if (ended?.turned && /稳扎稳打|不出所料|稳稳取下/.test(text)) fail(`有过反转却说成稳胜：${text}`);
     if (ended && ended.left > 0.66 && /只在毫厘|略胜一筹|终究胜过一筹|终究差了一筹|苦战一场/.test(text)) fail(`轻取说成险胜：${text}`);
     stat.lines++;
@@ -135,11 +181,18 @@ function hear(text: string): void {
     if (/(今年|时值|眼下是公元)/.test(text)) fail(`报了眼下的年份：${text}`);
 }
 
+let lastPace: number | null = null;
+const paces = { fight: [] as number[], road: [] as number[] };
 const voice = {
     ready: () => !speaking,
-    speak: (text: string, tone: { rate: number; pitchHz: number }, done: () => void) => {
+    speak: (text: string, tone: Tone, done: () => void) => {
         if (speaking) fail(`抢话：${text}`);
-        if (!(tone.rate > 0.6 && tone.rate < 1.5)) fail(`语速不合：${tone.rate}`);
+        // 语速：阵上快、路上慢，挨着的两句只许一点一点变
+        const pace = tone.pace ?? tone.rate, slack = 0.005, was = lastPace;
+        if (was !== null && (pace > was + PACE_UP + slack || pace < was - PACE_DOWN - slack)) fail(`语速突变：${was}→${pace}：${text}`);
+        lastPace = pace;
+        const run = fighting ? paces.fight : paces.road;
+        run.push(pace);
         hear(text);
         const book2 = fighting ? tags.fight : tags.road, tag = commentary.lastTag ?? (commentary.lastWay ? '起行说明' : '军情');
         book2.set(tag, (book2.get(tag) ?? 0) + 1);
@@ -169,7 +222,7 @@ const voice = {
         }
         lines.push({ at: clock, text, fight: fighting });
         speaking = true;
-        const ms = 600 + text.length * 215 / tone.rate;
+        const ms = 600 + text.length * 215 / (tone.pace ?? tone.rate);
         talk += ms;
         doneFn = done;
         doneAt = clock + ms;
@@ -270,6 +323,7 @@ function fight(host: MeleeArmy, foe: MeleeArmy, city: MeleeCity | null, view: (l
             live.fleet.broken = r < 0.3 ? left[0] < left[1] ? 0 : 1 : null;
             live.fleet.locked = live.fleet.phase === 'melee' ? 1 + Math.floor(rnd() * 3) : 0;
         } else live.report = report();
+        live.closing = !sea && Math.min(...left) < 40;
         snap = structuredClone(live);
         step(view(snap));
     }
@@ -310,6 +364,7 @@ for (let r = 0; r < ROUNDS; r++) {
     run(20 + rnd() * 40, () => base({ seek: { generalId: host.generals[0], city: at }, march: ride(), near: soloNear }));
     if (chance(0.3)) run(15, () => base({ seek: { generalId: host.generals[0], city: null }, march: ride(), near: soloNear }));
     const capital = cityOf();
+    if (chance(0.2)) commentary.note({ k: 'restore', own: host.factionName, foe: facName.get(pick(roster).id) ?? null, lead: host.generals[0], city: at.name });
     for (let leg = 0; leg < 3; leg++) {
         // 行军
         const vsArmy = chance(0.35), foe = army(`f${r}${leg}`), goal = vsArmy ? null : cityOf(), a = host.troops, ownCity = goal && chance(0.1);
@@ -347,6 +402,7 @@ for (let r = 0; r < ROUNDS; r++) {
         if (chance(0.04)) commentary.note({ k: 'hunger', own: host.factionName, lead: host.generals[0] });
         around = Array.from({ length: 6 }, () => ({ ...cityOf(), km: 5 + rnd() * 110, bearing: pick(HEADS) }));
         const odds = host.troops / foe.troops, ju: Ju = odds > 1.5 ? 'advantage' : odds < 0.67 ? 'disadvantage' : 'balance', own = host.factionName, lead = host.generals[0], guard = goal?.guards[0] ?? null;
+        endedJu = ju;
         const enemy = goal ? goal.factionName : foe.factionName;
         if (ownCity) continue;
         if (goal && chance(0.1)) { commentary.note({ k: 'yield', own, foe: enemy, foeId: goal.factionId, city: goal.name }); run(15, () => march()); continue; }
@@ -367,22 +423,21 @@ for (let r = 0; r < ROUNDS; r++) {
         if (lines.length === before) fail('打完一场却没有报结果');
         ended = null;
         host.troops = Math.max(2000, a - 1000);
-        if (chance(0.15)) {
-            host.standby = 9000;
-            run(2, () => march());
-            host.standby = 0;
-            host.troops += 9000;
-            run(12, () => march());
-        }
     }
-    // 经典战打输、主将带余部接着打：不许说成散伙、换帅，也不许说成另投一家
+    // 史实战役：先随名将带的 2 万人去打，打完正式入伙，大军来会。不许说成散伙、换帅或另投一家
     if (host.generals.length > 1 && chance(0.3)) {
-        const heir: MeleeArmy = { ...host, id: `${host.id}b`, generals: [...host.generals] }, n = lines.length;
+        const band: MeleeArmy = { ...host, id: `${host.id}b`, generals: [host.generals[0]], troops: 20000, band: true }, name = realName(band.generals[0]);
+        let n = lines.length;
+        run(8, () => base({}));
+        run(25, () => base({ host: band }));
+        const before = lines.slice(n).map(l => l.text).join('');
+        if (name && !/走一遭|这一趟|他马后/.test(before)) fail(`随名将去打史实战役却没说：${before}`);
+        n = lines.length;
         run(2, () => base({}));
-        run(25, () => base({ host: heir }));
+        run(25, () => base({ host: { ...band, id: `${host.id}c`, generals: [...host.generals], troops: 45000, band: undefined } }));
         const said = lines.slice(n).map(l => l.text).join('');
-        if (/到此散了|就此散去|不枉走这一遭|投到|欣然收留|自此便随|升帐点兵|接过帅旗/.test(said)) fail(`主将带余部接着打却说成散伙、换帅或另投：${said}`);
-        else if (!/军心未散|收拢余部/.test(said) && realName(heir.generals[0])) fail('主将带余部接着打却没说');
+        if (/到此散了|就此散去|不枉走这一遭|投到|欣然收留|自此便随|接过帅旗/.test(said)) fail(`史实战役打完入伙，却说成散伙、换帅或另投：${said}`);
+        else if (name && !/正式投了|收入军中|自此一同征战/.test(said)) fail(`史实战役打完入伙却没说：${said}`);
     }
     if (chance(0.1)) commentary.note({ k: 'starved', own: host.factionName, lead: host.generals[0] });
     run(20, () => base({}));
@@ -414,7 +469,7 @@ function generalsOfFaction(f: string): string {
     const v = new MeleeCommentary({
         ready: () => t >= freeAt,
         prefetch: () => {},
-        speak: (text, tone, done) => { log.push(text); finish = done; freeAt = t + 600 + text.length * 215 / tone.rate; },
+        speak: (text, tone, done) => { log.push(text); finish = done; freeAt = t + 600 + text.length * 215 / (tone.pace ?? tone.rate); },
     }, factionName, () => t, () => 0.1);
     const step = (ms: number, view: MeleeView): void => {
         for (let i = 0; i < ms; i += 400) {
@@ -440,7 +495,7 @@ function generalsOfFaction(f: string): string {
     const log: string[] = [];
     const v = new MeleeCommentary({
         ready: () => t >= freeAt, prefetch: () => {},
-        speak: (text, tone, done) => { log.push(text); finish = done; freeAt = t + 600 + text.length * 215 / tone.rate; },
+        speak: (text, tone, done) => { log.push(text); finish = done; freeAt = t + 600 + text.length * 215 / (tone.pace ?? tone.rate); },
     }, factionName, () => t, () => 0.1);
     const step = (ms: number, view: MeleeView): void => {
         for (let i = 0; i < ms; i += 400) {
@@ -468,6 +523,15 @@ function generalsOfFaction(f: string): string {
     step(40_000, { ...view(door(fc, C)), fighting: true, live });
     const told = log.slice(m).filter(x => x.includes(realName(guard)!) && x.includes(B) && x.includes(C));
     if (told.length !== 1) fail(`守将出身该交代一回，实说${told.length}回：${log.slice(m).join('｜')}`);
+    // 没掌过帅的败阵，不能说帅旗易手；掌帅的败阵才说谁接掌
+    const trio = roster.find(f => f.generals.filter(id => realName(id)).length >= 3 && f.id !== fc)!, [g1, g2, g3] = trio.generals.filter(id => realName(id));
+    const change = /接掌|改由|转听|接过/, war = (l: string, ...fallen: string[]): MeleeView => ({ ...view(door(fc, C)), fighting: true, live: { ...live, key: 'flag', deployLeft: 0, blooded: true, names: [factionName(trio.id)!, C], factionIds: [trio.id, fc], lead: [l, guard], lineup: [[g1, g2, g3], [guard]], out: [3, 1], fallen: [fallen, []] } });
+    const beaten = (v: MeleeView, who: string): string[] => { const from = log.length; step(25_000, v); return log.slice(from).filter(x => x.includes(realName(who)!) && /败下阵来|力战不敌|败阵|苦战不支/.test(x)); };
+    step(20_000, war(g1));
+    const moved = beaten(war(g3, g1), g1), kept = beaten(war(g3, g1, g2), g2);
+    if (moved.length !== 1 || !change.test(moved[0]) || !moved[0].includes(realName(g3)!)) fail(`掌帅的败阵没说谁接掌：${moved.join('｜')}`);
+    if (kept.length !== 1 || change.test(kept[0]) || !kept[0].includes(realName(g3)!)) fail(`没掌过帅的败阵说成了帅旗易手：${kept.join('｜')}`);
+    console.log(`帅旗：${moved[0]}｜${kept[0]}`);
     console.log(`势力对账：${after.find(x => x.includes(C))}｜${told[0]}`);
 }
 
@@ -477,6 +541,11 @@ if (stat.maxGapFight > 30_000) fail(`战场上冷场${Math.round(stat.maxGapFigh
 const have = CITIES_V2.filter(c => cityTales({ id: c.id, lat: c.lat, lng: c.lng }, factionName).length).length;
 const allGenerals = [...new Set(roster.flatMap(f => f.generals))].filter(id => realName(id));
 console.log(`念了${stat.lines}句，平均${(stat.chars / stat.lines).toFixed(1)}字，最长${stat.max}字；开口占${(100 * stat.talk / stat.time).toFixed(0)}%；战场最长静默${(stat.maxGapFight / 1000).toFixed(0)}秒，路上${(stat.maxGapRoad / 1000).toFixed(0)}秒（超过三十秒的${stat.longGap}次）；十分钟内重样${stat.repeat}句（${(100 * stat.repeat / stat.lines).toFixed(1)}%）`);
+const mean = (a: number[]): number => a.reduce((x, y) => x + y, 0) / a.length;
+console.log(`败局已定报大势 ${lastCalls} 句`);
+if (!lastCalls) fail('败局已定，一句大势也没报');
+console.log(`语速：阵上平均${mean(paces.fight).toFixed(2)}，路上平均${mean(paces.road).toFixed(2)}；全程${Math.min(...paces.road, ...paces.fight)}～${Math.max(...paces.road, ...paces.fight)}`);
+if (mean(paces.fight) < mean(paces.road) + 0.05) fail('阵上念得不比路上快');
 console.log(`据点有话可讲 ${have}/${CITIES_V2.length}；势力有来历 ${roster.filter(f => factionTales(f.id).length).length}/${roster.length}；武将有掌故 ${allGenerals.filter(id => generalFacts(id).length).length}/${allGenerals.length}`);
 for (const [scope, book] of Object.entries(tags)) {
     const all = [...book.values()].reduce((a, b) => a + b, 0), lore = ['own', 'foe', 'pair', 'faction', 'foeFaction', 'city', 'capital', 'general', 'around'].reduce((n, k) => n + (book.get(k) ?? 0), 0);
@@ -494,6 +563,7 @@ for (const [mode, label] of [['solo', '单人'], ['host', '随军']] as const) {
     console.log(`${label}说些什么：${[...book].sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k}${(100 * n / Math.max(1, all)).toFixed(0)}%`).join('、')}`);
     console.log(`${label}讲法：${[...wb].sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k}${(100 * n / Math.max(1, wAll)).toFixed(0)}%`).join('、')}`);
     if (!PRINT && ROUNDS >= 100) for (const w of ['直叙', '写景', '设问', '借口', '插话', '两头', '扣子'] as Way[]) {
+        if (mode === 'solo' && (w === '两头' || w === '扣子')) continue; // 单人路上没有另一头可说，不凑数（2026-12-29 主人令删废话）
         if ((wb.get(w) ?? 0) < wAll * 0.02) fail(`${label}赶路很少用${w}这种讲法`);
     }
 }

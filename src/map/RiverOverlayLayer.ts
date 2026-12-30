@@ -2,6 +2,7 @@ import L from 'leaflet';
 import { gameLog } from '../utils/GameLogger';
 import { displaySeasonBlend } from './seasonBlend';
 import { openCanalBits } from '../world/environment/riverCatalog';
+import { ancientEpoch, NO_ANCIENT_LAKES, setCurrentAncientLakes } from './ancientLakes';
 import { getGameMode } from '../data/generalOnStage';
 import type { RiverLinesMessage } from './paintedRivers';
 import type { PaintedWaterMessage } from '../workers/RiverWorker';
@@ -29,9 +30,11 @@ interface WaterTileCacheEntry {
     winter: ImageData | null;
     waves: Float32Array | null;
     ripples: Float32Array | null;
-    /** 换季淡入淡出用的画布，第一次换季才建 */
-    layers?: [HTMLCanvasElement, HTMLCanvasElement];
+    /** 换季淡入淡出用的两张位图（平常版、封冻版）：换季时才做，走完就还 */
+    fade?: [ImageBitmap, ImageBitmap] | 'making';
 }
+
+interface IceTile { el: HTMLCanvasElement; coords: L.Coords; entry: WaterTileCacheEntry }
 
 export interface RiverOverlayOptions extends L.GridLayerOptions {
     /** 写实江河湖海（src/map/PaintedWater.ts）：河流中心线也由本层画 */
@@ -39,6 +42,8 @@ export interface RiverOverlayOptions extends L.GridLayerOptions {
 }
 
 const WATER_TILE_CACHE_MAX = 240;
+/** 换季重画每帧最多占多少毫秒，画不完下一帧接着画 */
+const ICE_FRAME_MS = 3;
 
 export class RiverOverlayLayer extends L.GridLayer {
     private esriUrl: string;
@@ -74,11 +79,14 @@ export class RiverOverlayLayer extends L.GridLayer {
     /** 写实水面开关 */
     private painted: boolean;
     private canalBits = openCanalBits(0);
+    private lakeEpoch = ancientEpoch(0);
     /** 南北半球各自的封冻程度 0~1（北半球日历冬、南半球日历夏） */
     private iceNorth = 0;
     private iceSouth = 0;
     private paintedTimer: number | null = null;
     private iceRaf = 0;
+    /** 本轮还没重画的瓦片；一轮画完才开下一轮，免得每帧都只轮到前几块 */
+    private iceQueue: IceTile[] = [];
 
     constructor(options?: RiverOverlayOptions) {
         super({
@@ -127,11 +135,12 @@ export class RiverOverlayLayer extends L.GridLayer {
     }
 
     private sendPaintedState(): void {
-        const msg: PaintedWaterMessage = { type: 'paintedWater', on: this.painted, canalBits: this.canalBits };
+        const msg: PaintedWaterMessage = { type: 'paintedWater', on: this.painted, canalBits: this.canalBits, lakeEpoch: this.lakeEpoch };
         this.worker.postMessage(msg);
+        setCurrentAncientLakes(this.painted ? this.lakeEpoch : NO_ANCIENT_LAKES);
     }
 
-    /** 画法或通水运河变了：旧瓦片全部作废重出 */
+    /** 画法、通水运河或古湖变了：旧瓦片全部作废重出 */
     private rebuildPainted(): void {
         this.sendPaintedState();
         this.tileCache.clear();
@@ -140,65 +149,107 @@ export class RiverOverlayLayer extends L.GridLayer {
 
     private startPaintedWatch = (): void => {
         this.paintedTimer ??= window.setInterval(() => {
-            if (!this.painted || (this as any)._map?.getContainer()?.style?.visibility === 'hidden') return;
+            if (!this.painted || this.mapHidden()) return;
             const g = (window as any).game;
             const unlimited = getGameMode() === 'melee' || g?.cityManager?.getIsEditorMode?.() === true;
             const year = unlimited ? null : g?.timeSystem?.getYear?.();
             if (year === null || typeof year === 'number') {
-                const bits = openCanalBits(year);
-                if (bits !== this.canalBits) { this.canalBits = bits; this.rebuildPainted(); }
+                const bits = openCanalBits(year), lakes = ancientEpoch(year);
+                if (bits !== this.canalBits || lakes !== this.lakeEpoch) { this.canalBits = bits; this.lakeEpoch = lakes; this.rebuildPainted(); }
             }
-            if (this.syncIce()) this.repaintIce();
+            // 同一时刻只许有一条逐帧循环：已经在跑就不再开
+            if ((this.syncIce() || this.iceMoving() || this.iceQueue.length) && !this.iceRaf) this.iceRaf = requestAnimationFrame(this.stepIce);
         }, 180);
     };
 
     private stopPaintedWatch = (): void => {
         if (this.paintedTimer !== null) { window.clearInterval(this.paintedTimer); this.paintedTimer = null; }
         if (this.iceRaf) { cancelAnimationFrame(this.iceRaf); this.iceRaf = 0; }
+        this.iceQueue = [];
     };
+
+    /** 战术画面盖住了战略地图 */
+    private mapHidden(): boolean { return (this as any)._map?.getContainer()?.style?.visibility === 'hidden'; }
+
+    /** 正在换季（封冻程度在 0 与 1 之间） */
+    private iceMoving(): boolean { return this.iceNorth % 1 > 0 || this.iceSouth % 1 > 0; }
+
+    private iceAt(coords: { y: number; z: number }): number {
+        return (coords.y + 0.5) / 2 ** coords.z < 0.5 ? this.iceNorth : this.iceSouth;
+    }
 
     /** 按当前季节更新封冻程度，有变化返回 true */
     private syncIce(): boolean {
         const { season, next, blend } = displaySeasonBlend();
         const weight = (cold: number): number => (season === cold ? 1 - blend : 0) + (next === cold ? blend : 0);
         const n = weight(3), s = weight(1);
-        if (Math.abs(n - this.iceNorth) < 0.004 && Math.abs(s - this.iceSouth) < 0.004) return false;
+        // 走到头的 0 和 1 必须原样记下：差一点点没记，就永远算「还在换季」，逐帧重画停不下来
+        const same = (now: number, was: number): boolean => now === was || (now % 1 > 0 && Math.abs(now - was) < 0.004);
+        if (same(n, this.iceNorth) && same(s, this.iceSouth)) return false;
         this.iceNorth = n; this.iceSouth = s;
         return true;
     }
 
-    /** 换季时只重绘屏上会结冰的瓦片；过渡期内逐帧淡入淡出 */
-    private repaintIce = (): void => {
-        this.iceRaf = 0;
+    /** 屏上会结冰、而且画的不是当前封冻程度的瓦片 */
+    private staleIceTiles(): IceTile[] {
         const tiles = (this as any)._tiles as Record<string, { el?: HTMLCanvasElement; coords: L.Coords }> | undefined;
-        let any = false;
+        const out: IceTile[] = [];
         for (const key in tiles) {
             const { el, coords } = tiles[key], entry = (el as any)?._waterEntry as WaterTileCacheEntry | undefined;
-            const ctx = entry?.winter && el?.isConnected ? el.getContext('2d') : null;
-            if (!ctx || !el) continue;
-            this.paintEntry(ctx, el, entry!, coords);
-            any = true;
+            if (el?.isConnected && entry?.winter && (el as any)._iceAt !== this.iceAt(coords)) out.push({ el, coords, entry });
         }
-        if (any && (this.iceNorth % 1 > 0 || this.iceSouth % 1 > 0)) this.iceRaf = requestAnimationFrame(() => { this.syncIce(); this.repaintIce(); });
+        return out;
+    }
+
+    /** 换季逐帧淡入淡出：每帧限时；换季走完、都画到位就停；地图被战术画面盖住也停，回来由定时器接着画 */
+    private stepIce = (): void => {
+        this.iceRaf = 0;
+        if (this.mapHidden()) return;
+        this.syncIce();
+        if (!this.iceQueue.length) this.iceQueue = this.staleIceTiles();
+        const deadline = performance.now() + ICE_FRAME_MS;
+        while (this.iceQueue.length) {
+            const { el, coords, entry } = this.iceQueue.pop()!;
+            const ctx = el.isConnected && (el as any)._waterEntry === entry ? el.getContext('2d') : null;
+            if (ctx) this.paintEntry(ctx, el, entry, coords);
+            if (performance.now() >= deadline) break;
+        }
+        if (!this.iceQueue.length && !this.iceMoving()) this.iceQueue = this.staleIceTiles();
+        if (this.iceQueue.length || this.iceMoving()) this.iceRaf = requestAnimationFrame(this.stepIce);
+        else for (const entry of this.tileCache.values()) this.releaseFade(entry);
     };
 
+    /** 备好淡入淡出的两张位图；做好之前瓦片先按离得近的一版画 */
+    private makeFade(entry: WaterTileCacheEntry): void {
+        entry.fade = 'making';
+        void Promise.all([createImageBitmap(entry.imgData), createImageBitmap(entry.winter!)]).then(pair => {
+            if (this.iceMoving() && entry.fade === 'making') { entry.fade = pair; return; }
+            for (const bmp of pair) bmp.close();
+            if (entry.fade === 'making') entry.fade = undefined;
+        }, () => { entry.fade = undefined; });
+    }
+
+    private releaseFade(entry: WaterTileCacheEntry): void {
+        if (Array.isArray(entry.fade)) for (const bmp of entry.fade) bmp.close();
+        entry.fade = undefined;
+    }
+
     private paintEntry(ctx: CanvasRenderingContext2D, tile: HTMLElement, entry: WaterTileCacheEntry, coords: { y: number; z: number }): void {
-        const ice = !entry.winter ? 0 : (coords.y + 0.5) / 2 ** coords.z < 0.5 ? this.iceNorth : this.iceSouth;
+        const ice = entry.winter ? this.iceAt(coords) : 0;
+        const mixing = ice > 0.002 && ice < 0.998;
+        if (mixing && !entry.fade) this.makeFade(entry);
+        const fade = mixing && Array.isArray(entry.fade) ? entry.fade : null;
         (tile as any)._waterEntry = entry;
+        // 位图还没做好的记成没画到位，下一轮再画
+        (tile as any)._iceAt = mixing && !fade ? NaN : ice;
         // 封冻的岸边不再推碎浪
         (tile as any)._coastalWaves = ice > 0.5 ? null : entry.waves;
         (tile as any)._seaRipples = entry.ripples;
-        if (ice <= 0.002 || ice >= 0.998) { ctx.putImageData(ice >= 0.998 ? entry.winter! : entry.imgData, 0, 0); return; }
-        entry.layers ??= [entry.imgData, entry.winter!].map(img => {
-            const c = document.createElement('canvas');
-            c.width = c.height = 256;
-            c.getContext('2d')!.putImageData(img, 0, 0);
-            return c;
-        }) as [HTMLCanvasElement, HTMLCanvasElement];
+        if (!fade) { ctx.putImageData(ice > 0.5 ? entry.winter! : entry.imgData, 0, 0); return; }
         ctx.clearRect(0, 0, 256, 256);
-        ctx.drawImage(entry.layers[0], 0, 0);
+        ctx.drawImage(fade[0], 0, 0);
         ctx.globalAlpha = ice;
-        ctx.drawImage(entry.layers[1], 0, 0);
+        ctx.drawImage(fade[1], 0, 0);
         ctx.globalAlpha = 1;
     }
 
@@ -208,6 +259,8 @@ export class RiverOverlayLayer extends L.GridLayer {
         while (this.tileCache.size > WATER_TILE_CACHE_MAX) {
             const oldest = this.tileCache.keys().next().value as string | undefined;
             if (oldest === undefined) break;
+            const gone = this.tileCache.get(oldest);
+            if (gone) this.releaseFade(gone);
             this.tileCache.delete(oldest);
         }
     }

@@ -4,7 +4,7 @@
  *   ① 并入/删除的势力是否已从全部数据表消失
  *   ② 新起止年是否已写入 FACTION_SPAN
  *   ③ 武将改挂（35 位）是否已生效
- *   ④ 势力时代分段（长时代按年代分段）
+ *   ④ 每家都登记了时代
  *   ⑤ 全库重复 generalId（同人双 ID）
  *   ⑥ 武将在自己势力成立之前登场（登场年 < 势力起始年）
  *   ⑦ 挂错/不存在的 factionId、cityId
@@ -83,11 +83,9 @@ for (const [gid, to] of move) {
 }
 P(moveBad.length ? `未生效 ${moveBad.length}：\n  ` + moveBad.join('\n  ') : '全部已生效 ✅');
 
-// ④ 时代分段
-P(`\n## ④ 势力时代分段`);
-const segs = Object.entries(FACTION_ERA as Record<string, readonly { from: number; era: string }[]>);
-const multi = segs.filter(([, s]) => s.length > 1);
-P(`FACTION_ERA 登记 ${segs.length} 家｜多段 ${multi.length} 家｜段总数 ${segs.reduce((a, [, s]) => a + s.length, 0)}`);
+// ④ 时代登记
+P(`\n## ④ 势力时代`);
+P(`FACTION_ERA 登记 ${Object.keys(FACTION_ERA).length} 家`);
 const noEra = factions.filter(f => f.id !== 'panshu' && !(FACTION_ERA as any)[f.id]).map(f => f.id);
 P(noEra.length ? `缺时代 ${noEra.length}：${noEra.slice(0, 30).join(', ')}` : '缺时代：无 ✅');
 

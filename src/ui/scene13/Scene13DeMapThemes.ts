@@ -1,5 +1,5 @@
 import type { Biome, ElevationBand } from '../Scene13Biome';
-import { queryWinterSnow } from './WorldBaseMap';
+import { queryWinterFreeze, queryWinterSnow } from './WorldBaseMap';
 import { envZoneAt, type EnvZone } from '../../world/environment/envZones';
 
 export type DeMapThemeId =
@@ -760,7 +760,7 @@ export function waterTerrainForTheme(
     lng?: number,
 ): string {
     // 1. 冬季雪区 / 苔原：结冰 (DE Ice, Navigable 26 = ic2，非结冰期为清澈冷水 wtr)
-    if (season === 2 && isSnowArea(lat, elev, biome, lng)) {
+    if (season === 2 && ((lng !== undefined ? queryWinterFreeze(lat, lng) : null) ?? isSnowArea(lat, elev, biome, lng))) {
         return 'ic2';
     }
     if (biome === 'tundra_snow') {

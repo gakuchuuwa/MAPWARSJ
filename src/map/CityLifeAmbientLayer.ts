@@ -166,6 +166,8 @@ const PANE_ZINDEX = 568;       // 高于陆地动物(560)/植被(565)，低于�
 const FLIPBOOK_PANE_ZINDEX = 612; // 位于静态据点建筑层(610)之上、行军军团(620)与据点名牌旗帜(660)之下，专绘据点动态 Flipbook
 
 type StripFolder = 'SUCAI_BATTLEFIELD' | 'SUCAI_NATURE' | 'SUCAI_RESOURCE' | 'SUCAI_BUILDING' | 'SUCAI_FX';
+/** 工坊炉火，与战场火苗同一套图（tools/fire/bake-flames.mjs；图烤得密，画时乘 2/3） */
+const FORGE_FLAME = 'FLAME/SMALL/dir00';
 
 interface CityPortDock {
     pos: Pt;
@@ -2601,7 +2603,7 @@ export class CityLifeAmbientLayer {
                     this.loadStripAsset('SUCAI_BATTLEFIELD', 'BARRICADE_RUBBLE_A');
                 }
             }
-            this.loadStripAsset('SUCAI_FX', 'FIRE/FIRE_SMALL');
+            this.loadStripAsset('SUCAI_FX', FORGE_FLAME);
 
             // 同时预热当前季与下一季，保证季末五秒交叉渐变不会闪空。
             for (const fp of forestProps) {
@@ -3312,8 +3314,8 @@ export class CityLifeAmbientLayer {
                 const ang = ((h & 7) / 8) * Math.PI * 2;
                 const fxX = cPt.x + Math.cos(ang) * r;
                 const fxY = cPt.y + Math.sin(ang) * r * 0.58 - 4 * cityScale;
-                const forgeFrame = Math.floor(tSec * 20 + (h & 63));
-                this.drawStripSprite('SUCAI_FX', 'FIRE/FIRE_SMALL', forgeFrame, fxX, fxY, fxScale * 0.85, peaceAlpha * 0.82, this.fxCtx);
+                const forgeFrame = Math.floor(tSec * 18.75 + (h & 63));
+                this.drawStripSprite('SUCAI_FX', FORGE_FLAME, forgeFrame, fxX, fxY, fxScale * 0.85 * 2 / 3, peaceAlpha * 0.82, this.fxCtx);
             }
         }
         this.paintedPorts.end();

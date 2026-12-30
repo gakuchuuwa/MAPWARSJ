@@ -94,10 +94,9 @@ export class MeleeNarrator {
     private army(a: Army | undefined | null): MeleeArmy | null {
         const factionId = a && !a.isDestroyed ? a.getDisplayFactionId() : null, factionName = this.factionName(factionId);
         if (!a || !factionId || !factionName) return null;
-        const corps = a.classicCorps;
         return {
             id: a.id, factionId, factionName, generals: armyGenerals(a), troops: a.getTroops(),
-            cavalry: a.cultureSlots?.slice(0, 9).some(onHorse), standby: corps ? Math.max(0, corps.total - corps.sent) : 0,
+            cavalry: a.cultureSlots?.slice(0, 9).some(onHorse), band: a.classicBand || undefined,
         };
     }
 

@@ -90,6 +90,18 @@ export function bindWallSections(this: Scene13WarLayer): void {
     }
 }
 
+/** 营寨一边的营门带同一边的栅墙：血量规矩同城墙的墙段（见 bindWallSections）。 */
+export function bindCampWalls(parts: WarBuilding[]): void {
+    const gate = parts.find(b => b.key === 'STONE_GATE');
+    if (!gate) return;
+    const section = { gate, members: parts, material: 'wood' as const };
+    gate.maxHp *= 1.5;
+    for (const b of parts) {
+        b.section = section;
+        b.hp = b.maxHp = gate.maxHp;
+    }
+}
+
 /** 解除阻挡，士兵随即可以通行。 */
 function openWall(b: WarBuilding): void {
     b.sprite.obstruction = undefined;
@@ -105,7 +117,7 @@ function openWall(b: WarBuilding): void {
 export function collapseOneWall(this: Scene13WarLayer, b: WarBuilding, quiet = false): void {
     // 🔴 [2026-12-23 主人「中间的城门被毁才拉近，而且只拉一次。其他不用拉镜头。因为中间城门被毁意味着城中的士兵要全军出击了」]
     //    晋级赛认这座城的中圈（tournamentMidGateDown），攻城战认守方头一座城门（isDefenderGateDestroyed）：都是城里守军全军出击的那一刻。要在下面改状态之前判
-    if (!quiet && b.key === 'STONE_GATE' && this.userInteractingTimer <= 0
+    if (!quiet && !b.campFence && b.key === 'STONE_GATE' && this.userInteractingTimer <= 0
         && (this.tournament ? this.tournamentWallRing(b) === 1 && !this.tournamentMidGateDown(b.f) : b.f === 1 && !this.isDefenderGateDestroyed())) {
         this.camera.focus('breach', b, 5.2);
     }
@@ -156,6 +168,7 @@ export function collapsibleSprites(this: Scene13WarLayer): DecorSprite[] {
         out.push(sp);
     };
     for (const b of this.wallGates) add(b.sprite);
+    for (const b of this.campWalls) add(b.sprite);
     for (const t of this.arrowTowers) add(t.sprite);
     for (const b of this.cityBuildings) add(b.sprite);
     // 🔴 [2026-10-15 主人令「有坍塌动画的都是建筑」] 营寨也登记为建筑（只在 defBuildings 里）⇒ 倒塌帧同样要推进
@@ -244,7 +257,7 @@ export function hitBuilding(this: Scene13WarLayer, part: WarBuilding, damage: nu
         return;
     }
     if (section) {
-        const row = this.defenderCityType ? CITY_TYPE_GATE_FLOOR_SEC[this.defenderCityType] : undefined;
+        const row = b.campFence ? CITY_TYPE_GATE_FLOOR_SEC.stockade : this.defenderCityType ? CITY_TYPE_GATE_FLOOR_SEC[this.defenderCityType] : undefined;
         const floorSec = (row ?? { wood: 20, stone: 35, fortified: 42 })[section.material];
         const minHp = b.maxHp * (1 - (this.battleSec - b.hitAt) / floorSec);
         b.hp = Math.max(b.hp, minHp);
@@ -316,11 +329,13 @@ export function trackCityBuilding(this: Scene13WarLayer, sp: DecorSprite, kind?:
     const isCastle = name.includes('CASTLE');
     const towerProfile = this.tournament
         ? (isCastle ? { range: 420, reload: 1.8, atk: 11 } : { range: 360, reload: 2.0, atk: 6 })
-        : (this.defenderCityType === 'small_city' || this.defenderCityType === 'stockade')
-            ? { range: 320, reload: 2.2, atk: 5 }
-            : (this.defenderCityType === 'medium_city' || this.defenderCityType === 'pass')
-                ? { range: 360, reload: 2.0, atk: 6 }
-                : { range: 400, reload: 1.8, atk: 7 };
+        : name.includes('_TOWER_AGE4')
+            ? { range: 400, reload: 1.8, atk: 7 }
+            : (this.defenderCityType === 'small_city' || this.defenderCityType === 'stockade')
+                ? { range: 320, reload: 2.2, atk: 5 }
+                : (this.defenderCityType === 'medium_city' || this.defenderCityType === 'pass')
+                    ? { range: 360, reload: 2.0, atk: 6 }
+                    : { range: 400, reload: 1.8, atk: 7 };
     this.cityBuildings.push({
         sprite: sp,
         name,

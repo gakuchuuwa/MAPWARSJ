@@ -132,6 +132,21 @@ function spriteFrameOf(b: WarBank | undefined, set: string, f: number, dir: numb
     return mine?.[dir] ?? other?.[dir];
 }
 
+/** 这一刻播到第几帧、后面接哪一帧、走到两帧之间的几成。各动作帧数不同，按「每秒 8 相位」换算。结果共用一个对象，下次调用即覆盖 */
+const frameNow = { fr: 0, next: 0, k: 0 };
+function unitFrameAt(b: WarBank, set: string, phase: number, st: number | undefined): typeof frameNow {
+    const n = b.frames[set] ?? 8;
+    const loops = set !== 'die' && (set === 'move' || set === 'idle' || st === 0);
+    const at = set === 'die' ? phase / DEATH_ANIM * n   // DEATH_ANIM 内播完，冻结末帧
+        : loops ? phase * n * loopRate(b, set) / 8      // 移动/待命/走路：循环
+            : phase * n / 8;                            // 出手：播满停末帧（ph=8 不溢出回第一帧）
+    const whole = Math.floor(at);
+    frameNow.fr = loops ? whole % n : Math.min(n - 1, whole);
+    frameNow.next = loops ? (frameNow.fr + 1) % n : Math.min(n - 1, frameNow.fr + 1);
+    frameNow.k = frameNow.next === frameNow.fr || at - whole < 0.02 ? 0 : at - whole;
+    return frameNow;
+}
+
 /** 自己会发光的箭弹 */
 const FIRE_PROJ = new Set(['PROJ_ARROW_FIRE', 'PROJ_FIRE', 'FLAMETHROWER_FLAME', 'PROJ_FIRE_LANCER']);
 
@@ -506,12 +521,12 @@ export function render(this: Scene13WarLayer): void {
 
     // 攻城时按精灵查受损建筑，避免每棵树和每块贴花都扫一遍守方建筑与城门。
     let buildingsBySprite: Map<DecorSprite, WarBuilding> | undefined;
-    if (this.battleType === 'siege' || this.deCampaignMapId || this.tournament) {
+    if (this.battleType === 'siege' || this.deCampaignMapId || this.tournament || this.campWalls.length) {
         buildingsBySprite = new Map();
         for (const building of this.defBuildings) {
             if (!buildingsBySprite.has(building.sprite)) buildingsBySprite.set(building.sprite, building);
         }
-        for (const gate of this.wallGates) {
+        for (const gate of [...this.wallGates, ...this.campWalls]) {
             if ((gate.key === 'STONE_GATE' || gate.key === 'WOOD_WALL') && !buildingsBySprite.has(gate.sprite)) {
                 buildingsBySprite.set(gate.sprite, gate);
             }
@@ -535,6 +550,31 @@ export function render(this: Scene13WarLayer): void {
 
     // 2) 再画躺在地上的尸体（压在道路、农田、地面贴花之上，且在所有活人、立面建筑、树木之下）
     this.corpseGround.draw(ctx, this.worldCX - TAC_MAP_HALF_W, this.worldCY - TAC_MAP_HALF_H, viewBounds, look);
+
+    // 慢动作特写：画面当中的兵补上两帧之间的过渡，动作放慢了也不一跳一跳
+    const slowMotion = this.finale.slow;
+    const focusX = this.worldCX - this.tacticalPanX / zoom, focusY = this.worldCY - this.tacticalPanY / zoom;
+    const blendsFrames = (x: number, y: number): boolean => slowMotion && Math.abs(x - focusX) < 320 && Math.abs(y - focusY) < 220;
+
+    // 2b) 全场兵的影子合成一层铺在地上，见 Scene13UnitShade
+    this.unitShade.begin(cv.width, cv.height, ctx.getTransform());
+    for (let i = flatEndIdx; i < vis.length; i++) {
+        const v = vis[i];
+        if (v.kind !== 'unit' || v.a <= 0.004) continue;
+        const b = this.bank[v.key];
+        let set = v.set, img = spriteFrameOf(b, set, v.f, v.dir);
+        if (!img) { set = 'move'; img = spriteFrameOf(b, set, v.f, v.dir); }
+        const shade = (img as { shade?: ImageBitmap } | undefined)?.shade, dm = b?.dyn?.[set]?.[v.dir];
+        if (!shade || !dm) continue;
+        const s = UNIT_PX * (WAR_TYPES[v.key]?.sz ?? 1) / 64;
+        const x = v.x - dm.hx * s, y = v.y - dm.hy * s, w = dm.fw * s, h = dm.fh * s;
+        if (x > vMaxX || x + w < vMinX || y > vMaxY || y + h < vMinY) continue;
+        const { fr, next, k } = unitFrameAt(b, set, v.fr, v.st);
+        const then = blendsFrames(v.x, v.y) ? k : 0;
+        this.unitShade.add(shade, fr * dm.fw, dm.fw, dm.fh, x, y, w, h, v.a * (1 - then));
+        if (then) this.unitShade.add(shade, next * dm.fw, dm.fw, dm.fh, x, y, w, h, v.a * then);
+    }
+    this.unitShade.flush(ctx);
 
     // 脚下的底尘：盖在地面和尸体上、活人之下
     const snowGround = this.groundLayerGL?.snowGround ?? false;
@@ -611,9 +651,6 @@ export function render(this: Scene13WarLayer): void {
         { back: 28, side: -2, alpha: 0.78, frStep: 0.08 },
     ];
 
-    // 慢动作特写：画面当中的兵补上两帧之间的过渡，动作放慢了也不一跳一跳
-    const slowMotion = this.finale.slow;
-    const focusX = this.worldCX - this.tacticalPanX / zoom, focusY = this.worldCY - this.tacticalPanY / zoom;
     for (let vi2 = flatEndIdx; vi2 < vis.length; vi2++) {
         const v = vis[vi2];
         if (v.kind === 'environment') {
@@ -641,12 +678,7 @@ export function render(this: Scene13WarLayer): void {
         // [2026-08-15 全帧修复] 各动作帧数不同（S10DB=8，AoE2=30~60），
         // 帧宽按该动作实际帧数算、帧号按「每秒 8 相位」换算，循环节奏与原 8 帧素材一致。
         const n = b.frames[drawSet] ?? 8;
-        const loops = drawSet !== 'die' && (drawSet === 'move' || drawSet === 'idle' || v.st === 0);
-        const fr = drawSet === 'die'
-            ? Math.min(n - 1, Math.floor(v.fr / DEATH_ANIM * n))   // 死亡：DEATH_ANIM 内播完 n 帧，冻结末帧
-            : loops
-                ? Math.floor(v.fr * n * loopRate(b, drawSet) / 8) % n // 移动/待命/走路：循环
-                : Math.min(n - 1, Math.floor(v.fr * n / 8));       // 攻击/近战/冲锋：播满停末帧（ph=8 不再溢出回第一帧）
+        const { fr, next, k: between } = unitFrameAt(b, drawSet, v.fr, v.st);
         const dm = b.dyn?.[drawSet]?.[v.dir];
         // 🔴 DE 素材 meta 未就绪：跳过本帧，S10DB 正方形假设（fh=84）会切错 DE 非正方形 strip（144px 等）
         if (!dm && b.isDE) continue;
@@ -728,10 +760,8 @@ export function render(this: Scene13WarLayer): void {
                 // 🔴 [2026-10-11 检查回滚] 上一版把这里改成 `s = 1.0`（顺手删掉 size 乘数 sz），已恢复：
                 //   UNIT_PX = 64 ⇒ 基准缩放本来就是 1.0（DE 原生），`sz` 是**兵种之间的相对尺子**
                 //   （骑兵 1.15~1.2、战象 0.7~0.8、法师 0.55，共 25 支），删掉它等于把战象凭空放大 25~43%。
-                const at = !slowMotion || Math.abs(v.x - focusX) >= 320 || Math.abs(v.y - focusY) >= 220 ? fr
-                    : drawSet === 'die' ? v.fr / DEATH_ANIM * n : loops ? v.fr * n * loopRate(b, drawSet) / 8 : v.fr * n / 8;
-                const k = at - Math.floor(at), next = loops ? (fr + 1) % n : Math.min(n - 1, fr + 1);
-                if (k < 0.02 || next === fr) ctx.drawImage(img, fr * dm.fw, 0, dm.fw, dm.fh, drawX, drawY, drawWidth, drawHeight);
+                const k = blendsFrames(v.x, v.y) ? between : 0;
+                if (!k) ctx.drawImage(img, fr * dm.fw, 0, dm.fw, dm.fh, drawX, drawY, drawWidth, drawHeight);
                 else {
                     const [now, then] = crossFade(v.a, k);
                     ctx.globalAlpha = now;
@@ -933,6 +963,19 @@ export function render(this: Scene13WarLayer): void {
                 continue;
             }
 
+            if (a.proj === 'PROJ_FIRE' || a.proj === 'FLAMETHROWER_FLAME') {
+                // 猛火油柜、希腊火喷出的火舌：同一套火苗，火尖朝着喷的方向，出口细、越远越大，到头散掉
+                this.ensureFx('FX_FIRE_LARGE');
+                ctx.save();
+                ctx.globalAlpha *= Math.min(1, p * 8, (1 - p) * 5);
+                ctx.translate(x, y);
+                ctx.rotate(Math.atan2(a.dy, a.dx) + Math.PI / 2);
+                ctx.scale(0.8, 1.15);
+                drawFlame.call(this, ctx, 0, 16, 0.3 + 0.4 * p, a.x + a.y, 'FX_FIRE_LARGE');
+                ctx.restore();
+                continue;
+            }
+
             const pa = this.projBank[a.proj];
             if (!pa?.img || !pa.fw) continue;   // 素材未就绪（加载中跳过）
 
@@ -953,9 +996,6 @@ export function render(this: Scene13WarLayer): void {
             } else if (a.proj === 'PROJ_THROWING_AXE') {
                 // 飞斧空中 360° 旋转
                 fr = Math.floor(p * 24) % pa.n;
-            } else if (a.proj === 'PROJ_FIRE' || a.proj === 'FLAMETHROWER_FLAME') {
-                // 猛火油柜喷火 / 法师的希腊火：30 帧火焰动画循环播放
-                fr = Math.floor(p * pa.n) % pa.n;
             } else if (PROJ_FRAME_DUR[a.proj]) {
                 fr = Math.floor((a.t - delay) / PROJ_FRAME_DUR[a.proj]) % pa.n;
             } else if (pa.n > 1) {

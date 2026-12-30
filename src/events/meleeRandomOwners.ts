@@ -5,22 +5,28 @@
  *   · 每局开局抽一次各家绑定的据点和其余据点的归属（meleeSeating），所有势力都在场；局中城被占照常换主，不重抽、不迁都、无亡国；
  *   · 绑定据点归本家时，本势力武将全驻在此城，能守城也能领兵出征；
  *   · 绑定据点被别家占领后，本势力武将仍留在该城替占领方守城，不能出征，直到在此复国（或夺回）；
- *   · 没有绑定势力的据点整局没有武将，靠驻军守城；
- *   · 军团溃败、绑定据点易主失守时在城里的武将歇一年；
- *   · 每轮（玩家把 69 个文化各跟随一次）开始前查缺：哪个军团已经没有能出征的在场势力，就排队等一家失守势力在原绑定据点复国；
+ *   · 没有势力落脚的关隘要塞，各派一员史上有关的武将把守，关隘归他的势力；他整局守在那里，不随军出征，关隘失守就替占领方守；
+ *     🔴 [2026-12-29 主人「专门给这个关隘要塞安排一个武将过来把守」]
+ *   · 其余没有绑定势力的据点整局没有武将，靠驻军守城；
+ *   · 军团溃败、绑定据点易主失守时在城里的武将歇一年（来去如风的文化歇半年）；
+ *   · 复国只在玩家找上门时发生：失守势力的武将和别家一样有机会被玩家选中，玩家到了城下，他就据城起兵、换回本家旗号；
+ *     只有普鲁文化的势力会自己复国（GameConfig MELEE_TRAITS.PURU）；
+ *     🔴 [2026-12-29 主人令「先不要现在的复国系统……等以后玩家正好要去找这个武将的时候，就可以让这个武将的势力复国」]
  *   · 离开乱斗：还挂着本模块所给势力的城还原成原主；
  *   · 不走占城流程（`skipCaptureLog`）：不播报、不冒烟。
+ * 远征模式用同一套，只是 15 家正统王朝的武将、据点都并进华夏一家（见 expedition.ts）。
  */
 import { getCityMaxTroops } from '../config/CityConfig';
 import { GameConfig } from '../config/GameConfig';
 import { CITIES_V2 } from '../data/cities_v2';
-import { getDefaultCityFactionId, setMeleeCityGeneralsProvider } from '../data/FactionGenerals';
+import { getDefaultCityFactionId, getFactionIdOfGeneral, setFactionMerge, setMeleeCityGeneralsProvider } from '../data/FactionGenerals';
 import type { City } from '../types/core';
 import type { CityManager } from '../world/CityManager';
+import { HUAXIA, inHuaxia, toExpeditionRoster, toExpeditionSeats } from './expedition';
 import {
     buildMeleeRoster,
     fillMeleeOwners,
-    pickMeleeFirstFaction,
+    rollMeleePassGuards,
     rollMeleeSeats,
     weightedOrder,
     type MeleeGeneral,
@@ -29,23 +35,24 @@ import {
 
 /** 开局驻军按城里一员武将一万算；军团带多少兵与武将人数无关 */
 const MELEE_CORPS_TROOPS = 10_000;
-/** 一支军团、一座城最多几员武将 */
-export const MELEE_CORPS_MAX = 5;
 /** 军团溃败、丢了城的武将歇这么多游戏秒（一年）才能再守城、再出征 */
 const DEFEATED_REST_SECONDS = 60;
 
 export interface MeleeSaveState {
-    /** 等着复国补上的军团 */
-    pending: string[];
     /** 势力 → 本局绑定据点 */
     seats?: Record<string, string>;
+    /** 关隘要塞 → 派去把守的武将 */
+    guards?: Record<string, string>;
+    /** 这一局是远征 */
+    expedition?: boolean;
     /** 在歇的武将 → 还要歇多少游戏秒 */
     resting?: Record<string, number>;
 }
 
-export interface MeleeFirstStop { factionId: string; cityId: string }
-
 let roster: MeleeRoster | null = null;
+/** 远征的名册；这一局走不走远征看 expedition */
+let expeditionRoster: MeleeRoster | null = null;
+let expedition = false;
 let manager: CityManager | null = null;
 let active = false;
 const applied = new Map<string, string>();
@@ -53,21 +60,31 @@ const applied = new Map<string, string>();
 const seatOf = new Map<string, string>();
 /** 据点 → 本局绑定在此的势力（至多一家，整局固定） */
 const boundOf = new Map<string, string>();
+/** 关隘要塞 → 派去把守的武将（整局固定） */
+const guardOf = new Map<string, string>();
+/** 派去守关的武将 → 他守的关隘 */
+const postOf = new Map<string, string>();
 const restingUntil = new Map<string, number>();
-let pending: string[] = [];
-/** 抽好了、还没铺到地图上的开局 */
-let drawn: { seats: Map<string, string>; first: MeleeFirstStop } | null = null;
-/** 这一局玩家出生在哪座据点城外、先去跟哪家；去过就清空，读档的局没有 */
-let firstStop: MeleeFirstStop | null = null;
 let nowSeconds: () => number = () => 0;
 let afield: () => ReadonlySet<string> = () => new Set();
 
 export function setMeleeTimeSource(fn: () => number): void { nowSeconds = fn; }
 /** 现在领兵在外的武将 */
 export function setMeleeAfieldSource(fn: () => ReadonlySet<string>): void { afield = fn; }
+/** 乱斗的世界规则在起作用：乱斗、远征都算 */
 export function isMeleeWorld(): boolean { return active; }
+/** 这一局是远征 */
+export function isExpedition(): boolean { return active && expedition; }
 
-function rosterOf(): MeleeRoster { return (roster ??= buildMeleeRoster()); }
+function baseRoster(): MeleeRoster { return (roster ??= buildMeleeRoster()); }
+function rosterOf(): MeleeRoster { return expedition ? (expeditionRoster ??= toExpeditionRoster(baseRoster())) : baseRoster(); }
+
+/** 走不走远征：换名册，15 家的武将改算华夏的人 */
+function setExpedition(on: boolean): void {
+    expedition = on;
+    rankedIds.clear();
+    setFactionMerge(on ? inHuaxia : null);
+}
 
 function isResting(generalId: string): boolean {
     const until = restingUntil.get(generalId);
@@ -77,27 +94,42 @@ function isResting(generalId: string): boolean {
     return false;
 }
 
-/** 军团溃败、丢了城的武将歇一年 */
+/** 军团溃败、丢了城的武将歇一年；「来去如风」的文化只歇半年 */
 export function restMeleeGenerals(generalIds: Iterable<string>): void {
     if (!active) return;
-    for (const id of generalIds) restingUntil.set(id, nowSeconds() + DEFEATED_REST_SECONDS);
+    const { STEPPE_CULTURES, STEPPE_DEFEAT_REST } = GameConfig.CULTURE_COMBAT;
+    for (const id of generalIds) {
+        const steppe = STEPPE_CULTURES.includes(meleeCultureOfFaction(getFactionIdOfGeneral(id)) ?? '');
+        restingUntil.set(id, nowSeconds() + DEFEATED_REST_SECONDS * (steppe ? STEPPE_DEFEAT_REST : 1));
+    }
 }
 
 function awake(ids: readonly string[]): readonly string[] {
     return restingUntil.size ? ids.filter((id) => !isResting(id)) : ids;
 }
 
-/** 名将在前 */
+/** 名将在前，同一档里随机 */
 function idsByFame(list: readonly MeleeGeneral[]): string[] {
-    return [...list].sort((a, b) => Number(b.famous) - Number(a.famous)).map((g) => g.id);
+    return weightedOrder(list, () => 1).sort((a, b) => Number(b.famous) - Number(a.famous)).map((g) => g.id);
 }
 
 const rankedIds = new Map<string, string[]>();
+/** 在本家据点的武将；派去守关的不算 */
 function generalsOf(factionId: string): readonly string[] {
     let ids = rankedIds.get(factionId);
-    if (!ids) rankedIds.set(factionId, ids = idsByFame(rosterOf().factions.get(factionId)?.generals ?? []));
+    if (!ids) rankedIds.set(factionId, ids = idsByFame((rosterOf().factions.get(factionId)?.generals ?? []).filter((g) => !postOf.has(g.id))));
     return ids;
 }
+
+/**
+ * 重排这家武将的先后，下一次出征、守城就换一批人。只在起完一支兵、守完一仗时调：
+ * 一场仗从开打到收场先后不变，立绘栏、战场、解说取到的才是同一批人。
+ * 🔴 [2026-12-29 主人「为什么副将总是那几位？」]
+ */
+export function remixMeleeGenerals(factionId: string | null | undefined): void { if (factionId) rankedIds.delete(factionId); }
+
+/** 这座城守完一仗，重排守将的先后 */
+export function remixMeleeGuards(cityId: string): void { remixMeleeGenerals(boundOf.get(cityId)); }
 
 /** 本家绑定据点仍归本家所有时返回该据点 id，否则 null */
 function ownSeat(factionId: string): string | null {
@@ -117,10 +149,15 @@ function cityGenerals(cityId: string): readonly string[] {
     return owner ? awake(generalsOf(owner)) : [];
 }
 
-/** 守城的武将：整局跟随据点绑定势力（被占领后替占领方守城）；无绑定据点为空 */
+/** 驻在这座城的武将：绑定势力的全部武将，或派来守关的那一员。都没有就是空 */
+function stationedAt(cityId: string): readonly string[] {
+    const bound = boundOf.get(cityId), guard = guardOf.get(cityId);
+    return bound ? generalsOf(bound) : guard ? [guard] : [];
+}
+
+/** 守城的武将：整局驻在此城（被占领后替占领方守城） */
 function guardsAt(cityId: string, away: ReadonlySet<string>): string[] {
-    const bound = boundOf.get(cityId);
-    return bound ? awake(generalsOf(bound)).filter((id) => !away.has(id)) : [];
+    return awake(stationedAt(cityId)).filter((id) => !away.has(id));
 }
 
 /** 能守城的武将 */
@@ -132,28 +169,29 @@ function bind(factionId: string, cityId: string): void {
 }
 
 function onOwnerChanged(cityId: string, _from: string, to: string): void {
-    const bound = boundOf.get(cityId);
-    if (!bound) return;
-    if (to === bound) {
-        for (const id of generalsOf(bound)) restingUntil.delete(id);
+    const ids = stationedAt(cityId);
+    if (!ids.length) return;
+    if (to === (boundOf.get(cityId) ?? getFactionIdOfGeneral(ids[0]))) {
+        for (const id of ids) restingUntil.delete(id);
         return;
     }
-    // 城破时在城里的绑定武将算败阵歇一年；领兵在外的不算
+    // 城破时在城里的武将算败阵歇一年；领兵在外的不算
     const out = afield();
-    restMeleeGenerals(generalsOf(bound).filter((id) => !out.has(id)));
+    restMeleeGenerals(ids.filter((id) => !out.has(id)));
 }
 
 /** 照地图上现在的归属与绑定据点接管乱斗世界（开局抽完、读档以后各调一次） */
-function takeOver(cityManager: CityManager, seats: Iterable<readonly [string, string]>): void {
+function takeOver(cityManager: CityManager, seats: Iterable<readonly [string, string]>, guards: Iterable<readonly [string, string]>): void {
     const r = rosterOf();
     manager = cityManager;
     active = true;
     seatOf.clear();
     boundOf.clear();
+    guardOf.clear();
+    postOf.clear();
     restingUntil.clear();
-    pending = [];
-    firstStop = null;
     applied.clear();
+    rankedIds.clear();
     for (const c of cityManager.getCities()) {
         if (c.factionId) applied.set(c.id, c.factionId);
     }
@@ -175,36 +213,27 @@ function takeOver(cityManager: CityManager, seats: Iterable<readonly [string, st
             bind(f, c);
         }
     }
+    for (const [c, g] of guards) {
+        if (!r.generals.has(g) || !manager.getCity(c) || boundOf.has(c) || postOf.has(g)) continue;
+        guardOf.set(c, g);
+        postOf.set(g, c);
+    }
     cityManager.onOwnerChanged = onOwnerChanged;
     setMeleeCityGeneralsProvider(cityGenerals, meleeStationOf, cityGuards);
 }
 
-/**
- * 抽这一局：谁登场、各绑哪座据点、玩家先去跟哪家。地图还没建就能抽，开局镜头和出生地要用；
- * 铺到地图上（syncMeleeRandomOwners）用的是同一次抽的结果。
- */
-function drawOpening(): NonNullable<typeof drawn> {
-    if (drawn) return drawn;
-    const r = rosterOf();
-    const seats = rollMeleeSeats(r);
-    const factionId = pickMeleeFirstFaction(r, seats);
-    return (drawn = { seats, first: { factionId, cityId: seats.get(factionId)! } });
+function expeditionSeats(seats: ReadonlyMap<string, string>): Map<string, string> {
+    const typeOf = new Map(CITIES_V2.map((c) => [c.id, c.type]));
+    return toExpeditionSeats(seats, (id) => typeOf.get(id));
 }
 
-/** 乱斗的出生据点：这一局第一家要跟的势力的绑定据点 */
-export function meleeBirthCityId(): string { return (firstStop ?? drawOpening().first).cityId; }
-
-/** 开局第一次去跟随找哪家，只给一次 */
-export function takeMeleeFirstFaction(): string | null {
-    const id = firstStop?.factionId ?? null;
-    firstStop = null;
-    return id;
-}
-
-export function syncMeleeRandomOwners(cityManager: CityManager, meleeOn: boolean): void {
-    if (!meleeOn) {
-        if (!active) return;
+/** mode：null 离开；乱斗、远征互换时先还原再重抽 */
+export function syncMeleeRandomOwners(cityManager: CityManager, mode: 'melee' | 'expedition' | null): void {
+    const exp = mode === 'expedition';
+    if (active && mode && exp === expedition) return;
+    if (active) {
         active = false;
+        setExpedition(false);
         cityManager.onOwnerChanged = null;
         setMeleeCityGeneralsProvider(null, null, null);
         for (const [cityId, factionId] of applied) {
@@ -214,31 +243,30 @@ export function syncMeleeRandomOwners(cityManager: CityManager, meleeOn: boolean
             }
         }
         applied.clear();
-        return;
     }
-    if (active) return;
-    const r = rosterOf();
-    const { seats, first } = drawOpening();
-    drawn = null;
+    if (!mode) return;
+    const r = baseRoster();
+    const seats = rollMeleeSeats(r);
 
-    const owners = fillMeleeOwners(r, seats);
+    // 远征也先照各家分好城，再把 15 家的并给华夏
+    const guards = rollMeleePassGuards(r, seats);
+    const owners = fillMeleeOwners(r, seats, guards);
+    if (exp) for (const [c, f] of owners) owners.set(c, inHuaxia(f));
+    setExpedition(exp);
     for (const { id } of CITIES_V2) {
         const factionId = owners.get(id);
         const city = cityManager.getCity(id);
         if (!factionId || !city || city.factionId === factionId) continue;
         cityManager.updateCity(id, { factionId }, { skipCaptureLog: true });
     }
-    takeOver(cityManager, seats);
-    firstStop = first;
+    takeOver(cityManager, exp ? expeditionSeats(seats) : seats, guards);
     for (const { id } of CITIES_V2) setMeleeOpeningGarrison(id);
 }
 
-/** 城里有几员武将：只看绑定在此的势力，在歇的也算，领兵在外的不算 */
+/** 城里有几员武将：在歇的也算，领兵在外的不算 */
 function generalCountAt(cityId: string): number {
-    const bound = boundOf.get(cityId);
-    if (!bound) return 0;
     const out = afield();
-    return generalsOf(bound).filter((id) => !out.has(id)).length;
+    return stationedAt(cityId).filter((id) => !out.has(id)).length;
 }
 
 /**
@@ -265,19 +293,17 @@ function setMeleeOpeningGarrison(cityId: string): void {
     manager!.updateCityLabel(cityId);
 }
 
-/** 复国收尾：旧部都来投奔，不再歇着 */
-export function settleMeleeRestoration(cityId: string): void {
-    const owner = active ? capitalOwner(cityId) : null;
-    if (!owner) return;
-    for (const id of generalsOf(owner)) restingUntil.delete(id);
-}
-
 /** 绑定据点仍归本家时，城里现在能出征的本势力武将，名将在前。否则为空 */
 export function idleMeleeGenerals(cityId: string, busy: ReadonlySet<string>): string[] {
     return active ? cityGenerals(cityId).filter((id) => !busy.has(id)) : [];
 }
 
-/** 城里现在能守城的武将：整局跟随据点绑定势力 */
+/** 能随远征军出征的名将，不论首都还在不在手里；在歇的、守关的、领兵在外的不算 */
+export function idleExpeditionGenerals(busy: ReadonlySet<string>): string[] {
+    return isExpedition() ? awake(generalsOf(HUAXIA)).filter((id) => isMeleeFamous(id) && !busy.has(id)) : [];
+}
+
+/** 城里现在能守城的武将 */
 export function idleMeleeGuards(cityId: string, busy: ReadonlySet<string>): string[] {
     return active ? guardsAt(cityId, busy) : [];
 }
@@ -294,53 +320,20 @@ export function meleeSeatOf(factionId: string | null | undefined): string | null
 
 // ── 复国 ──────────────────────────────────────────────
 
-function legionPresent(legion: string): boolean {
-    return (rosterOf().usersOfLegion.get(legion) ?? []).some((f) => !!ownSeat(f));
+/** 绑定据点被别家占着时，城里歇好了、没在外领兵的本家武将，名将在前。据点还在本家手里、或没有绑定势力，都是空 */
+export function captiveMeleeGenerals(cityId: string): string[] {
+    const bound = active ? boundOf.get(cityId) : undefined;
+    if (!bound || manager?.getCity(cityId)?.factionId === bound) return [];
+    return guardsAt(cityId, afield());
 }
 
-/** 新一轮开始：哪个军团已经没有能出征的在场势力在用，就排队等复国。每个文化都有自己的军团，军团到齐文化就到齐 */
-export function noteMeleeRoundStart(): void {
-    if (!active) return;
-    pending = [...rosterOf().usersOfLegion].filter(([, users]) => !users.some((f) => !!ownSeat(f))).map(([l]) => l);
-}
-
-function pickRestoration(
-    factionIds: readonly string[],
-    blocked: (cityId: string) => boolean,
-    onlyFrom?: string,
-): { factionId: string; cityId: string } | null {
-    // 只在被别家占领的原绑定据点复国；城中全员都在歇或都在外领兵时先不复国
-    const out = afield();
-    const conquered = factionIds.filter((f) => {
-        const cityId = seatOf.get(f);
-        if (!cityId) return false;
-        const owner = manager!.getCity(cityId)?.factionId;
-        if (!owner || owner === f || (onlyFrom && owner !== onlyFrom) || blocked(cityId)) return false;
-        return rosterOf().factions.get(f)!.generals.some((g) => !out.has(g.id) && !isResting(g.id));
-    });
-    const factionId = weightedOrder(conquered, (f) => rosterOf().factions.get(f)!.generals.length)[0];
-    return factionId ? { factionId, cityId: seatOf.get(factionId)! } : null;
-}
-
-/** 下一处该复国的：失守的普鲁势力先来（GameConfig MELEE_TRAITS.PURU），再补缺席的军团。暂时没有空当的留在队里，下次再试 */
-export function nextMeleeRestoration(blocked: (cityId: string) => boolean): { factionId: string; cityId: string } | null {
+/** 普鲁·败而复国：失守的普鲁势力，城中武将歇好了就自己在原据点复国，不等玩家找上门 */
+export function nextPuruRestoration(blocked: (cityId: string) => boolean): { factionId: string; cityId: string } | null {
     if (!active) return null;
-    const puru = pickRestoration([...seatOf.keys()].filter((f) => meleeTraitCulture(f) === 'PURU'), blocked);
-    if (puru) return puru;
-    pending = pending.filter((l) => !legionPresent(l));
-    for (const legion of pending) {
-        const hit = pickRestoration(rosterOf().usersOfLegion.get(legion) ?? [], blocked);
-        if (hit) return hit;
-    }
-    return null;
-}
-
-/** 一家独大时，从它占着的绑定据点里挑一家失守势力原地复国 */
-export function pickMeleeRestorationFrom(
-    largestFactionId: string,
-    blocked: (cityId: string) => boolean,
-): { factionId: string; cityId: string } | null {
-    return active ? pickRestoration([...seatOf.keys()], blocked, largestFactionId) : null;
+    const ready = [...seatOf].filter(([f, cityId]) =>
+        meleeTraitCulture(f) === 'PURU' && !blocked(cityId) && captiveMeleeGenerals(cityId).length > 0);
+    const hit = weightedOrder(ready, ([f]) => rosterOf().factions.get(f)!.generals.length)[0];
+    return hit ? { factionId: hit[0], cityId: hit[1] } : null;
 }
 
 // ── 跟随要用的查询 ──────────────────────────────────────
@@ -354,6 +347,11 @@ export function meleeTraitCulture(factionId: string | null | undefined): string 
     return active ? meleeCultureOfFaction(factionId) : null;
 }
 
+/** 本局绑在这座据点的势力，不论据点现在归谁 */
+export function meleeBoundFactionOf(cityId: string): string | null {
+    return (active && boundOf.get(cityId)) || null;
+}
+
 export function meleeLegionOfGeneral(generalId: string): string | null {
     return rosterOf().generals.get(generalId)?.legion || null;
 }
@@ -362,8 +360,10 @@ export function isMeleeFamous(generalId: string): boolean {
     return !!rosterOf().generals.get(generalId)?.famous;
 }
 
-/** 武将整局固定在本势力绑定的据点 */
+/** 武将整局固定在本势力绑定的据点；派去守关的在关隘 */
 export function meleeStationOf(generalId: string): string | null {
+    const post = postOf.get(generalId);
+    if (post) return post;
     const g = rosterOf().generals.get(generalId);
     return g ? seatOf.get(g.factionId) ?? null : null;
 }
@@ -374,8 +374,9 @@ export function getMeleeSaveState(): MeleeSaveState | undefined {
     if (!active) return undefined;
     const now = nowSeconds();
     return {
-        pending: [...pending],
+        expedition: expedition || undefined,
         seats: Object.fromEntries(seatOf),
+        guards: Object.fromEntries(guardOf),
         resting: Object.fromEntries([...restingUntil].filter(([, until]) => until > now).map(([id, until]) => [id, until - now])),
     };
 }
@@ -383,7 +384,7 @@ export function getMeleeSaveState(): MeleeSaveState | undefined {
 /** 读档：归属已经照存档灌回，按现状接管，不再重抽 */
 export function restoreMeleeWorld(cityManager: CityManager, save?: MeleeSaveState): void {
     const legacy = save as (MeleeSaveState & { capitals?: Record<string, string> }) | undefined;
-    takeOver(cityManager, Object.entries(save?.seats ?? legacy?.capitals ?? {}));
-    pending = save?.pending ?? [];
+    setExpedition(!!save?.expedition);
+    takeOver(cityManager, Object.entries(save?.seats ?? legacy?.capitals ?? {}), Object.entries(save?.guards ?? {}));
     for (const [id, left] of Object.entries(save?.resting ?? {})) restingUntil.set(id, nowSeconds() + left);
 }

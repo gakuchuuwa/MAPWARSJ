@@ -12,5 +12,6 @@ export function isOpenOcean(lat: number, lng: number): boolean {
     if (lat >= 33.0 && lat <= 33.6 && lng >= -116.2 && lng <= -115.6) return false;   // 索尔顿湖（−70m，美国加州）
     if (lat >= 11.4 && lat <= 11.9 && lng >= 42.2 && lng <= 42.6) return false;       // 阿萨勒湖（−155m，吉布提）
     if (lat >= 18.3 && lat <= 18.7 && lng >= -71.9 && lng <= -71.4) return false;     // 恩里基略湖（−40m，多米尼加）
+    if (lat >= 29.0 && lat <= 29.7 && lng >= 30.2 && lng <= 31.1) return false;       // 加龙湖、古莫伊利斯湖与拉扬洼地（埃及法尤姆）
     return true;
 }

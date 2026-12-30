@@ -16327,5 +16327,1105 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                 ]
             }
         },
+        {
+            type: "Feature",
+            properties: {
+                name: "朱富雷-里贝拉",
+                type: "sea",
+                id: "sea_city_juffure_city_ribeira_1798527600399",
+                startConnection: "city_juffure",
+                endConnection: "city_ribeira"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [-16.38, 13.336],
+                    [-16.62506, 13.53653],
+                    [-17.15065, 13.51716],
+                    [-17.21558, 14.59422],
+                    [-17.54517, 14.55168],
+                    [-18, 15],
+                    [-21.29494, 15],
+                    [-23, 15],
+                    [-23.6, 14.92]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "朱富雷-特尔德",
+                type: "sea",
+                id: "sea_city_juffure_city_telde_1798527600416",
+                startConnection: "city_juffure",
+                endConnection: "city_telde"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [-16.38, 13.336],
+                    [-16.62506, 13.53653],
+                    [-17.15065, 13.51716],
+                    [-17.21558, 14.59422],
+                    [-17.54517, 14.55168],
+                    [-18, 15],
+                    [-18, 21],
+                    [-15.12817, 27.99925],
+                    [-15.42, 28.0]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "朱富雷-埃尔米纳",
+                type: "sea",
+                id: "sea_city_juffure_city_elmina_1798527600433",
+                startConnection: "city_juffure",
+                endConnection: "city_elmina"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [-16.38, 13.336],
+                    [-16.62506, 13.53653],
+                    [-17.15065, 13.51716],
+                    [-17.09297, 12.55625],
+                    [-16.91667, 11.83333],
+                    [-16.91667, 11.0],
+                    [-16.66667, 10.75],
+                    [-15.33333, 10.41667],
+                    [-14.41667, 9.5],
+                    [-14.33333, 9.08333],
+                    [-14.0, 9.08333],
+                    [-13.75, 8.83333],
+                    [-13.75, 7.83333],
+                    [-13.58333, 7.66667],
+                    [-13.5, 7.25],
+                    [-12.16667, 6.75],
+                    [-11.66667, 6.25],
+                    [-11.5, 6.25],
+                    [-10.5, 5.41667],
+                    [-10.33333, 5.41667],
+                    [-9.5, 4.58333],
+                    [-8.83333, 4.25],
+                    [-8.5, 4.25],
+                    [-8.33333, 4.08333],
+                    [-7.0, 4.08333],
+                    [-6.5, 4.41667],
+                    [-5.66667, 4.58333],
+                    [-5.5, 4.75],
+                    [-4.5, 4.75],
+                    [-4.33333, 4.91667],
+                    [-4.0, 4.91667],
+                    [-3.83333, 4.75],
+                    [-3.16667, 4.75],
+                    [-2.66667, 4.41667],
+                    [-1.66667, 4.41667],
+                    [-1.16667, 4.75],
+                    [-1.35, 5.08]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "海参崴-金石馆",
+                type: "sea",
+                id: "sea_city_haishenwai_city_tsushima_1798529905969",
+                startConnection: "city_haishenwai",
+                endConnection: "city_tsushima"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [131.89, 43.12],
+                    [131.83333, 42.41667],
+                    [131.66667, 42.25],
+                    [131.33333, 42.25],
+                    [131.0, 41.91667],
+                    [130.66667, 41.91667],
+                    [130.08333, 41.33333],
+                    [130.08333, 40.66667],
+                    [128.41667, 39.5],
+                    [128.41667, 39.33333],
+                    [128.75, 39.16667],
+                    [128.91667, 38.66667],
+                    [129.75, 37.66667],
+                    [129.75, 36.66667],
+                    [129.91667, 36.5],
+                    [129.91667, 35.5],
+                    [129.75, 35.33333],
+                    [129.75, 34.83333],
+                    [129.2892, 34.2031]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "希马鲁塔-提洛",
+                type: "sea",
+                id: "sea_city_chimarros_city_tiluo_1798530068249",
+                startConnection: "city_chimarros",
+                endConnection: "city_tiluo"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [25.53, 36.965],
+                    [25.27, 37.39]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "伊卡里亚-提洛",
+                type: "sea",
+                id: "sea_city_ikaria_city_tiluo_1798530068250",
+                startConnection: "city_ikaria",
+                endConnection: "city_tiluo"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [26.15, 37.6],
+                    [25.94945, 37.4041],
+                    [25.27, 37.39]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "基斯诺斯-雅典",
+                type: "sea",
+                id: "sea_city_kythnos_city_yadian_1798530068251",
+                startConnection: "city_kythnos",
+                endConnection: "city_yadian"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [24.42, 37.39],
+                    [23.88591, 37.61615],
+                    [23.72, 37.98]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "米洛斯-提洛",
+                type: "sea",
+                id: "sea_city_melos_city_tiluo_1798530068252",
+                startConnection: "city_melos",
+                endConnection: "city_tiluo"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [24.423, 36.725],
+                    [24.7035, 37.1926],
+                    [25.27, 37.39]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "伊卡里亚-克拉佐美奈",
+                type: "sea",
+                id: "sea_city_ikaria_city_kelazuomeinai_1798530068253",
+                startConnection: "city_ikaria",
+                endConnection: "city_kelazuomeinai"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [26.15, 37.6],
+                    [26.54165, 37.6889],
+                    [26.77, 38.36]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "伊卡里亚-以弗所",
+                type: "sea",
+                id: "sea_city_ikaria_city_yifusuo_1798530068254",
+                startConnection: "city_ikaria",
+                endConnection: "city_yifusuo"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [26.15, 37.6],
+                    [26.36622, 37.8134],
+                    [27.34, 37.94]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "拉塔基亚-马加尔索斯",
+                type: "sea",
+                id: "sea_city_latajiya_city_magarsos_1798530068255",
+                startConnection: "city_latajiya",
+                endConnection: "city_magarsos"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [35.79, 35.52],
+                    [35.7, 35.9],
+                    [35.3471, 36.5458]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "安提俄基亚-马加尔索斯",
+                type: "sea",
+                id: "sea_city_antiejiya_city_magarsos_1798530068256",
+                startConnection: "city_antiejiya",
+                endConnection: "city_magarsos"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [36.16, 36.2],
+                    [35.7, 35.9],
+                    [35.3471, 36.5458]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "斯库罗斯-托罗尼",
+                type: "sea",
+                id: "sea_city_skyros_city_torone_1798530068257",
+                startConnection: "city_skyros",
+                endConnection: "city_torone"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [24.563, 38.904],
+                    [24.53305, 39.46608],
+                    [23.888, 39.977]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "哈利卡纳苏斯-伊卡里亚",
+                type: "sea",
+                id: "sea_city_halikanasu_city_ikaria_1798530068258",
+                startConnection: "city_halikanasu",
+                endConnection: "city_ikaria"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [27.43, 37.03],
+                    [26.93833, 37.24336],
+                    [26.54165, 37.6889],
+                    [26.15, 37.6]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "希俄斯-提洛",
+                type: "sea",
+                id: "sea_city_chios_city_tiluo_1798530068259",
+                startConnection: "city_chios",
+                endConnection: "city_tiluo"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [26.14, 38.37],
+                    [26.12677, 38.21014],
+                    [25.98914, 38.08091],
+                    [25.93489, 38.02998],
+                    [25.76963, 37.90562],
+                    [25.65789, 37.82153],
+                    [25.42036, 37.64279],
+                    [25.17263, 37.48348],
+                    [25.27, 37.39]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "希俄斯-斯库罗斯",
+                type: "sea",
+                id: "sea_city_chios_city_skyros_1798530068260",
+                startConnection: "city_chios",
+                endConnection: "city_skyros"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [26.14, 38.37],
+                    [25.43244, 38.32716],
+                    [25.3786, 38.61228],
+                    [24.563, 38.904]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "伊卡里亚-卡里斯托斯",
+                type: "sea",
+                id: "sea_city_ikaria_city_kalisituosi_1798530068261",
+                startConnection: "city_ikaria",
+                endConnection: "city_kalisituosi"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [26.15, 37.6],
+                    [25.53803, 38.09034],
+                    [24.99144, 38.09053],
+                    [24.42, 38.01]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "科林斯-卡里斯托斯",
+                type: "sea",
+                id: "sea_city_corinth_city_kalisituosi_1798530068262",
+                startConnection: "city_corinth",
+                endConnection: "city_kalisituosi"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [22.88, 37.906],
+                    [23.6425, 37.8192],
+                    [23.77168, 37.62684],
+                    [23.88591, 37.61615],
+                    [24.06365, 37.6215],
+                    [24.1578, 37.5703],
+                    [24.42, 38.01]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "希俄斯-特洛伊",
+                type: "sea",
+                id: "sea_city_chios_city_teluoyi_1798530068263",
+                startConnection: "city_chios",
+                endConnection: "city_teluoyi"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [26.14, 38.37],
+                    [26.02296, 38.88948],
+                    [25.83053, 39.13602],
+                    [25.82525, 39.23737],
+                    [26.2389, 39.9575]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "沓氏-乌骨岛",
+                type: "sea",
+                id: "sea_city_tashi_city_wugudao_1798530068264",
+                startConnection: "city_tashi",
+                endConnection: "city_wugudao"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [121.65, 39.85],
+                    [120.9411, 39.5054],
+                    [120.8861, 38.6268],
+                    [120.9, 38.35]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "希俄斯-莱姆诺斯",
+                type: "sea",
+                id: "sea_city_chios_city_lemnos_1798530068265",
+                startConnection: "city_chios",
+                endConnection: "city_lemnos"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [26.14, 38.37],
+                    [26.02296, 38.88948],
+                    [25.71185, 39.00888],
+                    [25.58451, 39.23956],
+                    [25.06, 39.88]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "米蒂利尼-斯库罗斯",
+                type: "sea",
+                id: "sea_city_mytilene_city_skyros_1798530068266",
+                startConnection: "city_mytilene",
+                endConnection: "city_skyros"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [26.555, 39.11],
+                    [26.28903, 38.78757],
+                    [26.02296, 38.88948],
+                    [25.71185, 39.00888],
+                    [25.51787, 39.08333],
+                    [25.4689, 39.10213],
+                    [24.563, 38.904]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "五岛-原之辻",
+                type: "sea",
+                id: "sea_city_goto_city_yuanzhishi_1798530068267",
+                startConnection: "city_goto",
+                endConnection: "city_yuanzhishi"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [128.841, 32.6955],
+                    [129.35303, 32.50976],
+                    [129.28711, 33.14215],
+                    [129.32756, 33.4999],
+                    [129.703, 33.791]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "伊卡里亚-斯库罗斯",
+                type: "sea",
+                id: "sea_city_ikaria_city_skyros_1798530068268",
+                startConnection: "city_ikaria",
+                endConnection: "city_skyros"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [26.15, 37.6],
+                    [25.53803, 38.09034],
+                    [25.43244, 38.32716],
+                    [25.3786, 38.61228],
+                    [24.563, 38.904]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "五岛-金石馆",
+                type: "sea",
+                id: "sea_city_goto_city_tsushima_1798530068269",
+                startConnection: "city_goto",
+                endConnection: "city_tsushima"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [128.841, 32.6955],
+                    [128.41667, 33.33333],
+                    [128.41667, 33.66667],
+                    [128.75, 33.83333],
+                    [129.2892, 34.2031]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "安菲波利斯-特洛伊",
+                type: "sea",
+                id: "sea_city_anfeibolisi_city_teluoyi_1798530068270",
+                startConnection: "city_anfeibolisi",
+                endConnection: "city_teluoyi"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [23.85, 40.82],
+                    [24.58785, 40.51203],
+                    [25.03787, 40.32427],
+                    [25.25892, 40.23204],
+                    [25.63637, 40.07455],
+                    [26.2389, 39.9575]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "克拉佐美奈-斯库罗斯",
+                type: "sea",
+                id: "sea_city_kelazuomeinai_city_skyros_1798530068271",
+                startConnection: "city_kelazuomeinai",
+                endConnection: "city_skyros"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [26.77, 38.36],
+                    [26.53194, 38.69413],
+                    [26.28903, 38.78757],
+                    [26.02296, 38.88948],
+                    [25.71185, 39.00888],
+                    [25.51787, 39.08333],
+                    [25.4689, 39.10213],
+                    [24.563, 38.904]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "顺天-原之辻",
+                type: "sea",
+                id: "sea_city_suncheon_k_city_yuanzhishi_1798530068272",
+                startConnection: "city_suncheon_k",
+                endConnection: "city_yuanzhishi"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [127.4991, 34.9652],
+                    [127.82044, 34.71001],
+                    [128.16925, 34.40691],
+                    [129.10062, 34.04667],
+                    [129.703, 33.791]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "长崎-金石馆",
+                type: "sea",
+                id: "sea_city_nagasaki_city_tsushima_1798530068273",
+                startConnection: "city_nagasaki",
+                endConnection: "city_tsushima"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [129.8777, 32.7555],
+                    [129.35303, 32.50976],
+                    [129.28711, 33.14215],
+                    [129.32756, 33.4999],
+                    [129.2892, 34.2031]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "伊卡里亚-罗得城",
+                type: "sea",
+                id: "sea_city_ikaria_city_rhodes_1798530068274",
+                startConnection: "city_ikaria",
+                endConnection: "city_rhodes"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [26.15, 37.6],
+                    [26.63587, 37.00899],
+                    [27.00278, 36.54711],
+                    [27.40186, 36.52023],
+                    [28.22, 36.44]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "法马古斯塔-马加尔索斯",
+                type: "sea",
+                id: "sea_city_famagusta_city_magarsos_1798530068275",
+                startConnection: "city_famagusta",
+                endConnection: "city_magarsos"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [33.94, 35.12],
+                    [34.41667, 35],
+                    [34.91667, 35.33333],
+                    [34.91667, 36.16667],
+                    [35.3471, 36.5458]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "卡里斯托斯-以弗所",
+                type: "sea",
+                id: "sea_city_kalisituosi_city_yifusuo_1798530068276",
+                startConnection: "city_kalisituosi",
+                endConnection: "city_yifusuo"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [24.42, 38.01],
+                    [24.99144, 38.09053],
+                    [25.53803, 38.09034],
+                    [25.76482, 38.11541],
+                    [25.91685, 38.13221],
+                    [27.34, 37.94]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "卑沙城-文登",
+                type: "sea",
+                id: "sea_city_beishacheng_city_wendeng_1798530068277",
+                startConnection: "city_beishacheng",
+                endConnection: "city_wendeng"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [121.78, 39.09],
+                    [122, 38.7],
+                    [121.33333, 38.41667],
+                    [121.25, 38.33333],
+                    [121.5, 38.08333],
+                    [122.05, 37.2]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "加沙-推罗",
+                type: "sea",
+                id: "sea_city_jiasa_city_tuile_1798530068278",
+                startConnection: "city_jiasa",
+                endConnection: "city_tuile"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [34.4668, 31.5017],
+                    [34.08333, 32.16667],
+                    [34.41667, 32.83333],
+                    [34.41667, 33.16667],
+                    [35.1962, 33.2709]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "阿卡-法马古斯塔",
+                type: "sea",
+                id: "sea_city_ake_city_famagusta_1798530068279",
+                startConnection: "city_ake",
+                endConnection: "city_famagusta"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [35.083, 32.9],
+                    [34.8, 33],
+                    [34.34367, 33.49617],
+                    [33.98256, 34.29017],
+                    [33.94, 35.12]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "古今岛-金石馆",
+                type: "sea",
+                id: "sea_city_gogeumdo_city_tsushima_1798530068280",
+                startConnection: "city_gogeumdo",
+                endConnection: "city_tsushima"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [126.85, 34.42],
+                    [127.33333, 33.75],
+                    [127.83333, 33.75],
+                    [128.16667, 34.25],
+                    [128.75, 34.16667],
+                    [129.2892, 34.2031]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "艋舺-澎湖",
+                type: "sea",
+                id: "sea_city_mengjia_city_penghu_1798530068281",
+                startConnection: "city_mengjia",
+                endConnection: "city_penghu"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [121.5, 25.03],
+                    [121.27533, 25.24394],
+                    [120.95123, 25.10974],
+                    [120.83853, 24.8821],
+                    [120.67957, 24.65943],
+                    [120.40741, 24.26115],
+                    [120.14923, 23.993],
+                    [119.5, 23.5]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "顺天-星主厅",
+                type: "sea",
+                id: "sea_city_suncheon_k_city_xingzhuting_1798530068282",
+                startConnection: "city_suncheon_k",
+                endConnection: "city_xingzhuting"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [127.4991, 34.9652],
+                    [128.16667, 34.25],
+                    [127.83333, 33.75],
+                    [127.10358, 33.55513],
+                    [126.64315, 33.73542],
+                    [126.5215, 33.5131]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "金石馆-星主厅",
+                type: "sea",
+                id: "sea_city_tsushima_city_xingzhuting_1798530068283",
+                startConnection: "city_tsushima",
+                endConnection: "city_xingzhuting"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [129.2892, 34.2031],
+                    [128.75, 34.16667],
+                    [128.16667, 34.25],
+                    [127.83333, 33.75],
+                    [127.10358, 33.55513],
+                    [126.64315, 33.73542],
+                    [126.5215, 33.5131]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "莱姆诺斯-提洛",
+                type: "sea",
+                id: "sea_city_lemnos_city_tiluo_1798530068284",
+                startConnection: "city_lemnos",
+                endConnection: "city_tiluo"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [25.06, 39.88],
+                    [25.33794, 39.15306],
+                    [25.4689, 39.10213],
+                    [25.51787, 39.08333],
+                    [25.44463, 38.91164],
+                    [25.39623, 38.69218],
+                    [25.3786, 38.61228],
+                    [25.43244, 38.32716],
+                    [25.53803, 38.09034],
+                    [25.65789, 37.82153],
+                    [25.42036, 37.64279],
+                    [25.17263, 37.48348],
+                    [25.27, 37.39]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "卑沙城-皮岛",
+                type: "sea",
+                id: "sea_city_beishacheng_city_pidao_1798530068285",
+                startConnection: "city_beishacheng",
+                endConnection: "city_pidao"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [121.78, 39.09],
+                    [122.33333, 38.75],
+                    [123.5, 38.75],
+                    [123.66667, 39.41667],
+                    [124.08333, 39.33333],
+                    [124.6611, 39.5539]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "古今岛-五岛",
+                type: "sea",
+                id: "sea_city_gogeumdo_city_goto_1798530068286",
+                startConnection: "city_gogeumdo",
+                endConnection: "city_goto"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [126.85, 34.42],
+                    [126.64315, 33.73542],
+                    [127.10358, 33.55513],
+                    [127.63316, 32.92518],
+                    [128.0145, 33.05486],
+                    [128.841, 32.6955]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "鹿儿岛城-原之辻",
+                type: "sea",
+                id: "sea_city_satsuma_city_yuanzhishi_1798530068287",
+                startConnection: "city_satsuma",
+                endConnection: "city_yuanzhishi"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [130.5583, 31.6003],
+                    [129.982, 31.49192],
+                    [130.08637, 31.8449],
+                    [129.74304, 32.46111],
+                    [129.28711, 33.14215],
+                    [129.32756, 33.4999],
+                    [129.703, 33.791]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "五岛-鸣梁",
+                type: "sea",
+                id: "sea_city_goto_city_jindo_1798530068288",
+                startConnection: "city_goto",
+                endConnection: "city_jindo"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [128.841, 32.6955],
+                    [128.0145, 33.05486],
+                    [127.63316, 32.92518],
+                    [127.10358, 33.55513],
+                    [126.64315, 33.73542],
+                    [126.263, 34.487]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "冶城-澎湖",
+                type: "sea",
+                id: "sea_city_fuzhou_city_penghu_1798530068289",
+                startConnection: "city_fuzhou",
+                endConnection: "city_penghu"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [119.3, 26.07],
+                    [119.85947, 26.0284],
+                    [120, 25.7],
+                    [120, 24.80949],
+                    [120, 23.91253],
+                    [119.5, 23.5]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "漂渝津-乌骨岛",
+                type: "sea",
+                id: "sea_city_piaoyujin_city_wugudao_1798530068290",
+                startConnection: "city_piaoyujin",
+                endConnection: "city_wugudao"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [117.6, 39.02],
+                    [117.85034, 38.89103],
+                    [118.97114, 38.55545],
+                    [119.16667, 38.58333],
+                    [119.66667, 37.91667],
+                    [119.75, 38],
+                    [119.75, 38.16667],
+                    [120, 38.25],
+                    [120.9, 38.35]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "鸣梁-金石馆",
+                type: "sea",
+                id: "sea_city_jindo_city_tsushima_1798530068291",
+                startConnection: "city_jindo",
+                endConnection: "city_tsushima"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [126.263, 34.487],
+                    [126.64315, 33.73542],
+                    [127.10358, 33.55513],
+                    [127.83333, 33.75],
+                    [128.16667, 34.25],
+                    [128.75, 34.16667],
+                    [129.2892, 34.2031]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "五岛-顺天",
+                type: "sea",
+                id: "sea_city_goto_city_suncheon_k_1798530068292",
+                startConnection: "city_goto",
+                endConnection: "city_suncheon_k"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [128.841, 32.6955],
+                    [128.0145, 33.05486],
+                    [127.44458, 34.10442],
+                    [128.16925, 34.40691],
+                    [127.82044, 34.71001],
+                    [127.4991, 34.9652]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "鹿儿岛城-金石馆",
+                type: "sea",
+                id: "sea_city_satsuma_city_tsushima_1798530068293",
+                startConnection: "city_satsuma",
+                endConnection: "city_tsushima"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [130.5583, 31.6003],
+                    [129.982, 31.49192],
+                    [130.08637, 31.8449],
+                    [129.74304, 32.46111],
+                    [129.28711, 33.14215],
+                    [129.32756, 33.4999],
+                    [129.2892, 34.2031]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "海阳-澎湖",
+                type: "sea",
+                id: "sea_city_haiyang_city_penghu_1798530068294",
+                startConnection: "city_haiyang",
+                endConnection: "city_penghu"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [116.6394, 23.6697],
+                    [117, 23],
+                    [118.03049, 22.69152],
+                    [118.20346, 22.93094],
+                    [118.72413, 23.58266],
+                    [119.5, 23.5]
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "布林迪西-凯法利尼亚",
+                type: "sea",
+                id: "sea_city_brundisium_city_kefalonia_1798530068295",
+                startConnection: "city_brundisium",
+                endConnection: "city_kefalonia"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [17.94, 40.63],
+                    [18.84319, 40.45927],
+                    [18.9, 40.1],
+                    [18.82344, 39.77362],
+                    [18.83333, 39.75],
+                    [19, 39.41667],
+                    [19.16667, 39.41667],
+                    [19.91667, 38.66667],
+                    [20.65, 38.25]
+                ]
+            }
+        }
     ]
 };

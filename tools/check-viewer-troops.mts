@@ -96,9 +96,9 @@ assert.equal(again.tokensLeft('c'), TOKEN_CAP);
     const { syncMeleeRandomOwners, isMeleeWorld } = await import('../src/events/meleeRandomOwners');
     const cities = new Map<string, any>([['c1', { id: 'c1', name: '长安', factionId: null }]]);
     const cm: any = { getCities: () => [], getCity: (id: string) => cities.get(id), updateCity() {}, getFactionName: (id: string) => ({ han: '汉', chu: '楚' } as any)[id] ?? '未知势力' };
-    syncMeleeRandomOwners(cm, true);
+    syncMeleeRandomOwners(cm, 'melee');
     assert.ok(isMeleeWorld());
-    const land: any = { viewerTroopSource: null, on: false, aid: true, over: false, live: { factionIds: ['han', 'chu'], cityId: null },
+    const land: any = { viewerTroopSource: null, on: false, aid: true, over: false, live: { factionIds: ['han', 'chu'], cityId: null, lineup: [[], []] },
         isActive() { return this.on; }, viewerBattle() { return !this.aid ? null : this.on ? (this.over ? 'over' : 'open') : this.over ? 'over' : null; }, getMeleeLive() { return this.on ? this.live : null; } };
     const sea: any = { on: false, isActive() { return this.on; } };
     const m: any = new ViewerLive({ scene13War: land, navalWar: sea, cityManager: cm } as any);
@@ -132,8 +132,10 @@ assert.equal(again.tokensLeft('c'), TOKEN_CAP);
     // 战斗被别处直接收掉、没走判负：也归还
     start(); talk('a', '1'); pull(0); land.on = false; m.tick(); assert.equal(chips('a'), TOKEN_CAP);
     // 无主的城叫某某守军；同一家势力对打也分得清
-    start({ live: { factionIds: ['han', null], cityId: 'c1' } }); assert.deepEqual(m.troopBoard().names, ['汉', '长安守军']); finish('draw');
-    start({ live: { factionIds: ['han', 'han'], cityId: null } }); assert.deepEqual(m.troopBoard().names, ['攻方汉', '守方汉']); finish('draw');
+    start({ live: { factionIds: ['han', null], cityId: 'c1', lineup: [[], []] } }); assert.deepEqual(m.troopBoard().names, ['汉', '长安守军']); finish('draw');
+    // 守将是随城归了新主的降将：武将牌写他本家，这里就写某某守军，不写城主
+    start({ live: { factionIds: ['han', 'chu'], cityId: 'c1', lineup: [[], ['saman_yisimayi']] } }); assert.deepEqual(m.troopBoard().names, ['汉', '长安守军']); finish('draw');
+    start({ live: { factionIds: ['han', 'han'], cityId: null, lineup: [[], []] } }); assert.deepEqual(m.troopBoard().names, ['攻方汉', '守方汉']); finish('draw');
     // 经典战、海战不收，各有各的说法
     start({ aid: false }); assert.match(talk('a', '1'), /照史书打，不收援兵/); land.on = false; m.tick();
     sea.on = true; m.tick(); assert.match(talk('a', '1'), /海战不收援兵/); sea.on = false; m.tick();

@@ -13,6 +13,9 @@ import { SubtitleBanner } from "../ui/SubtitleBanner";
 import { audioManager } from "./AudioManager";
 import { getGeneralNameForSpeech, prepareSpeechText } from "./GeneralSpeechNames";
 import { getTacticalSkillEntry, type TacticalSixSet } from "../data/TacticalSkillCatalog";
+import { homeFactionOf } from "../data/FactionEra";
+import { dressWar } from "./WarCustoms";
+import { cityTakenLine, fieldLoseLine, fieldStartLine, fieldWinLine, siegeFailLine, siegeStartLine, sixLine, type Ju, type PickLine } from "./BattleLines";
 import { edgeTtsClient } from "./EdgeTtsClient";
 
 import { isGeneralOnStage } from "../data/generalOnStage";
@@ -38,6 +41,8 @@ interface SpeakOptions {
    */
   maxWaitMs?: number;
   rate?: number;
+  /** 实际要念多快。与 rate 不同时，照 rate 合成、用播放速度补足差额（音调不变），提前合成的语音才用得上 */
+  pace?: number;
   /** SSML 音高微调（Hz，如战略 -2Hz、战术 -4Hz） */
   pitchHz?: number;
   /** SSML 句中分号/句号后的呼吸停顿毫秒数 */
@@ -93,7 +98,6 @@ function isFamousGeneral(generalId?: string | null): boolean {
 // 三势技释放 → 六套三十六计八字诀（双维矩阵；判据同 docs/02-design/武将技-三势适性系统设计.md A.5+A.6）
 //   局：A.6 condition 优先归劣势，否则 A.5 effect 判优/均/劣；计套：局内按 effect 二分。
 // ───────────────────────────────────────────────────────────────
-type StratagemKey = "gong" | "sheng" | "di" | "hun" | "bing" | "bai";
 
 /** A.6：这些 condition 一律归劣势（覆盖 effect 判定；背水一战/破釜沉舟/守城死战等） */
 const LOSE_CONDITIONS = new Set<string>([
@@ -121,90 +125,42 @@ function classifyJu(skillId: string): "advantage" | "balance" | "disadvantage" |
 }
 
 /** 由势技 skillId 推六套（局内按 effect 二分）；未知则 null（不播报）。 */
-function classifyStratagem(skillId: string): StratagemKey | null {
+function classifyStratagem(skillId: string): TacticalSixSet | null {
   const ju = classifyJu(skillId);
   if (!ju) return null;
   const be: string = getTacticalSkillEntry(skillId)!.baseEffect;
-  if (ju === "advantage") return EFF_JIANDI.has(be) || EFF_JISUN.has(be) ? "sheng" : "gong";
+  if (ju === "advantage") return EFF_JIANDI.has(be) || EFF_JISUN.has(be) ? "shengzhan" : "gongzhan";
   if (ju === "balance") {
-    if (EFF_KEDUO.has(be)) return "hun";
-    return "di"; // 敌战：EFF_SIYAO + EFF_JIANJI
+    if (EFF_KEDUO.has(be)) return "hunzhan";
+    return "dizhan"; // 敌战：EFF_SIYAO + EFF_JIANJI
   }
-  return EFF_SUIJI.has(be) ? "bing" : "bai"; // 并战或败战
+  return EFF_SUIJI.has(be) ? "bingzhan" : "baizhan"; // 并战或败战
 }
 
-/** 六套八字诀（攻/守两套，与战术六计真实技能效果严格对齐：攻=振己威加攻，胜=固己防回血护盾，敌=伏兵斜后突袭，混=乱敌阵脚恐慌，并=策反夺兵倒戈，败=雷霆重创）。🔴 [2026-12-01 主人定] 不许投降、战死；仗没打完不许说赢；不许和三十六计计名撞词（念法：武将，计名，精锐，八字） */
-const STRATAGEM_BAJUE: Record<"attacker" | "defender", Record<StratagemKey, string>> = {
-  attacker: {
-    gong: "士气大振，先发制人",
-    sheng: "抚恤士卒，稳如磐石",
-    di: "攻其不备，出其不意",
-    hun: "乱其阵脚，人心惶惶",
-    bing: "攻心为上，敌军离心",
-    bai: "雷霆一击，重创敌军",
-  },
-  defender: {
-    gong: "严阵以待，乘势掩杀",
-    sheng: "众志成城，岿然不动",
-    di: "伺机而动，后发制人",
-    hun: "虚张声势，挫其锐气",
-    bing: "分化瓦解，此消彼长",
-    bai: "请君入瓮，迎头痛击",
-  },
-};
+/** 三势；开战、破城、胜败、用计的词和句式见 BattleLines */
+export type CaptureJu = Ju;
 
-const SIX_SET_TO_STRATAGEM_KEY: Record<TacticalSixSet, StratagemKey> = {
-  gongzhan: "gong",
-  shengzhan: "sheng",
-  dizhan: "di",
-  hunzhan: "hun",
-  bingzhan: "bing",
-  baizhan: "bai",
-};
+/** 武将念出来的名字；没有真名的（某某将军、某某武将）返回 null，只称守将或某国军 */
+function namedGeneral(generalId?: string | null): string | null {
+  const g = generalId ? getGeneralRecordByGeneralId(generalId) : null;
+  const name = g && getGeneralNameForSpeech(g.generalId, g.generalName);
+  return name && !/(?:将军|武将)$/.test(name) ? name : null;
+}
 
-/** 攻占播报·三势词（主人 2026-07 定稿；2026-12-01 主人令改掉守方八字里的投降战死词） */
-export type CaptureJu = "advantage" | "balance" | "disadvantage";
-const CAPTURE_WIN: Record<CaptureJu, string> = {          // 攻方胜法
-  advantage: "四面合围", balance: "奋力攻坚", disadvantage: "孤注一掷",
-};
-/** 守方八字（两组四字；键是攻方的势，守方正相反）。🔴 [2026-12-01 主人令] 不许有明显的投降、战死，各词不重复；也不写败走、撤退：守将下场史实各不相同 */
-const CAPTURE_DEFEAT: Record<CaptureJu, string> = {
-  advantage: "独木难支，甘拜下风",     // 守方劣势
-  balance: "计穷力竭，难以再战",       // 均势
-  disadvantage: "猝不及防，一朝城破",  // 守方优势
-};
+/** 「某国守将某某」；没有真名就念「某国守将」 */
+function guardPhrase(generalId: string, faction: string): string {
+  const name = namedGeneral(generalId);
+  return `${name?.startsWith(faction) ? "" : faction}${isFamousGeneral(generalId) ? "名将" : "守将"}${name ?? ""}`;
+}
 
-/** 攻城播报·三势词（主人 2026-07 定稿，2026-12-01 改守方八字去重；城池 city / 关隘 pass 各一套） */
-const SIEGE_ATK_PREFIX: Record<CaptureJu, { city: string; pass: string }> = { // 攻方势前缀
-  advantage: { city: "大军压境", pass: "旌旗蔽谷" },
-  balance: { city: "阵列而进", pass: "步步为营" },
-  disadvantage: { city: "势单力薄", pass: "以弱击强" },
+/** 上回用过的说法这回不用 */
+const lastSaid = new Map<string, number>();
+const pickLine: PickLine = (key, texts) => {
+  const last = lastSaid.get(key), pool = texts.map((_, i) => i).filter((i) => texts.length < 2 || i !== last);
+  const i = pool[Math.floor(Math.random() * pool.length)];
+  lastSaid.set(key, i);
+  return texts[i];
 };
-const SIEGE_DEF_PHRASE: Record<CaptureJu, { city: string; pass: string }> = { // 守方八字；键是攻方的势，守方正相反
-  advantage: { city: "深沟高垒，披甲督战", pass: "扼守要冲，寸土不让" },     // 守方劣势
-  balance: { city: "凭城据守，与敌相持", pass: "据险而守，不动如山" },       // 均势
-  disadvantage: { city: "城坚兵众，稳守待敌", pass: "一夫当关，万夫莫开" },  // 守方优势
-};
-
-/** 野战开战·三势词（主人 2026-07 定稿，2026-12-01 改劣势一档；跟随军团的势） */
-const FIELD_SHISHU: Record<CaptureJu, string> = {
-  advantage: "势不可挡", balance: "势均力敌", disadvantage: "以少敌众",
-};
-
-/** 野战结束·三势词（主人 2026-07 定稿，2026-12-01 改败方八字；势=跟随军团的势） */
-/** 🔴 [2026-12-01 主人定] 优势赢＝平淡、劣势赢＝夸张 */
-const FIELD_WIN_METHOD: Record<CaptureJu, string> = { advantage: "稳扎稳打", balance: "奇兵制胜", disadvantage: "殊死一战" };
-const FIELD_WIN_BREAK: Record<CaptureJu, string> = { advantage: "击败", balance: "击破", disadvantage: "大破" };
-/** 敌方败象：🔴 不许写败走、逃跑、归降、战死——敌将下场史实各不相同，只说败了（2026-12-02 主人点名用「节节败退」） */
-const FIELD_WIN_ROUT: Record<CaptureJu, string> = { advantage: "节节败退", balance: "溃不成军", disadvantage: "一败涂地" };
-/** 野战败·八字。🔴 [2026-12-01 主人定] 优势输＝夸张、劣势输＝平淡；前四字说怎么输、后四字说输到什么程度；不许投降、战死、逃跑，各词不重复 */
-const FIELD_LOSE: Record<CaptureJu, string> = {
-  advantage: "一着不慎，满盘皆输", balance: "难分难解，终落下风", disadvantage: "众寡悬殊，力不从心",
-};
-
-/** 攻城失败·三势词（主人 2026-07 定稿，2026-12-01 改优劣两档；势=跟随军团的势） */
-const SIEGE_FAIL_PHRASE: Record<CaptureJu, string> = { advantage: "强攻不克", balance: "久攻不下", disadvantage: "兵力不济" };
-const SIEGE_FAIL_VERB: Record<CaptureJu, string> = { advantage: "惨败", balance: "兵败", disadvantage: "受挫" };
 
 export class SpeechAnnouncer {
   /** 语音清单诊断本会话是否已打印过（清单只在加载完变一次，逐句重打纯刷屏） */
@@ -218,7 +174,8 @@ export class SpeechAnnouncer {
    * 🔴 [2026-11-17 主人定「0.92」] 默认 1.0 偏快，云健旁白统一放慢到 0.92；
    *    不只这四类，云健别的播报（各处直接 speak、直连失败后的网页语音兜底）也用这个语速，见 narratorRate()。
    * 🔴 [2026-12-26 主人「播报统一用一个声音」] 直播间的感谢、押注结果也是云健，同一语速；不再有第二副嗓子。
-   * 🔴 [2026-12-22 主人试听后定「做」] 晋级赛解说例外：语速、音高随战况变（见 TournamentCommentary 的 TONE），只走 speakCommentary。
+   * 🔴 [2026-12-22 主人试听后定「做」] 晋级赛、乱斗解说例外：语速、音高随战况变（见 TournamentCommentary 的 TONE），只走 speakCommentary。
+   *    2026-12-29 主人「可以慢慢降」：逐句过渡，见 SpeechPace；解说当中插进来的观众提示，跟着上一句解说的语速念。
    */
   private static readonly NARRATION_RATE = 0.92;
   private static readonly NARRATION_PITCH_HZ = 0;
@@ -540,8 +497,11 @@ export class SpeechAnnouncer {
     return this.enabled && this.isSkillVoiceIdle() && this.pendingSTier.length === 0 && !this.isSpeechBusy() && !this.isSTierBusy();
   }
 
+  private lastCommentary = { rate: 0, at: -Infinity };
+
   /** 解说念一句（云健）。先问 canCommentate()，忙的时候 speak 会把这句直接丢掉。 */
-  public speakCommentary(text: string, tone: { rate: number; pitchHz: number }, onDone: () => void): void {
+  public speakCommentary(text: string, tone: { rate: number; pitchHz: number; pace?: number }, onDone: () => void): void {
+    this.lastCommentary = { rate: tone.pace ?? tone.rate, at: Date.now() };
     this.speak(text, { ...tone, noBanner: true, maxWaitMs: 30_000, onDone: () => onDone() });
   }
 
@@ -699,8 +659,6 @@ export class SpeechAnnouncer {
     const attackerLead = attGeneral
       ? `${getGeneralNameForSpeech(attGeneral.generalId, attGeneral.generalName)}率领${factionTroopsName(attFaction)}`
       : `${factionTroopsName(attFaction)}`;
-    const verb = opts.isPass ? "攻打" : "兵临"; // 关隘攻打、城池兵临
-
     const defGeneral = opts.defenderGeneralId
       ? getGeneralRecordByGeneralId(opts.defenderGeneralId)
       : null;
@@ -708,17 +666,10 @@ export class SpeechAnnouncer {
     let text: string;
     if (!defGeneral) {
       // 无将：一句带过
-      text = `${attackerLead}，${verb}${opts.cityName}`;
+      text = `${attackerLead}，${opts.isPass ? "攻打" : "兵临"}${opts.cityName}`;
     } else {
-      const terrain: "city" | "pass" = opts.isPass ? "pass" : "city";
-      const j: CaptureJu = opts.ju;
-      const atkPrefix = SIEGE_ATK_PREFIX[j][terrain];
-      const defPhrase = SIEGE_DEF_PHRASE[j][terrain];
       const defFaction = opts.defenderFactionId ? getFactionNameForSpeech(opts.defenderFactionId) : "";
-      const mingjiang = isFamousGeneral(defGeneral.generalId) ? "名将" : "";
-      const defGenSpeech = getGeneralNameForSpeech(defGeneral.generalId, defGeneral.generalName);
-      const defPrefix = defFaction && !defGenSpeech.startsWith(defFaction) ? defFaction : "";
-      text = `${attackerLead}，${atkPrefix}，${verb}${opts.cityName}。${defPrefix}${mingjiang}${defGenSpeech}，${defPhrase}`;
+      text = dressWar(siegeStartLine(opts.ju, opts.isPass, attackerLead, opts.cityName, guardPhrase(defGeneral.generalId, defFaction), pickLine), [{ factionId: opts.attackerFactionId, names: [attFaction] }]);
     }
     console.log("[Speech] 攻城:", text);
     this.speak(text);
@@ -727,7 +678,7 @@ export class SpeechAnnouncer {
   /**
    * 攻占城池（仅跟随军团）。攻方只报势力军（武将+精锐刚放过技，不重复），势=跟随军团这一仗的势：
    *   无将 → 「秦国军，攻占邯郸」（守方无武将，不续守方句）
-   *   有将 → 「秦国军，{胜法}，攻占邯郸。{守方势力}{守将}，{八字}」（优/均/劣三套；八字＝两组四字）
+   *   有将 → 「秦国军四面合围，攻下邯郸。赵国守将某某独木难支，甘拜下风。」（优/均/劣三套，见 BattleLines）
    * 🔴 [2026-10-20 主人令] 守方句必须冠守方势力名；守将在世念真名，不在世将名本身即「将军」。
    * 文化中心（regionLabel 有值）额外走 S 级：慢语速（🔴 2026-09-11 主人定：不加「XX中心」前缀，没有什么文化中心）。
    */
@@ -757,9 +708,7 @@ export class SpeechAnnouncer {
       text = `${factionTroopsName(att)}，攻占${cityPhrase}`;
     } else {
       const defFaction = opts.defenderFactionId ? getFactionNameForSpeech(opts.defenderFactionId) : "";
-      const defGenSpeech = getGeneralNameForSpeech(defGeneral.generalId, defGeneral.generalName);
-      const defPrefix = defFaction && !defGenSpeech.startsWith(defFaction) ? defFaction : "";
-      text = `${factionTroopsName(att)}，${CAPTURE_WIN[ju]}，攻占${cityPhrase}。${defPrefix}${defGenSpeech}，${CAPTURE_DEFEAT[ju]}`;
+      text = cityTakenLine(ju, factionTroopsName(att), cityPhrase, guardPhrase(defGeneral.generalId, defFaction), pickLine);
     }
     console.log("[Speech] 攻占:", text);
     if (isCenter) {
@@ -803,7 +752,7 @@ export class SpeechAnnouncer {
    * 野战开战（仅跟随军团那场）。跟随军团念在前 + 它这一仗的势词；
    * 任一方无将则降级用「势力名+军」顶替将名（与攻城开战、野战结束一致），
    * 不再因无将静默——否则正常野战（普通军团多无将）开战几乎从不播报。
-   * 「张国，[名将，]张三，{势词}，大战，李国，[名将，]李四」；无将侧作「李国军」。
+   * 「势均力敌，互不相让！张国名将张三对上李国的李四，就此开战！」；无将侧作「李国军」（见 BattleLines）。
    */
   public announceFieldBattle(opts: {
     followerFactionId: string;
@@ -820,22 +769,19 @@ export class SpeechAnnouncer {
     // 有将→「势力，[名将，]将名」；无将→「势力军」
     const namePart = (factionId: string, generalId?: string | null): string => {
       const faction = getFactionNameForSpeech(factionId);
-      const rec = generalId ? getGeneralRecordByGeneralId(generalId) : null;
-      if (!rec) return `${factionTroopsName(faction)}`;
-      return isFamousGeneral(rec.generalId)
-        ? `${faction}，名将，${getGeneralNameForSpeech(rec.generalId, rec.generalName)}`
-        : `${faction}，${getGeneralNameForSpeech(rec.generalId, rec.generalName)}`;
+      const name = namedGeneral(generalId);
+      return name ? `${faction}${isFamousGeneral(generalId) ? "名将" : "的"}${name}` : factionTroopsName(faction);
     };
     const fPart = namePart(opts.followerFactionId, opts.followerGeneralId);
     const ePart = namePart(opts.enemyFactionId, opts.enemyGeneralId);
-    const text = `${fPart}，${FIELD_SHISHU[ju]}，大战，${ePart}`;
+    const text = fieldStartLine(ju, fPart, ePart, pickLine);
     console.log("[Speech] 野战:", text);
     this.speak(text);
   }
 
   /**
    * 野战结束（仅跟随军团那场）。势=跟随军团这一仗的势（与攻打/技能/攻占同源）。
-   *   胜 → 「秦国军，{胜法}，{破}，赵国军，廉颇，{败象}」（敌无将不播；败将不冠名将）
+   *   胜 → 「秦国军稳扎稳打，击败赵国的廉颇。对面节节败退，胜负已分。」（败将不冠名将，见 BattleLines）
    *   败 → 「秦国军，{八字}」（不提敌方；取代野战里的通用覆没语音）
    */
   public announceFieldBattleEnd(opts: {
@@ -852,25 +798,16 @@ export class SpeechAnnouncer {
     if (this.told({ k: 'fieldEnd', win: opts.win, own: getFactionNameForSpeech(opts.followerFactionId), foe: foeNameForSpeech(opts.enemyFactionId), ju: opts.ju, foeLead: opts.enemyGeneralId ?? null })) return;
     const ju: CaptureJu = opts.ju;
     const fFaction = getFactionNameForSpeech(opts.followerFactionId);
-    let text: string;
-    if (opts.win) {
-      // 跟随胜：主角结果永远播。敌方有将则续「敌国军，某将，败局四字」，无将则省将名。
-      const enemy = opts.enemyGeneralId ? getGeneralRecordByGeneralId(opts.enemyGeneralId) : null;
-      const eFaction = opts.enemyFactionId ? getFactionNameForSpeech(opts.enemyFactionId) : "";
-      const eLead = eFaction ? `${factionTroopsName(eFaction)}` : "敌军";
-      const enemyClause = enemy
-        ? `${eLead}，${getGeneralNameForSpeech(enemy.generalId, enemy.generalName)}`
-        : eLead;
-      text = `${factionTroopsName(fFaction)}，${FIELD_WIN_METHOD[ju]}，${FIELD_WIN_BREAK[ju]}，${enemyClause}，${FIELD_WIN_ROUT[ju]}`;
-    } else {
-      // 跟随败：只报跟随军团崩溃，不提敌方（always 播，野战里取代通用覆没语音）
-      text = `${factionTroopsName(fFaction)}，${FIELD_LOSE[ju]}`;
-    }
+    // 跟随军团胜败都播；敌方有将念「某国的某将」，没有就念某国军
+    const enemy = namedGeneral(opts.enemyGeneralId);
+    const eFaction = opts.enemyFactionId ? getFactionNameForSpeech(opts.enemyFactionId) : "";
+    const foe = enemy ? `${eFaction ? `${eFaction}的` : ""}${enemy}` : eFaction ? factionTroopsName(eFaction) : "敌军";
+    const text = (opts.win ? fieldWinLine : fieldLoseLine)(ju, factionTroopsName(fFaction), foe, pickLine);
     console.log("[Speech] 野战结束:", text);
     this.speak(text);
   }
 
-  /** 野战、水战打平（史载相持未决）：「赵宋军与大金军，相持未决」 */
+  /** 野战、水战打平（史载相持未决）：「南宋军与大金军，相持未决」 */
   public announceFieldBattleDraw(followerFactionId: string, enemyFactionId: string): void {
     if (!this.enabled) return;
     this.clearSkillQueue();
@@ -881,7 +818,7 @@ export class SpeechAnnouncer {
 
   /**
    * 攻城失败（仅跟随军团那场，跟随军团攻城被打退）。势=跟随军团这一仗的势。
-   *   「秦国军，{四字}，{败动词}{据点}」；守方无将 → 不播报。取代攻城场景的通用覆没语音。
+   *   「秦国军久攻不下，兵败邯郸。守军寸土未失。」（见 BattleLines）。取代攻城场景的通用覆没语音。
    */
   public announceSiegeFailure(opts: {
     attackerFactionId: string;
@@ -896,7 +833,7 @@ export class SpeechAnnouncer {
     if (this.told({ k: 'siegeFail', own: getFactionNameForSpeech(opts.attackerFactionId), city: opts.cityName, ju: opts.ju, guard: opts.defenderGeneralId ?? null })) return;
     const ju: CaptureJu = opts.ju;
     const fFaction = getFactionNameForSpeech(opts.attackerFactionId);
-    const text = `${factionTroopsName(fFaction)}，${SIEGE_FAIL_PHRASE[ju]}，${SIEGE_FAIL_VERB[ju]}${opts.cityName}`;
+    const text = siegeFailLine(ju, factionTroopsName(fFaction), opts.cityName, opts.defenderGeneralId ? guardPhrase(opts.defenderGeneralId, "") : null, pickLine);
     console.log("[Speech] 攻城失败:", text);
     this.speak(text);
   }
@@ -912,6 +849,12 @@ export class SpeechAnnouncer {
     const text = `${opts.generalName}传令三军，原地待命。亲率${opts.eliteName}，择高地险要之处，居高以观敌阵。眼下两敌相持，正宜坐山观虎斗，待其疲态尽显、破绽毕露之时，再伺机而动，雷霆出击，一举坐收渔利！`;
     console.log("[Speech] 排队等待:", text);
     this.speak(text);
+  }
+
+  /** 玩家找上门，武将据城复国。只在乱斗里有，由乱斗解说来讲 */
+  public announceMeleeRestoration(opts: { factionId: string; occupierFactionId: string; generalId: string; cityName: string }): void {
+    if (!this.enabled) return;
+    this.told({ k: 'restore', own: getFactionNameForSpeech(opts.factionId), foe: foeNameForSpeech(opts.occupierFactionId), lead: opts.generalId, city: opts.cityName });
   }
 
   /**
@@ -991,7 +934,7 @@ export class SpeechAnnouncer {
 
   /**
    * 三势技释放（仅跟随军团那场战斗，攻/守各一次，由 CombatUI 调用）。
-   * 句式：武将，本人势技名，精锐番号，八字诀（八字诀由 skillId 推六套，攻守分表）。
+   * 句式：某将率某精锐，使出某计，八字诀（八字诀由 skillId 推六套，攻守分表，见 BattleLines）。
    * 入队成功返回 true，onStart 在该句出队、TTS 开口**之前**触发（CombatUI 用它驱动脉冲 Cut-in；2026-10-20 主人定「宁可字早」）；
    * 返回 false = 本句不播，调用方自行安排脉冲时机。
    */
@@ -1016,20 +959,17 @@ export class SpeechAnnouncer {
     // 返回 false：大字和音效由 CombatUI 照常出，这句话归解说
     if (this.told({ k: 'skill', lead: opts.generalId ?? null, skill: opts.skillDisplayName })) return false;
     // 优先按明确传入的 sixSet 或 skillId 对应的六计取八字诀，保证语音词与技能真实效果严格一致；兜底才按势二选一
-    const pick = (a: StratagemKey, b: StratagemKey): StratagemKey => Math.random() < 0.5 ? a : b;
-    const juMap: Record<CaptureJu, StratagemKey> = {
-      advantage: pick('gong', 'sheng'),
-      balance: pick('di', 'hun'),
-      disadvantage: pick('bing', 'bai'),
+    const pick = (a: TacticalSixSet, b: TacticalSixSet): TacticalSixSet => Math.random() < 0.5 ? a : b;
+    const juMap: Record<CaptureJu, TacticalSixSet> = {
+      advantage: pick('gongzhan', 'shengzhan'),
+      balance: pick('dizhan', 'hunzhan'),
+      disadvantage: pick('bingzhan', 'baizhan'),
     };
-    const stratKey: StratagemKey = (opts.sixSet ? SIX_SET_TO_STRATAGEM_KEY[opts.sixSet] : undefined)
+    const six: TacticalSixSet = opts.sixSet
       ?? classifyStratagem(opts.skillId)
       ?? juMap[opts.ju];
-    const bajue = STRATAGEM_BAJUE[opts.side][stratKey];
-    if (!bajue) return false;
-    const eliteClause = opts.eliteName ? `，${opts.eliteName}` : "";
     const speechName = getGeneralNameForSpeech(opts.generalId, opts.generalName);
-    const text = `${speechName}，${opts.skillDisplayName}${eliteClause}，${bajue}`;
+    const text = dressWar(sixLine(six, opts.side, speechName, opts.skillDisplayName, pickLine, opts.eliteName ?? ""), [{ factionId: homeFactionOf(opts.generalId) ?? null, names: [] }]);
     console.log("[Speech] 技能:", text, `(id=${opts.generalId ?? "?"}, side=${opts.side})`);
     // 双方技能紧挨入队（短战/相持窗不足）→ 仅第一句开口时插技能音效，避免句间硬切
     const playSkillSfxOnStart = this.skillSpeakQueue.length === 0 && !this.skillSpeaking;
@@ -1139,6 +1079,7 @@ export class SpeechAnnouncer {
     next.onStart?.();
     this.speak(next.text, {
       skipGlobalNameReplace: next.skipGlobalNameReplace,
+      rate: next.viewer && Date.now() - this.lastCommentary.at < 40_000 ? this.lastCommentary.rate : undefined,
       onDone: () => {
         const wait = Math.max(0, startedAt + minGapMs - Date.now());
         const release = () => {
@@ -1197,6 +1138,7 @@ export class SpeechAnnouncer {
         if (cb.isSettled()) return;
         const url = URL.createObjectURL(blob);
         const audio = new Audio(url);
+        audio.playbackRate = audio.defaultPlaybackRate = opts?.pace ? opts.pace / this.narratorRate(opts) : 1;
         const releaseAudio = audioManager.prepareSpeechAudio(audio);
         this.activeEdgeAudio = audio;
         const cleanup = () => {
@@ -1210,7 +1152,7 @@ export class SpeechAnnouncer {
           if (opened || cb.isSettled()) return;
           opened = true;
           console.log("[Speech] 使用: 云健 Neural (直连微软)");
-          const durMs = isFinite(audio.duration) && audio.duration > 0 ? audio.duration * 1000 : undefined;
+          const durMs = isFinite(audio.duration) && audio.duration > 0 ? audio.duration * 1000 / audio.playbackRate : undefined;
           // 字幕超过两行要切屏：把这句真实时长交给字幕条配节奏（onPlay 里才 show 字幕）
           if (durMs !== undefined) SubtitleBanner.setNextSpeechDuration(durMs);
           cb.onPlay(durMs);
@@ -1453,8 +1395,7 @@ export class SpeechAnnouncer {
           if (settled || !isCurrent()) return;
           const utterance = new SpeechSynthesisUtterance(speechText);
           utterance.lang = "zh-CN";
-          const rate = this.narratorRate(opts);
-          utterance.rate = rate;
+          utterance.rate = opts?.pace ?? this.narratorRate(opts);
           // 系统合成器可能只在入队时读取音量。归零时结束这一句并释放队列，避免继续出声。
           audioManager.prepareSpeechAudio(utterance, () => {
             if (!settled && isCurrent()) settle(false, true);

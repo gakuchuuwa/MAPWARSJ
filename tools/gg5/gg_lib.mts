@@ -23,17 +23,3 @@ export function loadGG() {
   const root = (fid: string) => { let x = fid; for (let i = 0; i < 6; i++) { const m = (gg.get(x)?.act ?? '').match(/并入\s*([a-z][a-z0-9_]*)/); if (!m) break; x = m[1]; } return x; };
   return { gg, move, gap, life, root };
 }
-const BOUNDS = [[-1e9, 476, 'antiquity'], [476, 1050, 'feudal'], [1050, 1500, 'castle'], [1500, 1900, 'imperial']] as const;
-/** 主人 2026-11-11：长时代势力按年代分段；前期很短（如大夏）不分段 */
-export const LONG_SPAN = 500, MIN_SEG = 150;
-export function segmentsFor(s: number, e: number): { from: number; era: string }[] {
-  const end = Math.min(e, 1900);
-  const parts = BOUNDS.map(([a, b, era]) => ({ era, from: Math.max(a, s), years: Math.max(0, Math.min(b, end) - Math.max(a, s)) })).filter(p => p.years > 0);
-  if (!parts.length) return [{ from: -9999, era: e >= 1500 ? 'imperial' : 'castle' }];
-  const major = [...parts].sort((a, b) => b.years - a.years || (BOUNDS.findIndex(x => x[2] === b.era) - BOUNDS.findIndex(x => x[2] === a.era)))[0].era;
-  if (end - s < LONG_SPAN) return [{ from: -9999, era: major }];
-  // 长时代：短于 MIN_SEG 的段并入相邻段
-  let segs = parts.filter(p => p.years >= MIN_SEG);
-  if (!segs.length) return [{ from: -9999, era: major }];
-  return segs.map((p, i) => ({ from: i === 0 ? -9999 : p.from, era: p.era }));
-}

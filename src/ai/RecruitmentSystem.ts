@@ -5,7 +5,7 @@
  *    按 69 文化（buildingStyle）均衡抽选，每个文化最多出 1 支（文化内兵多/名将优先），
  *    随机抽满 MAX_ACTIVE_LEGIONS（默认 24 支），错峰生成并集结待命后全军拔营。
  * 2. 每季（15 游戏秒 = 1 季度）：
- *    - 据点驻军增长（乱斗见 growMeleeGarrisons，其余模式见 recruitSeasonGarrison）；
+ *    - 据点驻军增长（乱斗连在外军团一起补，见 growMeleeGarrisons；其余模式见 recruitSeasonGarrison）；
  *    - 组建军团（每季最多 MAX_LEGIONS_SPAWN_PER_SEASON 支，总上限 MAX_ACTIVE_LEGIONS）：
  *      ① 同屏保底：镜头内活跃军团 < 2 支时，优先在屏幕内敌方合格据点组建 1 支；
  *      ② 69 文化均衡轮转：优先从当前场上活跃军团数最少的文化（0 支优先）中随机抽选文化，
@@ -34,13 +34,19 @@ import { FACTION_COMPOSITIONS } from '../data/FactionCompositions';
 import { getCultureLegionName } from '../types/CultureFormations';
 import { getGeneralCulture } from '../data/GeneralCulture';
 import { isBlankRebelFaction } from '../data/RebelFaction';
-import { isMeleeWorld, meleeCapitalOf, meleeGarrisonTarget, meleeTraitCulture } from '../events/meleeRandomOwners';
+import { HUAXIA } from '../events/expedition';
+import { isExpedition, isMeleeWorld, meleeCapitalOf, meleeGarrisonTarget, meleeTraitCulture } from '../events/meleeRandomOwners';
 import { musterMeleeCorps } from '../legion/MeleeCorps';
+import { isArmyOutOfSupply } from '../legion/march/MarchAttritionSystem';
+import { getEuclideanDistance } from '../core/DistanceUtils';
+import type { Army } from '../legion/Army';
 
-/** 乱斗：一座城一季最多收到自己兵力上限的这么多，免得大势力的前线每季都补满 */
+/** 乱斗：一座城一季最多收到自己兵力上限的这么多，军团是出征时兵力的这么多，免得大势力的前线每季都补满 */
 const MELEE_INTAKE_RATIO = 0.1;
 
 type RecruitmentCity = ReturnType<CityManager['getCities']>[number];
+/** 乱斗分兵时收兵的一家：还缺多少、这一季最多收多少、怎么收 */
+type Intake = { gap: number; room: number; take: (n: number) => void };
 type SpawnCandidate = {
     city: RecruitmentCity;
     armySize: number;
@@ -171,23 +177,26 @@ export class RecruitmentSystem {
     }
 
     /**
-     * 乱斗每季增兵：一家势力路上连成一片的据点算一块地盘，各据点按人口出兵，合成一池，首都和边境对半分，再补内地。
-     *   · 出兵：大 2000 / 中 1500 / 小 1000 / 寨 400 / 关 200（八个沃野文化 ×1.25；阿兹特克势力占着的外族据点 ×1.5）；
-     *   · 分兵：一半先给首都，一半先给边境（缺得最多的在前），哪边满了全给另一边，都满了才轮到内地；
-     *     一座城一季最多收上限的一成；都满了，多出来的不存；首都不在这块地盘里就全给边境；
+     * 乱斗每季增兵：一家势力路上连成一片的据点算一块地盘，各据点按人口出兵，合成一池，首都、边境、在外军团平分，再补内地。
+     *   · 出兵：大 2000 / 中 1500 / 小 1000 / 寨 400 / 关 200（沃野千里的文化 ×1.25；阿兹特克势力占着的外族据点 ×1.5）；
+     *   · 分兵：首都、边境、在外军团各一份，哪份用不完就匀给另外两份，都满了才轮到内地；边境里缺得最多的在前；
+     *     一座城一季最多收上限的一成，军团最多收编制的一成；都满了，多出来的不存；首都不在这块地盘里就没有首都那份；
+     *   · 在外军团：见 legionsToRefill；
      *   · 地盘断开的各用各的兵；攻城中的城被围住，不出兵、不收兵，兵也不能从它那里过。
      * 🔴 [2026-12-27 主人「增兵以整个势力为一个士兵池，优先安排到边境据点」「首都是不是也应该吞兵」]
+     * 🔴 [2026-12-29 主人「分给边境和首都，我觉得也应该给在外军团一份」]
      */
     private growMeleeGarrisons(cities: ReturnType<CityManager['getCities']>): void {
         const byId = new Map(cities.map((c) => [c.id, c] as const));
         const seen = new Set<string>();
         const usable = (c: RecruitmentCity): boolean => !!CITY_CONFIG[c.type] && !!c.factionId
             && !isBlankRebelFaction(c.factionId) && !this.isCityGarrisonCommitted(c.id);
+        const legionsAt = this.legionsToRefill(cities.filter(usable));
         for (const start of cities) {
             if (seen.has(start.id) || !usable(start)) continue;
             seen.add(start.id);
             const block = [start];
-            const needy: Array<{ city: RecruitmentCity; border: boolean; room: number; gap: number }> = [];
+            const capital: Intake[] = [], borders: Intake[] = [], legions: Intake[] = [], inland: Intake[] = [];
             const capitalId = meleeCapitalOf(start.factionId);
             const tribute = meleeTraitCulture(start.factionId) === 'AMERICA' ? GameConfig.CULTURE_COMBAT.MELEE_TRAITS.AMERICA.tribute : 1;
             let pool = 0;
@@ -205,24 +214,56 @@ export class RecruitmentSystem {
                 pool += Math.floor(CITY_CONFIG[city.type].meleeRecruitPerSeason
                     * (GameConfig.CULTURE_COMBAT.RECRUIT_TABLE[culture] ?? 1) * (culture === 'AMERICA' ? 1 : tribute));
                 const gap = meleeGarrisonTarget(city, border) - (city.troops || 0);
-                if (gap > 0) needy.push({ city, border, gap, room: Math.min(gap, Math.floor(getCityMaxTroops(city.type, city.buildingStyle) * MELEE_INTAKE_RATIO)) });
+                if (gap > 0) {
+                    (city.id === capitalId ? capital : border ? borders : inland).push({
+                        gap, room: Math.min(gap, Math.floor(getCityMaxTroops(city.type, city.buildingStyle) * MELEE_INTAKE_RATIO)),
+                        take: (n) => { city.troops = (city.troops || 0) + n; this.pendingLabelCityIds.add(city.id); },
+                    });
+                }
+                for (const army of legionsAt.get(city.id) ?? []) {
+                    const short = army.getMaxTroops() - army.getTroops();
+                    legions.push({ gap: short, room: Math.min(short, Math.floor(army.getMaxTroops() * MELEE_INTAKE_RATIO)), take: (n) => army.addTroops(n) });
+                }
             }
-            needy.sort((x, y) => y.gap - x.gap);
-            const send = (to: (typeof needy)[number], most: number): void => {
-                const sent = Math.min(pool, most, to.room);
-                if (sent <= 0) return;
-                to.city.troops = (to.city.troops || 0) + sent;
-                to.room -= sent;
-                pool -= sent;
-                this.pendingLabelCityIds.add(to.city.id);
+            const give = (to: Intake[], quota: number): void => {
+                for (const x of to.sort((p, q) => q.gap - p.gap)) {
+                    const sent = Math.min(quota, x.room);
+                    if (sent <= 0) continue;
+                    x.take(sent);
+                    quota -= sent;
+                    pool -= sent;
+                }
             };
-            const capital = needy.find((x) => x.city.id === capitalId);
-            const rest = needy.filter((x) => x !== capital);
-            if (capital) send(capital, Math.ceil(pool / 2));
-            for (const x of rest) if (x.border) send(x, pool);
-            if (capital) send(capital, pool);
-            for (const x of rest) if (!x.border) send(x, pool);
+            // 要得少的先给，用不完的自然匀给后面的
+            const roomOf = (to: Intake[]): number => to.reduce((n, x) => n + x.room, 0);
+            const shares = [capital, borders, legions].filter((to) => to.length).sort((p, q) => roomOf(p) - roomOf(q));
+            shares.forEach((to, i) => give(to, Math.ceil(pool / (shares.length - i))));
+            give(inland, pool);
         }
+    }
+
+    /**
+     * 这一季等着后方补兵的在外军团，按离得最近的自家据点归到那块地盘，用那块地盘的兵。
+     *   · 只补缺，补到出征时的兵力为止；
+     *   · 断了粮的（见 isArmyOutOfSupply）后方的兵也到不了；正在交战、回城解散、经典战和剧本的军团不补。
+     * 《史记·萧相国世家》：「汉王数失军遁去，何常兴关中卒，辄补缺」。
+     */
+    private legionsToRefill(cities: RecruitmentCity[]): Map<string, Army[]> {
+        const at = new Map<string, Army[]>();
+        for (const army of this.legionManager.getArmies()) {
+            if (army.isDestroyed || army.type !== 'legion' || army.getTroops() <= 0 || army.getTroops() >= army.getMaxTroops()) continue;
+            if (army.getIsInCombat() || army.isRetreatingHome || army.classicBand || army.isScriptArmy || army.scriptMarchExempt
+                || (army as { isFirstBattleMarch?: boolean }).isFirstBattleMarch || isArmyOutOfSupply(army)) continue;
+            const pos = army.getPosition(), factionId = army.getFactionId();
+            let nearest: string | null = null, best = Infinity;
+            for (const c of cities) {
+                if (c.factionId !== factionId) continue;
+                const d = getEuclideanDistance(pos, { lat: c.latitude, lng: c.longitude });
+                if (d < best) { best = d; nearest = c.id; }
+            }
+            if (nearest) at.set(nearest, [...(at.get(nearest) ?? []), army]);
+        }
+        return at;
     }
 
     /**
@@ -375,6 +416,7 @@ export class RecruitmentSystem {
 
         for (const city of cities) {
             if (!city.factionId || city.factionId === 'panjun' || city.factionId === 'panshu') continue;
+            if (isExpedition() && city.factionId === HUAXIA) continue;   // 华夏只有玩家随行的那一支远征军
             if (!spawnTypes.includes(city.type)) continue;
             if (city.spawnGeneralUsed) continue;
             const baseArmySize = Math.floor((city.troops || 0) * 0.9);

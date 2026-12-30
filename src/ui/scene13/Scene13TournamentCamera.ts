@@ -1,6 +1,6 @@
 import type { TournamentShot } from '../../audio/TournamentAudio';
 import type { Scene13WarLayer } from '../Scene13WarLayer';
-import { countsAsTroop } from './Scene13Finale';
+import { LAST_FEW, countsAsTroop } from './Scene13Finale';
 import type { WarCorpse, WarMan, WarSpawn } from './Scene13Types';
 
 type Point = { x: number; y: number };
@@ -64,6 +64,7 @@ function fighting(m: WarMan): boolean {
  * 每局一台导播镜头，所有战术战斗同一套（2026-12-28 主人令「请统一」）。只读战场，所有时长均按观众看到的秒数计算。
  * 🔴 [2026-12-23 主人「看的是交战」] 锁一块战场，不锁人：先近战，再对射，再攻城，同一等里哪一屏动手的兵最多就看哪里，
  * 乱入者、维序者、主将都只算一个兵；没人交战跟大部队。
+ * 🔴 [2026-12-29 主人「开局的跟随镜头要跟乱入者这一方」] 开局到两军头一回交手，只跟乱入者那一方的大部队；晋级赛没有乱入者，随机先看一方。
  * 🔴 [2026-12-26 主人「第二批，第三批等出阵的时候，需要运镜吗，需要请改」] 后几批出阵：没人交战才平移过去看新主将带队走几秒，不缩放；
  * 有交战就不离开，等打完那一批还在路上再去看；一开打马上回战场。
  * 🔴 [2026-12-26 主人「观众应该知道自己上阵了才好吧？当然，不能太频繁换」] 观众的兵上阵，正交战也平移过去看几秒再回战场，见 visitViewers。
@@ -102,8 +103,15 @@ export class TournamentCamera {
     private zoomSpeed = 0;
     /** 开局远景还剩多久 */
     private opening = OPEN_SEC;
-    /** 开局两军一样远时先看哪一方，每场随机 */
-    private readonly lead: Side = Math.random() < 0.5 ? 0 : 1;
+    /** 行军时先看哪一方：乱入者那一方；没有乱入者就每场随机 */
+    private readonly lead: Side;
+    /** 两军交过手没有。没交手以前只跟乱入者一方 */
+    private met = false;
+
+    /** mine：乱入者在哪一方，晋级赛不传 */
+    constructor(private readonly mine?: Side) {
+        this.lead = mine ?? (Math.random() < 0.5 ? 0 : 1);
+    }
 
     /** 供混音联动：远景、破门、放计还是平常 */
     get shot(): TournamentShot {
@@ -219,6 +227,7 @@ export class TournamentCamera {
         if (!from || watching !== this.watching || Math.abs(at.x - from.x) > w / 2 || Math.abs(at.y - from.y) > h / 2) this.since = 0;
         this.target = { x: at.x, y: at.y };
         this.watching = watching;
+        if (watching !== 'march') this.met = true;
         this.still = this.quiet = 0;
     }
 
@@ -355,8 +364,10 @@ export class TournamentCamera {
     /** 大部队：正在走的兵里，人最多、离敌人最近的一队。站岗的不看；正跟着的一队没被甩开一半就不换。 */
     private mainBody(men: readonly WarMan[], w: number, h: number): Point | undefined {
         const alive = men.filter(m => m.hp > 0 && !m.siegeW);
-        const walking = alive.filter(m => !m.idlePose && !m.guardPost);
-        const crowd = walking.length >= 5 ? walking : alive;
+        const only = !this.met && alive.some(m => m.f === this.mine) ? this.mine : undefined;
+        const seen = only === undefined ? alive : alive.filter(m => m.f === only);
+        const walking = seen.filter(m => !m.idlePose && !m.guardPost);
+        const crowd = walking.length >= 5 ? walking : seen;
         let best: Point | undefined, top = 0;
         for (const f of [0, 1] as const) {
             const own = crowd.filter(m => m.f === f), foes = alive.filter(m => m.f !== f);
@@ -384,7 +395,7 @@ export class TournamentCamera {
         for (const f of [0, 1] as const) {
             if (pools.some(p => p.f === f && p.pool > 0)) continue;
             const left = men.filter(m => m.f === f && countsAsTroop(m));
-            if (!left.length || left.length > 3) continue;
+            if (!left.length || left.length > LAST_FEW) continue;
             const engaged = left.filter(m => fighting(m) || men.some(o => o.foe === m && fighting(o)));
             if (!engaged.length) continue;
             const now = this.close?.kind === 'last' ? this.close.units?.[0] : undefined;

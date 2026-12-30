@@ -37,9 +37,9 @@ import { getGameMode, isGeneralOnStage } from '../data/generalOnStage';
 import { isBattlefieldCharacter } from '../data/BattlefieldCharacters';
 import { withCommander } from '../data/generalHeroUnits';
 import { getLegionEliteLegionName, getFactionEliteConfig } from '../data/ExpeditionLegions';
-import { getGeneralEra } from '../data/FactionEra';
+import { getGeneralEra, homeFactionOf } from '../data/FactionEra';
+import { isPreQinFaction, PRE_QIN_LEGION } from '../data/FactionEraSubtags';
 import { getGeneralCulture } from '../data/GeneralCulture';
-import { getGeneralEraSubtagLegion } from '../data/GeneralEraSubtags';
 
 /** 军队编辑器可选阵型（2026-08-20 七大经典阵型，均 9 人）：
  *  square       方阵   = 3+3+3（前3/中3/后3，九宫等边·攻守均衡）
@@ -697,12 +697,7 @@ export const SONG_DYNASTY_GENERAL_IDS = new Set([
 ]);
 
 /** 宋朝势力 ID 集合 */
-export const SONG_DYNASTY_FACTION_IDS = new Set([
-    
-    
-    
-    'song', 'yanzhou'
-]);
+export const SONG_DYNASTY_FACTION_IDS = new Set(['song', 'nansong', 'yanzhou']);
 
 /** 大明名将 ID 集合 */
 export const MING_DYNASTY_GENERAL_IDS = new Set([
@@ -916,9 +911,12 @@ export const POLISH_DYNASTY_GENERAL_IDS = new Set([
 /** 波兰文化势力 ID 集合 */
 export const POLISH_DYNASTY_FACTION_IDS = new Set([
     'bolan',                // 波兰王国（华沙）
+    'bolan_gongguo',        // 波兰公国
+    'bolan_litaowan',       // 波兰立陶宛
     // 皮雅斯特王朝（克拉科夫）
     // 大波兰（波兹南）
     'litaowan',             // 立陶宛大公国（维尔纽斯）
+    'litaowan_buzu',        // 立陶宛部族
     // 涅曼公国（格罗德诺）
 ]);
 
@@ -962,7 +960,8 @@ export const BYZANTINE_DYNASTY_GENERAL_IDS = new Set([
 export const BYZANTINE_DYNASTY_FACTION_IDS = new Set([
     'baizanting',               // 拜占庭帝国（君士坦丁堡）
     'teluoyi',                  // 达尔达尼亚（达达尼尔要冲）
-    'maerta_qishi',             // 圣约翰/医院骑士团（马耳他）
+    'maerta_qishi',             // 圣约翰骑士团（罗得岛）
+    'malta_qishi',              // 马耳他骑士团
 ]);
 
 /** 判断是否为拜占庭武将或势力 */
@@ -1051,27 +1050,23 @@ export function findLegionNameByCultureAndEra(buildingStyle: string, age: string
 }
 
 /**
- * 武将此刻该用的军团名。
- * 🔴 [2026-10-24 主人「军团分四个时代+66个文化。所有武将配哪个军团，先看武将是哪个时代，再看武将是哪个据点」]
- *   规则链：① 条目手写 `legionName`（三级军团/时代特例/海外军团）→ ② 细分时代（古典·先秦 17 位）→
- *   ③ 势力编制指向的三级军团（盗贼团伙等）→ ④ **时代 × 据点文化**的 264 格之一（自动，不需要写 legionName）→
- *   ⑤ 势力编制兜底（无将该格缺失时）。据点文化由 `getGeneralCulture`（＝据点 buildingStyle）给。
+ * 武将此刻该用的军团名。🔴 [2026-12-29 主人令「一个势力一个军团」] 全家同一支，不看武将本人的年代：
+ *   ① 名将专属的三级军团（岳家军、苏丹亲兵等，条目手写 legionName）→ ② 战国前立国的势力用先秦军团 →
+ *   ③ 势力时代 × 势力文化那一支二级军团 → ④ 势力表挂的军团兜底。
  */
 export function getLegionNameOfGeneral(factionId: string, generalId?: string | null): string | undefined {
-    // 🔴 [2026-10-28 主人令] 给武将自动判断军团：
-    // 军团等于势力时代+据点文化。势力属于哪个时代，武将就属于哪个势力；
-    // 再看武将属于哪个据点，据点属于哪个文化。来自动判定武将的军团。
-    // 武将文化要和据点文化相同，武将时代要和势力时代相同。
-
-    // ① 特殊军团例外：盗贼团伙 / 苏丹亲兵等三级军团保留
+    // ① 名将专属的三级军团
     const named = getGeneralOwnLegionName(generalId);
     if (named && LEVEL_3_LEGION_MAP.has(named) && getLegionCompositionByName(named)) return named;
 
-    // ② 特殊细分时代军团（如先秦古典）
-    const subtagLegion = getGeneralEraSubtagLegion(generalId);
-    if (subtagLegion) return subtagLegion;
+    // ② 战国前立国的势力
+    if (isPreQinFaction(homeFactionOf(generalId) ?? factionId)) return PRE_QIN_LEGION;
 
-    // ③ 核心判定：🔴 [2026-11-13 主人定] 军团 ＝ 势力时代 × 势力文化（武将文化跟势力走，见 FactionCulture）
+    // 整家挂三级军团的势力（倭寇、易洛魁、西属美洲），全家都用它，主线战场武将也算
+    const wholeFaction = FACTION_COMPOSITIONS[homeFactionOf(generalId) ?? factionId]?.legionName;
+    if (wholeFaction && LEVEL_3_LEGION_MAP.has(wholeFaction)) return wholeFaction;
+
+    // ③ 势力时代 × 势力文化
     const era = generalId ? getGeneralEra(generalId, factionId) : undefined;
     const style = generalId ? getGeneralCulture(generalId) : undefined;
     if (era && style) {
@@ -1079,12 +1074,9 @@ export function getLegionNameOfGeneral(factionId: string, generalId?: string | n
         if (grid && getLegionCompositionByName(grid)) return grid;
     }
 
-    // ④ 兜底：手写军团名或势力指针
+    // ④ 兜底：势力表挂的军团
     const factionLegion = FACTION_COMPOSITIONS[factionId]?.legionName;
-    if (named && getLegionCompositionByName(named)) return named;
-    if (!named) return factionLegion;
-    const found = resolveFallbackForFaction(factionId, generalId);
-    return 'newLegionName' in found ? found.newLegionName : named;
+    return factionLegion;
 }
 
 export interface LegionCompositionTarget {

@@ -14,6 +14,7 @@ import { mapYear, shipMeters, tradeHull } from './ships/shipChoice';
 import { STRATEGIC_SPRITE_SCALE } from './strategicSpriteScale';
 import { registerHumanPresence } from './strategicPresence';
 import { AmbientFrameGate } from './AmbientFrameGate';
+import { marchPace } from '../app/JoinLegionZoom';
 
 /** 商队经过时惊走野生动物的半径（度，zoom 9 ≈ 50px） */
 const CARAVAN_SCARE_RADIUS_DEG = 0.14;
@@ -82,7 +83,7 @@ const CARAVAN_MAX = 1;
 const KEEP_RADIUS_DEG = 8;
 const UNITS_MIN = 3;
 const UNITS_MAX = 6;
-const SPEED_DEG_PER_SEC = 0.18;     // 行进速度（度/秒；zoom9 ≈ 66px/s）
+const SPEED_DEG_PER_SEC = 0.18;     // 行进速度（度/秒；zoom9 ≈ 66px/s）；推近后随军团一起放慢，见 pace
 const UNIT_SPACING_DEG = 0.22;      // 队内相邻单位间距（度）
 /**
  * 🔴 2026-10-31 主人令「所有素材都要渐显渐隐，从屏幕外进入、再出屏幕，在屏幕期间不要无缘无故消失」：
@@ -563,6 +564,9 @@ export class TradeTrafficLayer {
         return full.length >= 2 ? full : null;
     }
 
+    /** 眼下这一级走多快（度/秒） */
+    private pace(): number { return SPEED_DEG_PER_SEC * marchPace(this.map.getZoom()); }
+
     private initialDistForEntry(path: Pt[], cum: number[]): number {
         const viewport = L.bounds(L.point(0, 0), this.map.getSize());
         for (let i = 1; i < path.length; i++) {
@@ -577,7 +581,7 @@ export class TradeTrafficLayer {
                 : 0;
             const segmentLength = cum[i] - cum[i - 1];
             const entryDist = cum[i - 1] + segmentLength * entryFraction;
-            return Math.max(0, entryDist - SPEED_DEG_PER_SEC * MAX_ENTRY_WAIT_SEC);
+            return Math.max(0, entryDist - this.pace() * MAX_ENTRY_WAIT_SEC);
         }
         return 0;
     }
@@ -672,10 +676,11 @@ export class TradeTrafficLayer {
     }
 
     private stepCaravans(dt: number): void {
+        const step = this.pace() * dt;
         for (let i = this.caravans.length - 1; i >= 0; i--) {
             const c = this.caravans[i];
             c.ageMs += dt * 1000;
-            c.dist += SPEED_DEG_PER_SEC * dt;
+            c.dist += step;
             if (c.fadeOut !== undefined) c.fadeOut -= dt / CARAVAN_FADE_OUT_SEC;
             // 原来领头一到终点就整队删除，队尾最多还落后 1.1°，终点在屏幕里时后几辆车凭空消失。
             // 现在等**队尾**也走完全程（每辆车在终点前已渐隐），或整队渐隐完才移除。
@@ -774,7 +779,7 @@ export class TradeTrafficLayer {
             }
 
             // 商船走过也留水花，跟军团船队同一套；先画水花再画船
-            if (hull) drawWakes(ctx, `trade:${c.id}`, seaShips, this.nowMs, true, {
+            if (hull) drawWakes(ctx, `trade:${c.id}`, seaShips, this.nowMs, {
                 toWorld: (point) => {
                     const ll = this.map.containerPointToLatLng(L.point(point.x, point.y));
                     return { x: ll.lng, y: ll.lat };

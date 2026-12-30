@@ -1,4 +1,5 @@
-import { armyGenerals, battleOrder, meleeSideLineups, type LineupGeneral } from '../legion/MeleeCorps';
+import { battleOrder } from '../legion/CorpsLineup';
+import { armyGenerals, meleeSideLineups, type LineupGeneral } from '../legion/MeleeCorps';
 import { isMeleeWorld } from '../events/meleeRandomOwners';
 import {FACTION_GENERALS, getFactionIdOfGeneral, getGeneralRecordByGeneralId, setGeneralPortraitOverride} from '../data/FactionGenerals';
 import { namelessGeneralName } from '../data/namelessGenerals';
@@ -3084,6 +3085,9 @@ export class CombatUI {
                 if (s.spent) {
                     statusText = '武将皆败';
                     statusColor = '#a8a29e';
+                } else if (s.absent) {
+                    statusText = '武将未出阵';
+                    statusColor = '#a8a29e';
                 } else if (isManual && s.queuedSkill) {
                     statusText = `钦定：【${CHAR_OF[nextSix]}】${SUB_OF[nextSix]}`;
                     statusColor = '#ffd700';
@@ -3147,7 +3151,7 @@ export class CombatUI {
                 }
             }
 
-            const sig = `${sideKey}|${s.queuedSkill ?? ''}|${s.autoNextSkill}|${s.lastCastSkill ?? ''}|${s.oppNewCast ?? ''}|${s.spent}`;
+            const sig = `${sideKey}|${s.queuedSkill ?? ''}|${s.autoNextSkill}|${s.lastCastSkill ?? ''}|${s.oppNewCast ?? ''}|${s.spent}|${s.absent}`;
             const btnsWrap = bar.querySelector('.s13-skill-btns') as HTMLDivElement | null;
             if (btnsWrap && btnsWrap.dataset.sig !== sig) {
                 btnsWrap.dataset.sig = sig;
@@ -3156,7 +3160,7 @@ export class CombatUI {
                     const six = btn.dataset.six as TacticalSixSet;
                     const theme = THEME_OF[six];
                     const isQueued = s.queuedSkill === six;
-                    const isAutoTarget = !s.spent && s.queuedSkill === null && s.autoNextSkill === six;
+                    const isAutoTarget = !s.spent && !s.absent && s.queuedSkill === null && s.autoNextSkill === six;
                     if (isQueued) {
                         btn.style.color = '#fffef0';
                         btn.style.background = theme.bg;

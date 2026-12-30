@@ -35,7 +35,7 @@ export interface WarBuilding {
     destrAssets?: string[];
     /** 🔴 [2026-10-12 主人令] 城内建筑/箭塔（DE 血量）：name = 素材名；tower = 对应箭塔（倒塌即停火） */
     bld?: { name: string; tower?: ArrowTower };
-    /** 营寨的栅墙、角柱：挡路，规矩同城墙 */
+    /** 营寨的栅墙、营门、角柱（在 campWalls 里）：规矩同城墙 */
     campFence?: true;
     /** 首次受击时间（battleSec），共用血槽的墙门从同一刻起算。 */
     hitAt?: number;
@@ -104,17 +104,21 @@ export interface WarSpawn {
     /** 🔴 [2026-10-14 主人令「第一波直接在城外列阵出生」] 攻城战守方：本口在阵里的前后/左右偏移（相对城外阵基点，见 defOutsideBase） */
     outFwd?: number;
     outSide?: number;
+    /** 攻城战守方在城里守的那一批：这个口在城中哪一处列阵（世界坐标，见 planCityPosts）；half＝阵深的一半 */
+    cityPost?: { x: number; y: number; half: number };
     /** [2026-09-05 玩家] 玩家自带精锐编队 */
     playerElite?: boolean;
     /** 🔴 [2026-09-23] 第 10 口主将队（row -1，前排正中再往前） */
     commander?: boolean;
     /** 晋级赛主将队是哪位武将的（武将 id）；出来的兵都带着它，见 WarMan.leads */
     leads?: string;
+    /** 同一批有几支主将队时，本口横挪、后撤多少（px），见 Scene13WarLayer.abreast */
+    shift?: { side: number; back: number };
     /** 本口的兵算哪支军团的战绩，见 LegionTally */
     tally?: number;
     /** 🔴 [2026-12-21 主人令「第二批…第五批的出兵点，能顺时针倾斜角度吗」] 晋级赛后几批绕战场中心顺时针转过的本口基座与前进/横向轴；没有＝本方 spawnBases/advanceVec/sideVec（见 tournamentWaveTurn） */
     turn?: { base: { x: number; y: number }; fwd: { x: number; y: number }; side: { x: number; y: number } };
-    /** 攻城战攻方：营寨左右两边各一处阵位，正在打哪座门就用哪处（见 Scene13WarLayer.useSite）；x、y、turn 是当前用的那处 */
+    /** 攻城战攻方：营寨左右两边各一处阵位（见 Scene13WarLayer.useSite）；野战双方：中路、两翼共三处（见 useFieldLane）。每批换一处；x、y、turn 是当前用的那处 */
     sites?: { x: number; y: number; turn: NonNullable<WarSpawn['turn']> }[];
     /** 🔴 [2026-12-21 主人令「第五批出现在城中心…使用警戒模式」] 晋级赛第五批：在自家要塞城中心出兵，兵挂 guardPost.sentry（见 tournamentSentrySpot）  */
     sentry?: boolean;
@@ -171,6 +175,8 @@ export interface WarMan {
     /** 【被攻击反击】最近一次攻击我的人（WarMan）。被攻击的兵下次索敌时优先锁定它，无视围殴封顶 SPREAD_CAP */
     hurtBy?: WarMan | null;
     hurtAt?: number;
+    /** 砸门墙时被他从视野外射中、正要去打的敌兵：追他不受自己视野限制，见 Scene13WarLayer.shooterToAnswer */
+    answer?: WarMan | null;
     /** 【骑射】最近一次用近战兵器砍到我的人；单独记，不被同时射中我的弓手盖掉（hurtBy 会） */
     cutBy?: WarMan | null;
     cutAt?: number;
@@ -390,6 +396,7 @@ export function shapeMan(s: WarMan): WarMan {
         rangeWait: s.rangeWait,
         hurtBy: s.hurtBy,
         hurtAt: s.hurtAt,
+        answer: s.answer,
         cutBy: s.cutBy,
         cutAt: s.cutAt,
         next: s.next,
@@ -480,7 +487,7 @@ export function shapeMan(s: WarMan): WarMan {
 }
 /** 编译期校验：上面的字段必须与 WarMan 完全一致（多了少了都报错） */
 const _SHAPE_MAN_FIELDS: Record<keyof WarMan, true> = {
-    f: true, key: true, lane: true, hero: true, vt: true, leads: true, tally: true, zid: true, x: true, y: true, tx: true, ty: true, hp: true, dir: true, ph: true, st: true, foe: true, reservedFoe: true, aimFoe: true, rangeWait: true, hurtBy: true, hurtAt: true, cutBy: true, cutAt: true, next: true, fightT: true, aimT: true, noFoeSec: true, rg: true, fadeT: true, fadeMax: true, atkFlip: true, sepX: true, sepY: true, sepR: true, sepLarge: true, sepPad: true, avoidT: true, arc: true, flk: true, volley: true, wadeAng: true, wadeT: true, dirCd: true, pendingDir: true, pendingDirT: true, idlePose: true, sortY: true, panicAng: true, panicTurnT: true, playerPanicTimer: true, casterPanic: true, casterConvertF: true, casterTurns: true, skillMaxHp: true, skillHealPerSec: true, defectInvulnTimer: true, lastObsSprite: true, lastObsAt: true, y0: true, guardPost: true, outside1: true, post: true, exitGate: true, exitViaGap: true, prevX: true, prevY: true, stepMax: true, walked: true, mvX: true, mvY: true, anchorX: true, anchorY: true, netT: true, stuckT: true, jx: true, jy: true, shot: true, slashed: true, chargeCd: true, flag: true, std: true, fo: true, march: true, kiting: true, rideShot: true, ridePh: true, rideRun: true, rideHoldT: true, siegeW: true, blockedBy: true, blockedAt: true, ownWallAt: true, ownWallStuckT: true, wallGhostT: true, port: true, dep: true, slotY: true, pop: true, claims: true, claimsNext: true, atkers: true, atkNext: true, lock: true, atkSt: true, accHit: true, hussiteSecondaryHits: true, unseen: true
+    f: true, key: true, lane: true, hero: true, vt: true, leads: true, tally: true, zid: true, x: true, y: true, tx: true, ty: true, hp: true, dir: true, ph: true, st: true, foe: true, reservedFoe: true, aimFoe: true, rangeWait: true, hurtBy: true, hurtAt: true, answer: true, cutBy: true, cutAt: true, next: true, fightT: true, aimT: true, noFoeSec: true, rg: true, fadeT: true, fadeMax: true, atkFlip: true, sepX: true, sepY: true, sepR: true, sepLarge: true, sepPad: true, avoidT: true, arc: true, flk: true, volley: true, wadeAng: true, wadeT: true, dirCd: true, pendingDir: true, pendingDirT: true, idlePose: true, sortY: true, panicAng: true, panicTurnT: true, playerPanicTimer: true, casterPanic: true, casterConvertF: true, casterTurns: true, skillMaxHp: true, skillHealPerSec: true, defectInvulnTimer: true, lastObsSprite: true, lastObsAt: true, y0: true, guardPost: true, outside1: true, post: true, exitGate: true, exitViaGap: true, prevX: true, prevY: true, stepMax: true, walked: true, mvX: true, mvY: true, anchorX: true, anchorY: true, netT: true, stuckT: true, jx: true, jy: true, shot: true, slashed: true, chargeCd: true, flag: true, std: true, fo: true, march: true, kiting: true, rideShot: true, ridePh: true, rideRun: true, rideHoldT: true, siegeW: true, blockedBy: true, blockedAt: true, ownWallAt: true, ownWallStuckT: true, wallGhostT: true, port: true, dep: true, slotY: true, pop: true, claims: true, claimsNext: true, atkers: true, atkNext: true, lock: true, atkSt: true, accHit: true, hussiteSecondaryHits: true, unseen: true
 };
 void _SHAPE_MAN_FIELDS;
 
@@ -855,7 +862,7 @@ export interface Scene13WarInit {
     /** [2026-08-22] 攻城战守方城等级（big_city/medium_city/small_city/pass）——决定守城建筑池的时代。 */
     defenderCityType?: CityType | null;
     /** [2026-10-21 主人令「把道路添加一个南北走向的」]
-     *  🔴 [2026-12-08 主人令「该改就改」] 关隘就卡在要道上：有战略陆路时山谷对准道路（passValleyAxisFromRoads），只有没有路的关隘才按 8 朝向随机。
+     *  🔴 [2026-12-08 主人令「该改就改」] 要塞、漠北大营有战略陆路时山谷对准道路（passValleyAxisFromRoads），没有路才按 8 朝向随机；关隘的谷道和关城同向（见 passGate）。
      *  关隘山谷凹地朝向：数值＝对准道路的格空间弧度；字母＝8 档朝向（兼容旧 'ew' / 'ns'）。 */
     defenderPassRoadDir?: PassValleyDir | null;
     /** [2026-08-24] 攻城战守方据点 cityId（名城挂世界奇观：守方城中央立奇观地标）。 */

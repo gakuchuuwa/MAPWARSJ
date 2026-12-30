@@ -6,7 +6,7 @@
  */
 import type { Scene13WarLayer } from '../Scene13WarLayer';
 import { LegionFlagDrawer } from '../../map/legion/LegionFlagDrawer';
-import { DE_FIRE_DELTAS } from './Scene13ProjectilesAndFx';
+import { DE_FIRE_DELTAS, FLAME_FPS, FLAME_PX, lowWallFlames } from './Scene13ProjectilesAndFx';
 import { gradedDecorFrame, gradedWallSprite, isTreeKeepSunSide, type GradedDecorSprite, type LookViewBounds } from './Scene13BattleLook';
 import { campfireLogs } from './Scene13FireLight';
 import type { DecorSprite, WarBuilding } from './Scene13Types';
@@ -200,11 +200,12 @@ export function drawCityPlazas(this: Scene13WarLayer, ctx: CanvasRenderingContex
     }
 }
 
-/** 一朵小火苗，(x, y) 是火苗根部 */
+/** 一朵火苗，(x, y) 是挂点，火根在它下方一点；seed 定用哪个样子、从第几帧起 */
 export function drawFlame(this: Scene13WarLayer, ctx: CanvasRenderingContext2D, x: number, y: number, k: number, seed: number, type = 'FX_FIRE_TORCH'): void {
-    const fd = this.fxBank[type]?.dirs[0];
+    const looks = this.fxBank[type]?.dirs, n = Math.abs(Math.round(seed)), fd = looks?.[n % looks.length];
     if (!fd?.img || !fd.fw || !fd.n) return;
-    const fr = Math.floor(this.battleSec * 18 + Math.abs(seed) * 7) % fd.n;
+    const fr = Math.floor(this.battleSec * FLAME_FPS + n * 7) % fd.n;
+    k *= FLAME_PX;
     ctx.drawImage(fd.img, fr * fd.fw, 0, fd.fw, fd.fh, x - fd.hx * k, y - fd.hy * k, fd.fw * k, fd.fh * k);
 }
 
@@ -341,11 +342,12 @@ export function drawDecorSprite(this: Scene13WarLayer, g: CanvasRenderingContext
         g.drawImage(img, sx, sy, sw, sh, s.x - m.anchor_x, drawY - m.anchor_y, sw, sh);
     }
     const litNight = this.fireVeil.open && this.timeOfDay.isNight;
-    if ((litNight || 'cityInterior' in s) && !s.collapse && !s.destroyed) {
-        if (s.asset.startsWith('BATTLEFIELD:TORCH_')) {
-            // 城内火把昼夜都有火苗，夜里才照亮周围。
+    const torch = s.asset.startsWith('BATTLEFIELD:TORCH_');
+    if ((litNight || torch) && !s.collapse && !s.destroyed) {
+        if (torch) {
+            // 凡是火把，城里城外昼夜都有火苗，夜里才照亮周围。
             this.ensureFx('FX_FIRE_TORCH');
-            drawFlame.call(this, g, s.x, drawY - (m.anchor_y - 8) * k, 0.7 * k, s.x + s.y);
+            drawFlame.call(this, g, s.x, drawY - (m.anchor_y - (s.asset.endsWith('_A') ? 2 : 8)) * k, 0.7 * k, s.x + s.y);
             if (litNight) this.fireVeil.add(s.x, drawY - 20 * k, 110, 0.65, s.x + s.y);
         } else if (litNight && s.campTentSide !== undefined && Math.abs(Math.round(s.x + s.y)) % 2 === 0) {
             // 隔一顶帐篷生一堆营火
@@ -355,10 +357,7 @@ export function drawDecorSprite(this: Scene13WarLayer, g: CanvasRenderingContext
             this.fireVeil.add(fx, fy - 6, 165, 1.05, s.x + s.y);
         }
     }
-    // 🔴 [2026-10-15 严格复刻 DE empires2_x2_p1.dat damage_graphics + particles/fire_*.json]
-    //    1) 尺寸：DE fire_*.json 统一规定 "Scale": 0.5（图集为 2× 分辨率），故按 fk = 0.5 * k 绘制；
-    //    2) 速度：DE fire_*.json 统一规定 "ImageCount": 60, "Duration1": 2.9, "Duration2": 3.1（60 帧播 3.0 秒 ≈ 20fps）；
-    //    3) 档位与坐标：按 DE empires2_x2_p1.dat 各建筑 damage_graphics (apply_mode=0) 实测 deltas 偏移 (ox, oy) 挂在建筑锚点 (s.x, drawY) 上：
+    // 火苗样子见 Scene13ProjectilesAndFx.FX_CFG；尺寸同 DE 火焰的 Scale 0.5（fk = 0.5 * k）。档位与坐标：按 DE empires2_x2_p1.dat 各建筑 damage_graphics (apply_mode=0) 实测 deltas 偏移 (ox, oy) 挂在建筑锚点 (s.x, drawY) 上：
     //       Damage1(掉血≥25%) 全为小火 Fire Small；Damage2(掉血≥50%) 升级为中火 Fire Medium；Damage3(掉血≥75%) 加入大火 Fire Large。
     if (bld) {
         const isFence = s.asset.includes('FENCE');
@@ -368,36 +367,28 @@ export function drawDecorSprite(this: Scene13WarLayer, g: CanvasRenderingContext
         if (fireRatio > 0 && fireRatio <= 0.75) {
             const tierIdx = fireRatio <= 0.25 ? 2 : (fireRatio <= 0.50 ? 1 : 0);
             const bName = bld.bld?.name ?? s.asset;
-            // 营地栅墙／营门／角柱（BLD:WOOD_WALL:*，2026-12-07 登记成建筑）与城里木栅同一套火位：门用 GATE，墙与柱用 OUTPOST
-            const campWood = bld.key.startsWith('BLD:WOOD_WALL:');
-            let kind = ((bld.key === 'STONE_GATE' || (campWood && bName.includes('GATE'))) && !isFence) ? 'GATE'
-                : ((bld.key === 'WOOD_WALL' || isFence || campWood) ? 'OUTPOST' : 'HOUSE');
-            if (bld.bld && !campWood) {
+            let kind = (bld.key === 'STONE_GATE' && !isFence) ? 'GATE'
+                : ((bld.key === 'WOOD_WALL' || isFence) ? 'LOW_WALL' : 'HOUSE');
+            if (bld.bld) {
                 for (const kName of ['CASTLE', 'WONDER', 'ARCHERY_RANGE', 'SIEGE_WORKSHOP', 'TOWN_CENTER', 'BARRACKS', 'BLACKSMITH', 'UNIVERSITY', 'MONASTERY', 'MARKET', 'STABLE', 'MILL', 'TOWER', 'OUTPOST']) {
                     if (bName.includes(kName)) { kind = kName; break; }
                 }
             }
-            const deltas = (DE_FIRE_DELTAS[kind] ?? DE_FIRE_DELTAS.HOUSE)[tierIdx];
+            const lowWall = kind === 'LOW_WALL';
+            const deltas = lowWall ? lowWallFlames(s.asset, tierIdx) : (DE_FIRE_DELTAS[kind] ?? DE_FIRE_DELTAS.HOUSE)[tierIdx];
             // DE fire_*.json: Scale = 0.5；StartMode = "Fade", StartDuration = 0.75
             const fk = 0.5 * k;
-            const dropY = woodKeepH < 1 ? Math.round((1 - woodKeepH) * 18) : 0;
+            const dropY = woodKeepH < 1 && !lowWall ? Math.round((1 - woodKeepH) * 18) : 0;
             const seed = Math.abs(Math.round(s.x * 7 + s.y * 13));
             const fadeIn = bld.hitAt !== undefined ? Math.min(1, (this.battleSec - bld.hitAt) / 0.75) : 1;
             if (fadeIn < 0.99) { g.save(); g.globalAlpha *= Math.max(0.05, fadeIn); }
             for (let i = 0; i < deltas.length; i++) {
                 const [fxKey, ox, oy] = deltas[i];
-                const fx = this.fxBank[fxKey]?.dirs[0];
-                if (!fx?.img || !fx.fw || !fx.n) continue;
-                const fxX = s.x + (s.flip ? -ox : ox) * k;
-                const fxY = drawY + (oy + dropY) * k;
-                // DE Duration1=2.9 ~ Duration2=3.1s 播 60 帧 ⇒ 约 19.3 ~ 20.7 fps，完整一轮循环 3.0 秒
-                const rate = 19.3 + (i % 3) * 0.7;
-                const fr = Math.floor(this.battleSec * rate + i * 11 + (seed % 60)) % fx.n;
-                g.drawImage(fx.img, fr * fx.fw, 0, fx.fw, fx.fh, fxX - fx.hx * fk, fxY - fx.hy * fk, fx.fw * fk, fx.fh * fk);
+                drawFlame.call(this, g, s.x + (s.flip ? -ox : ox) * k, drawY + (oy + dropY) * k, fk, seed + i, fxKey);
             }
             if (fadeIn < 0.99) g.restore();
             // 着火的房子照亮一片街巷，墙和木栅的火小，只照脚下
-            const small = kind === 'OUTPOST' || kind === 'GATE';
+            const small = lowWall || kind === 'OUTPOST' || kind === 'GATE';
             this.fireVeil.add(s.x, drawY - (small ? 14 : 34) * k, (small ? 80 : 155) + tierIdx * (small ? 18 : 45), (small ? 0.55 : 0.9) * (1 + 0.25 * tierIdx) * fadeIn, seed);
         }
     }

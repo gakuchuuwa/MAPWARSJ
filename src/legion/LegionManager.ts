@@ -61,7 +61,7 @@ import { gameLog } from '../utils/GameLogger';
 import { speechAnnouncer } from '../audio/SpeechAnnouncer';
 import { getGeneralRecordByGeneralId, getGeneralStationCityId } from '../data/FactionGenerals';
 import { meleeCapitalOf, meleeTraitCulture, restMeleeGenerals } from '../events/meleeRandomOwners';
-import { armyGenerals, corpsTroops, hasStandbyCorps, rejoinCorps } from './MeleeCorps';
+import { armyGenerals } from './MeleeCorps';
 import { FollowResupplySystem } from './FollowResupplySystem';
 import { tickDeploy } from './DeployGate';
 import { tickStuckLegionWatchdog } from '../debug/StuckLegionWatchdog';
@@ -497,8 +497,11 @@ export class LegionManager {
             if (army.getIsInCombat() && this.combatSystem && !this.combatSystem.hasActiveCombatParticipant(army.id)) {
                 army.clearExternalCombatState();
             }
-            // 玩家中途离队，任务已经不管这场经典战了：打完在这里会合
-            if (army.classicCorps && !army.getIsInCombat() && !(army as { isFirstBattleHero?: boolean }).isFirstBattleHero) rejoinCorps(army);
+            // 玩家半路离队，任务已经不管这场史实战役了：打完就散
+            if (army.classicBand && !army.getIsInCombat() && !(army as { isFirstBattleHero?: boolean }).isFirstBattleHero) {
+                army.disband();
+                return;
+            }
             const oldPos = army.getPosition();
 
             // Skip movement if army is in blocked cooldown
@@ -623,11 +626,9 @@ export class LegionManager {
             // 军团一旦判定阵亡（且非 disband），立刻给其锚点城挂将/精冷却，
             // 不再等待 CORPSE_DISPLAY_MS 的延迟 removeArmy。
             const defeatLocked = (army as Army & { _defeatCooldownLocked?: boolean })._defeatCooldownLocked;
-            if (!army.wasDisbanded && !defeatLocked) {
-                // 经典战打输、后面还有待命的兵，军团就没散，武将都还在军中；玩家跟着的那支由 PlayerQuestSystem 收场
-                const standby = hasStandbyCorps(army);
-                if (standby && !(army as { isFirstBattleHero?: boolean }).isFirstBattleHero) this.raiseStandbyCorps(army);
-                if (!standby && !army.corpsCarriedOn) restMeleeGenerals(armyGenerals(army));
+            // 史实战役打输不算这位名将溃败，他马上要另带大军，不歇也不锁
+            if (!army.wasDisbanded && !defeatLocked && !army.classicBand) {
+                restMeleeGenerals(armyGenerals(army));
                 this.regroupRomanSurvivors(army);
                 const cityId = army.homeCityId ?? army.getSourceCityId();
                 if (cityId) {
@@ -637,6 +638,8 @@ export class LegionManager {
                 (army as Army & { _defeatCooldownLocked?: boolean })._defeatCooldownLocked = true;
             }
 
+            // 史实战役的人马打光了，留到 PlayerQuestSystem 收过场再撤，不然玩家会当成军团没了而离队
+            if (army.classicBand && (army as Army & { isFirstBattleHero?: boolean }).isFirstBattleHero) continue;
             const scheduled = (army as Army & { _corpseRemovalScheduled?: boolean })._corpseRemovalScheduled;
             if (scheduled) continue;
 
@@ -649,33 +652,6 @@ export class LegionManager {
         }
     }
 
-    /**
-     * 经典战打输：主将回到待命的兵里，在原地接着征战，主将和副将都不换。没有待命的兵返回 null
-     * 🔴 [2026-12-28 主人「主将是谁，就打谁的史实战役」] 半路换主将，看着就成了甲的军团打乙的史实战役
-     */
-    public raiseStandbyCorps(army: Army): Army | null {
-        if (!army.isDestroyed || !hasStandbyCorps(army)) return null;
-        const troops = corpsTroops(army), busy = this.getActiveGeneralIds();
-        const generals = armyGenerals(army).filter((id) => !busy.has(id));
-        const leadId = generals[0] ?? army.generalId;
-        const pos = army.getPosition();
-        const homeId = army.homeCityId ?? army.getSourceCityId() ?? undefined;
-        const next = this.createLegion(pos, troops, army.getFactionId(), army.name, undefined, undefined, homeId, leadId ?? undefined, true);
-        if (!next) return null;
-        army.classicCorps = null;
-        army.corpsCarriedOn = true;
-        army.staffGeneralIds = [];
-        next.staffGeneralIds = generals.filter((id) => id !== leadId);
-        next.isElite = true;
-        next.name = getLegionEliteLegionName(next) ?? next.name;
-        const portrait = leadId ? getGeneralRecordByGeneralId(leadId)?.portrait : null;
-        if (portrait) next.portraitPath = portrait;
-        next.isOnSea = army.isOnSea;
-        next.setPosition(pos.lat, pos.lng);
-        gameLog('army', `🛡️ [经典战] ${army.name} 战败，待命的 ${troops} 人由 ${next.name} 接着征战`);
-        return next;
-    }
-
     /** 罗马残部重整：战败军团的一部分人逃回首都。首都正被围着就进不去，见 GameConfig MELEE_TRAITS.ROMA */
     private regroupRomanSurvivors(army: Army): void {
         const factionId = army.getFactionId();
@@ -683,9 +659,7 @@ export class LegionManager {
         const capital = this.cityManager.getCity(meleeCapitalOf(factionId) ?? '');
         if (!capital || this.isCityBeingSieged(capital.id)) return;
         const before = capital.troops || 0;
-        // 经典战照 2 万兵开战，可能比真带的兵多：按真带的折算
-        const lost = Math.min(army.defeatedTroops, army.classicCorps?.total ?? Infinity);
-        const survivors = Math.floor(lost * GameConfig.CULTURE_COMBAT.MELEE_TRAITS.ROMA.survivorRate);
+        const survivors = Math.floor(army.defeatedTroops * GameConfig.CULTURE_COMBAT.MELEE_TRAITS.ROMA.survivorRate);
         capital.troops = Math.max(before, Math.min(before + survivors, getCityMaxTroops(capital.type, capital.buildingStyle)));
         this.cityManager.updateCityLabel(capital.id);
         gameLog('army', `🛡️ [残部重整] ${army.name} 战败，${capital.troops - before} 人逃回【${capital.name}】`);

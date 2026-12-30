@@ -96,7 +96,7 @@ export interface Scene13ClimateInput {
     isSiege?: boolean;
     /** 据点建筑风格（66 种二/三级风格或 16 种一级风格）：作为底图设计的第一层基调 */
     buildingStyle?: string;
-    /** 正在下雪（晋级赛随机天气）：不论季节、积雪标志，地面一律铺雪 */
+    /** 开打时正在下雪（所有陆战）：不论季节、积雪标志，地面一律铺雪 */
     snowfall?: boolean;
 }
 

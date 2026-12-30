@@ -40,10 +40,11 @@ const blocks = (sp: DecorSprite): boolean => !!sp.obstruction && !sp.obstruction
 function blockedCells(o: FlowScene, skip: (sp: DecorSprite) => boolean): Uint8Array {
     const blocked = new Uint8Array(N * N);
     for (const sp of o.decorSprites) {
-        if (!blocks(sp) || skip(sp)) continue;
+        const wallPart = o.wallBySprite?.get(sp);
+        if (!blocks(sp) || skip(sp) || (wallPart?.campFence && wallPart.key === 'STONE_GATE')) continue;   // 营门算路：自家人进出，敌人到门前砍开
         const ob = sp.obstruction!, dx = sp.x - o.worldCX, dy = sp.y - o.worldCY;
         const ca = (dx / TW + dy / TH) * S, cb = (dy / TH - dx / TW) * S;
-        const wall = o.wallBySprite?.has(sp);
+        const wall = !!wallPart;
         const ox = (wall ? 0.70 : ob.x + 0.25) * S, oy = (wall ? 0.70 : ob.y + 0.25) * S;   // 墙件用 0.70 格（相邻 1 格墙严封，险要双层墙 2 格夹道留出 3 小格通道）
         for (let a = Math.floor(ca - ox); a <= Math.ceil(ca + ox); a++) {
             for (let b = Math.floor(cb - oy); b <= Math.ceil(cb + oy); b++) {
@@ -183,7 +184,7 @@ export function waypoint(o: FlowOrigin, f: FlowField, x: number, y: number, stop
 }
 
 export class Scene13SiegeFlow {
-    /** 攻方进城：到中心建筑；null = 本场没有 / 中心建筑已倒 */
+    /** 攻方进城：到中心建筑；塌了仍通到那里；null = 本场没有 */
     toCenter: FlowField | null = null;
     /** 🔴 [2026-10-14] 守方出城：每座城门一张，终点在门外（城门对守方不算障碍） */
     toGate: Map<WarBuilding, FlowField> | null = null;

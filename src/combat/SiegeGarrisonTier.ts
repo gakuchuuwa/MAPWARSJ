@@ -16,6 +16,7 @@ import {
 } from '../legion/LegionSpawnTier';
 import { isGeneralOnCooldown, isEliteOnCooldown } from '../legion/DefeatCooldown';
 import type { Army } from '../legion/Army';
+import { pickLead } from '../legion/CorpsLineup';
 
 /** 攻城战城防临时加成（仅本场，不写盘） */
 export interface SiegeGarrisonBoostFields {
@@ -126,8 +127,9 @@ export function assignSiegeGarrisonTier(
         && !(melee && attackingLegions.some((l) => l.getFactionId() === g.factionId)));   // 降将不替别人打自己的势力
     // 🔴 [2026-11-11 主人问「怎么精锐还是梁地游兵？」] 兜底也只取**在场**武将：原兜底 getCityAnchoredGeneral 不看登场，
     //    定陶彭越未登场仍把「梁地游兵」挂给城防。精锐全跟武将走（AGENTS §二.2），无在场将 → 不发精锐（界面显示「XX驻军」）。
-    const availableCityGeneral =
-        allCityGenerals.find((g) => !busyGenIds.has(g.generalId)) ?? (melee ? null : allCityGenerals[0]) ?? null;
+    //    同一档里随机。乱斗的名单本来就是打乱过的（meleeRandomOwners.remixMeleeGuards），取第一位，和立绘栏、解说说的是同一人
+    const freeGenerals = allCityGenerals.filter((g) => !busyGenIds.has(g.generalId));
+    const availableCityGeneral = melee ? freeGenerals[0] ?? null : pickLead(freeGenerals) ?? allCityGenerals[0] ?? null;
     const anchoredGeneral = availableCityGeneral;
     const eliteName = anchoredGeneral ? getGeneralEliteLegionName(anchoredGeneral.generalId) : null;
 

@@ -1,6 +1,7 @@
 /**
  * 乱斗解说「真战斗」自检（离线，不开画面）：照真实开战布阵打一场，解说跟着念，看战场点数会不会动、念了哪些实况。
- * 用法：npx tsx --import ./tools/sim-preload.mjs tools/check-melee-live.mts [siege|field] [种子] [--print]
+ * 用法：npx tsx --import ./tools/sim-preload.mjs tools/check-melee-live.mts [siege|field] [种子] [--print] [--center-falls=秒] [--city=medium_city]
+ *   --center-falls：打到这一秒，城中主建筑塌掉，仗要接着打到一方没兵（2026-12-29 主人令）
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -39,7 +40,7 @@ const TROOPS = type === 'siege' ? [16000, 11000] : [12000, 12000], L = new Scene
 Object.assign(L, { canvas: node(), ctx: ctx(), attach() {}, restoreStrategyMap() {}, prepareEntryFade() {} });
 const A = ['gen_julius_caesar', 'menggu_d_chengjisihan'], D = ['ming_d_zhudi', 'hantawadi_mangyinglong'];
 const wave = (ids: string[]) => ids.map(generalId => ({ generalId, factionId: getFactionIdOfGeneral(generalId)! }));
-const c = CITIES_V2.find(x => x.type === 'medium_city' && x.buildingStyle === 'WEI')!;
+const c = CITIES_V2.find(x => x.type === (process.argv.find(a => a.startsWith('--city='))?.slice(7) ?? 'medium_city') && x.buildingStyle === 'WEI')!;
 L.start({ attackerRegion: 'WEI', defenderRegion: 'WEI', attackerFactionId: wave(A)[0].factionId, defenderFactionId: wave(D)[0].factionId, attackerGeneralId: A[0], defenderGeneralId: D[0], attackerTroops: TROOPS[0], defenderTroops: TROOPS[1], battleType: type,
     relayLineups: [wave(A), wave(D)], defenderCityId: c.id, defenderCityType: c.type, defenderCityLat: c.lat, defenderCityLng: c.lng, centerLat: c.lat, centerLng: c.lng,
     attackerFromLat: c.lat, attackerFromLng: c.lng + 1, ...(type === 'field' ? { defenderFromLat: c.lat, defenderFromLng: c.lng - 1 } : {}), battleYear: 1450 });
@@ -48,16 +49,21 @@ await L.deCityPiecesReady;
 if (type === 'siege') console.log(`城池：墙门 ${L.wallGates.length} 件（门 ${L.wallGates.filter((b: any) => b.key === 'STONE_GATE').length}）、守方建筑 ${L.defBuildings.filter((b: any) => b.f === 1).length} 座`);
 const SCALE = GameConfig.COMBAT.SCENE13_TIME_SCALE, DT = 1 / 30;
 let ms = 0, busy = 0, done: (() => void) | null = null, quietFrom = 0, quiet = 0;
-const spoken: { sec: number; text: string; tag: string | null }[] = [];
+const spoken: { sec: number; text: string; tag: string | null; end: number }[] = [];
+let closingAt = NaN, tail: string[] = [];
 const voice = new MeleeCommentary({
     ready: () => ms >= busy, prefetch: () => {},
-    speak: (text, tone, end) => { spoken.push({ sec: ms / 1000, text, tag: voice.lastTag }); quiet = Math.max(quiet, ms - quietFrom); busy = ms + 600 + text.length * 215 / tone.rate; quietFrom = busy; done = end; },
+    speak: (text, tone, end) => { quiet = Math.max(quiet, ms - quietFrom); busy = ms + 600 + text.length * 215 / (tone.pace ?? tone.rate); spoken.push({ sec: ms / 1000, text, tag: voice.lastTag, end: busy / 1000 }); quietFrom = busy; done = end; },
 }, id => ({ [wave(A)[0].factionId]: '罗马', [wave(D)[0].factionId]: '明朝' })[id] ?? null, () => ms, Math.random);
 const seen = { clash: 0, wings: [] as string[], front: [] as number[], gate: [] as number[], atGate: 0, inside: 0, towers: [] as number[], regroup: new Set<string>(), flank: 0, hunt: 0, slain: 0, guard: [Infinity, Infinity] };
+const FALL = Number(process.argv.find(a => a.startsWith('--center-falls='))?.split('=')[1] ?? NaN);
+let fell: number[] | null = null;
+const strength = (): [number, number] => { const n: [number, number] = [0, 0]; for (const s of L.troopPools) n[s.f as 0 | 1] += Math.max(0, s.pool) * s.pop; for (const m of L.men) if (m.hp > 0 && !m.siegeW) n[m.f as 0 | 1] += m.pop; return n; };
 const T0 = performance.now(); let steps = 0;
 for (let t = 0; !L.over && t < 420 * SCALE; t += DT) {
     L.step(DT); steps++;
     ms = t / SCALE * 1000;
+    if (type === 'siege' && !fell && ms >= FALL * 1000 && L.centerBld && !L.over) { L.centerBld.hp = 0; L.collapseToRubble(L.centerBld.sprite, L.centerBld.bld.name); fell = strength(); }
     if (steps % Math.round(0.4 * SCALE / DT)) continue;
     if (ms >= busy && done) { const f = done; done = null; f(); }
     const raw = L.getMeleeLive(); if (!raw) continue;
@@ -68,6 +74,8 @@ for (let t = 0; !L.over && t < 420 * SCALE; t += DT) {
     if (r.walls) { seen.gate.push(r.walls.gate); seen.atGate = Math.max(seen.atGate, r.walls.atGate); seen.inside = Math.max(seen.inside, r.walls.inside); if (seen.towers.at(-1) !== r.walls.towers) seen.towers.push(r.walls.towers); if (!raw.gate) assert.ok(r.walls.gate > 0, '城门没破却报血量为零'); }
     for (const f of [0, 1] as const) { if (r.regroup[f]) seen.regroup.add(f + r.regroup[f]!); seen.flank = Math.max(seen.flank, r.flank[f]); seen.hunt = Math.max(seen.hunt, r.hunt[f]); if (raw.lead[f] && r.guard[f]) seen.guard[f] = Math.min(seen.guard[f], r.guard[f]); seen.slain = Math.max(seen.slain, r.slain[f][0]?.men ?? 0); }
     const n = raw.troops as [number, number];
+    if (raw.closing && Number.isNaN(closingAt)) closingAt = ms / 1000;
+    if (Math.min(...n) < 1500) tail.push(`${(ms / 1000).toFixed(1)}秒 ${n.join('：')}`);
     for (const f of [0, 1] as const) assert.ok(Object.values(r.corps[f]).reduce((a: number, b) => a + (b as number), 0) <= n[f] * 1.03 + 200, `场上兵比总兵力还多：${JSON.stringify(r.corps[f])} / ${n[f]}`);
     voice.update({ hush: false, classic: null, seek: null, host: null, goal: null, near: [], around: [], capital: null, fighting: true, live: { ...rest, city: cityId ? { id: c.id, name: c.name } : null, names: ['罗马', '明朝'] } });
 }
@@ -76,6 +84,15 @@ for (const s of spoken) kinds.set(s.tag ?? "军情", (kinds.get(s.tag ?? "军情
 console.log(`${type}：打了 ${(ms / 1000).toFixed(0)} 秒，${L.over ? '分出胜负' : '没打完'}，推演 ${((performance.now() - T0) / 1000).toFixed(0)} 秒、每步 ${((performance.now() - T0) / steps).toFixed(1)} 毫秒；念 ${spoken.length} 句，最长静默 ${(quiet / 1000).toFixed(0)} 秒`);
 console.log('点数：', JSON.stringify({ ...seen, front: [seen.front[0], Math.min(...seen.front), Math.max(...seen.front), seen.front.at(-1)].map(x => x == null ? x : +x.toFixed(2)), gate: [seen.gate[0], seen.gate.at(-1)], regroup: [...seen.regroup] }));
 console.log('念了：', [...kinds].sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k}${n}`).join('、'));
+// 镜头推近时（一方只剩三个兵以内），还在念的、新开口的都列出来
+console.log(`收场特写：第 ${closingAt.toFixed(1)} 秒起，第 ${(ms / 1000).toFixed(1)} 秒分出胜负；残局 ${tail.filter((_, i) => i % 4 === 0).join('，')}`);
+for (const s of spoken) if (s.end > closingAt - 8) console.log(`  ${s.sec.toFixed(1)}～${s.end.toFixed(1)} ${s.text}`);
 if (PRINT) for (const s of spoken) console.log(`${s.sec.toFixed(0).padStart(4)} ${(s.tag ?? "军情").padEnd(9)} ${s.text}`);
+if (!Number.isNaN(FALL)) {
+    const left = strength();
+    console.log(`主建筑第 ${FALL} 秒塌，当时 ${fell}；收场 ${left}`);
+    assert.ok(fell && fell[0] > 0 && fell[1] > 0, '主建筑塌的时候仗已经打完了，把秒数调早');
+    assert.ok(L.over && Math.min(...left) <= 0, '主建筑塌了，仗没打到一方没兵');
+}
 assert.ok(seen.clash > 300, '谁在打谁没数到');
 process.exit(0);

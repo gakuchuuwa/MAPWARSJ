@@ -223,16 +223,16 @@ export class GameConfig {
         ENABLED: true,
         /**
          * 🔴 [2026-11-05 主人定] 免费期＝整跳间隔：出发（或离开己方据点半径）后每隔 N 游戏秒减一次，
-         *   首跳也在第 N 秒，不再有「免费期过后立刻首跳」。N 按水陆与文化优势取：
-         *   陆路普通 15 / 陆路优势 60 / 海路普通 30 / 海路优势 120。
+         *   首跳也在第 N 秒，不再有「免费期过后立刻首跳」。N 按水陆与文化特长取：
+         *   陆路普通 15 / 陆路「来去如风」60 / 海路普通 30 / 海路「舟楫之利」120（见 CULTURE_COMBAT）。
          */
         /** 陆路普通整跳间隔（游戏秒）：15 = 1 个季度 */
         ATTRITION_CHUNK_SEC: 15,
         /** 海路普通整跳间隔（游戏秒）：舰船载粮能力更强，为陆军两倍 */
         NAVAL_ATTRITION_CHUNK_SEC: 30,
-        /** 文化优势（陆路）整跳间隔 */
+        /** 陆路「来去如风」文化的整跳间隔 */
         LAND_ADVANTAGE_CHUNK_SEC: 60,
-        /** 文化优势（海路）整跳间隔 */
+        /** 海路「舟楫之利」文化的整跳间隔 */
         NAVAL_ADVANTAGE_CHUNK_SEC: 120,
         /** 首跳减员率：连续断粮每跳再增加一个 15% 档（15%、30%、45%……），补给后重置 */
         ATTRITION_CHUNK_RATE: 0.15,
@@ -242,28 +242,23 @@ export class GameConfig {
         MIN_TROOPS_FLOOR: 0,
         /** 经纬换算：1 度 ≈ 111 km（全图约定 0.1°≈10–11km；编辑器内联 *111 同源） */
         KM_PER_DEGREE: 111,
+    };
+    /**
+     * 69 个文化的特长：一个文化一条，只管大地图，不进战斗八环。
+     * 🔴 [2026-12-29 主人「请你按专业游戏设计，来进行设计」] 六种共用的分给 62 个文化，另有七个文化各有专属的一条（MELEE_TRAITS）。
+     * 设计口径：
+     *   · 有史实依据；
+     *   · 出征、屯兵时真用得上（自检 npm test -- culture-traits 按真实选目标和路网量）；
+     *   · 行军加成一律 ×1.25，不分高下；
+     *   · 人的本事跟势力走（来去如风、舟楫、山地、平原：看势力自己的文化，搬到哪座城都带着）；
+     *     地的好处跟城走（沃野、深沟高垒：谁占了归谁）。
+     */
+    static CULTURE_COMBAT = {
         /**
-         * 海上行军不减兵文化（66 文化键）：
-         *   · 北欧诺斯航海系：VIKINGS（维京）、DANES（丹麦）、VARANGIANS（瓦良格）
-         *   · 南洋群岛海洋系：MALAY（马来/三佛齐/满剌加）
-         *   · 大航海与海洋霸权系：PORTUGUESE（葡萄牙）、SPANISH（西班牙）、ATHENIANS（雅典）
+         * ① 来去如风：陆上断粮减兵间隔拉长；乱斗里武将战败只歇半年，别家歇一年。
+         *    《史记·匈奴列传》「利则进，不利则退，不羞遁走」。马普切人学会骑马后翻安第斯山远袭潘帕斯，西班牙人两百多年没能征服
          */
-        NAVAL_IMMUNE_CULTURES: [
-            'VIKINGS',
-            'DANES',
-            'VARANGIANS',
-            'MALAY',
-            'PORTUGUESE',
-            'SPANISH',
-            'ATHENIANS',
-        ] as readonly string[],
-        /**
-         * 陆地行军不减兵文化（66 文化键）：
-         *   · 欧亚草原游牧核心系：MONGOL（漠北蒙古）、XIANBEI（漠南鲜卑）、HUNS（匈人）、
-         *     CUMAN（库曼）、CENTRAL_ASIA（中亚）、HEXI（河西走廊）、TURKS（突厥/奥斯曼）
-         *   · 东欧草原与北非大漠游牧系：MAGYAR（马扎尔）、BERBER（柏柏尔）
-         */
-        LAND_IMMUNE_CULTURES: [
+        STEPPE_CULTURES: [
             'MONGOL',
             'XIANBEI',
             'HUNS',
@@ -273,47 +268,50 @@ export class GameConfig {
             'TURKS',
             'MAGYAR',
             'BERBER',
+            'MAPUCHE',
         ] as readonly string[],
-    };
-    /**
-     * 69 文化专属战略特性（2026-10-18 主人定：文化 100% 归属大战略层，不进战斗八环；69 文化一文化一特性）。
-     * 前七种是几个文化合用一种，另有七个文化各有一条自己的（见 MELEE_TRAITS，只在乱斗里起作用）：
-     *   ① 陆行不减兵（9）：MONGOL, XIANBEI, HUNS, CUMAN, CENTRAL_ASIA, HEXI, TURKS, MAGYAR, BERBER（见 MARCH_ATTRITION.LAND_IMMUNE_CULTURES）
-     *   ② 海行不减兵（7）：VIKINGS, DANES, VARANGIANS, MALAY, PORTUGUESE, SPANISH, ATHENIANS（见 MARCH_ATTRITION.NAVAL_IMMUNE_CULTURES）
-     *   ③ 山地行军专精（10）：TIBET, BASHU, INCA, MUISCA, MAPUCHE, ARMENIANS, GEORGIANS, THRACIAN, ETHIOPIANS, CELTS（山地行军不减速，见 MOUNTAIN_MARCH_IMMUNE_CULTURES）
-     *   ④ 渡海/水网机动（7）：JIANGNAN, HUGUANG, JAPAN, SAXONS, SICILIANS, LATIN, VIETNAMESE（海上移速 ×1.25，见 SEA_SPEED_BONUS_CULTURES）
-     *   ⑤ 深沟高垒（11）：BYZANTINE, GERMANIC, BRITONS, BOHEMIANS, KOREA, WESTERN, MAYANS, KHMER, BURMESE, GREECE, BABYLON（据点驻军容量上限 ×1.25，见 CITY_TROOP_CAP_TABLE）
-     *   ⑥ 沃野兵源（9）：CENTRAL, WEI, SLAVIC, MUGHAL, BENGALIS, INDIA, AFRICA, TUPI, EGYPT（据点每季募兵 ×1.25，见 RECRUIT_TABLE）
-     *   ⑦ 平原疾行（9）：SPARTANS, FRANKS, BURGUNDIANS, GOTHS, POLES, LITHUANIANS, BULGARIANS, NORTHEAST, GURJARAS（平原行军移速 ×1.15，见 PLAIN_SPEED_BONUS_CULTURES）
-     */
-    static CULTURE_COMBAT = {
-        /** ③ 山地行军专精（10 个文化）：山地行军如履平地，按平原速度行进 */
+        /** 来去如风的武将战败歇多久，是别家的几成 */
+        STEPPE_DEFEAT_REST: 0.5,
+        /**
+         * ② 舟楫之利：海上、大江大河沿岸行军 ×1.25，海上断粮减兵间隔拉长。
+         *    南船北马；罗斯人走第聂伯河水路；雅典第二艘三列桨船昼夜不停追到米提利尼（修昔底德 3.49）；
+         *    朱罗 1025 年渡海攻三佛齐；塔莫约人在瓜纳巴拉湾用独木战船和葡萄牙人作战
+         */
+        BOAT_CULTURES: [
+            'JIANGNAN',
+            'HUGUANG',
+            'VIETNAMESE',
+            'JAPAN',
+            'MALAY',
+            'INDIA',
+            'VIKINGS',
+            'DANES',
+            'VARANGIANS',
+            'SAXONS',
+            'PORTUGUESE',
+            'ATHENIANS',
+            'SICILIANS',
+            'LATIN',
+            'TUPI',
+        ] as readonly string[],
+        BOAT_SPEED_MULT: 1.25,
+        /** 离江河多少公里以内算沿岸 */
+        BOAT_RIVER_KM: 25,
+        /** ③ 翻山越岭：山地按平原速度走。斯巴达夹在两道大山之间，出兵要先翻阿卡迪亚山地，三天赶到阿提卡（希罗多德 6.120） */
         MOUNTAIN_MARCH_IMMUNE_CULTURES: [
             'TIBET',
             'BASHU',
             'INCA',
             'MUISCA',
-            'MAPUCHE',
             'ARMENIANS',
             'GEORGIANS',
             'THRACIAN',
             'ETHIOPIANS',
             'CELTS',
-        ] as readonly string[],
-        /** ④ 渡海/水网机动（7 个文化）：海上航行移速 ×1.25 */
-        SEA_SPEED_BONUS_CULTURES: [
-            'JIANGNAN',
-            'HUGUANG',
-            'JAPAN',
-            'SAXONS',
-            'SICILIANS',
-            'LATIN',
-            'VIETNAMESE',
-        ] as readonly string[],
-        SEA_SPEED_BONUS_MULT: 1.25,
-        /** ⑦ 平原疾行（9 个文化）：平原行军移速 ×1.15 */
-        PLAIN_SPEED_BONUS_CULTURES: [
             'SPARTANS',
+        ] as readonly string[],
+        /** ④ 平原疾行：平原行军 ×1.25。勃艮第 1471 年敕令连多数人骑马，弓手也配马赶路 */
+        PLAIN_SPEED_BONUS_CULTURES: [
             'FRANKS',
             'BURGUNDIANS',
             'GOTHS',
@@ -323,34 +321,33 @@ export class GameConfig {
             'NORTHEAST',
             'GURJARAS',
         ] as readonly string[],
-        PLAIN_SPEED_BONUS_MULT: 1.15,
+        PLAIN_SPEED_BONUS_MULT: 1.25,
         /** 文化战斗攻防表（已废除：战斗恢复纯正八环，文化不参与战斗环乘算） */
         TIER_TABLE: {} as Record<string, readonly [number, number]>,
         /** 军团全图速度乘数（已废除旧 16 文化圈加速/减速，行军速度由兵种编成与地形特性决定，恒为 1.0） */
         SPEED_TABLE: {} as Record<string, number>,
-        /** ⑥ 沃野兵源（9 个文化）：据点每季募兵产速 ×1.25（其余均为 1.00） */
+        /** ⑤ 沃野千里：这类据点每季出兵 ×1.25（其余均为 1.00） */
         RECRUIT_TABLE: {
             CENTRAL: 1.25,
             WEI: 1.25,
             SLAVIC: 1.25,
             MUGHAL: 1.25,
             BENGALIS: 1.25,
-            INDIA: 1.25,
+            KHMER: 1.25, // 《真腊风土记》「一岁中可三四番收种」
             AFRICA: 1.25,
-            TUPI: 1.25,
             EGYPT: 1.25, // 尼罗河年年泛滥淤田，希罗多德 2.14 说埃及人收成最省力
         } as Record<string, number>,
-        /** ⑤ 深沟高垒（11 个文化）：据点驻军容量上限 ×1.25（其余均为 1.00） */
+        /** ⑥ 深沟高垒：这类据点驻军上限 ×1.25（其余均为 1.00） */
         CITY_TROOP_CAP_TABLE: {
             BYZANTINE: 1.25,
             GERMANIC: 1.25,
             BRITONS: 1.25,
-            BOHEMIANS: 1.25,
+            SPANISH: 1.25, // 卡斯蒂利亚因城堡得名
+            BOHEMIANS: 1.25, // 胡斯派据守塔博尔，野战也结车堡
             KOREA: 1.25,
             WESTERN: 1.25,
             MAYANS: 1.25,
-            KHMER: 1.25,
-            BURMESE: 1.25,
+            BURMESE: 1.25, // 班都拉在达努彪立木寨屯兵一万抗英
             GREECE: 1.25,
             BABYLON: 1.25, // 巴比伦双重城墙，希罗多德 1.190 说城中存粮够吃许多年
         } as Record<string, number>,
@@ -369,8 +366,8 @@ export class GameConfig {
             MACEDONIAN: { pursuitSec: 15, speed: 1.5 },
             /** 沙海行舟：在热荒漠里行军不断粮，速度 ×1.25。哈立德用骆驼储水，穿叙利亚沙漠入叙利亚 */
             ORIE: { desertSpeed: 1.25 },
-            /** 败而复国：所绑据点失守后，只要城中武将歇好了，下一季就优先在原据点复国，不用排队。波鲁斯战败，亚历山大让他照旧为王，还添了地（阿里安 5.19） */
-            PURU: { restoreFirst: 1 },
+            /** 败而复国：所绑据点失守后，只要城中武将歇好了，下一季就自己在原据点复国；别家要等玩家找上门。锡克人屡被阿富汗人打散又聚拢，1765 年夺回拉合尔 */
+            PURU: { selfRestore: 1 },
             /** 四方朝贡：占着的外族据点，每季出兵 ×1.5。阿兹特克把征服的城邦编成三十八个纳贡行省 */
             AMERICA: { tribute: 1.5 },
         },
@@ -544,7 +541,7 @@ export const PLAYER_SPEED_TIERS = {
  * 陆地按 MovementClass × 平原/山地；水域全军统一（登船后兵种加成失效）。
  * 数值为相对 UNIFIED_MARCH_SPEED 的乘数。
  */
-export const SEA_SPEED_MULTIPLIER = 1.2;
+export const SEA_SPEED_MULTIPLIER = 1.5; // 2026-12-29 主人「军团海上的移动速度有点慢」：原 1.2 比步兵走平原（1.4）还慢
 
 export const MOVEMENT_MATRIX = {
     /** 平原 2.0（原 2.4）：略微降速，仍快于步骑 1.5；山地 0.9 垫底，步兵 1.1 为山地之王 */
@@ -555,8 +552,12 @@ export const MOVEMENT_MATRIX = {
 } as const;
 
 /** 玩家战略地图行军倍率，只此三档，不再叠任何加成减成。
- *  2026-12-27 主人先定「平原2.0，山地1.0，海上1.5」，随即改「先都改为2.0试试」→ 三档都是 2.0，嫌快慢只改这一行 */
-export const PLAYER_MOVE_SPEED = { plain: 2.0, mountain: 2.0, sea: 2.0 } as const;
+ *  乱斗 1.8（2026-12-29 主人「玩家在ZOOM9的移动速度，请再降低一小点」），嫌快慢只改 melee 这一行。
+ *  历史模式 2.0：主线军团不等人，慢了会赶不上入伍 */
+export const PLAYER_MOVE_SPEED = {
+    melee: { plain: 1.8, mountain: 1.8, sea: 1.8 },
+    history: { plain: 2.0, mountain: 2.0, sea: 2.0 },
+} as const;
 
 /** 地形速度倍率追赶时间常数（游戏秒）：约 0.5s 内贴近目标，消平原↔山地硬切 */
 export const TERRAIN_SPEED_LERP_TAU_SEC = 0.5;

@@ -45,19 +45,9 @@ const todoNoGeneral: string[] = [];
 }
 
 /* ── ② 势力时代表 ───────────────────────────────────── */
-const FIRST_SEG_NOT_MINUS_INF_OK = new Set(['jiaohuangguo']);   // 教皇国 756 丕平献土
 const factionIds = new Set((FACTIONS as { id: string }[]).map((f) => f.id));
-for (const [fid, segs] of Object.entries(FACTION_ERA)) {
-    if (!Array.isArray(segs) || segs.length === 0) { errors.push(`势力时代 ${fid} 没有年份段`); continue; }
-    let prev = -Infinity;
-    for (const s of segs) {
-        if (!(s.from > prev)) errors.push(`势力时代 ${fid} 段起点非升序：${s.from}`);
-        prev = s.from;
-        if (!ERAS.includes(s.era)) errors.push(`势力时代 ${fid} 非法时代：${s.era}`);
-    }
-    if (segs[0].from !== -9999 && !FIRST_SEG_NOT_MINUS_INF_OK.has(fid)) {
-        errors.push(`势力时代 ${fid} 首段应 -9999（现 ${segs[0].from}）`);
-    }
+for (const [fid, era] of Object.entries(FACTION_ERA)) {
+    if (!ERAS.includes(era)) errors.push(`势力时代 ${fid} 应是单独一个时代，现为：${JSON.stringify(era)}`);
     if (!factionIds.has(fid)) errors.push(`势力时代 ${fid} 不在 FACTIONS 势力表里`);
 }
 
@@ -72,7 +62,7 @@ for (const [block, entry] of Object.entries(FACTION_GENERALS)) {
 }
 for (const [gid, fid] of genFaction) {
     if (!factionIds.has(fid)) errors.push(`武将 ${gid} 的势力不存在：${fid}`);
-    if (!getGeneralEra(gid)) errors.push(`武将 ${gid} 解不出时代（势力时代无段且 GENERAL_ERA 无值）`);
+    if (!getGeneralEra(gid)) errors.push(`武将 ${gid} 解不出时代（势力没登记时代且 GENERAL_ERA 无值）`);
 }
 for (const gid of genFaction.keys()) if (!(gid in GENERAL_CENTURIES)) todoNoCentury.push(gid);
 
@@ -107,7 +97,7 @@ console.log(`\n【情报】势力时代 ≠ GENERAL_ERA 原值：${eraDiff} 将�
 console.log(`【情报】世纪按旧界尺推的时代 ≠ 势力时代：${centuryDiff} 将（势力时代优先，不按世纪）`);
 if (centuryDiffList.length) console.log('       例：' + centuryDiffList.join('；'));
 console.log(`【情报】无挂点武将（战场人物，用 GENERAL_ERA 兜底）：${todoNoGeneral.length} 位`);
-console.log(`【情报】有将但无势力时代段（用 GENERAL_ERA 兜底）：${factionNoSeg.length} 家${factionNoSeg.length ? '：' + factionNoSeg.join(',') : ''}`);
+console.log(`【情报】有将但势力没登记时代（用 GENERAL_ERA 兜底）：${factionNoSeg.length} 家${factionNoSeg.length ? '：' + factionNoSeg.join(',') : ''}`);
 console.log(`【待标】世纪表 0 值或缺世纪：${todoNoCentury.length} 位`);
 
 if (process.argv.includes('--todo')) {

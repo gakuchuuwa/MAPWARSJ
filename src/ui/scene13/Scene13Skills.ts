@@ -292,6 +292,8 @@ export function getScene13SkillState(this: Scene13WarLayer) {
             lastCastSkillName: this.lastCastSkillName[f],
             queuedSkill: this.queuedSkill[f],
             spent: this.generalsSpent(f),
+            /** 眼下没有武将在阵，不集气也不放计 */
+            absent: !this.generalAfield(f),
             autoNextSkill: autoNext,
             oppLastCast: this.lastCastSkill[1 - f],
             /** 对方刚放、尚未被我回应的一计（null = 没有新招要拆） */
@@ -335,8 +337,8 @@ export function tickScene13Skills(this: Scene13WarLayer, dt: number, deploying: 
     this.stepSkillKills(dt);
     for (const f of [0, 1] as const) {
         if (this.skillRatePerSec[f] <= 0) continue;
-        // 🔴 [2026-12-26 主人「武将皆败，就不能放武将技了」] 没有武将在阵就不集气、不放计；还有下一将要来，攒的气留给他，五将败尽就清空
-        if (this.noGeneralLeft(f)) {
+        // 🔴 [2026-12-26 主人「武将皆败，就不能放武将技了」] 没有武将在阵（还没出阵也算，见 generalAfield）就不集气、不放计；还有下一将要来，攒的气留给他，武将败尽就清空
+        if (!this.generalAfield(f)) {
             if (this.generalsSpent(f)) { this.skillGauge[f] = 0; this.queuedSkill[f] = null; }
             continue;
         }
@@ -363,7 +365,7 @@ export function tickScene13Skills(this: Scene13WarLayer, dt: number, deploying: 
     const wallNow = performance.now();
     // 集满的计只在交战中放（肉搏、对射、拆墙都算，连续 MELEE_QUIET_SEC 秒没交战才算停）；没交战就攒着，不浪费
     const engaged = this.engagedQuietSec < MELEE_QUIET_SEC;
-    const ready = (f: 0 | 1) => this.skillGauge[f] >= 100 && !this.noGeneralLeft(f);
+    const ready = (f: 0 | 1) => this.skillGauge[f] >= 100 && this.generalAfield(f);
     const anyFull = ready(0) || ready(1);
     if (engaged && anyFull && this.skillCastCooldown <= 0 && wallNow >= this.skillCastWallUntil) {
         const order: readonly (0 | 1)[] = this.tournament && Math.random() < 0.5 ? [1, 0] : [0, 1];
@@ -649,8 +651,8 @@ export function spawnImmediateSkillReinforcements(this: Scene13WarLayer,
             }
         } else {
             [spawnX, spawnY] = this.fieldBound(
-                s.x - (s.turn?.fwd ?? uFwd).x * dep + (s.turn?.side ?? uSide).x * slotY,
-                s.y - (s.turn?.fwd ?? uFwd).y * dep + (s.turn?.side ?? uSide).y * slotY,
+                (s.cityPost ?? s).x - (s.turn?.fwd ?? uFwd).x * dep + (s.turn?.side ?? uSide).x * slotY,
+                (s.cityPost ?? s).y - (s.turn?.fwd ?? uFwd).y * dep + (s.turn?.side ?? uSide).y * slotY,
             );
             if (s.f === 1 && this.battleType === 'siege' && this.deCity) [spawnX, spawnY] = this.settleCitySpawn(spawnX, spawnY, manKey);
         }
@@ -786,7 +788,7 @@ export function triggerScene13Skill(this: Scene13WarLayer, f: 0 | 1, six: Tactic
     //   · 名将VS普将：名将释放效果 +50%（×1.5：即时三计 15%、持续三计 15秒），普将释放效果 -50%（×0.5：即时三计 5%、持续三计 5秒）；
     //   · 单维缩放：持续类计策（胜、混、攻）仅缩放持续时间（胜战回血总量、混战掉血总量随时间等比缩放，每秒速率不变），杜绝时间×强度二次叠乘。
     const myFamous = this.sideIsFamous[f];
-    const oppFamous = this.sideIsFamous[ef];
+    const oppFamous = this.sideIsFamous[ef] && this.generalAfield(ef);   // 对方名将不在阵上，压不住这一计
     // 历史模式按史实胜负定倍率：赢家 ×1.8、输家 ×0.2、平局/未定 ×1.0（不论名将普将）；乱斗按名将普将
     //   （原挂在剧本期 isScriptPeriod() 上，剧本模式删除后恒 false、一直没生效；2026-11-16 改挂 historyTilt）
     const famousDiffMult = this.historyTilt && this.historicalWinnerSide !== null

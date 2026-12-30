@@ -1,9 +1,10 @@
 /**
  * 女将名单（史实上是女性的武将）。武将档案里没有性别一项，这里单列。
- * 晋级赛的女将名额由 quickbattle/Tournament.ts 的 pickFive 分配，乱斗军团的由 legion/MeleeCorps.ts 的 pickCorpsStaff 分配。
+ * 晋级赛、乱斗军团的女将名额都由 legion/CorpsLineup.ts 分配。
  * 新增女将武将时同步加一行。
  */
 export const FEMALE_GENERAL_IDS: ReadonlySet<string> = new Set([
+    'zazzau_amina',            // 阿米娜（扎扎乌女王）
     'shang_fuhao',           // 妇好
     'bfe_boudica',           // 布狄卡
     'sijitai_tomyris',       // 托米丽司

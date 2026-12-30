@@ -100,9 +100,17 @@
 - 哪里是水：现代影像水域掩膜 ∪ Natural Earth 河流中心线，合成一片水体再算离岸距离；不再另叠矢量河。
 - 每条河多浑、运河哪年通水：`src/world/environment/riverCatalog.ts`。画法代码里不写河名和年份。
 - 现代水库不进古代地图：`public/world/modern-reservoirs.json`，由 `tools/build-modern-reservoirs.mts` 生成（天然湖名单、补圈都在脚本里）；晕渲、水面两处都按它抹回陆地，水库里用湖心线还原旧河道。
+- 古今不同的湖泊与海岸按年代换成当年水面：`src/map/ancientLakes.ts` 读 `ancientLakes.generated.ts`；范围、年代、出处只写在 `tools/build-ancient-lakes.mts` 的 `LAKES`（史载水位可考的从高程淹出，其余为示意轮廓）。改完重新生成，再跑 `npx tsx tools/check-ancient-lakes.mts`，水面不许压到据点、战场、道路（波斯湾头古海岸因压道路没做）。乱斗、编辑器不限年代，用标了 timeless 的那一段，没标就用底图。
+- 古河道（黄河历次故道、泗水、淮河入海故道、孔雀河下游等）：`riverCatalog.ts` 的 `ANCIENT_CHANNELS`；近代才有的河段（黄河今道、淮河入江水道、贾木纳河）：`MODERN_REACHES` 限定河线的年代，`build-ancient-lakes.mts` 的 `CORRIDORS` 抹去底图上同一段的宽水面，两处要一起改。
 - 冬天哪里封冻：`src/world/environment/riverIce.ts`，查世界底图的冬季标志；与地面共用换季状态（`seasonBlend.ts`）。
 - 海面深浅按真实水深；海岸宽窄按岸坡，陡岸窄、平滩宽。
 - 尼罗河谷与三角洲、法尤姆：范围在 `HistoricalRegions.ts` 的 `NILE_ALLUVIAL_POLYGONS`，写实地貌下各级都铺良田。
+
+## 六之三补、冬天的雪与冰：战略战术同一份（2026-12-29）
+
+- 数据只有世界底图的冬季标志：1/2/3 积雪，4 残雪，5 偶尔飘雪（最冷月最低温 0.5~3°C）。积雪查 `queryWinterSnow`，偶尔飘雪查 `queryRareWinterSnow`，河湖封冻查 `queryWinterFreeze`（与 `riverIce.ts` 同一口径：塔里木、敦煌不积雪但封河）。
+- 战略下过雪，地面变白、雪停慢慢化：`src/map/SnowCover.ts`。战术开打时正下雪，或战略上这里还白着，就铺雪地；地面不是雪地就不飘雪。
+- 自检：`npx tsx --import ./tools/sim-preload.mjs tools/check-snow-ground.mts`。
 
 ## 六之四、战略田野（2026-12-24，12-25 改）
 

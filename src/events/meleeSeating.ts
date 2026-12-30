@@ -4,10 +4,12 @@
  *
  * 登场＝势力在战略地图上占着据点；和玩家跟没跟它无关。
  *   · 一家势力有多座相关据点；每局所有势力都登场，各绑定一座；
- *   · 几家争一座城，占比＝占据年数 × 名气；大势力只落在自己的起家地或国都；哪家会因此没座就重抽；
+ *   · 几家争一座城，占比＝占据年数 × 名气；哪家会因此没座就重抽；
  *     🔴 [2026-12-28 主人「做，按占据年数和名气来改」]
- *   · 优先给大城、中城、险要安排势力，再小城，剩下没有绑定势力的（没有武将的）尽量是城寨；
- *     🔴 [2026-12-28 主人「有的据点没有武将，我觉得就算了，尽量是城寨，优先给大城，中城，险要安排势力」]
+ *   · 符合历史在先：不论大小势力都先回自己的国都或起家地，不为填满大城把谁调离国都；
+ *     在这个前提下按 大城 → 中城 → 小城 → 城寨 排：国都不止一座的先去高一档的；国都被别家占着的，按这个先后去它史上真占过的据点，只短短占过的、只是邻近的排最后；
+ *     关隘要塞不拿来安置势力，除非它本就是这家的国都，或别无去处；空着的各派一员史上有关的武将去守（rollMeleePassGuards）；
+ *     🔴 [2026-12-29 主人「改，小势力先回国都」「给每个势力安排据点的问题上，我建议，优先大城，然后中城，然后小城，城寨。要符合历史」]
  *   · 其余据点也都归一家与它有关系的在场势力，没有无主的、没有归不相干势力的；
  *   · 没有名字的武将不登场（namelessGenerals），一家全是这样的，这家也不登场。
  * 🔴 [2026-12-28 主人「应该是一个势力有多个相关据点……每个据点都可以安排势力。不可能有没有势力的据点」]
@@ -20,7 +22,8 @@ import { getGeneralCulture } from '../data/GeneralCulture';
 import { getGeneralProfile } from '../data/general-skills/profiles';
 import { CHRONICLE_CITY_OWNERSHIP } from '../data/chronicle/ChronicleCityOwnership';
 import { FACTION_SPAN } from '../data/FactionLifeYears';
-import { MELEE_FACTION_LANDS, MELEE_FACTION_SEATS } from '../data/meleeFactionSeats';
+import { MELEE_FACTION_LANDS, MELEE_FACTION_SEATS, MELEE_HOMELAND_SKIPS } from '../data/meleeFactionSeats';
+import { MELEE_PASS_GUARDS } from '../data/meleePassGuards';
 import { MELEE_EXTRA_YEARS } from '../data/meleeSeatYears';
 import { isNamelessGeneralName } from '../data/namelessGenerals';
 import { getLegionNameOfGeneral } from '../types/CultureFormations';
@@ -28,11 +31,13 @@ import { getLegionNameOfGeneral } from '../types/CultureFormations';
 /** 主人点名要多去的登场据点：刘汉在汉中、李唐在晋阳，权重加倍 */
 const FAVOURED_SEATS: Readonly<Record<string, string>> = { han_d: 'city_hanzhong', tang: 'city_taiyuan' };
 /** 安排绑定据点的先后；战术上的大小另有 CITY_CONFIG */
-const SEAT_RANK: Readonly<Record<string, number>> = { big_city: 0, medium_city: 1, pass: 2, small_city: 3, stockade: 4 };
+const SEAT_RANK: Readonly<Record<string, number>> = { big_city: 0, medium_city: 1, small_city: 2, stockade: 3, pass: 4 };
 /** 归属表里查不到年数时，按与据点的关系当几年算 */
 const BOND_YEARS = { 1: 1, 2: 3, 3: 6 } as const;
-/** 这么多员武将以上算大势力，只落在自己的起家地或国都 */
+/** 这么多员武将以上算大势力，只落在自己的起家地或国都，没有退路 */
 const MAJOR_GENERALS = 10;
+/** 占的年数不到这家占得最久那处的几分之一，算只短短占过 */
+const BRIEF_HOLD = 3;
 /** 归属表没有写终点的，算到这一年 */
 const LAST_YEAR = 1900;
 
@@ -51,9 +56,11 @@ export interface MeleeFaction {
     generals: MeleeGeneral[];
     /** 用到的军团，第一个是用得最多的 */
     legions: string[];
-    /** 能当首都的据点 */
+    /** 国都或起家地：关系最近的那一档据点 */
     seats: { cityId: string; weight: number }[];
-    /** 退路：史上也占过的险要、小城、城寨。候选据点都被占了才去，占得久的先去；大势力没有退路，必回本家 */
+    /** 史上据守过或占得够久的据点，国都在内。大势力只有国都 */
+    posts: { cityId: string; weight: number }[];
+    /** 退路：国都都被别家占了才去。据守过、占得够久的从大城排到城寨，再是只短短占过的，最后是只是邻近的；大势力没有退路，必回本家 */
     refuges: string[];
 }
 
@@ -62,7 +69,7 @@ export interface MeleeRoster {
     generals: Map<string, MeleeGeneral>;
     /** 军团 → 用它的势力 */
     usersOfLegion: Map<string, string[]>;
-    /** 据点 → 与它有关系的势力和权重：能当首都的、驻过武将的、史实归属的 */
+    /** 据点 → 与它有关系的势力和权重：国都、据守过或邻近的、驻过武将的、史实归属的 */
     kinOfCity: Map<string, Map<string, number>>;
 }
 
@@ -71,7 +78,7 @@ const CITY_BY_ID = new Map(CITIES_V2.map((c) => [c.id, c]));
 /** 据点 → 各家占据过多少年：历年归属表，加上补充表 */
 function yearsHeld(cityId: string): Map<string, number> {
     const held = new Map<string, number>();
-    const add = (f: string, years: number): void => { if (years > 0) held.set(f, (held.get(f) ?? 0) + years); };
+    const add = (f: string, years: number): void => { if (years > 0 && !MELEE_HOMELAND_SKIPS[f]?.includes(cityId)) held.set(f, (held.get(f) ?? 0) + years); };
     const rows = CHRONICLE_CITY_OWNERSHIP[cityId] ?? [];
     rows.forEach(([year, f], i) => {
         const span = FACTION_SPAN[f];
@@ -122,7 +129,7 @@ export function buildMeleeRoster(): MeleeRoster {
     }
     const heldBy = new Map(CITIES_V2.map((c) => [c.id, yearsHeld(c.id)]));
     const refugesOf = new Map<string, { cityId: string; years: number }[]>();
-    for (const [cityId, held] of heldBy) if (seatRank(cityId) >= 2) for (const [f, years] of held) push(refugesOf, f, { cityId, years });
+    for (const [cityId, held] of heldBy) for (const [f, years] of held) push(refugesOf, f, { cityId, years });
     const weightOf = (f: string, cityId: string, bond: 1 | 2 | 3): number => {
         return Math.max(heldBy.get(cityId)?.get(f) ?? 0, BOND_YEARS[bond]) * fameOf(byFaction.get(f) ?? []) * (FAVOURED_SEATS[f] === cityId ? 2 : 1);
     };
@@ -131,13 +138,28 @@ export function buildMeleeRoster(): MeleeRoster {
     for (const [id, list] of byFaction) {
         const homes = list.map((g) => g.homeCityId).filter((c): c is string => !!c);
         const known = (MELEE_FACTION_SEATS[id] ?? []).filter(([c]) => CITY_BY_ID.has(c));
-        let seats: (readonly [string, 1 | 2 | 3])[] = known.length ? [...known] : [...new Set(homes)].map((c) => [c, 3] as const);
-        if (list.length >= MAJOR_GENERALS) {
-            const top = Math.max(...seats.map((s) => s[1]));
-            seats = seats.filter((s) => s[1] === top);
-        } else if (seats.length === 1) for ( // 候选只有一座的小势力，驻过武将的据点也能当首都
-            const c of new Set(homes)) if (c !== seats[0][0]) seats.push([c, 2]);
-        if (!seats.length) continue;
+        const listed: (readonly [string, 1 | 2 | 3])[] = known.length ? [...known] : [...new Set(homes)].map((c) => [c, 3] as const);
+        if (!listed.length) continue;
+        const top = Math.max(...listed.map((s) => s[1]));
+        const seats = listed.filter((s) => s[1] === top);
+        const lesser = listed.filter((s) => s[1] < top);
+        // 候选只有一座的小势力，驻过武将的据点也能退守
+        if (listed.length === 1) for (const c of new Set(homes)) if (c !== listed[0][0]) lesser.push([c, 2]);
+        const major = list.length >= MAJOR_GENERALS;
+        const held = major ? [] : refugesOf.get(id) ?? [];
+        const longest = Math.max(0, ...held.map((x) => x.years));
+        const bondOf = new Map(lesser);
+        // 列在表里据守过的，和占得够久的，才按大城到城寨排先后；只短短占过的、只是邻近的，留作最后的退路
+        const heldHere = major ? [] : [...lesser.filter((s) => s[1] > 1).map((s) => s[0]), ...held.filter((x) => x.years * BRIEF_HOLD >= longest).map((x) => x.cityId)];
+        const posts = [
+            ...seats.map(([cityId, bond]) => ({ cityId, weight: weightOf(id, cityId, bond) })),
+            ...[...new Set(heldHere)].filter((c) => !seats.some((s) => s[0] === c)).map((cityId) => ({ cityId, weight: weightOf(id, cityId, bondOf.get(cityId) ?? 1) })),
+        ];
+        const fallback = major ? [] : [
+            ...posts.slice(seats.length).sort((a, b) => seatRank(a.cityId) - seatRank(b.cityId) || b.weight - a.weight).map((x) => x.cityId),
+            ...[...held].sort((a, b) => b.years - a.years).map((x) => x.cityId),
+            ...lesser.map((s) => s[0]),
+        ];
         const legions = rankByCount(list.map((g) => g.legion).filter(Boolean));
         factions.set(id, {
             id,
@@ -145,10 +167,8 @@ export function buildMeleeRoster(): MeleeRoster {
             generals: list,
             legions,
             seats: seats.map(([cityId, bond]) => ({ cityId, weight: weightOf(id, cityId, bond) })),
-            refuges: list.length >= MAJOR_GENERALS ? [] : (refugesOf.get(id) ?? [])
-                .filter((x) => !seats.some((s) => s[0] === x.cityId))
-                .sort((a, b) => b.years - a.years)
-                .map((x) => x.cityId),
+            posts,
+            refuges: [...new Set(fallback)].filter((c) => !seats.some((s) => s[0] === c)),
         });
         for (const l of legions) push(usersOfLegion, l, id);
     }
@@ -160,7 +180,7 @@ export function buildMeleeRoster(): MeleeRoster {
     };
     for (const f of factions.values()) {
         for (const s of f.seats) relate(s.cityId, f.id, s.weight);
-        for (const c of f.refuges) relate(c, f.id, weightOf(f.id, c, 1));
+        for (const c of f.refuges) relate(c, f.id, weightOf(f.id, c, MELEE_FACTION_SEATS[f.id]?.find((s) => s[0] === c)?.[1] ?? 1));
         for (const g of f.generals) if (g.homeCityId) relate(g.homeCityId, f.id, weightOf(f.id, g.homeCityId, 2));
         for (const c of MELEE_FACTION_LANDS[f.id] ?? []) relate(c, f.id, weightOf(f.id, c, 2));
     }
@@ -199,7 +219,9 @@ function seatRank(cityId: string): number {
  * 抽这一局各家绑定的据点：每家都有一座，互不相同。
  *   · 先给每家都安排一座；
  *   · 几家争的城，从大到小一座座按「占据年数 × 名气」抽归谁；会让哪家没座的，换一家再抽；
- *   · 再把空着的大城、中城、险要、小城替掉城寨，空着的大城、中城、险要替掉小城；抽定的城和大势力不动。
+ *   · 国都空出来了、人却还在退路上的，回国都；退到别家国都里的，正主要回来就让位、另找去处；
+ *   · 还空着的据点，从大城、中城、小城到城寨，依次找落在低一档据点的势力补上（关隘要塞算最低一档，空着就空着）：
+ *     先找国都被占、又占过这里的，再找这里本就是它另一座国都的，大势力最后。在国都的不会因此离开国都。
  */
 export function rollMeleeSeats(roster: MeleeRoster, rand: Rand = Math.random): Map<string, string> {
     const { factions } = roster;
@@ -214,7 +236,7 @@ export function rollMeleeSeats(roster: MeleeRoster, rand: Rand = Math.random): M
         wishes.set(f.id, weightedOrder(f.seats, (s) => s.weight, rand).map((s) => s.cityId));
     }
 
-    /** withRefuge：候选据点都排不开时，才许去退路 */
+    /** withRefuge：国都都排不开时，才许去退路 */
     const trySeat = (f: string, seen: Set<string>, withRefuge = false): boolean => {
         for (const cityId of withRefuge ? [...wishes.get(f)!, ...factions.get(f)!.refuges] : wishes.get(f)!) {
             if (settled.has(cityId) || seen.has(cityId)) continue;
@@ -229,13 +251,13 @@ export function rollMeleeSeats(roster: MeleeRoster, rand: Rand = Math.random): M
     }
 
     const isMajor = (f: string): boolean => factions.get(f)!.generals.length >= MAJOR_GENERALS;
-    // 只有一家大势力想要的城，照它在这家几座老家里的占比决定抽不抽，免得每局都把它拉去
-    const drawn = (w: readonly { f: string; w: number }[]): boolean => w.length > 1 || !isMajor(w[0].f)
+    // 只有一家想要的城，照它在这家几座国都里的占比决定抽不抽，免得每局都把它拉去；小势力的国都是大城、中城的，必抽，不空着
+    const drawn = (c: string, w: readonly { f: string; w: number }[]): boolean => w.length > 1 || (!isMajor(w[0].f) && seatRank(c) <= 1)
         || rand() * factions.get(w[0].f)!.seats.reduce((n, s) => n + s.weight, 0) < w[0].w;
     // 主人点名的据点排在大城之后、中城之前抽
     const favoured = new Set(Object.values(FAVOURED_SEATS));
     const turn = (c: string): number => (favoured.has(c) ? Math.min(seatRank(c), 0.5) : seatRank(c));
-    const contested = shuffled([...wanting].filter(([c, w]) => seatRank(c) < 4 && drawn(w)).map((x) => x[0]), rand)
+    const contested = shuffled([...wanting].filter(([c, w]) => (seatRank(c) < 3 ? drawn(c, w) : w.length > 1)).map((x) => x[0]), rand)
         .sort((a, b) => turn(a) - turn(b));
     for (const cityId of contested) {
         for (const { f } of weightedOrder(wanting.get(cityId)!, (x) => x.w, rand)) {
@@ -254,45 +276,106 @@ export function rollMeleeSeats(roster: MeleeRoster, rand: Rand = Math.random): M
         }
     }
 
-    const upgrade = (cityId: string, fromMinRank: number, seen: Set<string>): boolean => {
-        for (const { f } of weightedOrder(wanting.get(cityId) ?? [], (x) => x.w, rand)) {
-            if (seen.has(f)) continue;
-            const old = seatOf.get(f)!, oldRank = seatRank(old);
-            if (settled.has(old) || (isMajor(f) && oldRank < 4)) continue;
-            seen.add(f);
-            if (oldRank >= fromMinRank) { holderOf.delete(old); settle(f, cityId); return true; }
-            if (upgrade(old, fromMinRank, seen)) { settle(f, cityId); return true; }
+    const atHome = (f: string): boolean => factions.get(f)!.seats.some((s) => s.cityId === seatOf.get(f));
+    /** 给没有据点的 f 找地方：空着的，或外客占着、外客又另有去处的；在自己国都的不动 */
+    const place = (f: string, cities: readonly string[], seen: Set<string>): boolean => {
+        for (const c of cities) {
+            if (seen.has(c)) continue;
+            seen.add(c);
+            const guest = holderOf.get(c);
+            if (guest !== undefined && (atHome(guest) || !place(guest, [...wishes.get(guest)!, ...factions.get(guest)!.refuges], seen))) continue;
+            settle(f, c);
+            return true;
         }
         return false;
     };
-    const emptyOf = (maxRank: number): string[] =>
-        shuffled([...wanting.keys()].filter((c) => !holderOf.has(c) && seatRank(c) <= maxRank), rand)
-            .sort((a, b) => seatRank(a) - seatRank(b));
-    for (const c of emptyOf(3)) upgrade(c, 4, new Set());
-    for (const c of emptyOf(2)) upgrade(c, 3, new Set());
+    const goHome = (): void => {
+        for (let moved = true; moved;) {
+            moved = false;
+            for (const f of shuffled([...factions.keys()].filter((x) => !atHome(x)), rand)) {
+                if (atHome(f)) continue;
+                const before = [new Map(seatOf), new Map(holderOf)];
+                holderOf.delete(seatOf.get(f)!);
+                if (place(f, wishes.get(f)!, new Set())) moved = true;
+                else [seatOf, holderOf] = before;
+            }
+        }
+    };
+    goHome();
+
+    const past = new Map<string, { f: string; w: number }[]>();
+    for (const f of factions.values()) for (const p of f.posts) push(past, p.cityId, { f: f.id, w: p.weight });
+    const movable: ((f: string) => boolean)[] = [(f) => !isMajor(f) && !atHome(f), (f) => !isMajor(f), () => true];
+    /** 给空据点找一家补上：直接从低一档的调来，或让同档的过来、再给它腾出的那座找人 */
+    const fill = (cityId: string, rank: number, may: (f: string) => boolean, seen: Set<string>): boolean => {
+        const able = weightedOrder(past.get(cityId) ?? [], (x) => x.w, rand).map((x) => x.f)
+            .filter((f) => !seen.has(f) && may(f) && FAVOURED_SEATS[f] !== seatOf.get(f)
+                && (!atHome(f) || factions.get(f)!.seats.some((s) => s.cityId === cityId)));
+        const lower = able.find((f) => seatRank(seatOf.get(f)!) > rank);
+        if (lower) {
+            holderOf.delete(seatOf.get(lower)!);
+            settle(lower, cityId);
+            return true;
+        }
+        for (const f of able) {
+            const old = seatOf.get(f)!;
+            if (seen.has(f) || settled.has(old) || seatRank(old) !== rank) continue;
+            seen.add(f);
+            if (fill(old, rank, may, seen)) { settle(f, cityId); return true; }
+        }
+        return false;
+    };
+    for (let rank = 0; rank < 4; rank++) {
+        for (const may of movable) {
+            for (const c of shuffled([...past.keys()].filter((x) => seatRank(x) === rank && !holderOf.has(x)), rand)) fill(c, rank, may, new Set());
+        }
+    }
+    goHome();
     return seatOf;
 }
 
 /**
- * 玩家这一局先去跟哪家：在场的文化里随机一个（个个机会一样），再在这个文化里挑一家，有名将的优先，武将多的机会大。
- * 玩家就出生在这家的登场据点城外。
- * 🔴 [2026-12-27 主人令「改玩家出生地」「保留武将越多机会越大」] 原先固定出生在长安，第一站几乎总是中原、总是刘汉。
+ * 没有势力落脚的关隘要塞，各派一员武将去守，关隘归他所属的势力。返回 据点 → 武将。
+ *   · 先照 meleePassGuards 里史上有关的人，列了几位的随机去一位；没列的用老家就在这里的，再没有才从与此地有关的势力里出一员普将；
+ *   · 一员武将只守一处；每家至少留一员在自己的据点，有名将的至少留一员名将。
+ * 🔴 [2026-12-29 主人「看看哪些关隘和要塞无势力武将把手。以历史为标准，专门给这个关隘要塞安排一个武将过来把守」「确保所有的关隘要塞都有武将把守」]
  */
-export function pickMeleeFirstFaction(roster: MeleeRoster, seatOf: ReadonlyMap<string, string>, rand: Rand = Math.random): string {
-    const byCulture = new Map<string, string[]>();
-    for (const id of seatOf.keys()) push(byCulture, roster.factions.get(id)!.culture, id);
-    const cultures = [...byCulture.values()];
-    const present = cultures[Math.floor(rand() * cultures.length)];
-    const famous = present.filter((f) => hasFamousGeneral(roster.factions.get(f)!));
-    return weightedOrder(famous.length ? famous : present, (f) => roster.factions.get(f)!.generals.length, rand)[0];
+export function rollMeleePassGuards(roster: MeleeRoster, seatOf: ReadonlyMap<string, string>, rand: Rand = Math.random): Map<string, string> {
+    const used = new Set(seatOf.values());
+    const guards = new Map<string, string>();
+    const posted = new Set<string>();
+    const canGo = (id: string): boolean => {
+        const g = roster.generals.get(id);
+        if (!g || posted.has(id) || !seatOf.has(g.factionId)) return false;
+        const left = roster.factions.get(g.factionId)!.generals.filter((x) => x.id !== id && !posted.has(x.id));
+        return left.length > 0 && (!g.famous || left.some((x) => x.famous));
+    };
+    const post = (cityId: string, ids: readonly string[]): boolean => {
+        const id = shuffled(ids.filter(canGo), rand)[0];
+        if (!id) return false;
+        posted.add(id);
+        guards.set(cityId, id);
+        return true;
+    };
+    const empty = CITIES_V2.filter((c) => c.type === 'pass' && !used.has(c.id)).map((c) => c.id)
+        .sort((a, b) => (MELEE_PASS_GUARDS[a]?.length ?? 99) - (MELEE_PASS_GUARDS[b]?.length ?? 99));
+    for (const cityId of empty) {
+        if (post(cityId, MELEE_PASS_GUARDS[cityId] ?? [])) continue;
+        if (post(cityId, [...roster.generals.values()].filter((g) => g.homeCityId === cityId).map((g) => g.id))) continue;
+        for (const [f] of weightedOrder([...roster.kinOfCity.get(cityId) ?? []], (k) => k[1], rand)) {
+            if (post(cityId, roster.factions.get(f)!.generals.filter((g) => !g.famous).map((g) => g.id))) break;
+        }
+    }
+    return guards;
 }
 
 /**
- * 首都以外的据点归谁：在与它有关系的在场势力里按关系轻重随机。乱斗开局没有无主据点，也不归不相干的势力。
+ * 首都以外的据点归谁：派了守将的关隘归守将的势力，其余在与它有关系的在场势力里按关系轻重随机。乱斗开局没有无主据点，也不归不相干的势力。
  */
-export function fillMeleeOwners(roster: MeleeRoster, seatOf: ReadonlyMap<string, string>, rand: Rand = Math.random): Map<string, string> {
+export function fillMeleeOwners(roster: MeleeRoster, seatOf: ReadonlyMap<string, string>, guards: ReadonlyMap<string, string>, rand: Rand = Math.random): Map<string, string> {
     const owners = new Map<string, string>();
     for (const [f, c] of seatOf) owners.set(c, f);
+    for (const [c, g] of guards) owners.set(c, roster.generals.get(g)!.factionId);
     for (const { id } of CITIES_V2) {
         if (owners.has(id)) continue;
         const kin = [...(roster.kinOfCity.get(id) ?? [])].filter(([f]) => seatOf.has(f));

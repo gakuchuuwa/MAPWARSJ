@@ -536,6 +536,7 @@ function resolveEffectiveWinterFlag(
     lat: number,
     lng: number,
 ): number {
+    if (rawWinterFlag === 5) return 0;   // 偶尔下雪、不积雪，只有天气要用（queryRareWinterSnow）
     if (rawWinterFlag !== 1 && rawWinterFlag !== 2 && rawWinterFlag !== 3) return rawWinterFlag;
     // 天山以北（>=43.25°N）及帕米尔高原主体（<75.5°E）保留冬雪
     if (lat >= 43.25 || lat < 36.5 || lng < 75.5 || lng > 106.8) return rawWinterFlag;
@@ -568,6 +569,22 @@ function resolveEffectiveWinterFlag(
  *    这里的标志来自 WorldClim 实测气温，和底图同源，一处真相。
  */
 export function queryWinterSnow(lat: number, lng: number): number | null {
+    const hit = winterCellAt(lat, lng);
+    return hit && resolveEffectiveWinterFlag(hit[0], hit[1], hit[2], lat, lng);
+}
+
+/** 冬天偶尔飘雪、平时下雨的地方（最冷月最低温 0.5~3°C：马德里、巴黎、君士坦丁堡、长沙） */
+export function queryRareWinterSnow(lat: number, lng: number): boolean {
+    return winterCellAt(lat, lng)?.[2] === 5;
+}
+
+/** 冬天河湖封不封冻，与战略水面 riverIce.ts 同一口径：看气温原值。塔里木、敦煌冬天不积雪，河照样封。查不到返回 null */
+export function queryWinterFreeze(lat: number, lng: number): boolean | null {
+    const hit = winterCellAt(lat, lng);
+    return hit && hit[2] >= 1 && hit[2] <= 3;
+}
+
+function winterCellAt(lat: number, lng: number): readonly [number, number, number] | null {
     if (!store) return null;
     const { width: W, height: H, pixels } = store;
     const fx = ((lng + 180) / 360) * W;
@@ -584,7 +601,7 @@ export function queryWinterSnow(lat: number, lng: number): number | null {
                 const x = ((x0 + dx) % W + W) % W;
                 const i = (y * W + x) * 4;
                 if (pixels[i] === 0 && pixels[i + 1] === 0) continue;   // 海面
-                return resolveEffectiveWinterFlag(pixels[i], pixels[i + 1], pixels[i + 2], lat, lng);
+                return [pixels[i], pixels[i + 1], pixels[i + 2]];
             }
         }
     }

@@ -11,6 +11,7 @@
  */
 import type { City } from '../../types/core';
 import { cityStackParams, buildCityStackInnerHtml, type CityNativeSizes } from '../../systems/TerritorySystem';
+import { passGateOf } from '../../systems/passGate';
 import { hasSiegeBigPlan } from '../../systems/siegeBigPlans';
 import { resolveCastleAsset } from '../../config/deCastleAssets';
 import { DE_STONE_ANCHORS_BY_STYLE, DE_FORTIFIED_ANCHORS_BY_STYLE, DE_PALISADE_ANCHORS, DE_DARK_PALISADE_ANCHORS, DE_ARCHAIC_PALISADE_ANCHORS, DE_FENCE_ANCHORS } from '../../systems/cityWallShared';
@@ -33,6 +34,9 @@ export interface StrategicCityHtml {
     height: number;
     /** 城内建筑（非墙非门）锚点：相对城心的偏移（px），用作守方出兵口 */
     slots: Array<{ x: number; y: number }>;
+    /** 外圈城墙沿 a、b 两轴的半长（格）；没有按格排的墙圈就不给 */
+    halfA?: number;
+    halfB?: number;
 }
 
 export interface StrategicCityPiece {
@@ -47,6 +51,8 @@ export interface StrategicCityPiece {
     flip: boolean;
     aux?: boolean;
     decorOnly?: boolean;
+    /** 关墙两头接上山、伸进水的那几格：只挡路，打不坏，不算城墙 */
+    wing?: boolean;
 }
 
 const BUILDING_RE = /\/SUCAI_BUILDING\/([^/]+)\/preview\.png/;
@@ -146,8 +152,8 @@ function strategicCityHtmlWith(
 ): StrategicCityHtml | null {
     if (!p.deStyle) return null;
     const html = buildCityStackInnerHtml(city, TACTICAL_CITY_BASE_SIZE, p.deStyle, p.centerCastle, p.useStoneWall, p.cityRegion, native, opts);
-    // 有专门布局的名城按真实方位画，不左右翻
-    const mirror = !!city.mirror && !(native && city.type === 'big_city' && hasSiegeBigPlan(city.id, opts?.battleYear));   // [2026-10-11] 险要(pass)也吃镜像（原先被排除，守军出兵口与画出的建筑左右相反）
+    // 有专门布局的名城、按谷道定了朝向的关隘照真实方位画，不左右翻
+    const mirror = !!city.mirror && !(native && (city.type === 'big_city' && hasSiegeBigPlan(city.id, opts?.battleYear) || city.type === 'pass' && !opts?.tournamentFort && !!passGateOf(city.id)));   // [2026-10-11] 险要(pass)也吃镜像（原先被排除，守军出兵口与画出的建筑左右相反）
     const doc = new DOMParser().parseFromString(html, 'text/html');
     const root = doc.body.firstElementChild as HTMLElement | null;
     const width = root ? parseFloat(root.style.width) || 0 : 0;
@@ -166,7 +172,8 @@ function strategicCityHtmlWith(
         if (mirror) x = -x;
         slots.push({ x, y });
     }
-    return { html, mirror, width, height, slots };
+    const ring = /data-ring="(\d+),(\d+)"/.exec(html);
+    return { html, mirror, width, height, slots, halfA: ring ? +ring[1] / 2 : undefined, halfB: ring ? +ring[2] / 2 : undefined };
 }
 
 /** 把 HTML 套上镜像外壳 */
@@ -205,6 +212,7 @@ export async function measureStrategicCity(c: StrategicCityHtml): Promise<Strate
                 flip: ownFlip !== c.mirror,
                 aux: im.getAttribute('data-aux') === '1',
                 decorOnly: im.getAttribute('data-decor-only') === '1',
+                wing: im.getAttribute('data-wing') === '1',
             });
         }
         return out;

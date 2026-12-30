@@ -4703,7 +4703,7 @@ function computeLegionNameViolations(): string[] {
         const n = effectiveLegionName(r);
         if (n) legionUsers.set(n, (legionUsers.get(n) ?? 0) + 1);
         if (n && !LEVEL_3_LEGION_NAMES.has(n) && r.buildingStyle && r.generalId) {
-            // 🔴 [2026-10-25 时代归势力] 传势力 id 让 FactionEra 按势力年段算，别用成名年各算的旧值
+            // 🔴 [2026-10-25 时代归势力] 传势力 id 让 FactionEra 按势力时代算，别用成名年各算的旧值
             const gEra = getGeneralEra(r.generalId, r.factionId);
             if (gEra) activeStyleAges.add(`${r.buildingStyle}|${gEra}`);
         }

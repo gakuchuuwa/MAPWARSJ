@@ -148,7 +148,7 @@ export function factionlessAppearancePriority(unitKey: string): number {
 /** 玩家素材 → 地图行军大类。
  *  🔴 [2026-09-07 主人定「玩家是骑兵和步兵，还是船，在地图上的移动速度要区分」]
  *     骑兵走 CAVALRY（平原 2.0 / 山地 0.9），步兵与远程走 INFANTRY（平原 1.4 / 山地 1.1，山地之王）。
- *     船不在这里：上船后全军统一 SEA_SPEED_MULTIPLIER=1.2，兵种加成失效（既有规则，别在这补）。
+ *     船不在这里：上船后全军统一 SEA_SPEED_MULTIPLIER，兵种加成失效（既有规则，别在这补）。
  *     注意：战略地图行军不用这个函数，玩家恒按普通骑兵 CAVALRY 走（见 PlayerHero.syncMoveProfile）。 */
 export function moveClassForHeroKey(heroKey: string): 'CAVALRY' | 'INFANTRY' | 'ELEPHANT' {
     // 象兵单列：MOVEMENT_MATRIX 里 ELEPHANT 是平原 1.2 / 山地 0.7（战略机动笨重），
@@ -159,7 +159,7 @@ export function moveClassForHeroKey(heroKey: string): 'CAVALRY' | 'INFANTRY' | '
 // 🔴 [2026-11-07 主人定「用乱入者VS维序者」] 玩家默认称呼改为「乱入者」，战术模式敌方对峙代表为「维序者」
 export const PLAYER_HERO_NAME = '乱入者';
 export const ORDER_KEEPER_NAME = '维序者';
-/** 历史模式人物与开局镜头共用长安据点；乱斗的出生地每局抽，见 meleeBirthCityId。 */
+/** 人物开局与镜头统一在长安据点（2026-12-29 主人令「玩家开局位置回长安」）。 */
 export const PLAYER_START_CITY_ID = 'city_changan';
 
 /** 零偏移，直接落在据点路网节点上。 */

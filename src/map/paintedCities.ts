@@ -5,16 +5,19 @@
  *     城底下透出河水是主人定的效果，保留。
  *   - 清单 `paintedCitiesManifest.generated.ts` 由 `tools/topdown-cities/plan-jobs.mts` 生成，不要手改。
  *   - 光的方向画死在图里，所以这些图**不能左右镜像**；大城按据点编号和当年选图，其他同文化据点靠不同的变体区分。
- *   - 险要（关隘）谷口两头都有关墙，朝向分 8 档，名关按史书和真实地形点名、其余顺着穿过它的陆路；一面临水的那侧不画石山（`PAINTED_PASS_LOOK`，出图时算好）。
+ *   - 险要分两支（`City.branch`）：堡垒要塞是独立的堡，占山头或平地、整圈城防、主楼最高，每座的地势与形制见 `tools/topdown-cities/fort-look.mts`（`PAINTED_FORTS`）。
+ *   - 险要关隘谷口两头都有关墙，朝向分 8 档，名关按史书和真实地形点名、其余顺着穿过它的陆路；一面临水的那侧不画石山（`PAINTED_PASS_LOOK`，出图时算好）。
  *   - 只管战略地图。战术战场守方城池仍用 DE 的建筑栈（`TerritorySystem.buildCityStackInnerHtml`）。
  */
 import { CITIES_V2 } from '../data/cities_v2';
-import { PAINTED_BIG_CITIES, PAINTED_CITY_DIM, PAINTED_CITY_ERA, PAINTED_CITY_SHEETS, PAINTED_PASS_LOOK } from '../data/paintedCitiesManifest.generated';
+import { PAINTED_BIG_CITIES, PAINTED_CITY_DIM, PAINTED_CITY_ERA, PAINTED_CITY_SHEETS, PAINTED_FORTS, PAINTED_PASS_LOOK } from '../data/paintedCitiesManifest.generated';
 import { getWonderGateYear } from '../data/wonderFoundedYears';
 import type { CityType } from '../types/core';
 
 export const PAINTED_CITY_DIR = '/SUCAI_CITY';
 const STORAGE_KEY = 'mapwar.paintedCities.enabled';
+/** 堡垒要塞：和关隘同属险要，画法不同 */
+const FORT_IDS: ReadonlySet<string> = new Set(CITIES_V2.filter(c => c.type === 'pass' && c.branch === '堡垒要塞').map(c => c.id));
 const LETTER: Record<CityType, string> = { big_city: 'b', medium_city: 'm', small_city: 's', stockade: 'c', pass: 'p' };
 /** 缺某一档城级的图时，按样子最接近的次序往下找 */
 const FALLBACK: Record<CityType, CityType[]> = {
@@ -22,7 +25,7 @@ const FALLBACK: Record<CityType, CityType[]> = {
     medium_city: ['medium_city', 'small_city', 'stockade'],
     small_city: ['small_city', 'medium_city', 'stockade'],
     stockade: ['stockade', 'small_city', 'medium_city'],
-    pass: ['pass', 'stockade', 'small_city', 'medium_city'],
+    pass: ['pass'], // 没有关隘图的文化用本文化的通用要塞，见 pickSheet
 };
 
 let enabled = (() => {
@@ -73,16 +76,22 @@ function variantOf(id: string): number {
     return variantById.get(id) ?? [...id].reduce((s, ch) => (s * 31 + ch.charCodeAt(0)) >>> 0, 7) % 4;
 }
 
+/** 按年份取图：periods 按起始年倒序，早于第一段的用最早那张；无年代的模式用 peak */
+const periodKey = ({ peak, periods }: { peak: string; periods: [number, string][] }, year: number | null): string =>
+    year === null || !periods.length ? peak : (periods.find(([from]) => from <= year) ?? periods[periods.length - 1])[1];
+
 /** 只看当年实际城级。大城绑定不会随改名而改变的据点编号，降级后仍按原文化取图。 */
-function pickSheet(c: PaintedCitySource, year: number | null): { type: CityType; key: string } | null {
+function pickSheet(c: PaintedCitySource, year: number | null): { type: CityType; key: string; fort?: boolean } | null {
     const city = c.type === 'big_city' && PAINTED_BIG_CITIES[c.id];
     if (city) {
-        const { peak, periods } = city;
-        const key = year === null || !periods.length ? peak : (periods.find(([from]) => from <= year) ?? periods[periods.length - 1])[1];
-        return { type: c.type, key };
+        return { type: c.type, key: periodKey(city, year) };
     }
+    const fort = c.type === 'pass' && PAINTED_FORTS[c.id];
+    if (fort) return { type: c.type, key: periodKey(fort, year), fort: true };
     const culture = c.buildingStyle ?? '', sheets = PAINTED_CITY_SHEETS[culture]; if (!sheets) return null;
     const turn = PAINTED_CITY_ERA[culture], era = turn !== undefined && year !== null && year < turn ? 'e' : 'l';
+    // 新加的要塞还没重跑出图脚本、或本文化没有关隘图的险要：用本文化的通用要塞
+    if (c.type === 'pass' && (FORT_IDS.has(c.id) || !sheets[`p${era}`]?.length)) return { type: c.type, key: `${culture}_f${era}0`, fort: true };
     for (const type of FALLBACK[c.type] ?? FALLBACK.small_city) {
         const have = sheets[`${LETTER[type]}${era}`]; if (!have?.length) continue;
         const look = PAINTED_PASS_LOOK[c.id]; // 新加的险要还没重跑出图脚本时，先借本文化现成的一张
@@ -102,7 +111,7 @@ export function paintedCityKey(c: PaintedCitySource): string {
 export function paintedCityLook(c: PaintedCitySource): PaintedCityLook | null {
     if (!enabled) return null;
     const s = pickSheet(c, getWonderGateYear()); if (!s) return null;
-    const { key } = s, d = PAINTED_CITY_DIM[LETTER[s.type]];
+    const { key } = s, d = PAINTED_CITY_DIM[s.fort ? 'f' : LETTER[s.type]];
     // 0×0 的定位点就是城心；图按城心对齐，攻城、停驻时整摞绕城心放大
     const img = (layer: 'g' | 'b') => `<div class="painted-city" style="position:relative;width:0;height:0;"><img class="painted-city-img" src="${PAINTED_CITY_DIR}/${key}_${layer}.webp" alt="" draggable="false" style="position:absolute;left:${-d.w / 2}px;top:${-d.cy}px;width:${d.w}px;height:${d.h}px;max-width:none;pointer-events:none;"></div>`;
     return { key, groundHtml: img('g'), buildingHtml: img('b'), flagBaseUp: d.flag, southEdge: d.south, span: d.span };
@@ -114,14 +123,16 @@ const PASS_EDGE: Record<number, [number, number, number, number]> = {
     11: [27, 42, 27, 45], 12: [29, 25, 22, 48], 13: [42, 21, 27, 49], 14: [44, 23, 27, 49], 15: [46, 22, 27, 49],
     16: [42, 16, 19, 20], 17: [44, 22, 46, 25], 21: [28, 41, 47, 26], 22: [31, 41, 49, 28],
 };
+/** 要塞图里城墙与山脚的外沿：208 张成图量出的平均 */
+const FORT_EDGE: [number, number, number, number] = [30, 27, 36, 36];
 const PASS_EDGE_DEFAULT: [number, number, number, number] = [44, 40, 48, 48];
 
 /** 从城心沿屏幕方向 (nx 向东, ny 向南) 走到城墙外沿有多少像素（城未放大时）；没有自己画的图时返回 null */
 export function paintedCityEdge(c: Pick<PaintedCitySource, 'id' | 'type' | 'buildingStyle'>, nx: number, ny: number): number | null {
     if (!enabled) return null;
     const s = pickSheet(c as PaintedCitySource, getWonderGateYear()); if (!s) return null;
-    const d = PAINTED_CITY_DIM[LETTER[s.type]];
-    const [n, so, e, w] = s.type === 'pass'
+    const d = PAINTED_CITY_DIM[s.fort ? 'f' : LETTER[s.type]];
+    const [n, so, e, w] = s.fort ? FORT_EDGE : s.type === 'pass'
         ? PASS_EDGE[Number(s.key.match(/\d+$/)?.[0])] ?? PASS_EDGE_DEFAULT
         : [d.south * .92, d.south * .92, d.span / 2, d.span / 2];
     return 1 / Math.hypot(nx / (nx < 0 ? w : e), ny / (ny < 0 ? n : so));
@@ -129,7 +140,7 @@ export function paintedCityEdge(c: Pick<PaintedCitySource, 'id' | 'type' | 'buil
 
 // periods 倒序，末项是初始画面。跨过改样年份时沿用据点层已有的签名检查。
 const changeYears = [...Object.values(PAINTED_CITY_ERA),
-    ...Object.values(PAINTED_BIG_CITIES).flatMap(c => c.periods.slice(0, -1).map(([year]) => year))];
+    ...[...Object.values(PAINTED_BIG_CITIES), ...Object.values(PAINTED_FORTS)].flatMap(c => c.periods.slice(0, -1).map(([year]) => year))];
 export function paintedEraStage(year: number | null): number {
     return year === null ? -1 : changeYears.filter(y => y <= year).length;
 }

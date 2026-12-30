@@ -115,7 +115,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'ashide_ashidejieli': 'MONGOL',   // 突厥｜阿史德颉利｜据点 黑沙牙帐
     'ashikaga_zulizunshi': 'JAPAN',   // 室町｜足利尊氏｜据点 京都
     'ashina_ashinayandou': 'MONGOL',   // 突厥｜阿史那燕都｜据点 福海
-    'asikanani_gen_715': 'GERMANIC',   // 勃兰登堡｜腓特烈威廉｜据点 马格德堡
+    'asikanani_gen_715': 'GERMANIC',   // 普鲁士｜腓特烈威廉｜据点 马格德堡
     'aswaka_cleophis': 'PURU',   // 阿萨西尼亚｜克莱奥菲斯｜据点 马萨加
     'atropatene_gen_114': 'PERSIAN',   // 阿特罗帕特尼｜阿尔塔瓦斯德斯一世｜据点 普拉斯帕
     'ava_minye_kyawswa': 'BURMESE',   // 阿瓦王国｜明耶觉苏瓦｜据点 因瓦
@@ -222,10 +222,10 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'bfe_ashina_duzhi': 'CENTRAL_ASIA',   // 西突厥｜阿史那都支｜据点 碎叶
     'bfe_ashina_yoshihiro': 'JAPAN',   // 芦名家｜芦名义广｜据点 鹤之城
     'bfe_aulax': 'ORIE',   // 哈姆丹｜奥拉克斯｜据点 安提俄基亚
-    'bfe_bogislaw_i': 'POLES',   // 波美拉尼亚｜博吉斯拉夫一世｜据点 什切青
+    'bfe_bogislaw_i': 'GERMANIC',   // 波美拉尼亚｜博吉斯拉夫一世｜据点 什切青
     'bfe_bomilcar': 'BERBER',   // 迦太基｜波米尔卡｜据点 迦太基
     'bfe_boudica': 'BRITONS',   // 爱西尼｜布狄卡｜据点 诺里奇
-    'bfe_bulcsu': 'MAGYAR',   // 匈牙利｜布尔丘｜据点 布达佩斯
+    'bfe_bulcsu': 'MAGYAR',   // 马扎尔｜布尔丘｜据点 布达佩斯
     'bfe_callias': 'GREECE',   // 底比斯｜卡利斯｜据点 底比斯
     'bfe_cb_aiji_1': 'EGYPT',   // 战场人物｜尼科二世
     'bfe_cb_aizu_ashina_1': 'JAPAN',   // 战场人物｜芦名盛氏
@@ -321,10 +321,10 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'bfe_cb_zhao_3': 'WEI',   // 赵汉｜王郎｜据点 邯郸
     'bfe_chagatai': 'MONGOL',   // 蒙古｜察合台｜据点 弓月城
     'bfe_chanca_chief': 'INCA',   // 昌卡｜阿斯塔瓦兰卡｜据点 安达瓦伊拉斯
-    'bfe_chelyadnin': 'SLAVIC',   // 俄罗斯｜切利亚德宁｜据点 莫斯科
+    'bfe_chelyadnin': 'SLAVIC',   // 莫斯科大公国｜切利亚德宁｜据点 莫斯科
     'bfe_chen_dong': 'JAPAN',   // 海贼倭寇｜陈东｜据点 上海
     'bfe_chen_jingxuan': 'CENTRAL',   // 李唐｜陈敬瑄｜据点 成都
-    'bfe_chengong': 'CENTRAL',   // 赵宋｜陈珙｜据点 晋兴
+    'bfe_chengong': 'CENTRAL',   // 北宋｜陈珙｜据点 晋兴
     'bfe_chuzi': 'CENTRAL',   // 田齐｜触子｜据点 临淄
     'bfe_cimmerian_king': 'CUMAN',   // 辛梅里亚｜图格达梅｜据点 戈尔迪乌姆
     'bfe_cleombrotus': 'SPARTANS',   // 斯巴达｜克里奥姆布罗图斯｜据点 斯巴达
@@ -333,7 +333,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'bfe_dalriada_king': 'CELTS',   // 达尔里阿达｜费尔古斯｜据点 邓纳德
     'bfe_dewawarman': 'MALAY',   // 萨拉卡那加拉｜德瓦瓦尔曼｜据点 万丹
     'bfe_dian_chief': 'BASHU',   // 滇国｜苴兰｜据点 滇池
-    'bfe_dinga_cisse': 'AFRICA',   // 加纳帝国｜丁加西塞｜据点 库姆比萨利赫
+    'bfe_dinga_cisse': 'AFRICA',   // 瓦加杜｜丁加西塞｜据点 库姆比萨利赫
     'bfe_divico': 'FRANKS',   // 赫尔维蒂｜迪维科｜据点 日内瓦
     'bfe_dou_jiande': 'WEI',   // 窦夏｜窦建德｜据点 邯郸
     'bfe_erigius': 'MACEDONIAN',   // 马其顿｜埃里吉乌斯｜据点 佩拉
@@ -361,12 +361,12 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'bfe_lifu': 'WEI',   // 燕国｜栗腹｜据点 范阳
     'bfe_likaigu': 'CENTRAL',   // 武周｜李楷固｜据点 洛阳
     'bfe_liu_shang': 'CENTRAL',   // 刘汉｜刘尚｜据点 洛阳
-    'bfe_liuping': 'CENTRAL',   // 赵宋｜刘平｜据点 长安
+    'bfe_liuping': 'CENTRAL',   // 北宋｜刘平｜据点 长安
     'bfe_liurenshan': 'JIANGNAN',   // 南唐｜刘仁赡｜据点 寿春
     'bfe_ma_heluo': 'CENTRAL',   // 刘汉｜马何罗｜据点 长安
     'bfe_mahathammaracha': 'KHMER',   // 暹罗｜玛欣他拉｜据点 阿瑜陀耶
     'bfe_maniakes': 'BYZANTINE',   // 拜占庭｜马尼亚克｜据点 锡拉库萨
-    'bfe_mansfeld': 'BOHEMIANS',   // 波西米亚｜曼斯菲尔德｜据点 布拉格
+    'bfe_mansfeld': 'BOHEMIANS',   // 波西米亚邦联｜曼斯菲尔德｜据点 布拉格
     'bfe_maroboduus': 'BOHEMIANS',   // 马科曼尼｜马罗博杜斯｜据点 布拉格
     'bfe_meherdates': 'SASANIAN',   // 安息帝国｜梅哈尔达特｜据点 尼萨
     'bfe_mendenus': 'MACEDONIAN',   // 马其顿｜门德努斯｜据点 佩拉
@@ -378,7 +378,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'bfe_mustafa_ii': 'TURKS',   // 奥斯曼｜穆斯塔法二世｜据点 埃迪尔内
     'bfe_muzaffar_shah': 'GURJARAS',   // 古吉拉特｜穆扎法尔三世｜据点 艾哈迈达巴德
     'bfe_narses': 'BYZANTINE',   // 拜占庭｜纳尔塞斯｜据点 罗马
-    'bfe_netimeras': 'LITHUANIANS',   // 立陶宛｜内蒂梅尔｜据点 维尔纽斯
+    'bfe_netimeras': 'LITHUANIANS',   // 立陶宛部族｜内蒂梅尔｜据点 维尔纽斯
     'bfe_ngo_nhat_khanh': 'VIETNAMESE',   // 十二使君｜吴日庆｜据点 昇龙
     'bfe_niu_han': 'CENTRAL',   // 刘汉｜牛邯｜据点 天水
     'bfe_oda_nobuhide': 'JAPAN',   // 织田家｜织田信秀｜据点 宫宿
@@ -386,7 +386,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'bfe_peter_delyan': 'BULGARIANS',   // 多瑙保加利亚｜彼得德良｜据点 斯科普里
     'bfe_pisa_king': 'GREECE',   // 埃利斯｜潘塔琉斯｜据点 奥林匹亚
     'bfe_portuguese_officer': 'PORTUGUESE',   // 战场人物｜皮雷斯
-    'bfe_potocki': 'POLES',   // 波兰｜波托茨基｜据点 克拉科夫
+    'bfe_potocki': 'POLES',   // 波兰立陶宛｜波托茨基｜据点 克拉科夫
     'bfe_prasenajit': 'MUGHAL',   // 拘萨罗｜波斯匿｜据点 舍卫城
     'bfe_prince_chao': 'CENTRAL',   // 姬周｜王子朝｜据点 洛阳
     'bfe_purnavarman': 'MALAY',   // 塔鲁玛迦拉｜普尔纳跋摩｜据点 巴达维亚
@@ -542,15 +542,15 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'bohai_dazuorong': 'NORTHEAST',   // 渤海｜大祚荣｜据点 敖东城
     'bohemia_duchy_gen_511': 'BOHEMIANS',   // 波西米亚｜莱乔｜据点 布拉格
     'bolan_aoboerqike': 'POLES',   // 波兰｜奥波尔奇克｜据点 利沃夫
-    'bolan_gen_135': 'POLES',   // 波兰｜尼古拉波托茨基｜据点 利沃夫
-    'bolan_gen_136': 'POLES',   // 波兰｜卡利诺夫斯基｜据点 利沃夫
-    'bolan_gen_138': 'POLES',   // 波兰｜扬二世卡齐米日｜据点 华沙
+    'bolan_gen_135': 'POLES',   // 波兰立陶宛｜尼古拉波托茨基｜据点 利沃夫
+    'bolan_gen_136': 'POLES',   // 波兰立陶宛｜卡利诺夫斯基｜据点 利沃夫
+    'bolan_gen_138': 'POLES',   // 波兰立陶宛｜扬二世卡齐米日｜据点 华沙
     'bolan_gen_696': 'POLES',   // 波兰｜扬塔尔诺夫斯基｜据点 利沃夫
-    'bolan_gen_724': 'POLES',   // 波兰｜费利克斯波托茨基｜据点 利沃夫
+    'bolan_gen_724': 'POLES',   // 波兰立陶宛｜费利克斯波托茨基｜据点 利沃夫
     'bolan_henryk_ii': 'POLES',   // 波兰｜亨里克二世｜据点 波兹南
-    'bolan_laishenqinsiji': 'POLES',   // 波兰｜莱什琴斯基｜据点 格但斯克
+    'bolan_laishenqinsiji': 'POLES',   // 波兰立陶宛｜莱什琴斯基｜据点 格但斯克
     'bolan_maria': 'POLES',   // 波兰｜玛丽亚｜据点 克拉科夫
-    'bolan_suobiesiji': 'POLES',   // 波兰｜索别斯基｜据点 华沙
+    'bolan_suobiesiji': 'POLES',   // 波兰立陶宛｜索别斯基｜据点 华沙
     'bolan_zawisza': 'POLES',   // 波兰｜黑衣扎维沙｜据点 克拉科夫
     'bolinixiya_baomalei': 'MALAY',   // 塔希提｜波马雷｜据点 大溪地
     'bolinixiya_huotumatua': 'MALAY',   // 拉帕努伊｜霍图玛图阿｜据点 复活节岛
@@ -578,8 +578,8 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'brionne_gen_586': 'FRANKS',   // 布里奥讷伯国｜居伊德勃艮第｜据点 卡昂
     'bukhara_sogd_gen_475': 'CENTRAL_ASIA',   // 布哈拉国｜瓦尔丹胡达｜据点 布哈拉
     'bulabante_yuehanyishi': 'BURGUNDIANS',   // 布拉班特｜约翰一世｜据点 布鲁塞尔
-    'bulat_beiduanchaer': 'MONGOL',   // 蒙古｜孛端察儿｜据点 温都尔汗
-    'buliedian_gen_731': 'BRITONS',   // 英格兰｜休高夫｜据点 费罗兹普尔
+    'bulat_beiduanchaer': 'MONGOL',   // 蒙兀室韦｜孛端察儿｜据点 温都尔汗
+    'buliedian_gen_731': 'BRITONS',   // 大不列颠｜休高夫｜据点 费罗兹普尔
     'bulietani_gen_643': 'CELTS',   // 布列塔尼｜查理德布卢瓦｜据点 雷恩
     'buni_gen_70': 'BERBER',   // 迦太基｜哈斯德鲁巴｜据点 迦太基
     'buni_hanno': 'BERBER',   // 迦太基｜汉诺｜据点 迦太基
@@ -627,7 +627,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'caowei_wujiang': 'WEI',   // 曹魏｜曹魏武将｜据点 龙湾
     'caowei_xuzhi': 'WEI',   // 曹魏｜徐质｜据点 襄武
     'caowei_zhangte': 'WEI',   // 曹魏｜张特｜据点 合肥
-    'caowei_zhoutai': 'WEI',   // 曹魏｜州泰｜据点 
+    'caowei_zhoutai': 'WEI',   // 曹魏｜州泰｜据点 房陵
     'caowei_zhugedan': 'WEI',   // 曹魏｜诸葛诞｜据点 寿春
     'capetown_riebeeck': 'GERMANIC',   // 荷兰｜里贝克｜据点 开普敦
     'cen_d_cenmeng': 'HUGUANG',   // 岑氏｜岑猛｜据点 田阳
@@ -650,14 +650,14 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'chalkidike_outikelatesi': 'GREECE',   // 卡尔基季基同盟｜欧提克拉特斯｜据点 奥林索斯
     'chalkidike_potidaea_shouling': 'GREECE',   // 卡尔基季基同盟｜卡尔基季基同盟武将｜据点 奥林索斯
     'chalkidike_torone_shouling': 'GREECE',   // 卡尔基季基同盟｜卡尔基季基同盟武将｜据点 托罗尼
-    'champa_fanwen': 'KHMER',   // 占婆｜范文｜据点 象林
+    'champa_fanwen': 'KHMER',   // 林邑｜范文｜据点 象林
     'champa_jaya_indravarman_iv': 'KHMER',   // 占婆｜阇耶因陀罗跋摩四世｜据点 美山
     'champa_zhipenge': 'KHMER',   // 占婆｜制蓬峨｜据点 美山
-    'changshaguo_xinqiji': 'JIANGNAN',   // 赵宋｜辛弃疾｜据点 长沙
+    'changshaguo_xinqiji': 'JIANGNAN',   // 南宋｜辛弃疾｜据点 长沙
     'changshalinglingaixianyijun_buyang': 'HUGUANG',   // 长沙零陵义军｜卜阳｜据点 长沙
-    'changshan_yangyanzhao': 'CENTRAL',   // 赵宋｜杨延昭｜据点 倒马关
+    'changshan_yangyanzhao': 'CENTRAL',   // 北宋｜杨延昭｜据点 倒马关
     'chanzhou_chairong': 'CENTRAL',   // 郭周｜柴荣｜据点 濮阳
-    'chaozhou_d_mafa': 'JIANGNAN',   // 赵宋｜马发｜据点 海阳
+    'chaozhou_d_mafa': 'JIANGNAN',   // 南宋｜马发｜据点 海阳
     'chatigangren_wumeide': 'MUGHAL',   // 莫卧儿帝国｜乌梅德汗｜据点 吉大港
     'chechen_chechenhanshuolei': 'MONGOL',   // 喀尔喀｜硕垒｜据点 巴彦图门
     'chen_chenbaxian': 'JIANGNAN',   // 南陈｜陈霸先｜据点 金陵
@@ -678,10 +678,10 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'chengjia_gen_154': 'BASHU',   // 成家｜任满｜据点 成都
     'chengjia_gen_155': 'BASHU',   // 成家｜田戎｜据点 成都
     'chenla_bhavavarman': 'KHMER',   // 真腊｜拔婆跋摩一世｜据点 三菩
-    'chenla_duyebamo': 'KHMER',   // 真腊｜阇耶跋摩｜据点 吴哥
-    'chenla_jayaviravarman': 'KHMER',   // 真腊｜阇耶毗罗跋摩｜据点 吴哥
-    'chenla_suryavarman': 'KHMER',   // 真腊｜苏耶跋摩一世｜据点 吴哥
-    'chenla_udayaditya': 'KHMER',   // 真腊｜乌达雅迭耶跋摩一世｜据点 吴哥
+    'chenla_duyebamo': 'KHMER',   // 吴哥｜阇耶跋摩｜据点 吴哥
+    'chenla_jayaviravarman': 'KHMER',   // 吴哥｜阇耶毗罗跋摩｜据点 吴哥
+    'chenla_suryavarman': 'KHMER',   // 吴哥｜苏耶跋摩一世｜据点 吴哥
+    'chenla_udayaditya': 'KHMER',   // 吴哥｜乌达雅迭耶跋摩一世｜据点 吴哥
     'chenli_d_zuoxianwang': 'HUGUANG',   // 陈汉｜张必先｜据点 武昌
     'chenliuhuangjinqianquyijun_chenjing': 'CENTRAL',   // 陈留义军｜陈景｜据点 雍丘
     'chenzhou_d_zhanghao': 'CENTRAL',   // 李唐｜张镐｜据点 开封
@@ -689,7 +689,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'cheshihou_angui': 'WESTERN',   // 鄯善｜安归｜据点 扜泥城
     'chijin_qiewangshijia': 'WEI',   // 朱明｜且旺失加｜据点 赤金堡
     'chile_hulvjin': 'WEI',   // 高齐｜斛律金｜据点 晋阳
-    'chimei_dongxian': 'CENTRAL',   // 赤眉｜董宪｜据点 莒城
+    'chimei_dongxian': 'CENTRAL',   // 东海军｜董宪｜据点 郯城
     'chimei_fanchong': 'CENTRAL',   // 赤眉｜樊崇｜据点 莒城
     'chimei_wujiang': 'CENTRAL',   // 赤眉｜赤眉武将｜据点 函谷关
     'chizhou_changyuchun': 'WEI',   // 朱明｜常遇春｜据点 大通
@@ -781,17 +781,17 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'dangzhou_qiangduan': 'WEI',   // 曹魏｜强端｜据点 阴平
     'danluo_jintongjing': 'KOREA',   // 耽罗｜金通精｜据点 星主厅
     'danmai_abusalong': 'DANES',   // 丹麦｜阿布萨隆｜据点 哥本哈根
-    'danmai_christian_iv': 'DANES',   // 丹麦｜克里斯蒂安四世｜据点 哥本哈根
-    'danmai_gen_531': 'DANES',   // 丹麦｜伊瓦尔｜据点 海瑟比
-    'danmai_gen_534': 'DANES',   // 丹麦｜巴格塞格｜据点 牛津
-    'danmai_gen_536': 'DANES',   // 丹麦｜加拉蒙｜据点 布鲁日
+    'danmai_christian_iv': 'DANES',   // 丹麦挪威｜克里斯蒂安四世｜据点 哥本哈根
+    'danmai_gen_531': 'DANES',   // 丹人｜伊瓦尔｜据点 海瑟比
+    'danmai_gen_534': 'DANES',   // 丹人｜巴格塞格｜据点 牛津
+    'danmai_gen_536': 'DANES',   // 丹人｜加拉蒙｜据点 布鲁日
     'danmai_gen_589': 'DANES',   // 丹麦｜斯韦恩二世｜据点 哥本哈根
-    'danmai_godfred': 'DANES',   // 丹麦｜戈德弗雷德｜据点 海瑟比
-    'danmai_guthrum': 'DANES',   // 丹麦｜古思伦｜据点 诺里奇
-    'danmai_harald': 'DANES',   // 丹麦｜蓝牙哈拉尔｜据点 耶灵
-    'danmai_ragnar': 'DANES',   // 丹麦｜拉格纳｜据点 海瑟比
+    'danmai_godfred': 'DANES',   // 丹人｜戈德弗雷德｜据点 海瑟比
+    'danmai_guthrum': 'DANES',   // 丹人｜古思伦｜据点 诺里奇
+    'danmai_harald': 'DANES',   // 丹人｜蓝牙哈拉尔｜据点 耶灵
+    'danmai_ragnar': 'DANES',   // 丹人｜拉格纳｜据点 海瑟比
     'danyang_huanwen': 'JIANGNAN',   // 东晋｜桓温｜据点 姑孰
-    'daozhou_yangzaixing': 'CENTRAL',   // 赵宋｜杨再兴｜据点 郾城
+    'daozhou_yangzaixing': 'JIANGNAN',   // 南宋｜杨再兴｜据点 郾城
     'daqiya_burebista': 'THRACIAN',   // 达契亚｜布雷比斯塔｜据点 索非亚
     'daqiya_gen_185': 'THRACIAN',   // 达契亚｜德凯巴鲁斯｜据点 胡内多阿拉
     'dasaleiti_kleitos': 'THRACIAN',   // 达萨雷提｜克莱图斯｜据点 佩利昂
@@ -822,8 +822,8 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'dibisi_phoinix': 'GREECE',   // 底比斯｜菲尼克斯｜据点 底比斯
     'dibisi_tahaerka': 'EGYPT',   // 埃及｜塔哈尔卡｜据点 孟菲斯
     'dibisi_tutemosi': 'EGYPT',   // 埃及新王国｜图特摩斯三世｜据点 瓦塞特
-    'didao_wangshao': 'CENTRAL',   // 赵宋｜王韶｜据点 狄道
-    'didi_ryhove': 'BURGUNDIANS',   // 佛兰德｜里霍夫｜据点 布鲁日
+    'didao_wangshao': 'CENTRAL',   // 北宋｜王韶｜据点 狄道
+    'didi_ryhove': 'BURGUNDIANS',   // 根特共和国｜里霍夫｜据点 布鲁日
     'dingling_weilu': 'MONGOL',   // 匈奴｜卫律｜据点 贝加尔
     'dingxiang_d_lijing': 'CENTRAL',   // 李唐｜李靖｜据点 偏头关
     'dingyang_gen_444': 'CENTRAL',   // 定杨｜宋金刚｜据点 晋阳
@@ -877,7 +877,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'dongjin_gen_373': 'JIANGNAN',   // 东晋｜司马休之｜据点 江陵
     'dongjin_gen_375': 'JIANGNAN',   // 东晋｜傅弘之｜据点 长安
     'dongjin_simachi': 'JIANGNAN',   // 西晋｜司马炽｜据点 洛阳
-    'dongjin_zhoujun': 'JIANGNAN',   // 西晋｜周浚｜据点 
+    'dongjin_zhoujun': 'JIANGNAN',   // 西晋｜周浚｜据点 寿春
     'dongping_langtan': 'NORTHEAST',   // 满清｜郎坦｜据点 瑷珲
     'dongsheng_weishang': 'CENTRAL',   // 刘汉｜魏尚｜据点 九原
     'dongshengwei_wangyue': 'WEI',   // 朱明｜王越｜据点 榆林
@@ -886,7 +886,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'dongxu_mangruiti': 'BURMESE',   // 东吁｜莽瑞体｜据点 凯图玛蒂
     'dongxu_mingyi_nyo': 'BURMESE',   // 东吁｜明吉瑜｜据点 凯图玛蒂
     'dongzu_wumian': 'BASHU',   // 侗族｜吴勉｜据点 雷公山
-    'duanzhou_d_caojin': 'CENTRAL',   // 赵宋｜曹觐｜据点 肇庆
+    'duanzhou_d_caojin': 'CENTRAL',   // 北宋｜曹觐｜据点 肇庆
     'duerbote_duerbote_taiji': 'MONGOL',   // 杜尔伯特｜博贝｜据点 布尔根
     'dulan_azimuhan': 'PERSIAN',   // 杜兰尼｜阿扎姆汗｜据点 白沙瓦
     'dulan_d_aihamaide': 'PERSIAN',   // 杜兰尼｜艾哈迈德｜据点 坎大哈
@@ -897,7 +897,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'duomi_lunkongre': 'TIBET',   // 洛门吐蕃军｜论恐热｜据点 浇河
     'duonaobaojia_samuel': 'BULGARIANS',   // 多瑙保加利亚｜萨穆伊尔｜据点 索非亚
     'duonaobaojia_tzimiskes': 'BYZANTINE',   // 拜占庭｜齐米斯基｜据点 君士坦丁堡
-    'dusong_zhangru': 'JIANGNAN',   // 赵宋｜张濡｜据点 独松关
+    'dusong_zhangru': 'JIANGNAN',   // 南宋｜张濡｜据点 独松关
     'dzungar_galedanceling': 'MONGOL',   // 准噶尔｜噶勒丹策凌｜据点 固尔札
     'east_anglia_gen_532': 'BRITONS',   // 东盎格利亚｜埃德蒙｜据点 诺里奇
     'echigo_shangshanqianxin': 'JAPAN',   // 上杉家｜上杉谦信｜据点 春日山
@@ -908,7 +908,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'eluoke_amuhaer': 'NORTHEAST',   // 鄂罗克｜阿穆哈尔｜据点 诺托罗
     'eluosi_diguo_apraksin': 'SLAVIC',   // 俄罗斯｜阿普拉克辛｜据点 拉多加
     'eluosi_diguo_bieketuofu': 'SLAVIC',   // 俄罗斯｜别克托夫｜据点 石勒喀堡
-    'eluosi_diguo_gen_659': 'SLAVIC',   // 俄罗斯｜奥斯泰伊｜据点 莫斯科
+    'eluosi_diguo_gen_659': 'SLAVIC',   // 莫斯科大公国｜奥斯泰伊｜据点 莫斯科
     'eluosi_diguo_gen_725': 'SLAVIC',   // 俄罗斯｜阿列克谢托尔布津｜据点 雅克萨
     'eluosi_diguo_gen_730': 'SLAVIC',   // 俄罗斯｜尼古拉特劳本贝格｜据点 奥伦堡
     'eluosi_diguo_pashenkefu': 'SLAVIC',   // 俄罗斯｜帕什科夫｜据点 石勒喀堡
@@ -941,7 +941,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'fangla_fangla': 'JIANGNAN',   // 睦州义军｜方腊｜据点 帮源洞
     'fanya_jun_gen_337': 'CENTRAL',   // 谯城军｜樊雅｜据点 谯县
     'fanyanna_xieer': 'CENTRAL_ASIA',   // 梵衍那｜谢尔｜据点 巴米扬
-    'faqiang_niechizanpu': 'TIBET',   // 吐蕃｜聂赤｜据点 匹播
+    'faqiang_niechizanpu': 'TIBET',   // 雅砻｜聂赤｜据点 匹播
     'fatimids_shouling': 'ORIE',   // 法蒂玛｜法蒂玛武将｜据点 孟菲斯
     'fei_yi_gongshanbuniu': 'CENTRAL',   // 鲁国｜公山不狃｜据点 琅琊
     'feierganna_qutlugh': 'MUGHAL',   // 莫卧儿帝国｜忽都鲁妮佳尔｜据点 阿赫西克特
@@ -949,7 +949,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'feilisidin_gaza_shouling': 'ORIE',   // 非利士｜非利士武将｜据点 加沙
     'feilisidin_geliya': 'ORIE',   // 非利士｜歌利亚｜据点 加沙
     'feiyaka_cemutehe': 'NORTHEAST',   // 吉里迷｜策穆特赫｜据点 普禄
-    'fengzhou_wujie': 'CENTRAL',   // 赵宋｜吴玠｜据点 大散关
+    'fengzhou_wujie': 'JIANGNAN',   // 南宋｜吴玠｜据点 大散关
     'fergana_aleda_gen_479': 'CENTRAL_ASIA',   // 拔汗那国｜阿了达｜据点 浩罕
     'foluolida_meinendeshi': 'SPANISH',   // 西班牙｜梅嫩德斯｜据点 圣奥古斯丁
     'friuli_gen_504': 'LATIN',   // 弗留利公国｜罗德高德｜据点 威尼斯
@@ -997,8 +997,8 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'gaolu_bureau': 'FRANKS',   // 法兰西｜让彼罗｜据点 巴黎
     'gaolu_conqueror': 'FRANKS',   // 诺曼底公国｜征服者威廉｜据点 加莱
     'gaolu_demetz': 'FRANKS',   // 法兰西｜德梅斯爵士｜据点 兰斯
-    'gaolu_dipaerkai': 'FRANKS',   // 法兰西｜迪帕尔凯｜据点 马提尼克
-    'gaolu_gen_40': 'FRANKS',   // 法兰西｜蒂雷纳｜据点 巴黎
+    'gaolu_dipaerkai': 'FRANKS',   // 波旁｜迪帕尔凯｜据点 马提尼克
+    'gaolu_gen_40': 'FRANKS',   // 波旁｜蒂雷纳｜据点 巴黎
     'gaolu_gen_628': 'FRANKS',   // 法兰西｜路易九世｜据点 达米埃塔
     'gaolu_gen_642': 'FRANKS',   // 法兰西｜雨果基耶雷｜据点 布鲁日
     'gaolu_gen_646': 'FRANKS',   // 法兰西｜路易德普瓦捷｜据点 图卢兹
@@ -1014,14 +1014,14 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'gaolu_jeannehachette': 'FRANKS',   // 法兰西｜让娜阿谢｜据点 巴黎
     'gaolu_john_ii': 'FRANKS',   // 法兰西｜约翰二世｜据点 巴黎
     'gaolu_josselyne': 'FRANKS',   // 法兰西｜盖佐斯尔立｜据点 兰斯
-    'gaolu_labuerdonei': 'FRANKS',   // 法兰西｜拉布尔多内｜据点 毛里求斯
+    'gaolu_labuerdonei': 'FRANKS',   // 波旁｜拉布尔多内｜据点 毛里求斯
     'gaolu_lahire': 'FRANKS',   // 法兰西｜拉海尔｜据点 兰斯
     'gaolu_lorrain': 'FRANKS',   // 法兰西｜让德洛兰｜据点 巴黎
     'gaolu_reynald': 'FRANKS',   // 耶路撒冷王国｜沙蒂永的雷纳德｜据点 阿卡
     'gaolu_richemont': 'FRANKS',   // 法兰西｜理察蒙｜据点 兰斯
     'gaolu_roland': 'FRANKS',   // 法兰克｜罗兰｜据点 欧什
-    'gaolu_tuweinuo': 'FRANKS',   // 法兰西｜图韦诺｜据点 巴约讷
-    'gaolu_wulixi': 'FRANKS',   // 法兰西｜乌里希｜据点 斯特拉斯堡
+    'gaolu_tuweinuo': 'FRANKS',   // 波旁｜图韦诺｜据点 巴约讷
+    'gaolu_wulixi': 'FRANKS',   // 波旁｜乌里希｜据点 斯特拉斯堡
     'gaoqi_d_gaohuan': 'WEI',   // 高齐｜高欢｜据点 晋阳
     'gaoqi_d_gen_414': 'WEI',   // 高齐｜窦泰｜据点 安阳
     'gaoqi_d_gen_415': 'WEI',   // 高齐｜慕容绍宗｜据点 安阳
@@ -1033,7 +1033,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'gar_lunqinling': 'TIBET',   // 吐蕃｜论钦陵｜据点 大非川
     'gaxa_zhashi': 'TIBET',   // 甘丹颇章｜扎什端珠布｜据点 卓木
     'gaya_jinshoulu': 'KOREA',   // 伽倻｜金首露｜据点 金海
-    'gelujiya_erekle_ii': 'GEORGIANS',   // 格鲁吉亚｜埃雷克莱二世｜据点 第比利斯
+    'gelujiya_erekle_ii': 'GEORGIANS',   // 卡特利卡赫季｜埃雷克莱二世｜据点 第比利斯
     'gelujiya_giorgi_iv': 'GEORGIANS',   // 格鲁吉亚｜吉奥尔吉四世｜据点 第比利斯
     'gelujiya_ivane': 'GEORGIANS',   // 格鲁吉亚｜伊万｜据点 第比利斯
     'gelujiya_tamaer': 'GEORGIANS',   // 格鲁吉亚｜塔玛尔｜据点 第比利斯
@@ -1082,7 +1082,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'gen_bir_hambir': 'BENGALIS',   // 末罗王国｜比尔汉比尔｜据点 比什努普尔
     'gen_black_prince': 'BRITONS',   // 英格兰｜黑太子｜据点 伦敦
     'gen_bohemond': 'SICILIANS',   // 西西里｜博希蒙德｜据点 巴勒莫
-    'gen_boleslaw_brave': 'POLES',   // 波兰｜勇者波列｜据点 波兹南
+    'gen_boleslaw_brave': 'POLES',   // 波兰公国｜勇者波列｜据点 波兹南
     'gen_bolusi': 'PURU',   // 保拉瓦｜波鲁斯｜据点 蒙格
     'gen_bonifatius': 'ROMA',   // 罗马帝国｜博尼法提乌斯｜据点 希波
     'gen_boucicaut': 'FRANKS',   // 法兰西｜布锡考特｜据点 巴黎
@@ -1096,18 +1096,18 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'gen_casimir_iv': 'POLES',   // 波兰｜卡西米尔｜据点 克拉科夫
     'gen_casimiro_bigua': 'MAPUCHE',   // 特维尔切｜比格｜据点 圣胡利安港
     'gen_chabrias': 'ATHENIANS',   // 雅典｜卡布里亚斯｜据点 雅典
-    'gen_champlain': 'FRANKS',   // 法兰西｜尚普兰｜据点 魁北克
+    'gen_champlain': 'FRANKS',   // 波旁｜尚普兰｜据点 魁北克
     'gen_chan_chak': 'MAYANS',   // 休族｜查克王｜据点 乌斯马尔
     'gen_charlemagne': 'FRANKS',   // 法兰克｜查理曼｜据点 亚琛
     'gen_charles_i_naples': 'FRANKS',   // 安茹｜卡洛｜据点 那不勒斯
     'gen_charles_ix': 'VIKINGS',   // 瑞典｜卡尔九世｜据点 斯德哥尔摩
     'gen_charles_martel': 'FRANKS',   // 法兰克｜查理马特｜据点 科隆
     'gen_charles_vii': 'FRANKS',   // 法兰西｜查理七世｜据点 巴黎
-    'gen_charles_xii': 'VIKINGS',   // 瑞典｜查理十二｜据点 斯德哥尔摩
+    'gen_charles_xii': 'VIKINGS',   // 瑞典帝国｜查理十二｜据点 斯德哥尔摩
     'gen_chen_youliang': 'HUGUANG',   // 陈汉｜陈友谅｜据点 武昌
     'gen_chicomacatl': 'AMERICA',   // 托托纳克｜奇科马卡特｜据点 韦拉克鲁斯
     'gen_chogtu_khan': 'MONGOL',   // 喀尔喀｜却图汗｜据点 哈拉和林
-    'gen_cipriano_figueiredo': 'PORTUGUESE',   // 葡萄牙｜西普里亚诺｜据点 安格拉
+    'gen_cipriano_figueiredo': 'PORTUGUESE',   // 葡萄牙帝国｜西普里亚诺｜据点 安格拉
     'gen_city_syracuse': 'SICILIANS',   // 叙拉古｜阿加索克利｜据点 锡拉库萨
     'gen_civilis': 'GERMANIC',   // 巴塔维｜西维利斯｜据点 海牙
     'gen_cleitus': 'MACEDONIAN',   // 马其顿｜克雷图斯｜据点 佩拉
@@ -1125,7 +1125,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'gen_datis': 'PERSIAN',   // 阿契美尼德｜达提斯｜据点 阿达纳
     'gen_daumantas': 'VARANGIANS',   // 普斯科夫｜道曼塔斯｜据点 普斯科夫
     'gen_dinhle': 'VIETNAMESE',   // 后黎｜丁礼｜据点 义安
-    'gen_dmitry_donskoy': 'SLAVIC',   // 俄罗斯｜顿斯科伊｜据点 莫斯科
+    'gen_dmitry_donskoy': 'SLAVIC',   // 莫斯科大公国｜顿斯科伊｜据点 莫斯科
     'gen_dmitry_suzdal': 'SLAVIC',   // 苏兹达尔｜康斯坦丁诺｜据点 下诺城
     'gen_domhnall': 'CELTS',   // 达尔里阿达｜多姆纳尔｜据点 都柏林
     'gen_dragan': 'LATIN',   // 达尔马提亚｜德拉甘｜据点 拉古萨
@@ -1139,7 +1139,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'gen_fasilides': 'ETHIOPIANS',   // 埃塞俄比亚｜法西里德｜据点 法西尔堡
     'gen_feng_sheng': 'WEI',   // 朱明｜冯胜｜据点 嘉峪关
     'gen_ferdinand_ii': 'SPANISH',   // 卡斯蒂利亚｜斐迪南二世｜据点 拉莫塔堡
-    'gen_fernan_gonzalez': 'SPANISH',   // 卡斯蒂利亚｜费尔南冈萨雷斯｜据点 布尔戈斯
+    'gen_fernan_gonzalez': 'SPANISH',   // 卡斯蒂利亚伯国｜费尔南冈萨雷斯｜据点 布尔戈斯
     'gen_fernando_iii': 'SPANISH',   // 卡斯蒂利亚｜费尔南多｜据点 塞维利亚
     'gen_francis_i': 'FRANKS',   // 法兰西｜弗朗索瓦｜据点 香波堡
     'gen_frederic_ii': 'SICILIANS',   // 西西里｜腓特烈二世｜据点 巴勒莫
@@ -1180,7 +1180,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'gen_jadwiga': 'POLES',   // 波兰｜雅德维加｜据点 克拉科夫
     'gen_james_i_aragon': 'SPANISH',   // 阿拉贡｜海梅｜据点 萨拉戈萨
     'gen_jan_zizka': 'BOHEMIANS',   // 胡斯派｜扬杰式卡｜据点 布拉格
-    'gen_jasawchan': 'MAYANS',   // 玛雅｜亚斯纳昌｜据点 蒂卡尔
+    'gen_jasawchan': 'MAYANS',   // 蒂卡尔｜亚斯纳昌｜据点 蒂卡尔
     'gen_joanofarc': 'FRANKS',   // 法兰西｜贞德｜据点 香波堡
     'gen_joao_i': 'PORTUGUESE',   // 葡萄牙｜若昂一世｜据点 里斯本
     'gen_jogaila': 'LITHUANIANS',   // 立陶宛｜雅盖沃｜据点 克拉科夫
@@ -1217,7 +1217,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'gen_maha_thiha_thura': 'BURMESE',   // 贡榜｜摩诃悉都｜据点 因瓦
     'gen_mamai': 'CENTRAL_ASIA',   // 金帐汗国｜马麦｜据点 萨莱
     'gen_man_singh_tomar': 'MUGHAL',   // 托摩罗｜曼辛格｜据点 瓜廖尔堡
-    'gen_martim_afonso': 'PORTUGUESE',   // 葡萄牙｜马丁阿方索｜据点 圣维森特
+    'gen_martim_afonso': 'PORTUGUESE',   // 葡萄牙帝国｜马丁阿方索｜据点 圣维森特
     'gen_maximilian': 'GERMANIC',   // 哈布斯堡｜马克西米｜据点 维也纳
     'gen_maximilian_sforza': 'LATIN',   // 米兰公国｜斯福尔扎｜据点 米兰
     'gen_medinaceli': 'SPANISH',   // 西班牙｜梅迪纳科利｜据点 利马
@@ -1271,7 +1271,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'gen_robert_ii': 'BURGUNDIANS',   // 佛兰德｜罗贝尔二世｜据点 加莱
     'gen_roger_i': 'SICILIANS',   // 西西里｜罗杰一世｜据点 梅西纳
     'gen_romshlav': 'SLAVIC',   // 斯摩棱斯克｜罗姆什拉夫｜据点 斯摩棱斯克
-    'gen_rurik': 'VARANGIANS',   // 罗斯｜留里克｜据点 拉多加
+    'gen_rurik': 'VARANGIANS',   // 基辅罗斯｜留里克｜据点 拉多加
     'gen_sadashivrao': 'INDIA',   // 马拉塔｜萨达希夫｜据点 孟买
     'gen_saguamanchica': 'MUISCA',   // 穆伊斯卡｜萨瓜曼奇卡｜据点 巴卡塔
     'gen_sang_nila_utama': 'MALAY',   // 满剌加｜桑尼拉乌他马｜据点 淡马锡
@@ -1286,7 +1286,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'gen_shi_chaoyi': 'WEI',   // 大燕｜史朝义｜据点 洛阳
     'gen_si_lunfa': 'BURMESE',   // 麓川｜思伦发｜据点 勐卯
     'gen_simeon_great': 'BULGARIANS',   // 多瑙保加利亚｜西美昂｜据点 普雷斯拉夫
-    'gen_sineus': 'VARANGIANS',   // 罗斯｜西涅乌斯｜据点 白湖
+    'gen_sineus': 'VARANGIANS',   // 基辅罗斯｜西涅乌斯｜据点 白湖
     'gen_stefan_dusan': 'SLAVIC',   // 塞尔维亚｜斯蒂芬杜尚｜据点 斯科普里
     'gen_stephen_great': 'SLAVIC',   // 摩尔达维亚｜斯蒂芬大帝｜据点 苏恰瓦
     'gen_stortebeker': 'SAXONS',   // 粮食兄弟会｜克劳斯｜据点 维斯比
@@ -1304,7 +1304,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'gen_tibirica': 'TUPI',   // 图皮｜蒂巴里萨｜据点 瓜纳巴拉
     'gen_toghtekin': 'ORIE',   // 布里迪｜图格特金｜据点 大马士革
     'gen_toghus_temur': 'XIANBEI',   // 蒙元｜脱古思帖木儿｜据点 应昌
-    'gen_tome_sousa': 'PORTUGUESE',   // 葡萄牙｜托梅｜据点 萨尔瓦多
+    'gen_tome_sousa': 'PORTUGUESE',   // 葡萄牙帝国｜托梅｜据点 萨尔瓦多
     'gen_topa_inca': 'INCA',   // 印加｜图帕克｜据点 库斯科
     'gen_tvrtko': 'SLAVIC',   // 波斯尼亚｜特夫尔特科｜据点 萨拉热窝
     'gen_tzitzipandaquare': 'AMERICA',   // 塔拉斯科｜齐齐潘达夸雷｜据点 钦聪灿
@@ -1316,12 +1316,12 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'gen_uqba': 'ORIE',   // 倭马亚｜乌克巴｜据点 凯鲁万
     'gen_urdaneta': 'SPANISH',   // 西班牙｜乌尔达内塔｜据点 宿务
     'gen_valdivia': 'SPANISH',   // 西班牙｜瓦尔迪维亚｜据点 瓦尔帕莱索
-    'gen_vasili_iii': 'SLAVIC',   // 俄罗斯｜瓦西里三世｜据点 莫斯科
+    'gen_vasili_iii': 'SLAVIC',   // 莫斯科大公国｜瓦西里三世｜据点 莫斯科
     'gen_velazquez': 'SPANISH',   // 西班牙｜贝拉斯克斯｜据点 哈瓦那
-    'gen_vernon': 'BRITONS',   // 英格兰｜弗农｜据点 皇家港
+    'gen_vernon': 'BRITONS',   // 大不列颠｜弗农｜据点 皇家港
     'gen_villaret': 'LATIN',   // 圣约翰｜维拉雷｜据点 罗得城
     'gen_vlad_impaler': 'SLAVIC',   // 瓦拉几亚｜弗拉德三世｜据点 特尔戈维
-    'gen_vladimir_andreyevich': 'SLAVIC',   // 俄罗斯｜勇者弗拉基｜据点 谢尔普霍夫
+    'gen_vladimir_andreyevich': 'SLAVIC',   // 莫斯科大公国｜勇者弗拉基｜据点 谢尔普霍夫
     'gen_vladimir_monomakh': 'SLAVIC',   // 佩列亚斯拉夫｜莫诺马赫｜据点 佩列斯拉夫
     'gen_vukasin': 'SLAVIC',   // 塞尔维亚｜武卡辛｜据点 普里莱普
     'gen_vyacheslav_tartu': 'SLAVIC',   // 罗斯｜维切斯拉夫｜据点 尤里耶夫
@@ -1339,7 +1339,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'gen_xiao_xian': 'HUGUANG',   // 江陵梁｜萧铣｜据点 江陵
     'gen_yaghmurasen': 'BERBER',   // 扎亚尼德｜亚格姆拉森｜据点 特莱姆森
     'gen_yang_hao': 'WEI',   // 朱明｜杨镐｜据点 襄平
-    'gen_yaroslav': 'VARANGIANS',   // 罗斯｜雅罗斯拉夫｜据点 基辅
+    'gen_yaroslav': 'VARANGIANS',   // 基辅罗斯｜雅罗斯拉夫｜据点 基辅
     'gen_yodit': 'ETHIOPIANS',   // 塞米恩｜尤迪特｜据点 塞米恩
     'gen_yuri_ryazan': 'SLAVIC',   // 梁赞｜尤里｜据点 梁赞
     'gen_zengguofan': 'NORTHEAST',   // 满清｜曾国藩｜据点 长沙
@@ -1565,7 +1565,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'helian_helianbobo': 'XIANBEI',   // 胡夏｜赫连勃勃｜据点 统万城
     'helin_hanting_gen_635': 'MONGOL',   // 和林汗庭｜阿里不哥｜据点 哈拉和林
     'heng_hetengjiao': 'HUGUANG',   // 南明｜何腾蛟｜据点 临烝
-    'heng1_yangye': 'CENTRAL',   // 赵宋｜杨业｜据点 雁门关
+    'heng1_yangye': 'CENTRAL',   // 北宋｜杨业｜据点 雁门关
     'hengshan_wuxian': 'NORTHEAST',   // 女真金｜武仙｜据点 真定
     'hepan_gaoxianzhi': 'CENTRAL',   // 李唐｜高仙芝｜据点 伊逻卢
     'hepujiaozhiqiyilianjun_lianglong': 'VIETNAMESE',   // 交趾义军｜梁龙｜据点 海门
@@ -1574,7 +1574,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'heti_muwatali': 'TURKS',   // 赫梯｜穆瓦塔利｜据点 哈图沙
     'heyuan_d_heichichangzhi': 'CENTRAL',   // 李唐｜黑齿常之｜据点 乐都
     'hezhe_shaerhuda': 'NORTHEAST',   // 满清｜沙尔虎达｜据点 龙泉府
-    'hezhou_wangjian': 'JIANGNAN',   // 赵宋｜王坚｜据点 钓鱼城
+    'hezhou_wangjian': 'JIANGNAN',   // 南宋｜王坚｜据点 钓鱼城
     'higo_d_juchiwuguang': 'JAPAN',   // 日本南朝｜菊池武光｜据点 熊本
     'hojo_gen_702': 'JAPAN',   // 北条家｜北条氏政｜据点 箱根关
     'hojo_shimizuyasuhide': 'JAPAN',   // 北条家｜清水康英｜据点 下田
@@ -1612,7 +1612,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'hua_shi_huahai': 'CENTRAL',   // 宋国｜华亥｜据点 商丘
     'huai_zhuyuanzhang': 'WEI',   // 朱明｜朱元璋｜据点 金陵
     'huaiyang_zhouyafu': 'CENTRAL',   // 刘汉｜周亚夫｜据点 长安
-    'huan_zhongshidao': 'CENTRAL',   // 赵宋｜种师道｜据点 方渠
+    'huan_zhongshidao': 'CENTRAL',   // 北宋｜种师道｜据点 方渠
     'huanchu_gen_368': 'JIANGNAN',   // 桓楚｜桓谦｜据点 金陵
     'huang_d_sunshuao': 'WEI',   // 曹魏｜贾逵｜据点 弋阳
     'huangwang_huangchao': 'CENTRAL',   // 大齐｜黄巢｜据点 长安
@@ -1626,7 +1626,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'huihu_wusa': 'MONGOL',   // 回鹘｜㕎馺可汗｜据点 哈拉和林
     'huimo_gaoyanshou': 'KOREA',   // 高句丽｜高延寿｜据点 乌骨城
     'huite_amuersana': 'MONGOL',   // 辉特｜阿睦尔撒纳｜据点 额尔齐斯
-    'huizhou_yaosi': 'CENTRAL',   // 赵宋｜姚兕｜据点 祖厉
+    'huizhou_yaosi': 'CENTRAL',   // 北宋｜姚兕｜据点 祖厉
     'huizhou_zhugeliang': 'BASHU',   // 蜀汉｜诸葛亮｜据点 南郑
     'hulumusi_ata': 'PERSIAN',   // 忽鲁谟斯｜阿塔｜据点 霍尔木兹
     'huluo_jiyasiding': 'PERSIAN',   // 古尔｜吉亚斯丁｜据点 菲鲁兹库赫
@@ -1664,10 +1664,10 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'jianzhou_nvzhen_limanzhu': 'NORTHEAST',   // 满清｜李满住｜据点 浑江
     'jiaodong_tiandan': 'CENTRAL',   // 田齐｜田单｜据点 即墨
     'jiaohuangguo_albornoz': 'ROMA',   // 教皇国｜阿尔沃诺斯｜据点 罗马
-    'jiaohuangguo_cesare': 'ROMA',   // 教皇国｜切萨雷｜据点 罗马
+    'jiaohuangguo_cesare': 'ROMA',   // 罗马涅公国｜切萨雷｜据点 罗马
     'jiaohuangguo_colonna': 'ROMA',   // 教皇国｜科隆纳｜据点 罗马
     'jiaohuangguo_leoi': 'ROMA',   // 罗马帝国｜教皇利奥一世｜据点 罗马
-    'jiaozhi_lvxing': 'VIETNAMESE',   // 交趾军｜吕兴｜据点 
+    'jiaozhi_lvxing': 'VIETNAMESE',   // 交趾军｜吕兴｜据点 昇龙
     'jiashi_jiashiwang_d': 'MUGHAL',   // 迦尸国｜梵摩达｜据点 瓦拉纳西
     'jiashi_wangxuance': 'CENTRAL',   // 李唐｜王玄策｜据点 长安
     'jiaye_punafamo': 'MUGHAL',   // 摩揭陀国｜普那伐摩｜据点 菩提伽耶
@@ -1681,6 +1681,13 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'jiduoluoxiya_xibiertiwusi': 'MACEDONIAN',   // 马其顿｜西比尔提乌斯｜据点 普拉
     'jie_sijinti': 'CENTRAL_ASIA',   // 昭武｜斯谨提｜据点 羯霜那
     'jienei_keyikongboluo': 'AFRICA',   // 杰内｜科伊孔博罗｜据点 杰内城
+    'kaabu_dilamakan': 'AFRICA',   // 卡布｜蒂拉马坎｜据点 朱富雷
+    'songhai_sonni_ali': 'AFRICA',   // 桑海｜索尼·阿里｜据点 加奥
+    'kano_kanajeji': 'AFRICA',   // 卡诺王国｜卡纳杰吉｜据点 卡诺
+    'zazzau_amina': 'AFRICA',   // 扎扎乌｜阿米娜｜据点 扎里亚
+    'bornu_aluma': 'AFRICA',   // 博尔努｜伊德里斯·阿卢马｜据点 恩加扎加穆
+    'ayier_agaba': 'AFRICA',   // 阿伊尔｜阿加巴｜据点 阿加德兹
+    'banbala_bidun': 'AFRICA',   // 班巴拉｜比顿·库利巴利｜据点 塞古
     'jieri_jieriwang': 'MUGHAL',   // 戒日帝国｜哈尔沙｜据点 曲女城
     'jieyan_shouling': 'WEI',   // 刘燕｜刘燕武将｜据点 北京
     'jilimi_takuna': 'NORTHEAST',   // 吉里迷｜塔库纳｜据点 囊哈儿
@@ -1694,7 +1701,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'jin_xike': 'WEI',   // 晋国｜郤克｜据点 曲沃
     'jin_xunluo': 'WEI',   // 晋国｜荀跞｜据点 轵关
     'jin_xunwu': 'WEI',   // 晋国｜荀吴｜据点 晋阳
-    'jin_zhiyao': 'WEI',   // 晋国｜知瑶｜据点 盂县
+    'jin_zhiyao': 'CENTRAL',   // 智氏｜知瑶｜据点 盂县
     'jinan_tiexuan': 'JIANGNAN',   // 建文｜铁铉｜据点 历下
     'jinchuan_g_shaluoben': 'TIBET',   // 金川｜莎罗奔｜据点 勒乌围
     'jinchuan_jinchuanyiyuan': 'JAPAN',   // 今川家｜今川义元｜据点 骏府
@@ -1715,7 +1722,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'jinzhun_jun_gen_338': 'CENTRAL',   // 平阳汉军｜靳明｜据点 临汾
     'jite_shouling': 'THRACIAN',   // 色雷斯｜科托罗｜据点 普罗夫迪夫
     'jiujiang_zhouyu': 'JIANGNAN',   // 孙吴｜周瑜｜据点 柴桑
-    'jiuzhen_zhaoshizhen': 'VIETNAMESE',   // 九真义军｜赵氏贞｜据点 
+    'jiuzhen_zhaoshizhen': 'VIETNAMESE',   // 九真义军｜赵氏贞｜据点 华闾
     'jiuzhenjufengyijun_zhuda': 'VIETNAMESE',   // 居风义军｜朱达｜据点 蓝山
     'jiyuan_huluguang': 'WEI',   // 高齐｜斛律光｜据点 晋阳
     'joseon_jinxie': 'KOREA',   // 朝鲜｜金澥｜据点 三白
@@ -1763,7 +1770,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'keerman_xierzhan_shoujiang': 'PERSIAN',   // 阿契美尼德｜霍斯劳｜据点 锡尔詹
     'keernuwaye_geladelong': 'CELTS',   // 康沃尔｜格拉德隆｜据点 坎佩尔
     'keerqin_aoba': 'XIANBEI',   // 科尔沁｜奥巴｜据点 达尔罕
-    'kejia_wentianxiang': 'JIANGNAN',   // 赵宋｜黄凤｜据点 黄连
+    'kejia_wentianxiang': 'JIANGNAN',   // 南宋｜黄凤｜据点 黄连
     'kejila_shulunbao': 'LATIN',   // 威尼斯共和国｜舒伦堡｜据点 科孚
     'kelie_zhaheganbu': 'MONGOL',   // 克烈｜札合敢不｜据点 都尉溷河
     'kelimiya_embriaco': 'LATIN',   // 热那亚共和国｜古列尔莫｜据点 热那亚
@@ -1788,7 +1795,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'khoshut_gushihan': 'MONGOL',   // 和硕特｜图鲁拜琥｜据点 伏俟城
     'khoshut_lhasang': 'MONGOL',   // 和硕特｜拉藏｜据点 逻些
     'khoshut_ochirtu': 'MONGOL',   // 和硕特｜鄂齐尔图｜据点 固尔札
-    'khyungpo_qiongbobangse': 'TIBET',   // 吐蕃｜琼波邦色｜据点 丁青宗
+    'khyungpo_qiongbobangse': 'TIBET',   // 雅砻｜琼波邦色｜据点 丁青宗
     'kilwa_suleiman': 'ORIE',   // 基尔瓦苏丹国｜苏莱曼哈桑｜据点 基尔瓦
     'kiyad_yesugai': 'MONGOL',   // 蒙古｜也速该｜据点 温都尔汗
     'kokand_alimukuli': 'CENTRAL_ASIA',   // 浩罕汗国｜阿里木库力｜据点 浩罕
@@ -1850,6 +1857,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'lang_clan_jiangqujianzan': 'TIBET',   // 帕木竹巴｜绛曲坚赞｜据点 匹播
     'langzhou_zhangfei': 'BASHU',   // 蜀汉｜张飞｜据点 隆城
     'lanzhou_zhaochongguo': 'CENTRAL',   // 刘汉｜赵充国｜据点 皋兰
+    'laqiweiwu_yanushi': 'LITHUANIANS',   // 拉齐维乌｜雅努什拉齐维乌｜据点 卡乌纳斯
     'latin_empire_diaili': 'FRANKS',   // 拉丁帝国｜蒂埃里｜据点 布鲁日
     'ldiya_keluoyisi': 'TURKS',   // 吕底亚｜克罗伊索斯｜据点 斯法尔德
     'ldiya_pactyes': 'TURKS',   // 吕底亚｜帕克提亚斯｜据点 斯法尔德
@@ -1893,7 +1901,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'linhu_mafang': 'WEI',   // 朱明｜马芳｜据点 偏头关
     'linhu_shouling': 'XIANBEI',   // 林胡｜林胡武将｜据点 美稷
     'linshihong_linshihong': 'JIANGNAN',   // 林楚｜林士弘｜据点 鄱阳
-    'linyi_fanyangmai': 'KHMER',   // 占婆｜范阳迈｜据点 象林
+    'linyi_fanyangmai': 'KHMER',   // 林邑｜范阳迈｜据点 象林
     'linyu_wusangui': 'WEI',   // 朱明｜吴三桂｜据点 山海关
     'liren_funanshe': 'HUGUANG',   // 俚族｜符南蛇｜据点 珠崖
     'lishouzhen_jun_shouling': 'CENTRAL',   // 河中军｜河中军武将｜据点 潼关
@@ -1925,7 +1933,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'loufan_xuerengui': 'CENTRAL',   // 李唐｜薛仁贵｜据点 肤施
     'loulan_suojie': 'HEXI',   // 前凉｜索劼｜据点 精绝
     'lu_zhangliao': 'WEI',   // 曹魏｜张辽｜据点 合肥
-    'luanda_novais': 'PORTUGUESE',   // 葡萄牙｜诺瓦伊斯｜据点 罗安达
+    'luanda_novais': 'PORTUGUESE',   // 葡萄牙帝国｜诺瓦伊斯｜据点 罗安达
     'luchuan_gen_671': 'BURMESE',   // 麓川｜思陆发｜据点 勐卯
     'luchuan_sirenfa': 'BURMESE',   // 麓川｜思任发｜据点 勐卯
     'lufang_lufang': 'WEI',   // 卢芳汉｜卢芳｜据点 九原
@@ -2002,12 +2010,12 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'luomu_kayqubad': 'TURKS',   // 罗姆｜凯库巴德｜据点 伊科尼乌姆
     'luomu_shouling': 'TURKS',   // 罗姆｜罗姆武将｜据点 伊科尼乌姆
     'luomu_suleiman': 'TURKS',   // 罗姆｜苏莱曼沙｜据点 伊科尼乌姆
-    'luoping_zhangshijie': 'JIANGNAN',   // 赵宋｜张世杰｜据点 番禺
+    'luoping_zhangshijie': 'JIANGNAN',   // 南宋｜张世杰｜据点 番禺
     'luosi_dmitry_aleksandrovich': 'SLAVIC',   // 罗斯｜德米特里｜据点 诺夫哥罗德
     'luosi_dmytro': 'SLAVIC',   // 罗斯｜德米特罗｜据点 基辅
     'luosi_mstislav_bold': 'SLAVIC',   // 罗斯｜勇者姆斯季斯拉夫｜据点 诺夫哥罗德
-    'luosi_siweinieerde': 'VARANGIANS',   // 罗斯｜斯维涅尔德｜据点 基辅
-    'luosi_svyatopolk': 'VARANGIANS',   // 罗斯｜斯维亚托波尔克｜据点 基辅
+    'luosi_siweinieerde': 'VARANGIANS',   // 基辅罗斯｜斯维涅尔德｜据点 基辅
+    'luosi_svyatopolk': 'VARANGIANS',   // 基辅罗斯｜斯维亚托波尔克｜据点 基辅
     'luosi_yury': 'SLAVIC',   // 罗斯｜尤里博戈柳布斯基｜据点 诺夫哥罗德
     'luoyue_zhengce': 'VIETNAMESE',   // 骆越｜征侧｜据点 昇龙
     'lushui_dongzhuo': 'HEXI',   // 西凉军｜董卓｜据点 洛阳
@@ -2022,7 +2030,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'maer_d_bahelamuchubin': 'SASANIAN',   // 萨珊｜楚宾｜据点 彭迪
     'maermajika_paraetos': 'MACEDONIAN',   // 马其顿｜帕拉伊托斯｜据点 马特鲁港
     'maerta_qishi_gen_693': 'LATIN',   // 圣约翰｜菲利普德维利耶｜据点 罗得城
-    'maerta_qishi_walaite': 'LATIN',   // 圣约翰｜瓦莱特｜据点 马耳他
+    'maerta_qishi_walaite': 'SICILIANS',   // 马耳他骑士团｜瓦莱特｜据点 马耳他
     'maidina_ali': 'ORIE',   // 正统哈里发国｜阿里｜据点 麦地那
     'maidina_halide': 'ORIE',   // 正统哈里发国｜哈立德｜据点 大马士革
     'maidina_kuerdi': 'ORIE',   // 马穆鲁克｜库尔迪｜据点 吉达
@@ -2072,11 +2080,11 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'maqidun_nearchos': 'MACEDONIAN',   // 马其顿｜尼阿库斯｜据点 佩拉
     'maqidun_perdiccas_iii': 'MACEDONIAN',   // 马其顿｜佩尔迪卡斯三世｜据点 佩拉
     'maya_balaj_chan_kawiil': 'MAYANS',   // 玛雅｜巴拉吉坎卡维尔｜据点 蒂卡尔
-    'maya_chak_tok_ichaak': 'MAYANS',   // 玛雅｜查克托克伊查克｜据点 蒂卡尔
+    'maya_chak_tok_ichaak': 'MAYANS',   // 蒂卡尔｜查克托克伊查克｜据点 蒂卡尔
     'maya_kan_bahlam_ii': 'MAYANS',   // 玛雅｜坎巴兰二世｜据点 帕伦克
     'mayapan_hunac_ceel': 'MAYANS',   // 玛雅潘｜胡纳克｜据点 乌斯马尔
     'mayuelian': 'ROMA',   // 罗马帝国｜马约里安｜据点 拉文纳
-    'mazhaer_balint_torok': 'MAGYAR',   // 匈牙利｜特勒克｜据点 塞格德
+    'mazhaer_balint_torok': 'MAGYAR',   // 东匈牙利王国｜特勒克｜据点 塞格德
     'mazhaer_bela_iv': 'MAGYAR',   // 匈牙利｜贝拉四世｜据点 布达佩斯
     'mazhaer_charles_i': 'MAGYAR',   // 匈牙利｜查理一世｜据点 布达佩斯
     'mazhaer_majiashi': 'MAGYAR',   // 匈牙利｜马加什一世｜据点 布达佩斯
@@ -2086,7 +2094,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'meisuobudamiya_shoujiang': 'PERSIAN',   // 阿契美尼德｜萨宾｜据点 尼西比斯
     'meitai_hagenba': 'BURMESE',   // 曼尼普尔｜哈根巴｜据点 康格拉
     'melos_shouling': 'GREECE',   // 米洛斯｜米洛斯武将｜据点 米洛斯
-    'mengcheng_d_gaoqiong': 'CENTRAL',   // 赵宋｜高琼｜据点 开封
+    'mengcheng_d_gaoqiong': 'CENTRAL',   // 北宋｜高琼｜据点 开封
     'menggu_d_baiju': 'MONGOL',   // 蒙古｜拜住｜据点 大不里士
     'menggu_d_chengjisihan': 'MONGOL',   // 蒙古｜成吉思汗｜据点 温都尔汗
     'menggu_d_gen_620': 'MONGOL',   // 蒙古｜石抹明安｜据点 兴和城
@@ -2146,7 +2154,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'mowoer_mukelabuhan': 'MUGHAL',   // 莫卧儿帝国｜穆卡拉布汗｜据点 苏拉特
     'mowoer_ramsingh': 'MUGHAL',   // 莫卧儿帝国｜拉姆辛格｜据点 阿格拉
     'mowoer_sadatehan': 'MUGHAL',   // 莫卧儿帝国｜萨达特汗｜据点 阿逾陀
-    'mozambique_ataide': 'PORTUGUESE',   // 葡萄牙｜阿泰德｜据点 莫桑比克
+    'mozambique_ataide': 'PORTUGUESE',   // 葡萄牙帝国｜阿泰德｜据点 莫桑比克
     'mu_lijiang_muzeng': 'WEI',   // 朱明｜木增｜据点 大研
     'muer_mujier': 'CENTRAL_ASIA',   // 塞尔柱帝国｜穆吉尔｜据点 马尔夫鲁德
     'muertan_naxierding': 'MUGHAL',   // 德里苏丹国｜纳西尔丁｜据点 乌奇
@@ -2289,7 +2297,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'pingnan_muying': 'WEI',   // 朱明｜沐英｜据点 滇池
     'pingyuan_yanzhenqing': 'CENTRAL',   // 李唐｜颜真卿｜据点 平原城
     'pisa_manfuleidi': 'LATIN',   // 比萨共和国｜曼弗雷迪｜据点 比萨
-    'pisha_weichisheng': 'WESTERN',   // 于阗｜尉迟胜｜据点 于阗
+    'pisha_weichisheng': 'WESTERN',   // 毗沙｜尉迟胜｜据点 于阗
     'pishan_daihu': 'WESTERN',   // 皮山｜代胡｜据点 固玛
     'pizhou_lvbu': 'CENTRAL',   // 徐州军｜吕布｜据点 下邳
     'plataea_eupompides': 'GREECE',   // 普拉提亚｜欧蓬皮德斯｜据点 底比斯
@@ -2305,15 +2313,15 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'pugu_puguhuaien': 'CENTRAL',   // 李唐｜仆固怀恩｜据点 回乐
     'pulei_dougu': 'CENTRAL',   // 刘汉｜窦固｜据点 敦煌
     'putaoya_afonso': 'PORTUGUESE',   // 葡萄牙｜阿方索｜据点 布拉干萨
-    'putaoya_almeida': 'PORTUGUESE',   // 葡萄牙｜阿尔梅达｜据点 科伦坡
+    'putaoya_almeida': 'PORTUGUESE',   // 葡萄牙帝国｜阿尔梅达｜据点 科伦坡
     'putaoya_azanbuya': 'PORTUGUESE',   // 葡萄牙｜阿赞布雅｜据点 埃尔米纳
-    'putaoya_danuowa': 'PORTUGUESE',   // 葡萄牙｜若昂达诺瓦｜据点 里斯本
-    'putaoya_duarte_coelho': 'PORTUGUESE',   // 葡萄牙｜杜阿尔特科埃略｜据点 奥林达
+    'putaoya_danuowa': 'PORTUGUESE',   // 葡萄牙帝国｜若昂达诺瓦｜据点 里斯本
+    'putaoya_duarte_coelho': 'PORTUGUESE',   // 葡萄牙帝国｜杜阿尔特科埃略｜据点 奥林达
     'putaoya_meineisaisi': 'PORTUGUESE',   // 葡萄牙｜梅内塞斯｜据点 休达
-    'putaoya_raposo': 'PORTUGUESE',   // 葡萄牙｜拉波索｜据点 圣保罗
-    'putaoya_suosa': 'PORTUGUESE',   // 葡萄牙｜索萨｜据点 澳门
-    'putaoya_vasco_da_gama': 'PORTUGUESE',   // 葡萄牙｜达伽马｜据点 里斯本
-    'puxiangyindu_albukeerke': 'PORTUGUESE',   // 葡萄牙｜阿尔布克尔克｜据点 果阿
+    'putaoya_raposo': 'PORTUGUESE',   // 葡萄牙帝国｜拉波索｜据点 圣保罗
+    'putaoya_suosa': 'PORTUGUESE',   // 葡萄牙帝国｜索萨｜据点 澳门
+    'putaoya_vasco_da_gama': 'PORTUGUESE',   // 葡萄牙帝国｜达伽马｜据点 里斯本
+    'puxiangyindu_albukeerke': 'PORTUGUESE',   // 葡萄牙帝国｜阿尔布克尔克｜据点 果阿
     'pyu_duttabaung': 'BURMESE',   // 骠族｜杜达巴翁｜据点 室利差罗
     'pyu_moluo': 'BURMESE',   // 骠族｜摩罗惹｜据点 室利差罗
     'qi_d_qijiguang': 'WEI',   // 朱明｜戚继光｜据点 临海
@@ -2329,7 +2337,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'qi_wangjian': 'CENTRAL',   // 田齐｜齐王建｜据点 临淄
     'qi_wujiang': 'CENTRAL',   // 田齐｜田齐武将｜据点 临清
     'qian_d_yudayou': 'WEI',   // 朱明｜俞大猷｜据点 宁波
-    'qian_songjingyang': 'CENTRAL',   // 赵宋｜宋景阳｜据点 顺元
+    'qian_songjingyang': 'CENTRAL',   // 北宋｜宋景阳｜据点 顺元
     'qianhui_baiyanhu': 'HEXI',   // 回民｜白彦虎｜据点 合水
     'qianliang_gen_357': 'HEXI',   // 前凉｜张天锡｜据点 姑臧
     'qianshu_wangzongshou': 'BASHU',   // 前蜀｜王宗寿｜据点 南充
@@ -2367,7 +2375,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'qin_zipu': 'CENTRAL',   // 秦国｜子蒲｜据点 渭南
     'qincha_baqiman': 'CUMAN',   // 库曼｜巴奇曼｜据点 萨克辛
     'qinfeng_chu_qinfeng': 'HUGUANG',   // 楚黎｜秦丰｜据点 襄阳
-    'qing_quduan': 'CENTRAL',   // 赵宋｜曲端｜据点 合水
+    'qing_quduan': 'JIANGNAN',   // 南宋｜曲端｜据点 合水
     'qing_shi_qingfeng': 'JIANGNAN',   // 吴国｜庆封｜据点 广陵
     'qinghai_yuezhongqi': 'NORTHEAST',   // 满清｜岳钟琪｜据点 成都
     'qingqiang_jiangwei': 'BASHU',   // 蜀汉｜姜维｜据点 剑门关
@@ -2399,11 +2407,11 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'rouran_gen_390': 'MONGOL',   // 柔然｜郁久闾吐贺真｜据点 瀚海
     'rouran_shelun': 'MONGOL',   // 柔然｜社仑｜据点 燕然勒石
     'ruidian_bjorn': 'VIKINGS',   // 瑞典｜比约恩｜据点 乌普萨拉
-    'ruidian_gustav': 'VIKINGS',   // 瑞典｜古斯塔夫二世｜据点 斯德哥尔摩
+    'ruidian_gustav': 'VIKINGS',   // 瑞典帝国｜古斯塔夫二世｜据点 斯德哥尔摩
     'ruidian_si_biergeyaer': 'VIKINGS',   // 瑞典｜比尔格雅尔｜据点 斯德哥尔摩
-    'ruidian_si_gen_716': 'VIKINGS',   // 瑞典｜沃尔德马弗兰格尔｜据点 什切青
-    'ruidian_si_lili': 'VIKINGS',   // 瑞典｜利利｜据点 哥德堡
-    'ruidian_si_mona': 'VIKINGS',   // 瑞典｜默纳｜据点 哥德堡
+    'ruidian_si_gen_716': 'VIKINGS',   // 瑞典帝国｜沃尔德马弗兰格尔｜据点 什切青
+    'ruidian_si_lili': 'VIKINGS',   // 瑞典帝国｜利利｜据点 哥德堡
+    'ruidian_si_mona': 'VIKINGS',   // 瑞典帝国｜默纳｜据点 哥德堡
     'ruishi_gen_682': 'GERMANIC',   // 瑞士｜沙尔纳赫塔尔｜据点 巴塞尔
     'ruishi_gen_684': 'GERMANIC',   // 瑞士｜汉斯瓦尔德曼｜据点 巴塞尔
     'ruo_wangjian': 'CENTRAL',   // 秦国｜王翦｜据点 长安
@@ -2418,7 +2426,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'safawei_d_imamquli': 'SASANIAN',   // 萨法维｜伊玛目库里｜据点 波斯波利斯
     'safawei_d_tahmasp': 'SASANIAN',   // 萨法维｜塔赫马斯普｜据点 加兹温
     'safuyi_ameidi': 'BURGUNDIANS',   // 萨伏伊｜阿梅迪奥｜据点 尚贝里
-    'safuyi_daen': 'LATIN',   // 萨伏伊｜道恩｜据点 都灵
+    'safuyi_daen': 'BURGUNDIANS',   // 萨伏伊｜道恩｜据点 都灵
     'sagami_beitiaoshikang': 'JAPAN',   // 北条家｜北条氏康｜据点 箱根关
     'sai_gaijiayun': 'CENTRAL',   // 李唐｜盖嘉运｜据点 握瑟德
     'sailiugu_antiaoke': 'MACEDONIAN',   // 塞琉古帝国｜安条克｜据点 安提俄基亚
@@ -2443,7 +2451,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'satsuma_daojinjiajiu': 'JAPAN',   // 岛津家｜岛津家久｜据点 鹿儿岛城
     'scotland_douglas': 'CELTS',   // 苏格兰｜道格拉斯｜据点 爱丁堡
     'scotland_hughmackay': 'CELTS',   // 苏格兰｜麦凯｜据点 爱丁堡
-    'scotland_johngraham': 'CELTS',   // 苏格兰｜格雷厄姆｜据点 因弗内斯
+    'scotland_johngraham': 'CELTS',   // 詹姆斯党｜格雷厄姆｜据点 因弗内斯
     'seleisi_brygi_shouling': 'THRACIAN',   // 色雷斯｜色雷斯武将｜据点 普罗夫迪夫
     'seleisi_edoni_shouling': 'THRACIAN',   // 色雷斯｜色雷斯武将｜据点 普罗夫迪夫
     'seleisi_gen_62': 'THRACIAN',   // 色雷斯｜科提斯四世｜据点 鲁西翁
@@ -2464,7 +2472,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'shache_xian_suoche_shachexian': 'WESTERN',   // 莎车｜莎车贤｜据点 渠莎
     'shahelude_weisitamu': 'SASANIAN',   // 萨珊｜维斯塔姆｜据点 比斯塔姆
     'shahi_jayapala': 'PURU',   // 沙希｜贾亚帕拉｜据点 白沙瓦
-    'shaiyue_aerpade': 'MAGYAR',   // 匈牙利｜阿尔帕德｜据点 维雷茨基
+    'shaiyue_aerpade': 'MAGYAR',   // 马扎尔｜阿尔帕德｜据点 维雷茨基
     'shang_fuhao': 'CENTRAL',   // 殷商｜妇好｜据点 安阳
     'shang_weiwuji': 'WEI',   // 魏国｜魏无忌｜据点 开封
     'shangdu_wangchan': 'XIANBEI',   // 上都军｜王禅｜据点 上都
@@ -2481,7 +2489,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'shaodang_shouling': 'TIBET',   // 烧当｜烧当武将｜据点 玛曲
     'shaodang_wujiang': 'TIBET',   // 烧当｜烧当武将｜据点 廓州
     'shaozhou_d_mayin': 'HUGUANG',   // 马楚｜马殷｜据点 邵州
-    'shaozhou_zhangzhensun': 'JIANGNAN',   // 赵宋｜张镇孙｜据点 番禺
+    'shaozhou_zhangzhensun': 'JIANGNAN',   // 南宋｜张镇孙｜据点 番禺
     'shatuo_gen_542': 'XIANBEI',   // 沙陀唐｜李存审｜据点 真定
     'shatuo_likeyong': 'XIANBEI',   // 沙陀唐｜李克用｜据点 光禄城
     'shazhou_zhangyichao': 'HEXI',   // 归义军｜张议潮｜据点 敦煌
@@ -2492,7 +2500,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'shengdian_qishi_demolai': 'FRANKS',   // 圣殿骑士团｜莫莱｜据点 科洛西
     'shengmiao_baoli': 'BASHU',   // 生苗｜包利｜据点 甲定
     'shensheng_henry_iv': 'GERMANIC',   // 神圣罗马｜亨利四世｜据点 亚琛
-    'shenshi_wentianxiang': 'JIANGNAN',   // 赵宋｜文天祥｜据点 杭州
+    'shenshi_wentianxiang': 'JIANGNAN',   // 南宋｜文天祥｜据点 杭州
     'shi_clan_moheduotutun': 'CENTRAL_ASIA',   // 石氏｜莫贺咄吐屯｜据点 柘折城
     'shifa_rouran_shouling': 'MONGOL',   // 漠北示发部｜漠北示发部武将｜据点 哈拉和林
     'shilang_jun_gen_344': 'XIANBEI',   // 洛阳军｜石朗｜据点 洛阳
@@ -2504,7 +2512,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'shiyuzu_aolaqiuzhang': 'MACEDONIAN',   // 印度希腊王国｜阿波罗多洛斯｜据点 奥拉
     'shizhao_d_shihu': 'WEI',   // 石赵｜石虎｜据点 邢台
     'shizhou_liucong': 'WEI',   // 汉赵｜刘聪｜据点 临汾
-    'shu_fuqian': 'BASHU',   // 蜀汉｜傅佥｜据点 
+    'shu_fuqian': 'BASHU',   // 蜀汉｜傅佥｜据点 南郑
     'shu_gen_245': 'BASHU',   // 蜀汉｜庞统｜据点 剑门关
     'shu_gen_246': 'BASHU',   // 蜀汉｜黄忠｜据点 剑门关
     'shu_gen_252': 'BASHU',   // 蜀汉｜法正｜据点 剑门关
@@ -2543,6 +2551,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'shuoning_gen_152': 'CENTRAL',   // 朔宁｜王元｜据点 襄武
     'siam_nalixuan': 'KHMER',   // 暹罗｜纳黎萱｜据点 阿瑜陀耶
     'siam_zhengxin': 'KHMER',   // 吞武里王国｜郑信｜据点 吞武里
+    'sibolaituo_guido': 'ROMA',   // 斯波莱托公国｜圭多三世｜据点 佩鲁西亚
     'sicambri_gen_120': 'GERMANIC',   // 西坎布里部｜梅洛｜据点 科隆
     'sijitai_ateas': 'WESTERN',   // 斯基泰｜阿泰阿斯｜据点 塔纳伊斯
     'sijitai_idanthyrsus': 'WESTERN',   // 斯基泰｜伊达尔苏斯｜据点 塔纳伊斯
@@ -2550,52 +2559,52 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'sijitai_scopasis': 'WESTERN',   // 斯基泰｜斯科帕西斯｜据点 塔纳伊斯
     'sijitai_tomyris': 'WESTERN',   // 斯基泰｜托米丽司｜据点 养吉干
     'sima_d_simayi': 'WEI',   // 曹魏｜司马懿｜据点 洛阳
-    'sizhou_hanshizhong': 'CENTRAL',   // 赵宋｜韩世忠｜据点 淮安
+    'sizhou_hanshizhong': 'JIANGNAN',   // 南宋｜韩世忠｜据点 淮安
     'so_zongyizhi': 'JAPAN',   // 对马｜宗义智｜据点 金石馆
     'sogdian_aokexiate': 'CENTRAL_ASIA',   // 粟特｜奥克夏特斯｜据点 索格狄亚那岩
-    'sogdian_dewasitiqi': 'CENTRAL_ASIA',   // 粟特｜德瓦什提奇｜据点 瓦拉赫沙
+    'sogdian_dewasitiqi': 'CENTRAL_ASIA',   // 昭武｜德瓦什提奇｜据点 瓦拉赫沙
     'soissons_shouling': 'ROMA',   // 苏瓦松领｜苏瓦松领武将｜据点 苏瓦松
-    'song_bizaiyu': 'JIANGNAN',   // 赵宋｜毕再遇｜据点 盱眙
-    'song_gen_32': 'CENTRAL',   // 赵宋｜高遵裕｜据点 方渠
-    'song_gen_33': 'CENTRAL',   // 赵宋｜王厚｜据点 枹罕
-    'song_gen_34': 'CENTRAL',   // 赵宋｜吴璘｜据点 河池
-    'song_gen_35': 'JIANGNAN',   // 赵宋｜虞允文｜据点 姑孰
-    'song_gen_556': 'CENTRAL',   // 赵宋｜慕容延钊｜据点 开封
-    'song_gen_558': 'CENTRAL',   // 赵宋｜刘光义｜据点 江陵
-    'song_gen_560': 'CENTRAL',   // 赵宋｜王全斌｜据点 长安
-    'song_gen_562': 'CENTRAL',   // 赵宋｜曹彬｜据点 成都
-    'song_gen_564': 'CENTRAL',   // 赵宋｜潘美｜据点 始安
-    'song_gen_569': 'CENTRAL',   // 赵宋｜尹宪｜据点 统万城
-    'song_gen_575': 'CENTRAL',   // 赵宋｜葛怀敏｜据点 萧关
-    'song_gen_576': 'CENTRAL',   // 赵宋｜景泰｜据点 萧关
-    'song_gen_598': 'CENTRAL',   // 赵宋｜徐禧｜据点 肤施
-    'song_gen_600': 'CENTRAL',   // 赵宋｜刘法｜据点 青唐城
-    'song_gen_604': 'CENTRAL',   // 赵宋｜蔡遵｜据点 杭州
-    'song_gen_605': 'CENTRAL',   // 赵宋｜张叔夜｜据点 朐城
-    'song_gen_610': 'JIANGNAN',   // 赵宋｜岳云｜据点 许昌
-    'song_gen_611': 'JIANGNAN',   // 赵宋｜李宝｜据点 姑苏
-    'song_gen_626': 'JIANGNAN',   // 赵宋｜赵葵｜据点 淮安
-    'song_gen_634': 'JIANGNAN',   // 赵宋｜贾似道｜据点 武昌
+    'song_bizaiyu': 'JIANGNAN',   // 南宋｜毕再遇｜据点 盱眙
+    'song_gen_32': 'CENTRAL',   // 北宋｜高遵裕｜据点 方渠
+    'song_gen_33': 'CENTRAL',   // 北宋｜王厚｜据点 枹罕
+    'song_gen_34': 'JIANGNAN',   // 南宋｜吴璘｜据点 河池
+    'song_gen_35': 'JIANGNAN',   // 南宋｜虞允文｜据点 姑孰
+    'song_gen_556': 'CENTRAL',   // 北宋｜慕容延钊｜据点 开封
+    'song_gen_558': 'CENTRAL',   // 北宋｜刘光义｜据点 江陵
+    'song_gen_560': 'CENTRAL',   // 北宋｜王全斌｜据点 长安
+    'song_gen_562': 'CENTRAL',   // 北宋｜曹彬｜据点 成都
+    'song_gen_564': 'CENTRAL',   // 北宋｜潘美｜据点 始安
+    'song_gen_569': 'CENTRAL',   // 北宋｜尹宪｜据点 统万城
+    'song_gen_575': 'CENTRAL',   // 北宋｜葛怀敏｜据点 萧关
+    'song_gen_576': 'CENTRAL',   // 北宋｜景泰｜据点 萧关
+    'song_gen_598': 'CENTRAL',   // 北宋｜徐禧｜据点 肤施
+    'song_gen_600': 'CENTRAL',   // 北宋｜刘法｜据点 青唐城
+    'song_gen_604': 'CENTRAL',   // 北宋｜蔡遵｜据点 杭州
+    'song_gen_605': 'CENTRAL',   // 北宋｜张叔夜｜据点 朐城
+    'song_gen_610': 'JIANGNAN',   // 南宋｜岳云｜据点 许昌
+    'song_gen_611': 'JIANGNAN',   // 南宋｜李宝｜据点 姑苏
+    'song_gen_626': 'JIANGNAN',   // 南宋｜赵葵｜据点 淮安
+    'song_gen_634': 'JIANGNAN',   // 南宋｜贾似道｜据点 武昌
     'song_guo_songjinggongtouman': 'CENTRAL',   // 宋国｜宋景公头曼｜据点 商丘
     'song_guo_songwangyan': 'CENTRAL',   // 宋国｜宋王偃｜据点 商丘
-    'song_lijilong': 'CENTRAL',   // 赵宋｜李继隆｜据点 濮阳
-    'song_lixianzhong': 'JIANGNAN',   // 赵宋｜李显忠｜据点 符离
-    'song_peiji': 'CENTRAL',   // 赵宋｜裴济｜据点 大散关
-    'song_renfu': 'CENTRAL',   // 赵宋｜任福｜据点 合水
-    'song_wangbing': 'CENTRAL',   // 赵宋｜王禀｜据点 晋阳
-    'song_weisheng': 'JIANGNAN',   // 赵宋｜魏胜｜据点 朐城
-    'song_xielin': 'CENTRAL',   // 赵宋｜谢麟｜据点 芷江
-    'song_zhangjianhou': 'CENTRAL',   // 赵宋｜张建侯｜据点 芷江
-    'song_zhangjun': 'CENTRAL',   // 赵宋｜张浚｜据点 略阳
-    'song_zhaoguangyi': 'CENTRAL',   // 赵宋｜赵光义｜据点 开封
-    'song_zhaokuangyin': 'CENTRAL',   // 赵宋｜赵匡胤｜据点 开封
+    'song_lijilong': 'CENTRAL',   // 北宋｜李继隆｜据点 濮阳
+    'song_lixianzhong': 'JIANGNAN',   // 南宋｜李显忠｜据点 符离
+    'song_peiji': 'CENTRAL',   // 北宋｜裴济｜据点 大散关
+    'song_renfu': 'CENTRAL',   // 北宋｜任福｜据点 合水
+    'song_wangbing': 'CENTRAL',   // 北宋｜王禀｜据点 晋阳
+    'song_weisheng': 'JIANGNAN',   // 南宋｜魏胜｜据点 朐城
+    'song_xielin': 'CENTRAL',   // 北宋｜谢麟｜据点 芷江
+    'song_zhangjianhou': 'CENTRAL',   // 北宋｜张建侯｜据点 芷江
+    'song_zhangjun': 'JIANGNAN',   // 南宋｜张浚｜据点 略阳
+    'song_zhaoguangyi': 'CENTRAL',   // 北宋｜赵光义｜据点 开封
+    'song_zhaokuangyin': 'CENTRAL',   // 北宋｜赵匡胤｜据点 开封
     'song2_houjunji': 'CENTRAL',   // 李唐｜侯君集｜据点 嘉诚
     'songhai_askia_muhammad': 'AFRICA',   // 桑海｜阿斯基亚｜据点 廷巴克图
     'songjiang_jun_gen_606': 'CENTRAL',   // 梁山义军｜宋江｜据点 东平
     'sou_gaodingyuan': 'BASHU',   // 南中｜高定元｜据点 邛都
     'sou_gen_268': 'BASHU',   // 南中｜朱褒｜据点 成都
     'sou_weiqu': 'BASHU',   // 越嶲夷｜隗渠｜据点 邛都
-    'spurgyal_dariniansai': 'TIBET',   // 吐蕃｜达日年塞｜据点 匹播
+    'spurgyal_dariniansai': 'TIBET',   // 雅砻｜达日年塞｜据点 匹播
     'ssangseong_cuiying': 'KOREA',   // 高丽｜崔莹｜据点 开城
     'ssangseong_lizichun': 'KOREA',   // 高丽｜李子春｜据点 铁岭关
     'sui_gen_429': 'CENTRAL',   // 杨隋｜贺若弼｜据点 广陵
@@ -2631,14 +2640,13 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'sunwu_d_gen_318': 'JIANGNAN',   // 孙吴｜张悌｜据点 金陵
     'sunwu_d_gen_319': 'JIANGNAN',   // 孙吴｜沈莹｜据点 金陵
     'sunwu_d_liuxian': 'JIANGNAN',   // 孙吴｜留宪｜据点 夷陵
-    'sunwu_d_lukang': 'JIANGNAN',   // 孙吴｜陆抗｜据点 归州
     'sunwu_d_luyin': 'JIANGNAN',   // 孙吴｜陆胤｜据点 蓝山
     'sunwu_d_sunquan': 'JIANGNAN',   // 孙吴｜孙权｜据点 武昌
     'sunwu_d_sunxu': 'JIANGNAN',   // 孙吴｜孙谞｜据点 昇龙
     'sunwu_d_wuyan': 'JIANGNAN',   // 孙吴｜伍延｜据点 江陵
-    'sunwu_d_wuyan_2': 'JIANGNAN',   // 孙吴｜吾彦｜据点 
+    'sunwu_d_wuyan_2': 'JIANGNAN',   // 孙吴｜吾彦｜据点 归州
     'sunwu_d_zhugeke': 'JIANGNAN',   // 孙吴｜诸葛恪｜据点 濡须口
-    'sunwu_d_zhuyi': 'JIANGNAN',   // 孙吴｜朱异｜据点 
+    'sunwu_d_zhuyi': 'JIANGNAN',   // 孙吴｜朱异｜据点 濡须口
     'suogediyana_arimazes': 'CENTRAL_ASIA',   // 粟特｜阿里马泽斯｜据点 索格狄亚那岩
     'suolun_bomuboguoer': 'NORTHEAST',   // 达斡尔｜博穆博果尔｜据点 雅克萨
     'suolun_guiguda': 'NORTHEAST',   // 达斡尔｜桂古达尔｜据点 瑷珲
@@ -2730,14 +2738,14 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'ternate_babula': 'MALAY',   // 特尔纳特｜巴布拉｜据点 德尔纳特
     'thasos_shouling': 'GREECE',   // 萨索斯｜萨索斯武将｜据点 萨索斯
     'thessalonica_boniface_i': 'MACEDONIAN',   // 塞萨洛尼基｜博尼法乔一世｜据点 佩拉
-    'tian_sizhou_tianyougong': 'CENTRAL',   // 赵宋｜田祐恭｜据点 㵲溪
+    'tian_sizhou_tianyougong': 'CENTRAL',   // 北宋｜田祐恭｜据点 㵲溪
     'tianjing_wangliang': 'CENTRAL',   // 刘汉｜王梁｜据点 天井关
     'tianxiong_gen_497': 'WEI',   // 魏博｜田悦｜据点 大名
     'tianxiong_tianchengsi': 'WEI',   // 魏博｜田承嗣｜据点 大名
     'tiele_qibiheli': 'CENTRAL',   // 李唐｜契苾何力｜据点 姑臧
     'tiemuer_gen_680': 'CENTRAL_ASIA',   // 帖木儿帝国｜卜撒因｜据点 赫拉特
     'tiemuer_tiemuer': 'CENTRAL_ASIA',   // 帖木儿帝国｜帖木儿｜据点 撒马尔罕
-    'tingzhou_d_chenmin': 'JIANGNAN',   // 赵宋｜陈敏｜据点 瑞金
+    'tingzhou_d_chenmin': 'JIANGNAN',   // 南宋｜陈敏｜据点 瑞金
     'tirmidh_musa_gen_473': 'PERSIAN',   // 怛蜜军｜穆萨阿卜杜拉｜据点 怛蜜
     'tongma_dongshanhuangtu': 'WEI',   // 铜马义军｜东山荒秃｜据点 大名
     'tongma_shouling': 'WEI',   // 铜马义军｜铜马义军武将｜据点 真定
@@ -2822,15 +2830,15 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'wala_mahamu': 'MONGOL',   // 卫拉特｜马哈木｜据点 乌布萨泊
     'wala_yexian': 'MONGOL',   // 卫拉特｜也先｜据点 乌布萨泊
     'waluo': 'ROMA',   // 罗马共和国｜瓦罗｜据点 罗马
-    'wan_liuyuan': 'CENTRAL',   // 赵宋｜刘源｜据点 皖口
+    'wan_liuyuan': 'JIANGNAN',   // 南宋｜刘源｜据点 皖口
     'wandan_ageng': 'MALAY',   // 万丹｜阿贡｜据点 万丹
     'wang_d_liuyu': 'JIANGNAN',   // 刘宋｜刘裕｜据点 金陵
     'wang_s_wanghua': 'CENTRAL',   // 李唐｜汪华｜据点 黟寨
     'wang_zheng_shouling': 'CENTRAL',   // 王郑｜王郑武将｜据点 洛阳
     'wang_zheng_wangshichong': 'CENTRAL',   // 王郑｜王世充｜据点 洛阳
     'wangdaer_gaisalike': 'GOTHS',   // 汪达尔｜盖萨里克｜据点 迦太基
-    'wangyan_wangyan': 'CENTRAL',   // 赵宋｜王彦｜据点 安康
-    'wanzhou_shangguankui': 'JIANGNAN',   // 赵宋｜上官夔｜据点 南浦
+    'wangyan_wangyan': 'JIANGNAN',   // 南宋｜王彦｜据点 安康
+    'wanzhou_shangguankui': 'JIANGNAN',   // 南宋｜上官夔｜据点 南浦
     'wazhai_zhanghan': 'CENTRAL',   // 秦国｜章邯｜据点 长安
     'wazu_banhongwang': 'NORTHEAST',   // 满清｜胡玉山｜据点 沧源
     'wei_guo_sunliangfu': 'CENTRAL',   // 卫国｜孙良夫｜据点 濮阳
@@ -2860,8 +2868,8 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'weizhou_weigao': 'CENTRAL',   // 李唐｜韦皋｜据点 石门关
     'wende_gen_27': 'SAXONS',   // 萨克森｜亨利一世｜据点 马格德堡
     'wende_heinrich_loewe': 'SAXONS',   // 萨克森｜狮子亨利｜据点 不伦瑞克
-    'wende_hengist': 'SAXONS',   // 古撒克逊｜亨吉斯特｜据点 耶灵
-    'wende_johnfriedrich': 'SAXONS',   // 萨克森｜约翰腓特烈｜据点 马格德堡
+    'wende_hengist': 'SAXONS',   // 撒克逊｜亨吉斯特｜据点 耶灵
+    'wende_johnfriedrich': 'SAXONS',   // 萨克森选侯国｜约翰腓特烈｜据点 马格德堡
     'wende_siegfried': 'SAXONS',   // 古撒克逊｜齐格菲｜据点 奥格斯堡
     'wenling_shilang': 'NORTHEAST',   // 满清｜施琅｜据点 刺桐
     'wensu_guyi': 'WESTERN',   // 温宿｜姑翼｜据点 伊逻卢
@@ -2893,11 +2901,11 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'wugu_d_tugelile': 'CENTRAL_ASIA',   // 塞尔柱帝国｜图格里勒｜据点 毡的
     'wuguobu_hunchang': 'NORTHEAST',   // 五国部｜浑敞｜据点 五国城
     'wuhu_dukake': 'CENTRAL_ASIA',   // 乌古斯叶护国｜都卡克｜据点 毡的
+    'wuhuan_louban': 'XIANBEI',   // 乌桓｜楼班｜据点 朝阳
+    'wuhuan_qiuliju': 'XIANBEI',   // 乌桓｜丘力居｜据点 朝阳
     'wuhuan_rongzhugui': 'XIANBEI',   // 乌桓｜戎朱廆｜据点 集宁
     'wuhuan_shouling': 'XIANBEI',   // 乌桓｜乌桓武将｜据点 右北平
     'wuhuan_tadun': 'XIANBEI',   // 乌桓｜蹋顿｜据点 朝阳
-    'wuhuan_qiuliju': 'XIANBEI',   // 乌桓｜丘力居｜据点 朝阳
-    'wuhuan_louban': 'XIANBEI',   // 乌桓｜楼班｜据点 朝阳
     'wuhuan_wujiang': 'XIANBEI',   // 乌桓｜乌桓武将｜据点 集宁
     'wuhuan_wuzhiju': 'XIANBEI',   // 乌桓｜於秩居｜据点 集宁
     'wuji_yilizhi': 'NORTHEAST',   // 勿吉｜乙力支｜据点 伯都
@@ -2918,7 +2926,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'wumeng_azi': 'BASHU',   // 越州蛮｜阿资｜据点 石门关
     'wuping_gen_557': 'HUGUANG',   // 武平军｜周保权｜据点 常德
     'wure_wuzhaodu': 'NORTHEAST',   // 兀惹｜乌昭度｜据点 尼满
-    'wusheng_dongxian': 'CENTRAL',   // 赵宋｜董先｜据点 武胜关
+    'wusheng_dongxian': 'JIANGNAN',   // 南宋｜董先｜据点 武胜关
     'wusun_gen_85': 'WESTERN',   // 乌孙｜翁归靡｜据点 赤谷城
     'wusun_liejiaomi': 'WESTERN',   // 乌孙｜猎骄靡｜据点 赤谷城
     'wuwu_d_lvmeng': 'JIANGNAN',   // 孙吴｜吕蒙｜据点 濡须口
@@ -2936,7 +2944,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'wuzhou_wangwenjin': 'JIANGNAN',   // 江南义军｜汪文进｜据点 金华
     'wuzhumuqin_duoerji': 'XIANBEI',   // 乌珠穆沁｜多尔济｜据点 乌里雅斯太
     'xiadun_xiazhongawanglangjie': 'TIBET',   // 不丹｜阿旺朗杰｜据点 廷布
-    'xiadunhe_sviatoslav': 'VARANGIANS',   // 罗斯｜斯维亚托斯拉夫｜据点 基辅
+    'xiadunhe_sviatoslav': 'VARANGIANS',   // 基辅罗斯｜斯维亚托斯拉夫｜据点 基辅
     'xiajiasi_are': 'MONGOL',   // 柯尔克孜｜阿热｜据点 乌布萨泊
     'xian_d_xianfuren': 'HUGUANG',   // 俚族｜冼英｜据点 高凉
     'xianbei_gen_178': 'XIANBEI',   // 鲜卑｜苏拔廆｜据点 九原
@@ -2957,7 +2965,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'xiang_d_xiangdakun': 'WEI',   // 朱明｜覃大旺｜据点 散毛关
     'xiangxiong_limixia_x': 'TIBET',   // 象雄｜李迷夏｜据点 穹窿银
     'xiangzhou_jun_gen_417': 'XIANBEI',   // 相州军｜尉迟迥｜据点 长安
-    'xiangzhou_lvwenhuan': 'JIANGNAN',   // 赵宋｜吕文焕｜据点 襄阳
+    'xiangzhou_lvwenhuan': 'JIANGNAN',   // 南宋｜吕文焕｜据点 襄阳
     'xianhai_shamalike': 'CENTRAL_ASIA',   // 乌古斯叶护国｜沙马利克｜据点 养吉干
     'xianlian_qiang_shaohedashuai': 'HEXI',   // 先零羌｜先零羌武将｜据点 
     'xianlian_qiang_shouling': 'HEXI',   // 先零羌｜先零羌武将｜据点 狄道
@@ -2993,7 +3001,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'xibolai_dawei': 'ORIE',   // 以色列｜大卫｜据点 耶路撒冷
     'xibolai_majiabi': 'ORIE',   // 哈斯蒙尼王国｜犹大马加比｜据点 耶路撒冷
     'xichu_xiangyu': 'HUGUANG',   // 西楚｜项羽｜据点 彭城
-    'xie_xiefangde': 'JIANGNAN',   // 赵宋｜谢枋得｜据点 葛溪
+    'xie_xiefangde': 'JIANGNAN',   // 南宋｜谢枋得｜据点 葛溪
     'xiemian_xiemianwang': 'CUMAN',   // 萨维尔｜齐贝尔｜据点 打耳班
     'xierhe_saerjue': 'CENTRAL_ASIA',   // 塞尔柱帝国｜塞尔柱｜据点 哲德
     'xierwan_farukusha': 'SASANIAN',   // 萨法维｜法鲁克沙｜据点 巴库
@@ -3060,7 +3068,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'xingwei_hanba': 'BURMESE',   // 兴威｜罕拔｜据点 木邦
     'xingxingxia_guoxiaoke': 'CENTRAL',   // 李唐｜郭孝恪｜据点 伊逻卢
     'xining_yangyingju': 'NORTHEAST',   // 满清｜杨应琚｜据点 皋兰
-    'xinjiang_maji': 'JIANGNAN',   // 赵宋｜马塈｜据点 始安
+    'xinjiang_maji': 'JIANGNAN',   // 南宋｜马塈｜据点 始安
     'xinluo_gen_456': 'KOREA',   // 新罗｜晓川｜据点 金城
     'xinluo_gen_458': 'KOREA',   // 新罗｜文训｜据点 金城
     'xinluo_gen_459': 'KOREA',   // 新罗｜施得｜据点 泗沘
@@ -3134,7 +3142,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'yan_taizidan': 'WEI',   // 燕国｜燕太子丹｜据点 北京
     'yan_wangxi': 'WEI',   // 燕国｜燕王喜｜据点 襄平
     'yan_wujiang': 'WEI',   // 燕国｜燕国武将｜据点 北京
-    'yanchuan_d_yuefei': 'CENTRAL',   // 赵宋｜岳飞｜据点 武昌
+    'yanchuan_d_yuefei': 'JIANGNAN',   // 南宋｜岳飞｜据点 武昌
     'yanda_touluoman': 'CENTRAL_ASIA',   // 阿尔洪匈人｜头罗曼｜据点 德拉普萨卡
     'yang_aner_yangan': 'CENTRAL',   // 红袄军｜杨安｜据点 蓬莱
     'yang_bozhou_yangyinglong': 'BASHU',   // 播州杨氏｜杨应龙｜据点 海龙屯
@@ -3150,7 +3158,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'yanqi_longtuqizhi': 'WESTERN',   // 焉耆｜龙突骑支｜据点 员渠城
     'yanqi_yanqiwang': 'WESTERN',   // 焉耆｜焉耆武将｜据点 员渠城
     'yansui_wangwei': 'WEI',   // 朱明｜王威｜据点 榆林
-    'yanzhou_zhongshiheng': 'CENTRAL',   // 赵宋｜种世衡｜据点 方渠
+    'yanzhou_zhongshiheng': 'CENTRAL',   // 北宋｜种世衡｜据点 方渠
     'yao_liuyuan': 'WEI',   // 汉赵｜刘渊｜据点 临汾
     'yaoluoge_yaoluogepusa': 'MONGOL',   // 回鹘｜药罗葛菩萨｜据点 娑陵
     'yaozhou_limaozhen': 'CENTRAL',   // 岐国｜李茂贞｜据点 岐山
@@ -3170,7 +3178,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'yi_yuqian': 'WEI',   // 朱明｜于谦｜据点 北京
     'yiaoniya_hegesistratus': 'PERSIAN',   // 阿契美尼德｜赫格西斯特｜据点 米利都
     'yibiluliya_pharnavaz': 'GEORGIANS',   // 伊比利亚｜法尔纳瓦兹一世｜据点 第比利斯
-    'yicha_canek': 'MAYANS',   // 伊察｜卡内克｜据点 蒂卡尔
+    'yicha_canek': 'MAYANS',   // 佩滕伊察｜卡内克｜据点 蒂卡尔
     'yicha_gen_737': 'MAYANS',   // 伊察｜伊察武将｜据点 奇琴伊察
     'yichang_gen_539': 'WEI',   // 义昌军｜卢彦威｜据点 清池
     'yidier_yidiewang': 'CUMAN',   // 可萨｜约瑟夫｜据点 伊蒂尔
@@ -3225,7 +3233,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'yinggelan_yuehanjifade': 'BRITONS',   // 英格兰｜约翰吉法德｜据点 格洛斯特
     'yinggelan_yuehansimisi': 'BRITONS',   // 英格兰｜约翰史密斯｜据点 詹姆斯敦
     'yingli_jilasiyi': 'HEXI',   // 党项夏｜籍辣思义｜据点 鸣沙
-    'yingzhou_d_liuqi': 'CENTRAL',   // 赵宋｜刘锜｜据点 顺昌
+    'yingzhou_d_liuqi': 'JIANGNAN',   // 南宋｜刘锜｜据点 顺昌
     'yingzhou_d2_licunxu': 'XIANBEI',   // 沙陀唐｜李存勖｜据点 彰国军城
     'yingzhou_liuyan': 'HUGUANG',   // 南汉｜刘龑｜据点 番禺
     'yingzhou_ying_d_muronghuang': 'XIANBEI',   // 慕容燕｜慕容皝｜据点 棘城
@@ -3235,7 +3243,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'yisatisi_yisatisi': 'SASANIAN',   // 伊利汗国｜伊萨提斯｜据点 亚兹德
     'yiwu_hanshen': 'WESTERN',   // 伊吾｜罕慎｜据点 哈密卫
     'yiwu_jun_gen_547': 'WEI',   // 义武军｜王都｜据点 中山
-    'yiyang_d_mengzongzheng': 'JIANGNAN',   // 赵宋｜孟宗政｜据点 枣阳
+    'yiyang_d_mengzongzheng': 'JIANGNAN',   // 南宋｜孟宗政｜据点 枣阳
     'yizhi_beigou': 'JAPAN',   // 邪马台｜难升米｜据点 原之辻
     'yizhou_wanyanloushi': 'NORTHEAST',   // 女真金｜完颜娄室｜据点 黄龙府
     'yizhouzhuyipanjun_wujiang': 'BASHU',   // 益州诸夷｜益州诸夷武将｜据点 滇池
@@ -3267,7 +3275,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'yuan_shao_gen_242': 'WEI',   // 冀州军｜高干｜据点 长子
     'yuan_shidielibisi': 'XIANBEI',   // 蒙元｜石迭里必思｜据点 星主厅
     'yuchi_anguo': 'WESTERN',   // 于阗｜安国｜据点 于阗
-    'yuchi_weichiyao': 'WESTERN',   // 于阗｜尉迟曜｜据点 于阗
+    'yuchi_weichiyao': 'WESTERN',   // 毗沙｜尉迟曜｜据点 于阗
     'yuchi_xiumoba': 'WESTERN',   // 于阗｜休莫霸｜据点 于阗
     'yudan_taizi': 'MONGOL',   // 匈奴｜于单｜据点 哈拉和林
     'yue_d_lusu': 'JIANGNAN',   // 孙吴｜鲁肃｜据点 巴陵
@@ -3295,11 +3303,11 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'yuwen_yuwenxian': 'XIANBEI',   // 宇文周｜宇文宪｜据点 武川镇
     'yuzhou_zuti': 'JIANGNAN',   // 东晋｜祖逖｜据点 雍丘
     'zangke_xielongyu': 'CENTRAL',   // 李唐｜谢龙羽｜据点 胜境关
-    'zaoyang_d_menggong': 'JIANGNAN',   // 赵宋｜孟珙｜据点 枣阳
+    'zaoyang_d_menggong': 'JIANGNAN',   // 南宋｜孟珙｜据点 枣阳
     'zhadalan_zhamuhe': 'MONGOL',   // 扎答兰｜札木合｜据点 温都尔汗
     'zhageluosi_guanjiang': 'PERSIAN',   // 阿契美尼德｜巴赫拉姆｜据点 呼勒万
     'zhagewei_gebulei': 'ETHIOPIANS',   // 扎格维｜拉利贝拉｜据点 拉利贝拉
-    'zhai_han_diqing': 'CENTRAL',   // 赵宋｜狄青｜据点 肤施
+    'zhai_han_diqing': 'CENTRAL',   // 北宋｜狄青｜据点 肤施
     'zhaiwei_gen_363': 'CENTRAL',   // 翟魏｜翟钊｜据点 朝歌
     'zhalange_barsaentes': 'PERSIAN',   // 阿契美尼德｜巴尔塞恩特斯｜据点 扎兰格
     'zhamolin_trimumpala': 'INDIA',   // 卡利卡特｜特里穆帕拉｜据点 柯枝
@@ -3336,7 +3344,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'zhaowang_lun_gen_326': 'CENTRAL',   // 赵王军｜孙会｜据点 洛阳
     'zhaowu_timuermieli': 'CENTRAL_ASIA',   // 花剌子模｜帖木儿灭里｜据点 忽毡
     'zhasaketu_zhasakesubadi': 'MONGOL',   // 喀尔喀｜素巴第｜据点 特尔门
-    'zhe_d_zheyuqing': 'CENTRAL',   // 赵宋｜折御卿｜据点 府谷
+    'zhe_d_zheyuqing': 'CENTRAL',   // 北宋｜折御卿｜据点 府谷
     'zhelouqi_puliteweilajie': 'GURJARAS',   // 乔汉｜普里特维拉杰｜据点 阿杰梅尔
     'zhen_zhenxuan': 'KOREA',   // 后百济｜甄萱｜据点 完山
     'zheng_guo_handa': 'CENTRAL',   // 郑国｜罕达｜据点 新郑
@@ -3381,6 +3389,21 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'zubu_mogusi': 'MONGOL',   // 阻卜｜磨古斯｜据点 杭爱山
     'zubu_shouling': 'MONGOL',   // 阻卜｜阻卜武将｜据点 杭爱山
     'zuo_d_wufu': 'WEI',   // 朱明｜吴复｜据点 清溪关
+    'jiangqi_jiangziya': 'CENTRAL',   // 姜子牙
+    'jiangqi_guanzhong': 'CENTRAL',   // 管仲
+    'yue_fanli': 'JIANGNAN',   // 范蠡
+    'han_d_zhangliang': 'CENTRAL',   // 张良
+    'han_d_caocan': 'CENTRAL',   // 曹参
+    'han_d_kouxun': 'CENTRAL',   // 寇恂
+    'han_d_jiafu': 'CENTRAL',   // 贾复
+    'sunwu_d_lukang': 'JIANGNAN',   // 陆抗
+    'xijin_yanghu': 'JIANGNAN',   // 羊祜
+    'dongjin_taokan': 'JIANGNAN',   // 陶侃
+    'liusong_wangzhene': 'JIANGNAN',   // 王镇恶
+    'nan_liang_wangsengbian': 'JIANGNAN',   // 王僧辩
+    'tang_lixiaogong': 'CENTRAL',   // 李孝恭
+    'tang_yuchijingde': 'CENTRAL',   // 尉迟敬德
+    'tang_zhangrenyuan': 'CENTRAL',   // 张仁愿
     'zuraid_yasir': 'ORIE',   // 祖拉伊德｜亚西尔｜据点 亚丁
 };
 

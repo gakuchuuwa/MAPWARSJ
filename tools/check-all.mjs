@@ -14,6 +14,9 @@ const LOGS = 'scratch/_check', LIMIT_MS = 150_000;
 /** 跑一次要一分半，还会改写导出的 json */
 const SLOW = ['tools/chronicle/audit-route-claim-stuck.mts'];
 
+/** 一口气跑不完的拆成几份，用法都是「份号 总份数」 */
+const SPLIT = { 'tools/check-siege-camp.mts': 3 };
+
 const TSX = 'node --import tsx --import ./tools/sim-preload.mjs ';
 const scripts = JSON.parse(fs.readFileSync('package.json', 'utf8')).scripts;
 const jobs = Object.entries(scripts)
@@ -22,7 +25,11 @@ const jobs = Object.entries(scripts)
 const listed = jobs.map((j) => j.cmd).join('\n');
 for (const dir of ['tools', 'tools/chronicle']) for (const f of fs.readdirSync(dir)) {
     const file = `${dir}/${f}`;
-    if (/^(?:audit|check(?!-gg)|verify-general)-.*\.mts$/.test(f) && !listed.includes(file) && (full || !SLOW.includes(file))) jobs.push({ name: file, cmd: TSX + file });
+    if (/^(?:audit|check(?!-gg)|verify-general)-.*\.mts$/.test(f) && !listed.includes(file) && (full || !SLOW.includes(file))) {
+        const n = SPLIT[file];
+        if (n) for (let i = 0; i < n; i++) jobs.push({ name: `${file} ${i + 1}／${n}`, cmd: `${TSX}${file} ${i} ${n}` });
+        else jobs.push({ name: file, cmd: TSX + file });
+    }
 }
 jobs.push({ name: '类型检查', cmd: 'node node_modules/typescript/bin/tsc --noEmit -p .' });
 
@@ -32,7 +39,7 @@ const began = Date.now();
 let next = 0;
 await Promise.all(Array.from({ length: 4 }, async () => {
     while (next < todo.length) {
-        const { name, cmd } = todo[next++], log = `${LOGS}/${name.replace(/[:/]/g, '_')}.log`, out = fs.openSync(log, 'w'), t = Date.now();
+        const { name, cmd } = todo[next++], log = `${LOGS}/${name.replace(/[:/ ／]/g, '_')}.log`, out = fs.openSync(log, 'w'), t = Date.now();
         const code = await new Promise((done) => {
             const p = spawn(cmd, { shell: true, stdio: ['ignore', out, out] });
             const timer = setTimeout(() => { if (process.platform === 'win32') spawn('taskkill', ['/T', '/F', '/PID', String(p.pid)]); else p.kill(); }, LIMIT_MS);

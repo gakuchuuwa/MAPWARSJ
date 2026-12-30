@@ -17,7 +17,7 @@ import { FACTION_COMPOSITIONS } from '../src/data/FactionCompositions';
 import { LEVEL_2_CIV_62_LEGIONS } from '../src/data/level2Civ62Legions';
 import { LEVEL_3_LEGIONS } from '../src/data/level3CustomLegions';
 import { getFactionLegionComposition, getLegionNameOfGeneral } from '../src/types/CultureFormations';
-import { getGeneralEraSubtagLegion } from '../src/data/GeneralEraSubtags';
+import { isPreQinFaction, PRE_QIN_LEGION } from '../src/data/FactionEraSubtags';
 import { CITIES_V2 } from '../src/data/cities_v2';
 
 const L2 = LEVEL_2_CIV_62_LEGIONS as any[];
@@ -48,11 +48,9 @@ for (const [fid, entry] of Object.entries(FACTION_GENERALS as any)) {
             uprisingOk++;   // 盗贼团伙：军团口径按铁律，不按文化×时代
             continue;
         }
-        // 🔴 [2026-10-20 主人令「姬发他们是先秦军团，编制却不对」] 细分标签「古典·先秦」武将：军团必须是其细分专属军团（古典时代先秦军团，战车＋步＋弓、无骑无弩，符合商周史实），
-        //    不按「文化×时代」套华夏（华夏编制含诸葛弩、虎骑，姬发牧野之战前1046年不可能有）。
-        const subLegion = getGeneralEraSubtagLegion(g.generalId);
-        if (subLegion) {
-            if (legion !== subLegion) { problems.push(`${who}｜先秦标签武将现「${legion}」应「${subLegion}」`); continue; }
+        // 战国前立国的势力整家用先秦军团
+        if (isPreQinFaction(gfid)) {
+            if (legion !== PRE_QIN_LEGION) { problems.push(`${who}｜战国前势力现「${legion}」应「${PRE_QIN_LEGION}」`); continue; }
             if (!getFactionLegionComposition(gfid, g.generalId)) { problems.push(`${who}｜「${legion}」取不到编制`); continue; }
             ok++;
             continue;

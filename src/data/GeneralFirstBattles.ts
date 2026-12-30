@@ -139,7 +139,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 49.454,
         targetLng: 10.963,
         myTroops: 20000,
-        enemyFactionId: 'ruidian_si',
+        enemyFactionId: 'ruidian_diguo',
         enemyFactionName: '瑞典',
         battleMonth: 9,
         enemyGeneralId: 'ruidian_gustav',
@@ -188,7 +188,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 54.5421,
         targetLng: 30.5861,
         myTroops: 17100,
-        enemyFactionId: 'eluosi_diguo',
+        enemyFactionId: 'mosike_gongguo',
         enemyFactionName: '俄罗斯',
         enemyGeneralId: 'bfe_chelyadnin',
         enemyTroops: 20000,
@@ -233,7 +233,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 48.6253,
         targetLng: 33.7259,
         myTroops: 12500,
-        enemyFactionId: 'bolan',
+        enemyFactionId: 'bolan_litaowan',
         enemyFactionName: '波兰',
         enemyGeneralId: 'bfe_potocki',
         enemyTroops: 10000,
@@ -422,7 +422,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         enemyGeneralId: 'wuer_boshasha',
         enemyTroops: 16000,
         introLines: [
-            { speaker: 'general', text: '米底与吕底亚皆已臣服，唯巴比伦巨城尚在摄政王伯沙撒手中。我六万波斯大军即将西进两河，你可愿随我共取巴比伦？' },
+            { speaker: 'general', text: '米底与吕底亚皆已臣服，唯巴比伦巨城尚在摄政王伯沙撒手中。我六万波斯大军即将西进两河，你可愿随我共夺巴比伦？' },
             { speaker: 'player', text: '愿随居鲁士陛下西进，一举攻克巴比伦城！' },
         ],
     },
@@ -851,7 +851,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         enemyGeneralId: 'bfe3_2',
         enemyTroops: 16000,
         introLines: [
-            { speaker: 'general', text: '得蜀则得楚，秦国一统之策全系于此！大军已走石牛道入蜀，壮士，入伍随某平定葭萌，尽取巴蜀沃土！' },
+            { speaker: 'general', text: '得蜀则得楚，秦国一统之策全系于此！大军已走石牛道入蜀，壮士，入伍随某平定葭萌，尽占巴蜀沃土！' },
             { speaker: 'player', text: '愿随司马将军走石牛道南下，一举攻取葭萌、平定巴蜀！' },
         ],
     },
@@ -3682,7 +3682,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         enemyGeneralId: 'tujue_wusumishi',   // 🔴 [2026-10-20 经典战规则] 744 后突厥末代可汗乌苏米施
         enemyTroops: 17500,
         introLines: [
-            { speaker: 'general', text: '后突厥内乱天命已尽，漠北草原归于回纥正是今日！勇悍的九姓儿郎，挽满强弓随怀仁可汗冲锋，尽取漠北！' },
+            { speaker: 'general', text: '后突厥内乱天命已尽，漠北草原归于回纥正是今日！勇悍的九姓儿郎，挽满强弓随怀仁可汗冲锋，尽占漠北！' },
             { speaker: 'player', text: '愿随骨力裴罗将军共赴萨河内山之战，大破后突厥敌军！' },
         ],
     },
@@ -4068,7 +4068,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 51.278,
         targetLng: -2.105,
         myTroops: 15000,
-        enemyFactionId: 'danmai',
+        enemyFactionId: 'danren',
         enemyFactionName: '丹麦',
         enemyGeneralId: 'danmai_guthrum',   // 🔴 [2026-10-20 经典战规则] 878 埃丁顿对手是丹麦维京首领古思伦（原势力误填英格兰＝己方）
         enemyTroops: 20000,
@@ -4313,7 +4313,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 48.37,
         targetLng: 10.89,
         myTroops: 15000,
-        enemyFactionId: 'mazhaer',   // 🔴 [2026-10-25 按史] 敌将档案势力对齐（旗号/军团/势力色随史）
+        enemyFactionId: 'mazhaer_buluo',   // 🔴 [2026-10-25 按史] 敌将档案势力对齐（旗号/军团/势力色随史）
         enemyFactionName: '匈牙利',
         battleMonth: 8,
         enemyGeneralId: 'bfe_bulcsu',   // 🔴 [2026-10-25 按史] 955 莱希河马扎尔军主将＝布尔丘（乌尔里希是奥托一方的奥格斯堡主教）
@@ -4358,7 +4358,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 44.12,
         targetLng: 27.26,
         myTroops: 17800,
-        enemyFactionId: 'luosi',
+        enemyFactionId: 'jifu_luosi',
         enemyFactionName: '罗斯',
         battleMonth: 7,
         enemyGeneralId: 'xiadunhe_sviatoslav',
@@ -4886,7 +4886,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 34.75,
         targetLng: 109.18,
         myTroops: 16000,
-        enemyFactionId: 'song',
+        enemyFactionId: 'nansong',
         enemyFactionName: '赵宋',
         enemyGeneralId: 'song_zhangjun',   // 🔴 [2026-10-20 经典战规则] 1130 富平宋军五路主帅张浚
         // 🔴 [2026-10-20 兵力规则] 宋军号称数十万，按「守方≤攻方×2」取 8 万（金军 4 万）
@@ -5623,7 +5623,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 32.01,
         targetLng: 112.12,
         myTroops: 20000,
-        enemyFactionId: 'song',
+        enemyFactionId: 'nansong',
         enemyFactionName: '赵宋',
         enemyGeneralId: 'xiangzhou_lvwenhuan',
         enemyTroops: 20000,
@@ -5737,7 +5737,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 32.393,
         targetLng: 119.42,
         myTroops: 20000,
-        enemyFactionId: 'song',
+        enemyFactionId: 'nansong',
         enemyFactionName: '赵宋',
         battleMonth: 7,
         enemyGeneralId: 'luoping_zhangshijie',
@@ -6827,7 +6827,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 55.75,
         targetLng: 37.61,
         myTroops: 20000,
-        enemyFactionId: 'eluosi_diguo',
+        enemyFactionId: 'mosike_gongguo',
         enemyFactionName: '俄罗斯',
         enemyGeneralId: 'gen_vasili_iii',
         enemyTroops: 18000,
@@ -7326,8 +7326,8 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: -37.7,
         targetLng: -73.4,
         myTroops: 20000,
-        enemyFactionId: 'xibanya',
-        enemyFactionName: '西班牙',
+        enemyFactionId: 'xishu_meizhou',
+        enemyFactionName: '西属美洲',
         enemyGeneralId: 'gen_valdivia',
         enemyTroops: 10000,
         introLines: [
@@ -7814,8 +7814,8 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 22.99,
         targetLng: 120.2,
         myTroops: 20000,
-        enemyFactionId: 'nidelan',
-        enemyFactionName: '荷兰',
+        enemyFactionId: 'helan_dongyin',
+        enemyFactionName: '荷兰东印度公司',
         enemyGeneralId: 'bfe_coyett',
         enemyTroops: 10000,
         introLines: [
@@ -7882,7 +7882,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 49.6314,
         targetLng: 34.5528,
         myTroops: 20000,
-        enemyFactionId: 'ruidian_si',
+        enemyFactionId: 'ruidian_diguo',
         enemyFactionName: '瑞典',
         enemyGeneralId: 'gen_charles_xii',
         enemyTroops: 11100,
@@ -7970,8 +7970,8 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 10.423,
         targetLng: -75.539,
         myTroops: 10000,
-        enemyFactionId: 'yinggelan',
-        enemyFactionName: '英格兰',
+        enemyFactionId: 'dabuliedian',
+        enemyFactionName: '大不列颠',
         enemyGeneralId: 'gen_vernon',
         enemyTroops: 10000,
         introLines: [
@@ -8571,7 +8571,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 53.6525,
         targetLng: 38.6535,
         myTroops: 20000,
-        enemyFactionId: 'eluosi_diguo',
+        enemyFactionId: 'mosike_gongguo',
         enemyFactionName: '俄罗斯',
         enemyGeneralId: 'gen_dmitry_donskoy',
         enemyTroops: 16000,
@@ -8751,7 +8751,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 30.04,
         targetLng: 106.3,
         myTroops: 20000,
-        enemyFactionId: 'song',
+        enemyFactionId: 'nansong',
         enemyFactionName: '赵宋',
         enemyGeneralId: 'hezhou_wangjian',
         enemyTroops: 10000,
@@ -8996,7 +8996,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 35.9,
         targetLng: 14.44,
         myTroops: 20000,
-        enemyFactionId: 'maerta_qishi',
+        enemyFactionId: 'malta_qishi',
         enemyFactionName: '圣约翰',
         enemyGeneralId: 'maerta_qishi_walaite',
         enemyTroops: 10000,
@@ -9399,7 +9399,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         enemyGeneralId: 'paermila_zhinuobiya',
         enemyTroops: 13300,
         introLines: [
-            { speaker: 'general', text: '帕尔米拉虽远，罗马不可分裂！朕提兵东征，先取此城，再收高卢，重归一统！壮士，随朕攻城！' },
+            { speaker: 'general', text: '帕尔米拉虽远，罗马不可分裂！朕提兵东征，先打下此城，再收高卢，重归一统！壮士，随朕攻城！' },
             { speaker: 'player', text: '愿随奥勒良皇帝攻取帕尔米拉，重归一统！' },
         ],
     },
@@ -9589,7 +9589,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         enemyGeneralId: 'dibisi_tahaerka',
         enemyTroops: 16000,
         introLines: [
-            { speaker: 'general', text: '塔哈尔卡据孟菲斯而抗亚述，本王亲统大军南下，先破下埃及诸城，再取孟菲斯！壮士，随我攻城！' },
+            { speaker: 'general', text: '塔哈尔卡据孟菲斯而抗亚述，本王亲统大军南下，先破下埃及诸城，再攻占孟菲斯！壮士，随我攻城！' },
             { speaker: 'player', text: '愿随亚述王攻取孟菲斯，击破埃及军！' },
         ],
     },
@@ -9630,7 +9630,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         enemyGeneralId: 'yanqi_longtuqizhi',
         enemyTroops: 10000,       // 获首虏七千级为战果，按守方≤攻方×2 取上限
         introLines: [
-            { speaker: 'general', text: '焉耆王龙突骑支背我归了西突厥，朝贡断绝，天山南路只当他自家门户。某今领西州道行军总管，率步骑三千出银山道——今夜浮水登城，先取此王！' },
+            { speaker: 'general', text: '焉耆王龙突骑支背我归了西突厥，朝贡断绝，天山南路只当他自家门户。某今领西州道行军总管，率步骑三千出银山道——今夜浮水登城，先拿下此王！' },
             { speaker: 'player', text: '愿随郭都护出银山道，夜袭焉耆！' },
             { speaker: 'general', text: '焉耆城四面皆水，恃险不设斥候，正是天赐之隙。其弟栗婆准愿作乡导，路熟可以疾行。' },
             { speaker: 'player', text: '谨受命，倍道兼行！' },
@@ -9855,7 +9855,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 51.43,
         targetLng: 13.22,
         myTroops: 20000,
-        enemyFactionId: 'wende',
+        enemyFactionId: 'saxony_electorate',
         enemyFactionName: '萨克森',
         enemyGeneralId: 'wende_johnfriedrich',
         enemyTroops: 10000,
@@ -9962,7 +9962,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 34.75,
         targetLng: 109.18,
         myTroops: 11600,
-        enemyFactionId: 'song',   // 已核
+        enemyFactionId: 'nansong',   // 已核
         enemyFactionName: '赵宋',
         battleMonth: 9,
         enemyGeneralId: 'song_zhangjun',   // 已核（张浚 1097—1164，1130 在任川陕主帅）
@@ -10012,8 +10012,8 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         enemyGeneralId: 'gar_lunqinling',   // 已核（论钦陵 635—699，670 在任吐蕃大论）
         enemyTroops: 20000,
         introLines: [
-            { speaker: 'general', text: '辎重留于大非川，我率轻骑先取乌海。吐蕃论钦陵必倾众来争，诸军扼守川口，勿使敌骑冲断我军！' },
-            { speaker: 'player', text: '愿随薛将军先取乌海，回师大非川击破论钦陵吐蕃军！' },
+            { speaker: 'general', text: '辎重留于大非川，我率轻骑先拿下乌海。吐蕃论钦陵必倾众来争，诸军扼守川口，勿使敌骑冲断我军！' },
+            { speaker: 'player', text: '愿随薛将军先拿下乌海，回师大非川击破论钦陵吐蕃军！' },
         ],
     },
 
@@ -10034,7 +10034,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         enemyGeneralId: 'bfe_cb_tahirid_3',   // 已核（塔希尔 820—873，873 为卒年、在位）
         enemyTroops: 15000,
         introLines: [
-            { speaker: 'general', text: '塔希尔末王据尼沙布尔，军心已散。萨法尔骑随我直趋城下，取其都城，呼罗珊便定！' },
+            { speaker: 'general', text: '塔希尔末王据尼沙布尔，军心已散。萨法尔骑随我直趋城下，夺其都城，呼罗珊便定！' },
             { speaker: 'player', text: '愿随雅库布攻取尼沙布尔，击破塔希尔！' },
         ],
     },
@@ -10364,7 +10364,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         enemyTroops: 10000,
         introLines: [
             { speaker: 'general', text: '安息人不敢野战，只以弓骑绕射。我以七军团结方阵、骑军护侧，稳步向卡莱——只要不被诱入旷野，其箭不足畏。' },
-            { speaker: 'player', text: '愿随克拉苏深入安息，取卡莱！' },
+            { speaker: 'player', text: '愿随克拉苏深入安息，拿下卡莱！' },
         ],
     },
 
@@ -10451,7 +10451,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         enemyGeneralId: 'dajin_wanyaneke',
         enemyTroops: 20000,
         introLines: [
-            { speaker: 'general', text: '金人举众压城，意在必取枣阳。分军守四隅，伏弩列于瓮城，待其蚁附而发！' },
+            { speaker: 'general', text: '金人举众压城，意在必得枣阳。分军守四隅，伏弩列于瓮城，待其蚁附而发！' },
             { speaker: 'player', text: '愿随孟宗政坚守枣阳，打退完颜讹可金军！' },
         ],
     },
@@ -10897,7 +10897,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         enemyTroops: 13300,
         introLines: [
             { speaker: 'general', text: '哈剌彭的孟人占着南奔的河谷，卡在我兰纳与素可泰之间。今回师南下，先拔它的城，再定清迈的基业。' },
-            { speaker: 'player', text: '愿随孟莱王取哈剌彭！' },
+            { speaker: 'player', text: '愿随孟莱王攻占哈剌彭！' },
             { speaker: 'general', text: '孟人善守，城上多设强弩；先断其城外稻田与汲道，逼他出城。' },
             { speaker: 'player', text: '末将听令，断其粮道！' },
         ],
@@ -10969,7 +10969,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         enemyTroops: 10000,
         introLines: [
             { speaker: 'general', text: '塞维利亚是安达卢斯的第一大城，它的船队控着瓜达尔基维尔河。某已封河、断其援，只等城中断粮。' },
-            { speaker: 'player', text: '愿随国王取塞维利亚！' },
+            { speaker: 'player', text: '愿随国王攻占塞维利亚！' },
             { speaker: 'general', text: '阿夏塔夫守城是穆瓦希德的宗室，城上多置弩炮；先架浮桥、断其河运，再劝他开城。' },
             { speaker: 'player', text: '末将听令，封锁河面！' },
         ],
@@ -11539,7 +11539,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         enemyGeneralId: 'bfe_cb_hou_qin_1',
         enemyTroops: 13300,
         introLines: [
-            { speaker: 'general', text: '姚兴新死，关中内乱，洛阳守备已虚。我率王师北出，正取此城为根基——壮士可愿随我填壕登城，先拔洛阳？' },
+            { speaker: 'general', text: '姚兴新死，关中内乱，洛阳守备已虚。我率王师北出，正要拿此城为根基——壮士可愿随我填壕登城，先拔洛阳？' },
             { speaker: 'player', text: '愿随檀道济攻拔洛阳，破后秦守军！' },
         ],
     },
@@ -11587,7 +11587,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 50.0642,
         targetLng: 31.4615,
         myTroops: 10000,
-        enemyFactionId: 'luosi',
+        enemyFactionId: 'jifu_luosi',
         enemyFactionName: '罗斯',
         enemyGeneralId: 'luosi_svyatopolk',
         enemyTroops: 10000,
@@ -12026,6 +12026,28 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         ],
     },
 
+    // 索尼·阿里 (约1430 ~ 1492) — 公元1473年杰内城之围（出处：萨迪《苏丹史》，城破年一说1475）
+    songhai_sonni_ali: {
+        generalId: 'songhai_sonni_ali',
+        battleName: '杰内城之围',
+        battleYear: 1473,
+        battleType: 'siege',
+        rewardCityId: 'city_jienei',
+        role: 'attacker',
+        targetName: '杰内城',
+        targetCityId: 'city_jienei',
+        targetLat: 13.905,
+        targetLng: -4.555,
+        myTroops: 20000,
+        enemyFactionId: 'jienei',
+        enemyFactionName: '杰内',
+        enemyTroops: 20000,
+        introLines: [
+            { speaker: 'general', text: '杰内城四面环水，历来无人能破！我有战船数百，封其河道，断其粮道，尼日尔河上下，当尽归桑海！' },
+            { speaker: 'player', text: '愿随索尼·阿里围取杰内城，大破守军！' },
+        ],
+    },
+
     // #528 阿斯基亚 (1443 ~ 1538) — 公元1501年迪亚拉之战（大破马里帝国吞并西部行省；出处：《苏丹史》Tarikh al-Sudan）
     songhai_askia_muhammad: {
         generalId: 'songhai_askia_muhammad',
@@ -12082,8 +12104,8 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 9.5544,
         targetLng: -79.6644,
         myTroops: 12000,
-        enemyFactionId: 'xibanya',
-        enemyFactionName: '西班牙',
+        enemyFactionId: 'xishu_meizhou',
+        enemyFactionName: '西属美洲',
         enemyGeneralId: 'bfe_cb_xibanya_1',
         enemyTroops: 16000,
         introLines: [
@@ -12105,7 +12127,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         targetLat: 41.67,
         targetLng: 44.82,
         myTroops: 20000,
-        enemyFactionId: 'gelujiya',
+        enemyFactionId: 'kartli_kakheti',
         enemyFactionName: '格鲁吉亚',
         enemyGeneralId: 'gelujiya_erekle_ii',
         enemyTroops: 14000,
@@ -12125,11 +12147,32 @@ export function getGeneralFirstBattle(generalId: string | null | undefined): Gen
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
-// 🔴 [2026-11-11 主人定] 一名将多场经典战 · 按年份开放 · 一局里同一场只打一次
-//   · 一位名将的经典战＝第一场（本表）＋补选的后几场（GeneralExtraClassicBattles），按年份排；
-//   · 游戏年份到了这一场的史实年份才能接；过了没打不作废，名将在场就一直能接；同时能接几场先打最早的；
-//   · 「同一场」＝战役名＋年份相同（攻守两方各有一条），任何一方接过，另一方就跳过这场、接他的下一场。
+// 🔴 [2026-12-29 主人「每个名将只需有一场史实，只知名的」] 一位名将只打一场，打他最出名的那场
+//   · 大多就是本表那一场；最出名的在补选表里的，登记在 SIGNATURE_BATTLE。补选的其余场次只给解说当掌故；
+//   · 游戏年份到了这一场的史实年份才能接；过了没打不作废，名将在场就一直能接；
+//   · 「同一场」＝战役名＋年份相同（攻守两方各有一条），一局里任何一方接过，另一方就不再打。
 // ═══════════════════════════════════════════════════════════════════════════
+
+/**
+ * 最出名的一场在补选表里的名将。两位名将最出名的是同一处同一年的仗（霍去病、卫青的漠北），
+ * 就让其中一位打他自己另一场成名仗，免得一位打过、另一位没得打。
+ */
+const SIGNATURE_BATTLE: Readonly<Record<string, string>> = {
+    gen_themistocles: 'gen_themistocles@-480',             // 萨拉米斯
+    gen_alexander_great: 'gen_alexander_great@-331',       // 高加米拉
+    gen_parmenion: 'gen_parmenion@-331',                   // 高加米拉，左翼死守
+    tuolemi_tuolemi: 'tuolemi_tuolemi@-312',               // 加沙
+    yipilusi_piluoshi: 'yipilusi_piluoshi@-279',           // 阿斯库路姆，「皮洛士式的胜利」
+    han_d_liubang: 'han_d_liubang@-202',                   // 垓下
+    xichu_xiangyu: 'xichu_xiangyu@-207',                   // 巨鹿，破釜沉舟
+    jingzhou_gs_huangfusong: 'jingzhou_gs_huangfusong@184', // 广宗，平黄巾
+    sima_d_simayi: 'sima_d_simayi@238',                    // 襄平，平辽东
+    ranwei_d_ranmin: 'ranwei_d_ranmin@352',                // 廉台
+    qiliqiya_pangpei: 'qiliqiya_pangpei@-48',              // 法萨卢斯
+    gen_hamilcar: 'gen_hamilcar@-240',                     // 巴格拉达斯河
+    wuzhou_limu: 'wuzhou_limu@-244',                       // 雁门，大破匈奴
+    jinling_tandaoji: 'jinling_tandaoji@431',              // 历城，唱筹量沙
+};
 
 /** 这一场的编号（第一场＝generalId） */
 export function battleIdOf(fb: GeneralFirstBattle): string {
@@ -12142,7 +12185,8 @@ function battleKeyOf(fb: Pick<GeneralFirstBattle, 'battleName' | 'battleYear'>):
 }
 
 /**
- * 这位名将的全部经典战（只对名将生效），按史实先后排：先年份，同一年再看月份。
+ * 史书上这位名将的全部经典战（只对名将生效），给解说讲掌故用；要打的只有一场，见 getSignatureClassicBattle。
+ * 按史实先后排：先年份，同一年再看月份。
  * 🔴 [2026-11-11 主人定「同年两场谁先，按历史」] 两边都写了 `battleMonth` 才按月排；
  *    有一边没写、或月份相同，就保持原顺序（第一场在前，补选按导入顺序），不凭空改先后。
  */
@@ -12155,6 +12199,12 @@ export function getGeneralClassicBattles(generalId: string | null | undefined): 
         if (a.battleMonth != null && b.battleMonth != null && a.battleMonth !== b.battleMonth) return a.battleMonth - b.battleMonth;
         return 0;
     });
+}
+
+/** 这位名将在一局里要打的那一场：他最出名的一场。没有经典战返回 null */
+export function getSignatureClassicBattle(generalId: string | null | undefined): GeneralFirstBattle | null {
+    const own = getGeneralFirstBattle(generalId), id = generalId && SIGNATURE_BATTLE[generalId];
+    return (own && id && GENERAL_EXTRA_CLASSIC_BATTLES[generalId]?.find((fb) => battleIdOf(fb) === id)) || own;
 }
 
 /** 按编号取一场（战斗层用：认出正在打的是哪一场） */
@@ -12183,31 +12233,21 @@ export function markClassicBattleCompleted(fb: GeneralFirstBattle): void {
     completedBattleKeys.add(battleKeyOf(fb));
 }
 
-/**
- * 这位名将眼下能接的经典战：没接过、且游戏年份已到（year 为空＝不按年份拦），取最早的一场。
- */
-export function getNextClassicBattle(generalId: string | null | undefined, year: number | null): GeneralFirstBattle | null {
-    for (const fb of getGeneralClassicBattles(generalId)) {
-        if (isClassicBattleDone(fb)) continue;
-        if (year != null && Number.isFinite(year) && year < fb.battleYear) return null;   // 按年排序：最早一场没到年份，后面的更没到
-        return fb;
-    }
-    return null;
-}
-
-/** 这位名将还有没接的经典战（不看年份） */
-export function hasRemainingClassicBattles(generalId: string | null | undefined): boolean {
-    return getGeneralClassicBattles(generalId).some((fb) => !isClassicBattleDone(fb));
+/** 这位名将眼下能接的经典战：最出名的那一场，没接过、且游戏年份已到（year 为空＝不按年份拦） */
+export function getPendingClassicBattle(generalId: string | null | undefined, year: number | null): GeneralFirstBattle | null {
+    const fb = getSignatureClassicBattle(generalId);
+    if (!fb || isClassicBattleDone(fb)) return null;
+    return year != null && Number.isFinite(year) && year < fb.battleYear ? null : fb;
 }
 
 export function clearCompletedFirstBattles(): void {
     completedBattleKeys.clear();
 }
 
-/** 这位名将的经典战是否全部接过（有经典战才有意义） */
+/** 这位名将的经典战接过没有（有经典战才有意义） */
 export function isFirstBattleDoneForBattle(generalId: string | null | undefined): boolean {
-    const all = getGeneralClassicBattles(generalId);
-    return all.length > 0 && all.every((fb) => isClassicBattleDone(fb));
+    const fb = getSignatureClassicBattle(generalId);
+    return !!fb && isClassicBattleDone(fb);
 }
 
 const SAVE_BATTLE_PREFIX = 'battle:';
@@ -12218,7 +12258,7 @@ export function listCompletedFirstBattles(): string[] {
 }
 
 /**
- * 读档用：整份替换。旧档只存了 generalId（那时「随过他」就等于「经典战用掉了」）→ 按旧口径把他第一场记为已接。
+ * 读档用：整份替换。旧档只存了 generalId（那时「随过他」就等于「经典战用掉了」）→ 把他那一场记为已接。
  */
 export function restoreCompletedFirstBattles(entries: readonly string[] | null | undefined): void {
     clearCompletedFirstBattles();
@@ -12227,7 +12267,7 @@ export function restoreCompletedFirstBattles(entries: readonly string[] | null |
     for (const e of list) {
         if (e.startsWith(SAVE_BATTLE_PREFIX)) { completedBattleKeys.add(e.slice(SAVE_BATTLE_PREFIX.length)); continue; }
         if (!isNewFormat) {
-            const first = GENERAL_FIRST_BATTLES[e];
+            const first = getSignatureClassicBattle(e);
             if (first) completedBattleKeys.add(battleKeyOf(first));
         }
     }
@@ -12242,7 +12282,7 @@ export function shouldGeneralWaitInCityForFirstBattle(
     _cityId?: string | null,
 ): boolean {
     if (!generalId) return false;
-    const fb = getNextClassicBattle(generalId, getCurrentStageYear());
+    const fb = getPendingClassicBattle(generalId, getCurrentStageYear());
     if (!fb) return false;
     return fb.battleType === 'siege' && fb.role === 'defender';
 }

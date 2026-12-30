@@ -2901,7 +2901,7 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    HEXI: 0.708,  // -18.0 LUFS
+    // 🔴 [2026-12-30 主人令「剔除这些曲子」] HEXI（天地孤影任我行，群星）已连同 .aud 删除（YouTube 版权主张）
 
 
 
@@ -3187,7 +3187,7 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    mohicans: 0.617,  // 实测 -16.8 LUFS · 安第斯（最后的莫西干人 Promentory）
+    // 🔴 [2026-12-29 主人令「删除这个曲子」] mohicans（最后的莫西干人 Promentory，Trevor Jones）已连同 .aud 删除（YouTube 版权主张）
 
 
 
@@ -3688,7 +3688,7 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    nobunaga: 0.708,  // -18.0 LUFS · 信长之野望 OVERTURE（2026-10-18 还原，与 Ona Hei 同池轮播）
+    // 🔴 [2026-12-30 主人令「剔除这些曲子」] nobunaga（信长之野望 OVERTURE；YouTube 版权主张「06. Haou Kumikyoku -Warsaw Edition-」）已连同 .aud 删除
 
 
 
@@ -3766,7 +3766,7 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    xianbei_a: 0.676,  // -17.6 LUFS
+    // 🔴 [2026-12-30 主人令「剔除这些曲子」] xianbei_a（蒙古战舞(纯音乐)，原调音乐）已连同 .aud 删除（YouTube 版权主张）
 
 
 
@@ -4590,7 +4590,7 @@ export const BASE16_BGM_MAP: Record<Base16Culture, readonly string[]> = {
 
 
 
-        'JIANGNAN', 'BASHU', 'LINGNAN', 'HEXI', 'NORTH',
+        'JIANGNAN', 'BASHU', 'LINGNAN', 'NORTH',
 
 
 
@@ -4598,7 +4598,7 @@ export const BASE16_BGM_MAP: Record<Base16Culture, readonly string[]> = {
 
 
 
-        'JAPAN', 'KOREA', 'nobunaga', 'xianqin', 'liuhan',
+        'JAPAN', 'KOREA', 'xianqin', 'liuhan',
 
 
 
@@ -4718,7 +4718,7 @@ export const BASE16_BGM_MAP: Record<Base16Culture, readonly string[]> = {
 
 
 
-    ANDE: ['mohicans'],
+    ANDE: ['muisca_a'],
 
 
 
@@ -13714,7 +13714,6 @@ export class AudioManager {
 
 
 export const audioManager = AudioManager.getInstance();
-
 
 
 

@@ -16,6 +16,7 @@
 import { DE_TERRAIN_MANIFEST, DE_TERRAIN_BLEND, type DeTerrainManifestItem } from '../../data/battlefield/deTerrainData';
 import type { Scene13GroundTiles } from './Scene13EnvironmentGenerator';
 import { passValleyDirAngle, type PassValleyDir } from './Scene13Types';
+import type { GateShape } from '../../systems/passGate';
 import { CLOUD_DRIFT, CLOUD_SIZE, cloudSunMap } from './Scene13BattleLook';
 import { resolveTacticalSeasonalGroundUniforms, type CalendarSeason4, type TacticalSeasonalGroundUniforms } from '../../world/environment/seasonalGround';
 
@@ -2633,7 +2634,9 @@ export class Scene13GroundLayerGL {
     outerHalfI: number,
     outerHalfJ: number,
     rnd: () => number,
-    roadDir: PassValleyDir = 'e'
+    roadDir: PassValleyDir = 'e',
+    /** 关隘自带的山形：hill＝往山里走了几格，low＝两侧只有低岗 */
+    gate?: { hill: (gx: number, gy: number) => number; low: boolean }
   ): void {
     const N = this.N;
     const V = N + 1;
@@ -2644,6 +2647,7 @@ export class Scene13GroundLayerGL {
 
     // 保护范围：关隘城池本身及外围缓坡
     const inPassProtect = (gx: number, gy: number): boolean => {
+      if (gate) return gate.hill(gx, gy) <= 0;
       const ddx = gx - cx, ddy = gy - cy;
       const di = (ddx + ddy) - wallCenterI;
       const dj = (ddy - ddx) - wallCenterJ;
@@ -2654,7 +2658,7 @@ export class Scene13GroundLayerGL {
     const isWet = (gx: number, gy: number) =>
       gx >= 0 && gx < N && gy >= 0 && gy < N && (this.smoothWater[gy * N + gx] ?? 0) >= 0.16;
 
-    // 🔴 [2026-12-08 主人令「该改就改」] 关隘就卡在要道上：有战略陆路时山谷对准道路（passValleyAxisFromRoads），只有没有路的关隘才按 8 朝向随机；险要保持三层（2026-11-04 主人「你把险要改为二层了？我以前的险要是三层」）。
+    // 🔴 [2026-12-08 主人令「该改就改」] 要塞、漠北大营有战略陆路时山谷对准道路（passValleyAxisFromRoads），没有路才按 8 朝向随机；关隘的谷道和关城同向（见 passGate）；险要保持三层（2026-11-04 主人「你把险要改为二层了？我以前的险要是三层」）。
     // 1. 凹地顺谷主轴角 θ = passValleyDirAngle(roadDir) + 每图微幅自然偏角；
     //    在 (u, v) 旋转坐标系下，u 为顺谷轴（+u 为谷口微敞端、-u 为谷底收束端，确保 8 朝向正反各异），v 为横谷轴（两侧凸起山脉）；
     // 2. 两翼凸起严格恢复三层阶梯高台（Tier 1: 3 级基座 -> Tier 2: 5 级中层高台 -> Tier 3: 7 级顶层主峰），
@@ -2697,6 +2701,10 @@ export class Scene13GroundLayerGL {
           dMountain = v - footR;
           sideSign = 1;
         }
+        if (gate) {
+          dMountain = gate.hill(gx, gy);
+          sideSign = v < 0 ? -1 : 1;
+        }
 
         if (dMountain <= 0) {
           tileElev[gy * N + gx] = 0;
@@ -2717,6 +2725,7 @@ export class Scene13GroundLayerGL {
           if (dTier3 > 0) {
             h = dTier3 <= 0.9 ? 6 : 7;
           }
+          if (gate?.low) h = dMountain <= 2.5 ? 1 : 2;
 
           tileElev[gy * N + gx] = h;
         }
@@ -2742,7 +2751,7 @@ export class Scene13GroundLayerGL {
       { vOffMin: 11.0, vOffMax: 24.0, countPerSide: 9, ruMin: 6.5, ruMax: 13.0, rvMin: 4.5, rvMax: 8.5, boostMin: 2, boostMax: 5 },
       { vOffMin: 24.0, vOffMax: 46.0, countPerSide: 8, ruMin: 7.5, ruMax: 15.0, rvMin: 5.5, rvMax: 10.5, boostMin: 2, boostMax: 6 },
     ];
-    for (const side of [-1, 1]) {
+    if (!gate?.low) for (const side of [-1, 1]) {
       for (const band of depthBands) {
         for (let k = 0; k < band.countPerSide; k++) {
           const uBase = -52 + ((k + 0.5) / band.countPerSide) * 104 + (rnd() - 0.5) * 9.0;
@@ -3496,7 +3505,7 @@ export class Scene13GroundLayerGL {
   /**
    * 险要的台地：城墙几圈就几层，建筑和城墙都落在平台上，坡只在两圈之间；最外一圈往外是仰攻坡，再外是两翼夹峙的山谷。
    * @param tiers 由内到外，每层平台的外缘（离城心几格，等轴半距）和高度（级）
-   * 🔴 [2026-12-08 主人令「该改就改」] 关隘就卡在要道上：有战略陆路时山谷对准道路（passValleyAxisFromRoads），只有没有路的关隘才按 8 朝向随机
+   * 🔴 [2026-12-08 主人令「该改就改」] 要塞、漠北大营有战略陆路时山谷对准道路（passValleyAxisFromRoads），没有路才按 8 朝向随机；关隘的谷道和关城同向（见 passGate）
    */
   public flattenPassTerraces(
     screenX: number,
@@ -3543,6 +3552,28 @@ export class Scene13GroundLayerGL {
       (x, y) => Math.abs(-(x - cx) * sin + (y - cy) * cos) < halfCorridor ? 2.5 : null,
     );
 
+    this.updateCornerLight();
+    this.elevDirty = true;
+  }
+
+  /**
+   * 关隘：关城、谷道、两军阵地都是平地，山从谷底边上拔起，临水那一侧让给河海（见 passGate.gateShape）。
+   * @param halfV 谷底离谷道中线大约几格，两翼的山头从这里往外排
+   */
+  public flattenGateValley(shape: GateShape, seedStr: string, roadDir: PassValleyDir, low: boolean, halfV: number): void {
+    const prevElev = Float32Array.from(this.cornerElev), c = this.N / 2;
+    this.applySeedNoiseOffset(seedStr);
+    let seed = 2166136261;
+    for (let i = 0; i < seedStr.length; i++) seed = Math.imul(seed ^ seedStr.charCodeAt(i), 16777619);
+    const rnd = () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return (seed >>> 0) / 4294967296;
+    };
+    this.cornerElev.fill(0);
+    this.data?.elev?.fill?.(0);
+    const hill = (gx: number, gy: number): number => shape.hill(gx - c, gy - c);
+    this.generatePassGorgeTerrain(c, c, 0, 0, halfV, halfV, rnd, roadDir, { hill, low });
+    this.mergeRealGeoOutsideSettlement(prevElev, hill, 5.5, low ? () => 3 : undefined);
     this.updateCornerLight();
     this.elevDirty = true;
   }

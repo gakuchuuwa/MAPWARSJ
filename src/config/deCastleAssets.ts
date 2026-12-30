@@ -58,6 +58,7 @@ export const FACTION_CASTLE: Readonly<Record<string, string>> = {
     boluo: 'BENG_CASTLE_AGE3',             // 波罗帝国
     sumo: 'BENG_CASTLE_AGE3',              // 苏摩国（耽摩栗底，恒河三角洲）
     luosi: 'EAST_CASTLE_AGE3',             // 罗斯（东欧风格集，DE 里罗斯就是这套）
+    jifu_luosi: 'EAST_CASTLE_AGE3',    // 基辅罗斯
     // ── 波斯三代：阿契美尼德有自己那张，安息/萨珊分用另两张 ──
     ailan: 'PERSIAN_CASTLE_AGE3',          // 埃兰（波斯前身，两河东南）
     aqimeinide: 'PERSIAN_CASTLE_ACHAEMENIDS_AGE3',
@@ -71,12 +72,19 @@ export const FACTION_CASTLE: Readonly<Record<string, string>> = {
     // ── 高加索 / 东欧 ──
     wulaertu: 'ARME_CASTLE_AGE3',          // 亚美尼亚（乌拉尔图）
     gelujiya: 'GEOR_CASTLE_AGE3',          // 格鲁吉亚
+    kartli_kakheti: 'GEOR_CASTLE_AGE3', // 卡特利卡赫季
     baojialiya: 'BULG_CASTLE_AGE3',        // 保加利亚
     walajiyia: 'POENARI_CASTLE',           // 瓦拉几亚（波耶纳里山堡·穿刺公弗拉德三世）
     mazhaer: 'MAGY_CASTLE_AGE3',           // 匈牙利（马扎尔）
+    mazhaer_buluo: 'MAGY_CASTLE_AGE3', // 马扎尔
+    dong_xiongyali: 'MAGY_CASTLE_AGE3', // 东匈牙利王国
     litaowan: 'LITH_CASTLE_AGE3',          // 立陶宛
+    litaowan_buzu: 'LITH_CASTLE_AGE3', // 立陶宛部族
     bolan: 'POLE_CASTLE_AGE3',             // 波兰
+    bolan_gongguo: 'POLE_CASTLE_AGE3', // 波兰公国
+    bolan_litaowan: 'POLE_CASTLE_AGE3', // 波兰立陶宛
     boximiya: 'BOHE_CASTLE_AGE3',          // 波西米亚
+    boximiya_banglian: 'BOHE_CASTLE_AGE3', // 波西米亚邦联
     jinzhang: 'CUMA_CASTLE_AGE3',          // 金帐汗国（萨莱·库曼）
     xiongren: 'HUNS_CASTLE_AGE3',          // 匈人
     xiongnu: 'HUNS_CASTLE_AGE3',           // 匈奴
@@ -84,17 +92,33 @@ export const FACTION_CASTLE: Readonly<Record<string, string>> = {
     donggete: 'GOTH_CASTLE_AGE3',          // 东哥特
     xigete: 'GOTH_CASTLE_AGE3',            // 西哥特
     danmai: 'VIKI_CASTLE_AGE3',            // 丹麦
+    danren: 'VIKI_CASTLE_AGE3',        // 丹人
+    danmai_nuowei: 'VIKI_CASTLE_AGE3', // 丹麦挪威
     ruidian_si: 'VIKI_CASTLE_AGE3',        // 瑞典
+    ruidian_diguo: 'VIKI_CASTLE_AGE3', // 瑞典帝国
     falanji: 'FRAN_CASTLE_AGE3',           // 法兰克
     gaolu: 'FRAN_CASTLE_AGE3',             // 法兰西（高卢）
+    bobang: 'FRAN_CASTLE_AGE3',        // 波旁
     bogendigongguo: 'BURG_CASTLE_AGE3',    // 勃艮第公国（蒙特罗要塞·无畏的约翰）
     xixiliwangguo: 'SICI_CASTLE_AGE3',     // 西西里王国
     kasidiliya: 'SPAN_CASTLE_AGE3',        // 卡斯蒂利亚
+    kasidiliya_boguo: 'SPAN_CASTLE_AGE3', // 卡斯蒂利亚伯国
     xibanya: 'SPAN_CASTLE_AGE3',           // 西班牙
     putaoya: 'PORT_CASTLE_AGE3',           // 葡萄牙
+    putaoya_diguo: 'PORT_CASTLE_AGE3', // 葡萄牙帝国
+    xishu_meizhou: 'SPAN_CASTLE_AGE3', // 西属美洲
+    xishu_dongyin: 'SPAN_CASTLE_AGE3', // 西属东印度
+    fashu_meizhou: 'FRAN_CASTLE_AGE3', // 法属美洲
+    faguo_dongyin: 'FRAN_CASTLE_AGE3', // 法国东印度公司
     // ── 非洲 ──
     ethiopia: 'ETHI_CASTLE_AGE3',          // 埃塞俄比亚
     jienei: 'AFRI_CASTLE_AGE3',            // 杰内/马里帝国（非洲城堡=阿伊特本哈杜）
+    kaabu: 'AFRI_CASTLE_AGE3',             // 卡布（与马里同用非洲城堡）
+    kano: 'AFRI_CASTLE_AGE3',   // 卡诺王国（非洲城堡）
+    zazzau: 'AFRI_CASTLE_AGE3',   // 扎扎乌（非洲城堡）
+    bornu: 'AFRI_CASTLE_AGE3',   // 博尔努（非洲城堡）
+    ayier: 'AFRI_CASTLE_AGE3',   // 阿伊尔（非洲城堡）
+    banbala: 'AFRI_CASTLE_AGE3',   // 班巴拉（非洲城堡）
     mulabite: 'BERB_CASTLE_AGE3',          // 穆拉比特（柏柏尔）
     wuzhou_d: 'CHIN_CASTLE_AGE3',          // 武周（神都洛阳·汉唐华夏都城）
     // ── 三国：DE 罗马复兴带了蜀/吴/魏三张 ──
@@ -114,10 +138,12 @@ export const FACTION_CASTLE: Readonly<Record<string, string>> = {
     liao_d: 'KHIT_CASTLE_AGE3',
     xingliao: 'KHIT_CASTLE_AGE3',
     menggu_d: 'MONG_CASTLE_AGE3',
+    menggu_wushi: 'MONG_CASTLE_AGE3',  // 蒙兀室韦
     yuan_d: 'MONG_CASTLE_AGE3',
     // ── 东南亚 / 南亚 ──
     dayue: 'VIET_CASTLE_AGE3',             // 大越
     champa: 'SEAS_CASTLE_AGE3',            // 占婆（美山关隘·制蓬峨）
+    linyi: 'SEAS_CASTLE_AGE3',         // 林邑
     pagan: 'BURM_CASTLE_AGE3',             // 缅国（蒲甘）
     hantawadi: 'BURM_CASTLE_AGE3',         // 汉达瓦底
     malacca: 'MALA_CASTLE_AGE3',           // 满剌加
@@ -128,6 +154,7 @@ export const FACTION_CASTLE: Readonly<Record<string, string>> = {
     huluo: 'GURJ_CASTLE_AGE3',             // 古尔
     // ── 青藏 ──
     tubo: 'TIBET_CASTLE_AGE3',             // 吐蕃
+    yarlung: 'TIBET_CASTLE_AGE3',      // 雅砻
     xiangxiong: 'TIBET_CASTLE_AGE3',       // 象雄
     ladakh: 'TIBET_CASTLE_AGE3',           // 拉达克
     supi: 'TIBET_CASTLE_AGE3',             // 苏毗
@@ -158,6 +185,7 @@ export const FACTION_CASTLE: Readonly<Record<string, string>> = {
     // ── 美洲 ──
     inca: 'INCA_CASTLE_AGE3',
     maya: 'MAYA_CASTLE_AGE3',
+    tikal: 'MAYA_CASTLE_AGE3',         // 蒂卡尔
     muisca: 'MUIS_CASTLE_AGE3',
     mapuche: 'MAPU_CASTLE_AGE3',
     tupi: 'TUPI_CASTLE_AGE3',

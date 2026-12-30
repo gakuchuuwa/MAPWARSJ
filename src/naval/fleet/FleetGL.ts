@@ -57,6 +57,8 @@ export class FleetGL {
     private readonly pr: Record<'ship' | 'shade' | 'wave' | 'sea' | 'fade' | 'stamp' | 'puff' | 'dart', Prog>;
     private readonly noise: WebGLTexture;
     private readonly shore: WebGLTexture;
+    /** 火苗图，没载好之前是透明的一格 */
+    private readonly flames: WebGLTexture;
     private readonly shadow: { fb: WebGLFramebuffer; tex: WebGLTexture };
     private wave: Target | null = null;
     private foam: [Target, Target];
@@ -87,6 +89,9 @@ export class FleetGL {
         for (let j = 0; j < sh; j++) for (let i = 0; i < sw; i++) depth[j * sw + i] = Math.max(0, Math.min(255, (init.height(wx + (i + .5) / sw * ww, wy + (j + .5) / sh * wh) + 6) / 8 * 255));
         gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
         this.shore = this.texture(gl.R8, sw, sh, gl.RED, gl.UNSIGNED_BYTE, depth, gl.LINEAR, gl.CLAMP_TO_EDGE);
+        this.flames = this.texture(gl.RGBA8, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4), gl.LINEAR_MIPMAP_LINEAR, gl.CLAMP_TO_EDGE);
+        gl.generateMipmap(gl.TEXTURE_2D);
+        void this.loadFlames().catch((e) => console.warn('海战火苗图没载上', e));
         const st = this.texture(gl.DEPTH_COMPONENT24, SHADOW, SHADOW, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null, gl.LINEAR, gl.CLAMP_TO_EDGE);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL);
@@ -106,6 +111,21 @@ export class FleetGL {
         this.timer = { ext: gl.getExtension('EXT_disjoint_timer_query_webgl2'), busy: null, on: false };
         const e = gl.getError();
         if (e) throw new Error(`海战画面初始化出错 ${e}`);
+    }
+
+    /** 全游戏共用的火苗图（与陆战、战略攻城火同一套，tools/fire/bake-flames.mjs 烤）：三种样子各 48 帧，横条太长，拼成 12×12 格 */
+    private async loadFlames(): Promise<void> {
+        const strips = await Promise.all([0, 1, 2].map(async (i) => { const im = new Image(); im.src = `/SUCAI_FX/FLAME/LARGE/dir0${i}/fly_0.png`; await im.decode(); return im; }));
+        const gl = this.gl, w = strips[0].naturalWidth / 48, h = strips[0].naturalHeight, cv = document.createElement('canvas');
+        if (gl.isContextLost()) return;
+        cv.width = w * 12; cv.height = h * 12;
+        const g = cv.getContext('2d')!;
+        strips.forEach((im, k) => { for (let r = 0; r < 4; r++) g.drawImage(im, r * 12 * w, 0, 12 * w, h, 0, (k * 4 + r) * h, 12 * w, h); });
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.flames);
+        gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, cv);
+        gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+        gl.generateMipmap(gl.TEXTURE_2D);
     }
 
     /** 加一种模型，返回编号；cap＝同时最多几个，shade＝投不投影子 */
@@ -187,7 +207,7 @@ export class FleetGL {
             for (let i = 0; i < n; i++) { const p = list[i]; d.set([p.x, p.y, p.z, p.r, p.rgb[0], p.rgb[1], p.rgb[2], p.a, p.seed, p.flame ? 1 : p.glow ? 2 : 0, p.h ?? 0, p.flame ? p.lean ?? 0 : p.churn ?? .25], i * PUFF); }
             gl.bindBuffer(gl.ARRAY_BUFFER, this.puffs.buf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, d, 0, n * PUFF);
             const pp = this.use('puff', cam, t);
-            this.look(pp, W, H);
+            this.look(pp, W, H); this.bind(1, this.flames, pp.u.uFlame);
             gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
             gl.bindVertexArray(this.puffs.vao); gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, n);
             gl.depthMask(true); gl.disable(gl.BLEND);

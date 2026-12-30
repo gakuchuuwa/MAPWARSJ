@@ -93,6 +93,7 @@ export const IsPostBattleResting = new Condition('IsPostBattleResting', (ctx) =>
  * 用于让「排队攻城干等」的军团在老家有事时立刻退出排队，回援/收复不受距离限制。
  */
 function homeNeedsHelp(ctx: BTContext): boolean {
+    if (ctx.army.expeditionCityId) return false;
     return armyHomeNeedsHelp(ctx.army, ctx.cityManager, (id) => ctx.legionManager.isCityBeingSieged(id));
 }
 
@@ -589,6 +590,7 @@ export const HasTarget = new Condition('HasTarget', (ctx) => {
     if (
         !ctx.army.isScriptArmy &&
         !ctx.army.scriptMarchExempt &&
+        !ctx.army.expeditionCityId &&
         shouldGeneralWaitInCityForFirstBattle(ctx.army.generalId, getArmyOriginCityId(ctx.army))
     ) {
         clearStrategicTarget(ctx);
@@ -622,7 +624,7 @@ export const HasTarget = new Condition('HasTarget', (ctx) => {
         return false;
     }
 
-    {
+    if (!ctx.army.expeditionCityId) {
         const originCityId = getArmyOriginCityId(ctx.army) ?? '';
         const recaptureId = resolveRecaptureTarget(homeOwnerFactionOf(ctx.army, ctx.cityManager), originCityId, ctx.cityManager);
 
@@ -793,6 +795,7 @@ export const FindTarget = new Action('FindTarget', (ctx) => {
     if (
         !ctx.army.isScriptArmy &&
         !ctx.army.scriptMarchExempt &&
+        !ctx.army.expeditionCityId &&
         shouldGeneralWaitInCityForFirstBattle(ctx.army.generalId, getArmyOriginCityId(ctx.army))
     ) {
         return BTStatus.FAILURE;
@@ -803,7 +806,7 @@ export const FindTarget = new Action('FindTarget', (ctx) => {
     if (
         !ctx.army.isScriptArmy &&
         !ctx.army.scriptMarchExempt &&
-        ((!pastAgeKeepFighting && ctx.army.getTroops() < GameConfig.LEGION.DISBAND_TROOP_THRESHOLD) || !ctx.army.generalId || !isGeneralOnStage(ctx.army.generalId))
+        ((!pastAgeKeepFighting && !ctx.army.expeditionCityId && ctx.army.getTroops() < GameConfig.LEGION.DISBAND_TROOP_THRESHOLD) || !ctx.army.generalId || !isGeneralOnStage(ctx.army.generalId))
     ) {
         ctx.army.weakCheckAfterBattle = true;
         return BTStatus.FAILURE;
@@ -823,7 +826,11 @@ export const FindTarget = new Action('FindTarget', (ctx) => {
         return BTStatus.FAILURE;
     }
 
-    {
+    // 远征的目标城；刚打下、等着换下一个文化的那一刻先歇着
+    const questCity = ctx.army.expeditionCityId ? ctx.cityManager.getCity(ctx.army.expeditionCityId) : undefined;
+    if (questCity && questCity.factionId === myFaction) return BTStatus.FAILURE;
+
+    if (!ctx.army.expeditionCityId) {
         const recaptureId = resolveRecaptureTarget(homeOwnerFactionOf(ctx.army, ctx.cityManager), originCityId, ctx.cityManager);
         if (recaptureId && recaptureId !== lastDrawCityId && !excludeTargetIds.has(recaptureId)) {
             const recaptureCity = ctx.cityManager.getCity(recaptureId);
@@ -869,7 +876,7 @@ export const FindTarget = new Action('FindTarget', (ctx) => {
         // 🔴 [2026-10-30 主人令「打赢接着打」] 无城目标时起的追击，把对方老家挂起为城目标：
         //    追击路线本就通往对方所在那一带，观众看到的是「去打 A 城」；
         //    旧代码只记追击不记城，野战一赢就失忆、重新选城，改打别处。
-        const huntHome = resolveHuntHomeCity(ctx, nearbyEnemy, excludeTargetIds, lastDrawCityId);
+        const huntHome = questCity ?? resolveHuntHomeCity(ctx, nearbyEnemy, excludeTargetIds, lastDrawCityId);
         if (huntHome) {
             setStrategicTarget(ctx, huntHome.id, { lat: huntHome.latitude, lng: huntHome.longitude });
         }
@@ -884,6 +891,14 @@ export const FindTarget = new Action('FindTarget', (ctx) => {
             `[AI] ${ctx.army.name} 追击附近敌军【${nearbyEnemy.name}】` +
                 `（约 ${distKm.toFixed(0)} km，优先于攻城）`
         );
+        return BTStatus.SUCCESS;
+    }
+
+    // 远征军直奔目标城，沿路遇到的敌城由行军时先打（moveLegionToCity）。刚打不动的那座照样先避一避，改打近处的
+    if (questCity && questCity.id !== lastDrawCityId && !excludeTargetIds.has(questCity.id)) {
+        setStrategicTarget(ctx, questCity.id, { lat: questCity.latitude, lng: questCity.longitude });
+        ctx.army.stopMovement?.();
+        btLog(ctx, `expedition:${questCity.id}`, `[AI] ${ctx.army.name} 远征【${questCity.name}】`);
         return BTStatus.SUCCESS;
     }
 
@@ -1132,7 +1147,7 @@ export const IsWeakLegion = new Condition('IsWeakLegion', (ctx) => {
     const army = ctx.army;
     // 🔴 [2026-11-27 定稿 R3.4] 编年史宿主：残兵逻辑硬豁免（只认 chronicleKeep）。
     //    不与 playerHostPowerMult 联立——等玩家会合／玩家暂离时 mult 为空，联立会漏豁免误解散。
-    if (army.chronicleKeep) {
+    if (army.chronicleKeep || army.expeditionCityId) {
         return false;
     }
     if (
@@ -1256,6 +1271,7 @@ export const DisbandIntoHome = new Action('DisbandIntoHome', (ctx) => {
 
 /** 本城是否正在被攻城（严格：真打起来的攻城战；敌军在途/迫近不算） */
 export const IsHomeUnderAttack = new Condition('IsHomeUnderAttack', (ctx) => {
+    if (ctx.army.expeditionCityId) return false;   // 远征军打完就走，不回头守
     const homeId = getArmyOriginCityId(ctx.army);
     return !!homeId && ctx.legionManager.isCityBeingSieged(homeId);
 });

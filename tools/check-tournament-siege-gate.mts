@@ -1,5 +1,5 @@
 /**
- * 晋级赛攻城目标自检（靠近城门城墙的变器械、先打门、进城拆建筑、有兵先打兵、落石只伤弹着点）：直接调用 Scene13WarLayer 的真实方法，墙圈用真实排布，不跑游戏。
+ * 晋级赛攻城目标自检（靠近城门城墙的变器械、先打门、进城拆建筑、有兵先打兵、砸墙挨箭会去追弓手、落石只伤弹着点）：直接调用 Scene13WarLayer 的真实方法，墙圈用真实排布，不跑游戏。
  * 末尾另查六计（一万保底、同时集满先后随机）与卡死收场。
  * 用法：npx tsx --import ./tools/sim-preload.mjs tools/check-tournament-siege-gate.mts
  */
@@ -8,7 +8,7 @@ import { TournamentFinale } from '../src/ui/scene13/Scene13Finale';
 import { buildFortifiedRectRingOnGrid, buildCornerGateRectRingOnGrid, PASS_SQUARE_RINGS } from '../src/systems/cityWallShared';
 import { Scene13WallIndex } from '../src/ui/scene13/Scene13WallIndex';
 import { MIN_RANGE_TYPES, SUICIDE_TYPES, SUICIDE_BLD_MULT } from '../src/ui/scene13/Scene13ProjectilesAndFx';
-import { TOURNAMENT_SIEGE_CONVERT_R, TOURNAMENT_BLAST_GAP_SEC, DE_RULER_K, HKEY, CELL_R } from '../src/ui/scene13/Scene13CombatMath';
+import { TOURNAMENT_SIEGE_CONVERT_R, TOURNAMENT_BLAST_GAP_SEC, DE_RULER_K, DE_TILE_PX, HKEY, CELL_R } from '../src/ui/scene13/Scene13CombatMath';
 
 // 浏览器空壳：只为能载入战斗层模块
 const node = (): any => ({ style: {}, dataset: {}, classList: { add() {}, remove() {}, toggle() {} }, getContext: () => null, appendChild() {}, append() {}, addEventListener() {}, removeEventListener() {}, setAttribute() {}, querySelector: () => null, querySelectorAll: () => [] });
@@ -55,7 +55,7 @@ const KIT = ['battering_ram', 'mangonel', 'trebuchet', 'bombard_cannon', 'scorpi
 function layer(): any {
     const L = Object.create(Scene13WarLayer.prototype);
     Object.assign(L, {
-        finale: new TournamentFinale(), tournament: {}, siegeBlasts: [0, 1].map(() => ({ gid: null, used: [], nextSec: 0 })), siegeCrewPop: new WeakMap(), wallBreachRatios: new WeakMap(), pendingWallFalls: [], battleType: 'field', worldCX: CX, worldCY: CY, battleSec: 1, men: [], wallGates: buildWalls(), wallIndex: new Scene13WallIndex(),
+        finale: new TournamentFinale(), campWalls: [], campRings: [], tournament: {}, siegeBlasts: [0, 1].map(() => ({ gid: null, used: [], nextSec: 0 })), siegeCrewPop: new WeakMap(), wallBreachRatios: new WeakMap(), pendingWallFalls: [], battleType: 'field', worldCX: CX, worldCY: CY, battleSec: 1, men: [], wallGates: buildWalls(), wallIndex: new Scene13WallIndex(),
         defBuildings: [], tourIntrudersSec: -1, tourIntruders: [[], []], tourOpenFoeSec: -1, tourOpenFoe: new Map(), spawns: [], siegeTeamOf: new WeakMap(), sideGeneralId: [null, null], sideCulture: ['CENTRAL', 'CENTRAL'], rosterVer: 0, manSeq: 1,
         tournamentBreach: [[false, false, false], [false, false, false]], tournamentBreachSec: -1, laneTargets: new Map(), sideVec: [{ x: 0, y: 1 }, { x: 0, y: 1 }], gr: new Map(), gm: new Map(), grNot: [new Map(), new Map()],
         siegeKitFor: () => KIT, sideLegionName: () => '', ensureType() {}, radiusOf: () => 14, leashHome: () => null, fwdOf: () => ({ x: 1, y: 0 }), sideOf: () => ({ x: 0, y: 1 }), releaseReservedTarget() {},
@@ -271,7 +271,7 @@ for (const [city, row] of Object.entries(CITY_TYPE_GATE_FLOOR_SEC)) for (const m
     };
     const g = part(wood ? -0.5 : 0, true), w = part(wood ? 1.5 : 2.5, false);
     Object.assign(L, { tournament: null, battleType: 'siege', defenderCityType: city, siegeWithWalls: true,
-        wallGates: wood ? [g, part(0.5, true), w, part(-1.5, false)] : [g, w, part(-2.5, false)],
+        campWalls: [], campRings: [], wallGates: wood ? [g, part(0.5, true), w, part(-1.5, false)] : [g, w, part(-2.5, false)],
         playBattleSound() {}, spawnFx() {}, elevationLiftAt: () => 0, userInteractingTimer: 1 });
     L.ensureGateInfo();
     const hp = { wood: 810, stone: 4125, fortified: 6000 }[material];
@@ -434,6 +434,49 @@ for (const f of [0, 1] as const) for (const key of ['militia', 'archer']) {
         assert.equal(L.search(m, 450), want, `离房子 ${d}、${seek ? '要去打人' : '没人可打'}，选错了目标`);
     }
 }
+// ⑥″ 近战兵砸着墙挨了箭：射他的人在视野外也去追，走得到才追；隔在墙后的不追，没盯着他射的不算。两种攻城场面都走真实的逐兵推进
+for (const mode of ['tournament', 'siege'] as const) {
+    const wall = (L: any) => (L.wallGates as Wall[]).filter((b) => b.f === 1 && b.ring === 2 && b.key === 'STONE_WALL' && (b as any).section
+        && Math.abs(b.x - (b as any).section.gate.x) > 200 && b.x < CX + 38 * TW && b.y < CY - 200)[0];
+    const scene = (dist: number, aim = true, hold = false) => {
+        const L = layer(), c = { x: CX + 38 * TW, y: CY - TH / 2 };
+        const deep = (x: number, y: number) => { const [a, b] = L.tileAB(x, y), [ca, cb] = L.tileAB(c.x, c.y); return Math.max(Math.abs(a - ca), Math.abs(b - cb)); };
+        Object.assign(L, {
+            heroMan: null, heroClickOrder: null, playerCmd: hold ? 'hold' : 'auto', playerCtlLanes: new Set(hold ? [-1] : []), holdLanes: new Set(), remnantLanes: new Set(), foeIdxNot: [[], []], foeIdxLane: new Map(), foeIdxMen: null,
+            foeIdxLen: -1, foeIdxVer: -1, gs: new Map(), bank: {}, sideBonus: [1, 1], sixPlots: [], landWx: { gun: 1, range: 1, bow: 1 }, techStats: [new Map(), new Map()], flow: { toCenter: null, toGate: null }, playerSixPanicMaxTimer: 0, slashes: [], sparks: [], gateHitSfxAt: -99,
+            unitHasShield: () => false, unitHasPanic: () => false, unitHasFrenzy: () => false, elevationLevelAt: () => 0, uphillSpeedK: () => 1, wadeDir: (_: any, x: number, y: number) => [x, y], fieldBound: (x: number, y: number) => [x, y],
+            frenzyDmgMul: () => 1, frenzyAtkSpdMul: () => 1, attritionMul: () => 1, chargeMul: () => 1, waterDmgMul: () => 1, shieldTakenMul: () => 1, panicTakenMul: () => 1, passWallTaken: () => 1, playBattleSound() {}, terrainSpeedAt: () => 1, speedFieldAt: () => 1,
+            statsFor: (k: string) => (WALL_GATE_STATS[k] ?? { hp: 100, atk: 10, reload: 2, dmgType: k === 'archer' ? 'pierce' : 'melee', meleeArmor: 0, pierceArmor: 0, rng: k === 'archer' ? 7 * DE_TILE_PX : 0, spd: 75, sight: k === 'archer' ? 480 : 215 }),
+        });
+        if (mode === 'siege') Object.assign(L, { tournament: null, battleType: 'siege', deCity: {}, deCityCenter: c, siegeWithWalls: true, relay: null, outsideWave1Alive: false, insideRing: (x: number, y: number) => deep(x, y) < 20 });
+        L.ensureGateInfo();
+        const w = wall(L), out = (d: number) => ({ x: w.x - d * 0.894, y: w.y - d * 0.447 });
+        const rider: any = { ...man(0, 0, -1), ...out(70), key: 'knight', hp: 100, st: 1, foe: w, next: 0, stuckT: 0, fadeT: 0, ph: 0, claims: 0, atkers: 0, atkNext: 0, noFoeSec: 0, aimT: 0, slotY: 0, dir: 0, dep: 0, pop: 1, jx: 1, jy: 0 };
+        const bow: any = { ...rider, ...out(dist), f: 1, key: 'archer', foe: aim ? rider : null };
+        L.men = [rider, bow];
+        return { L, w, rider, bow };
+    };
+    const play = ({ L, rider, bow }: any, sec: number, until: () => boolean) => {
+        const log: any[] = [];
+        for (let t = 0; t < sec && !until(); t += 1 / 30) {
+            L.battleSec += 1 / 30; rider.hurtBy = bow; rider.hurtAt = L.battleSec;
+            const cell = HKEY((bow.x / CELL_R) | 0, (bow.y / CELL_R) | 0);
+            L.grNot[0].clear(); L.grNot[0].set(cell, [bow]);
+            L.stepMan(rider, 1 / 30, false, new Map(), new Map(), () => [rider.x, rider.y]);
+            log.push(rider.foe);
+        }
+        return log;
+    };
+    const far = scene(440), log = play(far, 12, () => far.bow.hp < 100);
+    assert.equal(log[0], far.bow, `${mode} 砸墙的骑兵挨了视野外的箭不还手`);
+    assert.ok(log.every((x) => x === far.bow), `${mode} 追到半路又掉头：${log.findIndex((x) => x !== far.bow)}`);
+    assert.ok(far.bow.hp < 100, `${mode} 没追上砍到弓手`);
+    for (const [why, s] of [['隔在墙后', scene(-300)], ['射的不是他', scene(440, false)], ['射程外太远', scene(900)], ['玩家令待命', scene(440, true, true)]] as const) {
+        const seen = play(s, 2, () => false);
+        assert.ok(seen.every((x: any) => x !== s.bow), `${mode} ${why}，却放下墙去追`);
+        assert.ok(seen.some((x: any) => x?.key === 'STONE_WALL' || x?.key === 'STONE_GATE'), `${mode} ${why}，墙也不砸了`);
+    }
+}
 // ⑦ 远程器械在建筑旁边：盲区外还有别的建筑就打别的，没有就退开打这座
 for (const key of Object.keys(MIN_RANGE_TYPES).filter((k) => RANGE[k])) {
     const L = layer(); L.defBuildings = town();
@@ -522,7 +565,7 @@ for (const key of Object.keys(MIN_RANGE_TYPES).filter((k) => RANGE[k])) {
         for (let i = 0; i < 400; i++) { L.skillGauge = [100, 100]; L.skillCastCooldown = 0; L.skillCastWallUntil = 0; L.tickScene13Skills(0.01, false); }
         return n;
     };
-    const n = first({ fallen: [[], []], standing: [new Set(), new Set()], reserves: [[], []] });
+    const n = first({ fallen: [[], []], standing: [new Set(['甲']), new Set(['戊'])], reserves: [[], []] });
     assert.equal(n[0] + n[1], 400); assert.ok(Math.abs(n[0] - 200) < 60, `同时集满先后不均：${n}`);
     assert.deepEqual(first(null), [400, 0]);
 }
@@ -624,7 +667,7 @@ for (const key of Object.keys(MIN_RANGE_TYPES).filter((k) => RANGE[k])) {
     const out = () => L.tournament.waveOut[0], lead = () => L.sideGeneralId[0], tick = () => { L.batchCd = 0; L.spawnTick(0.1); L.tickTournamentCommand(); };
     const fell = (gid: string) => { for (const m of L.men) if (m.leads === gid) m.hp = 0; };
     const crowd = squad('', 480, { leads: undefined });
-    L.men = [...crowd, ...squad('甲', 100)];
+    L.men = [...crowd, ...squad('甲', 100), ...squad('戊', 1, { f: 1 })];
     tick(); assert.deepEqual([out(), lead()], [1, '甲'], '没减半也没到点就出兵');
     for (const m of L.men.slice(0, 400)) m.hp = 0;
     tick(); assert.deepEqual([out(), lead()], [2, '甲'], '减半没照常出兵，或旧将主将队还在就换将');
@@ -654,5 +697,5 @@ for (const key of Object.keys(MIN_RANGE_TYPES).filter((k) => RANGE[k])) {
     assert.equal(L.sideGeneralId[1], '戊');
     assert.deepEqual(shown, ['乙50', '丙50', '丁50'], '每批出阵没把主将队交给镜头，或交重了');
 }
-console.log('全部合格：主将队死光才换将、上一将败阵下一将马上上场、武将皆败不放计、观众兵随到随上、一百队照收、圈号、按离门墙远近变、自爆兵不连着变、破门镜头只拉中圈第一次、先打前方城门、远程器械退出盲区、进城拆建筑、有兵先打兵、落石只伤弹着点、六计一万保底、混战计乱满十秒、同时集满先后随机、卡死能收场');
+console.log('全部合格：主将队死光才换将、上一将败阵下一将马上上场、武将皆败不放计、观众兵随到随上、一百队照收、圈号、按离门墙远近变、自爆兵不连着变、破门镜头只拉中圈第一次、先打前方城门、远程器械退出盲区、进城拆建筑、有兵先打兵、砸墙挨箭会去追弓手、落石只伤弹着点、六计一万保底、混战计乱满十秒、同时集满先后随机、卡死能收场');
 process.exit(0);

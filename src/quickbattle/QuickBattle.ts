@@ -25,7 +25,6 @@ import {
 } from '../data/FactionGenerals';
 import { getAllBattlefieldCharacters } from '../data/BattlefieldCharacters';
 import { getGeneralProfile } from '../data/general-skills/profiles';
-import { isFemaleGeneral } from '../data/GeneralFemale';
 import {
     getCityEliteLegionName,
     getGeneralEliteConfig,
@@ -1566,10 +1565,9 @@ class QuickBattle {
                 try { raw = localStorage.getItem(TOURNAMENT_KEY); } catch { /* 禁用本机存储时仍可在当前页比赛 */ }
             }
             try {
-                const isFamous = (id: string) => getGeneralProfile(id)?.tier === 'famous';
                 const life = (id: string) => [getGeneralBirthYear(id)!, getGeneralDeathYear(id)!] as const;
-                this.tournament = raw ? Tournament.restore(raw, candidates, isFamous, isFemaleGeneral, life)
-                    : Tournament.draw(candidates, isFamous, isFemaleGeneral, life, getGeneralEra);
+                this.tournament = raw ? Tournament.restore(raw, candidates, life)
+                    : Tournament.draw(candidates, life, getGeneralEra);
                 if (!this.tournament) throw new Error('本机签表与当前名单不符，原记录已保留。请重新抽签。');
                 this.saveTournament();
                 // 旧抽法（不分名将）的签表不再续用

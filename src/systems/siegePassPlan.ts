@@ -4,14 +4,14 @@ import { siegeCultureLook } from './siegeMediumPlans';
 import { planBuildingFootprint } from './siegePlanKit';
 
 /**
- * 攻城战的险要：格位用晋级赛三圈要塞那一套（内圈加固墙、中圈石墙、外圈木栅），这里按文化和年份换建筑。
+ * 攻城战的要塞（关隘是长方形关城，见 siegeGatePlan）：格位用晋级赛三圈要塞那一套（内圈加固墙、中圈石墙、外圈木栅），这里按文化和年份换建筑。
  * 漠北不筑城，不走这里。
  */
 interface Slot { b: string; age: string; ci: number; cj: number; decorOnly?: boolean }
 
 /** 筑城而住毡帐的边镇：高阙塞、怀朔镇一带的鲜卑军户，顿河边的萨尔克尔 */
-const YURT_GARRISON = new Set(['XIANBEI', 'CUMAN']);
-const YURTS = ['YURT_E', 'YURT_F', 'YURT_G', 'YURT_I', 'YURT_J', 'YURT_K'];
+export const YURT_GARRISON = new Set(['XIANBEI', 'CUMAN']);
+export const YURTS = ['YURT_E', 'YURT_F', 'YURT_G', 'YURT_I', 'YURT_J', 'YURT_K'];
 
 export function siegePassBuildings(style: string, year: number | null, rnd: () => number, castle: string,
     inner: ReadonlyArray<readonly [string, string]>, outer: readonly Slot[]): { main: Array<[string, string]>; aux: Slot[] } {

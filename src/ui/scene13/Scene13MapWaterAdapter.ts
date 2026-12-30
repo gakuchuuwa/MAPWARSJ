@@ -3,6 +3,7 @@ import { nearestStrategicRiver } from '../../map/StrategicRiverProximity';
 import { LandSeaSystem } from '../../world/land-sea/LandSeaSystem';
 import { deTerrainIsForest, deTerrainTrees } from './Scene13DeTrees';
 import { TAC_TILE_W } from './Scene13GroundLayerGL';
+import type { GateShape } from '../../systems/passGate';
 
 /**
  * 🔴 [2026-10-13 主人令「把这条河换到城市旁边」] 通用模板图（如 vienna_danube、各种 theme 图）的水在图角（距城心约 39 格 = 2500px，
@@ -169,6 +170,34 @@ export function relocateTemplateWater(
         return !oldWet[idx] && !newWet[idx];
     });
     console.info(`[Scene13WarLayer] 🏞 ${kind === 'sea' ? '海岸' : kind === 'river' ? '河' : '湖'}已从模板东北角移到城边（${how}）`);
+    return { ...mapData, terrain, passable: passable ?? mapData.passable, speed: speed ?? mapData.speed, objects };
+}
+
+/** 关隘：底图原来的水和沙岸全部抹平，只在临水那一侧照关隘的岸线重画（见 passGate.gateShape），山谷里不留零散水塘 */
+export function gateMapWater(mapData: any, shape: GateShape): any {
+    if (!mapData?.terrain) return mapData;
+    const w = mapData.width, h = mapData.height, terrain: number[] = Array.from(mapData.terrain as ArrayLike<number>);
+    const kindOf = (t: number): 'water' | 'shore' | 'land' => {
+        const m: any = DE_TERRAIN_MANIFEST[t];
+        if (t === 1 || t === 15 || t === 22 || t === 23 || (m && ((m.is_water && (m.is_water & 7)) || m.overlay_mask_name === 'water.png'))) return 'water';
+        return t === 2 || /beach|shore/i.test(String(m?.name ?? '') + String(m?.name_2 ?? '')) ? 'shore' : 'land';
+    };
+    const kinds = terrain.map(kindOf), count = new Map<number, number>();
+    terrain.forEach((t, k) => { if (kinds[k] === 'land') count.set(t, (count.get(t) ?? 0) + 1); });
+    const land = [...count].sort((p, q) => q[1] - p[1])[0]?.[0] ?? 0;
+    const passable = mapData.passable ? Array.from(mapData.passable as ArrayLike<any>) : null, speed = mapData.speed ? Array.from(mapData.speed as ArrayLike<number>) : null;
+    const landK = terrain.indexOf(land), wetK = kinds.indexOf('water');
+    const changed = new Uint8Array(w * h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        const k = y * w + x, d = shape.water(y + 0.5 - h / 2, x + 0.5 - w / 2);   // 屏幕 (gx, gy) = (y, x)
+        const want = d <= 0 ? 'water' : d <= 1 ? 'shore' : 'land';
+        if (want === 'land' && kinds[k] === 'land') continue;
+        changed[k] = 1;
+        terrain[k] = want === 'water' ? 23 : want === 'shore' ? 2 : land;
+        if (passable) passable[k] = want === 'water' ? wetK >= 0 ? mapData.passable[wetK] : 0 : mapData.passable[landK];
+        if (speed) speed[k] = want === 'water' ? wetK >= 0 ? mapData.speed[wetK] : 60 : mapData.speed[landK];
+    }
+    const objects = (mapData.objects ?? []).filter((o: any) => { const x = Math.floor(o.x), y = Math.floor(o.y); return x < 0 || y < 0 || x >= w || y >= h || !changed[y * w + x]; });
     return { ...mapData, terrain, passable: passable ?? mapData.passable, speed: speed ?? mapData.speed, objects };
 }
 

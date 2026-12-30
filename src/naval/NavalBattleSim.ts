@@ -279,7 +279,7 @@ export interface NavalFleetInit {
     techs?: readonly string[];
     /**
      * 本方军团时代：imperial → 双列纵队；其余（或缺省）→ 横队。
-     * 由画面层按 getGeneralEra / getFactionEraAt 传入。
+     * 由画面层按 getGeneralEra / FACTION_ERA 传入。
      */
     era?: NavalFleetEra | null;
 }

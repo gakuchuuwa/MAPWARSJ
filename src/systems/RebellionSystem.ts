@@ -9,7 +9,7 @@ import { SiegeManager } from '../combat/SiegeManager';
 import { GameConfig } from '../config/GameConfig';
 import { isNearCity } from '../core/DistanceUtils';
 import { isBlankRebelFaction } from '../data/RebelFaction';
-import { isMeleeWorld, nextMeleeRestoration, pickMeleeRestorationFrom, settleMeleeRestoration } from '../events/meleeRandomOwners';
+import { isMeleeWorld, nextPuruRestoration } from '../events/meleeRandomOwners';
 import { PerformanceMonitor } from '../debug/PerformanceMonitor';
 
 export type RestorationReport = {
@@ -211,7 +211,7 @@ export class RebellionSystem {
         })[0]!;
     }
 
-    /** 乱斗每季最多复国几家：一次补太多，地图上会同时冒出一片新旗 */
+    /** 乱斗每季最多几家普鲁势力自己复国；别家只在玩家找上门时复国（PlayerQuestSystem.raiseMeleeRestoration） */
     private static readonly MELEE_RESTORES_PER_SEASON = 3;
 
     /** 乱斗复国：把原绑定据点交还这家失守势力，城里原有多少兵就是多少兵 */
@@ -225,7 +225,6 @@ export class RebellionSystem {
             { factionId: hit.factionId },
             { skipCaptureLog: true },
         );
-        settleMeleeRestoration(city.id);
         gameLog(
             'world',
             `⚔️ 【复国】${this.formatYear(year)}：${this.cityManager.getFactionName(hit.factionId)} 于【${city.name}】复国，` +
@@ -264,10 +263,11 @@ export class RebellionSystem {
         };
         if (isMeleeWorld()) {
             for (let i = 0; i < RebellionSystem.MELEE_RESTORES_PER_SEASON; i++) {
-                const hit = nextMeleeRestoration(meleeBlocked);
+                const hit = nextPuruRestoration(meleeBlocked);
                 if (!hit) break;
                 this.restoreMeleeFaction(hit, year);
             }
+            return;
         }
 
         // ── 1. 找单一最大势力 ──
@@ -294,12 +294,6 @@ export class RebellionSystem {
         }
 
         if (!shouldRebel) return;
-
-        if (isMeleeWorld()) {
-            const hit = pickMeleeRestorationFrom(largestFactionId, meleeBlocked);
-            if (hit) this.restoreMeleeFaction(hit, year);
-            return;
-        }
 
         // ── 3. 最大势力的原生文化区（用于排除本文化据点）──
         const largestNativeRegion = this.getFactionNativeRegion(largestFactionId);

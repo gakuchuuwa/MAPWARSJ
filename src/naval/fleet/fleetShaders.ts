@@ -161,17 +161,15 @@ void main(){
   o=vec4(f*vS.w,g*vS.w,0.,1.); }`;
 
 /** 烟、水花、火舌 */
+/** 火苗用全游戏共用的那一套图（FLAME/LARGE，三种样子各 48 帧拼成 12×12 格，见 FleetGL.loadFlames），a2 = 随机数、种类、火高（米）、风偏；图是朝右飘的，风往左就翻过来 */
 export const PUFF_VS = HEAD + QUAD + `
 layout(location=0) in vec4 a0; layout(location=1) in vec4 a1; layout(location=2) in vec4 a2; out vec2 vP; flat out vec4 vC; flat out vec4 vK;
-void main(){ vec2 q=QV[gl_VertexID]; vP=vec2(q.x,-q.y); vC=a1; vK=a2; vec4 c=project(a0.xyz); bool fl=a2.y>.5&&a2.y<1.5; vec2 R=fl?vec2(a0.w*2.2,a2.z*.62):vec2(a0.w); if(fl) c.y+=a2.z*.5*uCam.w; c.xy+=q*R*uCam.zw; c.z-=R.x*.5/900.; gl_Position=c; }`;
+void main(){ vec2 q=QV[gl_VertexID]; vP=vec2(q.x,-q.y); vC=a1; vK=a2; vec4 c=project(a0.xyz); bool fl=a2.y>.5&&a2.y<1.5; vec2 R=vec2(a0.w); if(fl){ float sd=a2.w<0.?-1.:1.; R=a2.z*vec2(.647,.706); c.x+=sd*a2.z*.118*uCam.z; c.y+=a2.z*.559*uCam.w; vP.x*=sd; } c.xy+=q*R*uCam.zw; c.z-=(fl?a2.z*.6:R.x*.5)/900.; gl_Position=c; }`;
 export const PUFF_FS = HEAD + GRADE + `
-in vec2 vP; flat in vec4 vC; flat in vec4 vK; out vec4 o;
+uniform sampler2D uFlame; in vec2 vP; flat in vec4 vC; flat in vec4 vK; out vec4 o;
 void main(){ float s=vK.x; vec2 p=vP;
   if(vK.y>1.5){ float g=clamp(1.-length(p),0.,1.); g*=g; vec3 c=mix(vC.rgb,vec3(255.,248.,222.),smoothstep(.30,.72,g))/255.; o=vec4(c*min(1.,g*2.2)*vC.a,g*vC.a); return; }
-  if(vK.y>.5){ float H=vK.z,q=(1.-p.y)*.5*1.24-.06,lean=vK.w,u=p.x*2.2-lean*(q*1.5-.5),l=1.-u*u; float gl=pow(clamp(1.-length(p*vec2(1.,.9)),0.,1.),2.)*.34; vec3 c=vec3(200.,88.,20.)/255.*gl; float al=0.;
-    if(l>0.&&q>-.02){ float n=fbm(vec2(u*2.1+s*3.,q*3.1*H/6.+s*1.7+u*.3-uT*1.9),50.),foot=smoothstep(-.02,.20,q-(nz(vec2(u*5.+s,s+uT*.6),52.)-.3)*.16-u*u*.10),I=(l*(1.12-q*1.35)+(n-.52)*2.2*(.35+q*.9))*foot;
-      if(I>.08){ vec3 k=I<.30?mix(vec3(96.,34.,20.),vec3(206.,78.,26.),(I-.08)/.22):I<.52?mix(vec3(206.,78.,26.),vec3(246.,138.,44.),(I-.30)/.22):I<.78?mix(vec3(246.,138.,44.),vec3(255.,196.,88.),(I-.52)/.26):mix(vec3(255.,196.,88.),vec3(255.,238.,178.),min(1.,(I-.78)/.27)); al=smoothstep(.08,.46,I)*(.94-q*.3); c=mix(c,k/255.,al); } }
-    o=vec4(c*vC.a,al*vC.a); return; }
+  if(vK.y>.5){ float n=floor(abs(s)*7.),cell=mod(n,3.)*48.+mod(floor(uT*18.75)+n*7.,48.); o=texture(uFlame,(vec2(mod(cell,12.),floor(cell/12.))+clamp(p*.5+.5,.01,.99))/12.)*vC.a; return; }
   float e=length(p); if(e>=1.) discard; float n=fbm(p*2.2+vec2(s*3.1,s+uT*vK.w),40.),k=smoothstep(1.,.15,e+(n-.5)*.9)*smoothstep(1.,.62,e)*vC.a; if(k<.004) discard;
   vec3 c=vC.rgb*(.80+.60*(n-.5)-.26*(p.x*.55+p.y*.75)); o=vec4(grade(c)*k,k); }`;
 

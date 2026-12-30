@@ -340,7 +340,7 @@ export class PlayerTourSpriteDrawer {
         courses.set(o.key, { deg, tick: o.tick });
         const len = shipPixels(sprite.length, o.scale * 1.1);
         HeroSpriteDrawer.drawAura(ctx, o.center, o.scale, o.tick);
-        drawWakes(ctx, `playerTour:${o.key}`, [{ x: o.center.x, y: o.center.y, deg, len }], o.tick, o.moving, o.projection);
+        drawWakes(ctx, `playerTour:${o.key}`, [{ x: o.center.x, y: o.center.y, deg, len }], o.tick, o.projection);
         drawShip(ctx, sprite, o.center.x, o.center.y, deg, len, { beat: o.moving ? o.tick / 1900 * sprite.beats : 0, roll: Math.sin(o.tick * .0024) * .02, dy: Math.sin(o.tick * .003) * 1.4 * o.scale });
         const lift = Math.max(0, shipTop(sprite, deg, len) - HeroSpriteDrawer.labelLift(o.scale));
         HeroSpriteDrawer.drawLabel(ctx, { x: o.center.x, y: o.center.y - lift }, o.name, o.scale);

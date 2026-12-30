@@ -91,6 +91,7 @@ export function resolveWorldObstructions(this: Scene13WarLayer, m: WarMan, activ
     // 每轮按「最大穿透深度」优先解算：当士兵沿共线相邻墙段（W1→W2）贴墙滑行时，
     // 先由正对的墙面（penX 较小但 min(penX,penY) 最大）把士兵推出墙外表面，此时已不再与 W2 重叠；
     // 避免先碰到 W2 的内部接缝侧边（penY 极小 < penX）而被沿墙面反向弹回，造成贴墙移动时在接缝处高频卡顿闪动。
+    const hitCamp = this.campWalls.length > 0;
     for (let pass = 0; pass < 4; pass++) {
         let bestObj: (typeof activeObstructions)[number] | null = null;
         let bestDepth = 0;
@@ -100,6 +101,10 @@ export function resolveWorldObstructions(this: Scene13WarLayer, m: WarMan, activ
             if (!isPanicked && WALL_PASS_TYPES.has(m.key) && (this.wallBySprite?.has(object) || this.gateSpriteSet?.has(object))) continue;   // 🔴 [2026-10-13 主人令] 穿墙特种兵可以穿墙（混乱中不穿墙）
             const obstruction = object.obstruction!;
             const isWallObj = this.wallBySprite?.has(object);
+            if (hitCamp && isWallObj && !isPanicked) {   // 营门同城门：自家人随便进出，敌人得砍开
+                const w = this.wallBySprite!.get(object)!;
+                if (w.campFence && w.key === 'STONE_GATE' && w.f === m.f) continue;
+            }
             const dx = px - object.x, dy = py - object.y;
             const mapX = dx / TILE_W + dy / TILE_H;
             const mapY = dy / TILE_H - dx / TILE_W;
@@ -166,6 +171,27 @@ export function resolveWorldObstructions(this: Scene13WarLayer, m: WarMan, activ
         m.lastObsAt = this.battleSec;
         px = bestObj.x + (mapX - mapY) * (TILE_W / 2);
         py = bestObj.y + (mapX + mapY) * (TILE_H / 2);
+    }
+    // 营寨栅栏同城墙：敌兵被人群挤着也不许跨过还立着的栅栏
+    for (const r of this.campRings) {
+        if (r.f === m.f || WALL_PASS_TYPES.has(m.key)) continue;
+        const inside = (x: number, y: number): boolean => { const [a, b] = this.tileAB(x, y); return a > r.a0 && a < r.a1 && b > r.b0 && b < r.b1; };
+        if (inside(m.prevX, m.prevY) === inside(px, py)) continue;
+        const mx = (px + m.prevX) / 2, my = (py + m.prevY) / 2;
+        let open = false, shut = false;
+        for (const w of this.campWalls) {
+            if (w.f !== r.f) continue;
+            for (const s of w.extraSprites ? [w.sprite, ...w.extraSprites] : [w.sprite]) {
+                if ((mx - s.x) ** 2 + (my - s.y) ** 2 >= 82 * 82) continue;
+                if (this.wallStanding(w)) shut = true; else open = true;
+            }
+        }
+        if (shut && !open) {
+            px = m.prevX;
+            py = m.prevY;
+            m.lastObsAt = this.battleSec;
+            if (m.panicAng !== undefined) m.panicAng += Math.PI + (Math.random() - 0.5) * 0.6;
+        }
     }
     // 有城墙时严禁混乱士兵（或被推挤的士兵）穿墙瞬移进出城内
     // 晋级赛：两座要塞各三圈，任一圈线被跨过都按同一套判（推挤把兵挤过墙件碰撞框中线时，碰撞会把他推到墙另一侧）

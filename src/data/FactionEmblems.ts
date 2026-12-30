@@ -69,6 +69,7 @@ export const FACTION_EMBLEM: Readonly<Record<string, string>> = {
     leangongguo: 'LEON_LION',   // 莱昂·狮
     alagong: 'ARAGON_STRIPES',   // 阿拉贡·红黄条纹
     putaoya: 'PORTUGAL_QUINAS',   // 葡萄牙·五盾（quinas）
+    putaoya_diguo: 'PORTUGUESE_INDIA_ARMILLARY',   // 葡萄牙帝国·浑天仪（曼努埃尔一世徽记，海外领地通用）
     kelite: 'VENICE_LION',   // 威尼斯共和国·圣马可飞狮
     baojialiya: 'BULGARIA_LION',   // 保加利亚·狮
     baojialiya2: 'BULGARIA_LION',   // 保加利亚第二帝国·狮
@@ -84,7 +85,7 @@ export const FACTION_EMBLEM: Readonly<Record<string, string>> = {
     nuowei: 'NORWAY_LION_AXE',   // 挪威·狮持斧
     // ── 2026-10-25 第二批新增史实纹章（13 种，每家一个专属 KEY）──────────────
     litaowan: 'LITHUANIA_VYTIS',   // 立陶宛·Vytis 骑士
-    luosi: 'RURIK_TRIDENT',   // 罗斯·留里克三叉戟
+    jifu_luosi: 'RURIK_TRIDENT',   // 基辅罗斯·留里克三叉戟
     baojian_qishi: 'SWORD_BROTHERS',   // 宝剑骑士团·双剑
     maerta_qishi: 'MALTESE_CROSS',   // 圣约翰（医院骑士团）·马耳他十字
     nidelan: 'NETHERLANDS_LION',   // 荷兰·狮持剑

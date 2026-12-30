@@ -8,8 +8,8 @@
  *     `RECRUIT_TABLE`（募兵）、
  *     `CITY_TROOP_CAP_TABLE`（据点驻军上限），
  *     其余文化一律 ×1.00（不写键 = 1.00，属正常，不是缺键）。
- *   · 另有特性清单：山地行军免减速、海行加速、平原疾行、陆/海行军不减兵——里面的文化 ID
- *     必须是 69 之一，写错会静默失效。
+ *   · 另有特长清单：来去如风、舟楫之利、翻山越岭、平原疾行——里面的文化 ID 必须是 69 之一，写错会静默失效。
+ *   · 一个文化恰好一条（2026-12-29）；用不用得上另见 tools/check-culture-traits.mts。
  *
  * 本脚本检查：
  *   ① 69 文化键表：键必须在 69 文化里、不能有多余键、倍率在合理区间；
@@ -94,7 +94,8 @@ const TABLES = {
 };
 const LISTS = {
     MOUNTAIN_MARCH_IMMUNE_CULTURES: grabList('MOUNTAIN_MARCH_IMMUNE_CULTURES'),
-    SEA_SPEED_BONUS_CULTURES: grabList('SEA_SPEED_BONUS_CULTURES'),
+    STEPPE_CULTURES: grabList('STEPPE_CULTURES'),
+    BOAT_CULTURES: grabList('BOAT_CULTURES'),
     PLAIN_SPEED_BONUS_CULTURES: grabList('PLAIN_SPEED_BONUS_CULTURES'),
 };
 
@@ -130,16 +131,6 @@ for (const [ln, list] of Object.entries(LISTS)) {
     if (dup.length) fail(`${ln} 有重复: ${dup.join(', ')}`);
     if (!unknown.length && !dup.length) info(`${ln}: ${list.length} 个（${list.join('、')}）✓`);
 }
-const ATTR = [
-    ['MARCH_ATTRITION.LAND_IMMUNE_CULTURES', grabList('LAND_IMMUNE_CULTURES', cfgSrc)],
-    ['MARCH_ATTRITION.NAVAL_IMMUNE_CULTURES', grabList('NAVAL_IMMUNE_CULTURES', cfgSrc)],
-];
-for (const [ln, list] of ATTR) {
-    const unknown = list.filter((k) => !CULTURE_SET.has(k));
-    if (unknown.length) fail(`${ln} 含非 69 文化: ${unknown.join(', ')}`);
-    else info(`${ln}: ${list.length} 个 ✓`);
-}
-
 // ── 乱斗里七个文化各自专属的一条 ──
 const mtAt = ccBody.indexOf('MELEE_TRAITS: {');
 if (mtAt < 0) throw new Error('GameConfig 里找不到 MELEE_TRAITS');
@@ -154,16 +145,16 @@ const traitOf = (c) => {
     const t = [];
     if (TABLES.RECRUIT_TABLE[c]) t.push(`募兵×${TABLES.RECRUIT_TABLE[c]}`);
     if (TABLES.CITY_TROOP_CAP_TABLE[c]) t.push(`驻军上限×${TABLES.CITY_TROOP_CAP_TABLE[c]}`);
-    if (LISTS.MOUNTAIN_MARCH_IMMUNE_CULTURES.includes(c)) t.push('山地行军免减速');
-    if (LISTS.SEA_SPEED_BONUS_CULTURES.includes(c)) t.push('海行加速');
+    if (LISTS.MOUNTAIN_MARCH_IMMUNE_CULTURES.includes(c)) t.push('翻山越岭');
+    if (LISTS.STEPPE_CULTURES.includes(c)) t.push('来去如风');
+    if (LISTS.BOAT_CULTURES.includes(c)) t.push('舟楫之利');
     if (LISTS.PLAIN_SPEED_BONUS_CULTURES.includes(c)) t.push('平原疾行');
     if (MELEE_TRAITS.includes(c)) t.push('乱斗专属一条');
-    if (ATTR[0][1].includes(c)) t.push('陆行不减兵');
-    if (ATTR[1][1].includes(c)) t.push('海行不减兵');
     return t;
 };
-const noTrait = CULTURES.filter((c) => traitOf(c).length === 0);
-console.log(`  ${CULTURES.length - noTrait.length} 个文化有至少 1 条战略特性；无特性 ${noTrait.length} 个（正常，基准值）`);
+const odd = CULTURES.filter((c) => traitOf(c).length !== 1);
+if (odd.length) fail(`应当一个文化恰好一条，不对的：${odd.map((c) => `${c}（${traitOf(c).join('、') || '没有'}）`).join('、')}`);
+else info('69 个文化各恰好一条 ✓');
 for (const c of CULTURES) {
     const t = traitOf(c);
     if (t.length) console.log(`  ${c.padEnd(14)} ${t.join('、')}`);

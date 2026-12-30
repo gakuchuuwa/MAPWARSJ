@@ -25,7 +25,6 @@ import { CameraFollowUI, type HistoricalStreakRecord } from '../ui/CameraFollowU
 import type { PlayerSaveState } from '../player/PlayerHero';
 import { listCompletedFirstBattles, restoreCompletedFirstBattles } from '../data/GeneralFirstBattles';
 import { getMeleeSaveState, restoreMeleeWorld, type MeleeSaveState } from '../events/meleeRandomOwners';
-import { corpsTroops } from '../legion/MeleeCorps';
 import { getRawGeneralByGeneralId } from '../data/FactionGenerals';
 import { isNamelessGeneralName } from '../data/namelessGenerals';
 import type { MeleeFollowState } from '../player/PlayerQuestSystem';
@@ -80,8 +79,12 @@ export interface ArmySnapshot {
     winStreak?: number;
     /** 🔴 [2026-10-20] 军团出身势力（历史模式下真实势力随武将，老家据点仍是出身势力） */
     homeFactionId?: string;
+    /** 出征时的兵力，乱斗里后方照这个数补兵 */
+    maxTroops?: number;
     /** 乱斗：副将 */
     staff?: string[];
+    /** 远征军正要去打的那座城 */
+    expeditionCityId?: string;
 }
 
 export interface GameSave {
@@ -104,7 +107,7 @@ export interface GameSave {
     completedFirstBattles?: string[];
     /** 🔴 [2026-11-13] 编年史推演进度与战事归属改写 */
     chronicle?: ChronicleSaveState;
-    /** 乱斗：本局登场过哪些势力、哪些军团等着复国补上；玩家这一轮跟随到哪 */
+    /** 乱斗：各家绑定的据点、在歇的武将；玩家这一轮跟随到哪 */
     melee?: MeleeSaveState;
     meleeFollow?: MeleeFollowState;
 }
@@ -133,20 +136,23 @@ export class GameSaveManager {
     /** 抓当前世界快照（纯数据，可 JSON 化） */
     public snapshot(): GameSave {
         const app = this.app;
+        // 名将的史实战役正打着：那座城照战前的归属和兵力存（那 2 万人不进存档，读回来就没有这一仗）
+        const classic = app.playerQuests?.getQuest()?.firstBattle;
         const cities: CitySnapshot[] = app.cityManager.getCities().map(c => ({
             id: c.id,
-            factionId: c.factionId,
-            troops: c.troops,
+            factionId: (c.id === classic?.targetCityId && classic.cityBefore?.factionId) || c.factionId,
+            troops: (c.id === classic?.targetCityId ? classic.cityBefore?.troops : undefined) ?? c.troops,
             spawnGeneralUsed: c.spawnGeneralUsed ?? false,
             spawnEliteUsed: c.spawnEliteUsed ?? false,
         }));
 
-        const armies: ArmySnapshot[] = this.getArmies().map(a => {
+        const armies: ArmySnapshot[] = this.getArmies().filter(a => !a.classicBand).map(a => {   // 打史实战役的 2 万人打完就散，不进存档
             const pos = a.getPosition();
             return {
                 name: a.name,
                 factionId: a.factionId,
-                troops: corpsTroops(a),   // 正在打经典战的，连待命的一起存
+                troops: a.getTroops(),
+                maxTroops: a.getMaxTroops(),
                 lat: pos.lat,
                 lng: pos.lng,
                 generalId: a.generalId,
@@ -159,6 +165,7 @@ export class GameSaveManager {
                 winStreak: a.winStreak ?? 0,
                 homeFactionId: a.getHomeFactionId(),
                 staff: a.staffGeneralIds.length ? [...a.staffGeneralIds] : undefined,
+                expeditionCityId: a.expeditionCityId ?? undefined,
             };
         });
 
@@ -188,8 +195,8 @@ export class GameSaveManager {
             throw new Error(`存档版本不符（期望 ${SAVE_VERSION}，实际 ${save?.version}）`);
         }
 
-        // 0. 模式：存的时候编年史在演＝历史模式，否则＝乱斗
-        app.playerHero?.setAutoPlan(save.chronicle?.active ? 'centenarian' : 'melee');
+        // 0. 模式：存的时候编年史在演＝历史模式，否则＝乱斗或远征
+        app.playerHero?.setAutoPlan(save.chronicle?.active ? 'centenarian' : save.melee?.expedition ? 'expedition' : 'melee');
 
         // 1. 纪年
         app.timeSystem.setYear(save.year);
@@ -256,6 +263,7 @@ export class GameSaveManager {
                 s.generalId,
             );
             army.type = 'legion';
+            if (s.maxTroops) army.restoreMaxTroops(s.maxTroops);
             army.cultureRegion = (s.cultureRegion ?? null) as never;
             army.isElite = s.isElite;
             // 立绘必须覆盖：构造函数会随机分配，不盖回去读档后军团立绘会变
@@ -264,6 +272,7 @@ export class GameSaveManager {
             if (s.sourceCityId) army.setSourceCityId(s.sourceCityId);
             if (s.winStreak) army.winStreak = s.winStreak;
             army.staffGeneralIds = (s.staff ?? []).filter((id) => !nameless(id));
+            army.expeditionCityId = s.expeditionCityId ?? null;
             // 文化阵型烘焙：cultureSlots / cultureScales 不能为 null（渲染依赖），
             // 必须重建。legionType 会由此覆写（与存档值一致，因为同 cultureRegion）。
             applyLegionCultureComposition(army, army.cultureRegion ?? undefined);

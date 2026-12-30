@@ -1,3 +1,4 @@
+import { ancientEpoch } from './ancientLakes';
 import * as L from 'leaflet';
 import { perfDoctor } from '../debug/PerfDoctor';
 import HillshadeWorker from '../workers/HillshadeWorker?worker'; // Vite Worker Import
@@ -131,6 +132,8 @@ export class HillshadeLayer extends L.GridLayer {
     private paintedTerrain: boolean = true;
     /** 森林按哪一年画（200 年一档）；换档时把屏上瓦片原地重算，不闪白 */
     private forestYear: number = 0;
+    /** 古今水面差异的年代序号，与水面层同一口径（不按 200 年归档） */
+    private lakeEpoch: number = ancientEpoch(0);
     private forestYearDriftSince: number = 0;
     private paintedRoadSegs: Float32Array | null = null;
     private modeVersion: number = 0;
@@ -208,6 +211,7 @@ export class HillshadeLayer extends L.GridLayer {
         this.civ6LightExp = options?.civ6LightExp ?? false;
         this.paintedTerrain = options?.paintedTerrain ?? true;
         this.forestYear = this.gameForestYear() ?? 0;
+        this.lakeEpoch = this.gameLakeEpoch() ?? this.lakeEpoch;
         perfDoctor.registerCache({
             name: 'HillshadeLayer:DE materials(战略地表)',
             where: 'src/map/StrategicTerrainMaterial.ts:textures',
@@ -558,7 +562,7 @@ export class HillshadeLayer extends L.GridLayer {
     }
 
     private tileCacheKey(z: number, x: number, y: number, isRelief: boolean, isValley: boolean): string {
-        return `${z}/${x}/${y}:${isRelief ? 'relief_4season_v22' : 'std_4season_v12'}:${isValley ? 'valley_nile_v1' : 'v0'}${isRelief && this.terraceExp ? ':terrace7_v1' : ''}${isRelief && this.paintedTerrain ? `:painted_v3_${this.forestYear}` : ''}`;
+        return `${z}/${x}/${y}:${isRelief ? 'relief_4season_v22' : 'std_4season_v12'}:${isValley ? 'valley_nile_v1' : 'v0'}${isRelief && this.terraceExp ? ':terrace7_v1' : ''}${isRelief && this.paintedTerrain ? `:painted_v6_${this.forestYear}_${this.lakeEpoch}` : ''}`;
     }
 
     /** LRU 读：命中则移到队尾标记为最近使用 */
@@ -939,12 +943,20 @@ export class HillshadeLayer extends L.GridLayer {
         return typeof y === 'number' && Number.isFinite(y) ? Math.max(-1000, Math.min(1500, Math.round(y / 200) * 200)) : null;
     }
 
+    private gameLakeEpoch(): number | null {
+        const g = (window as any).game;
+        if (!g) return null;
+        if (getGameMode() === 'melee' || g.cityManager?.getIsEditorMode?.() === true) return ancientEpoch(null);
+        const y = g.timeSystem?.getYear?.();
+        return typeof y === 'number' && Number.isFinite(y) ? ancientEpoch(y) : null;
+    }
+
     /** 年份换档并稳定 2.5 秒后（切入/切出乱斗与编辑器立即），屏上瓦片在原画布上重算：旧画面一直留到新的算好 */
     private syncForestYear(): void {
         if (!this.paintedTerrain) return;
-        const year = this.gameForestYear();
-        if (year === null || year === this.forestYear) { this.forestYearDriftSince = 0; return; }
-        const immediate = year === 9999 || this.forestYear === 9999;
+        const year = this.gameForestYear(), epoch = this.gameLakeEpoch() ?? this.lakeEpoch;
+        if (year === null || (year === this.forestYear && epoch === this.lakeEpoch)) { this.forestYearDriftSince = 0; return; }
+        const immediate = year === 9999 || this.forestYear === 9999 || epoch !== this.lakeEpoch;
         if (!immediate) {
             const now = performance.now();
             if (this.forestYearDriftSince === 0) { this.forestYearDriftSince = now; return; }
@@ -953,6 +965,7 @@ export class HillshadeLayer extends L.GridLayer {
         if (this._map?.getContainer()?.style?.visibility === 'hidden') return;
         this.forestYearDriftSince = 0;
         this.forestYear = year;
+        this.lakeEpoch = epoch;
         const tilesObj = (this as any)._tiles as Record<string, { el?: HTMLCanvasElement; coords?: L.Coords }> | undefined;
         for (const k in tilesObj) {
             const { el, coords } = tilesObj[k];
@@ -1149,6 +1162,7 @@ export class HillshadeLayer extends L.GridLayer {
             civ6LightExp: this.civ6LightExp,
             paintedTerrain: isExpTile && this.paintedTerrain,
             forestYear: this.forestYear,
+            lakeEpoch: this.lakeEpoch,
             modeVersion: this.modeVersion
         };
 

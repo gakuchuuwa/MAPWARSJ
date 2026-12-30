@@ -16,7 +16,6 @@ import { GameConfig } from '../config/GameConfig';
  *     历史模式换将、新主将仍是同一势力：功劳官职不清零（2026-12-01 主人令）。
  */
 import { Army } from '../legion/Army';
-import { hasStandbyCorps } from '../legion/MeleeCorps';
 import type { GameMap } from '../map/GameMap';
 import { getCultureNavalShip } from '../types/NavalShipTiers';
 import type { City } from '../types/core';
@@ -60,13 +59,12 @@ import { OPENING_PLAN } from './OpeningPlan';
 import { PlayerLifeLog, type LifeEventKind, type LifeLogSave } from './PlayerLifeLog';
 import { downloadLifeStoryPack } from './PlayerLifeStoryPack';
 
-/** 自动模式的两套玩法：历史模式（按登场年～百岁出现，玩家自动随编年史推进）、乱斗模式（开局默认，全部武将恒在场）。 */
 /**
  * 玩家玩法档。🔴 [2026-11-12 主人令「删除剧本模式」] 剧本模式已删除：
  * `'script'` 只作**旧存档迁移字面量**保留，任何入口进来都会被 `setAutoPlan` 迁成 `'centenarian'`；
  * 面板不再提供该选项，运行期也不会再进入剧本期。
  */
-export type PlayerAutoPlan = 'centenarian' | 'melee';
+export type PlayerAutoPlan = 'centenarian' | 'melee' | 'expedition';
 export type PlayerPlayMode = 'auto' | 'rest' | 'globe';
 
 /** 从 fromLng 往西走到 toLng 要跨多少经度（0~360，跨 180° 经线自动接续） */
@@ -220,6 +218,7 @@ const HISTORICAL_SAIL_NEXT: Record<string, string[]> = {
     city_luanda: ['city_sainthelena', 'city_elmina'],
     city_sainthelena: ['city_ribeira', 'city_salvador'],
     city_elmina: ['city_ribeira'],
+    city_juffure: ['city_ribeira'],
     city_ribeira: ['city_salvador'],
     city_shengpidebao: ['city_sidedegelmo', 'city_kenisibao'],
     city_talin: ['city_sidedegelmo', 'city_kenisibao'],
@@ -507,9 +506,10 @@ export class PlayerHero {
     /** 🔴 [2026-10-22] 马厩：自己的马（坐骑状态决定单骑行军快慢）、通灵马谱系 */
     public readonly horses: HorseStable;
     /**
-     * 自动模式走哪套玩法（2026-11-12 删除剧本模式后只剩两档）：
+     * 自动模式走哪套玩法：
      *   · `'centenarian'` 历史模式 —— 武将按年份登场/退场，玩家自动随编年史推进；
-     *   · `'melee'` 乱斗模式 —— 开局默认；完全不碰历史战场，一直找武将入伍打乱斗。
+     *   · `'melee'` 乱斗模式 —— 开局默认；完全不碰历史战场，一直找武将入伍打乱斗；
+     *   · `'expedition'` 远征模式 —— 世界规则同乱斗，玩家随华夏名将挨个文化打过去（见 events/expedition.ts）。
      *
      * 旧存档里的 `'script'` 由 `setAutoPlan` 迁移为 `'centenarian'`。
      */
@@ -521,6 +521,8 @@ export class PlayerHero {
     private changeListeners = new Set<() => void>();
     /** 抵达据点回调（PlayerQuestSystem 接管对话） */
     public onArriveCity: ((city: City) => void) | null = null;
+    /** 乱斗：这座城虽被别家占着，城里却有本家武将等着据城复国，可以去找他（PlayerQuestSystem 接管） */
+    public hasRebelsAt: ((cityId: string) => boolean) | null = null;
     /** 追上带着武将的军团（不在城中时的会面入口） */
     public onMeetArmy: ((army: Army) => void) | null = null;
     /** 🔴 [2026-10-22] 马厩里点「通灵」：读这匹马的记忆（StoryletEngine 接管） */
@@ -1247,7 +1249,7 @@ export class PlayerHero {
         return [];
     }
     /**
-     * 切换自动模式的玩法（历史模式 / 乱斗）。
+     * 切换自动模式的玩法（历史模式 / 乱斗 / 远征）。
      * 🔴 [2026-11-12 删除剧本模式] 旧存档里的 `'script'` 一律迁移为历史模式；不再有剧本档。
      * 切玩法时，若人正走在奔赴战场的路上，**必须把这趟行程掐掉** —— 否则新玩法会被一趟已经出发的行程架空。
      * `travelPointLabel` 只在 `travelToPoint` 里设，全项目只有战场引导会调它。
@@ -1431,8 +1433,8 @@ export class PlayerHero {
         if (result === 'defeat') {
             this.battleMerit = 0;
             // 🔴 [2026-11-13 编年史] 战败如实记战败、不奖功劳不夺战利；跟谁离谁由下一场随行主将决定，不在此处削职或退队
-            // 经典战打输、后面还有待命的兵：人和功劳都留着，等 PlayerQuestSystem 让主将带余部继续
-            if (isChronicle || hasStandbyCorps(this.getHostLegion())) {
+            // 史实战役打输：人和功劳都留着，等 PlayerQuestSystem 建起大军再正式入伍
+            if (isChronicle || this.getHostLegion()?.classicBand) {
                 const battleScene = (globalThis as any).window?.game?.battleScene;
                 if (battleScene?.isActive?.() === true) {
                     battleScene.beginLingerAfterDefeat(GameConfig.LEGION.FOLLOW_SWITCH_DELAY_MS);
@@ -1705,7 +1707,8 @@ export class PlayerHero {
             this.hostGeneralName = gName;
             this.hostLegionName = host.name || null;
             const joinText = gName ? (fName && fName !== gName ? `投效${fName}【${gName}】麾下` : `投效【${gName}】麾下`) : (fName ? `入${fName}【${host.name}】听用` : `入【${host.name}】听用`);
-            this.recordLife('join', joinText,
+            const battle = host.classicBand ? (host as { firstBattleTitle?: string }).firstBattleTitle : undefined;
+            this.recordLife('join', battle ? `随【${gName ?? host.name}】赴【${battle}】` : joinText,
                 { generalId: host.generalId ?? null, generalName: gName, legionName: host.name, factionId: host.getFactionId() || null, factionName: fName || null });
         }
         // 第九环·玩家官阶：入伍时把官阶战力乘数 + 4 字官阶名写到军团
@@ -1807,7 +1810,7 @@ export class PlayerHero {
         //    PlayerQuestSystem 显式传 allowNoGeneral 放行，只有这一条路能去「此刻无将」的城。
         if (!keepChase && !opts?.allowNoGeneral) {
             const hasOnStage = getCityAnchoredGenerals(cityId).some((g) => isGeneralOnStage(g.generalId));
-            if (!hasOnStage) {
+            if (!hasOnStage && !this.hasRebelsAt?.(cityId)) {
                 this.deps.notify(`【${city.name}】武将不在场`);
                 return false;
             }
@@ -2105,7 +2108,7 @@ export class PlayerHero {
         if (this.hostLegionId) {
             const host = this.getHostLegion();
             const fallen = !host || host.isDestroyed || (host.getTroops() <= 0 && !host.getIsInCombat() && !host.chronicleKeep);
-            if (fallen && hasStandbyCorps(host)) return;   // 经典战打输、待命的兵马上接着打：原地等换将
+            if (fallen && host?.classicBand && !host.wasDisbanded) return;   // 史实战役打输：原地等主将另带大军
             if (!host || fallen) {
                 const lastId = this.hostLegionId;
                 // 🔴 [2026-09-11 修「玩家依然是军团一战败就移动，不等」] 停顿必须**也**落在这条路上。

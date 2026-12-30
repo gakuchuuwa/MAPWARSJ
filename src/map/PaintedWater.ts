@@ -8,6 +8,7 @@
 import { smoothRiverLine } from './RiverGeometry';
 import type { RiverLinesMessage } from './paintedRivers';
 import { eraseModernReservoirs } from './modernReservoirs';
+import { ancientDryZone, ancientWaterAt, fillAncientLakes, NO_ANCIENT_LAKES, setCurrentAncientLakes } from './ancientLakes';
 import { riverIceAt } from '../world/environment/riverIce';
 import { DEFAULT_RIVER_SILT } from '../world/environment/riverCatalog';
 import { sampleRipples, waterDetailAt, type StrategicWaterResult, type WaterTileMask } from './StrategicWaterMaterial';
@@ -50,16 +51,22 @@ interface RiverLine { x0: number; y0: number; x1: number; y1: number; from: numb
 interface RiverChunk { x0: number; y0: number; x1: number; y1: number; pts: Float32Array; along: Float32Array }
 let coords: Float32Array | null = null;
 let rivers: RiverLine[] = [];
-let mouths: { x: number; y: number; silt: number }[] = [];
+/** 浑水河的两个线端；line＝从线端往上游的点，古海岸比今天靠内时要退到当年的岸边 */
+let ends: { line: [number, number][]; silt: number; canal: number }[] = [];
+let mouths: { x: number; y: number; silt: number }[] | null = null;
 let resolveRivers: () => void = () => { };
 const riversReady = new Promise<void>(r => { resolveRivers = r; });
 let canalBits = 0;
+let lakeEpoch = NO_ANCIENT_LAKES;
 
 const mx = (lng: number): number => (lng + 180) / 360 * Z9;
 const my = (lat: number): number => { const s = Math.sin(lat * Math.PI / 180); return (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * Z9; };
 
+/** 咸海里的河线按退缩后的湖岸收尾，线头在满湖中央，那里不画浑水舌 */
+const inAral = (lng: number, lat: number): boolean => lng > 57.9 && lng < 62.3 && lat > 43.2 && lat < 47;
+
 export function setPaintedRiverLines(lines: RiverLinesMessage['lines']): void {
-    rivers = []; mouths = []; coords = lines?.coords ?? null;
+    rivers = []; ends = []; mouths = null; coords = lines?.coords ?? null;
     if (lines) for (let k = 0; k < lines.rank.length; k++) {
         const from = lines.start[k], to = lines.start[k + 1];
         let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
@@ -69,12 +76,25 @@ export function setPaintedRiverLines(lines: RiverLinesMessage['lines']): void {
         }
         rivers.push({ x0, y0, x1, y1, from, to, rank: lines.rank[k], silt: lines.silt[k], lake: lines.lake[k] === 1, canal: lines.canal[k], chunks: null });
         // 浑水舌只在海里显形，内陆的线头落在陆上，画不出来
-        if (lines.silt[k] >= 0.3 && !lines.lake[k]) for (const i of [from, to - 1]) mouths.push({ x: mx(lines.coords[i * 2]), y: my(lines.coords[i * 2 + 1]), silt: lines.silt[k] });
+        if (lines.silt[k] >= 0.3 && !lines.lake[k]) for (const step of [1, -1]) {
+            const line: [number, number][] = [];
+            for (let i = step > 0 ? from : to - 1; i >= from && i < to; i += step) line.push([lines.coords[i * 2], lines.coords[i * 2 + 1]]);
+            if (!inAral(line[0][0], line[0][1])) ends.push({ line: line.map(c => [mx(c[0]), my(c[1])]), silt: lines.silt[k], canal: lines.canal[k] });
+        }
     }
     resolveRivers();
 }
 export const waitPaintedRivers = (): Promise<unknown> => Promise.race([riversReady, new Promise(r => setTimeout(r, 10000))]);
-export function setOpenCanals(bits: number): void { canalBits = bits; }
+export function setOpenCanals(bits: number): void { if (bits !== canalBits) { canalBits = bits; mouths = null; } }
+export function setAncientLakes(epoch: number): void { if (epoch !== lakeEpoch) { lakeEpoch = epoch; setCurrentAncientLakes(epoch); mouths = null; } }
+/** 当年有水的河口；整条都在水里的（近代才淤出来的河段）没有河口 */
+function openMouths(): { x: number; y: number; silt: number }[] {
+    return mouths ??= ends.flatMap(e => {
+        if (e.canal && !(canalBits >> e.canal & 1)) return [];
+        const p = e.line.find(c => ancientWaterAt(c[0], c[1]) !== true);
+        return p ? [{ x: p[0], y: p[1], silt: e.silt }] : [];
+    });
+}
 
 function chunksOf(r: RiverLine): RiverChunk[] {
     if (r.chunks) return r.chunks;
@@ -117,7 +137,7 @@ function ensure(w: number, h: number): void {
     if (PW === w && PH === h) return;
     PW = w; PH = h; N = w * h;
     bufs = Array.from({ length: 10 }, () => new Float32Array(N));
-    bytes = Array.from({ length: 2 }, () => new Uint8Array(N));
+    bytes = Array.from({ length: 3 }, () => new Uint8Array(N));
 }
 
 function blur3(src: Float32Array, dst: Float32Array, tmp: Float32Array): void {
@@ -179,6 +199,8 @@ const lowNoise = (fn: (wx: number, wy: number) => number, gx: number, gy: number
     return g;
 };
 
+/** 古代海湾一律当几米深的浅海 */
+const ANCIENT_SEA_DEPTH = 0.12;
 /** 离岸到这里，浅滩过渡已全部走完（最宽浅滩 × 1.55 ≤ 此值） */
 const FAR = 31.9;
 /** 大河入海口的浑水舌强度 */
@@ -230,12 +252,18 @@ export function renderPaintedWater(
 ): PaintedWaterResult | null {
     const { width: w, height: h, z } = tile;
     ensure(w + P * 2, h + P * 2);
-    const [mask] = bytes;
+    const mask = bytes[0], salt = bytes[2];
     const GX = tile.x * w, GY = tile.y * h, OX = GX - P, OY = GY - P;
     const k = 2 ** (z - 9);                                                   // 本级 1 像素 = 1/k 个 ZOOM 9 像素
     const U = z >= 12 ? 2 : z >= 10 ? 1.5 : z <= 7 ? 0.6 : 1;                  // 线条粗细随级
     gatherMask(tile, tiles, mask);
-    const reservoir = eraseModernReservoirs(mask, PW, PH, z, OX, OY);
+    let reservoir = eraseModernReservoirs(mask, PW, PH, z, OX, OY);
+    const dry = ancientDryZone(PW, PH, z, OX, OY, lakeEpoch);
+    if (dry && reservoir) for (let i = 0; i < N; i++) dry[i] |= reservoir[i];
+    reservoir = dry ?? reservoir;
+    // 古代的海今天是陆地，高程算不出水深：记下来按浅海上色
+    salt.fill(0);
+    if (fillAncientLakes(mask, PW, PH, z, OX, OY, lakeEpoch)) for (let i = 0; i < N; i++) if (mask[i] === 2) { mask[i] = 1; salt[i] = 1; }
 
     // ── 1. 河流中心线 → 距离场（正＝河面内）、沿河里程、横向位置、含沙量
     const [rf, along, across, silt, cov, a1, a2, sd, tmp] = bufs;
@@ -300,7 +328,7 @@ export function renderPaintedWater(
     const G = 4, ice = new Float32Array((G + 1) * (G + 1));
     let iceMax = 0;
     for (let j = 0; j <= G; j++) for (let i = 0; i <= G; i++) iceMax = Math.max(iceMax, ice[j * (G + 1) + i] = riverIceAt(latAt(GY + j * h / G), lngAt(GX + i * w / G)));
-    const plumes = mouths.filter(m => m.x * k > GX - 80 * U && m.x * k < GX + w + 80 * U && m.y * k > GY - 80 * U && m.y * k < GY + h + 80 * U);
+    const plumes = openMouths().filter(m => m.x * k > GX - 80 * U && m.x * k < GX + w + 80 * U && m.y * k > GY - 80 * U && m.y * k < GY + h + 80 * U);
 
     // ── 4. 上色
     const out = new Uint8ClampedArray(w * h * 4), winter = iceMax > 0.02 ? new Uint8ClampedArray(w * h * 4) : null;
@@ -319,7 +347,7 @@ export function renderPaintedWater(
             const lx = x & 3, ly = y & 3, li = (y >> 2) * GN + (x >> 2), l1 = lx * (4 - ly) / 16, l2 = (4 - lx) * ly / 16, l3 = lx * ly / 16, l0 = 1 - l1 - l2 - l3;
             // 离岸已远的开阔水面占大半：岸、浅滩、投影全不用算，只留深浅、起伏与水纹
             if (raw >= FAR && rf[i] < -18) {
-                const d = fields ? fields.depth[i] / 65535 : 0, sea = sm(0.008, 0.05, d);
+                const d = Math.max(fields ? fields.depth[i] / 65535 : 0, salt[i] * ANCIENT_SEA_DEPTH), sea = sm(0.008, 0.05, d);
                 if (!winter || sea === 1) {
                     const t2 = 0.5 + 0.5 * sm(0.06, 0.45, d), t3 = sm(0.42, 0.98, d + nDeep[li] * l0 + nDeep[li + 1] * l1 + nDeep[li + GN] * l2 + nDeep[li + GN + 1] * l3);
                     const clear = clamp01(Math.max(fields ? sm(18, 150, fields.relief[i]) : 0.3, sm(0.3, 0.62, d)) * 1.1 + warm * 0.4 - cold * 0.3);
@@ -342,7 +370,7 @@ export function renderPaintedWater(
             }
             // 岸线加两档细碎起伏，不再是光滑的管壁
             const s = raw > 8 ? raw : raw + (noise(wx, wy, 6, 11) - 0.5) * 1.1 + (noise(wx, wy, 15, 12) - 0.5) * 1.3;
-            const d = fields ? fields.depth[i] / 65535 : 0, sea = sm(0.008, 0.05, d) * sm(0, 1, mask[i] ? 1 : cov[i] * 2);
+            const d = Math.max(fields ? fields.depth[i] / 65535 : 0, salt[i] * ANCIENT_SEA_DEPTH), sea = sm(0.008, 0.05, d) * sm(0, 1, mask[i] ? 1 : cov[i] * 2);
             // 小岛在粗级高程里看不见，但它四周水深，岸就是陡的
             const steep = Math.max(fields ? sm(18, 150, fields.relief[i]) : 0.3, sm(0.3, 0.62, d));
             const near = sm(-9 * U, -1, rf[i]), st = silt[i];

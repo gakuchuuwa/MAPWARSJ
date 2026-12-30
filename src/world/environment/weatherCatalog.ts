@@ -1,6 +1,6 @@
 import { koppenClassIdAt } from '../../data/KoppenGeigerGrid';
 import { queryWinterSnow } from '../../map/StrategicTerrainMaterial';
-import { queryBaseTile } from '../../ui/scene13/WorldBaseMap';
+import { queryBaseTile, queryRareWinterSnow } from '../../ui/scene13/WorldBaseMap';
 import { envZoneAt } from './envZones';
 import { localSeasonAtLat, type CalendarSeason4 } from './seasonalGround';
 
@@ -169,6 +169,7 @@ export function canSustainSnowAt(
     const wf = resolveWinterSnowFlagAt(lat, lng, koppen, zone);
     const tile = queryBaseTile({ lat, lng, isSiege: false, isWinter: false });
     const elev = elevM ?? 0;
+    if (localSeason === 3 && absLat >= 28 && queryRareWinterSnow(lat, lng)) return true;
     const isAlpineOrPolar =
         elev >= 2700 ||
         koppen >= 29 ||
@@ -204,13 +205,26 @@ export function canSustainSnowAt(
 /**
  * 查询指定经纬度、海陆状态、海拔与日历季节下的候选天气池
  */
-export function resolveWeatherPoolAt(q: {
+export function resolveWeatherPoolAt(q: WeatherPoolQuery): WeatherCandidate[] {
+    const pool = climatePoolAt(q);
+    // 马德里、巴黎、君士坦丁堡、长沙这类地方：冬天以雨为主，一年也飘几场雪。纯风沙的荒漠除外
+    if (!q.isSea && Math.abs(q.lat) >= 28 && localSeasonAtLat(q.calendarSeason, q.lat) === 3
+        && pool.some((c) => c.kind === 'DRIZZLE_MIST') && !pool.some((c) => c.kind === 'SNOW')
+        && queryRareWinterSnow(q.lat, q.lng)) {
+        pool.push({ kind: 'SNOW', weight: 1 });
+    }
+    return pool;
+}
+
+interface WeatherPoolQuery {
     lat: number;
     lng: number;
     isSea: boolean;
     elevM?: number | null;
     calendarSeason: CalendarSeason4;
-}): WeatherCandidate[] {
+}
+
+function climatePoolAt(q: WeatherPoolQuery): WeatherCandidate[] {
     const { lat, lng, isSea, elevM, calendarSeason } = q;
     const localSeason = localSeasonAtLat(calendarSeason, lat);
     const absLat = Math.abs(lat);
@@ -437,14 +451,23 @@ export function resolveWeatherPoolAt(q: {
                 { kind: 'SEA_FOG', weight: 2 },
             ];
         }
+        // 地中海沿岸山地、伊比利亚北部高原、西欧（残雪档）：冬天雨多雪少。布尔戈斯一年雪日约 15~21 天、萨拉曼卡约 7 天，雨日多得多
+        if (wf === 4 && (zone === 'MED' || zone === 'WEU')) {
+            return [
+                { kind: 'DRIZZLE_MIST', weight: 5 },
+                { kind: 'SNOW', weight: 3 },
+                { kind: 'SEA_FOG', weight: 3 },
+                { kind: 'MONSOON_SQUALL', weight: 1 },
+            ];
+        }
         // 秦淮以北冬季降雪区（华北平原 NCP、关中洛阳 LOE、中欧 CEU、本州北部等）：冬季漫天瑞雪与寒雾，不下液态烟雨
-        if (!isSubtropicalOrTropical && localSeason === 3 && zone !== 'WEU') {
+        if (!isSubtropicalOrTropical && localSeason === 3) {
             return [
                 { kind: 'SNOW', weight: 8 },
                 { kind: 'SEA_FOG', weight: 2 },
             ];
         }
-        // 亚热带北缘冬季瑞雪过渡带（江淮金陵/合肥/襄阳 absLat 28°~33°）与西欧海洋性零星小雪带（WEU wf=4）：瑞雪与寒雨薄雾交织
+        // 亚热带北缘冬季瑞雪过渡带（江淮金陵/合肥/襄阳 absLat 28°~33°）：瑞雪与寒雨薄雾交织
         return [
             { kind: 'SNOW', weight: 6 },
             { kind: 'DRIZZLE_MIST', weight: 3 },

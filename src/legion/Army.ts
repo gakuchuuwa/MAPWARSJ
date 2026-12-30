@@ -28,8 +28,9 @@ import { getNavalShipAssetId, type NavalShipAssetId } from '../types/NavalShipTi
 import { getFactionIdOfGeneral, getGeneralOwnFactionId } from '../data/FactionGenerals';
 import { isBlankRebelFaction } from '../data/RebelFaction';
 import { getGameMode } from '../data/generalOnStage';
+import { COLUMN_DEPLOY_KM, columnDeployKm } from '../app/JoinLegionZoom';
 import { isDeployHeld } from './DeployGate';
-import { getArmyCulturePlainSpeedMultiplier, getArmyCultureSeaSpeedMultiplier, getArmyMeleeTraitSpeedMultiplier, isArmyCultureMountainMarchImmune } from './march/MarchAttritionSystem';
+import { getArmyBoatSpeedMultiplier, getArmyCulturePlainSpeedMultiplier, getArmyMeleeTraitSpeedMultiplier, isArmyCultureMountainMarchImmune } from './march/MarchAttritionSystem';
 
 /**
  * 行军路点。`sea` 是路网给的**这一段属于海路还是陆路**（RoadRegistry.GraphEdge.isSea），
@@ -163,13 +164,13 @@ export class Army implements IBattleUnit {
      */
     private static readonly NAVAL_TURN_RATE_RAD_S = 120 * Math.PI / 180;
     /**
-     * 上面转向角速度对应的基准航速（普通军团海速：UNIFIED_MARCH_SPEED × SEA_SPEED_MULTIPLIER）。
+     * 上面转向角速度对应的基准航速（度/游戏秒）。只用来定转弯半径，不随 SEA_SPEED_MULTIPLIER 改。
      * 🔴 [2026-10-30 主人「以前说走海路太快会脱离航线、原地打转，请检查」] 转弯半径 R = 航速 / 角速度，
-     *    比基准快的船（玩家海速 ×2.0、水网文化 ×1.25）角速度按航速同比放大，R 保持基准的 ≈16 km。
+     *    比基准快的船角速度按航速同比放大，R 保持基准的 ≈16 km。
      *    离线逐帧模拟 247 条真实海路：不放大时 0.6°/s 偏离航线最远 31 km、37 条超 20 km；
      *    放大后各档都 ≈10 km、0 条超 20 km，均无绕圈（最多 0.35 圈）。
      */
-    private static readonly NAVAL_BASE_SEA_SPEED = PLAYER_SPEED_TIERS.UNIFIED_MARCH_SPEED * SEA_SPEED_MULTIPLIER;
+    private static readonly NAVAL_BASE_SEA_SPEED = 0.24;
     /** 大角度操舵时仍保留少量前进量，形成调头弧线而不是原地旋转。 */
     private static readonly NAVAL_MIN_FORWARD_FACTOR = 0.12;
     /** 连续这么多秒没靠近下一个路点 = 判定绕圈，直接换下一个路点脱出（不瞬移） */
@@ -254,10 +255,8 @@ export class Army implements IBattleUnit {
 
     /** 乱斗：随军的副将（不含主将） */
     public staffGeneralIds: string[] = [];
-    /** 正在打经典战：战前全军多少兵、主将带去多少。其余的在后待命，见 MeleeCorps.detachForClassic */
-    public classicCorps: { total: number; sent: number } | null = null;
-    /** 经典战打输，主将已回到待命的兵里接着征战（另一支军团）：这一支只剩战场上的尸体，不再标名字，武将也不歇 */
-    public corpsCarriedOn = false;
+    /** 名将带去打史实战役的 2 万人：不从首都抽，打完就散，胜负都不算势力和武将的 */
+    public classicBand = false;
 
     /**
      * 🔴 [2026-09-11 主人定] **剧本行军豁免：剧本军团赶赴战场期间的特殊放行。**
@@ -455,12 +454,10 @@ export class Army implements IBattleUnit {
         return this.isExternalCombat;
     }
 
-    /** 纵队展开距离：离这一趟终点这么近就展开成阵（公里） */
-    public static readonly COLUMN_DEPLOY_KM = 40;   // 🔴 [2026-09-24 主人「就用40吧。统一下」] 60 → 40
-
     /**
      * 🔴 [2026-09-24 主人「我觉得所有军团行军都应该以长蛇阵的方式进行」]
-     * 所有军团（剧本、乱斗，玩家所随与 AI 一视同仁）：在行军、且离这一趟终点还有 COLUMN_DEPLOY_KM 以上 → 长蛇阵；
+     * 所有军团（剧本、乱斗，玩家所随与 AI 一视同仁）：在行军、且离这一趟终点还远 → 长蛇阵；
+     * 多远算远：9 级和更远 40 公里；乱斗推近后行军放慢，跟着缩短（columnDeployKm）。历史模式行军不放慢，各级都是 40 公里。
      * 进入该距离或停下（到站 / 交战 / 受阻 / 战后休整）→ 展开成阵。玩家单骑（type 'hero'）不算军团，不排。
      * 这是 columnMarch 的**唯一写入处**（原先剧本走 PlayerQuestSystem、乱斗玩家军团又一套，已并到这里）。
      */
@@ -468,20 +465,21 @@ export class Army implements IBattleUnit {
         if (this.type === 'hero') { this.columnMarch = false; return; }
         // 🔴 [2026-09-27 主人令「军团行至据点、播报没念完而停下时，改为常规阵型更好，好似在据点休息」]
         //    **被按住（等这句念完）＝ 就地驻下**：不再摆长蛇阵，换成常规阵型原地展开 —— 看着就是在据点歇脚。
-        //    松闸（播报念完）后下一帧自然又按「在行军且离终点还有 40 公里以上」回到长蛇阵。
+        //    松闸（播报念完）后下一帧自然又按「在行军且离终点还远」回到长蛇阵。
         if (this.isMarchHeld()) { this.columnMarch = false; return; }
         const end = this.isMarching() ? this.getMarchEndPoint() : null;
         if (!end) { this.columnMarch = false; return; }
         // 离终点按**剩余路线**量，不按直线：路线从终点旁边经过（第 16 场撒马尔罕⇄蓝氏城路过索格狄亚那岩）时，
-        // 直线距离会误判成「快到了」而展开成阵。超过 40 公里即可停止累加。
+        // 直线距离会误判成「快到了」而展开成阵。超过展开距离即可停止累加。
+        const deployKm = getGameMode() === 'melee' ? columnDeployKm(this.map.getLeafletMap().getZoom()) : COLUMN_DEPLOY_KM;
         let km = 0;
         let px = this.position.lat, py = this.position.lng;
-        for (let i = this.destination ? -1 : 0; i < this.pathQueue.length && km <= Army.COLUMN_DEPLOY_KM; i++) {
+        for (let i = this.destination ? -1 : 0; i < this.pathQueue.length && km <= deployKm; i++) {
             const p = i < 0 ? this.destination! : this.pathQueue[i];
             km += Math.hypot(p.lat - px, p.lng - py) * 111;
             px = p.lat; py = p.lng;
         }
-        this.columnMarch = km > Army.COLUMN_DEPLOY_KM;
+        this.columnMarch = km > deployKm;
     }
 
     /** 这一趟行军的终点（路径最后一点；没有剩余路径时是当前目的地） */
@@ -538,6 +536,11 @@ export class Army implements IBattleUnit {
 
     public getMaxTroops(): number {
         return this.initialTroops;
+    }
+
+    /** 读档：接上出征时的兵力，后方还能照着补 */
+    public restoreMaxTroops(troops: number): void {
+        this.initialTroops = Math.max(troops, this.troops);
     }
 
     public addTroops(amount: number): void {
@@ -606,6 +609,8 @@ export class Army implements IBattleUnit {
     public isRetreatingHome: boolean = false;
     /** 编年史之战玩家随行军团：输赢都按史收场，战败不覆灭（destroy 只脱离战斗），由 PlayerQuestSystem 收场后清除 */
     public chronicleKeep: boolean = false;
+    /** 远征军：正奔着去打的那座城。有它在，不回援、不收复、不因兵少撤退，一直打到打光（见 events/expedition.ts） */
+    public expeditionCityId: string | null = null;
     /**
      * 残兵判定闸：只有**刚打完一仗**才置 true，行为树 IsWeakLegion 判过即消耗掉。
      *
@@ -1283,11 +1288,11 @@ export class Army implements IBattleUnit {
             this.navalShipAssetLock = null;
         }
 
-        // 水域：登船后全军统一速度（兵种加成失效；④ 渡海/水网机动文化 ×1.25）
+        // 水域：登船后全军统一速度（兵种加成失效；舟楫之利的文化 ×1.25）
         if (this.isOnSea) {
             this.terrainSpeedTarget = this.type === 'hero'
-                ? PLAYER_MOVE_SPEED.sea
-                : SEA_SPEED_MULTIPLIER * getArmyCultureSeaSpeedMultiplier(this);
+                ? PLAYER_MOVE_SPEED[getGameMode() === 'melee' ? 'melee' : 'history'].sea
+                : SEA_SPEED_MULTIPLIER * getArmyBoatSpeedMultiplier(this);
             this.confirmedLandKind = null;
             this.landFlipFrames = 0;
         } else {
@@ -1297,7 +1302,7 @@ export class Army implements IBattleUnit {
             this.navalPrevDistToNext = null;
             this.navalOrbitAngle = 0;
             this.navalPrevBearingToDest = null;
-            // 陆地：四系 × 平原/山地；③ 山地行军专精文化 → 山地按平原格查表
+            // 陆地：四系 × 平原/山地；翻山越岭的文化 → 山地按平原格查表
             const rawLand = LandTerrainSystem.classifyAt(pos) ?? 'mountain';
             const desiredKind: 'plain' | 'mountain' =
                 rawLand === 'mountain'
@@ -1320,12 +1325,12 @@ export class Army implements IBattleUnit {
 
             // 玩家只按 PLAYER_MOVE_SPEED 三档走（2026-12-27 主人定），不查兵种表、不叠文化加成
             if (this.type === 'hero') {
-                this.terrainSpeedTarget = PLAYER_MOVE_SPEED[this.confirmedLandKind];
+                this.terrainSpeedTarget = PLAYER_MOVE_SPEED[getGameMode() === 'melee' ? 'melee' : 'history'][this.confirmedLandKind];
             } else {
                 const moveClass = this.preferredMoveClass ?? this.resolveMoveClassFromSlots();
                 const base = MOVEMENT_MATRIX[moveClass][this.confirmedLandKind];
                 const plainCultureMult = this.confirmedLandKind === 'plain' ? getArmyCulturePlainSpeedMultiplier(this) : 1;
-                this.terrainSpeedTarget = base * plainCultureMult * getArmyMeleeTraitSpeedMultiplier(this);
+                this.terrainSpeedTarget = base * plainCultureMult * getArmyBoatSpeedMultiplier(this) * getArmyMeleeTraitSpeedMultiplier(this);
             }
         }
 

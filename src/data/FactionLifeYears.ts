@@ -1,8 +1,7 @@
 /**
  * 势力存续年表（factionId → 起止年）。
  *
- * 🔴 2026-11-04 主人令「势力的时代看大部分年在哪个时间段」：本表是「多数年段」判定的唯一数据源，
- *   只用于审计与人工核对，**不参与运行逻辑**（运行时时代仍取 `FactionEra.ts` 的 `FACTION_ERA`）。
+ * 用处：据点归属（势力没了就归文化）按本表起止年判；一家只有一个时代，时代本身填在 `FactionEra.ts`。
  *
  * 🔴 2026-11-10 主人令「给每个势力添加一个起始年代和结束年代的属性。都要是一个数字，可以估算出一个数，不能约」：
  *   · start / end 一律**必填数字**（不再允许 null）；史无确载者按通行说法估一个定数，估算依据写在 note；
@@ -16,7 +15,6 @@
  *   · note：补充说明；按估算取定数的，估算依据一律写在此处。
  *
  * 四时代年段（2026-11-03 终定）：古典＝起始–476｜封建＝476–1050｜城堡＝1050–1500｜帝国＝1500–1900（1900 后仍归帝国）。
- * 审计：scratch/audit_era_majority.mts（多数年段 vs FACTION_ERA 逐家比对）。
  */
 
 export interface FactionSpan {
@@ -152,9 +150,9 @@ export const FACTION_SPAN: Readonly<Record<string, FactionSpan>> = {
     xila: { start: -594, end: -322, source: '亚里士多德《雅典政制》、Wikipedia「Classical Athens」：前594年梭伦改革奠定雅典城邦民主体制，前508年克里斯提尼改革，前322年拉米亚战败失独立｜确证', note: '2026-11-11 GG第五轮核定：原 -508–-322' },
     fulandesi: { start: 1237, end: 1659, source: '维基百科『County of Artois』：1237年罗贝尔一世受封阿图瓦伯，1659年《比利牛斯条约》归法国。' },
     bulabante: { start: 1183, end: 1430, source: '维基百科『Duchy of Brabant』：1183年布拉班特升公国，1430年绝嗣归勃艮第。' },
-    gaolu: { start: 987, end: 1870, source: 'Wikipedia「Kingdom of France」「Second French Empire」：987年于格·卡佩立卡佩王朝，历瓦卢瓦、波旁及第一、第二帝国（已并入近代法兰西），1870年普法战争第二帝国终｜确证', note: '2026-11-11 GG第五轮核定：原 987–1792' },
+    gaolu: { start: 987, end: 1589, source: 'Wikipedia「Kingdom of France」「Second French Empire」：987年于格·卡佩立卡佩王朝，历瓦卢瓦、波旁及第一、第二帝国（已并入近代法兰西），1870年普法战争第二帝国终｜确证', note: '2026-11-11 GG第五轮核定：原 987–1792' },
     kaernute: { start: -100, end: -52, source: '不确定：卡尔努特为卢瓦尔河流域高卢部落，无建国年（前1世纪见凯撒《高卢战记》）；前52年阿莱西亚战后降罗马。', note: '估算依据：前1世纪见《高卢战记》，取前100。' },
-    yinggelan: { start: 927, end: 1900, source: '1707年起与苏格兰合并为大不列颠，同一脉不另立；Wikipedia「英格兰王国」：927年埃塞尔斯坦统一英格兰，1707年《联合法案》与苏格兰合并为大不列颠王国。', note: '886年阿尔弗雷德起为西撒克逊王国，927年始为一统的英格兰王国。' },
+    yinggelan: { start: 927, end: 1707, source: '1707年起与苏格兰合并为大不列颠，同一脉不另立；Wikipedia「英格兰王国」：927年埃塞尔斯坦统一英格兰，1707年《联合法案》与苏格兰合并为大不列颠王国。', note: '886年阿尔弗雷德起为西撒克逊王国，927年始为一统的英格兰王国。' },
     piketai: { start: 297, end: 900, source: 'Wikipedia「Picts」：Picti 之名见于3世纪末罗马记载，皮克特王国9世纪并入阿尔巴。', note: '843年肯尼思·麦卡尔平并达尔里阿达，900年前后『皮克特』名号消失。' },
     mangsite: { start: -100, end: 1118, source: 'Wikipedia「Kingdom of Munster」：至少公元前1世纪已立国，1118年分裂为托蒙德与德斯蒙德。', note: '1118年芒斯特一分为二。' },
     tuomengde: { start: 976, end: 1543, source: 'Wikipedia「Dál gCais」「Thomond」：976年布赖恩·博鲁统领北芒斯特奥布赖恩王系（1118分立专称托蒙德王国），1543年改封英格兰伯爵｜确证', note: '2026-11-11 GG第五轮核定：原 1118–1543' },
@@ -170,7 +168,7 @@ export const FACTION_SPAN: Readonly<Record<string, FactionSpan>> = {
     tuoerkete: { start: 900, end: 1150, source: 'Wikipedia「Toltec Empire」：以图拉（Tollan）为都的托尔特克政权，盛于后古典期，约1150年为奇奇梅克所灭。', note: '起止取图拉遗址通行纪年，早期年代学界尚有争议。' },
     yadian_gongguo: { start: 1205, end: 1458, source: 'Wikipedia「雅典公国」：1205年第四次十字军后建立，1458年为奥斯曼所灭。' },
     mayapan: { start: 987, end: 1441, source: 'Wikipedia「League of Mayapan」：玛雅潘同盟为后古典期诸邦联盟，1441年玛雅潘被毁而解体。', note: '987年为传统纪年。' },
-    songhai: { start: 1430, end: 1591, source: 'Wikipedia「Sonni dynasty」「Songhai Empire」：约1430年代高城桑尼王朝脱离马里帝国完全自立（1464索尼·阿里大规模扩张），1591年通迪比战败亡国｜推定（1430桑尼王朝独立为约数，1464、1591确证）', note: '2026-11-11 GG第五轮核定：原 1464–1591' },
+    songhai: { start: 1430, end: 1591, source: 'Wikipedia「Sonni dynasty」「Songhai Empire」：约1430年代加奥桑尼王朝脱离马里帝国完全自立（1464索尼·阿里大规模扩张），1591年通迪比战败亡国｜推定（1430桑尼王朝独立为约数，1464、1591确证）', note: '2026-11-11 GG第五轮核定：原 1464–1591' },
     shahi: { start: 822, end: 1026, source: 'Wikipedia「Hindu Shahis」：822–1026年统治喀布尔、犍陀罗与旁遮普。', note: '贾亚帕拉在位约964–1001年。' },
     xisa: { start: 35, end: 415, source: 'Wikipedia「西萨特拉普」：约公元35–415年统治印度西部。', note: '查斯塔纳约78–130年在位。' },
     saadi_sultanate: { start: 1549, end: 1659, source: 'Wikipedia「Saadi Sultanate」：1549年穆罕默德·谢赫攻克非斯统一摩洛哥建萨阿德苏丹国（1554定都马拉喀什），1578年曼苏尔赢三王之战，1659年末代苏丹阿巴斯遇刺亡国｜确证' },
@@ -181,7 +179,7 @@ export const FACTION_SPAN: Readonly<Record<string, FactionSpan>> = {
     ante: { start: 300, end: 602, source: '约达尼斯《哥特史》XLVIII.247（4世纪博兹王抗东哥特）、普罗科匹厄斯《战史》VII.14；Wikipedia「Antes people」：4–6世纪第聂伯—德涅斯特森林草原斯拉夫部落联盟（切尔尼亚霍夫—彭科夫卡文化圈），602年为阿瓦尔所破。', note: '博兹王约375–376年战死；考古与哥特史源追溯联盟成形于4世纪初（取300），古典段（300–476＝176年）长于封建段（476–602＝126年）。' },
     suweihui: { start: 409, end: 585, source: 'Wikipedia「苏维汇王国」：409年入据加莱西亚，585年为西哥特国王利乌维吉尔德吞并。', note: '马罗博杜斯为前1世纪马科曼尼王，与加莱西亚苏维汇王国不同支。' },
     yibiluliya: { start: -302, end: 580, source: 'Wikipedia「伊比利亚王国」：前302年法尔纳瓦兹一世立国，580年萨珊废其王系。' },
-    yicha: { start: 987, end: 1697, source: '《奇拉姆·巴拉姆书·丘马耶尔篇》；Wikipedia「Itza people / Chichen Itza / Nojpetén」；Jones (1998)《The Conquest of the Last Maya Kingdom》：后古典早期（传统纪年987）伊察人控扼奇琴伊察，13世纪中叶败迁佩滕伊察湖建诺赫佩滕独立王国，1697年为西班牙乌苏亚攻灭。', note: '存续 987–1697（710年≥500年按年代分段；987–1050仅63年并入城堡段）：城堡（奇琴伊察城主）→1500起帝国（卡内克）。' },
+    yicha: { start: 987, end: 1441, source: '《奇拉姆·巴拉姆书·丘马耶尔篇》；Wikipedia「Itza people / Chichen Itza / Nojpetén」；Jones (1998)《The Conquest of the Last Maya Kingdom》：后古典早期（传统纪年987）伊察人控扼奇琴伊察，13世纪中叶败迁佩滕伊察湖建诺赫佩滕独立王国，1697年为西班牙乌苏亚攻灭。', note: '存续 987–1697（710年≥500年按年代分段；987–1050仅63年并入城堡段）：城堡（奇琴伊察城主）→1500起帝国（卡内克）。' },
     mengjiala: { start: 1338, end: 1576, source: 'Wikipedia「Bengal Sultanate」：1338年法赫鲁丁·穆巴拉克沙脱离德里独立（1342伊利亚斯沙统一孟加拉），1576年亡于莫卧儿｜确证；开国/起事将领年逾20岁（沙姆斯丁 生1300 登1320，起事时38岁），按规则维持信史起兵/立国年1338，建议历史模式出场年取 max(登场年,势力起始年)', note: '2026-11-11 GG第五轮核定：原 1342–1576' },
     yili: { start: -400, end: 9, source: 'Wikipedia「Illyria」「Bellum Batonianum」：约前400年巴尔迪利斯建伊利里亚王国，前168年王室败亡后诸部抗罗至公元9年巴托大起义平定｜确证（下限取公元9年伊利里亚大起义终结）', note: '2026-11-11 GG第五轮核定：原 -400–-168' },
     daqiya: { start: -82, end: 106, source: 'Wikipedia「达契亚」：前82年布雷比斯塔统一达契亚诸部，106年图拉真灭达契亚设行省。' },
@@ -191,7 +189,6 @@ export const FACTION_SPAN: Readonly<Record<string, FactionSpan>> = {
     epirus_despotate: { start: 1205, end: 1479, source: 'Wikipedia「Despotate of Epirus」：1205 米海尔一世据阿尔塔立国，1479 托科家族末代失国于奥斯曼' },
     teotihuacan: { start: -100, end: 550, source: 'Wikipedia「Teotihuacan」：约前 100 兴起，约 550 衰落' },
     salakanagara: { start: 130, end: 362, source: 'Wikipedia「Salakanagara」：传说 130 年德瓦瓦尔曼一世立国，362 为塔鲁玛迦拉取代（据《王统篇》，史实存疑）' },
-    // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 kartli_kakheti 1762–1801 已删（并入 gelujiya）
     helvetii: { start: -200, end: -58, source: 'Wikipedia「Helvetii」：前 2 世纪见于史，前 58 年比布拉克特之败' },
     hussites: { start: 1419, end: 1434, source: 'Wikipedia「Hussite Wars」：1419–1434' },
     cherusci: { start: -60, end: 100, source: 'Wikipedia「Cherusci」：前 1 世纪见于凯撒，1 世纪末消散' },
@@ -199,13 +196,9 @@ export const FACTION_SPAN: Readonly<Record<string, FactionSpan>> = {
     // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 rus_khaganate 830–882 已删（并入 luosi）
     // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 byzantium_late 1081–1453 已删（并入 baizanting）
     // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 bulgaria_second 1185–1396 已删（并入 baojialiya）
-    // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 poland_duchy 960–1025 已删（并入 bolan）
-    // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 saxony_electorate 1356–1806 已删（并入 wende）
     // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 portugal_medieval 1139–1495 已删（并入 putaoya）
-    // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 denmark_norway 1524–1814 已删（并入 danmai）
     // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 denmark_medieval 1047–1523 已删（并入 danmai）
     // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 scotland_stuart 1371–1707 已删（并入 scotland）
-    // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 england_modern 1485–1707 已删（并入 yinggelan）
     rashtrakuta: { start: 753, end: 982, source: 'Wikipedia「Rashtrakuta dynasty」：753–982' },
     andean_rebellion: { start: 1780, end: 1783, source: 'Wikipedia「Rebellion of Túpac Amaru II」：1780–1783' },
     abkhazia_kingdom: { start: 778, end: 1008, source: 'Wikipedia「Kingdom of Abkhazia」：778 立国、都库塔伊西，1008 巴格拉特三世合并为格鲁吉亚王国' },
@@ -214,7 +207,6 @@ export const FACTION_SPAN: Readonly<Record<string, FactionSpan>> = {
     // 🔴 [2026-11-09 主人令「建州女真和大清势力合并」] 原 jianzhou 1403–1616 已删（并入大清 manzhou_d）
     bashkir: { start: 1550, end: 1798, source: 'Wikipedia「Bashkir uprisings」：1550 年代归附莫斯科，1704–1740 多次起义' },
     drevlians: { start: 600, end: 946, source: 'Wikipedia「Drevlians」：6–10 世纪东斯拉夫部族，946 为奥尔加所灭' },
-    // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 mongol_ancient 700–1130 已删（并入 menggu_d）
     marcomanni: { start: -100, end: 400, source: 'Wikipedia「Marcomanni」：前 1 世纪见于史，前 9 年马罗博杜斯率部入波希米亚，5 世纪消散' },
     caledonia: { start: 1, end: 300, source: 'Wikipedia「Caledonians」：1–3 世纪苏格兰北部部族联盟，83 年格劳庇乌山之战' },
     goths_migration: { start: 50, end: 418, source: '塔西佗《日耳曼尼亚志》、约达尼斯《哥特史》：约公元50年维斯瓦河下游哥特部族（贝里格南迁传说）见载，418年西哥特定居阿基坦建王国｜推定（1世纪中叶见于罗马记载，418确证）', note: '2026-11-11 GG第五轮核定：原 150–418' },
@@ -222,20 +214,16 @@ export const FACTION_SPAN: Readonly<Record<string, FactionSpan>> = {
     hamdanid: { start: 890, end: 1004, source: 'Wikipedia「Hamdanid dynasty」：890 起于摩苏尔，1004 阿勒颇支灭' },
     wiman_joseon: { start: -195, end: -108, source: '《史记·朝鲜列传》：前 194 卫满据王险城，前 108 汉灭' },
     gusiluo: { start: 1008, end: 1104, source: '《宋史·吐蕃传》：1008 唃厮啰立于宗哥，1104 宋取湟州' },
-    // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 yarlung -127–618 已删（并入 tubo）
-    old_saxons: { start: 150, end: 804, source: 'Wikipedia「Old Saxony」：2 世纪见于托勒密，804 查理曼征服' },
+    old_saxons: { start: 449, end: 804, source: 'Wikipedia「Old Saxony」：2 世纪见于托勒密，804 查理曼征服' },
     alamanni: { start: 213, end: 496, source: 'Wikipedia「Alemanni」：213 首见于史，496 败于克洛维' },
-    // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 magyar_tribes 830–1000 已删（并入 mazhaer）
     taifa_toledo: { start: 1018, end: 1085, source: 'Wikipedia「Taifa of Toledo」：1035 立国，1085 阿方索六世攻取' },
     florence: { start: 1115, end: 1532, source: 'Wikipedia「Republic of Florence」：1115 自治，1532 改为公国' },
     tuitonga: { start: 950, end: 1865, source: 'Wikipedia「Tuʻi Tonga Empire」：约 950 兴起，1865 图伊汤加系断绝' },
     rapanui: { start: 900, end: 1888, source: 'Wikipedia「History of Easter Island」：约900年霍图玛图阿率波利尼西亚先民定居复活节岛建立酋邦，1888年智利吞并｜推定（900定居上限为放射性碳测年与口述折中通说，1888确证）', note: '2026-11-11 GG第五轮核定：原 1000–1888' },
     later_baekje: { start: 892, end: 936, source: 'Wikipedia「Later Baekje」：892 甄萱立国，936 为高丽所灭' },
     arverni: { start: -200, end: -52, source: 'Wikipedia「Arverni」：前 2 世纪称雄高卢，前 52 年维钦托利阿莱西亚之败' },
-    // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 france_modern 1515–1870 已删（并入 gaolu）
     // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 later_le 1428–1789 已删（并入 dayue）
     aksum: { start: 100, end: 940, source: 'Wikipedia「Kingdom of Aksum」：约 100 年兴起，约 940 年衰亡' },
-    // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 castile_county 850–1065 已删（并入 kasidiliya）
     milan_duchy: { start: 1395, end: 1797, source: 'Wikipedia「Duchy of Milan」：1395 维斯孔蒂受封公爵，1797 拿破仑并入奇萨尔皮纳共和国' },
     lombard_league: { start: 1155, end: 1250, source: 'Wikipedia「Lombard League」：1167 结盟抗腓特烈一世，约 1250 消散' },
     cilicia_armenia: { start: 1080, end: 1375, source: 'Wikipedia「Armenian Kingdom of Cilicia」：1080 鲁本王朝立国，1375 为马穆鲁克所灭' },
@@ -248,22 +236,20 @@ export const FACTION_SPAN: Readonly<Record<string, FactionSpan>> = {
     xinmeiliyan: { start: -900, end: -600, source: 'Wikipedia「Cimmerians」：黑海北岸游牧民，前 8–7 世纪南下小亚细亚，约前 7 世纪末被吕底亚击溃后消散。' },
     aixini: { start: -60, end: 61, source: 'Wikipedia「Iceni」：不列颠东部（今诺福克）凯尔特部族，前 1 世纪见于史载，61 年布狄卡起义失败后并入罗马行省。' },
     taluma: { start: 358, end: 669, source: 'Wikipedia「Tarumanagara」：西爪哇印度化王国，最早铭文约358年，7世纪为巽他王国取代。', note: '普尔纳跋摩约5世纪在位。' },
-    mazhaer: { start: 830, end: 1900, source: 'Wikipedia「匈牙利公国」「匈牙利王国」：约830年代马扎尔七部联盟成形，895阿尔帕德入主潘诺尼亚，1000年加冕建王国（已并入马扎尔部落联盟），延续至1918按1900截断｜确证（830年代见于拜占庭与阿拉伯史料，1900截断）', note: '2026-11-11 GG第五轮核定：原 1000–1918' },
+    mazhaer: { start: 1000, end: 1900, source: 'Wikipedia「匈牙利公国」「匈牙利王国」：约830年代马扎尔七部联盟成形，895阿尔帕德入主潘诺尼亚，1000年加冕建王国（已并入马扎尔部落联盟），延续至1918按1900截断｜确证（830年代见于拜占庭与阿拉伯史料，1900截断）', note: '2026-11-11 GG第五轮核定：原 1000–1918' },
     falanji: { start: 277, end: 888, source: 'Wikipedia「Francia」「Carolingian Empire」：481年克洛维继萨利安法兰克王位，843年三分后加洛林帝国统合延至888年胖子查理死后彻底解体｜确证', note: '2026-11-11 GG第五轮核定：原 481–843' }, // 2026-12-26 CC 合并：含法兰克诸部、萨利安法兰克
     // ── 2026-11-21 新增：西/东法兰克（凡尔登条约三分后的西、东王国）──
     xifalanji: { start: 843, end: 987, source: 'Wikipedia「West Francia」：843年凡尔登条约查理二世得西法兰克，987年于格·卡佩开卡佩王朝（法兰西王国承之）｜确证', note: '2026-11-21 第5幕A档补政权；承接 falanji 888 亡后西欧' },
     dongfalanji: { start: 843, end: 962, source: 'Wikipedia「East Francia」：843年凡尔登条约路易二世得东法兰克，962年奥托一世加冕神圣罗马皇帝前为东法兰克王国｜确证', note: '2026-11-21 第5幕A档补政权；承接 falanji 888 亡后中欧' },
     koln: { start: 953, end: 1803, source: 'Wikipedia「科隆选侯国」：953年奥托一世授大主教世俗领主权，1803年世俗化并入。', note: '西格弗里德1288年沃林根战败。' },
     shiwaben: { start: 909, end: 1268, source: 'Wikipedia「Duchy of Swabia」：909年布尔夏德一世始称施瓦本公爵（915年埃尔昌格正式获封），1268年康拉丁被处决公国解体｜确证', note: '2026-11-11 GG第五轮核定：原 915–1268' },
-    asikanani: { start: 1036, end: 1806, source: 'Wikipedia「勃兰登堡侯国」「勃兰登堡-普鲁士」：1036年阿斯卡尼家族巴伦施泰特伯爵始见记载，1157年阿尔布雷希特建勃兰登堡藩侯国，1415霍亨索伦继领（已并入勃兰登堡-普鲁士），1806年神罗解体｜确证', note: '2026-11-11 GG第五轮核定：原 1157–1806' },
-    wende: { start: 843, end: 1806, source: 'Wikipedia「萨克森公国」「萨克森选侯国」：843年前后成部族公国，1356年为选侯国，1806年升王国。', note: '亨吉斯特为5世纪迁不列颠的朱特人首领。' },
+    asikanani: { start: 1036, end: 1618, source: 'Wikipedia「勃兰登堡侯国」「勃兰登堡-普鲁士」：1036年阿斯卡尼家族巴伦施泰特伯爵始见记载，1157年阿尔布雷希特建勃兰登堡藩侯国，1415霍亨索伦继领（已并入勃兰登堡-普鲁士），1806年神罗解体｜确证', note: '2026-11-11 GG第五轮核定：原 1157–1806' },
+    wende: { start: 843, end: 1356, source: 'Wikipedia「萨克森公国」「萨克森选侯国」：843年前后成部族公国，1356年为选侯国，1806年升王国。', note: '亨吉斯特为5世纪迁不列颠的朱特人首领。' },
     bafaliya: { start: 555, end: 1806, source: 'Wikipedia「巴伐利亚公国」：555年前后加里巴尔德一世立公国，1806年升为王国。', note: '1623年起为选侯国。' },
-    // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 huohengsuolun 1618–1701 已删（并入 asikanani）
     ruishi: { start: 1291, end: 1798, source: 'Wikipedia「旧瑞士联邦」：1291年三州同盟为始，1798年拿破仑建赫尔维蒂共和国而终。' },
     damolaweiya: { start: 815, end: 907, source: '《法兰克王室年代记》、Wikipedia「Great Moravia」：约815年莫伊米尔一世统领摩拉维亚公国（822年遣使法兰克、833年并尼特拉），907年普雷斯堡战败亡于马扎尔｜推定（815即位上限为约数，822、833、907确证）', note: '2026-11-11 GG第五轮核定：原 833–907' },
-    luosi: { start: 830, end: 1294, source: '《往年纪事》、Wikipedia「Rus’ Khaganate」「Kievan Rus’」：约830年代罗斯汗国见于贝尔坦编年史，862年留里克立朝（已并入罗斯汗国），蒙古入侵后弗拉基米尔全罗斯大公延续至1294年德米特里卒｜确证（839贝尔坦编年史首载罗斯汗国，1294确证）', note: '2026-11-11 GG第五轮核定：原 862–1240' },
-    // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 mosike_gongguo 1283–1547 已删（并入 eluosi_diguo）
-    eluosi_diguo: { start: 1283, end: 1900, source: 'Wikipedia「莫斯科大公国」「俄罗斯帝国」：1283年丹尼尔立莫斯科公国（已并入莫斯科），1547伊凡四世称沙皇，1721彼得一世称帝国，延至1917按1900截断｜确证', note: '2026-11-11 GG第五轮核定：原 1721–1917' },
+    luosi: { start: 1132, end: 1294, source: '《往年纪事》、Wikipedia「Rus’ Khaganate」「Kievan Rus’」：约830年代罗斯汗国见于贝尔坦编年史，862年留里克立朝（已并入罗斯汗国），蒙古入侵后弗拉基米尔全罗斯大公延续至1294年德米特里卒｜确证（839贝尔坦编年史首载罗斯汗国，1294确证）', note: '2026-11-11 GG第五轮核定：原 862–1240' },
+    eluosi_diguo: { start: 1547, end: 1900, source: 'Wikipedia「莫斯科大公国」「俄罗斯帝国」：1283年丹尼尔立莫斯科公国（已并入莫斯科），1547伊凡四世称沙皇，1721彼得一世称帝国，延至1917按1900截断｜确证', note: '2026-11-11 GG第五轮核定：原 1721–1917' },
     daniebo: { start: 1054, end: 1404, source: 'Wikipedia「斯摩棱斯克公国」：1054年雅罗斯拉夫死后分立，1404年维陶塔斯并入立陶宛。' },
     qiernigeweifu_gongguo: { start: 1024, end: 1402, source: 'Wikipedia「Mstislav of Chernigov」「Principality of Chernigov」：988年姆斯季斯拉夫受封特穆塔拉干公国（1024年进据切尔尼戈夫合为一国），1402年并入立陶宛｜确证', note: '2026-11-11 GG第五轮核定：原 1024–1402' },
     jialixiya: { start: 1124, end: 1349, source: 'Wikipedia「加利西亚-沃里尼亚王国」：1124年加利西亚公国立，1199年与沃里尼亚合并，1349年波兰吞并。', note: '丹尼尔1245年受教皇加冕为罗斯国王。' },
@@ -275,8 +261,8 @@ export const FACTION_SPAN: Readonly<Record<string, FactionSpan>> = {
     baizanting: { start: 395, end: 1458, source: 'Wikipedia「拜占庭帝国」：395年狄奥多西分治东帝国，1453年君士坦丁堡陷落。' },
     bosi_puluosi: { start: -438, end: 370, source: 'Wikipedia「博斯普鲁斯王国」：前438年斯巴托科斯王朝立国，约370年为匈人所灭。' },
     kelimiya: { start: 1096, end: 1797, source: 'Wikipedia「热那亚共和国」：1096年自治公社成立，1797年拿破仑建利古里亚共和国终之。', note: '卡法（Gazaria）为其黑海殖民地。' },
-    litaowan: { start: 980, end: 1795, source: '《奎德林堡编年史》、Wikipedia「Grand Duchy of Lithuania」：约980年波罗的立陶宛早期部族王权形成（1009首载内蒂梅尔，已并入立陶宛部族），1236年明道加斯统一大公国，1795年瓜分亡国｜推定（980早期部族上限为约数，1009首载与1795亡国确证）', note: '2026-11-11 GG第五轮核定：原 1236–1795' },
-    bolan: { start: 960, end: 1795, source: 'Wikipedia「皮亚斯特王朝」「波兰王国」：约960年梅什科一世建皮亚斯特波兰公国，1025年博莱斯瓦夫一世加冕为王（已并入波兰公国），1795年第三次瓜分亡｜确证', note: '2026-11-11 GG第五轮核定：原 1025–1795' },
+    litaowan: { start: 1050, end: 1795, source: '《奎德林堡编年史》、Wikipedia「Grand Duchy of Lithuania」：约980年波罗的立陶宛早期部族王权形成（1009首载内蒂梅尔，已并入立陶宛部族），1236年明道加斯统一大公国，1795年瓜分亡国｜推定（980早期部族上限为约数，1009首载与1795亡国确证）', note: '2026-11-11 GG第五轮核定：原 1236–1795' },
+    bolan: { start: 1025, end: 1569, source: 'Wikipedia「皮亚斯特王朝」「波兰王国」：约960年梅什科一世建皮亚斯特波兰公国，1025年博莱斯瓦夫一世加冕为王（已并入波兰公国），1795年第三次瓜分亡｜确证', note: '2026-11-11 GG第五轮核定：原 1025–1795' },
     baojian_qishi: { start: 1202, end: 1561, source: 'Wikipedia「Livonian Brothers of the Sword」「Livonian Order」：1202年阿尔伯特主教创立宝剑骑士团，1237年改组为立窝尼亚骑士团延续统治（含团长普莱滕贝格），1561年世俗化解散｜确证；开国/起事将领年逾20岁（布克斯赫夫登 生1165 登1185，起事时37岁），按规则维持信史起兵/立国年1202，建议历史模式出场年取 max(登场年,势力起始年)', note: '2026-11-11 GG第五轮核定：原 1202–1237' },
     teweier_gongguo: { start: 1247, end: 1485, source: 'Wikipedia「特维尔大公国」：1247年雅罗斯拉夫分封特维尔，1485年并入莫斯科。' },
     suzidaer: { start: 1125, end: 1392, source: 'Wikipedia「Vladimir-Suzdal」：1125年尤里·多尔戈鲁基迁都苏兹达尔立罗斯托夫—苏兹达尔公国（1157安德烈迁弗拉基米尔），1392年并入莫斯科｜确证', note: '2026-11-11 GG第五轮核定：原 1157–1392' },
@@ -286,11 +272,11 @@ export const FACTION_SPAN: Readonly<Record<string, FactionSpan>> = {
     tiaodun_qishi: { start: 1224, end: 1525, source: 'Wikipedia「条顿骑士团国」：1224年据普鲁士建骑士团国，1525年阿尔布雷希特世俗化为普鲁士公国。', note: '1190年建团。' },
     yelusalengwg: { start: 1099, end: 1291, source: 'Wikipedia「耶路撒冷王国」：1099年十字军立国，1291年阿卡陷落。' },
     shengdian_qishi: { start: 1119, end: 1312, source: 'Wikipedia「圣殿骑士团」：1119年建团，1312年教宗诏令解散。', note: '1314年末任大团长莫莱被火刑。' },
-    maerta_qishi: { start: 1113, end: 1798, source: 'Wikipedia「医院骑士团」：1113年获教宗承认，1530年据马耳他，1798年马耳他被拿破仑夺取。', note: '此后转受俄罗斯沙皇庇护，延续至今日之马耳他骑士团。' },
-    danmai: { start: 714, end: 1900, source: 'Wikipedia「丹麦王国」：约714年昂冈图尔见于法兰克记载，历维京、中世纪埃斯特里德森王朝及近代丹麦—挪威王国（已并入中世纪丹麦、丹麦-挪威），延续至今按1900截断｜确证（714见于阿尔昆记载，1900按规则截断）', note: '2026-11-11 GG第五轮核定：原 714–1047' },
+    maerta_qishi: { start: 1113, end: 1530, source: 'Wikipedia「医院骑士团」：1113年获教宗承认，1530年据马耳他，1798年马耳他被拿破仑夺取。', note: '此后转受俄罗斯沙皇庇护，延续至今日之马耳他骑士团。' },
+    danmai: { start: 1047, end: 1900, source: 'Wikipedia「丹麦王国」：约714年昂冈图尔见于法兰克记载，历维京、中世纪埃斯特里德森王朝及近代丹麦—挪威王国（已并入中世纪丹麦、丹麦-挪威），延续至今按1900截断｜确证（714见于阿尔昆记载，1900按规则截断）', note: '2026-11-11 GG第五轮核定：原 714–1047' },
     xinbuli: { start: -150, end: -101, source: 'Wikipedia「Cimbri」：约前150年日德兰半岛辛布里部族成形，约前120年波伊奥里克斯率众南迁，前101年韦尔切利之战败亡｜推定（前150部族上限为约数，前101确证）', note: '2026-11-11 GG第五轮核定：原 -120–-101' },
     ruidian_si: { start: 970, end: 1900, source: 'Wikipedia「奥洛夫·舍特科农」「瑞典历史」：约970年胜利者埃里克开创瑞典王统（子奥拉夫·舍特科农继之；已并入中世纪瑞典），延续至今按1900截断｜确证', note: '2026-11-11 GG第五轮核定：原 1523–1900' },
-    kasidiliya: { start: 850, end: 1479, source: 'Wikipedia「卡斯蒂利亚王国」：850年罗德里戈受封卡斯蒂利亚伯爵（已并入卡斯蒂利亚伯国），1065年升王国，1479年与阿拉贡联合建西班牙｜确证', note: '2026-11-11 GG第五轮核定：原 1065–1479' },
+    kasidiliya: { start: 1065, end: 1479, source: 'Wikipedia「卡斯蒂利亚王国」：850年罗德里戈受封卡斯蒂利亚伯爵（已并入卡斯蒂利亚伯国），1065年升王国，1479年与阿拉贡联合建西班牙｜确证', note: '2026-11-11 GG第五轮核定：原 1065–1479' },
     aboerleiya: { start: 1000, end: 1420, source: 'Wikipedia「Arborea 判官国」：撒丁四判官国之一，1420年末代判官将主权售予阿拉贡而亡', note: '起年约在10世纪末—11世纪初（判官国形成期）' },
     teluoyi: { start: -1700, end: -1180, source: 'Wikipedia「特洛伊」：考古分期特洛伊VI–VII约前1700–前1180，VIIa毁于战火；荷马《伊利亚特》', note: '年代属考古推定；传说特洛伊战争约前1180年' },
     peilieya_gongguo: { start: 1054, end: 1239, source: 'Wikipedia「佩列亚斯拉夫公国」：1054年雅罗斯拉夫分封，1239年蒙古攻灭' },
@@ -311,7 +297,7 @@ export const FACTION_SPAN: Readonly<Record<string, FactionSpan>> = {
     nanyue: { start: -206, end: -111, source: '《史记·南越列传》：秦亡后赵佗击并桂林、象郡，自立为南越武王（史记作秦破灭后即自立，取前206；旧取前204，CC 12-13 改）；前111年汉武帝灭南越｜确证。前214年乃秦置南海等郡、赵佗为龙川令，尚属秦将，非南越政权起始', note: '2026-11-26 按史改回称王年：原误作 -214（秦置郡），应 -204（赵佗称南越武王）' },
     yong_zhanghan: { start: -206, end: -205, source: '《史记·项羽本纪》《史记·高祖本纪》：章邯受封为雍王，次年废丘陷、章邯自杀。' },
     qin: { start: -905, end: -206, source: 'Wikipedia「秦国」：约前905年非子封秦邑，前221年统一为秦朝，前206年亡' },
-    song: { start: 956, end: 1279, source: 'Wikipedia「宋朝」：960年陈桥兵变，1279年崖山海战亡', note: '含北宋、南宋；1127年南渡' },
+    song: { start: 956, end: 1127, source: 'Wikipedia「宋朝」：960年陈桥兵变，1279年崖山海战亡', note: '含北宋、南宋；1127年南渡' },
     yan: { start: -1044, end: -222, source: 'Wikipedia「燕国」：召公奭封燕约前1044，前222年为秦所灭' },
     zhao: { start: -636, end: -204, source: 'Wikipedia「赵国」：前403年列为诸侯，前228年邯郸陷、前222年代王嘉亡', note: '秦末张耳、陈馀复立赵王歇（前208–前204）' }, // 2026-12-26 CC 合并：含赵氏、赵嘉代国
     douxia: { start: 611, end: 621, source: '《旧唐书·窦建德传》：大业七年（611）窦建德入高鸡泊起兵（617称长乐王、618称夏王），621年虎牢被擒杀｜确证；开国/起事将领年逾20岁（窦建德 生573 登593，起事时38岁），按规则维持信史起兵/立国年611，建议历史模式出场年取 max(登场年,势力起始年)', note: '2026-11-11 GG第五轮核定：原 618–621' },
@@ -338,7 +324,7 @@ export const FACTION_SPAN: Readonly<Record<string, FactionSpan>> = {
     min: { start: 885, end: 945, source: '《新五代史·闽世家》：光启元年（885）王潮、王审知兄弟自固始率军入闽割据（893据福州、909封闽王），945年亡于南唐｜确证；开国/起事将领年逾20岁（王审知 生862 登882，起事时23岁），按规则维持信史起兵/立国年885，建议历史模式出场年取 max(登场年,势力起始年)', note: '2026-11-11 GG第五轮核定：原 909–945' },
     bohai: { start: 696, end: 926, source: '《旧唐书·渤海靺鞨传》：696年营州之乱乞乞仲象与大祚荣父子率粟末靺鞨东奔起兵，698年建震国（渤海），926年亡于辽｜确证；开国/起事将领年逾20岁（大祚荣 生645 登665，起事时51岁），按规则维持信史起兵/立国年696，建议历史模式出场年取 max(登场年,势力起始年)', note: '2026-11-11 GG第五轮核定：原 698–926' },
     dangxiang: { start: 881, end: 1227, source: '《宋史·夏国传》《旧唐书·僖宗纪》：881年拓跋思恭领定难军节度使据夏州开基，经李继迁至1038年李元昊称帝建大夏，1227年亡于蒙古｜确证', note: '2026-11-11 GG第五轮核定：原 1038–1227' },
-    menggu_d: { start: 700, end: 1260,   // 2026-12-03 CC：1260 忽必烈即位、表上元写 1260 次年才换旗，原 1259 让 160 个据点 1260 年空一年文化旗
+    menggu_d: { start: 1130, end: 1260,   // 2026-12-03 CC：1260 忽必烈即位、表上元写 1260 次年才换旗，原 1259 让 160 个据点 1260 年空一年文化旗
  source: '《旧唐书·室韦传》《元朝秘史》《明史·鞑靼传》：约700年蒙兀室韦见于唐代史籍（已并入蒙兀室韦孛端察儿），1206年成吉思汗建大蒙古国，1635年察哈尔林丹汗子额哲降后金｜确证（700为唐载蒙兀室韦上限，1206、1635确证）', note: '2026-11-11 GG第五轮核定：原 1206–1635' },
     manzhou_d: { start: 1403, end: 1900, source: '1403 设建州卫起；1616 努尔哈赤建金，1636 改国号大清，1912 逊位' },
     ming_d: { start: 1355, end: 1645, source: '《明史·太祖本纪》：至正十六年（1356）朱元璋攻克集庆改应天府自称吴国公，正式建立独立割据政权（1368称帝建明），1644年崇祯殉国｜确证；开国/起事将领年逾20岁（陶洪 生1320 登1340，起事时36岁），按规则维持信史起兵/立国年1356，建议历史模式出场年取 max(登场年,势力起始年)', note: '2026-11-11 GG第五轮核定：原 1368–1644' },
@@ -365,7 +351,7 @@ export const FACTION_SPAN: Readonly<Record<string, FactionSpan>> = {
     yamato: { start: 250, end: 1185, source: '2026-12-26 与同脉势力合并，起止随并；Wikipedia「ヤマト王権」「飛鳥時代」：约250年箸墓古坟前后大和王权成形，至700年（701年大宝律令改定国号「日本」）；邪马台不并入｜推定（250古坟上限为考古通说，701大宝律令改号确证）', note: '2026-12-13 主人定口径：大和 250–700，701起拆分「日本」riben' },
     rouran: { start: 330, end: 555, source: '《魏书·蠕蠕传》，柔然汗国约 330 年兴起，552 年被突厥击破、555 年余众降亡', note: '402 年社仑称丘豆伐可汗，立汗国制度' },
     baiji: { start: -18, end: 660, source: '《三国史记·百济本纪》，前 18 年温祚建国，660 年罗唐联军灭之', note: '另有后百济（甄萱）900–936 年，与本条分开' },
-    tubo: { start: -127, end: 861, source: '《新唐书·吐蕃传》《贤者喜宴》、Wikipedia「吐蕃分裂时期」：传统以前127年聂赤赞普立雅砻悉补野部，618年松赞干布建吐蕃帝国，842年分裂后王裔古格王朝延至1635年亡于拉达克（已并入雅砻部落、古格、琼波氏）｜推定（前127为藏史传统纪年，618、842、1635确证）', note: '2026-11-11 GG第五轮核定：原 618–842' },
+    tubo: { start: 618, end: 861, source: '《新唐书·吐蕃传》《贤者喜宴》、Wikipedia「吐蕃分裂时期」：传统以前127年聂赤赞普立雅砻悉补野部，618年松赞干布建吐蕃帝国，842年分裂后王裔古格王朝延至1635年亡于拉达克（已并入雅砻部落、古格、琼波氏）｜推定（前127为藏史传统纪年，618、842、1635确证）', note: '2026-11-11 GG第五轮核定：原 618–842' },
     // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 guge 910–1635 已删（并入 tubo）
     tujue: { start: 460, end: 745, source: '《周书·突厥传》《新唐书·突厥传》：约460年阿史那氏迁金山统领突厥部落（546土门并铁勒、552建突厥汗国），744年后突厥亡于回纥｜推定（460金山立部为史源推算，552、744确证）', note: '2026-11-11 GG第五轮核定：原 552–744' },
     dayue: { start: 968, end: 1400, source: '2026-12-26 与同脉势力合并，起止随并；《大越史记全书》：1009年李公蕴建李朝（1054改国号大越，历陈朝、黎利1418蓝山起义与1428–1789后黎朝，已并入后黎朝），1789年亡于西山朝｜确证', note: '2026-11-11 GG第五轮核定：原 1054–1804' },
@@ -409,7 +395,7 @@ export const FACTION_SPAN: Readonly<Record<string, FactionSpan>> = {
     yang_aner: { start: 1214, end: 1214, source: '《金史·仆散安贞传》，1214 年杨安儿称王建元天顺，同年败死', note: '余部归杨妙真、李全，红袄军延续至 1231 年' },
     huarazim: { start: 992, end: 1231, source: 'Wikipedia「花剌子模」，1077 年阿努什的斤家族受封花剌子模沙，1231 年扎兰丁死、帝国亡' },
     pagan: { start: 849, end: 1297, source: 'Wikipedia「蒲甘王国」，849 年建城立国，1287 年蒙古入侵后至 1297 年亡' },
-    champa: { start: 192, end: 1832, source: 'Wikipedia「占婆」，192 年区连立林邑，1832 年阮朝废其地为平顺省', note: '历林邑—环王—占城诸号' },
+    champa: { start: 757, end: 1832, source: 'Wikipedia「占婆」，192 年区连立林邑，1832 年阮朝废其地为平顺省', note: '历林邑—环王—占城诸号' },
     dongxia: { start: 1215, end: 1233, source: '《元史·太祖纪》，1215 年蒲鲜万奴据辽东称大真（东夏），1233 年为蒙古所灭' },
     chagatai: { start: -200, end: 450, source: '《汉书·西域传》车师；450 年车师前部为北凉沮渠安周攻灭', note: '不确定：建国年无确载，前部治交河城' },
     kereyid: { start: 1000, end: 1203, source: '《元朝秘史》克烈部记载，1203 年王汗（脱斡邻）败亡、部众并入蒙古', note: '不确定：兴起年代为 11 世纪之推定' },
@@ -431,7 +417,7 @@ export const FACTION_SPAN: Readonly<Record<string, FactionSpan>> = {
     guiyi: { start: 848, end: 1036, source: '《资治通鉴》卷二四八（848 张议潮起义归唐）、Wikipedia: Guiyi Circuit（1036 沙州陷于西夏）', note: '张氏—曹氏两姓相继，失敦煌后终结。' },
     joseon: { start: 1392, end: 1897, source: 'Wikipedia: Joseon；1392 李成桂立国，1897 改号大韩帝国', note: '卫满朝鲜（前194—前108）为同族前代政权，非本朝。' },
     siam: { start: 1351, end: 1767, source: 'Wikipedia: Ayutthaya Kingdom；1351 乌通王建阿瑜陀耶，1767 陷于缅军', note: '郑信所建吞武里王朝（1767—1782）为其后另一政权。' },
-    chenla: { start: 550, end: 1431, source: 'Wikipedia: Chenla / Khmer Empire；约550 真腊立国，802 起为吴哥王朝，1431 弃吴哥', note: '拔婆跋摩一世属真腊前期，阇耶跋摩、苏耶跋摩为吴哥期。' },
+    chenla: { start: 550, end: 802, source: 'Wikipedia: Chenla / Khmer Empire；约550 真腊立国，802 起为吴哥王朝，1431 弃吴哥', note: '拔婆跋摩一世属真腊前期，阇耶跋摩、苏耶跋摩为吴哥期。' },
     dashun: { start: 1628, end: 1645, source: '《明史·李自成传》：崇祯元年（1628）陕北民变爆发、次年李自成起兵投高迎祥（1644西安建大顺），1645年九宫山败亡｜确证；开国/起事将领年逾20岁（李自成 生1606 登1626，起事时22岁），按规则维持信史起兵/立国年1628，建议历史模式出场年取 max(登场年,势力起始年)', note: '2026-11-11 GG第五轮核定：原 1644–1645' },
     daxi_ming: { start: 1630, end: 1646, source: '《明史·张献忠传》：崇祯三年（1630）张献忠于米脂十八寨起兵称八大王（1644成都建大西），1646年凤凰山战死｜确证；开国/起事将领年逾20岁（张献忠 生1606 登1626，起事时24岁），按规则维持信史起兵/立国年1630，建议历史模式出场年取 max(登场年,势力起始年)', note: '2026-11-11 GG第五轮核定：原 1644–1646' },
     chenghan: { start: 298, end: 347, source: '《晋书·李特载记》《李雄载记》：298年李特率秦雍六郡巴氐流民入蜀割据绵竹（304年李雄称成都王、306称帝），347年桓温灭成汉｜确证；开国/起事将领年逾20岁（范长生 生218 登238，起事时80岁），按规则维持信史起兵/立国年298，建议历史模式出场年取 max(登场年,势力起始年)', note: '2026-11-11 GG第五轮核定：原 304–347' },
@@ -462,7 +448,7 @@ export const FACTION_SPAN: Readonly<Record<string, FactionSpan>> = {
     // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 suogediyana -540–-327 已删（并入 sogdian）
     // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 julushi -530–-329 已删（并入 sogdian）
     geluolu: { start: 600, end: 840, source: 'Wikipedia: Karluks；约6世纪末三姓见于记载，8世纪中叶建叶护国，840 后融入喀喇汗' },
-    yuchi: { start: -232, end: 1006, source: 'Wikipedia: Kingdom of Khotan；传前232年建国，1006 为喀喇汗所灭', note: '尉迟氏王统；起年为传说纪年。' },
+    yuchi: { start: -232, end: 675, source: 'Wikipedia: Kingdom of Khotan；传前232年建国，1006 为喀喇汗所灭', note: '尉迟氏王统；起年为传说纪年。' },
     an: { start: 1428, end: 1599, source: 'Wikipedia: Uzbek Khanate / Shaybanid dynasty；1428 阿布海儿立国，1599 昔班尼朝为阿斯特拉罕朝所代', note: '昔班尼 1500 取河中，都布哈拉。' },
     shi_clan: { start: 600, end: 751, source: '《隋书·西域传》《新唐书·西域传》；约6世纪末石国见于记载，751 怛罗斯战后为阿拉伯所毁' },
     gaoche: { start: 487, end: 541, source: '《魏书·高车传》：487 阿伏至罗率部西迁建高车国，541 为柔然所灭' },
@@ -549,7 +535,6 @@ export const FACTION_SPAN: Readonly<Record<string, FactionSpan>> = {
     // 🔴 [2026-11-20 主人令「把叛军删除，不设置叛军势力」] 原 `panshu`（叛军）条目不删除势力已不存于 FACTIONS，
     //    无主据点一律按「没有势力」表现（不挂势力色、贴据点文化符号），不再有叛军政权。
     you: { start: 188, end: 199, source: '《后汉书·公孙瓒传》：188年公孙瓒督乌桓突骑赴幽州讨张纯渐据幽州（191年大破黄巾威震河北），199年易京楼破自焚亡（唐末刘仁恭已移归李唐）｜确证；开国/起事将领年逾20岁（严纲 生150 登170，起事时38岁），按规则维持信史起兵/立国年188，建议历史模式出场年取 max(登场年,势力起始年)', note: '2026-11-11 GG第五轮核定：原 191–913' },
-    // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 pisha -300–1006 已删（并入 yuchi）
     yumi: { start: -200, end: 175, source: '《汉书·西域传》《后汉书·西域传》：西汉前2世纪已载扜弥国，东汉熹平四年（175）为于阗王安国攻破屠城｜确证（下限据《后汉书》熹平四年于阗破扜弥修正，上限为西汉通西域约数）', note: '2026-11-11 GG第五轮核定：原 -200–100' },
     xiye: { start: -200, end: 100, source: '不确定：《汉书·西域传》西夜国「王号子合王」，后属疏勒，无起止纪年', note: '西夜—子合，今叶城南｜估算依据：前2世纪已立国（子合王）；后属疏勒，取东汉初100。' },
     galangdiba: { start: 1600, end: 1900, source: 'Wikipedia「波密土王」：约17世纪初设波密噶朗第巴世袭政权，1928年噶厦攻灭，按规则于1900截断｜推定（1600上限为约数，1900截断）', note: '2026-11-11 GG第五轮核定：原 1600–1928' },
@@ -631,7 +616,7 @@ export const FACTION_SPAN: Readonly<Record<string, FactionSpan>> = {
     yilihanguo_d: { start: 1253, end: 1335, source: '《史集》、Wikipedia「Ilkhanate」：1253年旭烈兀奉蒙哥汗命统大军西征波斯（1256灭木剌夷开国），1335年不赛因死后解体｜确证；开国/起事将领年逾20岁（旭烈兀 生1218 登1238，起事时35岁），按规则维持信史起兵/立国年1253，建议历史模式出场年取 max(登场年,势力起始年)', note: '2026-11-11 GG第五轮核定：原 1256–1335' },
     wulaertu: { start: 884, end: 1045, source: '维基「巴格拉图尼王朝」：884年阿硕特一世称亚美尼亚王，1045年为拜占庭所并', note: '所挂托罗斯二世属奇里乞亚亚美尼亚，为同期另支' },
     wulaertu_guo: { start: -860, end: -590, source: '维基「乌拉尔图」：前9世纪中叶萨尔杜里一世建国，前590年为米底所灭' },
-    gelujiya: { start: 1008, end: 1801, source: '维基「格鲁吉亚王国」：1008年巴格拉特三世统一，1490年分裂；东格鲁吉亚1801年为俄国所并', note: '塔玛尔为统一王国鼎盛期，埃雷克莱二世为卡尔特利-卡赫季末代' },
+    gelujiya: { start: 1008, end: 1762, source: '维基「格鲁吉亚王国」：1008年巴格拉特三世统一，1490年分裂；东格鲁吉亚1801年为俄国所并', note: '塔玛尔为统一王国鼎盛期，埃雷克莱二世为卡尔特利-卡赫季末代' },
     bendou: { start: 1204, end: 1461, source: '维基「特拉布宗帝国」：1204年阿历克塞一世建国，1461年为奥斯曼所灭' },
     saipulusi: { start: 1187, end: 1489, source: 'Wikipedia: Kingdom of Cyprus；1192 居伊·德·吕西尼昂受封塞浦路斯，1489 卡特琳娜让位威尼斯', note: '吕西尼昂家世袭，后经热那亚、威尼斯。' },
     bendou_d: { start: -281, end: -63, source: 'Wikipedia: Kingdom of Pontus；前281 米特里达梯一世建国，前63 庞培灭本都', note: '法尔纳克一世取锡诺普为都；密特里达梯六世败后国除。' },
@@ -687,7 +672,6 @@ export const FACTION_SPAN: Readonly<Record<string, FactionSpan>> = {
     taino_d: { start: 1492, end: 1533, source: 'Wikipedia: Taíno；1492 哥伦布抵加勒比后泰诺诸酋长领地结盟抗西（哈土依 1512 就义、恩里基约起事至 1533 讲和）', note: '非统一政权，按抗西军事联盟期估算（1492–1533）。' },
     guanche: { start: -1000, end: 1496, source: 'Wikipedia: Guanches；不确定：关切人无统一政权，1496 特内里费陷落为其独立终结', note: '柏柏尔系；本特胡伊为特内里费王。｜估算依据：关切人约前1000迁入加那利诸岛（通行推算）。' },
     chamorro: { start: 800, end: 1695, source: 'Wikipedia: Chamorro people；不确定：查莫罗拉特石期酋长领地约800 年起，1695 西班牙平定马里亚纳', note: '主邑阿加尼亚；胡劳为 1670 年代反抗西班牙的酋长。' },
-    // 🔴 [2026-11-04 按历史修复] yasuer（亚速尔，1432 年起为葡萄牙属地）不是政权，势力已并入葡萄牙(putaoya)，存续年删除
     inca: { start: 1197, end: 1533, source: 'Wikipedia「库斯科王国」「印加帝国」：约1197年曼科·卡帕克建库斯科王国，1438年帕查库特克扩建印加帝国，1533年亡于西班牙｜推定（1197库斯科建国为印加编年通说，1438、1533确证）', note: '2026-11-11 GG第五轮核定：原 1438–1533' },
     maya: { start: 100, end: 900, source: 'Wikipedia: Tikal；蒂卡尔王朝约公元100 年建立，约900 年古典期崩溃', note: '十八兔属科潘、帕卡尔属帕伦克，诸城邦同期并立。' },
     mapuche: { start: 1470, end: 1883, source: 'Wikipedia: Mapuche / Arauco War；不确定：马普切诸部约 1470 年抗印加南征结盟、1550 起抗西班牙（阿劳卡尼亚战争），1883 阿劳卡尼亚被智利吞并', note: '劳塔罗 1550 年代抗西班牙；瓜科尔达属佩尔肯人。｜估算依据：按马普切军事联盟抗外敌时期估算（1470–1883）。' },
@@ -702,7 +686,7 @@ export const FACTION_SPAN: Readonly<Record<string, FactionSpan>> = {
     manzheboyi: { start: 1222, end: 1527, source: '《诸王志》、Wikipedia「Singhasari」「Majapahit」：1222年肯·阿罗克建罗阇萨王朝信诃沙里王国，1293年王婿罗登·韦查耶复国建满者伯夷，1527年亡于淡目｜确证', note: '2026-11-11 GG第五轮核定：原 1293–1527' },
     zhelouqi: { start: 551, end: 1192, source: 'Wikipedia: Chahamanas of Shakambhari；约551 乔汉朝立国，1192 普里特维拉杰三世塔拉因战败', note: '都阿杰梅尔。' },
     suosuo: { start: 1150, end: 1235, source: 'Wikipedia: Sosso Empire；不确定：索索（卡尼亚加）王国约12世纪中叶兴起，1235 基里纳为松迪亚塔所破', note: '苏曼古鲁（苏毛罗·坎特）为末王。' },
-    ghana_diguo: { start: 100, end: 1200, source: 'Wikipedia「加纳帝国」：索宁克人瓦加杜（加纳）王国口述与考古上限约公元100–300年（已并入瓦加杜），约1200年苏苏人攻陷库姆比萨利赫瓦解｜推定（瓦加杜早期王统无成文确年，按学界100–1200通说）', note: '2026-11-11 GG第五轮核定：原 300–1200' },
+    ghana_diguo: { start: 476, end: 1200, source: 'Wikipedia「加纳帝国」：索宁克人瓦加杜（加纳）王国口述与考古上限约公元100–300年（已并入瓦加杜），约1200年苏苏人攻陷库姆比萨利赫瓦解｜推定（瓦加杜早期王统无成文确年，按学界100–1200通说）', note: '2026-11-11 GG第五轮核定：原 300–1200' },
     antiaokegongguo: { start: 1122, end: 1250, source: 'Wikipedia「Imad al-Din Zengi」「Zengid dynasty」：1122年伊马德丁·赞吉受封瓦西特与巴士拉总督起家（1127领摩苏尔阿塔贝格），1250年摩苏尔支终结｜确证', note: '2026-11-11 GG第五轮核定：原 1127–1250' },
     saimien: { start: 350, end: 1627, source: '不确定：Wikipedia: Kingdom of Simien 明言为 semi-legendary（半传说）贝塔以色列犹太王国，除 12 世纪图德拉的便雅悯记载外无编年，尤迪特属 10 世纪传说', note: '塞米恩山地贝塔以色列王国；1627 年苏塞尼奥斯一世平定后不复为独立政权，亦属传说纪年｜估算依据：半传说贝塔以色列王国传统建党期取4世纪中350；1627苏塞尼奥斯一世平定。' },
     kaliya: { start: -520, end: -334, source: '希罗多德《历史》VII.99、Wikipedia「Lygdamid dynasty」「Hecatomnid dynasty」：约前520年吕格达米斯一世建卡里亚王系（阿尔特米西亚一世继之），经赫卡托姆努斯朝至前334年归亚历山大｜推定（前520吕格达米斯立朝为约数，前334确证）', note: '2026-11-11 GG第五轮核定：原 -395–-334' },
@@ -742,10 +726,15 @@ export const FACTION_SPAN: Readonly<Record<string, FactionSpan>> = {
     nuowei: { start: 860, end: 1066, source: '《挪威王列传》、Wikipedia「Harald Fairhair」：约860年金发哈拉尔继父黑色哈夫丹任西福尔国王（872年哈夫斯峡湾统一挪威），1066年哈德拉达战死斯坦福桥｜推定（860继西福尔王位为萨迦编年通说，872、1066确证）', note: '2026-11-11 GG第五轮核定：原 872–1066' },
     keernuwaye: { start: 410, end: 936, source: '不确定：康沃尔（布立吞人王国，Dumnonia 支系）起始无定说；936 年阿塞尔斯坦并吞（Wikipedia: Kingdom of Cornwall）', note: '格拉德隆属不列颠传说人物｜估算依据：罗马撤出不列颠（410）后康沃尔布立吞王国自成一体。' },
     wuer: { start: -2112, end: -2004, source: 'Wikipedia: Third Dynasty of Ur（乌尔纳姆前 2112 年建，前 2004 年伊比辛被以拦掳走）', note: '新苏美尔乌尔第三王朝' },
-    jienei: { start: 765, end: 1468, source: 'Wikipedia: Djenné —《苏丹史》（Tarikh al-Sudan）载杰内城邦建于回历 150 年（约公元 765–767 年，一说 800 年），13 世纪科伊孔博罗改宗伊斯兰建大清真寺；1468 年为桑海所并', note: '加纳—马里商路商城｜估算依据：按《苏丹史》中世纪杰内建城纪年（765–1468），不含史前杰内-杰诺聚落。' },
+    jienei: { start: 765, end: 1473, source: 'Wikipedia: Djenné —《苏丹史》（Tarikh al-Sudan）载杰内城邦建于回历 150 年（约公元 765–767 年，一说 800 年），13 世纪科伊孔博罗改宗伊斯兰建大清真寺；1473 年为桑海所并（1468 年桑海先取廷巴克图）', note: '加纳—马里商路商城｜估算依据：按《苏丹史》中世纪杰内建城纪年（765–1468），不含史前杰内-杰诺聚落。' },
+    kaabu: { start: 1235, end: 1867, source: 'Wikipedia「Kaabu」「Tiramakhan Traore」：约1235年后松迪亚塔部将蒂拉马坎西征开创，为马里西部行省；1537年自立；1867年坎萨拉陷于富塔贾隆军，国亡', note: '起年为口述史约数；坎萨拉陷落一说1865年' },
+    kano: { start: 999, end: 1807, source: 'Wikipedia「Kingdom of Kano」「Sultanate of Kano」：《卡诺编年史》载巴高达999年即位，1349年起奉伊斯兰教称苏丹，1807年为富拉尼圣战军所并', note: '起年据《卡诺编年史》' },
+    zazzau: { start: 1390, end: 1808, source: 'Wikipedia「Zazzau」「Kanajeji」：《卡诺编年史》载约1390—1410年卡诺王卡纳杰吉与扎扎乌交战；1808年为富拉尼圣战军所并', note: '王表更早而无确证，起年取首次见于战事' },
+    bornu: { start: 1387, end: 1893, source: 'Wikipedia「Bornu Empire」「Ngazargamu」：约1380年代赛法瓦王室弃加涅姆西迁博尔努，约1484年立都恩加扎加穆，1893年亡于拉比赫', note: '西迁年为约数' },
+    ayier: { start: 1405, end: 1900, source: 'Wikipedia「Sultanate of Agadez」：图阿雷格诸部约1405年共立苏丹，1500、1515年两受桑海征讨，1591年后复自主，1900年为法国所并', note: '起年一说1449年' },
+    banbala: { start: 1712, end: 1861, source: 'Wikipedia「Ségou Empire」「Bitòn Coulibaly」：1712年比顿·库利巴利在塞古立国，1861年为哈吉·奥马尔军攻取' },
     muwaxide: { start: 1121, end: 1269, source: 'Wikipedia: Almohad Caliphate（1121 年伊本·图马尔特立运动，1269 年马拉喀什陷落）', note: '雅库布·曼苏尔 1195 年阿拉科斯胜基督教联军' },
     yilaka: { start: 1470, end: 1541, source: 'Wikipedia「Iraca」「Tundama」：约1470年穆伊斯卡索加莫索与通达马领地兴起，抗击西班牙至1541年通达马被杀陷落｜推定（1470上限为约数，1541通达马遇害确证）', note: '2026-11-11 GG第五轮核定：原 1470–1539' },
-    // 🔴 [2026-11-04 按历史修复] xingelana（新格拉纳达总督区 1717–1819）不是政权，势力已并入西班牙(xibanya)，存续年删除
     gualani: { start: 1537, end: 1801, source: 'Wikipedia: Guaraní people / Guaraní War — 1537 亚松森建城后瓜拉尼诸部与西葡交战及建立耶稣会传教区自治武装，1756 瓜拉尼战争、1801 七传教区被并', note: '尼古拉斯为 18 世纪传教区瓜拉尼首领｜估算依据：按殖民期瓜拉尼部族联盟与传教区自治武装存续期估算（1537–1801）。' },
     bulu: { start: -470, end: -317, source: '不确定：Wikipedia: Porus — 保拉瓦（Paurava）世系无编年，国境在杰赫勒姆河与切纳布河之间；波鲁斯约前 317 年被马其顿总督欧德摩斯诱杀，其国并入', note: '前 326 年希达斯皮斯河之战降亚历山大后仍领故地｜估算依据：波鲁斯前后六代世系上推（通行说法），取前470。' },
     mallabhum: { start: 694, end: 1806, source: 'Wikipedia: Mallabhum kingdom（末罗王朝 694 年都比什努布尔，1806 年为英属所并；末王年代有异说）', note: '比尔·汉比尔 1586–1620 在位' },
@@ -846,10 +835,8 @@ export const FACTION_SPAN: Readonly<Record<string, FactionSpan>> = {
     jianwen: { start: 1398, end: 1402, source: '《明史·恭闵帝本纪》：洪武三十一年闰五月（1398）朱允炆即帝位（次年改元建文），1402年靖难燕军入京｜确证；开国/起事将领年逾20岁（铁铉 生1366 登1386，起事时32岁），按规则维持信史起兵/立国年1398，建议历史模式出场年取 max(登场年,势力起始年)', note: '2026-11-11 GG第五轮核定：原 1399–1402' },
     shunde: { start: 1519, end: 1519, source: '《明史·宁王传》：正德十四年（1519）朱宸濠反于南昌、改元顺德，同年七月为王守仁所擒。', note: '起讫即建文年号年份；起兵至被擒同年之内，起讫取同一年。' },
     // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 early_chimu 850–1050 已删（并入 qimu）
-    // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 lithuanian_tribes 850–1050 已删（并入 litaowan）
     // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 hellas_theme 695–1050 已删（并入 baizanting）
     lugii: { start: -100, end: 400, source: 'Wikipedia: Lugii / Krakus；塔西佗《日耳曼尼亚志》与托勒密《地理志》载维斯瓦河—奥得河流域卢吉部族联盟（普热沃尔斯克文化，约前 100–400 年）', note: '克拉库斯为《波兰编年史》所载维斯瓦河上游建克拉科夫城的传说君王。' },
-    // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 wagadu 100–476 已删（并入 ghana_diguo）
     wu_han: { start: -195, end: -154, source: '《史记·吴王濞列传》：高祖十二年（前195）刘濞封吴王，都广陵；景帝三年（前154）吴楚七国之乱败，濞死国除', note: '汉初同姓诸侯国吴国（荆王刘贾故地），与前 585 年寿梦之吴不同一国；刘濞据广陵（今扬州）' },
     qi_zhangbu: { start: 23, end: 29, source: '《后汉书·张步传》：更始二年（24）张步据临淄自立为齐王，建武五年（29）为耿弇所破，降而复叛被斩', note: '新末东汉初临淄割据政权（齐王张步），与先秦姜齐、田齐不同一国；起讫取 GG 核定 23–29' },
     wangdaer: { start: 150, end: 534, source: 'Wikipedia「Vandal Kingdom」：439 年盖萨里克取迦太基立国，534 年贝利撒留灭之（汪达尔战争）', note: '日耳曼汪达尔—阿兰王国，都迦太基；与古典腓尼基迦太基（buni）不同政权' }, // 2026-12-26 CC 合并：含汪达尔诸部
@@ -1034,4 +1021,46 @@ export const FACTION_SPAN: Readonly<Record<string, FactionSpan>> = {
     lianglong_jun: { start: 178, end: 181, source: '《后汉书·朱儁传》：光和元年（178）合浦交趾乌浒蛮反，招引张梁龙等攻破郡县；光和四年（181）儁击斩梁龙' },
     liuyao_jun: { start: 194, end: 198, source: '《三国志·刘繇传》：兴平元年（194）繇为扬州刺史，徙治曲阿；兴平二年孙策破曲阿，建安三年（198）卒于豫章' },
     yizhou_mu: { start: 188, end: 214, source: '《三国志·刘二牧传》：中平五年（188）刘焉为益州牧；建安十九年（214）刘璋出降' },
+    pisha: { start: 675, end: 1006, source: '《旧唐书·地理志》《新唐书·西域传》：上元二年（675）于阗置毗沙都督府，以尉迟氏王为都督；1006 年前后为喀喇汗所并' },
+    linyi: { start: 192, end: 757, source: '《水经注》《晋书·四夷传》：初平中（约 192）区连据象林立国；《新唐书·南蛮传》：至德后更号环王，取 757' },
+    wuge: { start: 802, end: 1431, source: 'Wikipedia「Khmer Empire」：802 年阇耶跋摩二世于荔枝山称转轮王，1431 年都城为暹罗攻陷' },
+    mosike_gongguo: { start: 1283, end: 1547, source: 'Wikipedia「Grand Duchy of Moscow」：1283 年丹尼尔受封莫斯科，1547 年伊凡四世加冕沙皇' },
+    pulushi: { start: 1618, end: 1900, source: 'Wikipedia「Brandenburg-Prussia」「Kingdom of Prussia」：1618 年勃兰登堡与普鲁士共主，1701 年称王，延续至 1918 年按规则截断于 1900' },
+    nansong: { start: 1127, end: 1279, source: '《宋史·高宗纪》：建炎元年（1127）五月赵构即位于南京应天府；祥兴二年（1279）崖山亡' },
+    putaoya_diguo: { start: 1415, end: 1900, source: 'Wikipedia「Portuguese Empire」：1415 年攻取休达为海外领地之始，延续至 20 世纪按规则截断于 1900；本土归葡萄牙' },
+    bobang: { start: 1589, end: 1870, source: 'Wikipedia「House of Bourbon」：1589 年亨利四世继位，1792 年中断、1814 年复辟，1830 年后法国各政体不另立势力，止年随旧法兰西取 1870' },
+    dabuliedian: { start: 1707, end: 1900, source: 'Wikipedia「Kingdom of Great Britain」：1707 年《联合法案》英格兰与苏格兰合并，延续按规则截断于 1900' },
+    xishu_meizhou: { start: 1493, end: 1898, source: 'Wikipedia「Spanish America」：1493 年哥伦布二次西航于伊斯帕尼奥拉岛建殖民城，历新西班牙、秘鲁诸总督区，1898 年失古巴、波多黎各' },
+    xishu_dongyin: { start: 1565, end: 1898, source: 'Wikipedia「Spanish East Indies」：1565 年莱加斯皮于宿务建殖民地，1898 年失菲律宾、关岛' },
+    helan_dongyin: { start: 1602, end: 1799, source: 'Wikipedia「Dutch East India Company」：1602 年联省议会特许成立，可募兵、筑城、宣战媾和；1799 年底解散' },
+    helan_xiyin: { start: 1621, end: 1792, source: 'Wikipedia「Dutch West India Company」：1621 年特许成立，辖新尼德兰、荷属巴西与黄金海岸诸堡；1674 年重组，1792 年撤销' },
+    yingshu_yindu: { start: 1612, end: 1900, source: 'Wikipedia「Presidencies and provinces of British India」：1612 年东印度公司设苏拉特商馆，1858 年改由英王直辖，延续按规则截断于 1900' },
+    yingshu_meizhou: { start: 1607, end: 1900, source: 'Wikipedia「British America」：1607 年建詹姆斯敦；1783 年十三州独立后仍领加拿大、牙买加、百慕大，延续按规则截断于 1900' },
+    fashu_meizhou: { start: 1608, end: 1900, source: 'Wikipedia「French colonization of the Americas」：1608 年尚普兰建魁北克，1635 年据马提尼克；1763 年失加拿大，加勒比诸岛延续按规则截断于 1900' },
+    faguo_dongyin: { start: 1664, end: 1769, source: 'Wikipedia「French East India Company」：1664 年柯尔贝尔奏请特许成立，1769 年停业' },
+    ruidian_diguo: { start: 1611, end: 1721, source: 'Wikipedia「Swedish Empire」：1611 年古斯塔夫二世继位至 1721 年《尼斯塔德和约》' },
+    sakexun: { start: 150, end: 449, source: '托勒密《地理志》（约 150）首载撒克逊人居易北河口以北；比德《英吉利教会史》：449 年亨吉斯特渡海入不列颠' },
+    jifu_luosi: { start: 830, end: 1132, source: '《往年纪事》：862 年留里克应邀、882 年奥列格据基辅；《贝尔坦年代记》839 年首载罗斯，起年取 830；1132 年姆斯季斯拉夫大公卒，诸公分立' },
+    danren: { start: 714, end: 1047, source: 'Wikipedia「Danes (tribe)」「Denmark」：714 年前后昂冈图尔王见于法兰克记载，1047 年斯韦恩二世继位、埃斯特里德森家立' },
+    danmai_nuowei: { start: 1524, end: 1814, source: 'Wikipedia「Denmark–Norway」：1524 年卡尔马联盟解体后两国共主，1814 年《基尔条约》分治' },
+    kartli_kakheti: { start: 1762, end: 1801, source: 'Wikipedia「Kingdom of Kartli-Kakheti」：1762 年埃雷克莱二世合并两王国，1801 年并入俄罗斯' },
+    bolan_gongguo: { start: 960, end: 1025, source: 'Wikipedia「Duchy of Poland (c. 960–1025)」：梅什科一世立国，1025 年勇者波列斯瓦夫加冕称王' },
+    bolan_litaowan: { start: 1569, end: 1795, source: 'Wikipedia「Polish–Lithuanian Commonwealth」：1569 年卢布林合并，1795 年第三次瓜分' },
+    mazhaer_buluo: { start: 830, end: 1000, source: 'Wikipedia「Hungarian tribes」「Principality of Hungary」：9 世纪七部联盟，895 年入喀尔巴阡盆地，1000 年伊什特万加冕' },
+    malta_qishi: { start: 1530, end: 1798, source: 'Wikipedia「Hospitaller Malta」：1530 年查理五世以马耳他封圣约翰骑士团，1798 年失岛' },
+    kasidiliya_boguo: { start: 850, end: 1065, source: 'Wikipedia「County of Castile」：约 850 年设伯国，1065 年桑乔二世始称卡斯蒂利亚王' },
+    wagadu: { start: 100, end: 476, source: '《费塔什史》《苏丹史》：伊斯兰教兴起前瓦加杜已有约二十代王；起年为传说估算' },
+    yarlung: { start: -127, end: 618, source: '藏史传统：前 127 年聂赤赞普即位；《敦煌本吐蕃历史文书》赞普世系；618 年前后松赞干布承业立吐蕃' },
+    menggu_wushi: { start: 700, end: 1130, source: '《旧唐书·北狄传》：室韦诸部有蒙兀室韦，居望建河；1130 年代合不勒汗立国后称蒙古' },
+    saxony_electorate: { start: 1356, end: 1806, source: 'Wikipedia「Electorate of Saxony」：1356 年金玺诏书确认选侯，1806 年升王国' },
+    litaowan_buzu: { start: 850, end: 1050, source: '《奎德林堡编年史》：1009 年首载立陶宛之名；布鲁诺施洗内蒂梅尔事。起年为估算' },
+    peiteng_yicha: { start: 1441, end: 1697, source: 'Jones《The Conquest of the Last Maya Kingdom》：玛雅潘瓦解（约 1441）后伊察人据佩滕伊察湖，1697 年诺赫佩滕为西班牙攻取' },
+    tikal: { start: -350, end: 869, source: 'Wikipedia「Tikal」：前 4 世纪已有纪念性建筑，869 年为最后一块纪年石碑' },
+    gente: { start: 1577, end: 1584, source: 'Wikipedia「Calvinist Republic of Ghent」：1577 年里霍夫、亨比泽起事，1584 年降于帕尔马公爵' },
+    zhanmusi_dang: { start: 1688, end: 1746, source: 'Wikipedia「Jacobitism」：1688 年詹姆斯二世去位后拥其复位者，1746 年卡洛登战后瓦解' },
+    boximiya_banglian: { start: 1619, end: 1620, source: 'Wikipedia「Bohemian Confederation」：1619 年 7 月波西米亚诸邦结盟，1620 年白山战后瓦解' },
+    dong_xiongyali: { start: 1526, end: 1570, source: 'Wikipedia「Eastern Hungarian Kingdom」：1526 年扎波尧伊受推为王，1570 年《施派尔条约》改称特兰西瓦尼亚亲王国' },
+    luomaniya: { start: 1501, end: 1503, source: 'Wikipedia「Duchy of Romagna」：1501 年教宗亚历山大六世封切萨雷·波吉亚为罗马涅公爵，1503 年瓦解' },
+    laqiweiwu: { start: 1547, end: 1669, source: 'Wikipedia「Radziwiłł family」「Union of Kėdainiai」：1547 年受封帝国诸侯；1655 年雅努什在凯代尼艾背离波兰、受瑞典保护；1669 年博古斯瓦夫卒，比尔扎一支绝嗣' },
+    sibolaituo: { start: 570, end: 1201, source: 'Wikipedia「Duchy of Spoleto」：约 570 年伦巴第人法罗阿尔德立国，1201 年并入教皇国' },
 };

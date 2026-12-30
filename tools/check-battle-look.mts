@@ -2,7 +2,10 @@
  * 战场美化自检（全部战术战斗共用）：喂假坐标核战尘、调色分类和夜里的火光，不跑战斗、不开浏览器。
  * 用法：npm run -s battle:look-check
  */
-import { readFileSync } from 'node:fs';
+import { splitUnitShade, UNIT_SHADE_ALPHA } from '../src/systems/tinting/MaskTintPixels';
+import { crossFade } from '../src/ui/scene13/Scene13Finale';
+import { existsSync, readFileSync } from 'node:fs';
+import { FX_CFG } from '../src/ui/scene13/Scene13ProjectilesAndFx';
 import sharp from 'sharp';
 import {
     bakeMissingWallShadow, CLASH_DUST, CLOUD_SIZE, cloudSunMap, decorFilterOf,
@@ -31,6 +34,9 @@ const run = (sec: number, from: D, at: At, list = men, kind = FOOT_DUST) => {
 
 const fighters: At = (m) => m.fight ? m : null;
 const battle = run(20, [], fighters);
+// 图放错一层文件夹，火把就只剩杆子
+const lostFx = Object.values(FX_CFG).flatMap((c) => Array.from({ length: c.dirs }, (_, d) => `public/SUCAI_FX/${c.path}/${c.dirs > 1 ? `dir${String(d).padStart(2, '0')}/` : ''}`)).filter((p) => !existsSync(`${p}fly_0.png`) || !existsSync(`${p}_meta.json`));
+ok(!lostFx.length, `火苗和特效的图都在（缺 ${lostFx.join('、') || '无'}）`);
 ok(battle.dust.length > 100, `厮杀处有持续的底尘（${battle.dust.length} 团）`);
 ok(battle.dust.every((d) => d.x < 500 + 22 + 22 * 3.3), '尘只从厮杀的兵脚下起，另一半待命的兵没有');
 ok(battle.dust.every((d) => d.y < 470 + 12), '尘贴着地面，只会往上飘');
@@ -168,6 +174,28 @@ ok(needsWallShadowCheck('BUILDING:AFRI_WALL_FORTIFIED_NE') && !needsWallShadowCh
 
     const hasSh = await loadWallRgba('AFRI_WALL_FORTIFIED_NE_D25', 36);
     ok(!bakeMissingWallShadow(hasSh.out, hasSh.cw, hasSh.ch, 36), '已自带影子的破损城墙不重复叠影');
+}
+
+// ── 兵的影子拆出来另画：兵身一个像素不动，影子一个不剩；特写两帧过渡时浓度不起伏 ──
+{
+    const { data, info } = await sharp('public/SUCAI/HALBERDIER/death_2.png').ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    const px = new Uint8ClampedArray(data), before = new Uint8ClampedArray(data);
+    const cut = splitUnitShade(px, info.width, info.height);
+    let bodyChanged = 0, shadeLeft = 0, shadeBefore = 0;
+    for (let i = 0; i < px.length; i += 4) {
+        const wasShade = before[i + 3] > 0 && before[i + 3] < 205 && !before[i] && !before[i + 1] && !before[i + 2];
+        if (wasShade) { shadeBefore++; if (px[i + 3]) shadeLeft++; }
+        else if (px[i + 3] !== before[i + 3] || px[i] !== before[i]) bodyChanged++;
+    }
+    ok(!!cut && shadeBefore > 500 && !shadeLeft && !bodyChanged, `影子全部拆出（${shadeBefore} 像素），兵身未动`);
+    const s = UNIT_SHADE_ALPHA / 255, old: number[] = [], now: number[] = [];
+    for (let k = 0; k < 1; k += 0.05) {
+        const [a, b] = crossFade(1, k);
+        old.push(1 - (1 - a * s) * (1 - b * s));
+        now.push(s * Math.min(1, (1 - k) + k));
+    }
+    const swing = (v: number[]) => (Math.max(...v) - Math.min(...v)) * 100;
+    ok(swing(now) < 0.5 && swing(old) > 15, `特写两帧过渡，影子浓度起伏 ${swing(old).toFixed(0)}% → ${swing(now).toFixed(0)}%`);
 }
 
 // ── 起火顺风黑烟（严格顺全局风向从左向右 vx > 0、向上升腾 vy < 0） ──

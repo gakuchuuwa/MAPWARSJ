@@ -35,6 +35,8 @@
     "tournament:troops-check": "npx tsx --import ./tools/sim-preload.mjs tools/check-viewer-troops.mts",
     "legion:rank-check": "npx tsx tools/check-legion-rank.mts",
     "melee:commentary-check": "npx tsx --import ./tools/sim-preload.mjs tools/check-melee-commentary.mts",
+    "battle-lines:check": "npx tsx --import ./tools/sim-preload.mjs tools/check-battle-lines.mts",
+    "war-customs:check": "npx tsx --import ./tools/sim-preload.mjs tools/check-war-customs.mts",
     "melee:field-check": "npx tsx --import ./tools/sim-preload.mjs tools/check-melee-field.mts",
     "melee:live-check": "npx tsx --import ./tools/sim-preload.mjs tools/check-melee-live.mts",
     "tournament:commentary-check": "npx tsx --import ./tools/sim-preload.mjs tools/check-tournament-commentary.mts",

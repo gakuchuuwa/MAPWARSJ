@@ -138,7 +138,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
     legionType: "region",
 },   // 阿卡迪亚同盟｜无名将
 "lycia": {
-    legionName: "古典时代安纳托利亚军团",
+    legionName: "古典时代赫拉斯军团",
     legionType: "region",
 },   // 吕基亚｜无名将
 "dolopes": {
@@ -294,7 +294,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
     legionType: "region",
 },   // 伊庇鲁斯专制国｜主将 米海尔一世
 "teotihuacan": {
-    legionName: "古典时代佩滕军团",
+    legionName: "古典时代特奥蒂瓦坎军团",
     legionType: "region",
 },   // 特奥蒂瓦坎｜主将 西亚赫卡克
 "salakanagara": {
@@ -302,7 +302,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
     legionType: "region",
 },   // 萨拉卡那加拉｜主将 德瓦瓦尔曼
 "helvetii": {
-    legionName: "古典时代萨波迪亚军团",
+    legionName: "古典时代高卢军团",
     legionType: "region",
 },   // 赫尔维蒂｜主将 迪维科
 "hussites": {
@@ -310,7 +310,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
     legionType: "region",
 },   // 胡斯派｜主将 杰士卡
 "cherusci": {
-    legionName: "古典时代撒克逊军团",
+    legionName: "古典时代日耳曼尼亚军团",
     legionType: "region",
 },   // 切鲁西｜主将 阿米尼乌斯
 "rashtrakuta": {
@@ -350,7 +350,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
     legionType: "region",
 },   // 喀里多尼亚｜主将 卡尔加库斯
 "goths_migration": {
-    legionName: "古典时代北欧日耳曼军团",
+    legionName: "古典时代哥特军团",
     legionType: "region",
 },   // 哥特人｜主将 贝里格
 "syracuse": {
@@ -390,7 +390,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
     legionType: "region",
 },   // 汤加帝国｜主将 莫莫
 "rapanui": {
-    legionName: "城堡时代爪哇军团",
+    legionName: "封建时代三佛齐军团",
     legionType: "region",
 },   // 拉帕努伊｜主将 霍图玛图阿
 "later_baekje": {
@@ -438,7 +438,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
     legionType: "region",
 },   // 威塞克斯｜主将 阿尔弗雷德
 "subroman_britain": {
-    legionName: "封建时代盎格鲁撒克逊军团",
+    legionName: "封建时代爱尔兰军团",
     legionType: "region",
 },   // 布立吞｜主将 兰斯洛特
 "xinmeiliyan": {
@@ -450,7 +450,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
     legionType: "region",
 },   // 爱西尼｜主将 布狄卡
 "yinduxila": {
-    legionName: "古典时代旁遮普军团",
+    legionName: "古典时代马其顿军团",
     legionType: "region",
 },   // 印度希腊王国｜主将 米南德
 "asakaini": {
@@ -490,7 +490,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "qianhui": {
-        legionName: "帝国时代中国军团",
+        legionName: "帝国时代陕甘军团",
         legionType: "sub",
     },
     "miaomin": {
@@ -510,7 +510,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "tan_d": {
-        legionName: "城堡时代川峡军团",
+        legionName: "城堡时代湘楚军团",
         legionType: "sub",
     },
     "wumeng": {
@@ -555,15 +555,15 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "kilwa": {
-        legionName: "城堡时代埃塞俄比亚军团",
+        legionName: "城堡时代撒拉森军团",
         legionType: "sub",
     },
     "mombasa": {
-        legionName: "帝国时代阿姆哈拉军团",
+        legionName: "帝国时代阿拉伯军团",
         legionType: "sub",
     },
     "mogadishu": {
-        legionName: "城堡时代埃塞俄比亚军团",
+        legionName: "城堡时代撒拉森军团",
         legionType: "sub",
     },
     "zuraid": {
@@ -582,14 +582,14 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "taiping": {
-        legionName: "帝国时代湖广军团",
+        legionName: "帝国时代两江军团",
         legionType: "sub",
     },
     // 🔴 [2026-10-18 主人令「先两个」] 三级军团首次套用（口径：军团建筑文化 = 武将据点的建筑风格，且武将为帝国时代）：
     //   亚速尔·西普里亚诺（帝国时代，据点安格拉 city_angra｜PORTUGUESE）→ 帝国时代葡萄牙风琴军团
     //   纳韦尔布塔·加尔瓦里诺（帝国时代，据点科利普利 city_kelipuli｜MAPUCHE）→ 帝国时代安第斯游击军团
     "teluoyi": {
-        legionName: "古典时代近东军团",
+        legionName: "古典时代安纳托利亚军团",
         legionType: "sub",
     },
     "yun": {
@@ -606,7 +606,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "sailiugu": {
-        legionName: "古典时代近东军团",
+        legionName: "古典时代马其顿军团",
         legionType: "sub",
     },
     "iga_d": {
@@ -650,7 +650,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "region",
     },
     "nanyue": {
-        legionName: "古典时代吴越军团",
+        legionName: "古典时代荆楚军团",
         legionType: "region",
     },
     "han_d": {
@@ -676,8 +676,6 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
     "dianguo": {
         legionName: "古典时代巴蜀军团",
     },
-    // 🔴 [2026-10-25 主人令] 大明（1368–1644）＝帝国时代（FACTION_ERA `ming_d` 全段帝国）｜首府北京 WEI 河朔
-    //    → 帝国时代燕晋军团（京营/神机营/三眼铳）。原挂「城堡时代燕云军团」比势力时代早一档。
     "ming_d": {
         legionName: "帝国时代燕晋军团",
         legionType: "sub",
@@ -692,14 +690,10 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionName: "城堡时代江南军团",
         legionType: "sub",
     },
-    // 🔴 [2026-10-25 主人令] 格皮德（5–6 世纪＝封建段）｜首府布达佩斯＝马扎尔 MAGYAR 建筑（2026-10-24 按史定）
-    //    → 封建时代马扎尔军团。原无条目、回落文化区默认「城堡时代匈牙利王国军团」，比势力时代晚一档。
     "gepids": {
-        legionName: "封建时代马扎尔军团",
+        legionName: "封建时代阿斯图里亚斯军团",
         legionType: "sub",
     },
-    // 🔴 [2026-10-25 主人令] 匈牙利｜拉约什二世 1526 莫哈奇＝帝国段（FACTION_ERA `mazhaer` 1526 起帝国）｜布达佩斯 MAGYAR
-    //    → 帝国时代骠骑先锋军团（骠骑＝胡萨尔轻骑）。原挂「城堡时代匈牙利王国军团」早一档。
     "mazhaer": {
         legionName: "城堡时代匈牙利王国军团",
         legionType: "sub",
@@ -713,7 +707,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "moerdaweiya": {
-        legionName: "城堡时代博亚尔军团",
+        legionName: "帝国时代俄罗斯军团",
         legionType: "sub",
     },
     "walajiyia": {
@@ -729,7 +723,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "luosi": {
-        legionName: "封建时代瓦良格军团",
+        legionName: "城堡时代博亚尔军团",
         legionType: "sub",
     },
     "qiernigeweifu_gongguo": {
@@ -749,7 +743,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "xianlingqiang": {
-        legionName: "古典时代发羌军团",
+        legionName: "古典时代凉州军团",
         legionType: "sub",
     },
     "shaodang": {
@@ -757,7 +751,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "xibo_d": {
-        legionName: "帝国时代突厥斯坦军团",
+        legionName: "帝国时代八旗军团",
         legionType: "sub",
     },
     "oirat_ming": {
@@ -773,7 +767,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "tuerhute": {
-        legionName: "帝国时代突厥斯坦军团",
+        legionName: "帝国时代蒙古军团",
         legionType: "sub",
     },
     "tumed": {
@@ -797,11 +791,11 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "huite": {
-        legionName: "帝国时代突厥斯坦军团",
+        legionName: "帝国时代蒙古军团",
         legionType: "sub",
     },
     "juqu_d": {
-        legionName: "古典时代漠南游牧军团",
+        legionName: "古典时代凉州军团",
         legionType: "sub",
     },
     "helian": {
@@ -829,7 +823,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "xiongnu": {
-        legionName: "古典时代漠南游牧军团",
+        legionName: "古典时代匈奴军团",
         legionType: "sub",
     },
     "xijue": {
@@ -849,15 +843,15 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "keerkezi": {
-        legionName: "封建时代图兰军团",
+        legionName: "封建时代突厥军团",
         legionType: "sub",
     },
     "qiepantuo": {
-        legionName: "封建时代图兰军团",
+        legionName: "封建时代安西军团",
         legionType: "sub",
     },
     "jiatailuoniya": {
-        legionName: "封建时代伦巴第军团",
+        legionName: "封建时代摩尔游骑军团",
         legionType: "sub",
     },
     "fuguo": {
@@ -868,8 +862,6 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionName: "古典时代漠南游牧军团",
         legionType: "region",
     },
-    // 🔴 [2026-10-25 主人令] 大夏·西夏（982–1227）＝城堡时代（FACTION_ERA `dangxiang` 全段城堡）｜首府兴庆府 HEXI 河西
-    //    → 城堡时代大夏军团（铁鹞子冷锻重甲/山讹）。原挂「封建时代河西军团」早一档。
     "dangxiang": {
         legionName: "城堡时代大夏军团",
         legionType: "sub",
@@ -887,7 +879,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "region",
     },
     "xihai_d": {
-        legionName: "封建时代漠南军团",
+        legionName: "封建时代吐蕃军团",
         legionType: "region",
     },
     "supi": {
@@ -895,7 +887,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "region",
     },
     "bailang": {
-        legionName: "封建时代吐蕃军团",
+        legionName: "古典时代发羌军团",
         legionType: "region",
     },
     "xiangxiong": {
@@ -903,7 +895,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "region",
     },
     "khoshut": {
-        legionName: "帝国时代卫藏军团",
+        legionName: "帝国时代蒙古军团",
         legionType: "region",
     },
     "jinchuan_g": {
@@ -947,7 +939,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "region",
     },
     "longwu": {
-        legionName: "帝国时代两江军团",
+        legionName: "帝国时代湖广军团",
         legionType: "region",
     },
     "ming_zheng": {
@@ -999,7 +991,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "region",
     },
     "minyue": {
-        legionName: "古典时代吴越军团",
+        legionName: "古典时代荆楚军团",
     },
     "ouyue": {
         legionName: "古典时代吴越军团",
@@ -1008,7 +1000,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionName: "先秦军团",
     },
     "qi": {
-        legionName: "先秦军团",
+        legionName: "古典时代华夏军团",
     },
     "kong_d": {
         legionName: "先秦军团",
@@ -1027,18 +1019,18 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionName: "先秦军团",
     },
     "zhao": {
-        legionName: "古典时代华夏军团",
+        legionName: "古典时代太行军团",
     },
     "wei": {
-        legionName: "先秦军团",
+        legionName: "古典时代太行军团",
         legionType: "sub",
     },
     "caowei": {
-        legionName: "古典时代华夏军团",
+        legionName: "古典时代太行军团",
         legionType: "sub",
     },
     "yan": {
-        legionName: "古典时代太行军团",
+        legionName: "先秦军团",
     },
     "han": {
         legionName: "古典时代华夏军团",
@@ -1149,11 +1141,10 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "baojiaer": {
-        legionName: "城堡时代河中军团",
+        legionName: "城堡时代库曼军团",
         legionType: "sub",
     },
     "kelimiya": {
-    // 🔴 [2026-10-25 主人令「军团＝势力时代×据点文化」] 主将＝帝国段 → 意大利雇佣军团
         legionName: "城堡时代意大利雇兵军团",
         legionType: "sub",
     },
@@ -1166,7 +1157,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "naiman": {
-        legionName: "城堡时代河中军团",
+        legionName: "城堡时代蒙古军团",
         legionType: "sub",
     },
     "tatar": {
@@ -1205,8 +1196,6 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionName: "城堡时代河中军团",
         legionType: "sub",
     },
-    // 🔴 [2026-10-25 主人令] 库曼｜主将图戈尔坎落势力古典段（FACTION_ERA `kuman_oleshky` 1200 前＝古典）｜首府奥列什基 CUMAN
-    //    → 古典时代萨尔马提亚军团（库曼文化古典档＝萨尔马提亚—阿兰草原重骑）。原挂「城堡时代库曼军团」晚一档。
     "kuman_oleshky": {
         legionName: "城堡时代库曼军团",
         legionType: "sub",
@@ -1241,26 +1230,22 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "jialatai": {
-        legionName: "古典时代近东军团",
+        legionName: "古典时代高卢军团",
         legionType: "sub",
     },
     // 🔴 [2026-10-18 主人令「放宽」] 换挂帝国时代苏丹亲兵军团（穆罕默德二世·布尔萨 TURKS；武将为城堡时代，已放宽）
     "osman": {
-        legionName: "帝国时代苏丹亲兵军团",
+        legionName: "帝国时代斯帕希军团",
         legionType: "sub",
     },
     "kesa": {
-        legionName: "封建时代德莱木军团",
+        legionName: "封建时代可萨军团",
         legionType: "region",
     },
-    // 🔴 [2026-10-25 主人令] 萨维尔（5–8 世纪＝封建段）｜首府谢缅杰尔 CUMAN → 封建时代可萨军团（可萨汗国草原）
-    //    原挂「封建时代河中军团」是河中（CENTRAL_ASIA）文化，文化错。
     "xiemian": {
         legionName: "封建时代可萨军团",
         legionType: "sub",
     },
-    // 🔴 [2026-10-25 主人令] 伊蒂尔汗国＝可萨（7–10 世纪＝封建段）｜首府伊蒂尔 CUMAN → 封建时代可萨军团。
-    //    原挂「封建时代河中军团」文化错。
     "aqimeinide": {
         legionName: "古典时代法尔斯军团",
         legionType: "sub",
@@ -1278,7 +1263,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "xianbei": {
-        legionName: "古典时代肃慎军团",
+        legionName: "古典时代漠南游牧军团",
         legionType: "region",
     },
     "wuhuan": {
@@ -1330,7 +1315,6 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "yinggelan": {
-    // 🔴 [2026-10-25 主人令「军团＝势力时代×据点文化」] 首府温彻斯特改不列颠文化（BRITONS）；帝国段 → 帝国时代不列颠军团
         legionName: "城堡时代英格兰军团",
         legionType: "sub",
     },
@@ -1372,7 +1356,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
     },
     // 🔴 [2026-10-28 主人批立] 科隆大主教区（新势力）：指针＝主将西格弗里德的实际军团（城堡×法兰西格；仅作无该格时兜底）
     "koln": {
-        legionName: "城堡时代法兰西骑士军团",
+        legionName: "城堡时代条顿骑士军团",
         legionType: "sub",
     },
     "xigete": {
@@ -1392,7 +1376,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "region",
     },
     "danmai": {
-        legionName: "封建时代丹人军团",
+        legionName: "城堡时代卡尔马军团",
         legionType: "sub",
     },
     "nuowei": {
@@ -1407,8 +1391,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "ruidian_si": {
-    // 🔴 [2026-10-25 主人令「军团＝势力时代×据点文化」] 首府斯德哥尔摩改北欧文化（VIKINGS）；帝国段 → 达拉纳长矛军团
-        legionName: "帝国时代达拉纳长矛军团",
+        legionName: "城堡时代北欧军团",
         legionType: "sub",
     },
     "awaer": {
@@ -1420,8 +1403,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "ethiopia": {
-    // 🔴 [2026-10-25 主人令「军团＝势力时代×据点文化」] 城堡段 × 埃塞俄比亚文化＝埃塞俄比亚军团
-        legionName: "城堡时代埃塞俄比亚军团",
+        legionName: "帝国时代阿姆哈拉军团",
         legionType: "sub",
     },
     "yidelisi": {
@@ -1449,9 +1431,6 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionName: "封建时代古贾拉铁骑军团",
         legionType: "sub",
     },
-    // 🔴 [2026-10-25 主人令] 亚美尼亚｜托罗斯二世（1145–1169，奇里乞亚亚美尼亚）落城堡段（FACTION_ERA `wulaertu` 1140 起城堡）
-    //    ｜首府埃里温 ARMENIANS → 城堡时代奇里乞亚军团（亚美尼亚文化的城堡档＝奇里乞亚王国）。
-    //    原挂「古典时代大亚美尼亚军团」早两档。
     "wulaertu": {
         legionName: "封建时代巴格拉图尼军团",
         legionType: "sub",
@@ -1491,6 +1470,30 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "manding": {
+        legionName: "城堡时代马里军团",
+        legionType: "sub",
+    },
+    "kano": {
+        legionName: "城堡时代马里军团",
+        legionType: "sub",
+    },
+    "zazzau": {
+        legionName: "帝国时代桑海军团",
+        legionType: "sub",
+    },
+    "bornu": {
+        legionName: "帝国时代桑海军团",
+        legionType: "sub",
+    },
+    "ayier": {
+        legionName: "帝国时代桑海军团",
+        legionType: "sub",
+    },
+    "banbala": {
+        legionName: "帝国时代桑海军团",
+        legionType: "sub",
+    },
+    "kaabu": {
         legionName: "城堡时代马里军团",
         legionType: "sub",
     },
@@ -1565,7 +1568,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "region",
     },
     "yicha": {
-        legionName: "帝国时代玛雅军团",
+        legionName: "城堡时代玛雅潘军团",
         legionType: "region",
     },
     "mengjiala": {
@@ -1621,7 +1624,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "region",
     },
     "boximiya": {
-        legionName: "帝国时代波希米亚雇佣军团",
+        legionName: "城堡时代胡斯军团",
         legionType: "sub",
     },
     "zhuluo": {
@@ -1648,15 +1651,13 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionName: "帝国时代塔莫约军团",
         legionType: "sub",
     },
-    // 🔴 [2026-10-25 主人令] 卡斯蒂利亚｜莱加斯皮 1565 落帝国段（FACTION_ERA `kasidiliya` 1491 起帝国）｜首府马德里 SPANISH
-    //    → 帝国时代西班牙方阵军团（特西奥方阵）。原挂「城堡时代卡斯蒂利亚军团」早一档。
     "kasidiliya": {
         legionName: "城堡时代卡斯蒂利亚军团",
         legionType: "sub",
     },
     // 🔴 [2026-10-18 主人令「放宽」] 换挂帝国时代西班牙征服军团（皮萨罗·利马 INCA；军团建筑文化仍 SPANISH，已放宽）
     "xibanya": {
-        legionName: "帝国时代西班牙征服军团",
+        legionName: "帝国时代西班牙方阵军团",
         legionType: "sub",
     },
     "alagong": {
@@ -1671,14 +1672,12 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionName: "帝国时代阿劳卡尼亚军团",
         legionType: "sub",
     },
-    // 🔴 [2026-10-25 主人令] 宋（960–1279）＝城堡时代（FACTION_ERA `song` 全段城堡，北宋南宋同一支宋军）｜首府开封 CENTRAL 中原
-    //    → 城堡时代中华军团（神臂弓/步人甲/斩马刀）。原挂「封建时代中原军团」早一档。
     "song": {
         legionName: "城堡时代中华军团",
         legionType: "sub",
     },
     "wusun": {
-        legionName: "古典时代粟特军团",
+        legionName: "古典时代西域军团",
         legionType: "sub",
     },
     "kanata": {
@@ -1702,7 +1701,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "ansxi": {
-        legionName: "古典时代粟特军团",
+        legionName: "古典时代波斯军团",
         legionType: "sub",
     },
     "champa": {
@@ -1710,7 +1709,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "qimu": {
-        legionName: "城堡时代印加军团",
+        legionName: "封建时代奇穆军团",
         legionType: "sub",
     },
     "tuotuonake": {
@@ -1726,7 +1725,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "tianxiong": {
-        legionName: "封建时代中原军团",
+        legionName: "封建时代河朔军团",
         legionType: "sub",
     },
     "huaixi": {
@@ -1791,11 +1790,11 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "dacheng": {
-        legionName: "帝国时代两江军团",
+        legionName: "帝国时代湖广军团",
         legionType: "sub",
     },
     "ketagalan": {
-        legionName: "帝国时代两江军团",
+        legionName: "帝国时代海峡军团",
         legionType: "sub",
     },
     "erzhu": {
@@ -1815,7 +1814,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "xiliangjun": {
-        legionName: "古典时代华夏军团",
+        legionName: "古典时代凉州军团",
         legionType: "sub",
     },
     "xinluo": {
@@ -1832,7 +1831,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "taiyuan": {
-        legionName: "城堡时代爪哇军团",
+        legionName: "城堡时代吴哥军团",
         legionType: "sub",
     },
     "ryukyu": {
@@ -1844,7 +1843,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "meitai": {
-        legionName: "帝国时代恒河军团",
+        legionName: "帝国时代缅甸军团",
         legionType: "sub",
     },
     "luchuan": {
@@ -1860,8 +1859,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "panyao": {
-    // 🔴 [2026-10-26 主人令新增湖广] 主将实际为城堡段 × 湖广文化＝湘楚军团
-        legionName: "城堡时代湘楚军团",
+        legionName: "帝国时代湖广军团",
         legionType: "sub",
     },
     // 🔴 [2026-10-05 主人令「该是什么就是什么」] 这 4 家原先没登记军团、走文化区保底挂错了，按时代＋族归位：
@@ -1879,23 +1877,23 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "saerbadaer": {
-        legionName: "城堡时代法尔斯军团",
+        legionName: "城堡时代阿塞拜疆军团",
         legionType: "sub",
     },
     "bendou_d": {
-        legionName: "古典时代近东军团",
-        legionType: "sub",
-    },
-    "fulijiya": {
-        legionName: "古典时代近东军团",
-        legionType: "sub",
-    },
-    "ldiya": {
         legionName: "古典时代赫拉斯军团",
         legionType: "sub",
     },
+    "fulijiya": {
+        legionName: "古典时代安纳托利亚军团",
+        legionType: "sub",
+    },
+    "ldiya": {
+        legionName: "古典时代安纳托利亚军团",
+        legionType: "sub",
+    },
     "kapaduoxiya": {
-        legionName: "古典时代近东军团",
+        legionName: "古典时代安纳托利亚军团",
         legionType: "sub",
     },
     "tailuona": {
@@ -1934,18 +1932,16 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionName: "帝国时代科罗曼德尔军团",
         legionType: "sub",
     },
-    // 🔴 [2026-10-25 主人令] 莱昂｜拉米罗二世（931–951）落封建段（FACTION_ERA `leangongguo` 1191 前＝封建）｜首府萨拉曼卡 SPANISH
-    //    → 封建时代摩尔游骑军团（封建档伊比利亚＝赫内特轻骑）。原挂「城堡时代卡斯蒂利亚军团」晚一档。
     "leangongguo": {
         legionName: "城堡时代卡斯蒂利亚军团",
         legionType: "sub",
     },
     "lagusa": {
-        legionName: "城堡时代博亚尔军团",
+        legionName: "城堡时代意大利雇兵军团",
         legionType: "sub",
     },
     "meikelunbao": {
-        legionName: "城堡时代条顿骑士军团",
+        legionName: "城堡时代波兰王国军团",
         legionType: "sub",
     },
     "bosiniya": {
@@ -1983,7 +1979,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
     "weijing_york": {
         // 🔴 [2026-11-07 按史] 约克建筑文化＝BRITONS（罗马石城墙→盎格鲁-撒克逊→中世纪英格兰；维京约维克仅木构遗迹），
         //    主将埃里克血斧（封建）实际军团＝封建 × BRITONS，指针对齐
-        legionName: "封建时代盎格鲁撒克逊军团",
+        legionName: "封建时代维京军团",
         legionType: "sub",
     },
     "puluowangsi": {
@@ -2007,14 +2003,11 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "bulietani": {
-        legionName: "城堡时代英格兰军团",
+        legionName: "城堡时代盖尔军团",
         legionType: "sub",
     },
-    // 🔴 [2026-10-25 主人令·连锁修正] 塞尔维亚｜杜尚（1331–1355，都斯科普里）＝城堡段｜首府 **斯科普里**（1346 加冕地）SLAVIC
-    //    → 城堡时代博亚尔重骑军团（原有正确值，本次保留）。曾误按旧首府登记 city_belgrade（MAGYAR，1456 匈牙利守城那段建筑）
-    //    被判成「城堡时代匈牙利王国军团」；已按史把 STARTING_CAPITALS 的首府寄存器改成斯科普里（贝尔格莱德仍属塞尔维亚）。
     "saierweiya": {
-        legionName: "城堡时代瓦尔达尔军团",
+        legionName: "城堡时代博亚尔军团",
         legionType: "sub",
     },
     "habusibao": {
@@ -2031,7 +2024,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
     },
     "wende": {
     // 🔴 [2026-10-25 主人令「军团＝势力时代×据点文化」] 首府马格德堡改萨克森文化（SAXONS）→ 封建档＝封建时代奥斯特法伦军团
-        legionName: "封建时代奥斯特法伦军团",
+        legionName: "城堡时代易北河军团",
         legionType: "sub",
     },
     "bafaliya": {
@@ -2055,7 +2048,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "pusikefu_gongheguo": {
-        legionName: "城堡时代博亚尔军团",
+        legionName: "城堡时代诺夫哥罗德军团",
         legionType: "sub",
     },
     "ouka": {
@@ -2063,7 +2056,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "bosi_puluosi": {
-        legionName: "古典时代赫拉斯军团",
+        legionName: "古典时代博斯普鲁斯军团",
         legionType: "sub",
     },
     "teweier_gongguo": {
@@ -2075,7 +2068,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "gesake": {
-        legionName: "帝国时代俄罗斯军团",
+        legionName: "帝国时代哥萨克军团",
         legionType: "sub",
     },
     "peilieya_gongguo": {
@@ -2083,11 +2076,11 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "min": {
-        legionName: "封建时代江淮军团",
+        legionName: "封建时代荆湘军团",
         legionType: "sub",
     },
     "seljuq": {
-        legionName: "城堡时代阿塞拜疆军团",
+        legionName: "城堡时代河中军团",
         legionType: "sub",
     },
     "date_d": {
@@ -2160,7 +2153,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "jiazini": {
-        legionName: "城堡时代法尔斯军团",
+        legionName: "城堡时代河中军团",
         legionType: "sub",
     },
     "huarazim": {
@@ -2168,7 +2161,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "sogdian": {
-        legionName: "封建时代图兰军团",
+        legionName: "古典时代粟特军团",
         legionType: "sub",
     },
     "yanda": {
@@ -2196,7 +2189,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "cuanshi": {
-        legionName: "封建时代剑南军团",
+        legionName: "古典时代巴蜀军团",
         legionType: "sub",
     },
     "paiwan": {
@@ -2212,11 +2205,11 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "fushi": {
-        legionName: "古典时代巴蜀军团",
+        legionName: "古典时代华夏军团",
         legionType: "sub",
     },
     "ba": {
-        legionName: "古典时代巴蜀军团",
+        legionName: "先秦军团",
         legionType: "sub",
     },
     "bandun": {
@@ -2236,11 +2229,11 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "wuling": {
-        legionName: "古典时代吴越军团",
+        legionName: "古典时代荆楚军团",
         legionType: "sub",
     },
     "sui": {
-        legionName: "封建时代江淮军团",
+        legionName: "封建时代中原军团",
         legionType: "sub",
     },
     "huangwang": {
@@ -2260,7 +2253,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "pyu": {
-        legionName: "封建时代伊洛瓦底军团",
+        legionName: "古典时代骠人军团",
         legionType: "sub",
     },
     "badakhshan": {
@@ -2324,7 +2317,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "safawei_d": {
-        legionName: "帝国时代法尔斯军团",
+        legionName: "帝国时代伊斯法罕军团",
         legionType: "sub",
     },
     "sumeier": {
@@ -2389,7 +2382,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "adile": {
-        legionName: "帝国时代科罗曼德尔军团",
+        legionName: "帝国时代印度斯坦军团",
         legionType: "sub",
     },
     "yilisi": {
@@ -2422,7 +2415,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "qutb_shahi": {
-        legionName: "帝国时代科罗曼德尔军团",
+        legionName: "帝国时代印度斯坦军团",
         legionType: "sub",
     },
     "tutul_xiu": {
@@ -2430,11 +2423,11 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "ayinu_ezo": {
-        legionName: "城堡时代幕府军团",
+        legionName: "帝国时代武家军团",
         legionType: "sub",
     },
     "keernuwaye": {
-        legionName: "封建时代盎格鲁撒克逊军团",
+        legionName: "封建时代爱尔兰军团",
         legionType: "sub",
     },
     "aolitai": {
@@ -2455,7 +2448,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
 
 
     "xiou": {
-        legionName: "古典时代吴越军团",
+        legionName: "古典时代荆楚军团",
         legionType: "region",
     },
     "gouding": {
@@ -2463,16 +2456,15 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "region",
     },
     "luoyue": {
-        legionName: "古典时代荆楚军团",
+        legionName: "古典时代交趾军团",
         legionType: "region",
     },
     "cen_d": {
-        legionName: "帝国时代两江军团",
+        legionName: "帝国时代湖广军团",
         legionType: "region",
     },
     "liren": {
-    // 🔴 [2026-10-25 主人令「军团＝势力时代×据点文化」] 封建段 × 江南文化＝江淮军团
-        legionName: "封建时代江淮军团",
+        legionName: "封建时代荆湘军团",
         legionType: "region",
     },
     "jingpozu": {
@@ -2492,11 +2484,11 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "region",
     },
     "aguelabu": {
-        legionName: "封建时代柏柏尔军团",
+        legionName: "封建时代哈里发军团",
         legionType: "region",
     },
     "safuyi": {
-        legionName: "城堡时代意大利雇兵军团",
+        legionName: "城堡时代尼德兰军团",
         legionType: "region",
     },
     "qiuci": {
@@ -2516,7 +2508,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "region",
     },
     "gaogouli": {
-        legionName: "封建时代新罗军团",
+        legionName: "古典时代高句丽军团",
         legionType: "region",
     },
     "baiji": {
@@ -2540,7 +2532,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "region",
     },
     "jilimi": {
-        legionName: "城堡时代女真军团",
+        legionName: "帝国时代八旗军团",
         legionType: "region",
     },
     "chagatai": {
@@ -2560,11 +2552,11 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "region",
     },
     "shule": {
-        legionName: "封建时代安西军团",
+        legionName: "古典时代西域军团",
         legionType: "region",
     },
     "yanqi": {
-        legionName: "封建时代安西军团",
+        legionName: "古典时代西域军团",
         legionType: "region",
     },
     "gaochang": {
@@ -2576,15 +2568,15 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "region",
     },
     "yuchi": {
-        legionName: "封建时代安西军团",
+        legionName: "古典时代西域军团",
         legionType: "region",
     },
     "kala": {
-        legionName: "封建时代安西军团",
+        legionName: "封建时代图兰军团",
         legionType: "region",
     },
     "tujishi": {
-        legionName: "封建时代安西军团",
+        legionName: "封建时代图兰军团",
         legionType: "region",
     },
     "dayuan": {
@@ -2592,11 +2584,11 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "region",
     },
     "kokand": {
-        legionName: "帝国时代叶尔羌军团",
+        legionName: "帝国时代突厥斯坦军团",
         legionType: "region",
     },
     "shi_clan": {
-        legionName: "封建时代安西军团",
+        legionName: "封建时代图兰军团",
         legionType: "region",
     },
     "khoja": {
@@ -2624,7 +2616,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "baibo": {
-        legionName: "古典时代华夏军团",
+        legionName: "古典时代太行军团",
         legionType: "sub",
     },
     "shanshan": {
@@ -2674,7 +2666,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "region",
     },
     "duerbote": {
-        legionName: "帝国时代叶尔羌军团",
+        legionName: "帝国时代蒙古军团",
         legionType: "region",
     },
     "xiye": {
@@ -2682,7 +2674,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "region",
     },
     "xingliao": {
-        legionName: "封建时代新罗军团",
+        legionName: "封建时代渤海军团",
         legionType: "region",
     },
     "weiwuer": {
@@ -2690,7 +2682,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "region",
     },
     "tajikezu": {
-        legionName: "帝国时代叶尔羌军团",
+        legionName: "帝国时代突厥斯坦军团",
         legionType: "region",
     },
     "midi": {
@@ -2706,15 +2698,15 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "region",
     },
     "malindi": {
-        legionName: "城堡时代埃塞俄比亚军团",
+        legionName: "城堡时代撒拉森军团",
         legionType: "region",
     },
     "zhamolin": {
-        legionName: "帝国时代科罗曼德尔军团",
+        legionName: "城堡时代德干军团",
         legionType: "region",
     },
     "sengjialuo": {
-        legionName: "封建时代卡韦里军团",
+        legionName: "古典时代泰米尔军团",
         legionType: "region",
     },
     "tomara_gwalior": {
@@ -2743,7 +2735,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
     },
     // 🔴 [2026-10-28 主人批立] 都柏林王国（新势力）：指针＝主将西格特里格的实际军团（封建×凯尔特格；仅作无该格时兜底）
     "dublin": {
-        legionName: "封建时代爱尔兰军团",
+        legionName: "封建时代维京军团",
         legionType: "sub",
     },
     "scotland": {
@@ -2804,7 +2796,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "yuan_shao": {
-        legionName: "古典时代华夏军团",
+        legionName: "古典时代太行军团",
         legionType: "sub",
     },
     "hou_jin": {
@@ -2821,7 +2813,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
     },
     "hou_liang": {
     // 🔴 [2026-10-25 主人令「全面修复」] 后梁都开封/商丘（中原文化），原指针误跟过时首府「乐安（河朔）」写河朔军团；按武将实驻中原 → 封建档＝中原军团
-        legionName: "封建时代河朔军团",
+        legionName: "封建时代中原军团",
         legionType: "sub",
     },
     "han_zhao": {
@@ -2841,7 +2833,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "yiqu": {
-        legionName: "古典时代华夏军团",
+        legionName: "古典时代凉州军团",
         legionType: "sub",
     },
     "hou_zhou": {
@@ -2861,11 +2853,11 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "chuguo": {
-        legionName: "先秦军团",
+        legionName: "古典时代荆楚军团",
         legionType: "sub",
     },
     "xichu": {   // 西楚
-        legionName: "先秦军团",
+        legionName: "古典时代荆楚军团",
         legionType: "sub",
     },
     "liusong": {
@@ -2889,7 +2881,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "nanhan": {
-        legionName: "封建时代江淮军团",
+        legionName: "封建时代荆湘军团",
         legionType: "sub",
     },
     "fangguozhen": {
@@ -2991,7 +2983,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "douxia": {
-        legionName: "封建时代中原军团",
+        legionName: "封建时代河朔军团",
         legionType: "sub",
     },
     "mari_ancient": {
@@ -2999,7 +2991,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "handong": {
-        legionName: "封建时代中原军团",
+        legionName: "封建时代河朔军团",
         legionType: "sub",
     },
     "sesali": {
@@ -3048,7 +3040,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "gushu": {
-        legionName: "古典时代巴蜀军团",
+        legionName: "先秦军团",
         legionType: "sub",
     },
     "gaoda": {
@@ -3056,19 +3048,19 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "kelite_amier": {
-        legionName: "封建时代柏柏尔军团",
+        legionName: "封建时代哈里发军团",
         legionType: "sub",
     },
     "kelimiya_han": {
-        legionName: "帝国时代哥萨克军团",
+        legionName: "帝国时代突厥斯坦军团",
         legionType: "sub",
     },
     "guzigan": {
-        legionName: "封建时代德莱木军团",
+        legionName: "封建时代霍拉桑军团",
         legionType: "sub",
     },
     "bahemani": {
-        legionName: "城堡时代法尔斯军团",
+        legionName: "城堡时代德里军团",
         legionType: "sub",
     },
     "halapengcai": {
@@ -3236,25 +3228,25 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
     "taifa_sevilla": { legionName: "城堡时代摩尔军团", legionType: "region" },
     "taifa_zaragoza": { legionName: "城堡时代摩尔军团", legionType: "region" },
     "shensheng": { legionName: "城堡时代条顿骑士军团", legionType: "region" },
-    "cai_guo": { legionName: "古典时代华夏军团", legionType: "region" },
-    "ju_guo": { legionName: "古典时代华夏军团", legionType: "region" },
-    "xu_guo": { legionName: "古典时代华夏军团", legionType: "region" },
-    "wei_guo": { legionName: "古典时代华夏军团", legionType: "region" },
-    "song_guo": { legionName: "古典时代华夏军团", legionType: "region" },
-    "zheng_guo": { legionName: "古典时代华夏军团", legionType: "region" },
-    "cao_guo": { legionName: "古典时代华夏军团", legionType: "region" },
-    "qi_guo_chunqiu": { legionName: "古典时代华夏军团", legionType: "region" },
-    "tan_guo": { legionName: "古典时代华夏军团", legionType: "region" },
-    "dali_rong": { legionName: "古典时代华夏军团", legionType: "region" },
+    "cai_guo": { legionName: "先秦军团", legionType: "region" },
+    "ju_guo": { legionName: "先秦军团", legionType: "region" },
+    "xu_guo": { legionName: "先秦军团", legionType: "region" },
+    "wei_guo": { legionName: "先秦军团", legionType: "region" },
+    "song_guo": { legionName: "先秦军团", legionType: "region" },
+    "zheng_guo": { legionName: "先秦军团", legionType: "region" },
+    "cao_guo": { legionName: "先秦军团", legionType: "region" },
+    "qi_guo_chunqiu": { legionName: "先秦军团", legionType: "region" },
+    "tan_guo": { legionName: "先秦军团", legionType: "region" },
+    "dali_rong": { legionName: "先秦军团", legionType: "region" },
     "vitalien": { legionName: "城堡时代易北河军团", legionType: "region" },
     "gaekwad": { legionName: "帝国时代古吉拉特军团", legionType: "region" },
-    "fan_shi": { legionName: "古典时代太行军团", legionType: "region" },
-    "zhonghang_shi": { legionName: "古典时代太行军团", legionType: "region" },
-    "zhi_shi": { legionName: "古典时代华夏军团", legionType: "region" },
-    "wuzhong": { legionName: "古典时代太行军团", legionType: "region" },
+    "fan_shi": { legionName: "先秦军团", legionType: "region" },
+    "zhonghang_shi": { legionName: "先秦军团", legionType: "region" },
+    "zhi_shi": { legionName: "先秦军团", legionType: "region" },
+    "wuzhong": { legionName: "先秦军团", legionType: "region" },
     "dai_chenyu": { legionName: "古典时代太行军团", legionType: "region" },
     "baiyue": { legionName: "古典时代荆楚军团", legionType: "region" },
-    "chen_gui": { legionName: "古典时代华夏军团", legionType: "region" },
+    "chen_gui": { legionName: "先秦军团", legionType: "region" },
     "gija_joseon": { legionName: "古典时代高句丽军团", legionType: "region" },
     "han_xin": { legionName: "古典时代华夏军团", legionType: "region" },
     "zhao_liusui": { legionName: "古典时代太行军团", legionType: "region" },
@@ -3276,30 +3268,46 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
     "yizhou_yi": { legionName: "古典时代巴蜀军团", legionType: "region" },
     "lianglong_jun": { legionName: "古典时代交趾军团", legionType: "region" },
     "liuyao_jun": { legionName: "古典时代吴越军团", legionType: "region" },    "yizhou_mu": { legionName: "古典时代巴蜀军团", legionType: "region" },
+    "pisha": { legionName: "封建时代安西军团", legionType: "region" },
+    "linyi": { legionName: "古典时代扶南军团", legionType: "region" },
+    "wuge": { legionName: "城堡时代吴哥军团", legionType: "region" },
+    "mosike_gongguo": { legionName: "城堡时代博亚尔军团", legionType: "region" },
+    "pulushi": { legionName: "帝国时代普鲁士帝国军团", legionType: "region" },
+    "nansong": { legionName: "城堡时代江南军团", legionType: "region" },
+    "putaoya_diguo": { legionName: "帝国时代葡萄牙军团", legionType: "region" },
+    "bobang": { legionName: "帝国时代法兰西军团", legionType: "region" },
+    "dabuliedian": { legionName: "帝国时代大不列颠军团", legionType: "region" },
+    "xishu_meizhou": { legionName: "帝国时代西班牙征服军团", legionType: "region" },
+    "xishu_dongyin": { legionName: "帝国时代西班牙方阵军团", legionType: "region" },
+    "helan_dongyin": { legionName: "帝国时代普鲁士帝国军团", legionType: "region" },
+    "helan_xiyin": { legionName: "帝国时代普鲁士帝国军团", legionType: "region" },
+    "yingshu_yindu": { legionName: "帝国时代大不列颠军团", legionType: "region" },
+    "yingshu_meizhou": { legionName: "帝国时代大不列颠军团", legionType: "region" },
+    "fashu_meizhou": { legionName: "帝国时代法兰西军团", legionType: "region" },
+    "faguo_dongyin": { legionName: "帝国时代法兰西军团", legionType: "region" },
+    "ruidian_diguo": { legionName: "帝国时代达拉纳长矛军团", legionType: "region" },
+    "sakexun": { legionName: "古典时代撒克逊军团", legionType: "region" },
+    "jifu_luosi": { legionName: "封建时代瓦良格军团", legionType: "region" },
+    "danren": { legionName: "封建时代丹人军团", legionType: "region" },
+    "danmai_nuowei": { legionName: "帝国时代丹麦皇家军团", legionType: "region" },
+    "kartli_kakheti": { legionName: "帝国时代高加索军团", legionType: "region" },
+    "bolan_gongguo": { legionName: "封建时代波兰尼军团", legionType: "region" },
+    "bolan_litaowan": { legionName: "帝国时代波兰立陶宛军团", legionType: "region" },
+    "mazhaer_buluo": { legionName: "封建时代马扎尔军团", legionType: "region" },
+    "malta_qishi": { legionName: "帝国时代西西里军团", legionType: "region" },
+    "kasidiliya_boguo": { legionName: "封建时代摩尔游骑军团", legionType: "region" },
+    "wagadu": { legionName: "古典时代瓦加杜军团", legionType: "region" },
+    "yarlung": { legionName: "古典时代发羌军团", legionType: "region" },
+    "menggu_wushi": { legionName: "封建时代突厥军团", legionType: "region" },
+    "saxony_electorate": { legionName: "帝国时代萨克森军团", legionType: "region" },
+    "litaowan_buzu": { legionName: "封建时代立陶宛部族军团", legionType: "region" },
+    "peiteng_yicha": { legionName: "帝国时代玛雅军团", legionType: "region" },
+    "tikal": { legionName: "古典时代佩滕军团", legionType: "region" },
+    "gente": { legionName: "帝国时代弗兰德斯军团", legionType: "region" },
+    "zhanmusi_dang": { legionName: "帝国时代苏格兰高地军团", legionType: "region" },
+    "boximiya_banglian": { legionName: "帝国时代波希米亚雇佣军团", legionType: "region" },
+    "dong_xiongyali": { legionName: "帝国时代骠骑先锋军团", legionType: "region" },
+    "luomaniya": { legionName: "帝国时代意大利军团", legionType: "region" },
+    "laqiweiwu": { legionName: "帝国时代立陶宛军团", legionType: "region" },
+    "sibolaituo": { legionName: "封建时代拉丁姆军团", legionType: "region" },
 };
-
-// [2026-10-26 主人令新增湖广] 势力编制指针按主将的势力时代 × 五省新据点文化对齐；未迁主将的势力不动。
-const HUGUANG_FACTION_LEGIONS: Readonly<Record<string, string>> = {
-    nanyue: '古典时代荆楚军团',
-    longwu: '帝国时代湖广军团',
-    minyue: '古典时代荆楚军团',
-    sunwu_d: '古典时代荆楚军团',
-    dacheng: '帝国时代湖广军团',
-    nongzhigao: '封建时代荆湘军团',
-    panyao: '城堡时代湘楚军团',
-    min: '封建时代荆湘军团',
-    wuling: '古典时代荆楚军团',
-    sui: '封建时代荆湘军团',
-    chen: '封建时代荆湘军团',
-    xiou: '古典时代荆楚军团',
-    cen_d: '帝国时代湖广军团',
-    zhuang_d: '帝国时代湖广军团',
-    machu: '封建时代荆湘军团',
-    nanhan: '封建时代荆湘军团',
-    tan_d: '城堡时代湘楚军团',
-    nan_liang: '封建时代荆湘军团',
-};
-for (const [factionId, legionName] of Object.entries(HUGUANG_FACTION_LEGIONS)) {
-    if (FACTION_COMPOSITIONS[factionId]) FACTION_COMPOSITIONS[factionId].legionName = legionName;
-}
-

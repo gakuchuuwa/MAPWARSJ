@@ -62,6 +62,8 @@ export const UNIT_PX = 64;
 export const TABLE_TILE_PX = 40;
 export const DE_TILE_PX = Math.hypot(96, 48) / 2;
 export const DE_RULER_K = DE_TILE_PX / TABLE_TILE_PX;
+/** 近战兵正砸门墙、拆建筑时，多远以内射他的敌兵会去找（12 格，盖住弓弩加满科技的射程，见 Scene13WarLayer.shooterToAnswer） */
+export const ANSWER_SHOT_R = 12 * DE_TILE_PX;
 
 /**
  * 落点散开半径（px）——每个兵出生时分到一个**固定**偏移，终身不变。

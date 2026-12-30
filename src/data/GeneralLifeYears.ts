@@ -558,6 +558,8 @@ liang_d_zhuyouning: { birth: 865, death: 903, kaoju: '推定' },  // 朱友宁�
     bfe_siyaj_kak: { birth: 340, death: 402, kaoju: '推定' },  // 西亚赫卡克
     bfe_spearthrower_owl: { birth: 350, death: 439, debut: 374, kaoju: '推定' },  // 掷矛鸮  // CC 12-13 登场：蒂卡尔石碑：374年即位
     bfe_netimeras: { birth: 960, death: 1020, debut: 1009, kaoju: '推定' },  // 内蒂梅尔  // CC 12-13 登场：奎德林堡年鉴1009
+    laqiweiwu_yanushi: { birth: 1612, death: 1655 },  // 雅努什拉齐维乌
+    sibolaituo_guido: { birth: 855, death: 894, kaoju: '推定' },  // 圭多三世
     bfe_agallianos: { birth: 680, death: 727, kaoju: '推定' },  // 阿加利诺斯
     bfe_krakus: { birth: 350, death: 420, kaoju: '推定' },  // 克拉库斯（传说）
     bfe_dinga_cisse: { birth: 300, death: 380, kaoju: '推定' },  // 丁加西塞（传说）
@@ -1730,6 +1732,21 @@ xihai_d_fuyun: { birth: 550, death: 635, kaoju: '推定' },  // 伏允（吐谷�
     yumen_suoban: { birth: 80, death: 120, kaoju: '推定' },  // 索班（东汉西域长史，生卒无考，推定）
     yangguan_lixi: { birth: -160, death: -100, kaoju: '推定' },  // 李息（汉武帝将，生卒无考，推定）
     wusheng_dongxian: { birth: 1090, death: 1156, kaoju: '推定' },  // 董先（岳飞部将，生卒无考，推定）
+    jiangqi_jiangziya: { birth: -1120, death: -1015, kaoju: '推定' },  // 姜子牙
+    jiangqi_guanzhong: { birth: -723, death: -645, kaoju: '推定' },  // 管仲
+    yue_fanli: { birth: -536, death: -448, kaoju: '推定' },  // 范蠡
+    han_d_zhangliang: { birth: -250, death: -186, kaoju: '推定' },  // 张良
+    han_d_caocan: { birth: -245, death: -190, kaoju: '推定' },  // 曹参
+    han_d_kouxun: { birth: -15, death: 36, kaoju: '推定' },  // 寇恂
+    han_d_jiafu: { birth: 9, death: 55, kaoju: '推定' },  // 贾复
+    sunwu_d_lukang: { birth: 226, death: 274 },  // 陆抗
+    xijin_yanghu: { birth: 221, death: 278 },  // 羊祜
+    dongjin_taokan: { birth: 259, death: 334 },  // 陶侃
+    liusong_wangzhene: { birth: 373, death: 418 },  // 王镇恶
+    nan_liang_wangsengbian: { birth: 495, death: 555, kaoju: '推定' },  // 王僧辩
+    tang_lixiaogong: { birth: 591, death: 640 },  // 李孝恭
+    tang_yuchijingde: { birth: 585, death: 658 },  // 尉迟敬德
+    tang_zhangrenyuan: { birth: 645, death: 714, kaoju: '推定' },  // 张仁愿
     gen_ezana: { birth: 320, death: 360, kaoju: '推定' },  // 埃扎纳
     zhagewei_gebulei: { birth: 1162, death: 1205, kaoju: '推定' },  // 拉利贝拉
     adal_ghazi: { birth: 1506, death: 1542, kaoju: '异说' },  // 格拉尼
@@ -2218,6 +2235,13 @@ xihai_d_fuyun: { birth: 550, death: 635, kaoju: '推定' },  // 伏允（吐谷�
     etruria_tolumnius: { birth: -480, death: -437, kaoju: '推定' },  // 托鲁姆尼乌斯
     wuguobu_hunchang: { birth: 980, death: 1050, kaoju: '推定' },  // 浑敞
     jienei_keyikongboluo: { birth: 1180, death: 1250, kaoju: '推定' },  // 科伊孔博罗
+    kaabu_dilamakan: { birth: 1200, death: 1260, debut: 1235, kaoju: '推定' },  // 蒂拉马坎
+    songhai_sonni_ali: { birth: 1430, death: 1492, debut: 1464, kaoju: '推定' },  // 索尼·阿里
+    kano_kanajeji: { birth: 1365, death: 1410, debut: 1390, kaoju: '推定' },  // 卡纳杰吉
+    zazzau_amina: { birth: 1533, death: 1610, debut: 1576, kaoju: '异说' },  // 阿米娜
+    bornu_aluma: { birth: 1545, death: 1603, debut: 1571, kaoju: '推定' },  // 伊德里斯·阿卢马
+    ayier_agaba: { birth: 1650, death: 1721, debut: 1674, kaoju: '推定' },  // 阿加巴
+    banbala_bidun: { birth: 1689, death: 1755, debut: 1712, kaoju: '推定' },  // 比顿·库利巴利
     balti_alixieerhan: { birth: 1550, death: 1625, kaoju: '推定' },  // 阿里谢尔汗
     qingyuan_yijun_ounanxi: { birth: 1245, death: 1284, kaoju: '推定' },  // 欧南喜
     zhenghe_yijun_huanghua: { birth: 1230, death: 1284, kaoju: '推定' },  // 黄华

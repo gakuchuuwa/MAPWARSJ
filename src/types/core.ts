@@ -60,6 +60,9 @@ export type CityType =
     | 'stockade'      // 城寨（不足一万人、夯土/木栅/无墙；类型按人口和建筑划分）
                       //    据点一共六类：大城、中城、小城、城寨、险要、战场（2026-11-24 主人定）；战场单独存 Battlefields.ts，不在本类型里
 
+/** 险要分支：险要关隘（关门、关城、关墙横断通道）或堡垒要塞（城堡、山城、军堡、卫所等独立设防据点） */
+export type PassBranch = '险要关隘' | '堡垒要塞';
+
 export interface City {
     id: string;
     name: string;
@@ -67,6 +70,8 @@ export interface City {
     latitude: number;
     longitude: number;
     type: CityType;
+    /** 险要分支（仅险要填写） */
+    branch?: PassBranch;
     /** 驻军兵力。🔴 [2026-09-12 主人定] 必填：战场已独立出去（`src/data/Battlefields.ts`），
      *  **据点一律有兵力**，故这里不再可选。（原先为「战场没有兵力」把本字段改成可选的补丁已撤销。） */
     troops: number;

@@ -4,14 +4,14 @@
  *    吕布与孙权的攻击都是弩，不放进同一个文明；日本用马上枪（孙策），不用马上刀（关羽）。
  * 🔴 [2026-10-05 主人定稿] 来源 = docs/02-design/248分类-英雄兵模归类-草稿.md（主人过目定稿，一格一格归的）。
  *    · 年代界线：古典 ≤476｜封建 476–1050｜城堡 1050–1500｜帝国 1500–1900。
- *    · 武将的年代 = 势力时代（`FactionEra.getGeneralEra`：武将→势力→`FACTION_ERA` 年段，按经典战年/登场年落段）；`GENERAL_ERA` 只兜底。
+ *    · 武将的年代 = 势力时代（`FactionEra.getGeneralEra`：武将→本家势力→`FACTION_ERA`，一家一个时代）；`GENERAL_ERA` 只兜底。
  *    · 查表入口 resolveCivEraCommander：按武将**所属文明**查，查不到文明就返回 null，绝不兜底成中原。
  *    · 游戏里有同名英雄的武将，直接用同名英雄（见 generalHeroUnits.ts 的 GENERAL_HERO_UNITS，例：曹操用曹操）；没有的才查本表。
  *    · 同一格有多个兵模时，每局从随机池里随机挑：本局开始时抽一个随机种子，同一局内同一武将始终是同一个，下一局重新抽。
  */
 import type { GeneralEra } from './GeneralEra';
 import { getGeneralEra } from './FactionEra';
-import { getFactionIdOfGeneral, getFactionGeneral } from './FactionGenerals';
+import { getFactionIdOfGeneral, getFactionGeneral, getGeneralOwnFactionId } from './FactionGenerals';
 import { CITIES_V2 } from './cities_v2';
 
 export type CivEraCell = readonly string[];
@@ -177,7 +177,7 @@ function eraGlobalPool(era: GeneralEra): string[] {
 export function resolveCivEraCommander(generalId: string | null | undefined): string | null {
     if (!generalId) return null;
     const era: GeneralEra = getGeneralEra(generalId) ?? 'castle';
-    const factionId = getFactionIdOfGeneral(generalId);
+    const factionId = getGeneralOwnFactionId(generalId) ?? getFactionIdOfGeneral(generalId);
     const civ = factionId ? civOfFaction(factionId, era) : null;
     const row = civ ? CIV_ERA_COMMANDER_248[civ] : undefined;
     const own = row?.[era];

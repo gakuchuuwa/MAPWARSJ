@@ -17,6 +17,7 @@ const _FIXED: Record<string, string> = {
     jiaohuangguo: '#D9C07A', // 教皇国（教廷金）
     ghana_diguo: '#A9842B', // 加纳帝国（瓦加杜金）
     yalan: '#6E4A6B', // 亚兰·大马士革（紫）
+    huaxia: '#DE2910', // 华夏（远征模式·中国红，2026-12-29 主人令）
     // ── 红·尚赤 / 火德 / 复明 / 起义 ──
     han_d: '#C41E1E', // 汉（赤旗黑字，史料固定；见 FLAG_TEXT_BLACK_STYLE_FACTIONS）
     shu: '#2E7D32', // 蜀（绿）
@@ -603,7 +604,6 @@ desheng: '#2E6B7A', // 荆襄义军·刘通
 
     // ── 2026-08-26 补远征精锐持有势力缺失固定色（§12.1 红线：有精锐必须有固定色）──
     'yinggelan': '#B4283C', // 英格兰·温彻斯特（圣乔治红十字 / 王室红地三狮）
-    // 🔴 [2026-11-04 主人令「按历史修复」] 'yasuer'（亚速尔，葡属）与 'xingelana'（新格拉纳达总督区）已并入葡萄牙／西班牙，固定色一并删除
     'liangshidu': '#9C6B2E', // 朔方梁（梁师都）·朔方统万城（黄土塬赭褐；与萧铣「鸣凤」同旗号，靠色区分）
     'gurjara': '#C25516', // 瞿折罗·帕坦（拉其普特藏红赭）
     'suomunate': '#E08020', // 索姆纳特·索姆纳特（印度教藏红花橙）
@@ -625,7 +625,7 @@ desheng: '#2E6B7A', // 荆襄义军·刘通
     'mapuche': '#355F91', // 马普切·图卡佩尔（南部山海深蓝）
     'muisca': '#C49A2E', // 穆伊斯卡·巴卡塔（穆伊斯卡黄金工艺）
     'tupi': '#9C3F2D', // 图皮·瓜纳巴拉（乌鲁库胭脂木红）
-    'xibanya': '#B52B34', // 西班牙·利马（勃艮第十字绛红）
+    'xibanya': '#B52B34', // 西班牙·马德里（勃艮第十字绛红）
     'manding': '#B8862F', // 曼丁哥·廷巴克图（马里黄金贸易）
     'ethiopia': '#397545', // 埃塞俄比亚·阿克苏姆（所罗门王朝绿）
     'malacca': '#8E2638', // 满剌加·马六甲（马来苏丹王权绛红）
@@ -639,6 +639,12 @@ desheng: '#2E6B7A', // 荆襄义军·刘通
     'keernuwaye': '#292929', // 康沃尔·坎佩尔（圣皮兰黑地白十字）
     'wuer': '#315C8A', // 乌尔·乌尔城（王陵青金石蓝）
     'jienei': '#8A5B36', // 杰内·杰内城（班科土坯建筑土褐）
+    'kaabu': '#2F6E57', // 卡布·朱富雷（冈比亚河口红树林深绿）
+    'kano': '#3A4A8C', // 卡诺王国·卡诺（靛蓝染坊）
+    'zazzau': '#A8663C', // 扎扎乌·扎里亚（赭红夯土城墙）
+    'bornu': '#5E6B2E', // 博尔努·恩加扎加穆（乍得湖畔芦苇）
+    'ayier': '#4F7CAC', // 阿伊尔·阿加德兹（图阿雷格靛蓝面巾）
+    'banbala': '#7B4B6A', // 班巴拉·塞古（泥染布暗紫）
     'bulu': '#1E6B8A', // 保拉瓦（孔雀蓝；与波罗帝国 #A0521E 区分）
     'mallabhum': '#9B4A2D',
     'vidin_tsardom': '#7B2D38',
@@ -940,6 +946,48 @@ desheng: '#2E6B7A', // 荆襄义军·刘通
     nan_xiongnu: '#8F46DB',
     shifa_rouran: '#B21B9D',
     maoyi: '#2E8B7A',
+    pisha: '#BFD8C8', // 毗沙
+    linyi: '#3E8F86', // 林邑
+    wuge: '#B58A3C', // 吴哥
+    mosike_gongguo: '#8C4A2F', // 莫斯科大公国
+    pulushi: '#2E3440', // 普鲁士
+    nansong: '#E07A5F', // 南宋
+    putaoya_diguo: '#1F7A4D', // 葡萄牙帝国
+    bobang: '#6C8CD5', // 波旁
+    dabuliedian: '#BD3458', // 大不列颠
+    xishu_meizhou: '#E0A030', // 西属美洲
+    xishu_dongyin: '#8C5A78', // 西属东印度
+    helan_dongyin: '#E8B04A', // 荷兰东印度公司
+    helan_xiyin: '#9A6A2C', // 荷兰西印度公司
+    yingshu_yindu: '#7A3E1F', // 英属印度
+    yingshu_meizhou: '#5E7FA8', // 英属美洲
+    fashu_meizhou: '#4F9BB8', // 法属美洲
+    faguo_dongyin: '#7A6FC0', // 法国东印度公司
+    ruidian_diguo: '#3F8FC4', // 瑞典帝国
+    sakexun: '#7C8A3A', // 撒克逊
+    jifu_luosi: '#B08A2E', // 基辅罗斯
+    danren: '#A65A5A', // 丹人
+    danmai_nuowei: '#D2694B', // 丹麦挪威
+    kartli_kakheti: '#D4574E', // 卡特利卡赫季
+    bolan_gongguo: '#E0899A', // 波兰公国
+    bolan_litaowan: '#9E2A4F', // 波兰立陶宛
+    mazhaer_buluo: '#A8B4C8', // 马扎尔
+    malta_qishi: '#E2574C', // 马耳他骑士团
+    kasidiliya_boguo: '#D98A4A', // 卡斯蒂利亚伯国
+    wagadu: '#C99A2E', // 瓦加杜
+    yarlung: '#7E5CA8', // 雅砻
+    menggu_wushi: '#B9C2A8', // 蒙兀室韦
+    saxony_electorate: '#5F7F3F', // 萨克森选侯国
+    litaowan_buzu: '#B5545E', // 立陶宛部族
+    peiteng_yicha: '#6B4A8C', // 佩滕伊察
+    tikal: '#2B8C6B', // 蒂卡尔
+    gente: '#5B6E8C', // 根特共和国
+    zhanmusi_dang: '#2F7F8F', // 詹姆斯党
+    boximiya_banglian: '#DDB65A', // 波西米亚邦联
+    dong_xiongyali: '#8FA3C9', // 东匈牙利王国
+    luomaniya: '#C9A35A', // 罗马涅公国
+    laqiweiwu: '#282379', // 拉齐维乌
+    sibolaituo: '#92A258', // 斯波莱托公国
 };
 
 function assertUniqueFixedColors(map: Record<string, string>): void {

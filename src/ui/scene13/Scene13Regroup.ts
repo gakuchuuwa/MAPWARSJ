@@ -285,7 +285,7 @@ function commanderRow(w: Scene13WarLayer, f: 0 | 1): number {
     let c: number | undefined;
     for (const s of w.spawns) {
         if (s.f !== f || s.playerElite || s.viewers) continue;
-        const p = (s.x - (s.turn?.base.x ?? base.x)) * u.x + (s.y - (s.turn?.base.y ?? base.y)) * u.y;
+        const o = s.turn?.base ?? base, v = s.turn?.fwd ?? u, p = (s.x - o.x) * v.x + (s.y - o.y) * v.y;
         if (s.commander) c ??= p;
         else if (s.row >= 0 && s.row < 3) { at[s.row] += p; n[s.row]++; }
     }

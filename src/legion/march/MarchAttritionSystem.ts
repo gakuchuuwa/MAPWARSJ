@@ -5,7 +5,7 @@
  *   攻下敌城后该城即己方城，途经即复位；战斗胜利 = 就地进行补给，亦复位）。
  *   · 计时：LegionManager 主循环每帧 += deltaTime（战斗中照走、扣减暂停；战后休整停表停扣）；
  *   · 途经复位：距任一己方（同 factionId）据点 ≤ RESET_RADIUS_KM 即清零（不要求驻停，静止军团也生效）；
- *   · 整跳扣减（2026-11-05 改）：免费期＝整跳间隔，陆普通 15 / 陆优势文化 60 / 海普通 30 / 海优势文化 120 秒，第 N 秒首减、此后每 N 秒一减，
+ *   · 整跳扣减（2026-11-05 改）：免费期＝整跳间隔，陆普通 15 / 陆「来去如风」60 / 海普通 30 / 海「舟楫之利」120 秒，第 N 秒首减、此后每 N 秒一减，
  *     对当前兵力按连续跳数逐次加重（当前 15%、30%、45%……），允许归零；
  *   · 豁免：战斗中暂停扣减 / 战后休整停表；
  *   · 一视同仁：不分步骑水陆——同样的时间窗，速度快者走得更远，速度优势自动转为后勤优势
@@ -19,56 +19,42 @@ import type { Army } from '../Army';
 import { CITIES_V2 } from '../../data/cities_v2';
 import { toCulture66 } from '../../systems/CultureHierarchy';
 import { meleeTraitCulture } from '../../events/meleeRandomOwners';
+import { getFactionCultureAt } from '../../data/FactionCulture';
+import { isNearStrategicRiver } from '../../map/StrategicRiverProximity';
 import { envZoneAt } from '../../world/environment/envZones';
 
 const CITY_STYLE_BY_ID = new Map<string, string>();
-const CAPITAL_STYLE_BY_FACTION = new Map<string, string>();
-for (const c of CITIES_V2) {
-    if (c.buildingStyle) {
-        CITY_STYLE_BY_ID.set(c.id, c.buildingStyle);
-        if (c.factionId && !CAPITAL_STYLE_BY_FACTION.has(c.factionId)) {
-            CAPITAL_STYLE_BY_FACTION.set(c.factionId, c.buildingStyle);
-        }
-    }
-}
+for (const c of CITIES_V2) if (c.buildingStyle) CITY_STYLE_BY_ID.set(c.id, c.buildingStyle);
 
-/**
- * 解析军团所属的 66 文化键（62 二级 + 4 三级）：
- *   1. 优先取军团出兵据点（homeCityId / sourceCityId）的 buildingStyle；
- *   2. 其次取所属势力首都在 CITIES_V2 的 buildingStyle；
- *   3. 兜底由 army.cultureRegion 映射至 66 文化分支键。
- */
+const CULTURE_BY_FACTION = new Map<string, string | null>();
+
+/** 军团按哪个文化算行军特长：看势力自己的文化，搬到哪座城都带着；查不到文化的势力才看出兵的据点 */
 export function resolveArmyCulture66Key(army: Army): string | null {
-    const cityId = army.homeCityId ?? army.getSourceCityId?.() ?? null;
-    if (cityId) {
-        const bs = CITY_STYLE_BY_ID.get(cityId);
-        if (bs) return toCulture66(bs);
-    }
     const factionId = army.getFactionId?.();
     if (factionId) {
-        const bs = CAPITAL_STYLE_BY_FACTION.get(factionId);
-        if (bs) return toCulture66(bs);
+        let own = meleeTraitCulture(factionId) ?? CULTURE_BY_FACTION.get(factionId);
+        if (own === undefined) {
+            const raw = getFactionCultureAt(factionId, null);
+            CULTURE_BY_FACTION.set(factionId, own = raw ? toCulture66(raw) : null);
+        }
+        if (own) return own;
     }
-    if (army.cultureRegion) return toCulture66(army.cultureRegion);
-    return null;
+    const style = CITY_STYLE_BY_ID.get(army.homeCityId ?? army.getSourceCityId?.() ?? '') ?? army.cultureRegion;
+    return style ? toCulture66(style) : null;
 }
 
-/**
- * 判定军团当前所处水陆地形是否命中文化行军减兵豁免：
- *   · 海上行军（army.isOnSea === true）：命中 NAVAL_IMMUNE_CULTURES（北欧系、马来、葡、西、雅典）不减兵；
- *   · 陆地行军（!army.isOnSea）：命中 LAND_IMMUNE_CULTURES（草原游牧系、马扎尔、柏柏尔）不减兵。
- */
+function hasTrait(army: Army, cultures: readonly string[]): boolean {
+    const culture = resolveArmyCulture66Key(army);
+    return !!culture && cultures.includes(culture);
+}
+
+/** 断粮减得慢的：陆上「来去如风」、海上「舟楫之利」 */
 export function isArmyCultureExemptFromMarchAttrition(army: Army): boolean {
-    const culture66 = resolveArmyCulture66Key(army);
-    if (!culture66) return false;
-    const cfg = GameConfig.MARCH_ATTRITION;
-    if (army.isOnSea) {
-        return cfg.NAVAL_IMMUNE_CULTURES.includes(culture66);
-    }
-    return cfg.LAND_IMMUNE_CULTURES.includes(culture66);
+    const cfg = GameConfig.CULTURE_COMBAT;
+    return hasTrait(army, army.isOnSea ? cfg.BOAT_CULTURES : cfg.STEPPE_CULTURES);
 }
 
-/** 当前整跳间隔（游戏秒）：命中文化优势的陆 60 / 海 120，其余 15 */
+/** 当前整跳间隔（游戏秒）：陆 15、海 30；有对应特长的陆 60、海 120 */
 export function getMarchAttritionChunkSec(army: Army): number {
     const cfg = GameConfig.MARCH_ATTRITION;
     const advantage = isArmyCultureExemptFromMarchAttrition(army);
@@ -76,29 +62,39 @@ export function getMarchAttritionChunkSec(army: Army): number {
     return advantage ? cfg.LAND_ADVANTAGE_CHUNK_SEC : cfg.ATTRITION_CHUNK_SEC;
 }
 
-/** ③ 山地行军专精：命中 MOUNTAIN_MARCH_IMMUNE_CULTURES 的文化在山地行军如履平地（不减速） */
+/** 断粮了：离开自家据点太久，后方接济不上（萨拉森人在热荒漠里不断粮） */
+export function isArmyOutOfSupply(army: Army): boolean {
+    return !isArmyAtHomeInDesert(army) && army.timeSinceSupply > getMarchAttritionChunkSec(army);
+}
+
+/** 翻山越岭：山地按平原速度走 */
 export function isArmyCultureMountainMarchImmune(army: Army): boolean {
-    const culture66 = resolveArmyCulture66Key(army);
-    if (!culture66) return false;
-    return GameConfig.CULTURE_COMBAT.MOUNTAIN_MARCH_IMMUNE_CULTURES.includes(culture66);
+    return hasTrait(army, GameConfig.CULTURE_COMBAT.MOUNTAIN_MARCH_IMMUNE_CULTURES);
 }
 
-/** ④ 渡海/水网机动：命中 SEA_SPEED_BONUS_CULTURES 的文化在海上航行移速 ×1.25 */
-export function getArmyCultureSeaSpeedMultiplier(army: Army): number {
-    const culture66 = resolveArmyCulture66Key(army);
-    if (!culture66) return 1.0;
-    return GameConfig.CULTURE_COMBAT.SEA_SPEED_BONUS_CULTURES.includes(culture66)
-        ? GameConfig.CULTURE_COMBAT.SEA_SPEED_BONUS_MULT
-        : 1.0;
+/** 江河远近只在走出这么远（度，约 3 公里）后重查，查一次要扫全图河流 */
+const RIVER_RECHECK_DEG = 0.03;
+const riverSeen = new WeakMap<Army, { lat: number; lng: number; near: boolean }>();
+
+function isArmyAlongRiver(army: Army): boolean {
+    const { lat, lng } = army.getPosition();
+    const seen = riverSeen.get(army);
+    if (seen && Math.abs(seen.lat - lat) < RIVER_RECHECK_DEG && Math.abs(seen.lng - lng) < RIVER_RECHECK_DEG) return seen.near;
+    const near = isNearStrategicRiver(lat, lng, GameConfig.CULTURE_COMBAT.BOAT_RIVER_KM);
+    riverSeen.set(army, { lat, lng, near });
+    return near;
 }
 
-/** ⑦ 平原疾行：命中 PLAIN_SPEED_BONUS_CULTURES 的文化在平原行军移速 ×1.15 */
+/** 舟楫之利：海上、大江大河沿岸的行军倍率 */
+export function getArmyBoatSpeedMultiplier(army: Army): number {
+    const cfg = GameConfig.CULTURE_COMBAT;
+    return hasTrait(army, cfg.BOAT_CULTURES) && (army.isOnSea || isArmyAlongRiver(army)) ? cfg.BOAT_SPEED_MULT : 1;
+}
+
+/** 平原疾行：平原上的行军倍率 */
 export function getArmyCulturePlainSpeedMultiplier(army: Army): number {
-    const culture66 = resolveArmyCulture66Key(army);
-    if (!culture66) return 1.0;
-    return GameConfig.CULTURE_COMBAT.PLAIN_SPEED_BONUS_CULTURES.includes(culture66)
-        ? GameConfig.CULTURE_COMBAT.PLAIN_SPEED_BONUS_MULT
-        : 1.0;
+    const cfg = GameConfig.CULTURE_COMBAT;
+    return hasTrait(army, cfg.PLAIN_SPEED_BONUS_CULTURES) ? cfg.PLAIN_SPEED_BONUS_MULT : 1;
 }
 
 /** 萨拉森的军团正在热荒漠里走（不断粮、走得快），见 GameConfig MELEE_TRAITS.ORIE */
@@ -152,15 +148,14 @@ export function tickMarchAttrition(army: Army, deltaTime: number): number {
 
     const troops = army.getTroops();
     if (troops <= 0) return 0;
-    if (isArmyAtHomeInDesert(army)) return 0;
 
-    // 文化优势（2026-11-05 主人改：豁免→减半）：优势文化照常断粮，只是间隔拉长（陆 60 秒 / 海 120 秒）
+    // 有「来去如风」「舟楫之利」的照常断粮，只是间隔拉长（陆 60 秒 / 海 120 秒）
     const chunkSec = getMarchAttritionChunkSec(army);
 
     // 🔴 [2026-11-05 主人定] 免费期＝整跳间隔：第 N 秒首减，之后每 N 秒一减
-    //    （陆普通 15 / 陆优势 60 / 海普通 30 / 海优势 120）。
+    //    （陆 15、海 30；有特长的陆 60、海 120）。
     const freeSupplySec = chunkSec;
-    if (army.timeSinceSupply <= freeSupplySec) return 0;
+    if (!isArmyOutOfSupply(army)) return 0;
 
     // 刚跨过免费期首帧：种子化为满 chunk，立刻触发第一次扣减（断粮即损，不等下一轮攒满）
     //

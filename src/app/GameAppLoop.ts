@@ -9,6 +9,8 @@ import { GameConfig } from '../config/GameConfig';
 import { resolveFactionCulture66 } from '../systems/CultureRegion';
 import { getGlobalUnitRenderer } from '../map/UnitRenderer';
 import { tickWorldSim } from '../data/chronicle/ChronicleWorldSim';
+import { getGameMode } from '../data/generalOnStage';
+import { JoinLegionZoom, marchPace } from './JoinLegionZoom';
 import type { GameApp } from './GameApp';
 
 
@@ -96,6 +98,7 @@ function followLerpFactor(deltaSeconds: number): number {
  */
 const followPanState = { lastTarget: null as L.Point | null, lastZoom: NaN, settled: false };
 let lastFollowPanArmyId: string | null = null;
+const joinLegionZoom = new JoinLegionZoom();
 /** 本帧战斗场景生命周期（battleScene.tick）是否已经跑过（见 tickGameAppFrame 末尾的兜底） */
 let battleSceneTickedThisFrame = false;
 
@@ -354,6 +357,19 @@ function resolveFollowTarget(app: GameApp, id: string) {
     if (hero && hero.id === id) return hero.army;
     return app.historicalEventManager?.getLegionManager()?.getLegionById(id);
 }
+/**
+ * 战略层整体快慢（战术层走真实秒，不受影响）。玩家面板 10× 加速照旧（2026-10-02 主人令）。
+ * 乱斗里推近以后按级别放慢，见 marchPace：放慢的是整个战略世界，补给、年月、别家军团一起慢，谁快谁慢不变；
+ * 镜头没跟着谁、自己拖着看也一样慢，只有跟着的人马在打仗、休整时照常，免得干等。历史模式的行军要配合日历和念稿，不放慢。
+ * 商队、商船、走兽、云团不走这里，各自按同一个 marchPace 放慢；飞鸟各级屏幕上本来就一样快。
+ */
+function strategicSpeed(app: GameApp): number {
+    const speed = app.timeSystem.getSpeed();
+    if (speed !== 1 || getGameMode() !== 'melee') return speed;
+    const followedId = app.cameraFollowUI?.getFollowedArmyId();
+    const army = followedId ? resolveFollowTarget(app, followedId) : null;
+    return army && (!army.isMarching() || army.getIsInCombat()) ? speed : marchPace(app.map.getLeafletMap().getZoom());
+}
 /** 跟随中重复插队旗号优先（毫秒），避免每帧 setView 刷屏 */
 const FOLLOW_FLAG_PRIORITY_INTERVAL_MS = 600;
 let lastFollowFlagPriorityKick = 0;
@@ -477,7 +493,7 @@ export function tickGameLogicOnly(app: GameApp, timestamp: number): void {
             }
             return;
         }
-        const gameDelta = deltaTime * app.timeSystem.getSpeed();   // 🔴 [2026-10-02 主人令] 玩家面板 10× 加速：战略层整体乘倍速（战术层 13 走真实秒，不受影响）
+        const gameDelta = deltaTime * strategicSpeed(app);
         app.timeSystem.update(gameDelta);
         app.cityManager.updateYear(app.timeSystem.getYear());
         // [2026-09-03 查行军卡] 这条后台心跳路径此前**一个探针都没有**。
@@ -561,7 +577,7 @@ export function tickGameAppFrame(app: GameApp, timestamp: number): void {
         const isPaused = app.timeSystem.isGamePaused();
 
         if (!isPaused && app.cityManager) {
-            const gameDelta = deltaTime * app.timeSystem.getSpeed();   // 🔴 [2026-10-02 主人令] 玩家面板 10× 加速：战略层整体乘倍速（战术层 13 走真实秒，不受影响）
+            const gameDelta = deltaTime * strategicSpeed(app);
 
             perfMonitor.startTimer('calendar');
             const _tA = performance.now();
@@ -818,6 +834,11 @@ export function tickGameAppFrame(app: GameApp, timestamp: number): void {
             } else {
                 syncFollowedLegionAudioFor(app);
             }
+            joinLegionZoom.tick(
+                app.map.getLeafletMap(),
+                getGameMode() === 'melee' && !!app.playerHero?.isAttached(),
+                !sceneActive && app.autoFollowEnabled && app.cameraFollowUI.isFollowingPlayer(),
+            );
             app.cameraFollowUI.update();
             // 离开军团不换曲；同文化换军团不切歌（继续播完当前曲目后自然轮播下一首），跨文化时才立即换播新文化曲目
             const followedTarget = followedId ? resolveFollowTarget(app, followedId) : null;

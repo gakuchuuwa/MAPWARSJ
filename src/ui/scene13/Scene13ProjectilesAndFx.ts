@@ -222,7 +222,7 @@ export const PROJ_TYPE: Record<string, string> = {
     antiquity_siege_onager: 'PROJ_MANGONEL',
     antiquity_scorpion: 'PROJ_BOLT',
     antiquity_heavy_scorpion: 'PROJ_BOLT',
-    flamethrower: 'PROJ_FIRE',         // 猛火油柜喷火：用火焰抛射物（30 帧火舌，非弹丸）
+    flamethrower: 'PROJ_FIRE',         // 猛火油柜喷火：喷出的火舌，画法见 Scene13Render，用全游戏共用的火苗
     // 🔴 [2026-08-18 修·主人报「车的攻击效果还是射箭」] 胡斯战车是**火铳车**，不射箭：
     //    DE 里它有专属弹丸 `Projectile Hussite Wagon`(id 1733)，我们没登记 → 落回默认 PROJ_ARROW。
     //    改用火器弹丸 PROJ_SHOT。
@@ -571,8 +571,6 @@ export const PROJ_ANGLE_OFFSET: Record<string, number> = {
     PROJ_SHOT: Math.PI / 2,
     PROJ_GUNPOWDER: Math.PI / 2,
     PROJ_FIRE_LANCER: Math.PI / 2,
-    PROJ_FIRE: Math.PI / 4,    // 猛火油柜喷火：素材等轴测斜 45°，补偿 π/4 使火舌正向水平喷射
-    FLAMETHROWER_FLAME: Math.PI / 4,   // 希腊火：同一套火焰素材，同样斜 45°
 };
 /** 连弩/火箭车连发箭数（AoE2 wiki：诸葛弩 3/5 支；风琴炮 5 弹；火箭车 5 支；其余远程每轮 1 支）。 */
 export const PROJ_VOLLEY: Record<string, number> = {
@@ -733,18 +731,17 @@ export const FX_CFG: Record<string, { path: string; dirs: number }> = {
     FX_WALL_DUST: { path: 'IMPACT_DUST', dirs: 8 },
     // 投石/巨石落地碎石烟尘（DE IMPACT_TREBUCHET_SMOKE，1 向）
     FX_TREBUCHET_SMOKE: { path: 'IMPACT_TREBUCHET_SMOKE', dirs: 1 },
-    // DE 建筑受损三档动态火焰（damage_graphics：75%/50%/25% 血量阈值）
-    FX_FIRE_SMALL: { path: 'FIRE/FIRE_SMALL', dirs: 1 },
-    FX_FIRE_SMALL_R: { path: 'FIRE/FIRE_SMALL_RIGHT', dirs: 1 },
-    FX_FIRE_WIN_S: { path: 'FIRE/FIRE_WINDOW_SMALL', dirs: 1 },
-    FX_FIRE_MEDIUM: { path: 'FIRE/FIRE_MEDIUM', dirs: 1 },
-    FX_FIRE_MEDIUM_R: { path: 'FIRE/FIRE_MEDIUM_RIGHT', dirs: 1 },
-    FX_FIRE_ROOF: { path: 'FIRE/FIRE_ROOFEDGE', dirs: 1 },
-    FX_FIRE_LARGE: { path: 'FIRE/FIRE_LARGE', dirs: 1 },
-    FX_FIRE_LARGE_R: { path: 'FIRE/FIRE_LARGE_RIGHT', dirs: 1 },
-    // 夜里火把、城头火盆上的小火苗
-    FX_FIRE_TORCH: { path: 'FIRE/FIRE_TORCH', dirs: 1 },
+    // 火苗全游戏只用这一套，与战略攻城火同一算法（2026-12-29 主人令「用战略更好看的。只用一套」），由 tools/fire/bake-flames.mjs 烤；dirs＝几个样子，不是方向
+    FX_FIRE_SMALL: { path: 'FLAME/SMALL', dirs: 3 },
+    FX_FIRE_MEDIUM: { path: 'FLAME/MEDIUM', dirs: 3 },
+    FX_FIRE_LARGE: { path: 'FLAME/LARGE', dirs: 3 },
+    // 火把、城头火盆上的小火苗
+    FX_FIRE_TORCH: { path: 'FLAME/TORCH/dir00', dirs: 1 },
 };
+/** 火苗图比 DE 火焰原图烤得密，画的时候按这个倍数收回同一尺度 */
+export const FLAME_PX = 2 / 3;
+/** 火苗每秒放几帧（48 帧一轮，与战略攻城火同速） */
+export const FLAME_FPS = 18.75;
 /**
  * 特效缩放（DE 原生像素 → 13 的 UNIT_PX=50 尺度）。
  * 🔴 定这组数只有一把尺子：**画出来的直径相对兵高（50px）是几倍**——瘦身后各特效的帧框
@@ -760,9 +757,6 @@ export const FX_SCALE: Record<string, number> = {
     FX_EXPLOSION: 1.0, FX_PETARD: 1.0, FX_MUZZLE_BOMBARD: 1.0, FX_MUZZLE_ORGAN: 1.0,
     FX_MUZZLE_HAND: 1.0, FX_MUZZLE_CONQ: 1.0, FX_MUZZLE_FIRELANCE: 1.0,
     FX_WALL_DUST: 1.0, FX_TREBUCHET_SMOKE: 1.0,
-    FX_FIRE_SMALL: 1.0, FX_FIRE_SMALL_R: 1.0, FX_FIRE_WIN_S: 1.0,
-    FX_FIRE_MEDIUM: 1.0, FX_FIRE_MEDIUM_R: 1.0, FX_FIRE_ROOF: 1.0,
-    FX_FIRE_LARGE: 1.0, FX_FIRE_LARGE_R: 1.0,
 };
 /** 特效播放总时长（秒）：炮口焰一闪而过，爆炸稍久。 */
 export const FX_DUR: Record<string, number> = {
@@ -787,6 +781,30 @@ export const FIREARM_MUZZLE: Record<string, string> = {
     hussite_wagon: 'FX_MUZZLE_HAND', elite_hussite_wagon: 'FX_MUZZLE_HAND',
 };
 
+type FlameSpot = readonly [string, number, number];
+/**
+ * 木栅、篱笆一段墙上的火位：火根贴着墙脚和墙身，沿墙的走向排开。
+ * 墙矮，不能借哨塔的火位，借了火就悬在墙头上方的空地上。x 是沿墙往右多远，up 是离地多高。
+ */
+const LOW_WALL_FLAMES: Record<'PALISADE' | 'FENCE', ReadonlyArray<ReadonlyArray<readonly [size: string, x: number, up: number]>>> = {
+    PALISADE: [
+        [['FX_FIRE_SMALL', -9, 24], ['FX_FIRE_SMALL', 13, 6]],
+        [['FX_FIRE_MEDIUM', -10, 14], ['FX_FIRE_MEDIUM', 13, 2]],
+        [['FX_FIRE_LARGE', -7, 4], ['FX_FIRE_MEDIUM', 15, 0]],
+    ],
+    FENCE: [
+        [['FX_FIRE_SMALL', 3, 6]],
+        [['FX_FIRE_SMALL', -11, 4], ['FX_FIRE_SMALL', 11, 3]],
+        [['FX_FIRE_MEDIUM', -7, 1], ['FX_FIRE_SMALL', 13, 0]],
+    ],
+};
+/** 这段木栅、篱笆在这一档（0～2）该烧的几处；火位跟着墙的走向斜 */
+export function lowWallFlames(asset: string, tier: number): FlameSpot[] {
+    const slope = asset.endsWith('_NE') ? -0.5 : asset.endsWith('_SE') ? 0.5 : 0;
+    const squeeze = slope ? 1 : 0.4;
+    return LOW_WALL_FLAMES[asset.includes('FENCE') ? 'FENCE' : 'PALISADE'][tier].map(([size, x, up]) => [size, x * squeeze, x * slope - up] as const);
+}
+
 // 坐标取自本机 DE empires2_x2_p1.dat 各建筑 damage_graphics.deltas (相对于建筑锚点 s.x, drawY 的 x1 像素偏移)
 export const DE_FIRE_DELTAS: Record<string, ReadonlyArray<ReadonlyArray< readonly [string, number, number]>>> = {
     HOUSE: [
@@ -801,13 +819,13 @@ export const DE_FIRE_DELTAS: Record<string, ReadonlyArray<ReadonlyArray< readonl
     ],
     BARRACKS: [
         [['FX_FIRE_SMALL', -36, -111], ['FX_FIRE_SMALL', 113, -59], ['FX_FIRE_SMALL', 34, -80], ['FX_FIRE_SMALL', 17, 0], ['FX_FIRE_SMALL', 47, -15], ['FX_FIRE_SMALL', -117, -59], ['FX_FIRE_SMALL', -23, -173]],
-        [['FX_FIRE_MEDIUM', -36, -104], ['FX_FIRE_MEDIUM', 37, -75], ['FX_FIRE_MEDIUM', 94, -55], ['FX_FIRE_MEDIUM', -15, -172], ['FX_FIRE_MEDIUM', 16, 3], ['FX_FIRE_MEDIUM', -118, -52], ['FX_FIRE_MEDIUM_R', -16, -30], ['FX_FIRE_MEDIUM_R', 124, -75], ['FX_FIRE_MEDIUM_R', 1, 52]],
-        [['FX_FIRE_LARGE_R', 0, 53], ['FX_FIRE_LARGE_R', 18, -35], ['FX_FIRE_LARGE_R', -35, -104], ['FX_FIRE_LARGE_R', 72, -53], ['FX_FIRE_LARGE_R', 118, -62], ['FX_FIRE_LARGE_R', -116, -58], ['FX_FIRE_MEDIUM_R', 37, -77], ['FX_FIRE_MEDIUM_R', -22, -173], ['FX_FIRE_MEDIUM_R', 31, -6], ['FX_FIRE_MEDIUM_R', 48, 35], ['FX_FIRE_MEDIUM_R', -37, 46]],
+        [['FX_FIRE_MEDIUM', -36, -104], ['FX_FIRE_MEDIUM', 37, -75], ['FX_FIRE_MEDIUM', 94, -55], ['FX_FIRE_MEDIUM', -15, -172], ['FX_FIRE_MEDIUM', 16, 3], ['FX_FIRE_MEDIUM', -118, -52], ['FX_FIRE_MEDIUM', -16, -30], ['FX_FIRE_MEDIUM', 124, -75], ['FX_FIRE_MEDIUM', 1, 52]],
+        [['FX_FIRE_LARGE', 0, 53], ['FX_FIRE_LARGE', 18, -35], ['FX_FIRE_LARGE', -35, -104], ['FX_FIRE_LARGE', 72, -53], ['FX_FIRE_LARGE', 118, -62], ['FX_FIRE_LARGE', -116, -58], ['FX_FIRE_MEDIUM', 37, -77], ['FX_FIRE_MEDIUM', -22, -173], ['FX_FIRE_MEDIUM', 31, -6], ['FX_FIRE_MEDIUM', 48, 35], ['FX_FIRE_MEDIUM', -37, 46]],
     ],
     ARCHERY_RANGE: [
-        [['FX_FIRE_SMALL_R', -130, -8], ['FX_FIRE_SMALL_R', -72, -87], ['FX_FIRE_SMALL_R', -32, 38], ['FX_FIRE_SMALL_R', -4, 53], ['FX_FIRE_SMALL_R', 117, 0], ['FX_FIRE_SMALL_R', 9, -36], ['FX_FIRE_SMALL_R', 20, -106], ['FX_FIRE_SMALL_R', 31, -143]],
-        [['FX_FIRE_MEDIUM', -130, -13], ['FX_FIRE_MEDIUM', -35, 34], ['FX_FIRE_MEDIUM', 118, -3], ['FX_FIRE_MEDIUM', 11, -32], ['FX_FIRE_MEDIUM', -69, -89], ['FX_FIRE_MEDIUM', 24, -105], ['FX_FIRE_MEDIUM', 32, -155], ['FX_FIRE_MEDIUM', -26, -118], ['FX_FIRE_MEDIUM', 121, -54], ['FX_FIRE_LARGE_R', 44, -33]],
-        [['FX_FIRE_LARGE_R', -1, 63], ['FX_FIRE_LARGE_R', -40, 38], ['FX_FIRE_LARGE_R', -129, -8], ['FX_FIRE_LARGE_R', -76, -94], ['FX_FIRE_LARGE_R', 126, -8], ['FX_FIRE_LARGE_R', 25, -105], ['FX_FIRE_MEDIUM_R', 46, -96], ['FX_FIRE_MEDIUM_R', -28, -25], ['FX_FIRE_MEDIUM_R', 18, -34], ['FX_FIRE_MEDIUM_R', -16, -121], ['FX_FIRE_MEDIUM_R', 75, -16]],
+        [['FX_FIRE_SMALL', -130, -8], ['FX_FIRE_SMALL', -72, -87], ['FX_FIRE_SMALL', -32, 38], ['FX_FIRE_SMALL', -4, 53], ['FX_FIRE_SMALL', 117, 0], ['FX_FIRE_SMALL', 9, -36], ['FX_FIRE_SMALL', 20, -106], ['FX_FIRE_SMALL', 31, -143]],
+        [['FX_FIRE_MEDIUM', -130, -13], ['FX_FIRE_MEDIUM', -35, 34], ['FX_FIRE_MEDIUM', 118, -3], ['FX_FIRE_MEDIUM', 11, -32], ['FX_FIRE_MEDIUM', -69, -89], ['FX_FIRE_MEDIUM', 24, -105], ['FX_FIRE_MEDIUM', 32, -155], ['FX_FIRE_MEDIUM', -26, -118], ['FX_FIRE_MEDIUM', 121, -54], ['FX_FIRE_LARGE', 44, -33]],
+        [['FX_FIRE_LARGE', -1, 63], ['FX_FIRE_LARGE', -40, 38], ['FX_FIRE_LARGE', -129, -8], ['FX_FIRE_LARGE', -76, -94], ['FX_FIRE_LARGE', 126, -8], ['FX_FIRE_LARGE', 25, -105], ['FX_FIRE_MEDIUM', 46, -96], ['FX_FIRE_MEDIUM', -28, -25], ['FX_FIRE_MEDIUM', 18, -34], ['FX_FIRE_MEDIUM', -16, -121], ['FX_FIRE_MEDIUM', 75, -16]],
     ],
     STABLE: [
         [['FX_FIRE_SMALL', -117, -22], ['FX_FIRE_SMALL', -66, 31], ['FX_FIRE_SMALL', 60, 28], ['FX_FIRE_SMALL', 128, -23], ['FX_FIRE_SMALL', 18, -23], ['FX_FIRE_SMALL', 58, -73]],
@@ -815,58 +833,58 @@ export const DE_FIRE_DELTAS: Record<string, ReadonlyArray<ReadonlyArray< readonl
         [['FX_FIRE_LARGE', -113, -44], ['FX_FIRE_LARGE', -81, -84], ['FX_FIRE_LARGE', -10, 20], ['FX_FIRE_LARGE', 61, 26], ['FX_FIRE_LARGE', 60, -74], ['FX_FIRE_LARGE', 132, -24], ['FX_FIRE_MEDIUM', -56, -7], ['FX_FIRE_MEDIUM', -63, -92], ['FX_FIRE_MEDIUM', -71, 20], ['FX_FIRE_MEDIUM', 79, -22], ['FX_FIRE_MEDIUM', 115, -36]],
     ],
     BLACKSMITH: [
-        [['FX_FIRE_SMALL_R', -61, -82], ['FX_FIRE_SMALL_R', 75, -14], ['FX_FIRE_SMALL_R', 91, -89], ['FX_FIRE_SMALL_R', 119, -12], ['FX_FIRE_SMALL_R', -28, -24], ['FX_FIRE_SMALL_R', 34, -32]],
-        [['FX_FIRE_MEDIUM_R', -101, -19], ['FX_FIRE_MEDIUM_R', -80, 11], ['FX_FIRE_MEDIUM_R', -55, -88], ['FX_FIRE_MEDIUM_R', 2, -47], ['FX_FIRE_MEDIUM_R', -29, -28], ['FX_FIRE_MEDIUM_R', 34, -29], ['FX_FIRE_MEDIUM_R', 93, -88], ['FX_FIRE_MEDIUM_R', 118, -29], ['FX_FIRE_LARGE', 72, -14]],
+        [['FX_FIRE_SMALL', -61, -82], ['FX_FIRE_SMALL', 75, -14], ['FX_FIRE_SMALL', 91, -89], ['FX_FIRE_SMALL', 119, -12], ['FX_FIRE_SMALL', -28, -24], ['FX_FIRE_SMALL', 34, -32]],
+        [['FX_FIRE_MEDIUM', -101, -19], ['FX_FIRE_MEDIUM', -80, 11], ['FX_FIRE_MEDIUM', -55, -88], ['FX_FIRE_MEDIUM', 2, -47], ['FX_FIRE_MEDIUM', -29, -28], ['FX_FIRE_MEDIUM', 34, -29], ['FX_FIRE_MEDIUM', 93, -88], ['FX_FIRE_MEDIUM', 118, -29], ['FX_FIRE_LARGE', 72, -14]],
         [['FX_FIRE_LARGE', -92, -10], ['FX_FIRE_LARGE', -61, -77], ['FX_FIRE_LARGE', -30, -30], ['FX_FIRE_LARGE', 34, -29], ['FX_FIRE_LARGE', 78, 0], ['FX_FIRE_LARGE', 85, -88], ['FX_FIRE_MEDIUM', 56, -108], ['FX_FIRE_MEDIUM', 90, -64], ['FX_FIRE_MEDIUM', 112, -83], ['FX_FIRE_MEDIUM', -54, -39], ['FX_FIRE_MEDIUM', 119, -18]],
     ],
     MONASTERY: [
         [['FX_FIRE_SMALL', -92, -119], ['FX_FIRE_SMALL', -14, 37], ['FX_FIRE_SMALL', -20, -24], ['FX_FIRE_SMALL', 90, 1], ['FX_FIRE_SMALL', -52, -99]],
-        [['FX_FIRE_MEDIUM', 42, 33], ['FX_FIRE_MEDIUM', -11, 35], ['FX_FIRE_MEDIUM', -88, -120], ['FX_FIRE_MEDIUM', -95, -191], ['FX_FIRE_MEDIUM', 78, 0], ['FX_FIRE_MEDIUM', -9, -21], ['FX_FIRE_MEDIUM', -70, -30], ['FX_FIRE_MEDIUM_R', 118, -11], ['FX_FIRE_MEDIUM', -52, -99]],
-        [['FX_FIRE_LARGE', 100, -4], ['FX_FIRE_LARGE_R', -88, -121], ['FX_FIRE_LARGE', 30, -66], ['FX_FIRE_LARGE', 4, -150], ['FX_FIRE_MEDIUM_R', -9, 35], ['FX_FIRE_MEDIUM_R', -32, -87], ['FX_FIRE_MEDIUM_R', -21, -13], ['FX_FIRE_MEDIUM_R', 52, 23], ['FX_FIRE_MEDIUM_R', -57, -132], ['FX_FIRE_MEDIUM', -60, -195], ['FX_FIRE_MEDIUM', -76, 20]],
+        [['FX_FIRE_MEDIUM', 42, 33], ['FX_FIRE_MEDIUM', -11, 35], ['FX_FIRE_MEDIUM', -88, -120], ['FX_FIRE_MEDIUM', -95, -191], ['FX_FIRE_MEDIUM', 78, 0], ['FX_FIRE_MEDIUM', -9, -21], ['FX_FIRE_MEDIUM', -70, -30], ['FX_FIRE_MEDIUM', 118, -11], ['FX_FIRE_MEDIUM', -52, -99]],
+        [['FX_FIRE_LARGE', 100, -4], ['FX_FIRE_LARGE', -88, -121], ['FX_FIRE_LARGE', 30, -66], ['FX_FIRE_LARGE', 4, -150], ['FX_FIRE_MEDIUM', -9, 35], ['FX_FIRE_MEDIUM', -32, -87], ['FX_FIRE_MEDIUM', -21, -13], ['FX_FIRE_MEDIUM', 52, 23], ['FX_FIRE_MEDIUM', -57, -132], ['FX_FIRE_MEDIUM', -60, -195], ['FX_FIRE_MEDIUM', -76, 20]],
     ],
     TOWN_CENTER: [
         [['FX_FIRE_SMALL', -140, 15], ['FX_FIRE_SMALL', 35, -161], ['FX_FIRE_SMALL', 39, -69], ['FX_FIRE_SMALL', 99, 37], ['FX_FIRE_SMALL', 151, -60], ['FX_FIRE_SMALL', -48, -29], ['FX_FIRE_SMALL', 184, -4]],
         [['FX_FIRE_MEDIUM', -141, 16], ['FX_FIRE_MEDIUM', -176, 1], ['FX_FIRE_MEDIUM', -59, -21], ['FX_FIRE_MEDIUM', 33, -67], ['FX_FIRE_MEDIUM', 40, -151], ['FX_FIRE_MEDIUM', 95, 35], ['FX_FIRE_MEDIUM', 185, 4], ['FX_FIRE_MEDIUM', 152, -62], ['FX_FIRE_LARGE', -4, -53]],
-        [['FX_FIRE_LARGE', -172, -2], ['FX_FIRE_LARGE', 2, -46], ['FX_FIRE_LARGE', 3, -172], ['FX_FIRE_LARGE', 99, -10], ['FX_FIRE_LARGE', 154, -55], ['FX_FIRE_LARGE_R', 78, -89], ['FX_FIRE_LARGE_R', -44, -140], ['FX_FIRE_MEDIUM_R', -150, -58], ['FX_FIRE_MEDIUM_R', -19, -173], ['FX_FIRE_MEDIUM_R', 29, -61], ['FX_FIRE_MEDIUM_R', 61, -27], ['FX_FIRE_MEDIUM_R', -93, -9], ['FX_FIRE_MEDIUM_R', -71, -108]],
+        [['FX_FIRE_LARGE', -172, -2], ['FX_FIRE_LARGE', 2, -46], ['FX_FIRE_LARGE', 3, -172], ['FX_FIRE_LARGE', 99, -10], ['FX_FIRE_LARGE', 154, -55], ['FX_FIRE_LARGE', 78, -89], ['FX_FIRE_LARGE', -44, -140], ['FX_FIRE_MEDIUM', -150, -58], ['FX_FIRE_MEDIUM', -19, -173], ['FX_FIRE_MEDIUM', 29, -61], ['FX_FIRE_MEDIUM', 61, -27], ['FX_FIRE_MEDIUM', -93, -9], ['FX_FIRE_MEDIUM', -71, -108]],
     ],
     MARKET: [
         [['FX_FIRE_SMALL', -140, -70], ['FX_FIRE_SMALL', -79, -67], ['FX_FIRE_SMALL', -41, -159], ['FX_FIRE_SMALL', 12, -140], ['FX_FIRE_SMALL', 33, -64], ['FX_FIRE_SMALL', 102, -40], ['FX_FIRE_SMALL', 135, 12], ['FX_FIRE_SMALL', 30, 66], ['FX_FIRE_SMALL', -67, 36]],
-        [['FX_FIRE_MEDIUM', -84, -62], ['FX_FIRE_MEDIUM', -140, -67], ['FX_FIRE_MEDIUM', -70, 43], ['FX_FIRE_MEDIUM', 4, 22], ['FX_FIRE_MEDIUM', -35, -88], ['FX_FIRE_MEDIUM', -25, -167], ['FX_FIRE_MEDIUM', 67, -60], ['FX_FIRE_MEDIUM', 134, 9], ['FX_FIRE_LARGE_R', 39, -35], ['FX_FIRE_LARGE_R', -48, -38]],
-        [['FX_FIRE_LARGE_R', -5, 67], ['FX_FIRE_LARGE_R', 41, -18], ['FX_FIRE_LARGE_R', -20, -18], ['FX_FIRE_LARGE_R', -76, 39], ['FX_FIRE_LARGE', -143, -59], ['FX_FIRE_LARGE', -101, -43], ['FX_FIRE_LARGE', 6, -168], ['FX_FIRE_LARGE', 28, -103], ['FX_FIRE_MEDIUM_R', 68, -70], ['FX_FIRE_MEDIUM_R', 141, -35], ['FX_FIRE_MEDIUM_R', -25, -172], ['FX_FIRE_MEDIUM_R', -129, -115]],
+        [['FX_FIRE_MEDIUM', -84, -62], ['FX_FIRE_MEDIUM', -140, -67], ['FX_FIRE_MEDIUM', -70, 43], ['FX_FIRE_MEDIUM', 4, 22], ['FX_FIRE_MEDIUM', -35, -88], ['FX_FIRE_MEDIUM', -25, -167], ['FX_FIRE_MEDIUM', 67, -60], ['FX_FIRE_MEDIUM', 134, 9], ['FX_FIRE_LARGE', 39, -35], ['FX_FIRE_LARGE', -48, -38]],
+        [['FX_FIRE_LARGE', -5, 67], ['FX_FIRE_LARGE', 41, -18], ['FX_FIRE_LARGE', -20, -18], ['FX_FIRE_LARGE', -76, 39], ['FX_FIRE_LARGE', -143, -59], ['FX_FIRE_LARGE', -101, -43], ['FX_FIRE_LARGE', 6, -168], ['FX_FIRE_LARGE', 28, -103], ['FX_FIRE_MEDIUM', 68, -70], ['FX_FIRE_MEDIUM', 141, -35], ['FX_FIRE_MEDIUM', -25, -172], ['FX_FIRE_MEDIUM', -129, -115]],
     ],
     SIEGE_WORKSHOP: [
-        [['FX_FIRE_SMALL_R', -158, -22], ['FX_FIRE_SMALL_R', -118, -52], ['FX_FIRE_SMALL_R', -90, -94], ['FX_FIRE_SMALL_R', -90, 14], ['FX_FIRE_SMALL_R', 43, -63], ['FX_FIRE_SMALL_R', 23, -133], ['FX_FIRE_SMALL_R', 67, 39], ['FX_FIRE_SMALL_R', -37, 59], ['FX_FIRE_SMALL_R', 137, -14]],
-        [['FX_FIRE_MEDIUM_R', -157, -22], ['FX_FIRE_MEDIUM_R', -118, -101], ['FX_FIRE_MEDIUM_R', -37, -119], ['FX_FIRE_MEDIUM_R', -36, 56], ['FX_FIRE_MEDIUM_R', -96, 11], ['FX_FIRE_MEDIUM_R', 145, -31], ['FX_FIRE_LARGE_R', 42, -60], ['FX_FIRE_LARGE_R', -53, -65], ['FX_FIRE_LARGE_R', 61, 36]],
-        [['FX_FIRE_LARGE_R', -30, 60], ['FX_FIRE_LARGE_R', 67, 29], ['FX_FIRE_LARGE_R', -50, -63], ['FX_FIRE_LARGE', 135, -28], ['FX_FIRE_LARGE', -154, -19], ['FX_FIRE_MEDIUM', -135, -8], ['FX_FIRE_MEDIUM', -98, -101], ['FX_FIRE_MEDIUM', -141, -41], ['FX_FIRE_MEDIUM', 61, -15], ['FX_FIRE_MEDIUM', 120, -22], ['FX_FIRE_MEDIUM', 24, -130]],
+        [['FX_FIRE_SMALL', -158, -22], ['FX_FIRE_SMALL', -118, -52], ['FX_FIRE_SMALL', -90, -94], ['FX_FIRE_SMALL', -90, 14], ['FX_FIRE_SMALL', 43, -63], ['FX_FIRE_SMALL', 23, -133], ['FX_FIRE_SMALL', 67, 39], ['FX_FIRE_SMALL', -37, 59], ['FX_FIRE_SMALL', 137, -14]],
+        [['FX_FIRE_MEDIUM', -157, -22], ['FX_FIRE_MEDIUM', -118, -101], ['FX_FIRE_MEDIUM', -37, -119], ['FX_FIRE_MEDIUM', -36, 56], ['FX_FIRE_MEDIUM', -96, 11], ['FX_FIRE_MEDIUM', 145, -31], ['FX_FIRE_LARGE', 42, -60], ['FX_FIRE_LARGE', -53, -65], ['FX_FIRE_LARGE', 61, 36]],
+        [['FX_FIRE_LARGE', -30, 60], ['FX_FIRE_LARGE', 67, 29], ['FX_FIRE_LARGE', -50, -63], ['FX_FIRE_LARGE', 135, -28], ['FX_FIRE_LARGE', -154, -19], ['FX_FIRE_MEDIUM', -135, -8], ['FX_FIRE_MEDIUM', -98, -101], ['FX_FIRE_MEDIUM', -141, -41], ['FX_FIRE_MEDIUM', 61, -15], ['FX_FIRE_MEDIUM', 120, -22], ['FX_FIRE_MEDIUM', 24, -130]],
     ],
     UNIVERSITY: [
-        [['FX_FIRE_SMALL_R', -171, -10], ['FX_FIRE_SMALL_R', -97, -8], ['FX_FIRE_SMALL_R', -43, 26], ['FX_FIRE_SMALL_R', -100, -71], ['FX_FIRE_SMALL_R', 61, -159], ['FX_FIRE_SMALL_R', 171, -63], ['FX_FIRE_SMALL_R', 114, -65], ['FX_FIRE_SMALL_R', 35, -9], ['FX_FIRE_SMALL_R', 103, 29]],
-        [['FX_FIRE_MEDIUM_R', -161, -14], ['FX_FIRE_MEDIUM_R', -96, -8], ['FX_FIRE_MEDIUM_R', -102, -73], ['FX_FIRE_MEDIUM_R', 35, -10], ['FX_FIRE_MEDIUM_R', 89, -90], ['FX_FIRE_MEDIUM_R', 59, -160], ['FX_FIRE_MEDIUM_R', 107, 25], ['FX_FIRE_MEDIUM_R', 170, -14], ['FX_FIRE_LARGE', -38, 56], ['FX_FIRE_LARGE', 16, -72]],
-        [['FX_FIRE_LARGE', -45, 52], ['FX_FIRE_LARGE', 19, -66], ['FX_FIRE_LARGE', 176, -68], ['FX_FIRE_LARGE', -66, -14], ['FX_FIRE_LARGE', -152, 1], ['FX_FIRE_LARGE', -91, -84], ['FX_FIRE_LARGE', 64, -157], ['FX_FIRE_MEDIUM_R', -6, -103], ['FX_FIRE_MEDIUM_R', 115, -68], ['FX_FIRE_MEDIUM_R', -73, 40], ['FX_FIRE_MEDIUM_R', 34, -15], ['FX_FIRE_MEDIUM_R', 85, -99], ['FX_FIRE_MEDIUM_R', 139, 9]],
+        [['FX_FIRE_SMALL', -171, -10], ['FX_FIRE_SMALL', -97, -8], ['FX_FIRE_SMALL', -43, 26], ['FX_FIRE_SMALL', -100, -71], ['FX_FIRE_SMALL', 61, -159], ['FX_FIRE_SMALL', 171, -63], ['FX_FIRE_SMALL', 114, -65], ['FX_FIRE_SMALL', 35, -9], ['FX_FIRE_SMALL', 103, 29]],
+        [['FX_FIRE_MEDIUM', -161, -14], ['FX_FIRE_MEDIUM', -96, -8], ['FX_FIRE_MEDIUM', -102, -73], ['FX_FIRE_MEDIUM', 35, -10], ['FX_FIRE_MEDIUM', 89, -90], ['FX_FIRE_MEDIUM', 59, -160], ['FX_FIRE_MEDIUM', 107, 25], ['FX_FIRE_MEDIUM', 170, -14], ['FX_FIRE_LARGE', -38, 56], ['FX_FIRE_LARGE', 16, -72]],
+        [['FX_FIRE_LARGE', -45, 52], ['FX_FIRE_LARGE', 19, -66], ['FX_FIRE_LARGE', 176, -68], ['FX_FIRE_LARGE', -66, -14], ['FX_FIRE_LARGE', -152, 1], ['FX_FIRE_LARGE', -91, -84], ['FX_FIRE_LARGE', 64, -157], ['FX_FIRE_MEDIUM', -6, -103], ['FX_FIRE_MEDIUM', 115, -68], ['FX_FIRE_MEDIUM', -73, 40], ['FX_FIRE_MEDIUM', 34, -15], ['FX_FIRE_MEDIUM', 85, -99], ['FX_FIRE_MEDIUM', 139, 9]],
     ],
     TOWER: [
         [['FX_FIRE_SMALL', -16, 6], ['FX_FIRE_SMALL', -42, -128], ['FX_FIRE_SMALL', -16, -115], ['FX_FIRE_SMALL', 5, -185], ['FX_FIRE_SMALL', 50, -125]],
-        [['FX_FIRE_MEDIUM', -14, 7], ['FX_FIRE_MEDIUM', -43, -128], ['FX_FIRE_MEDIUM', 9, -192], ['FX_FIRE_MEDIUM', 48, -127], ['FX_FIRE_MEDIUM', 37, -2], ['FX_FIRE_LARGE_R', 3, -122]],
-        [['FX_FIRE_LARGE', -7, 4], ['FX_FIRE_LARGE_R', -28, -124], ['FX_FIRE_LARGE_R', 37, -131], ['FX_FIRE_MEDIUM_R', 14, -118], ['FX_FIRE_MEDIUM_R', 5, -187], ['FX_FIRE_MEDIUM_R', -28, -42]],
+        [['FX_FIRE_MEDIUM', -14, 7], ['FX_FIRE_MEDIUM', -43, -128], ['FX_FIRE_MEDIUM', 9, -192], ['FX_FIRE_MEDIUM', 48, -127], ['FX_FIRE_MEDIUM', 37, -2], ['FX_FIRE_LARGE', 3, -122]],
+        [['FX_FIRE_LARGE', -7, 4], ['FX_FIRE_LARGE', -28, -124], ['FX_FIRE_LARGE', 37, -131], ['FX_FIRE_MEDIUM', 14, -118], ['FX_FIRE_MEDIUM', 5, -187], ['FX_FIRE_MEDIUM', -28, -42]],
     ],
     OUTPOST: [
-        [['FX_FIRE_SMALL_R', -27, -66], ['FX_FIRE_SMALL_R', 4, -1], ['FX_FIRE_SMALL_R', 27, -38], ['FX_FIRE_SMALL_R', 19, -73]],
+        [['FX_FIRE_SMALL', -27, -66], ['FX_FIRE_SMALL', 4, -1], ['FX_FIRE_SMALL', 27, -38], ['FX_FIRE_SMALL', 19, -73]],
         [['FX_FIRE_MEDIUM', 6, 0], ['FX_FIRE_MEDIUM', -28, -79], ['FX_FIRE_MEDIUM', 22, -70], ['FX_FIRE_MEDIUM', 25, -38], ['FX_FIRE_LARGE', -7, -80]],
         [['FX_FIRE_LARGE', 22, -75], ['FX_FIRE_LARGE', 11, -1], ['FX_FIRE_LARGE', -7, -74], ['FX_FIRE_MEDIUM', -23, -90], ['FX_FIRE_MEDIUM', 27, -33], ['FX_FIRE_MEDIUM', -27, -4]],
     ],
     CASTLE: [
         [['FX_FIRE_SMALL', 124, -92], ['FX_FIRE_SMALL', -43, -191], ['FX_FIRE_SMALL', 143, -230], ['FX_FIRE_SMALL', -135, -68], ['FX_FIRE_SMALL', 42, -82]],
-        [['FX_FIRE_MEDIUM', -135, -65], ['FX_FIRE_MEDIUM', -43, -192], ['FX_FIRE_MEDIUM', 42, -80], ['FX_FIRE_MEDIUM', 144, -231], ['FX_FIRE_MEDIUM', 126, -95], ['FX_FIRE_SMALL', -53, -192], ['FX_FIRE_SMALL', -26, -9], ['FX_FIRE_SMALL_R', -8, -173], ['FX_FIRE_MEDIUM_R', -27, -183]],
-        [['FX_FIRE_LARGE', -38, -191], ['FX_FIRE_LARGE_R', -16, -182], ['FX_FIRE_LARGE', 142, -235], ['FX_FIRE_LARGE_R', 132, -94], ['FX_FIRE_LARGE', -126, -64], ['FX_FIRE_LARGE', 53, -84], ['FX_FIRE_MEDIUM_R', 85, -98], ['FX_FIRE_MEDIUM_R', -148, -113], ['FX_FIRE_MEDIUM_R', -4, -172], ['FX_FIRE_MEDIUM', -60, -189], ['FX_FIRE_SMALL', 15, -160], ['FX_FIRE_SMALL_R', -54, -67], ['FX_FIRE_MEDIUM_R', -25, -10]],
+        [['FX_FIRE_MEDIUM', -135, -65], ['FX_FIRE_MEDIUM', -43, -192], ['FX_FIRE_MEDIUM', 42, -80], ['FX_FIRE_MEDIUM', 144, -231], ['FX_FIRE_MEDIUM', 126, -95], ['FX_FIRE_SMALL', -53, -192], ['FX_FIRE_SMALL', -26, -9], ['FX_FIRE_SMALL', -8, -173], ['FX_FIRE_MEDIUM', -27, -183]],
+        [['FX_FIRE_LARGE', -38, -191], ['FX_FIRE_LARGE', -16, -182], ['FX_FIRE_LARGE', 142, -235], ['FX_FIRE_LARGE', 132, -94], ['FX_FIRE_LARGE', -126, -64], ['FX_FIRE_LARGE', 53, -84], ['FX_FIRE_MEDIUM', 85, -98], ['FX_FIRE_MEDIUM', -148, -113], ['FX_FIRE_MEDIUM', -4, -172], ['FX_FIRE_MEDIUM', -60, -189], ['FX_FIRE_SMALL', 15, -160], ['FX_FIRE_SMALL', -54, -67], ['FX_FIRE_MEDIUM', -25, -10]],
     ],
     WONDER: [
-        [['FX_FIRE_SMALL_R', -158, -235], ['FX_FIRE_SMALL_R', -99, -332], ['FX_FIRE_SMALL_R', 120, -164], ['FX_FIRE_SMALL_R', 42, -105], ['FX_FIRE_SMALL_R', 158, -68], ['FX_FIRE_SMALL_R', 170, 8], ['FX_FIRE_SMALL_R', -4, -41], ['FX_FIRE_SMALL_R', -151, -92], ['FX_FIRE_SMALL_R', -13, -302], ['FX_FIRE_SMALL_R', -106, -121]],
-        [['FX_FIRE_MEDIUM_R', 44, -34], ['FX_FIRE_MEDIUM_R', -94, -61], ['FX_FIRE_MEDIUM_R', 40, -106], ['FX_FIRE_MEDIUM_R', 104, -139], ['FX_FIRE_MEDIUM_R', 167, -99], ['FX_FIRE_MEDIUM_R', 178, 3], ['FX_FIRE_MEDIUM_R', 166, -164], ['FX_FIRE_MEDIUM_R', -15, -310], ['FX_FIRE_MEDIUM_R', -155, -236], ['FX_FIRE_MEDIUM_R', -122, -259], ['FX_FIRE_LARGE', -3, -105], ['FX_FIRE_LARGE', 45, -200], ['FX_FIRE_LARGE', -193, -14]],
-        [['FX_FIRE_LARGE', -40, 55], ['FX_FIRE_LARGE', -117, 24], ['FX_FIRE_LARGE', -195, -16], ['FX_FIRE_LARGE', -40, -105], ['FX_FIRE_LARGE', -102, -122], ['FX_FIRE_LARGE', 176, 6], ['FX_FIRE_LARGE', 50, -169], ['FX_FIRE_LARGE', 103, -75], ['FX_FIRE_LARGE', 163, -169], ['FX_FIRE_LARGE', 144, -264], ['FX_FIRE_LARGE_R', -23, -335], ['FX_FIRE_LARGE_R', -16, -214], ['FX_FIRE_LARGE_R', 39, -40], ['FX_FIRE_LARGE', -103, -210]],
+        [['FX_FIRE_SMALL', -158, -235], ['FX_FIRE_SMALL', -99, -332], ['FX_FIRE_SMALL', 120, -164], ['FX_FIRE_SMALL', 42, -105], ['FX_FIRE_SMALL', 158, -68], ['FX_FIRE_SMALL', 170, 8], ['FX_FIRE_SMALL', -4, -41], ['FX_FIRE_SMALL', -151, -92], ['FX_FIRE_SMALL', -13, -302], ['FX_FIRE_SMALL', -106, -121]],
+        [['FX_FIRE_MEDIUM', 44, -34], ['FX_FIRE_MEDIUM', -94, -61], ['FX_FIRE_MEDIUM', 40, -106], ['FX_FIRE_MEDIUM', 104, -139], ['FX_FIRE_MEDIUM', 167, -99], ['FX_FIRE_MEDIUM', 178, 3], ['FX_FIRE_MEDIUM', 166, -164], ['FX_FIRE_MEDIUM', -15, -310], ['FX_FIRE_MEDIUM', -155, -236], ['FX_FIRE_MEDIUM', -122, -259], ['FX_FIRE_LARGE', -3, -105], ['FX_FIRE_LARGE', 45, -200], ['FX_FIRE_LARGE', -193, -14]],
+        [['FX_FIRE_LARGE', -40, 55], ['FX_FIRE_LARGE', -117, 24], ['FX_FIRE_LARGE', -195, -16], ['FX_FIRE_LARGE', -40, -105], ['FX_FIRE_LARGE', -102, -122], ['FX_FIRE_LARGE', 176, 6], ['FX_FIRE_LARGE', 50, -169], ['FX_FIRE_LARGE', 103, -75], ['FX_FIRE_LARGE', 163, -169], ['FX_FIRE_LARGE', 144, -264], ['FX_FIRE_LARGE', -23, -335], ['FX_FIRE_LARGE', -16, -214], ['FX_FIRE_LARGE', 39, -40], ['FX_FIRE_LARGE', -103, -210]],
     ],
     GATE: [
         [['FX_FIRE_SMALL', -72, 54], ['FX_FIRE_SMALL', 68, -55], ['FX_FIRE_SMALL', -72, -21], ['FX_FIRE_SMALL', 50, -81], ['FX_FIRE_SMALL', 4, 8]],
-        [['FX_FIRE_MEDIUM', -72, 56], ['FX_FIRE_MEDIUM', 68, -57], ['FX_FIRE_MEDIUM_R', -72, -15], ['FX_FIRE_MEDIUM_R', 50, -81], ['FX_FIRE_MEDIUM_R', 6, 0]],
-        [['FX_FIRE_LARGE', 6, -1], ['FX_FIRE_LARGE_R', -70, 54], ['FX_FIRE_LARGE_R', 72, -53], ['FX_FIRE_MEDIUM', -70, -13]],
+        [['FX_FIRE_MEDIUM', -72, 56], ['FX_FIRE_MEDIUM', 68, -57], ['FX_FIRE_MEDIUM', -72, -15], ['FX_FIRE_MEDIUM', 50, -81], ['FX_FIRE_MEDIUM', 6, 0]],
+        [['FX_FIRE_LARGE', 6, -1], ['FX_FIRE_LARGE', -70, 54], ['FX_FIRE_LARGE', 72, -53], ['FX_FIRE_MEDIUM', -70, -13]],
     ],
 };

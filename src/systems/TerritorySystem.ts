@@ -33,6 +33,8 @@ import { siegeTownPlan } from './siegeTownPlans';
 import { siegeBigPlan } from './siegeBigPlans';
 import { siegeMediumPlan } from './siegeMediumPlans';
 import { siegePassBuildings } from './siegePassPlan';
+import { siegeGatePlan } from './siegeGatePlan';
+import { GATE_SEG, passGateOf } from './passGate';
 import { CITY_TOWERS, garrisonPlan } from './siegeGarrison';
 import { bridgePieceSequence, type BridgeFamily } from '../ui/scene13/Scene13SuburbanRoads';
 import { GAIA_BRIDGE_SPRITE_META } from '../ui/scene13/Scene13DeCampaignLoader';
@@ -1003,7 +1005,7 @@ function buildDeStockadeStackHtml(
 
 // 险要（关隘/要塞）DE 建筑渲染：中间城堡 + 兵营/靶场/民居/马厩 + 4 警戒箭塔（中1+周8，全城堡时代 AGE3，石墙绕城）。
 // 2026-08-27 主人定「中间是城堡，兵营、靶场、民居、马厩 + 4 警戒箭塔；石墙作城墙素材，rd2 碎石作建筑底图」
-/** 攻城战险要、晋级赛两座大营共用的三圈要塞：内圈加固墙、中圈石墙、外圈木栅。
+/** 攻城战要塞、晋级赛两座大营共用的三圈要塞：内圈加固墙、中圈石墙、外圈木栅。
  *  攻城战（tournament=false）的房屋按本据点文化与年代换，中城居民在关里过日子；晋级赛是纯军营。 */
 function buildFortPassHtml(baseSize: number, cityId: string, style: string, native: CityNativeSizes, tournament: boolean, factionId?: string, region?: string, buildingStyle?: string): string {
     const passCompRnd = deMulberry32(deHashString(`${cityId}|pass_compounds|${_citySessionSeed ?? 0}`));
@@ -1064,8 +1066,35 @@ function buildFortPassHtml(baseSize: number, cityId: string, style: string, nati
     }, buildingStyle);
 }
 
+/** 攻城战的关隘：长方形关城，前后两座瓮城，见 siegeGatePlan */
+function buildGatePassHtml(baseSize: number, cityId: string, style: string, native: CityNativeSizes, factionId?: string, region?: string, buildingStyle?: string): string {
+    const gate = passGateOf(cityId)!, alongA = gate.axis === 'a';
+    const castle = resolveSiegeCastle(buildingStyle, native.battleYear, resolveCastleAsset(style, factionId, region, cityId, buildingStyle)) ?? 'CASTLE';
+    const plan = siegeGatePlan({ gate, style: buildingStyle ?? '', year: native.battleYear ?? null, rnd: cityRnd(cityId), castle });
+    const at = (p: PlanBuilding) => ({ ci: p.a + 0.5, cj: p.bb + 0.5 });
+    const wing = gate.low ? 16 : 8;
+    return buildDeCityGridHtml(baseSize, cityId, style, false, factionId, region, plan.main.map((p): [string, string] => [p.b, p.age]), native, {
+        seg: alongA ? GATE_SEG.along : GATE_SEG.cross, segJ: alongA ? GATE_SEG.cross : GATE_SEG.along,
+        gateEdges: [alongA, !alongA, alongA, !alongA],
+        gate: {
+            axis: gate.axis, inner: GATE_SEG.inner, wings: [gate.waterSide === -1 ? 5 : wing, gate.waterSide === 1 ? 5 : wing],
+            innerAnchors: DE_FORTIFIED_ANCHORS_BY_STYLE[style] || DE_FORTIFIED_ANCHORS_BY_STYLE['ASIA'],
+        },
+        wallAnchors: DE_STONE_ANCHORS_BY_STYLE[style] || DE_STONE_ANCHORS_BY_STYLE['ASIA'],
+        groundTile: cityGroundTile(buildingStyle, 'rd2'),
+        buildingStyle: style === 'YURT' ? 'ASIA' : style,   // 毡帐系没有自己的箭塔，借亚洲木塔
+        slotCenters: plan.main.map((p, k) => ({ ...at(p), isCenter: k === 0 })),
+        plannedSlots: true, props: plan.props, paths: plan.paths,
+        auxBuildings: [
+            ...plan.aux.map((p) => ({ b: p.b, age: p.age, ...at(p) })),
+            ...plan.decor.map((p) => ({ b: p.b, age: p.age, ...at(p), decorOnly: true })),
+        ],
+    }, buildingStyle);
+}
+
 function buildDePassStackHtml(baseSize: number, cityId: string, style: string, factionId?: string, region?: string, mirror?: boolean, native?: CityNativeSizes, buildingStyle?: string, tournamentFort = false): string {
-    // 攻城战的险要是三圈要塞；漠北不筑城，仍是古列延毡帐大营
+    // 攻城战：关隘是长方形关城，要塞是三圈台地；漠北不筑城，仍是古列延毡帐大营
+    if (native && !tournamentFort && passGateOf(cityId)) return buildGatePassHtml(baseSize, cityId, style, native, factionId, region, buildingStyle);
     if (native) return !tournamentFort && isMobeiStyle(buildingStyle)
         ? siegePlanStackHtml(baseSize, `${cityId}|pass`, style, cityRnd(cityId), native, false, factionId, region, buildingStyle, 'pass')
         : buildFortPassHtml(baseSize, cityId, style, native, tournamentFort, factionId, region, buildingStyle);
@@ -1435,6 +1464,10 @@ function deBuildingFootprint(b: string): number {
 interface CityGridSpec {
     /** 每段墙格数（角到角 = 2·seg + 5） */
     seg: number;
+    /** 另一边（j 轴）每段墙格数；不传＝正方 */
+    segJ?: number;
+    /** 关隘：两道瓮城内墙离圈心多远（同 seg 的算法）、谷道走哪条轴；wings＝前后关墙两头往外接几格（横轴负、正两侧），只挡路不算城墙 */
+    gate?: { axis: 'a' | 'b'; inner: number; innerAnchors: CityGridSpec['wallAnchors']; wings: readonly [number, number] };
     /** 四条边是否开门：[左上, 右上, 右下, 左下] */
     gateEdges: readonly boolean[];
     /** 墙段 / 角楼 / 城门素材表（加固墙或普通石墙） */
@@ -1475,7 +1508,7 @@ function buildDeCityGridHtml(
     const hx = TW / 2, hy = TH / 2;
     // 墙圈按格逐件生成：每边 = 角楼 + 墙 seg 格 + 城门 4 格 + 墙 seg 格 + 角楼 ⇒ 角到角 2·seg + 5 步
     // （主人 2026-10-12「先计算下……每段多少个城墙」；不开门的边整边是墙）
-    const ring = buildFortifiedRectRingOnGrid(g.seg, g.seg, TW, TH, g.gateEdges);
+    const ring = buildFortifiedRectRingOnGrid(g.seg, g.segJ ?? g.seg, TW, TH, g.gateEdges);
     const outerRing = g.outer
         ? buildCornerGateRectRingOnGrid(g.outer.seg, g.outer.seg, TW, TH)
         : null;
@@ -1524,7 +1557,7 @@ function buildDeCityGridHtml(
     const zBase = g.plannedSlots ? 1200 : 500;
     // 格坐标直接进 SVG：横 (a−b)·48、纵 (a+b)·24
     (g.paths ?? []).forEach((p, k) => parts.push(buildFeatheredGroundDiv(W, H, `/SUCAI_TERRAIN/${p.tile}.png`, TW * 4,
-        `<g transform="matrix(${hx} ${hy} ${-hx} ${hy} ${W / 2} ${H / 2 + hy})"><clipPath id="c"><rect x="${-g.seg - 2.5}" y="${-g.seg - 2.5}" width="${g.seg * 2 + 5}" height="${g.seg * 2 + 5}"/></clipPath><g clip-path="url(#c)">${p.svg}</g></g>`, 9, 12 + k)));
+        `<g transform="matrix(${hx} ${hy} ${-hx} ${hy} ${W / 2} ${H / 2 + hy})"><clipPath id="c"><rect x="${-g.seg - 2.5}" y="${-(g.segJ ?? g.seg) - 2.5}" width="${g.seg * 2 + 5}" height="${(g.segJ ?? g.seg) * 2 + 5}"/></clipPath><g clip-path="url(#c)">${p.svg}</g></g>`, 9, 12 + k)));
 
     /** 放一栋：给素材目录名 + 占地 s + 位中心 (ci,cj) + 是否镜像 */
     const placeBuilding = (dir: string, src: string, boxW: number, s: number, ci: number, cj: number, flip: boolean, isAux = false, decorOnly = false): void => {
@@ -1580,7 +1613,7 @@ function buildDeCityGridHtml(
     }
     // 城墙：按格逐件（见上 ring）。🔴 [2026-10-12 主人「为什么只有巴黎这里缺一块」] 不镜像（原来 50% 整圈翻转，
     //    把东北向素材镜像去顶替东南向 ⇒ 门塔接墙处错位）；每件按朝向取 DE 素材，宽度、锚点都取素材原值。
-    const drawWalls = (pieces: PalisadeGridPiece[], wallAnchors: CityGridSpec['wallAnchors']): void => pieces.forEach((w) => {
+    const drawWalls = (pieces: PalisadeGridPiece[], wallAnchors: CityGridSpec['wallAnchors'], attr = ''): void => pieces.forEach((w) => {
         const base = wallAnchors[w.type === 'GATE' ? 'GATE' : w.type];
         const path = w.type === 'GATE' && w.gateDir === 'SE' ? base.path.replace('_NE/preview.png', '_SE/preview.png') : base.path;
         const dir = /\/SUCAI_BUILDING\/([^/]+)\/preview\.png/.exec(path)?.[1] ?? '';
@@ -1589,7 +1622,7 @@ function buildDeCityGridHtml(
         const pctX = anc ? anc[0] / boxW * 100 : base.pctX;
         const pctY = anc ? anc[1] / anc[2] * 100 : base.pctY;
         parts.push(
-            `<img src="${path}" style="position:absolute;left:50%;top:50%;width:${boxW.toFixed(1)}px;transform:translate(calc(-${pctX.toFixed(1)}% + ${w.x.toFixed(1)}px),calc(-${pctY.toFixed(1)}% + ${w.y.toFixed(1)}px));z-index:${Math.round(zBase + w.y)};pointer-events:none;" />`
+            `<img src="${path}"${attr} style="position:absolute;left:50%;top:50%;width:${boxW.toFixed(1)}px;transform:translate(calc(-${pctX.toFixed(1)}% + ${w.x.toFixed(1)}px),calc(-${pctY.toFixed(1)}% + ${w.y.toFixed(1)}px));z-index:${Math.round(zBase + w.y)};pointer-events:none;" />`
         );
     });
     // 木栏门只有一格宽：门洞四格补成两段栏、两扇门，两边不漏空
@@ -1601,7 +1634,23 @@ function buildDeCityGridHtml(
         const wall = w.gateDir === 'SE' ? 'SE' : 'NE';
         return [at(-1.5, wall), at(-0.5, 'GATE'), at(0.5, 'GATE'), at(1.5, wall)];
     });
-    drawWalls(closeFence(ring.pieces), g.wallAnchors);
+    if (g.gate) {
+        // 瓮城内墙横贯关城，两头的角楼骑在侧墙上：侧墙那一格让出来
+        const { axis, inner, innerAnchors, wings } = g.gate, alongA = axis === 'a';
+        const crossing = buildFortifiedRectRingOnGrid(alongA ? inner : g.seg, alongA ? g.segJ ?? g.seg : inner, TW, TH, g.gateEdges)
+            .pieces.filter((w) => w.type === 'POST' || (w.gateDir ?? w.type) === (alongA ? 'NE' : 'SE'));
+        const at = new Set(crossing.map((w) => `${w.x},${w.y}`));
+        drawWalls(ring.pieces.filter((w) => !at.has(`${w.x},${w.y}`)), g.wallAnchors);
+        drawWalls(crossing, innerAnchors);
+        // 前后关墙两头再往外接：上山，或伸进水里
+        const wing: PalisadeGridPiece[] = [];
+        for (const end of [0, 1]) for (const side of [0, 1]) for (let k = 1; k <= wings[side]; k++) {
+            const u = (alongA ? ring.ai : ring.aj) + end * (alongA ? ring.Li : ring.Lj), v = (alongA ? ring.aj : ring.ai) + (side ? (alongA ? ring.Lj : ring.Li) + k : -k);
+            const [i, j] = alongA ? [u, v] : [v, u];
+            wing.push({ x: (i - j) * hx, y: (i + j) * hy, type: k === wings[side] ? 'POST' : alongA ? 'NE' : 'SE' });
+        }
+        drawWalls(wing, g.wallAnchors, ' data-wing="1"');
+    } else drawWalls(closeFence(ring.pieces), g.wallAnchors);
     for (const { seg, segJ, a, bb, wallAnchors } of g.innerRings ?? []) {
         const dx = (a - bb) * hx, dy = (a + bb) * hy;
         drawWalls(
@@ -1632,7 +1681,7 @@ function buildDeCityGridHtml(
     }
     const props = (propData.length ? ` data-props="${propData.join(';')}"` : '')
         + (g.spots?.length ? ` data-spots="${g.spots.map(([a, bb]) => `${(a + 0.5).toFixed(2)},${(bb + 0.5).toFixed(2)}`).join(';')}"` : '');
-    return `<div style="position:relative;width:${W.toFixed(0)}px;height:${H.toFixed(0)}px;"${props}>${parts.join('')}</div>`;
+    return `<div style="position:relative;width:${W.toFixed(0)}px;height:${H.toFixed(0)}px;" data-ring="${frame.Li},${frame.Lj}"${props}>${parts.join('')}</div>`;
 }
 
 /**

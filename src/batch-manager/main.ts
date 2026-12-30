@@ -31,7 +31,7 @@ import {
     type CityBase16Resolution,
 } from '../systems/CultureHierarchy';
 // 🔴 [2026-10-16 主人令] 武将细分属性标签（四时代之下的细分）：「他们属于古典里的先秦」
-import { getGeneralEraSubtagLabel } from '../data/GeneralEraSubtags';
+import { isPreQinFaction, PRE_QIN_LABEL } from '../data/FactionEraSubtags';
 
 export const ERA_LABELS: Record<GeneralEra, string> = {
     antiquity: '古典时代',
@@ -575,7 +575,7 @@ let rawGeneralEntryMap = new Map<string, Record<string, any>>();
 
 function buildGeneralBrief(g: { generalId: string; generalName: string; portrait: string; cityId?: string; factionId?: string }, cityMap: Map<string, { name: string }>, factionId: string): GeneralBrief {
     const p = entityData!.profiles[g.generalId];
-    // 🔴 [2026-10-25 主人令「时代归势力」] 时代先走 FactionEra.getGeneralEra（势力年段 × 经典战/登场年），
+    // 🔴 [2026-10-25 主人令「时代归势力」] 时代先走 FactionEra.getGeneralEra（本家势力的时代），
     //    实体接口里那张 `eras` 是 GENERAL_ERA 原值，只作旧数据兜底（不然明朝将领还显示成名年各算的旧时代）。
     const era = (getGeneralEra(g.generalId, factionId) ?? entityData!.eras?.[g.generalId]) as GeneralEra | undefined;
     const raw = rawGeneralEntryMap.get(g.generalId);
@@ -587,7 +587,7 @@ function buildGeneralBrief(g: { generalId: string; generalName: string; portrait
         cityName: g.cityId ? cityMap.get(g.cityId)?.name : undefined,
         tier: p?.tier,
         era,
-        eraLabel: (getGeneralEraSubtagLabel(g.generalId) ?? (era ? ERA_LABELS[era] : undefined)) || undefined,
+        eraLabel: isPreQinFaction(factionId) ? PRE_QIN_LABEL : era ? ERA_LABELS[era] : undefined,
         tacticalSkillId: p?.tacticalSkillId,
         ownLegionName: raw?.legionName,
         ownEliteName: raw?.eliteName,
@@ -647,8 +647,8 @@ function buildRows(): void {
         const era = gen
             ? ((getGeneralEra(gen.generalId, f.id) ?? entityData!.eras?.[gen.generalId]) as GeneralEra | undefined)
             : undefined;
-        // 🔴 [2026-10-16 主人令] 打了细分标签的（如「古典 · 先秦」）优先显示细分，没打标签的只显示四时代
-        const eraLabel = (gen ? getGeneralEraSubtagLabel(gen.generalId) : null) ?? (era ? ERA_LABELS[era] : undefined);
+        // 🔴 [2026-10-16 主人令] 战国前立国的势力显示「古典 · 先秦」，其余只显示四时代
+        const eraLabel = gen && isPreQinFaction(f.id) ? PRE_QIN_LABEL : era ? ERA_LABELS[era] : undefined;
 
         // 该势力全部武将（第一位＝原来 `generals[f.id]` 那位；接口没给 allGenerals 时退回单将）
         const allGenerals = generalsByFaction.get(f.id)
@@ -2226,28 +2226,19 @@ const ERA_BANDS_TEXT = '古典＝起始–476｜封建＝476–1050｜城堡＝1
 /** 该势力在 FACTION_ERA 里登记了吗（panshu 叛军＝特殊势力，不挂时代） */
 function factionHasEra(factionId: string): boolean {
     if (factionId === 'panshu') return true;   // 豁免
-    const segs = (FACTION_ERA as Record<string, readonly { from: number }[] | undefined>)[factionId];
-    return !!segs && segs.length > 0;
+    return !!FACTION_ERA[factionId];
 }
 
 /**
  * 🔴 [2026-10-25 主人令「应该给游戏中每一个势力挂一个时代」「包括以后要新增的势力，也要有」]
- * 每个正规势力必须在 FACTION_ERA 登记时代；段起点必须递增。panshu（叛军）是特殊势力，豁免。
+ * 每个正规势力必须在 FACTION_ERA 登记时代，一家一个。panshu（叛军）是特殊势力，豁免。
  */
 function collectFactionEraIssues(): ValidationIssue[] {
     const out: ValidationIssue[] = [];
     for (const f of FACTIONS as Array<{ id: string; name: string }>) {
         if (f.id === 'panshu') continue;
-        const segs = (FACTION_ERA as Record<string, readonly { from: number; era: string }[] | undefined>)[f.id];
-        if (!segs || segs.length === 0) {
+        if (!FACTION_ERA[f.id]) {
             out.push({ level: 'error', factionId: f.id, msg: `势力「${f.name}」（${f.id}）没有挂时代：请在 src/data/FactionEra.ts 登记（${ERA_BANDS_TEXT}）` });
-            continue;
-        }
-        for (let i = 1; i < segs.length; i++) {
-            if (!(segs[i].from > segs[i - 1].from)) {
-                out.push({ level: 'error', factionId: f.id, msg: `势力「${f.name}」的时代段起点未递增：${segs.map((s) => s.from).join(' → ')}` });
-                break;
-            }
         }
     }
     return out;

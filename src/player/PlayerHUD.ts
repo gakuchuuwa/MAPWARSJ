@@ -94,6 +94,8 @@ export class PlayerHUD {
             setSpeed?(mult: number): void;
             /** 🔴 [2026-10-20 主人令] 历史模式跳年：返回实际跳到的年份，非历史模式返回 null */
             getYear?(): number;
+            /** 战略地图现在是第几级 */
+            getZoom?(): number;
             jumpToYear?(year: number): number | null;
         },
     ) {
@@ -306,6 +308,13 @@ export class PlayerHUD {
         this.scheduleNextCyclePhase();
     }
 
+    /** 地图级别，跟在年份后面；缩放完立刻改字，不等每秒一次的刷新，也不重建面板 */
+    private readonly zoomSpan = document.createElement('span');
+    public syncZoom(): void {
+        const zoom = this.deps.getZoom?.();
+        if (zoom !== undefined) this.zoomSpan.textContent = `ZOOM ${Math.round(zoom)}`;
+    }
+
     public refresh(force = false): void {
         if (!this.panel || !this.body) return;
         const inScene13 = this.deps.isScene13Active();
@@ -405,6 +414,17 @@ export class PlayerHUD {
             sepYear.className = 'player-hud-divider';
             sepYear.textContent = '|';
             secLeft.appendChild(sepYear);
+        }
+        // 🔴 [2026-12-29 主人令「界面中找个地方显示ZOOMX，不然都不知道是几级」]
+        if (this.deps.getZoom) {
+            this.zoomSpan.style.cssText = 'color:#e8c77e; font-weight:800; font-size:12px; white-space:nowrap; letter-spacing:0.5px;';
+            this.zoomSpan.title = '战略地图现在的级别，滚轮缩放时跟着变';
+            this.syncZoom();
+            secLeft.appendChild(this.zoomSpan);
+            const sepZoom = document.createElement('span');
+            sepZoom.className = 'player-hud-divider';
+            sepZoom.textContent = '|';
+            secLeft.appendChild(sepZoom);
         }
 
         const nameSpan = document.createElement('span');
@@ -608,7 +628,7 @@ export class PlayerHUD {
         // 📜/⚔️ 自动模式玩法
         const planSel = document.createElement('select');
         planSel.className = 'player-hud-select';
-        planSel.title = '乱斗模式（默认）：全部武将恒在场、自由混战；历史模式：武将到登场年出现、满120岁（登场百年）消失，玩家自动随编年史推进';
+        planSel.title = '乱斗模式（默认）：全部武将恒在场、自由混战；远征模式：随五员华夏名将挨个文化打过去；历史模式：武将到登场年出现、满120岁（登场百年）消失，玩家自动随编年史推进';
         planSel.disabled = false;
         planSel.style.cssText = `
             cursor:pointer; font-family:inherit; font-size:11px; font-weight:700;
@@ -616,7 +636,7 @@ export class PlayerHUD {
             border:1px solid rgba(212,175,55,0.45); border-radius:4px; padding:1px 5px; height:22px;
             box-shadow:inset 0 1px 0 rgba(255,235,180,0.12), 0 1px 3px rgba(0,0,0,0.35); outline:none;
         `;
-        for (const [val, text] of [['centenarian', '⏳ 历史'], ['melee', '⚔️ 乱斗']] as const) {
+        for (const [val, text] of [['melee', '⚔️ 乱斗'], ['expedition', '🚩 远征'], ['centenarian', '⏳ 历史']] as const) {
             const opt = document.createElement('option');
             opt.value = val;
             opt.textContent = text;

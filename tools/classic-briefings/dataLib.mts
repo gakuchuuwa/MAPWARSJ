@@ -134,7 +134,7 @@ export function addFaction(spec: NewFactionSpec, dry: boolean): string {
         insertAfterAnchor('src/assets/CityAssetManager.ts', /factionFlagMap: \{ \[key: string\]: string \} = \{/,
             `        ${q(spec.id)}: ${q(spec.flag)},   // ${spec.name}（经典战导入）`, has);
         insertAfterAnchor('src/data/FactionEra.ts', /export const FACTION_ERA[^\n]*\{/,
-            `    ${q(spec.id)}: [{ from: -9999, era: ${q(ERA[spec.era])} }], // ${spec.name}（经典战导入）`, has);
+            `    ${q(spec.id)}: ${q(ERA[spec.era])}, // ${spec.name}（经典战导入）`, has);
         insertAfterAnchor('src/data/HistoricalFactionColors.ts', /export const HISTORICAL_FACTION_COLORS[^\n]*\{/,
             `    ${spec.id}: ${q(colorFor(spec.id))}, // ${spec.name}（经典战导入）`, new RegExp(`\\n\\s+'?${spec.id}'?:`));
         insertAfterAnchor('src/data/StartingCapitals.ts', /export const STARTING_CAPITALS[^\n]*\{/,

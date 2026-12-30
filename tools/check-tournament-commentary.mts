@@ -2,8 +2,10 @@
  * 晋级赛解说自检：假嗓子 + 假战况，把整届晋级赛一场场跑下来，查解说会不会说错话、抢话、冷场。
  * 用法：npm run tournament:commentary-check [-- 届数]
  */
+import { PACE_DOWN, PACE_UP } from '../src/quickbattle/SpeechPace';
 import { prepareSpeechText } from '../src/audio/GeneralSpeechNames';
 import { FACTIONS } from '../src/data/factions';
+import { nextCommander } from '../src/legion/CorpsLineup';
 import { getFactionCultureAt } from '../src/data/FactionCulture';
 import { getGeneralEra, getGeneralEraYear } from '../src/data/FactionEra';
 import { getFactionGeneralsResolved, getRawGeneralByGeneralId } from '../src/data/FactionGenerals';
@@ -19,7 +21,7 @@ import type { TacticalSixSet } from '../src/data/TacticalSkillCatalog';
 import type { LegionRowClass } from '../src/types/LegionRowOrder';
 import type { WeatherKind } from '../src/world/environment/weatherCatalog';
 import { Tournament, type FactionPool, type TournamentTeam } from '../src/quickbattle/Tournament';
-import { SKY_HIT, TournamentCommentary, teamTales, clashes, cnInt, cnTroops, cnYear, type CommentMatch, type TournamentLive, type ViewerSquad } from '../src/quickbattle/TournamentCommentary';
+import { SKY_HIT, TournamentCommentary, teamTales, clashes, cnInt, cnTroops, cnYear, losingSide, type CommentMatch, type TournamentLive, type ViewerSquad } from '../src/quickbattle/TournamentCommentary';
 import { TOURNAMENT_FACTION_FACTS, TOURNAMENT_FACTION_HISTORY, TOURNAMENT_GENERAL_FACTS, TOURNAMENT_SKIP_CLASHES } from '../src/quickbattle/TournamentFacts';
 import { LAND_WEATHER } from '../src/ui/scene13/Scene13LandWeather';
 import { ALL_BRANCHES_MAP } from '../src/systems/CultureHierarchy';
@@ -95,18 +97,24 @@ const BEATEN = /败下阵来|力战不敌|败阵|阵前战败|苦战不支/;
 const DOWNFALL = /阵亡|逃|败走|遁走|[投请乞归出迫受]降(?!城)|降[服敌]|开城降|战死|身死|处死|死[于伤亡在]|败而死/;
 for (const ok of ['曾两度击退北宋伐燕之师', '退守孤城', '节节败退', '大雨骤降', '筑受降城', '死守不出', '拼死一战']) if (DOWNFALL.test(ok)) fail(`正常说法被误拦：${ok}`);
 for (const no of ['败走乌江', '弃城逃跑', '开城投降', '战死沙场', '力战阵亡', '死于乱军']) if (!DOWNFALL.test(no)) fail(`说人下场的词没拦住：${no}`);
+/** 年份没说「公元」：公元前的、三位数的都要说全；一四五三年这样四位数的不必 */
+const yearBare = (t: string): boolean => /(?<!公元)前[一二三四五六七八九十零]{2,4}年/.test(t) || /(?<![一二三四五六七八九零]|公元|公元前)[一二三四五六七八九零]{3}年/.test(t);
 // 小史句子要能接在队名后面念
 for (const [id, two] of Object.entries(TOURNAMENT_FACTION_HISTORY)) for (const h of two) {
     if (!facName.has(id)) fail(`小史的势力不存在：${id}`);
     if (h.length < 9 || h.length > 30 || DOWNFALL.test(h) || /[。！？]|[，、]$/.test(h) || !/^[\u3400-\u4dbf\u4e00-\u9fff，、·]+$/.test(h)) fail(`小史写法不合：${h}`);
+    // 念着顺口：年份说全「公元」，单字国名不并列，句尾不许砍成「为某某灭」（2026-12-29）
+    if (yearBare(h)) fail(`小史年份缺「公元」：${h}`);
+    if (/(?<![\u3400-\u9fff])[齐楚秦燕赵魏韩吴越晋宋鲁](、[齐楚秦燕赵魏韩吴越晋宋鲁])+(?![\u3400-\u9fff]*国)|[齐楚秦燕赵魏韩吴越晋宋鲁]、[齐楚秦燕赵魏韩吴越晋宋鲁](?=，|$|之间)/.test(h)) fail(`小史单字国名并列：${h}`);
+    if (/(?:^|，|年|终|后)(?:为|遭)[^，所]{2,9}(?:灭|破|并|代|平|害)$/.test(h) && !/(?:平定|攻破|讨平|击破)$/.test(h)) fail(`小史句尾不通：${h}`);
     if (h.startsWith(facName.get(id)!) || h === TOURNAMENT_FACTION_FACTS[id]) fail(`小史重复队名或旧句：${h}`);
 }
 const histories = new Map(Object.entries(TOURNAMENT_FACTION_HISTORY).flatMap(([id, two]) => two.map(h => [`${facName.get(id)}，${h}。`, id] as const)));
 const isFamous = (id: string) => getGeneralProfile(id)?.tier === 'famous';
 const life = (id: string) => [getGeneralBirthYear(id)!, getGeneralDeathYear(id)!] as const;
-const drawCup = () => Tournament.draw(pools, isFamous, isFemaleGeneral, life, getGeneralEra);
-const reopen = (raw: string, from: FactionPool[]) => Tournament.restore(raw, from, isFamous, isFemaleGeneral, life);
-// 每场重选五将。5 人以上的势力：女将、名将、普将 1：2：2。
+const drawCup = () => Tournament.draw(pools, life, getGeneralEra);
+const reopen = (raw: string, from: FactionPool[]) => Tournament.restore(raw, from, life);
+// 每场重选五将。5 人以上的势力：3 名将、1 女将、1 普将，不满五员依次用名将、女将、普将补，与乱斗同一套（2026-12-29 主人令）。
 // 2026-12-25 主人定：参赛的一律是势力，打满全届；不足五人的全员先上，每场从同文化另一家补满：3 找 2、2 找 3、1 找 4 以上、4 找 1，上阵最好就两家。
 const ofCulture = (culture: string) => pools.filter(p => p.culture === culture).flatMap(p => p.generalIds);
 const allTeams = (cup: Tournament) => Array.from({ length: 32 }, (_, i) => cup.match(i)).flatMap(m => [m.att, m.def]);
@@ -122,10 +130,10 @@ for (let c = 0; c < 20; c++) {
         if (g.join() !== again.lineup(t, i * 10).join()) fail('同一场的五将前后不一致');
         const own = ownOf(t), size = own.length, main = Math.min(5, size);
         if (g.filter(id => own.includes(id)).length !== main) fail(`主势力没有全员上阵：${t.factionId}`);
-        // 2026-12-26 主人「优先名将上场，其次名将保底」：名将打头阵，还有就留一位压阵；主势力在前，压阵的不论哪家
-        const stars = g.filter(isFamous), ownStars = stars.filter(id => own.includes(id)), body = isFamous(g[4]) ? g.slice(0, 4) : g;
-        if (ownStars.length ? !isFamous(g[0]) || (stars.length > 1 && !isFamous(g[4])) : stars.length && !isFamous(g[4])) fail(`名将没有打头阵或压阵：${t.factionId}`);
-        if (!own.includes(g[0]) || body.some((id, k) => k && own.includes(id) && !own.includes(body[k - 1]))) fail(`助阵势力排到了主势力前面：${t.factionId}`);
+        // 2026-12-26 主人「优先名将上场，其次名将保底」：名将打头阵（主势力有名将就用主势力的），还有就留一位压阵；都没有名将时主势力在前
+        const stars = g.filter(isFamous), ownStars = stars.filter(id => own.includes(id));
+        if (stars.length && !isFamous(g[0]) || stars.length > 1 && !isFamous(g[4]) || ownStars.length && !own.includes(g[0])) fail(`名将没有打头阵或压阵：${t.factionId}`);
+        if (!stars.length && g.some((id, k) => k && own.includes(id) && !own.includes(g[k - 1]))) fail(`助阵势力排到了主势力前面：${t.factionId}`);
         ordered[Math.min(2, stars.length)]++;
         if (size < 5) {
             const { att, def } = cup.match(i * 10), foe = t === att ? def : t === def ? att : null;
@@ -138,8 +146,12 @@ for (let c = 0; c < 20; c++) {
             const key = `${c}|${t.factionId}`;
             fillers.set(key, (fillers.get(key) ?? new Set()).add(from.map(p => p.factionId).join()));
         }
-        if (own.length >= 5 && (g.filter(isFemaleGeneral).length < Math.min(1, own.filter(isFemaleGeneral).length)
-            || g.filter(id => !isFemaleGeneral(id) && isFamous(id)).length < Math.min(2, own.filter(id => !isFemaleGeneral(id) && isFamous(id)).length))) fail(`女将名将普将比例不对：${t.factionId}`);
+        if (own.length >= 5) {
+            const count = (ids: string[]) => [ids.filter(id => !isFemaleGeneral(id) && isFamous(id)).length, ids.filter(isFemaleGeneral).length, ids.filter(id => !isFemaleGeneral(id) && !isFamous(id)).length];
+            const have = count(own), want = [3, 1, 1].map((n, k) => Math.min(n, have[k]));
+            for (const k of [0, 1, 2]) want[k] = Math.min(have[k], want[k] + 5 - want.reduce((a, b) => a + b));
+            if (count(g).join() !== want.join()) fail(`名将女将普将配比不对：${t.factionId} 该 ${want} 却 ${count(g)}`);
+        }
     }
 }
 console.log(`出场次序抽样：两员以上名将 ${ordered[2]} 队次（一头一尾），一员 ${ordered[1]}，没有名将 ${ordered[0]}`);
@@ -479,6 +491,19 @@ const countdownSec = 15, newCupSec = 50, newCupWaitSec = 20, lingerSec = 3;   //
         if (lines.filter(x => taken.test(x) && x.includes('诸葛亮') && /无主|无人可接|群龙/.test(x)).length !== 1) fail(`诸葛亮阵亡、无人接掌没报对：${lines.join(' ')}`);
         lines.length = 0; run(140, 60, { ...lead(lb, 5, zy, gy, zf, zgl), troops: [20000, 30000] }); run(200, 20, lead(lb, 5, zy, gy, zf, zgl, lb));
         if (lines.filter(x => taken.test(x)).length !== 1 || !lines.some(x => taken.test(x) && x.includes('刘备') && /五将/.test(x))) fail(`五将尽没没报对：${lines.join(' ')}`);
+        // 名将优先接掌：关羽越过张飞掌帅，随后张飞败阵，帅旗没动；关羽再败，才说诸葛亮接掌
+        voice.stop(); now += 400_000; voice.pre(match); lines.length = 0;
+        {
+            const at2 = now + 10_000, run2 = (from: number, change: Partial<TournamentLive>) => { lines.length = 0; for (let i = 0; i < 20; i++) step(at2 + (from + i) * 400, change); };
+            step(at2, { ...opening, blooded: true }); run2(7, lead('jingmen_zhaoyun', 4));
+            run2(30, lead(gy, 4, zy));
+            if (lines.filter(x => taken.test(x) && x.includes('赵云') && x.includes('关羽') && !/仍|犹在|归/.test(x)).length !== 1) fail(`关羽越过张飞接掌没报对：${lines.join(' ')}`);
+            run2(55, lead(gy, 4, zy, zf));
+            if (lines.filter(x => taken.test(x) && x.includes('张飞') && x.includes('关羽') && !/接|改由|易手|转听/.test(x)).length !== 1) fail(`张飞没掌过帅，却说成帅旗易手：${lines.join(' ')}`);
+            run2(80, lead(zgl, 4, zy, zf, gy));
+            if (lines.filter(x => taken.test(x) && x.includes('关羽') && x.includes('诸葛亮') && !/仍|犹在|归/.test(x)).length !== 1) fail(`诸葛亮接关羽没报对：${lines.join(' ')}`);
+        }
+        voice.stop(); now += 400_000; voice.pre(match); lines.length = 0;
         // 正念着别的话时一连两位阵亡，并成一句
         voice.stop(); now += 400_000; voice.pre(match); lines.length = 0;
         const t0 = now + 10_000;
@@ -594,17 +619,21 @@ const prefetched = new Map<string, number>();
 let busy: { until: number; done: () => void } | null = null, viewerUntil = 0, phase = 'lobby';
 const viewerAt: number[] = [];
 const estMs = (text: string, rate: number) => text.length / (3.9 * rate) * 1000 + 150;
+let lastPace: number | null = null;
 const com = new TournamentCommentary({
     ready: () => !busy && t >= viewerUntil,
     speak: (text, tone, done) => {
         if (busy) fail('两句叠着念');
         if (t < viewerUntil) fail('抢了观众的话');
-        const p = prefetched.get(text);
-        const dur = estMs(text, tone.rate);
+        const pace = tone.pace ?? tone.rate;
+        if (lastPace !== null && (pace > lastPace + PACE_UP + 0.005 || pace < lastPace - PACE_DOWN - 0.005)) fail(`语速突变：${lastPace}→${pace}：${text}`);
+        lastPace = pace;
+        const p = prefetched.get(`${tone.rate}|${text}`);
+        const dur = estMs(text, pace);
         log.push({ t, dur, text, phase, ready: p !== undefined && t - p > 900 });
         busy = { until: t + dur, done };
     },
-    prefetch: text => { if (!prefetched.has(text)) prefetched.set(text, t); },
+    prefetch: (text, tone) => { const key = `${tone.rate}|${text}`; if (!prefetched.has(key)) prefetched.set(key, t); },
 }, () => t);
 
 const pump = (ms: number, live?: () => TournamentLive | null) => {
@@ -627,7 +656,7 @@ const skies: (WeatherKind | null)[] = [null, 'SNOW', 'BLIZZARD', 'DRIZZLE_MIST',
 const corpsNames: LegionRowClass[] = ['战象', '战车', '步兵', '骑兵', '投掷', '弩手', '弓手', '弓骑', '法术', '火器'];
 const pickOne = <T,>(a: readonly T[]): T => a[Math.floor(rnd() * a.length)];
 let decided = 0, toldLeft = 0, toldLoser = 0, crowns = 0, crownsDone = 0, squadsOut = 0, squadsTold = 0, lateOut = 0, lateTold = 0, statusLines = 0, liveLines = 0, statusRuns = 0, sceneLines = 0;
-let takeovers = 0, takenTold = 0;
+let lastCalls = 0, takeovers = 0, takenTold = 0;
 const fallWait: number[] = [];
 let skyMatches = 0, skyTold = 0, skyLines = 0;
 let lateHorn = 0, bothTold = 0, oneTold = 0, fourTold = 0;
@@ -695,8 +724,8 @@ for (let c = 0; c < cups; c++) {
                 while (order[f] < 4 && teams[f].generals.slice(0, order[f] + 1).every(g => dead[f].includes(g.id))) order[f]++;   // 上一将败阵，下一将马上上场
                 for (const g of teams[f].generals.slice(0, order[f] + 1)) if (!outAt.has(g.id)) outAt.set(g.id, t); else if (!dead[f].includes(g.id) && t - outAt.get(g.id)! > 20_000 && rnd() < fall) { dead[f].push(g.id); deaths.push({ t, name: g.name, from: log.length }); }
                 if (dead[f].includes(teams[f].generals[cmd[f]].id)) {
-                    const next = teams[f].generals.findIndex((g, i) => i > cmd[f] && i <= order[f] && !dead[f].includes(g.id));
-                    if (next > 0) cmd[f] = next;
+                    const out = teams[f].generals.slice(0, order[f] + 1).map(g => g.id), next = nextCommander(out, new Set(out.filter(id => !dead[f].includes(id))));
+                    if (next) cmd[f] = out.indexOf(next);
                 }
                 if (sec > 20 && rnd() < 0.4 * 6 / D) { casts[f]++; lastSix[f] = sixes[Math.floor(rnd() * 6)]; lastSkill[f] = SIX[lastSix[f]!]; }
                 if (order[f] > 0 && !seen.has(`g${f}${order[f]}`)) {
@@ -739,7 +768,7 @@ for (let c = 0; c < cups; c++) {
                 weather, inside, viewers: viewers.map(q => q.map(v => ({ ...v }))) as [ViewerSquad[], ViewerSquad[]],
                 rows: [0, 1].map(f => army[f][order[f]]) as TournamentLive['rows'],
                 siege: [0, 1].map(f => u > 0.35 && breakAt.some(b => b.f === 1 - f && b.at < 1) ? 2 : 0) as [number, number],
-                deployLeft: Math.max(0, 5.3 - sec), remainingSec: Math.max(0, Math.ceil(900 - sec * 1.7)), blooded: sec > 14, over: false, troops,
+                deployLeft: Math.max(0, 5.3 - sec), remainingSec: Math.max(0, Math.ceil(900 - sec * 1.7)), blooded: sec > 14, over: false, troops, closing: Math.min(...troops) < 40,
                 generalId: [0, 1].map(f => teams[f].generals[cmd[f]].id) as [string, string], out: [order[0] + 1, order[1] + 1], fallen: [[...dead[0]], [...dead[1]]],
                 sentry: [...sentry],
                 breach, casts: [...casts], lastSix: [...lastSix], lastSkill: [...lastSkill],
@@ -842,6 +871,11 @@ for (let c = 0; c < cups; c++) {
             const frame = frames.get(x.t)!;
             const counted = /尚余约|尚有约|约有|多出|仅多|尚差|相差|只差|兵力相|不足开战|兵马约|一半|三分之一|缩至|兵力占优|兵力反在|兵力已|两倍|不满万|不足/.test(x.text) && !/第.将|第五将/.test(x.text);
             liveLines++;
+            // 镜头推近、胜负已明，只许报一句大势（2026-12-29 主人）
+            const lost = losingSide(frame.troops, 50000) !== null && frame.troops.every(n => n > 0), last = /大势已去！|败局已成！|回天乏术！/.test(x.text);
+            if (last) lastCalls++;
+            if ((lost || frame.closing) && !last) fail(`败局已定，还在说战况：${x.text}（${frame.troops.join('：')}）`);
+            if (!lost && last) fail(`胜负未分，先说了大势已去：${x.text}（${frame.troops.join('：')}）`);
             if (/看官|台下诸位|听真|尚无一人|好不冷清/.test(x.text)) {
                 invites++;
                 for (const f of [0, 1] as const) if (new RegExp(`助${teams[f].name}`).test(x.text) && !/助阵/.test(x.text) && frame.viewers[f].length) fail(`已有人助阵还在招呼：${x.text}`);
@@ -880,7 +914,7 @@ for (let c = 0; c < cups; c++) {
                     if (!team.generals.some(g => frame.fallen[f].includes(g.id) && x.text.includes(g.name))) fail(`没阵亡却报阵亡：${x.text}`);
                 } else if (team.generals.some(g => frame.fallen[f].includes(g.id) && !teams.some(t => t.name === g.name)   // 武将与势力同名（比安德拉泰），说的是势力
                     && new RegExp(`(?:主将|(?<!曾)由|领兵者乃|且看|随|与)${g.name}(?:当阵|领兵|统军|杀敌|并肩|谁能)`).test(x.text))) fail(`已阵亡的武将还在领兵：${x.text}`);
-                if (/无将可换|全系/.test(x.text) && k < 4) fail(`前面的武将还掌着帅，却说无将可换：${x.text}`);
+                if (/无将可换|全系/.test(x.text) && frame.fallen[f].length < 4) fail(`前面的武将还掌着帅，却说无将可换：${x.text}`);
                 if (!frame.sentry[f] && x.text.startsWith(team.name) && x.text.includes('坐镇城中')) fail(`离城后仍报守城：${x.text}`);
                 if (team.generals.slice(0, k).some(g => x.text.startsWith(g.name + '，') || x.text.startsWith(`此役，${g.name}统率`)
                     || x.text.startsWith(`${team.name}阵中，${g.name}，`))) fail(`仍在介绍上一将：${x.text}`);
@@ -977,4 +1011,5 @@ if (errors.size) {
     for (const [what, n] of [...errors].slice(0, 40)) console.error(`  ${n} 次　${what}`);
     process.exit(1);
 }
+console.log(`败局已定报大势 ${lastCalls} 句`);
 console.log('全部合格');

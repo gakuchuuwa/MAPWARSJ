@@ -59,6 +59,7 @@ function make(mode: 'field' | 'siege' | 'tournament', key: string): any {
 
 /** 双方槽满后推演 sec 秒，看各放了几计、有没有肉搏 */
 function run(name: string, L: any, men: any[], sec: number, want: boolean): void {
+    for (const f of [0, 1]) men.find((m) => m.f === f).leads = `将${f}`;   // 武将在阵才放得出计
     L.men = men; L.skillGauge = [100, 100]; L.skillRatePerSec = [0, 0]; L.skillCastWallUntil = -1e9;
     let melee = 0, fight = 0;
     for (let t = 0; t < sec; t += DT) { L.skillCastWallUntil = -1e9; L.step(DT); melee = Math.max(melee, L.meleeContactCount); fight = Math.max(fight, L.fightingCount); }

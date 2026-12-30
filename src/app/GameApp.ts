@@ -95,7 +95,7 @@ import { onBattlefieldFought } from '../events/battlefieldState';
 import { setCityStyleSessionSeed } from '../systems/cityWallShared';
 import { ViewerLive } from '../live/ViewerLive';
 import { OPENING_PLAN } from '../player/OpeningPlan';
-import { isMeleeWorld, meleeBirthCityId, setMeleeAfieldSource, setMeleeTimeSource, syncMeleeRandomOwners } from '../events/meleeRandomOwners';
+import { isMeleeWorld, setMeleeAfieldSource, setMeleeTimeSource, syncMeleeRandomOwners } from '../events/meleeRandomOwners';
 import { clearAllFieldDefeats } from '../legion/FieldDefeatRecord';
 import { setCityOwnerProvider, getFactionIdOfGeneral } from '../data/FactionGenerals';
 import { isBlankRebelFaction } from '../data/RebelFaction';
@@ -260,8 +260,7 @@ export class GameApp {
 
             // [OPTIMIZATION-STARTUP] 先出地图+山体，再 await 旗号占位（避免长时间纯黑屏）
             // 开局先加载出生点一带，避免默认视口的瓦片占用 Worker 和下载连接。
-            const openingCityId = OPENING_PLAN === 'melee' ? meleeBirthCityId() : PLAYER_START_CITY_ID;
-            const openingCity = CITIES.find((city) => city.id === openingCityId);
+            const openingCity = CITIES.find((city) => city.id === PLAYER_START_CITY_ID);
             this.map = new GameMap('map', openingCity
                 ? [openingCity.lat + PLAYER_START_OFFSET.lat, openingCity.lng + PLAYER_START_OFFSET.lng]
                 : undefined);
@@ -373,7 +372,8 @@ export class GameApp {
             setCityStyleSessionSeed(String(Math.floor(Math.random() * 0x7fffffff)));
             // 🔴 [2026-10-20 主人令「历史模式出城的军团真归秦」]
             //    数据层按模式分流（FactionGenerals / Army），玩家对象晚于此处创建 → 取不到按开局模式算（OPENING_PLAN）。
-            setGameModeProvider(() => this.playerHero?.autoPlan ?? OPENING_PLAN);
+            // 远征的世界规则就是乱斗，各处按乱斗判；是不是远征另问 isExpedition()
+            setGameModeProvider(() => ((this.playerHero?.autoPlan ?? OPENING_PLAN) === 'centenarian' ? 'centenarian' : 'melee'));
             // 乱斗里城主自家的武将排前：数据层要知道据点现在归谁
             setCityOwnerProvider((cityId) => this.cityManager?.getCity(cityId)?.factionId ?? null);
             // 🔴 [2026-10-18 主人定] 历史模式：武将按「登场年～百岁（生年+100）」出现，年份 = 当前游戏日历年份
@@ -944,7 +944,7 @@ export class GameApp {
      */
     private paintedStage: number | undefined;
     private syncCityFoundedTypes(): void {
-        const mode = this.playerHero?.autoPlan ?? OPENING_PLAN;
+        const mode = (this.playerHero?.autoPlan ?? OPENING_PLAN) === 'centenarian' ? 'centenarian' as const : 'melee' as const;
         const year = mode === 'centenarian' ? (this.timeSystem?.getYear() ?? null) : null;
         // 自己画的据点有早晚两套样貌，跨过某文化换样貌的年份也要重画（只重建样貌变了的那些）
         const stage = paintedEraStage(year), turned = this.paintedStage !== undefined && this.paintedStage !== stage;
@@ -974,8 +974,8 @@ export class GameApp {
         if (mode === 'centenarian' && isChronicleActive() && this.timeSystem) {
             this.applyChronicleCityOwnership(this.timeSystem.getYear());
         }
-        // 🔴 切进乱斗那一刻抽一次开局归属（哪些势力登场、登场在哪见 events/meleeSeating.ts）
-        syncMeleeRandomOwners(this.cityManager, mode === 'melee');
+        // 🔴 切进乱斗、远征那一刻抽一次开局归属（哪些势力登场、登场在哪见 events/meleeSeating.ts）
+        syncMeleeRandomOwners(this.cityManager, mode === 'centenarian' ? null : mode);
         const year = mode === 'centenarian' ? (this.timeSystem?.getYear() ?? null) : null;
         const changed = refreshEraFactionDisplays(year);
         const changedSet = new Set(changed);
@@ -1091,11 +1091,9 @@ export class GameApp {
             : chronicleLeadId
                 ? allCities.find((c) => getCityAnchoredGenerals(c.id).some((g) => g.generalId === chronicleLeadId))
                 : undefined;
-        /** 历史模式固定出生在长安（缺城就退回原逻辑，不至于开不了局） */
-        const fixedStartCity = isCentenarianStart ? allCities.find((c) => c.id === PLAYER_START_CITY_ID) : undefined;
-        // 🔴 [2026-12-27 主人令「改玩家出生地」] 乱斗每局随机一个文化，出生在第一家要跟的势力的登场据点城外
-        const meleeBirth = isCentenarianStart ? undefined : allCities.find((c) => c.id === meleeBirthCityId());
-        const startCity = fixedStartCity ?? meleeBirth ?? chronicleStart ?? spawnCandidates[Math.floor(Math.random() * spawnCandidates.length)];
+        /** 全模式开局固定出生在长安（缺城就退回原逻辑，不至于开不了局） */
+        const fixedStartCity = allCities.find((c) => c.id === PLAYER_START_CITY_ID);
+        const startCity = fixedStartCity ?? chronicleStart ?? spawnCandidates[Math.floor(Math.random() * spawnCandidates.length)];
 
         let spawnPos = { lat: startCity.latitude, lng: startCity.longitude };
         // 编年史开局：沿陆路找一座「走到第一位主将约 CHRONICLE_SPAWN_TRAVEL_SEC 秒」的城，出生在它城外
@@ -1284,6 +1282,7 @@ export class GameApp {
             getSpeed: () => this.timeSystem.getSpeed(),
             setSpeed: (mult: number) => this.timeSystem.setSpeed(mult),
             getYear: () => this.timeSystem.getYear(),
+            getZoom: () => this.map.getLeafletMap().getZoom(),
             // 🔴 [2026-11-18 主人「跳年时主线跟着跳，跳过的场次按史实结算」] 面板跳年：先改年份，再让编年史主线挪到那一年
             jumpToYear: (year: number) => {
                 const got = this.jumpToYear(year);
@@ -1321,6 +1320,7 @@ export class GameApp {
                 this.gameTimeHUD?.setCollapsed(!expanded, false);
             },
         });
+        this.map.getLeafletMap().on('zoomend', () => this.playerHUD?.syncZoom());
         const tacticalPlayerApi = {
             isActive: () => this.scene13War.isActive() || this.navalWar?.isActive?.() === true,
             hasPlayerHero: () => (this.navalWar?.isActive?.() ? false : this.scene13War.hasPlayerHero()),

@@ -178,8 +178,8 @@ function isEraTimeGatedMode(): boolean {
     if (typeof override === 'boolean') return override;
     const g = (globalThis as { window?: { game?: { playerHero?: { autoPlan?: string } } } }).window?.game;
     const mode = g?.playerHero?.autoPlan;
-    // 历史模式（centenarian）与剧本模式（script）开启历史四时代科技门控；乱斗模式（melee，开局默认）全放开
-    return mode ? mode !== 'melee' : true;
+    // 历史模式（centenarian）与剧本模式（script）开启历史四时代科技门控；乱斗（melee）与远征（expedition）全放开
+    return mode ? mode !== 'melee' && mode !== 'expedition' : true;
 }
 
 /** 文化专属特殊科技（cultures 是 1~4 个 66 建筑文化）= 优先必选；通用科技的 cultures 是 null 或大区列表。 */

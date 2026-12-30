@@ -3,11 +3,11 @@
  * 来源：GG《势力文化表_2026-11-13》（大势力按首都定文化；大元＝漠南、大清＝东北按主人裁定）。
  * 2026-11-13 按史改 7 家：马科曼尼→波希米亚、苏维汇→葡萄牙、哥萨克→库曼、罗斯 1054 前→瓦良格、
  *   卡尔比德→西西里、博斯普鲁斯→拜占庭、普斯科夫→瓦良格（各为对应二级军团的原型政权）。
- * 分段势力写 [起始年, 文化][]，按武将经典战年（无则登场年）落段；叛军不填。
+ * 🔴 [2026-12-29 主人「一个势力一个军团」] 一家只填一种文化；叛军不填。
  */
 import type { BuildingStyle } from './cities_v2';
 
-export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly [number, BuildingStyle])[]> = {
+export const FACTION_CULTURE: Record<string, BuildingStyle> = {
     // [2026-12-22] 补登漏掉的势力：取武将所在据点的风格
     "song_guo": 'CENTRAL',
     "cai_guo": 'CENTRAL',
@@ -137,9 +137,9 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "jileinaijia": 'GREECE',   // 昔兰尼
     "maixiya": 'BRITONS',   // 麦西亚
     "nidelan": 'GERMANIC',   // 荷兰
-    "pomeilaniya": [[1121, 'POLES'], [1348, 'GERMANIC']],   // 波美拉尼亚
+    "pomeilaniya": 'GERMANIC',
     "talanduo": 'GREECE',   // 塔兰托
-    "safuyi": [[1003, 'BURGUNDIANS'], [1563, 'LATIN']],   // 萨伏伊
+    "safuyi": 'BURGUNDIANS',
     "jiatailuoniya": 'SPANISH',   // 加泰罗尼亚
     "nasier": 'ORIE',   // 格拉纳达
     "seleisi": 'THRACIAN',   // 色雷斯
@@ -246,7 +246,7 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "bafaliya": 'GERMANIC',   // 巴伐利亚
     "ruishi": 'GERMANIC',   // 瑞士
     "damolaweiya": 'BOHEMIANS',   // 摩拉维亚
-    "luosi": [[830, 'VARANGIANS'], [1054, 'SLAVIC']],   // 罗斯（留里克至智者雅罗斯拉夫卒，军队核心为瓦良格亲兵；其后斯拉夫化）
+    "luosi": 'SLAVIC',
     "eluosi_diguo": 'SLAVIC',   // 俄罗斯
     "daniebo": 'SLAVIC',   // 斯摩棱斯克
     "qiernigeweifu_gongguo": 'SLAVIC',   // 切尔尼戈夫
@@ -270,7 +270,7 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "tiaodun_qishi": 'GERMANIC',   // 条顿骑士团
     "yelusalengwg": 'FRANKS',   // 耶路撒冷王国
     "shengdian_qishi": 'FRANKS',   // 圣殿骑士团
-    "maerta_qishi": [[1113, 'LATIN'], [1530, 'SICILIANS']],   // 圣约翰（1530 年受封马耳他，岛属西西里王国，岁贡西西里总督一鹰）
+    "maerta_qishi": 'LATIN',
     "danmai": 'DANES',   // 丹麦
     "xinbuli": 'DANES',   // 辛布里
     "ruidian_si": 'VIKINGS',   // 瑞典
@@ -294,7 +294,7 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "nanyue": 'HUGUANG',   // 南越
     "yong_zhanghan": 'CENTRAL', // 雍国，关中故秦
     "qin": 'CENTRAL',   // 秦国
-    "song": [[960, 'CENTRAL'], [1127, 'JIANGNAN']],   // 赵宋
+    "song": 'CENTRAL',
     "yan": 'WEI',   // 燕国
     "zhao": 'WEI',   // 赵国
     "douxia": 'WEI',   // 窦夏
@@ -302,6 +302,7 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "caowei": 'WEI',   // 曹魏
     "han": 'CENTRAL',   // 韩国
     "han_d": 'CENTRAL',   // 刘汉
+    "huaxia": 'CENTRAL',   // 华夏（远征模式）
     "handong": 'WEI',   // 汉东
     "shu": 'BASHU',   // 蜀汉
     "juqu_d": 'HEXI',   // 北凉
@@ -684,6 +685,12 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "keernuwaye": 'CELTS',   // 康沃尔
     "wuer": 'BABYLON',   // 新苏美尔帝国
     "jienei": 'AFRICA',   // 杰内
+    "kaabu": 'AFRICA',   // 卡布（曼丁哥人，马里西部行省出身）
+    "kano": 'AFRICA',   // 卡诺王国
+    "zazzau": 'AFRICA',   // 扎扎乌
+    "bornu": 'AFRICA',   // 博尔努
+    "ayier": 'AFRICA',   // 阿伊尔
+    "banbala": 'AFRICA',   // 班巴拉
     "muwaxide": 'BERBER',   // 穆瓦希德
     "yilaka": 'MUISCA',   // 伊拉卡
     "gualani": 'TUPI',   // 瓜拉尼
@@ -934,13 +941,51 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "liuyao_jun": 'JIANGNAN',   // 扬州军（扬州刺史，治曲阿）
     "vitalien": 'SAXONS',   // 粮食兄弟会
     "gaekwad": 'GURJARAS',   // 盖克瓦德
+    "pisha": 'WESTERN',   // 毗沙
+    "linyi": 'KHMER',   // 林邑
+    "wuge": 'KHMER',   // 吴哥
+    "mosike_gongguo": 'SLAVIC',   // 莫斯科大公国
+    "pulushi": 'GERMANIC',   // 普鲁士
+    "nansong": 'JIANGNAN',   // 南宋
+    "putaoya_diguo": 'PORTUGUESE',   // 葡萄牙帝国
+    "bobang": 'FRANKS',   // 波旁
+    "dabuliedian": 'BRITONS',   // 大不列颠
+    "xishu_meizhou": 'SPANISH',   // 西属美洲
+    "xishu_dongyin": 'SPANISH',   // 西属东印度
+    "helan_dongyin": 'GERMANIC',   // 荷兰东印度公司
+    "helan_xiyin": 'GERMANIC',   // 荷兰西印度公司
+    "yingshu_yindu": 'BRITONS',   // 英属印度
+    "yingshu_meizhou": 'BRITONS',   // 英属美洲
+    "fashu_meizhou": 'FRANKS',   // 法属美洲
+    "faguo_dongyin": 'FRANKS',   // 法国东印度公司
+    "ruidian_diguo": 'VIKINGS',   // 瑞典帝国
+    "sakexun": 'SAXONS',   // 撒克逊
+    "jifu_luosi": 'VARANGIANS',   // 基辅罗斯
+    "danren": 'DANES',   // 丹人
+    "danmai_nuowei": 'DANES',   // 丹麦挪威
+    "kartli_kakheti": 'GEORGIANS',   // 卡特利卡赫季
+    "bolan_gongguo": 'POLES',   // 波兰公国
+    "bolan_litaowan": 'POLES',   // 波兰立陶宛
+    "mazhaer_buluo": 'MAGYAR',   // 马扎尔
+    "malta_qishi": 'SICILIANS',   // 马耳他骑士团
+    "kasidiliya_boguo": 'SPANISH',   // 卡斯蒂利亚伯国
+    "wagadu": 'AFRICA',   // 瓦加杜
+    "yarlung": 'TIBET',   // 雅砻
+    "menggu_wushi": 'MONGOL',   // 蒙兀室韦
+    "saxony_electorate": 'SAXONS',   // 萨克森选侯国
+    "litaowan_buzu": 'LITHUANIANS',   // 立陶宛部族
+    "peiteng_yicha": 'MAYANS',   // 佩滕伊察
+    "tikal": 'MAYANS',   // 蒂卡尔
+    "gente": 'BURGUNDIANS',   // 根特共和国
+    "zhanmusi_dang": 'CELTS',   // 詹姆斯党
+    "boximiya_banglian": 'BOHEMIANS',   // 波西米亚邦联
+    "dong_xiongyali": 'MAGYAR',   // 东匈牙利王国
+    "luomaniya": 'ROMA',   // 罗马涅公国
+    "laqiweiwu": 'LITHUANIANS',   // 拉齐维乌
+    "sibolaituo": 'ROMA',   // 斯波莱托公国
 };
 
-/** 势力在某年的文化；年份未知取第一段 */
-export function getFactionCultureAt(factionId: string, year: number | null | undefined): BuildingStyle | undefined {
-    const v = FACTION_CULTURE[factionId];
-    if (!v || typeof v === 'string') return v as BuildingStyle | undefined;
-    let hit = v[0]?.[1];
-    if (year != null) for (const [from, c] of v) if (year >= from) hit = c;
-    return hit;
+/** 势力的文化；一家只有一种，不随年份变 */
+export function getFactionCultureAt(factionId: string, _year?: number | null): BuildingStyle | undefined {
+    return FACTION_CULTURE[factionId];
 }

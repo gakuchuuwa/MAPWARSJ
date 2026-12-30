@@ -177,8 +177,8 @@ export class UnitRenderer implements IAnimatedUnit {
         return typeof getter === 'function' ? getter.call(this.unit) : null;
     }
 
-    public get corpsCarriedOn(): boolean {
-        return !!(this.unit as { corpsCarriedOn?: boolean }).corpsCarriedOn;
+    public get classicBand(): boolean {
+        return !!(this.unit as { classicBand?: boolean }).classicBand;
     }
 
     public get isDestroyed(): boolean {

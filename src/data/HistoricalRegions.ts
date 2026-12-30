@@ -330,10 +330,10 @@ export const HISTORICAL_REGIONS: HistoricalRegion[] = [
         id: 'juyan',
         name: '居延泽',
         type: 'ancient_lake',
-        center: [41.7, 101.5],
-        radii: [0.5, 0.8],
-        color: [140, 165, 160],  // 古湖青绿(已干涸)
-        blendStrength: 0.5,
+        center: [41.88, 101.68],  // 湖面本身由 ancientLakes 画，这里只染湖边芦苇滩
+        radii: [0.42, 0.55],
+        color: [138, 146, 98],
+        blendStrength: 0.45,
         elevMin: 800, elevMax: 1200
     }
 ];

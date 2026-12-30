@@ -20,6 +20,8 @@ export type TintedSprite = HTMLImageElement | (HTMLCanvasElement & {
     naturalWidth: number; naturalHeight: number; complete: true; src: string;
 }) | (ImageBitmap & {
     naturalWidth: number; naturalHeight: number; complete: true; src: string;
+    /** 从兵身上拆下来的影子，长宽各一半；只有战术兵模有，见 Scene13UnitShade */
+    shade?: ImageBitmap;
 });
 
 /**
@@ -43,7 +45,8 @@ function tintKeyOf(img: HTMLImageElement): string {
 function imgBytes(img: TintedSprite): number {
     const px = ((img as any).naturalWidth || (img as any).width || 0) * ((img as any).naturalHeight || (img as any).height || 0) * 4;
     const src = (img as any).src && typeof (img as any).src === 'string' && (img as any).src.startsWith('data:') ? (img as any).src.length * 2 : 0;
-    return px + src;
+    const shade = (img as { shade?: ImageBitmap }).shade;
+    return px + src + (shade ? shade.width * shade.height * 4 : 0);
 }
 
 
@@ -174,7 +177,7 @@ export class SpriteTinter {
     private static tintWorker: Worker | null = null;
     private static workerFailed = false;
     private static workerJobId = 0;
-    private static workerJobs = new Map<number, { resolve: (res: { bitmap: ImageBitmap; weak?: boolean }) => void; reject: (error: Error) => void }>();
+    private static workerJobs = new Map<number, { resolve: (res: { bitmap: ImageBitmap; weak?: boolean; shade?: ImageBitmap }) => void; reject: (error: Error) => void }>();
     private static workerBusy = 0;
     private static workerWaiters: Array<{ key: string; resume: () => void }> = [];
     private static criticalTintKeys = new Set<string>();
@@ -192,7 +195,7 @@ export class SpriteTinter {
             if (!job) return;
             this.workerJobs.delete(data.id);
             if (data.error) job.reject(new Error(data.error));
-            else job.resolve({ bitmap: data.bitmap, weak: data.weak });
+            else job.resolve({ bitmap: data.bitmap, weak: data.weak, shade: data.shade });
         };
         worker.onerror = () => {
             this.workerFailed = true;
@@ -205,7 +208,7 @@ export class SpriteTinter {
         return worker;
     }
 
-    private static async tintReadyInWorker(sprite: HTMLImageElement, factionId: string): Promise<TintedSprite> {
+    private static async tintReadyInWorker(sprite: HTMLImageElement, factionId: string, splitShade: boolean): Promise<TintedSprite> {
         if (this.workerFailed || typeof Worker === 'undefined' || typeof OffscreenCanvas === 'undefined'
             || typeof createImageBitmap === 'undefined') return this.tintReadyUncached(sprite, factionId);
         const tint = FactionTintSystem.getTintColor(factionId);
@@ -224,7 +227,7 @@ export class SpriteTinter {
         if (mask !== undefined) this.touchMask(maskSrc, mask);
         if (!mask) {
             const image = new Image();
-            image.fetchPriority = this.criticalTintKeys.has(`${tintKeyOf(sprite)}_${factionId}`) ? 'high' : 'low';
+            image.fetchPriority = this.criticalTintKeys.has(`${splitShade ? 'noshade:' : ''}${tintKeyOf(sprite)}_${factionId}`) ? 'high' : 'low';
             image.onload = () => { this.maskCachePut(maskSrc, image); this.dirHasMask.set(dir, true); };
             image.onerror = () => {
                 this.maskCachePut(maskSrc, 'none');
@@ -241,7 +244,8 @@ export class SpriteTinter {
             if (mask.complete) done();
         });
         if (!mask.naturalWidth) return this.tintReadyUncached(sprite, factionId);
-        const key = `mask:${tintKeyOf(sprite)}_${factionId}_${FactionTintSystem.getTintHex(factionId) ?? 'raw'}`;
+        // 拆掉影子的另存一份：战略地图共用这个缓存，它要的是带影子的
+        const key = `mask:${splitShade ? 'noshade:' : ''}${tintKeyOf(sprite)}_${factionId}_${FactionTintSystem.getTintHex(factionId) ?? 'raw'}`;
         const cached = this.tintedSpriteCache.get(key);
         if (cached) {
             await this.imageExports.get(cached);
@@ -250,7 +254,7 @@ export class SpriteTinter {
         }
         // 限制在途位图，避免几百张雪碧图同时复制占满内存。
         this.workerTintKeys.add(key);
-        const flightKey = `${tintKeyOf(sprite)}_${factionId}`;
+        const flightKey = `${splitShade ? 'noshade:' : ''}${tintKeyOf(sprite)}_${factionId}`;
         if (this.workerBusy >= 2) await new Promise<void>(resume => this.workerWaiters.push({ key: flightKey, resume }));
         else this.workerBusy++;
         let mainBitmap: ImageBitmap | null = null, maskBitmap: ImageBitmap | null = null;
@@ -261,17 +265,17 @@ export class SpriteTinter {
             const worker = this.getTintWorker();
             const id = ++this.workerJobId;
             const knownWeak = this.weakCoverCache.get(maskSrc);
-            const { bitmap, weak } = await new Promise<{ bitmap: ImageBitmap; weak?: boolean }>((resolve, reject) => {
+            const { bitmap, weak, shade } = await new Promise<{ bitmap: ImageBitmap; weak?: boolean; shade?: ImageBitmap }>((resolve, reject) => {
                 this.workerJobs.set(id, { resolve, reject });
                 try {
                     worker.postMessage({ id, sprite: mainBitmap, mask: maskBitmap, tint,
-                        weakCoverage: this.WEAK_PC_COVERAGE, extraTint: this.WEAK_EXTRA_TINT, knownWeak }, [mainBitmap!, maskBitmap!]);
+                        weakCoverage: this.WEAK_PC_COVERAGE, extraTint: this.WEAK_EXTRA_TINT, knownWeak, splitShade }, [mainBitmap!, maskBitmap!]);
                 } catch (error) { this.workerJobs.delete(id); reject(error); }
             });
             if (weak !== undefined) this.weakCoverCache.set(maskSrc, weak);
             // 可直接 drawImage 的位图，不再经历 PNG 编码 → 图片解码往返。
             const image = Object.assign(bitmap, { naturalWidth: bitmap.width, naturalHeight: bitmap.height,
-                complete: true as const, src: '' });
+                complete: true as const, src: '', shade });
             this.tintedFrom.set(image, source);
             this.tintedCachePut(key, image);
             return this.tintedSpriteCache.get(key) ?? image;
@@ -356,14 +360,15 @@ export class SpriteTinter {
     public static async getTintedSpriteReady(
         originalSprite: HTMLImageElement,
         factionId: string,
-        critical = false
+        critical = false,
+        splitShade = false
     ): Promise<TintedSprite> {
         if (!FactionTintSystem.shouldTint(factionId)) return originalSprite;
-        const flightKey = `${tintKeyOf(originalSprite)}_${factionId}`;
+        const flightKey = `${splitShade ? 'noshade:' : ''}${tintKeyOf(originalSprite)}_${factionId}`;
         if (critical) this.criticalTintKeys.add(flightKey);
         const flying = this.readyInflight.get(flightKey);
         if (flying) return flying;
-        const job = this.tintReadyInWorker(originalSprite, factionId)
+        const job = this.tintReadyInWorker(originalSprite, factionId, splitShade)
             .catch(() => this.tintReadyUncached(originalSprite, factionId))
             .finally(() => { this.readyInflight.delete(flightKey); this.criticalTintKeys.delete(flightKey); });
         this.readyInflight.set(flightKey, job);

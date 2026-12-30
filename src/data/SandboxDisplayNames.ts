@@ -54,7 +54,6 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
   //    未登记 4 个（本轮新增的大西洋航线势力）+ 撞车 3 组，一并收口，现全部唯一。
     taino_d: '泰诺',  // 泰诺（古巴东部亚拉）
   guanche: '关切',  // [2026-08-26] 加那利原住民关切人（柏柏尔系）
-  // 🔴 [2026-11-04 主人令「按历史修复」] 原 'yasuer'（亚速尔，葡属、非政权）已并入葡萄牙，旗号登记删除
   chamorro: '查莫',  // 查莫罗（关岛·阿加尼亚）；[2026-10-24] 音译名不截一字
   ayinu_ezo: '阿伊',   // 🔴 [2026-09-12] 原「虾夷」与 ayinu(虾夷)撞旗 → 按势力名「阿伊努」取前两字「阿伊」
 
@@ -142,7 +141,7 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
   tiaodun_qishi: '条顿',
 'shengdian_qishi': '圣殿',
 'yelusalengwg': '耶路',
-  maerta_qishi: '马耳',
+  maerta_qishi: '圣约',
   'danmai': '丹麦',
     'xinbuli': '辛布',   // 辛布里（金布里）
 'ruidian_si': '瑞典',
@@ -258,6 +257,7 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
 'caowei': '魏', // 三国曹魏（与战国魏同字重旗，靠势力色区分）
 'han': '韩',
 'han_d': '汉',
+'huaxia': '华', // 远征模式的华夏
     'shu': '汉',
 'juqu_d': '凉',  // 🔴 [2026-11-03] 北凉国号凉，不用姓
 'tufa_d': '凉',  // 🔴 [2026-11-03] 南凉国号凉，不用姓
@@ -626,7 +626,7 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
 'yanda': '白匈',
 'konbaung': '贡榜',
 'tianxiong': '魏博',
-'huaixi': '淮西',
+'huaixi': '淮',   // 2026-12-29 主人令：旗号改为单字「淮」
 'gengshi': '汉',   // 🔴 [2026-11-09 主人令] 刘玄汉室宗亲复汉，国号汉；更始只是年号 → 旗号写国号「汉」
 'shierShijun': '使君',
 'xishan': '西山',  // 🔴 [2026-11-04 主人「用西不太好，太泛指；不行就用西山」] 西山朝国号虽亦称大越，但与阮福映（越）同场内战，旗号用西山区分
@@ -782,9 +782,14 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
     'keernuwaye': '康沃',
     'wuer': '乌尔',
     'jienei': '杰内',
+    'kaabu': '卡布',
+    'kano': '卡诺',
+    'zazzau': '扎扎',
+    'bornu': '博尔',
+    'ayier': '阿伊',
+    'banbala': '班巴',
 'muwaxide': '穆瓦',
     'yilaka': '伊拉',
-    // 🔴 [2026-11-04 主人令「按历史修复」] xingelana（新格拉纳达总督区）已并入西班牙，旗号登记删除
     'gualani': '瓜拉',
     'bulu': '保拉',
     'kanan': '推罗',
@@ -953,7 +958,7 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
   yidali_hre: '比安',  // 意大利王国（神圣罗马，962–1801）
   dai_chenxi: '代',
   yan_luwan: '燕',
-  huainan: '淮南',
+  huainan: '淮',   // 2026-12-29 主人令：旗号改为单字「淮」
   tongma: '铜马',
   wanglang_han: '汉',
   liuyong_liang: '梁',
@@ -1077,7 +1082,7 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
   // 2026-12-13 主人「旗号不可以是XX国」：第一段中国新增势力补旗号（史籍国号，一字优先；同国号按史可重旗）
   song_guo: '宋', xu_guo: '徐', wei_guo: '卫', zhi_shi: '智', 
   dai_chenyu: '代', zhao_liusui: '赵', han_xin: '韩',
-  xijin: '晋', xiwei: '魏', vitalien: '粮', chen_gui: '陈', dongzhou_guo: '周', 
+  xijin: '晋', vitalien: '粮', chen_gui: '陈', 
   gaekwad: '盖',
     // 先秦诸国、卿族及汉代地方军，史料见 FactionLifeYears 对应条目。
     'cai_guo': '蔡',
@@ -1110,6 +1115,48 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
     'nanzhong_yijun': '南中',
     'jiuzhen_yijun': '九真',
     'jiaozhi_yijun': '吕',
+    'pisha': '毗沙',
+    'linyi': '林邑',
+    'wuge': '吴哥',
+    'mosike_gongguo': '莫斯',
+    'pulushi': '普鲁',
+    'nansong': '宋',
+    'putaoya_diguo': '葡',
+    'bobang': '波旁',
+    'dabuliedian': '英',
+    'xishu_meizhou': '西美',
+    'xishu_dongyin': '西印',
+    'helan_dongyin': '荷印',
+    'helan_xiyin': '荷西',
+    'yingshu_yindu': '英印',
+    'yingshu_meizhou': '英美',
+    'fashu_meizhou': '法美',
+    'faguo_dongyin': '法印',
+    'ruidian_diguo': '瑞典',
+    'sakexun': '撒克',
+    'jifu_luosi': '基辅',
+    'danren': '丹人',
+    'danmai_nuowei': '丹挪',
+    'kartli_kakheti': '卡特',
+    'bolan_gongguo': '波兰',
+    'bolan_litaowan': '波立',
+    'mazhaer_buluo': '马扎',
+    'malta_qishi': '马耳',
+    'kasidiliya_boguo': '卡斯',
+    'wagadu': '瓦加',
+    'yarlung': '雅砻',
+    'menggu_wushi': '蒙兀',
+    'saxony_electorate': '萨选',
+    'litaowan_buzu': '立部',
+    'peiteng_yicha': '佩滕',
+    'tikal': '蒂卡',
+    'gente': '根特',
+    'zhanmusi_dang': '詹党',
+    'boximiya_banglian': '波邦',
+    'dong_xiongyali': '东匈',
+    'luomaniya': '罗涅',
+    'laqiweiwu': '拉齐',
+    'sibolaituo': '斯波',
 };
 
 // 依改号年份从新到旧登记；非历史模式沿用静态旗号。
@@ -1123,7 +1170,7 @@ export let HISTORICAL_FACTION_FLAG_TEXT: Readonly<Record<string, readonly (reado
     // 《史记·高祖本纪》《项羽本纪》沛公起兵，前206年封汉王
     han_d: [[-206, '汉'], [-Infinity, '沛']],
     // 《史记·黥布列传》前206年九江王，前203年汉改封淮南王
-    huainan: [[-203, '淮南'], [-Infinity, '九江']],
+    huainan: [[-203, '淮'], [-Infinity, '九江']],
     // 《汉书·西域传》前77年立尉屠耆，更名鄯善
     shanshan: [[-77, '鄯善'], [-Infinity, '楼兰']],
     // 《汉书·王莽传》9年代汉建新，之前仍奉汉号

@@ -53,7 +53,7 @@ function crossTrackKm(p: { lat: number; lng: number }, a: { lat: number; lng: nu
 
 /** 陆：UNIFIED_MARCH_SPEED；海：× SEA_SPEED_MULTIPLIER。不含地形/编成倍率。 */
 const LAND_DEG_PER_SEC = PLAYER_SPEED_TIERS.UNIFIED_MARCH_SPEED; // 0.2 · GameConfig.ts:549
-const SEA_DEG_PER_SEC = LAND_DEG_PER_SEC * SEA_SPEED_MULTIPLIER; // 0.24 · GameConfig.ts:557；Army.ts:183
+const SEA_DEG_PER_SEC = LAND_DEG_PER_SEC * SEA_SPEED_MULTIPLIER;
 
 type SegOut = {
     fromLabel: string;
@@ -372,7 +372,7 @@ const meta = {
         seaKmPerSec: SEA_DEG_PER_SEC * 111,
         source: {
             UNIFIED_MARCH_SPEED: 'src/config/GameConfig.ts PLAYER_SPEED_TIERS.UNIFIED_MARCH_SPEED (=0.2 度/游戏秒)',
-            SEA_SPEED_MULTIPLIER: 'src/config/GameConfig.ts SEA_SPEED_MULTIPLIER (=1.2)；Army.ts NAVAL_BASE_SEA_SPEED',
+            SEA_SPEED_MULTIPLIER: 'src/config/GameConfig.ts SEA_SPEED_MULTIPLIER',
             pathKm: 'src/events/scriptMarchPath.ts lenDeg×111',
             note: '秒数按基速折算，不含地形倍率与编成最慢兵种倍率',
         },

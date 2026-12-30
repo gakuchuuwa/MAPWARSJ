@@ -11,6 +11,7 @@ import { FAUNA_AREA_RATIO, WILD_LAND_PER_SQ_DEG, animalHerdSize, animalNeedsCoas
 import { ENV_ZONE_FAUNA_DENSITY, envZoneAt } from '../world/environment/envZones';
 import { collectHumanPresence } from './strategicPresence';
 import { AmbientFrameGate } from './AmbientFrameGate';
+import { marchPace } from '../app/JoinLegionZoom';
 import { isNearStrategicRiver, nearestStrategicRiver } from './StrategicRiverProximity';
 
 /**
@@ -751,7 +752,7 @@ export class AnimalAmbientLayer {
                 e.alpha = Math.min(1, e.alpha + dt / FADE_DUR);
                 const riverBound = animalNeedsRiver(e.dir);
                 const coastBound = animalNeedsCoast(e.dir);
-                stepLandEntry(e, dt, threats, {
+                stepLandEntry(e, dt * marchPace(this.map.getZoom()), threats, {   // 推近后随军团一起放慢
                     // 判海一律按体型（身体任何一段沾水都算不能去），走动目标与逃跑同一条口径；海岸物种不远离海岸，淡水河岸物种不离河、不去海边
                     isSea: (p) => this.isWetBody(p, e.dir)
                         || (coastBound && !this.isNearCoast(p))

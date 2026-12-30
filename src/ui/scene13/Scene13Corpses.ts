@@ -7,6 +7,7 @@
 // 与主文件互相引用：只在函数调用时取值，模块加载期不读
 import { Scene13WarLayer } from '../Scene13WarLayer';
 import { WAR_TYPES } from '../../data/WarTypes';
+import { drawFrameWithShade } from './Scene13UnitShade';
 import { FLEE_SPD, UNIT_PX } from './Scene13CombatMath';
 import { Scene13GroundLayerGL, TAC_MAP_HALF_H, TAC_MAP_HALF_W, TAC_TILE_H, TAC_TILE_W } from './Scene13GroundLayerGL';
 import { DEATH_ANIM, SUICIDE_TYPES } from './Scene13ProjectilesAndFx';
@@ -252,7 +253,7 @@ function bakeCorpse(this: Scene13WarLayer, c: WarCorpse): boolean {
         sctx.filter = inWater
             ? 'sepia(35%) hue-rotate(165deg) saturate(160%) brightness(62%) contrast(90%)'
             : 'brightness(80%) contrast(95%)';
-        sctx.drawImage(img, (dieN - 1) * srcW, 0, srcW, srcH, 0, 0, srcW, srcH);
+        drawFrameWithShade(sctx, img, dieN - 1, srcW, srcH);
         pair[slotIdx] = stamp;
     }
     // 刚倒下时的原色，过一会儿才暗成上面那张
@@ -261,7 +262,7 @@ function bakeCorpse(this: Scene13WarLayer, c: WarCorpse): boolean {
         fresh = document.createElement('canvas');
         fresh.width = srcW;
         fresh.height = srcH;
-        fresh.getContext('2d')!.drawImage(img, (dieN - 1) * srcW, 0, srcW, srcH, 0, 0, srcW, srcH);
+        drawFrameWithShade(fresh.getContext('2d')!, img, dieN - 1, srcW, srcH);
         pair[2] = fresh;
     }
 

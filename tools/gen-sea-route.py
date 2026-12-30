@@ -26,6 +26,11 @@ PAIRS = [
     ('city_guanabara', 'city_salvador', '瓜纳巴拉-萨尔瓦多'),     # 沿岸北上，葡属巴西首府
     ('city_guanabara', 'city_saovicente', '瓜纳巴拉-圣维森特'),   # 1565 葡军自圣维森特北上反击
     ('city_tucapel', 'city_saovicente', '图卡佩尔-圣维森特'),     # 绕合恩角，给图卡佩尔第二个方向
+    # 西非内陆出海口（冈比亚河口）：1455 卡达莫斯托、1458 戈梅斯沿岸而来的航线
+    ('city_juffure', 'city_ribeira', '朱富雷-里贝拉'),          # 去佛得角，再借信风横渡巴西
+    ('city_juffure', 'city_telde', '朱富雷-特尔德'),            # 沿岸北上加那利
+    ('city_juffure', 'city_elmina', '朱富雷-埃尔米纳'),         # 沿岸南下黄金海岸
+    ('city_haishenwai', 'city_tsushima', '海参崴-金石馆'),     # 渤海筑紫道：《续日本纪》777年史都蒙自陈发南海府吐号浦，指对马岛竹室之津
 ]
 
 

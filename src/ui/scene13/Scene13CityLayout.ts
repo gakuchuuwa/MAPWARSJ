@@ -9,7 +9,8 @@
  */
 import type { Scene13WarLayer } from '../Scene13WarLayer';
 import { campSite } from './Scene13CampSite';
-import { PASS_VALLEY_DIRS_8, passValleyDirAngle, type DecorSprite } from './Scene13Types';
+import { PASS_VALLEY_DIRS_8, passValleyDirAngle, type DecorSprite, type WarBuilding } from './Scene13Types';
+import { bindCampWalls } from './Scene13CityFight';
 import { FORT_TIERS, TAC_MAP_HALF_H, TAC_MAP_HALF_W, TAC_TILE_W, TAC_TILE_H } from './Scene13GroundLayerGL';
 import type { Scene13GroundLayerGL } from './Scene13GroundLayerGL';
 import { measureStrategicCity, strategicCityGroundElement, strategicCityHtmlNative, type StrategicCityPiece } from './Scene13StrategicCity';
@@ -48,6 +49,7 @@ import { resolveStockadeFenceKey, stockadeFenceCtx } from '../../data/stockadeWa
 import { destrFamilyOf } from '../../data/buildingDestructionAssets';
 import { resolveTacticalWallSetup, buildRingWallAndGate, STOCKADE_FENCE_SETS, type StockadeFenceKey } from '../../systems/cityWallShared';
 import { isMobeiStyle } from '../../systems/TerritorySystem';
+import { GATE_HALF } from '../../systems/passGate';
 import { isMountainPass, EXCLUDED_PASS_IDS } from '../../systems/passMountainDecision';
 
 const TREE_FILTER_RE = /^(?!PLANT|UNDERBRUSH|ROCK|FORAGE|FALLEN_LEAVES|FELLED|STUMP|FLOWER|GRASS|WEED|SHRUB|BUSH_GREEN).*(TREE|PINE|OAK|BAMBOO|PALM|BIRCH|CYPRESS|MAPLE|WILLOW|OLIVE|BAOBAB|BRAZILWOOD|JUNGLE|RAINFOREST|ACACIA|MANGROVE|BLOSSOM|GINKGO|EUCALYPTUS|MONKEY_PUZZLE|SPRUCE)/i;
@@ -75,9 +77,9 @@ export function moatCells(this: Scene13WarLayer): number {
     return this.buildingStyleFor(1) !== 'YURT' && this.environmentPlan?.waterKind !== 'none' ? w : 0;
 }
 
-/** 险要是三圈台地要塞；漠北的险要是毡帐大营，只有一圈木栅，不筑台地 */
+/** 要塞是三圈台地；关隘建在谷底平地上，漠北的险要是毡帐大营，都不筑台地 */
 export function passHasTerraces(this: Scene13WarLayer): boolean {
-    return this.defenderCityType === 'pass' && !isMobeiStyle(this.defenderCityRecord()?.buildingStyle);
+    return this.defenderCityType === 'pass' && !this.passGate && !isMobeiStyle(this.defenderCityRecord()?.buildingStyle);
 }
 
 export function buildDeCity(this: Scene13WarLayer): void {
@@ -183,6 +185,11 @@ export function buildDeCity(this: Scene13WarLayer): void {
                 obstructionContactSec: 0, obstructionTouched: false, obstructionDisabled: false,
             };
             this.decorSprites.push(sprite);
+            if (p.wing) {   // 关墙接上山、伸进水的那几格：绕不过去，也打不坏
+                sprite.obstruction = { x: 0.95, y: 0.95 };
+                sprite.indestructible = true;
+                return;
+            }
             if (p.kind === 'building') {
                 if (p.aux) (sprite as any).isAux = true;
                 if (p.decorOnly) return;   // 没驻弓手的那一半房屋：不射箭，也打不坏（见 siegeGarrison）
@@ -197,8 +204,8 @@ export function buildDeCity(this: Scene13WarLayer): void {
     }).finally(release);
 }
 
-/** 城墙/城门件登记成可挡路、可破的墙门（攻城战守方 f=1；晋级赛按要塞所属阵营）。 */
-function registerWallGatePiece(this: Scene13WarLayer, sprite: DecorSprite, p: { kind: string; dir: string; flip?: boolean }, k: number, f: 0 | 1): void {
+/** 城墙/城门件登记成可挡路、可破的墙门（攻城战守方 f=1；晋级赛按要塞所属阵营；营寨栅栏登记到 campWalls）。 */
+function registerWallGatePiece(this: Scene13WarLayer, sprite: DecorSprite, p: { kind: string; dir: string; flip?: boolean }, k: number, f: 0 | 1, list = this.wallGates): void {
     const { x, y } = sprite;
     sprite.obstruction = { x: 0.95, y: 0.95 };
     if (p.kind === 'wall') {
@@ -216,7 +223,7 @@ function registerWallGatePiece(this: Scene13WarLayer, sprite: DecorSprite, p: { 
             this.ensureNatureAsset('BUILDINGANIM:FOUNDATION_1X1_DESTR');
             this.ensureNatureAsset('BUILDINGANIM:FOUNDATION_1X1_RUBBLE');
         }
-        this.wallGates.push({ f, key: wKey, x, y, hp: st.hp, maxHp: st.hp, claims: 0, claimsNext: 0, atkNext: 0, atkers: 0, sprite, linked: true, destrAssets, rubbleAsset: wallRubble });
+        list.push({ f, key: wKey, x, y, hp: st.hp, maxHp: st.hp, claims: 0, claimsNext: 0, atkNext: 0, atkers: 0, sprite, linked: true, destrAssets, rubbleAsset: wallRubble });
         return;
     }
     // 城门：沿门线铺 6 点碰撞体堵两侧缝隙（同旧 13 placeGate）；破门播倒塌动画 → 残骸
@@ -251,7 +258,7 @@ function registerWallGatePiece(this: Scene13WarLayer, sprite: DecorSprite, p: { 
     //    只认 'STONE_GATE'（见两处 `foe.key === 'STONE_GATE' && hp<=0`），
     //    若另立 'WOOD_GATE' 键，木门 0 血时不会倒塌 —— 会变成打不烂的墙。
     //    木材质只体现在**血甲**上（540/2/5 照 WOOD_WALL），行为链完全通用。
-    this.wallGates.push({ f, key: 'STONE_GATE', x, y, hp: st.hp, maxHp: st.hp, claims: 0, claimsNext: 0, atkNext: 0, atkers: 0, sprite, extraSprites, linked: true, rubbleAsset });
+    list.push({ f, key: 'STONE_GATE', x, y, hp: st.hp, maxHp: st.hp, claims: 0, claimsNext: 0, atkNext: 0, atkers: 0, sprite, extraSprites, linked: true, rubbleAsset });
 }
 
 /** 道路、水面和已有建筑落定后，给挂靠据点的城外奇观选择战术落点。 */
@@ -489,11 +496,16 @@ export function applyDeCityToGround(this: Scene13WarLayer) {
     const moatOn = moatW > 0;
     const passRoadDir = this.defenderPassRoadDir ?? PASS_VALLEY_DIRS_8[(hash >>> 0) % PASS_VALLEY_DIRS_8.length];
     const ringLm = Math.max(0, (rx - 200) / (TAC_TILE_W / 2));   // 外圈城墙的边长（格）
+    const gate = this.passGate && this.gateShape ? this.passGate : null;
+    // 外圈城墙沿两条等轴的半长（格），只有关隘两边不一样长
+    const halfA = gate ? c.halfA! : ringLm / 2, halfB = gate ? c.halfB! : ringLm / 2;
     // 险要沿用晋级赛的两层内台，最外层台地伸到本关外栅外半格。漠北毡帐营只铺最外层。
     const passTiers = this.defenderCityType !== 'pass' ? null
         : [...(passHasTerraces.call(this) ? FORT_TIERS.slice(0, -1) : []), [ringLm / 2 + 0.5, 3] as const];
-    if (this.defenderCityType === 'pass') {
-        // 🔴 [2026-12-08 主人令「该改就改」] 关隘就卡在要道上：有战略陆路时山谷对准道路（passValleyAxisFromRoads），只有没有路的关隘才按 8 朝向随机（GroundSetup 在城池落地前写入 defenderPassRoadDir）
+    if (gate) {
+        gl.flattenGateValley(this.gateShape!, seedStr, passRoadDir, gate.low, GATE_HALF.cross * Math.SQRT1_2);
+    } else if (this.defenderCityType === 'pass') {
+        // 🔴 [2026-12-08 主人令「该改就改」] 要塞、漠北大营有战略陆路时山谷对准道路（passValleyAxisFromRoads），没有路才按 8 朝向随机；关隘的谷道和关城同向（见 passGate）（GroundSetup 在城池落地前写入 defenderPassRoadDir）
         gl.flattenPassTerraces(cx, cy, W, H, `${seedStr}_${passRoadDir}`, passTiers!, passRoadDir);
     } else if (this.defenderCityType === 'stockade') {
         // 专用高程已包含平顶岩台与绝壁，城寨照既有形制落地即可。
@@ -515,11 +527,14 @@ export function applyDeCityToGround(this: Scene13WarLayer) {
     /** 城区：外圈城墙往外 1.5 格以内 */
     const inCity = (x: number, y: number): boolean => {
         if (ringLm <= 0) return ((x - cx) ** 2) / (rx * rx) + ((y - cy) ** 2) / (ry * ry) <= 1;
-        return Math.abs(x - cx) / TAC_TILE_W + Math.abs(y - cy - TAC_TILE_H / 2) / TAC_TILE_H <= ringLm / 2 + 1.5;
+        const gx = (x - cx) / TAC_TILE_W, gy = (y - cy - TAC_TILE_H / 2) / TAC_TILE_H;
+        return Math.abs(gx + gy) <= halfA + 1.5 && Math.abs(gy - gx) <= halfB + 1.5;
     };
+    /** 离关隘谷底边缘几格（负数在谷底），不是关隘 = null */
+    const valleyEdge = (x: number, y: number): number | null => gate && this.gateShape!.edge((x - W / 2) / TAC_TILE_W, (y - H / 2) / TAC_TILE_H);
     for (let py = -ry; py <= ry; py += TAC_TILE_H) {
         for (let px = -rx; px <= rx; px += TAC_TILE_W) {
-            if (inCity(cx + px, cy + py)) gl.carveFoundation(cx + px, cy + py, W, H, 2, preservesStockadeTerrain ? 0 : undefined);
+            if (inCity(cx + px, cy + py)) gl.carveFoundation(cx + px, cy + py, W, H, 2, preservesStockadeTerrain ? 0 : undefined, !!gate);
         }
     }
     // 🔴 [2026-10-12 主人令「给大城的外围加一圈护城河」＋ 答复：3 格宽、四个门前各留一座桥、只加战术地图]
@@ -751,7 +766,7 @@ export function applyDeCityToGround(this: Scene13WarLayer) {
             : baseFlatCells;
     /** 交战圈外沿：城外 14 格以内算近郊 */
     const nearFieldCells = Math.max(36, minHillDistCells + 14);
-    const passFlankCells = Math.max(12.5, ringLm / 2 + 2);   // 关隘两翼从这里起才算山地
+    const passFlankCells = gate ? GATE_HALF.cross * Math.SQRT1_2 + 2 : Math.max(12.5, ringLm / 2 + 2);   // 关隘两翼从这里起才算山地
     // 🔴 [2026-10-21 主人令「请全部和DE保持一致」]
     //    DE 的树就长在 DE 地形上——`13 Palm Desert` 的棕榈林、`110 Birch` 的桦林本来就有长在平地上的
     //    （Arabia 沙漠主题就是沙地平地上成片棕榈）；不再按「树只能长在山上」把 DE 的平地林整片删掉，
@@ -769,7 +784,7 @@ export function applyDeCityToGround(this: Scene13WarLayer) {
         const flatRingLimit = isRiparianTree
             ? (ringLm > 0 ? ringLm / 2 + (moatOn ? 3.6 : 1.6) : rCells + 1.4)
             : (minHillDistCells - 0.5);
-        const inCityFlatRing = isTree && distCells < flatRingLimit;
+        const inCityFlatRing = isTree && (gate ? valleyEdge(sp.x, sp.y)! < 0.8 : distCells < flatRingLimit);   // 关隘：谷底不长树，山上照长
         const keep = !inCityOrRoad && !inWaterOrMoat && !inCityFlatRing;
         if (!keep) {
             if (inCityOrRoad) {
@@ -1408,9 +1423,9 @@ export function applyDeCityToGround(this: Scene13WarLayer) {
             const pool = shuffle(this.defenderCityType === 'stockade'
                 ? ['BARRELS', cityShrubPool[0], 'STUMP_GENERIC', 'FELLED_GENERIC', 'BATTLEFIELD:CART_BROKEN', cityShrubPool[0]]
                 : ['BARRELS', 'BARRELS', supplyCart, 'BATTLEFIELD:CART_BROKEN', cityShrubPool[0], cityTreePool[0]]);
-            const reach = ringLm / 2 - 2;
+            const reachA = halfA - 2, reachB = halfB - 2;
             for (let k = 0, placed = 0; k < 120 && placed < pool.length; k++) {
-                const ci = (mRnd() * 2 - 1) * reach + 0.5, cj = (mRnd() * 2 - 1) * reach + 0.5;
+                const ci = (mRnd() * 2 - 1) * reachA + 0.5, cj = (mRnd() * 2 - 1) * reachB + 0.5;
                 const r = Math.max(Math.abs(ci - 0.5), Math.abs(cj - 0.5));
                 if (Math.min(Math.abs(ci - 0.5), Math.abs(cj - 0.5)) < 3) continue;
                 if (passTiers?.some(([edge]) => r > edge - 1.2 && r < edge + 1.8)) continue;
@@ -1422,9 +1437,9 @@ export function applyDeCityToGround(this: Scene13WarLayer) {
             const rocks = groundDecorFor(siteBaseTile).solid;
             const count = 3 + Math.floor(mRnd() * 4);
             for (let k = 0, placed = 0; k < 60 && placed < count; k++) {
-                const t = mRnd() * Math.PI * 2, r = ringLm / 2 + 7 + mRnd() * 7;
+                const t = mRnd() * Math.PI * 2, out = 7 + mRnd() * 7;
                 const m = Math.max(Math.abs(Math.cos(t)), Math.abs(Math.sin(t)));
-                const ci = Math.cos(t) / m * r + 0.5, cj = Math.sin(t) / m * r + 0.5;
+                const ci = Math.cos(t) / m * (halfA + out) + 0.5, cj = Math.sin(t) / m * (halfB + out) + 0.5;
                 const pt = isoToWorld(ci, cj);
                 if (inGateRoad(pt.x, pt.y) || gl.isWaterAt(pt.x, pt.y, W, H)) continue;
                 if (!pushInteriorDecor(rocks[Math.floor(mRnd() * rocks.length)], ci, cj, 0.82 + mRnd() * 0.22)) continue;
@@ -1580,7 +1595,7 @@ export function applyDeCityToGround(this: Scene13WarLayer) {
             const u = (px - cx) / (TAC_TILE_W / 2), v = (py - cy) / (TAC_TILE_H / 2);
             const ci = (u + v) / 2 - 0.5, cj = (v - u) / 2 - 0.5;
             const clearMargin = moatOn ? moatW + MOAT_BANKS : 1.75;
-            return Math.max(Math.abs(ci), Math.abs(cj)) <= ringLm / 2 + clearMargin;
+            return Math.abs(ci) <= halfA + clearMargin && Math.abs(cj) <= halfB + clearMargin;
         };
 
         const isPointDryAndOpen = (px: number, py: number): boolean => {
@@ -2460,7 +2475,7 @@ export function applyDeCityToGround(this: Scene13WarLayer) {
     );
     const shouldSpawnDeMountains = this.passMountainConfig?.enabled !== undefined
         ? this.passMountainConfig.enabled
-        : (this.defenderCityType === 'pass'
+        : gate ? !gate.low : (this.defenderCityType === 'pass'
             ? isMountainPass(cId, cLat, cLng, defCity?.name)
             : !EXCLUDED_PASS_IDS.has(cId));
     if (shouldSpawnDeMountains) {
@@ -3540,7 +3555,7 @@ export function applyBuildingsForSide(this: Scene13WarLayer, f: 0 | 1, campFence
                     const defenderCity = this.defenderCityId ? (CITIES_V2 as any[]).find((c) => c.id === this.defenderCityId) : null;
                     const lat = defenderCity?.lat ?? this.centerLat;
                     const lng = defenderCity?.lng ?? this.centerLng;
-                    return isMountainPass(this.defenderCityId, lat, lng, defenderCity?.name);
+                    return this.passGate ? !this.passGate.low : isMountainPass(this.defenderCityId, lat, lng, defenderCity?.name);
                 })()
         );
 
@@ -3863,22 +3878,10 @@ export function applyBuildingsForSide(this: Scene13WarLayer, f: 0 | 1, campFence
                 this.ensureDestrAssetsFor(asset);
             } else if (asset !== campFlag && /WALL|PALISADE|GATE|FENCE/.test(asset)) {
                 // 🔴 [2026-12-07 主人令「营地的建筑，栅栏，帐篷等，都和城中的建筑统一，都有血，都可以着火，被摧毁」]
-                //    栅墙、营门、角柱也登记成建筑：血甲取城墙同一档木栅（WOOD_WALL 540 血），掉血着火、血尽倒塌成残骸；
-                //    木栏篱笆的残骸用 DE 篱笆残骸（与城寨篱笆门同一件）。
-                // 🔴 [2026-12-28 主人「攻方营寨的栅栏添加碰撞」] 栅墙、角柱挡路，四座营门敞开；与城墙同一套规矩（见 ensureGateInfo）
-                const key = 'BLD:WOOD_WALL:' + asset;
-                WALL_GATE_STATS[key] ??= { ...WALL_GATE_STATS.WOOD_WALL, name: asset };
-                this.registerDefBuilding(sp, asset, undefined, 'WOOD_WALL', f);
-                const b = this.defBuildings[this.defBuildings.length - 1];
-                if (asset !== assetOf('GATE')) {
-                    sp.obstruction = { x: 0.58, y: 0.58 };
-                    b.campFence = true;
-                }
-                if (b?.sprite === sp && asset.startsWith('FENCE')) {
-                    b.rubbleAsset = 'BATTLEFIELD:FENCE_RUBBLE';
-                    this.ensureNatureAsset(b.rubbleAsset);
-                }
-                this.ensureDestrAssetsFor(asset);
+                // 🔴 [2026-12-29 主人「营地的栅栏和城墙的栅栏……请保持相同的效果。一段城门和城墙绑定。和城一样」]
+                //    与城寨木栅同一套登记：栅墙、角柱、营门都挡敌军，自家人走营门；血甲、破损、倒塌同城墙，门与栅墙共用血量见 bindCampWalls
+                registerWallGatePiece.call(this, sp, { kind: asset === assetOf('GATE') ? 'gate' : 'wall', dir: asset, flip }, scale, f, this.campWalls);
+                this.campWalls[this.campWalls.length - 1].campFence = true;
             }
             return sp;
         };
@@ -3890,7 +3893,14 @@ export function applyBuildingsForSide(this: Scene13WarLayer, f: 0 | 1, campFence
         // 🔴 [2026-12-07 主人令「营地中的哨塔，还有一种加强哨塔，应该如何都利用下」「随机摆放更好」]
         //    四个营角的哨塔各自随机：普通哨塔（OUTPOST）或强化哨塔（FORTIFIED_OUTPOST，带顶棚的高木塔）。
         const ring = buildRingWallAndGate(BASE, halfSide, true, woven);
-        // 木栅的宽口接双塔门，荆篱的窄口用两侧木柱留出入口。
+        /** 营寨一边的栅栏：一座营门带这一边的栅墙；角柱独立，和城墙的转角一样 */
+        const sections = new Map<string, WarBuilding[]>();
+        const joinSide = (p: { x: number; y: number }): void => {
+            const k = Math.sign(p.x) + ',' + Math.sign(p.y), wall = this.campWalls[this.campWalls.length - 1];
+            const part = sections.get(k);
+            if (part) part.push(wall); else sections.set(k, [wall]);
+        };
+        // 木栅的宽口接双塔门，荆篱的窄口立一扇篱笆门，两侧各一根木柱。
         for (const p of ring) {
             // 栅栏的斜向素材按 2:1 拼接。
             const pt = { x: ax + p.x, y: ay + p.y * (0.5 / 0.58) };
@@ -3899,14 +3909,15 @@ export function applyBuildingsForSide(this: Scene13WarLayer, f: 0 | 1, campFence
                 const flip = (p.x > 0) !== (p.y > 0);
                 // 门栅贴住硬木桩的中线，硬木护脚向外宽出的部分留在门塔侧面。
                 const gate = { x: pt.x, y: pt.y - gateLift };
-                const gateSprite = woven ? undefined : drop(gate, assetOf('GATE'), 1, flip);
+                const gateSprite = drop(gate, assetOf('GATE'), 1, flip);
+                joinSide(p);
                 const towerSpan = woven ? 30 : 72;
                 for (const side of [-1, 1]) {
                     const post = { x: gate.x + side * towerSpan, y: gate.y + side * towerSpan * (flip ? 0.5 : -0.5) };
-                    const postSprite = woven ? drop(post, assetOf('POST')) : undefined;
+                    if (woven) { drop(post, assetOf('POST')).obstruction = undefined; joinSide(p); }   // 门柱自己不挡路，免得把窄门堵死；挡敌兵的是门
                     // 靠后门塔的旗排在门之后画，免得被门楼挡住；高差补进旗高，位置不变
                     const sortY = Math.max(post.y, gate.y) + 1;
-                    placeFlag({ x: post.x, y: sortY }, 0.75, (woven ? 32 : gateFlagHeight) + (sortY - post.y), gateSprite ?? postSprite);
+                    placeFlag({ x: post.x, y: sortY }, 0.75, (woven ? 32 : gateFlagHeight) + (sortY - post.y), gateSprite);
                 }
             } else if (p.type === 'POST') {
                 // 横木营寨用原套系的端柱，城寨共用表里的粗桩木垛另有用途。
@@ -3929,8 +3940,10 @@ export function applyBuildingsForSide(this: Scene13WarLayer, f: 0 | 1, campFence
                 const spacing = campFence === 'ARCHAIC' && Math.abs(pt.x - cornerX) < sx * 1.5 ? 0.82 : wallSpacing;
                 const wall = { x: cornerX + (pt.x - cornerX) * spacing, y: cornerY + (pt.y - cornerY) * spacing };
                 drop(wall, assetOf(p.type), 1, !!p.flipX);
+                joinSide(p);
             }
         }
+        for (const parts of sections.values()) bindCampWalls(parts);
         if (useYurts) {
             // 🔴 [2026-12-07 主人令「漠南，漠北的营地，中心放一个大蒙古包」] 营心十字路口立一座大帐：
             //    用最大最华丽的 YURT_L（DE 原生 3×3），放大 1.3 倍；四片帐区离营心 3.6 格内不再放小包，免得压住大帐。
@@ -3972,7 +3985,7 @@ export function applyBuildingsForSide(this: Scene13WarLayer, f: 0 | 1, campFence
     // 🔴 [2026-10-15 主人令「我们算建筑，有坍塌动画的都是建筑」] 营寨**算建筑**：
     //    逐件登记（DE 血量、受伤掉血、血归零播 DE 倒塌 → 留残骸），但它们**不射箭**（不挂 cityBuildings）。
     //    ⚠️ 阵营必须传自己的 `f`：索敌一律跳过同阵营 —— 否则攻城武器会砸自家营寨、
-    //       守方还会把攻方帐篷挑成「中心建筑」（中心建筑血归零＝攻方胜）污染胜负判定。
+    //       守方还会把攻方帐篷挑成「中心建筑」，攻方就不知道往哪里进城。
     //    ⚠️ 旧注释里「f 写死 1」的那个 bug 已随本条第 5 个参数修掉。
     if (this.buildingStyleFor(f as 0 | 1) === 'YURT') {
         // 🔴 [2026-10-03 主人令「战术模式中，攻击方的建筑请改为80%」] 蒙古包也按 80%（塔本来就是这个缩放）

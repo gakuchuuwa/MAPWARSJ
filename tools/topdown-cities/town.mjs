@@ -14,12 +14,12 @@ export const shift = (P, dx, dy) => P.map(([x, y]) => [x + dx, y + dy]);
 /** 棱堡城：正多边形每个角伸出一个箭头 */
 export const star = (r, n, out = 1.28, a0 = 0) => { const P = []; for (let i = 0; i < n; i++) { const a = a0 + i / n * TAU, p = (rr, da) => P.push([Math.cos(a + da) * rr, Math.sin(a + da) * rr]), w = TAU / n; p(r * .93, -w * .26); p(r * 1.03, -w * .17); p(r * out, 0); p(r * 1.03, w * .17); p(r * .93, w * .26); } return P; };
 
-export const DIM = { big_city: { R: 55, W: 168, H: 160 }, medium_city: { R: 48, W: 148, H: 142 }, small_city: { R: 38, W: 120, H: 118 }, stockade: { R: 30, W: 98, H: 98 }, pass: { R: 44, W: 136, H: 132 }, village: { R: 14, W: 54, H: 50 } };
+export const DIM = { big_city: { R: 55, W: 168, H: 160 }, medium_city: { R: 48, W: 148, H: 142 }, small_city: { R: 38, W: 120, H: 118 }, stockade: { R: 30, W: 98, H: 98 }, pass: { R: 44, W: 136, H: 132 }, fort: { R: 40, W: 136, H: 132 }, village: { R: 14, W: 54, H: 50 } };
 
 export class Town {
     constructor(type, seed) {
         this.type = type; const d = DIM[type]; this.R = d.R; this.F = new Field(d.W, d.H); this.rnd = rng(strSeed(seed)); this.seed = strSeed(seed) & 0xffff;
-        this.rank = { big_city: 3, medium_city: 2, small_city: 1, stockade: 0, pass: 0 }[type]; this.res = []; this.streets = []; this.gates = []; this.loop = ring(d.R);
+        this.rank = { big_city: 3, medium_city: 2, small_city: 1, stockade: 0, pass: 0, fort: 0 }[type]; this.res = []; this.streets = []; this.gates = []; this.loop = ring(d.R);
     }
     sd(x, y) { return sdPoly(x, y, this.loop); }
     reserve(x, y, hw, hh = hw, rot = 0) { this.res.push([x, y, hw, hh, Math.cos(rot), Math.sin(rot)]); }
@@ -149,5 +149,5 @@ export class Town {
     /** 不沿街、散着摆（营地、村寨） */
     scatter(h, n, { inset = 2, rot = null, pad = .6 } = {}) { let c = 0; for (let i = 0; i < n * 30 && c < n; i++) { const a = this.rnd() * TAU, k = Math.sqrt(this.rnd()) * this.R * 1.2, x = Math.cos(a) * k, y = Math.sin(a) * k, q = this.rnd(), w = h.w * (.85 + .35 * q), d = h.d * (.85 + .35 * q), o = rot === null ? this.rnd() * PI : rot + (this.rnd() - .5) * .3; if (this.canPlace(x, y, w + pad, d + pad, o, inset)) { this.house(x, y, w, d, o, h, q); c++; } } return c; }
     /** 围着一点一圈圈摆 */
-    rings(h, x0, y0, list, { squash = .92, open = null, face = true } = {}) { for (const [r, n, k = 1] of list) for (let i = 0; i < n; i++) { const q = hash(i * 3, r * 7, this.seed), a = i / n * TAU + r * .7 + (q - .5) * .16; if (open !== null && Math.abs(Math.atan2(Math.sin(a - open), Math.cos(a - open))) < .28) continue; const x = x0 + Math.cos(a) * r, y = y0 + Math.sin(a) * r * squash, w = h.w * k * (.88 + .26 * q), d = h.d * k * (.9 + .2 * q); if (this.F.zAt(x, y) > .05 || this.reserved(x, y)) continue; this.house(x, y, w, d, face ? a + PI / 2 : 0, h, q); } }
+    rings(h, x0, y0, list, { squash = .92, open = null, face = true } = {}) { for (const [r, n, k = 1] of list) for (let i = 0; i < n; i++) { const q = hash(i * 3, r * 7, this.seed), a = i / n * TAU + r * .7 + (q - .5) * .16; if (open !== null && Math.abs(Math.atan2(Math.sin(a - open), Math.cos(a - open))) < .28) continue; const x = x0 + Math.cos(a) * r, y = y0 + Math.sin(a) * r * squash, w = h.w * k * (.88 + .26 * q), d = h.d * k * (.9 + .2 * q); if (this.F.zAt(x, y) > (this.F.lift?.(x, y) ?? 0) + .05 || this.reserved(x, y)) continue; this.house(x, y, w, d, face ? a + PI / 2 : 0, h, q); } }
 }

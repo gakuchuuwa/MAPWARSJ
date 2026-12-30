@@ -106,6 +106,8 @@ export const FACTION_PEOPLE: Readonly<Record<string, string>> = {
     // 西班牙（卡斯蒂利亚、西班牙）
     kasidiliya: '西班牙',
     xibanya: '西班牙',
+    xishu_meizhou: '西班牙',
+    xishu_dongyin: '西班牙',
 };
 
 /**

@@ -31,10 +31,10 @@ import { isMudGroundAt, queryWinterSnow } from './WorldBaseMap';
 import { resolveCityDeBuildingStyle } from '../../systems/cityDeStyle';
 import { setCachedViennaMapData } from './Scene13SpriteCache';
 import { loadDeCampaignMapForGround, populateDeCampaignObjects } from './Scene13DeCampaignLoader';
-import { clampMapWaterRatio, enrichDeBattlefieldMidfield, mapSeaOrientationTransform } from './Scene13MapWaterAdapter';
+import { clampMapWaterRatio, gateMapWater, enrichDeBattlefieldMidfield, mapSeaOrientationTransform } from './Scene13MapWaterAdapter';
 import { BATTLEFIELDS } from '../../data/Battlefields';
 import { applyMapEdits, loadMapEdits, mapEditKeyOf, refreshDecorLift } from './Scene13MapEdits';
-import { carveStrategicRoads, inMountainFootprint, localSettlementRoad, passValleyAxisFromRoads, projectTacticalRoads, resolveTacticalRoadSurface, roadsideTreeCandidates, tacticalRoadNodeId, type TacticalDockSite } from './Scene13StrategicRoads';
+import { carveStrategicRoads, inMountainFootprint, localSettlementRoad, passValleyAxisFromRoads, projectTacticalRoads, resolveTacticalRoadSurface, roadsideTreeCandidates, tacticalRoadNodeId, valleyRoads, type TacticalDockSite } from './Scene13StrategicRoads';
 import { isPointOnRoadNetwork } from './Scene13SuburbanRoads';
 
 const TREE_RE = /^(?!PLANT|UNDERBRUSH|ROCK|FORAGE|FALLEN_LEAVES|FELLED|STUMP|FLOWER|GRASS|WEED|SHRUB|BUSH_GREEN).*(TREE|PINE|OAK|BAMBOO|PALM|BIRCH|CYPRESS|MAPLE|WILLOW|OLIVE|BAOBAB|BRAZILWOOD|JUNGLE|RAINFOREST|ACACIA|MANGROVE|BLOSSOM|GINKGO|EUCALYPTUS|MONKEY_PUZZLE|SPRUCE)/i;
@@ -242,7 +242,7 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
             ? oriented
             : this.relocateTemplateWater(oriented);
         // 🔴 [2026-10-27 主人令「水域不应超过40%」；2026-11-20 主人确认收紧为 25%]
-        const mapDataClamped = clampMapWaterRatio(mapDataRaw, 0.25);
+        const mapDataClamped = this.gateShape ? gateMapWater(oriented, this.gateShape) : clampMapWaterRatio(mapDataRaw, 0.25);
         const isSogdianRock = rawMapData?.header?.skeleton?.siteId === 'city_suogediyanayan';
         const isYiRiver = rawMapData?.header?.skeleton?.siteId === 'evt_0342';
         const headerGroundTiles = rawMapData?.header?.groundTiles as Partial<Record<string, string>> | undefined;
@@ -395,7 +395,7 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
             //    挂雪树不能只看「底图是不是雪地」，还要看当地冬季**是不是真积雪**：
             //    WorldClim 冬季标志 1/2/3＝积雪/深雪/雪林，**4＝零星残雪（不覆连片白雪）**、0＝不积雪。
             //    高昌／吐鲁番—哈密盆地全年降水约十几毫米，标志是 4 —— 盆地里不积雪，植被上不该挂雪；
-            //    只有天山坡地、雪线以上的真积雪区才出 SNOW_*。数据查不到（null）时按底图判，维持原状。晋级赛正下着雪（snowfall）时一律按积雪算。
+            //    只有天山坡地、雪线以上的真积雪区才出 SNOW_*。数据查不到（null）时按底图判，维持原状。开打时正下着雪（snowfall）时一律按积雪算。
             const snowRec = this.defenderCityRecord();
             const winterSnowFlag = queryWinterSnow(snowRec?.lat ?? this.centerLat ?? 30, snowRec?.lng ?? this.centerLng ?? 110);
             const winterSnowArea = noSnowSubtropical ? false : (this.environmentPlan?.snowfall || winterSnowFlag === null ? true : (winterSnowFlag > 0 && winterSnowFlag !== 4));
@@ -1034,14 +1034,15 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
                 ? { lat, lng } : null;
             const legacySkeleton = !!skeleton && rawMapData.header?.script === 'Arabia.rms';
             // 战略路先投影：关隘的山谷要在城池落地（生成高台地形）之前对准道路。
-            const paths = center ? projectTacticalRoads(data.width, {
+            const realPaths = center ? projectTacticalRoads(data.width, {
                 center,
                 nodeId: tacticalRoadNodeId(center, skeleton?.siteId ?? skeleton?.id, this.defenderCityId, year),
                 year,
                 diagonal: legacySkeleton || rawMapData.header?.script === 'MarathonAncientGeo',
                 orient: legacySkeleton ? mapSeaOrientationTransform(oriented) : undefined,
             }) : [];
-            if (this.defenderCityType === 'pass') {
+            const paths = realPaths.length && this.passGate ? valleyRoads(data.width, this.passGate.axis) : realPaths;
+            if (this.defenderCityType === 'pass' && !this.passGate) {
                 const axis = passValleyAxisFromRoads(paths, data.width);
                 if (axis !== null) this.defenderPassRoadDir = axis;
             }
@@ -1353,7 +1354,7 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
             if (gen !== this.assetGen) { if (this.groundLayerGL === glLayer) this.groundLayerGL = null; glLayer.destroy(); releaseGround(); return; }
             if (mapEdits) {
                 const edited = await applyMapEdits(mapEdits, glLayer, this.decorSprites, VW, VH, (a) => this.ensureNatureAsset(a),
-                    [this.wallGates, this.defBuildings, this.arrowTowers, this.castleTowers, this['cityBuildings']] as any);
+                    [this.wallGates, this.campWalls, this.defBuildings, this.arrowTowers, this.castleTowers, this['cityBuildings']] as any);
                 if (gen !== this.assetGen) { if (this.groundLayerGL === glLayer) this.groundLayerGL = null; glLayer.destroy(); releaseGround(); return; }
                 this.decorSprites = edited;
                 this.wallIndex.reset();

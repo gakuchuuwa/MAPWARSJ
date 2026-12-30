@@ -2330,7 +2330,7 @@ export const GENERAL_EXTRA_CLASSIC_BATTLES: Readonly<Record<string, readonly Gen
             "introLines": [
                 {
                     "speaker": "general",
-                    "text": "吾约胡济会师上邽共取陇右，岂料邓士载预断行藏先据段谷山险，唯当奋力冲关一战。"
+                    "text": "吾约胡济会师上邽共夺陇右，岂料邓士载预断行藏先据段谷山险，唯当奋力冲关一战。"
                 },
                 {
                     "speaker": "player",
@@ -3792,7 +3792,7 @@ export const GENERAL_EXTRA_CLASSIC_BATTLES: Readonly<Record<string, readonly Gen
                 },
                 {
                     "speaker": "player",
-                    "text": "周鲂既献郡印，吾何惜深入取东吴全境。"
+                    "text": "周鲂既献郡印，吾何惜深入攻占东吴全境。"
                 }
             ]
         }

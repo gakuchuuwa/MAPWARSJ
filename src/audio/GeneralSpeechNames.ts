@@ -52,6 +52,7 @@ const COMPOUND_SURNAME_FIX: ReadonlyArray<readonly [string, string]> = [
   ["公孙", "公孙"],
   ["阇耶", "舌耶"],
   ["阇梨", "舌梨"],
+  ["单于", "蝉于"], // 单于比、单于檀：是称号，不是姓单
 ];
 
 /** 姓氏首字多音（仅首位、三字以内的名字） */
@@ -111,6 +112,7 @@ const TERM_SPEECH: ReadonlyArray<readonly [RegExp, string]> = [
   // 可汗的「汗」念寒：大汗、汗位、某某汗都会念成出汗的汗；「可汗」自己念得对
   [/(?<![可拔流出冷血]|阿富)汗(?![血水马流青颜珠])/g, "寒"],
   [/朱邪/g, "朱爷"],
+  [/曹参/g, "曹餐"],
   [/达干/g, "达甘"],
   [/单于/g, "蝉于"],
   [/呼韩邪/g, "呼韩爷"],
@@ -133,10 +135,20 @@ const TERM_SPEECH: ReadonlyArray<readonly [RegExp, string]> = [
   [/和通泊/g, "和通坡"],
   [/邲/g, "毕"],
   [/华不注/g, "画夫注"],
+  // 这几条照古注，没拿云健实测过（2026-12-29）
+  [/允吾/g, "沿牙"], // 《太平寰宇记》：允音沿，吾音牙
+  [/浩亹/g, "阁门"], // 《后汉书》李贤注：浩音阁，亹音门
+  [/句町/g, "渠挺"], // 颜师古注：音劬挺
+  [/罕开/g, "罕牵"], // 本字罕幵，幵音牵
+  [/番禾/g, "盘禾"], // 《资治通鉴》胡三省注：番音盘
+  [/一着(?=不慎)/g, "一招"], // 下棋的着
   // 人名
   [/金日磾/g, "金密低"],
   [/荀林父/g, "荀林甫"],
   [/薳罢/g, "伟皮"], // 《经典释文》：罢音皮
+  [/薳/g, "伟"],
+  [/匄/g, "丐"], // 士匄、屈匄、阳匄：匄即丐
+  [/龑/g, "眼"],
   [/唐昧/g, "唐末"],
   [/知瑶/g, "智瑶"],
   [/来歙/g, "来西"],
@@ -229,7 +241,8 @@ function buildSpeechReplaceTable(): ReadonlyArray<readonly [string, string]> {
     const list = Array.isArray(entry) ? entry : [entry as (typeof entry)];
     for (const g of list) {
       // 词语读音表另外全文过一遍，不混进这张表（「句安」混进来会把「一句安慰」也替掉）
-      const speech = fixGeneralName(g.generalId, g.generalName);
+      // 表只建一次，不看此刻在不在场：不在场的念作「将军」，文中不会出现本名
+      const speech = EXPLICIT_SPEECH_NAMES[g.generalId] ?? fixGeneralName(g.generalId, g.generalName);
       if (speech === g.generalName || seen.has(g.generalName)) continue;
       seen.add(g.generalName);
       pairs.push([g.generalName, speech]);

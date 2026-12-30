@@ -83,7 +83,7 @@ export const BATTLEFIELD_CHARACTERS: Readonly<Record<string, BattlefieldCharacte
     bfe_cb_manzhou_d_1: { generalId: 'bfe_cb_manzhou_d_1', generalName: '傅恒', factionId: 'manzhou_d', portrait: '/assets/NORTHEAST/bfe_cb_manzhou_d_1.webp', note: '🔴 [经典战导入] 新街之战敌方主将' },
     bfe_cb_tubo_2: { generalId: 'bfe_cb_tubo_2', generalName: '阿旺策凌', factionId: 'tubo', portrait: '/assets/TIBET/bfe_cb_tubo_2.webp', note: '🔴 [经典战导入] 桌子山之战敌方主将' },
     bfe_cb_ladakh_1: { generalId: 'bfe_cb_ladakh_1', generalName: '释迦嘉措', factionId: 'ladakh', portrait: '/assets/TIBET/bfe_cb_ladakh_1.webp', note: '🔴 [经典战导入] 拉达克之战敌方主将' },
-    bfe_cb_xibanya_1: { generalId: 'bfe_cb_xibanya_1', generalName: '布拉卡蒙特', factionId: 'xibanya', portrait: '/assets/SPANISH/bfe_cb_xibanya_1.webp', note: '🔴 [经典战导入] 波多韦洛之战敌方主将' },
+    bfe_cb_xibanya_1: { generalId: 'bfe_cb_xibanya_1', generalName: '布拉卡蒙特', factionId: 'xishu_meizhou', portrait: '/assets/SPANISH/bfe_cb_xibanya_1.webp', note: '🔴 [经典战导入] 波多韦洛之战敌方主将' },
     bfe_cb_toyotomi_1: { generalId: 'bfe_cb_toyotomi_1', generalName: '细川忠兴', factionId: 'toyotomi', portrait: '/assets/JAPAN/bfe_cb_toyotomi_1.webp', note: '🔴 [经典战导入] 晋州之战敌方主将' },
     bfe_cb_oda_1: { generalId: 'bfe_cb_oda_1', generalName: '真锅贞友', factionId: 'oda', portrait: '/assets/JAPAN/bfe_cb_oda_1.webp', note: '🔴 [经典战导入] 木津川口之战敌方主将' },
     bfe_cb_ming_d_1: { generalId: 'bfe_cb_ming_d_1', generalName: '朱祁镇', factionId: 'ming_d', portrait: '/assets/WEI/bfe_cb_ming_d_1.webp', note: '🔴 [经典战导入] 土木堡之战敌方主将' },
@@ -113,7 +113,7 @@ export const BATTLEFIELD_CHARACTERS: Readonly<Record<string, BattlefieldCharacte
     //   （帕维亚东罗马守将、匈奴左贤王、卡迭石王 苏穆阿达德 等共 85 位）已按令全部删除；
     //   对应经典战条目已去掉 `enemyGeneralId`，敌方主帅按引擎兜底显示为「{enemyFactionName}武将」。
     //   本表只登记**史有其人、有真名**的战场人物（例：下面这位曼努埃尔·皮雷斯）。
-    bfe_portuguese_officer: { generalId: 'bfe_portuguese_officer', generalName: '皮雷斯', factionId: 'putaoya', portrait: '/assets/PORTUGUESE/bfe_portuguese_officer.webp', note: '史有其人：1641 年姆博罗雷之战圣保罗 bandeira 主将 Manuel Pires（副将 Jerónimo Pedroso de Barros）；生卒无载，仅此战出场。' },
+    bfe_portuguese_officer: { generalId: 'bfe_portuguese_officer', generalName: '皮雷斯', factionId: 'putaoya_diguo', portrait: '/assets/PORTUGUESE/bfe_portuguese_officer.webp', note: '史有其人：1641 年姆博罗雷之战圣保罗 bandeira 主将 Manuel Pires（副将 Jerónimo Pedroso de Barros）；生卒无载，仅此战出场。' },
 
     // 🔴 [2026-11-08] 马哈木（瓦剌，顺宁王）已升级为正式据点武将（FactionGenerals 瓦剌块／科布多／瓦剌骑兵 T1），
     //    按 2026-10-25 口径本表不再保留其条目；朱棣「忽兰忽失温之战」的 enemyGeneralId 照旧解析到他本人。

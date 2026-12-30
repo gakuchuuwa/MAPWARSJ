@@ -319,7 +319,8 @@ export function syncRepToLiveSquad(this: Scene13WarLayer, m: WarMan | null, isPl
 export function respawnRepUnit(this: Scene13WarLayer, m: WarMan, isPlayer: boolean): void {
     // 优先在仍有在场本队士兵或仍有后备兵源的本方出兵口复活并归队
     this.syncRepToLiveSquad(m, isPlayer);
-    const _port = (m.lane >= 0 ? this.spawns[m.lane] : undefined) ?? this.spawnBases[m.f] ?? { x: this.worldCX, y: this.worldCY };
+    const lane = m.lane >= 0 ? this.spawns[m.lane] : undefined;
+    const _port = lane?.cityPost ?? lane ?? this.spawnBases[m.f] ?? { x: this.worldCX, y: this.worldCY };
     const [x, y] = (m.f === 1 && this.battleType === 'siege' && this.deCity)
         ? this.settleCitySpawn(_port.x, _port.y, m.key)   // 城内复活不压墙、不进建筑
         : [_port.x, _port.y];

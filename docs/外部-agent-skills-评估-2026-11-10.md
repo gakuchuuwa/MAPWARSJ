@@ -59,7 +59,7 @@
 1. **`performance-optimization`** — 最对口。canvas 方阵绘制量大，现成基准有 `legion:zoc-bench`。它那套「帧预算拆 ms → 找单一瓶颈 → 改完再测」可直接套。
 2. **`game-feel`** — 震屏 / hit-stop / 缓动 / squash，战术层手感可用。⚠️ 会主动建议「加反馈 / 加提示」，撞 `AGENTS.md`「不许擅自加屏幕上的玩意儿」，**必须先问主人**。
 3. **`game-ui-ux`** — 只取 anchors / 分辨率缩放 / 焦点导航等通用原则，不按它的「响应式重构」翻已定的 UI 风格。
-4. **`camera-systems`** — 调跟随/边界时对照；已有 ZoomController 与 `zoom:rules-test`，不重写。
+4. **`camera-systems`** — 调跟随/边界时对照；缩放规则见 `docs/zoom-controller.md`，自检 `zoom:rules-test`。
 5. **`save-systems`** — 只在做存档版本迁移、防损坏写入时看。
 6. 其余 10 个（`physics-tuning`、`shader-programming`、`procedural-gen`、`audio-design`、`level-design`、`game-ai`、`dialogue-systems`、`create-game-assets`、`ai-behavior-trees-utility-ai`、`input-systems`）对应部位已自研或有专有铁律（战术 skill 系统、BGM 审计、立绘管线、三排阵型），参考价值低，按需再说。
 
@@ -70,7 +70,7 @@
 | 掉帧 / 卡 / 帧率 / 优化 / 变慢了 / 加载久 | `performance-optimization` | 先测后改，报前后帧时；不许凭感觉改 |
 | 手感 / 打起来不爽 / 没打击感 / 加震屏 / 停顿 | `game-feel` | 加任何屏幕反馈都先问主人 |
 | 界面 / 面板 / 按钮 / 排版 / 分辨率适配 | `game-ui-ux` | 只取通用原则，不翻已定风格 |
-| 镜头 / 跟随 / 缩放 / 视角 / 边界 | `camera-systems` | 已有 ZoomController，只对照不重写 |
+| 镜头 / 跟随 / 缩放 / 视角 / 边界 | `camera-systems` | 缩放规则见 `docs/zoom-controller.md` |
 | 存档 / 读档 / 存档损坏 / 版本迁移 | `save-systems` | 只在迁移与防损坏写入时用 |
 | 输入 / 按键 / 手柄 / 键位 | `input-systems` | — |
 | 音效 / 混音 / 音量 / 音乐层 | `audio-design` | 已有 `bgm:audit`，不重做 |

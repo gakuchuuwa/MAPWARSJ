@@ -907,7 +907,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "aqimeinide_megabazus",
         "strategic": [
-            "昆杜鲁什战后，大流士一世陆续平定各地叛乱。数年后，大流士一世渡海远征斯基泰，回到撒狄，留梅加巴佐斯率军经略色雷斯。梅加巴佐斯先取佩林索斯，公元前五一二年夏又奉命进攻斯特鲁马河一带的佩奥尼亚诸部。当地诸部闻讯集结，赶赴沿海通道设防。"
+            "昆杜鲁什战后，大流士一世陆续平定各地叛乱。数年后，大流士一世渡海远征斯基泰，回到撒狄，留梅加巴佐斯率军经略色雷斯。梅加巴佐斯先拿下佩林索斯，公元前五一二年夏又奉命进攻斯特鲁马河一带的佩奥尼亚诸部。当地诸部闻讯集结，赶赴沿海通道设防。"
         ],
         "tactical": [
             "佩奥尼亚诸部已经集结在沿海一带，守住从海边进入本地的通道。梅加巴佐斯得报后，请向导带路，领波斯军转上内陆高地，绕开沿海守军。波斯前队已逼近内陆城邑，城外少见守兵，佩奥尼亚主力仍在海岸方向守候。"
@@ -7150,7 +7150,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "qin_wangben",
         "strategic": [
-            "寿春城破俘获楚王，南方强楚覆灭，秦国扫平关东之势已成。唯独退守辽东的燕王喜与占据代地的赵国残部仍在北疆苟延。公元前二二二年秋，王贲统领秦军东进，直捣辽东核心襄平。秦军长驱直入，先取辽东，再回师扫平代地。"
+            "寿春城破俘获楚王，南方强楚覆灭，秦国扫平关东之势已成。唯独退守辽东的燕王喜与占据代地的赵国残部仍在北疆苟延。公元前二二二年秋，王贲统领秦军东进，直捣辽东核心襄平。秦军长驱直入，先拿下辽东，再回师扫平代地。"
         ],
         "tactical": [
             "辽东地处边陲、山川辽阔，燕王喜企图倚仗远途与秋寒负隅顽抗。王贲长途疾进、根本不给燕军依托险隘布防的机会，直扑襄平城下。燕国精锐早于易水耗尽，残军面对身经百战的秦军已难招架。襄平孤城四面合围，燕王喜退无可退。"
@@ -9926,8 +9926,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             {
                                 "id": "city_obulco",
                                 "name": "奥布尔科",
-                                "lat": 37.9787,
-                                "lng": -4.314
+                                "lat": 38.016,
+                                "lng": -4.1917
                             }
                         ]
                     }
@@ -21342,7 +21342,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_dingtao",
                 "before": "lvbu",
-                "after": "han_d"
+                "after": "caowei"
             },
             "routeVia": [
                 {
@@ -21477,7 +21477,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_xiapi",
                 "before": "lvbu",
-                "after": "han_d"
+                "after": "caowei"
             },
             "routeVia": [
                 {
@@ -22057,7 +22057,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_anyang",
                 "before": "yuan_shao",
-                "after": "han_d"
+                "after": "caowei"
             },
             "routeVia": [
                 {
@@ -22133,7 +22133,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_qingchi",
                 "before": "yuan_shao",
-                "after": "han_d"
+                "after": "caowei"
             },
             "routeVia": [
                 {
@@ -22208,7 +22208,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_shangdang",
                 "before": "yuan_shao",
-                "after": "han_d"
+                "after": "caowei"
             },
             "routeVia": [
                 {
@@ -22316,7 +22316,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "bf_bailangshan",
                 "before": "wuhuan",
-                "after": "han_d"
+                "after": "caowei"
             },
             "routeVia": [
                 {
@@ -22711,7 +22711,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_tongguan",
                 "before": "xiliangjun",
-                "after": "han_d"
+                "after": "caowei"
             },
             "routeVia": [
                 {
@@ -22953,7 +22953,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_lueyang",
                 "before": "hanning",
-                "after": "han_d"
+                "after": "caowei"
             },
             "routeVia": [
                 {
@@ -23071,7 +23071,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "bfe_zhanghe",
         "strategic": [
-            "曹操既取汉中，留夏侯渊、张郃镇守南郑，自己率主力东归。刘备深知汉中乃益州门户，于公元二一八年起举倾国之兵北伐汉中。公元二一九年春，刘备采法正之策南渡沔水、进逼定军山，夏侯渊与张郃自阳平关一线出兵迎拒，汉中归属之战进入白热化。"
+            "曹操既得汉中，留夏侯渊、张郃镇守南郑，自己率主力东归。刘备深知汉中乃益州门户，于公元二一八年起举倾国之兵北伐汉中。公元二一九年春，刘备采法正之策南渡沔水、进逼定军山，夏侯渊与张郃自阳平关一线出兵迎拒，汉中归属之战进入白热化。"
         ],
         "tactical": [
             "汉中沔阳南定军山地势险峻，夏侯渊与张郃分守南北险垒。刘备采法正之谋，南渡沔水依定军山扎营，先夜烧曹军鹿角，诱使夏侯渊分兵一半救张郃、自领轻兵修补鹿角。法正见曹军阵势散乱，挥旗示意进攻，黄忠率精锐鼓噪自高坡俯冲而下，直扑夏侯渊中军。"
@@ -28873,7 +28873,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "42C",
         "year": 373,
         "season": 3,
-        "title": "剑阁绵竹前秦取蜀之战",
+        "title": "剑阁绵竹前秦攻蜀之战",
         "kind": "battle",
         "place": {
             "name": "梁州梓潼剑阁与益州绵竹",
@@ -28901,7 +28901,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "dongjin_gen_355",
             "battleId": "chron:evt_0988",
-            "battleName": "剑阁绵竹前秦取蜀之战",
+            "battleName": "剑阁绵竹前秦攻蜀之战",
             "battleYear": 373,
             "battleType": "field",
             "battleCategory": "野战",
@@ -49136,7 +49136,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "song_gen_556",
         "strategic": [
-            "平定李筠、李重进内乱后，宋太祖采纳赵普先南后北之策，借湖南武平军内乱之机，以假道平乱为名发动荆湖之战。公元九六三年春，慕容延钊与李处耘率宋军自开封南下，先取荆南江陵，随即水陆直扑洞庭湖三江口与朗州城。"
+            "平定李筠、李重进内乱后，宋太祖采纳赵普先南后北之策，借湖南武平军内乱之机，以假道平乱为名发动荆湖之战。公元九六三年春，慕容延钊与李处耘率宋军自开封南下，先拿下荆南江陵，随即水陆直扑洞庭湖三江口与朗州城。"
         ],
         "tactical": [
             "北宋假道荆南平定湖南，李处耘至襄阳乘荆南高继冲出迎之机抢占江陵城门，随即统水陆精锐疾趋洞庭湖。湖南武平军于三江口列开战舰严阵阻截，宋军精锐水陆夹攻，顺风放火逼近敌船，直插朗州城下架梯强攻，洞庭湖面与城垣内外杀声四起。"
@@ -53601,8 +53601,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "凤翔宝鸡西南和尚原险隘",
             "chronicleCity": {
                 "cityId": "city_dasanguan",
-                "before": "song",
-                "after": "song"
+                "before": "nansong",
+                "after": "nansong"
             },
             "routeVia": [
                 {
@@ -53677,8 +53677,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "汉中石泉西饶风关山隘",
             "chronicleCity": {
                 "cityId": "bf_ziwu",
-                "before": "song",
-                "after": "song"
+                "before": "nansong",
+                "after": "nansong"
             },
             "routeVia": [
                 {
@@ -53773,8 +53773,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetCityId": "city_huixian",
             "chronicleCity": {
                 "cityId": "city_huixian",
-                "before": "song",
-                "after": "song"
+                "before": "nansong",
+                "after": "nansong"
             },
             "chronicleFrom": "city_huixian",
             "targetLat": 33.68,
@@ -53839,7 +53839,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_xiangyang",
                 "before": "liu_qi",
-                "after": "song"
+                "after": "nansong"
             },
             "routeVia": [
                 {
@@ -53926,7 +53926,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_dingkou",
                 "before": "zhongxiang",
-                "after": "song"
+                "after": "nansong"
             },
             "routeVia": [
                 {
@@ -53986,7 +53986,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "yingzhou_d_liuqi",
         "strategic": [
-            "公元一一四〇年夏，金国完颜宗弼撕毁和约大举南侵，重取河南陕西，兵锋直指淮西顺昌府。新任东京副留守刘锜率八字军赴任途经顺昌，毅然弃舟登城力主死守，坐镇顺昌孤城迎接完颜宗弼铁浮图与拐子马猛攻。"
+            "公元一一四〇年夏，金国完颜宗弼撕毁和约大举南侵，重新攻占河南陕西，兵锋直指淮西顺昌府。新任东京副留守刘锜率八字军赴任途经顺昌，毅然弃舟登城力主死守，坐镇顺昌孤城迎接完颜宗弼铁浮图与拐子马猛攻。"
         ],
         "tactical": [
             "刘锜趁盛夏酷暑金人重甲难耐，以逸待劳白昼闭城休整，入夜频遣敢死队冒雷雨劫营疲敌。待完颜宗弼驱铁浮图与拐子马强攻顺昌城西之际，宋军以破敌弓强弩正面攒射，步卒手持长柄麻扎刀与大斧专砍马足迎战连环甲骑，顺昌城下血战正烈。"
@@ -54016,8 +54016,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetCityId": "city_shunchang",
             "chronicleCity": {
                 "cityId": "city_shunchang",
-                "before": "song",
-                "after": "song"
+                "before": "nansong",
+                "after": "nansong"
             },
             "chronicleFrom": "city_shunchang",
             "targetLat": 32.9,
@@ -54163,8 +54163,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "河南颍昌府西郊原野",
             "chronicleCity": {
                 "cityId": "city_xuchang",
-                "before": "song",
-                "after": "song"
+                "before": "nansong",
+                "after": "nansong"
             },
             "routeFinalLeg": {
                 "mode": "land",
@@ -54463,7 +54463,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "淮北宿州符离城下",
             "chronicleCity": {
                 "cityId": "city_xucheng",
-                "before": "song",
+                "before": "nansong",
                 "after": "dajin"
             },
             "routeVia": [
@@ -55935,8 +55935,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetCityId": "city_zaoyang",
             "chronicleCity": {
                 "cityId": "city_zaoyang",
-                "before": "song",
-                "after": "song"
+                "before": "nansong",
+                "after": "nansong"
             },
             "chronicleFrom": "city_zaoyang",
             "targetLat": 32.125,
@@ -57073,8 +57073,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLat": 34.62,
             "targetLng": 112.45,
             "myTroops": 20000,
-            "enemyFactionId": "song",
-            "enemyFactionName": "赵宋",
+            "enemyFactionId": "nansong",
+            "enemyFactionName": "南宋",
             "enemyGeneralId": "song_gen_626",
             "enemyTroops": 20000,
             "introLines": []
@@ -58033,8 +58033,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetCityId": "city_diaoyucheng",
             "chronicleCity": {
                 "cityId": "city_diaoyucheng",
-                "before": "song",
-                "after": "song"
+                "before": "nansong",
+                "after": "nansong"
             },
             "routeVia": [
                 {
@@ -58055,8 +58055,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLat": 30.005,
             "targetLng": 106.312,
             "myTroops": 25000,
-            "enemyFactionId": "song",
-            "enemyFactionName": "赵宋",
+            "enemyFactionId": "nansong",
+            "enemyFactionName": "南宋",
             "enemyGeneralId": "hezhou_wangjian",
             "enemyTroops": 25000,
             "weatherKind": "HEATWAVE",
@@ -58115,16 +58115,16 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetCityId": "city_wuchang",
             "chronicleCity": {
                 "cityId": "city_wuchang",
-                "before": "song",
-                "after": "song"
+                "before": "nansong",
+                "after": "nansong"
             },
             "chronicleFrom": "city_shangdu",
             "leadFactionId": "menggu_d",
             "targetLat": 30.546,
             "targetLng": 114.305,
             "myTroops": 30000,
-            "enemyFactionId": "song",
-            "enemyFactionName": "赵宋",
+            "enemyFactionId": "nansong",
+            "enemyFactionName": "南宋",
             "enemyGeneralId": "song_gen_634",
             "enemyTroops": 30000,
             "introLines": []
@@ -58255,7 +58255,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetCityId": "city_xiangyang",
             "chronicleCity": {
                 "cityId": "city_xiangyang",
-                "before": "song",
+                "before": "nansong",
                 "after": "yuan_d"
             },
             "routeVia": [
@@ -58315,8 +58315,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLat": 32.015,
             "targetLng": 112.14,
             "myTroops": 30000,
-            "enemyFactionId": "song",
-            "enemyFactionName": "赵宋",
+            "enemyFactionId": "nansong",
+            "enemyFactionName": "南宋",
             "enemyGeneralId": "xiangzhou_lvwenhuan",
             "enemyTroops": 8000,
             "introLines": []
@@ -58372,7 +58372,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "江南东路池州铜陵丁家洲江面",
             "chronicleCity": {
                 "cityId": "city_datong2",
-                "before": "song",
+                "before": "nansong",
                 "after": "yuan_d"
             },
             "routeVia": [
@@ -58417,8 +58417,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLat": 30.9595,
             "targetLng": 117.7525,
             "myTroops": 30000,
-            "enemyFactionId": "song",
-            "enemyFactionName": "赵宋",
+            "enemyFactionId": "nansong",
+            "enemyFactionName": "南宋",
             "enemyGeneralId": "song_gen_634",
             "enemyTroops": 30000,
             "weatherKind": "GALE",
@@ -58488,8 +58488,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLat": 32.237,
             "targetLng": 119.4825,
             "myTroops": 30000,
-            "enemyFactionId": "song",
-            "enemyFactionName": "赵宋",
+            "enemyFactionId": "nansong",
+            "enemyFactionName": "南宋",
             "enemyGeneralId": "luoping_zhangshijie",
             "enemyTroops": 30000,
             "weatherKind": "GALE",
@@ -58615,7 +58615,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "广东新会崖门内海",
             "chronicleCity": {
                 "cityId": "bf_xinhui",
-                "before": "song",
+                "before": "nansong",
                 "after": "yuan_d"
             },
             "routeVia": [
@@ -58657,8 +58657,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLat": 21.98,
             "targetLng": 113.1,
             "myTroops": 20000,
-            "enemyFactionId": "song",
-            "enemyFactionName": "赵宋",
+            "enemyFactionId": "nansong",
+            "enemyFactionName": "南宋",
             "enemyGeneralId": "luoping_zhangshijie",
             "enemyTroops": 20000,
             "introLines": []
@@ -59671,7 +59671,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "xuan_xuda",
         "strategic": [
-            "公元一三六八年春朱元璋在应天府称帝建号大明，旋即命徐达、常遇春统领北伐大军高举驱逐胡虏旗帜，先定山东、再取河南，剪除大都羽翼。同年秋，明军水陆并进沿运河北上直逼元都，元顺帝连夜北逃上都，徐达挥师进抵大都齐化门与健德门外，准备一举光复幽燕。"
+            "公元一三六八年春朱元璋在应天府称帝建号大明，旋即命徐达、常遇春统领北伐大军高举驱逐胡虏旗帜，先定山东、再攻占河南，剪除大都羽翼。同年秋，明军水陆并进沿运河北上直逼元都，元顺帝连夜北逃上都，徐达挥师进抵大都齐化门与健德门外，准备一举光复幽燕。"
         ],
         "tactical": [
             "明军兵临大都城下，元顺帝见外援扩廓帖木儿远在山西未至，连夜携后妃太子开健德门北逃上都。留守监国淮王帖木儿不花与右丞相庆童仍率部闭城死守，徐达督将士填平齐化门护城深壕，架梯猛攻城头并砍向城门，大都城外鼓声震天。"
@@ -66728,7 +66728,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetCityId": "city_tainan",
             "chronicleCity": {
                 "cityId": "city_tainan",
-                "before": "nidelan",
+                "before": "helan_dongyin",
                 "after": "ming_zheng"
             },
             "routeVia": [
@@ -66764,8 +66764,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLat": 23.002,
             "targetLng": 120.161,
             "myTroops": 25000,
-            "enemyFactionId": "nidelan",
-            "enemyFactionName": "荷兰",
+            "enemyFactionId": "helan_dongyin",
+            "enemyFactionName": "荷兰东印度公司",
             "enemyGeneralId": "bfe_coyett",
             "enemyTroops": 5000,
             "introLines": []
@@ -68421,8 +68421,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             {
                                 "id": "city_yandao",
                                 "name": "严道",
-                                "lat": 30.016,
-                                "lng": 102.8787
+                                "lat": 30.0043,
+                                "lng": 102.981
                             }
                         ]
                     }
@@ -68531,7 +68531,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "nguyen_guangnan_ruanfuying",
         "strategic": [
-            "越南西山朝内乱衰微之际，盘踞南方嘉定的旧主阮福映借助西式战舰与火炮连年北伐，双方在归仁一带展开拉锯。公元一八〇一年夏，阮福映自嘉定亲统庞大水师舰队乘西南季风北上，直扑西山朝水师重兵云集的归仁施耐海口，誓要一举摧毁敌方水师并顺势北取富春。"
+            "越南西山朝内乱衰微之际，盘踞南方嘉定的旧主阮福映借助西式战舰与火炮连年北伐，双方在归仁一带展开拉锯。公元一八〇一年夏，阮福映自嘉定亲统庞大水师舰队乘西南季风北上，直扑西山朝水师重兵云集的归仁施耐海口，誓要一举摧毁敌方水师并顺势北上攻占富春。"
         ],
         "tactical": [
             "阮福映留守将武性固守归仁牵制西山陈光耀陆军主力，密遣先锋黎文悦率旧阮水师冒着岸台密集炮火强闯施耐窄口，顺风施放火船将港内西山巨型战舰尽数焚毁。夺取制海权后，阮福映亲统西洋式护卫舰与水陆精兵扬帆北上，一举突破顺安海口炮台直逼都城富春，西山幼主阮光缵见海口失守，仓皇弃都北逃升龙。"
@@ -68849,8 +68849,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLat": 31.181,
             "targetLng": 74.856,
             "myTroops": 20000,
-            "enemyFactionId": "yinggelan",
-            "enemyFactionName": "英格兰",
+            "enemyFactionId": "yingshu_yindu",
+            "enemyFactionName": "英属印度",
             "enemyGeneralId": "buliedian_gen_731",
             "enemyTroops": 20000,
             "introLines": []

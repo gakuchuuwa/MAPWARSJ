@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 
 const store = { getItem: () => null, setItem() {}, removeItem() {} };
 Object.assign(globalThis, { localStorage: store, window: globalThis });
-const { buildMeleeRoster, fillMeleeOwners, rollMeleeSeats } = await import('../src/events/meleeSeating');
+const { buildMeleeRoster, fillMeleeOwners, rollMeleePassGuards, rollMeleeSeats } = await import('../src/events/meleeSeating');
 const { CITIES_V2 } = await import('../src/data/cities_v2');
 const { roadRegistry } = await import('../src/core/RoadRegistry');
 const { TargetEvaluator } = await import('../src/ai/TargetEvaluator');
@@ -17,7 +17,7 @@ const { LandSeaSystem } = await import('../src/world/land-sea');
 LandSeaSystem.isSeaAt = () => false;   // Node 里没有 Image
 if (!roadRegistry.isInitialized()) roadRegistry.initialize(CITIES_V2 as never);
 
-const roster = buildMeleeRoster(), seats = rollMeleeSeats(roster), owners = fillMeleeOwners(roster, seats);
+const roster = buildMeleeRoster(), seats = rollMeleeSeats(roster), owners = fillMeleeOwners(roster, seats, rollMeleePassGuards(roster, seats));
 const base = CITIES_V2.map((c) => ({ ...c, latitude: c.lat, longitude: c.lng, factionId: owners.get(c.id) ?? 'panshu', troops: 2000 + Math.floor(Math.random() * 58000) }));
 let picks = 0, kin = 0, nearestKin = 0, ms = 0;
 const kms: number[] = [], homeKm: number[] = [];

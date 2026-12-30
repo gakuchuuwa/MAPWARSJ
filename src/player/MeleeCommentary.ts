@@ -12,15 +12,20 @@
  *   · 闲话有七种讲法（直叙、写景、设问、借口、插话、两头、扣子），词在 MeleeStorytelling，刚用过的让一让。
  * 自检：npm run melee:commentary-check
  */
+import { customOf, dressWar, folkOf, type WarSide } from '../audio/WarCustoms';
+import { warBooksOf, type WarBooks } from './WarBooks';
+import { GENERAL_WORDS } from './GeneralWords';
+import { cityTakenLine, fieldLoseLine, fieldStartLine, fieldWinLine, siegeFailLine, siegeStartLine, sixLine, type Ju, type PickLine } from '../audio/BattleLines';
 import { cityLoreOf } from '../data/cityLore';
 import { getFactionIdOfGeneral } from '../data/FactionGenerals';
 import { MELEE_FACTION_SEATS } from '../data/meleeFactionSeats';
 import type { TacticalSixSet } from '../data/TacticalSkillCatalog';
 import {
-    CORPS, COOL_FACT_MS, SIX_EFFECT, SKY, SKY_ARMS, SKY_HIT, SQUAD_GONE, SQUAD_KILL_1000, SQUAD_KILL_500, SQUAD_OUT, TONE,
-    callNames, clashes, cnInt, cnTroops, contactLines, generalFacts, isHorseless, lifeGap, realName, shortBattle,
+    CORPS, COOL_FACT_MS, LAST_CALL_MS, SKY, SKY_ARMS, SKY_HIT, SQUAD_GONE, SQUAD_KILL_1000, SQUAD_KILL_500, SQUAD_OUT, TONE,
+    callNames, clashes, cnInt, cnTroops, contactLines, generalFacts, isHorseless, lifeGap, losingSide, realName, shortBattle,
     type CommentVoice, type SkyHit, type Tone, type TournamentLive,
 } from '../quickbattle/TournamentCommentary';
+import { SpeechPace, sceneTone } from '../quickbattle/SpeechPace';
 import { TOURNAMENT_FACTION_FACTS, TOURNAMENT_FACTION_HISTORY } from '../quickbattle/TournamentFacts';
 import type { LegionRowClass } from '../types/LegionRowOrder';
 import {
@@ -29,18 +34,18 @@ import {
 } from './MeleeScenery';
 import {
     ACROSS_ARMY, ACROSS_BARE, ACROSS_CITY, CITY_FORMS, CITY_VOICES, CLOSE_UP, COMPARE_FORMS, DISTANCE_FORMS, FACTION_FORMS, FAR_FIELD, FAR_SEA,
-    FAR_STREET, FAR_WALL, FIGHT_BOOKS, FIGHT_HOOKS, FIGHT_REMARKS, GENERAL_FORMS,
+    FAR_STREET, FAR_WALL, FIGHT_HOOKS, FIGHT_REMARKS, GENERAL_FORMS,
     ADVANCES, BOWSHOTS, CLOSING, CLASH, CORPS_GONE, CORPS_LEFT, FLAG_HURT, FLANKS, GATE_HURT, GATE_LOW, GATE_WORK, GUARDS, GUARD_LOW, HEAVY, HUNTS, INSIDE, LAST_MEN, LOSSES,
     LOSSES_EVEN, PUSHES, REGROUPS, REGROUP_BOTH, SHIPS_AFIRE, SHIPS_LOCKED, SHIP_LOST, SHIP_TAKEN, SLAIN, SLAIN_BOTH, TOWERS, TOWER_DOWN, TOWER_NONE, WINGS, clashKind, isShooter, HOOK_ARMY, HOOK_CITY, PASS_FORMS, PASS_VOICES, RECAP_FORMS,
-    RIDER_SCENES, RIDER_SEA, ROAD_BOOKS, ROAD_BOOKS_SIEGE, SOLO_ASIDES, SOLO_HOOKS, SOLO_TURNS, VERSES, VERSES_CITY, speakable, titleLines,
-    ENDINGS, FLEET_BROKEN, FLEET_CLEAR, FLEET_SKY, REJOIN, RESUPPLY, SHIP_RAM, TURN_FOE, TURN_HOME, TURN_HUNT, TURN_LEAVE, TURN_LOST, TURN_ORDER, TURN_OURS, TURN_RESUME, TURN_WEAK, UPWIND, GOAL_SHIFT, TURNCOAT,
+    RIDER_SCENES, RIDER_SEA, SOLO_ASIDES, SOLO_HOOKS, VERSES, VERSES_CITY, speakable, titleLines,
+    ENDINGS, FLEET_BROKEN, FLEET_CLEAR, FLEET_SKY, BAND, ENLIST, RESUPPLY, SHIP_RAM, TURN_FOE, TURN_HOME, TURN_HUNT, TURN_LEAVE, TURN_LOST, TURN_ORDER, TURN_OURS, TURN_RESUME, TURN_WEAK, UPWIND, GOAL_SHIFT, TURNCOAT,
     type Clime, type Course, type Form, type Outcome, type Way,
 } from './MeleeStorytelling';
 import type { Heading, RoadSurvey } from './MeleeSurroundings';
 import type { WeatherKind } from '../world/environment/weatherCatalog';
 
 export type Side = 0 | 1;
-export type Ju = 'advantage' | 'balance' | 'disadvantage';
+export type { Ju };
 export type GeoKind = 'wonder' | 'city' | 'pass' | 'mountain' | 'river' | 'region' | 'battlefield';
 
 export interface MeleePlace {
@@ -115,8 +120,8 @@ export interface MeleeArmy {
     troops: number;
     /** 地图上走着的这支军团里有没有骑马、赶车的兵；不知道就不填 */
     cavalry?: boolean;
-    /** 主将去打经典战，留在后面待命的有多少人 */
-    standby?: number;
+    /** 名将带去打他史实战役的那 2 万人，打完就散，另有大军来会 */
+    band?: boolean;
 }
 
 /** 陆战、海战共用的战况快照 */
@@ -132,6 +137,8 @@ export interface MeleeLive {
     deployLeft: number;
     blooded: boolean;
     over: boolean;
+    /** 镜头已推近收场特写，一方只剩三个兵以内（海战没有） */
+    closing?: boolean;
     troops: [number, number];
     initial: [number, number];
     names: [string, string];
@@ -207,6 +214,7 @@ export type MeleeEvent =
     | { k: 'wait'; lead: string | null; name: string }
     | { k: 'hunger'; own: string; lead: string | null }
     | { k: 'starved'; own: string; lead: string | null }
+    | { k: 'restore'; own: string; foe: string | null; lead: string; city: string }
     | { k: 'skill'; lead: string | null; skill: string };
 
 type Talk = Omit<Line, 'from' | 'until' | 'scope' | 'prio'>;
@@ -222,6 +230,8 @@ interface Line {
     from: number;
     until: number;
     scope: Scope;
+    /** 收场档里不在阵上的话（没开打的事、收场诗），照路上的语速慢念 */
+    slow?: boolean;
     /** 战略路上说时，是单人还是随军；换了档位就作废，收场的话不填 */
     walk?: Walk;
     /** 念出口才算讲过的事 */
@@ -234,6 +244,8 @@ interface Line {
     fell?: Side;
     /** 这句是给哪一方新来的观众兵点名 */
     squad?: Side;
+    /** 败局已定时报大势的那句，别的战况都给它让路 */
+    last?: boolean;
     /** 属于哪一类话，自检统计用 */
     kind?: string;
 }
@@ -252,14 +264,16 @@ const RIDING = /马队|马蹄|蹄声|马鞍|征马|车马|快马|坐骑/, HORSES
 /** 没有马的军中，探路的、单身投军的换个叫法 */
 const ON_FOOT: readonly (readonly [RegExp, string])[] = [[/探马/g, '探子'], [/单人独骑/g, '孤身一人'], [/这一骑/g, '这一人'], [/快马加鞭/g, '脚下加紧']];
 /** 一人一骑时，说到队伍的句子都不合用 */
-const MANY = /旗|队|前头的|后头的|人人|个个|彼此|鱼贯|里头|相互|招呼|前后|都[吓忍松到看绷仰挤抱叫淋瞧]|众人|谁也|探马|哨探|船家|同伴|同行|随行|船还都在|甲板/;
+const MANY = /旗|队|前头的|后头的|人人|个个|彼此|鱼贯|里头|相互|招呼|前后|都[吓忍松到看绷仰挤抱叫淋瞧]|众人|谁也|各自|次第|一个[接跟]|挤得|探马|哨探|船家|同伴|同行|随行|船还都在|甲板/;
+/** 大队人马行军时，只合一个人的动作不说 */
+const LONE = /抖一抖湿衣|紧一紧腰带|长长舒了|卷起裤脚|攥紧|心里倒静|呵一呵手|这双腿/;
 /** 眼前的实况，比泛写的景先说 */
 const SIGHT_KINDS = new Set(['pace', 'land', 'tree', 'beast', 'field', 'trade', 'river', 'sky', 'town', 'neighbor', 'distance']);
 /** 眼前的厮杀：谁在打谁、哪一翼占先、战线、城头、斩获、折损 */
 const FIELD_SIGHTS = new Set(['clash', 'wings', 'push', 'walls', 'slain', 'loss']);
-const FIGHT_SCENES = new Set(['far', 'close', 'book', 'remark', 'hook']);
+const FIGHT_SCENES = new Set(['far', 'close', 'words', 'book', 'remark', 'hook']);
 /** 句子自己看得出是哪种讲法 */
-const wayOf = (t: string): Way => /探马|向导|小校|听得|客商/.test(t) ? '借口' : /？/.test(t) ? '设问' : /看官|列位|说来|说话之间/.test(t) ? '插话' : '写景';
+const wayOf = (t: string): Way => /探马|哨船|向导|小校|听得|客商/.test(t) ? '借口' : /？/.test(t) ? '设问' : /看官|列位|说来|说话之间/.test(t) ? '插话' : '写景';
 const li = (km: number): string => {
     if (km < 50) return `${cnInt(Math.max(1, Math.round(km / 5)) * 10)}里`;
     const n = Math.round(km * 2 / 100) * 100;
@@ -334,7 +348,10 @@ const CAPITAL_FORMS: readonly Form<[string, string, string]>[] = [
 export class MeleeCommentary {
     private view: MeleeView | null = null;
     private queue: Line[] = [];
+    /** 最近这一场的两家，收场的话要用 */
+    private lastSides: readonly WarSide[] = [];
     private speaking = false;
+    private readonly pace = new SpeechPace();
     private token: Line | null = null;
     private quietSince = 0;
     private holdUntil = 0;
@@ -408,12 +425,16 @@ export class MeleeCommentary {
     private at = new Map<string, number>();
     private leader: Side | null = null;
     private mourned: [number, number] = [0, 0];
+    /** 双方掌过帅、已经让人接掌的武将，见 watchFallen */
+    private relieved: [Set<string>, Set<string>] = [new Set(), new Set()];
     /** 双方已点过名的观众兵有几队 */
     private greeted: [number, number] = [0, 0];
     private settled = true;
     private trail: [number, number][] = [];
     private trailAt = 0;
     private climax = false;
+    /** 上一句念完的时刻 */
+    private heardAt = -Infinity;
     private turns = 0;
     private widest = 0;
     private turnLine: Line | null = null;
@@ -450,6 +471,7 @@ export class MeleeCommentary {
             this.watchGoal(v);
         }
         this.watchRoad(v);
+        this.watchRoadQuote(v);
         this.tick();
     }
 
@@ -491,6 +513,7 @@ export class MeleeCommentary {
             case 'join': return this.noteJoin(e);
             case 'skill': return this.noteSkill(e);
             case 'resupply': return this.noteResupply(e);
+            case 'restore': return this.noteRestore(e);
             case 'wait': case 'hunger': case 'starved': return this.noteRoad(e);
             default: return this.noteEnd(e);
         }
@@ -517,10 +540,16 @@ export class MeleeCommentary {
         // 换了场面、换了单人／随军，旧话就过时了；收场的话跨着念
         const walk: Walk = v.host ? 'host' : 'solo';
         this.queue = this.queue.filter(l => l.until > now && (l.scope === 'post' || (l.scope === scope && (!l.walk || l.walk === walk))));
+        // 败局已定，或镜头已推近最后几个兵：战况都作废，只报一句大势，留白等胜负
+        const ending = !!v.live && !v.live.over && (this.lostSide(v.live) !== null || !!v.live.closing);
+        if (ending) {
+            this.queue = this.queue.filter(l => l.scope === 'post' || l.last);
+            if (this.nextFill && !this.nextFill.last) this.nextFill = null;
+        }
         // 军情在先。轮到讲地理时才取眼下的位置，绝不把路过的地名排到几句之后。
         // 战术列阵推进时间短，只要开场兵力说完、尚未交锋，给山河奇观留出空档。
         const inMarch = !!v.live && !v.live.over && !v.live.blooded && v.live.deployLeft <= 0;
-        if (v.near.length && now - this.quietSince >= (inMarch ? 400 : 1500)
+        if (v.near.length && !ending && now - this.quietSince >= (inMarch ? 400 : 1500)
             && !this.queue.some(l => l.from <= now && l.prio >= (inMarch ? 7.5 : 5))) {
             this.watchNear(v);
         }
@@ -551,8 +580,25 @@ export class MeleeCommentary {
         const text = typeof l.text === 'string' ? l.text : l.text();
         if (!text) return null;
         const clean = text.replace(/的的/g, '的');   // 「左近的」接「的黎波里」
-        return this.ride() === 'none' ? ON_FOOT.reduce((s, [a, b]) => s.replace(a, b), clean) : clean;
+        return dressWar(this.ride() === 'none' ? ON_FOOT.reduce((s, [a, b]) => s.replace(a, b), clean) : clean, this.warSides(l));
     }
+
+    /** 这句话说的是哪几家的军队，自己跟着的在前：阵上、刚打完的按那一场，路上按本军与要去打的那家 */
+    private warSides(l: Line): readonly WarSide[] {
+        const v = this.view, s = v?.live;
+        if (s) {
+            const of = (f: Side): WarSide => ({ factionId: s.factionIds[f], names: [s.names[f], ...s.lineup[f].map(id => realName(id) ?? '')] });
+            this.lastSides = [of(s.mine), of(other(s.mine))];
+            return this.lastSides;
+        }
+        if (l.scope === 'post' && this.lastSides.length) return this.lastSides;
+        const g = v?.goal, foe = g?.army?.factionId ?? g?.city?.factionId ?? null;
+        const near = (id: string | null | undefined, name: string | null | undefined, ids: readonly string[] = []): WarSide => ({ factionId: id ?? null, names: [name ?? '', ...ids.map(x => realName(x) ?? '')] });
+        return v?.host ? [near(v.host.factionId, v.host.factionName, v.host.generals), near(foe, g?.army?.factionName ?? g?.city?.factionName, g?.army?.generals ?? g?.city?.guards)] : [];
+    }
+
+    /** 某一方出阵、进兵的声势 */
+    private cry(s: MeleeLive, f: Side): string { return this.say('cry', customOf(s.factionIds[f]).cries); }
 
     /** 眼前这一路：horse ＝ 有骑兵、战车，foot ＝ 清一色步卒，none ＝ 当地还没有马 */
     private ride(): 'horse' | 'foot' | 'none' {
@@ -573,9 +619,12 @@ export class MeleeCommentary {
         return ride !== 'horse' && (ride === 'none' ? HORSES : RIDING).test(text);
     }
 
+    /** 阵上、刚分胜负的话快念，路上、收场诗、没开打的事慢念 */
+    private toneOf(l: Line): Tone { return sceneTone(l.tone, l.scope !== 'road' && !l.slow); }
+
     private warm(l: Line | null): void {
         const text = l && this.textOf(l);
-        if (text) this.voice.prefetch(text, l.tone);
+        if (text) this.voice.prefetch(text, this.toneOf(l));
     }
 
     private utter(l: Line, text: string): void {
@@ -595,10 +644,10 @@ export class MeleeCommentary {
         if (l.way) this.recentWays = [...this.recentWays.slice(-1), l.way];
         if (l.fell !== undefined && this.live) this.mourned[l.fell] = this.live.fallen[l.fell].length;
         if (l.squad !== undefined && this.live?.viewers) this.greeted[l.squad] = this.live.viewers[l.squad].length;
-        this.voice.speak(text, l.tone, () => {
+        this.voice.speak(text, this.pace.take(this.toneOf(l)), () => {
             if (l !== this.token) return;
             this.speaking = false;
-            this.quietSince = this.now();
+            this.quietSince = this.heardAt = this.now();
             this.holdUntil = this.now() + 300;
             // 决战最紧，普通交战次之，路上松些
             this.gapMs = this.scope === 'fight'
@@ -610,6 +659,9 @@ export class MeleeCommentary {
     private say<T>(key: string, texts: readonly T[]): T {
         return texts[this.choose(key, texts)];
     }
+
+    /** 交给 BattleLines 挑词 */
+    private readonly pick: PickLine = (key, texts) => this.say(key, texts);
 
     /** 合时宜的先挑，再挑近来没用过的讲法，再避开刚用过的话头，最后挑最久没说的 */
     private choose(key: string, texts: readonly unknown[], ways?: readonly Way[], ids?: readonly number[]): number {
@@ -810,19 +862,15 @@ export class MeleeCommentary {
         if (h) {
             const was = this.hostGoneAt || this.hostId ? this.hostSeen : null;
             this.hostGoneAt = 0;
-            const x = realName(h.generals[0] ?? '');
-            if (x && h.id === this.hostId && was?.standby && !h.standby && h.troops > was.troops) {
-                this.push(this.say('rejoin', REJOIN)(x, cnTroops(h.troops)), TONE.enter, 8, 40, 'post');
-            }
             if (h.id !== this.hostId) {
-                if (was && was.factionId === h.factionId && h.generals.some(id => was.generals.includes(id))) this.carryOn(h);
+                if (was?.band && !h.band && was.factionId === h.factionId && was.generals[0] === h.generals[0]) this.enlist(h);
                 else this.joinHost(h);
             }
             this.hostSeen = h;
             return;
         }
         if (!this.hostId || !this.hostSeen || v.live) return;
-        // 经典战打输，主将可能马上带余部接着打：等几秒，真散了再说
+        // 史实战役打完，主将马上另点大军来会：等几秒，真散了再说
         this.hostGoneAt ||= this.now();
         if (this.now() - this.hostGoneAt < 4000) return;
         this.hostGoneAt = 0;
@@ -840,18 +888,21 @@ export class MeleeCommentary {
         ]) : this.say('farewellBare', [
             `${who}到此散了。时运不济，徒唤奈何。`,
             `${who}就此散去，未得一胜，令人叹惜。`,
-        ]), TONE.record, 5, 40, 'post');
+        ]), TONE.record, 5, 40, 'post', { slow: true });
     }
 
-    /** 经典战打输，主将带着余部接着打：还是这一路人，战绩接着算 */
-    private carryOn(h: MeleeArmy): void {
+    /** 史实战役打完，正式入伙，主将点起大军：还是这一路人，战绩接着算 */
+    private enlist(h: MeleeArmy): void {
         this.hostId = h.id;
         this.goalKey = '';
-        const x = realName(h.generals[0] ?? ''), men = cnTroops(h.troops);
-        if (x) this.push(this.say('carryOn', [
-            `${x}虽折了一阵，军心未散，尚有${men}人，再图进取。`,
-            `${x}收拢余部，点得${men}人，这一路征战，仍要走下去。`,
-        ]), TONE.enter, 9, 30, 'post');
+        const x = realName(h.generals[0] ?? '');
+        if (x) this.push(this.say('enlist', ENLIST)(x, fac(h.factionName), cnTroops(h.troops), this.staffOf(h)), TONE.enter, 9, 30, 'post', { slow: true });
+    }
+
+    /** 「，副将甲、乙等四员」；没有副将就空着 */
+    private staffOf(h: MeleeArmy): string {
+        const staff = h.generals.slice(1).map(id => realName(id)).filter((n): n is string => !!n);
+        return staff.length ? staff.length > 2 ? `，副将${staff[0]}、${staff[1]}等${cnInt(staff.length)}员` : `，副将${staff.join('、')}` : '';
     }
 
     private joinHost(h: MeleeArmy): void {
@@ -861,9 +912,8 @@ export class MeleeCommentary {
         this.seekKey = '';
         this.tally = { fights: 0, wins: 0, cities: 0 };
         const lead = realName(h.generals[0] ?? ''), F = fac(h.factionName), men = cnTroops(h.troops);
-        const staff = h.generals.slice(1).map(id => realName(id)).filter((n): n is string => !!n);
-        const with_ = staff.length ? staff.length > 2 ? `，副将${staff[0]}、${staff[1]}等${cnInt(staff.length)}员` : `，副将${staff.join('、')}` : '';
-        this.push(lead ? this.say('join', [
+        const with_ = this.staffOf(h);
+        this.push(lead && h.band ? this.say('band', BAND)(lead, F, men) : lead ? this.say('join', [
             `投到${lead}帐下，自此随军征战。${F}这一路人马，共计${men}人${with_}。`,
             `${lead}欣然收留，便在军中效力。点一点人马，共${men}人${with_}。`,
             `自此便随${F}的${lead}同进同退。全军${men}人${with_}。`,
@@ -976,7 +1026,7 @@ export class MeleeCommentary {
         if (!c.factionName) {
             this.push(turn ?? this.say('goalFree', [
                 `${H}拔营起行，直指${C}。此城眼下无主，先到者得。`,
-                `${C}眼下无主，${H}正要去取。`,
+                `${C}眼下无主，${H}正要去拿下。`,
             ]), TONE.plain, 6, 25, 'road');
             this.queueTale(this.aboutCity(c), 4, 90, 'road', 1200);
             return;
@@ -987,17 +1037,17 @@ export class MeleeCommentary {
         const text = turn ?? (!x ? this.say('goalCity', [
             `${H}拔营起行，直指${C}。此城今在${F}手中。`,
             `军令一下，${H}便往${C}杀去。${C}今归${F}所有。`,
-            `${H}往何处去？军令已下，去取${F}的${C}。`,
-            `这一回要取的，是${F}的${C}。${H}已然上路。`,
+            `${H}往何处去？军令已下，去攻打${F}的${C}。`,
+            `这一回要攻打的，是${F}的${C}。${H}已然上路。`,
         ]) : old ? this.say('goalTurned', [
             `${H}直指${C}。守城的${x}，原是${fac(old)}旧将，如今替${F}出力。`,
-            `此番要取的是${F}的${C}。守将${x}，本出自${fac(old)}，今已改换门庭。`,
+            `此番要攻打的是${F}的${C}。守将${x}，本出自${fac(old)}，今已改换门庭。`,
         ]) : this.say('goalGuard', [
             `${H}拔营起行，直指${C}。此城今归${F}，守将乃是${x}。`,
-            `这一回要取的是${C}，眼下正由${F}的${x}把守。`,
+            `这一回要攻打的是${C}，眼下正由${F}的${x}把守。`,
             `探马来报，${F}据着${C}，城中守将正是${x}。${H}便往此处进发。`,
-            `${H}往何处去？军令已下，去取${F}的${C}。那里守着的，正是${x}。`,
-            `中军帐里议了半晌，单取${C}。${F}在那里留了${x}把守。${H}当下起行。`,
+            `${H}往何处去？军令已下，去攻打${F}的${C}。那里守着的，正是${x}。`,
+            `中军帐里议了半晌，单攻${C}。${F}在那里留了${x}把守。${H}当下起行。`,
             `军令一下，${H}便往${C}杀去。${F}的${x}，正在城中相候。`,
         ]));
         this.push(text, TONE.plain, 6, 25, 'road', !turn && old ? { mark: `turncoat:${guard}:${c.factionId}` } : {});
@@ -1205,6 +1255,17 @@ export class MeleeCommentary {
         }, TONE.plain, 6.2, 25 + delayMs / 1000, 'road', { kind: 'aid', delayMs });
     }
 
+    /** 玩家寻到城下，替别家守城的武将据城复国。接着就要投军，跨着单人、随军念 */
+    private noteRestore(e: Extract<MeleeEvent, { k: 'restore' }>): void {
+        const x = realName(e.lead), F = fac(e.own), foe = e.foe ? fac(e.foe) : '别家', C = e.city;
+        if (!x) return;
+        this.push(this.say('restore', [
+            `${C}城头换了旗号！${x}据城举兵，${F}旧部，就此复国！`,
+            `${x}替${foe}守城，原非本愿。今日便据${C}而起，重树${F}旗号！`,
+            `${foe}占下的${C}，今日变了天！${x}登城举义，${F}旗号，重上城头！`,
+        ]), TONE.enter, 9, 25, 'post', { slow: true });
+    }
+
     private noteRoad(e: Extract<MeleeEvent, { k: 'wait' | 'hunger' | 'starved' }>): void {
         if (e.k === 'wait') {
             const x = (e.lead && realName(e.lead)) || e.name;
@@ -1222,7 +1283,7 @@ export class MeleeCommentary {
         else this.push(this.say('starved', [
             `可叹${who}，粮尽援绝，未见敌面，人马便已散尽在路上。`,
             `粮草断绝，${who}一路散落，竟不成军了。`,
-        ]), TONE.record, 9, 25, 'post');
+        ]), TONE.record, 9, 25, 'post', { slow: true });
     }
 
     // ── 开战 ──
@@ -1233,45 +1294,13 @@ export class MeleeCommentary {
         this.startNoteAt = this.now();
         const own = fac(e.own), lead = e.lead && realName(e.lead);
         if (e.k === 'siege') {
-            const g = e.guard && realName(e.guard), C = e.city, under = e.pass ? `${C}关前` : `${C}城下`;
-            const H = lead ? `${lead}大军` : `${troopsOf(e.own)}`;
-            const meet = g ? `守将${g}登城拒敌！` : '城头擂鼓，守军上城！';
-            this.push(e.ju === 'advantage' ? this.say('siegeAdv', [
-                `${H}兵临${under}，人马多于守军，就此攻城。${meet}`,
-                `${H}到了${under}，兵力占优，不慌不忙摆开阵势。${meet}`,
-                `${under}，${H}旗号连成一片，守军一眼便知来者人多。${meet}`,
-                `${C}守得住么？${H}人马远多于城中，已到${under}。${meet}`,
-            ]) : e.ju === 'balance' ? this.say('siegeEven', [
-                `${H}兵临${under}，两边人马相当。${meet}`,
-                `${H}杀到${under}，这一场旗鼓相当，胜负难料。${meet}`,
-                `说话间，${H}已到${under}。攻的守的，兵力正是半斤八两。${meet}`,
-                `${C}已在眼前！${H}扎住阵脚，两边人数相差无几。${meet}`,
-            ]) : this.say('siegeLow', [
-                `好大的胆量！${H}人马远不及守军，竟也杀到${under}！${meet}`,
-                `${H}以寡击众，偏要来碰这${C}！${meet}`,
-                `看官请看，${H}这点人马，竟真敢来叩${C}！${meet}`,
-                `旁人都道使不得，${H}偏偏来了！人少城坚，仍列阵${under}！${meet}`,
-            ]), TONE.enter, 10, 12, 'fight');
+            const g = e.guard && realName(e.guard);
+            this.push(siegeStartLine(e.ju, e.pass, lead ? `${lead}大军` : troopsOf(e.own), e.city, g ? `守将${g}` : null, this.pick), TONE.enter, 10, 12, 'fight');
             return;
         }
         const x = e.foeLead && realName(e.foeLead), foe = fac(e.foe);
         const A = lead ? `${own}的${lead}` : own, B = x ? `${foe}的${x}` : foe;
-        this.push(e.ju === 'advantage' ? this.say('fieldAdv', [
-            `两军在野外相遇。${A}人多势众，迎面正是${B}。`,
-            `${A}撞见${B}，仗着兵多，径直压了上去。`,
-            `前头来的是谁？却是${B}。${A}兵多，当下便列开阵势。`,
-            `说话间，${A}已与${B}照了面，人多的一方，自是从容。`,
-        ]) : e.ju === 'balance' ? this.say('fieldEven', [
-            `狭路相逢！${A}对上${B}，两边人马相当，谁也不肯相让！`,
-            `${A}与${B}在野外撞个正着，旗鼓相当，就此开战！`,
-            `前头来的是谁？却是${B}！${A}扎住阵脚，两边人马不相上下！`,
-            `不是冤家不聚头，${A}偏在此处遇上${B}，兵力恰恰相当！`,
-        ]) : this.say('fieldLow', [
-            `敌众我寡！${A}迎头撞上${B}的大队人马，却偏不肯退让一步！`,
-            `好险！${B}兵马多出许多，${A}竟也敢列阵相迎！`,
-            `前头黑压压一片，却是${B}的大军！${A}人少，偏偏不退！`,
-            `换了旁人，早已掉头。${A}望见${B}人多势众，反倒擂起鼓来！`,
-        ]), TONE.enter, 10, 12, 'fight');
+        this.push(fieldStartLine(e.ju, A, B, this.pick), TONE.enter, 10, 12, 'fight');
     }
 
     private noteJoin(e: Extract<MeleeEvent, { k: 'join' }>): void {
@@ -1332,17 +1361,25 @@ export class MeleeCommentary {
         return forms ? this.say(`end${where}${key}`, forms)(own, foe, course.men) : null;
     }
 
+    /** 新主坐堂升衙，只有东亚的官署才说得通 */
+    private citySongs(): readonly string[] {
+        const folk = folkOf(this.lastSides[0]?.factionId);
+        return folk === 'huaxia' || folk === 'korea' || folk === 'vietnam' ? VERSES_CITY : VERSES_CITY.filter(v => !/衙|坐大堂/.test(v));
+    }
+
     private noteEnd(e: Extract<MeleeEvent, { k: 'taken' | 'yield' | 'fieldEnd' | 'draw' | 'siegeFail' }>): void {
         this.settled = true;
         this.queue = this.queue.filter(l => l.scope === 'post');
-        const own = fac(e.own), push = (text: string, tone: Tone = TONE.win, prio = 10) => this.push(text, tone, prio, 30, 'post');
+        const own = fac(e.own), push = (text: string, tone: Tone = TONE.win, prio = 10) => this.push(text, tone, prio, 30, 'post', { slow: e.k === 'yield' });
         this.fought = true;
         if (e.k !== 'yield') this.tally.fights++;
         const win = e.k === 'taken' || e.k === 'fieldEnd' && e.win, course = e.k === 'yield' || e.k === 'draw' ? null : this.courseOf(win, e.ju);
+        /** 赢了念哪一组：人少取胜、旗鼓相当、人多却赢得吃力、人多稳胜 */
+        const ju = 'ju' in e ? e.ju : null, won: Outcome = ju === 'disadvantage' ? 'winLow' : ju === 'balance' ? 'winEven' : course?.how ? 'winHard' : 'winAdv';
         const verse = (how: Outcome, city = false): void => {
             if (this.rnd() > 0.6) return;
-            const got = this.spare('verse', city && this.rnd() < 0.5 ? VERSES_CITY : VERSES[how], '插话', TONE.record);
-            if (got) this.push(got.text, got.tone, 8.5, 16, 'post', { mark: got.mark, way: got.way });
+            const got = this.spare('verse', city && this.rnd() < 0.5 ? this.citySongs() : VERSES[how], '插话', TONE.record);
+            if (got) this.push(got.text, got.tone, 8.5, 16, 'post', { mark: got.mark, way: got.way, slow: true });
         };
         this.deed = null;
         if (e.k === 'draw') {
@@ -1354,76 +1391,30 @@ export class MeleeCommentary {
             return;
         }
         if (e.k === 'siegeFail') {
-            const g = e.guard && realName(e.guard), by = g ? `守将${g}` : '守军', C = e.city;
+            const g = e.guard && realName(e.guard), C = e.city;
             verse(e.ju === 'advantage' ? 'loseAdv' : 'lose');
             const real = this.ending('siege', false, e.ju, course, own, C);
             if (real) return push(real, TONE.endgame);
-            if (e.ju === 'advantage') push(this.say('failAdv', [
-                `了不得！${C}${by}以少敌多，竟把${own}大队人马挡在城外！`,
-                `谁能料到！${own}兵多将广，偏偏在${C}城下折了锐气！`,
-                `满营上下，谁不当${C}已是囊中之物？偏是${by}以少胜多，叫${own}碰了个硬钉子！`,
-            ]));
-            else if (e.ju === 'balance') push(this.say('failEven', [
-                `一番苦战，${C}终究没有攻下。${own}这一路，就此败下阵来。`,
-                `${C}${by}守得牢固，${own}久攻不下，只得认输。`,
-                `鼓声渐歇，${C}城头旗号未换。${own}苦战一场，终究差了一筹。`,
-            ]), TONE.endgame);
-            else push(this.say('failLow', [
-                `${own}人马本就单薄，${C}没能攻下，败下阵来。`,
-                `强弱悬殊，${own}攻${C}不克。`,
-                `${C}守军人多，${own}攻不进去，这一阵输了。`,
-            ]), TONE.plain);
+            push(siegeFailLine(e.ju, troopsOf(e.own), C, g ? `守将${g}` : null, this.pick), e.ju === 'advantage' ? TONE.win : e.ju === 'balance' ? TONE.endgame : TONE.plain);
             return;
         }
         if (e.k === 'fieldEnd') {
             const foe = e.foe ? fac(e.foe) : '敌军', x = e.foeLead && realName(e.foeLead), B = x && e.foe ? `${foe}的${x}` : foe;
-            if (!e.win || course?.how !== 'easy') verse(e.win ? e.ju === 'disadvantage' ? 'winLow' : e.ju === 'balance' || course?.how ? 'winEven' : 'winAdv' : e.ju === 'advantage' ? 'loseAdv' : 'lose');
+            if (!e.win || course?.how !== 'easy') verse(e.win ? won : e.ju === 'advantage' ? 'loseAdv' : 'lose');
             const real = this.ending('field', e.win, e.ju, course, own, B);
             if (e.win) {
                 this.tally.wins++;
                 this.deed = { text: `胜了${B}`, at: this.now() };
-                if (real) push(real, course!.how === 'easy' || e.ju === 'advantage' ? TONE.endgame : TONE.win);
-                else if (e.ju === 'disadvantage') push(this.say('winLow', [
-                    `奇哉！${own}以少胜多，竟把${B}打得大败！此战足可夸耀三军！`,
-                    `真个是绝处逢生！${own}人马虽少，硬是胜了${B}！`,
-                    `看官，人少的竟赢了！${own}这一阵，把${B}杀得大败，好不痛快！`,
-                    `谁说寡不敌众？${own}偏偏以少胜多，大破${B}！`,
-                ]));
-                else if (e.ju === 'balance') push(this.say('winEven', [
-                    `一场恶战，${own}终究胜过一筹，${B}败下阵来！`,
-                    `棋逢对手，到底还是${own}赢了，${B}就此败阵！`,
-                    `杀了这许久，终是${own}略胜一筹，${B}败阵！`,
-                    `两边人马相当，胜负只在毫厘。赢的是${own}，败的是${B}！`,
-                ]));
-                else push(this.say('winAdv', [
-                    `${own}兵力占优，赢下此阵，${B}败下阵来。`,
-                    ...course ? [`${own}稳扎稳打，胜了${B}。`, `这一阵不出所料，${own}胜，${B}败。`] : [`${own}胜了这一阵，${B}败。`],
-                    `${own}人多，${B}抵敌不住，胜负就此分明。`,
-                ]), TONE.endgame);
-            } else if (real) push(real, TONE.endgame);
-            else if (e.ju === 'advantage') push(this.say('loseAdv', [
-                `谁能料到！${own}人马占优，反倒败在${B}手里！`,
-                `怪事！${B}以少胜多，把${own}大队人马杀得大败！`,
-                `人多的反倒输了！${B}这一阵以少胜多，${own}上下，面面相觑！`,
-            ]));
-            else if (e.ju === 'balance') push(this.say('loseEven', [
-                `苦战一场，${own}终究差了一筹，败下阵来。`,
-                `${B}胜了这一阵，${own}力尽而败。`,
-                `杀了这许久，终是${B}略胜一筹，${own}败阵。`,
-            ]), TONE.endgame);
-            else push(this.say('loseLow', [
-                `${own}人马本就不多，敌不过${B}，败下阵来。`,
-                `强弱悬殊，${own}输了这一阵。`,
-                `${B}人多，${own}抵敌不住，这一阵输了。`,
-            ]), TONE.plain);
+                push(real ?? fieldWinLine(e.ju, troopsOf(e.own), B, this.pick, !!course), (real && course!.how === 'easy') || e.ju === 'advantage' ? TONE.endgame : TONE.win);
+            } else push(real ?? fieldLoseLine(e.ju, troopsOf(e.own), B, this.pick), real || e.ju === 'balance' ? TONE.endgame : e.ju === 'advantage' ? TONE.win : TONE.plain);
             return;
         }
         // 得了一座城
         const C = e.city, foe = e.foe ? fac(e.foe) : null, seat = e.foe && this.capitalOf.get(C) === e.foe;
         this.capitalOf.delete(C);
         this.tally.cities++;
-        this.deed = { text: e.k === 'yield' ? `兵不血刃得了${C}` : `取了${C}`, at: this.now() };
-        if (e.k !== 'yield' && course?.how !== 'easy') verse(e.ju === 'disadvantage' ? 'winLow' : e.ju === 'balance' || course?.how ? 'winEven' : 'winAdv', true);
+        this.deed = { text: e.k === 'yield' ? `兵不血刃得了${C}` : `拿下了${C}`, at: this.now() };
+        if (e.k !== 'yield' && course?.how !== 'easy') verse(won, true);
         if (e.k === 'yield') push(this.say('yield', [
             `${C}守军无心再战，开门相迎。${own}兵不血刃，又得一城。`,
             `不费一兵一卒，${C}便已归了${own}。`,
@@ -1432,21 +1423,7 @@ export class MeleeCommentary {
         else {
             this.tally.wins++;
             const g = e.guard && realName(e.guard), real = this.ending('siege', true, e.ju, course, own, C);
-            if (real) push(real, course!.how === 'easy' || e.ju === 'advantage' ? TONE.endgame : TONE.win);
-            else if (e.ju === 'disadvantage') push(this.say('takeLow', [
-                `奇哉！${own}以少胜多，竟把${C}拿了下来！${g ? `守将${g}只怕也料想不到！` : '满城上下，无不骇然！'}`,
-                `好一场硬仗！${own}人马不及守军，偏偏攻破了${C}！`,
-                `谁说人少便攻不得城？${own}以少胜多，${C}已然易主！`,
-            ]));
-            else if (e.ju === 'balance') push(this.say('takeEven', [
-                `一场恶战，${C}终归${own}所有！`,
-                `城头换了旗号！${own}苦战一场，拿下${C}！`,
-                `城上城下杀了这许久，${C}到底叫${own}夺了去！`,
-            ]));
-            else push(this.say('takeAdv', [
-                `${C}已下，${own}旌旗入城。`,
-                ...course ? [`${own}兵多，稳稳取下${C}。`, `这一城不出所料，${C}归了${own}。`] : [`${own}攻下${C}，城头换了旗号。`],
-            ]), TONE.endgame);
+            push(real ?? cityTakenLine(e.ju, troopsOf(e.own), C, g ? `守将${g}` : null, this.pick), (real && course!.how === 'easy') || e.ju === 'advantage' ? TONE.endgame : TONE.win);
         }
         if (foe && seat) push(this.say('seat', [
             `${C}原是${foe}根本之地，此城一失，${foe}便难再兴兵出征了。`,
@@ -1478,6 +1455,7 @@ export class MeleeCommentary {
             this.at.clear();
             this.leader = null;
             this.mourned = [0, 0];
+            this.relieved = [new Set(), new Set()];
             this.greeted = [0, 0];
             this.settled = false;
             this.trail = [];
@@ -1517,6 +1495,7 @@ export class MeleeCommentary {
         this.watchClimax(s);
         for (const f of [0, 1] as const) {
             if (s.lead[f] !== p.lead[f]) {
+                if (p.lead[f]) this.relieved[f].add(p.lead[f]!);
                 this.genStreak[f] = 0;
                 this.genStreak[other(f)]++;
                 this.guardMax[f] = 0;
@@ -1535,7 +1514,27 @@ export class MeleeCommentary {
             this.watchReport(p, s);
             this.watchSight(s);
         }
+        this.watchQuotes(s);
         this.watchLast(s);
+    }
+
+    /** 引经据典要占一个固定的空档：只当闲话，阵上军情一密便永远轮不上。交手片刻先引名将的话，隔一阵再引一句兵书；决战、残局不引 */
+    private watchQuotes(s: MeleeLive): void {
+        if (!s.blooded || this.climax || s.closing || this.lostSide(s) !== null || Math.min(...s.troops) < 3000 || this.recentWays.at(-1) === '插话') return;
+        if (this.once('quoteFrom')) this.at.set('quote', this.now());
+        const due = (key: string, ms: number): boolean => !this.done.has(key) && this.cooled('quote', ms);
+        const talk = due('quoteWords', 8000) && this.once('quoteWords') ? this.fightWords(s)
+            : due('quoteBook', this.done.has('words') ? 32_000 : 16_000) && this.once('quoteBook') ? this.fightBook(s) : null;
+        if (!talk) return;
+        const left = Math.min(...s.troops);
+        this.push(() => this.live?.key === s.key && !this.climax && Math.min(...this.live.troops) > left * 0.5 ? String(talk.text) : null, talk.tone, 6.9, 22, 'fight', { mark: talk.mark, way: talk.way, kind: 'quote' });
+    }
+
+    /** 随军上路走稳了，三四分钟里引一句：先是主将自己说过的话，再是自家的兵书史诗 */
+    private watchRoadQuote(v: MeleeView): void {
+        if (!v.host || v.live || v.fighting || !v.march || this.now() - this.hostSince < 25_000 || this.now() - this.goalAt < 15_000 || !this.cooled('book', 200_000)) return;
+        if (this.recentWays.includes('插话') || this.queue.some(l => l.scope === 'road' && l.prio >= 5)) return;
+        this.queueTale(this.roadBook(v, v.host), 5.2, 20, 'road');
     }
 
     private openField(s: MeleeLive): void {
@@ -1607,6 +1606,7 @@ export class MeleeCommentary {
             `${own}营中鼓响，再添一支生力军！`,
             `${own}后队开到，接着杀上前来！`,
             `旗影闪动，${own}又调来一路兵马！`,
+            `${this.cry(s, f)}，${own}又有一路人马杀上前来！`,
         ]) : last ? this.say('last', [
             `${own}最后一员大将${g}亲自上阵，全军底牌，尽在于此！`,
             `${own}已无后手，${g}披挂出阵，要与${foe}决个高下！`,
@@ -1635,6 +1635,7 @@ export class MeleeCommentary {
             `尘头起处，${own}的${g}已到阵前！`,
             `来将是谁？正是${own}的${g}！`,
             `阵门开处，闪出一员大将，却是${own}的${g}！`,
+            `${this.cry(s, f)}，${own}的${g}率部杀到！`,
         ]);
         const id = s.lineup[f][n - 1] ?? '';
         if (id) this.genEnteredGap.set(id, s.troops[f] - s.troops[other(f)]);
@@ -1656,7 +1657,13 @@ export class MeleeCommentary {
             const x = live.fallen[f].slice(told).map(id => realName(id)).filter(Boolean).join('、');
             if (!x) return null;
             const lead = live.lead[f], y = lead && !live.fallen[f].includes(lead) ? realName(lead) : null;
-            return (y ? [
+            const taken = live.fallen[f].slice(told).some(id => this.relieved[f].has(id));   // 败的是掌帅的，才说换人接掌
+            return (y && !taken ? [
+                `${own}的${x}败下阵来，中军仍由${y}掌旗！`,
+                `${x}力战不敌！${own}还有${y}坐镇，帅旗未倒！`,
+                `可惜！${own}的${x}败阵，余部并归${y}调遣！`,
+                `${own}的${x}苦战不支，全军仍听${y}号令！`,
+            ] : y ? [
                 `${own}的${x}败下阵来，${y}接掌帅旗！`,
                 `${x}力战不敌！${own}改由${y}统军！`,
                 `可惜！${own}的${x}败阵，中军转听${y}号令！`,
@@ -1677,12 +1684,8 @@ export class MeleeCommentary {
         this.castSnap[f] = { skill: name, at: this.now(), gap: s.troops[f] - s.troops[other(f)] };
         if (!this.cooled('cast', 14_000)) return;
         this.at.set('cast', this.now());
-        const who = g ?? this.side(s, f), effect = !s.sea && six ? this.say(`six${six}`, SIX_EFFECT[six]) : null;
-        this.push(effect ? this.say('cast', [
-            `${who}使出${name}，${effect}！`,
-            `好个${name}！${who}此计一出，${effect}！`,
-            `${who}令旗一展，正是${name}，${effect}！`,
-        ]) : this.say('castPlain', [
+        const who = g ?? this.side(s, f);
+        this.push(!s.sea && six ? sixLine(six, f === 0 ? 'attacker' : 'defender', who, name, this.pick) : this.say('castPlain', [
             `${who}用出一计，唤作${name}！`,
             `只见${who}令旗一摆，使的正是${name}！`,
         ]), TONE.tense, 6.5, 6, 'fight');
@@ -1887,7 +1890,7 @@ export class MeleeCommentary {
                 if (both) this.at.set('regroup0', this.now()), this.at.set('regroup1', this.now());
                 const now = r.regroup[f];
                 shout(both ? 'regroup' : `regroup${f}`, both ? this.liveOf('regroupBoth', REGROUP_BOTH, TONE.plain, a, b)
-                    : now === 'forming' ? this.liveOf('regroup', REGROUPS, TONE.plain, own, foe) : this.liveOf('advance', ADVANCES, TONE.enter, own, foe), 5.8, 5, n => n.regroup[f] === now);
+                    : now === 'forming' ? this.liveOf('regroup', REGROUPS, TONE.plain, own, foe) : this.liveOf('advance', [...ADVANCES, (a: string, b: string) => `${this.cry(s, f)}，${a}又朝${b}压了上去！`], TONE.enter, own, foe), 5.8, 5, n => n.regroup[f] === now);
             }
             const id = s.lead[f], g = id && !s.fallen[f].includes(id) ? realName(id) : null;
             if (g && r.guard[f] > 0 && r.guard[f] < 600 && r.guard[f] < this.guardMax[f] * 0.3 && this.once(`guard${f}${id}`)) {
@@ -1935,10 +1938,18 @@ export class MeleeCommentary {
 
     /** 眼看只剩最后几百人 */
     private watchLast(s: MeleeLive): void {
-        const f: Side = s.troops[0] < s.troops[1] ? 0 : 1;
-        if (!s.blooded || s.troops[f] <= 0 || s.troops[f] >= 800 || s.initial[f] < 3000 || !this.once('last')) return;
+        const f = s.blooded ? this.lostSide(s) : null;
+        if (f === null || this.queue.some(l => l.last)) return;
+        // 拖得久了才再报一句
+        if (!this.once('last') && (this.speaking || this.now() - this.heardAt < LAST_CALL_MS)) return;
         const form = this.say('last', LAST_MEN), own = this.side(s, f), foe = this.side(s, other(f));
-        this.push(() => this.live && !this.live.over && this.live.troops[f] > 0 ? form(own, cnTroops(this.live.troops[f]), foe) : null, TONE.brink, 8.2, 5, 'fight', { kind: 'event' });
+        this.push(() => this.live && this.lostSide(this.live) === f ? form(own, cnTroops(this.live.troops[f]), foe) : null, TONE.brink, 8.2, 9, 'fight', { kind: 'event', last: true });
+    }
+
+    /** 败局已定的是哪一方 */
+    private lostSide(s: MeleeLive): Side | null {
+        const f = losingSide(s.troops, Math.min(...s.initial));
+        return s.over ? null : f;
     }
 
     private watchFleet(p: MeleeLive, s: MeleeLive): void {
@@ -1960,7 +1971,7 @@ export class MeleeCommentary {
         for (const f of [0, 1] as const) {
             if (w.flagDown[f] && !was.flagDown[f] && this.once(`flag${f}`)) this.push(this.say('flag', [
                 `${this.side(s, f)}旗舰已失，全军为之一震！`,
-                `不好！${this.side(s, f)}的旗舰没了，船队顿时失了号令！`,
+                `哨船来报，${this.side(s, f)}的旗舰没了，船队顿时失了号令！`,
             ]), TONE.breach, 9, 10, 'fight');
         }
         if (w.broken != null && was.broken == null && this.once('broken')) {
@@ -1997,7 +2008,8 @@ export class MeleeCommentary {
         if (s.sea) {
             const got = s.weather ? this.once(`sky${s.weather}`) ? this.fleetSky(s) : null
                 : p.weather && this.once('skyClear') ? this.spare('fleetClear', FLEET_CLEAR, '写景', TONE.story) : null;
-            if (got) this.push(got.text, got.tone, 6, 12, 'fight', { mark: got.mark, way: got.way });
+            // 开战头一阵要紧的话多，天气等得起；轮到它时天已变了就不念
+            if (got) this.push(() => this.live?.weather !== s.weather ? null : typeof got.text === 'string' ? got.text : got.text(), got.tone, 6, 40, 'fight', { mark: got.mark, way: got.way });
             return;
         }
         if (!s.weather || !this.once(`sky${s.weather}`)) return;
@@ -2030,16 +2042,21 @@ export class MeleeCommentary {
                 - Number(SIGHT_KINDS.has(kind)) * 2 + (this.recentKinds.lastIndexOf(kind) + 1) + (way ? (this.recentWays.lastIndexOf(way) + 1) * (this.recentWays.every(w => w === way) ? 5 : 1) : 0);
             kinds.sort((x, y) => rank(x) - rank(y));
         }
-        for (const [kind, make] of kinds) {
+        // 路上刚连着两句同一种讲法，这一句先找别的；没有别的再用它。过河、出林这些当场的事都是写景，上一句写过景，闲话就先让开
+        let held: { kind: string; got: Talk } | null = null;
+        const run = !v.live && this.recentWays.length === 2 && this.recentWays[0] === this.recentWays[1] ? this.recentWays[0]
+            : !v.live && this.recentWays[this.recentWays.length - 1] === '写景' ? '写景' : null;
+        for (const [kind, make] of [...kinds, ['', () => held?.got ?? null] as Kind]) {
             const got = make();
             if (!got) continue;
-            this.lastKind = kind;
-            this.lastWasLore = LORE_KINDS.has(kind);
+            if (run && kind && got.way === run) { held ??= { kind, got }; continue; }
+            this.lastKind = kind || held!.kind;
+            this.lastWasLore = LORE_KINDS.has(this.lastKind);
             this.loreRun = this.lastWasLore ? this.loreRun + 1 : 0;
             this.sinceLore = this.lastWasLore ? 0 : this.sinceLore + 1;
-            this.recentKinds = [...this.recentKinds.slice(-3), kind];
+            this.recentKinds = [...this.recentKinds.slice(-3), this.lastKind];
             const now = this.now();
-            return { ...got, kind, prio: 0, scope, from: now, until: now + 5000 };
+            return { ...got, kind: this.lastKind, prio: 0, scope, from: now, until: now + 5000 };
         }
         // 该讲的都讲过了：长路漫漫，说说沿途四野的地方
         if (scope === 'road' && v.host) for (const c of v.around) {
@@ -2088,7 +2105,6 @@ export class MeleeCommentary {
                 ['distance', () => this.aboutDistance(v), '设问'],
                 ['soloAside', () => this.soloAside(v), '插话'],
                 ['soloHook', () => this.soloHook(v), '扣子'],
-                ['soloTurn', () => this.soloTurn(v), '两头'],
                 ...this.scenerySights(v),
             ]);
         }
@@ -2139,10 +2155,13 @@ export class MeleeCommentary {
 
     private walker(v: MeleeView): string { return v.host ? this.hostName(v.host) : '这一骑'; }
 
-    /** 挑出眼下说得的句子：一人一骑不说成队伍，海上不说车马 */
+    /** 挑出眼下说得的句子：一人一骑不说成队伍，大队人马不说成一个人，海上不说车马 */
     private sight(key: string, texts: readonly string[], v: MeleeView, place = ''): Talk | null {
-        const fit = texts.filter(t => !(!v.host && (MANY.test(t) || ARMY_WORDS.test(t))) && !(v.march!.sea && LAND_WORDS.test(t)));
-        return fit.length ? this.spare(key, fit, null, TONE.story, this.walker(v), place) : null;
+        const fit = texts.filter(t => !(v.host ? LONE.test(t) : MANY.test(t) || ARMY_WORDS.test(t)) && !(v.march!.sea && LAND_WORDS.test(t)));
+        const got = fit.length ? this.spare(key, fit, null, TONE.story, this.walker(v), place) : null;
+        // 单人赶路：「这一骑的坐骑」「这一骑脚下」不成话
+        if (got && !v.host && typeof got.text === 'string') got.text = got.text.replace(/这一骑的?(坐骑|脚下|脚步)/g, '$1').replace(/这一骑的快马/g, '这匹快马').replace(/这一骑的脚印/g, '一行脚印');
+        return got;
     }
 
     private landSight(v: MeleeView): Talk | null {
@@ -2317,24 +2336,11 @@ export class MeleeCommentary {
 
     /** 单人路上的说书腔：不添事实，只把眼前山水换一种讲法 */
     private soloAside(v: MeleeView): Talk | null {
-        if (!v.seek || !v.march || !this.cooled('soloAside', 30_000)) return null;
-        const got = this.tell('soloAside', SOLO_ASIDES);
-        if (got) this.at.set('soloAside', this.now());
-        return got ? { ...got, tone: TONE.story } : null;
+        return v.seek && v.march ? this.spare('soloAside', SOLO_ASIDES, '插话') : null;
     }
 
     private soloHook(v: MeleeView): Talk | null {
-        if (!v.seek || !v.march || !this.cooled('soloHook', 30_000)) return null;
-        const got = this.tell('soloHook', SOLO_HOOKS);
-        if (got) this.at.set('soloHook', this.now());
-        return got ? { ...got, tone: TONE.tease } : null;
-    }
-
-    private soloTurn(v: MeleeView): Talk | null {
-        if (!v.seek || !v.march || !this.cooled('soloTurn', 30_000)) return null;
-        const got = this.tell('soloTurn', SOLO_TURNS);
-        if (got) this.at.set('soloTurn', this.now());
-        return got ? { ...got, tone: TONE.story } : null;
+        return v.seek && v.march ? this.spare('soloHook', SOLO_HOOKS, '扣子', TONE.tease) : null;
     }
 
     /** 话分两头，说说对面 */
@@ -2380,8 +2386,14 @@ export class MeleeCommentary {
     private roadBook(v: MeleeView, h: MeleeArmy): Talk | null {
         if (!v.march || !this.cooled('book', 150_000)) return null;
         const c = v.goal?.city, H = this.hostName(h);
+        // 随着谁走，先想起谁说过的话
+        const own = realName(h.generals[0] ?? '') && this.spare('words', GENERAL_WORDS[h.generals[0]]?.any ?? [], '插话', TONE.record);
+        if (own) {
+            this.at.set('book', this.now());
+            return own;
+        }
         const siege = !!c?.factionId && c.factionId !== h.factionId;
-        const got = siege && this.rnd() < 0.4 && this.spare('siegeBook', ROAD_BOOKS_SIEGE, '插话', TONE.record, c.name) || this.spare('roadBook', ROAD_BOOKS, '插话', TONE.record, H);
+        const got = siege && this.rnd() < 0.4 && this.spare('siegeBook', warBooksOf(h.factionId, 'siege'), '插话', TONE.record, c.name) || this.spare('roadBook', warBooksOf(h.factionId, 'road'), '插话', TONE.record, H);
         if (got) this.at.set('book', this.now());
         return got;
     }
@@ -2425,10 +2437,12 @@ export class MeleeCommentary {
     }
 
     private fieldTalk(s: MeleeLive): Kind[] {
-        if (s.over || s.deployLeft > 0) return [];
+        if (s.over || s.deployLeft > 0 || s.closing || this.lostSide(s) !== null) return [];   // 败局已定的那句见 watchLast
+        // 决战到了最后几百人，说完一句就静下来等结果；僵住了再接着说
+        if (this.climax && Math.min(...s.troops) < 400 && this.now() - this.heardAt < 6000) return [];
         if (this.climax) return [['climax', () => (this.rnd() < 0.45 ? this.aboutClash(s) ?? this.aboutLoss(s) : null) ?? this.climaxLine(s)]];
         const status: Kind = ['status', () => this.aboutStatus(s)];
-        // 只剩最后几百人：不讲古、不远看，谁还在打谁、还剩多少，照实报到收场
+        // 两家都只剩几百人、还分不出：不讲古、不远看，谁还在打谁、还剩多少，照实报
         if (Math.min(...s.troops) < 800) return [['clash', () => this.aboutClash(s)], ['guard', () => this.aboutGuard(s)], ['loss', () => this.aboutLoss(s)], status];
         const m = s.mine, e = other(m);
         const onField = (f: Side) => [s.lead[f], ...s.lineup[f].slice(0, s.out[f])].filter((id): id is string => !!id && !s.fallen[f].includes(id));
@@ -2452,13 +2466,14 @@ export class MeleeCommentary {
             ['sky', () => this.aboutSky(s)],
             ['far', () => this.farSight(s), '写景'],
             ['close', () => this.closeUp(s), '写景'],
+            ['words', () => this.fightWords(s), '插话'],
             ['book', () => this.fightBook(s), '插话'],
             ['remark', () => this.fightRemark(s), '插话'],
             ['hook', () => this.fightHook(s), '扣子'],
         ]);
         // 数得出来的实况在先，远看近看、兵书评话三句里插一句
         const sceneFirst = !FIGHT_SCENES.has(this.lastKind) && this.rnd() < 0.3;
-        const rank = ([kind, , way]: Kind): number => Number(FIGHT_SCENES.has(kind) !== sceneFirst) * 6 + Number(kind === this.lastKind) * 4 - Number(kind === 'clash') * 3
+        const rank = ([kind, , way]: Kind): number => Number(FIGHT_SCENES.has(kind) !== sceneFirst) * 6 + Number(kind === this.lastKind) * 4 - Number(kind === 'clash') * 3 - Number(kind === 'words') * 3
             + this.recentKinds.lastIndexOf(kind) + 1 + (way ? this.recentWays.lastIndexOf(way) + 1 : 0);
         liveKinds.sort((x, y) => rank(x) - rank(y));
         // 快分胜负了，只报战况，不讲古
@@ -2635,22 +2650,39 @@ export class MeleeCommentary {
         return null;
     }
 
-    /** 一场只引一句兵书，引的要合眼下的局势 */
+    /** 正领兵的名将自己说过的话，一场只引一句，先引跟着的这一方；路上刚念过的，阵上不再念 */
+    private fightWords(s: MeleeLive): Talk | null {
+        if (!s.blooded || this.done.has('words')) return null;
+        for (const f of [s.mine, other(s.mine)]) {
+            const id = s.lead[f], w = id && realName(id) && !s.fallen[f].includes(id) ? GENERAL_WORDS[id] : null;
+            if (!w) continue;
+            const few = s.troops[f] < s.troops[other(f)] * 0.6;
+            const got = few && this.spare('words', w.behind ?? [], '插话', TONE.record) || this.spare('words', [...w.any ?? [], ...w.field ?? []], '插话', TONE.record);
+            if (!got) continue;
+            this.done.add('words');
+            return got;
+        }
+        return null;
+    }
+
+    /** 一场只引一句兵书史诗，引的要合眼下的局势，也要是那一方自家的 */
     private fightBook(s: MeleeLive): Talk | null {
         if (!s.blooded || this.done.has('book')) return null;
         const left = [s.troops[0] / Math.max(1, s.initial[0]), s.troops[1] / Math.max(1, s.initial[1])];
         const less: Side = s.troops[0] < s.troops[1] ? 0 : 1, r = s.troops[less] / Math.max(1, s.troops[other(less)]);
         const cast = ([0, 1] as const).find(f => this.castSnap[f] && this.now() - this.castSnap[f]!.at < 25_000);
         const who = cast === undefined ? null : realName(s.lead[cast] ?? '');
-        const pool: [keyof typeof FIGHT_BOOKS, string][] = [];
-        if (Math.min(...left) > 0.75) pool.push(['early', '']);
-        if (Math.max(...left) < 0.45) pool.push(['late', '']);
-        if (r < 0.6) pool.push(['behind', this.side(s, less)]);
-        if (s.city && !s.gate && left[0] < 0.85) pool.push(['wall', s.city.name]);
-        if (who) pool.push(['trick', who]);
-        if (s.weather && !s.sea) pool.push(['sky', '']);
-        for (const [when, name] of this.mix(pool)) {
-            const got = this.spare('fightBook', FIGHT_BOOKS[when], '插话', TONE.record, name);
+        const pool: [keyof WarBooks, string, Side][] = [];
+        // 陆上的开战话说的是脚下的地，水上另有一套
+        if (s.sea) pool.push(['sea', '', s.mine], ['sea', '', other(s.mine)]);
+        else if (Math.min(...left) > 0.75) pool.push(['early', '', s.mine]);
+        if (Math.max(...left) < 0.45) pool.push(['late', '', s.mine]);
+        if (r < 0.6) pool.push(['behind', this.side(s, less), less]);
+        if (s.city && !s.gate && left[0] < 0.85) pool.push(['wall', s.city.name, 0]);
+        if (who) pool.push(['trick', who, cast!]);
+        if (s.weather && !s.sea) pool.push(['sky', '', s.mine]);
+        for (const [when, name, f] of this.mix(pool)) {
+            const got = this.spare('fightBook', warBooksOf(s.factionIds[f], when), '插话', TONE.record, name);
             if (!got) continue;
             this.done.add('book');
             return got;
@@ -2775,7 +2807,7 @@ export class MeleeCommentary {
                     : `放眼水面，${a}余船${cnInt(sa)}艘，${b}余船${cnInt(sb)}艘，仍在厮杀。`;
             } };
         }
-        const pick = this.say('status', [0, 1, 2, 3, 4, 5, 6]);
+        const pick = this.say('status', [0, 1, 2, 3, 4, 5, 6, 7, 8]);
         return { tone: TONE.plain, text: () => {
             const n = this.live;
             if (!n || n.over) return null;
@@ -2790,6 +2822,8 @@ export class MeleeCommentary {
                 `掠阵小校飞奔来报，${a}尚存${na}人，${b}尚存${nb}人，还分不出高下。`,
                 `此刻谁占上风？${a}${na}人，${b}${nb}人，行家看了也要摇头。`,
                 `${a}进一步，${b}便顶回一步，打到这时，两边都还有${nb}来人。`,
+                `势均力敌，互不相让，${a}与${b}各有${nb}来人。`,
+                `棋逢对手，难解难分，${a}${na}人，${b}${nb}人。`,
             ][pick];
             if (r < 2) return [
                 `${a}尚有${na}人，${b}还剩${nb}人，${a}略占上风。`,
@@ -2799,6 +2833,8 @@ export class MeleeCommentary {
                 `掠阵小校飞奔来报，${a}尚存${na}人，${b}尚存${nb}人。`,
                 `此刻谁占上风？却是${a}，比${b}多出${margin}人。`,
                 `${b}只剩${nb}人，${a}还有${na}人，再这般打下去，${b}便要吃紧。`,
+                `${a}渐占上风，步步紧逼，${b}只余${nb}人。`,
+                `${b}左支右绌，渐感吃力，已比${a}少了${margin}人。`,
             ][pick];
             return [
                 `${a}人马已是${b}的${r < 3 ? '两倍' : '数倍'}，${b}只剩${nb}人苦苦支撑。`,
@@ -2808,6 +2844,8 @@ export class MeleeCommentary {
                 `掠阵小校飞奔来报，${a}尚存${na}人，${b}只剩${nb}人了。`,
                 `此刻高下如何？${a}${na}人，${b}${nb}人，已不必细说。`,
                 `${a}${na}人压住阵势，${b}${nb}人犹自撑持。`,
+                `众寡悬殊，强弱立判，${a}${na}人，${b}只有${nb}人。`,
+                `${a}气势如虹，步步进逼，${b}仅剩${nb}人。`,
             ][pick];
         } };
     }
@@ -2817,7 +2855,7 @@ export class MeleeCommentary {
         if (!s.blooded || s.sea || !this.cooled('hero', 48_000)) return null;
         for (const f of [0, 1] as const) {
             const id = s.lead[f], g = id && !s.fallen[f].includes(id) ? realName(id) : null;
-            if (!id || !g) continue;
+            if (!id || !g || s.report?.guard[f] === 0) continue;   // 主将队还没出阵，说不上久战
             const own = this.side(s, f), foe = this.side(s, other(f));
             const gapNow = s.troops[f] - s.troops[other(f)];
             const entered = this.genEnteredGap.get(id) ?? 0, swing = gapNow - entered;

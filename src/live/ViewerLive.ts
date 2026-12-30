@@ -12,6 +12,7 @@ import type { ViewerTroop } from '../ui/scene13/Scene13Types';
 import { speechAnnouncer } from '../audio/SpeechAnnouncer';
 import { getBlockedLiveNames, hydrateBlockedLiveNames } from './LiveNameModeration';
 import { isBlankRebelFaction } from '../data/RebelFaction';
+import { getFactionIdOfGeneral } from '../data/FactionGenerals';
 import { isMeleeWorld } from '../events/meleeRandomOwners';
 
 /**
@@ -821,11 +822,16 @@ export class ViewerLive {
         this.note(`⚔️ ${this.teams[0]} VS ${this.teams[1]}（${this.campHint()}）`);
     }
 
-    /** 乱斗双方怎么称呼：势力名；无主的城叫某某守军 */
+    /**
+     * 乱斗双方怎么称呼：势力名；无主的城叫某某守军。
+     * 守将是随城归了新主的降将时也叫某某守军：武将牌写的是他本家（萨曼），这里写城主（花剌子模）会对不上。
+     */
     private meleeTeams(): [string, string] {
         const raw = this.app.scene13War?.getMeleeLive?.();
         const [a, b] = ([0, 1] as const).map(f => {
-            const id = raw?.factionIds[f], name = id && !isBlankRebelFaction(id) ? this.app.cityManager?.getFactionName(id) : '';
+            const id = raw?.factionIds[f];
+            const turncoat = f === 1 && !!raw?.cityId && raw.lineup[1].some(g => { const home = getFactionIdOfGeneral(g); return !!home && !isBlankRebelFaction(home) && home !== id; });
+            const name = id && !turncoat && !isBlankRebelFaction(id) ? this.app.cityManager?.getFactionName(id) : '';
             if (name && name !== '未知势力' && name !== id) return name;
             const city = f === 1 && raw?.cityId ? this.app.cityManager?.getCity(raw.cityId)?.name : '';
             return city ? `${city}守军` : f === 0 ? '攻方' : '守方';

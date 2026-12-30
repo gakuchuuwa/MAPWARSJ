@@ -8,6 +8,7 @@ import { createTerrainMaterial, getMaterialBytes, type TerrainMaterial, type Ter
 import type { RiverSegmentsMessage } from '../map/RiverStripData';
 import { STRATEGIC_WATER_PALETTE } from '../map/StrategicWaterMaterial';
 import { eraseModernReservoirs, loadModernReservoirs } from '../map/modernReservoirs';
+import { fillAncientLakes, NO_ANCIENT_LAKES } from '../map/ancientLakes';
 import { fieldWeight, paintFieldTile, type FieldTile } from '../map/PaintedFields';
 import { loadPaintedAssets, PAINTED_PAD, preparePaintedTile, setPaintedRoadSegments, stampPaintedTrees, type PaintedTile, type RoadSegmentsMessage } from '../map/PaintedTerrain';
 import { NILE_ALLUVIAL_POLYGONS, NILE_VALLEY_EXP_BOUNDS, type NileAlluvialPolygon } from '../data/HistoricalRegions';
@@ -246,6 +247,8 @@ export interface HillshadeRequest {
     paintedTerrain?: boolean;
     /** 森林按哪一年的开垦算（负数 = 公元前） */
     forestYear?: number;
+    /** 古今水面差异的年代序号（ancientLakes.ancientEpoch），必须与水面层同一口径，否则干湖底会露出水色 */
+    lakeEpoch?: number;
     modeVersion?: number;
 }
 
@@ -2368,7 +2371,9 @@ self.onmessage = async (e: MessageEvent<HillshadeRequest | RiverSegmentsMessage 
         // 沿海/海域/试验瓦片才多等一次，且有超时兜底，保证河流与湖泊保持纯净水色。
         const hasBelowSea = hasBelowSeaPixel(src, req.width * req.height);
         const mayHaveLake = !hasBelowSea && countFlatLandPixels(src, req.width, req.height, LAKE_FLAT_PIXELS) >= LAKE_FLAT_PIXELS;
-        const needMask = hasBelowSea || mayHaveLake || !!req.valleyReliefExp;
+        const lakeEpoch = req.paintedTerrain ? req.lakeEpoch ?? NO_ANCIENT_LAKES : NO_ANCIENT_LAKES;
+        const ancientLake = !!req.coords && fillAncientLakes(null, req.width, req.height, req.coords.z, req.coords.x * req.width, req.coords.y * req.height, lakeEpoch);
+        const needMask = hasBelowSea || mayHaveLake || ancientLake || !!req.valleyReliefExp;
         // 规则贴图在高程解码后立即开拉，与水体掩膜及邻块下载并行
         resolveRules(pickRuleTextures(src, hasBelowSea || mayHaveLake, req));
         const maskPending = needMask
@@ -2386,6 +2391,7 @@ self.onmessage = async (e: MessageEvent<HillshadeRequest | RiverSegmentsMessage 
         const [mask, paddedDem, wideDem] = await Promise.all([maskPending, paddedDemPending, widePending, wantPainted ? loadPaintedAssets() : undefined, needMask ? loadModernReservoirs() : undefined]);
         // 现代水库抹回陆地，与水面层（PaintedWater）同一口径；否则水面层不画水的地方会露出水色地面
         if (mask && req.coords && !req.waterMaskSub) eraseModernReservoirs(mask, req.width, req.height, req.coords.z, req.coords.x * req.width, req.coords.y * req.height);
+        if (mask && ancientLake && !req.waterMaskSub) fillAncientLakes(mask, req.width, req.height, req.coords!.z, req.coords!.x * req.width, req.coords!.y * req.height, lakeEpoch);
 
         // 整格都是水：海面只由水面层（RiverOverlayLayer）画，晕渲不再算一遍，
         // 只铺水面层的深海底色，水面层没跟上时也不会露出另一种海色拼成直缝。

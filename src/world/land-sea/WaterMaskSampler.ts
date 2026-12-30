@@ -1,6 +1,7 @@
 import { latLngToTile } from '../../map/TileMapConfig';
 import { latLngToTilePixel } from './ElevationSampler';
 import { DEM_ZOOM, TERRARIUM_TILE_SIZE } from './TerrariumCodec';
+import { ancientWaterAt } from '../../map/ancientLakes';
 import { ESRI_SHADED_RELIEF_URL, buildWaterMask, isDefectGrayTile } from './WaterMask';
 import { decodeTileRGBA, decodeOnFrameBudget, tileWorkerAvailable, decodeTileInWorker } from './TileDecoder';
 
@@ -133,6 +134,10 @@ export class WaterMaskSampler {
     /** 批量采样逐点查一次。undefined 表示待加载，null 表示坏瓦片或失败冷却。 */
     sampleWaterSync(lat: number, lng: number, zoom = DEM_ZOOM): boolean | null | undefined {
         const { tileX, tileY, pixelX, pixelY } = latLngToTilePixel(lat, lng, zoom);
+        // 与现代影像不同的古湖：不用等瓦片
+        const k = 2 ** (9 - zoom);
+        const ancient = ancientWaterAt((tileX * TERRARIUM_TILE_SIZE + pixelX) * k, (tileY * TERRARIUM_TILE_SIZE + pixelY) * k);
+        if (ancient !== null) return ancient;
         const key = tileCacheKey(zoom, tileX, tileY);
         const mask = this.cache.get(key);
         if (mask !== undefined) {

@@ -1,5 +1,5 @@
 /**
- * 武将时代表（generalId → 四时代）——**只作兜底/原值**（游戏内取时代走 `FactionEra.getGeneralEra()`：势力年段 × 该将经典战年/登场年）。
+ * 武将时代表（generalId → 四时代）——**只作兜底/原值**（游戏内取时代走 `FactionEra.getGeneralEra()`：本家势力的时代）。
  *
  * 由 GENERAL_CENTURIES（成名世纪=辉煌年代）派生，不做生卒/寿命。
  * 世纪→时代（🔴 2026-10-16 主人定真边界）：**古典 ≤476 ｜ 封建 476–1050 ｜ 城堡 1050–1500 ｜ 帝国 1500–1900**；公元前=古典。
@@ -328,6 +328,8 @@ export const GENERAL_ERA: Record<string, GeneralEra> = {
     'bfe_siyaj_kak': 'antiquity',   // 西亚赫卡克
     'bfe_spearthrower_owl': 'antiquity',   // 掷矛鸮
     'bfe_netimeras': 'feudal',   // 内蒂梅尔
+    'laqiweiwu_yanushi': 'imperial',   // 雅努什拉齐维乌
+    'sibolaituo_guido': 'feudal',   // 圭多三世
     'bfe_agallianos': 'feudal',   // 阿加利诺斯
     'bfe_krakus': 'antiquity',   // 克拉库斯
     'bfe_dinga_cisse': 'antiquity',   // 丁加西塞
@@ -723,6 +725,21 @@ export const GENERAL_ERA: Record<string, GeneralEra> = {
     'aztec_moctezuma_ii': 'imperial',
     'kong_d_ranqiu': 'antiquity',
     'gengshi_liuyan': 'antiquity',
+    'jiangqi_jiangziya': 'antiquity', // 姜子牙
+    'jiangqi_guanzhong': 'antiquity', // 管仲
+    'yue_fanli': 'antiquity', // 范蠡
+    'han_d_zhangliang': 'antiquity', // 张良
+    'han_d_caocan': 'antiquity', // 曹参
+    'han_d_kouxun': 'antiquity', // 寇恂
+    'han_d_jiafu': 'antiquity', // 贾复
+    'sunwu_d_lukang': 'antiquity', // 陆抗
+    'xijin_yanghu': 'antiquity', // 羊祜
+    'dongjin_taokan': 'antiquity', // 陶侃
+    'liusong_wangzhene': 'feudal', // 王镇恶
+    'nan_liang_wangsengbian': 'feudal', // 王僧辩
+    'tang_lixiaogong': 'feudal', // 李孝恭
+    'tang_yuchijingde': 'feudal', // 尉迟敬德
+    'tang_zhangrenyuan': 'feudal', // 张仁愿
     'gen_cuchacique': 'imperial',
     'gen_dandolo': 'castle',
     'gen_daniel_galitsky': 'castle',
@@ -2071,6 +2088,13 @@ export const GENERAL_ERA: Record<string, GeneralEra> = {
     'etruria_tolumnius': 'antiquity',
     'wuguobu_hunchang': 'feudal', // 浑敞
     'jienei_keyikongboluo': 'castle', // 科伊孔博罗（13 世纪杰内首位穆斯林王，建杰内大清真寺）
+    'kaabu_dilamakan': 'castle', // 蒂拉马坎（13 世纪马里西征大将，开创卡布）
+    'songhai_sonni_ali': 'imperial', // 索尼·阿里
+    'kano_kanajeji': 'castle', // 卡纳杰吉
+    'zazzau_amina': 'imperial', // 阿米娜
+    'bornu_aluma': 'imperial', // 伊德里斯·阿卢马
+    'ayier_agaba': 'imperial', // 阿加巴
+    'banbala_bidun': 'imperial', // 比顿·库利巴利
     'balti_alixieerhan': 'imperial', // 阿里谢尔汗
     'qingyuan_yijun_ounanxi': 'castle', // 欧南喜
     'zhenghe_yijun_huanghua': 'castle', // 黄华
