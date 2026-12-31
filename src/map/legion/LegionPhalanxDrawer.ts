@@ -23,6 +23,7 @@ import { layoutColumn } from './columnMarchLayout';
 import { SPRITE_BASE_H, STRATEGIC_SPACING_X, STRATEGIC_SPACING_Y } from '../../config/LegionSpacing';
 
 /** 启动时不预载（S10DB 860+ 素材尚未部署），首次水战再按需加载 */
+import { FIGURE_FADE_MS } from './LegionPhalanxState';
 import { NavalPhalanxStateManager, NAVAL_FADE_ONLY_MS, shipCountForTroops, type NavalUnitState } from './NavalPhalanxState';
 import { NavalWakeDrawer, type WakeProjection } from './NavalWakeDrawer';
 import { drawShip, shipPixels, shipSprite, shipsBroken, type ShipSprite } from '../ships/ShipSprites';
@@ -119,12 +120,15 @@ const NAVAL_OARED_ANIMATED_SHIPS = new Set([
  * 🔴 [2026-11-04 主人令「战略地图上主将和阵型的位置请和战术一致。主将在2档之间。」]
  * 站哪一排由 `commanderRowOf`（types/LegionRowOrder，战术 COMMANDER_CELL 同读）定：「2 档」那一排的两队正中；
  * 方阵 3-3-3 无 2 档排 → r=-1 前排正中再往前（全阵矛头）。
+ * 🔴 [2026-12-31 主人「没有做很好的间距安排」] 出主将队时，那一排的两队向两边让开，左右各离主将一个格位；
+ * 不出主将队（9 队）保持原位，免得正中空一块。
  */
-function withCommanderCell(mode: FormationMode, body: readonly { r: number; c: number }[]): readonly { r: number; c: number }[] {
+function withCommanderCell(mode: FormationMode, body: readonly { r: number; c: number }[]) {
     const r = commanderRowOf(mode);
     const pair = body.filter((p) => p.r === r);
     const c = pair.length ? pair.reduce((sum, p) => sum + p.c, 0) / pair.length : 0;
-    return [...body, { r, c }];
+    const spread = body.map((p) => (p.r === r ? { r, c: c + Math.sign(p.c - c) * Math.max(1, Math.abs(p.c - c)) } : p));
+    return { bare: body, led: [...spread, { r, c }] as readonly { r: number; c: number }[] };
 }
 
 export class LegionPhalanxDrawer {
@@ -663,7 +667,12 @@ export class LegionPhalanxDrawer {
      *    其余调用（陆军 8 向）不传 → 行为逐像素不变。
      */
     /** 取阵型布局表（行 r / 列 c）：前 9 格 = 三排编制，第 10 格 = 主将队（2026-09-23 主人定 10 队）；非七阵型返回 null，走老的方阵网格。 */
-    private static layoutOf(mode: FormationMode): readonly { r: number; c: number }[] | null {
+    private static layoutOf(mode: FormationMode, count: number): readonly { r: number; c: number }[] | null {
+        const table = this.tableOf(mode);
+        return table && (count > 9 ? table.led : table.bare);
+    }
+
+    private static tableOf(mode: FormationMode) {
         switch (mode) {
             case 'triangle': return this.TRIANGLE_9_LAYOUT;
             case 'echelon': return this.ECHELON_9_LAYOUT;
@@ -1252,6 +1261,11 @@ export class LegionPhalanxDrawer {
         LegionPhalanxStateManager.reset(unitId);
     }
 
+    /** 战斗结束：方阵补回满编，尸体渐隐、补上的兵渐显 */
+    public static restoreUnit(unitId: string): void {
+        LegionPhalanxStateManager.restore(unitId, Date.now());
+    }
+
     /** 单位从渲染器移除：方阵 + 器械状态一并释放 */
     public static disposeUnit(unitId: string): void {
         this.resetUnit(unitId);
@@ -1518,7 +1532,7 @@ export class LegionPhalanxDrawer {
         // 槽位 idx → 相对军团中心的屏幕偏移（含编队推进偏移的旋转）。
         // 提成具名函数是因为**两处**要用同一口径：侵蚀阵亡（StateManager 内）与整军覆灭（下面那段）。
         const formationOffsetOf = (idx: number) => {
-            const baseOff = this.getFormationOffset(idx, spacingX, spacingY, direction, legionType, rows, formationKind);
+            const baseOff = this.getFormationOffset(idx, spacingX, spacingY, direction, legionType, rows, formationKind, count);
             const squadOff = squadOffsets && squadOffsets[idx];
             if (!squadOff) return baseOff;
             const sa = (direction + 1) * Math.PI / 4;
@@ -1530,7 +1544,7 @@ export class LegionPhalanxDrawer {
             };
         };
         // 🔴 [2026-09-23] 剧本模式行军纵队 / 展开成阵的过渡：每格位的当前偏移（null = 不在纵队也不在过渡 → 走原阵型）
-        const riderPost = rider ? this.riderOffset(unitId, rider.row, formationKind, spacingX, spacingY, direction, tick) : null;
+        const riderPost = rider ? this.riderOffset(unitId, rider.row, formationKind, count, spacingX, spacingY, direction, tick) : null;
         const column = (!denseFront && projectFn)
             ? this.columnOffsets(unitId, count, center, spacingY, columnTrail, projectFn,
                 (idx) => (idx === count ? riderPost! : formationOffsetOf(idx)), tick,
@@ -1593,8 +1607,11 @@ export class LegionPhalanxDrawer {
         const isSpawning = state !== 'DEATH' && timeAlive < spawnDuration && timeAlive >= 0;
 
         // B. Select Sprite Set & Identify Unit Type (Moved Up for Logic)
-        for (let i = 0; i < totalSlots; i++) {
-            const slot = currentState.slots[i];
+        // 格位之后接着画渐隐中的旧身影（循环里可能当场新增，长度现读）
+        for (let n = 0; n < totalSlots + currentState.ghosts.length; n++) {
+            const ghost = n < totalSlots ? null : currentState.ghosts[n - totalSlots];
+            const i = ghost ? ghost.index : n;
+            const slot = ghost ? ghost.slot : currentState.slots[n];
             // [2026-08-09 编队独立战斗] 编队级动作/朝向：squadStates/squadDirections 逐格位覆盖；
             // 整军 DEATH/DAMAGE 仍优先（编队级不覆盖死亡/受击）。默认 null → 整军 state/direction，其他 zoom 不变。
             const effState: PhalanxAnimState = (state === 'DEATH' || state === 'DAMAGE')
@@ -1656,6 +1673,18 @@ export class LegionPhalanxDrawer {
                 }
             }
 
+            // 渐隐的旧兵用旧兵种；现役格位换了兵种 → 旧兵渐隐、新兵渐显
+            if (ghost?.unitType) {
+                const old = this.unitSpriteCache.get(ghost.unitType);
+                if (old) { currentSet = old; resolvedUnitType = ghost.unitType; }
+            } else if (!ghost && !denseFront) {
+                if (slot.unitType && slot.unitType !== resolvedUnitType) {
+                    currentState.ghosts.push({ index: i, slot: { ...slot }, start: tick, unitType: slot.unitType });
+                    slot.bornAt = tick;
+                }
+                slot.unitType = resolvedUnitType;
+            }
+
             // A. Calculate Position
             let drawX: number, drawY: number;
             let dynamicScale = 1.0;
@@ -1690,10 +1719,13 @@ export class LegionPhalanxDrawer {
                 dynamicAlpha = 1.0;
             }
 
+            if (ghost) dynamicAlpha *= 1 - (tick - ghost.start) / FIGURE_FADE_MS;
+            else if (slot.bornAt !== undefined) dynamicAlpha *= Math.min(1, (tick - slot.bornAt) / FIGURE_FADE_MS);
+
             // Skip if invisible
             if (dynamicAlpha <= 0.01) continue;
 
-            const baseOffset = this.getFormationOffset(i, spacingX, spacingY, direction, legionType, rows, formationKind);
+            const baseOffset = this.getFormationOffset(i, spacingX, spacingY, direction, legionType, rows, formationKind, count);
             // [2026-08-09 编队独立移动] 每编队独立推进偏移（像素，旋转前叠加随 direction 转）：
             // getFormationOffset 有缓存（key 不含偏移），返回的是共享对象 → 只读，另建新对象叠加。
             let drawOffset = baseOffset;
@@ -1710,6 +1742,8 @@ export class LegionPhalanxDrawer {
                 };
             }
             if (colOff) drawOffset = colOff;
+            if (ghost && i >= totalSlots && slot.off) drawOffset = slot.off;   // 减掉的格位留在原处淡出
+            else if (!ghost) slot.off = drawOffset;
             drawX = center.x + drawOffset.x;
             drawY = center.y + drawOffset.y;
 
@@ -2523,7 +2557,8 @@ export class LegionPhalanxDrawer {
 
         // 🔴 [2026-10-31 主人令「海战只显示双方的旗舰对战，双方只显示一艘船」]
         //   海战（双将舰队野战）时编队固定 1 艘 = 旗舰；行军 / 停泊 / 攻城照旧按兵力档位。
-        const shipCount = navalBattleActive ? 1 : (navalState?.shipCount ?? shipCountForTroops(troops));
+        //   僚舰淡完之前 state.shipCount 仍是原数，淡完才收成 1。
+        const shipCount = navalState?.shipCount ?? (navalBattleActive ? 1 : shipCountForTroops(troops));
         const own = ownFleet && !shipsBroken() ? ownFleet : null;
         const navalRoster: LegionNavalFleetRoster | null = own
             ? { flagShipKey: own.flag, frontShipKey: own.front, mainShipKey: own.main, backShipKey: own.back } as unknown as LegionNavalFleetRoster
@@ -2763,6 +2798,7 @@ export class LegionPhalanxDrawer {
             const shipSlot = navalState?.ships[i];
             const shipDying = shipSlot?.state === 'DYING';
             const shipDead = shipSlot?.state === 'DEAD';
+            const fadeIn = shipSlot?.bornAt === undefined ? 1 : Math.min(1, Math.max(0, tick - shipSlot.bornAt) / NAVAL_FADE_ONLY_MS);
             const isShipAlive = !shipDead && !shipDying && state !== 'DEATH';
             const currentShipLen = td.dyn ? td.refLen! * td.s! : Math.max(td.w, td.h);
             shipPositions.push({
@@ -2788,7 +2824,7 @@ export class LegionPhalanxDrawer {
                     }
                     beat = ((navalOarPhase.get(unitId) ?? 0) + i * .13) * td.own.beats;
                 }
-                ownShips.push({ s: td.own, x: dx, y: dy, deg: shipDeg, len: currentShipLen, beat, roll, dy: bobY + (fadeOnly ? 0 : u * currentShipLen * .22), alpha: 1 - u });
+                ownShips.push({ s: td.own, x: dx, y: dy, deg: shipDeg, len: currentShipLen, beat, roll, dy: bobY + (fadeOnly ? 0 : u * currentShipLen * .22), alpha: (1 - u) * fadeIn });
                 continue;
             }
 
@@ -2877,6 +2913,7 @@ export class LegionPhalanxDrawer {
                 spriteAnimState = 'IDLE';
             }
             if (!rawSprite?.complete || rawSprite.naturalWidth === 0) continue;
+            if (fadeIn < 1) shipAlpha = (shipAlpha ?? 1) * fadeIn;
 
             const tintedSprite = SpriteTinter.getTintedSprite(rawSprite, factionId);
             if (!tintedSprite) continue;
@@ -3046,9 +3083,9 @@ export class LegionPhalanxDrawer {
      * 🔴 [2026-12-27 主人令「当前用什么兵模，就放在哪一排」] 乱入者站在同兵模那一排的排头外侧，与士兵并肩。
      * 排的两头取画面上靠上的那一头，免得被军团下方的武将名、兵力压住。row：0 前 / 1 中 / 2 后 / 3 主将队。
      */
-    private static riderOffset(unitId: string, row: number, mode: FormationMode, spacingX: number, spacingY: number, direction: number, tick: number): { x: number; y: number } {
-        const layout = this.layoutOf(mode) ?? this.SQUARE_9_LAYOUT;
-        const r = row === 3 ? layout[9].r : row;
+    private static riderOffset(unitId: string, row: number, mode: FormationMode, count: number, spacingX: number, spacingY: number, direction: number, tick: number): { x: number; y: number } {
+        const layout = this.layoutOf(mode, count) ?? this.layoutOf('square', count)!;
+        const r = row === 3 ? layout[9]?.r ?? 0 : row;
         const a = (direction + 1) * Math.PI / 4;
         let w = this.riderWalk;
         if (w && (w.id !== unitId || tick - w.at > 500)) w = null;
@@ -3180,8 +3217,9 @@ export class LegionPhalanxDrawer {
         type: LegionType,
         gridSizeInput?: number,
         formationMode: FormationMode = 'square',
+        count = 9,
     ): { x: number, y: number } {
-        const key = `${index}_${direction}_${spacingX.toFixed(2)}_${spacingY.toFixed(2)}_${type}_${gridSizeInput}_${formationMode}`;
+        const key = `${index}_${direction}_${spacingX.toFixed(2)}_${spacingY.toFixed(2)}_${type}_${gridSizeInput}_${formationMode}_${count}`;
 
         if (this.offsetCache.has(key)) {
             return this.offsetCache.get(key)!;
@@ -3192,7 +3230,7 @@ export class LegionPhalanxDrawer {
 
         // --- FORMATION LOGIC ---
         // 前 9 格三排编制 + 第 10 格主将队（站「2 档」那一排正中，方阵 r=-1 矛头，见 withCommanderCell）—— 2026-09-23 主人定 10 队
-        const layout = index < 10 ? this.layoutOf(formationMode) : null;
+        const layout = index < 10 ? this.layoutOf(formationMode, count) : null;
         if (layout) {
             // 前中后三排等距：中排 y=0，前排 -spacingY，后排 +spacingY。
             // 行内横距对每排都一样，所以七个阵型各自的形状就是 (r, c) 那张表本身。

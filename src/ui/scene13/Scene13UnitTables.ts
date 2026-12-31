@@ -1,5 +1,4 @@
 import type { FormationMode } from '../../types/CultureFormations';
-import { commanderRowOf } from '../../types/LegionRowOrder';
 import type { RegionType } from '../../systems/RegionSystem';
 import { WAR_TYPES, type WarType } from '../../data/WarTypes';
 import { popCostOf } from '../../data/UnitPopCost';
@@ -452,73 +451,7 @@ export const SIGHT_MAP: Record<string, number> = {
     recurve_bowman: 240,
 };
 
-export const DE_FORMATION_LAYOUT = (() => {
-    try {
-        if (typeof location === 'undefined') return false;
-        return new URLSearchParams(location.search).get('deForm') === '1';
-    } catch {
-        return false;
-    }
-})();
-
-export const LAYOUT: Record<FormationMode, { col: number; row: number; cols: number }[]> = {
-    triangle: [
-        { col: 0, row: 0, cols: 2 }, { col: 1, row: 0, cols: 2 },
-        { col: 0, row: 1, cols: 3 }, { col: 1, row: 1, cols: 3 }, { col: 2, row: 1, cols: 3 },
-        { col: 0, row: 2, cols: 4 }, { col: 1, row: 2, cols: 4 }, { col: 2, row: 2, cols: 4 }, { col: 3, row: 2, cols: 4 },
-    ],
-    echelon: [
-        { col: 0, row: 0, cols: 4 }, { col: 1, row: 0, cols: 4 }, { col: 2, row: 0, cols: 4 }, { col: 3, row: 0, cols: 4 },
-        { col: 0, row: 1, cols: 3 }, { col: 1, row: 1, cols: 3 }, { col: 2, row: 1, cols: 3 },
-        { col: 0, row: 2, cols: 2 }, { col: 1, row: 2, cols: 2 },
-    ],
-    fish_scale: [
-        { col: 0, row: 0, cols: 3 }, { col: 1, row: 0, cols: 3 }, { col: 2, row: 0, cols: 3 },
-        { col: 0, row: 1, cols: 4 }, { col: 1, row: 1, cols: 4 }, { col: 2, row: 1, cols: 4 }, { col: 3, row: 1, cols: 4 },
-        { col: 0, row: 2, cols: 3 }, { col: 2, row: 2, cols: 3 },
-    ],
-    crane_wing: [
-        { col: 0, row: 0, cols: 3 }, { col: 2, row: 0, cols: 3 },
-        { col: 0, row: 1, cols: 4 }, { col: 1, row: 1, cols: 4 }, { col: 2, row: 1, cols: 4 }, { col: 3, row: 1, cols: 4 },
-        { col: 0, row: 2, cols: 3 }, { col: 1, row: 2, cols: 3 }, { col: 2, row: 2, cols: 3 },
-    ],
-    square: [
-        { col: 0, row: 0, cols: 3 }, { col: 1, row: 0, cols: 3 }, { col: 2, row: 0, cols: 3 },
-        { col: 0, row: 1, cols: 3 }, { col: 1, row: 1, cols: 3 }, { col: 2, row: 1, cols: 3 },
-        { col: 0, row: 2, cols: 3 }, { col: 1, row: 2, cols: 3 }, { col: 2, row: 2, cols: 3 },
-    ],
-    crescent: [
-        { col: 0, row: 0, cols: 3 }, { col: 1, row: 0, cols: 3 }, { col: 2, row: 0, cols: 3 },
-        { col: 0, row: 1, cols: 2 }, { col: 1, row: 1, cols: 2 },
-        { col: 0, row: 2, cols: 4 }, { col: 1, row: 2, cols: 4 }, { col: 2, row: 2, cols: 4 }, { col: 3, row: 2, cols: 4 },
-    ],
-    balance_yoke: [
-        { col: 0, row: 0, cols: 4 }, { col: 1, row: 0, cols: 4 }, { col: 2, row: 0, cols: 4 }, { col: 3, row: 0, cols: 4 },
-        { col: 0, row: 1, cols: 2 }, { col: 1, row: 1, cols: 2 },
-        { col: 0, row: 2, cols: 3 }, { col: 1, row: 2, cols: 3 }, { col: 2, row: 2, cols: 3 },
-    ],
-};
-
 export const SIDE_LANES = 10;
-/**
- * 各阵型第 10 口主将队/英雄队的站位：
- * 🔴 [2026-10-15 主人令]「英雄队的位置统一改为在2之间，除了3*3方阵」
- * 🔴 [2026-11-04 主人令]「战略地图上主将和阵型的位置请和战术一致。主将在2档之间。」
- * 站哪一排由 `commanderRowOf`（types/LegionRowOrder，战略方阵同读）定：「2 队」那一排，放在那 2 队正中间；
- * 方阵无 2 队排，保持 row -1 前排正中矛头位置。
- */
-export const COMMANDER_CELL: Record<FormationMode, { col: number; row: number; cols: number }> = (() => {
-    const out = {} as Record<FormationMode, { col: number; row: number; cols: number }>;
-    for (const mode of Object.keys(LAYOUT) as FormationMode[]) {
-        const row = commanderRowOf(mode);
-        const pair = LAYOUT[mode].filter((c) => c.row === row);
-        out[mode] = pair.length
-            ? { col: pair.reduce((s, c) => s + c.col, 0) / pair.length, row, cols: pair[0].cols }
-            : { col: 0, row: -1, cols: 1 };
-    }
-    return out;
-})();
-
 /** 建筑占地边长档位（格）：与 TerritorySystem.deBuildingFootprint 对齐，城堡与世界奇观作为核心决胜建筑定为 5 档（28 秒保底） */
 export function bldFootprintSide(b: string): number {
     if (b.includes('CASTLE') || b.includes('WONDER')) return 5;

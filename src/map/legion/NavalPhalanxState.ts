@@ -6,6 +6,8 @@
  *    开打即裁成 1 艘（见 collapseToFlagship），行军 / 停泊照旧按兵力档位。
  */
 
+import { FIGURE_FADE_MS } from './LegionPhalanxState';
+
 export interface NavalShipSlot {
     state: 'ALIVE' | 'DYING' | 'DEAD';
     /** 进入 DYING 的 tick（用于驱动死亡动画帧） */
@@ -14,10 +16,12 @@ export interface NavalShipSlot {
     deathDirection: number;
     /** 非战斗减员（行军损耗等）：只做渐隐，不下沉、不放死亡帧（船队在移动，看不清动画） */
     fadeOnly?: boolean;
+    /** 新添的船渐显起点；不填 = 一直在场 */
+    bornAt?: number;
 }
 
-/** 非战斗减员渐隐时长（ms） */
-export const NAVAL_FADE_ONLY_MS = 2000;
+/** 非战斗减员渐隐时长（ms），新添船渐显同长 */
+export const NAVAL_FADE_ONLY_MS = FIGURE_FADE_MS;
 
 export interface NavalUnitState {
     ships: NavalShipSlot[];
@@ -91,17 +95,26 @@ export class NavalPhalanxStateManager {
      * 就是海战的时候，其他行驶的时候不要动」）。
      *
      * 把编队压成 1 艘：索引 0 的旗舰保留原状态（ALIVE/DYING 都照留，沉没动画不被截断），
-     * 其余僚舰直接退出编队 —— 海战画面里双方各只有一艘旗舰。只在「刚进入海战」那一刻调一次；
+     * 其余僚舰渐隐后退出编队 —— 海战画面里双方各只有一艘旗舰。只在「刚进入海战」那一刻调一次；
      * 战斗中本来就不重建编队（见 update 里 `!isFighting` 那道门），所以 1 艘会一直保持到脱战。
      */
     private static collapseToFlagship(state: NavalUnitState, tick: number): void {
         if (state.shipCount === 1 && state.ships.length === 1) return;
-        const flagship = state.ships[0];
-        state.ships = [
-            flagship && flagship.state !== 'DEAD'
-                ? flagship
-                : { state: 'ALIVE', stateStartTime: tick, deathDirection: Math.floor(Math.random() * 8) },
-        ];
+        if (!state.ships[0] || state.ships[0].state === 'DEAD') {
+            state.ships[0] = { state: 'ALIVE', stateStartTime: tick, deathDirection: Math.floor(Math.random() * 8), bornAt: tick };
+        }
+        let fading = false;
+        for (let i = 1; i < state.ships.length; i++) {
+            const ship = state.ships[i];
+            if (ship.state === 'ALIVE') {
+                ship.state = 'DYING';
+                ship.stateStartTime = tick;
+                ship.fadeOnly = true;
+            }
+            if (ship.state === 'DYING') fading = true;
+        }
+        if (fading) return;
+        state.ships.length = 1;
         state.shipCount = 1;
     }
 
@@ -184,7 +197,10 @@ export class NavalPhalanxStateManager {
             } else if (!hasDying && (state.ships.length === 0 || state.shipCount !== want || hasSunk)) {
                 const ships: NavalShipSlot[] = [];
                 for (let i = 0; i < want; i++) {
-                    ships.push({ state: 'ALIVE', stateStartTime: tick, deathDirection: Math.floor(Math.random() * 8) });
+                    const old = state.ships[i];
+                    ships.push(old?.state === 'ALIVE'
+                        ? old
+                        : { state: 'ALIVE', stateStartTime: tick, deathDirection: Math.floor(Math.random() * 8), bornAt: tick });
                 }
                 state.ships = ships;
                 state.shipCount = want;

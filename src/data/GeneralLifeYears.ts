@@ -925,12 +925,12 @@ liang_d_zhuyouning: { birth: 865, death: 903, kaoju: '推定' },  // 朱友宁�
     zhao_zhaosheng: { birth: -300, death: -251, kaoju: '推定' },   // 赵胜（平原君），赵孝成王十五年卒（《史记·平原君虞卿列传》），生年推定
     zhangchu_zhanghe: { birth: -240, death: -209, kaoju: '推定' },   // 张贺，二世二年十二月陈西战死，生年推定
     wei_jiu_weijiu: { birth: -260, death: -208, kaoju: '推定' },   // 魏咎，前208年临济城降自焚，生年推定
-    xiongnu_wujiang: { birth: -235, death: 151, kaoju: '推定' },   // 匈奴武将：通用无名主将，按事件在场年（前215—公元151）推
+    xiongnu_wujiang: { birth: -284, death: 151, kaoju: '推定' },   // 匈奴武将：通用无名主将，按事件在场年（前215—公元151）推
     chuguo_qugai: { birth: -333, death: -312, kaoju: '推定' },   // 屈匄，按事件推定游戏在场范围
     qin_weizhang: { birth: -333, death: -312, kaoju: '推定' },   // 魏章，按事件推定游戏在场范围
     chuguo_wujiang: { birth: -333, death: -279, kaoju: '推定' },   // 楚国武将，按事件推定游戏在场范围
     qin_ganmao: { birth: -328, death: -307, kaoju: '推定' },   // 甘茂，按事件推定游戏在场范围
-    han_wujiang: { birth: -328, death: -263, kaoju: '推定' },   // 韩国武将，按事件推定游戏在场范围
+    han_wujiang: { birth: -334, death: -258, kaoju: '推定' },   // 韩国武将，按事件推定游戏在场范围
     yue_wuqiang: { birth: -326, death: -306, kaoju: '推定' },   // 无强，按事件推定游戏在场范围
     chuguo_tangmei: { birth: -322, death: -301, kaoju: '推定' },   // 唐昧，按事件推定游戏在场范围
     chuguo_chuweiwang: { birth: -359, death: -329, kaoju: '推定' },   // 楚威王，游戏在场范围推定
@@ -1837,7 +1837,6 @@ xihai_d_fuyun: { birth: 550, death: 635, kaoju: '推定' },  // 伏允（吐谷�
     yilisi_yifeituosi: { birth: -800, death: -750, debut: -776, kaoju: '推定' },  // 伊菲托斯  // CC 12-13 登场：传统首届奥运会
     nuowei_halaer: { birth: 850, death: 933, debut: 872, kaoju: '推定' },  // 哈拉尔  // CC 12-13 登场：哈夫斯峡湾之战
     keernuwaye_geladelong: { birth: 450, death: 510, kaoju: '推定' },  // 格拉德隆
-    disidelusi_disidelusi: { birth: 150, death: 215, kaoju: '推定' },  // 罗马帝国武将
     yisatisi_falukezhade: { birth: 625, death: 685, kaoju: '推定' },  // 法鲁克扎德
     jiaye_punafamo: { birth: 570, death: 630, kaoju: '推定' }, // 普那伐摩（《大唐西域记》卷八：7世纪初摩揭陀王，重兴菩提树）  // 普那伐摩
     gen_basarab_i: { birth: 1270, death: 1352 },  // 巴萨拉布
@@ -2462,7 +2461,7 @@ xihai_d_fuyun: { birth: 550, death: 635, kaoju: '推定' },  // 伏允（吐谷�
     bulietani_gen_643: { birth: 1319, death: 1364 },
     buni_gen_70: { birth: -176, death: -131, kaoju: '推定' },
     camunni_shouling: { birth: -55, death: -10, kaoju: '推定' },
-    canlang_qiang_shouling: { birth: 2, death: 47, kaoju: '推定' },
+    canlang_qiang_shouling: { birth: 2, death: 56, kaoju: '推定' },
     cantabri_shouling: { birth: -54, death: -9, kaoju: '推定' },
     caowei_gen_18: { birth: 210, death: 255, kaoju: '推定' },
     caowei_gen_227: { birth: 152, death: 197, kaoju: '推定' },
@@ -2484,7 +2483,7 @@ xihai_d_fuyun: { birth: 550, death: 635, kaoju: '推定' },  // 伏允（吐谷�
     caowei_gen_285: { birth: 209, death: 254 },
     caowei_gen_289: { birth: 217, death: 262, kaoju: '推定' },
     caowei_gen_290: { birth: 215, death: 260, kaoju: '推定' },
-    caowei_shouling: { birth: 207, death: 252, kaoju: '推定' },
+    caowei_shouling: { birth: 207, death: 253, kaoju: '推定' },
     chagatai_gen_190: { birth: 80, death: 125, kaoju: '推定' },
     chagatai_gen_87: { birth: -97, death: -52, kaoju: '推定' },
     chagatai_shouling: { birth: 41, death: 86, kaoju: '推定' },
@@ -2524,7 +2523,7 @@ xihai_d_fuyun: { birth: 550, death: 635, kaoju: '推定' },  // 伏允（吐谷�
     danmai_gen_589: { birth: 1019, death: 1076 },
     daqiya_gen_185: { birth: 61, death: 106, debut: 85, kaoju: '推定' },  // CC 12-13 登场：狄奥67.6：多米提安达契亚战争
     dayu_ho_gen_664: { birth: 1362, death: 1407, kaoju: '推定' },
-    dayueshi_shouling: { birth: -120, death: -75, kaoju: '推定' },
+    dayueshi_shouling: { birth: -182, death: -75, kaoju: '推定' },
     dingyang_gen_444: { birth: 575, death: 620, kaoju: '推定' },
     dixiang_gen_130: { birth: -23, death: 22, kaoju: '推定' },
     dixiang_gen_131: { birth: -22, death: 23, kaoju: '推定' },
@@ -2683,7 +2682,7 @@ xihai_d_fuyun: { birth: 550, death: 635, kaoju: '推定' },  // 伏允（吐谷�
     han_d_gen_84: { birth: -101, death: -46, kaoju: '推定' },
     han_d_gen_86: { birth: -97, death: -52, kaoju: '推定' },
     han_d_gen_88: { birth: -95, death: -39, kaoju: '推定' },
-    han_d_shouling: { birth: 151, death: 196, kaoju: '推定' },
+    han_d_shouling: { birth: 87, death: 196, kaoju: '推定' },
     han_zhao_gen_343: { birth: 284, death: 329, kaoju: '推定' },
     hanning_gen_250: { birth: 171, death: 216, kaoju: '推定' },
     hanning_gen_251: { birth: 185, death: 230, kaoju: '推定' },
@@ -2796,8 +2795,7 @@ xihai_d_fuyun: { birth: 550, death: 635, kaoju: '推定' },  // 伏允（吐谷�
     luoma_diguo_gen_353: { birth: 347, death: 395 },
     luoma_diguo_gen_8: { birth: -63, death: 14 },
     luoma_diguo_gen_9: { birth: -63, death: -12 },
-    luoma_diguo_shouling: { birth: 325, death: 370, kaoju: '推定' },
-    luoma_diguo_shouling_2: { birth: 417, death: 462, kaoju: '推定' },
+    luoma_diguo_shouling: { birth: 150, death: 462, kaoju: '推定' },
     luoma_gongheguo_gen_1: { birth: -219, death: -174, kaoju: '推定' },
     luoma_gongheguo_gen_101: { birth: -75, death: 4 },
     luoma_gongheguo_gen_102: { birth: -90, death: -43 },
@@ -2909,7 +2907,7 @@ xihai_d_fuyun: { birth: 550, death: 635, kaoju: '推定' },  // 伏允（吐谷�
     qidan_tang_gen_484: { birth: 708, death: 753, kaoju: '推定' },
     qiedong_qiang_shouling: { birth: 106, death: 151, kaoju: '推定' },
     qiuci_gen_191: { birth: 94, death: 139, kaoju: '推定' },
-    qiuci_shouling: { birth: 43, death: 88, kaoju: '推定' },
+    qiuci_shouling: { birth: 26, death: 88, kaoju: '推定' },
     qiwanyian_jun_gen_320: { birth: 254, death: 299, kaoju: '推定' },
     raeti_shouling: { birth: -50, death: -5, debut: -15, kaoju: '推定' },  // CC 12-13 登场：德鲁苏斯征雷蒂亚
     ricimer_jun_gen_398: { birth: 418, death: 472 },
@@ -2922,7 +2920,7 @@ xihai_d_fuyun: { birth: 550, death: 635, kaoju: '推定' },  // 伏允（吐谷�
     sailiugu_shouling: { birth: -176, death: -131, kaoju: '推定' },
     salian_franks_gen_393: { birth: 395, death: 448 },
     seleisi_gen_62: { birth: -201, death: -156, kaoju: '推定' },
-    seleisi_shouling: { birth: -223, death: -178, kaoju: '推定' },
+    seleisi_shouling: { birth: -532, death: -178, kaoju: '推定' },
     seljuq_gen_592: { birth: 1040, death: 1085, kaoju: '推定' },
     shache_gen_89: { birth: -110, death: -65, kaoju: '推定' },
     shache_shouling: { birth: 52, death: 97, kaoju: '推定' },
@@ -3046,8 +3044,7 @@ xihai_d_fuyun: { birth: 550, death: 635, kaoju: '推定' },  // 伏允（吐谷�
     tubo_gen_500: { birth: 757, death: 802, kaoju: '推定' },
     tubo_gen_503: { birth: 749, death: 794, debut: 794, kaoju: '推定' },  // CC 12-13 登场：神川之战
     tubo_gen_525: { birth: 802, death: 854, kaoju: '推定' },
-    tubo_shouling: { birth: 683, death: 746, kaoju: '推定' },
-    tubo_shouling_2: { birth: 814, death: 861, kaoju: '推定' },
+    tubo_shouling: { birth: 683, death: 861, kaoju: '推定' },
     tujue_gen_23: { birth: 530, death: 575, kaoju: '推定' },
     tujue_gen_428: { birth: 542, death: 587, kaoju: '推定' },
     tujue_gen_432: { birth: 558, death: 603, kaoju: '推定' },
@@ -3097,9 +3094,9 @@ xihai_d_fuyun: { birth: 550, death: 635, kaoju: '推定' },  // 伏允（吐谷�
     xianbei_gen_312: { birth: 245, death: 290, kaoju: '推定' },
     xianbei_gen_313: { birth: 249, death: 294, kaoju: '推定' },
     xianbei_gen_345: { birth: 304, death: 349, kaoju: '推定' },
-    xianbei_shouling: { birth: 123, death: 168, kaoju: '推定' },
+    xianbei_shouling: { birth: 99, death: 174, kaoju: '推定' },
     xiangzhou_jun_gen_417: { birth: 516, death: 580 },
-    xianlian_qiang_shouling: { birth: 132, death: 177, kaoju: '推定' },
+    xianlian_qiang_shouling: { birth: 91, death: 177, kaoju: '推定' },
     xiaobolu_shouling: { birth: 718, death: 763, kaoju: '推定' },
     xibanya_gen_711: { birth: 1621, death: 1686 },
     xibanya_gen_712: { birth: 1629, death: 1679 },
@@ -3124,11 +3121,6 @@ xihai_d_fuyun: { birth: 550, death: 635, kaoju: '推定' },  // 伏允（吐谷�
     xiongnu_gen_204: { birth: 125, death: 170, kaoju: '推定' },
     xiongnu_gen_42: { birth: -241, death: -196, kaoju: '推定' },
     xiongnu_gen_83: { birth: -130, death: -85, kaoju: '推定' },
-    xiongnu_shouling: { birth: -164, death: -119, kaoju: '推定' },
-    xiongnu_shouling_2: { birth: -106, death: -61, kaoju: '推定' },
-    xiongnu_shouling_3: { birth: 4, death: 73, kaoju: '推定' },
-    xiongnu_shouling_4: { birth: 40, death: 85, kaoju: '推定' },
-    xiongnu_shouling_5: { birth: 91, death: 136, kaoju: '推定' },
     xiongren_gen_395: { birth: 409, death: 454, kaoju: '推定' },
     xue_qin_gen_442: { birth: 573, death: 618, kaoju: '推定' },
     xueyantuo_gen_448: { birth: 601, death: 646, kaoju: '推定' },
@@ -3205,50 +3197,40 @@ xihai_d_fuyun: { birth: 550, death: 635, kaoju: '推定' },  // 伏允（吐谷�
     zhao_zhaocong: { birth: -270, death: -228, kaoju: '推定' },  // 赵葱
     boootiya_ismenias: { birth: -440, death: -382, kaoju: '推定' },  // 伊斯梅尼亚斯
     zhongshan_wangshang: { birth: -335, death: -295, kaoju: '推定' },  // 中山王尚
-    han_xincheng_shoujiang: { birth: -334, death: -289, kaoju: '推定' },  // 韩国武将
-    wei_yuanyi_shoujiang: { birth: -332, death: -287, kaoju: '推定' },  // 魏国武将
+    wei_yuanyi_shoujiang: { birth: -401, death: -245, kaoju: '推定' },  // 魏国武将
     wei_mangmao: { birth: -325, death: -268, kaoju: '推定' },  // 芒卯
     zhao_jiayan: { birth: -320, death: -273, kaoju: '推定' },  // 贾偃
-    han_nanyang_shoujiang: { birth: -303, death: -258, kaoju: '推定' },  // 韩国武将
     qin_wangling: { birth: -300, death: -255, kaoju: '推定' },  // 秦王陵
     zhou_xizhouwengong: { birth: -305, death: -255, kaoju: '推定' },  // 西周文公
     zhou_dongzhoujun: { birth: -295, death: -249, kaoju: '推定' },  // 东周君
-    zhao_taiyuan_shoujiang: { birth: -288, death: -243, kaoju: '推定' },  // 赵国武将
-    xiongnu_early_chanyu: { birth: -284, death: -239, kaoju: '推定' },  // 匈奴武将
+    zhao_taiyuan_shoujiang: { birth: -288, death: -231, kaoju: '推定' },  // 赵国武将
     qin_lvbuwei: { birth: -292, death: -235 },  // 吕不韦
-    zhao_zhangshui_shoujiang: { birth: -276, death: -231, kaoju: '推定' },  // 赵国武将
     han_wangan: { birth: -265, death: -226, kaoju: '推定' },  // 韩王安
     yan_taizidan: { birth: -255, death: -226, kaoju: '推定' },  // 燕太子丹
     wei_wangjia: { birth: -265, death: -225, kaoju: '推定' },  // 魏王假
     yan_wangxi: { birth: -270, death: -222, kaoju: '推定' },  // 燕王喜
     qi_wangjian: { birth: -280, death: -221, kaoju: '推定' },  // 齐王建
     xiou_qushuai: { birth: -254, death: -209, debut: -219, kaoju: '推定' },  // 百越武将  // CC 12-13 登场：淮南子
-    qin_chenjun_shoucheng: { birth: -249, death: -209, kaoju: '推定' },  // 秦国武将
     zhangchu_zhouwen: { birth: -250, death: -208, kaoju: '推定' },  // 周文
     chuguo_caojiu: { birth: -245, death: -203, kaoju: '推定' },  // 曹咎
-    aiaoniya_phocaea_shouling: { birth: -585, death: -540, kaoju: '推定' },  // 爱奥尼亚武将
+    aiaoniya_phocaea_shouling: { birth: -585, death: -494, kaoju: '推定' },  // 爱奥尼亚武将
     feilisidin_gaza_shouling: { birth: -566, death: -521, kaoju: '推定' },  // 非利士武将
     kushi_border_shouling: { birth: -564, death: -519, kaoju: '推定' },  // 库施武将
     naxos_shouling: { birth: -539, death: -470, kaoju: '推定' },  // 纳克索斯武将
-    aiaoniya_miletus_shouling: { birth: -534, death: -494, kaoju: '推定' },  // 爱奥尼亚武将
-    seleisi_brygi_shouling: { birth: -532, death: -487, kaoju: '推定' },  // 色雷斯武将
     aqimeinide_tigranes: { birth: -525, death: -479, kaoju: '推定' },  // 提格拉涅斯
     aqimeinide_byzantium_shouling: { birth: -518, death: -473, kaoju: '推定' },  // 阿契美尼德武将
     aqimeinide_boges: { birth: -520, death: -476, kaoju: '推定' },  // 博格斯
     aqimeinide_tithraustes: { birth: -510, death: -460, kaoju: '推定' },  // 提托劳斯特斯
     lagoniya_nicomedes: { birth: -495, death: -450, kaoju: '推定' },  // 尼科美德斯
     boootiya_shouling: { birth: -497, death: -452, kaoju: '推定' },  // 底比斯武将
-    lagoniya_gythium_shouling: { birth: -495, death: -450, kaoju: '推定' },  // 斯巴达武将
     aqimeinide_artabazus: { birth: -510, death: -445, kaoju: '推定' },  // 阿尔塔巴左斯
     boootiya_sparton: { birth: -487, death: -442, kaoju: '推定' },  // 斯帕尔顿
     aiaoniya_melissus: { birth: -485, death: -430, kaoju: '推定' },  // 梅利苏斯
-    seleisi_edoni_shouling: { birth: -476, death: -431, kaoju: '推定' },  // 色雷斯武将
     chalkidike_aristeus: { birth: -475, death: -430, kaoju: '推定' },  // 阿里斯泰乌斯
     xila_phormio: { birth: -475, death: -425, kaoju: '推定' },  // 福尔米奥
     lagoniya_eurylochus: { birth: -468, death: -426, kaoju: '推定' },  // 欧律洛库斯
     lagoniya_epitadas: { birth: -465, death: -425, kaoju: '推定' },  // 埃皮塔达斯
     xila_hippocrates: { birth: -460, death: -424, kaoju: '推定' },  // 希波克拉底
-    lagoniya_scione_shouling: { birth: -461, death: -421, kaoju: '推定' },  // 斯巴达武将
     syracuse_hermocrates: { birth: -455, death: -407, kaoju: '推定' },  // 赫尔莫克拉特斯
     syracuse_gylippus: { birth: -455, death: -405, kaoju: '推定' },  // 吉利普斯
     lagoniya_mindarus: { birth: -455, death: -410, kaoju: '推定' },  // 明达罗斯
@@ -3262,18 +3244,15 @@ xihai_d_fuyun: { birth: 550, death: 635, kaoju: '推定' },  // 伏允（吐谷�
     aqimeinide_orontes: { birth: -440, death: -344, kaoju: '推定' },  // 奥龙特斯
     lagoniya_dercylidas: { birth: -445, death: -385, kaoju: '推定' },  // 德基利达斯
     lagoniya_peisander: { birth: -435, death: -394, kaoju: '推定' },  // 佩桑德
-    lagoniya_cythera_shouling: { birth: -433, death: -388, kaoju: '推定' },  // 斯巴达武将
-    lagoniya_lechaeum_shouling: { birth: -431, death: -386, kaoju: '推定' },  // 斯巴达武将
+    lagoniya_lechaeum_shouling: { birth: -495, death: -386, kaoju: '推定' },  // 斯巴达武将
     lagoniya_gorgopas: { birth: -430, death: -388, kaoju: '推定' },  // 戈尔戈帕斯
-    chalkidike_olynthus_shouling: { birth: -421, death: -376, kaoju: '推定' },  // 卡尔基季基同盟武将
-    chalkidike_torone_shouling: { birth: -420, death: -375, kaoju: '推定' },  // 卡尔基季基同盟武将
+    chalkidike_olynthus_shouling: { birth: -421, death: -358, kaoju: '推定' },  // 卡尔基季基同盟武将
     lagoniya_lysanoridas: { birth: -420, death: -375, kaoju: '推定' },  // 吕萨诺里达斯
     lagoniya_gorgoleon: { birth: -420, death: -375, kaoju: '推定' },  // 戈尔戈莱昂
     lagoniya_nicolochus: { birth: -415, death: -370, kaoju: '推定' },  // 尼科洛库斯
     lagoniya_mnasippus: { birth: -415, death: -372, kaoju: '推定' },  // 姆纳西普斯
     aqimeinide_kyprothemis: { birth: -405, death: -360, kaoju: '推定' },  // 库普罗忒弥斯
     sesali_alexander_pherae: { birth: -400, death: -358, kaoju: '推定' },  // 费莱的亚历山大
-    chalkidike_potidaea_shouling: { birth: -403, death: -358, kaoju: '推定' },  // 托罗尼与波提狄亚守帅
     maqidun_perdiccas_iii: { birth: -395, death: -359, kaoju: '推定' },  // 佩尔迪卡斯三世
     xila_argaeus_ii: { birth: -400, death: -359, kaoju: '推定' },  // 阿尔盖乌斯
     boootiya_pammenes: { birth: -400, death: -350, kaoju: '推定' },  // 帕梅内斯

@@ -21,6 +21,7 @@ import { animalDeOf, animalLivesByWater, animalNativeAt, animalNearField, syncTr
 import { animalHerdSize } from '../../world/environment/animalCatalog';
 import { forestCoverAt, tacticalTreeKeepRatio } from '../../world/environment/forestModel';
 import { localSeasonAtLat } from '../../world/environment/seasonalGround';
+import { loadRealRelief } from '../../world/environment/landform';
 import { plantRegionalizeTree, plantTreeAt } from '../../world/environment/plantCatalog';
 import { resolveFactionWonder } from '../../world/environment/cultureClimateAnchor';
 import { LandSeaSystem } from '../../world/land-sea/LandSeaSystem';
@@ -33,6 +34,7 @@ import { setCachedViennaMapData } from './Scene13SpriteCache';
 import { loadDeCampaignMapForGround, populateDeCampaignObjects } from './Scene13DeCampaignLoader';
 import { clampMapWaterRatio, gateMapWater, enrichDeBattlefieldMidfield, mapSeaOrientationTransform } from './Scene13MapWaterAdapter';
 import { BATTLEFIELDS } from '../../data/Battlefields';
+import { CITIES_V2 } from '../../data/cities_v2';
 import { applyMapEdits, loadMapEdits, mapEditKeyOf, refreshDecorLift } from './Scene13MapEdits';
 import { carveStrategicRoads, inMountainFootprint, localSettlementRoad, passValleyAxisFromRoads, projectTacticalRoads, resolveTacticalRoadSurface, roadsideTreeCandidates, tacticalRoadNodeId, valleyRoads, type TacticalDockSite } from './Scene13StrategicRoads';
 import { isPointOnRoadNetwork } from './Scene13SuburbanRoads';
@@ -66,6 +68,20 @@ function resolveBakedBattlefieldSiteId(lat: number | undefined, lng: number | un
         }
     }
     return bestId;
+}
+
+/** 野战借用最近据点那张底图的最远距离（公里）；再远就用气候模板 */
+const FIELD_SITE_MAX_KM = 100;
+
+/** 野战地点附近的据点，由近到远 */
+function citiesNearField(lat: number | undefined, lng: number | undefined): string[] {
+    if (lat === undefined || lng === undefined) return [];
+    const cosLat = Math.cos((lat * Math.PI) / 180) || 1;
+    return CITIES_V2
+        .map((c) => ({ id: c.id, km: Math.hypot((c.lat - lat) * 111.32, (c.lng - lng) * 111.32 * cosLat) }))
+        .filter((c) => c.km <= FIELD_SITE_MAX_KM)
+        .sort((a, b) => a.km - b.km)
+        .map((c) => c.id);
 }
 
 /** 未改造的据点／主题地图数据与在途请求。后续转置、海向校正和城基改造都会另建数组，不回写这里。 */
@@ -200,6 +216,16 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
                 palustrine_swamp: 'theme_palustrine_swamp.json',
             };
             const waterKind = this.environmentPlan?.waterKind;
+            // 🔴 [2026-12-31 主人「战术地图的样式特别少了好多」] 气候模板只有 18 套，同一气候带的野战总是同一片山林。
+            //    先借最近据点那张底图的山林；河湖仍由 relocateTemplateWater 按本地河道走向重画，海边仍用海岸模板。
+            if (!this.tournament && !this.defenderCityId && waterKind !== 'sea') {
+                for (const id of citiesNearField(this.centerLat, this.centerLng)) {
+                    const site = await load('site_' + id + '.json');
+                    if (site?.header?.script !== 'Arabia.rms' || calcWaterRatio(site) > (waterKind === 'river' || waterKind === 'lake' ? 0.12 : 0.02)) continue;
+                    // 去掉据点骨架：这里不是那座城，道路、水体都按野战地点算
+                    return { ...site, header: { ...site.header, skeleton: undefined } };
+                }
+            }
             if (waterKind && waterKind !== 'none') {
                 const waterVariant = await load(`theme_${theme}_${waterKind}.json`);
                 if (waterVariant) return waterVariant;
@@ -340,8 +366,11 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
             if (this.groundLayerGL) this.groundLayerGL.destroy();
             // 🔴 [2026-10-11] 底面四张素材（草/沙/林/水）按战场所在气候主题取，来源＝一份 environmentPlan.groundTiles（沙漠＝沙地、雪原＝雪林等），不再恒为 gr2 绿草 + bch 沙 + for 林 + 绿河
             const yieldGroundStep = () => new Promise<void>((r) => window.setTimeout(r, 0));
-            // 晋级赛的杂地由 paintDeGroundMix 照 DE 一团团撒，着色器那层随机副地面收起来（副地面＝主地面）
-            const glTiles = this.tournament && groundTiles ? { ...groundTiles, dry: groundTiles.grass } : groundTiles;
+            // 杂地由 paintDeGroundMix 照 DE 一团团撒，着色器那层随机副地面收起来（副地面＝主地面）。史实专图各有自己配好的地面，不掺
+            const mixGround = !!this.tournament || (!rawMapData?.isDeCampaign && rawMapData?.header?.script === 'Arabia.rms');
+            // 高低照当地真实地势来；史实专图、晋级赛的布局各有自己的高低，不换
+            const reliefJob = mixGround && !this.tournament && this.environmentPlan ? loadRealRelief(preLat, preLng, mapData.width) : null;
+            const glTiles = mixGround && groundTiles ? { ...groundTiles, dry: groundTiles.grass } : groundTiles;
             const glLayer = await Scene13GroundLayerGL.create(cv, mapData, glTiles, { isSiege: true });
             if (gen !== this.assetGen) {
                 glLayer.destroy();
@@ -370,12 +399,19 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
                 this.useGroundGL = true;
             };
             const baseTerrain = groundTiles?.grass ?? this.environmentPlan?.baseTerrain ?? DEFAULT_TERRAIN_TILE;
+            const relief = reliefJob ? await reliefJob.catch(() => null) : null;
             await yieldGroundStep();
             if (gen !== this.assetGen) {
                 if (this.groundLayerGL === glLayer) this.groundLayerGL = null;
                 glLayer.destroy();
                 releaseGround();
                 return;
+            }
+
+            if (this.environmentPlan) this.environmentPlan.relief = relief;
+            if (relief) {
+                glLayer.applyRealRelief(relief);
+                console.info(`[Scene13WarLayer] ⛰ 当地地势：高差 ${relief.reliefM.toFixed(0)} 米，${relief.kind}，最高 ${relief.maxLevel.toFixed(1)} 级`);
             }
 
             // 🔴 [2026-10-11 主人令] 陆战口径：水/树林/建筑一律可通行 ⇒ 删去「保障所有出兵口与初始士兵不落入水体」
@@ -446,7 +482,7 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
                     const elevM = this.environmentPlan?.elevationM ?? 0;
                     const slopeDeg = this.environmentPlan?.slopeDeg ?? 0;
                     const elevBand = this.environmentPlan?.elevationBand;
-                    const isHighland = elevBand === 'mountain' || elevBand === 'alpine' || elevBand === 'high_alpine' || elevBand === 'snow' || elevM >= 450 || slopeDeg >= 2.0;
+                    const isHighland = relief ? relief.kind === 'hills' || relief.kind === 'mountains' : elevBand === 'mountain' || elevBand === 'alpine' || elevBand === 'high_alpine' || elevBand === 'snow' || elevM >= 450 || slopeDeg >= 2.0;
                     glLayer.generateFieldBattleTerrain(VW, VH, seedStr, fieldProtect, isHighland);
                 }
                 // 🔴 [2026-12-07 主人「营地生成在河中了，请确保底图保底」「最好让营地附近的高地平整」]
@@ -1461,10 +1497,11 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
                     }
                 }
             }
-            if (this.tournament) {
-                // 放在道路、营寨、手工改动、良田之后：只掺还空着的地
-                await paintDeGroundMix(glLayer, baseTerrain, `${this.environmentPlan?.seed || 'tour'}_${this.centerLat}_${this.centerLng}`,
-                    this.centerLat !== undefined && this.centerLng !== undefined && isMudGroundAt(this.centerLat, this.centerLng, this.environmentPlan?.buildingStyle));
+            if (mixGround) {
+                // 放在道路、营寨、手工改动、良田之后：只掺还空着的地。晋级赛每场换一套；攻城、野战跟着地点走，同一个地方每次都一样
+                const mixSeed = this.tournament ? `${this.environmentPlan?.seed || 'tour'}_${this.centerLat}_${this.centerLng}`
+                    : this.defenderCityId ?? `${preLat.toFixed(2)}_${preLng.toFixed(2)}`;
+                await paintDeGroundMix(glLayer, baseTerrain, mixSeed, isMudGroundAt(preLat, preLng, this.environmentPlan?.buildingStyle), !!this.tournament);
                 if (gen !== this.assetGen) { if (this.groundLayerGL === glLayer) this.groundLayerGL = null; glLayer.destroy(); releaseGround(); return; }
             }
             activateGroundCanvas();
@@ -1743,6 +1780,7 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
     const isArid = /^(des|pal|qs|ds5|pal1)/i.test(baseTerrain);
     const elevM = this.environmentPlan?.elevationM ?? 0;
     const elevBand = this.environmentPlan?.elevationBand;
+    const relief = this.environmentPlan?.relief;
     // 🔴 [2026-12-08 主人「四季用的图不能一样」] 与城郊村落同一口径取当地季节（0 春 1 夏 2 秋 3 冬，南半球对调）；
     //    旧写法拿 sceneSeason（0 夏 1 秋 2 冬）当四季用，冬天的田会贴成秋天，春天永远出不来。
     const rawCalSeason = calendarSeason ?? (window as any).game?.timeSystem?.getSeason?.();
@@ -1931,7 +1969,8 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
             });
             glLayer.flushFoundation();
         }
-    } else if (!glLayer.data?.header?.z13AutoGenerated && (elevM >= 350 || elevBand === 'mountain' || elevBand === 'alpine' || elevBand === 'high_alpine')) {
+    } else if (!glLayer.data?.header?.z13AutoGenerated && (relief ? relief.kind === 'hills' || relief.kind === 'mountains'
+        : elevM >= 350 || elevBand === 'mountain' || elevBand === 'alpine' || elevBand === 'high_alpine')) {
         const mountainPool = getClimateMountainPool.call(this, isSnow);
         const N = glLayer.data?.width ?? 120;
         const atkSpawns = this.attackSpots();
@@ -2007,8 +2046,12 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
             }
         }
         const poolCands = hillCands.length > 0 ? hillCands : fallbackCands;
-        if (poolCands.length > 0) {
-            const hc = poolCands[Math.floor(Math.random() * poolCands.length)];
+        const stood: Array<{ x: number; y: number }> = [];
+        for (let left = relief?.kind === 'mountains' ? 2 : 1; left > 0; left--) {
+            const free = poolCands.filter((p) => stood.every((q) => Math.hypot(p.x - q.x, (p.y - q.y) * 1.6) > 1350));
+            if (!free.length) break;
+            const hc = free[Math.floor(Math.random() * free.length)];
+            stood.push(hc);
             const mAsset = mountainPool[Math.floor(Math.random() * mountainPool.length)];
             clearRocksOnMountain(hc.x, hc.y, 1.85);
             pushRelic(mAsset, hc.x, hc.y, Math.random() < 0.5, 1.85, 0, 0, true);

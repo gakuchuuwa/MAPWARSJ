@@ -24,11 +24,13 @@ for (const a of ids) for (const d of ids) {
 }
 console.log(`全部势力两两对阵，撞色的占 ${(clash / pairs * 100).toFixed(0)}%；反差色用到 ${[...used].map(([c, n]) => `${c} ${(n / clash * 100).toFixed(0)}%`).join('、')}`);
 ok(stuck === 0, '对手换了反差色的，没有一场还撞着乱入者一方');
-const rome = contrastColorFor(C.nuowei, C.luoma_gongheguo);
-ok(!!rome, `挪威 ${C.nuowei} 打罗马共和国 ${C.luoma_gongheguo}：挪威不变，罗马换 ${rome}`);
+const romeColor = '#AE3139';   // 与挪威 #A92F36 近乎同色（撞色条件缩小后，原罗马共和国红已分得开）
+const rome = contrastColorFor(C.nuowei, romeColor);
+ok(!!rome, `挪威 ${C.nuowei} 打近乎同色的 ${romeColor}：挪威不变，对手换 ${rome}`);
 ok(contrastColorFor('#DF0000', '#1F4FB0') === null, '红对蓝分得开，不换');
 ok(contrastColorFor('#DF0000', '#F2B61C') === null, '红对黄分得开，不换');
-ok(contrastColorFor('#1F4FB0', '#2A5EA0') === '#D0281E', '蓝对蓝，对手换朱红');
+ok(contrastColorFor('#1F4FB0', '#2352B2') === '#D99A1E', '蓝对蓝，对手换互补的金黄');
+ok(contrastColorFor('#D0281E', '#D42B20') === '#1A8C8C', '红对红，对手换互补的青碧');
 const id = paintId('luoma_gongheguo', rome!);
 ok(/^[\w-]+$/.test(id) && baseFactionId(id) === 'luoma_gongheguo' && paintColorOf(id) === rome && paintColorOf('nuowei') === null, `编号 ${id} 能还原，也能当样式类名`);
 ok(flagShapeOfFaction(id) === flagShapeOfFaction('luoma_gongheguo'), '换色不换旗形');

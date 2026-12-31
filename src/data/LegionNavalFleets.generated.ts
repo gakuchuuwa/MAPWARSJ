@@ -1,5 +1,5 @@
 /**
- * DE 老船模兜底舰队表（248 支军团；2026-12-25 起新海战与战略地图船模均改走 src/naval/ships/fleets.mjs 与 types.mjs，
+ * DE 老船模兜底舰队表（258 支军团；2026-12-25 起新海战与战略地图船模均改走 src/naval/ships/fleets.mjs 与 types.mjs，
  * 本表只给大地图在新船模画不成时退回 DE 船图用）。
  */
 export interface LegionNavalFleetRoster {
@@ -251,6 +251,16 @@ export const LEGION_NAVAL_FLEET_ROSTERS: Readonly<Record<string, LegionNavalFlee
     "城堡时代湘楚军团": { flagShipKey: 'LOU_CHUAN', frontShipKey: 'DEMO_SHIP', mainShipKey: 'LOU_CHUAN', backShipKey: 'CATAPULT_SHIP', navalTier: "远洋强权" },
     "帝国时代湖广军团": { flagShipKey: 'LOU_CHUAN', frontShipKey: 'FAST_FIRE_SHIP', mainShipKey: 'LOU_CHUAN', backShipKey: 'CANNON_GALLEON', navalTier: "近海与内河水师" },
     "先秦军团": { flagShipKey: 'LOU_CHUAN', frontShipKey: 'MONOREME', mainShipKey: 'DRAGON_SHIP', backShipKey: 'INCENDIARY_RAFT', navalTier: "近海与内河水师" },
+    "轻勇骑": { flagShipKey: 'LOU_CHUAN', frontShipKey: 'MONOREME', mainShipKey: 'DRAGON_SHIP', backShipKey: 'INCENDIARY_RAFT', navalTier: "近海与内河水师" },
+    "虎豹骑": { flagShipKey: 'TRANSPORT_SHIP', frontShipKey: 'CANOE', mainShipKey: 'TRANSPORT_SHIP', backShipKey: 'CANOE', navalTier: "沿岸渔猎渡河" },
+    "北府兵": { flagShipKey: 'LOU_CHUAN', frontShipKey: 'MONOREME', mainShipKey: 'DRAGON_SHIP', backShipKey: 'INCENDIARY_RAFT', navalTier: "近海与内河水师" },
+    "玄甲军": { flagShipKey: 'LOU_CHUAN', frontShipKey: 'FIRE_GALLEY', mainShipKey: 'DRAGON_SHIP', backShipKey: 'FIRE_SHIP', navalTier: "近海与内河水师" },
+    "怯薛军": { flagShipKey: 'TRANSPORT_SHIP', frontShipKey: 'CANOE', mainShipKey: 'TRANSPORT_SHIP', backShipKey: 'CANOE', navalTier: "纯内陆无水师" },
+    "铁浮屠": { flagShipKey: 'LOU_CHUAN', frontShipKey: 'INCENDIARY_SHIP', mainShipKey: 'LOU_CHUAN', backShipKey: 'CATAPULT_SHIP', navalTier: "近海与内河水师" },
+    "铁鹞子": { flagShipKey: 'TRANSPORT_SHIP', frontShipKey: 'CANOE', mainShipKey: 'TRANSPORT_SHIP', backShipKey: 'CANOE', navalTier: "沿岸渔猎渡河" },
+    "皮室军": { flagShipKey: 'TRANSPORT_SHIP', frontShipKey: 'CANOE', mainShipKey: 'TRANSPORT_SHIP', backShipKey: 'CANOE', navalTier: "纯内陆无水师" },
+    "秦锐士": { flagShipKey: 'LOU_CHUAN', frontShipKey: 'MONOREME', mainShipKey: 'DRAGON_SHIP', backShipKey: 'INCENDIARY_RAFT', navalTier: "近海与内河水师" },
+    "戚家军": { flagShipKey: 'LOU_CHUAN', frontShipKey: 'INCENDIARY_SHIP', mainShipKey: 'JUNK', backShipKey: 'CANNON_GALLEON', navalTier: "近海与内河水师" },
     "岳家军": { flagShipKey: 'LOU_CHUAN', frontShipKey: 'HEAVY_INCENDIARY_SHIP', mainShipKey: 'LOU_CHUAN', backShipKey: 'CATAPULT_SHIP', navalTier: "远洋强权" },
     "帝国时代西班牙征服军团": { flagShipKey: 'GALLEON', frontShipKey: 'ELITE_CARAVEL', mainShipKey: 'GALLEON', backShipKey: 'ELITE_CANNON_GALLEON', navalTier: "远洋强权" },
     "帝国时代葡萄牙风琴军团": { flagShipKey: 'HERO_VASCODAGAMA', frontShipKey: 'ELITE_CARAVEL', mainShipKey: 'GALLEON', backShipKey: 'ELITE_CANNON_GALLEON', navalTier: "远洋强权" },

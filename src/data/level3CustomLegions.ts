@@ -31,8 +31,10 @@ export interface Level3LegionDef {
     shipId: string;
     buildingStyle: BuildingStyle;
     commanderUnit?: string;
-    /** true＝四级自定义军团：主人自己配的，不受编制规则限制（三排可用英雄，不查样式、排序、象车），兵模也不计入「已套用」 */
+    /** true＝四级自定义军团：给点名的武将单独用（一般一人，秦锐士两人，见 generals），主人自己配的，不受编制规则限制（三排可用英雄，不查样式、排序、象车），兵模也不计入「已套用」 */
     level4?: boolean;
+    /** 四级军团只给这几位武将用（武将名），多一人少一人都报错 */
+    generals?: string[];
 }
 
 export const LEVEL_3_LEGIONS: Level3LegionDef[] = [
@@ -75,9 +77,10 @@ export const LEVEL_3_LEGIONS: Level3LegionDef[] = [
     {
         name: '岳家军',
         level4: true,   // [2026-12-30 主人令「岳家军改为四级军团，属于自定义军团，不受限制」]
+        generals: ['岳飞'],
         formationMode: 'balance_yoke',
         slots: [
-            { type: 'liao_dao', count: 4 },
+            { type: 'hero_littlejohn', count: 4 },
             { type: 'hero_cumanchief', count: 2 },
             { type: 'hero_sudingfang', count: 3 },
         ],
@@ -87,8 +90,180 @@ export const LEVEL_3_LEGIONS: Level3LegionDef[] = [
         commanderUnit: 'hero_lubu',
         buildingStyle: 'CENTRAL',
     },
+    // 🔴 [2026-12-31 主人令「建立一支四级军团，轻勇骑。给霍去病用。」]
+    //    名出《史记·卫将军骠骑列传》：霍去病初战即领「轻勇骑八百」。全骑兵、马不披甲：前排持矛，中排持刀（河西之战「合短兵」），后排骑射。
+    {
+        name: '轻勇骑',
+        level4: true,
+        generals: ['霍去病'],
+        formationMode: 'triangle',
+        slots: [
+            { type: 'hero_whitetigeryan', count: 2 },
+            { type: 'hero_bledathehun', count: 3 },
+            { type: 'hero_yuanshao', count: 4 },
+        ],
+        regions: [],
+        parentLegion: '古典时代华夏军团',
+        shipId: 'LOU_CHUAN',
+        commanderUnit: 'hero_genghiskhan',
+        buildingStyle: 'CENTRAL',
+    },
     // 🔴 [2026-10-05 主人令「都套用在游戏中」] 瓦良格卫队本体（兵营兵）与精锐首领，二级瓦良格军团的 3 个槽位放不下，单列一支三级军团，
     //    给罗斯（雅罗斯拉夫，瓦良格卫队的发源地）用；时代按 988 年起的卫队与雅罗斯拉夫在位（1019–1054）定为封建。
+    // 🔴 [2026-12-31 主人令「建立一支四级军团…」「符合历史吗，兵种我来安排就行」] 下面九支只定名号和武将；三排、阵型、主将先照抄武将原来的军团，等主人安排。
+    // 《三国志·曹纯传》：曹纯「督虎豹骑」，注引《魏书》「皆天下骁锐」；是曹操的亲军
+    {
+        name: '虎豹骑',
+        level4: true,
+        generals: ['曹操'],
+        formationMode: 'triangle',
+        slots: [
+            { type: 'hero_zhaoyun', count: 2 },
+            { type: 'hero_whitetigeryan', count: 3 },
+            { type: 'hero_yuanshao', count: 4 },
+        ],
+        regions: [],
+        parentLegion: '古典时代太行军团',
+        shipId: 'LOU_CHUAN',
+        commanderUnit: 'hero_caocao',
+        buildingStyle: 'WEI',
+    },
+    // 《晋书·刘牢之传》：谢玄镇广陵募骁勇，「百战百胜，号为北府兵，敌人畏之」
+    {
+        name: '北府兵',
+        level4: true,
+        generals: ['谢玄'],
+        formationMode: 'echelon',
+        slots: [
+            { type: 'hero_zhangfei', count: 4 },
+            { type: 'hero_zhouyu', count: 3 },
+            { type: 'hero_luunhanchu', count: 2 },
+        ],
+        regions: [],
+        parentLegion: '古典时代吴越军团',
+        shipId: 'INCENDIARY_RAFT',
+        commanderUnit: 'hero_sunce',
+        buildingStyle: 'JIANGNAN',
+    },
+    // 《资治通鉴》卷一八八：「秦王世民选精锐千馀骑，皆皂衣玄甲」，世民亲被玄甲为前锋
+    {
+        name: '玄甲军',
+        level4: true,
+        generals: ['李世民'],
+        formationMode: 'triangle',
+        slots: [
+            { type: 'hero_zhaoyun', count: 2 },
+            { type: 'hero_dongzhuo', count: 3 },
+            { type: 'hero_yuanshao', count: 4 },
+        ],
+        regions: [],
+        parentLegion: '封建时代中原军团',
+        shipId: 'FIRE_GALLEY',
+        commanderUnit: 'hero_lubu',
+        buildingStyle: 'CENTRAL',
+    },
+    // 《元史·兵志》：四怯薛由太祖命博尔忽、博尔术、木华黎、赤老温分领，番直宿卫
+    {
+        name: '怯薛军',
+        level4: true,
+        generals: ['成吉思汗'],
+        formationMode: 'triangle',
+        slots: [
+            { type: 'hero_zhaoyun', count: 2 },
+            { type: 'hero_tokhtamyshkhan', count: 3 },
+            { type: 'hero_genghiskhan', count: 4 },
+        ],
+        regions: [],
+        parentLegion: '城堡时代蒙古军团',
+        shipId: 'DEMO_RAFT',
+        commanderUnit: 'hero_lubu',
+        buildingStyle: 'MONGOL',
+    },
+    // 《宋史·刘锜传》：兀术牙兵「皆重铠甲，号铁浮图」，三人为伍
+    {
+        name: '铁浮屠',
+        level4: true,
+        generals: ['完颜宗弼'],
+        formationMode: 'triangle',
+        slots: [
+            { type: 'hero_zhaoyun', count: 2 },
+            { type: 'hero_wanyan', count: 3 },
+            { type: 'hero_ibrahimlodi', count: 4 },
+        ],
+        regions: [],
+        parentLegion: '城堡时代女真军团',
+        shipId: 'LOU_CHUAN',
+        commanderUnit: 'hero_kotyankhan',
+        buildingStyle: 'NORTHEAST',
+    },
+    // 《宋史·兵志》：「有平夏骑兵谓之铁鹞子者，百里而走，千里而期」；《夏国传》元昊有铁骑三千分十部
+    {
+        name: '铁鹞子',
+        level4: true,
+        generals: ['李元昊'],
+        formationMode: 'crescent',
+        slots: [
+            { type: 'hero_tokhtamyshkhan', count: 3 },
+            { type: 'hero_subotai', count: 2 },
+            { type: 'hero_luunhanchu', count: 4 },
+        ],
+        regions: [],
+        parentLegion: '城堡时代大夏军团',
+        shipId: 'DEMO_RAFT',
+        commanderUnit: 'hero_genghiskhan',
+        buildingStyle: 'HEXI',
+    },
+    // 《辽史·百官志》：「皮室军自太祖时已有，即腹心部是也」；太宗时才扩大定名
+    {
+        name: '皮室军',
+        level4: true,
+        generals: ['耶律阿保机'],
+        formationMode: 'balance_yoke',
+        slots: [
+            { type: 'hero_dongzhuo', count: 4 },
+            { type: 'hero_yuanshao', count: 2 },
+            { type: 'hero_ibrahimlodi', count: 3 },
+        ],
+        regions: [],
+        parentLegion: '封建时代漠南军团',
+        shipId: 'DEMO_RAFT',
+        commanderUnit: 'hero_wangtong',
+        buildingStyle: 'XIANBEI',
+    },
+    // 《荀子·议兵》：「魏氏之武卒，不可以遇秦之锐士」。主人原话说的是「铁鹰锐士」，史书没有这个番号，是小说《大秦帝国》里的叫法，故用史名
+    {
+        name: '秦锐士',
+        level4: true,
+        generals: ['白起', '司马错'],
+        formationMode: 'balance_yoke',
+        slots: [
+            { type: 'white_feather_guard', count: 4 },
+            { type: 'tiger_rider', count: 2 },
+            { type: 'elite_chukonu', count: 3 },
+        ],
+        regions: [],
+        parentLegion: '古典时代华夏军团',
+        shipId: 'LOU_CHUAN',
+        commanderUnit: 'hero_whitetigeryan',
+        buildingStyle: 'CENTRAL',
+    },
+    // 《明史·戚继光传》：募金华、义乌三千人，「戚家军名闻天下」
+    {
+        name: '戚家军',
+        level4: true,
+        generals: ['戚继光'],
+        formationMode: 'crescent',
+        slots: [
+            { type: 'hero_dafyddapgruffydd', count: 3 },
+            { type: 'hero_littlejohn', count: 2 },
+            { type: 'hero_zhouyu', count: 4 },
+        ],
+        regions: [],
+        parentLegion: '帝国时代燕晋军团',
+        shipId: 'LOU_CHUAN',
+        commanderUnit: 'hero_lubu',
+        buildingStyle: 'WEI',
+    },
     // ───────────────────────────────────────────────────────────────────
     // 帝国时代·基础城堡兵专属 4 支　【2026-10-16 主人令新建】
     // 四个帝国文明的城堡兵「普通档」落在各自 3 档。

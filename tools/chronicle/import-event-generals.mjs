@@ -42,7 +42,7 @@ const aliases = {
 };
 // 经典战表的同一人物沿用原 ID（伊阙的公孙喜在事件表带韩军）。
 const battleIds = { 公孙喜: 'bfe_cb_wei_1', 国书: 'bfe_cb_qi_1', 阖闾: 'bfe_cb_wu_1', 赵弘: 'bfe_cb_baibo_2', 钟会: 'bfe_cb_caowei_4' };
-const roles = new Set(['守丞','将尉','北地廉县守城弩手','右贤王','左贤王','左鹿蠡王','匈奴右谷蠡王','蓝鞮日逐王','伊蠡王','呼衍王']);  // CC 12-13：呼衍王是北匈奴世袭职号，120—151 年不是库里那个呼衍王
+const roles = new Set(['守丞','将尉','北地廉县守城弩手','右贤王','左贤王','左鹿蠡王','匈奴右谷蠡王','蓝鞮日逐王','伊蠡王','呼衍王','月氏王','龟兹国王','烧何大帅','檀石槐西路大人']);  // CC 12-13：呼衍王是北匈奴世袭职号，120—151 年不是库里那个呼衍王
 function unnamed(name) {
     return !name || roles.has(name) || /(?:守将|部帅|主帅|守帅|骑帅|统帅|渠帅|豪帅|统领|守尉|将)$/.test(name);
 }
@@ -95,8 +95,13 @@ for (const e of rows) for (const key of ['攻方','守方']) {
     bound.get(t.主将id).add(t.势力id);
 }
 const canonical = new Map(), retired = new Set();
-// 武将表里正式建档的「势力_wujiang」优先作该势力的通用武将（CC 12-14 目录规则11）
-for (const g of raw.values()) if (g.factionId && g.generalId === g.factionId + '_wujiang') canonical.set(g.factionId, g);
+// 武将表里正式建档的「势力＋武将」优先作该势力的唯一通用武将（同势力只保留一个，优先标准 势力_wujiang）
+for (const g of raw.values()) {
+    if (!g.factionId || !g.generalName?.endsWith('武将')) continue;
+    const old = canonical.get(g.factionId);
+    if (!old || g.generalId === g.factionId + '_wujiang') canonical.set(g.factionId, g);
+}
+if (canonical.has('xianlingqiang') && !canonical.has('xianlian_qiang')) canonical.set('xianlian_qiang', canonical.get('xianlingqiang'));
 for (const g of previous.values()) {
     if (!g.generic) continue;
     const ids = bound.get(g.generalId);

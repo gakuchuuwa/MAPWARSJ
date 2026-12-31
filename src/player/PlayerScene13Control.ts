@@ -33,6 +33,9 @@ export interface Scene13PlayerApi {
     /** 战场美化开着没有，全部战术战斗共用一个开关 */
     getBattleLook?(): boolean;
     setBattleLook?(on: boolean): void;
+    /** 战术顶栏暂停键：只停战术推演，不动大战略的暂停状态 */
+    getTacticalPaused?(): boolean;
+    setTacticalPaused?(paused: boolean): void;
     /** 缩放后重绘 DE 城地面（可选钩子；Scene13WarLayer 目前没有实现——地面/装饰按 zoom 每帧重绘，缩放本身不需要它） */
     syncDeCityGround?(): void;
 }
@@ -49,6 +52,7 @@ export class PlayerScene13Control {
     private btnExit: HTMLButtonElement | null = null;
     private hint: HTMLSpanElement | null = null;
     private btnLook: HTMLButtonElement | null = null;
+    private btnPause: HTMLButtonElement | null = null;
     private zoomSlider: HTMLInputElement | null = null;
     private zoomLabel: HTMLSpanElement | null = null;
     private keys = new Set<string>();
@@ -200,6 +204,23 @@ export class PlayerScene13Control {
         this.btnAttack = mk('Q 自动', 'attack', 6);
         this.btnHold = mk('E 待命', 'hold', 7);
 
+        // 战术暂停键（只停战术推演，不改大战略暂停状态）；放在速度键左侧
+        const btnPause = document.createElement('button');
+        btnPause.className = 's13-bar-cmd s13-bar-pause';
+        btnPause.textContent = '暂停';
+        btnPause.title = '暂停战术推演';
+        btnPause.style.cssText = `
+            order:4; height:22px; padding:0 8px; cursor:pointer; font-family:inherit; font-weight:800; font-size:11.5px; color:#e6d5b8;
+            background:rgba(18,14,10,0.82); border:1px solid rgba(212,175,55,0.38); border-radius:4px; transition:all 0.16s ease;`;
+        btnPause.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const next = !(this.scene.getTacticalPaused?.() ?? false);
+            this.scene.setTacticalPaused?.(next);
+            this.refresh();
+        });
+        bar.appendChild(btnPause);
+        this.btnPause = btnPause;
+
         // [2026-12-23 主人令「先在晋级赛做调色和战尘，加个开关」；12-24 令「统一到其他模式」] 全部战术战斗都有，当场生效
         const lookCss = `
             order:8; display:none; align-items:center; height:22px; padding:0 8px; cursor:pointer; font-family:inherit; font-weight:800; font-size:11.5px;
@@ -322,6 +343,16 @@ export class PlayerScene13Control {
         }
         this.bar.style.display = 'flex';
         this.syncZoomUI();
+        const paused = this.scene.getTacticalPaused?.() ?? false;
+        if (this.btnPause) {
+            this.btnPause.style.display = 'inline-flex';
+            this.btnPause.style.alignItems = 'center';
+            this.btnPause.textContent = paused ? '继续' : '暂停';
+            this.btnPause.title = paused ? '继续战术推演' : '暂停战术推演';
+            this.btnPause.style.background = paused ? 'linear-gradient(180deg, rgba(132,94,28,0.88), rgba(68,46,12,0.94))' : 'rgba(18,14,10,0.82)';
+            this.btnPause.style.borderColor = paused ? 'rgba(245,204,102,0.85)' : 'rgba(212,175,55,0.38)';
+            this.btnPause.style.color = paused ? '#fff6dc' : '#e6d5b8';
+        }
         const showToggle = (b: HTMLButtonElement | null, state: boolean | null, text: string): void => {
             if (!b) return;
             b.style.display = state === null ? 'none' : 'inline-flex';

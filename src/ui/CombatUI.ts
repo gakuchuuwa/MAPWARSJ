@@ -674,6 +674,8 @@ export class CombatUI {
     /** 立绘校正器是否打开（供键盘导航等外部模块判定：校正期间方向键/WASD 不得平移镜头） */
     public isCorrectorOpen(): boolean { return this.correctorOpen; }
     private correctorSide: 'attacker' | 'defender' = 'attacker';
+    /** 当前 F2 选中的立绘目标键：'attacker' | 'defender' | 'lineup:0:<generalId>' | 'lineup:1:<generalId>' */
+    private correctorTargetKey: string = 'attacker';
     private correctorPanel: HTMLDivElement | null = null;
     private correctorPrevPaused = false;
     /** 实时预览用：DEFAULT_PORTRAIT_ADJUST 的工作副本，仅覆盖当前编辑张 */
@@ -692,6 +694,21 @@ export class CombatUI {
     private leftCrosshair: HTMLDivElement | null = null;
     private rightCrosshair: HTMLDivElement | null = null;
     private crosshairBtn: HTMLButtonElement | null = null;
+    /** F2 选中副将时临时借用该侧底部大立绘主位，此处保存原主将快照以便切走或关闭 F2 时无损还原 */
+    private correctorMainPreview: {
+        side: 'attacker' | 'defender';
+        targetKey: string;
+        origSrc: string;
+        origPath: string;
+        origFallen: boolean;
+        origFacing: PortraitSourceFacing;
+        origName: string;
+        origGeneralId: string;
+        origFamousDisplay: string;
+        origLegionText: string;
+        origLegionDisplay: string;
+        origLegionTitle: string;
+    } | null = null;
 
     /** F2 开启时：点击武将名 → 选文件夹 + 绑立绘 */
     private portraitPickerPanel: HTMLDivElement | null = null;
@@ -704,6 +721,7 @@ export class CombatUI {
     private portraitPickerCatalog: { folder: string; label: string; images: string[] }[] = [];
     private portraitPickerGeneralId: string | null = null;
     private portraitPickerSide: 'attacker' | 'defender' | null = null;
+    private portraitPickerTargetKey: string | null = null;
     private portraitPickerSelectedPath: string | null = null;
     private portraitPickerOpen = false;
     /** 选图器 catalog 版本号（写盘/绑图后 bump，强制缩略图 cache-bust） */
@@ -713,6 +731,7 @@ export class CombatUI {
         sourcePath: string;
         targetFolder: string;
         side: 'attacker' | 'defender';
+        targetKey: string;
         destPath: string;
     }[] = [];
 
@@ -1026,6 +1045,14 @@ export class CombatUI {
         leftFrame.appendChild(this.leftFamousBadge);
         this.leftMinBtn = this.createPortraitMinimizeBtn('left');
         leftFrame.appendChild(this.leftMinBtn);
+        leftFrame.addEventListener('click', (e) => {
+            if (!this.correctorOpen || this.portraitPickerOpen) return;
+            e.stopPropagation();
+            const active = this.resolveActiveCorrectorTarget();
+            if (active?.visualSide === 'left') return;
+            const side: 'attacker' | 'defender' = this.scene13SidesFlipped ? 'defender' : 'attacker';
+            this.selectCorrectorTargetKey(side);
+        });
 
         const rightFrame = this.createPortraitFrame();
         this.rightPortraitFrame = rightFrame;
@@ -1048,6 +1075,14 @@ export class CombatUI {
         rightFrame.appendChild(this.rightFamousBadge);
         this.rightMinBtn = this.createPortraitMinimizeBtn('right');
         rightFrame.appendChild(this.rightMinBtn);
+        rightFrame.addEventListener('click', (e) => {
+            if (!this.correctorOpen || this.portraitPickerOpen) return;
+            e.stopPropagation();
+            const active = this.resolveActiveCorrectorTarget();
+            if (active?.visualSide === 'right') return;
+            const side: 'attacker' | 'defender' = this.scene13SidesFlipped ? 'attacker' : 'defender';
+            this.selectCorrectorTargetKey(side);
+        });
 
         // --- 优劣均 兵力状态指示器（垂直对齐于武将竖排铭牌与势力牌正下方，仅激活项显示）---
         const leftIndGroup = document.createElement('div');
@@ -2730,7 +2765,7 @@ export class CombatUI {
      * 🔴 [2026-12-27 主人令「战略地图的五个武将立绘，要和战术模式一样。五人都显示立绘」]
      */
     private syncStrategicLineups(): void {
-        if (this.scene13LayoutOn) return;   // 战术模式自己管
+        if (this.scene13LayoutOn || this.correctorOpen) return;   // 战术模式自己管；F2 校正期间不重建立绘栏
         const battle = this.currentBattle;
         const units = this.currentRegionalUnits ?? (battle ? { attackers: [battle.attacker], defenders: [battle.defender] } : null);
         const army = this.followedArmy;
@@ -2848,13 +2883,20 @@ export class CombatUI {
                 captionRow.appendChild(caption);
 
                 card.append(stage, captionRow);
-                if (!this.scene13LayoutOn && this.followedArmy?.staffGeneralIds?.includes(general.generalId)) {
-                    card.classList.add('qt-pick');
-                    card.addEventListener('click', (e) => {
+                const pickable = !this.scene13LayoutOn && !!this.followedArmy?.staffGeneralIds?.includes(general.generalId);
+                if (pickable) card.classList.add('qt-pick');
+                card.addEventListener('click', (e) => {
+                    if (this.correctorOpen) {
+                        if (this.portraitPickerOpen) return;
+                        e.stopPropagation();
+                        this.selectCorrectorTargetKey(`lineup:${f}:${general.generalId}`);
+                        return;
+                    }
+                    if (pickable) {
                         e.stopPropagation();
                         this.pickLead(general.generalId);
-                    });
-                }
+                    }
+                });
                 column.appendChild(card);
             });
             document.body.appendChild(column);
@@ -2882,6 +2924,7 @@ export class CombatUI {
         layout();
         window.addEventListener('resize', layout);
         this.lineupPortraitLayout = layout;
+        if (this.correctorOpen) this.refreshPortraitPointerState();
         if (!this.scene13LayoutOn) return;   // 战略地图上大立绘由战略面板管
         for (const f of [0, 1] as const) if (lineups[f].length) this.highlightLineupGeneral(f, lineups[f][0].generalId);
     }
@@ -4630,7 +4673,7 @@ export class CombatUI {
      * [2026-06-12 美化] 数字与地图标签统一为「万」制：≥1 万显示两位小数（战斗中百位变动可见），
      * <1 万保留整数。弃用 en-US 千分位逗号（同屏两套数字格式）。
      */
-    private renderSideLabel(side: 'attacker' | 'defender', name: string, regularTroops: number, totalTroops?: number): void {
+    private renderSideLabel(side: 'attacker' | 'defender', name: string, regularTroops: number, totalTroops?: number, fieldTroops?: number): void {
         const nameEl = this.sideElement(side, this.leftSideNameSpan, this.rightSideNameSpan);
         const barTroopsBadge = this.sideElement(side, this.leftBarTroopsBadge, this.rightBarTroopsBadge);
         const isLeft = this.isSideOnLeft(side);
@@ -4658,12 +4701,14 @@ export class CombatUI {
 
         if (barTroopsBadge) {
             const tot = Math.max(0, Math.floor(totalTroops ?? regularTroops));
-            const totStr = tot >= 10000 ? `${(tot / 10000).toFixed(2)}万` : `${tot}`;
+            const wan = (v: number): string => v >= 10000 ? `${(v / 10000).toFixed(2)}万` : `${v}`;
+            const onField = fieldTroops === undefined ? null : Math.max(0, Math.floor(fieldTroops));
+            const totStr = onField === null ? wan(tot) : `场上 ${wan(onField)} · 共 ${wan(tot)}`;
             const totSig = `${side}|${totStr}|${tot}`;
             if (barTroopsBadge.dataset.sig !== totSig) {
                 barTroopsBadge.dataset.sig = totSig;
                 if (barTroopsBadge.textContent !== totStr) barTroopsBadge.textContent = totStr;
-                barTroopsBadge.title = `${side === 'attacker' ? '攻方' : '守方'}全军总兵力：${tot} 人（含各路援军）`;
+                barTroopsBadge.title = `${side === 'attacker' ? '攻方' : '守方'}全军总兵力：${tot} 人（含各路援军）${onField === null ? '' : `，场上 ${onField} 人`}`;
                 barTroopsBadge.style.display = 'inline-block';
             }
         }
@@ -5643,12 +5688,16 @@ export class CombatUI {
         }, true);
 
         document.addEventListener('keydown', (e) => {
-            // F2 在战斗界面可见时开关校正面板
+            // F2 在画面上有任意立绘可见时开关校正面板（战斗界面或大地图跟随军团均可）
             if (e.key === 'F2') {
-                if (!this.isVisible) return;
+                if (this.correctorOpen) {
+                    e.preventDefault();
+                    this.closeCorrector();
+                    return;
+                }
+                if (this.collectCorrectorTargets().length === 0) return;
                 e.preventDefault();
-                if (this.correctorOpen) this.closeCorrector();
-                else this.openCorrector();
+                this.openCorrector();
                 return;
             }
             if (!this.correctorOpen) return;
@@ -5675,7 +5724,7 @@ export class CombatUI {
                     if (e.shiftKey) this.closeCorrector(true);
                     else this.closeCorrector();
                     break;
-                case 'Tab': e.preventDefault(); this.switchCorrectorSide(); break;
+                case 'Tab': e.preventDefault(); this.switchCorrectorTarget(e.shiftKey ? -1 : 1); break;
                 case 'Enter': e.preventDefault(); this.runCorrectorExclusive(() => this.flushCorrectorPendingToDisk(false)); break;
                 case 'ArrowLeft': e.preventDefault(); this.nudgeCorrector(0, -fine, 0); break;
                 case 'ArrowRight': e.preventDefault(); this.nudgeCorrector(0, fine, 0); break;
@@ -5694,8 +5743,121 @@ export class CombatUI {
         });
     }
 
+    /** 枚举当前画面上所有可见、可用 F2 调校的立绘（顺序：左主→左副将→右主→右副将） */
+    private collectCorrectorTargets(): Array<{
+        key: string;
+        side: 'attacker' | 'defender';
+        visualSide: 'left' | 'right';
+        isMain: boolean;
+        generalId?: string;
+        name: string;
+        slotLabel: string;
+        img: HTMLImageElement;
+        highlightHost: HTMLElement;
+    }> {
+        type Target = {
+            key: string;
+            side: 'attacker' | 'defender';
+            visualSide: 'left' | 'right';
+            isMain: boolean;
+            generalId?: string;
+            name: string;
+            slotLabel: string;
+            img: HTMLImageElement;
+            highlightHost: HTMLElement;
+        };
+        const leftTargets: Target[] = [];
+        const rightTargets: Target[] = [];
+
+        const pushMain = (visualSide: 'left' | 'right') => {
+            const side: 'attacker' | 'defender' = visualSide === 'left'
+                ? (this.scene13SidesFlipped ? 'defender' : 'attacker')
+                : (this.scene13SidesFlipped ? 'attacker' : 'defender');
+            const frame = visualSide === 'left' ? this.leftPortraitFrame : this.rightPortraitFrame;
+            const img = visualSide === 'left' ? this.leftPortrait : this.rightPortrait;
+            const tag = visualSide === 'left' ? this.leftGeneralNameTag : this.rightGeneralNameTag;
+            if (!frame || !img || this.isCollapsed || this.isPortraitMinimized) return;
+            const cs = getComputedStyle(frame);
+            if (cs.display === 'none' || cs.visibility === 'hidden') return;
+            const path = this.correctorPathForSide(side);
+            if (!path && img.offsetWidth <= 0) return;
+            const previewingThisSide = this.correctorMainPreview?.side === side ? this.correctorMainPreview : null;
+            const name = (previewingThisSide ? previewingThisSide.origName : tag?.textContent)?.trim()
+                || (side === 'attacker' ? '攻方主将' : '守方主将');
+            const generalId = (previewingThisSide ? previewingThisSide.origGeneralId : tag?.dataset.generalId) || undefined;
+            const bucket = visualSide === 'left' ? leftTargets : rightTargets;
+            bucket.push({
+                key: side,
+                side,
+                visualSide,
+                isMain: true,
+                generalId,
+                name,
+                slotLabel: visualSide === 'left' ? '左·主' : '右·主',
+                img,
+                highlightHost: frame,
+            });
+        };
+
+        pushMain('left');
+        pushMain('right');
+
+        if (this.lineupPortraits && !this.isCollapsed && !this.isPortraitMinimized) {
+            this.lineupPortraits.forEach((column, f) => {
+                if (!column || getComputedStyle(column).display === 'none') return;
+                const side: 'attacker' | 'defender' = f === 0 ? 'attacker' : 'defender';
+                const visualSide: 'left' | 'right' = column.classList.contains('qt-left') ? 'left' : 'right';
+                const bucket = visualSide === 'left' ? leftTargets : rightTargets;
+                for (const card of column.querySelectorAll<HTMLElement>('.qt-general')) {
+                    if (card.classList.contains('qt-leading')) continue;
+                    if (getComputedStyle(card).display === 'none') continue;
+                    const img = card.querySelector<HTMLImageElement>('img[data-portrait-path]');
+                    if (!img) continue;
+                    const generalId = card.dataset.generalId || undefined;
+                    const order = card.querySelector('.qt-order')?.textContent?.trim() || '';
+                    const name = card.querySelector('.qt-name')?.textContent?.trim() || generalId || '副将';
+                    bucket.push({
+                        key: `lineup:${f}:${generalId ?? order}`,
+                        side,
+                        visualSide,
+                        isMain: false,
+                        generalId,
+                        name,
+                        slotLabel: `${visualSide === 'left' ? '左' : '右'}·${order || '副'}`,
+                        img,
+                        highlightHost: card,
+                    });
+                }
+            });
+        }
+
+        return [...leftTargets, ...rightTargets];
+    }
+
+    /** 解析当前选中的目标；若原目标已不可见则自动落到第一个可用目标 */
+    private resolveActiveCorrectorTarget() {
+        const targets = this.collectCorrectorTargets();
+        if (targets.length === 0) return null;
+        const found = targets.find((t) => t.key === this.correctorTargetKey);
+        if (found) return found;
+        const first = targets[0];
+        this.correctorTargetKey = first.key;
+        this.correctorSide = first.side;
+        return first;
+    }
+
+    private correctorPathForTarget(target: { key: string; side: 'attacker' | 'defender'; isMain: boolean; img: HTMLImageElement }): string {
+        const staged = this.portraitBindStaging.find((b) => b.targetKey === target.key);
+        if (staged) return staged.destPath;
+        if (target.isMain) return this.correctorPathForSide(target.side);
+        const raw = target.img.dataset.portraitPath?.trim();
+        return raw ? normalizePortraitWebPath(raw) : this.srcToPath(target.img);
+    }
+
     private correctorImg(): HTMLImageElement {
-        return this.sideElement(this.correctorSide, this.leftPortrait, this.rightPortrait);
+        const target = this.resolveActiveCorrectorTarget();
+        const side = target?.side ?? this.correctorSide;
+        return this.sideElement(side, this.leftPortrait, this.rightPortrait);
     }
 
     /** 从 img.src 取出 "/assets/.../x.png" 形式路径（解码空格等）。
@@ -5714,13 +5876,15 @@ export class CombatUI {
 
     /** 当前显示路径（用于像素读取、文件夹标尺、状态栏显示） */
     private correctorPath(): string {
-        return this.correctorPathForSide(this.correctorSide);
+        const target = this.resolveActiveCorrectorTarget();
+        return target ? this.correctorPathForTarget(target) : this.correctorPathForSide(this.correctorSide);
     }
 
     /** 调校/保存用的立绘自身路径（待绑定时用目标 {generalId}.png，而非源图路径） */
     private correctorPathForSide(side: 'attacker' | 'defender'): string {
-        const staged = this.portraitBindStaging.find((b) => b.side === side);
+        const staged = this.portraitBindStaging.find((b) => b.targetKey === side);
         if (staged) return staged.destPath;
+        if (this.correctorMainPreview?.side === side) return this.correctorMainPreview.origPath;
         const img = this.sideElement(side, this.leftPortrait, this.rightPortrait);
         return this.srcToPath(img);
     }
@@ -5740,9 +5904,152 @@ export class CombatUI {
 
     /** 读像素/居中时用实际显示的 URL（待绑定图仍在源路径） */
     private correctorPixelUrl(): string {
-        const staged = this.portraitBindStaging.find((b) => b.side === this.correctorSide);
+        const target = this.resolveActiveCorrectorTarget();
+        const key = target?.key ?? this.correctorTargetKey;
+        const staged = this.portraitBindStaging.find((b) => b.targetKey === key);
         if (staged) return staged.sourcePath;
         return this.correctorPath();
+    }
+
+    /** 选中副将时将其临时放到该侧底部大立绘主位（放大看清准星）；选中主将则还原原主将 */
+    private applyMainSlotPreview(target: {
+        key: string;
+        side: 'attacker' | 'defender';
+        isMain: boolean;
+        generalId?: string;
+        name: string;
+        img: HTMLImageElement;
+    } | null): void {
+        if (!target || target.isMain) {
+            this.restoreMainSlotPreview();
+            return;
+        }
+        if (this.correctorMainPreview && this.correctorMainPreview.side !== target.side) {
+            this.restoreMainSlotPreview();
+        }
+        const side = target.side;
+        const img = this.sideElement(side, this.leftPortrait, this.rightPortrait);
+        const nameTag = this.sideElement(side, this.leftGeneralNameTag, this.rightGeneralNameTag);
+        const famousBadge = this.sideElement(side, this.leftFamousBadge, this.rightFamousBadge);
+        const legionTag = this.sideElement(side, this.leftLegionTag, this.rightLegionTag);
+        if (!this.correctorMainPreview) {
+            this.correctorMainPreview = {
+                side,
+                targetKey: target.key,
+                origSrc: img.getAttribute('src') || img.src || '',
+                origPath: this.correctorPathForSide(side),
+                origFallen: img.classList.contains('qt-fallen'),
+                origFacing: this.portraitSourceFacing[side],
+                origName: nameTag.textContent ?? '',
+                origGeneralId: nameTag.dataset.generalId ?? '',
+                origFamousDisplay: famousBadge.style.display,
+                origLegionText: legionTag.textContent ?? '',
+                origLegionDisplay: legionTag.style.display,
+                origLegionTitle: legionTag.title,
+            };
+        } else {
+            this.correctorMainPreview.targetKey = target.key;
+        }
+
+        const path = this.correctorPathForTarget(target);
+        const staged = this.portraitBindStaging.find((b) => b.targetKey === target.key);
+        const displayUrl = staged ? staged.sourcePath : path;
+        const nextSrc = this.portraitPickerCatalogRev
+            ? `${displayUrl}?v=${this.portraitPickerCatalogRev}`
+            : displayUrl;
+
+        img.classList.remove('qt-fallen');
+        this.portraitSourceFacing[side] = resolvePortraitSourceFacing(undefined, displayUrl);
+        nameTag.textContent = target.name;
+        if (target.generalId) nameTag.dataset.generalId = target.generalId;
+        else delete nameTag.dataset.generalId;
+        nameTag.dataset.side = side;
+        nameTag.style.display = 'block';
+        famousBadge.style.display = (target.generalId && getGeneralProfile(target.generalId)?.tier === 'famous') ? 'block' : 'none';
+        const rec = target.generalId ? getGeneralRecordByGeneralId(target.generalId) : null;
+        const facName: string = rec?.factionId ? ((window as any).game?.cityManager?.getFactionName?.(rec.factionId) ?? '') : '';
+        if (facName) {
+            legionTag.textContent = facName;
+            legionTag.style.display = 'block';
+            legionTag.title = `所属势力：${facName}`;
+        } else {
+            legionTag.textContent = '';
+            legionTag.style.display = 'none';
+            legionTag.title = '';
+        }
+
+        const expectedKey = target.key;
+        const shown = () => {
+            if (img.onload === shown) img.onload = null;
+            if (img.onerror === shown) img.onerror = null;
+            if (this.correctorMainPreview?.targetKey !== expectedKey) return;
+            this.applyPortraitFacing(side);
+            if (this.canPersistPortraitPath(path)) {
+                applyPortraitAdjustToElement(img, path, this.correctorData);
+            }
+            img.style.visibility = '';
+            this.scheduleCorrectorCrosshairRefresh();
+        };
+        if (img.getAttribute('src') === nextSrc && img.complete && img.naturalWidth > 0) {
+            shown();
+        } else {
+            img.onload = shown;
+            img.onerror = shown;
+            img.src = nextSrc;
+            if (img.complete && img.naturalWidth > 0) shown();
+        }
+        this.refreshGeneralNameTagInteract();
+    }
+
+    /** 还原借用大立绘主位前的原主将立绘与铭牌 */
+    private restoreMainSlotPreview(): void {
+        const p = this.correctorMainPreview;
+        if (!p) return;
+        this.correctorMainPreview = null;
+        const img = this.sideElement(p.side, this.leftPortrait, this.rightPortrait);
+        const nameTag = this.sideElement(p.side, this.leftGeneralNameTag, this.rightGeneralNameTag);
+        const famousBadge = this.sideElement(p.side, this.leftFamousBadge, this.rightFamousBadge);
+        const legionTag = this.sideElement(p.side, this.leftLegionTag, this.rightLegionTag);
+
+        img.classList.toggle('qt-fallen', p.origFallen);
+        nameTag.textContent = p.origName;
+        if (p.origGeneralId) nameTag.dataset.generalId = p.origGeneralId;
+        else delete nameTag.dataset.generalId;
+        nameTag.dataset.side = p.side;
+        famousBadge.style.display = p.origFamousDisplay;
+        legionTag.textContent = p.origLegionText;
+        legionTag.style.display = p.origLegionDisplay;
+        legionTag.title = p.origLegionTitle;
+
+        const staged = this.portraitBindStaging.find((b) => b.targetKey === p.side);
+        const restorePath = staged ? staged.destPath : p.origPath;
+        const restoreSrc = staged
+            ? `${staged.sourcePath}?v=${this.portraitPickerCatalogRev || Date.now()}`
+            : p.origSrc;
+        this.portraitSourceFacing[p.side] = staged
+            ? resolvePortraitSourceFacing(undefined, staged.sourcePath)
+            : p.origFacing;
+
+        const shown = () => {
+            if (img.onload === shown) img.onload = null;
+            if (img.onerror === shown) img.onerror = null;
+            if (this.correctorMainPreview?.side === p.side) return;
+            this.applyPortraitFacing(p.side);
+            if (this.canPersistPortraitPath(restorePath)) {
+                applyPortraitAdjustToElement(img, restorePath, this.correctorData);
+            }
+            img.style.visibility = '';
+            if (this.correctorOpen) this.scheduleCorrectorCrosshairRefresh();
+        };
+        if (restoreSrc && img.getAttribute('src') !== restoreSrc) {
+            img.onload = shown;
+            img.onerror = shown;
+            img.src = restoreSrc;
+            if (img.complete && img.naturalWidth > 0) shown();
+        } else {
+            shown();
+        }
+        this.refreshGeneralNameTagInteract();
     }
 
     private openCorrector(): void {
@@ -5770,9 +6077,12 @@ export class CombatUI {
         } catch {
             // 无 dev API 时沿用打包进 DEFAULT 的数据
         }
+        const active = this.resolveActiveCorrectorTarget();
+        this.applyMainSlotPreview(active);
         this.loadCorrectorDraft();
         this.applyBothCorrectorPortraits();
-        this.highlightCorrectorSide();
+        this.renderCorrectorTargets();
+        this.highlightCorrectorTarget();
         this.scheduleCorrectorCrosshairRefresh();
     }
 
@@ -5860,7 +6170,13 @@ export class CombatUI {
         const side: 'attacker' | 'defender' = img === this.leftPortrait
             ? (this.scene13SidesFlipped ? 'defender' : 'attacker')
             : (this.scene13SidesFlipped ? 'attacker' : 'defender');
-        const path = this.correctorPathForSide(side);
+        let path: string;
+        if (this.correctorMainPreview?.side === side) {
+            const target = this.collectCorrectorTargets().find((t) => t.key === this.correctorMainPreview?.targetKey);
+            path = target ? this.correctorPathForTarget(target) : this.correctorPathForSide(side);
+        } else {
+            path = this.correctorPathForSide(side);
+        }
         if (!this.canPersistPortraitPath(path)) return;
         applyPortraitAdjustToElement(img, path, data);
     }
@@ -5896,14 +6212,12 @@ export class CombatUI {
                 return;
             }
         }
+        this.restoreMainSlotPreview();
         this.correctorOpen = false;
         this.setCorrectorMapKeyboardSuppressed(false);
         this.closePortraitPicker();
         if (this.correctorPanel) this.correctorPanel.style.display = 'none';
-        this.leftPortraitFrame.style.outline = '';
-        this.leftPortraitFrame.style.boxShadow = 'none';
-        this.rightPortraitFrame.style.outline = '';
-        this.rightPortraitFrame.style.boxShadow = 'none';
+        this.clearCorrectorHighlights();
         this.refreshGeneralNameTagInteract();
         this.updateCorrectorCrosshair(); // correctorOpen=false → 隐藏准星
         // 自动保存模式下改动即所见即所得（已写入 correctorData/DEFAULT），无需回退重绘
@@ -5915,11 +6229,17 @@ export class CombatUI {
     }
 
     private loadCorrectorDraft(): void {
+        const target = this.resolveActiveCorrectorTarget();
         const path = this.correctorPath();
         const r = resolvePortraitAdjust(path, this.correctorData);
         this.correctorDraft = { scale: r.scale, offsetX: r.offsetX, offsetY: r.offsetY };
         this.renderCorrectorReadout();
-        this.applyPortraitAdjustToImg(this.correctorImg());
+        if (target && this.canPersistPortraitPath(path)) {
+            applyPortraitAdjustToElement(this.correctorImg(), path, this.correctorData);
+            if (!target.isMain) {
+                applyPortraitAdjustToElement(target.img, path, this.correctorData);
+            }
+        }
     }
 
     private applyCorrectorPreview(): void {
@@ -5939,8 +6259,16 @@ export class CombatUI {
                 this.setCorrectorStatus(`已改 ${n} 张 · Enter/F2/Esc 写盘`);
             }
         }
-        applyPortraitAdjustToElement(this.correctorImg(), this.correctorPath(), this.correctorData);
+        const activeImg = this.correctorImg();
+        applyPortraitAdjustToElement(activeImg, saveKey, this.correctorData);
+        // 同步更新对应副将小立绘，以及画面上其它共用同一张立绘路径的槽位
+        for (const t of this.collectCorrectorTargets()) {
+            if (t.img !== activeImg && this.correctorPathForTarget(t) === saveKey) {
+                applyPortraitAdjustToElement(t.img, saveKey, this.correctorData);
+            }
+        }
         this.renderCorrectorReadout();
+        this.renderCorrectorTargets();
         this.updateCorrectorCrosshair();
     }
 
@@ -6037,33 +6365,81 @@ export class CombatUI {
         }
         this.correctorDirtyPaths.add(saveKey);
         this.loadCorrectorDraft();
-        applyPortraitAdjustToElement(this.correctorImg(), this.correctorPath(), this.correctorData);
+        applyPortraitAdjustToElement(this.correctorImg(), saveKey, this.correctorData);
+        for (const t of this.collectCorrectorTargets()) {
+            if (t.img !== this.correctorImg() && this.correctorPathForTarget(t) === saveKey) {
+                applyPortraitAdjustToElement(t.img, saveKey, this.correctorData);
+            }
+        }
         this.renderCorrectorReadout();
+        this.renderCorrectorTargets();
         const name = (this.correctorPath().split('/').pop() ?? saveKey);
         this.setCorrectorStatus(`✓ 已恢复默认：${name}（Enter 写盘）`);
     }
 
-    private switchCorrectorSide(): void {
-        this.runCorrectorExclusive(() => this.switchCorrectorSideAsync());
+    private selectCorrectorTargetKey(key: string): void {
+        this.runCorrectorExclusive(() => this.selectCorrectorTargetKeyAsync(key));
     }
 
-    private async switchCorrectorSideAsync(): Promise<void> {
+    private async selectCorrectorTargetKeyAsync(key: string): Promise<void> {
+        const targets = this.collectCorrectorTargets();
+        const next = targets.find((t) => t.key === key);
+        if (!next || next.key === this.correctorTargetKey) return;
         this.syncCurrentCorrectorDraftToData();
-        this.correctorSide = this.correctorSide === 'attacker' ? 'defender' : 'attacker';
+        this.correctorTargetKey = next.key;
+        this.correctorSide = next.side;
+        this.applyMainSlotPreview(next);
         this.loadCorrectorDraft();
-        this.highlightCorrectorSide();
-        this.updateCorrectorCrosshair();
+        this.renderCorrectorTargets();
+        this.highlightCorrectorTarget();
+        this.scheduleCorrectorCrosshairRefresh();
     }
 
-    private highlightCorrectorSide(): void {
-        const outlineStyle = '6px dashed #ff3333';
-        const shadowStyle = '0 0 30px #ff3333';
-        const selected = this.sideElement(this.correctorSide, this.leftPortraitFrame, this.rightPortraitFrame);
-        const other = selected === this.leftPortraitFrame ? this.rightPortraitFrame : this.leftPortraitFrame;
-        selected.style.outline = outlineStyle;
-        selected.style.boxShadow = shadowStyle;
-        other.style.outline = '';
-        other.style.boxShadow = 'none';
+    private switchCorrectorTarget(step: 1 | -1 = 1): void {
+        this.runCorrectorExclusive(() => this.switchCorrectorTargetAsync(step));
+    }
+
+    private async switchCorrectorTargetAsync(step: 1 | -1 = 1): Promise<void> {
+        const targets = this.collectCorrectorTargets();
+        if (targets.length === 0) return;
+        this.syncCurrentCorrectorDraftToData();
+        const idx = targets.findIndex((t) => t.key === this.correctorTargetKey);
+        const nextIdx = idx < 0
+            ? 0
+            : (idx + step + targets.length) % targets.length;
+        const next = targets[nextIdx];
+        this.correctorTargetKey = next.key;
+        this.correctorSide = next.side;
+        this.applyMainSlotPreview(next);
+        this.loadCorrectorDraft();
+        this.renderCorrectorTargets();
+        this.highlightCorrectorTarget();
+        this.scheduleCorrectorCrosshairRefresh();
+    }
+
+    private clearCorrectorHighlights(): void {
+        this.leftPortraitFrame.style.outline = '';
+        this.leftPortraitFrame.style.boxShadow = 'none';
+        this.rightPortraitFrame.style.outline = '';
+        this.rightPortraitFrame.style.boxShadow = 'none';
+        for (const column of this.lineupPortraits ?? []) {
+            for (const card of column.querySelectorAll<HTMLElement>('.qt-general.qt-f2-selected')) {
+                card.classList.remove('qt-f2-selected');
+            }
+        }
+    }
+
+    private highlightCorrectorTarget(): void {
+        this.clearCorrectorHighlights();
+        if (!this.correctorOpen) return;
+        const target = this.resolveActiveCorrectorTarget();
+        if (!target) return;
+        const mainFrame = this.sideElement(target.side, this.leftPortraitFrame, this.rightPortraitFrame);
+        mainFrame.style.outline = '6px dashed #ff3333';
+        mainFrame.style.boxShadow = '0 0 30px #ff3333';
+        if (!target.isMain) {
+            target.highlightHost.classList.add('qt-f2-selected');
+        }
     }
 
     private buildCrosshair(): HTMLDivElement {
@@ -6073,7 +6449,63 @@ export class CombatUI {
         return ch;
     }
 
-    /** 在两张立绘上铺准星：脸椭圆 + 眼线 + 胸线（手动对齐「大小差不多」） */
+    private layoutCrosshairElement(ch: HTMLDivElement, img: HTMLImageElement): void {
+        if (!ch.querySelector('.ch-top')) {
+            const top = document.createElement('div');
+            top.className = 'ch-top';
+            const mid = ch.querySelector('.ch-mid');
+            if (mid) ch.insertBefore(top, mid);
+            else ch.appendChild(top);
+        }
+        if (!ch.querySelector('.ch-chin')) {
+            const chin = document.createElement('div');
+            chin.className = 'ch-chin';
+            const mid = ch.querySelector('.ch-mid');
+            if (mid) ch.insertBefore(chin, mid);
+            else ch.appendChild(chin);
+        }
+        if (!ch.querySelector('.ch-waist')) {
+            const waist = document.createElement('div');
+            waist.className = 'ch-waist';
+            const mid = ch.querySelector('.ch-mid');
+            if (mid) ch.insertBefore(waist, mid);
+            else ch.appendChild(waist);
+        }
+        const g = getPortraitCorrectorCrosshairGuide();
+        const topPct = (g.topLineY * 100).toFixed(1);
+        const eyePct = (g.eyeLineY * 100).toFixed(1);
+        const chinPct = (g.chinLineY * 100).toFixed(1);
+        const waistPct = (g.waistLineY * 100).toFixed(1);
+        const chestPct = (g.chestLineX * 100).toFixed(1);
+        const ovalW = g.ovalW * 100;
+        const ovalH = g.ovalH * 100;
+        const ovalCx = g.ovalCx * 100;
+        const ovalCy = g.ovalCy * 100;
+        const chFace = ch.querySelector('.ch-face') as HTMLElement | null;
+        const chTop = ch.querySelector('.ch-top') as HTMLElement | null;
+        const chEye = ch.querySelector('.ch-eye') as HTMLElement | null;
+        const chChin = ch.querySelector('.ch-chin') as HTMLElement | null;
+        const chWaist = ch.querySelector('.ch-waist') as HTMLElement | null;
+        const chMid = ch.querySelector('.ch-mid') as HTMLElement | null;
+        if (chFace) {
+            chFace.style.left = `${ovalCx - ovalW / 2}%`;
+            chFace.style.top = `${ovalCy - ovalH / 2}%`;
+            chFace.style.width = `${ovalW}%`;
+            chFace.style.height = `${ovalH}%`;
+        }
+        if (chTop) chTop.style.top = `${topPct}%`;
+        if (chEye) chEye.style.top = `${eyePct}%`;
+        if (chChin) chChin.style.top = `${chinPct}%`;
+        if (chWaist) chWaist.style.top = `${waistPct}%`;
+        if (chMid) chMid.style.left = `${chestPct}%`;
+        // 贴合 img 的未变换布局盒（缩放只动 transform，不动 offset*，故准星保持固定参照）
+        ch.style.left = `${img.offsetLeft}px`;
+        ch.style.top = `${img.offsetTop}px`;
+        ch.style.width = `${img.offsetWidth}px`;
+        ch.style.height = `${img.offsetHeight}px`;
+    }
+
+    /** 在左右大立绘主位上铺准星：脸椭圆 + 眼线 + 胸线（选中任何副将时也会切到主位显示） */
     private updateCorrectorCrosshair(): void {
         const pairs: Array<{ wrap: HTMLDivElement; img: HTMLImageElement; side: 'left' | 'right' }> = [
             { wrap: this.leftPortraitWrap, img: this.leftPortrait, side: 'left' },
@@ -6089,59 +6521,7 @@ export class CombatUI {
             const show = this.correctorOpen && this.correctorCrosshairOn && img.offsetWidth > 0;
             ch.style.display = show ? 'block' : 'none';
             if (!show) continue;
-            if (!ch.querySelector('.ch-top')) {
-                const top = document.createElement('div');
-                top.className = 'ch-top';
-                const mid = ch.querySelector('.ch-mid');
-                if (mid) ch.insertBefore(top, mid);
-                else ch.appendChild(top);
-            }
-            if (!ch.querySelector('.ch-chin')) {
-                const chin = document.createElement('div');
-                chin.className = 'ch-chin';
-                const mid = ch.querySelector('.ch-mid');
-                if (mid) ch.insertBefore(chin, mid);
-                else ch.appendChild(chin);
-            }
-            if (!ch.querySelector('.ch-waist')) {
-                const waist = document.createElement('div');
-                waist.className = 'ch-waist';
-                const mid = ch.querySelector('.ch-mid');
-                if (mid) ch.insertBefore(waist, mid);
-                else ch.appendChild(waist);
-            }
-            const g = getPortraitCorrectorCrosshairGuide();
-            const topPct = (g.topLineY * 100).toFixed(1);
-            const eyePct = (g.eyeLineY * 100).toFixed(1);
-            const chinPct = (g.chinLineY * 100).toFixed(1);
-            const waistPct = (g.waistLineY * 100).toFixed(1);
-            const chestPct = (g.chestLineX * 100).toFixed(1);
-            const ovalW = g.ovalW * 100;
-            const ovalH = g.ovalH * 100;
-            const ovalCx = g.ovalCx * 100;
-            const ovalCy = g.ovalCy * 100;
-            const chFace = ch.querySelector('.ch-face') as HTMLElement | null;
-            const chTop = ch.querySelector('.ch-top') as HTMLElement | null;
-            const chEye = ch.querySelector('.ch-eye') as HTMLElement | null;
-            const chChin = ch.querySelector('.ch-chin') as HTMLElement | null;
-            const chWaist = ch.querySelector('.ch-waist') as HTMLElement | null;
-            const chMid = ch.querySelector('.ch-mid') as HTMLElement | null;
-            if (chFace) {
-                chFace.style.left = `${ovalCx - ovalW / 2}%`;
-                chFace.style.top = `${ovalCy - ovalH / 2}%`;
-                chFace.style.width = `${ovalW}%`;
-                chFace.style.height = `${ovalH}%`;
-            }
-            if (chTop) chTop.style.top = `${topPct}%`;
-            if (chEye) chEye.style.top = `${eyePct}%`;
-            if (chChin) chChin.style.top = `${chinPct}%`;
-            if (chWaist) chWaist.style.top = `${waistPct}%`;
-            if (chMid) chMid.style.left = `${chestPct}%`;
-            // 贴合 img 的未变换布局盒（缩放只动 transform，不动 offset*，故准星保持固定参照）
-            ch.style.left = `${img.offsetLeft}px`;
-            ch.style.top = `${img.offsetTop}px`;
-            ch.style.width = `${img.offsetWidth}px`;
-            ch.style.height = `${img.offsetHeight}px`;
+            this.layoutCrosshairElement(ch, img);
         }
     }
 
@@ -6264,7 +6644,7 @@ export class CombatUI {
     }
 
     private async applyBoundPortraitToCombatImg(
-        bind: { destPath: string; sourcePath: string; side: 'attacker' | 'defender'; generalId: string },
+        bind: { destPath: string; sourcePath: string; side: 'attacker' | 'defender'; targetKey: string; generalId: string },
     ): Promise<void> {
         // 先 bump 选图器版本号，避免 preload 与 img.src 命中 openPortraitPicker 时缓存的旧图
         this.bumpPortraitPickerCatalogRev();
@@ -6275,10 +6655,28 @@ export class CombatUI {
         } catch {
             // Windows 文件系统偶发延迟，仍继续把 img.src 切到新路径并套用调校
         }
+        const bust = `${bind.destPath}?v=${this.portraitPickerCatalogRev}`;
+        const isMainBind = bind.targetKey === bind.side;
+        if (!isMainBind) {
+            // 同步更新对应副将小立绘卡
+            const cardTarget = this.collectCorrectorTargets().find((t) => t.key === bind.targetKey);
+            if (cardTarget) {
+                cardTarget.img.dataset.portraitPath = bind.destPath;
+                cardTarget.img.src = bust;
+                applyPortraitAdjustToElement(cardTarget.img, bind.destPath, this.correctorData);
+            }
+            // 若当前主位并未预览该副将，仅更新小立绘卡即可
+            if (this.correctorMainPreview?.targetKey !== bind.targetKey) return;
+        } else if (this.correctorMainPreview?.side === bind.side) {
+            // 当前主位正借给同侧副将预览：更新原主将快照，切回或关闭 F2 时生效
+            this.correctorMainPreview.origPath = bind.destPath;
+            this.correctorMainPreview.origSrc = bust;
+            this.correctorMainPreview.origFacing = resolvePortraitSourceFacing(undefined, bind.destPath);
+            return;
+        }
         const img = this.sideElement(bind.side, this.leftPortrait, this.rightPortrait);
         this.portraitSourceFacing[bind.side] = resolvePortraitSourceFacing(undefined, bind.destPath);
         this.applyPortraitFacing(bind.side);
-        const bust = `${bind.destPath}?v=${this.portraitPickerCatalogRev}`;
         await new Promise<void>((resolve) => {
             let handled = false;
             const done = () => {
@@ -6286,7 +6684,7 @@ export class CombatUI {
                 handled = true;
                 img.onload = null;
                 img.onerror = null;
-                if (this.correctorSide === bind.side) {
+                if (this.correctorTargetKey === bind.targetKey) {
                     this.loadCorrectorDraft();
                 }
                 applyPortraitAdjustToElement(img, bind.destPath, this.correctorData);
@@ -6418,6 +6816,7 @@ export class CombatUI {
             this.applyBothCorrectorPortraits();
             const n = this.correctorDirtyPaths.size;
             this.correctorDirtyPaths.clear();
+            this.renderCorrectorTargets();
             if (!onExit) {
                 let label: string;
                 if (autoTrigger) {
@@ -6439,10 +6838,70 @@ export class CombatUI {
         if (!this.correctorPanel) return;
         const readout = this.correctorPanel.querySelector('.cc-readout');
         if (readout) {
-            const sideLabel = this.correctorSide === 'attacker' ? '左·攻' : '右·守';
+            const target = this.resolveActiveCorrectorTarget();
+            const label = target
+                ? `${target.slotLabel}·${target.name}`
+                : (this.correctorSide === 'attacker' ? '左·攻' : '右·守');
             const name = (this.correctorPath().split('/').pop() ?? '—');
             readout.textContent =
-                `${sideLabel}　${name}　缩放 ${this.correctorDraft.scale.toFixed(2)}　X ${this.correctorDraft.offsetX}　Y ${this.correctorDraft.offsetY}`;
+                `${label}　${name}　缩放 ${this.correctorDraft.scale.toFixed(2)}　X ${this.correctorDraft.offsetX}　Y ${this.correctorDraft.offsetY}`;
+        }
+    }
+
+    /** 渲染 F2 面板里的立绘选择条（含大立绘 + 所有副将小立绘，点选即切换调校对象） */
+    private renderCorrectorTargets(): void {
+        const host = this.correctorPanel?.querySelector('.cc-targets') as HTMLDivElement | null;
+        if (!host) return;
+        const targets = this.collectCorrectorTargets();
+        host.innerHTML = '';
+        if (targets.length === 0) {
+            host.style.display = 'none';
+            return;
+        }
+        host.style.display = 'flex';
+        const leftList = targets.filter((t) => t.visualSide === 'left');
+        const rightList = targets.filter((t) => t.visualSide === 'right');
+        const makeChip = (t: (typeof targets)[number]) => {
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            const active = t.key === this.correctorTargetKey;
+            const dirty = this.correctorDirtyPaths.has(this.correctorPathForTarget(t));
+            chip.className = `cc-target-chip${active ? ' is-active' : ''}${dirty ? ' is-dirty' : ''}`;
+            const shortTag = t.isMain ? '主' : t.slotLabel.replace(/^[左右]·/, '');
+            chip.textContent = `${shortTag} ${t.name}${dirty ? ' ●' : ''}`;
+            chip.title = `${t.slotLabel} · ${t.name}（点击切换到该立绘）`;
+            chip.addEventListener('mousedown', (e) => e.preventDefault());
+            chip.addEventListener('click', () => this.selectCorrectorTargetKey(t.key));
+            return chip;
+        };
+        const appendRow = (prefix: string, list: typeof targets) => {
+            if (list.length === 0) return;
+            const row = document.createElement('div');
+            row.className = 'cc-target-row';
+            const lbl = document.createElement('span');
+            lbl.className = 'cc-target-side';
+            lbl.textContent = prefix;
+            row.appendChild(lbl);
+            for (const t of list) row.appendChild(makeChip(t));
+            host.appendChild(row);
+        };
+        if (leftList.length <= 1 && rightList.length <= 1) {
+            const row = document.createElement('div');
+            row.className = 'cc-target-row';
+            const lbl = document.createElement('span');
+            lbl.className = 'cc-target-side';
+            lbl.textContent = '选择立绘';
+            row.appendChild(lbl);
+            for (const t of targets) {
+                const chip = makeChip(t);
+                const dirty = this.correctorDirtyPaths.has(this.correctorPathForTarget(t));
+                chip.textContent = `${t.slotLabel} ${t.name}${dirty ? ' ●' : ''}`;
+                row.appendChild(chip);
+            }
+            host.appendChild(row);
+        } else {
+            appendRow('左方', leftList);
+            appendRow('右方', rightList);
         }
     }
 
@@ -6460,13 +6919,14 @@ export class CombatUI {
             background: rgba(20,18,16,0.96); border: 1px solid #6a5a30; border-radius: 10px;
             padding: 12px 16px; z-index: 2147483000;
             font-family: "Noto Serif SC","Microsoft YaHei",serif; color: #e8e0d0;
-            box-shadow: 0 8px 28px rgba(0,0,0,0.6); min-width: 460px; pointer-events: auto;
+            box-shadow: 0 8px 28px rgba(0,0,0,0.6); min-width: 460px; max-width: min(760px, 92vw); pointer-events: auto;
         `;
         const btn = (label: string, primary = false) =>
             `<button type="button" class="cc-btn${primary ? ' cc-btn-primary' : ''}">${label}</button>`;
         panel.innerHTML = `
             <div style="font-size:14px;font-weight:700;color:#f5d78e;">立绘校正（Enter/Esc 写盘 · 不刷新）</div>
             <div class="cc-readout" style="font-size:13px;color:#c4b89a;"></div>
+            <div class="cc-targets"></div>
             <div class="cc-actions" style="display:flex;flex-wrap:wrap;gap:8px;">
                 ${btn('🎯 对齐头部', true)}
                 ${btn('↶ 撤回对齐')}
@@ -6474,19 +6934,41 @@ export class CombatUI {
                 ${btn('↔ 居中本张')}
                 ${btn('↩ 恢复默认')}
                 ${btn('准星：开')}
-                ${btn('切换左右 (Tab)')}
+                ${btn('切换立绘 (Tab)')}
                 ${btn('💾 写盘 (Enter)', true)}
                 ${btn('关闭 (Esc)')}
             </div>
             <div style="font-size:11px;color:#9a8f7a;line-height:1.5;">
                 准星（<b>左右统一</b>）：<span style="color:#e8c878;">金椭圆</span>，<span style="color:#6ec8ff;">蓝=眼线</span>，<span style="color:#88e0d0;">青=下巴</span>，<span style="color:#c8a8e8;">紫=腰</span>，<span style="color:#ff9a7a;">橙竖=胸线</span>。眼/下巴/腰贴线，<b>[ ] / ± / 小键盘±</b> 缩放<br>
-                方向键微调；Tab 换边；<b>Enter 写盘并继续</b>；<b>Esc / F2 写盘并关闭</b>（均不刷新）；Ctrl+S 同 Enter；F2 期间地图键盘缩放已关闭<br>
+                <b>点击画面任意立绘 / 上方列表 / Tab(Shift+Tab)</b> 切换目标；方向键微调；<b>Enter 写盘并继续</b>；<b>Esc / F2 写盘并关闭</b>（均不刷新）；Ctrl+S 同 Enter<br>
                 Shift+Esc 关闭不写盘
             </div>
             <div class="cc-status" style="font-size:12px;color:#9fd4a8;min-height:1.2em;"></div>
         `;
         const style = document.createElement('style');
         style.textContent = `
+            #portrait-corrector-panel .cc-targets {
+                display:flex;flex-direction:column;gap:5px;
+                padding:6px 8px;background:rgba(255,255,255,0.03);
+                border:1px solid #3c352a;border-radius:6px;
+            }
+            #portrait-corrector-panel .cc-target-row {
+                display:flex;flex-wrap:wrap;align-items:center;gap:5px;
+            }
+            #portrait-corrector-panel .cc-target-side {
+                font-size:11px;color:#9a8f7a;min-width:2.5em;user-select:none;
+            }
+            #portrait-corrector-panel .cc-target-chip {
+                background:#231f1a;color:#d8ceb8;border:1px solid #4a4238;border-radius:4px;
+                padding:3px 9px;cursor:pointer;font-size:12px;line-height:1.35;
+                font-family:inherit;
+            }
+            #portrait-corrector-panel .cc-target-chip:hover { background:#352e25;border-color:#8a7038; }
+            #portrait-corrector-panel .cc-target-chip.is-dirty { border-color:#5b8f66;color:#c9f0d2; }
+            #portrait-corrector-panel .cc-target-chip.is-active {
+                background:#6a2824;border-color:#ff5544;color:#fff8e8;font-weight:700;
+                box-shadow:0 0 8px rgba(255,68,51,0.45);
+            }
             #portrait-corrector-panel .cc-btn {
                 background:#2a2620;color:#e8e0d0;border:1px solid #4a4238;border-radius:5px;
                 padding:7px 12px;cursor:pointer;font-size:13px;
@@ -6534,7 +7016,7 @@ export class CombatUI {
         centerBtn.addEventListener('click', () => this.runCorrectorExclusive(() => this.centerAlignCorrectorCurrent()));
         resetBtn.addEventListener('click', () => this.runCorrectorExclusive(() => this.resetCorrectorCurrent()));
         crossBtn.addEventListener('click', () => this.toggleCorrectorCrosshair());
-        switchBtn.addEventListener('click', () => this.switchCorrectorSide());
+        switchBtn.addEventListener('click', () => this.switchCorrectorTarget(1));
         saveBtn.addEventListener('click', () => this.runCorrectorExclusive(() => this.flushCorrectorPendingToDisk(false)));
         clearCacheBtn.addEventListener('click', () => {
             localStorage.removeItem('PORTRAIT_CONFIG_DATA');
@@ -6991,8 +7473,8 @@ export class CombatUI {
             : null;
         const attRegularTroops = attPrimary ? Math.floor(attPrimary.troops) : attCurrent;
         const defRegularTroops = defPrimary ? Math.floor(defPrimary.troops) : defCurrent;
-        this.renderSideLabel('attacker', this.attackerDisplayName, attRegularTroops, attCurrent);
-        this.renderSideLabel('defender', this.defenderDisplayName, defRegularTroops, defCurrent);
+        this.renderSideLabel('attacker', this.attackerDisplayName, attRegularTroops, attCurrent, liveWar?.attackerField);
+        this.renderSideLabel('defender', this.defenderDisplayName, defRegularTroops, defCurrent, liveWar?.defenderField);
         this.updateFactionDisplay();
         const attTag = attUnitsNow.length > 0 ? this.pickPortraitTagUnit(attUnitsNow, 'attacker') : null;
         const defTag = defUnitsNow.length > 0 ? this.pickPortraitTagUnit(defUnitsNow, 'defender') : null;
@@ -7349,15 +7831,24 @@ export class CombatUI {
         this.refreshPortraitPointerState();
     }
 
-    /** 立绘框：F2 关整框不可点；F2 开仅名牌可点（立绘本身不响应点击） */
+    /** 立绘框：F2 关整框不可点；F2 开大立绘框与副将立绘均可点选切换，名牌可点绑图 */
     private refreshPortraitPointerState(): void {
         const dev = this.correctorOpen;
+        const selectable = dev && !this.portraitPickerOpen;
         for (const frame of [this.leftPortraitFrame, this.rightPortraitFrame]) {
             frame.style.pointerEvents = dev ? 'auto' : 'none';
+            frame.style.cursor = selectable ? 'pointer' : 'default';
         }
         for (const img of [this.leftPortrait, this.rightPortrait]) {
             img.style.pointerEvents = 'none';
             img.style.cursor = 'default';
+        }
+        for (const column of this.lineupPortraits ?? []) {
+            column.classList.toggle('qt-f2-open', dev);
+            for (const card of column.querySelectorAll<HTMLElement>('.qt-general')) {
+                card.classList.toggle('qt-f2-selectable', selectable && !card.classList.contains('qt-leading'));
+                if (!dev) card.classList.remove('qt-f2-selected');
+            }
         }
     }
 
@@ -7476,6 +7967,9 @@ export class CombatUI {
         this.portraitPickerOpen = true;
         this.portraitPickerGeneralId = generalId;
         this.portraitPickerSide = side;
+        this.portraitPickerTargetKey = this.correctorMainPreview?.side === side
+            ? this.correctorMainPreview.targetKey
+            : side;
         this.portraitPickerSelectedPath = null;
         this.bumpPortraitPickerCatalogRev();
         this.portraitPickerFolder = this.inferDefaultPortraitFolder(rec);
@@ -7497,6 +7991,7 @@ export class CombatUI {
         this.portraitPickerOpen = false;
         this.portraitPickerGeneralId = null;
         this.portraitPickerSide = null;
+        this.portraitPickerTargetKey = null;
         this.portraitPickerSelectedPath = null;
         this.portraitPickerCatalog = [];
         if (this.portraitPickerPanel) this.portraitPickerPanel.style.display = 'none';
@@ -7574,25 +8069,28 @@ export class CombatUI {
     private bindSelectedPortrait(): void {
         const generalId = this.portraitPickerGeneralId;
         const side = this.portraitPickerSide;
+        const targetKey = this.portraitPickerTargetKey ?? side;
         const sourcePath = this.portraitPickerSelectedPath;
         const targetFolder = this.portraitPickerFolder;
-        if (!generalId || !side || !sourcePath || !targetFolder) return;
+        if (!generalId || !side || !targetKey || !sourcePath || !targetFolder) return;
 
-        if (this.correctorSide !== side) {
+        if (this.correctorTargetKey !== targetKey) {
             this.syncCurrentCorrectorDraftToData();
         }
 
         const destPath = `${targetFolder}${generalId}.webp`;
         this.portraitBindStaging = this.portraitBindStaging.filter(
-            (b) => b.generalId !== generalId && b.side !== side,
+            (b) => b.generalId !== generalId && b.targetKey !== targetKey,
         );
-        this.portraitBindStaging.push({ generalId, sourcePath, targetFolder, side, destPath });
+        this.portraitBindStaging.push({ generalId, sourcePath, targetFolder, side, targetKey, destPath });
         // 选定后立即注册运行时路径并同步武将立绘覆盖，避免战术界面重绘时又被旧档案路径或随机回落图覆盖
         registerPortraitPathRuntime(sourcePath, generalId);
         setGeneralPortraitOverride(generalId, sourcePath);
 
         this.correctorSide = side;
-        this.highlightCorrectorSide();
+        this.correctorTargetKey = targetKey;
+        this.highlightCorrectorTarget();
+        this.renderCorrectorTargets();
         this.portraitSourceFacing[side] = resolvePortraitSourceFacing(undefined, sourcePath);
         this.applyPortraitFacing(side);
 
@@ -7609,7 +8107,16 @@ export class CombatUI {
             this.correctorDirtyPaths.add(destPath);
         }
         this.renderCorrectorReadout();
-        applyPortraitAdjustToElement(img, this.correctorPathForSide(side), this.correctorData);
+        const boundPath = this.correctorPath();
+        applyPortraitAdjustToElement(img, boundPath, this.correctorData);
+        if (targetKey !== side) {
+            const cardTarget = this.collectCorrectorTargets().find((t) => t.key === targetKey);
+            if (cardTarget) {
+                cardTarget.img.dataset.portraitPath = destPath;
+                cardTarget.img.src = `${sourcePath}?v=${Date.now()}`;
+                applyPortraitAdjustToElement(cardTarget.img, boundPath, this.correctorData);
+            }
+        }
 
         let loaded = false;
         const onPortraitLoaded = () => {
@@ -7618,7 +8125,7 @@ export class CombatUI {
             img.onload = null;
             img.onerror = null;
             this.applyPortraitFacing(side);
-            applyPortraitAdjustToElement(img, this.correctorPathForSide(side), this.correctorData);
+            applyPortraitAdjustToElement(img, boundPath, this.correctorData);
             this.scheduleCorrectorCrosshairRefresh();
         };
         img.onload = onPortraitLoaded;
@@ -8005,7 +8512,7 @@ export class CombatUI {
                 img.onerror = null;
                 rememberFacing(finalUrl);
                 applyFacing();
-                const curStaged = side ? this.portraitBindStaging.find((b) => b.side === side) : undefined;
+                const curStaged = side ? this.portraitBindStaging.find((b) => b.targetKey === side) : undefined;
                 applyPortraitAdjustToElement(img, curStaged?.destPath || finalUrl, this.correctorData);
                 img.style.visibility = '';
             };

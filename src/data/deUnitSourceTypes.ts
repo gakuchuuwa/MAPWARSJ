@@ -604,6 +604,7 @@ export const DE_UNIT_SOURCE_TYPE: Record<string, DeSourceType> = {
     "hero_yuanshao": 'hero',
     "hero_zhangjue": 'hero',
     "hero_zhaoyun": 'hero',
+    "hero_wanyan": 'hero',
     "hero_zhouyu": 'hero',
     "hero_einarpaunchshaker": 'hero',
     "hero_finnarnason": 'hero',

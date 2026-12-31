@@ -208,14 +208,14 @@ create_terrain SLOPE_BLEND_TOP {
 
 ### 6.1 `<TERRAIN_GENERATION>`
 
-> 2026-12-22 主人：「地图的生成模式一定要学习DE」「我希望地图一定要多样性，多学习DE的地图」。只做晋级赛。
+> 2026-12-22 主人：「地图的生成模式一定要学习DE」「我希望地图一定要多样性，多学习DE的地图」。先做了晋级赛；2026-12-31 主人「战术地图的样式特别少了好多」，攻城、野战一并接上。
 
 **`terrain_mask` 的意思（已核实）**：1＝把杂地按它自己的遮罩叠在原地面上，透出底色；2＝反过来，把杂地垫在原地面底下。
 依据是 DE 本体的 `TerrainSolidLayer_ps.so` 反汇编与官方 RMS 说明：
 `颜色 ＝ 主地面 ×（1 − 遮罩）＋ 杂地 × 遮罩`，三张图同一套贴图坐标。每种地面用自己的遮罩，
 对应表在 `resolveDeOverlayMaskName`，图在 `public/SUCAI_TERRAIN/masks/`。
 
-**晋级赛的铺法**：`src/ui/scene13/Scene13DeGroundMix.ts`
+**铺法**（所有陆战同一套，史实专图除外）：`src/ui/scene13/Scene13DeGroundMix.ts`
 
 | DE 机制 | 我们的实现 |
 |---|---|
@@ -241,9 +241,21 @@ Arabia 第一层系数 80 会长成方块，改用 30；团块边缘压薄，免
 
 晋级赛选主场：从守方自己的据点里抽两座，用本届出现较少的那类地面（`Scene13TournamentVenue.ts`）。
 
-别的战术模式没有掺配，仍由着色器在三张同色系地面之间过渡（`Scene13DeGround.ts`、`groundVariationFor`）。
+攻城、野战的掺配跟着地点走：同一座据点、同一处野战每次抽到同一套。史实专图（`header.script` 不是 `Arabia.rms`）用自己配好的地面，仍由着色器过渡。
+野战底图：先借 100 公里内最近据点那张图的山林（水面过多的跳过），河湖按本地河道走向重画；海边和附近没有据点的用气候模板。
 
 自检：`npx tsx --import ./tools/sim-preload.mjs tools/check-tournament-ground-mix.mts`
+
+### 6.1.1 攻城、野战的高低照真实地势
+
+2026-12-31 主人：「战术地图，一定要多样化。看战略地图的位置来设计地形地貌，天气变化，要真实。」
+
+- 地势：`src/world/environment/landform.ts` 读战略地图同一份高程瓦片，取战场四周各 8 公里，北在上。分平原、岗地、丘陵、山地只看起伏，不看海拔。
+- 用法：`Scene13GroundLayerGL.applyRealRelief` 先铺真实地势，城池整地、野战造丘再在真实高处加 DE 台地；座数、高度按地貌打折。平原不立大山、林子不垫土；田块平原 7 块、岗地 5、丘陵 3、山地 1。
+- 不换的：史实专图、DE 战役图、晋级赛布局；关隘和要塞两侧的山谷照旧。高程瓦片取不到时按海拔档的老办法。
+- 天气：种类查 `resolveWeatherPoolAt`，来得勤不勤查 `weatherGapScaleAt`（晴期以 5 分钟为准，按气候和季节乘 0.5～2.5）。
+
+自检：`npx tsx --import ./tools/sim-preload.mjs tools/check-real-relief.mts`
 
 ### 6.2 `<OBJECTS_GENERATION>` —— 已全部实现
 

@@ -1344,6 +1344,8 @@ export class GameApp {
             getZoomBounds: () => ({ min: this.scene13War.tacticalMinZoom, max: 2.5 }),
             getBattleLook: () => battleLookOn(),
             setBattleLook: (on: boolean) => { setBattleLook(on); },
+            getTacticalPaused: () => this.battleScene?.isTacticalPaused() === true,
+            setTacticalPaused: (paused: boolean) => { this.battleScene?.setTacticalPaused(paused); },
         };
         this.playerScene13Control = new PlayerScene13Control(hero, tacticalPlayerApi, {
             // 🔴 [2026-11-10 主人令「乱入者前面的旗号请删除，改为玩家加入的势力名」]

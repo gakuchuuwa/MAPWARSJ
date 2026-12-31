@@ -25,6 +25,8 @@ export class BattleSceneLayer {
      *  true = 大地图停住、只有这场 13 战斗在跑（三国群英传/全面战争式的战术层）；
      *  用户自己按了暂停键进场的，标 false —— 那是真暂停，连战斗一起停。 */
     private strategyPausedByScene = false;
+    /** 战术顶栏「暂停」键：只停战术推演，不改大战略的暂停状态（退出/重新进场自动清掉） */
+    private tacticalPausedByUser = false;
     /** [2026-08-11 战败停留] 战败后保持 13 画面（冻结待命）到何时（performance.now 时间戳）。0 = 不停留 */
     private lingerUntil = 0;
     /** 本场 13 冻结着的战斗（BattleField 或 1v1 Battle）；退场时解冻，见 unfreezeScene13Battle */
@@ -46,6 +48,7 @@ export class BattleSceneLayer {
         (window as any).game?.scene13War?.flushPanelRestore?.();
         this.active = true;
         this.followUnitId = followUnitId ?? null;
+        this.tacticalPausedByUser = false;
         // [2026-08-11 战败停留] 新战斗进场 → 取消残留的停留（上一场战败的 linger 不带到下一场）
         this.lingerUntil = 0;
         // 大战略暂停：仅在「本来没暂停」时接管，退场时原样还回去
@@ -146,6 +149,7 @@ export class BattleSceneLayer {
         this.active = false;
         this.lingerUntil = 0;
         this.followUnitId = null;
+        this.tacticalPausedByUser = false;
         // [2026-08-11 13 v2] 自愈/外部终结路径：演出层一并停（正常结束走 onRegionalBattleEnd 停）
         (window as any).game?.scene13War?.stop?.('场景自愈退出');
         (window as any).game?.navalWar?.stop?.();   // [2026-11-16] 海战场面一并收掉
@@ -209,6 +213,15 @@ export class BattleSceneLayer {
      */
     public isStrategyPausedByScene(): boolean {
         return this.active && this.strategyPausedByScene;
+    }
+
+    /** 战术顶栏暂停键：暂停/继续本场战术推演（不影响大战略暂停归属，退出时清掉） */
+    public setTacticalPaused(paused: boolean): void {
+        this.tacticalPausedByUser = paused;
+    }
+
+    public isTacticalPaused(): boolean {
+        return this.active && this.tacticalPausedByUser;
     }
 
     /** 跟拍中的军团 id（GameAppLoop 用它筛出「只推进这一场战斗」） */

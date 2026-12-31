@@ -38,7 +38,11 @@ function defBuildingShooters(name: string): number {
     return 1;
 }
 
-/** 按战场的等轴格沿墙线划段。城垛、转角、另一道门和断墙都截断本段，两门间的墙归较近的一门。 */
+/** 城角、城垛的方柱 */
+export const isWallPost = (b: WarBuilding): boolean => /_POST|CORNER/.test(b.sprite.asset);
+
+/** 按战场的等轴格沿墙线划段。另一道门和断墙截断本段；城角、城垛归进本段后到此为止，跟着这段墙一起掉血、一起塌
+ *  （2026-12-31 主人「城墙四个角的城垛没有和四边城门城墙绑定在一起吗？请绑一起」）。两门间的墙和城角归较近的一门。 */
 export function bindWallSections(this: Scene13WarLayer): void {
     const pieces = this.wallGates.map(b => ({ b, ab: this.tileAB(b.x, b.y) }));
     const nearest = new Map<WarBuilding, { gate: WarBuilding; distance: number }>();
@@ -77,8 +81,9 @@ export function bindWallSections(this: Scene13WarLayer): void {
                 const distance = offset * sign;
                 if (distance <= 0) continue;
                 // 四格门洞的门心到第一节墙为 2.5 格，之后每格一节。
-                if (distance - prev > (prev ? 1.25 : 2.75) || b.key === 'STONE_GATE' || /_POST|CORNER/.test(b.sprite.asset)) break;
+                if (distance - prev > (prev ? 1.25 : 2.75) || b.key === 'STONE_GATE') break;
                 if (distance < (nearest.get(b)?.distance ?? Infinity)) nearest.set(b, { gate, distance });
+                if (isWallPost(b)) break;
                 prev = distance;
             }
         }

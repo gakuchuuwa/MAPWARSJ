@@ -17,6 +17,7 @@ import { DE_TERRAIN_MANIFEST, DE_TERRAIN_BLEND, type DeTerrainManifestItem } fro
 import type { Scene13GroundTiles } from './Scene13EnvironmentGenerator';
 import { passValleyDirAngle, type PassValleyDir } from './Scene13Types';
 import type { GateShape } from '../../systems/passGate';
+import type { RealRelief } from '../../world/environment/landform';
 import { CLOUD_DRIFT, CLOUD_SIZE, cloudSunMap } from './Scene13BattleLook';
 import { resolveTacticalSeasonalGroundUniforms, type CalendarSeason4, type TacticalSeasonalGroundUniforms } from '../../world/environment/seasonalGround';
 
@@ -979,6 +980,8 @@ export class Scene13GroundLayerGL {
   private readonly bridgeCells = new Set<number>();
   public readonly smoothForest: Float32Array;
   private readonly origElev: Uint8Array;
+  /** 当地真实地势（applyRealRelief 写入）：城外丘陵、野战高地起几座、多高、落在哪一边都照它 */
+  private realRelief: RealRelief | null = null;
   private cornerElev: Float32Array;
   private cornerLight: Float32Array;
   /** 逐角平滑坡势场（着色器 aSlope 的来源）：角高程梯度算出后做一遍高斯模糊（横竖各一次），跨格连续、不再有整格色块 */
@@ -2489,6 +2492,47 @@ export class Scene13GroundLayerGL {
   }
 
   /**
+   * 🔴 [2026-12-31 主人「看战略地图的位置来设计地形地貌……要真实」] 用当地真实地势换掉底图随种子编的高低。
+   * 要在城池整地、野战造丘之前调用：它们把这里的高程当作「真实地势」来融合。
+   */
+  public applyRealRelief(relief: RealRelief): void {
+    const N = this.N, V = N + 1;
+    if (relief.n !== N) return;
+    this.realRelief = relief;
+    this.cornerElev.set(relief.levels);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const i = y * N + x, k = y * V + x;
+      const h = (relief.levels[k] + relief.levels[k + 1] + relief.levels[k + V] + relief.levels[k + V + 1]) / 4;
+      this.origElev[i] = Math.round(h);
+      if (this.smoothWater[i] >= 0.16) for (const c of [k, k + 1, k + V, k + V + 1]) this.cornerElev[c] = 0;
+    }
+    // 真实的绝壁（剑门关）一格能差两级，画出来会裂开：一格最多升一级，连图边一起管
+    const e = this.cornerElev;
+    for (let i = 0; i < V * V; i++) {
+      if (i % V) e[i] = Math.min(e[i], e[i - 1] + 1);
+      if (i >= V) e[i] = Math.min(e[i], e[i - V] + 1);
+    }
+    for (let i = V * V - 1; i >= 0; i--) {
+      if (i % V < N) e[i] = Math.min(e[i], e[i + 1] + 1);
+      if (i < N * V) e[i] = Math.min(e[i], e[i + V] + 1);
+    }
+    this.updateCornerLight();
+    this.elevDirty = true;
+  }
+
+  /** 丘陵座数按地貌打几折：平原只有零星土岗，山地照满数 */
+  private hillShare(): number {
+    const kind = this.realRelief?.kind;
+    return kind === 'plain' ? 0.3 : kind === 'rolling' ? 0.6 : kind === 'hills' ? 0.85 : 1;
+  }
+
+  /** 这一格能不能起丘：丘陵、山地只在真实的高处起，低处留作谷地平川 */
+  private hillAllowedAt(gx: number, gy: number): boolean {
+    const kind = this.realRelief?.kind;
+    return (kind !== 'hills' && kind !== 'mountains') || this.origElev[gy * this.N + gx] >= 1;
+  }
+
+  /**
    * 统一地形融合（全据点单一口径）：
    * 内圈（distOutside <= 0）严格锁定城防/护城河/关隘台地/木栅地基；
    * 过渡带（0..blendW）与外圈（> blendW）将程序生成的 DE 丘陵与战略真实地理高程（0–16 级）平滑融合，
@@ -2993,7 +3037,9 @@ export class Scene13GroundLayerGL {
     const isBig = category === 'big_city';
     const isPass = category === 'pass';
     const isStockade = category === 'stockade';
-    const maxIntLevel = Math.max(3, Math.min(7, Math.floor(maxLevel)));
+    const maxIntLevel = this.realRelief
+      ? Math.max(1, Math.min(Math.floor(maxLevel), Math.round(this.realRelief.maxLevel)))
+      : Math.max(3, Math.min(7, Math.floor(maxLevel)));
 
     const D4: ReadonlyArray<[number, number]> = [[-1, 0], [1, 0], [0, -1], [0, 1]];
     const D8: ReadonlyArray<[number, number]> = [
@@ -3219,7 +3265,7 @@ export class Scene13GroundLayerGL {
 
     // 第一圈：城防护城河缓冲外侧的「近郊高地圈」（距离 rProtect + 2.0 ~ rProtect + 8.5 格），
     // 分布在四角与侧翼方位，确保 100% 默认缩放视野下护城河外缘即可清晰看到立体平顶高地与林木丘陵，且各山丘间隔 >= 12 格绝不围城
-    const nearCount = isPass ? 3 : isStockade ? 3 : 5;
+    const nearCount = Math.max(1, Math.round((isPass ? 3 : isStockade ? 3 : 5) * this.hillShare()));
     const baseAng0 = rnd() * Math.PI * 2;
     for (let k = 0; k < nearCount; k++) {
       const targetAng = baseAng0 + (k * Math.PI * 2) / nearCount + (rnd() - 0.5) * 0.45;
@@ -3232,7 +3278,7 @@ export class Scene13GroundLayerGL {
         const angDiff = Math.abs(Math.atan2(Math.sin(Math.atan2(ps.y - cy, ps.x - cx) - targetAng), Math.cos(Math.atan2(ps.y - cy, ps.x - cx) - targetAng)));
         if (angDiff > 0.75) continue;
         const tooClose = placedSeeds.some(s => Math.hypot(s.x - ps.x, s.y - ps.y) < 12);
-        if (!tooClose && !inGrowthGuard(ps.x, ps.y) && !isWet(ps.x, ps.y)) {
+        if (!tooClose && !inGrowthGuard(ps.x, ps.y) && !isWet(ps.x, ps.y) && this.hillAllowedAt(ps.x, ps.y)) {
           seedX = ps.x;
           seedY = ps.y;
           found = true;
@@ -3248,7 +3294,7 @@ export class Scene13GroundLayerGL {
           const sy = Math.round(cy + Math.sin(ang) * rad);
           if (sx < 5 || sx >= N - 5 || sy < 5 || sy >= N - 5) continue;
           const tooClose = placedSeeds.some(s => Math.hypot(s.x - sx, s.y - sy) < 12);
-          if (!tooClose && !inGrowthGuard(sx, sy) && !isWet(sx, sy) && tileElev[sy * N + sx] === 0) {
+          if (!tooClose && !inGrowthGuard(sx, sy) && !isWet(sx, sy) && tileElev[sy * N + sx] === 0 && this.hillAllowedAt(sx, sy)) {
             seedX = sx;
             seedY = sy;
             found = true;
@@ -3270,7 +3316,7 @@ export class Scene13GroundLayerGL {
 
     // 第二圈：中远景战场原野高地（6 ~ 9 处宽阔平顶高地）
     const outerClumpCount = isBig ? (6 + Math.floor(rnd() * 3)) : (6 + Math.floor(rnd() * 3));
-    const totalOuter = Math.min(9, Math.max(outerClumpCount, Math.min(8, prioritySeeds.length)));
+    const totalOuter = Math.round(Math.min(9, Math.max(outerClumpCount, Math.min(8, prioritySeeds.length))) * this.hillShare());
 
     for (let c = 0; c < totalOuter; c++) {
       let seedX = 0, seedY = 0, found = false;
@@ -3278,7 +3324,7 @@ export class Scene13GroundLayerGL {
       if (c < prioritySeeds.length) {
         const ps = prioritySeeds[c];
         const tooClose = placedSeeds.some(s => Math.hypot(s.x - ps.x, s.y - ps.y) < 14);
-        if (!tooClose && !inGrowthGuard(ps.x, ps.y) && !isWet(ps.x, ps.y) && tileElev[ps.y * N + ps.x] === 0) {
+        if (!tooClose && !inGrowthGuard(ps.x, ps.y) && !isWet(ps.x, ps.y) && tileElev[ps.y * N + ps.x] === 0 && this.hillAllowedAt(ps.x, ps.y)) {
           seedX = ps.x;
           seedY = ps.y;
           found = true;
@@ -3290,7 +3336,7 @@ export class Scene13GroundLayerGL {
           const sx = 7 + Math.floor(rnd() * (N - 14));
           const sy = 7 + Math.floor(rnd() * (N - 14));
           const tooClose = placedSeeds.some(s => Math.hypot(s.x - sx, s.y - sy) < 15);
-          if (!tooClose && !inGrowthGuard(sx, sy) && !isWet(sx, sy) && tileElev[sy * N + sx] === 0) {
+          if (!tooClose && !inGrowthGuard(sx, sy) && !isWet(sx, sy) && tileElev[sy * N + sx] === 0 && this.hillAllowedAt(sx, sy)) {
             seedX = sx;
             seedY = sy;
             found = true;
@@ -3306,7 +3352,7 @@ export class Scene13GroundLayerGL {
       if (maxIntLevel >= 5 && (hRoll >= 0.45 || demH >= 2)) {
         peakH = 4 + Math.floor(rnd() * (maxIntLevel - 3));
       }
-      peakH = Math.max(2, Math.min(maxIntLevel, peakH));
+      peakH = Math.min(maxIntLevel, Math.max(2, peakH));
 
       const styleRoll = rnd();
       const axisAngle = rnd() * Math.PI;
@@ -3322,14 +3368,14 @@ export class Scene13GroundLayerGL {
       applyPlateauElevation(region, Math.min(maxIntLevel, 3), peakH);
     }
 
-    // 保底：外围树木所在格若尚未在丘陵上，按 DE 5×5 内聚生长平顶丘陵托底，保证树长在丘陵上
-    for (let y = 4; y < N - 4; y += 3) {
+    // 保底：外围树木所在格若尚未在丘陵上，按 DE 5×5 内聚生长平顶丘陵托底，保证树长在丘陵上。平原、山间谷地的树林就长在平地上，不垫
+    for (let y = 4; y < N - 4 && this.realRelief?.kind !== 'plain'; y += 3) {
       for (let x = 4; x < N - 4; x += 3) {
         const idx = y * N + x;
-        if (!treeTileMask[idx] || tileElev[idx] > 0 || inProtect(x, y) || isWet(x, y)) continue;
+        if (!treeTileMask[idx] || tileElev[idx] > 0 || inProtect(x, y) || isWet(x, y) || !this.hillAllowedAt(x, y)) continue;
         const region = growCohesiveClump(x, y, 42 + Math.floor(rnd() * 38), rnd() * Math.PI, 0.35 + rnd() * 0.5);
         if (region.size >= 14) {
-          applyPlateauElevation(region, 3, Math.min(maxIntLevel, 4));
+          applyPlateauElevation(region, Math.min(maxIntLevel, 3), Math.min(maxIntLevel, 4));
         }
       }
     }
@@ -3665,7 +3711,7 @@ export class Scene13GroundLayerGL {
   }
 
   /**
-   * 🔴 [2026-10-26 主人令「战术模式中，野战战场上高地、山坡多一些、陡一些、提升高地高度」]
+   * 🔴 [2026-12-31 主人「看战略地图的位置来设计地形地貌……要真实」] 有真实地势（realRelief）时，下面写的座数、高度是山地的满数，平原、岗地、丘陵按 hillShare 打折、按真实最高级封顶。
    * 野战战场（无城池）专属多层阶梯高地与陡坡生成器：
    * 1. 仅保护双方营帐地基（foundations）与河湖水体为 0 级平地，中央交战区、南北两翼与外围林地全面开放高地生成；
    * 2. 交战核心区与近侧两翼（距中心 3.5~16.5 格，100% 默认视野内）布置 8 处战术高地与山梁（基座 3~4 级，大台地叠置 4~6 级峰顶，「高地上叠高地」）；
@@ -3694,6 +3740,7 @@ export class Scene13GroundLayerGL {
     const V = N + 1;
     const cx = N * 0.5, cy = N * 0.5;
     const tileElev = new Int8Array(N * N);
+    const realElev = Float32Array.from(this.cornerElev);
 
     // 转换双方营帐/出兵点地基到网格坐标，仅保护营帐落脚点平地
     const cellFoundations: Array<{ gx: number; gy: number; r: number }> = [];
@@ -3867,13 +3914,14 @@ export class Scene13GroundLayerGL {
     }
 
     const placedSeeds: Array<{ x: number; y: number }> = [];
-    const maxCap = isHighland ? 6 : 5;
+    const maxCap = this.realRelief ? Math.max(1, Math.min(6, Math.round(this.realRelief.maxLevel))) : isHighland ? 6 : 5;
+    const share = this.hillShare(), innerHills = this.realRelief?.kind === 'plain' ? 1 : 2;
 
     // ── 第一层：中央交战区与近侧两翼战术高地（8 处，距地图中心 3.5~16.5 格，100% 默认视野内直接可见）──
-    const nearTotal = 8;
+    const nearTotal = Math.round(8 * share);
     const baseAng = rnd() * Math.PI * 2;
     for (let k = 0; k < nearTotal; k++) {
-      const isInnerClashHill = k < 2; // 前 2 处直接落在交战核心区附近（距中心 3.5~7.5 格）
+      const isInnerClashHill = k < innerHills; // 前两处直接落在交战核心区附近（距中心 3.5~7.5 格），平原只留一处
       const targetAng = baseAng + (k * Math.PI * 2) / nearTotal + (rnd() - 0.5) * 0.45;
       let seedX = 0, seedY = 0, found = false;
 
@@ -3885,7 +3933,7 @@ export class Scene13GroundLayerGL {
         if (sx < 6 || sx >= N - 6 || sy < 6 || sy >= N - 6) continue;
         const minGap = isInnerClashHill ? 8.5 : 9.5;
         const tooClose = placedSeeds.some(s => Math.hypot(s.x - sx, s.y - sy) < minGap);
-        if (!tooClose && !inProtect(sx, sy) && !isWet(sx, sy)) {
+        if (!tooClose && !inProtect(sx, sy) && !isWet(sx, sy) && this.hillAllowedAt(sx, sy)) {
           seedX = sx;
           seedY = sy;
           found = true;
@@ -3894,8 +3942,8 @@ export class Scene13GroundLayerGL {
       }
       if (!found) continue;
 
-      const basePeakH = isInnerClashHill ? 3 : (isHighland || rnd() < 0.75 ? 4 : 3);
-      const summitH = isInnerClashHill ? (isHighland ? 4 : 3) : Math.min(maxCap, basePeakH + (rnd() < 0.75 ? 2 : 1));
+      const basePeakH = Math.min(maxCap, isInnerClashHill ? 3 : (isHighland || rnd() < 0.75 ? 4 : 3));
+      const summitH = Math.min(maxCap, isInnerClashHill ? (isHighland ? 4 : 3) : basePeakH + (rnd() < 0.75 ? 2 : 1));
       const clumpTiles = isInnerClashHill
         ? (34 + Math.floor(rnd() * 26))
         : (68 + Math.floor(rnd() * 56));
@@ -3908,13 +3956,13 @@ export class Scene13GroundLayerGL {
     }
 
     // ── 第二层：中远景与森林山梁高地（11 处，层峦叠嶂 3~6 级）──
-    const outerTotal = 11;
+    const outerTotal = Math.round(11 * share);
     for (let c = 0; c < outerTotal; c++) {
       let seedX = 0, seedY = 0, found = false;
       if (c < prioritySeeds.length) {
         const ps = prioritySeeds[c];
         const tooClose = placedSeeds.some(s => Math.hypot(s.x - ps.x, s.y - ps.y) < 11);
-        if (!tooClose && !inProtect(ps.x, ps.y) && !isWet(ps.x, ps.y)) {
+        if (!tooClose && !inProtect(ps.x, ps.y) && !isWet(ps.x, ps.y) && this.hillAllowedAt(ps.x, ps.y)) {
           seedX = ps.x;
           seedY = ps.y;
           found = true;
@@ -3925,7 +3973,7 @@ export class Scene13GroundLayerGL {
           const sx = 6 + Math.floor(rnd() * (N - 12));
           const sy = 6 + Math.floor(rnd() * (N - 12));
           const tooClose = placedSeeds.some(s => Math.hypot(s.x - sx, s.y - sy) < 12);
-          if (!tooClose && !inProtect(sx, sy) && !isWet(sx, sy) && tileElev[sy * N + sx] === 0) {
+          if (!tooClose && !inProtect(sx, sy) && !isWet(sx, sy) && tileElev[sy * N + sx] === 0 && this.hillAllowedAt(sx, sy)) {
             seedX = sx;
             seedY = sy;
             found = true;
@@ -3935,7 +3983,7 @@ export class Scene13GroundLayerGL {
       }
       if (!found) continue;
 
-      const basePeakH = isHighland ? 4 : (rnd() < 0.72 ? 4 : 3);
+      const basePeakH = Math.min(maxCap, isHighland ? 4 : (rnd() < 0.72 ? 4 : 3));
       const summitH = Math.min(maxCap, basePeakH + (rnd() < 0.70 ? 2 : 1));
       const clumpTiles = 85 + Math.floor(rnd() * 90);
       const region = growCohesiveClump(seedX, seedY, clumpTiles, rnd() * Math.PI, 0.40 + rnd() * 0.95);
@@ -3945,14 +3993,14 @@ export class Scene13GroundLayerGL {
       applySteepMultiTierPlateau(region, basePeakH, summitH);
     }
 
-    // ── 第三层：外围剩余树林保底起丘（2~3 级），保证林木立于山坡丘陵上 ──
-    for (let y = 4; y < N - 4; y += 3) {
+    // ── 第三层：外围剩余树林保底起丘（2~3 级），保证林木立于山坡丘陵上；平原、山间谷地的树林长在平地上，不垫 ──
+    for (let y = 4; y < N - 4 && this.realRelief?.kind !== 'plain'; y += 3) {
       for (let x = 4; x < N - 4; x += 3) {
         const idx = y * N + x;
-        if (!treeTileMask[idx] || tileElev[idx] > 0 || inProtect(x, y) || isWet(x, y)) continue;
+        if (!treeTileMask[idx] || tileElev[idx] > 0 || inProtect(x, y) || isWet(x, y) || !this.hillAllowedAt(x, y)) continue;
         const region = growCohesiveClump(x, y, 44 + Math.floor(rnd() * 38), rnd() * Math.PI, 0.35 + rnd() * 0.5);
         if (region.size >= 14) {
-          applySteepMultiTierPlateau(region, 3, 3);
+          applySteepMultiTierPlateau(region, Math.min(maxCap, 3), Math.min(maxCap, 3));
         }
       }
     }
@@ -4067,6 +4115,10 @@ export class Scene13GroundLayerGL {
     }
 
     this.cornerElev.set(hillCorners);
+    // 双方营盘、出兵口留平，往外接上当地真实地势
+    if (this.realRelief) {
+      this.mergeRealGeoOutsideSettlement(realElev, (x, y) => cellFoundations.reduce((d, f) => Math.min(d, Math.hypot(x - f.gx, y - f.gy) - f.r), Infinity));
+    }
     if (this.data?.elev && this.data.elev.length === N * N) {
       for (let i = 0; i < N * N; i++) {
         this.data.elev[i] = tileElev[i];

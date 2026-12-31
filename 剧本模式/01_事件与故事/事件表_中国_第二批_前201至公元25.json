@@ -510,7 +510,7 @@
       "守方": {
         "势力id": "dayueshi",
         "主将名": "月氏王",
-        "主将id": "dayueshi_yuezhiwang",
+        "主将id": "dayueshi_shouling",
         "兵力": 15000,
         "出征据点": "city_jinchangcheng",
         "途经": [],
@@ -2320,7 +2320,7 @@
       },
       "守方": {
         "势力id": "lvlin",
-        "主将名": "王匡",
+        "主将名": "绿林王匡",
         "主将id": "lvlin_wangkuang",
         "兵力": 20000,
         "出征据点": "city_dangyang",
@@ -2361,7 +2361,7 @@
       "昼夜": null,
       "攻方": {
         "势力id": "dixiang",
-        "主将名": "王匡",
+        "主将名": "新莽王匡",
         "主将id": "dixiang_wangkuang",
         "兵力": 100000,
         "出征据点": "city_dingtao",

@@ -9,15 +9,17 @@
 type Lab = [number, number, number];
 
 /**
- * 反差色只备朱红、靛蓝两种：古代旗帜、衣甲最常见的染料，草地、沙土、雪地上都看得清，彼此也差得最远，保留本色的一方是什么颜色都有一种分得开。
- * 明黄在沙土上、白在雪地上、绿在草地上会糊，黑的看不出衣甲，紫是贵重染料，都不用。
+ * 反差色备四种，色相约隔 90°：朱红、金黄、靛蓝、青碧，都是古代旗帜、衣甲常见的染料，草地、沙土、雪地上也看得清。
+ * 挑色按互补色（色相差 180°，两色放一起最顺眼，如黄配蓝、红配青）：取离「保留本色的互补色」最近、又不撞色的一种。
+ * 保留本色是灰、白、黑这类没有色相的，没有互补色可言，取四种里差得最远的。
+ * 明黄在沙土上、白在雪地上、浅绿在草地上会糊，黑的看不出衣甲，所以黄取偏深的金黄，青取偏深的青碧。
  */
-const CONTRAST_COLORS: readonly string[] = ['#D0281E', '#1F4FB0'];
+const CONTRAST_COLORS: readonly string[] = ['#D0281E', '#D99A1E', '#1F4FB0', '#1A8C8C'];
 
 /** 色差小于这么多，算撞色 */
-const CLASH_DIST = 35;
+const CLASH_DIST = 15;
 /** 同一色系（色相差多少度以内）、明暗又差不多的，也算撞色：正红对暗红色差有 43，混战里照样分不清 */
-const CLASH_HUE = 30, CLASH_LIGHT = 30, GREY_CHROMA = 20;
+const CLASH_HUE = 10, CLASH_LIGHT = 10, GREY_CHROMA = 20;
 
 const MARK = '__away_';
 
@@ -45,8 +47,14 @@ export function colorsClash(a: string, b: string): boolean {
 export function contrastColorFor(keptColor: string, awayColor: string): string | null {
     const kept = lab(keptColor);
     if (!kept || !colorsClash(keptColor, awayColor)) return null;
-    const gap = (hex: string) => dist(lab(hex)!, kept);
-    return CONTRAST_COLORS.filter((c) => !colorsClash(c, keptColor)).reduce((a, b) => (gap(b) > gap(a) ? b : a));
+    const usable = CONTRAST_COLORS.filter((c) => !colorsClash(c, keptColor));
+    if (Math.hypot(kept[1], kept[2]) < GREY_CHROMA) {
+        const gap = (hex: string) => dist(lab(hex)!, kept);
+        return usable.reduce((a, b) => (gap(b) > gap(a) ? b : a));
+    }
+    const hue = (hex: string) => { const q = lab(hex)!; return Math.atan2(q[2], q[1]) * 180 / Math.PI; };
+    const offComplement = (hex: string) => { const turn = Math.abs(hue(hex) - hue(keptColor) - 180) % 360; return Math.min(turn, 360 - turn); };
+    return usable.reduce((a, b) => (offComplement(b) < offComplement(a) ? b : a));
 }
 
 /** 换了反差色的势力，取兵和旗用的编号 */

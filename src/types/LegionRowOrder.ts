@@ -6,7 +6,7 @@
  *   「法术，象狗，战车，火器，弓骑，骑兵，投掷，弓手，弩手，步兵，这是挡位排序。前面的挡位少，同兵种挡位城堡兵高于地区兵高于特殊兵高于普通兵」
  * 🔴 主人 2026-11-04：「战略地图上主将和阵型的位置请和战术一致。主将在2档之间。」
  *
- * - 占位排序：三排从前往后按此表摆（slots[0] 前排 → slots[2] 后排）。
+ * - 占位排序：编制三排按此表先后（slots[0] → slots[2]）。战术开阵照样三排，只是中排骑兵向两边展开，见 fieldFormationPlan。
  * - 档位排序：三排各拿几档（几队）。表里越靠前档越少：排第一的拿 2 档，其次 3 档，最后 4 档。
  * - 主将队（第 10 队）：站在「2 档那一排」的两队正中；方阵 3-3-3 没有 2 档排，站前排正中再往前（矛头）。
  */
@@ -102,7 +102,7 @@ export function arrangeLegionRows(slots: readonly CompositionSlot[], region?: st
     return { slots: out, formationMode: PATTERN_TO_FORMATION[out.map((s) => s.count).join('-')] ?? null };
 }
 
-/** 七阵型各排格位数（唯一权威；CultureFormations 原样转出）。与 LegionPhalanxDrawer 的 *_9_LAYOUT、战术 LAYOUT 一一对应。
+/** 七阵型各排格位数（唯一权威；CultureFormations 原样转出）。决定编制展开后哪几队算原来的第几排（战略方阵、战术开阵都据此分排）。
  *  🔴 渲染层按扁平 index 0..8 把 cultureSlots 填进布局表第 i 个格位 —— slots 自身不带分排信息，
  *  分排边界完全由阵型决定。所以 slots 的分组数必须与本表逐项相等，否则兵种跨排错位。
  *  （放在本文件而非 CultureFormations：本文件只依赖 WarTypes，渲染表在模块加载时就要读它，避开循环引用。） */
@@ -123,4 +123,32 @@ export const FORMATION_ROW_COUNTS: Readonly<Record<FormationMode, readonly [numb
 export function commanderRowOf(mode: FormationMode): -1 | 0 | 1 | 2 {
     const i = (FORMATION_ROW_COUNTS[mode] ?? FORMATION_ROW_COUNTS.square).indexOf(2);
     return i < 0 ? -1 : (i as 0 | 1 | 2);
+}
+
+/** 战术开阵：每队落在哪一排（0 前 / 1 中 / 2 后）、是不是中段侧翼 */
+export interface FieldCell { row: 0 | 1 | 2; wing: boolean }
+
+/**
+ * 战术开阵编排，野战、攻城、晋级赛同一套（2026-12-31 主人「和之前一样，还是三排，只不过中间的的骑兵，向两边扩展了」）。战略地图方阵不用它：
+ *   · 始终三排：旧中排整排是骑兵/弓骑 → 这排向两翼列阵（仍在中排深度）；不是 → 原地留在中排。
+ *   · 主将固定在中排正中；无论同批几员主将，都各留自己的中排中心（不按队数补排）。
+ *   · 另两排留在原位；列数按实际队数，不强行凑 4 列。
+ */
+export function fieldFormationPlan(keys: readonly string[], mode: FormationMode): { cells: FieldCell[]; commander: { row: 0 | 1 | 2; left: number }; moved: boolean } {
+    const counts = FORMATION_ROW_COUNTS[mode] ?? FORMATION_ROW_COUNTS.square;
+    const oldRow = (i: number): 0 | 1 | 2 => (i < counts[0] ? 0 : i < counts[0] + counts[1] ? 1 : 2);
+    const middle = keys.slice(counts[0], counts[0] + counts[1]);
+    const moved = counts[1] > 0 && middle.length === counts[1]
+        && middle.every((k) => {
+            const c = rowClassOf(k);
+            return c === '骑兵' || c === '弓骑';
+        });
+    const cells: FieldCell[] = keys.map((_, i) => {
+        const r = oldRow(i);
+        return moved ? { row: r, wing: r === 1 } : { row: r, wing: false };
+    });
+    const rowCounts: [number, number, number] = [0, 0, 0];
+    for (const c of cells) if (!c.wing) rowCounts[c.row]++;
+    // 主将固定在中排正中（不再补到队数最少的那一排）；中排整排抽作侧翼时，主将独占中排中心
+    return { cells, commander: { row: 1, left: Math.floor(rowCounts[1] / 2) }, moved };
 }

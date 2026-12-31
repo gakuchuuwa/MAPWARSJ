@@ -1,5 +1,5 @@
 /**
- * 晋级赛地面掺配：照 DE 随机图脚本（gamedata_x2 目录下的 rms 与 inc）铺底图。
+ * 战术战场地面掺配（晋级赛、攻城、野战；史实专图除外）：照 DE 随机图脚本（gamedata_x2 目录下的 rms 与 inc）铺底图。
  *
  * 🔴 [2026-12-22 主人「底图是不是应该参杂着配置」「地图的生成模式一定要学习DE」「地图一定要多样性」]
  * DE 的做法：主地面铺底，再按 create_terrain 一层层撒杂地，每层写明用什么地面、占地百分比、分几团；
@@ -202,8 +202,8 @@ export function mixTexture(baseTile: string, plan: GroundMixPlan, id: number): {
     return id % 3 === 0 ? { under: baseTile, over: tile } : id % 3 === 1 ? { under: tile, over: null } : { under: tile, over: baseTile };
 }
 
-/** 晋级赛开场：给主地面掺上本场抽到的杂地。muddy＝当地是黑土、水稻土，只抽掺污泥的搭配。只动贴图，不影响行军速度与胜负 */
-export async function paintDeGroundMix(gl: Scene13GroundLayerGL, baseTile: string, seed: string, muddy = false): Promise<void> {
+/** 开场给主地面掺上抽到的杂地。muddy＝当地是黑土、水稻土，只抽掺污泥的搭配；forts＝晋级赛，避开左右两座要塞。只动贴图，不影响行军速度与胜负 */
+export async function paintDeGroundMix(gl: Scene13GroundLayerGL, baseTile: string, seed: string, muddy = false, forts = true): Promise<void> {
     const rnd = createRandom(`${seed}|地面掺配`).next;
     const all = groundMixChoices(baseTile);
     const mud = muddy && !SNOW_RE.test(baseTile) ? all.filter((p) => p.layers.includes('gr4')) : [];
@@ -217,7 +217,7 @@ export async function paintDeGroundMix(gl: Scene13GroundLayerGL, baseTile: strin
         const wet = Math.max(water[k], i ? water[k - 1] : 0, i < N - 1 ? water[k + 1] : 0, j ? water[k - N] : 0, j < N - 1 ? water[k + N] : 0);
         // 水边、岸沙、林地、踩出的泥地、道路田地、要塞山坡都不掺
         if (wet > 0.1 || forest[k] > 0.2 || paint[k * 4 + 3] || (field && (field[k * 4 + 1] > 40 || field[k * 4 + 3] > 50))) continue;
-        if (tournamentFortRadius((i + 0.5 - N / 2) * TAC_TILE_W, (j + 0.5 - N / 2) * TAC_TILE_H) <= 23.5) continue;
+        if (forts && tournamentFortRadius((i + 0.5 - N / 2) * TAC_TILE_W, (j + 0.5 - N / 2) * TAC_TILE_H) <= 23.5) continue;
         free[k] = 1;
     }
     const { ids, cover } = layGroundMix(N, free, plan, rnd);
@@ -230,5 +230,5 @@ export async function paintDeGroundMix(gl: Scene13GroundLayerGL, baseTile: strin
     }
     gl.markEdited(false);
     gl.flushFoundation();
-    console.info(`[Scene13WarLayer] 🌱 晋级赛地面掺配：${baseTile} 掺 ${plan.layers.join('、')}，铺法 ${plan.recipe}`);
+    console.info(`[Scene13WarLayer] 🌱 地面掺配：${baseTile} 掺 ${plan.layers.join('、')}，铺法 ${plan.recipe}`);
 }

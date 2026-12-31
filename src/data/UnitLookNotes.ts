@@ -587,6 +587,7 @@ export const UNIT_LOOK_NOTES: Readonly<Record<string, string>> = {
     hero_yuanshao: '古典·草原·轻装持矛骑兵',
     hero_zhangjue: '中世纪·通用·法杖斗篷祭司',
     hero_zhaoyun: '中世纪·草原·人马披甲枪骑兵',
+    hero_wanyan: '中世纪·东亚·人马重甲长枪骑兵',
     hero_zhouyu: '中世纪·东亚·金饰札甲弓手',
     hero_einarpaunchshaker: '中世纪·东亚·金饰札甲连弩手',
     hero_finnarnason: '中世纪·通用·白袍长戟步兵',

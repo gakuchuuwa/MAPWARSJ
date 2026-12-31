@@ -2223,20 +2223,21 @@ function factionHasMissingPortrait(fid: string): boolean {
 /** 四时代年段（全局定义，2026-10-25 主人令） */
 const ERA_BANDS_TEXT = '古典＝起始–476｜封建＝476–1050｜城堡＝1050–1500｜帝国＝1500–1900';
 
-/** 该势力在 FACTION_ERA 里登记了吗（panshu 叛军＝特殊势力，不挂时代） */
+/** 该势力在 FACTION_ERA 里登记了吗（panshu 叛军＝特殊势力，不挂时代；huaxia 只在远征里由 16 家正统王朝合成，各家武将仍带本朝兵，不挂单一时代） */
 function factionHasEra(factionId: string): boolean {
-    if (factionId === 'panshu') return true;   // 豁免
+    if (factionId === 'panshu' || factionId === 'huaxia') return true;   // 豁免
     return !!FACTION_ERA[factionId];
 }
 
 /**
  * 🔴 [2026-10-25 主人令「应该给游戏中每一个势力挂一个时代」「包括以后要新增的势力，也要有」]
- * 每个正规势力必须在 FACTION_ERA 登记时代，一家一个。panshu（叛军）是特殊势力，豁免。
+ * 每个正规势力必须在 FACTION_ERA 登记时代，一家一个。panshu（叛军）是特殊势力，豁免；
+ * huaxia 只在远征里由 16 家正统王朝合成、各家武将仍带本朝兵，同样不挂单一时代（与 check-one-faction-one-legion 一致）。
  */
 function collectFactionEraIssues(): ValidationIssue[] {
     const out: ValidationIssue[] = [];
     for (const f of FACTIONS as Array<{ id: string; name: string }>) {
-        if (f.id === 'panshu') continue;
+        if (f.id === 'panshu' || f.id === 'huaxia') continue;
         if (!FACTION_ERA[f.id]) {
             out.push({ level: 'error', factionId: f.id, msg: `势力「${f.name}」（${f.id}）没有挂时代：请在 src/data/FactionEra.ts 登记（${ERA_BANDS_TEXT}）` });
         }
@@ -2258,11 +2259,12 @@ async function runValidation(): Promise<void> {
         try { issues = [...issues, ...(await collectScriptPortraitIssues())]; } catch (e: any) { issues.push({ level: 'warn', msg: `剧本人物立绘检查没跑成：${e?.message ?? e}` }); }
         
         const errorsOrWarns = issues.filter(i => i.level === 'error' || i.level === 'warn');
-        if (errorsOrWarns.length > 0) {
+        if (issues.length > 0) {
             els.validationTitle.textContent = '校验结果';
             renderValidation();
             els.validation.style.display = 'block';
-            showToast(`校验发现 ${errorsOrWarns.length} 处问题`, true);
+            if (errorsOrWarns.length > 0) showToast(`校验发现 ${errorsOrWarns.length} 处问题`, true);
+            else showToast(`✓ 校验通过，另有 ${issues.length} 条信息`);
         } else {
             els.validation.style.display = 'none';
             showToast('✓ 校验通过，未发现任何错误');
@@ -3006,6 +3008,5 @@ boot().catch(err => {
     console.error(err);
     app.innerHTML = `<div style="padding:40px;color:#ff9a8a">启动失败: ${err}</div>`;
 });
-
 
 

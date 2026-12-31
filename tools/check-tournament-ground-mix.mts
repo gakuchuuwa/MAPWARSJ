@@ -1,5 +1,5 @@
 /**
- * 晋级赛战场核对。地面掺配：每种主地面都有搭配、贴图都在、掺的比例与 DE 脚本一致、团块形状像 DE、不铺到水和要塞上；
+ * 战术战场核对。地面掺配（攻城、野战、晋级赛同一套）：每种主地面都有搭配、贴图都在、掺的比例与 DE 脚本一致、团块形状像 DE、不铺到水和要塞上；
  * 战场布局：每种都抽得到、两边各长各的（不许左右镜像）但水面林地高地一样多、出兵口能走通、河湖不压出兵口、岸线没有尖角；
  * 浅滩浅塘：画得出水、铺了湿砾石、蹚过去是浅滩的脚步，深水照旧慢，冰面不铺；
  * 要塞墙外一圈低于栅栏台面，三道墙隔出四级高低；
@@ -89,6 +89,32 @@ for (let k = 0; k < 60; k++) {
 shares.sort((a, b) => a - b);
 console.log(`60 张晋级赛布局：空地掺了 ${shares[0].toFixed(0)}%～${shares[59].toFixed(0)}%，中位 ${shares[30].toFixed(0)}%；铺一场最慢 ${slowest.toFixed(0)} 毫秒（不含合成贴图）`);
 check(shares[0] > 14 && shares[59] < 55, '掺的比例超出 DE 范围');
+// 攻城、野战没有左右两座要塞：晋级赛要塞那两块地也要掺；同一个地点每次铺得一样，不同地点要抽得出不同搭配
+{
+    const lay = async (seed: string) => {
+        const buf = { N, field: new Uint8Array(N * N * 4), elev: new Float32Array((N + 1) ** 2), water: new Float32Array(N * N), forest: new Float32Array(N * N), paint: new Uint8Array(N * N * 4) };
+        for (let i = 0; i < N; i++) { buf.water[30 * N + i] = 1; buf.forest[40 * N + i] = 1; buf.field[(50 * N + i) * 4 + 3] = 200; buf.paint.set([15, 0, 0, 200], (60 * N + i) * 4); }
+        let used = '';
+        const gl: any = { editorBuffers: () => buf, markEdited() {}, flushFoundation() {}, ensurePaintBlends: async (b: unknown[]) => { used = JSON.stringify(b); return b.map((_, i) => i + 1); } };
+        await paintDeGroundMix(gl, 'gr2', seed, false, false);
+        return { paint: buf.paint, used };
+    };
+    const kinds = new Set<string>();
+    for (let k = 0; k < 40; k++) {
+        const { paint, used } = await lay('city_' + k);
+        kinds.add(used);
+        let fort = 0;
+        for (let i = 0; i < N * N; i++) {
+            const row = Math.floor(i / N), own = paint[i * 4 + 3] > 0 && paint[i * 4] !== 15;
+            if (own && [30, 40, 50, 60].includes(row)) { check(false, '攻城野战铺到了水、林、泥地或道路'); break; }
+            if (own && tournamentFortRadius((i % N + 0.5 - N / 2) * TAC_TILE_W, (row + 0.5 - N / 2) * TAC_TILE_H) <= 23.5) fort++;
+        }
+        check(fort > 0, '攻城野战还留着晋级赛要塞的空地');
+    }
+    check(Buffer.compare(Buffer.from((await lay('city_1')).paint), Buffer.from((await lay('city_1')).paint)) === 0, '同一座据点两次铺得不一样');
+    console.log(`同一种绿草主地面，40 座据点抽到 ${kinds.size} 种地面搭配`);
+    check(kinds.size >= 10, '攻城野战搭配太少');
+}
 // 5. 战场布局
 /** 岸线（水位 0.45）上 1.25 格以内拐弯超过 80 度的点占几成 */
 const sharpShore = (water: Float32Array): [points: number, sharp: number] => {

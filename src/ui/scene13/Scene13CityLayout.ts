@@ -50,6 +50,7 @@ import { destrFamilyOf } from '../../data/buildingDestructionAssets';
 import { resolveTacticalWallSetup, buildRingWallAndGate, STOCKADE_FENCE_SETS, type StockadeFenceKey } from '../../systems/cityWallShared';
 import { isMobeiStyle } from '../../systems/TerritorySystem';
 import { GATE_HALF } from '../../systems/passGate';
+import type { LandformKind } from '../../world/environment/landform';
 import { isMountainPass, EXCLUDED_PASS_IDS } from '../../systems/passMountainDecision';
 
 const TREE_FILTER_RE = /^(?!PLANT|UNDERBRUSH|ROCK|FORAGE|FALLEN_LEAVES|FELLED|STUMP|FLOWER|GRASS|WEED|SHRUB|BUSH_GREEN).*(TREE|PINE|OAK|BAMBOO|PALM|BIRCH|CYPRESS|MAPLE|WILLOW|OLIVE|BAOBAB|BRAZILWOOD|JUNGLE|RAINFOREST|ACACIA|MANGROVE|BLOSSOM|GINKGO|EUCALYPTUS|MONKEY_PUZZLE|SPRUCE)/i;
@@ -458,12 +459,15 @@ function addDeCityFlags(this: Scene13WarLayer, pieces: StrategicCityPiece[], met
 /** 城池落地：城址范围内清掉底图的水 / 林、整平高程（大概率形成中央平顶高台），并拿掉压在城里的底图树 */
 /**
  * 🔴 [2026-12-08 主人「良田如果是在平原应该铺的多一些，山地少一些」] 一个村落连片几块良田，按战场地形分档：
- *   按海拔分带：山地及以上（mountain / alpine / high_alpine / snow）1 块；丘陵（upland）3 块；平原（lowland）7 块。
+ *   先看当地真实起伏（relief）：平原 7 块、岗地 5 块、丘陵 3 块、山地 1 块，高寒地区一律 1 块；
+ *   取不到真实起伏时按海拔分带：山地及以上（mountain / alpine / high_alpine / snow）1 块；丘陵（upland）3 块；平原（lowland）7 块。
  *   不看 slopeDeg：实测巴黎（海拔 46m 平原）slopeDeg 读出 8.06，坡度数据不能用来分平原山地。
  *   野战村落（Scene13GroundSetup）与城郊村落共用这一条。
  */
-export function farmPlotCount(plan: { elevationBand?: string | null } | null | undefined): number {
+export function farmPlotCount(plan: { elevationBand?: string | null; relief?: { kind: LandformKind } | null } | null | undefined): number {
     const band = plan?.elevationBand;
+    const kind = plan?.relief?.kind;
+    if (kind && band !== 'alpine' && band !== 'high_alpine' && band !== 'snow') return { plain: 7, rolling: 5, hills: 3, mountains: 1 }[kind];
     if (band === 'mountain' || band === 'alpine' || band === 'high_alpine' || band === 'snow') return 1;
     if (band === 'upland') return 3;
     return 7;
@@ -2471,6 +2475,8 @@ export function applyDeCityToGround(this: Scene13WarLayer) {
     const elevM = this.environmentPlan?.elevationM ?? 0;
     const slopeDeg = this.environmentPlan?.slopeDeg ?? 0;
     const elevBand = this.environmentPlan?.elevationBand;
+    // 立不立大山看真实起伏：平原、岗地不立，山地多立；下面按海拔估的只在取不到高程时用
+    const relief = this.environmentPlan?.relief;
     const isHighlandSite = !EXCLUDED_PASS_IDS.has(cId) && (
         elevBand === 'mountain' || elevBand === 'alpine' || elevBand === 'high_alpine' || elevBand === 'snow' || elevM >= 550 || slopeDeg >= 2.5
     );
@@ -2595,9 +2601,11 @@ export function applyDeCityToGround(this: Scene13WarLayer) {
 
         const targetCount = this.defenderCityType === 'pass'
             ? (4 + Math.floor(mRnd() * 3))
-            : isHighlandSite
-                ? (1 + Math.floor(mRnd() * 2))
-                : 1;
+            : relief
+                ? (relief.kind === 'mountains' ? 2 + Math.floor(mRnd() * 2) : relief.kind === 'hills' ? 1 : 0)
+                : isHighlandSite
+                    ? (1 + Math.floor(mRnd() * 2))
+                    : 1;
         const chosenPts: Array<{ x: number; y: number }> = [];
         let placed = 0;
         for (const cand of allMountainCandidates) {

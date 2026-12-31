@@ -2717,7 +2717,7 @@
       "守方": {
         "势力id": "wei",
         "主将名": "魏国武将",
-        "主将id": "wei_wujiang",
+        "主将id": "wei_yuanyi_shoujiang",
         "兵力": 15000,
         "出征据点": "city_hedong",
         "途经": [],
@@ -2914,7 +2914,7 @@
       "守方": {
         "势力id": "wei",
         "主将名": "魏国武将",
-        "主将id": "wei_wujiang",
+        "主将id": "wei_yuanyi_shoujiang",
         "兵力": 15000,
         "出征据点": "city_bianliang",
         "途经": [],
@@ -4065,7 +4065,7 @@
       "守方": {
         "势力id": "wei",
         "主将名": "魏国武将",
-        "主将id": "wei_wujiang",
+        "主将id": "wei_yuanyi_shoujiang",
         "兵力": 15000,
         "出征据点": "city_bianliang",
         "途经": [],
@@ -4854,7 +4854,7 @@
       "守方": {
         "势力id": "zhao",
         "主将名": "赵国武将",
-        "主将id": "zhao_wujiang",
+        "主将id": "zhao_taiyuan_shoujiang",
         "兵力": 15000,
         "出征据点": "city_handan",
         "途经": [],
@@ -4958,7 +4958,7 @@
       "守方": {
         "势力id": "wei",
         "主将名": "魏国武将",
-        "主将id": "wei_wujiang",
+        "主将id": "wei_yuanyi_shoujiang",
         "兵力": 15000,
         "出征据点": "city_bianliang",
         "途经": [],
@@ -4997,7 +4997,7 @@
       "攻方": {
         "势力id": "xiongnu",
         "主将名": "匈奴单于",
-        "主将id": "xiongnu_early_chanyu",
+        "主将id": "xiongnu_wujiang",
         "兵力": 30000,
         "出征据点": "city_niuchuan",
         "途经": [],

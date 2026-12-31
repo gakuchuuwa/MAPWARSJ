@@ -35,6 +35,7 @@ import {
     type DeMapThemeId,
 } from './Scene13DeMapThemes';
 import { groundVariationFor } from './DecorFit';
+import type { RealRelief } from '../../world/environment/landform';
 
 /** 按经纬度查找最近据点的 buildingStyle（供野战或未显式传入 buildingStyle 的战场同源继承当地建筑风格底座） */
 export function resolveNearestCityBuildingStyle(lat: number | undefined, lng: number | undefined): string | undefined {
@@ -107,6 +108,8 @@ export interface Scene13ClimatePlan {
     elevationBand: ElevationBand;
     elevationM: number | null;
     slopeDeg: number | null;
+    /** 当地真实地势；底图铺好后由 requestGroundLayerGL 写入，高程瓦片取不到或专图战场则没有 */
+    relief?: RealRelief | null;
     biome: Biome;
     deMapTheme: DeMapThemeId | null;
     season: 0 | 1 | 2;

@@ -8,7 +8,7 @@ import { countsAsTroop, crossFade, FINALE_LINGER_MS, fewLeft, TournamentFinale }
 const bad: string[] = [];
 const ok = (cond: boolean, what: string) => { console.log(`${cond ? '合格' : '不合格'}  ${what}`); if (!cond) bad.push(what); };
 const CX = 1280, CY = 720, W = 2560, H = 1440;
-/** 全部场次：平时倍率出了 80%～180%，或没有跨屏移动却往回缩的帧数；推拉最快一秒变多少（对数） */
+/** 全部场次：平时倍率出了 80%～140%，或没有跨屏移动却往回缩的帧数；推拉最快一秒变多少（对数） */
 let zoomOff = 0, zoomFast = 0;
 
 /** 默认跳过开局远景，直接看平时 */
@@ -28,7 +28,7 @@ function stage(open = false, mine?: 0 | 1) {
             cam.update(view, 1 / fps, ending);
             if (!first) zoomFast = Math.max(zoomFast, Math.abs(Math.log(view.tacticalZoom / z)) * fps);
             calm = cam.shot === 'mid' && !ending ? calm + 1 / fps : 0;
-            if (calm > 7 && !(cam as any).entering && (view.tacticalZoom < 0.799 || view.tacticalZoom > 1.801 || (z > 0.83 && view.tacticalZoom < z - 1e-6 && !(cam as any).pulling && calm > 10))) zoomOff++;
+            if (calm > 7 && !(cam as any).entering && (view.tacticalZoom < 0.799 || view.tacticalZoom > 1.401 || (z > 0.83 && view.tacticalZoom < z - 1e-6 && !(cam as any).pulling && calm > 10))) zoomOff++;
         }
         return at();
     };
@@ -258,7 +258,7 @@ for (const mine of [0, 1] as const) { // 乱入者一方人少、离得远、还
     const far0 = s.at().z;
     ok(reach > 0.5 && reach < 2.6 && s.cam.shot === 'close', `放计平移 ${reach.toFixed(1)} 秒到位，其余时间停在落点`);
     s.run(5);
-    ok(far0 < 0.82 && far0 > 0.79 && s.at().z > 0.85 && s.at().z < 1.1, `放计拉远到 ${Math.round(far0 * 100)}%，看完从 80% 重新慢推，5 秒后 ${Math.round(s.at().z * 100)}%`);
+    ok(far0 < 0.82 && far0 > 0.79 && s.at().z > 0.83 && s.at().z < 1.05, `放计拉远到 ${Math.round(far0 * 100)}%，看完从 80% 重新慢推，5 秒后 ${Math.round(s.at().z * 100)}%`);
     ok(near(s, CX, CY) < 250, `放计处在战场边上：看完拉回主战场，离中心 ${Math.round(near(s, CX, CY))} 像素`);
     const v = stage(), gone = { x: CX + 1500, y: CY - 300 };
     v.view.men = [...fight(CX, CY, 400), ...fight(CX + 1150, CY, 60, 8)];
@@ -292,7 +292,7 @@ for (const mine of [0, 1] as const) { // 乱入者一方人少、离得远、还
     s.cam.focus('breach', spot, 5.2);
     const inn = s.run(5).z;
     s.run(6);
-    ok(inn > 1.35 && s.at().z > 1.39 && s.at().z < 1.65, `破门拉近到 ${Math.round(inn * 100)}%，看完就在近处接着慢推，6 秒后 ${Math.round(s.at().z * 100)}%`);
+    ok(inn > 1.35 && Math.abs(s.at().z - 1.4) < 0.01, `破门拉近到 ${Math.round(inn * 100)}%，看完保持在上限，6 秒后 ${Math.round(s.at().z * 100)}%`);
     s.run(62);
     s.cam.focus('breach', spot, 5.2);
     s.run(1);
@@ -483,7 +483,7 @@ for (const mine of [0, 1] as const) { // 乱入者一方人少、离得远、还
     }
     ok(thin < 1e-9 && jump < 0.03, '两帧过渡不透不亮、不跳');
 }
-{ // 换战场：先拉远到 80% 再过去，到位后越推越慢，120 秒到 180%
+{ // 换战场：先拉远到 80% 再过去，到位后越推越慢，120 秒到 140%
     const s = stage();
     s.view.men = fight(CX - 2000, CY, 400);
     s.run(135);
@@ -491,10 +491,10 @@ for (const mine of [0, 1] as const) { // 乱入者一方人少、离得远、还
     s.view.men = fight(CX + 2000, CY, 400);
     let low = 9, t = 0;
     s.run(12, () => { if (near(s, CX + 2000, CY) > 500 || (s.cam as any).pulling) { t += 1 / 60; low = Math.min(low, s.view.tacticalZoom); } });
-    ok(Math.abs(top - 1.8) < 0.01 && low < 0.83, `一处看满 120 秒推到 ${Math.round(top * 100)}%，换战场先拉远到 ${Math.round(low * 100)}%，${t.toFixed(1)} 秒后到位`);
+    ok(Math.abs(top - 1.4) < 0.01 && low < 0.83, `一处看满 120 秒推到 ${Math.round(top * 100)}%，换战场先拉远到 ${Math.round(low * 100)}%，${t.toFixed(1)} 秒后到位`);
     const zs = [s.at().z, s.run(10).z, s.run(10).z, s.run(10).z, s.run(10).z, s.run(80).z], up = zs.slice(1, 5).map((z, i) => z - zs[i]);
-    ok(zs[2] - zs[1] < 0.16, `起步不冲：到位后头十几秒，十秒只推近 ${Math.round((zs[2] - zs[1]) * 100)} 个百分点`);
-    ok(up.every((d, i) => d > 0 && (!i || d < up[i - 1])) && Math.abs(zs[5] - 1.8) < 0.01, `越推越慢：每十秒 ${zs.map(z => Math.round(z * 100) + '%').join(' → ')}`);
+    ok(zs[2] - zs[1] < 0.12, `起步不冲：到位后头十几秒，十秒只推近 ${Math.round((zs[2] - zs[1]) * 100)} 个百分点`);
+    ok(up.every((d, i) => d > 0 && (!i || d < up[i - 1])) && Math.abs(zs[5] - 1.4) < 0.01, `越推越慢：每十秒 ${zs.map(z => Math.round(z * 100) + '%').join(' → ')}`);
 }
 { // 贴着地图边打，画面被边界挡住对不正，照样推近
     const s = stage(), v = s.view;
@@ -502,10 +502,10 @@ for (const mine of [0, 1] as const) { // 乱入者一方人少、离得远、还
     const clamp = () => { const x = Math.max(0, (7616 * v.tacticalZoom - W) / 2), y = Math.max(0, (3808 * v.tacticalZoom - H) / 2); v.tacticalPanX = Math.max(-x, Math.min(x, v.tacticalPanX)); v.tacticalPanY = Math.max(-y, Math.min(y, v.tacticalPanY)); };
     v.men = fight(CX, CY, 400); s.run(20, clamp);
     v.men = fight(CX + 3400, CY + 1600, 400); s.run(135, clamp);
-    ok(s.at().z > 1.75, `在地图角上打，看满 120 秒也推到 ${Math.round(s.at().z * 100)}%，不卡在 80%`);
+    ok(s.at().z > 1.38, `在地图角上打，看满 120 秒也推到 ${Math.round(s.at().z * 100)}%，不卡在 80%`);
 }
 { // 平时倍率、手动缩放、帧率
-    ok(zoomOff === 0, '以上所有场面，平时都在 80%～180% 之间，不跨屏就不往回缩');
+    ok(zoomOff === 0, '以上所有场面，平时都在 80%～140% 之间，不跨屏就不往回缩');
     ok(zoomFast <= 0.351, `推拉最快每秒变 ${Math.round((Math.exp(zoomFast) - 1) * 100)}%，没有猛推猛拉`);
     const s = stage();
     s.view.men = fight(CX, CY, 500);

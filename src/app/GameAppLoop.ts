@@ -480,12 +480,17 @@ export function tickGameLogicOnly(app: GameApp, timestamp: number): void {
             // 场景不退出 → 暂停不解除 → **整个世界永久卡死**，且 ReloadGate 因场景激活还
             // 挡着热更新，刷都刷不回来。实测采样：elapsed 十次全是 0。
             if (app.cityManager && app.battleScene?.isStrategyPausedByScene() && !app.combatUI?.isCorrectorOpen()) {
-                const sceneDelta = deltaTime * GameConfig.COMBAT.SCENE13_TIME_SCALE;
-                app.combatSystem?.update(sceneDelta, app.battleScene.getFollowUnitId());
-                // [2026-08-11 13 v2] 后台心跳同样驱动出兵口互攻演出（否则切后台演出停摆，
-                // 胜负推不出、场景不退出——与「战术层后台死锁」同族问题）
-                app.scene13War?.tick(sceneDelta);
-                app.navalWar?.tick(sceneDelta);   // [2026-11-16] 海战场面（舰队对舰队）同样推进
+                if (app.battleScene.isTacticalPaused()) {
+                    // 暂停只停推演：缩放/拖动改了镜头参数，仍要重绘到画面
+                    app.scene13War?.renderPaused?.();
+                } else {
+                    const sceneDelta = deltaTime * GameConfig.COMBAT.SCENE13_TIME_SCALE;
+                    app.combatSystem?.update(sceneDelta, app.battleScene.getFollowUnitId());
+                    // [2026-08-11 13 v2] 后台心跳同样驱动出兵口互攻演出（否则切后台演出停摆，
+                    // 胜负推不出、场景不退出——与「战术层后台死锁」同族问题）
+                    app.scene13War?.tick(sceneDelta);
+                    app.navalWar?.tick(sceneDelta);   // [2026-11-16] 海战场面（舰队对舰队）同样推进
+                }
                 // 🔴 [2026-09-23 修「战术结束后，无法退回到战略模式」] 场景生命周期（残局待命到期 → exit 回战略地图）
                 //    原先只在 rAF 主循环里跑；窗口被遮挡 / 最小化 / 切走时只剩这条心跳，
                 //    战斗打完了却永远没人调 battleScene.tick → 停在最后一帧、暂停不解除。实测手动补一次 tick 即正常退出。
@@ -659,14 +664,19 @@ export function tickGameAppFrame(app: GameApp, timestamp: number): void {
             //   13 期间放行行军只会让全图无关军团偷跑一整场仗的时间——走到目标城因 AI 冻结傻等、
             //   途中撞敌因其他战斗冻结傻站。彻底定格 = 大战略 100% 冻结、时钟不再割裂。
             // 战术层走**真实秒**，不乘游戏倍速：开 4x 倍速时战术演出也按正常速度播放。
-            const sceneDelta = deltaTime * GameConfig.COMBAT.SCENE13_TIME_SCALE;
             perfMonitor.startTimer('combat');
-            if (app.combatSystem) {
-                app.combatSystem.update(sceneDelta, app.battleScene.getFollowUnitId());
+            if (app.battleScene.isTacticalPaused()) {
+                // 暂停只停推演：缩放/拖动改了镜头参数，仍要重绘到画面
+                app.scene13War?.renderPaused?.();
+            } else {
+                const sceneDelta = deltaTime * GameConfig.COMBAT.SCENE13_TIME_SCALE;
+                if (app.combatSystem) {
+                    app.combatSystem.update(sceneDelta, app.battleScene.getFollowUnitId());
+                }
+                // [2026-08-11 13 v2] 出兵口互攻演出推进（引擎已冻结，胜负由演出判负写回）
+                app.scene13War?.tick(sceneDelta);
+                app.navalWar?.tick(sceneDelta);   // [2026-11-16] 海战场面（舰队对舰队）同样推进
             }
-            // [2026-08-11 13 v2] 出兵口互攻演出推进（引擎已冻结，胜负由演出判负写回）
-            app.scene13War?.tick(sceneDelta);
-            app.navalWar?.tick(sceneDelta);   // [2026-11-16] 海战场面（舰队对舰队）同样推进
             perfMonitor.endTimer('combat');
         }
 
@@ -881,4 +891,3 @@ export function tickGameAppFrame(app: GameApp, timestamp: number): void {
     perfMonitor.endFrame();
     app.animationFrameId = requestAnimationFrame((t) => app.gameLoop(t));
 }
-

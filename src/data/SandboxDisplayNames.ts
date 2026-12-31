@@ -1159,6 +1159,10 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
     'luomaniya': '罗涅',
     'laqiweiwu': '拉齐',
     'sibolaituo': '斯波',
+    // 他称势力走文化符号旗（见 FlagOneChar.EXONYM_SYMBOL_FLAG_FACTIONS），此处只补旗号登记
+    'dali_rong': '大荔',
+    'lizhong_man': '澧中',
+    'yizhou_yi': '益',
 };
 
 // 依改号年份从新到旧登记；非历史模式沿用静态旗号。

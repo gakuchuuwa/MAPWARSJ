@@ -27,19 +27,25 @@ const LIV = {
 const ROWS = `
 #CENTRAL
 a华夏|louchuan doujian mengchong zouge|汉武帝平南越、朝鲜都出楼船；楼船居中，艨艟斗舰冲锋，走舸往来
+=秦锐士|louchuan doujian mengchong zouge|《华阳国志》：司马错率巴蜀众浮江伐楚，大舶船万艘
 f中原|wuya huanglong mengchong haihu|隋造五牙平陈；663 年刘仁轨率水军在白江口焚倭船四百艘
+=玄甲军|wuya huanglong mengchong haihu|隋造五牙平陈；663 年刘仁轨率水军在白江口焚倭船四百艘
 c中华|songhai haihu duojiang songhai|《宋史·兵志》沿江沿海设水军，海鹘、多桨船都是当时番号
 i中国|paochuan paochuan fangchuan paochuan|明末流动作战，渡黄河、汉江靠征集民船架炮
 =先秦军团|yuhuang dayi tumao qiaochuan|《越绝书》伍子胥水战法：大翼、小翼、突冒、楼船、桥船各当陆军一种车骑
+=轻勇骑|fangchuan fangchuan yangpi fangchuan|元狩二年出陇西入河西，途中必渡黄河；舫船载马，皮筏载人
 =岳家军|chechuan haihu duojiang chechuan|1135 年岳飞平洞庭，破杨幺车船，所得大小舟船编入水军
 =海贼倭寇军团|wokou wokou kobaya niaochuan|王直等买闽广船改造，双桅大船居中，小早与鸟船抢滩
 #WEI
 a太行|louchuan doujian zouge fangchuan|曹操在邺作玄武池练水军，南征带舫船运兵；北魏南伐亦大造船
+=虎豹骑|louchuan doujian zouge fangchuan|曹操在邺作玄武池练水军，南征带舫船运兵；北魏南伐亦大造船
 f河朔|paijian fangchuan mengchong zouge|北齐、后唐沿黄河相争，朱梁曾以艨艟巨舰断德胜渡口
 c燕云|duojiang fangchuan fangchuan duojiang|金元之际据守河北、山西，黄河渡兵以舫船
 i燕晋|fuchuan fuchuan wugong niaochuan|明军抗倭以大福船为主，蜈蚣船、鸟船轻快在前（《筹海图编》《南船纪》）
+=戚家军|fuchuan fuchuan niaochuan duojiang|《明史·戚继光传》精求战舰火器；《纪效新书》水兵用福船、海沧、苍船，大福船居中，小船追剿
 #JIANGNAN
 a吴越|louchuan doujian mengchong zouge|赤壁用艨艟斗舰数十艘载薪纵火，走舸系后；董袭督五楼船
+=北府兵|louchuan doujian mengchong zouge|东晋沿用孙吴江淮水军船式：楼船居中，斗舰、艨艟、走舸往来
 f江淮|paijian doujian mengchong zouge|侯瑱芜湖之战“施拍纵火”；吴越水师狼山江以火油焚吴船
 c江南|chechuan tiebi duojiang songhai|虞允文采石矶用海鳅船踏车冲阵；池州造铁壁铧嘴船
 i两江|shuiju paochuan niaochuan shuiju|郑成功水师以水艍、大熕船为主力；太平军长江水营用炮船
@@ -57,11 +63,13 @@ i湖广|guangchuan paochuan niaochuan muzhou|李定国攻新会水陆并进；�
 a凉州|yangpi yangpi niupi fangchuan|《后汉书·邓训传》缝革为船置箄上渡河击羌
 f河西|yangpi yangpi niupi yangpi|黄河上游历来以皮筏渡兵，不靠木船
 c大夏|yangpi yangpi niupi fangchuan|《宋史·夏国传》西夏正军人人备浑脱，渡河即用
+=铁鹞子|yangpi yangpi niupi fangchuan|《宋史·夏国传》西夏正军人人备浑脱，渡河即用
 i陕甘|yangpi yangpi niupi yangpi|黄河上游羊皮筏、牛皮筏用到近代
 #NORTHEAST
 a肃慎|muzhou muzhou huapi logboat|《三国志》挹娄：其国便乘船寇盗，邻国患之
 f渤海|sillaship muzhou huapi toi|732 年渤海遣张文休渡海攻登州；黑水靺鞨行桦皮船
 c女真|songhai jinhai toi jinhai|1019 年刀伊五十余船寇对马、博多；1161 年金于通州造海船南征
+=铁浮屠|songhai jinhai toi jinhai|1019 年刀伊五十余船寇对马、博多；1161 年金于通州造海船南征
 i八旗|ganzeng ganzeng amurship huapi|康熙平台湾用赶缯船；雅克萨之战用黑龙江水师船
 #KOREA
 a高句丽|sillaship haniwa logboat haniwa|好太王碑记 396 年亲率水军攻百济；伽倻船形陶器出土
@@ -82,10 +90,12 @@ i安南|frigate daiviet daiviet guangchuan|阮福映 1790 年起仿造西式三�
 a匈奴|niupi kelek kelek niupi|《后汉书·南匈奴传》：遣二千骑作马革船，欲度迎南部叛者
 f突厥|kelek kelek niupi logboat|草原诸部渡大河，充气皮囊缚木为筏，马泅水随行
 c蒙古|yuanhai kelek kelek yuanhai|刘整建议造船五千艘练水军七万；草原本部渡河用皮囊筏
+=怯薛军|kelek kelek niupi kelek|成吉思汗时蒙古没有水师，草原诸河渡兵用皮囊筏与牛皮船
 i蒙古|kelek kelek niupi kelek|额尔齐斯、伊犁诸河渡兵仍用皮囊与牛皮船
 #XIANBEI
 a漠南游牧|fangchuan kelek niupi fangchuan|慕容燕、拓跋诸部南下渡河征舫船，本部用皮筏
 f漠南|liaolou liaolou kelek fangchuan|《辽史》重熙十七年成楼船百三十艘，上置兵、下立马，渡黄河征西夏
+=皮室军|liaolou liaolou kelek fangchuan|《辽史》重熙十七年成楼船百三十艘，上置兵、下立马，渡黄河征西夏
 c漠南蒙古|yuanhai yuanhai duojiang songhai|元军征日、征占城、征爪哇都是海船；乌马儿统水军入安南
 i察哈尔|kelek kelek niupi fangchuan|黄河套内冬走冰、夏用皮筏渡
 #TIBET
@@ -348,6 +358,6 @@ i塔莫约|igara igara igara logboat|塔莫约同盟以独木舟队与葡人战�
 =帝国时代图皮军团|igara igara igara igara|施塔登亲见图皮人三十八舟出征，每舟十八人上下
 `;
 export const FLEETS = {}, CULTURE_OF = {};
-{ let cu = ''; for (const l of ROWS.trim().split('\n')) { if (l[0] === '#') { cu = l.slice(1); continue; } const [k, s, why] = l.split('|'), star = k[0] === '=', name = star ? k.slice(1) : AGE[k[0]] + k.slice(1) + '军团', age = star ? (/^城堡/.test(name) ? 'c' : /^帝国/.test(name) ? 'i' : { 先秦军团: 'a', 岳家军: 'c', 海贼倭寇军团: 'i' }[name]) : k[0], [flag, main, front, back] = s.split(' '); if (FLEETS[name]) throw new Error('重名 ' + name); FLEETS[name] = { culture: cu, age, flag, main, front, back, why }; } }
+{ let cu = ''; for (const l of ROWS.trim().split('\n')) { if (l[0] === '#') { cu = l.slice(1); continue; } const [k, s, why] = l.split('|'), star = k[0] === '=', name = star ? k.slice(1) : AGE[k[0]] + k.slice(1) + '军团', age = star ? (/^城堡/.test(name) ? 'c' : /^帝国/.test(name) ? 'i' : { 先秦军团: 'a', 岳家军: 'c', 轻勇骑: 'a', 虎豹骑: 'a', 北府兵: 'a', 玄甲军: 'f', 怯薛军: 'c', 铁浮屠: 'c', 铁鹞子: 'c', 皮室军: 'f', 秦锐士: 'a', 戚家军: 'i', 海贼倭寇军团: 'i' }[name]) : k[0], [flag, main, front, back] = s.split(' '); if (FLEETS[name]) throw new Error('重名 ' + name); FLEETS[name] = { culture: cu, age, flag, main, front, back, why }; } }
 /** 某支军团的涂装与穿着 */
 export function liveryOf(name) { const f = FLEETS[name], [t, s, s2, p, m, by] = LIV[name === '海贼倭寇军团' ? 'JAPAN' : f.culture], [T, S, S2, P] = by?.[f.age] ?? [t, s, s2, p], men = MEN[m['afci'.indexOf(f.age)]]; return { liv: { TRIM: T, SAIL: S, SAIL2: S2, PAT: P }, men: { sh: null, hat: null, leg: undefined, skin: undefined, ...men, rc: men.rc ?? (men.skin ? men.skin.map(v => v * .95) : [176, 134, 100]) } }; }

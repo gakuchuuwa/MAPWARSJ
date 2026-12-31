@@ -1410,7 +1410,7 @@ export class GlobalUnitRenderer {
 
         if (wasFighting && !isFighting && !unit.isDestroyed) {
             // 只重置方阵/额外弓步状态；器械 Map 保留给战后 4s 渐隐
-            LegionPhalanxDrawer.resetUnit(id);
+            LegionPhalanxDrawer.restoreUnit(id);
         }
         this.unitFightingStates.set(id, isFighting);
 

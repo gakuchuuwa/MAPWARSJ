@@ -1,8 +1,8 @@
 /**
  * 全库人物唯一身份与防重体检（只读 AST 扫描，违规非 0 退出）：
  *  ① 全库 generalId 唯一（FactionGenerals.ts 全部条目 ＋ BattlefieldCharacters.ts 战场人物，禁同表或跨表重复）；
- *  ② 全库姓名唯一（精确同名 ＋ 去空白/中点/连字符/括号归一化同名，严格执行 AGENTS.md「全局不重名、同一人只一个 generalId」）；
- *  ③ 没有名字的武将统一叫「势力＋武将」，同势力几员同名不算重名（主人 2026-12-27）；
+ *  ② 全库姓名唯一（精确同名 ＋ 去空白/中点/连字符/括号归一化同名，含 FactionGenerals ＋ BattlefieldCharacters ＋ EventGenerals，含「势力＋武将」每势力只留 1 个，严格执行「全局不重名、同一人只一个 generalId」）；
+ *  ③ 没有名字的武将统一叫「势力＋武将」，同势力只保留 1 个（主人 2026-12-31）；
  *  ④ 专图立绘路径唯一绑定（非空 portrait 不得被多个 generalId 共用）；
  *  ⑤ 人物各分表源码内禁同键重复声明（防 TS 对象字面量后者静默覆盖前者）；
  *  ⑥ 已合并旧重复 ID 回归锁死（每对只许保留唯一存活身份）。
@@ -16,7 +16,7 @@ import { FACTIONS } from '../src/data/factions';
 import { isNamelessGeneralName, namelessGeneralName } from '../src/data/namelessGenerals';
 
 type PersonRow = {
-    source: '武将' | '战场人物';
+    source: '武将' | '战场人物' | '事件补录';
     faction: string;
     id: string;
     name: string;
@@ -146,15 +146,37 @@ function collectSourcePeople(): PersonRow[] {
         });
     }
 
+    // 3. EventGenerals.generated.json（跳过沿用战场人物 ID 的条目）
+    const bfIds = new Set(rows.filter((r) => r.source === '战场人物').map((r) => r.id));
+    const evPath = path.join(ROOT, 'src/data/chronicle/EventGenerals.generated.json');
+    if (fs.existsSync(evPath)) {
+        const evList = JSON.parse(fs.readFileSync(evPath, 'utf8')) as Array<{
+            generalId?: string; generalName?: string; factionId?: string; portrait?: string; battlefield?: boolean;
+        }>;
+        evList.forEach((g, idx) => {
+            if (!g?.generalId) return;
+            if (g.battlefield && bfIds.has(g.generalId)) return;
+            rows.push({
+                source: '事件补录',
+                faction: g.factionId ?? '',
+                id: g.generalId,
+                name: g.generalName ?? '',
+                portrait: g.portrait ?? '',
+                line: idx + 2,
+            });
+        });
+    }
+
     return rows;
 }
 
 const rows = collectSourcePeople();
 const fgCount = rows.filter((r) => r.source === '武将').length;
 const bfCount = rows.filter((r) => r.source === '战场人物').length;
+const evCount = rows.filter((r) => r.source === '事件补录').length;
 let errors = 0;
 
-console.log(`全库人物共 ${rows.length} 条（据点武将 ${fgCount} ＋ 战场人物 ${bfCount}），唯一 generalId ${new Set(rows.map((r) => r.id)).size}`);
+console.log(`全库人物共 ${rows.length} 条（据点武将 ${fgCount} ＋ 战场人物 ${bfCount} ＋ 事件补录 ${evCount}），唯一 generalId ${new Set(rows.map((r) => r.id)).size}`);
 
 // ① 全库 generalId 唯一
 const byId = new Map<string, PersonRow[]>();
@@ -177,8 +199,8 @@ for (const [id, list] of byId) {
 }
 if (!dupIdCount) console.log('  ✅ 0 重复');
 
-// ② 全库姓名唯一（精确同名 + 归一化同名）
-console.log('\n② 全库姓名唯一性（精确同名 ＋ 异写归一化同名）:');
+// ② 全库姓名唯一（精确同名 + 归一化同名，含「势力＋武将」每势力只保留 1 个）
+console.log('\n② 全库姓名唯一性（精确同名 ＋ 异写归一化同名，含势力武将去重）:');
 const byNormName = new Map<string, PersonRow[]>();
 let emptyNameCount = 0;
 for (const r of rows) {
@@ -189,23 +211,12 @@ for (const r of rows) {
         console.log(`  ❌ 空姓名：${r.source} ${r.id} @ ${r.faction} (L${r.line})`);
         continue;
     }
-    // 没有名字的武将同势力都叫「势力＋武将」，不算重名
-    if (isNamelessGeneralName(norm)) continue;
     (byNormName.get(norm) ?? byNormName.set(norm, []).get(norm)!).push(r);
 }
 let dupNameCount = 0;
-// 与 tools/chronicle/import-mainline.mts 同一套口径：已核过史源的同名异人，不算重名
-const HOMONYMS = new Set([
-    'bfe_liu_shang|han_d_liushang',       // 刘尚：建武武威将军（卒于47）与永元征西将军（97）
-    'dixiang_wangkuang|jibei_wangkuang',  // 王匡：新莽太师、绿林首领、东汉末河内太守，三人
-    'jibei_wangkuang|lvlin_wangkuang',
-    'dixiang_wangkuang|lvlin_wangkuang',
-]);
-const isHomonymPair = (a: string, b: string): boolean => HOMONYMS.has([a, b].sort().join('|'));
 for (const [, list] of byNormName) {
     const ids = [...new Set(list.map((r) => r.id))];
     if (ids.length > 1) {
-        if (ids.every((a, i) => ids.slice(i + 1).every((b) => isHomonymPair(a, b)))) continue;
         dupNameCount++;
         errors++;
         const exactSame = new Set(list.map((r) => r.name)).size === 1;

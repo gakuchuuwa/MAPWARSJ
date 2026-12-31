@@ -174,7 +174,9 @@ export function fieldWings(armies: readonly { front: number; rear: number; half:
         }
         return null;
     };
-    for (let off = FIELD_LANE_MAX; off >= FIELD_LANE_MIN; off -= 50) {
+    // 方阵比攻方矩形宽：三路阵位既要都排得出，相邻两路的军阵也不能横向压在一起
+    const minOff = Math.max(FIELD_LANE_MIN, 2 * Math.max(...armies.map(a => a.half)) + 40);
+    for (let off = Math.max(FIELD_LANE_MAX, minOff); off >= minOff; off -= 50) {
         let best: SiegeSite[][] | null = null, far = FIELD_GAP;
         for (let deg = 4; deg <= 40; deg += 2) {
             const u = { x: sx * Math.cos(deg * Math.PI / 180), y: sy * Math.sin(deg * Math.PI / 180) }, back = { x: -u.x, y: -u.y };

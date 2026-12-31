@@ -286,7 +286,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
     legionType: "region",
 },   // 德胜｜主将 刘通
 "zhangchu": {
-    legionName: "古典时代华夏军团",
+    legionName: "古典时代荆楚军团",
     legionType: "region",
 },   // 张楚｜主将 陈胜
 "epirus_despotate": {
@@ -2197,7 +2197,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "sub",
     },
     "paiwan": {
-        legionName: "帝国时代海峡军团",
+        legionName: "帝国时代两江军团",
         legionType: "sub",
     },
     "yelang": {

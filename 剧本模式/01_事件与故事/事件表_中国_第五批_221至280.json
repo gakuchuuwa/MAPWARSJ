@@ -1144,7 +1144,7 @@
       "守方": {
         "势力id": "caowei",
         "主将名": "曹魏武将",
-        "主将id": "caowei_wujiang",
+        "主将id": "caowei_shouling",
         "兵力": 5000,
         "出征据点": null,
         "途经": [],
@@ -1576,7 +1576,7 @@
       "守方": {
         "势力id": "caowei",
         "主将名": "曹魏武将",
-        "主将id": "caowei_wujiang",
+        "主将id": "caowei_shouling",
         "兵力": 15000,
         "出征据点": null,
         "途经": [],

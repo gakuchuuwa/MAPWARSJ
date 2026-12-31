@@ -1,7 +1,7 @@
 /**
  * 重新整队（2026-12-26 主人令「做，从重新整队开始」）：打完眼前这批敌人、下一批还没到的空档，本方就近重排成阵，再一起压上。
  *   · 什么时候整：本方接过战，满 QUIET_SEC 秒没人在打，最近的敌人也在 START_GAP 以外。附近自己人还在打也不整；接敌或挨打的超过几个人就当场散开迎战，零星一两个不散（2026-12-30）。
- *   · 往哪里整：主将队居中，其他队在两侧，前后排照原编制；阵位放在人群前方，谁也不往回走（10-27 主人令「不要往回找队」）。
+ *   · 往哪里整：主将队居中，其他队在两侧，前后排照原编制，开阵在两翼的队仍排在最外侧；阵位放在人群前方，谁也不往回走（10-27 主人令「不要往回找队」）。
  *   · 怎么补位：活着的人重新分位，前排站满，最后一排居中，不留死人空位；新位子写回 dep/slotY，之后归队也按它。
  *   · 整多久：最多 FORM_MAX_SEC 秒，没排齐也走；走的时候迁就最慢的兵，掉队的人多就放慢等一等。
  *   · 不抖：每人一个互不重叠的固定位子，到了就站定；整队中的人不吃推挤（同开局列阵推进）。
@@ -13,6 +13,7 @@ import { TAC_TILE_W } from './Scene13GroundLayerGL';
 import { marchDepthSpacingOf, marchSpacingOf } from './Scene13UnitTables';
 import { squadOf } from './Scene13Squads';
 import { teamOf } from './Scene13SquadFlag';
+import { holdFoot } from './Scene13CloseOrder';
 
 const QUIET_SEC = 0.8;
 const START_GAP = 580;
@@ -20,7 +21,7 @@ const FORM_MAX_SEC = 7;
 const COOLDOWN_SEC = 8;
 const MIN_MEN = 60;
 const GATHER_R = 1100;        // 离大队太远的不叫回来，照旧各自寻敌
-const BLOCK_GAP = 48, ROW_GAP = 90, ROW_MAX_W = 1500;
+const BLOCK_GAP = 48, ROW_GAP = 90, ROW_MAX_W = 3200;
 const FORT_NEAR = 23;         // 离敌要塞城心不到这么多格就不整、整好的也散开攻城（外圈墙在 20.5 格）
 
 export interface Regroup {
@@ -87,15 +88,19 @@ export function regroupSpot(w: Scene13WarLayer, m: WarMan): [number, number] | n
 const now = (g: Regroup, w: Scene13WarLayer): number => w.battleSec - g.since;
 
 function release(w: Scene13WarLayer, f: 0 | 1): void {
+    const g = w.regroup[f], ranks: WarMan[] = [];
     w.regroup[f] = null;
     w.regroupState[f].endAt = w.battleSec;
     for (const m of w.men) {
         if (m.f !== f || !m.rg) continue;
+        ranks.push(m);
         m.rg = undefined;
         m.stuckT = 0;
         m.netT = 0;
         m.aimT = (m.zid % 5) * 0.03;
     }
+    // 排好了的步兵接战才散；还在排队就遇敌的，位子没站齐，照旧散开迎战
+    if (g?.phase === 'advance') holdFoot(w, ranks, { x: g.ux, y: g.uy });
 }
 
 function advance(w: Scene13WarLayer, f: 0 | 1, g: Regroup, dt: number): void {
@@ -149,7 +154,7 @@ function enemyNear(w: Scene13WarLayer, f: 0 | 1, x: number, y: number): { x: num
     return { x: sx / n, y: sy / n };
 }
 
-interface Block { men: WarMan[]; row: number; commander: boolean; files: number; sp: number; spDep: number; w: number; d: number; lat: number }
+interface Block { men: WarMan[]; row: number; wing: boolean; commander: boolean; files: number; sp: number; spDep: number; w: number; d: number; lat: number }
 
 function start(w: Scene13WarLayer, f: 0 | 1, n: number[]): void {
     let foes = 0;
@@ -187,25 +192,42 @@ function start(w: Scene13WarLayer, f: 0 | 1, n: number[]): void {
     const along = (m: { x: number; y: number }): number => m.x * ux + m.y * uy;
     const lat = (m: { x: number; y: number }): number => -m.x * uy + m.y * ux;
 
-    const rows = layRows(w, f, men, lat, along);
+    const { rows, wings, mid } = layRows(w, f, men, lat, along);
     const slots: { m: WarMan; dep: number; lat: number; inDep: number; inLat: number }[] = [];
-    let front = 0;
+    let front = 0, half = 0, midDep = -1;
+    /** b 队摆在第 dep 深、左沿 left 处 */
+    const place = (b: Block, dep: number, left: number): void => {
+        b.men.sort((p, q) => along(q) - along(p));   // 靠前的人站前排，同排里左边的人站左边：路最短、不交叉
+        for (let k = 0, r = 0; k < b.men.length; k += b.files, r++) {
+            const rank = b.men.slice(k, k + b.files).sort((p, q) => lat(p) - lat(q));
+            rank.forEach((m, i) => {
+                const inLat = (i - (rank.length - 1) / 2) * b.sp;
+                slots.push({ m, dep: dep + r * b.spDep, lat: left + b.w / 2 + inLat, inDep: r * b.spDep, inLat });
+            });
+        }
+    };
     for (const row of rows) {
         const width = row.reduce((s, b) => s + b.w, 0) + BLOCK_GAP * (row.length - 1);
         let left = -width / 2, deep = 0;
         for (const b of row) {
-            b.men.sort((p, q) => along(q) - along(p));   // 靠前的人站前排，同排里左边的人站左边：路最短、不交叉
-            for (let k = 0, r = 0; k < b.men.length; k += b.files, r++) {
-                const rank = b.men.slice(k, k + b.files).sort((p, q) => lat(p) - lat(q));
-                rank.forEach((m, i) => {
-                    const inLat = (i - (rank.length - 1) / 2) * b.sp;
-                    slots.push({ m, dep: front + r * b.spDep, lat: left + b.w / 2 + inLat, inDep: r * b.spDep, inLat });
-                });
-            }
+            place(b, front, left);
             left += b.w + BLOCK_GAP;
             deep = Math.max(deep, b.d);
         }
+        half = Math.max(half, width / 2);
+        if (row === mid) midDep = front + deep / 2;
         front += deep + ROW_GAP;
+    }
+    // 两翼：左右各一列，中点和中排对齐；没有中排就对着全阵正中
+    if (midDep < 0) midDep = Math.max(0, front - ROW_GAP) / 2;
+    wings.sort((p, q) => p.lat - q.lat);
+    const cutAt = Math.ceil(wings.length / 2);
+    for (const [col, dir] of [[wings.slice(0, cutAt), -1], [wings.slice(cutAt), 1]] as const) {
+        let dep = Math.max(0, midDep - (col.reduce((s, b) => s + b.d + ROW_GAP, 0) - ROW_GAP) / 2);
+        for (const b of col) {
+            place(b, dep, dir > 0 ? half + BLOCK_GAP : -half - BLOCK_GAP - b.w);
+            dep += b.d + ROW_GAP;
+        }
     }
     // 前沿往前放到九成的人都不用后退，但不超出最前的人 400px，也不顶到敌人跟前
     const need = slots.map(s => along(s.m) + s.dep).sort((p, q) => p - q);
@@ -255,7 +277,7 @@ function start(w: Scene13WarLayer, f: 0 | 1, n: number[]): void {
 }
 
 /** 分队 → 排：前中后排照出兵口的编制，主将队插在它那一排正中，其余按现在的左右次序 */
-function layRows(w: Scene13WarLayer, f: 0 | 1, men: WarMan[], lat: (m: WarMan) => number, along: (m: WarMan) => number): Block[][] {
+function layRows(w: Scene13WarLayer, f: 0 | 1, men: WarMan[], lat: (m: WarMan) => number, along: (m: WarMan) => number): { rows: Block[][]; wings: Block[]; mid: Block[] | undefined } {
     const own = w.spawns.filter(s => s.f === f && !s.viewers);
     const groups = new Map<object | string | number, WarMan[]>();
     for (const m of men) {
@@ -266,15 +288,15 @@ function layRows(w: Scene13WarLayer, f: 0 | 1, men: WarMan[], lat: (m: WarMan) =
     for (const list of groups.values()) {
         const sp = w.spawns[list[0].lane], home = sp?.f === f ? sp : own.find(s => s.row === sp?.row) ?? own[0];
         const commander = list.some(m => m.std) || (!!home?.commander && !list[0].vt);
-        blocks.push({ men: list, row: commander ? commanderRow(w, f) : Math.max(0, home?.row ?? 0), commander, files: 1, sp: 0, spDep: 0, w: 0, d: 0, lat: 0 });
+        blocks.push({ men: list, row: commander ? commanderRow(w, f) : Math.max(0, home?.row ?? 0), wing: !commander && !!home?.wing, commander, files: 1, sp: 0, spDep: 0, w: 0, d: 0, lat: 0 });
     }
     // 打得只剩几个人的队并进同排人最多的那队
     for (const b of blocks) {
         if (b.men.length >= 6 || b.commander) continue;
-        const host = blocks.filter(o => o !== b && !o.commander && o.row === b.row && o.men.length >= 6).sort((p, q) => q.men.length - p.men.length)[0];
+        const host = blocks.filter(o => o !== b && !o.commander && o.row === b.row && o.wing === b.wing && o.men.length >= 6).sort((p, q) => q.men.length - p.men.length)[0];
         if (host) { host.men.push(...b.men); b.men = []; }
     }
-    const rows = new Map<number, Block[]>();
+    const rows = new Map<number, Block[]>(), wings: Block[] = [];
     for (const b of blocks) {
         const n = b.men.length;
         if (!n) continue;
@@ -284,10 +306,12 @@ function layRows(w: Scene13WarLayer, f: 0 | 1, men: WarMan[], lat: (m: WarMan) =
         b.w = b.files * b.sp;
         b.d = (Math.ceil(n / b.files) - 1) * b.spDep;
         b.lat = b.men.reduce((s, m) => s + lat(m), 0) / n;
+        if (b.wing) { wings.push(b); continue; }
         const r = rows.get(b.row);
         if (r) r.push(b); else rows.set(b.row, [b]);
     }
     const out: Block[][] = [];
+    let mid: Block[] | undefined;
     for (const k of [...rows.keys()].sort((p, q) => p - q)) {
         const row = rows.get(k)!, lead = row.filter(b => b.commander);
         // 一排太宽就分两排：靠前的几队在前
@@ -299,9 +323,10 @@ function layRows(w: Scene13WarLayer, f: 0 | 1, men: WarMan[], lat: (m: WarMan) =
             const line = rest.slice(i * per, (i + 1) * per).sort((p, q) => p.lat - q.lat);
             if (i === 0) line.splice(line.length >> 1, 0, ...lead);
             if (line.length) out.push(line);
+            if (k === 1 && i === 0) mid = line;
         }
     }
-    return out;
+    return { rows: out, wings, mid };
 }
 
 /** 主将队站哪一排：开局编制里它最靠近的那一排；站在最前头的（方阵矛头）单独一排 */

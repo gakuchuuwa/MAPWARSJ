@@ -3153,7 +3153,7 @@ buildingStyle: 'WEI', troops: 10000,
         note: '[春秋晋国羊舌氏封邑·浊漳水北源夯土采邑小城] 晋国铜鞮宫及羊舌赤（铜鞮伯华）封邑（《左传·成公九年》《襄公三十一年》），春秋晋邑为夯土城垣且查无破万城居人口，定城寨。',
     },
     { id: 'city_huixian', name: '河池', factionId: 'shu', lat: 33.80, lng: 106.06, type: 'stockade', region: 'BASHU', buildingStyle: 'BASHU', troops: 10000, note: '[西汉元鼎置武都郡河池县、东汉末曹操取汉中经河池氐王窦茂至南宋吴璘河池军粮站·嘉陵江上游徽县盆地夯土小县] 建安二十年曹操自陈仓出散关至河池屠氐王窦茂，元升徽州（《三国志·武帝纪》《元史·地理志》），秦蜀间山间小盆地夯土县州城（明成化后始部分砌砖周仅三里），≤1850年在城不足6000人，定城寨。' },
-{ id: 'city_huojia', name: '获嘉', factionId: 'wei', lat: 35.26, lng: 113.66, type: 'stockade', troops: 10000, region: 'CENTRAL', buildingStyle: 'CENTRAL' , note: '[西汉元鼎置县至曹魏河内期·太行南麓夯土小县城] 汉武帝元鼎六年巡幸至汲县新中乡得南越吕嘉首级置获嘉县（《汉书·武帝纪》），汉魏时期为普通夯土小县城，查无城居破万史料，定城寨。' },
+{ id: 'city_huojia', name: '获嘉', factionId: 'wei', lat: 35.26, lng: 113.66, type: 'small_city', troops: 10000, region: 'CENTRAL', buildingStyle: 'CENTRAL' , note: '[西汉元鼎置县至曹魏河内期·太行南麓夯土小县城] 汉武帝元鼎六年巡幸至汲县新中乡得南越吕嘉首级置获嘉县（《汉书·武帝纪》），汉魏时期为普通夯土小县城，中原县治定为小城（2026-12-31 主人令）。' },
 
 
     { id: 'city_eyu', name: '阏与', factionId: 'zhao', lat: 36.487, lng: 113.381, type: 'stockade', troops: 10000, region: 'CENTRAL', buildingStyle: 'WEI' , note: '[战国赵惠文王二十九年（前270）赵奢狭路勇胜大破秦军救韩阏与·太行山中段和顺山谷夯土小邑] 秦伐韩围阏与，「道远险狭譬犹两鼠斗于穴中」，赵奢卷甲趋救据北山大破秦军（《史记·廉颇蔺相如列传》），系太行山险狭夯土小邑（非设关关门），常住不足5000人，定城寨。' },

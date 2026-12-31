@@ -13,6 +13,7 @@ import {
     coerceWeatherKindForLocation,
     pickWeightedWeather,
     resolveWeatherPoolAt,
+    weatherGapScaleAt,
     type WeatherKind,
 } from '../world/environment/weatherCatalog';
 
@@ -33,7 +34,7 @@ const MIN_ZOOM = 6;
 const FRAME_MS = 1000 / 30;
 const FADE_IN_MS = 4_000;
 const FADE_OUT_MS = 5_000;
-/** 🔴 [2026-11-04 主人令「一次按一分钟，然后停5分钟」] 一团天气结束后晴多久才来下一团：5 分钟 ± 40 秒（真实秒）。
+/** 一团天气结束后晴多久才来下一团（真实秒）：以 5 分钟 ± 40 秒为准（2026-11-04 主人令），再乘当地气候季节的勤稀 weatherGapScaleAt（2026-12-31 主人「天气变化，要真实」）。
  *  原为「上一团生成后 32~44 秒」，而一团本身就下 24~48 秒 ⇒ 约八成时间都有天气、一段接一段。 */
 const WEATHER_GAP_MS = 300_000;
 const WEATHER_GAP_JITTER_MS = 40_000;
@@ -600,7 +601,7 @@ export class WeatherLayer extends L.Layer {
             lockedKind: Boolean(opts?.forceKind),
         };
         this.cells.push(cell);
-        this.nextSpawnAllowedAt = cell.expiresAt + WEATHER_GAP_MS + (Math.random() * 2 - 1) * WEATHER_GAP_JITTER_MS;   // 这团下完再晴约 5 分钟
+        this.nextSpawnAllowedAt = cell.expiresAt + (isSea ? 1 : weatherGapScaleAt(centerLat, centerLng, calendarSeason)) * (WEATHER_GAP_MS + (Math.random() * 2 - 1) * WEATHER_GAP_JITTER_MS);   // 下完晴多久看当地气候
         return cell;
     }
 
@@ -646,8 +647,8 @@ export class WeatherLayer extends L.Layer {
             }
         }
 
-        // 🔴 [2026-11-04 主人令「一次按一分钟，然后停5分钟」] 战场上正下着 ⇒ 接着下完，不再续到 34 秒；
-        //    没在下 ⇒ 守同一个「下完晴 5 分钟」的节奏，晴期内不为开战硬造一场天气（原来每场仗进场都必有天气）
+        // 战场上正下着 ⇒ 接着下完，不再续到 34 秒；
+        //    没在下 ⇒ 守战略地图同一个晴雨节奏，晴期内不为开战硬造一场天气（原来每场仗进场都必有天气）
         if (q.forceKind) {
             // 史载天气：正下着的那团改成史载种类并锁定；没有就立刻在战场上起一团
             if (matched && bestS > 0.12) {

@@ -8,9 +8,9 @@ type CloseUp = 'skill' | 'breach' | 'last' | 'viewer';
 type Side = 0 | 1;
 type Watching = 'melee' | 'ranged' | 'siege' | 'march';
 
-/** 🔴 [2026-12-30 主人定] 每次跨屏移动镜头（开局除外）先拉远到 80%，到位后越推越慢、用 120 秒推到 180%（一分钟、一分半主人都嫌快）；放计保持 80%，首次破石门 140%，最后一个兵 180% */
+/** 🔴 [2026-12-30 主人定] 每次跨屏移动镜头（开局除外）先拉远到 80%，到位后越推越慢、用 120 秒推到 140%；放计保持 80%，首次破石门 140%，最后一个兵 180% */
 const ZOOM: Record<Exclude<CloseUp, 'viewer'>, number> = { skill: 0.8, breach: 1.4, last: 1.8 };
-const PUSH_FROM = 0.8, PUSH_TO = 1.8, PUSH_SEC = 120, PUSH_POWER = 2;
+const PUSH_FROM = 0.8, PUSH_TO = 1.4, PUSH_SEC = 120, PUSH_POWER = 2;
 /** 开局远景停几秒 */
 const OPEN_SEC = 3;
 /** 🔴 [2026-12-30 主人「开局全景推的也快」] 开局从全景推到 80% 约 10 秒（原约 4 秒）：每秒变约一成七，快到时放缓，收到与慢推起步同速，两段接得上 */
@@ -71,8 +71,8 @@ function fighting(m: WarMan): boolean {
  * 🔴 [2026-12-26 主人「第二批，第三批等出阵的时候，需要运镜吗，需要请改」] 后几批出阵：没人交战才平移过去看新主将带队走几秒；
  * 有交战就不离开，等打完那一批还在路上再去看；一开打马上回战场。
  * 🔴 [2026-12-26 主人「观众应该知道自己上阵了才好吧？当然，不能太频繁换」] 观众的兵上阵，正交战也平移过去看几秒再回战场，见 visitViewers。
- * 🔴 [2026-12-30 主人「每次移动镜头的时候，拉远到80%（开局除外）然后慢慢推进到180%，要用越推越慢的模式」；试看两轮后「还是快，改为120秒」]
- * 开局远景停 3 秒，再用约 10 秒慢慢推到 80%，接着慢推；此后每次跨屏移动镜头（换战场、追援军、看观众、跨屏回战场）先拉远到 80%，到位后按 120 秒缓出曲线越推越慢地推到 180%（同战区微调、行军跟随不拉远）；
+ * 🔴 [2026-12-30 主人「每次移动镜头的时候，拉远到80%（开局除外）然后慢慢推进，要用越推越慢的模式」；试看后定 120 秒、上限「缩放改到140%就行了」]
+ * 开局远景停 3 秒，再用约 10 秒慢慢推到 80%，接着慢推；此后每次跨屏移动镜头（换战场、追援军、看观众、跨屏回战场）先拉远到 80%，到位后按 120 秒缓出曲线越推越慢地推到 140%（同战区微调、行军跟随不拉远）；
  * 放计保持 80% 看全特效，破门拉近到 140%，最后一个兵直接 180% 慢动作特写收场（见 Scene13Finale）。
  */
 export class TournamentCamera {
@@ -111,7 +111,7 @@ export class TournamentCamera {
     private zoomSpeed = 0;
     /** 跨屏移动途中先拉远到 80%，拉到位且落位到目标附近后再开始慢推 */
     private pulling = false;
-    /** 当前这一处已经慢推了多少秒（0 → PUSH_SEC，对应 80% → 180%） */
+    /** 当前这一处已经慢推了多少秒（0 → PUSH_SEC，对应 80% → 140%） */
     private pushT = 0;
     /** 手动接管刚放开，第一帧顺着当前倍率接着慢推 */
     private released = false;
@@ -185,7 +185,7 @@ export class TournamentCamera {
         this.sampleIn = this.panSpeed = this.zoomSpeed = this.opening = 0;
     }
 
-    /** 越推越慢：80% → 180%，共 PUSH_SEC 秒 */
+    /** 越推越慢：80% → 140%，共 PUSH_SEC 秒 */
     private pushZoom(t: number): number {
         const u = Math.max(0, Math.min(1, t / PUSH_SEC));
         return PUSH_FROM + (PUSH_TO - PUSH_FROM) * (1 - (1 - u) ** PUSH_POWER);

@@ -1158,8 +1158,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 ],
                 "seaApproach": {
                     "edge": [
-                        "city_kalisituosi",
-                        "city_yadian"
+                        "city_corinth",
+                        "city_kalisituosi"
                     ],
                     "coords": [
                         {
@@ -5962,7 +5962,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 20000,
             "enemyFactionId": "han",
             "enemyFactionName": "韩国",
-            "enemyGeneralId": "han_nanyang_shoujiang",
+            "enemyGeneralId": "han_wujiang",
             "enemyTroops": 20000,
             "introLines": []
         }
@@ -6528,7 +6528,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 20000,
             "enemyFactionId": "zhao",
             "enemyFactionName": "赵国",
-            "enemyGeneralId": "zhao_zhangshui_shoujiang",
+            "enemyGeneralId": "zhao_taiyuan_shoujiang",
             "enemyTroops": 20000,
             "introLines": []
         }
@@ -7523,7 +7523,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "lat": 33.63,
             "lng": 114.7
         },
-        "leadGeneralId": "qin_chenjun_shoucheng",
+        "leadGeneralId": "qin_wujiang",
         "strategic": [
             "蒙恬夺取黄河以南的河套地带。秦军后来又平定岭南，设置南海、桂林和象郡，并征发人丁戍守边地。公元前二〇九年秋，陈胜和吴广率戍卒在大泽乡起事。义军接连攻下蕲、谯等邑，进抵陈县。郡守与县令此时都不在，守丞召集城中兵卒，赶到城门迎敌。"
         ],
@@ -7542,7 +7542,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battleCategory": "守城",
         "winner": "attacker",
         "battle": {
-            "generalId": "qin_chenjun_shoucheng",
+            "generalId": "qin_wujiang",
             "battleId": "chron:evt_0365",
             "battleName": "攻陈之战",
             "battleYear": -209,
@@ -10205,7 +10205,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 10000,
             "enemyFactionId": "xiongnu",
             "enemyFactionName": "匈奴",
-            "enemyGeneralId": "xiongnu_shouling",
+            "enemyGeneralId": "xiongnu_wujiang",
             "enemyTroops": 10000,
             "introLines": []
         },
@@ -10267,7 +10267,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 30000,
             "enemyFactionId": "xiongnu",
             "enemyFactionName": "匈奴",
-            "enemyGeneralId": "xiongnu_shouling",
+            "enemyGeneralId": "xiongnu_wujiang",
             "enemyTroops": 30000,
             "introLines": []
         }
@@ -10338,7 +10338,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 30000,
             "enemyFactionId": "xiongnu",
             "enemyFactionName": "匈奴",
-            "enemyGeneralId": "xiongnu_shouling",
+            "enemyGeneralId": "xiongnu_wujiang",
             "enemyTroops": 30000,
             "introLines": []
         },
@@ -10401,7 +10401,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 30000,
             "enemyFactionId": "xiongnu",
             "enemyFactionName": "匈奴",
-            "enemyGeneralId": "xiongnu_shouling",
+            "enemyGeneralId": "xiongnu_wujiang",
             "enemyTroops": 30000,
             "isNightBattle": true,
             "introLines": []
@@ -10548,7 +10548,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 10000,
             "enemyFactionId": "xiongnu",
             "enemyFactionName": "匈奴",
-            "enemyGeneralId": "xiongnu_shouling",
+            "enemyGeneralId": "xiongnu_wujiang",
             "enemyTroops": 10000,
             "introLines": []
         },
@@ -10848,7 +10848,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 30000,
             "enemyFactionId": "xiongnu",
             "enemyFactionName": "匈奴",
-            "enemyGeneralId": "xiongnu_shouling",
+            "enemyGeneralId": "xiongnu_wujiang",
             "enemyTroops": 30000,
             "introLines": []
         },
@@ -11894,7 +11894,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 30000,
             "enemyFactionId": "xiongnu",
             "enemyFactionName": "匈奴",
-            "enemyGeneralId": "xiongnu_shouling_2",
+            "enemyGeneralId": "xiongnu_wujiang",
             "enemyTroops": 30000,
             "introLines": []
         },
@@ -15963,7 +15963,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_wuzhong",
                 "before": "yan_pengchong",
-                "after": "donghan"
+                "after": "han_d"
             },
             "routeVia": [
                 {
@@ -16784,7 +16784,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 10000,
             "enemyFactionId": "xiongnu",
             "enemyFactionName": "匈奴",
-            "enemyGeneralId": "xiongnu_shouling_3",
+            "enemyGeneralId": "xiongnu_wujiang",
             "enemyTroops": 10000,
             "introLines": []
         },
@@ -17550,7 +17550,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 5000,
             "enemyFactionId": "xiongnu",
             "enemyFactionName": "匈奴",
-            "enemyGeneralId": "xiongnu_shouling_3",
+            "enemyGeneralId": "xiongnu_wujiang",
             "enemyTroops": 5000,
             "weatherKind": "GALE",
             "isNightBattle": true,
@@ -17638,7 +17638,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 5000,
             "enemyFactionId": "xiongnu",
             "enemyFactionName": "匈奴",
-            "enemyGeneralId": "xiongnu_shouling_3",
+            "enemyGeneralId": "xiongnu_wujiang",
             "enemyTroops": 5000,
             "introLines": []
         },
@@ -17702,7 +17702,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 5000,
             "enemyFactionId": "xiongnu",
             "enemyFactionName": "匈奴",
-            "enemyGeneralId": "xiongnu_shouling_4",
+            "enemyGeneralId": "xiongnu_wujiang",
             "enemyTroops": 5000,
             "introLines": []
         },
@@ -18964,7 +18964,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 10000,
             "enemyFactionId": "xiongnu",
             "enemyFactionName": "匈奴",
-            "enemyGeneralId": "xiongnu_shouling_5",
+            "enemyGeneralId": "xiongnu_wujiang",
             "enemyTroops": 10000,
             "introLines": []
         },
@@ -32696,7 +32696,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "lat": 45.77,
             "lng": 13.37
         },
-        "leadGeneralId": "luoma_diguo_shouling_2",
+        "leadGeneralId": "luoma_diguo_shouling",
         "strategic": [
             "沙隆会战之后，高卢虽暂免沦陷，匈人铁骑却迅速重整锋芒转指亚平宁半岛。公元四五二年夏，阿提拉翻越阿尔卑斯山直插防备空虚的北意大利，大军合围东北门户阿奎莱亚。面对铺天盖地的围城大军，阿奎莱亚卫戍军守将紧闭城门，誓死扼守意大利北境要冲。"
         ],
@@ -32715,7 +32715,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
-            "generalId": "luoma_diguo_shouling_2",
+            "generalId": "luoma_diguo_shouling",
             "battleId": "chron:evt_1071",
             "battleName": "阿奎莱亚围城战",
             "battleYear": 452,
@@ -45539,7 +45539,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 20000,
             "enemyFactionId": "tubo",
             "enemyFactionName": "吐蕃",
-            "enemyGeneralId": "tubo_shouling_2",
+            "enemyGeneralId": "tubo_shouling",
             "enemyTroops": 20000,
             "introLines": []
         },
@@ -45627,7 +45627,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 8000,
             "enemyFactionId": "tubo",
             "enemyFactionName": "吐蕃",
-            "enemyGeneralId": "tubo_shouling_2",
+            "enemyGeneralId": "tubo_shouling",
             "enemyTroops": 8000,
             "introLines": []
         },
@@ -45814,7 +45814,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 7000,
             "enemyFactionId": "tubo",
             "enemyFactionName": "吐蕃",
-            "enemyGeneralId": "tubo_shouling_2",
+            "enemyGeneralId": "tubo_shouling",
             "enemyTroops": 7000,
             "introLines": []
         },
@@ -65713,12 +65713,12 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "seaApproach": {
                     "edge": [
                         "city_suncheon_k",
-                        "city_tsushima"
+                        "city_xingzhuting"
                     ],
                     "coords": [
                         {
-                            "lat": 34.5963,
-                            "lng": 127.9512
+                            "lat": 34.5445,
+                            "lng": 127.8918
                         },
                         {
                             "lat": 34.62,

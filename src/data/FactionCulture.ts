@@ -105,7 +105,7 @@ export const FACTION_CULTURE: Record<string, BuildingStyle> = {
     "balti": 'TIBET',   // 巴尔蒂
     "zhenghe_yijun": 'HUGUANG',   // 头陀军
     "desheng": 'HUGUANG',   // 荆襄义军
-    "zhangchu": 'CENTRAL',   // 张楚
+    "zhangchu": 'HUGUANG',   // 张楚
     "pattani": 'MALAY',   // 北大年
     "kilwa": 'ORIE',   // 基尔瓦苏丹国
     "mombasa": 'ORIE',   // 蒙巴萨苏丹国
@@ -455,7 +455,7 @@ export const FACTION_CULTURE: Record<string, BuildingStyle> = {
     "mon": 'BURMESE',   // 孟族
     "ming_zheng": 'JIANGNAN',   // 明郑
     "xiou": 'HUGUANG',   // 西瓯
-    "paiwan": 'MALAY',   // 排湾
+    "paiwan": 'JIANGNAN',   // 排湾
     "she_ethnic": 'JIANGNAN',   // 畲族
     "wuling": 'HUGUANG',   // 五溪
     "weili": 'WESTERN',   // 尉犁

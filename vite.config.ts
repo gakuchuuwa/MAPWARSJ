@@ -4050,7 +4050,7 @@ function serverReadAllEntityData() {    const factionText = fs.readFileSync(path
     }
 
     // eventGenerals: 编年史事件补录武将（供 portrait-tuner 显示与检索；不混入 allGenerals，以免影响 batch-manager 写回与防重校验）
-    const eventGenerals: Array<{ generalId: string; generalName: string; portrait: string; factionId: string; cityId: string }> = [];
+    const eventGenerals: Array<{ generalId: string; generalName: string; portrait: string; factionId: string; cityId: string; eliteName: string }> = [];
     {
         const egPath = path.resolve(__dirname, 'src/data/chronicle/EventGenerals.generated.json');
         if (fs.existsSync(egPath)) {
@@ -4066,7 +4066,8 @@ function serverReadAllEntityData() {    const factionText = fs.readFileSync(path
                     const portrait = entry.battlefield
                         ? (bfPortraitById.get(generalId) ?? '')
                         : String(entry.portrait ?? '');
-                    eventGenerals.push({ generalId, generalName, portrait, factionId, cityId });
+                    const eliteName = String(entry.eliteName ?? '');
+                    eventGenerals.push({ generalId, generalName, portrait, factionId, cityId, eliteName });
                 }
             }
         }
@@ -4928,7 +4929,7 @@ function serverValidateEntities(getFactionEmblemKey: (factionId: string) => stri
     //     2026-10-24 主人「这个不算错，总是提示错误，看着麻烦」⇒ 校验整类跳过）
     //   · kesaiya / wukexiya＝纯历史剧本野战守方势力（无城市据点，不参与沙盒争霸）
     //   🔴 [2026-10-25 主人令「删除起义势力，哪有历史上哪有这个势力呀」] 原 panjun（「起义」占位势力）已删除，不再跳过任何起义占位。
-    const skipFactions = new Set(['panshu', 'kesaiya', 'wukexiya']);
+    const skipFactions = new Set(['panshu', 'kesaiya', 'wukexiya', 'huaxia']);   // huaxia：只在远征模式由各朝合成，武将、据点仍各归本朝（同 tools/check-one-faction-one-legion.mts 的豁免）
     const validAttackStyles = new Set(['attack', 'defense', 'balanced']);
 
     // P-01 影子字段审计：只按 FactionGenerals 在册名册检查，孤儿 profile 不参与。
@@ -5032,8 +5033,10 @@ function serverValidateEntities(getFactionEmblemKey: (factionId: string) => stri
     // 🔴 [2026-10-24 主人「据点和势力没有关系…据点只和武将有关系，势力看武将」]
     //    武将自带政权（起义/土司/海寇等）的「据点」＝他挂的 cityId；cities_v2.factionId 只是**原主**，
     //    所以两种都算「有据点」，不能只按 cities_v2 判（否则这些势力会被误报 0 据点）。
+    //    编年史事件补录武将（EventGenerals.generated.json）同样是挂了 cityId 的武将，也算该势力有据点
+    //    （蔡国、曹国、莒国等只靠事件武将立国的势力，武将不在 FactionGenerals 里，否则会被误报 0 据点）。
     const factionsWithGeneralCity = new Set(
-        data.allGenerals.filter((g) => !!g.cityId).map((g) => g.factionId),
+        [...data.allGenerals, ...data.eventGenerals].filter((g) => !!g.cityId).map((g) => g.factionId),
     );
     for (const f of data.factions) {
         if (skipFactions.has(f.id)) continue;
@@ -5048,9 +5051,10 @@ function serverValidateEntities(getFactionEmblemKey: (factionId: string) => stri
     }
 
     // 8. 缺武将
+    const eventGeneralFactionIds = new Set(data.eventGenerals.map(g => g.factionId).filter(Boolean));
     for (const f of data.factions) {
         if (skipFactions.has(f.id)) continue;
-        if (!data.generals[f.id]) issues.push({ level: 'info', msg: `势力 "${f.name}" (${f.id}) 无武将`, factionId: f.id });
+        if (!data.generals[f.id] && !eventGeneralFactionIds.has(f.id)) issues.push({ level: 'info', msg: `势力 "${f.name}" (${f.id}) 无武将`, factionId: f.id });
     }
 
     // 9. 武将有记录但无有效武将技档案（缺 GENERAL_PROFILES 或缺战术技）
@@ -5070,9 +5074,10 @@ function serverValidateEntities(getFactionEmblemKey: (factionId: string) => stri
     // 【主人定 2026-11-05】战术技能全随机，不需要设定，缺战术技不再报错（原 9.1 已删，勿再加）。
 
     // 10. 缺精锐
+    const eventEliteFactionIds = new Set(data.eventGenerals.filter(g => g.eliteName).map(g => g.factionId).filter(Boolean));
     for (const f of data.factions) {
         if (skipFactions.has(f.id)) continue;
-        if (!data.elites[f.id]) issues.push({ level: 'info', msg: `势力 "${f.name}" (${f.id}) 无精锐番号`, factionId: f.id });
+        if (!data.elites[f.id] && !eventEliteFactionIds.has(f.id)) issues.push({ level: 'info', msg: `势力 "${f.name}" (${f.id}) 无精锐番号`, factionId: f.id });
     }
 
     // 11. 立绘缺失/文件不存在
@@ -5233,15 +5238,7 @@ function serverValidateEntities(getFactionEmblemKey: (factionId: string) => stri
         }
     }
 
-    // 15. 势力名 vs 据点名（跨类型撞名）
-    const cityNameMap = new Map(data.cities.map(c => [c.name, c]));
-    for (const f of data.factions) {
-        if (f.name.length < 2) continue;
-        const clash = cityNameMap.get(f.name);
-        if (clash && clash.factionId !== f.id) {
-            issues.push({ level: 'warn', msg: `势力 "${f.name}"(${f.id}) 与据点 "${clash.name}"(${clash.id}/${clash.factionId}) 同名`, factionId: f.id });
-        }
-    }
+    // 15. 势力名与据点名允许同名，不做跨类型重名告警。
 
     // 16 & 17. 🔴 [2026-11-14 修复重复人物漏检] 全库人物防重校验：
     //   旧实现只遍历 data.generals（每势力仅取第 1 位武将）且漏掉 BattlefieldCharacters.ts 战场人物，

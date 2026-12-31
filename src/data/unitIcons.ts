@@ -125,6 +125,7 @@ export const UNIT_ICONS: Record<string, string> = {
     'elite_hussite_wagon': '/de-techtree/icons/Unit/514.png',
     'elite_ibirapema_warrior': '/de-techtree/icons/Unit/552.png',
     'elite_iron_pagoda': '/de-techtree/icons/Unit/524.png',
+    'hero_wanyan': '/de-techtree/icons/Unit/524.png',
     'elite_jaguar_warrior': '/de-techtree/icons/Unit/486.png',
     'elite_janissary': '/de-techtree/icons/Unit/480.png',
     'elite_kamayuk': '/de-techtree/icons/Unit/495.png',

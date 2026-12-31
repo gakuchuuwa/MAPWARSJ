@@ -204,11 +204,15 @@ for (const type of ['siege', 'field']) for (const c of cities) for (let d = 0; d
     // 在靠边的后排口模拟一段水面，原来的上岸逻辑会把出兵口后方的整排兵推到画面外。
     if (relay && (type === 'field' || c === cities[3]) && gi === 0) {
         const dist = (p: any) => Math.hypot(p.x - L.worldCX, p.y - L.worldCY);
-        const rear = L.spawns.filter((p: any) => p.f === 0 && p.row === 2).sort((a: any, b: any) => dist(b) - dist(a))[0];
-        const { x, y } = rear;
+        // 分两处城门出兵的口实际站位在 sites 上；同批几员并排时兵站在口旁边 shift 那么远，量兵实际站的地方
+        const stands = L.spawns.filter((p: any) => p.f === 0 && p.row === 1).flatMap((p: any) => (p.sites ?? [p]).map((site: any) => ({ p, site })));
+        const { p: port, site: rear } = stands.sort((a: any, b: any) => dist(b.site) - dist(a.site))[0];
+        const stand = () => { const u = rear.turn?.fwd ?? L.advanceVec[0], v = rear.turn?.side ?? L.sideVec[0], sh = port.shift ?? { side: 0, back: 0 }; return { x: rear.x + v.x * sh.side - u.x * sh.back, y: rear.y + v.y * sh.side - u.y * sh.back }; };
+        const { x, y } = stand();
         L.groundLayerGL = { isIce: false, isWaterAt: (u: number, v: number) => Math.hypot(u - x, v - y) < 360, isBridgeAt: () => false };
         L.nudgeSpawnsOntoLand();
-        if (L.isWaterAt(rear.x, rear.y)) note(tag + ' 出兵口未上岸');
+        const at = stand();
+        if (L.isWaterAt(at.x, at.y)) note(tag + ' 出兵口未上岸');
         if (L.men.some((m: any) => m.f === 0 && (Math.abs(m.x - L.worldCX) > SPAWN_VIEW_HALF_W || Math.abs(m.y - L.worldCY) > 2856
             || into(cs[0], m.x, m.y) > -0.5))) note(tag + ' 上岸后阵尾出画或压营');
         L.groundLayerGL = null;

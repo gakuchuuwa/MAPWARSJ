@@ -1280,24 +1280,15 @@ const hardGateWarns: string[] = [];  // 第30轮硬门禁 WARN 账本
     const normName = (s: string) => (s ?? '').replace(/[\s·・\-—–_'’"“”()（）\[\]【】]/g, '');
     const seenNames = new Map<string, string>();
     const nameById = new Map<string, string>();
-    // 2026-12-18 CC：史上确有的同名异人（核过原依据），不算重名
-    const HOMONYMS = new Set([
-        'bfe_liu_shang|han_d_liushang',       // 刘尚：建武武威将军（卒于47）与永元征西将军（97）
-        'dixiang_wangkuang|jibei_wangkuang',  // 王匡：新莽太师、绿林首领、东汉末河内太守，三人
-        'jibei_wangkuang|lvlin_wangkuang',
-        'dixiang_wangkuang|lvlin_wangkuang',
-    ]);
-    const isHomonym = (a: string, b: string) => HOMONYMS.has([a, b].sort().join('|'));
     for (const [fk, e] of Object.entries(FACTION_GENERALS)) {
         for (const g of (Array.isArray(e) ? e : [e]) as { generalId: string; generalName?: string; cityId: string }[]) {
             if (generals.has(g.generalId)) errors.push(`武将 ID 重复：${g.generalId}`);
             generals.set(g.generalId, g.cityId);
             nameById.set(g.generalId, g.generalName ?? '');
             const nn = normName(g.generalName ?? '');
-            // 没有名字的武将同势力都叫「势力＋武将」，不算重名
-            if (nn && !isNamelessGeneralName(nn)) {
+            if (nn) {
                 const prev = seenNames.get(nn);
-                if (prev && prev !== g.generalId && !isHomonym(prev, g.generalId)) errors.push(`人物重名：「${g.generalName}」(${g.generalId}@${fk}) 与 ${prev}`);
+                if (prev && prev !== g.generalId) errors.push(`人物重名：「${g.generalName}」(${g.generalId}@${fk}) 与 ${prev}`);
                 else seenNames.set(nn, `${g.generalId}`);
             }
         }

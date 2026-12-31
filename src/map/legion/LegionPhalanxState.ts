@@ -1,4 +1,16 @@
 
+/** 战略地图上兵、船「多一个 / 少一个」的渐显、渐隐时长（ms） */
+export const FIGURE_FADE_MS = 2000;
+
+/** 正在渐隐退场的旧身影：复活前的尸体、换兵种前的旧兵、减掉的格位 */
+export interface LegionGhost {
+    index: number;
+    slot: LegionSlotInfo;
+    start: number;
+    /** 换兵种时记下旧兵种；不填 = 跟该格位现在的兵种 */
+    unitType?: string;
+}
+
 export interface LegionSlotInfo {
     state: 'ALIVE' | 'DYING' | 'DEAD';
     stateStartTime: number;
@@ -8,6 +20,11 @@ export interface LegionSlotInfo {
     deadOffsetY?: number;
     deadLat?: number;
     deadLng?: number;
+    /** 渐显起点；不填 = 一直在场 */
+    bornAt?: number;
+    /** 上一帧战略地图画的兵种与相对军团中心的偏移（换兵种、减格位时给渐隐用） */
+    unitType?: string;
+    off?: { x: number; y: number };
 }
 
 export interface LegionUnitState {
@@ -20,6 +37,7 @@ export interface LegionUnitState {
     isFighting: boolean;
     lastDirection: number;
     spawnTick: number; // [NEW] Track creation time for animation
+    ghosts: LegionGhost[];
 }
 
 /**
@@ -33,6 +51,29 @@ export class LegionPhalanxStateManager {
 
     public static getState(unitId: string): LegionUnitState | undefined {
         return this.states.get(unitId);
+    }
+
+    /** 格位回到活人：原来的尸体渐隐，新兵渐显 */
+    private static revive(state: LegionUnitState, index: number, tick: number): void {
+        const slot = state.slots[index];
+        state.ghosts.push({ index, slot: { ...slot }, start: tick });
+        slot.state = 'ALIVE';
+        slot.stateStartTime = tick;
+        slot.bornAt = tick;
+        slot.deathDirection = undefined;
+        slot.deadOffsetX = undefined;
+        slot.deadOffsetY = undefined;
+        slot.deadLat = undefined;
+        slot.deadLng = undefined;
+    }
+
+    /** 战斗结束：胜军补回满编（渐变，不瞬间跳变） */
+    public static restore(unitId: string, tick: number): void {
+        const state = this.states.get(unitId);
+        if (!state) return;
+        state.slots.forEach((slot, i) => { if (slot.state !== 'ALIVE') this.revive(state, i, tick); });
+        state.isFighting = false;
+        state.maxTroops = state.lastTroops;
     }
 
     public static reset(unitId: string) {
@@ -113,21 +154,25 @@ export class LegionPhalanxStateManager {
                 vitalitySeed: Math.floor(Math.random() * 1000),
                 isFighting: isFighting,
                 lastDirection: direction,
-                spawnTick: initialSpawnTick // [NEW] Set spawn time (skip if seen)
+                spawnTick: initialSpawnTick, // [NEW] Set spawn time (skip if seen)
+                ghosts: [],
             };
             this.states.set(unitId, state);
             this.recalculateTypes(state, count);
             return state;
         }
 
+        if (state.ghosts.length) state.ghosts = state.ghosts.filter((g) => tick - g.start < FIGURE_FADE_MS);
+
         // Check Resize
         if (state.rows !== rows || state.cols !== cols || state.slots.length !== count) {
             state.rows = rows;
             state.cols = cols;
-            // Regenerate
-            state.slots = [];
-            for (let i = 0; i < count; i++) {
-                state.slots.push({ state: 'ALIVE', stateStartTime: tick, type: 'infantry' });
+            // 减掉的格位渐隐，多出的格位渐显
+            state.slots.splice(count).forEach((slot, i) => state!.ghosts.push({ index: count + i, slot, start: tick, unitType: slot.unitType }));
+            state.slots.forEach((slot, i) => { if (slot.state !== 'ALIVE') this.revive(state!, i, tick); });
+            for (let i = state.slots.length; i < count; i++) {
+                state.slots.push({ state: 'ALIVE', stateStartTime: tick, type: 'infantry', bornAt: tick });
             }
             state.lastTroops = troops;
             state.maxTroops = troops;
@@ -169,14 +214,7 @@ export class LegionPhalanxStateManager {
                 state.slots.forEach((s, i) => { if (s.state !== 'ALIVE') candidates.push(i); });
                 candidates.sort((a, b) => a - b); // Low Index 先复活（内圈）
                 for (let i = 0; i < candidates.length && reviveNeeded > 0; i++) {
-                    const slot = state.slots[candidates[i]];
-                    slot.state = 'ALIVE';
-                    slot.stateStartTime = tick;
-                    slot.deathDirection = undefined;
-                    slot.deadOffsetX = undefined;
-                    slot.deadOffsetY = undefined;
-                    slot.deadLat = undefined;
-                    slot.deadLng = undefined;
+                    this.revive(state, candidates[i], tick);
                     reviveNeeded--;
                 }
             }

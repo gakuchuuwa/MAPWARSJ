@@ -197,8 +197,26 @@
 .qt-roster.qt-left .qt-scale { left: 0; transform-origin: left bottom; }
 .qt-roster.qt-right .qt-scale { right: 0; transform-origin: right bottom; }
 .qt-roster .qt-wrap {
+    position: relative;
     height: 100%; display: inline-block; transform-origin: center bottom;
     filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.82));
+}
+
+/* F2 立绘校正开启时：副将小立绘可直接点击选中，抬高 z-index 避免被底部大立绘框顶缘遮挡 */
+.qt-roster.qt-f2-open { z-index: 9100; }
+.qt-general.qt-f2-selectable { pointer-events: auto; cursor: pointer; }
+.qt-general.qt-f2-selectable .qt-stage,
+.qt-general.qt-f2-selectable .qt-stage * { pointer-events: none !important; }
+.qt-general.qt-f2-selectable:hover {
+    outline: 2px dashed rgba(232, 200, 120, 0.85);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+.qt-general.qt-f2-selected {
+    outline: 3px dashed #ff3333 !important;
+    outline-offset: 2px;
+    border-radius: 4px;
+    box-shadow: 0 0 18px rgba(255, 51, 51, 0.85);
 }
 
 .qt-caption-row {

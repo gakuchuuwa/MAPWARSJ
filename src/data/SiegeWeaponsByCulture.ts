@@ -1153,6 +1153,46 @@ export const LEGION_78_SIEGE_MAP: Record<string, { age: SiegeAge; weapons: strin
         age: 'castle',
         weapons: ['siege_ram', 'siege_ram', 'siege_ram', 'siege_onager', 'siege_onager', 'scorpion', 'scorpion', 'siege_tower', 'siege_tower'],
     },
+    '轻勇骑': {
+        age: 'antiquity',
+        weapons: ['antiquity_siege_ram', 'antiquity_siege_ram', 'antiquity_siege_ram', 'traction_trebuchet', 'traction_trebuchet', 'antiquity_heavy_scorpion', 'antiquity_heavy_scorpion', 'antiquity_siege_tower', 'antiquity_siege_tower'],
+    },
+    '虎豹骑': {
+        age: 'antiquity',
+        weapons: ['antiquity_siege_ram', 'antiquity_siege_ram', 'antiquity_siege_ram', 'traction_trebuchet', 'traction_trebuchet', 'antiquity_heavy_scorpion', 'antiquity_heavy_scorpion', 'antiquity_siege_tower', 'antiquity_siege_tower'],
+    },
+    '北府兵': {
+        age: 'antiquity',
+        weapons: ['antiquity_battering_ram', 'antiquity_battering_ram', 'antiquity_battering_ram', 'traction_trebuchet', 'traction_trebuchet', 'antiquity_heavy_scorpion', 'antiquity_heavy_scorpion', 'antiquity_siege_tower', 'antiquity_siege_tower'],
+    },
+    '玄甲军': {
+        age: 'feudal',
+        weapons: ['battering_ram', 'battering_ram', 'battering_ram', 'traction_trebuchet', 'traction_trebuchet', 'scorpion', 'scorpion', 'siege_tower', 'siege_tower'],
+    },
+    '怯薛军': {
+        age: 'castle',
+        weapons: ['siege_ram', 'siege_ram', 'siege_ram', 'siege_onager', 'siege_onager', 'heavy_scorpion', 'heavy_scorpion', 'siege_tower', 'siege_tower'],
+    },
+    '铁浮屠': {
+        age: 'castle',
+        weapons: ['siege_ram', 'siege_ram', 'siege_ram', 'rocket_cart', 'rocket_cart', 'grenadier', 'grenadier', 'heavy_scorpion', 'heavy_scorpion'],
+    },
+    '铁鹞子': {
+        age: 'castle',
+        weapons: ['siege_ram', 'siege_ram', 'siege_ram', 'rocket_cart', 'rocket_cart', 'mounted_trebuchet', 'mounted_trebuchet', 'scorpion', 'scorpion'],
+    },
+    '皮室军': {
+        age: 'feudal',
+        weapons: ['battering_ram', 'battering_ram', 'battering_ram', 'mangonel', 'mangonel', 'scorpion', 'scorpion', 'siege_tower', 'siege_tower'],
+    },
+    '秦锐士': {
+        age: 'antiquity',
+        weapons: ['antiquity_siege_ram', 'antiquity_siege_ram', 'antiquity_siege_ram', 'traction_trebuchet', 'traction_trebuchet', 'ballista', 'antiquity_heavy_scorpion', 'antiquity_siege_tower', 'antiquity_siege_tower'],
+    },
+    '戚家军': {
+        age: 'imperial',
+        weapons: ['siege_ram', 'siege_ram', 'siege_ram', 'traction_trebuchet', 'traction_trebuchet', 'petard', 'petard', 'heavy_scorpion', 'heavy_scorpion'],
+    },
     '岳家军': {
         age: 'castle',
         weapons: ['siege_ram', 'siege_ram', 'siege_ram', 'traction_trebuchet', 'traction_trebuchet', 'flamethrower', 'flamethrower', 'rocket_cart', 'rocket_cart'],

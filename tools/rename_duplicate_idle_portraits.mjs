@@ -54,7 +54,8 @@ const EXCLUDE_TOP = new Set(['avg', 'bgm_backup', 'inbox']);
 // 只读对照（参与内容比对，但夹内文件绝不改名）：chongfu=主人手动归置的重复图
 const READONLY_TOP = new Set(['chongfu']);
 // 引用扫描跳过（派生/调校表，不算"被套用"）——与 rename_idle_portraits.mjs 口径一致
-const REF_SCAN_SKIP = new Set(['portrait_canonical.ts', 'portrait_adjust.ts']);
+// 数据表 JSON 也算引用（如 src/data/chronicle/EventGenerals.generated.json 的事件武将立绘）；调校账本只是派生记录。
+const REF_SCAN_SKIP = new Set(['portrait_canonical.ts', 'portrait_adjust.ts', 'portrait_adjust_ledger.json']);
 // 整夹跳过：调校表的时间戳备份，同属派生数据（历史遗留记录 ≠ 在用）
 const REF_SCAN_SKIP_DIRS = new Set(['portrait_adjust_backups']);
 
@@ -108,7 +109,7 @@ function main() {
                 if (ent.name === 'node_modules' || ent.name === '.git') continue;
                 if (REF_SCAN_SKIP_DIRS.has(ent.name)) continue;
                 walkCode(p);
-            } else if (/\.(ts|tsx|js|mjs|cjs)$/i.test(ent.name) && !REF_SCAN_SKIP.has(ent.name)) {
+            } else if (/\.(ts|tsx|js|mjs|cjs|json)$/i.test(ent.name) && !REF_SCAN_SKIP.has(ent.name)) {
                 addRefs(fs.readFileSync(p, 'utf-8'));
             }
         }

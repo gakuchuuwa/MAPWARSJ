@@ -5420,7 +5420,7 @@ const GENERIC_POOL_EVEN_20261031: TacticalSkillEntry[] = [
         id: 'ts_1155', ownerName: '色拉绪卢斯', ownerGeneralId: 'xila_thrasyllus', usageTag: '攻击', situationTag: '均势', layer: 'tactical', series: 'enhance', index: 1155,
         displayName: '陆海协同', sourceQuote: '前411—409 雅典爱琴海协同陆海作战。',
         baseEffect: 'ally_power_mult', condition: 'always', phase: 'opening_roll',
-        magnitude: 1.15, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（色拉绪卢斯）',
     },
     {
@@ -5441,7 +5441,7 @@ const GENERIC_POOL_EVEN_20261031: TacticalSkillEntry[] = [
         id: 'ts_1158', ownerName: '帕梅内斯', ownerGeneralId: 'boootiya_pammenes', usageTag: '攻击', situationTag: '均势', layer: 'tactical', series: 'enhance', index: 1158,
         displayName: '援军奇袭', sourceQuote: '率底比斯精兵远援亚细亚与阿卡狄亚。',
         baseEffect: 'ally_power_mult', condition: 'always', phase: 'opening_roll',
-        magnitude: 1.15, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（帕梅内斯）',
     },
     {
@@ -5476,7 +5476,7 @@ const GENERIC_POOL_EVEN_20261031: TacticalSkillEntry[] = [
         id: 'ts_1163', ownerName: '索别斯基', ownerGeneralId: 'bolan_suobiesiji', usageTag: '攻击', situationTag: '优势', layer: 'tactical', series: 'enhance', index: 1163,
         displayName: '翼骑俯冲', sourceQuote: '1683 维也纳之战波兰翼骑兵决定性冲锋。',
         baseEffect: 'ally_power_mult', condition: 'battle_field', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（索别斯基）',
     },
     {
@@ -5539,7 +5539,7 @@ const GENERIC_POOL_EVEN_20261031: TacticalSkillEntry[] = [
         id: 'ts_1172', ownerName: '织田信长', ownerGeneralId: 'owari_zhitianxinchang', usageTag: '攻击', situationTag: '优势', layer: 'tactical', series: 'enhance', index: 1172,
         displayName: '三段击射', sourceQuote: '1575 长筱之战栅栏铁炮轮射破武田骑兵。',
         baseEffect: 'ally_power_mult', condition: 'battle_field', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（织田信长）',
     },
     {
@@ -5602,7 +5602,7 @@ const GENERIC_POOL_EVEN_20261031: TacticalSkillEntry[] = [
         id: 'ts_1181', ownerName: '李渊', ownerGeneralId: 'tang_gen_441', usageTag: '攻击', situationTag: '均势', layer: 'tactical', series: 'enhance', index: 1181,
         displayName: '直捣虚隙', sourceQuote: '617 太原起兵举义定鼎关中。',
         baseEffect: 'ally_power_mult', condition: 'always', phase: 'opening_roll',
-        magnitude: 1.15, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（李渊）',
     },
     {
@@ -5707,7 +5707,7 @@ const GENERIC_POOL_EVEN_20261031: TacticalSkillEntry[] = [
         id: 'ts_1196', ownerName: '王猛', ownerGeneralId: 'fushi_wangmeng', usageTag: '攻击', situationTag: '优势', layer: 'tactical', series: 'enhance', index: 1196,
         displayName: '严阵破众', sourceQuote: '370 严明军纪以六万精兵大破前燕三十万。',
         baseEffect: 'ally_power_mult', condition: 'always', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（王猛）',
     },
     {
@@ -5770,7 +5770,7 @@ const GENERIC_POOL_EVEN_20261031: TacticalSkillEntry[] = [
         id: 'ts_1205', ownerName: '关羽', ownerGeneralId: 'chu_guanyu', usageTag: '攻击', situationTag: '优势', layer: 'tactical', series: 'enhance', index: 1205,
         displayName: '乘汛破敌', sourceQuote: '219 樊城之战趁秋雨决汉水淹敌七军。',
         baseEffect: 'ally_power_mult', condition: 'battle_siege_attacker', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（关羽）',
     },
     {
@@ -5861,7 +5861,7 @@ const GENERIC_POOL_EVEN_20261031: TacticalSkillEntry[] = [
         id: 'ts_1218', ownerName: '王濬', ownerGeneralId: 'dongjin_gen_315', usageTag: '攻击', situationTag: '优势', layer: 'tactical', series: 'enhance', index: 1218,
         displayName: '楼船顺江', sourceQuote: '280 造大楼船顺流焚铁锁直抵石头城。',
         baseEffect: 'ally_power_mult', condition: 'terrain_sea', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（王濬）',
     },
     {
@@ -5903,7 +5903,7 @@ const GENERIC_POOL_EVEN_20261031: TacticalSkillEntry[] = [
         id: 'ts_1224', ownerName: '亚历山大', ownerGeneralId: 'gen_alexander_great', usageTag: '攻击', situationTag: '优势', layer: 'tactical', series: 'enhance', index: 1224,
         displayName: '斜阵凿穿', sourceQuote: '高加米拉伙伴重骑斜线突穿波斯中军。',
         baseEffect: 'ally_power_mult', condition: 'battle_field', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（亚历山大）',
     },
     {
@@ -5966,7 +5966,7 @@ const GENERIC_POOL_EVEN_20261031: TacticalSkillEntry[] = [
         id: 'ts_1233', ownerName: '常遇春', ownerGeneralId: 'chizhou_changyuchun', usageTag: '攻击', situationTag: '优势', layer: 'tactical', series: 'enhance', index: 1233,
         displayName: '先锋突阵', sourceQuote: '采石先登破阵，屡任前锋冲坚陷阵。',
         baseEffect: 'ally_power_mult', condition: 'battle_field', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（常遇春）',
     },
     {
@@ -6029,7 +6029,7 @@ const GENERIC_POOL_EVEN_20261031: TacticalSkillEntry[] = [
         id: 'ts_1242', ownerName: '王守仁', ownerGeneralId: 'dayu_wangshouren', usageTag: '攻击', situationTag: '优势', layer: 'tactical', series: 'enhance', index: 1242,
         displayName: '火船攻心', sourceQuote: '1519 黄家渡火攻配合心理战破宁王军。',
         baseEffect: 'ally_power_mult', condition: 'terrain_sea', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（王守仁）',
     },
     {
@@ -6071,7 +6071,7 @@ const GENERIC_POOL_EVEN_20261031: TacticalSkillEntry[] = [
         id: 'ts_1248', ownerName: '匈雅提亚诺什', ownerGeneralId: 'xiongyati_yannuoshi', usageTag: '攻击', situationTag: '优势', layer: 'tactical', series: 'enhance', index: 1248,
         displayName: '逆转突围', sourceQuote: '1456 贝尔格莱德城下解围反击破奥斯曼。',
         baseEffect: 'ally_power_mult', condition: 'battle_siege_defender', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（匈雅提亚诺什）',
     },
     {
@@ -6085,7 +6085,7 @@ const GENERIC_POOL_EVEN_20261031: TacticalSkillEntry[] = [
         id: 'ts_1250', ownerName: '吕山德', ownerGeneralId: 'gen_lysander', usageTag: '攻击', situationTag: '优势', layer: 'tactical', series: 'enhance', index: 1250,
         displayName: '乘懈奇袭', sourceQuote: '前405 羊河海战突袭岸上懈怠雅典舰队。',
         baseEffect: 'ally_power_mult', condition: 'terrain_sea', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（吕山德）',
     },
     {
@@ -6337,7 +6337,7 @@ const GENERIC_POOL_EVEN_20261031: TacticalSkillEntry[] = [
         id: 'ts_1286', ownerName: '旭烈兀', ownerGeneralId: 'asaibaijiang_xuliewu', usageTag: '攻击', situationTag: '优势', layer: 'tactical', series: 'enhance', index: 1286,
         displayName: '筑堤炮轰', sourceQuote: '1258 巴格达围城导水与投石机齐射。',
         baseEffect: 'ally_power_mult', condition: 'battle_siege_attacker', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（旭烈兀）',
     },
     {
@@ -6435,7 +6435,7 @@ const GENERIC_POOL_EVEN_20261031: TacticalSkillEntry[] = [
         id: 'ts_1300', ownerName: '萨拉丁', ownerGeneralId: 'ayoubu_salaheding', usageTag: '双行', situationTag: '均势', layer: 'tactical', series: 'enhance', index: 1300,
         displayName: '断水困敌', sourceQuote: '1187 哈丁战役封水纵烟困歼十字军。',
         baseEffect: 'ally_power_mult', condition: 'battle_field', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（萨拉丁）',
     },
     {
@@ -6575,7 +6575,7 @@ const GENERIC_POOL_EVEN_20261031: TacticalSkillEntry[] = [
         id: 'ts_1321', ownerName: '巴布尔', ownerGeneralId: 'babuer_babuer', usageTag: '攻击', situationTag: '优势', layer: 'tactical', series: 'enhance', index: 1321,
         displayName: '车垒火铳', sourceQuote: '1526 帕尼帕特车阵火炮翼骑合击。',
         baseEffect: 'ally_power_mult', condition: 'battle_field', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（巴布尔）',
     },
     {
@@ -6589,7 +6589,7 @@ const GENERIC_POOL_EVEN_20261031: TacticalSkillEntry[] = [
         id: 'ts_1323', ownerName: '孙武', ownerGeneralId: 'wu_sunwu', usageTag: '攻击', situationTag: '优势', layer: 'tactical', series: 'enhance', index: 1323,
         displayName: '虚实避击', sourceQuote: '《孙子》避实击虚以正合以奇胜。',
         baseEffect: 'ally_power_mult', condition: 'always', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（孙武）',
     },
     {
@@ -6652,7 +6652,7 @@ const GENERIC_POOL_EVEN_20261031: TacticalSkillEntry[] = [
         id: 'ts_1332', ownerName: '爱德华三世', ownerGeneralId: 'yinggelan_gen_641', usageTag: '攻击', situationTag: '优势', layer: 'tactical', series: 'enhance', index: 1332,
         displayName: '长弓齐射', sourceQuote: '1346 克雷西坡地长弓齐射破重骑。',
         baseEffect: 'ally_power_mult', condition: 'battle_field', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（爱德华三世）',
     },
     {
@@ -6666,7 +6666,7 @@ const GENERIC_POOL_EVEN_20261031: TacticalSkillEntry[] = [
         id: 'ts_1334', ownerName: '完颜娄室', ownerGeneralId: 'yizhou_wanyanloushi', usageTag: '攻击', situationTag: '优势', layer: 'tactical', series: 'enhance', index: 1334,
         displayName: '铁骑穿插', sourceQuote: '1130 富平之战精骑穿插撕裂宋军。',
         baseEffect: 'ally_power_mult', condition: 'battle_field', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（完颜娄室）',
     },
     {
@@ -6701,7 +6701,7 @@ const GENERIC_POOL_EVEN_20261031: TacticalSkillEntry[] = [
         id: 'ts_1339', ownerName: '岳飞', ownerGeneralId: 'yanchuan_d_yuefei', usageTag: '攻击', situationTag: '优势', layer: 'tactical', series: 'enhance', index: 1339,
         displayName: '麻扎砍马', sourceQuote: '1140 郾城之战麻扎刀专破重骑。',
         baseEffect: 'ally_power_mult', condition: 'battle_field', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（岳飞）',
     },
     {
@@ -6743,7 +6743,7 @@ const GENERIC_POOL_EVEN_20261031: TacticalSkillEntry[] = [
         id: 'ts_1345', ownerName: '维陶塔斯', ownerGeneralId: 'gen_vytautas_great', usageTag: '攻击', situationTag: '优势', layer: 'tactical', series: 'enhance', index: 1345,
         displayName: '假退诱杀', sourceQuote: '1410 格伦瓦尔德佯退诱敌瓦解方阵。',
         baseEffect: 'ally_power_mult', condition: 'battle_field', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（维陶塔斯）',
     },
     {
@@ -6785,7 +6785,7 @@ const GENERIC_POOL_EVEN_20261031: TacticalSkillEntry[] = [
         id: 'ts_1351', ownerName: '伯颜', ownerGeneralId: 'merkit_boyan', usageTag: '攻击', situationTag: '优势', layer: 'tactical', series: 'enhance', index: 1351,
         displayName: '水陆钳攻', sourceQuote: '1274—1276 沿江水陆并进合击南宋。',
         baseEffect: 'ally_power_mult', condition: 'terrain_sea', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（伯颜）',
     },
     {
@@ -6876,7 +6876,7 @@ const GENERIC_POOL_EVEN_20261031: TacticalSkillEntry[] = [
         id: 'ts_1364', ownerName: '贞德', ownerGeneralId: 'gen_joanofarc', usageTag: '攻击', situationTag: '优势', layer: 'tactical', series: 'enhance', index: 1364,
         displayName: '破垒突入', sourceQuote: '1429 奥尔良强攻图雷勒堡垒解围。',
         baseEffect: 'ally_power_mult', condition: 'battle_siege_attacker', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（贞德）',
     },
     {
@@ -6918,14 +6918,14 @@ const GENERIC_POOL_EVEN_20261031: TacticalSkillEntry[] = [
         id: 'ts_1370', ownerName: '高仙芝', ownerGeneralId: 'hepan_gaoxianzhi', usageTag: '攻击', situationTag: '优势', layer: 'tactical', series: 'enhance', index: 1370,
         displayName: '越险奇袭', sourceQuote: '747 翻越帕米尔奇袭连云堡。',
         baseEffect: 'ally_power_mult', condition: 'terrain_mountain', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（高仙芝）',
     },
     {
         id: 'ts_1371', ownerName: '陈汤', ownerGeneralId: 'quli_chentang', usageTag: '攻击', situationTag: '优势', layer: 'tactical', series: 'enhance', index: 1371,
         displayName: '奔袭斩首', sourceQuote: '前36 长程奔袭康居破郅支城。',
         baseEffect: 'ally_power_mult', condition: 'always', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（陈汤）',
     },
     {
@@ -6939,7 +6939,7 @@ const GENERIC_POOL_EVEN_20261031: TacticalSkillEntry[] = [
         id: 'ts_1373', ownerName: '班超', ownerGeneralId: 'xiyuduhu_banchao', usageTag: '双行', situationTag: '均势', layer: 'tactical', series: 'enhance', index: 1373,
         displayName: '夜袭火攻', sourceQuote: '73 鄯善夜袭以火攻破匈奴使团。',
         baseEffect: 'ally_power_mult', condition: 'always', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（班超）',
     },
     {
@@ -6953,14 +6953,14 @@ const GENERIC_POOL_EVEN_20261031: TacticalSkillEntry[] = [
         id: 'ts_1376', ownerName: '李元昊', ownerGeneralId: 'dangxiang_liyuanhao', usageTag: '攻击', situationTag: '优势', layer: 'tactical', series: 'enhance', index: 1376,
         displayName: '伏兵诱歼', sourceQuote: '好水川三川口屡以诱敌伏击破宋军。',
         baseEffect: 'ally_power_mult', condition: 'terrain_mountain', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（李元昊）',
     },
     {
         id: 'ts_1377', ownerName: '塞琉古', ownerGeneralId: 'gen_seleucus_i', usageTag: '攻击', situationTag: '优势', layer: 'tactical', series: 'enhance', index: 1377,
         displayName: '战象横扫', sourceQuote: '前301 伊普苏斯战象阵列切断敌骑回援。',
         baseEffect: 'ally_power_mult', condition: 'battle_field', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（塞琉古）',
     },
     {
@@ -6995,7 +6995,7 @@ const GENERIC_POOL_EVEN_20261031: TacticalSkillEntry[] = [
         id: 'ts_1382', ownerName: '皇甫嵩', ownerGeneralId: 'jingzhou_gs_huangfusong', usageTag: '攻击', situationTag: '优势', layer: 'tactical', series: 'enhance', index: 1382,
         displayName: '借风纵火', sourceQuote: '184 长社火攻破黄巾、广宗夜袭。',
         baseEffect: 'ally_power_mult', condition: 'battle_field', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（皇甫嵩）',
     },
     {
@@ -7009,7 +7009,7 @@ const GENERIC_POOL_EVEN_20261031: TacticalSkillEntry[] = [
         id: 'ts_1384', ownerName: '亨利五世', ownerGeneralId: 'gen_henry_v', usageTag: '攻击', situationTag: '优势', layer: 'tactical', series: 'enhance', index: 1384,
         displayName: '木桩拒骑', sourceQuote: '1415 阿金库尔木桩长弓破法国重骑。',
         baseEffect: 'ally_power_mult', condition: 'battle_field', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（亨利五世）',
     },
     {
@@ -7030,7 +7030,7 @@ const GENERIC_POOL_EVEN_20261031: TacticalSkillEntry[] = [
         id: 'ts_1387', ownerName: '李克用', ownerGeneralId: 'shatuo_likeyong', usageTag: '攻击', situationTag: '优势', layer: 'tactical', series: 'enhance', index: 1387,
         displayName: '鸦骑突袭', sourceQuote: '率沙陀精骑疾驰破黄巢与梁军。',
         baseEffect: 'ally_power_mult', condition: 'battle_field', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（李克用）',
     },
     {
@@ -7072,7 +7072,7 @@ const GENERIC_POOL_EVEN_20261031: TacticalSkillEntry[] = [
         id: 'ts_1393', ownerName: '哈立德', ownerGeneralId: 'maidina_halide', usageTag: '攻击', situationTag: '优势', layer: 'tactical', series: 'enhance', index: 1393,
         displayName: '钳形合围', sourceQuote: '瓦拉贾与雅尔穆克双翼钳击合围。',
         baseEffect: 'ally_power_mult', condition: 'battle_field', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（哈立德）',
     },
     {
@@ -7107,7 +7107,7 @@ const GENERIC_POOL_EVEN_20261031: TacticalSkillEntry[] = [
         id: 'ts_1398', ownerName: '卫青', ownerGeneralId: 'shuofang_weiqing', usageTag: '攻击', situationTag: '优势', layer: 'tactical', series: 'enhance', index: 1398,
         displayName: '武刚车阵', sourceQuote: '前119 漠北武刚车环营拒敌后反冲。',
         baseEffect: 'ally_power_mult', condition: 'battle_field', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（卫青）',
     },
     {
@@ -7142,7 +7142,7 @@ const GENERIC_POOL_EVEN_20261031: TacticalSkillEntry[] = [
         id: 'ts_1403', ownerName: '宇文泰', ownerGeneralId: 'yuwen_yuwentai', usageTag: '双行', situationTag: '均势', layer: 'tactical', series: 'enhance', index: 1403,
         displayName: '苇丛设伏', sourceQuote: '537 沙苑之战芦苇伏兵破高欢。',
         baseEffect: 'ally_power_mult', condition: 'battle_field', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（宇文泰）',
     },
     {
@@ -7163,14 +7163,14 @@ const GENERIC_POOL_EVEN_20261031: TacticalSkillEntry[] = [
         id: 'ts_1406', ownerName: '李宝', ownerGeneralId: 'song_gen_611', usageTag: '攻击', situationTag: '优势', layer: 'tactical', series: 'enhance', index: 1406,
         displayName: '火箭焚舰', sourceQuote: '1161 唐岛海战借风火箭全歼金国水师。',
         baseEffect: 'ally_power_mult', condition: 'terrain_sea', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（李宝）',
     },
     {
         id: 'ts_1407', ownerName: '乐毅', ownerGeneralId: 'yan_leyi', usageTag: '攻击', situationTag: '优势', layer: 'tactical', series: 'enhance', index: 1407,
         displayName: '合纵破齐', sourceQuote: '前284 五国联军济西破齐连克七十余城。',
         baseEffect: 'ally_power_mult', condition: 'always', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（乐毅）',
     },
     {
@@ -7219,7 +7219,7 @@ const GENERIC_POOL_EVEN_20261031: TacticalSkillEntry[] = [
         id: 'ts_1414', ownerName: '拖雷', ownerGeneralId: 'borjigin_tuolei', usageTag: '攻击', situationTag: '优势', layer: 'tactical', series: 'enhance', index: 1414,
         displayName: '迂回破围', sourceQuote: '1232 三峰山雪夜伏击绕道破金军。',
         baseEffect: 'ally_power_mult', condition: 'battle_field', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（拖雷）',
     },
     {
@@ -7247,7 +7247,7 @@ const GENERIC_POOL_EVEN_20261031: TacticalSkillEntry[] = [
         id: 'ts_1418', ownerName: '耶律大石', ownerGeneralId: 'xiliao_yelvdashi', usageTag: '攻击', situationTag: '优势', layer: 'tactical', series: 'enhance', index: 1418,
         displayName: '三面伏击', sourceQuote: '1141 卡特万诱敌入谷三面合击。',
         baseEffect: 'ally_power_mult', condition: 'terrain_mountain', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（耶律大石）',
     },
     {
@@ -7275,7 +7275,7 @@ const GENERIC_POOL_EVEN_20261031: TacticalSkillEntry[] = [
         id: 'ts_1422', ownerName: '成吉思汗', ownerGeneralId: 'menggu_d_chengjisihan', usageTag: '攻击', situationTag: '优势', layer: 'tactical', series: 'enhance', index: 1422,
         displayName: '曼古歹阵', sourceQuote: '佯退诱敌后多翼包抄围歼。',
         baseEffect: 'ally_power_mult', condition: 'battle_field', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（成吉思汗）',
     },
     {
@@ -7303,21 +7303,21 @@ const GENERIC_POOL_EVEN_20261031: TacticalSkillEntry[] = [
         id: 'ts_1426', ownerName: '欧根亲王', ownerGeneralId: 'habusibao_eugene', usageTag: '攻击', situationTag: '优势', layer: 'tactical', series: 'enhance', index: 1426,
         displayName: '翼骑穿插', sourceQuote: '1697 森塔、1704 布伦海姆骑兵穿插突破。',
         baseEffect: 'ally_power_mult', condition: 'battle_field', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（欧根亲王）',
     },
     {
         id: 'ts_1427', ownerName: '源义经', ownerGeneralId: 'fujiwara_yuanyijing', usageTag: '攻击', situationTag: '优势', layer: 'tactical', series: 'enhance', index: 1427,
         displayName: '陡坡奇袭', sourceQuote: '1184 一之谷陡崖俯冲奇袭敌后。',
         baseEffect: 'ally_power_mult', condition: 'terrain_mountain', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（源义经）',
     },
     {
         id: 'ts_1428', ownerName: '霍去病', ownerGeneralId: 'suzhou_huoqubing', usageTag: '攻击', situationTag: '优势', layer: 'tactical', series: 'enhance', index: 1428,
         displayName: '千里奔袭', sourceQuote: '河西漠北轻骑长途奔袭闪电破敌。',
         baseEffect: 'ally_power_mult', condition: 'always', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（霍去病）',
     },
     {
@@ -7373,14 +7373,14 @@ const GENERIC_POOL_EVEN_20261031: TacticalSkillEntry[] = [
         id: 'ts_1436', ownerName: '奥勒良', ownerGeneralId: 'bfe3_79', usageTag: '攻击', situationTag: '优势', layer: 'tactical', series: 'enhance', index: 1436,
         displayName: '铁骑诱疲', sourceQuote: '272 因迈之战佯退诱疲重骑后反歼。',
         baseEffect: 'ally_power_mult', condition: 'battle_field', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（奥勒良）',
     },
     {
         id: 'ts_1437', ownerName: '查理曼', ownerGeneralId: 'gen_charlemagne', usageTag: '攻击', situationTag: '优势', layer: 'tactical', series: 'enhance', index: 1437,
         displayName: '分路钳进', sourceQuote: '萨克森伦巴第双路越险夹击。',
         baseEffect: 'ally_power_mult', condition: 'always', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（查理曼）',
     },
     {
@@ -7408,7 +7408,7 @@ const GENERIC_POOL_EVEN_20261031: TacticalSkillEntry[] = [
         id: 'ts_1441', ownerName: '小西庇阿', ownerGeneralId: 'luoma_gongheguo_gen_3', usageTag: '攻击', situationTag: '优势', layer: 'tactical', series: 'enhance', index: 1441,
         displayName: '绝壁围封', sourceQuote: '前146 封港破迦太基、前133 筑墙围努曼提亚。',
         baseEffect: 'ally_power_mult', condition: 'battle_siege_attacker', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（小西庇阿）',
     },
     {
@@ -7457,7 +7457,7 @@ const GENERIC_POOL_EVEN_20261031: TacticalSkillEntry[] = [
         id: 'ts_1448', ownerName: '张郃', ownerGeneralId: 'bfe_zhanghe', usageTag: '攻击', situationTag: '优势', layer: 'tactical', series: 'enhance', index: 1448,
         displayName: '绝道断汲', sourceQuote: '228 街亭之战据高绝汲水大破马谡。',
         baseEffect: 'ally_power_mult', condition: 'terrain_mountain', phase: 'opening_roll',
-        magnitude: 1.25, engineStatus: 'ready',
+        magnitude: 1.2, engineStatus: 'ready',
         note: '名将专属四字技 2026-12-22（张郃）',
     },
     {

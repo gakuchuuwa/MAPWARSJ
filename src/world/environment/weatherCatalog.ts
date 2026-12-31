@@ -36,7 +36,7 @@ export interface WeatherSpec {
     waveBoost: number;
 }
 
-// 🔴 [2026-11-04 主人令「一次按一分钟，然后停5分钟」] 每团天气持续 52~68 秒（原 24~48 秒）；
+// 🔴 [2026-11-04 主人令「一次按一分钟」] 每团天气持续 52~68 秒（原 24~48 秒）；
 //    漂移速度同比约减半（×0.55），一分钟内气团仍大体罩着原地，不会下到一半就飘走。停多久见 WeatherLayer 的 WEATHER_GAP_MS。
 export const WEATHER_SPECS: Readonly<Record<WeatherKind, WeatherSpec>> = {
     SEA_STORM: {
@@ -120,6 +120,27 @@ export const WEATHER_SPECS: Readonly<Record<WeatherKind, WeatherSpec>> = {
         waveBoost: 0.0,
     },
 };
+
+/**
+ * 🔴 [2026-12-31 主人「天气变化，要真实」] 当地这个季节天气来得多勤：晴期乘几倍（1＝约 5 分钟）。
+ * 按柯本气候分：雨林常年有雨，季风区夏天勤冬天稀，地中海夏干冬雨，沙漠难得一遇、春天风沙稍多。
+ */
+export function weatherGapScaleAt(lat: number, lng: number, calendarSeason: CalendarSeason4): number {
+    const k = koppenClassIdAt(lat, lng) ?? 14, season = localSeasonAtLat(calendarSeason, lat);
+    const by = (spring: number, summer: number, autumn: number, winter: number): number => [spring, summer, autumn, winter][season];
+    if (k === 1) return 0.5;                                              // 热带雨林
+    if (k === 2 || k === 3) return by(1.5, 0.5, 0.7, 2.2);                // 热带季风、稀树草原
+    if (k === 4) return by(1.8, 2.5, 2.5, 2.2);                           // 热荒漠
+    if (k === 5) return by(1.4, 2, 2, 1.8);                               // 冷荒漠
+    if ((k >= 8 && k <= 10) || (k >= 17 && k <= 20)) return by(0.9, 2.5, 0.9, 0.6);   // 夏干冬雨
+    if ((k >= 11 && k <= 13) || (k >= 21 && k <= 24)) return by(1.2, 0.5, 1, 1.8);    // 夏雨冬干
+    if (k === 6 || k === 7) {
+        const zone = envZoneAt(lat, lng);                                 // 华北、黄土高原算在半干旱里，雨照样集中在夏天
+        return zone === 'NCP' || zone === 'LOE' ? by(1.2, 0.6, 1, 1.8) : by(1.1, 1, 1.5, 1.5);
+    }
+    if (k === 14) return by(0.8, 0.6, 1, 1);                              // 亚热带湿润
+    return 0.75;                                                          // 西欧海洋性、北方湿润、高寒：四季都不缺雨雪
+}
 
 export interface WeatherCandidate {
     kind: WeatherKind;

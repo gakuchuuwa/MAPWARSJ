@@ -198,7 +198,7 @@ const gateDist = (L: any, m: any) => Math.sqrt(Math.min(...L.wallGates.filter((b
     const gates = L.wallGates.filter((b: Wall) => b.key === 'STONE_GATE');
     assert.equal(new Set(gates.map((b: any) => b.section)).size, 32);
     for (const b of L.wallGates) {
-        if (b.sprite.asset.endsWith('_POST')) { assert.equal(b.section, undefined); continue; }
+        assert.ok(b.section, '城角、城墙要归进墙段');   // 2026-12-31 主人令：城角和城门城墙绑一起
         const candidates = gates.filter((g: any) => g.f === b.f && g.ring === b.ring && Math.abs(g.x - b.x) === 2 * Math.abs(g.y - b.y));
         const dist = (g: any) => Math.hypot(g.x - b.x, g.y - b.y);
         assert.equal(dist(b.section.gate), Math.min(...candidates.map(dist)), '城墙没有归最近的门');
@@ -240,7 +240,7 @@ const gateDist = (L: any, m: any) => Math.sqrt(Math.min(...L.wallGates.filter((b
     assert.deepEqual(sounds, ['wall_collapse']);
     for (const b of L.wallGates) {
         const down = b.section === g.section;
-        assert.equal(L.wallStanding(b), !down, '误伤了邻门、城垛或另一圈墙');
+        assert.equal(L.wallStanding(b), !down, '误伤了邻门或另一圈墙，或本段城角没一起倒');
         if (down) {
             assert.equal(b.hp, 0);
             for (const sp of [b.sprite, ...b.extraSprites ?? []]) assert.ok(sp.obstructionDisabled && !sp.obstruction);
@@ -401,13 +401,13 @@ for (const f of [0, 1] as const) for (const key of ['militia', 'archer']) {
     const gates = walls.filter((b) => b.key === 'STONE_GATE'), g = gates[0], gone = (b: any) => { b.sprite.obstructionDisabled = true; };
     // 正砸门墙：这一边来了敌兵算打得到，墙后的不算
     const nx = Math.sign(g.x - c.x), ny = Math.sign(g.y - c.y), by = (b: any, d: number) => ({ x: b.x + nx * d * 0.447, y: b.y + ny * d * 0.894, f: 0 });
-    const post = walls.filter((w: any) => !w.section && w.sprite.asset.endsWith('_POST')).sort((p, q) => Math.hypot(p.x - g.x, p.y - g.y) - Math.hypot(q.x - g.x, q.y - g.y))[0];
+    const post = walls.filter((w: any) => w.sprite.asset.endsWith('_POST')).sort((p, q) => Math.hypot(p.x - g.x, p.y - g.y) - Math.hypot(q.x - g.x, q.y - g.y))[0];
     for (const b of [g, walls.find((w: any) => w.section?.gate === g && w !== g)!, post]) {
         assert.equal(L.beyondWall(b, by(b, 60), by(b, 200)), false, '墙这边的敌兵被当成在墙后');
         assert.equal(L.beyondWall(b, by(b, 60), by(b, -200)), true, '墙后的敌兵被当成在这边');
     }
     // 城角外侧的敌兵绕个角就到，不算墙后
-    const end = walls.filter((w: any) => w.section?.gate === g).sort((p, q) => Math.hypot(q.x - g.x, q.y - g.y) - Math.hypot(p.x - g.x, p.y - g.y))[0], ux = (end.x - g.x) / Math.hypot(end.x - g.x, end.y - g.y), uy = (end.y - g.y) / Math.hypot(end.x - g.x, end.y - g.y), far = { x: end.x + ux * 900, y: end.y + uy * 900 };
+    const end = walls.filter((w: any) => w.section?.gate === g && !w.sprite.asset.endsWith('_POST')).sort((p, q) => Math.hypot(q.x - g.x, q.y - g.y) - Math.hypot(p.x - g.x, p.y - g.y))[0], ux = (end.x - g.x) / Math.hypot(end.x - g.x, end.y - g.y), uy = (end.y - g.y) / Math.hypot(end.x - g.x, end.y - g.y), far = { x: end.x + ux * 900, y: end.y + uy * 900 };
     assert.equal(L.beyondWall(end, by(end, 60), by(far, -60)), false, '城角外的敌兵被当成在墙后');
     // 别的门破了，正砸这座门的兵：跳过门后更近的敌兵，去打墙这边的；这边没人就接着砸
     {
@@ -660,7 +660,7 @@ for (const key of Object.keys(MIN_RANGE_TYPES).filter((k) => RANGE[k])) {
     const shown: string[] = [];   // 每批出阵交给镜头的是哪队
     Object.assign(L, {
         camera: { arrive: (u: any[]) => shown.push(`${u[0].leads}${u.length}`) }, viewerAid: { squads: [[], []], lines: [] }, tournament: { pools: [], waveOut: [1, 1], heirs: [[], []], standing: [new Set(), new Set()], fallen: [[], []], sentries: [0, 0], reserves: [[wave('乙'), wave('丙'), wave('丁')], []] },
-        troopsPerSprite: 10, sideCap: 1000, trigger: 500, battleSec: 0, deployT: 0, marching: false, waveMarch: [false, false], adv: [0, 0], manSeq: 1, initPool: [5000, 5000],
+        troopsPerSprite: 10, sideCap: 1000, trigger: 500, battleSec: 0, deployT: 0, closeOrders: [], marching: false, waveMarch: [false, false], adv: [0, 0], manSeq: 1, initPool: [5000, 5000],
         advanceVec: [{ x: 1, y: 0 }, { x: -1, y: 0 }], sideVec: [{ x: 0, y: 1 }, { x: 0, y: 1 }], enemyCen: [null, { x: CX + 2000, y: CY }], filesOfSide: () => 10, spawns: Array.from({ length: 10 }, (_, i) => ({ ...port('甲', i === 9), lane: i, pool: 0 })),
         viewerTroopSource: null, marchNearSince: [-1, -1, -1], playBattleSound() {}, sideGeneralId: ['甲', '戊'], skillGauge: [60, 0], sideIsFamous: [false, false], sideEliteTier: [null, null], skillRateMult: [1, 1], skillRatePerSec: [1, 1], plannedSkill: [null, null], queuedSkill: [null, null],
     });

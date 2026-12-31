@@ -153,7 +153,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         slots: [
             { type: 'ninja', count: 3 },
             { type: 'samurai_elite', count: 4 },
-            { type: 'rattan_archer', count: 2 },
+            { type: 'rattan_archer_elite', count: 2 },
         ],
     },
     {
@@ -166,7 +166,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         castleId: 'MONG_CASTLE_AGE3', castleName: '蒙古 哈拉和林木石大斡耳朵',
         formationMode: 'fish_scale',
         shipId: 'DEMO_RAFT',
-        commanderUnit: 'hero_cumanchief',
+        commanderUnit: 'hero_genghiskhan',
         slots: [
             { type: 'steppe_lancer', count: 3 },
             { type: 'elite_keshik', count: 4 },
@@ -332,7 +332,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         slots: [
             { type: 'liao_dao', count: 4 },
             { type: 'hei_kuang_heavy', count: 2 },
-            { type: 'elite_chukonu', count: 3 },
+            { type: 'elite_fire_archer', count: 3 },
         ],
     },
     // ── 中原 · 城堡时代 · 城堡时代中华军团　（三级升二级）────────────────
@@ -345,7 +345,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         castleId: 'CHIN_CASTLE_AGE3', castleName: '中原 北方华北汉唐城楼',
         formationMode: 'balance_yoke',
         shipId: 'LOU_CHUAN',
-        commanderUnit: 'hero_lubu',
+        commanderUnit: 'hero_guanyu',
         slots: [
             { type: 'elite_fire_lancer', count: 4 },
             { type: 'hei_kuang', count: 2 },
@@ -362,7 +362,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         castleId: 'CHIN_CASTLE_AGE3', castleName: '中原 北方华北汉唐城楼',
         formationMode: 'echelon',
         shipId: 'DRAGON_SHIP',
-        commanderUnit: 'hero_lubu',
+        commanderUnit: 'hero_guanyu',
         slots: [
             { type: 'elite_fire_lancer', count: 4 },
             { type: 'elite_fire_archer', count: 3 },
@@ -383,7 +383,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         castleId: 'WEI_CASTLE_AGE3', castleName: '河朔 邺城重檐铜雀楼',
         formationMode: 'echelon',
         shipId: 'LOU_CHUAN',
-        commanderUnit: 'hero_sunce',
+        commanderUnit: 'hero_lubu',
         // 🔴 [2026-10-16 主人令「13 支军团的主力4档，请都套用城堡精锐」] 主力4档＝河朔（魏）城堡兵【虎豹骑·魏虎骑兵精锐】。
         slots: [
             { type: 'white_feather_guard', count: 4 },
@@ -401,7 +401,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         castleId: 'WEI_CASTLE_AGE3', castleName: '河朔 邺城重檐铜雀楼',
         formationMode: 'echelon',
         shipId: 'FIRE_GALLEY',
-        commanderUnit: 'hero_dongzhuo',
+        commanderUnit: 'hero_lubu',
         slots: [
             { type: 'liao_dao', count: 4 },
             { type: 'hei_kuang_heavy', count: 3 },
@@ -617,7 +617,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         castleId: 'KHIT_CASTLE_AGE3', castleName: '河西 辽阳八角木石塔楼',
         formationMode: 'balance_yoke',
         shipId: 'DEMO_RAFT',
-        commanderUnit: 'hero_dongzhuo',
+        commanderUnit: 'hero_wangtong',
         slots: [
             { type: 'elite_liao_dao', count: 4 },
             { type: 'hei_kuang_heavy', count: 2 },
@@ -632,12 +632,12 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         name: '城堡时代大夏军团', civ: '河西', age: 'castle', deStyle: 'ASIA', region: 'HEXI' as RegionType,
         buildingStyle: 'HEXI',
         castleId: 'KHIT_CASTLE_AGE3', castleName: '河西 辽阳八角木石塔楼',
-        formationMode: 'triangle',
+        formationMode: 'crescent',
         shipId: 'DEMO_RAFT',
-        commanderUnit: 'hero_dongzhuo',
+        commanderUnit: 'hero_subotai',
         slots: [
-            { type: 'steppe_lancer', count: 2 },
             { type: 'elite_keshik', count: 3 },
+            { type: 'khan', count: 2 },
             { type: 'chukonu', count: 4 },
         ],
     },
@@ -690,7 +690,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         castleId: 'JURC_CASTLE_AGE3', castleName: '东北 会宁府上京双檐角楼',
         formationMode: 'balance_yoke',
         shipId: 'GALLEY',
-        commanderUnit: 'hero_subotai',
+        commanderUnit: 'hero_girgenkhan',
         slots: [
             { type: 'liao_dao', count: 4 },
             { type: 'hei_kuang_heavy', count: 2 },
@@ -724,7 +724,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         castleId: 'JURC_CASTLE_AGE3', castleName: '东北 会宁府上京双檐角楼',
         formationMode: 'fish_scale',
         shipId: 'GALLEON',
-        commanderUnit: 'hero_tokhtamyshkhan',
+        commanderUnit: 'hero_kotyankhan',
         slots: [
             { type: 'iron_pagoda', count: 3 },
             { type: 'elite_fire_archer', count: 4 },
@@ -746,7 +746,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         castleId: 'MONG_CASTLE_AGE3', castleName: '蒙古 哈拉和林木石大斡耳朵',
         formationMode: 'balance_yoke',
         shipId: 'DEMO_RAFT',
-        commanderUnit: 'hero_subotai',   // 🔴 [2026-10-19 主人令「古典军团的必须套用古典时代的英雄和精英兵」] 原 hero_kushluk（主将队须为古典时代的英雄或精英兵）
+        commanderUnit: 'hero_attila',   // 🔴 [2026-10-19 主人令「古典军团的必须套用古典时代的英雄和精英兵」] 原 hero_kushluk（主将队须为古典时代的英雄或精英兵）
         slots: [
             { type: 'tarkan', count: 4 },
             { type: 'antiquity_cavalry_archer', count: 2 },
@@ -763,10 +763,10 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         castleId: 'MONG_CASTLE_AGE3', castleName: '蒙古 哈拉和林木石大斡耳朵',
         formationMode: 'fish_scale',
         shipId: 'DEMO_RAFT',
-        commanderUnit: 'hero_ibrahimlodi',
+        commanderUnit: 'hero_shaybanikhan',
         slots: [
             { type: 'scythian_axe_cavalry', count: 3 },
-            { type: 'steppe_lancer', count: 4 },
+            { type: 'elite_steppe_lancer', count: 4 },
             { type: 'khan', count: 2 },
         ],
     },
@@ -918,7 +918,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         shipId: 'MONOREME',
         commanderUnit: 'hero_sieurbertrand',   // 🔴 [2026-10-19 主人令「古典军团的必须套用古典时代的英雄和精英兵」] 原 hero_johnthefearless（主将队须为古典时代的英雄或精英兵）
         slots: [
-            { type: 'maceman', count: 4 },
+            { type: 'manatarms', count: 4 },
             { type: 'raider', count: 2 },
             { type: 'antiquity_skirmisher', count: 3 },
         ],
@@ -1346,7 +1346,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         commanderUnit: 'hero_alaric',   // 🔴 [2026-10-19 主人令「古典军团的必须套用古典时代的英雄和精英兵」] 原 hero_ataulf（主将队须为古典时代的英雄或精英兵）
         slots: [
             { type: 'rhomphaia_warrior', count: 4 },
-            { type: 'shock_cavalry', count: 2 },
+            { type: 'lancer', count: 2 },
             { type: 'bowman', count: 3 },
         ],
     },
@@ -1953,13 +1953,13 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         name: '古典时代安特军团', civ: '斯拉夫', age: 'antiquity', deStyle: 'SLAV', region: 'SLAVIC' as RegionType,
         buildingStyle: 'SLAVIC',
         castleId: 'SLAV_CASTLE_AGE3', castleName: '东欧/斯拉夫 莫斯科白石克里姆林',
-        formationMode: 'fish_scale',
+        formationMode: 'crescent',
         shipId: 'MONOREME',
         commanderUnit: 'hero_haraldhardrada',
         slots: [
-            { type: 'manatarms', count: 3 },
-            { type: 'spearman', count: 4 },
-            { type: 'elite_skirmisher', count: 2 },
+            { type: 'norse_warrior', count: 3 },
+            { type: 'scythian_scout', count: 2 },
+            { type: 'elite_skirmisher', count: 4 },
         ],
     },
     // ── 罗斯 · 封建时代 · 封建时代基辅罗斯军团　（本次新建）────────────────
@@ -4172,7 +4172,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         castleId: 'TIBET_CASTLE_AGE3', castleName: '吐蕃 藏式金顶宗堡',
         formationMode: 'fish_scale',
         shipId: 'DEMO_RAFT',
-        commanderUnit: 'hero_genghiskhan',
+        commanderUnit: 'hero_yuanshao',
         slots: [
             { type: 'keshik', count: 3 },
             { type: 'recurve_bowman', count: 4 },
@@ -4299,7 +4299,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         castleId: 'MONG_CASTLE_AGE3', castleName: '漠南 塞外王帐石堡',
         formationMode: 'balance_yoke',
         shipId: 'DEMO_RAFT',
-        commanderUnit: 'hero_cumanchief',
+        commanderUnit: 'hero_wanyan',
         slots: [
             { type: 'hei_kuang_heavy', count: 4 },
             { type: 'antiquity_heavy_cavalry_archer', count: 2 },
@@ -4333,7 +4333,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         castleId: 'MONG_CASTLE_AGE3', castleName: '漠南 塞外王帐石堡',
         formationMode: 'fish_scale',
         shipId: 'DEMO_RAFT',
-        commanderUnit: 'hero_kushluk',
+        commanderUnit: 'hero_tamerlane',
         slots: [
             { type: 'elite_steppe_lancer', count: 3 },
             { type: 'iron_pagoda', count: 4 },
@@ -4387,9 +4387,9 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         shipId: 'INCENDIARY_RAFT',
         commanderUnit: 'hero_liubiao',
         slots: [
-            { type: 'jian_swordman_unshielded', count: 4 },
-            { type: 'tiger_rider', count: 2 },
-            { type: 'fire_archer', count: 3 },
+            { type: 'jian_swordsman', count: 4 },
+            { type: 'jian_swordman_unshielded', count: 2 },
+            { type: 'chukonu', count: 3 },
         ],
     },
     {
@@ -4402,7 +4402,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         slots: [
             { type: 'jian_swordman_unshielded', count: 4 },
             { type: 'hei_kuang', count: 2 },
-            { type: 'fire_archer', count: 3 },
+            { type: 'chukonu', count: 3 },
         ],
     },
     {
@@ -4413,9 +4413,9 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         shipId: 'JUNK',
         commanderUnit: 'hero_sunjian',
         slots: [
-            { type: 'elite_fire_lancer', count: 4 },
+            { type: 'jian_swordman_unshielded', count: 4 },
             { type: 'iron_pagoda', count: 2 },
-            { type: 'elite_fire_archer', count: 3 },
+            { type: 'elite_chukonu', count: 3 },
         ],
     },
     {
@@ -4427,8 +4427,8 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         commanderUnit: 'hero_sunce',
         slots: [
             { type: 'fire_lancer', count: 4 },
-            { type: 'elite_chukonu', count: 3 },
-            { type: 'elite_fire_archer', count: 2 },
+            { type: 'hand_cannoneer', count: 3 },
+            { type: 'fire_archer', count: 2 },
         ],
     },
     // ── 埃及、巴比伦（2026-12-27 主人令建两个文化）：只有古典一档，伊斯兰以后归 ORIE ──

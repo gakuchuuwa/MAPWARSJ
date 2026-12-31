@@ -173,14 +173,14 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -23
         },
         "/assets/CENTRAL/tang_lishimin.webp": {
-            "scale": 1.04,
+            "scale": 1.12,
             "offsetX": 0,
-            "offsetY": -11
+            "offsetY": 0
         },
         "/assets/CENTRAL/yangshao_zhoubo.webp": {
-            "scale": 1.18,
-            "offsetX": 13,
-            "offsetY": -13
+            "scale": 1.22,
+            "offsetX": 19,
+            "offsetY": -11
         },
         "/assets/CENTRAL/yin_dixin.webp": {
             "scale": 0.97,
@@ -196,11 +196,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.38,
             "offsetX": 1,
             "offsetY": 23
-        },
-        "/assets/CENTRAL/song_zhaokuangyin.webp": {
-            "scale": 0.89,
-            "offsetX": 0,
-            "offsetY": -11
         },
         "/assets/CENTRAL/heyuan_d_heichichangzhi.webp": {
             "scale": 1.06,
@@ -343,9 +338,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -51
         },
         "/assets/JIANGNAN/zhong_xiexuan.webp": {
-            "scale": 1.02,
-            "offsetX": 14,
-            "offsetY": 16
+            "scale": 1.3,
+            "offsetX": 1,
+            "offsetY": -15
         },
         "/assets/WEI/huang_d_sunshuao.webp": {
             "scale": 0.98,
@@ -396,11 +391,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -11
-        },
-        "/assets/MONGOL/borjigin_tuolei.webp": {
-            "scale": 1.15,
-            "offsetX": 11,
-            "offsetY": -14
         },
         "/assets/XIANBEI/liao_d_yelvabaoji.webp": {
             "scale": 1.03,
@@ -453,7 +443,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 15
         },
         "/assets/NORTHEAST/dajin_wanyanaguda.webp": {
-            "scale": 0.95,
+            "scale": 0.93,
             "offsetX": 0,
             "offsetY": 0
         },
@@ -527,11 +517,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -22
         },
-        "/assets/WEI/pingnan_muying.webp": {
-            "scale": 0.91,
-            "offsetX": 9,
-            "offsetY": -6
-        },
         "/assets/BASHU/qingyi_fanchangsheng.webp": {
             "scale": 1.01,
             "offsetX": 0,
@@ -558,7 +543,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -16
         },
         "/assets/BASHU/huizhou_zhugeliang.webp": {
-            "scale": 0.97,
+            "scale": 1.01,
             "offsetX": -2,
             "offsetY": 18
         },
@@ -646,11 +631,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1,
             "offsetX": 12,
             "offsetY": -6
-        },
-        "/assets/CENTRAL/yingzhou_d_liuqi.webp": {
-            "scale": 1.08,
-            "offsetX": -2,
-            "offsetY": -35
         },
         "/assets/WEI/lu_zhangliao.webp": {
             "scale": 0.99,
@@ -753,9 +733,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -15
         },
         "/assets/JIANGNAN/yuzhou_zuti.webp": {
-            "scale": 0.84,
-            "offsetX": 1,
-            "offsetY": 4
+            "scale": 1.26,
+            "offsetX": 21,
+            "offsetY": -21
         },
         "/assets/BASHU/yang_bozhou_yangyinglong.webp": {
             "scale": 0.94,
@@ -859,11 +839,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
         },
         "/assets/CENTRAL/__闲置__CENTRAL_41.webp": {
             "scale": 0.78,
-            "offsetX": 0,
-            "offsetY": -3
-        },
-        "/assets/CENTRAL/zhe_d_zheyuqing.webp": {
-            "scale": 1.02,
             "offsetX": 0,
             "offsetY": -3
         },
@@ -971,11 +946,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 0.86,
             "offsetX": 0,
             "offsetY": 0
-        },
-        "/assets/CENTRAL/xingxingxia_guoxiaoke.webp": {
-            "scale": 0.94,
-            "offsetX": 0,
-            "offsetY": -12
         },
         "/assets/XIANBEI/da_yuan_kuokuotiemuer.webp": {
             "scale": 1.17,
@@ -1283,7 +1253,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -16
         },
         "/assets/CENTRAL/suzhou_huoqubing.webp": {
-            "scale": 1,
+            "scale": 1.04,
             "offsetX": 1,
             "offsetY": -11
         },
@@ -1588,9 +1558,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -25
         },
         "/assets/XIANBEI/yuan_d_hubilie.webp": {
-            "scale": 1.13,
-            "offsetX": 4,
-            "offsetY": -14
+            "scale": 1.23,
+            "offsetX": -1,
+            "offsetY": -23
         },
         "/assets/MONGOL/zhadalan_zhamuhe.webp": {
             "scale": 0.92,
@@ -1869,7 +1839,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
         },
         "/assets/CENTRAL/zhuoshi_gaopian.webp": {
             "scale": 1.04,
-            "offsetX": 0,
+            "offsetX": -24,
             "offsetY": 4
         },
         "/assets/JIANGNAN/liu_yingbu.webp": {
@@ -2003,9 +1973,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 21
         },
         "/assets/CENTRAL/lulin_liuxiu.webp": {
-            "scale": 1.07,
+            "scale": 1.29,
             "offsetX": 10,
-            "offsetY": 0
+            "offsetY": -19
         },
         "/assets/CENTRAL/shaozhou_zhangzhensun.webp": {
             "scale": 1.07,
@@ -2103,9 +2073,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 9
         },
         "/assets/CENTRAL/bing_liji.webp": {
-            "scale": 0.88,
-            "offsetX": 1,
-            "offsetY": -40
+            "scale": 1.14,
+            "offsetX": 7,
+            "offsetY": -6
         },
         "/assets/VIETNAMESE/dayue_chenguojun.webp": {
             "scale": 1.02,
@@ -2113,9 +2083,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 3
         },
         "/assets/CENTRAL/loufan_xuerengui.webp": {
-            "scale": 1.04,
-            "offsetX": 0,
-            "offsetY": 11
+            "scale": 1.4,
+            "offsetX": 42,
+            "offsetY": -71
         },
         "/assets/CENTRAL/cangzhou_liurengong.webp": {
             "scale": 1,
@@ -2238,7 +2208,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 0
         },
         "/assets/WEI/wudu_dengai.webp": {
-            "scale": 1,
+            "scale": 1.04,
             "offsetX": 0,
             "offsetY": -8
         },
@@ -2263,9 +2233,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -30
         },
         "/assets/CENTRAL/song2_houjunji.webp": {
-            "scale": 1.02,
-            "offsetX": 0,
-            "offsetY": 4
+            "scale": 1.06,
+            "offsetX": 24,
+            "offsetY": -11
         },
         "/assets/CENTRAL/jiashi_wangxuance.webp": {
             "scale": 1.02,
@@ -2275,7 +2245,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
         "/assets/WEI/tuoba_tuobagui.webp": {
             "scale": 1.07,
             "offsetX": 0,
-            "offsetY": -7
+            "offsetY": -8
         },
         "/assets/XIANBEI/yunzhong_tuobaliwei.webp": {
             "scale": 1.13,
@@ -2298,9 +2268,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -21
         },
         "/assets/WEI/yao_liuyuan.webp": {
-            "scale": 1.09,
+            "scale": 1.23,
             "offsetX": 0,
-            "offsetY": -7
+            "offsetY": -36
         },
         "/assets/CENTRAL/zangke_xielongyu.webp": {
             "scale": 1.26,
@@ -2323,7 +2293,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 0
         },
         "/assets/NORTHEAST/yizhou_wanyanloushi.webp": {
-            "scale": 0.92,
+            "scale": 0.9,
             "offsetX": 0,
             "offsetY": 10
         },
@@ -2338,8 +2308,8 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -5
         },
         "/assets/NORTHEAST/mohe_wanyanzonghan.webp": {
-            "scale": 0.89,
-            "offsetX": 0,
+            "scale": 0.87,
+            "offsetX": -3,
             "offsetY": 11
         },
         "/assets/JIANGNAN/shixing_houandou.webp": {
@@ -2358,9 +2328,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 0
         },
         "/assets/CENTRAL/shuofang_weiqing.webp": {
-            "scale": 1.17,
+            "scale": 1.23,
             "offsetX": 0,
-            "offsetY": 6
+            "offsetY": 8
         },
         "/assets/CENTRAL_ASIA/kawusi_haidaer.webp": {
             "scale": 0.92,
@@ -2394,13 +2364,13 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
         },
         "/assets/CENTRAL/pulei_dougu.webp": {
             "scale": 0.94,
-            "offsetX": 0,
+            "offsetX": 10,
             "offsetY": -23
         },
         "/assets/XIANBEI/merkit_boyan.webp": {
-            "scale": 1.05,
+            "scale": 1.27,
             "offsetX": 0,
-            "offsetY": 17
+            "offsetY": -13
         },
         "/assets/CENTRAL/zhongshan_yangaoqing.webp": {
             "scale": 1.12,
@@ -2413,7 +2383,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -5
         },
         "/assets/MONGOL/kelie_zhaheganbu.webp": {
-            "scale": 0.91,
+            "scale": 0.93,
             "offsetX": 0,
             "offsetY": -1
         },
@@ -2509,8 +2479,8 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
         },
         "/assets/CENTRAL/weihaiwei_sudingfang.webp": {
             "scale": 1.04,
-            "offsetX": 0,
-            "offsetY": 4
+            "offsetX": 4,
+            "offsetY": -4
         },
         "/assets/HUGUANG/guizhou_lidingguo.webp": {
             "scale": 0.81,
@@ -2531,11 +2501,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": -19
-        },
-        "/assets/WEI/chizhou_changyuchun.webp": {
-            "scale": 1.13,
-            "offsetX": 0,
-            "offsetY": -45
         },
         "/assets/JIANGNAN/fangla_fangla.webp": {
             "scale": 1.26,
@@ -2794,7 +2759,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
         },
         "/assets/CENTRAL/gaoliang_geshuhan.webp": {
             "scale": 1.13,
-            "offsetX": 0,
+            "offsetX": -27,
             "offsetY": 20
         },
         "/assets/NORTHEAST/__闲置__NORTHEAST_26.webp": {
@@ -2803,13 +2768,13 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 27
         },
         "/assets/CENTRAL/yuan_cj_d_lishuo.webp": {
-            "scale": 1.12,
-            "offsetX": 0,
-            "offsetY": 6
+            "scale": 1.26,
+            "offsetX": 4,
+            "offsetY": -3
         },
         "/assets/WEI/dayu_wangshouren.webp": {
-            "scale": 1.05,
-            "offsetX": 22,
+            "scale": 1.13,
+            "offsetX": 29,
             "offsetY": -8
         },
         "/assets/manqing/__闲置__NORTHEAST_30.webp": {
@@ -2854,11 +2819,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
         },
         "/assets/HUGUANG/nanyue_zhaotuo.webp": {
             "scale": 0.96,
-            "offsetX": 0,
-            "offsetY": -42
-        },
-        "/assets/HUGUANG/yong_lujili.webp": {
-            "scale": 1.2,
             "offsetX": 0,
             "offsetY": -42
         },
@@ -3813,8 +3773,8 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 5
         },
         "/assets/CENTRAL/jiluo_d_douxian.webp": {
-            "scale": 0.92,
-            "offsetX": 0,
+            "scale": 0.94,
+            "offsetX": -8,
             "offsetY": -26
         },
         "/assets/MONGOL/kereyid_wanghan.webp": {
@@ -3848,9 +3808,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -13
         },
         "/assets/XIANBEI/wuhuan_tadun.webp": {
-            "scale": 1.04,
+            "scale": 0.98,
             "offsetX": 0,
-            "offsetY": 4
+            "offsetY": 35
         },
         "/assets/HEXI/loulan_suojie.webp": {
             "scale": 1,
@@ -5217,11 +5177,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -37
         },
-        "/assets/MONGOL/menggu_d_chengjisihan.webp": {
-            "scale": 1.15,
-            "offsetX": 0,
-            "offsetY": -29
-        },
         "/assets/WESTERN/kepantuo_dulimi.webp": {
             "scale": 0.89,
             "offsetX": 0,
@@ -5293,7 +5248,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -3
         },
         "/assets/CENTRAL/dingxiang_d_lijing.webp": {
-            "scale": 1.03,
+            "scale": 1.09,
             "offsetX": 0,
             "offsetY": -3
         },
@@ -5677,11 +5632,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 2,
             "offsetY": -29
         },
-        "/assets/NORTHEAST/xibo_d_tubote.webp": {
-            "scale": 1.14,
-            "offsetX": 0,
-            "offsetY": 5
-        },
         "/assets/DIANQIAN/__闲置__DIANQIAN_35.webp": {
             "scale": 0.9,
             "offsetX": 0,
@@ -5997,7 +5947,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 9
         },
-        "/assets/ROMA/disidelusi_disidelusi.webp": {
+        "/assets/ROMA/__闲置__ROMA_09.webp": {
             "scale": 1.15,
             "offsetX": 0,
             "offsetY": 21
@@ -6210,11 +6160,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
         "/assets/zhaosong/__闲置__zhaosong_28.webp": {
             "scale": 0.81,
             "offsetX": 0,
-            "offsetY": -19
-        },
-        "/assets/CENTRAL/changshan_yangyanzhao.webp": {
-            "scale": 1.06,
-            "offsetX": 12,
             "offsetY": -19
         },
         "/assets/TIBET/tsangpa_pengcuonanjie.webp": {
@@ -7743,9 +7688,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -10
         },
         "/assets/CENTRAL/you_gengyan.webp": {
-            "scale": 1.36,
-            "offsetX": 0,
-            "offsetY": -4
+            "scale": 1.18,
+            "offsetX": 55,
+            "offsetY": -19
         },
         "/assets/XIANBEI/liao_d_tianzuodi.webp": {
             "scale": 0.9,
@@ -7806,11 +7751,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.03,
             "offsetX": 8,
             "offsetY": 19
-        },
-        "/assets/WEI/gaoqi_d_xiaogui.webp": {
-            "scale": 1.26,
-            "offsetX": 24,
-            "offsetY": 8
         },
         "/assets/ORIE/guyashu_tigelate.webp": {
             "scale": 1.18,
@@ -7888,7 +7828,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 13
         },
         "/assets/MONGOL/gen_chogtu_khan.webp": {
-            "scale": 1,
+            "scale": 1.04,
             "offsetX": 0,
             "offsetY": 6
         },
@@ -8388,9 +8328,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 11
         },
         "/assets/XIANBEI/yuan_d_daulashah.webp": {
-            "scale": 1.18,
+            "scale": 1.24,
             "offsetX": 0,
-            "offsetY": 0
+            "offsetY": -1
         },
         "/assets/MUGHAL/gen_hemu.webp": {
             "scale": 1,
@@ -8821,11 +8761,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 14
-        },
-        "/assets/CENTRAL/__多余__CENTRAL_02.webp": {
-            "scale": 1.07,
-            "offsetX": 0,
-            "offsetY": -24
         },
         "/assets/CENTRAL/zhangchu_chensheng.webp": {
             "scale": 0.97,
@@ -9827,11 +9762,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/JIANGNAN/liusong_tanshao.webp": {
-            "scale": 1.31,
-            "offsetX": 33,
-            "offsetY": -8
-        },
         "/assets/WEI/tuoba_weijingxin.webp": {
             "scale": 1.23,
             "offsetX": 0,
@@ -10168,7 +10098,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 4
         },
         "/assets/CENTRAL/tang_tianjun.webp": {
-            "scale": 1.02,
+            "scale": 1.06,
             "offsetX": 16,
             "offsetY": -19
         },
@@ -10557,7 +10487,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/TIBET/tubo_shouling_2.webp": {
+        "/assets/TIBET/__闲置__TIBET_15.webp": {
             "scale": 1.01,
             "offsetX": 5,
             "offsetY": -5
@@ -10638,9 +10568,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -7
         },
         "/assets/WEI/zhao_yi_gen_524.webp": {
-            "scale": 1.2,
+            "scale": 1.14,
             "offsetX": 6,
-            "offsetY": -14
+            "offsetY": -12
         },
         "/assets/TIBET/tubo_gen_493.webp": {
             "scale": 1.15,
@@ -10673,9 +10603,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 0
         },
         "/assets/WEI/hou_jin_gen_549.webp": {
-            "scale": 1.28,
-            "offsetX": 2,
-            "offsetY": 0
+            "scale": 1.02,
+            "offsetX": 12,
+            "offsetY": -17
         },
         "/assets/JIANGNAN/dongjin_gen_328.webp": {
             "scale": 1.16,
@@ -10692,7 +10622,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 14
         },
-        "/assets/MONGOL/xiongnu_shouling.webp": {
+        "/assets/MONGOL/__闲置__MONGOL_52.webp": {
             "scale": 1.14,
             "offsetX": 5,
             "offsetY": -7
@@ -10717,7 +10647,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -27
         },
-        "/assets/THRACIAN/seleisi_brygi_shouling.webp": {
+        "/assets/THRACIAN/__闲置__THRACIAN_03.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -19
@@ -10747,7 +10677,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 3,
             "offsetY": 47
         },
-        "/assets/SPARTANS/lagoniya_gythium_shouling.webp": {
+        "/assets/SPARTANS/__闲置__SPARTANS_04.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": 11
@@ -10767,7 +10697,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 8
         },
-        "/assets/THRACIAN/seleisi_edoni_shouling.webp": {
+        "/assets/THRACIAN/__闲置__THRACIAN_04.webp": {
             "scale": 0.98,
             "offsetX": 16,
             "offsetY": 0
@@ -10897,7 +10827,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -20
         },
-        "/assets/SPARTANS/lagoniya_cythera_shouling.webp": {
+        "/assets/SPARTANS/__闲置__SPARTANS_03.webp": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": -26
@@ -10937,7 +10867,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -13
         },
-        "/assets/GREECE/chalkidike_torone_shouling.webp": {
+        "/assets/GREECE/__闲置__GREECE_15.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 14
@@ -11042,7 +10972,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 14,
             "offsetY": -5
         },
-        "/assets/SPARTANS/lagoniya_scione_shouling.webp": {
+        "/assets/SPARTANS/__闲置__SPARTANS_05.webp": {
             "scale": 1.04,
             "offsetX": 6,
             "offsetY": -2
@@ -11160,7 +11090,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
         "/assets/XIANBEI/yuan_d_gen_638.webp": {
             "scale": 1.12,
             "offsetX": 0,
-            "offsetY": -6
+            "offsetY": -3
         },
         "/assets/FRANKS/gaolu_gen_642.webp": {
             "scale": 1.22,
@@ -11247,7 +11177,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/GREECE/chalkidike_potidaea_shouling.webp": {
+        "/assets/GREECE/__闲置__GREECE_14.webp": {
             "scale": 1.28,
             "offsetX": 10,
             "offsetY": -18
@@ -11382,7 +11312,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 10,
             "offsetY": -22
         },
-        "/assets/CENTRAL/han_nanyang_shoujiang.webp": {
+        "/assets/CENTRAL/__闲置__CENTRAL_338.webp": {
             "scale": 1.41,
             "offsetX": 64,
             "offsetY": -16
@@ -11462,12 +11392,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 10,
             "offsetY": -18
         },
-        "/assets/MONGOL/xiongnu_early_chanyu.webp": {
+        "/assets/MONGOL/__闲置__MONGOL_47.webp": {
             "scale": 0.95,
             "offsetX": 9,
             "offsetY": 21
         },
-        "/assets/WEI/zhao_zhangshui_shoujiang.webp": {
+        "/assets/WEI/__闲置__WEI_127.webp": {
             "scale": 1.02,
             "offsetX": 9,
             "offsetY": -33
@@ -11547,14 +11477,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 18
         },
-        "/assets/CENTRAL/hou_liang_gen_540.webp": {
-            "scale": 1.43,
-            "offsetX": 10,
-            "offsetY": 28
-        },
         "/assets/WEI/liuzhen_gen_409.webp": {
-            "scale": 1.28,
-            "offsetX": 10,
+            "scale": 1.22,
+            "offsetX": 25,
             "offsetY": 6
         },
         "/assets/CENTRAL/tang_gen_496.webp": {
@@ -11927,7 +11852,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 23,
             "offsetY": 6
         },
-        "/assets/CENTRAL/qin_chenjun_shoucheng.webp": {
+        "/assets/CENTRAL/__闲置__CENTRAL_355.webp": {
             "scale": 1.07,
             "offsetX": 15,
             "offsetY": 4
@@ -11959,12 +11884,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
         },
         "/assets/CENTRAL/han_d_liubang.webp": {
             "scale": 1.11,
-            "offsetX": 13,
+            "offsetX": -1,
             "offsetY": 27
         },
         "/assets/CENTRAL/xianyu_hanxin.webp": {
             "scale": 1.07,
-            "offsetX": 0,
+            "offsetX": -16,
             "offsetY": 25
         },
         "/assets/WEI/bfe3_18.webp": {
@@ -12148,8 +12073,8 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 21
         },
         "/assets/CENTRAL/xiyuduhu_banchao.webp": {
-            "scale": 1.03,
-            "offsetX": 0,
+            "scale": 1.09,
+            "offsetX": 1,
             "offsetY": 21
         },
         "/assets/CENTRAL/__多余__CENTRAL_04.webp": {
@@ -12213,9 +12138,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -37
         },
         "/assets/WEI/han_zhao_liuyao.webp": {
-            "scale": 1,
+            "scale": 1.28,
             "offsetX": 0,
-            "offsetY": -25
+            "offsetY": -66
         },
         "/assets/HUNS/alans_gen_401.webp": {
             "scale": 1.26,
@@ -12301,11 +12226,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.25,
             "offsetX": 0,
             "offsetY": 13
-        },
-        "/assets/CENTRAL/chengdu_ying_gen_327.webp": {
-            "scale": 1.05,
-            "offsetX": 0,
-            "offsetY": 12
         },
         "/assets/CENTRAL/chengdu_ying_gen_330.webp": {
             "scale": 1.31,
@@ -12448,9 +12368,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -17
         },
         "/assets/WEI/hou_jin_gen_551.webp": {
-            "scale": 1.22,
+            "scale": 1.18,
             "offsetX": 0,
-            "offsetY": -5
+            "offsetY": -8
         },
         "/assets/FRANKS/yelusalengwg_amalric.webp": {
             "scale": 1.06,
@@ -12718,7 +12638,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 0
         },
         "/assets/BASHU/shu_gen_260.webp": {
-            "scale": 1.1,
+            "scale": 1.12,
             "offsetX": 0,
             "offsetY": 0
         },
@@ -12832,7 +12752,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/MONGOL/xiongnu_shouling_5.webp": {
+        "/assets/MONGOL/__闲置__MONGOL_51.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 11
@@ -13083,9 +13003,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -32
         },
         "/assets/CENTRAL/__多余__CENTRAL_01.webp": {
-            "scale": 1.01,
+            "scale": 0.89,
             "offsetX": 0,
-            "offsetY": 0
+            "offsetY": -11
         },
         "/assets/CENTRAL/bfe_cb_fushi_4.webp": {
             "scale": 1.07,
@@ -13408,9 +13328,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 0
         },
         "/assets/JIANGNAN/bfe_cb_sunwu_d_1.webp": {
-            "scale": 1.14,
+            "scale": 1.2,
             "offsetX": 12,
-            "offsetY": 26
+            "offsetY": 28
         },
         "/assets/XIANBEI/xianbei_gen_208.webp": {
             "scale": 1.14,
@@ -13463,8 +13383,8 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 40
         },
         "/assets/XIANBEI/dada_ming_gen_132.webp": {
-            "scale": 1.33,
-            "offsetX": 0,
+            "scale": 1.23,
+            "offsetX": 18,
             "offsetY": 5
         },
         "/assets/XIANBEI/__闲置__XIANBEI_29.webp": {
@@ -13483,7 +13403,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -31
         },
         "/assets/NORTHEAST/dajin_gen_607.webp": {
-            "scale": 0.94,
+            "scale": 0.88,
             "offsetX": 0,
             "offsetY": 12
         },
@@ -13598,9 +13518,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 28
         },
         "/assets/BASHU/yangzhou_wangping.webp": {
-            "scale": 1.08,
-            "offsetX": -2,
-            "offsetY": 28
+            "scale": 1.1,
+            "offsetX": 14,
+            "offsetY": 23
         },
         "/assets/BASHU/shu_gen_252.webp": {
             "scale": 1.15,
@@ -13681,11 +13601,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -20
-        },
-        "/assets/JIANGNAN/liusong_gen_378.webp": {
-            "scale": 1.18,
-            "offsetX": 29,
-            "offsetY": 6
         },
         "/assets/JIANGNAN/liusong_gen_377.webp": {
             "scale": 1.38,
@@ -13948,7 +13863,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 10
         },
         "/assets/JIANGNAN/shu_gen_246.webp": {
-            "scale": 1.11,
+            "scale": 1.09,
             "offsetX": 10,
             "offsetY": 18
         },
@@ -14188,7 +14103,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -5
         },
         "/assets/NORTHEAST/xiqin_wanyanchenheshang.webp": {
-            "scale": 1,
+            "scale": 1.06,
             "offsetX": 0,
             "offsetY": -4
         },
@@ -14228,9 +14143,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 0
         },
         "/assets/BASHU/shu_gen_274.webp": {
-            "scale": 1,
-            "offsetX": 0,
-            "offsetY": -9
+            "scale": 1.22,
+            "offsetX": 15,
+            "offsetY": 12
         },
         "/assets/WEI/caowei_gen_279.webp": {
             "scale": 1.34,
@@ -14332,18 +14247,13 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -13
         },
-        "/assets/CENTRAL/song_zhaoguangyi.webp": {
-            "scale": 1.23,
-            "offsetX": 31,
-            "offsetY": -17
-        },
         "/assets/CENTRAL/song_zhangjianhou.webp": {
             "scale": 1.03,
             "offsetX": 6,
             "offsetY": -11
         },
         "/assets/CENTRAL/heng1_yangye.webp": {
-            "scale": 1.17,
+            "scale": 1.13,
             "offsetX": 8,
             "offsetY": -8
         },
@@ -14363,8 +14273,8 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -27
         },
         "/assets/CENTRAL/song_gen_560.webp": {
-            "scale": 1.03,
-            "offsetX": 16,
+            "scale": 1.07,
+            "offsetX": 22,
             "offsetY": -21
         },
         "/assets/CENTRAL/song_gen_600.webp": {
@@ -14633,24 +14543,24 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 13
         },
         "/assets/CENTRAL/han_d_gen_14.webp": {
-            "scale": 1.23,
-            "offsetX": 0,
-            "offsetY": 15
+            "scale": 1.17,
+            "offsetX": -5,
+            "offsetY": 6
         },
         "/assets/CENTRAL/han_d_gen_153.webp": {
-            "scale": 1.06,
-            "offsetX": 0,
-            "offsetY": 4
+            "scale": 1.14,
+            "offsetX": 49,
+            "offsetY": -18
         },
         "/assets/CENTRAL/han_d_gen_48.webp": {
-            "scale": 1.14,
-            "offsetX": 0,
+            "scale": 1.18,
+            "offsetX": 5,
             "offsetY": -5
         },
         "/assets/CENTRAL/quli_chentang.webp": {
             "scale": 1.15,
-            "offsetX": 2,
-            "offsetY": 12
+            "offsetX": 38,
+            "offsetY": -19
         },
         "/assets/CENTRAL/__闲置__CENTRAL_174.webp": {
             "scale": 1.1,
@@ -14830,12 +14740,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
         "/assets/XIANBEI/gen_beg_arslan.webp": {
             "scale": 0.96,
             "offsetX": 0,
-            "offsetY": -3
+            "offsetY": -4
         },
         "/assets/XIANBEI/bfe_alutai.webp": {
             "scale": 1.26,
             "offsetX": 0,
-            "offsetY": -1
+            "offsetY": 0
         },
         "/assets/TURKS/wujie_huihu_gen_523.webp": {
             "scale": 1.4,
@@ -14843,8 +14753,8 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 6
         },
         "/assets/XIANBEI/dada_ming_gen_666.webp": {
-            "scale": 1.16,
-            "offsetX": 1,
+            "scale": 1.26,
+            "offsetX": 12,
             "offsetY": -8
         },
         "/assets/NORTHEAST/manzhou_d_dongtianbi.webp": {
@@ -14972,11 +14882,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/CENTRAL/song_gen_556.webp": {
-            "scale": 1.11,
-            "offsetX": 0,
-            "offsetY": -10
-        },
         "/assets/CENTRAL/song_zhangjun.webp": {
             "scale": 1.04,
             "offsetX": 0,
@@ -15063,9 +14968,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -22
         },
         "/assets/MONGOL/menggu_d_gen_620.webp": {
-            "scale": 1.06,
-            "offsetX": 0,
-            "offsetY": 0
+            "scale": 1.16,
+            "offsetX": 8,
+            "offsetY": 1
         },
         "/assets/TURKS/luomu_gen_618.webp": {
             "scale": 1.22,
@@ -15096,11 +15001,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.17,
             "offsetX": 29,
             "offsetY": -3
-        },
-        "/assets/CENTRAL/song_gen_33.webp": {
-            "scale": 1.03,
-            "offsetX": 0,
-            "offsetY": -16
         },
         "/assets/WEI/__闲置__WEI_60.webp": {
             "scale": 0.83,
@@ -15135,7 +15035,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
         "/assets/HEXI/xiliangjun_gen_229.webp": {
             "scale": 1.01,
             "offsetX": -4,
-            "offsetY": -2
+            "offsetY": 0
         },
         "/assets/TIBET/tubo_gen_499.webp": {
             "scale": 1.33,
@@ -15156,11 +15056,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.04,
             "offsetX": 1,
             "offsetY": 5
-        },
-        "/assets/CENTRAL/__闲置__CENTRAL_268.webp": {
-            "scale": 1.19,
-            "offsetX": 0,
-            "offsetY": -10
         },
         "/assets/CENTRAL/__闲置__CENTRAL_192.webp": {
             "scale": 1.19,
@@ -15201,11 +15096,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.2,
             "offsetX": 24,
             "offsetY": -7
-        },
-        "/assets/CENTRAL/__闲置__CENTRAL_196.webp": {
-            "scale": 0.98,
-            "offsetX": 0,
-            "offsetY": 15
         },
         "/assets/CENTRAL/zaoyang_d_menggong.webp": {
             "scale": 1.19,
@@ -15285,7 +15175,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
         "/assets/WEI/caowei_gen_272.webp": {
             "scale": 1.02,
             "offsetX": -3,
-            "offsetY": -23
+            "offsetY": -24
         },
         "/assets/HUGUANG/chuguo_yuanyan.webp": {
             "scale": 1.24,
@@ -15332,11 +15222,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 4,
             "offsetY": -5
         },
-        "/assets/CENTRAL/liwang_liguangbi.webp": {
-            "scale": 1.01,
-            "offsetX": 0,
-            "offsetY": -5
-        },
         "/assets/JIANGNAN/taiping_gen_734.webp": {
             "scale": 0.94,
             "offsetX": -18,
@@ -15367,7 +15252,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -24
         },
-        "/assets/CENTRAL/han_xincheng_shoujiang.webp": {
+        "/assets/CENTRAL/__闲置__CENTRAL_340.webp": {
             "scale": 1.03,
             "offsetX": 13,
             "offsetY": -27
@@ -15413,7 +15298,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 6
         },
         "/assets/CENTRAL/zhaiwei_gen_363.webp": {
-            "scale": 1.15,
+            "scale": 1.11,
             "offsetX": -1,
             "offsetY": -3
         },
@@ -15567,7 +15452,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -8
         },
-        "/assets/TIBET/__闲置__TIBET_13.webp": {
+        "/assets/TIBET/shaodang_dianwu.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -22
@@ -15576,11 +15461,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 0.96,
             "offsetX": 13,
             "offsetY": 7
-        },
-        "/assets/BASHU/__闲置__BASHU_15.webp": {
-            "scale": 0.97,
-            "offsetX": 0,
-            "offsetY": -22
         },
         "/assets/BASHU/chenghan_lixiong.webp": {
             "scale": 1.1,
@@ -16110,7 +15990,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
         "/assets/WEI/tuoba_gen_380.webp": {
             "scale": 1.24,
             "offsetX": 17,
-            "offsetY": -24
+            "offsetY": -8
         },
         "/assets/WEI/tuoba_gen_413.webp": {
             "scale": 1.12,
@@ -16123,9 +16003,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -3
         },
         "/assets/WEI/bfe_cb_tuoba_1.webp": {
-            "scale": 1.22,
-            "offsetX": 21,
-            "offsetY": -16
+            "scale": 1.28,
+            "offsetX": 35,
+            "offsetY": -18
         },
         "/assets/WEI/wei_leyang.webp": {
             "scale": 1.24,
@@ -16227,13 +16107,8 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 20,
             "offsetY": -28
         },
-        "/assets/WEI/__闲置__WEI_66.webp": {
-            "scale": 1.22,
-            "offsetX": 0,
-            "offsetY": -6
-        },
         "/assets/WEI/caowei_gen_234.webp": {
-            "scale": 0.91,
+            "scale": 0.93,
             "offsetX": 0,
             "offsetY": -8
         },
@@ -16248,9 +16123,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -24
         },
         "/assets/CENTRAL/han_d_gen_75.webp": {
-            "scale": 1.11,
-            "offsetX": 19,
-            "offsetY": 5
+            "scale": 1.07,
+            "offsetX": 23,
+            "offsetY": 4
         },
         "/assets/MONGOL/__闲置__MONGOL_38.webp": {
             "scale": 1.03,
@@ -16272,11 +16147,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 14,
             "offsetY": 14
         },
-        "/assets/CENTRAL/song_gen_611.webp": {
-            "scale": 1.03,
-            "offsetX": 0,
-            "offsetY": -5
-        },
         "/assets/CENTRAL/liu_qi_gen_608.webp": {
             "scale": 1.25,
             "offsetX": 26,
@@ -16297,25 +16167,15 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_208.webp": {
-            "scale": 0.9,
-            "offsetX": 0,
-            "offsetY": -26
-        },
         "/assets/CENTRAL/wei2_hunjian.webp": {
-            "scale": 0.94,
-            "offsetX": 1,
-            "offsetY": -44
+            "scale": 1.16,
+            "offsetX": 20,
+            "offsetY": -21
         },
         "/assets/WESTERN/shule_gen_173.webp": {
             "scale": 1.1,
             "offsetX": 5,
             "offsetY": 14
-        },
-        "/assets/CENTRAL/song_gen_562.webp": {
-            "scale": 1.17,
-            "offsetX": 0,
-            "offsetY": -10
         },
         "/assets/CENTRAL/zhangchu_zhanghe.webp": {
             "scale": 1.05,
@@ -16363,9 +16223,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 15
         },
         "/assets/CENTRAL/han_d_gen_74.webp": {
-            "scale": 1.1,
-            "offsetX": 0,
-            "offsetY": -5
+            "scale": 1.06,
+            "offsetX": 9,
+            "offsetY": 0
         },
         "/assets/TIBET/bfe_sonom.webp": {
             "scale": 1.19,
@@ -16388,9 +16248,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 11
         },
         "/assets/CENTRAL/bingzhou_jun_gen_434.webp": {
-            "scale": 1.35,
-            "offsetX": 50,
-            "offsetY": 38
+            "scale": 1.55,
+            "offsetX": 78,
+            "offsetY": 47
         },
         "/assets/ETHIOPIANS/gen_dagnajan.webp": {
             "scale": 1.12,
@@ -16587,18 +16447,13 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 3,
             "offsetY": 1
         },
-        "/assets/CENTRAL/sui_gen_433.webp": {
-            "scale": 1.27,
-            "offsetX": 16,
-            "offsetY": 23
-        },
         "/assets/JIANGNAN/sui_gen_430.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 12
         },
         "/assets/CENTRAL/qin_simacuo_v2.webp": {
-            "scale": 1.21,
+            "scale": 1.13,
             "offsetX": 14,
             "offsetY": 8
         },
@@ -16638,9 +16493,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 0
         },
         "/assets/XIANBEI/yuan_d_gen_636.webp": {
-            "scale": 1.2,
-            "offsetX": 8,
-            "offsetY": 4
+            "scale": 1.22,
+            "offsetX": -3,
+            "offsetY": -40
         },
         "/assets/JIANGNAN/hao_d_weirui_v2.webp": {
             "scale": 1.2,
@@ -16653,9 +16508,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -6
         },
         "/assets/XIANBEI/yuan_d_gen_637.webp": {
-            "scale": 1.1,
-            "offsetX": 0,
-            "offsetY": 2
+            "scale": 1.38,
+            "offsetX": 14,
+            "offsetY": -33
         },
         "/assets/BASHU/__闲置__BASHU_16.webp": {
             "scale": 0.93,
@@ -16671,16 +16526,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.25,
             "offsetX": 4,
             "offsetY": 6
-        },
-        "/assets/CENTRAL/__闲置__CENTRAL_220.webp": {
-            "scale": 1,
-            "offsetX": 0,
-            "offsetY": -34
-        },
-        "/assets/CENTRAL/__闲置__CENTRAL_223.webp": {
-            "scale": 1.18,
-            "offsetX": 0,
-            "offsetY": 16
         },
         "/assets/CENTRAL/__闲置__CENTRAL_224.webp": {
             "scale": 1.37,
@@ -16706,11 +16551,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.15,
             "offsetX": 10,
             "offsetY": -7
-        },
-        "/assets/CENTRAL/__闲置__CENTRAL_241.webp": {
-            "scale": 1.15,
-            "offsetX": 9,
-            "offsetY": -16
         },
         "/assets/CENTRAL/__闲置__CENTRAL_243.webp": {
             "scale": 1.29,
@@ -16778,14 +16618,14 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -6
         },
         "/assets/NORTHEAST/dajin_gen_615.webp": {
-            "scale": 1.14,
-            "offsetX": 0,
-            "offsetY": -3
+            "scale": 1.18,
+            "offsetX": 16,
+            "offsetY": -20
         },
         "/assets/CENTRAL/wagang_gen_439.webp": {
-            "scale": 1.35,
+            "scale": 1.31,
             "offsetX": 0,
-            "offsetY": -9
+            "offsetY": -11
         },
         "/assets/JIANGNAN/dongjin_gen_324.webp": {
             "scale": 1.26,
@@ -16949,7 +16789,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
         },
         "/assets/CENTRAL/han_d_kouxun.webp": {
             "scale": 1.19,
-            "offsetX": 1,
+            "offsetX": 14,
             "offsetY": 12
         },
         "/assets/CENTRAL/__闲置__CENTRAL_271.webp": {
@@ -16986,6 +16826,751 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": -2
+        },
+        "/assets/NORTHEAST/__闲置__NORTHEAST_107.webp": {
+            "scale": 1.14,
+            "offsetX": 0,
+            "offsetY": 5
+        },
+        "/assets/NORTHEAST/xibo_d_tubote.webp": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -17
+        },
+        "/assets/KOREA/goryeo_gen_571.webp": {
+            "scale": 1.11,
+            "offsetX": 0,
+            "offsetY": 2
+        },
+        "/assets/NORTHEAST/__闲置__NORTHEAST_108.webp": {
+            "scale": 1.14,
+            "offsetX": 0,
+            "offsetY": -3
+        },
+        "/assets/KOREA/gaogouli_shouling.webp": {
+            "scale": 1.29,
+            "offsetX": 7,
+            "offsetY": -32
+        },
+        "/assets/WEI/tuoba_gen_22.webp": {
+            "scale": 1.22,
+            "offsetX": -19,
+            "offsetY": -34
+        },
+        "/assets/CENTRAL/song_gen_611.webp": {
+            "scale": 0.98,
+            "offsetX": 0,
+            "offsetY": 15
+        },
+        "/assets/CENTRAL/__闲置__han_d_gen_14.webp": {
+            "scale": 1.23,
+            "offsetX": 0,
+            "offsetY": 15
+        },
+        "/assets/CENTRAL/bfe_su_ding.webp": {
+            "scale": 1.25,
+            "offsetX": 0,
+            "offsetY": 17
+        },
+        "/assets/WEI/__闲置__bfe_cb_tuoba_1.webp": {
+            "scale": 1.22,
+            "offsetX": 21,
+            "offsetY": -16
+        },
+        "/assets/WEI/__闲置__tuoba_gen_22.webp": {
+            "scale": 1.36,
+            "offsetX": 17,
+            "offsetY": 1
+        },
+        "/assets/WEI/__闲置__tuoba_gen_383.webp": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -12
+        },
+        "/assets/WEI/__闲置__tuoba_gen_411.webp": {
+            "scale": 1,
+            "offsetX": 1,
+            "offsetY": -37
+        },
+        "/assets/WEI/__闲置__tuoba_gen_413.webp": {
+            "scale": 1.12,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/WEI/__闲置__WEI_88.webp": {
+            "scale": 1.23,
+            "offsetX": 0,
+            "offsetY": -9
+        },
+        "/assets/WEI/__闲置__WEI_89.webp": {
+            "scale": 1.3,
+            "offsetX": 0,
+            "offsetY": 20
+        },
+        "/assets/XIANBEI/__闲置__XIANBEI_43.webp": {
+            "scale": 0.97,
+            "offsetX": 0,
+            "offsetY": 1
+        },
+        "/assets/XIANBEI/__闲置__XIANBEI_46.webp": {
+            "scale": 1.13,
+            "offsetX": -22,
+            "offsetY": 28
+        },
+        "/assets/CENTRAL/hou_liang_gen_540.webp": {
+            "scale": 0.9,
+            "offsetX": 0,
+            "offsetY": -26
+        },
+        "/assets/CENTRAL/fanya_jun_gen_337.webp": {
+            "scale": 1.15,
+            "offsetX": 9,
+            "offsetY": -16
+        },
+        "/assets/WEI/caowei_gen_282.webp": {
+            "scale": 1.16,
+            "offsetX": 3,
+            "offsetY": -2
+        },
+        "/assets/HUGUANG/chuguo_yuanba.webp": {
+            "scale": 1.18,
+            "offsetX": 12,
+            "offsetY": -5
+        },
+        "/assets/JIANGNAN/dongjin_gen_342.webp": {
+            "scale": 1.36,
+            "offsetX": 17,
+            "offsetY": 13
+        },
+        "/assets/MONGOL/__闲置__MONGOL_45.webp": {
+            "scale": 1.15,
+            "offsetX": 0,
+            "offsetY": -29
+        },
+        "/assets/MONGOL/menggu_d_chengjisihan.webp": {
+            "scale": 1.2,
+            "offsetX": 8,
+            "offsetY": -38
+        },
+        "/assets/JIANGNAN/__闲置__JIANGNAN_69.webp": {
+            "scale": 0.84,
+            "offsetX": 1,
+            "offsetY": 4
+        },
+        "/assets/JIANGNAN/__闲置__JIANGNAN_70.webp": {
+            "scale": 1.02,
+            "offsetX": 14,
+            "offsetY": 16
+        },
+        "/assets/JIANGNAN/nanqi_yuanchongzu.webp": {
+            "scale": 1.06,
+            "offsetX": -12,
+            "offsetY": -6
+        },
+        "/assets/JIANGNAN/nanqi_chenxianda.webp": {
+            "scale": 1.18,
+            "offsetX": 19,
+            "offsetY": 14
+        },
+        "/assets/JIANGNAN/nanqi_zhoupanlong.webp": {
+            "scale": 1.18,
+            "offsetX": 29,
+            "offsetY": 4
+        },
+        "/assets/JIANGNAN/nanqi_xiaodaocheng.webp": {
+            "scale": 1.38,
+            "offsetX": -8,
+            "offsetY": 14
+        },
+        "/assets/JIANGNAN/jianghuaizhangyingyijun_zhangying.webp": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 3
+        },
+        "/assets/JIANGNAN/__闲置__JIANGNAN_68.webp": {
+            "scale": 0.98,
+            "offsetX": 0,
+            "offsetY": -5
+        },
+        "/assets/CENTRAL/__闲置__CENTRAL_287.webp": {
+            "scale": 1.11,
+            "offsetX": 0,
+            "offsetY": -10
+        },
+        "/assets/CENTRAL/song_gen_556.webp": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -34
+        },
+        "/assets/CENTRAL/song_gen_562.webp": {
+            "scale": 0.91,
+            "offsetX": 0,
+            "offsetY": -11
+        },
+        "/assets/CENTRAL/song_zhaokuangyin.webp": {
+            "scale": 1.23,
+            "offsetX": 31,
+            "offsetY": -17
+        },
+        "/assets/CENTRAL/song_zhaoguangyi.webp": {
+            "scale": 1.21,
+            "offsetX": 0,
+            "offsetY": -9
+        },
+        "/assets/CENTRAL/__闲置__CENTRAL_288.webp": {
+            "scale": 1.27,
+            "offsetX": 16,
+            "offsetY": 23
+        },
+        "/assets/CENTRAL/sui_gen_433.webp": {
+            "scale": 1.24,
+            "offsetX": 0,
+            "offsetY": 16
+        },
+        "/assets/JIANGNAN/__闲置__JIANGNAN_67.webp": {
+            "scale": 1.31,
+            "offsetX": 33,
+            "offsetY": -8
+        },
+        "/assets/WEI/liusong_tanshao.webp": {
+            "scale": 1.22,
+            "offsetX": 0,
+            "offsetY": -6
+        },
+        "/assets/BASHU/shuoning_gen_151.webp": {
+            "scale": 0.97,
+            "offsetX": 0,
+            "offsetY": -22
+        },
+        "/assets/CENTRAL/shuoning_gen_149.webp": {
+            "scale": 1.47,
+            "offsetX": 14,
+            "offsetY": 12
+        },
+        "/assets/CENTRAL/han_d_caocan.webp": {
+            "scale": 1.23,
+            "offsetX": 7,
+            "offsetY": 5
+        },
+        "/assets/WEI/hou_jin_gen_29.webp": {
+            "scale": 1.16,
+            "offsetX": 1,
+            "offsetY": -7
+        },
+        "/assets/WEI/hou_jin_huangfuyu.webp": {
+            "scale": 1.18,
+            "offsetX": 18,
+            "offsetY": -3
+        },
+        "/assets/MONGOL/__闲置__MONGOL_56.webp": {
+            "scale": 1.15,
+            "offsetX": 11,
+            "offsetY": -14
+        },
+        "/assets/MONGOL/borjigin_tuolei.webp": {
+            "scale": 1.16,
+            "offsetX": 14,
+            "offsetY": -34
+        },
+        "/assets/CENTRAL/__闲置__CENTRAL_356.webp": {
+            "scale": 1.02,
+            "offsetX": 0,
+            "offsetY": -3
+        },
+        "/assets/CENTRAL/zhe_d_zheyuqing.webp": {
+            "scale": 1.23,
+            "offsetX": 23,
+            "offsetY": -3
+        },
+        "/assets/CENTRAL/yingzhou_d_liuqi.webp": {
+            "scale": 1.17,
+            "offsetX": 7,
+            "offsetY": -14
+        },
+        "/assets/JIANGNAN/nanping_gao_jixing.webp": {
+            "scale": 1.1,
+            "offsetX": -1,
+            "offsetY": -8
+        },
+        "/assets/VIETNAMESE/hepujiaozhiqiyilianjun_lianglong.webp": {
+            "scale": 1.24,
+            "offsetX": 15,
+            "offsetY": -7
+        },
+        "/assets/WEI/tuoba_gen_376.webp": {
+            "scale": 1.18,
+            "offsetX": 15,
+            "offsetY": -27
+        },
+        "/assets/XIANBEI/shangdu_wangchan.webp": {
+            "scale": 1.24,
+            "offsetX": 1,
+            "offsetY": -6
+        },
+        "/assets/MONGOL/bfe3_64.webp": {
+            "scale": 1.38,
+            "offsetX": 18,
+            "offsetY": 6
+        },
+        "/assets/XIANBEI/__闲置__yuan_d_hubilie.webp": {
+            "scale": 1.23,
+            "offsetX": -1,
+            "offsetY": -23
+        },
+        "/assets/CENTRAL/__闲置__song_bizaiyu.webp": {
+            "scale": 1.03,
+            "offsetX": 14,
+            "offsetY": -30
+        },
+        "/assets/CENTRAL/bfe_li_song.webp": {
+            "scale": 1.43,
+            "offsetX": 22,
+            "offsetY": 25
+        },
+        "/assets/CENTRAL/gengshi_gen_141.webp": {
+            "scale": 1.41,
+            "offsetX": 5,
+            "offsetY": -3
+        },
+        "/assets/CENTRAL/tang_lixiaogong.webp": {
+            "scale": 1.41,
+            "offsetX": 9,
+            "offsetY": -18
+        },
+        "/assets/XIANBEI/nan_xiongnu_shizi.webp": {
+            "scale": 1.28,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/CENTRAL/__闲置__dingxiang_d_lijing.webp": {
+            "scale": 1.03,
+            "offsetX": 0,
+            "offsetY": -3
+        },
+        "/assets/NORTHEAST/fuyu_daisu.webp": {
+            "scale": 1.32,
+            "offsetX": 0,
+            "offsetY": -47
+        },
+        "/assets/CENTRAL/__闲置__bing_liji.webp": {
+            "scale": 0.88,
+            "offsetX": 1,
+            "offsetY": -40
+        },
+        "/assets/CENTRAL/__闲置__tang_lishimin.webp": {
+            "scale": 1.04,
+            "offsetX": 0,
+            "offsetY": -11
+        },
+        "/assets/NORTHEAST/manzhou_d_duoduo.webp": {
+            "scale": 1.04,
+            "offsetX": 0,
+            "offsetY": -4
+        },
+        "/assets/XIANBEI/wuhuan_louban.webp": {
+            "scale": 0.98,
+            "offsetX": 0,
+            "offsetY": 50
+        },
+        "/assets/XIANBEI/wuhuan_rongzhugui.webp": {
+            "scale": 1.18,
+            "offsetX": 17,
+            "offsetY": -10
+        },
+        "/assets/XIANBEI/wuhuan_wuzhiju.webp": {
+            "scale": 1.38,
+            "offsetX": 2,
+            "offsetY": -56
+        },
+        "/assets/XIANBEI/wuhuan_qiuliju.webp": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 37
+        },
+        "/assets/CENTRAL/__闲置__hepan_gaoxianzhi.webp": {
+            "scale": 1.01,
+            "offsetX": 0,
+            "offsetY": -19
+        },
+        "/assets/CENTRAL/__闲置__lingwu_guoziyi.webp": {
+            "scale": 1.07,
+            "offsetX": 0,
+            "offsetY": 7
+        },
+        "/assets/CENTRAL/__闲置__loufan_xuerengui.webp": {
+            "scale": 1.04,
+            "offsetX": 0,
+            "offsetY": 11
+        },
+        "/assets/CENTRAL/__闲置__weihaiwei_sudingfang.webp": {
+            "scale": 1.04,
+            "offsetX": 0,
+            "offsetY": 4
+        },
+        "/assets/CENTRAL/dixiang_wangjun.webp": {
+            "scale": 1.25,
+            "offsetX": 9,
+            "offsetY": -1
+        },
+        "/assets/CENTRAL/dixiang_wangkuang.webp": {
+            "scale": 1.13,
+            "offsetX": 8,
+            "offsetY": -19
+        },
+        "/assets/CENTRAL/__闲置__CENTRAL_358.webp": {
+            "scale": 1.27,
+            "offsetX": 29,
+            "offsetY": -2
+        },
+        "/assets/CENTRAL/dixiang_gen_130.webp": {
+            "scale": 1.19,
+            "offsetX": 15,
+            "offsetY": -8
+        },
+        "/assets/CENTRAL/chen_gui_gongzizhao.webp": {
+            "scale": 1.31,
+            "offsetX": 7,
+            "offsetY": 7
+        },
+        "/assets/JIANGNAN/liusong_gen_381.webp": {
+            "scale": 1.28,
+            "offsetX": 55,
+            "offsetY": -39
+        },
+        "/assets/JIANGNAN/liusong_gen_391.webp": {
+            "scale": 1.2,
+            "offsetX": 18,
+            "offsetY": 8
+        },
+        "/assets/JIANGNAN/yangwu_lishenfu.webp": {
+            "scale": 1.22,
+            "offsetX": -12,
+            "offsetY": -6
+        },
+        "/assets/JIANGNAN/yangwu_xuwen.webp": {
+            "scale": 1.24,
+            "offsetX": 14,
+            "offsetY": -17
+        },
+        "/assets/JIANGNAN/yangwu_zhouben.webp": {
+            "scale": 1.06,
+            "offsetX": 1,
+            "offsetY": -2
+        },
+        "/assets/CENTRAL/__闲置__gaoliang_geshuhan.webp": {
+            "scale": 1.13,
+            "offsetX": -27,
+            "offsetY": 20
+        },
+        "/assets/CENTRAL/__闲置__heyuan_d_heichichangzhi.webp": {
+            "scale": 1.06,
+            "offsetX": 7,
+            "offsetY": 0
+        },
+        "/assets/CENTRAL/__闲置__juandu_peixingjian.webp": {
+            "scale": 1.03,
+            "offsetX": 0,
+            "offsetY": -10
+        },
+        "/assets/CENTRAL/__闲置__shanzhou_wangzhongsi.webp": {
+            "scale": 1.04,
+            "offsetX": 0,
+            "offsetY": -11
+        },
+        "/assets/CENTRAL/__闲置__tiele_qibiheli.webp": {
+            "scale": 1.18,
+            "offsetX": 0,
+            "offsetY": 16
+        },
+        "/assets/CENTRAL/__闲置__yuan_cj_d_lishuo.webp": {
+            "scale": 1.12,
+            "offsetX": 0,
+            "offsetY": 6
+        },
+        "/assets/JIANGNAN/liusong_wangzhene.webp": {
+            "scale": 1.18,
+            "offsetX": 14,
+            "offsetY": -12
+        },
+        "/assets/JIANGNAN/__闲置__JIANGNAN_71.webp": {
+            "scale": 1.18,
+            "offsetX": 29,
+            "offsetY": 6
+        },
+        "/assets/WEI/liusong_gen_378.webp": {
+            "scale": 1.32,
+            "offsetX": 5,
+            "offsetY": -7
+        },
+        "/assets/CENTRAL/__闲置__anxi_guoxin.webp": {
+            "scale": 1.07,
+            "offsetX": 0,
+            "offsetY": -6
+        },
+        "/assets/CENTRAL/__闲置__song2_houjunji.webp": {
+            "scale": 1.02,
+            "offsetX": 0,
+            "offsetY": 4
+        },
+        "/assets/CENTRAL/__闲置__tang_guoyuanzhen.webp": {
+            "scale": 1.2,
+            "offsetX": 13,
+            "offsetY": 14
+        },
+        "/assets/CENTRAL/__闲置__wei2_hunjian.webp": {
+            "scale": 0.94,
+            "offsetX": 1,
+            "offsetY": -44
+        },
+        "/assets/CENTRAL/__闲置__weizhou_weigao.webp": {
+            "scale": 1.03,
+            "offsetX": 0,
+            "offsetY": 3
+        },
+        "/assets/CENTRAL/__闲置__CENTRAL_359.webp": {
+            "scale": 1.03,
+            "offsetX": 0,
+            "offsetY": -16
+        },
+        "/assets/CENTRAL/song_gen_33.webp": {
+            "scale": 1.12,
+            "offsetX": -2,
+            "offsetY": -35
+        },
+        "/assets/CENTRAL/__闲置__CENTRAL_360.webp": {
+            "scale": 1.08,
+            "offsetX": 12,
+            "offsetY": -19
+        },
+        "/assets/CENTRAL/__多余__CENTRAL_02.webp": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -34
+        },
+        "/assets/CENTRAL/changshan_yangyanzhao.webp": {
+            "scale": 1.09,
+            "offsetX": 0,
+            "offsetY": -4
+        },
+        "/assets/XIANBEI/liao_d_gen_31.webp": {
+            "scale": 1.32,
+            "offsetX": -2,
+            "offsetY": -4
+        },
+        "/assets/CENTRAL/zhaowang_lun_gen_326.webp": {
+            "scale": 1.31,
+            "offsetX": 19,
+            "offsetY": 20
+        },
+        "/assets/CENTRAL/__闲置__CENTRAL_361.webp": {
+            "scale": 1.05,
+            "offsetX": 0,
+            "offsetY": 12
+        },
+        "/assets/CENTRAL/chengdu_ying_gen_327.webp": {
+            "scale": 1.03,
+            "offsetX": 0,
+            "offsetY": -9
+        },
+        "/assets/WEI/zhao_yi_gen_555.webp": {
+            "scale": 1.06,
+            "offsetX": 0,
+            "offsetY": -9
+        },
+        "/assets/CENTRAL/wei_guo_wangsunjia.webp": {
+            "scale": 1.23,
+            "offsetX": 8,
+            "offsetY": 8
+        },
+        "/assets/CENTRAL/wei_guo_sunliangfu.webp": {
+            "scale": 1.25,
+            "offsetX": 0,
+            "offsetY": 18
+        },
+        "/assets/MONGOL/xiongnu_baiyangwang.webp": {
+            "scale": 1.16,
+            "offsetX": 0,
+            "offsetY": -36
+        },
+        "/assets/WEI/zhao_liusui_liusui.webp": {
+            "scale": 1.36,
+            "offsetX": 13,
+            "offsetY": 0
+        },
+        "/assets/CENTRAL/__闲置__CENTRAL_362.webp": {
+            "scale": 1.25,
+            "offsetX": 0,
+            "offsetY": 2
+        },
+        "/assets/CENTRAL/tang_gen_447.webp": {
+            "scale": 1.11,
+            "offsetX": 0,
+            "offsetY": -8
+        },
+        "/assets/WEI/han_zhao_gen_343.webp": {
+            "scale": 1.22,
+            "offsetX": 0,
+            "offsetY": -59
+        },
+        "/assets/WEI/han_zhao_huyanyan.webp": {
+            "scale": 1.26,
+            "offsetX": 22,
+            "offsetY": -32
+        },
+        "/assets/CENTRAL/tang_gen_522_v2.webp": {
+            "scale": 1.15,
+            "offsetX": 20,
+            "offsetY": -10
+        },
+        "/assets/CENTRAL/__闲置__CENTRAL_363.webp": {
+            "scale": 1.01,
+            "offsetX": 0,
+            "offsetY": -5
+        },
+        "/assets/CENTRAL/liwang_liguangbi.webp": {
+            "scale": 1.01,
+            "offsetX": 0,
+            "offsetY": -5
+        },
+        "/assets/HUGUANG/__闲置__HUGUANG_10.webp": {
+            "scale": 1.2,
+            "offsetX": 0,
+            "offsetY": -42
+        },
+        "/assets/CENTRAL/yong_lujili.webp": {
+            "scale": 1.19,
+            "offsetX": 0,
+            "offsetY": -10
+        },
+        "/assets/NORTHEAST/__闲置__bohai_dayinzhuan.webp": {
+            "scale": 1.1,
+            "offsetX": 11,
+            "offsetY": 15
+        },
+        "/assets/NORTHEAST/__闲置__bohai_dazuorong.webp": {
+            "scale": 1,
+            "offsetX": 11,
+            "offsetY": 14
+        },
+        "/assets/NORTHEAST/__闲置__luzhou_zhangwenxiu.webp": {
+            "scale": 1.06,
+            "offsetX": 0,
+            "offsetY": 10
+        },
+        "/assets/WEI/ming_d_gen_708.webp": {
+            "scale": 1.18,
+            "offsetX": 0,
+            "offsetY": -21
+        },
+        "/assets/WEI/__闲置__tianxiong_tianchengsi.webp": {
+            "scale": 0.84,
+            "offsetX": 0,
+            "offsetY": -25
+        },
+        "/assets/CENTRAL/tang_gen_441.webp": {
+            "scale": 1.47,
+            "offsetX": 5,
+            "offsetY": -9
+        },
+        "/assets/JIANGNAN/bfe_cb_huanchu_1.webp": {
+            "scale": 1.44,
+            "offsetX": 1,
+            "offsetY": -6
+        },
+        "/assets/WEI/huanchu_gen_368.webp": {
+            "scale": 1.06,
+            "offsetX": 0,
+            "offsetY": -3
+        },
+        "/assets/WEI/caowei_gen_227.webp": {
+            "scale": 1.3,
+            "offsetX": 20,
+            "offsetY": -10
+        },
+        "/assets/HUGUANG/chuguo_tangmei.webp": {
+            "scale": 1.22,
+            "offsetX": 10,
+            "offsetY": -4
+        },
+        "/assets/CENTRAL/__闲置__long2_weixiaokuan.webp": {
+            "scale": 1.07,
+            "offsetX": 0,
+            "offsetY": 11
+        },
+        "/assets/CENTRAL/__闲置__yuwen_gen_426.webp": {
+            "scale": 1.17,
+            "offsetX": 0,
+            "offsetY": 6
+        },
+        "/assets/CENTRAL/__闲置__yuwen_yuwentai.webp": {
+            "scale": 1.08,
+            "offsetX": 0,
+            "offsetY": 20
+        },
+        "/assets/CENTRAL/__闲置__yuwen_yuwenxian.webp": {
+            "scale": 1.02,
+            "offsetX": 9,
+            "offsetY": 18
+        },
+        "/assets/XIANBEI/__闲置__yuwen_gen_419.webp": {
+            "scale": 1.02,
+            "offsetX": 0,
+            "offsetY": 27
+        },
+        "/assets/WEI/gaoqi_d_gen_425.webp": {
+            "scale": 1.16,
+            "offsetX": 0,
+            "offsetY": -10
+        },
+        "/assets/WEI/gaoqi_d_gen_415.webp": {
+            "scale": 1.2,
+            "offsetX": 19,
+            "offsetY": -6
+        },
+        "/assets/WEI/__闲置__WEI_129.webp": {
+            "scale": 1.26,
+            "offsetX": 24,
+            "offsetY": 8
+        },
+        "/assets/WEI/gaoqi_d_xiaogui.webp": {
+            "scale": 1.3,
+            "offsetX": 17,
+            "offsetY": -24
+        },
+        "/assets/WEI/gen_wangzhen.webp": {
+            "scale": 1.28,
+            "offsetX": 32,
+            "offsetY": 5
+        },
+        "/assets/CENTRAL/__闲置__CENTRAL_364.webp": {
+            "scale": 0.94,
+            "offsetX": 0,
+            "offsetY": -12
+        },
+        "/assets/CENTRAL/xingxingxia_guoxiaoke.webp": {
+            "scale": 1.01,
+            "offsetX": 0,
+            "offsetY": 6
+        },
+        "/assets/WEI/__闲置__WEI_130.webp": {
+            "scale": 0.91,
+            "offsetX": 9,
+            "offsetY": -6
+        },
+        "/assets/WEI/pingnan_muying.webp": {
+            "scale": 1.22,
+            "offsetX": -8,
+            "offsetY": -24
+        },
+        "/assets/WEI/__闲置__WEI_131.webp": {
+            "scale": 1.13,
+            "offsetX": 0,
+            "offsetY": -45
+        },
+        "/assets/WEI/chizhou_changyuchun.webp": {
+            "scale": 1.14,
+            "offsetX": 2,
+            "offsetY": -28
         }
     },
     "folderGuides": {

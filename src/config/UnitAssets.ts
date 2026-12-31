@@ -5402,7 +5402,7 @@ export const SPRITE_PATHS = {
             DEATH: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ELITEURUMISWORDSMAN/death_${dir}.png`),
         },
         'hero_ibrahimlodi': {
-            // 【英雄·洛迪·印度斯坦】[2026-10-19 补入] DE「Ibrahim Lodi」，借用「蒙古可汗特殊」兵模
+            // 【英雄·洛迪·印度斯坦】[2026-10-19 补入] DE「Ibrahim Lodi」，借用「草原游牧骑兵特殊」兵模
             MOVE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/HERO_KHAN/move_${dir}.png`),
             ATTACK: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/HERO_KHAN/attack_${dir}.png`),
             IDLE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/HERO_KHAN/idle_${dir}.png`),
@@ -5544,6 +5544,14 @@ export const SPRITE_PATHS = {
             IDLE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/MONK_ASIA/idle_${dir}.png`),
             DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/MONK_ASIA/attack_${dir}.png`),
             DEATH: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/MONK_ASIA/death_${dir}.png`),
+        },
+        'hero_wanyan': {
+            // 【英雄·完颜氏·女真】2026-12-31 主人令建立，用「女真铁浮屠精锐」兵模
+            MOVE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ELITEIRONPAGODA/move_${dir}.png`),
+            ATTACK: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ELITEIRONPAGODA/attack_${dir}.png`),
+            IDLE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ELITEIRONPAGODA/idle_${dir}.png`),
+            DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ELITEIRONPAGODA/attack_${dir}.png`),
+            DEATH: [0, 1, 2, 3, 4, 5, 6, 7].map(dir => `/SUCAI/ELITEIRONPAGODA/death_${dir}.png`),
         },
         'hero_zhaoyun': {
             // 【英雄·赵云·巴蜀】[2026-10-19 补入] DE「Zhao Yun」，借用「草原枪骑兵高级」兵模

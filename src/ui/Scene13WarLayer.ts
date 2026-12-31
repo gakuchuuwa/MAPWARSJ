@@ -22,6 +22,7 @@
 
 import { getCultureTier, getFactionCompositionSlots, getFactionLegionComposition, getRegionLegionComposition, getCultureLegionName, inferFormationModeFromSlots, resolveGeneralLegionName, resolveCityLegionName, resolveCityLegionComposition, type FormationMode } from '../types/CultureFormations';
 import { arrangeLegionRows, rowClassOf } from '../types/LegionRowOrder';
+import { placeFieldFormation as placeFieldFormationUnits, type FieldFormationUnit } from './scene13/Scene13FieldFormation';
 import { Scene13GroundLayerGL, TAC_MAP_HALF_W, TAC_MAP_HALF_H, TAC_TILE_W, TAC_TILE_H } from './scene13/Scene13GroundLayerGL';
 import { planSpawns } from '../systems/battlefield/spawnPlan.mjs';
 import { strategicCityHtmlNative, type StrategicCityHtml } from './scene13/Scene13StrategicCity';
@@ -51,7 +52,8 @@ import { nextCommander } from '../legion/CorpsLineup';
 import { BATCH_FULL, planGeneralWaves, poolPop, sharePool, waveCountOf } from './scene13/Scene13Relay';
 import type { LineupGeneral } from '../legion/MeleeCorps';
 import { stepVolley } from './scene13/Scene13Volley';
-import { backPrey, flankFree, flankSpot, hunting, mustAnswer, stepCavalryFlank, type FlankPlan } from './scene13/Scene13CavalryFlank';
+import { backPrey, flankFree, flankSpot, hunting, mustAnswer, stepCavalryFlank, type FlankPlan, leadSquad } from './scene13/Scene13CavalryFlank';
+import { type CloseOrder, closeSpot, holdFoot, stepCloseOrder } from './scene13/Scene13CloseOrder';
 import { fieldReport } from './scene13/Scene13FieldReport';
 import { freshSquads, joinSquadNear, squadOf, stepSquads } from './scene13/Scene13Squads';
 import { newRegroupState, regroupSpot, stepRegroup, type Regroup, type RegroupState } from './scene13/Scene13Regroup';
@@ -69,8 +71,6 @@ import { speechAnnouncer } from '../audio/SpeechAnnouncer';
 import type { TournamentLive } from '../quickbattle/TournamentCommentary';
 import type { MeleeLive } from '../player/MeleeCommentary';
 import { WAR_TYPES, type WarType } from '../data/WarTypes';
-import { categorizeUnit } from '../legion/formation/deUnitCategories';
-import { computeDeFormationLayout, type DeCategoryGroup } from '../legion/formation/deFormationLayout';
 import type { Scene13PlayerSetup } from '../player/PlayerHero';
 import { withPlayerPeakStats } from '../player/PlayerGrowth';
 import { withCommander } from '../data/generalHeroUnits';
@@ -101,8 +101,8 @@ import {
 } from './scene13/Scene13SpriteCache';
 
 import {
-    RANGED_TYPES, WALL_GATE_STATS, deBuildingStats, SIGHT_MAP, DE_FORMATION_LAYOUT, LAYOUT,
-    SIDE_LANES, COMMANDER_CELL, REGION_BUILDING_STYLE,
+    RANGED_TYPES, WALL_GATE_STATS, deBuildingStats, SIGHT_MAP, 
+    SIDE_LANES, REGION_BUILDING_STYLE,
     FACTION_BUILDING_STYLE,
     marchFilesOf, marchFilesForSide, MARCH_FILES_DEFAULT, MARCH_SP, MARCH_SP_DEPTH_MAX, ROW_DEPTH, ROW_PITCH, COL_SPACING, marchSpacingOf, marchDepthSpacingOf,
     UNIT_RADIUS, LOOP_WINDOW_IDLE_SEC, spacingClassOf,
@@ -163,7 +163,7 @@ import { render } from './scene13/Scene13Render';
 import { initScene13SkillSystem, resolveAutoNextSkill, getScene13SkillState, tickScene13Skills, denseClusterCenter, drainSidePool, ambushFlankAnchors, spawnImmediateSkillReinforcements, triggerScene13Skill, castLoafSummary, stepSkillKills, SKILL_FRENZY_DMG, SKILL_FRENZY_ATKSPD, SKILL_SHIELD_TAKEN, SKILL_DEFECT_INVULN_SEC, SKILL_PANIC_TAKEN, SKILL_PANIC_SEC, SKILL_SHIELD_SEC, SKILL_FRENZY_MOVE, SKILL_PANIC_MOVE } from './scene13/Scene13Skills';
 import { rebuildPlayerCtlLanes, setHeroMoveToScreen, setupPlayerUnits, stepHeroInput, heroDown, syncRepToLiveSquad, respawnRepUnit, keepRepWithTroops } from './scene13/Scene13PlayerUnits';
 import { loadDynMeta, preserveCompletedBank, ensureType, ensureProj, ensureFx } from './scene13/Scene13UnitAssets';
-import { bindWallSections, buildingDefense, hitBuilding, collapseOneWall, collapsibleSprites, ensureDestrAssetsFor, collapseToRubble, pickCenterBuilding, trackCityBuilding, stepArrowTowers, fireDefBuildingVolley } from './scene13/Scene13CityFight';
+import { bindWallSections, isWallPost, buildingDefense, hitBuilding, collapseOneWall, collapsibleSprites, ensureDestrAssetsFor, collapseToRubble, pickCenterBuilding, trackCityBuilding, stepArrowTowers, fireDefBuildingVolley } from './scene13/Scene13CityFight';
 import { perfDoctor } from '../debug/PerfDoctor';
 import { loadNatureAsset, natureAssetBytes, trimNatureCache, NATURE_CACHE_MAX_BYTES } from './scene13/Scene13NatureAssets';
 import { distAt, endpoint, Scene13SiegeFlow, stepsAt, waypoint } from './scene13/Scene13SiegeFlow';
@@ -1433,15 +1433,18 @@ export class Scene13WarLayer {
      * 供战斗面板显示用 —— 13 期间引擎被冻结，`unit.troops` 是不动的，
      * 面板不接这里就会出现「屏幕上人一直在死、血槽数字纹丝不动」（主人 2026-08-11 提）。
      */
-    public getLiveTroops(): { attacker: number; defender: number } | null {
+    public getLiveTroops(): { attacker: number; defender: number; attackerField: number; defenderField: number } | null {
         // 🔴 残局待命（active=false、lingering=true）也必须继续供数，否则战斗一结束
         //    面板会瞬间掉回引擎那套冻结数值 —— 观感就是「数字突然换了个来源」（主人 2026-08-12 实锤）。
         if (!this.active && !this.lingering) return null;
         // 🔴 按人口加权：象/车 1 精灵 = 2 个兵额、炮 = 3。不加权的话象类文化的兵力会凭空缩水。
         const n = [0, 0];
         for (const sp of this.troopPools) n[sp.f] += Math.max(0, sp.pool) * sp.pop;
-        for (const m of this.men) if (m.hp > 0) n[m.f] += m.pop;
-        return { attacker: Math.round(n[0] * this.troopsPerSprite), defender: Math.round(n[1] * this.troopsPerSprite) };
+        // 🔴 [2026-12-31 主人「找个地方可以显示双方上场兵力」] 场上的兵单独报一份
+        const field = [0, 0];
+        for (const m of this.men) if (m.hp > 0) field[m.f] += m.pop;
+        const troops = (v: number): number => Math.round(v * this.troopsPerSprite);
+        return { attacker: troops(n[0] + field[0]), defender: troops(n[1] + field[1]), attackerField: troops(field[0]), defenderField: troops(field[1]) };
     }
 
     /**
@@ -1815,6 +1818,8 @@ export class Scene13WarLayer {
         this.rangedStormAt = -Infinity;
         this.adv = [0, 0];
         this.waveMarch = [false, false];
+        this.closeOrders = [];
+        this.closeAt = 0;
         this.batchSeq = [0, 0];
         this.marchNearSince = [-1, -1, -1];
         this.centerLat = init.centerLat;
@@ -1965,6 +1970,7 @@ export class Scene13WarLayer {
             const deployments = lineups ? sides.flatMap(side => !lineups[side.f].length ? [side] : lineups[side.f].map(({ generalId, factionId }) => ({
                 ...side, factionId: factionId ?? side.factionId, generalId, troops: this.tournament ? WAVE_TROOPS : side.troops, hasElite: !!this.relay || !!getGeneralEliteConfig(generalId),   // 每员武将都有一支主将队，没有精锐的也有，不然没法判他败阵
             }))) : sides;
+            const formationJobs: { ports: WarSpawn[]; keys: string[]; mode: FormationMode }[] = [];
             for (const side of deployments) {
                 const head = lineups?.[side.f][0]?.generalId;   // 本方头一员；没有武将的一方是 undefined
                 const lanes = this.slotsOf(side.region, side.factionId, side.generalId, side.hasElite, side.f);
@@ -1977,48 +1983,6 @@ export class Scene13WarLayer {
                 const poolPer = Math.max(1, Math.round(side.troops / this.troopsPerSprite / n));
                 // 乱斗：全军的兵先记在头一员名下，各员的出兵口备齐后再平均分（见下面的 sharePool）
                 const waiting = !!this.relay && !!head && side.generalId !== head;
-                // 每一排里最宽那一队的横宽（px）：列数 × 本兵种列距 + 体宽；队距按它拉开（见下 colSpacing）
-                const LANE_GAP = 120;
-                /** 主将队与同排邻队之间至少留出的空隙（px）：普通队之间是 LANE_GAP，主将队左右各占一半，取一半即可看起来一样空 */
-                const CMD_GAP = LANE_GAP / 2;
-                const cellOf = (idx: number) => idx >= 9
-                    ? COMMANDER_CELL[mode]
-                    : DE_FORMATION_LAYOUT
-                        ? (this.deFormationCells(lanes2, mode)[idx] ?? LAYOUT[mode][idx])
-                        : LAYOUT[mode][idx];
-                /** 一队列阵时的横宽（px）：(列数-1) × 本兵种列距 + 两侧半径 */
-                const laneWidthOf = (key: string) => (this.filesOfSide(key, side.f) - 1) * marchSpacingOf(key) + 2 * this.radiusOf(key);
-                const rowWidth = new Map<number, number>();
-                lanes2.forEach((lane, idx) => {
-                    const w = laneWidthOf(lane.key);
-                    const r = cellOf(idx).row;
-                    rowWidth.set(r, Math.max(rowWidth.get(r) ?? 0, w));
-                });
-                // 🔴 [2026-10-27 主人报「双方各十队，主将队总是和其他队重叠，请拉开每队之间的间距」]
-                //    根因：主将队（第 10 口）按 COMMANDER_CELL 插在**同一排两队正中间**（col 是半数，如三角 2+3+4 的
-                //    col 0.5），而队距 colSpacing 是按「中心距」给普通队的 ⇒ 主将队到左右邻队的中心距只有**半个队距**
-                //    （356÷2=178px），两边各占约 118px 横宽，必然压上去 58px。
-                //    这里给主将队所在那一排单独定队距：要求 中心距(=|Δcol|×队距) ≥ 两边各半宽 + CMD_GAP，
-                //    即 队距 ≥ (主将队宽 + 邻队宽)/2 ÷ |Δcol| + CMD_GAP÷|Δcol|。同排的普通队跟着一起拉开，仍以主将队居中。
-                const rowSpacing = new Map<number, number>();
-                for (const [row, w] of rowWidth) rowSpacing.set(row, Math.max(COL_SPACING, w + LANE_GAP));
-                const cmdLane = lanes2[9];
-                if (cmdLane) {
-                    const cmdCell = COMMANDER_CELL[mode];
-                    const cmdW = laneWidthOf(cmdLane.key);
-                    lanes2.forEach((lane, idx) => {
-                        if (idx >= 9) return;
-                        const cell = cellOf(idx);
-                        if (cell.row !== cmdCell.row) return;
-                        const dCol = Math.abs(cell.col - cmdCell.col);
-                        if (dCol <= 0) return;   // 同列（方阵主将队独占一排）：纵向另有排距，不用横向拉
-                        const need = ((cmdW + laneWidthOf(lane.key)) / 2 + CMD_GAP) / dCol;
-                        rowSpacing.set(cell.row, Math.max(rowSpacing.get(cell.row) ?? COL_SPACING, need));
-                    });
-                }
-                // 🔴 [2026-11-06 主人令「要一样，都用一个数，用大的」] 三排等距排距（见 rowPitchOf）
-                const pitch = rowPitchOf(side.f);
-                const forwardOfRow = (row: number): number => (1 - row) * pitch;
                 // 晋级赛第二批起，出兵口按开局抽定的上门/下门与落点（见 tournamentWaveTurn）
                 const wave = lineups ? lineups[side.f].findIndex(g => g.generalId === side.generalId) : 0;
                 // 🔴 [2026-12-21 主人令「前四批保持原有出兵口，第五批出现在城中心…使用警戒模式」] 第五批在自家要塞城中心列阵（阵距收拢一半，落点见 tournamentSentrySpot）
@@ -2035,27 +1999,14 @@ export class Scene13WarLayer {
                     if (FIRE_LANCER_TYPES.has(key)) this.ensureProj('PROJ_SHOT');   // 火矛手充能喷火用
                     let x: number, y: number;
                     let outFwd: number | undefined, outSide: number | undefined;
-                    // 阵位：DE 自动排布（开关见 DE_FORMATION_LAYOUT）｜关掉即回到七种经典阵型的 LAYOUT 表
-                    const cell = cellOf(idx);
+                    // 阵位要等分完兵、知道队有多深才排得出，见 layoutFormation；这里只先放在阵心
                     {
                         const base = turn?.base ?? this.spawnBases[side.f];
-                        const uFwd = turn?.fwd ?? this.advanceVec[side.f];
-                        const uSide = turn?.side ?? this.sideVec[side.f];
-                        const forwardOffset = forwardOfRow(cell.row) * (sentry ? 0.5 : 1);
-                        // 🔴 [2026-10-11 主人「攻击方的10个出兵点，都拥挤在一起」]
-                        //    相邻方队横向间隔由局促的 110px 彻底拉开至 210~240px，方阵左右舒展不重叠
-                        // 🔴 [2026-10-20 主人令「每队50人，正好5*10，怎么阵型不对呢？」→ 选方案一]
-                        //    原固定 300px，而一队 10 列横宽约 240px（战车 9 列约 400px）⇒ 同排相邻两队只空 60px、甚至压住，
-                        //    看着连成一整条长线。改为：同排最宽那队的实际横宽 + LANE_GAP 空隙（不小于原 300）。
-                        // 该排队距：普通队按「最宽队横宽 + LANE_GAP」，主将队那排另按上面的主将间隙要求拉宽（见 rowSpacing）
-                        const colSpacing = rowSpacing.get(cell.row)
-                            ?? Math.max(COL_SPACING, (rowWidth.get(cell.row) ?? 0) + LANE_GAP);
-                        let sideOffset = (cell.col - (cell.cols - 1) / 2) * colSpacing * (sentry ? 0.5 : 1);
-                        x = base.x + uFwd.x * forwardOffset + uSide.x * sideOffset;
-                        y = base.y + uFwd.y * forwardOffset + uSide.y * sideOffset;
+                        x = base.x;
+                        y = base.y;
                         // 攻城战守方：口的坐标挂在城内建筑上（玩家复活、技能增兵用）；整批出兵走城外两处、城心一处，见 spawnTick
                         if (this.deCity && side.f === 1) {
-                            outFwd = forwardOffset; outSide = sideOffset;
+                            outFwd = 0; outSide = 0;
                             const slots = this.deCity.slots;
                             // 🔴 [2026-10-11 AA #3/#5 属实] 守方出兵口原为 `slots[idx % slots.length]`：
                             //    险要只有 5~6 个槽（中心城堡+四角箭塔）、矩形/梯形城寨只有 8 个 ⇒
@@ -2078,12 +2029,13 @@ export class Scene13WarLayer {
                         spawned: 0,
                         slotN: 0,
                         lane: lineups ? side.f * SIDE_LANES + idx : this.spawns.length + idx,
-                        row: cell.row,
+                        row: 0,
                         commander: idx >= 9,
                         leads: lineups && idx >= 9 ? side.generalId ?? undefined : undefined,
                         outFwd, outSide, turn, sentry: sentry || undefined, tally,
                     });
                 });
+                formationJobs.push({ ports, keys: lanes2.map(l => l.key), mode });
                 const lu = this.lineup;
                 if (lu) {
                     if (this.tournament) {
@@ -2108,6 +2060,8 @@ export class Scene13WarLayer {
                     this.relay.reserves[f].forEach((r, i) => { r.deployWave = sched[i + 1]; });
                 }
             }
+            // 分兵后的实际池子出来了，按实际队宽队深排阵
+            for (const job of formationJobs) this.layoutFormation(job.ports, job.keys, job.mode);
             if (this.deCity) this.planSiegeSites();
             // [2026-09-05 玩家] 玩家在军中 → 布置玩家 + 自带精锐编队 + 受控编队（在 initPool 之前，精锐兵力计入本方总量）
             this.setupPlayerUnits(init);
@@ -3280,57 +3234,6 @@ export class Scene13WarLayer {
      * 口内 key 为兵种 id，与 UNIT_ASSETS 键一致。
      */
     /**
-     * DE 自动排布：用 DE 的算法（group.cpp `FUN_1410da2d0`）算这支队的九个阵位。
-     *
-     * 契约与 `LAYOUT` 完全一致（`{col,row,cols}`：row 0/1/2＝前/中/后，cols＝该行人数，col＝行内序号），
-     * 所以下游（forwardOffset / sideOffset / colSpacing）一行都不用改。
-     *
-     * 两条纪律：
-     *   ① **分类顺序按编制里首次出现的顺序**（`order:'given'`）—— 保住我们自己的前/中/后语义，
-     *      不会被 DE 的引擎索引顺序把骑兵排到步兵前面（主人 2026-10-12 批准的方案 A）；
-     *   ② **主将队（第 10 口）不参与**队内分类，走 `COMMANDER_CELL`。
-     */
-    private deFormationCells(lanes: { key: string }[], mode: FormationMode): { col: number; row: number; cols: number }[] {
-        const body = lanes.slice(0, 9);
-        const cacheKey = mode + '|' + body.map((l) => l.key).join(',');
-        const hit = this.deCellCache.get(cacheKey);
-        if (hit) return hit;
-
-        const groups: (DeCategoryGroup & { idx: number[] })[] = [];
-        const byCat = new Map<number, DeCategoryGroup & { idx: number[] }>();
-        body.forEach((lane, idx) => {
-            const wt = WAR_TYPES[lane.key];
-            const cat = categorizeUnit(lane.key, wt?.cls) as number;
-            let g = byCat.get(cat);
-            if (!g) {
-                // 该兵种的间距 = UNIT_PX × sz（对应 DE 的「每个单位自己的间距」*(float*)(unit+6)）
-                g = { category: cat as DeCategoryGroup['category'], count: 0, spacing: UNIT_PX * (wt?.sz ?? 1), idx: [] };
-                byCat.set(cat, g);
-                groups.push(g);
-            }
-            g.count += 1;
-            g.idx.push(idx);
-        });
-
-        const r = computeDeFormationLayout(groups, { axis: 'line', order: 'given' });
-        const out: { col: number; row: number; cols: number }[] = body.map(() => ({ col: 0, row: 0, cols: 1 }));
-        let rowBase = 0;
-        for (const gl of r.groups) {
-            const src = byCat.get(gl.category as number);
-            if (!src) continue;
-            for (let i = 0; i < gl.count; i++) {
-                const col = i % gl.columns;
-                const rw = Math.floor(i / gl.columns);
-                const inRow = Math.min(gl.columns, gl.count - rw * gl.columns);
-                out[src.idx[i]] = { col, row: rowBase + rw, cols: inRow };
-            }
-            rowBase += gl.lines;
-        }
-        this.deCellCache.set(cacheKey, out);
-        return out;
-    }
-
-    /**
      * 本方每队的「横向列数」（每队 50 人 = 列 × 排）。
      * 🔴 [2026-11-06 主人令「把攻击方的方阵改为，每队是 10*5 的矩形横向方阵前进」]
      * 🔴 [2026-11-07 主人标准「攻击方和防守方的阵型不要完全一样」]
@@ -3342,6 +3245,71 @@ export class Scene13WarLayer {
         return marchFilesForSide(key, f);
     }
 
+    /**
+     * 开阵（2026-12-31 主人「和之前一样，还是三排，只不过中间的的骑兵，向两边扩展了」；野战、攻城、晋级赛、攻守双方同一套，只是攻方矩形、守方方阵）：
+     *   · 旧中排整排是骑兵/弓骑 → 向两边展开，仍在中排深度；中排不是骑兵/弓骑 → 原地留在中排；
+     *   · 主将固定在中排正中；同批多员主将也都留在中排（不再按队数补排）；
+     *   · 攻方队间横向净空 120px、守方方阵 60px，前后排纵向净空 60px；
+     *   · 队块尺寸沿用攻方纵向矩形 / 守方方阵，只改排布。
+     * 晋级赛第五批在要塞城中心警戒，阵距收拢一半（落点见 tournamentSentrySpot）；攻城战守方记成相对城外阵基点的偏移（outFwd / outSide）。
+     */
+    private layoutFormation(ports: WarSpawn[], keys: readonly string[], mode: FormationMode): void {
+        const hasCommander = ports.some(p => p.commander);
+        const quota = this.sideCap / (hasCommander ? SIDE_LANES : SIDE_LANES - 1);
+        const allOut = !!this.tournament || poolPop(ports) <= this.sideCap * BATCH_FULL;
+        const units: FieldFormationUnit[] = ports.map((p) => {
+            const files = this.filesOfSide(p.key, p.f);
+            const radius = this.radiusOf(p.key);
+            const width = (files - 1) * marchSpacingOf(p.key) + 2 * radius;
+            const batch = Math.max(1, Math.ceil(quota / Math.max(1, p.pop)));
+            const sprites = Math.max(1, allOut ? p.pool : (p.pool > 0 ? Math.min(p.pool, batch) : batch));
+            const ranks = Math.max(1, Math.ceil(sprites / files));
+            return {
+                key: p.key,
+                width,
+                back: (ranks - 1) * marchDepthSpacingOf(p.key) + radius,
+                front: radius,
+                commander: !!p.commander,
+            };
+        });
+        // 守方是 10×10 方阵，队宽约为攻方矩形的两倍；同排横净空收到 60px，三条野战道路才排得进远景
+        const lateralGap = ports[0]?.f === 0 ? 120 : 60;
+        const placed = placeFieldFormationUnits(units, keys.slice(0, 9), mode, lateralGap, 60);
+        ports.forEach((p, i) => {
+            const at = placed[i];
+            if (!at) return;
+            const base = p.turn?.base ?? this.spawnBases[p.f];
+            const fwd = p.turn?.fwd ?? this.advanceVec[p.f];
+            const side = p.turn?.side ?? this.sideVec[p.f];
+            const k = p.sentry ? 0.5 : 1, a = at.fwd * k, l = at.x * k;
+            if (p.outFwd !== undefined) {
+                p.outFwd = a;
+                p.outSide = l;
+            } else {
+                p.x = base.x + fwd.x * a + side.x * l;
+                p.y = base.y + fwd.y * a + side.y * l;
+            }
+            p.row = at.row;
+            p.wing = at.wing || undefined;
+        });
+        if (!this.tournament && !this.deCity) {
+            // 阵面伸出远景时整军往里挪（按真实队块的四角量）
+            const lo = { x: Infinity, y: Infinity }, hi = { x: -Infinity, y: -Infinity };
+            ports.forEach((p, i) => {
+                const at = placed[i], u = this.advanceVec[p.f], v = this.sideVec[p.f], w = units[i].width / 2;
+                for (const a of [at.fwd - units[i].back, at.fwd + units[i].front]) for (const b of [-w, w]) {
+                    const X = p.x - this.worldCX + u.x * (a - at.fwd) + v.x * (b - at.x);
+                    const Y = p.y - this.worldCY + u.y * (a - at.fwd) + v.y * (b - at.x);
+                    lo.x = Math.min(lo.x, X); hi.x = Math.max(hi.x, X);
+                    lo.y = Math.min(lo.y, Y); hi.y = Math.max(hi.y, Y);
+                }
+            });
+            const into = (min: number, max: number, edge: number): number => Math.max(0, -edge - min) - Math.max(0, max - edge);
+            const dx = into(lo.x, hi.x, FORMATION_HALF_W), dy = into(lo.y, hi.y, FORMATION_HALF_H);
+            for (const p of ports) { p.x += dx; p.y += dy; }
+        }
+    }
+
     /** 这一方有没有**真武将**：在场的据点武将，或只在这一仗出场的战场人物（不在生卒表里，在场闸对他们恒为 false） */
     private hasStageGeneral(generalId: string | null | undefined): boolean {
         if (!generalId) return false;
@@ -3349,8 +3317,6 @@ export class Scene13WarLayer {
     }
 
     /** DE 自动排布的阵位缓存（键 = 阵型 + 九个兵种键） */
-    private deCellCache = new Map<string, { col: number; row: number; cols: number }[]>();
-
     private slotsOf(region: string, factionId?: string | null, generalId?: string | null, hasElite?: boolean, sideF?: 0 | 1): { key: string }[] {
         // 🔴 [2026-10-20 主人令「没有武将的战术模式中，没有主将队，只保留9对编制」]
         //    无将、或这位武将此刻不在场（历史模式/剧本模式里只剩「XX将军」普通守军）⇒ 不追加第 10 口主将队。战场人物只在那一仗出场，照算有将。
@@ -3568,22 +3534,39 @@ export class Scene13WarLayer {
     private fieldRun = 0;
     private fieldOwed: 0 | 1 | null = null;
 
+    /** 野战开阵的实际占地（按每批最满的一批估队深）：给 fieldWings 排版、避营寨用 */
+    private fieldArmyExtents(f: 0 | 1): { front: number; rear: number; half: number } {
+        const army = { front: 0, rear: 0, half: 0 };
+        const b = this.spawnBases[f], u = this.advanceVec[f], v = this.sideVec[f];
+        const hasCommander = this.portWaves(f).some(w => w.some(p => p.commander));
+        const quota = this.sideCap / (hasCommander ? SIDE_LANES : SIDE_LANES - 1);
+        for (const wave of this.portWaves(f)) {
+            const allOut = !!this.tournament || poolPop(wave) <= this.sideCap * BATCH_FULL;
+            for (const p of wave) {
+                if (p.viewers) continue;
+                const files = this.filesOfSide(p.key, f), radius = this.radiusOf(p.key);
+                const batch = Math.max(1, Math.ceil(quota / Math.max(1, p.pop)));
+                const sprites = Math.max(1, allOut ? (p.pool > 0 ? p.pool : 1) : (p.pool > 0 ? Math.min(p.pool, batch) : batch));
+                const ranks = Math.max(1, Math.ceil(sprites / files));
+                const back = (ranks - 1) * marchDepthSpacingOf(p.key) + radius;
+                const half = (files - 1) / 2 * marchSpacingOf(p.key) + radius;
+                const dx = p.x - b.x, dy = p.y - b.y;
+                const ahead = dx * u.x + dy * u.y, lat = dx * v.x + dy * v.y;
+                army.front = Math.max(army.front, ahead + radius);
+                army.rear = Math.max(army.rear, -ahead + back);
+                army.half = Math.max(army.half, Math.abs(lat) + half);
+            }
+        }
+        return army;
+    }
+
     /**
      * 野战出兵口：每方三处，中路在营前，左右两翼各在营寨一侧，两军的三处一一相对。首批都走中路（中军对中军），以后见 useFieldLane。
      * 🔴 [2026-12-29 主人「野战也请设计下」：同攻城战，免得两军在同一个地方反复拉锯]
      */
     private planFieldLanes(camps: readonly { x: number; y: number }[][]): void {
         const cx = this.worldCX, cy = this.worldCY;
-        const armies = ([0, 1] as const).map(f => {
-            const army = { front: 0, rear: 0, half: 0 }, u = this.advanceVec[f], v = this.sideVec[f], b = this.spawnBases[f];
-            for (const t of this.troopBlocks(f)) {
-                const dx = t.front.x + cx - b.x, dy = t.front.y + cy - b.y, ahead = dx * u.x + dy * u.y;
-                army.front = Math.max(army.front, ahead);
-                army.rear = Math.max(army.rear, t.depth - ahead);
-                army.half = Math.max(army.half, Math.abs(dx * v.x + dy * v.y) + t.half);
-            }
-            return army;
-        });
+        const armies = ([0, 1] as const).map(f => this.fieldArmyExtents(f));
         const wings = fieldWings(armies, this.advanceVec[0], camps.map(q => ({
             c: { x: q.reduce((n, s) => n + s.x, 0) / q.length - cx, y: q.reduce((n, s) => n + s.y, 0) / q.length - cy },
             w: (Math.max(...q.map(s => s.x)) - Math.min(...q.map(s => s.x))) / 2,
@@ -3747,8 +3730,8 @@ export class Scene13WarLayer {
 
     /**
      * 同一批上阵的几员武将怎么站。主将队满编一千人，前后叠着站会排成几十排，压到营寨和城墙，所以：
-     * 头一员的主将队站原位，后面几员依次站进队数最少的那一排；每排主将队居中，普通队往两边让；
-     * 普通队按同排的位次对齐，后一员排在前一员身后（几员的阵型可以不同）。
+     * 主将队并肩站在中排正中；普通队按同排的位次对齐，后一员排在前一员身后（几员的阵型可以不同）；
+     * 各员的翼队都在全军最外侧，同一侧前后叠成一列，中点和中排对齐。
      * 返回各口横挪、后撤多少（px）；这一批不足两支主将队时是空表。
      */
     private abreast(f: 0 | 1, ports: readonly WarSpawn[]): Map<WarSpawn, { side: number; back: number }> {
@@ -3765,7 +3748,7 @@ export class Scene13WarLayer {
         const rowOf = (p: WarSpawn) => { const r = rows.get(p.row) ?? { fwd: at(p).fwd, line: [], leads: [] }; rows.set(p.row, r); return r; };
         const teams = corps.map(c => {
             const byRow = new Map<number, WarSpawn[]>();
-            for (const p of c) if (!p.commander) { const q = byRow.get(p.row); if (q) q.push(p); else byRow.set(p.row, [p]); }
+            for (const p of c) if (!p.commander && !p.wing) { const q = byRow.get(p.row); if (q) q.push(p); else byRow.set(p.row, [p]); }
             for (const q of byRow.values()) { q.sort((a, b) => at(a).lat - at(b).lat); const r = rowOf(q[0]); while (r.line.length < q.length) r.line.push([]); }
             return byRow;
         });
@@ -3773,25 +3756,42 @@ export class Scene13WarLayer {
             const { line } = rows.get(row)!, skip = (line.length - q.length) >> 1;
             q.forEach((p, i) => line[skip + i].push(p));
         }
-        leads.forEach((p, i) => {
-            let to = rowOf(p);
-            if (i) for (const [, r] of [...rows].sort((a, b) => a[0] - b[0])) if (r.line.length + r.leads.length < to.line.length + to.leads.length) to = r;
-            to.leads.push([p]);
-        });
+        for (const p of leads) rowOf(p).leads.push([p]);
         const widthOf = (block: readonly WarSpawn[]): number => Math.max(...block.map(p => (this.filesOfSide(p.key, f) - 1) * marchSpacingOf(p.key) + 2 * this.radiusOf(p.key)));
-        for (const r of rows.values()) {
-            const line = r.line.slice(), gap = r.leads.length ? 40 : 120;
-            line.splice(line.length >> 1, 0, ...r.leads);
-            const w = line.map(widthOf);
-            let x = -(w.reduce((n, v) => n + v, 0) + (line.length - 1) * gap) / 2;
+        const deepOf = (p: WarSpawn): number => Math.ceil(p.pool / this.filesOfSide(p.key, f)) * marchDepthSpacingOf(p.key);
+        let rear = Infinity;   // 前面各排叠完到了哪里：后一排从那儿往后站，不让前排叠起来的队压到身后的主将队
+        let half = 0, top = -Infinity, mid = 0;
+        for (const [row, r] of [...rows].sort((a, b) => a[0] - b[0])) {
+            const line = r.line.slice(), gap = r.line.length + r.leads.length > 5 ? 24 : r.leads.length ? 40 : 120;
+            const front = Math.min(r.fwd, rear - 60), ahead = line.length >> 1;
+            let deepest = 0;
+            line.splice(ahead, 0, ...r.leads);
+            const w = line.map(widthOf), wide = (q: readonly number[]): number => q.reduce((n, v) => n + v + gap, 0);
+            // 有主将的那一排以主将们为中线，别的排各自居中
+            let x = r.leads.length ? -wide(w.slice(0, ahead)) - (wide(w.slice(ahead, ahead + r.leads.length)) - gap) / 2 : -(wide(w) - gap) / 2;
+            half = Math.max(half, -x, x + wide(w) - gap);
             line.forEach((block, i) => {
                 let back = 0;
                 for (const p of block) {
-                    out.set(p, { side: x + w[i] / 2 - at(p).lat, back: back + at(p).fwd - r.fwd });
-                    back += Math.ceil(p.pool / this.filesOfSide(p.key, f)) * marchDepthSpacingOf(p.key);
+                    out.set(p, { side: x + w[i] / 2 - at(p).lat, back: back + at(p).fwd - front });
+                    back += deepOf(p);
                 }
+                deepest = Math.max(deepest, back);
                 x += w[i] + gap;
             });
+            if (r.leads.length) mid = front - deepest / 2;
+            top = Math.max(top, front);
+            rear = front - deepest;
+        }
+        for (const dir of [-1, 1]) {
+            const wing = corps.flatMap(c => c.filter(p => p.wing && Math.sign(at(p).lat - at(c.find(q => q.commander) ?? c[0]).lat) === dir));
+            if (!wing.length) continue;
+            const x = dir * (half + 60 + widthOf(wing) / 2);
+            let front = Math.min(top, mid + (wing.reduce((n, p) => n + deepOf(p) + 60, 0) - 60) / 2);
+            for (const p of wing) {
+                out.set(p, { side: x - at(p).lat, back: at(p).fwd - front });
+                front -= deepOf(p) + 60;
+            }
         }
         return out;
     }
@@ -3969,11 +3969,16 @@ export class Scene13WarLayer {
             let half = (files - 1) / 2 * marchSpacingOf(port.key) + radius;
             let depth = (Math.ceil(count / files) - 1) * marchDepthSpacingOf(port.key) + radius;
             // 几员同一批：身后还排着别员的兵，挪的时候连他们一起留够地方
-            if (port.shift && !port.commander && this.spawns[port.lane] === port) for (const m of this.men) {
-                if (m.f !== port.f || m.lane !== port.lane) continue;
-                const dx = m.x - sp.x - sx, dy = m.y - sp.y - sy, r = this.radiusOf(m.key);
-                depth = Math.max(depth, r - dx * fwd.x - dy * fwd.y);
-                half = Math.max(half, r + Math.abs(dx * side.x + dy * side.y));
+            // 兵只站在当前那一处：分两处城门出兵的口，量另一处时也拿这一处的阵形，不能拿这一处的兵去量那一处的位置
+            if (port.shift && !port.commander && this.spawns[port.lane] === port) {
+                const u = port.turn?.fwd ?? this.advanceVec[port.f], v = port.turn?.side ?? this.sideVec[port.f];
+                const ox = port.x + v.x * port.shift.side - u.x * port.shift.back, oy = port.y + v.y * port.shift.side - u.y * port.shift.back;
+                for (const m of this.men) {
+                    if (m.f !== port.f || m.lane !== port.lane) continue;
+                    const dx = m.x - ox, dy = m.y - oy, r = this.radiusOf(m.key);
+                    depth = Math.max(depth, r - dx * u.x - dy * u.y);
+                    half = Math.max(half, r + Math.abs(dx * v.x + dy * v.y));
+                }
             }
             let best: { x: number; y: number } | null = null;
             for (let r = 48; r <= 1200 && !best; r += 48) {
@@ -4144,6 +4149,7 @@ export class Scene13WarLayer {
      *   · 先挤后绕、夹在中间的不绕：试过一上来就绕，前 12 秒射得到的人少三四成；前排要靠后面挤着才叠得出两三层。自检 tools/check-ranged-arc.mts。
      *   · 挡路的只算**站着的**自己人（在打的、站着等的），走着的不算。近战不走这里。
      *   · 绕哪边：空当近的一边 → 站的人少的一边 → 离本军重心远的一边（中间往两头分）。
+     *   · 主将队不绕（2026-12-31 主人令「主将队，不要绕路打」）：前面一空就往前挤。
      *   · 不往敌人背后绕。绕不通（没空当、撞墙撞树走不动）就回去照旧挤，RANGED_ARC_REST 秒后再说，免得来回走。
      * 返回绕行方向（单位向量）；undefined＝不绕。每 0.2 秒重算一次。
      */
@@ -5459,9 +5465,9 @@ export class Scene13WarLayer {
     }
 
     /** m 正打着门墙 b，敌兵 o 是不是隔在这面墙后面：两人连线穿过墙线的那一点上，还有没有立着的门墙。
-     *  城垛这类独立墙件认不出墙线，按自己正对它的方向判 */
+     *  城角两面墙都挨着，不能只认城门那面的墙线，按自己正对它的方向判 */
     private beyondWall(b: WarBuilding, m: { f: number; x: number; y: number }, o: { x: number; y: number }): boolean {
-        const g = b.section?.gate ?? (b.key === 'STONE_GATE' ? b : null);
+        const g = isWallPost(b) ? null : b.section?.gate ?? (b.key === 'STONE_GATE' ? b : null);
         if (!g) return (o.x - b.x) * (b.x - m.x) + (o.y - b.y) * (b.y - m.y) > 0;
         // 墙沿一条格轴走，只看另一条格轴上两人是不是分在墙线两侧
         const n = this.gateOutwardNormal(g, m.x, m.y), k = n.x * n.y > 0 ? 0 : 1, at = this.tileAB(g.x, g.y)[k];
@@ -5532,8 +5538,9 @@ export class Scene13WarLayer {
     }
 
     /**
-     * 守方在城里守的那一批：主将队在城心，其余各队散在城里四周，各占一处空场列阵；前排的队站在迎敌那一边，远程靠后。
-     * 🔴 [2026-12-29 主人「守方的城中出兵口，可以分散一些」]
+     * 守方在城里守的那一批：固定方阵 3-3-3（三排各三队），主将在前排正中再往前一排；
+     * 全阵以城心居中、朝敌军方向展开，遇到城内建筑由 settle 就近让开。
+     * 🔴 [2026-12-31 主人「城中排阵用方阵 3-3-3」]
      */
     private planCityPosts(ports: readonly WarSpawn[], quota: number): void {
         const free = this.cityFreeSpots(), r = this.ringBox;
@@ -5562,24 +5569,33 @@ export class Scene13WarLayer {
             const ranks = Math.ceil(Math.min(p.pool, quota / Math.max(1, p.pop)) / this.filesOfSide(p.key, 1));
             p.cityPost = { ...c, half: Math.max(0, ranks - 1) * marchDepthSpacingOf(p.key) / 2 };
         };
-        const leads = ports.filter(p => p.commander), squads = ports.filter(p => !p.commander).sort((a, b) => a.row - b.row);
-        leads.forEach((p, i) => { const q = (i - (leads.length - 1) / 2) * 260, [a, b] = this.tileAB(at(ca, cb).x + v.x * q, at(ca, cb).y + v.y * q); post(p, settle(a, b)); });
-        // 一圈最多十二队，再多就分里外两圈
-        const inner = squads.length > 12 ? Math.floor(squads.length / 3) : 0, ring: { x: number; y: number }[] = [], face = Math.atan2(u.y / TAC_TILE_H - u.x / TAC_TILE_W, u.x / TAC_TILE_W + u.y / TAC_TILE_H);
-        for (const [n, k] of [[squads.length - inner, inner ? 0.76 : 0.62], [inner, 0.42]]) for (let i = 0; i < n; i++) {
-            const t = face + (i + 0.5) / n * Math.PI * 2, c = Math.cos(t), d = Math.sin(t), e = R * k / Math.max(Math.abs(c), Math.abs(d));
-            // 方圆之间，四角不顶到墙根
-            const m = (e + R * k) / 2;
-            ring.push(settle(ca + c * m, cb + d * m));
-        }
-        ring.sort((a, b) => (b.x - a.x) * u.x + (b.y - a.y) * u.y);
-        for (let i = 0; i < squads.length;) {
-            let j = i;
-            while (j < squads.length && squads[j].row === squads[i].row) j++;
-            const line = ring.slice(i, j).sort((a, b) => (a.x - b.x) * v.x + (a.y - b.y) * v.y);
-            squads.slice(i, j).sort((a, b) => (a.outSide ?? 0) - (b.outSide ?? 0)).forEach((p, k) => post(p, line[k]));
-            i = j;
-        }
+        // 城中守军固定方阵 3-3-3：三排各三队；主将站在前排正中再往前一排（同老方阵矛头位）
+        if (!ports.length) return;
+        const leads = ports.filter(p => p.commander);
+        const squads = ports.filter(p => !p.commander).sort((a, b) => a.lane - b.lane);
+        const blockOf = (p: WarSpawn): { width: number; depth: number } => {
+            const files = this.filesOfSide(p.key, 1), radius = this.radiusOf(p.key);
+            const ranks = Math.max(1, Math.ceil(Math.min(p.pool, quota / Math.max(1, p.pop)) / files));
+            return { width: (files - 1) * marchSpacingOf(p.key) + 2 * radius, depth: (ranks - 1) * marchDepthSpacingOf(p.key) + 2 * radius };
+        };
+        const all = [...squads, ...leads];
+        const widest = Math.max(1, ...all.map(p => blockOf(p).width));
+        const deepest = Math.max(1, ...all.map(p => blockOf(p).depth));
+        // 3×3 方阵按等距 400px 排（够老城圈里摆开、相邻队也不挤；大块头再按实际队宽队深撑开）
+        const step = Math.max(400, widest + 120, deepest + 30);
+        const colStep = step, rowStep = step;
+        const center = at(ca, cb);
+        const put = (p: WarSpawn, fwd: number, lat: number): void => {
+            const wx = center.x + u.x * fwd + v.x * lat, wy = center.y + u.y * fwd + v.y * lat;
+            let [a, b] = this.tileAB(wx, wy);
+            const da = a - ca, db = b - cb, d = Math.max(Math.abs(da), Math.abs(db));
+            if (d > R - 2) { a = ca + da * (R - 2) / d; b = cb + db * (R - 2) / d; }
+            post(p, settle(a, b));
+        };
+        const rowN = Math.max(3, Math.ceil(squads.length / 3));
+        const rowFwd = (r: number): number => (leads.length ? rowN / 2 - (r + 1) : (rowN - 1) / 2 - r) * rowStep;
+        squads.forEach((p, i) => put(p, rowFwd(Math.floor(i / 3)), ((i % 3) - 1) * colStep));
+        leads.forEach((p, i) => put(p, leads.length ? rowN / 2 * rowStep : 0, (i - (leads.length - 1) / 2) * colStep));
     }
 
     /** 城里守军一个人的落点：在本队那处列阵（back＝第几排的纵深，lat＝横位），取最近、还没人占的空地 */
@@ -6928,14 +6944,7 @@ export class Scene13WarLayer {
             const liveGap = (maxP0 > -Infinity && minP1 < Infinity) ? (minP1 - maxP0) : Infinity;
             const near = marchedDist >= 180 && (baseDist - (front0 + this.adv[0] + front1 + this.adv[1]) < MARCH_REL || liveGap < MARCH_REL);
             if (this.marchLingerDone(2, near)) {
-                this.marching = false;
-                this.holdLanes.clear();
-                for (const m of this.men) {
-                    m.march = false;   // 全军同时解除，双方一起炸开接战
-                    m.noFoeSec = LANE_REGROUP_SEC;
-                    m.stuckT = 0;
-                    m.netT = 0;
-                }
+                this.breakMarch();
             }
         }
     }
@@ -6950,7 +6959,7 @@ export class Scene13WarLayer {
             const u = this.advanceVec[f];
             let spd = Infinity, front = -Infinity;
             for (const m of this.men) {
-                if (m.f !== f || m.hp <= 0 || !m.march) continue;
+                if (m.f !== f || m.hp <= 0 || !m.march || m.co) continue;
                 const sp = this.statsFor(m.key, m.f, m.hero === true).spd;
                 if (sp < spd) spd = sp;
                 const p = m.x * u.x + m.y * u.y;
@@ -6988,15 +6997,29 @@ export class Scene13WarLayer {
     private disperseWaveMarch(f: number): void {
         this.waveMarch[f] = false;
         this.marchNearSince[f] = -1;
-        for (const u of this.men) {
-            if (u.f !== f || !u.march) continue;
+        this.breakRanks(this.men.filter(u => u.f === f && u.march && !u.co));
+    }
+    /** 首批列阵（连同城外列阵待敌的守军）解除 */
+    private breakMarch(): void {
+        const ranks = this.men.filter(u => !u.co && (u.march || (u.lane >= 0 && this.holdLanes.has(u.lane))));
+        this.marching = false;
+        this.holdLanes.clear();
+        this.breakRanks(ranks);
+    }
+    /** 骑兵、远程当场散开寻敌；近战步兵继续列阵压上，接战才散（见 Scene13CloseOrder） */
+    private breakRanks(men: WarMan[]): void {
+        for (const u of men) {
             u.march = false;
             u.port = null;
             u.noFoeSec = LANE_REGROUP_SEC;
             u.stuckT = 0;
             u.netT = 0;
         }
+        holdFoot(this, men);
     }
+    /** 还列着阵的步兵队（见 Scene13CloseOrder） */
+    closeOrders: CloseOrder[] = [];
+    closeAt = 0;
 
     /** 🔴 [2026-10-12 主人令] 流场寻敌：重算本场的进城 / 出城流场（每秒一次，障碍没变就用上次的） */
     private buildFlowField(): void {
@@ -7994,6 +8017,7 @@ export class Scene13WarLayer {
         this.enemyCen = [0, 1].map(f => cn[f] ? { x: cx[f] / cn[f], y: cy[f] / cn[f] } : hidden[f] ? this.spawnBases[f] : null);
         this.phaseMark('pre');
         this.marchTick(dt, deploying);
+        stepCloseOrder(this, dt);
         if (this.regroupOn && !deploying && !this.marching && this.battleType !== 'siege') stepRegroup(this, dt);
         this.phaseMark('march');
 
@@ -8451,16 +8475,7 @@ export class Scene13WarLayer {
         //    目视迎战距离拉大至 600px，敌军进入阵前 600px 即全军迎战。
         if (this.holdLanes.size && m.lane >= 0 && this.holdLanes.has(m.lane)
             && (!this.marching || m.foe || (m.hurtAt !== undefined && this.battleSec - m.hurtAt < 1) || (m.next <= dt && this.search(m, 600, 0, false)))) {
-            this.holdLanes.clear();
-            if (this.marching) {
-                this.marching = false;
-                for (const u of this.men) {
-                    u.march = false;
-                    u.noFoeSec = LANE_REGROUP_SEC;
-                    u.stuckT = 0;
-                    u.netT = 0;
-                }
-            }
+            this.breakMarch();
         }
         // 🔴 [2026-08-23 → 2026-10-15 规则沿革]
         //    · 曾规定「攻城战开局双方按兵不动（30 秒待命），等攻城器把墙砸塌」（2026-08-23/09-09）；
@@ -8766,21 +8781,13 @@ export class Scene13WarLayer {
         // 🔴 [2026-10-11 主人报「开战全挤成一排」] **城墙不算锁敌**：攻城战 search 会把 wallGates 当目标，
         //    若按「锁敌即脱队」，全队 50 人第一轮索敌就锁定同一段墙、集体脱队压成一排。
         //    Attack Move 的脱队只对**真敌兵**生效（建筑目标用 'sprite' in foe 区分，见上方交战时计数那段）。
-        if (m.march && m.foe && !('sprite' in m.foe) && m.foe.hp > 0) {
-            // 🔴 [2026-10-27 主人令「保持同速阵型，直至看到敌方」] 列阵推进中一旦有士兵在自身视野（SIGHT）内看到敌兵，全军立即解除同速阵型展开接战
+        if (m.march && !m.co && m.foe && !('sprite' in m.foe) && m.foe.hp > 0) {
+            // 🔴 [2026-10-27 主人令「保持同速阵型，直至看到敌方」] 列阵推进中一旦有士兵在自身视野（SIGHT）内看到敌兵，骑兵、远程立即散开；近战步兵继续列阵，接战才散（2026-12-31 主人令，见 breakRanks）
             //    晋级赛第二批起的列阵（首批已散开后）只放开本方这一批
             if (!this.marching) {
                 this.disperseWaveMarch(m.f);
             } else {
-                this.marching = false;
-                this.holdLanes.clear();
-                for (const u of this.men) {
-                    u.march = false;
-                    u.port = null;
-                    u.noFoeSec = LANE_REGROUP_SEC;
-                    u.stuckT = 0;
-                    u.netT = 0;
-                }
+                this.breakMarch();
             }
             const _d2 = (m.foe.x - m.x) ** 2 + (m.foe.y - m.y) ** 2;
             if (stats.rng > 65 && _d2 <= REACH * REACH) {
@@ -8792,7 +8799,10 @@ export class Scene13WarLayer {
         // 列阵推进期间：移动目标恒为「本口锚点 + 自己的槽位」，每帧跟着阵型走，不走 aimAt。
         // 玩家与普通士兵完全同一套推进槽位公式，不再单走 laneSlotTarget 分支。
         const rgSpot = m.rg && !m.foe && !this.heroOrderPending(m) ? regroupSpot(this, m) : null;
-        if (m.march && m.port && !holdCmd) {
+        const close = holdCmd ? null : closeSpot(this, m);
+        if (close) {
+            [m.tx, m.ty] = close;
+        } else if (m.march && m.port && !holdCmd) {
             const uFwd = this.fwdOf(m);
             const uSide = this.sideOf(m);
             const fwdDist = this.adv[m.f] - m.dep;
@@ -9091,7 +9101,7 @@ export class Scene13WarLayer {
                         }
                     }
                 }
-                const arc = stats.rng > 65 && !m.siegeW && !m.guardPost && !('sprite' in foe) && chasePt === rawChase
+                const arc = stats.rng > 65 && !m.siegeW && !m.guardPost && !leadSquad(this, m) && !('sprite' in foe) && chasePt === rawChase
                     ? this.rangedArcDir(m, foe, ux, uy) : undefined;
                 const prevAvoid = m.avoidT ?? 0;
                 const prevAbs = Math.abs(prevAvoid);
@@ -9667,6 +9677,13 @@ export class Scene13WarLayer {
     slowLagMs = 0;
 
     /** 每帧推进（GameAppLoop 场景激活分支调用；dt = 场景秒，已乘 SCENE13_TIME_SCALE） */
+    /** 暂停战术推演时仍逐帧重绘：只让缩放/拖动等手动视角操作即时反映到画面，不推进任何战斗时间 */
+    public renderPaused(): void {
+        if (!this.active && !this.lingering) return;
+        if (this.pending > 0 && !this.assetsReadyOnce && !this.useGroundGL) return;
+        render.call(this);
+    }
+
     public tick(dt: number): void {
         // 战术场最后一个兵的慢动作：只放慢战场，镜头照走真实时间
         const finale = this.finale;

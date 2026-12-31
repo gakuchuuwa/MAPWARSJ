@@ -768,7 +768,7 @@
       "守方": {
         "势力id": "canlang_qiang",
         "主将名": "参狼羌武将",
-        "主将id": "canlang_qiang_wujiang",
+        "主将id": "canlang_qiang_shouling",
         "兵力": 4000,
         "出征据点": "city_qiuchi",
         "途经": [],
@@ -915,7 +915,7 @@
       "守方": {
         "势力id": "wuhuan",
         "主将名": "乌桓武将",
-        "主将id": "wuhuan_wujiang",
+        "主将id": "wuhuan_shouling",
         "兵力": 3000,
         "出征据点": "city_jining",
         "途经": [],
@@ -965,7 +965,7 @@
       "守方": {
         "势力id": "qiuci",
         "主将名": "龟兹国王",
-        "主将id": "qiuci_qiuciguowang",
+        "主将id": "qiuci_shouling",
         "兵力": 15000,
         "出征据点": "city_yiluolucheng",
         "途经": [],
@@ -1209,7 +1209,7 @@
       "攻方": {
         "势力id": "canlang_qiang",
         "主将名": "参狼羌武将",
-        "主将id": "canlang_qiang_wujiang",
+        "主将id": "canlang_qiang_shouling",
         "兵力": 15000,
         "出征据点": "city_qiuchi",
         "途经": [],
@@ -1469,7 +1469,7 @@
       "守方": {
         "势力id": "chagatai",
         "主将名": "车师武将",
-        "主将id": "chagatai_wujiang",
+        "主将id": "chagatai_shouling",
         "兵力": 7000,
         "出征据点": "city_tuokexun",
         "途经": [],
@@ -1721,7 +1721,7 @@
       "守方": {
         "势力id": "shache",
         "主将名": "莎车武将",
-        "主将id": "shache_wujiang",
+        "主将id": "shache_shouling",
         "兵力": 25000,
         "出征据点": "city_shache",
         "途经": [],
@@ -2076,7 +2076,7 @@
       },
       "守方": {
         "势力id": "donghan",
-        "主将名": "刘尚",
+        "主将名": "永元刘尚",
         "主将id": "han_d_liushang",
         "兵力": 30000,
         "出征据点": "city_lintao",
@@ -2322,7 +2322,7 @@
       "守方": {
         "势力id": "donghan",
         "主将名": "东汉武将",
-        "主将id": "donghan_wujiang",
+        "主将id": "han_d_shouling",
         "兵力": 15000,
         "出征据点": "city_tianshui",
         "途经": [],
@@ -2566,7 +2566,7 @@
       "守方": {
         "势力id": "xianlingqiang",
         "主将名": "先零武将",
-        "主将id": "xianlingqiang_wujiang",
+        "主将id": "xianlian_qiang_shouling",
         "兵力": 15000,
         "出征据点": "city_quyancheng",
         "途经": [],
@@ -2607,7 +2607,7 @@
       "攻方": {
         "势力id": "xianlingqiang",
         "主将名": "先零武将",
-        "主将id": "xianlingqiang_wujiang",
+        "主将id": "xianlian_qiang_shouling",
         "兵力": 10000,
         "出征据点": "city_quyancheng",
         "途经": [],
@@ -2764,7 +2764,7 @@
       "守方": {
         "势力id": "xianbei",
         "主将名": "鲜卑武将",
-        "主将id": "xianbei_wujiang",
+        "主将id": "xianbei_shouling",
         "兵力": 3000,
         "出征据点": "city_shangdu_nm",
         "途经": [],
@@ -3267,7 +3267,7 @@
       "守方": {
         "势力id": "xianbei",
         "主将名": "鲜卑武将",
-        "主将id": "xianbei_wujiang",
+        "主将id": "xianbei_shouling",
         "兵力": 5000,
         "出征据点": "city_shangdu_nm",
         "途经": [],
@@ -3368,7 +3368,7 @@
       "守方": {
         "势力id": "xianbei",
         "主将名": "鲜卑武将",
-        "主将id": "xianbei_wujiang",
+        "主将id": "xianbei_shouling",
         "兵力": 5000,
         "出征据点": "city_shangdu_nm",
         "途经": [],
@@ -3717,7 +3717,7 @@
       "守方": {
         "势力id": "qiedong_qiang",
         "主将名": "且冻羌武将",
-        "主将id": "qiedong_wujiang",
+        "主将id": "qiedong_qiang_shouling",
         "兵力": 15000,
         "出征据点": "city_xiaoguan",
         "途经": [],
@@ -3767,7 +3767,7 @@
       "守方": {
         "势力id": "xianlian_qiang",
         "主将名": "先零东羌武将",
-        "主将id": "xianlian_qiang_wujiang",
+        "主将id": "xianlian_qiang_shouling",
         "兵力": 15000,
         "出征据点": "city_quyancheng",
         "途经": [],
@@ -4210,7 +4210,7 @@
       "守方": {
         "势力id": "xianbei",
         "主将名": "鲜卑武将",
-        "主将id": "xianbei_wujiang",
+        "主将id": "xianbei_shouling",
         "兵力": 15000,
         "出征据点": "city_shangdu_nm",
         "途经": [],
@@ -4261,7 +4261,7 @@
       "守方": {
         "势力id": "shaodang",
         "主将名": "烧当武将",
-        "主将id": "shaodang_wujiang",
+        "主将id": "shaodang_shouling",
         "兵力": 12000,
         "出征据点": "city_kuozhou",
         "途经": [],
@@ -4311,7 +4311,7 @@
       "守方": {
         "势力id": "xianlian_qiang",
         "主将名": "烧何大帅",
-        "主将id": "xianlian_qiang_shaohedashuai",
+        "主将id": "xianlian_qiang_shouling",
         "兵力": 5000,
         "出征据点": "bf_jishishan",
         "途经": [],
@@ -4508,7 +4508,7 @@
       "守方": {
         "势力id": "xianlian_qiang",
         "主将名": "先零东羌武将",
-        "主将id": "xianlian_qiang_wujiang",
+        "主将id": "xianlian_qiang_shouling",
         "兵力": 10000,
         "出征据点": "city_quyancheng",
         "途经": [],
@@ -4557,7 +4557,7 @@
       "守方": {
         "势力id": "xianlian_qiang",
         "主将名": "先零东羌武将",
-        "主将id": "xianlian_qiang_wujiang",
+        "主将id": "xianlian_qiang_shouling",
         "兵力": 15000,
         "出征据点": "city_quyancheng",
         "途经": [],
@@ -4696,7 +4696,7 @@
       "攻方": {
         "势力id": "xianbei",
         "主将名": "檀石槐西路大人",
-        "主将id": "xianbei_tanshihuaixiludaren",
+        "主将id": "xianbei_shouling",
         "兵力": 5000,
         "出征据点": "bf_beidi_saiwai",
         "途经": [],
@@ -5157,7 +5157,7 @@
       "守方": {
         "势力id": "donghan",
         "主将名": "东汉武将",
-        "主将id": "donghan_wujiang",
+        "主将id": "han_d_shouling",
         "兵力": 5000,
         "出征据点": null,
         "途经": [],

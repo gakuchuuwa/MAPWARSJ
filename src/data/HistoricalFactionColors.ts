@@ -952,7 +952,7 @@ desheng: '#2E6B7A', // 荆襄义军·刘通
     wuge: '#B58A3C', // 吴哥
     mosike_gongguo: '#8C4A2F', // 莫斯科大公国
     pulushi: '#2E3440', // 普鲁士
-    nansong: '#E07A5F', // 南宋
+    nansong: '#DC4851', // 南宋（与北宋 song #DC4850 只差一个数）
     putaoya_diguo: '#1F7A4D', // 葡萄牙帝国
     bobang: '#6C8CD5', // 波旁
     dabuliedian: '#BD3458', // 大不列颠
@@ -989,6 +989,49 @@ desheng: '#2E6B7A', // 荆襄义军·刘通
     luomaniya: '#C9A35A', // 罗马涅公国
     laqiweiwu: '#282379', // 拉齐维乌
     sibolaituo: '#92A258', // 斯波莱托公国
+    // ── 2026-12-31 补齐：先秦古国、汉末义军、南中与交州 ──
+    nanzhong_yijun: '#C8895F', // 南中（铜赭）
+    jiuzhen_yijun: '#E7E240', // 九真义军（九真金）
+    jiaozhi_yijun: '#26C5B8', // 交趾军（交州海青）
+    cai_guo: '#CE3648', // 蔡国（姬姓宗周尚赤）
+    ju_guo: '#2FB186', // 莒国（海岱青绿）
+    xu_guo: '#517CC8', // 徐国（淮泗青蓝）
+    wei_guo: '#2A1CAB', // 卫国（河淇靛蓝）
+    song_guo: '#DADABE', // 宋国（殷商之后尚白）
+    zheng_guo: '#48283B', // 郑国（缁衣深紫褐）
+    cao_guo: '#CDB74C', // 曹国（陶丘土金）
+    qi_guo_chunqiu: '#10393C', // 杞国（夏后尚黑，玄青）
+    tan_guo: '#B97850', // 郯国（东夷赭褐）
+    dali_rong: '#CDC465', // 大荔戎（沙苑草赭）
+    fan_shi: '#A16AAF', // 范氏（晋卿紫）
+    zhonghang_shi: '#B85347', // 中行氏（晋卿赤褐）
+    zhi_shi: '#2C5FC3', // 智氏（晋阳水蓝）
+    wuzhong: '#7BC936', // 无终（燕山青绿）
+    dai_chenyu: '#4134CB', // 西楚代国（代地蓝紫）
+    baiyue: '#33CCA6', // 百越（百越青）
+    chen_gui: '#80197C', // 妫陈（陈地紫）
+    gija_joseon: '#3DA477', // 箕氏朝鲜（箕氏青绿）
+    han_xin: '#37BE4E', // 西汉韩国（韩地青绿）
+    zhao_liusui: '#5A162C', // 西汉赵国（赵地玄绛）
+    zhenggong_jun: '#1A741A', // 广汉山君义军（山君林绿）
+    suling_jun: '#5C68A3', // 山阳铁官徒（铁徒灰青）
+    dengfeng_jun: '#4376D6', // 淯阳军（淯水蓝）
+    dongxian_jun: '#3C9CAF', // 东海军（东海青）
+    qinfeng_chu: '#E16737', // 楚黎（楚漆朱）
+    pangmeng_jun: '#BB6C44', // 东平军（东平褐）
+    lufang_han: '#AF314B', // 卢芳汉（汉赤）
+    gumo: '#DBCA33', // 姑墨（西域沙金）
+    lizhong_man: '#44C197', // 澧中蛮（澧水碧）
+    zhangying_jun: '#56B3D2', // 广陵义军（江淮天青）
+    chenjing_jun: '#C0C43B', // 陈留义军（陈景黄衣称帝，黄）
+    zhuda_jun: '#E13339', // 居风义军（居风朱）
+    buyang_jun: '#2CAA58', // 长沙零陵义军（湘南翠）
+    hulan_jun: '#39CB34', // 桂阳义军（桂阳碧）
+    xuchang_yijun: '#A432AE', // 会稽义军（句章紫）
+    yizhou_yi: '#21ABA2', // 益州诸夷（滇池碧）
+    lianglong_jun: '#962C84', // 交趾义军（交州紫）
+    liuyao_jun: '#6DBFD0', // 扬州军（扬州天青）
+    yizhou_mu: '#BD428C', // 益州军（益州锦红）
 };
 
 function assertUniqueFixedColors(map: Record<string, string>): void {

@@ -1077,6 +1077,47 @@ export const STARTING_CAPITALS: Record<string, string> = {
   'luomaniya': 'city_ravenna',
   'laqiweiwu': 'city_kawunas',
   'sibolaituo': 'city_perusia',
+  // ── 2026-12-31 补齐：西晋、先秦古国、汉末义军、南中与交州 ──
+  'xijin': 'city_luoyang', // 西晋（司马炎代魏，都洛阳）
+  'nanzhong_yijun': 'city_tuodongcheng', // 南中（雍闿据益州郡，滇池）
+  'jiuzhen_yijun': 'city_xidu', // 九真义军（蓝山，九真郡）
+  'jiaozhi_yijun': 'city_shenglong', // 交趾军（交州，昇龙）
+  'cai_guo': 'city_chenjun', // 蔡国（平侯复国迁新蔡）
+  'ju_guo': 'city_ju', // 莒国（莒城）
+  'xu_guo': 'city_sizhou', // 徐国（徐城在泗州临淮）
+  'wei_guo': 'city_puyang', // 卫国（春秋帝丘国都）
+  'song_guo': 'city_shangqiu', // 宋国（微子封宋，都商丘）
+  'cao_guo': 'city_dingtao', // 曹国（曹都陶丘）
+  'tan_guo': 'city_tancheng', // 郯国（郯城故都）
+  'dali_rong': 'city_shayuan', // 大荔戎（同州，大荔戎王城）
+  'fan_shi': 'city_zhaoge', // 范氏（范、中行二氏据朝歌）
+  'zhonghang_shi': 'city_zhaoge', // 中行氏（范、中行二氏据朝歌）
+  'zhi_shi': 'city_yuxian_sx', // 智氏（知瑶驻地盂县）
+  'wuzhong': 'city_wuzhong', // 无终（无终子国故地）
+  'dai_chenyu': 'city_daixian', // 西楚代国（代王城，灵仙）
+  'chen_gui': 'city_huaiyang', // 妫陈（胡公封陈，都宛丘）
+  'gija_joseon': 'city_pyongyang', // 箕氏朝鲜（平壤旧都）
+  'han_xin': 'city_canhe', // 西汉韩国（参合）
+  'zhao_liusui': 'city_handan', // 西汉赵国（刘遂都邯郸）
+  'zhenggong_jun': 'city_mianzhuguan', // 广汉山君义军（郑躬起广汉，鹿头关）
+  'suling_jun': 'city_juye', // 山阳铁官徒（巨野，山阳郡）
+  'dengfeng_jun': 'city_xinye', // 淯阳军（邓奉新野人）
+  'dongxian_jun': 'city_tancheng', // 东海军（董宪据郯城）
+  'qinfeng_chu': 'city_xiangyang', // 楚黎（秦丰据黎丘，襄阳）
+  'pangmeng_jun': 'city_dongping', // 东平军（庞萌自号东平王）
+  'lufang_han': 'city_chilechuan', // 卢芳汉（都九原）
+  'gumo': 'city_bohuancheng', // 姑墨（拨换城，姑墨国故地）
+  'lizhong_man': 'city_cili', // 澧中蛮（慈利，澧水上游）
+  'zhangying_jun': 'city_hailing', // 广陵义军（张婴活动于广陵，海陵）
+  'chenjing_jun': 'city_yongqiu', // 陈留义军（雍丘）
+  'zhuda_jun': 'city_xidu', // 居风义军（蓝山，居风县在清化）
+  'buyang_jun': 'city_yongzhou_hn', // 长沙零陵义军（泉陵，零陵郡治）
+  'hulan_jun': 'city_guiyang', // 桂阳义军（桂阳郡治）
+  'xuchang_yijun': 'city_qingyuan_zj', // 会稽义军（句章，宁波）
+  'yizhou_yi': 'city_tuodongcheng', // 益州诸夷（滇池，益州郡治）
+  'lianglong_jun': 'city_hepu', // 交趾义军（海门，合浦乌浒）
+  'liuyao_jun': 'city_changzhou', // 扬州军（延陵）
+  'yizhou_mu': 'city_chengdu', // 益州军（刘焉徙治成都）
 };
 
 // @ts-ignore
@@ -1090,4 +1131,3 @@ if (import.meta.hot) {
         console.log(`[HMR] StartingCapitals → ${Object.keys(newModule.STARTING_CAPITALS).length} 条首都映射已热更新`);
     });
 }
-

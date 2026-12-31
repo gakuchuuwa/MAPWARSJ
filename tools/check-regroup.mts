@@ -1,7 +1,7 @@
 /**
  * 重新整队自检（离线推演，不开画面）：打完一批、下一批还在路上的空档里，队伍收不收得拢、归位抖不抖、胜负偏不偏。
- * 用法：npx tsx --import ./tools/sim-preload.mjs tools/check-regroup.mts <种子> [off] [swap] [near] [mix] [crowd] [cup]
- *   off＝关掉重新整队作对照；swap＝左右互换（查偏向）；near＝第二批从近处来；mix＝强方自己的第二批也同时到，与老兵同队同位子；crowd＝弱方第二批只有三队，强方十队挤着去打；cup＝晋级赛环境（两座要塞的位置、战场中间一汪水）
+ * 用法：npx tsx --import ./tools/sim-preload.mjs tools/check-regroup.mts <种子> [off] [swap] [near] [mix] [crowd] [cup] [wing]
+ *   off＝关掉重新整队作对照；swap＝左右互换（查偏向）；near＝第二批从近处来；mix＝强方自己的第二批也同时到，与老兵同队同位子；crowd＝弱方第二批只有三队，强方十队挤着去打；cup＝中排骑兵两翼、主将居中另见 wing；cup 是晋级赛环境（两座要塞的位置、战场中间一汪水）
  * 抖：没有敌人的兵，相邻两帧位移方向相反（各超过 0.15px）、转过脸 0.7 秒内又转回来、站走姿势 0.7 秒内来回变、走着走着停一两帧又走（一顿一顿），都折算成每人每秒。
  */
 const node = (): any => ({ style: {}, dataset: {}, classList: { add() {}, remove() {}, toggle() {} }, getContext: () => null, appendChild() {}, append() {}, addEventListener() {}, removeEventListener() {}, setAttribute() {}, querySelector: () => null, querySelectorAll: () => [] });
@@ -10,7 +10,7 @@ Object.assign(globalThis, { window: globalThis, Image: class {}, Audio: class { 
   document: { ...node(), createElement: node, createElementNS: node, documentElement: node(), body: node(), head: node(), getElementById: () => null }, addEventListener() {}, removeEventListener() {}, screen: {}, devicePixelRatio: 1, innerWidth: 1920, innerHeight: 1080,
   location: { search: '', hostname: '', href: 'http://x/', protocol: 'http:' }, requestAnimationFrame: () => 0, matchMedia: () => ({ matches: false, addEventListener() {} }) });
 const { Scene13WarLayer } = await import('../src/ui/Scene13WarLayer') as any;
-const args = process.argv.slice(2), SEED = Number(args[0] ?? 7), OFF = args.includes('off'), SWAP = args.includes('swap'), NEAR = args.includes('near'), MIX = args.includes('mix'), CROWD = args.includes('crowd'), CUP = args.includes('cup');
+const args = process.argv.slice(2), SEED = Number(args[0] ?? 7), OFF = args.includes('off'), SWAP = args.includes('swap'), NEAR = args.includes('near'), MIX = args.includes('mix'), CROWD = args.includes('crowd'), CUP = args.includes('cup'), WING = args.includes('wing');
 let seed = SEED;
 Math.random = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 const CX = 6000, CY = 3000, DT = 1 / 30, SP = 24;
@@ -21,9 +21,9 @@ Object.assign(L, { worldCX: CX, worldCY: CY, battleSec: 1, deployT: 0, battleTyp
 const KEYS = ['militia', 'cavalier', 'archer'];
 let id = 0; const spawns: any[] = [];
 const wave = (f: 0 | 1, n: number, back = 0): any[] => { const out: any[] = [];
-  for (let i = 0; i < 10; i++) { const cmd = i === 9, row = cmd ? -1 : Math.floor(i / 3), col = cmd ? 0 : i % 3 - 1, key = cmd ? 'cavalier' : KEYS[row], lane = f * 10 + i;
+  for (let i = 0; i < 10; i++) { const cmd = i === 9, row = cmd ? (WING ? 1 : -1) : Math.floor(i / 3), wing = WING && !cmd && row === 1, col = cmd ? 0 : wing ? [-2, 2, 3][i % 3] : i % 3 - 1, key = cmd ? 'cavalier' : KEYS[row], lane = f * 10 + i;
     const x0 = base[f].x - adv[f].x * back + adv[f].x * (1 - row) * 260, y0 = CY + col * 330;
-    spawns[lane] ??= { f, key, x: x0, y: y0, pool: 0, pop: 1, lane, row, spawned: 0, slotN: 0, commander: cmd || undefined };
+    spawns[lane] ??= { f, key, x: x0, y: y0, pool: 0, pop: 1, lane, row, spawned: 0, slotN: 0, wing: wing || undefined, commander: cmd || undefined };
     for (let k = 0; k < n; k++) { const dep = Math.floor(k / 10) * SP, slotY = (k % 10 - 4.5) * SP, x = x0 - adv[f].x * dep, y = y0 + slotY;
       out.push({ f, key, lane, zid: id++, x, y, tx: x, ty: y, prevX: x, prevY: y, anchorX: x, anchorY: y, y0: y, hp: L.statsFor(key, f).hp, dir: 0, ph: 0, st: 0, foe: null, next: Math.random() * .2, fightT: 0, aimT: 0, fadeT: 0, fadeMax: 1, sepX: 0, sepY: 0, netT: 0, stuckT: 0, stepMax: 0, jx: (Math.random() - .5) * 20, jy: (Math.random() - .5) * 20, dep, slotY, pop: 1, claims: 0, claimsNext: 0, atkers: 0, atkNext: 0, lock: 0, atkSt: 0, flag: false, fo: 0, march: false }); } }
   return out; };
@@ -45,10 +45,15 @@ const shape = (f: number): string => { const men = alive(f); if (!men.length) re
   const R: number[] = []; for (let l = f * 10; l < f * 10 + 10; l++) { const q = men.filter(m => m.lane === l); if (q.length < 6) continue;
     const x = q.reduce((s, m) => s + m.x, 0) / q.length, y = q.reduce((s, m) => s + m.y, 0) / q.length; R.push(Math.sqrt(q.reduce((s, m) => s + (m.x - x) ** 2 + (m.y - y) ** 2, 0) / q.length)); }
   return `${men.length}人 打${Math.round(men.filter(m => m.st !== 0).length / men.length * 100)}% 同队${Math.round(same / n * 100)}% 散开${Math.round(R.reduce((a, b) => a + b, 0) / Math.max(1, R.length))}${L.regroup?.[f] ? ' ' + L.regroup[f].phase : ''}`; };
+const seen: any[] = []; let formed = 0, wrong = 0;
 const T0 = Date.now(); let frames = 0, end = -1;
 for (let t = 0, n = 0; t < 170 && Date.now() - T0 < 100000; t += DT, n++) {
   for (const m of L.men) { m._x = m.x; m._y = m.y; m._d = m.dir; m._i = m.idlePose; }
   const s0 = performance.now(); L.step(DT); acc.ms += performance.now() - s0; frames++;
+  if (WING) for (const f of [0, 1]) { const g = L.regroup[f]; if (!g || g === seen[f]) continue; seen[f] = g;
+    const q = L.men.filter((m: any) => m.hp > 0 && m.f === f && m.rg), at = (w: boolean) => q.filter((m: any) => !!spawns[m.lane].wing === w).map((m: any) => m.rg.lat), wings = at(true), main = at(false);
+    if (wings.length < 12) continue; formed++; const lo = Math.min(...main), hi = Math.max(...main);
+    if (wings.some((l: number) => l > lo && l < hi) || !wings.some((l: number) => l < lo) || !wings.some((l: number) => l > hi)) wrong++; }
   const inGap = waved > 0 && t - waved > 1.5 && !alive(S).some(m => m.foe);
   for (const m of L.men) { if (m.foe || m.st !== 0 || m._x === undefined) { m._vx = 0; m._vy = 0; continue; }
     const vx = m.x - m._x, vy = m.y - m._y, pv = Math.hypot(m._vx ?? 0, m._vy ?? 0), v = Math.hypot(vx, vy);
@@ -68,3 +73,4 @@ for (let t = 0, n = 0; t < 170 && Date.now() - T0 < 100000; t += DT, n++) {
 }
 const per = (q: any): string => `来回反向 ${(q.rev / Math.max(1, q.sec)).toFixed(3)}、转脸又转回 ${(q.turn / Math.max(1, q.sec)).toFixed(3)}、走站来回变 ${(q.flip / Math.max(1, q.sec)).toFixed(3)}、一顿一顿 ${(q.jerk / Math.max(1, q.sec)).toFixed(3)} 次/人·秒`;
 console.log(`种子 ${SEED}${OFF ? ' 关' : ' 开'}${SWAP ? ' 左右互换' : ''}${NEAR ? ' 近' : ''}\n${rows.join('\n')}\n空档：${per(gap)}（${gap.sec.toFixed(0)} 人·秒）\n全场：${per(acc)}\n${Object.entries(kinds).map(([k, q]) => `  ${k}：${per(q)}（${q.sec.toFixed(0)} 人·秒）`).join('\n')}\n连着抖的人：${shaking.size}（1.5 秒里来回 5 次以上）${[...new Set(shaking.values())].join('、')}\n${samples.join('\n')}\n最抖 5 人反向次数：${[...worst.values()].sort((a, b) => b - a).slice(0, 5).join('、')}\n结束 ${end.toFixed(0)}秒 强余 ${alive(S).length} 弱余 ${alive(W).length} 每帧推演 ${(acc.ms / frames).toFixed(2)}ms 用时 ${((Date.now() - T0) / 1000).toFixed(0)}秒`);
+if (WING) { console.log(`两翼整队 ${formed} 次，翼队没在最外侧 ${wrong} 次`); if (!formed || wrong) process.exit(1); }

@@ -30,7 +30,10 @@ const SKIP_TOP = new Set(['avg', 'bgm_backup', 'inbox']);
 // 扫描引用时要跳过的文件（这些只是"指向立绘的派生/调校表"，不代表某武将在用它，不算引用）：
 //   · portrait_canonical.ts —— 内容去重表，键就是闲置副本
 //   · portrait_adjust.ts    —— 位置/缩放调校表；有调校记录 ≠ 被武将使用（旧图变孤儿后仍留着记录）
-const REF_SCAN_SKIP = new Set(['portrait_canonical.ts', 'portrait_adjust.ts']);
+// 数据表 JSON 也算引用（如 src/data/chronicle/EventGenerals.generated.json 的事件武将立绘）；调校账本只是派生记录。
+const REF_SCAN_SKIP = new Set(['portrait_canonical.ts', 'portrait_adjust.ts', 'portrait_adjust_ledger.json']);
+// 整夹跳过：调校表的时间戳备份，同属派生数据（与 rename_duplicate_idle_portraits.mjs 口径一致）
+const REF_SCAN_SKIP_DIRS = new Set(['portrait_adjust_backups']);
 
 // ── 1) 收集全项目代码里出现过的 png 引用 ──
 // 2026-07-31 修：原来只取 basename，跨夹同名文件会被误判为"被引用"而逃过分类
@@ -63,8 +66,9 @@ function walkCode(dir) {
         const p = path.join(dir, ent.name);
         if (ent.isDirectory()) {
             if (ent.name === 'node_modules' || ent.name === '.git') continue;
+            if (REF_SCAN_SKIP_DIRS.has(ent.name)) continue;
             walkCode(p);
-        } else if (/\.(ts|tsx|js|mjs|cjs)$/i.test(ent.name) && !REF_SCAN_SKIP.has(ent.name)) {
+        } else if (/\.(ts|tsx|js|mjs|cjs|json)$/i.test(ent.name) && !REF_SCAN_SKIP.has(ent.name)) {
             addRefsFromText(fs.readFileSync(p, 'utf-8'));
         }
     }
@@ -118,7 +122,7 @@ for (const ent of fs.readdirSync(ASSETS, { withFileTypes: true })) {
 
 // ── 3) 报告 ──
 console.log(`[闲置立绘重命名] 扫描完成`);
-console.log(`  代码引用的立绘(去重): ${referenced.size}`);
+  console.log(`  代码引用的立绘(去重): ${referencedPaths.size + referencedNames.size}`);
 console.log(`  被引用→保留不动: ${keptUsed}`);
 console.log(`  已是 __闲置__: ${alreadyIdle}`);
 console.log(`  _prev_ 备份跳过: ${skippedPrev}`);

@@ -713,7 +713,7 @@ export const DE_UNITS_CATALOG: DeUnitDef[] = [
     { id: 'heavy_crossbowman', name: '欧洲重装弩手特殊', category: 'ranged', age: 'castle', pathPrefix: '/SUCAI/GENOESECROSSBOWMAN/' },
     { id: 'heavy_swordsman', name: '欧洲古典剑士特殊', category: 'infantry', age: 'antiquity', pathPrefix: '/SUCAI/HEAVYSWORDSMAN/' },
     { id: 'imperial_legionary', name: '罗马帝国军团兵特殊', category: 'infantry', age: 'antiquity', pathPrefix: '/SUCAI/LEGIONARY/' },
-    { id: 'khan', name: '蒙古可汗特殊', category: 'cavalry', age: 'castle', pathPrefix: '/SUCAI/HERO_KHAN/' },
+    { id: 'khan', name: '草原游牧骑兵特殊', category: 'cavalry', age: 'castle', pathPrefix: '/SUCAI/HERO_KHAN/' },
     { id: 'mounted_samurai', name: '倭寇骑士特殊', category: 'cavalry', age: 'castle', pathPrefix: '/SUCAI/HUSSAR/' },
     { id: 'lysander_raider', name: '斯巴达吕山德掠夺者特殊', category: 'infantry', age: 'antiquity', pathPrefix: '/SUCAI/MERCENARY_HOPLITE/' },
     { id: 'outlaw', name: '亡命之徒特殊', category: 'ranged', age: 'feudal', pathPrefix: '/SUCAI/ARCHER/' },
@@ -826,7 +826,7 @@ export const DE_UNITS_CATALOG: DeUnitDef[] = [
     { id: 'hero_mikhailoftver', name: '英雄 特维尔亲王米哈伊尔 斯拉夫', category: 'hero', age: 'castle', pathPrefix: '/SUCAI/ELITEBOYAR/' },   // [2026-10-19 补入] DE「Mikhail of Tver」dat#1731；借用「斯拉夫贵族铁骑精锐」兵模
     { id: 'hero_youngjadwiga', name: '英雄 雅德维加（青年） 波兰', category: 'hero', age: 'antiquity', pathPrefix: '/SUCAI/JOANTHEMAID/' },   // [2026-10-19 补入] DE「Young Jadwiga」dat#1732；借用「英雄·少女战士·法兰克」兵模
     { id: 'hero_amoghavarsha', name: '英雄 阿目佉跋沙 达罗毗荼', category: 'hero', age: 'antiquity', pathPrefix: '/SUCAI/ELITEURUMISWORDSMAN/' },   // [2026-10-19 补入] DE「Amoghavarsha」dat#1763；借用「达罗毗荼软剑士精锐」兵模
-    { id: 'hero_ibrahimlodi', name: '英雄 洛迪 印度斯坦', category: 'hero', age: 'feudal', pathPrefix: '/SUCAI/HERO_KHAN/' },   // [2026-10-19 补入] DE「Ibrahim Lodi」dat#1771；借用「蒙古可汗特殊」兵模
+    { id: 'hero_ibrahimlodi', name: '英雄 洛迪 印度斯坦', category: 'hero', age: 'feudal', pathPrefix: '/SUCAI/HERO_KHAN/' },   // [2026-10-19 补入] DE「Ibrahim Lodi」dat#1771；借用「草原游牧骑兵特殊」兵模
     { id: 'hero_mihirabhoja', name: '英雄 迷企罗 波阇 瞿折罗', category: 'hero', age: 'feudal', pathPrefix: '/SUCAI/ELITESHRIVAMSHARIDER/' },   // [2026-10-19 补入] DE「Mihira Bhoja」dat#1762；借用「什里瓦姆沙骑手高级」兵模
     { id: 'hero_shaybanikhan', name: '英雄 昔班尼汗 鞑靼', category: 'hero', age: 'feudal', pathPrefix: '/SUCAI/GIRGENKHAN/' },   // [2026-10-19 补入] DE「Shaybani Khan」dat#1772；借用「英雄·吉尔根汗·库曼」兵模
     { id: 'hero_youngbabur', name: '英雄 巴布尔（青年） 印度斯坦', category: 'hero', age: 'feudal', pathPrefix: '/SUCAI/CAMEL_HEAVY/' },   // [2026-10-19 补入] DE「Young Babur」dat#1768；借用「骆驼骑兵高级」兵模
@@ -845,6 +845,7 @@ export const DE_UNITS_CATALOG: DeUnitDef[] = [
     { id: 'hero_yuanshao', name: '英雄 袁绍 河朔', category: 'hero', age: 'feudal', pathPrefix: '/SUCAI/XIANBEI_RAIDER/' },   // [2026-10-19 补入] DE「Yuan Shao」dat#2046；借用「鲜卑掠骑兵」兵模
     { id: 'hero_zhangjue', name: '英雄 张角 中原', category: 'hero', age: 'castle', pathPrefix: '/SUCAI/MONK_ASIA/' },   // [2026-10-19 补入] DE「Zhang Jue」dat#2050；借用「英雄·昌德·菩达一·瞿折罗」兵模
     { id: 'hero_zhaoyun', name: '英雄 赵云 巴蜀', category: 'hero', age: 'castle', pathPrefix: '/SUCAI/ELITE_STEPPE_LANCER/' },   // [2026-10-19 补入] DE「Zhao Yun」dat#2051；借用「草原枪骑兵高级」兵模
+    { id: 'hero_wanyan', name: '英雄 完颜氏 女真', category: 'hero', age: 'castle', pathPrefix: '/SUCAI/ELITEIRONPAGODA/' },   // [2026-12-31 主人令「用女真精锐铁浮屠的兵模，建立一个英雄，属性适中，名叫完颜氏」；同日主人令：不再指定给完颜各将]
     { id: 'hero_zhouyu', name: '英雄 周瑜 江南', category: 'hero', age: 'antiquity', pathPrefix: '/SUCAI/ELITE_FIRE_ARCHER/' },   // [2026-10-19 补入] DE「Zhou Yu」dat#2044；借用「吴火焰弓箭手精锐」兵模
     { id: 'hero_einarpaunchshaker', name: '英雄 神射手埃纳尔 维京', category: 'hero', age: 'feudal', pathPrefix: '/SUCAI/ELITE_COMPOSITE_BOWMAN/' },   // [2026-10-19 补入] DE「Einar Paunch-Shaker」dat#2727；借用「亚美尼亚复合弓手精锐」兵模
     { id: 'hero_finnarnason', name: '英雄 芬恩 阿纳森 维京', category: 'hero', age: 'castle', pathPrefix: '/SUCAI/HALBERDIER/' },   // [2026-10-19 补入] DE「Finn Arnason」dat#2725；借用「长戟兵」兵模
@@ -1242,6 +1243,7 @@ export const UNIT_SUBCATEGORY: Record<string, SubCategory> = {
     hero_yuanshao: 'horse_archer_hero',
     hero_zhangjue: 'magic_hero',
     hero_zhaoyun: 'mounted_hero',
+    hero_wanyan: 'mounted_hero',
     hero_zhouyu: 'foot_archer_hero',
     hero_einarpaunchshaker: 'foot_archer_hero',
     hero_finnarnason: 'foot_hero',
