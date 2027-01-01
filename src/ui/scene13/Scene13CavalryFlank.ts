@@ -1,13 +1,12 @@
 /**
  * 骑兵绕侧（2026-12-27 主人令「近战骑兵是第二排，或者第三排……如果前方有己方第一排的兵，能绕道第一排的边上再发起冲锋吗」；
  *           2026-12-28 主人令「骑兵绕行，应该攻打对方的后排」「如果碰到了那么打也没关系」；
- *           2026-12-30 主人令「弓骑兵总是拥挤在一起，应该从两边包抄」）。
+ *           2027-01-01 主人令：弓骑兵不绕翼，改为画圆包围、被攻击就放风筝，见 Scene13WarLayer 的 rangedArcDir 与骑射分支）。
  *   · 两翼的近战骑兵（2026-12-31 主人令：中排骑兵开阵向两边展开）：离对方前排近了、或己方前排已接敌，就从外侧兜过去冲对方后排，碰上对方两翼骑兵先打。
- *   · 谁绕：① 两翼的和编在后排的近战骑兵（战象、器械、站岗的不算），第一排已经接敌、正前方又有第一排的人挡着；
- *          ② 弓骑兵（isHorseArcher，不限排次）：还没进射程开火、正前方被己方第一排或已在前方交战/射击的友军堵住时，同样从左右两翼包抄。
- *   · 主将队不绕（2026-12-31 主人令「主将队，不要绕路打」）：骑马、弓骑的主将队都从正面打，见 leadSquad。
- *   · 绕哪边：同队同边。优先不涉水的一头；哪头近走哪头；差不多近就往离阵线中心远的一头分；偏中的队按队号分给两翼；出图或撞城墙/要塞换另一头。
- *   · 怎么走：贴着己方阵线背后横着走到两翼外侧，再顺着侧翼往前包抄。近战骑兵绕过对方第一排、看见后排即冲锋；弓骑兵宽翼错开，绕到侧翼外沿、射程内够得着敌人即停下侧射（优先射后排，被贴身则自动回马射）。
+ *   · 谁绕：① 两翼的和编在后排的近战骑兵（战象、器械、站岗的不算），第一排已经接敌、正前方又有第一排的人挡着。
+ *   · 主将队不绕（2026-12-31 主人令「主将队，不要绕路打」）：骑马的主将队从正面打，见 leadSquad。
+ *   · 绕哪边：同队同边。涉水的一头不走；哪头近走哪头；差不多近就往离阵线中心远的一头分；偏中的队按队号分给两翼；出图或撞城墙/要塞换另一头。
+ *   · 怎么走：贴着己方阵线背后横着走到两翼外侧，再顺着侧翼往前包抄。绕过对方第一排、看见后排即冲锋。
  *   · 打谁：对方编在第二、三排的兵，先挑弓弩手一类远程兵，没有远程兵再挑别的，打完一个接着挑后排的；对方也绕出来的骑兵不算后排。后排没了照常找最近的。
  *   · 路上碰到前排：挡在正前面、或者被围住走不动，就打，打掉了接着绕；只是从旁边擦过、挨了一刀还走得动，不停。
  *   · 什么时候不绕了：绕满 FLANK_MAX_SEC 秒、两军阵线散了。
@@ -17,11 +16,10 @@ import type { Scene13WarLayer } from '../Scene13WarLayer';
 import type { WarMan } from './Scene13Types';
 import { squadOf } from './Scene13Squads';
 import { WAR_TYPES } from '../../data/WarTypes';
-import { canCharge, isHorseArcher, SPREAD_CAP } from './Scene13CombatMath';
+import { canCharge, SPREAD_CAP } from './Scene13CombatMath';
 
 const FLANK_MAX_SEC = 18;
-const FLANK_REST_SEC = 15;        // 近战骑兵绕完一次隔这么久才可能再绕
-const HA_FLANK_REST_SEC = 10;     // 弓骑兵重新拉翼包抄的冷却
+const FLANK_REST_SEC = 15;        // 绕完一次隔这么久才可能再绕
 const FLANK_FREE_SEC = 10;        // 绕过去以后这么久不归队、不受拴绳：不然又被拉回自己那一路
 const FLANK_MAX_DIST = 900;
 const WING_NEAR = 700;            // 两翼骑兵离对方前排这么近就开始兜
@@ -36,7 +34,6 @@ const PINNED_SEC = 0.5;           // 走不动这么久，算被围住
 export interface FlankRun { f: 0 | 1; from: number; next: number; done?: number; bar?: WarMan; barAt?: number; hunt?: number }
 export interface FlankPlan {
     side: 1 | -1;
-    wet?: boolean;                // 这一侧绕行是否要涉水（选边时优先不涉水的一侧）
     ca: number; cl: number;       // 起步时本队的位置（纵、横）：边缘从这里往外找，不跟着队伍走
     ux: number; uy: number;       // 往敌方
     vx: number; vy: number;       // 横向
@@ -90,37 +87,29 @@ function finish(w: Scene13WarLayer, m: WarMan): void {
     m.noFoeSec = 0;
 }
 
-/** 每帧一次：每 PLAN_SEC 秒重算各骑兵队（近战骑兵＋弓骑兵）的绕法，并让被挡住的人开始绕 */
+/** 每帧一次：每 PLAN_SEC 秒重算各近战骑兵队的绕法，并让被挡住的人开始绕 */
 export function stepCavalryFlank(w: Scene13WarLayer): void {
     if (w.battleSec < w.flankAt) return;
     w.flankAt = w.battleSec + PLAN_SEC;
     const walled = w.battleType === 'siege' && w.siegeWithWalls;
     if (walled && !w.outsideWave1Alive) { w.flankPlans.clear(); w.backRow = [[], []]; return; }
     w.backRow = [[], []];
-    const front: WarMan[][] = [[], []], wall: WarMan[][] = [[], []];
-    const engaged = [0, 0], wallEngaged = [0, 0];
+    const front: WarMan[][] = [[], []];
+    const engaged = [0, 0];
     const squads = new Map<number, WarMan[]>();
     for (const m of w.men) {
         const sp = w.spawns[m.lane];
         if (!sp || m.hp <= 0 || m.siegeW || m.guardPost || (m.march && !m.co) || m.rg) continue;
         if (walled ? w.insideRing(m.x, m.y) : w.inTournamentFort(m.x, m.y)) continue;
-        const wt = WAR_TYPES[m.key];
-        const hasFoe = !!m.foe && !('sprite' in m.foe);
-        // 已经绕出去在两翼的弓骑不算中路人墙（防 edge 滚雪球越推越宽）
-        const inCenter = !flankFree(w, m);
-        const fighting = inCenter && (m.st !== 0 || (hasFoe && (m.foe!.x - m.x) ** 2 + (m.foe!.y - m.y) ** 2 < 240 * 240));
         if (sp.wing) {
             // 两翼自成一路：不算己方人墙，也不当对方要冲的后排
         } else if (sp.row <= 0) {
             front[m.f].push(m);
-            if (inCenter) wall[m.f].push(m);
-            if (hasFoe) engaged[m.f]++;
-            if (inCenter && (hasFoe || m.st !== 0)) wallEngaged[m.f]++;
+            if (m.foe && !('sprite' in m.foe)) engaged[m.f]++;
         } else {
             w.backRow[1 - m.f as 0 | 1].push(m);
-            if (fighting) { wall[m.f].push(m); wallEngaged[m.f]++; }
         }
-        if (!leadSquad(w, m) && (((sp.wing || sp.row > 0) && canCharge(wt)) || isHorseArcher(wt))) {
+        if (!leadSquad(w, m) && (sp.wing || sp.row > 0) && canCharge(WAR_TYPES[m.key])) {
             const sq = squadOf(m), q = squads.get(sq);
             if (q) q.push(m); else squads.set(sq, [m]);
         }
@@ -133,28 +122,21 @@ export function stepCavalryFlank(w: Scene13WarLayer): void {
     for (const lane of w.flankPlans.keys()) if (!squads.has(lane)) w.flankPlans.delete(lane);
     for (const [lane, all] of squads) {
         const f = all[0].f, now = w.battleSec, old = all.some(flanking) ? w.flankPlans.get(lane) : undefined;
-        const isHA = isHorseArcher(WAR_TYPES[all[0].key]);
-        const restSec = isHA ? HA_FLANK_REST_SEC : FLANK_REST_SEC;
-        const line = isHA ? wall[f] : front[f];
-        const eng = isHA ? wallEngaged[f] : engaged[f];
-        const men = all.filter(m => m.f === f && (!m.flk || m.flk.f !== m.f || m.flk.done === undefined || now - m.flk.done > restSec));
-        const wing = !isHA && !!w.spawns[all[0].lane]?.wing;
-        if (!men.length || line.length < 8 || (!old && eng < 3 && !(wing && closing(w, men, front[1 - f])))) { w.flankPlans.delete(lane); continue; }
-        const plan = makePlan(w, lane, men, line, front[1 - f], w.backRow[f], old, isHA, wing);
+        const line = front[f];
+        const men = all.filter(m => m.f === f && (!m.flk || m.flk.f !== m.f || m.flk.done === undefined || now - m.flk.done > FLANK_REST_SEC));
+        const wing = !!w.spawns[all[0].lane]?.wing;
+        if (!men.length || line.length < 8 || (!old && engaged[f] < 3 && !(wing && closing(w, men, front[1 - f])))) { w.flankPlans.delete(lane); continue; }
+        const plan = makePlan(w, lane, men, line, front[1 - f], w.backRow[f], old, wing);
         if (!plan) { w.flankPlans.delete(lane); continue; }
         w.flankPlans.set(lane, plan);
         const { ux, uy, vx, vy } = plan;
-        const maxDa = isHA ? 240 : 500;
-        const latHit = isHA ? 38 : 34;
         for (const m of men) {
             if (flanking(m) || m.st !== 0 || m.kiting || w.heroOrderPending(m)) continue;
-            const keepR = isHA ? w.statsFor(m.key, m.f, m.hero === true).rng : 130;
-            if (m.foe && !('sprite' in m.foe) && (m.foe.x - m.x) ** 2 + (m.foe.y - m.y) ** 2 < keepR * keepR) continue;
+            if (m.foe && !('sprite' in m.foe) && (m.foe.x - m.x) ** 2 + (m.foe.y - m.y) ** 2 < 130 * 130) continue;
             // 两翼本来就在外侧，没有自家人挡着：直接兜
             const blocked = wing || line.some(o => {
-                if (o === m) return false;
                 const dx = o.x - m.x, dy = o.y - m.y, da = dx * ux + dy * uy;
-                return da > 8 && da < maxDa && Math.abs(dx * vx + dy * vy) < latHit;
+                return da > 8 && da < 500 && Math.abs(dx * vx + dy * vy) < 34;
             });
             if (blocked) m.flk = { f, from: now, next: now + (m.zid % 5) * 0.04 };
         }
@@ -167,7 +149,7 @@ function closing(w: Scene13WarLayer, men: WarMan[], foes: WarMan[]): boolean {
     return mean(foes) - mean(men) < WING_NEAR;
 }
 
-function makePlan(w: Scene13WarLayer, lane: number, men: WarMan[], front: WarMan[], foes: WarMan[], back: WarMan[], old: FlankPlan | undefined, allowWet: boolean, wing: boolean): FlankPlan | null {
+function makePlan(w: Scene13WarLayer, lane: number, men: WarMan[], front: WarMan[], foes: WarMan[], back: WarMan[], old: FlankPlan | undefined, wing: boolean): FlankPlan | null {
     const u = w.fwdOf(men[0]), v = w.sideOf(men[0]);
     const along = (m: { x: number; y: number }): number => m.x * u.x + m.y * u.y;
     const lat = (m: { x: number; y: number }): number => m.x * v.x + m.y * v.y;
@@ -204,12 +186,8 @@ function makePlan(w: Scene13WarLayer, lane: number, men: WarMan[], front: WarMan
         return (side > 0 ? last + 1 : last) * BIN;
     };
     const tryside = (side: 1 | -1): FlankPlan | null => {
-        // 优先不涉水且绕过对方第一排，其次绕过自己这一排；实在两侧都跨河时，弓骑允许涉水包抄
-        const a = far.length ? trySpan(side, edgeOf(side, both), true) : null;
-        const b = trySpan(side, edgeOf(side, own), false);
-        if (a && !a.wet) return a;
-        if (b && !b.wet) return b;
-        return a ?? b;
+        // 优先绕过对方第一排，绕不了就只绕过自己这一排
+        return (far.length ? trySpan(side, edgeOf(side, both), true) : null) ?? trySpan(side, edgeOf(side, own), false);
     };
     const trySpan = (side: 1 | -1, edge: number, past: boolean): FlankPlan | null => {
         if ((edge - cl) * side > FLANK_MAX_DIST) return null;
@@ -220,16 +198,12 @@ function makePlan(w: Scene13WarLayer, lane: number, men: WarMan[], front: WarMan
         if (!depth.length) return null;
         const pick = (q: number[], k: number): number => q[Math.floor((q.length - 1) * k)];
         const rear = pick(depth, 0.1), fore = Math.max(pick(depth, 0.9), beyond.length ? pick(beyond, 0.9) : -Infinity);
-        let wet = false;
         for (const a of [rear - REAR_GAP, (rear + fore) / 2, fore]) {
             const l = edge + side * (MARGIN + 45), x = u.x * a + v.x * l, y = u.y * a + v.y * l, [bx, by] = w.fieldBound(x, y);
             if (Math.abs(bx - x) + Math.abs(by - y) > 1 || walledIn(w, x, y)) return null;
-            if (w.terrainSpeedAt(x, y) < 0.5) {
-                if (!allowWet) return null;
-                wet = true;
-            }
+            if (w.terrainSpeedAt(x, y) < 0.5) return null;
         }
-        return { side, wet: wet || undefined, ca, cl, ux: u.x, uy: u.y, vx: v.x, vy: v.y, edge, rear, front: fore, deep: deep.length ? Math.max(fore, pick(deep, 0.8)) : fore };
+        return { side, ca, cl, ux: u.x, uy: u.y, vx: v.x, vy: v.y, edge, rear, front: fore, deep: deep.length ? Math.max(fore, pick(deep, 0.8)) : fore };
     };
     if (wing) {   // 两翼的走自己那一侧，从两军最外沿之外兜
         const side: 1 | -1 = old?.side ?? (cl > mid ? 1 : -1);
@@ -240,7 +214,6 @@ function makePlan(w: Scene13WarLayer, lane: number, men: WarMan[], front: WarMan
     if (old) return tryside(old.side);   // 定了哪边就走到底
     const p = tryside(1), n = tryside(-1);
     if (!p || !n) return p ?? n;
-    if (!!p.wet !== !!n.wet) return p.wet ? n : p;
     const dp = p.edge - cl, dn = cl - n.edge;
     if (Math.abs(dp - dn) > 120) return dp < dn ? p : n;
     if (Math.abs(cl - mid) > 60) return cl > mid ? p : n;
@@ -281,25 +254,17 @@ export function flankSpot(w: Scene13WarLayer, m: WarMan, sight: number): [number
     m.noFoeSec = 0;
     if (m.stuckT > PINNED_SEC && m.hurtBy && m.hurtBy.hp > 0 && m.hurtBy.f !== m.f && now - (m.hurtAt ?? -99) < 0.5
         && (m.hurtBy.x - m.x) ** 2 + (m.hurtBy.y - m.y) ** 2 < TOUCH * TOUCH) return clearWay(w, m, m.hurtBy);
-    const ranged = isHorseArcher(WAR_TYPES[m.key]);
     const a = m.x * p.ux + m.y * p.uy, l = m.x * p.vx + m.y * p.vy;
-    const goalL = p.edge + p.side * (MARGIN + (ranged ? (m.zid % 6) * 24 : (m.zid % 5) * 22));   // 错开几路，免得排成一根线
+    const goalL = p.edge + p.side * (MARGIN + (m.zid % 5) * 22);   // 错开几路，免得排成一根线
     let ga: number, gl: number;
     const look = now >= r.next;
     if (look) r.next = now + 0.2;
-    if ((goalL - l) * p.side > (ranged ? 60 : 45)) {
+    if ((goalL - l) * p.side > 45) {
         gl = goalL;
         ga = Math.max(p.rear - REAR_GAP, a - 60);                  // 已经挤进前排的退出来一点再横走
     } else {
-        if (ranged) {
-            // 弓骑兵已绕到侧翼外侧：射程内够得着敌人就展开侧射（优先后排），不必顶到脸上白刃
-            const rng = w.statsFor(m.key, m.f, m.hero === true).rng;
-            if (a >= p.front - 10 || (a >= p.rear - 40 && look && (backPrey(w, m, rng) || w.search(m, rng, 0, false)))) {
-                finish(w, m);
-                return null;
-            }
-        } else if (a >= p.front - 10 && (a >= p.deep - 10 || (look && backPrey(w, m, sight)))) {
-            // 近战骑兵过了对方第一排：看见后排就冲，看不见再往里走，走到最深处还没有就算绕完
+        if (a >= p.front - 10 && (a >= p.deep - 10 || (look && backPrey(w, m, sight)))) {
+            // 过了对方第一排：看见后排就冲，看不见再往里走，走到最深处还没有就算绕完
             finish(w, m);
             return null;
         }

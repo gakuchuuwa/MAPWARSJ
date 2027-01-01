@@ -1477,6 +1477,7 @@ export const GENERAL_ERA: Record<string, GeneralEra> = {
     'suzhou_huoqubing': 'antiquity',
     'taiping_shidakai': 'imperial',
     'taira_pingzhisheng': 'castle',
+    'taira_pingweisheng': 'castle',
     'taiyuan_menglai': 'castle',
     'tajikezu_kuerban': 'imperial',
     'talanduo_aqita': 'antiquity',
@@ -2127,6 +2128,8 @@ export const GENERAL_ERA: Record<string, GeneralEra> = {
     'song_zhangjianhou': 'castle', // 张建侯（补将）
     'wuyue_caogui': 'feudal', // 曹圭（补将）
     'wuyue_caoxin': 'feudal', // 曹信（补将）
+    'wuyue_guquanwu': 'feudal', // 顾全武（补将）
+    'wuyue_qianyuanguan': 'feudal', // 钱元瓘（补将）
     'tang_tianjun': 'feudal', // 田頵（补将）
     'tang_qinyan': 'feudal', // 秦彦（补将）
     'chalkidike_lasiteniesi': 'antiquity', // 拉斯特涅斯

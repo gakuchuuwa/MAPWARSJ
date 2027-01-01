@@ -383,6 +383,9 @@ export function placeExteriorCityWonders(
         this.ensureNatureAsset(asset);
         this.decorSprites = this.decorSprites.filter((sprite) => {
             if (sprite.asset === asset && !protectedSprites.has(sprite)) return false;
+            // 与中央争霸丘奇观同一口径：落点脚下及近前的岩石一并清掉，别让石头挡在奇观前
+            if (/^(?:RESOURCE:)?(?:ROCK|MINE_STONE)/.test(sprite.asset)
+                && Math.hypot(sprite.x - x, (sprite.y - y) * 1.45) <= 260) return false;
             if (!TREE_FILTER_RE.test(sprite.asset)) return true;
             const cell = gl.screenToCell(sprite.x, sprite.y, width, height);
             return !cell || Math.abs(cell.gx - plot.gx) > hx + 0.5 || Math.abs(cell.gy - plot.gy) > hy + 0.5;
@@ -4020,7 +4023,6 @@ export function applyBuildingsForSide(this: Scene13WarLayer, f: 0 | 1, campFence
     placeCamp(7, 'FORTIFIED_OUTPOST');
     placeCamp(8, `${style}_TOWER_AGE2`);
 }
-
 
 
 

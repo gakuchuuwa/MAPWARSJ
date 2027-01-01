@@ -7,9 +7,10 @@
  *   · 本城正被攻城（真打起来的攻城战）且仍属己方 → 回援守城（reinforceHome）。
  *     仅「非战斗状态」的军团回援（交战中不脱离；排队攻城算在路上，可回）；敌军仅在途/迫近不触发。
  *   · 本城已失守（易主）→ 强制回师收复（HasTarget/FindTarget 内的 resolveRecaptureTarget，所有军团一致）
- *   · 否则 → 先扫附近敌军团（野战追击）→ 无则从最近的自家据点选眼前最近、最弱的敌城（见 TargetEvaluator）
+ *   · 否则 → 跟随军团先扫附近敌军团（野战追击，其余军团不追）→ 无则从最近的自家据点选眼前最近、最弱的敌城（见 TargetEvaluator）
  *     【2026-08-06】途中改追击只**挂起**攻城目标（不清 strategicTargetCityId），
  *     追击结束/失败后恢复原城，禁止半路失忆重抽导致折返。
+ *   · 附近没有敌军，而上一座亲手打下的城又丢了 → 乱斗里跟随军团回头夺一次（pickLostWonCity）
  *     ⚠️ 这里说的是【优先级顺序】，不是【发生频率】。追击半径只有
  *        HUNT_ENEMY_LEGION_RADIUS = 0.8°(≈89km)，圈内多数时候没有敌军团，
  *        所以实机约 90% 的战斗是攻城战、野战很少。
@@ -41,7 +42,7 @@ import { GameConfig } from '../../config/GameConfig';
 import { getEuclideanDistance } from '../../core/DistanceUtils';
 import { clampCityTroops } from '../../config/CityConfig';
 import { roadRegistry } from '../../roads/RoadRegistry';
-import { isGeneralOnStage, isGeneralPastCentenarianAge } from '../../data/generalOnStage';
+import { getGameMode, isGeneralOnStage, isGeneralPastCentenarianAge } from '../../data/generalOnStage';
 import { shouldGeneralWaitInCityForFirstBattle } from '../../data/GeneralFirstBattles';
 import type { Army } from '../../legion/Army';
 
@@ -245,21 +246,28 @@ function resolveHuntMarchCityId(ctx: BTContext, enemy: Army): string | undefined
 function refreshHuntArmyTarget(ctx: BTContext): Army | null {
     const huntId = getStrategicTargetArmyId(ctx);
     if (!huntId) return null;
+    // 镜头换去跟别的军团了：不追了，接着去打原来的城
+    if (!mayHunt(ctx)) {
+        clearHuntTarget(ctx);
+        ctx.army.stopMovement?.(false);
+        return null;
+    }
     const enemy = findArmyById(ctx, huntId);
     const abandonR = GameConfig.AI.HUNT_ENEMY_LEGION_ABANDON_RADIUS;
     if (
         !enemy ||
         enemy.isDestroyed ||
         enemy.getTroops() <= 0 ||
-        enemy.getFactionId() === ctx.army.getFactionId()
+        enemy.getFactionId() === ctx.army.getFactionId() ||
+        !canFieldBattle(ctx.army, enemy)
     ) {
         markTargetCooldown(ctx, `army:${huntId}`, 'hunt_invalid');
         clearHuntTarget(ctx);
         ctx.army.stopMovement?.(false);
         return null;
     }
-    // 🔴 [2026-11-09 主人令「只找交战中的，不要找移动中的」] 追到一半对方已脱战（又走起来了）就不追了
-    if (!isEnemyFightingMyFaction(enemy, ctx.army.getFactionId())) {
+    // 只放弃「正在跟第三方交战」的敌军；行军中的、或正与我方交战的继续追（同屏跟在我军后面的敌军也要先拦住）
+    if (enemy.getIsInCombat?.() && !isEnemyFightingMyFaction(enemy, ctx.army.getFactionId())) {
         markTargetCooldown(ctx, `army:${huntId}`, 'hunt_left_combat');
         clearHuntTarget(ctx);
         ctx.army.stopMovement?.(false);
@@ -267,9 +275,8 @@ function refreshHuntArmyTarget(ctx: BTContext): Army | null {
     }
     const myPos = ctx.army.getPosition();
     const ePos = enemy.getPosition();
-    const isFollowedTarget = enemy === ctx.legionManager?.getFollowedLegion?.();
     const onConnectedRoad = isEnemyOnConnectedRoad(myPos, ePos, enemy, getStandRoadInfo(ctx));
-    if (!isFollowedTarget && !onConnectedRoad && getEuclideanDistance(myPos, ePos) > abandonR) {
+    if (!onConnectedRoad && getEuclideanDistance(myPos, ePos) > abandonR) {
         markTargetCooldown(ctx, `army:${huntId}`, 'hunt_out_of_range');
         clearHuntTarget(ctx);
         ctx.army.stopMovement?.(false);
@@ -339,9 +346,9 @@ function buildExcludeTargetIds(ctx: BTContext): Set<string> {
 }
 
 /**
- * 🔴 [2026-11-09 主人令「改成只找交战中的」] 这支敌军是否**正在和我方势力交战**。
- *    只找交战中的、不追移动中的；而且对手必须是我方——援军编入（BattleReinforcementPoll）只认同势力，
- *    敌军若在跟第三方打，我方赶过去也编不进去，只会站在旁边等到 hunt_blocked_timeout。
+ * 这支敌军是否**正在和我方势力交战**。
+ *    敌军若在跟第三方打，我方赶过去也编不进去，只会站在旁边等到 hunt_blocked_timeout，故跳过；
+ *    正在行军的敌军照常可被选为追击目标（不能看着近处敌军跟在背后还只顾攻下一座城）。
  */
 function isEnemyFightingMyFaction(other: Army, myFaction: string): boolean {
     if (!other.getIsInCombat?.()) return false;
@@ -362,8 +369,64 @@ function isEnemyFightingMyFaction(other: Army, myFaction: string): boolean {
 }
 
 /**
+ * 🔴 [2027-01-01 主人令「只有跟随军团去追军团，不要所有军团都追军团」] 都去追会转圈、寻路失败；
+ *    其余军团只奔据点，路上碰见敌军照样接战（LegionFieldBattle），不特意去追。
+ */
+function mayHunt(ctx: BTContext): boolean {
+    return ctx.legionManager?.isFollowedLegion?.(ctx.army) === true;
+}
+
+/**
+ * 🔴 [2027-01-01 主人「检查下上一次刚打下来的城是否易主，如果是就回头再打回来」] 只有跟随军团，只管最近打下的那一座，
+ *    每座只回头一次（免得来回拉锯）；附近有敌军团时先打军团。
+ *    离前面要打的城比离它还近（走过半路）、守军超我三倍、刚试过走不通的，都不回头。
+ *    只在乱斗：历史模式的城会按年代变旗，那不是被人打走的。
+ */
+function pickLostWonCity(ctx: BTContext, goal?: { id: string; latitude: number; longitude: number }) {
+    const army = ctx.army, id = army.lastWonCityId;
+    if (!id || id === goal?.id || getGameMode() !== 'melee' || !mayHunt(ctx) || army.expeditionCityId || army.scriptMarchExempt || army.retakenCityIds.has(id)) return null;
+    const city = ctx.cityManager.getCity(id), mine = army.getFactionId();
+    if (!city || city.factionId === mine || buildExcludeTargetIds(ctx).has(id)) return null;
+    if (city.troops > army.getTroops() * GameConfig.AI.ENEMY_STRENGTH_MAX_RATIO) return null;
+    if ((globalThis as any).window?.game?.playerHero?.isAlliedPair?.(city.factionId, mine)) return null;
+    const at = army.getPosition(), to = (c: { latitude: number; longitude: number }): number => getEuclideanDistance(at, { lat: c.latitude, lng: c.longitude });
+    return goal && to(city) > to(goal) ? null : city;
+}
+
+/** 掉头去夺回刚丢的城 */
+function turnToRetake(ctx: BTContext, city: { id: string; name: string; latitude: number; longitude: number }): void {
+    ctx.army.retakenCityIds.add(city.id);
+    setStrategicTarget(ctx, city.id, { lat: city.latitude, lng: city.longitude });
+    ctx.army.setTargetCity(null);
+    ctx.army.stopMovement?.(false);
+    btLog(ctx, `retake:${city.id}`, `[AI] ${ctx.army.name} 刚打下的【${city.name}】又丢了，回头夺回`);
+}
+
+/**
+ * 碰上了打不打得起来：与接战判据（LegionFieldBattle.tryEngageFieldBattle）同口径。
+ *    豁免行军的（正赶赴经典战等）、经典战配好对手的、玩家的盟友，贴身也不开战；
+ *    追过去只会停在旁边干等，而对方没在交战，「等脱战超时」也不会触发，就一直跟着。
+ */
+function canFieldBattle(me: Army, other: Army): boolean {
+    if (me.scriptMarchExempt || other.scriptMarchExempt) return false;
+    type Tags = {
+        isFirstBattleSiegeEnemy?: boolean; isFirstBattleHero?: boolean; forceFirstBattleField?: boolean;
+        firstBattleTargetCityId?: string; firstBattlePairEnemyId?: string; firstBattlePairHeroId?: string; isFirstBattleFieldEnemy?: boolean;
+    };
+    const locked = (a: Army, foe: Army): boolean => {
+        const t = a as unknown as Tags;
+        return !!t.isFirstBattleSiegeEnemy
+            || !!(t.isFirstBattleHero && t.firstBattleTargetCityId && !t.forceFirstBattleField)
+            || !!(t.isFirstBattleHero && t.firstBattlePairEnemyId && t.firstBattlePairEnemyId !== foe.id)
+            || !!(t.isFirstBattleFieldEnemy && t.firstBattlePairHeroId && t.firstBattlePairHeroId !== foe.id);
+    };
+    if (locked(me, other) || locked(other, me)) return false;
+    return !(globalThis as any).window?.game?.playerHero?.isAlliedPair?.(other.getFactionId(), me.getFactionId());
+}
+
+/**
  * 在寻敌半径内找最近可野战敌军团（排除冷却中的目标）。
- * 🔴 [2026-11-09] 只找正在和我方交战的敌军（见 isEnemyFightingMyFaction），移动中的一律不追。
+ *    行军中的敌军也追；只有正在跟第三方交战的才跳过（见 isEnemyFightingMyFaction）。
  * 收复本城优先于本函数；本函数优先于选城。
  */
 function pickNearbyEnemyLegion(
@@ -372,35 +435,11 @@ function pickNearbyEnemyLegion(
     corridorTarget?: { latitude: number; longitude: number },
     connectedOnly = false,
 ): Army | null {
+    if (!mayHunt(ctx)) return null;
     const huntR = GameConfig.AI.HUNT_ENEMY_LEGION_RADIUS;
     const myPos = ctx.army.getPosition();
     const myFaction = ctx.army.getFactionId();
     const myTroops = Math.max(1, ctx.army.getTroops());
-
-    // 同屏优先锁定跟随军团（同屏保底刷出、或选新目标时与跟随军团同屏）
-    if (!corridorTarget) {
-        const followed = ctx.legionManager?.getFollowedLegion?.();
-        if (
-            followed &&
-            followed !== ctx.army &&
-            !followed.isDestroyed &&
-            followed.getTroops() > 0 &&
-            followed.getFactionId() !== myFaction &&
-            isEnemyFightingMyFaction(followed, myFaction) &&
-            !excludeTargetIds.has(`army:${followed.id}`) &&
-            followed.getTroops() <= myTroops * GameConfig.AI.ENEMY_STRENGTH_MAX_RATIO
-        ) {
-            const spawnedInVp = !!(ctx.army as { spawnedInViewport?: boolean }).spawnedInViewport;
-            const bounds = typeof window !== 'undefined'
-                ? (window as any).game?.map?.getLeafletMap?.()?.getBounds?.()
-                : null;
-            const fPos = followed.getPosition();
-            const bothInVp = !!bounds && bounds.contains([myPos.lat, myPos.lng]) && bounds.contains([fPos.lat, fPos.lng]);
-            if (spawnedInVp || bothInVp) {
-                return followed;
-            }
-        }
-    }
 
     const registry = ctx.legionManager?.getSpatialRegistry?.();
     if (!registry?.getArmiesInRadius) return null;
@@ -415,10 +454,10 @@ function pickNearbyEnemyLegion(
 
     for (const other of nearby) {
         if (!other || other === ctx.army || other.isDestroyed || other.getTroops() <= 0) continue;
-        if (other.getFactionId() === myFaction) continue;
+        if (other.getFactionId() === myFaction || !canFieldBattle(ctx.army, other)) continue;
         const key = `army:${other.id}`;
         if (excludeTargetIds.has(key)) continue;
-        if (!isEnemyFightingMyFaction(other, myFaction)) continue;
+        if (other.getIsInCombat?.() && !isEnemyFightingMyFaction(other, myFaction)) continue;
 
         // 「打不打得过」闸门（2026-08-12）：修前只判死没死/同不同阵营/距离，
         // 5 千残兵会去追 3 万大军 —— 追击的前提本来就是我打得过。
@@ -656,7 +695,7 @@ export const HasTarget = new Condition('HasTarget', (ctx) => {
     }
 
     // 关键：已锁定据点时 EnsureTarget 不会再进 FindTarget，同屏新刷敌军团会被无视。
-    // 非收复的攻城途中，若寻敌半径内出现可打敌军团 → 挂起城目标并立刻改追（城 id 保留，勿 stopMovement 空窗卡死）。
+    // 只有跟随军团（见 mayHunt）：非收复的攻城途中，若寻敌半径内出现可打敌军团 → 挂起城目标并立刻改追（城 id 保留，勿 stopMovement 空窗卡死）。
     // 目标城正处于攻城战中（前去坐收渔翁之利）→ 保持向该城进军，不被途中其他野战目标拉走
     // 🔴 [2026-11-04] 但近处连着路的敌军团照样先打（「明明有军团，却还去攻击据点」不现实）
     const targetBeingSieged = ctx.legionManager.isCityBeingSieged(city.id);
@@ -699,6 +738,8 @@ export const HasTarget = new Condition('HasTarget', (ctx) => {
         return true;
     }
 
+    const lost = pickLostWonCity(ctx, city);
+    if (lost) turnToRetake(ctx, lost);
     return true;
 });
 
@@ -811,11 +852,10 @@ export const FindTarget = new Action('FindTarget', (ctx) => {
         }
     }
 
-    // ① 先找附近敌军团（野战追击）；无则再选据点
+    // ① 跟随军团先找附近敌军团（野战追击，见 mayHunt）；其余军团、或附近没有，就选据点
     //    注意：这是优先级不是频率 —— 半径 0.8°(≈89km) 内多数时候没有敌军团，
     //    实机约 90% 的战斗是攻城战（见 AGENTS.md「战斗构成：90% 是攻城战」）。
     const nearbyEnemy = pickNearbyEnemyLegion(ctx, excludeTargetIds);
-    (ctx.army as { spawnedInViewport?: boolean }).spawnedInViewport = false;
     if (nearbyEnemy) {
         const siegeCityId = ctx.legionManager?.getActiveSiegeCityIdForArmy?.(nearbyEnemy);
         const siegeCity = siegeCityId ? ctx.cityManager.getCity(siegeCityId) : undefined;
@@ -858,6 +898,12 @@ export const FindTarget = new Action('FindTarget', (ctx) => {
         setStrategicTarget(ctx, questCity.id, { lat: questCity.latitude, lng: questCity.longitude });
         ctx.army.stopMovement?.();
         btLog(ctx, `expedition:${questCity.id}`, `[AI] ${ctx.army.name} 远征【${questCity.name}】`);
+        return BTStatus.SUCCESS;
+    }
+
+    const lost = pickLostWonCity(ctx);
+    if (lost) {
+        turnToRetake(ctx, lost);
         return BTStatus.SUCCESS;
     }
 

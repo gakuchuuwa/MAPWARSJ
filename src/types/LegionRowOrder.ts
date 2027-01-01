@@ -6,7 +6,7 @@
  *   「法术，象狗，战车，火器，弓骑，骑兵，投掷，弓手，弩手，步兵，这是挡位排序。前面的挡位少，同兵种挡位城堡兵高于地区兵高于特殊兵高于普通兵」
  * 🔴 主人 2026-11-04：「战略地图上主将和阵型的位置请和战术一致。主将在2档之间。」
  *
- * - 占位排序：编制三排按此表先后（slots[0] → slots[2]）。战术开阵照样三排，只是中排骑兵向两边展开，见 fieldFormationPlan。
+ * - 占位排序：编制三排按此表先后（slots[0] → slots[2]）。战术开阵照样三排，只是中排骑兵向两边展开，主将队站位同下，见 fieldFormationPlan。
  * - 档位排序：三排各拿几档（几队）。表里越靠前档越少：排第一的拿 2 档，其次 3 档，最后 4 档。
  * - 主将队（第 10 队）：站在「2 档那一排」的两队正中；方阵 3-3-3 没有 2 档排，站前排正中再往前（矛头）。
  */
@@ -131,10 +131,11 @@ export interface FieldCell { row: 0 | 1 | 2; wing: boolean }
 /**
  * 战术开阵编排，野战、攻城、晋级赛同一套（2026-12-31 主人「和之前一样，还是三排，只不过中间的的骑兵，向两边扩展了」）。战略地图方阵不用它：
  *   · 始终三排：旧中排整排是骑兵/弓骑 → 这排向两翼列阵（仍在中排深度）；不是 → 原地留在中排。
- *   · 主将固定在中排正中；无论同批几员主将，都各留自己的中排中心（不按队数补排）。
+ *   · 主将队站「2 档那一排」的正中（2027-01-01 主人「把主将队，还是放回2档的中间吧」，与战略地图同一个 commanderRowOf）；
+ *     那一排整排抽作侧翼时主将独占它的中心；方阵没有 2 档排，站前排正中再往前一排（row = -1）。
  *   · 另两排留在原位；列数按实际队数，不强行凑 4 列。
  */
-export function fieldFormationPlan(keys: readonly string[], mode: FormationMode): { cells: FieldCell[]; commander: { row: 0 | 1 | 2; left: number }; moved: boolean } {
+export function fieldFormationPlan(keys: readonly string[], mode: FormationMode): { cells: FieldCell[]; commander: { row: -1 | 0 | 1 | 2; left: number }; moved: boolean } {
     const counts = FORMATION_ROW_COUNTS[mode] ?? FORMATION_ROW_COUNTS.square;
     const oldRow = (i: number): 0 | 1 | 2 => (i < counts[0] ? 0 : i < counts[0] + counts[1] ? 1 : 2);
     const middle = keys.slice(counts[0], counts[0] + counts[1]);
@@ -149,6 +150,6 @@ export function fieldFormationPlan(keys: readonly string[], mode: FormationMode)
     });
     const rowCounts: [number, number, number] = [0, 0, 0];
     for (const c of cells) if (!c.wing) rowCounts[c.row]++;
-    // 主将固定在中排正中（不再补到队数最少的那一排）；中排整排抽作侧翼时，主将独占中排中心
-    return { cells, commander: { row: 1, left: Math.floor(rowCounts[1] / 2) }, moved };
+    const row = commanderRowOf(mode);
+    return { cells, commander: { row, left: row === -1 ? 0 : Math.floor(rowCounts[row] / 2) }, moved };
 }

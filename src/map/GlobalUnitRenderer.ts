@@ -1052,6 +1052,8 @@ export class GlobalUnitRenderer {
         if (this.map.getContainer().style.visibility === 'hidden') {
             this.lastTime = time;
             this.mapNeedsRedraw = true;
+            // 打战术仗时据点照样按定时器齐射；不清掉，回地图那一帧要一次处理几万支箭，卡上一秒
+            this.projectileSystem.clear();
             this.scheduleNextFrame();
             return;
         }
@@ -1112,6 +1114,7 @@ export class GlobalUnitRenderer {
         this.tickScene13Clock();
 
         if (isMacroMapZoom(this.map.getZoom())) {
+            this.projectileSystem.clear();
             if (this.canvas.width > 0 && this.canvas.height > 0) {
                 this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
                 this.ctxLow.clearRect(0, 0, this.canvasLow.width, this.canvasLow.height);
@@ -1304,11 +1307,14 @@ export class GlobalUnitRenderer {
                 if (d > w.__unitCanvasDrift.max) w.__unitCanvasDrift.max = d;
             }
         }
+        const _tAlign0 = performance.now();
         this.updateCanvasPosition();
+        const _tClear0 = performance.now();
 
         if (clearBeforeDraw) {
             this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
         }
+        const _tClear1 = performance.now();
 
         const corpseFadeMs = GameConfig.LEGION.CORPSE_FADE_OUT_MS;
         let drawnUnits = 0;
@@ -1380,6 +1386,12 @@ export class GlobalUnitRenderer {
             perfDoctor.note('GUR段:排序', _tSort1 - _tSort0, 'animate 1. sortedUnitsCache', this.sortedUnitsCache.length);
             perfDoctor.note('GUR段:更新状态', _tState1 - _tSort1, 'animate 2. updateUnitState 循环', this.sortedUnitsCache.length);
             perfDoctor.note('GUR段:收集可见', _tCollect1 - _tCollect0, 'collectVisibleUnitsInView', visibleInView.length);
+            // 准备段的尖峰（最高 673ms）不在上面三段里，把剩下几步也各自记上
+            perfDoctor.note('GUR段:排序之前', _tSort0 - frameStart, 'animate 开头到排序', 0);
+            perfDoctor.note('GUR段:状态到收集之间', _tCollect0 - _tState1, 'animate 箭矢与离战收推', 0);
+            perfDoctor.note('GUR段:收集到对齐之间', _tAlign0 - _tCollect1, 'animate 分批与错位测量', 0);
+            perfDoctor.note('GUR段:画布对齐', _tClear0 - _tAlign0, 'updateCanvasPosition', 0);
+            perfDoctor.note('GUR段:清屏', _tClear1 - _tClear0, 'ctx.clearRect', 0);
             perfDoctor.note('GUR段:逐军团绘制', performance.now() - drawLoopStart, 'animate drawList 循环', drawnUnits);
             // 🔴 [2026-09-09 卡顿探针] 只在这一帧确实卡了（>100ms）时落一条，平时零开销。
             //    分「准备段」和「绘制段」两截，直接指出是排序/剔除慢还是画军团慢。

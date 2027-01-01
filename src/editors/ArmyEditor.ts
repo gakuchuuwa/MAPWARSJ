@@ -209,7 +209,7 @@ const DEFAULT_FACTIONS_BY_CULTURE: Record<RegionType, string> = {
     ARAGON: 'alagong',
 };
 
-/** 15 兵种 (跟 UnitAssets.ts / CultureFormations 一致) */
+/** 可选兵种 (跟 UnitAssets.ts / CultureFormations 一致) */
 const UNIT_TYPES: { id: string; label: string; category: '步' | '骑' | '远' | '船' }[] = [
     // 步兵类
     { id: 'light_infantry', label: '轻步兵',     category: '步' },
@@ -221,7 +221,6 @@ const UNIT_TYPES: { id: string; label: string; category: '步' | '骑' | '远' |
     // 骑兵类
     { id: 'lancer',           label: '轻骑兵',   category: '骑' },
     { id: 'heavy_cavalry',    label: '斧骑兵',   category: '骑' },
-    { id: 'general_cavalry',  label: '刀骑兵★', category: '骑' },
     { id: 'horse_archer',     label: '弓骑兵',   category: '骑' },
     { id: 'elephant',         label: '象兵',     category: '骑' },
     // 远程类

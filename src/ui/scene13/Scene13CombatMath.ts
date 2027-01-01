@@ -281,11 +281,12 @@ export const KEEP_TARGET_HP = 0.5;
  * 用法见 Scene13WarLayer 的骑射分支。起跑距离不在这里：用兵种表的 kite（70 旧尺 × DE_RULER_K ≈ 94px ≈ 1.75 格，
  * 刚好在对方挥刀距离外）。
  *   · RIDE_SHOT_GAP：起跑后再拉开这么远就停下回身站射（≈ 3.75 格，仍在 4 格弓程内，停下照样射）；
- *   · RIDE_SHOT_RUN_MAX：移动限制——每名弓骑本场边跑边射累计路程（不分方向）封顶，跑满就原地射到底；
+ *   · RIDE_SHOT_RUN_MAX：移动限制——马力，连着跑满这么远就得站住射；站着按 RIDE_SHOT_REST_SPD 缓过来，缓到一半才再跑；
  *   · RIDE_SHOT_HOLD_SEC：跑不动（撞墙、被挤住）就原地站射这么久再试，防止贴着障碍「原地跑」。
  */
 export const RIDE_SHOT_GAP = 2 * DE_TILE_PX;
 export const RIDE_SHOT_RUN_MAX = 20 * DE_TILE_PX;   // 2026-12-07 主人令 8→20 格（追兵也在跟，每次约跑 5 格才甩开，实测约撤 4～5 次）
+export const RIDE_SHOT_REST_SPD = DE_TILE_PX;   // 每秒缓 1 格，歇约 10 秒。2027-01-01 主人令「被攻击就放风筝」：原先跑满一次就整场不再跑。别随手调快：每秒 3 格时 60 弓骑能稳胜 120 长枪
 export const RIDE_SHOT_HOLD_SEC = 1.5;
 export const ATTRITION_START_SEC = 60;
 export const ATTRITION_RAMP_SEC = 45;
@@ -345,7 +346,7 @@ export const CAVALRY_CHARGE_MOVE = 1.5;
 export function canCharge(t: WarType | null | undefined): boolean {
     return !!t && isCavalryType(t) && !isRangedWeapon(t) && t.spd >= 48;
 }
-/** 弓骑兵（远程快骑）：骑兵类、远程兵器、且移速 ≥ 48（排除慢速象弓/驼炮/步战英雄）。用于两翼包抄（Scene13CavalryFlank） */
+/** 弓骑兵（远程快骑）：骑兵类、远程兵器、且移速 ≥ 48（排除慢速象弓/驼炮/步战英雄）。用于画圆包围（Scene13WarLayer 的 rangedArcDir 与追击落点） */
 export function isHorseArcher(t: WarType | null | undefined): boolean {
     return !!t && isCavalryType(t) && isRangedWeapon(t) && t.spd >= 48;
 }

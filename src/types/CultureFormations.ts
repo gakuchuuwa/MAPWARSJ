@@ -18,7 +18,7 @@
  *   步兵: light_infantry 1-48 / heavy_infantry 52-99 / shield 103-150 /
  *        spear 460-507 / armored 562-609 / axe 511-558
  *   骑兵: lancer 154-193 / heavy_cavalry 197-236 (斧骑) /
- *        general_cavalry 240-279 (刀骑/将领) / horse_archer 664-719 (弓骑)
+ *        horse_archer 664-719 (弓骑)
  *   远程: archer 283-338 (弓兵) / crossbow 342-397 (弩兵)
  *
  * 显示比例（默认，见 LegionComposition.getDefaultScaleForUnitType）:

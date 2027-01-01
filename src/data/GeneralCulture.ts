@@ -254,7 +254,6 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'bfe_cb_gaogouli_1': 'KOREA',   // 高句丽｜高钊｜据点 国内城
     'bfe_cb_gongsun_d_1': 'WEI',   // 公孙氏｜公孙渊｜据点 襄平
     'bfe_cb_han_d_1': 'CENTRAL',   // 战场人物｜王朗
-    'bfe_cb_heishi_1': 'JAPAN',   // 战场人物｜平维盛
     'bfe_cb_hou_qin_1': 'CENTRAL',   // 姚秦｜姚洸｜据点 洛阳
     'bfe_cb_hou_qin_2': 'CENTRAL',   // 战场人物｜姚平
     'bfe_cb_hou_qin_3': 'CENTRAL',   // 战场人物｜姚泓
@@ -2699,6 +2698,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'taiping_shidakai': 'JIANGNAN',   // 太平天国｜石达开｜据点 金田村
     'taiping_yangxiuqing': 'JIANGNAN',   // 太平天国｜杨秀清｜据点 永安
     'taira_pingzhisheng': 'JAPAN',   // 平氏｜平知盛｜据点 赤间关
+    'taira_pingweisheng': 'JAPAN',   // 平氏｜平维盛｜据点 赤间关
     'taira_pingzongsheng': 'JAPAN',   // 平氏｜平宗盛｜据点 赤间关
     'taiyuan_menglai': 'KHMER',   // 泰沅｜孟莱｜据点 清坎寨
     'tajikezu_kuerban': 'CENTRAL_ASIA',   // 塔吉克｜库尔班｜据点 霍罗格
@@ -2967,7 +2967,9 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'wuyuan_d_chengui': 'CENTRAL',   // 东汉｜陈龟｜据点 九原
     'wuyue_caogui': 'JIANGNAN',   // 吴越｜曹圭｜据点 嘉兴
     'wuyue_caoxin': 'JIANGNAN',   // 吴越｜曹信｜据点 嘉兴
+    'wuyue_guquanwu': 'JIANGNAN',   // 吴越｜顾全武｜据点 杭州
     'wuyue_qianliu': 'JIANGNAN',   // 吴越｜钱镠｜据点 杭州
+    'wuyue_qianyuanguan': 'JIANGNAN',   // 吴越｜钱元瓘｜据点 杭州
     'wuzhong_wujiang': 'WEI',   // 无终｜无终武将｜据点 晋阳
     'wuzhou_d_gen_25': 'CENTRAL',   // 武周｜王孝杰｜据点 洛阳
     'wuzhou_d_gen_26': 'CENTRAL',   // 武周｜唐休璟｜据点 姑臧

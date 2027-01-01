@@ -20,7 +20,7 @@ const SPLIT = { 'tools/check-siege-camp.mts': 3 };
 const TSX = 'node --import tsx --import ./tools/sim-preload.mjs ';
 const scripts = JSON.parse(fs.readFileSync('package.json', 'utf8')).scripts;
 const jobs = Object.entries(scripts)
-    .filter(([k]) => /audit|check$|-check|coverage|coords|spacing|no-|triclass|nine-lanes/.test(k) && !/^sim|bench|dedupe$|cleanup|^guard/.test(k))
+    .filter(([k]) => /audit|check$|-check|coverage|coords|spacing|no-|triclass/.test(k) && !/^sim|bench|dedupe$|cleanup|^guard/.test(k))
     .map(([k, cmd]) => ({ name: k, cmd: cmd.replace(/^(?:npx )?tsx /, 'node --import tsx ') }));
 const listed = jobs.map((j) => j.cmd).join('\n');
 for (const dir of ['tools', 'tools/chronicle']) for (const f of fs.readdirSync(dir)) {

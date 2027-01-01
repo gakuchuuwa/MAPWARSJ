@@ -1070,6 +1070,7 @@ liang_d_zhuyouning: { birth: 865, death: 903, kaoju: '推定' },  // 朱友宁�
     yinggelan_delake: { birth: 1540, death: 1596 },  // 德雷克（Francis Drake，1577–1580 环球，普利茅斯市长）
     // 🔴 [2026-11-04] xinxibanya_laijiasipi 已删除（同人并入 xishudongyin_lijiasipi，见 FactionGenerals 注释）
     taira_pingzhisheng: { birth: 1152, death: 1185 },  // 平知盛
+    taira_pingweisheng: { birth: 1158, death: 1184 },  // 平维盛
     lelang_wangqi: { birth: 205, death: 265, kaoju: '推定' },  // 王颀
     anmei_yuwandaqin: { birth: 1470, death: 1537, kaoju: '推定' },  // 与湾大亲
     chen3_jizhun: { birth: -240, death: -180, kaoju: '推定' },  // 箕准
@@ -2274,6 +2275,8 @@ xihai_d_fuyun: { birth: 550, death: 635, kaoju: '推定' },  // 伏允（吐谷�
     song_zhangjianhou: { birth: 1060, death: 1120, kaoju: '推定' },  // 张建侯
     wuyue_caogui: { birth: 850, death: 910, kaoju: '推定' },  // 曹圭
     wuyue_caoxin: { birth: 830, death: 900, kaoju: '推定' },  // 曹信
+    wuyue_guquanwu: { birth: 864, death: 931 },  // 顾全武（《十国春秋》《新五代史》）
+    wuyue_qianyuanguan: { birth: 887, death: 941 },  // 钱元瓘（《十国春秋》《旧五代史》）
     tang_tianjun: { birth: 850, death: 903, kaoju: '推定' },  // 田頵
     tang_qinyan: { birth: 840, death: 890, kaoju: '推定' },  // 秦彦
     chalkidike_lasiteniesi: { birth: -400, death: -346, kaoju: '推定' },  // 拉斯特涅斯

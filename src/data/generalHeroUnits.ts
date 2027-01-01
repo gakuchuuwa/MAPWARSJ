@@ -65,6 +65,7 @@ export const GENERAL_HERO_UNITS: Readonly<Record<string, string>> = {
     xichu_xiangyu: 'hero_guanyu',                // 🔴 [2026-12-03 主人令] 项羽主将队用关羽英雄兵模（按样子套，非同一人）
     langzhou_zhangfei: 'hero_zhangfei',
     pizhou_lvbu: 'hero_lubu',
+    suzhou_huoqubing: 'hero_huoqubing',         // [2027-01-01 主人令「建立一个英雄，霍去病，用古典骑射手」「参数同吕布」]
     ruzhou_sunjian: 'hero_sunjian',
     shanyue_sunce: 'hero_sunce',
     sunwu_d_sunquan: 'hero_sunquan',

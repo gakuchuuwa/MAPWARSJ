@@ -382,7 +382,7 @@ export class GameConfig {
     /** 军团 AI */
     static AI = {
         /**
-         * 选目标 / 途中改追：寻附近敌军团（LatLng 欧氏，约 0.8≈90km，贴近 zoom=9 同屏尺度）。
+         * 跟随军团选目标 / 途中改追（其余军团不追）：寻附近敌军团（LatLng 欧氏，约 0.8≈90km，贴近 zoom=9 同屏尺度）。
          * 命中则追击接野战；范围内无敌军团再走原「近敌城抽签」。
          * 已锁定据点时也会每帧扫一次，发现敌军则打断攻城改追（见 HasTarget）。
          */
@@ -551,12 +551,11 @@ export const MOVEMENT_MATRIX = {
     ELEPHANT: { plain: 1.2, mountain: 0.7 }, // 岭南/滇缅：战略机动笨重
 } as const;
 
-/** 玩家战略地图行军倍率，只此三档，不再叠任何加成减成。
- *  乱斗 1.8（2026-12-29 主人「玩家在ZOOM9的移动速度，请再降低一小点」），嫌快慢只改 melee 这一行。
- *  历史模式 2.0：主线军团不等人，慢了会赶不上入伍 */
+/** 玩家战略地图行军倍率：平原、山地、海上同速，不叠任何加成减成。
+ *  🔴 [2027-01-01 主人令] 乱斗、历史模式的三档全部统一改为 1.7（原乱斗 1.8、历史 2.0） */
 export const PLAYER_MOVE_SPEED = {
-    melee: { plain: 1.8, mountain: 1.8, sea: 1.8 },
-    history: { plain: 2.0, mountain: 2.0, sea: 2.0 },
+    melee: { plain: 1.7, mountain: 1.7, sea: 1.7 },
+    history: { plain: 1.7, mountain: 1.7, sea: 1.7 },
 } as const;
 
 /** 地形速度倍率追赶时间常数（游戏秒）：约 0.5s 内贴近目标，消平原↔山地硬切 */

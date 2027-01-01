@@ -640,6 +640,7 @@ export class MultiLegionFieldBattle {
                         followerFactionId: follower?.getDisplayFactionId?.() ?? endFollowerFaction,
                         ju: endJu,
                         followerSkillId: endUnits[endIdx]?.battleOverriddenSkillId ?? null,
+                        followerGeneralId: follower?.generalId ?? null,
                         enemyFactionId: endEnemyPrimary?.getDisplayFactionId?.() ?? (endOnAtt ? data.defenderFactionId : data.attackerFactionId),
                         enemyGeneralId: endEnemyPrimary?.generalId ?? null,
                     });

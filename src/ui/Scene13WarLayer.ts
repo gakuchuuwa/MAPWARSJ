@@ -133,10 +133,10 @@ import {
     LANE_W, MARCH_R, SPREAD_CAP, SEP_DIST, SEP_PAD_CAVALRY, SEP_PAD_FOOT, SEP_PAD_LARGE, SEP_LARGE_RADIUS,
     SEP_SMOOTH, SEP_SPD, SEP_FIGHT, LEASH_LAT, CELL_S, STUCK_IDLE_SEC, NET_STUCK_WINDOW,
     SLIDE_RATE, SLIDE_W, RANGED_ARC_OFFS, RANGED_ARC_LOOK, RANGED_ARC_REST, WADE_PROBE, WADE_MIN_DIST, WADE_OFFSETS, KEEP_TARGET_HP,
-    WATER_FOE_WET_DMG, WATER_SELF_WET_DMG, WINTER_WATER_BLEED, WINTER_WATER_FLOOR, RIDE_SHOT_GAP, RIDE_SHOT_RUN_MAX, RIDE_SHOT_HOLD_SEC,
+    WATER_FOE_WET_DMG, WATER_SELF_WET_DMG, WINTER_WATER_BLEED, WINTER_WATER_FLOOR, RIDE_SHOT_GAP, RIDE_SHOT_RUN_MAX, RIDE_SHOT_REST_SPD, RIDE_SHOT_HOLD_SEC,
     ATTRITION_START_SEC, ATTRITION_RAMP_SEC, ATTRITION_CAP, HKEY, CELL_M, CELL_R,
     SCENE13_SKILL_FILL_SEC,
-    gangMulBy, isRangedWeapon, CAVALRY_CHARGE_MOVE, canCharge, DE_BLAST_TILES, PIKE_BRACE_ENABLED, PIKE_BRACE_FRONT_DEG, PIKE_BRACE_TAKEN,
+    gangMulBy, isRangedWeapon, CAVALRY_CHARGE_MOVE, canCharge, isHorseArcher, DE_BLAST_TILES, PIKE_BRACE_ENABLED, PIKE_BRACE_FRONT_DEG, PIKE_BRACE_TAKEN,
     isPikeBraceType, isCavalryType, attackArcDeg, inFrontArc,
     FLANK_ENABLED, flankMulOf,
 } from './scene13/Scene13CombatMath';
@@ -2584,6 +2584,7 @@ export class Scene13WarLayer {
         const def = Math.max(1, alive[1] * homeDiscount);
         const attackerWins = att > def;
         this.over = true;
+        this.stopTacticalLoops();
         // [2026-08-19 主人需求] 判负即隐藏退出按钮（防死锁/退出结算共用此通道）
         if (this.exitBtn) this.exitBtn.style.display = 'none';
         // 晋级赛中途退出或场景初始化失败，保留原签位重赛，不能按折扣推算晋级者；同一场反复卡住（byTroops）才按剩余兵力判。
@@ -3248,7 +3249,7 @@ export class Scene13WarLayer {
     /**
      * 开阵（2026-12-31 主人「和之前一样，还是三排，只不过中间的的骑兵，向两边扩展了」；野战、攻城、晋级赛、攻守双方同一套，只是攻方矩形、守方方阵）：
      *   · 旧中排整排是骑兵/弓骑 → 向两边展开，仍在中排深度；中排不是骑兵/弓骑 → 原地留在中排；
-     *   · 主将固定在中排正中；同批多员主将也都留在中排（不再按队数补排）；
+     *   · 主将队站「2 档那一排」正中（方阵站前排之前），见 fieldFormationPlan；
      *   · 攻方队间横向净空 120px、守方方阵 60px，前后排纵向净空 60px；
      *   · 队块尺寸沿用攻方纵向矩形 / 守方方阵，只改排布。
      * 晋级赛第五批在要塞城中心警戒，阵距收拢一半（落点见 tournamentSentrySpot）；攻城战守方记成相对城外阵基点的偏移（outFwd / outSide）。
@@ -3371,7 +3372,7 @@ export class Scene13WarLayer {
         }
         return [
             { key: 'light_infantry' }, { key: 'light_infantry' }, { key: 'light_infantry' },
-            { key: 'lancer' }, { key: 'general_cavalry' }, { key: 'lancer' },
+            { key: 'lancer' }, { key: 'tiger_rider' }, { key: 'lancer' },
             { key: 'archer' }, { key: 'archer' }, { key: 'archer' },
             ...(generalId ? [{ key: 'light_infantry' }] : []),   // 第 10 口：主将队（兜底同前排兵种；无将不出）
         ];
@@ -3730,7 +3731,7 @@ export class Scene13WarLayer {
 
     /**
      * 同一批上阵的几员武将怎么站。主将队满编一千人，前后叠着站会排成几十排，压到营寨和城墙，所以：
-     * 主将队并肩站在中排正中；普通队按同排的位次对齐，后一员排在前一员身后（几员的阵型可以不同）；
+     * 同一排的主将队并肩站在那一排正中；普通队按同排的位次对齐，后一员排在前一员身后（几员的阵型可以不同）；
      * 各员的翼队都在全军最外侧，同一侧前后叠成一列，中点和中排对齐。
      * 返回各口横挪、后撤多少（px）；这一批不足两支主将队时是空表。
      */
@@ -3760,7 +3761,7 @@ export class Scene13WarLayer {
         const widthOf = (block: readonly WarSpawn[]): number => Math.max(...block.map(p => (this.filesOfSide(p.key, f) - 1) * marchSpacingOf(p.key) + 2 * this.radiusOf(p.key)));
         const deepOf = (p: WarSpawn): number => Math.ceil(p.pool / this.filesOfSide(p.key, f)) * marchDepthSpacingOf(p.key);
         let rear = Infinity;   // 前面各排叠完到了哪里：后一排从那儿往后站，不让前排叠起来的队压到身后的主将队
-        let half = 0, top = -Infinity, mid = 0;
+        let half = 0, top = -Infinity, mid = NaN;
         for (const [row, r] of [...rows].sort((a, b) => a[0] - b[0])) {
             const line = r.line.slice(), gap = r.line.length + r.leads.length > 5 ? 24 : r.leads.length ? 40 : 120;
             const front = Math.min(r.fwd, rear - 60), ahead = line.length >> 1;
@@ -3779,10 +3780,11 @@ export class Scene13WarLayer {
                 deepest = Math.max(deepest, back);
                 x += w[i] + gap;
             });
-            if (r.leads.length) mid = front - deepest / 2;
+            if (row === 1) mid = front - deepest / 2;
             top = Math.max(top, front);
             rear = front - deepest;
         }
+        if (Number.isNaN(mid)) mid = (top + rear) / 2;   // 中排整排在两翼
         for (const dir of [-1, 1]) {
             const wing = corps.flatMap(c => c.filter(p => p.wing && Math.sign(at(p).lat - at(c.find(q => q.commander) ?? c[0]).lat) === dir));
             if (!wing.length) continue;
@@ -4150,14 +4152,16 @@ export class Scene13WarLayer {
      *   · 挡路的只算**站着的**自己人（在打的、站着等的），走着的不算。近战不走这里。
      *   · 绕哪边：空当近的一边 → 站的人少的一边 → 离本军重心远的一边（中间往两头分）。
      *   · 主将队不绕（2026-12-31 主人令「主将队，不要绕路打」）：前面一空就往前挤。
-     *   · 不往敌人背后绕。绕不通（没空当、撞墙撞树走不动）就回去照旧挤，RANGED_ARC_REST 秒后再说，免得来回走。
+     *   · 弓骑兵画圆包围（2027-01-01 主人令「采用DE的画圆包围」）：前面一挡住就绕，不必等卡住、不必是最后一排，也可以绕到敌人背后。
+     *   · 其余远程兵不往敌人背后绕。绕不通（没空当、撞墙撞树走不动）就回去照旧挤，RANGED_ARC_REST 秒后再说，免得来回走。
      * 返回绕行方向（单位向量）；undefined＝不绕。每 0.2 秒重算一次。
      */
     private rangedArcDir(m: WarMan, foe: WarMan, ux: number, uy: number): [number, number] | undefined {
         const now = this.battleSec;
         const stuck = m.stuckT > STUCK_IDLE_SEC;
+        const ring = isHorseArcher(WAR_TYPES[m.key]);
         let a = m.arc;
-        if (!a?.off && (!stuck || (a && now < a.next))) return undefined;
+        if (!a?.off && ((!stuck && !ring) || (a && now < a.next))) return undefined;
         if (!a) a = m.arc = { off: 0, next: 0, from: 0 };
         if (now >= a.next) {
             a.next = now + 0.2;
@@ -4173,7 +4177,7 @@ export class Scene13WarLayer {
                         if (o === m || o.f !== m.f || o.hp <= 0) continue;
                         const dx = o.x - m.x, dy = o.y - m.y;
                         const lat = dy * ux - dx * uy, back = -(dx * ux + dy * uy);
-                        if (!a.off && back > 8 && back < 80 && Math.abs(lat) < 14) return undefined;   // 身后还有自己人：不是最后一排
+                        if (!ring && !a.off && back > 8 && back < 80 && Math.abs(lat) < 14) return undefined;   // 身后还有自己人：不是最后一排
                         if (o.st === 0 && !o.idlePose) continue;
                         near.push(o);
                         crowd += Math.sign(lat);
@@ -4186,7 +4190,7 @@ export class Scene13WarLayer {
             const open = (off: number): boolean => {
                 const c = Math.cos(off), s = Math.sin(off);
                 const vx = ux * c - uy * s, vy = ux * s + uy * c;
-                if (off !== 0 && behind + (vx * fwd.x + vy * fwd.y) * RANGED_ARC_LOOK > Math.max(0, behind)) return false;
+                if (!ring && off !== 0 && behind + (vx * fwd.x + vy * fwd.y) * RANGED_ARC_LOOK > Math.max(0, behind)) return false;
                 for (const o of near) {
                     const gap = rm + (o.sepR ?? rm) + Math.max(pad, o.sepPad ?? SEP_PAD_FOOT) - 2;
                     const dx = o.x - m.x, dy = o.y - m.y;
@@ -4214,6 +4218,20 @@ export class Scene13WarLayer {
         if (!a.off) return undefined;
         const c = Math.cos(a.off), s = Math.sin(a.off);
         return [ux * c - uy * s, ux * s + uy * c];
+    }
+
+    /** r 以内正冲着 m 来的最近的近战敌兵 */
+    private meleeChaser(m: WarMan, r: number): WarMan | null {
+        let best: WarMan | null = null, bd = r * r;
+        const n = Math.ceil(r / CELL_S), cx = (m.x / CELL_S) | 0, cy = (m.y / CELL_S) | 0;
+        for (let gx = cx - n; gx <= cx + n; gx++) for (let gy = cy - n; gy <= cy + n; gy++) {
+            for (const o of this.gs.get(HKEY(gx, gy)) ?? []) {
+                if (o.f === m.f || o.hp <= 0 || o.foe !== m) continue;
+                const d = (o.x - m.x) ** 2 + (o.y - m.y) ** 2;
+                if (d < bd && this.statsFor(o.key, o.f, o.hero === true).dmgType === 'melee') { bd = d; best = o; }
+            }
+        }
+        return best;
     }
 
     /** 骑兵冲锋的移速倍率（见 CAVALRY_CHARGE_MOVE）。追正在边跑边射的弓骑按平常速度：那一套距离与路程上限是按平常速度调的 */
@@ -4321,6 +4339,7 @@ export class Scene13WarLayer {
 
     /** 晋级赛以发声瞬间的画面为准。镜头外的战斗逐渐退远，仍能听见来向。 */
     playBattleSound(key: SoundKey, x: number, y: number, volumeScale = 1): void {
+        if (!this.active || this.over) return;   // 战后残局/已收场不再起任何战场音效
         const cv = this.canvas;
         if (!this.tournament || !cv?.width || !cv.height) {
             audioManager.play(key, volumeScale === 1 ? undefined : { volumeScale });
@@ -4765,11 +4784,11 @@ export class Scene13WarLayer {
             // 🔴 [2026-10-14] 城外阵贴墙校正：defOutsideBase 按「每队 50 人」估最后一排，实际每队人数随队数、兵种人口而变
             //    （实测 9 队时有的队排到 6~7 排，最后一排压到墙上）⇒ 整批出生后按实际站位，顺着阵的朝向整体挪到「离墙最近的一人正好 defGap」。
             if (outsideMen.length) {
-                // 守城的玩家本人 / 维序者同在城外阵里（见 setupPlayerUnits），一起挪（🔴 [2026-10-28] 无论初始落点是否在城圈边缘均同步校正入阵，绝不被遗弃在城内）
-                const hm = this.heroMan;
-                if (hm && hm.f === f && hm.hp > 0 && !outsideMen.includes(hm)) outsideMen.push(hm);
-                const km = this.keeperMan;
-                if (km && km.f === f && km.hp > 0 && !outsideMen.includes(km)) outsideMen.push(km);
+                // 首批列阵：守城的玩家本人、维序者同在城外阵里（见 setupPlayerUnits），一起挪
+                // 🔴 [2027-01-01 主人「攻方却在守方和城中间」] 后面各批只按本批的兵量：他们早已各处走动，人在城里时，整批会被推到「连他也出了城墙」为止，甩到攻方身后
+                if (this.deployT > 0) for (const u of [this.heroMan, this.keeperMan]) {
+                    if (u && u.f === f && u.hp > 0 && !outsideMen.includes(u)) outsideMen.push(u);
+                }
                 this.standOffWall(outsideMen);
             }
         }
@@ -7796,19 +7815,17 @@ export class Scene13WarLayer {
         return m === this.heroMan && this.heroClickOrder !== null;
     }
 
-    /** 被自家墙挡着累计多少秒后允许穿自家墙，所有战斗同一条（2026-12-28 主人「己方被卡墙的时候，2秒后可以穿过」） */
-    private static readonly OWN_WALL_PASS_SEC = 2;
+    /** 被自家墙挡着累计多少秒后允许穿自家墙，防止卡墙；所有模式同一条（2027-01-01 主人「守方被墙挡住了就5秒穿过；攻方不用，因为攻方可以攻打城墙」） */
+    private static readonly OWN_WALL_PASS_SEC = 5;
 
     /** 见 scene13/Scene13Obstruction.ts */
     private resolveWorldObstructions(m: WarMan, activeObstructions: typeof this.decorSprites): void { resolveWorldObstructions.call(this, m, activeObstructions); }
 
     /** 停掉近战与冲锋两条循环音 */
     private stopTacticalLoops(): void {
-        if (this.contactSfxOn) {
-            this.contactSfxOn = false;
-            audioManager.stopSceneLoop('land_contact');
-        }
-        this.stopChargeLoop();
+        this.contactSfxOn = false;
+        this.chargeSfxKey = null;
+        audioManager.stopSceneAudio();
     }
 
     private stopChargeLoop(): void {
@@ -7832,6 +7849,7 @@ export class Scene13WarLayer {
      * 🔴 [2026-11-20 主人定] 播报与接触音景可重叠；重叠时由 AudioManager 把音景压到 0.35，此处不再因播报停轨。
      */
     private tickContactSfx(dt: number): void {
+        if (this.over) return;   // 胜负一旦判定，接触/远程音景立刻停，不再起新音效
         // 🔴 [2026-12-07 主人报「如果没有近战步兵，只有远程对射的话，就没有声音了」，选「远程对射播万箭齐发」]
         //    没有近战接触、但 RANGED_STORM_WINDOW 秒内常规远程放箭满 RANGED_STORM_SHOTS 次 ⇒ 播城楼射箭同一条 arrow_storm
         //    （10 秒万箭齐发，-21 LUFS，与近战底音同量级）；每 RANGED_STORM_EVERY 秒最多起一次，大致首尾相接、不叠层。
@@ -7999,7 +8017,7 @@ export class Scene13WarLayer {
                 //    部署结束这一帧清空 stuckT，移动立刻切回走路帧。
                 for (const m of this.men) m.stuckT = 0;
                 // 晋级赛、乱斗的解说几乎一直在讲，开战号角照吹（播报时音效自动压低）
-                if (this.tournament || (this.relayNames && !this.battleBriefingSpeaking) || (!this.battleBriefingSpeaking && !audioManager.isSpeechDucking() && !speechAnnouncer.isSpeaking())) {
+                if (!this.over && (this.tournament || (this.relayNames && !this.battleBriefingSpeaking) || (!this.battleBriefingSpeaking && !audioManager.isSpeechDucking() && !speechAnnouncer.isSpeaking()))) {
                     audioManager.play('battle_horn', { fadeInMs: 150 });
                 }
             }
@@ -8257,7 +8275,7 @@ export class Scene13WarLayer {
             m.stepMax = Math.max(Math.abs(dx), Math.abs(dy));
             const spd = this.statsFor(m.key, m.f, m.hero === true).spd || 0;
             const want = spd * dt;
-            // 🔴 [2026-12-28 主人「己方被卡墙的时候，2秒后可以穿过」] 不分模式：要走路却被自家墙挡着，累计满 OWN_WALL_PASS_SEC ⇒ 穿自家墙（路线本来优先走自家门，这是走不通时的保底）
+            // 🔴 [2027-01-01 主人「守方被墙挡住了就5秒穿过，防止卡墙；攻方不用，因为攻方可以攻打城墙」] 所有模式同一条：要走路却被自家墙挡着，累计满 OWN_WALL_PASS_SEC ⇒ 穿自家墙；敌墙不在此列，攻方照旧攻打城墙
             //    只看贴没贴墙，不看 stuckT：人一挤就来回晃，stuckT 总被清掉，计时会攒不满。整队时也算，所以放在整队判断之前
             if ((m.wallGhostT ?? 0) > 0) {
                 m.wallGhostT! -= dt;
@@ -8887,11 +8905,11 @@ export class Scene13WarLayer {
              *   · 拉开到 kite + RIDE_SHOT_GAP（≈ 3.75 格，仍在弓程内）就停下回身站射，敌人再逼近再跑。
              * 移动限制（防「一直跑」）：
              *   ① 跑不掉不跑：追兵移速不比自己慢（轻骑、骆驼等）⇒ 回身射，不背对着白挨砍（DE 里轻骑克骑射手那一环保留）；
-             *   ② 跑的总量封顶（2026-12-01 主人报「弓骑兵能一直跑」改）：本场边跑边射累计路程（不分方向）满 RIDE_SHOT_RUN_MAX（20 格，12-07 由 8 格加到 20）
-             *      就再也不跑、原地回身射到底。原先量的是「离到过的最前位置往后退多少」：往前/侧前跑不计数、还会把基准往前推，等于无限；
-             *   ③ 不出地图、不退过本方出生基座后方 120px（原有）；撞墙、被挤住跑不动 ⇒ 原地站射 RIDE_SHOT_HOLD_SEC 再试；
+             *   ② 马力（2026-12-01 主人报「弓骑兵能一直跑」）：连着跑满 RIDE_SHOT_RUN_MAX（20 格）就站住射，站着慢慢缓过来，缓到一半才再跑；
+             *   ③ 不出地图；退到本方出生基座后方 120px 就不再往后，改为横着绕开（2027-01-01：原先停在那里挨砍，离线对打里挨砍的时间一半出在这）；
+             *      撞墙、被挤住跑不动 ⇒ 原地站射 RIDE_SHOT_HOLD_SEC 再试；
              *   ④ 跑完还得够得着自己的目标：锁住的目标照打到底（10-30 主人定），不为躲人把目标跑丢。
-             * 追兵 = 当前目标（若是近战兵）与砍过自己的近战兵里更近的那个（只躲他，箭照射原目标）。
+             * 追兵 = 当前目标（若是近战兵）、砍过自己的近战兵、正冲着自己来的近战兵里最近的那个（只躲他，箭照射原目标）。
              *   砍过自己的人只要还盯着自己就一直算追兵（2026-12-24：原先只记半秒，人还在身后就停下，跑成一截截碎步）。
              * 只躲近战（远程对射不跑，08-23 主人定）；守城待命兵、玩家「待命」令、玩家点地面令未走完、列阵推进中都不跑。
              * ⚠️ 这不是 DE 还原：DE 骑射手必须停下才能射。这是按史实（帕提亚回马射、草原骑射）做的我们的设计。
@@ -8908,6 +8926,13 @@ export class Scene13WarLayer {
                 if (hit && hit !== threat && hit.hp > 0 && hit.f !== m.f && (hit.foe === m || this.battleSec - (m.cutAt ?? -99) < 0.5)
                     && this.statsFor(hit.key, hit.f, hit.hero === true).dmgType === 'melee'
                     && (!threat || (hit.x - m.x) ** 2 + (hit.y - m.y) ** 2 < (threat.x - m.x) ** 2 + (threat.y - m.y) ** 2)) threat = hit;
+                // 2027-01-01 主人令「被攻击就放风筝」：冲着自己来的近战兵逼到跟前就跑，不等他先砍一刀
+                if (this.battleSec >= (m.rideLook ?? 0)) { m.rideLook = this.battleSec + 0.2; m.chaser = this.meleeChaser(m, m.kiting ? kiteR + RIDE_SHOT_GAP : kiteR); }
+                const ch = m.chaser;
+                if (ch && ch !== threat && ch.hp > 0 && ch.f !== m.f && ch.foe === m
+                    && (!threat || (ch.x - m.x) ** 2 + (ch.y - m.y) ** 2 < (threat.x - m.x) ** 2 + (threat.y - m.y) ** 2)) threat = ch;
+                if (!m.kiting && m.rideRun) m.rideRun = Math.max(0, m.rideRun - RIDE_SHOT_REST_SPD * dt);
+                if (m.rideSpent && (m.rideRun ?? 0) <= RIDE_SHOT_RUN_MAX / 2) m.rideSpent = false;
                 if (threat) {
                     const kd = Math.hypot(m.x - threat.x, m.y - threat.y);
                     const mySpd = stats.spd * (this.unitHasFrenzy(m) ? SKILL_FRENZY_MOVE : 1) * (m.hero ? HERO_SPEED_MULT : 1);
@@ -8916,7 +8941,7 @@ export class Scene13WarLayer {
                     // 上一帧在跑、实际几乎没挪窝（撞墙、被挤住）⇒ 跑不动，原地站射一阵再试（防「原地跑」）。
                     // 看实际位移 stepMax，不看 mvX/mvY：那是定朝向用的，贴墙时冻结、又扣掉了推挤，撞墙也显示在跑
                     if (m.kiting && m.stepMax !== undefined && m.stepMax < 0.2 * stats.spd * spdK * dt) m.rideHoldT = RIDE_SHOT_HOLD_SEC;
-                    if (thSpd >= mySpd || (m.rideHoldT ?? 0) > 0) m.kiting = false;
+                    if (thSpd >= mySpd || m.rideSpent || (m.rideHoldT ?? 0) > 0) m.kiting = false;
                     else if (!m.kiting && kd < kiteR) m.kiting = true;
                     else if (m.kiting && kd > kiteR + RIDE_SHOT_GAP) m.kiting = false;
                     if (m.kiting) {
@@ -8928,12 +8953,17 @@ export class Scene13WarLayer {
                             const dl = Math.hypot(dx, dy) || 1;
                             dx /= dl; dy /= dl;
                         }
+                        const hb = this.laneTurn(m)?.base ?? this.spawnBases[m.f];
+                        // 退到底了：去掉往后的那一份，横着绕开
+                        if (hb && (m.x - hb.x) * uB.x + (m.y - hb.y) * uB.y < -120 && dx * uB.x + dy * uB.y < 0) {
+                            const s = this.sideOf(m), lat = rx * s.x + ry * s.y;
+                            const sg = Math.abs(lat) > 0.15 ? Math.sign(lat) : m.zid % 2 ? 1 : -1;
+                            dx = s.x * sg; dy = s.y * sg;
+                        }
                         const step = stats.spd * spdK * this.uphillSpeedK(m.x, m.y, dx, dy) * dt;
                         const nx = m.x + dx * step, ny = m.y + dy * step;
                         const [bx, by] = this.fieldBound(nx, ny);
-                        const hb = this.laneTurn(m)?.base ?? this.spawnBases[m.f];
-                        const pastBase = !!hb && ((nx - hb.x) * uB.x + (ny - hb.y) * uB.y < -120);
-                        const pastLeash = (m.rideRun ?? 0) + step > RIDE_SHOT_RUN_MAX;   // 本场边跑边射的路程用完
+                        if ((m.rideRun ?? 0) + step > RIDE_SHOT_RUN_MAX) m.rideSpent = true;   // 马力用完
                         let nfd2 = 'sprite' in foe ? this.bldDist2(nx, ny, foe) : (foe.x - nx) ** 2 + (foe.y - ny) ** 2;
                         // 躲的是砍过自己的人、一跑原目标就出了射程 ⇒ 改射追自己的这个人（回马射本来就是射追兵）。
                         if (threat !== foe && nfd2 >= REACH * REACH) {
@@ -8941,7 +8971,7 @@ export class Scene13WarLayer {
                             foe = threat;
                             nfd2 = (threat.x - nx) ** 2 + (threat.y - ny) ** 2;
                         }
-                        if (Math.abs(bx - nx) > 0.5 || Math.abs(by - ny) > 0.5 || pastBase || pastLeash || nfd2 >= REACH * REACH) {
+                        if (Math.abs(bx - nx) > 0.5 || Math.abs(by - ny) > 0.5 || m.rideSpent || nfd2 >= REACH * REACH) {
                             m.kiting = false;   // 退无可退（或再退就够不着目标）：原地回身射
                         } else {
                             m.x = bx; m.y = by;
@@ -9057,9 +9087,11 @@ export class Scene13WarLayer {
                     const afDx = m.x - foe.x, afDy = m.y - foe.y;
                     const afD = Math.hypot(afDx, afDy);
                     const baseAng = afD > 1e-3 ? Math.atan2(afDy, afDx) : Math.atan2(m.jy, m.jx);
-                    const fanBias = afD > REACH + 35 ? ((m.zid % 7) - 3) * 0.1 : 0;
+                    // 弓骑兵各奔目标射程圈上的一点，一队人散成一道弧围过去；主将队照旧直走
+                    const ring = isHorseArcher(wt) && !leadSquad(this, m);
+                    const fanBias = afD > REACH + 35 ? ((m.zid % 7) - 3) * (ring ? 0.35 : 0.1) : 0;
                     const ra = baseAng + fanBias;
-                    const ringR = Math.min(CHASE_RING, Math.max(this.radiusOf(m.key) + this.radiusOf(foe.key) + 2, REACH * 0.65));
+                    const ringR = ring ? REACH * 0.85 : Math.min(CHASE_RING, Math.max(this.radiusOf(m.key) + this.radiusOf(foe.key) + 2, REACH * 0.65));
                     rawChase = this.leashPoint(m, { x: foe.x + Math.cos(ra) * ringR, y: foe.y + Math.sin(ra) * ringR }, REACH);
                 }
                 const chasePt = flank ? { x: flank[0], y: flank[1] } : isGuard

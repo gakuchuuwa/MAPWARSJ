@@ -95,6 +95,8 @@ export const UNIT_GRADE: Readonly<Record<string, { grade: UnitGrade; home?: read
     elite_immortal: { grade: '城堡兵', home: ['ACHAEMENIDS'] },
     elite_immortal_ranged: { grade: '城堡兵', home: ['ACHAEMENIDS'] },
     elite_iron_pagoda: { grade: '城堡兵', home: ['JURCHENS'] },
+    zhongyuan_jiaji: { grade: '特殊兵' },
+    caoyuan_qisheshou: { grade: '特殊兵' },
     elite_jaguar_warrior: { grade: '城堡兵', home: ['AZTECS'] },
     elite_janissary: { grade: '城堡兵', home: ['TURKS'] },
     elite_jomsviking: { grade: '城堡兵', home: ['DANES'] },

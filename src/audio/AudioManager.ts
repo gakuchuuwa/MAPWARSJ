@@ -6351,6 +6351,12 @@ export class AudioManager {
         this.stopLoop(key);
     }
 
+    /** 战术战斗收场：立刻停掉正在播的全部一次性音效和战术循环音（BGM、播报不动）。 */
+    public stopSceneAudio(): void {
+        this.stopOneShots();
+        for (const key of [...this.activeSceneLoops]) this.stopSceneLoop(key);
+    }
+
     /** 仅当该循环音未被战术层接管时才由战略层停止 */
     private stopStrategyLoop(key: SoundKey): void {
         if (this.activeSceneLoops.has(key)) return;
@@ -13714,7 +13720,6 @@ export class AudioManager {
 
 
 export const audioManager = AudioManager.getInstance();
-
 
 
 

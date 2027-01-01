@@ -594,7 +594,7 @@
     "to": 187,
     "eliteName": "凉州郡国戍卒",
     "eliteTier": 4,
-    "portrait": "/assets/CENTRAL/han_d_gengbi.webp"
+    "portrait": "/assets/CENTRAL/han_d_gengbi_v2.webp"
   },
   {
     "generalId": "han_d_gengye",
@@ -605,7 +605,7 @@
     "to": 131,
     "eliteName": "乌桓校尉突骑",
     "eliteTier": 3,
-    "portrait": "/assets/CENTRAL/han_d_gengye.webp"
+    "portrait": "/assets/CENTRAL/han_d_gengye_v2.webp"
   },
   {
     "generalId": "han_d_gengzhong",
@@ -616,7 +616,7 @@
     "to": 109,
     "eliteName": "并州度辽戍卒",
     "eliteTier": 4,
-    "portrait": "/assets/CENTRAL/han_d_gengzhong.webp"
+    "portrait": "/assets/CENTRAL/han_d_gengzhong_v2.webp"
   },
   {
     "generalId": "han_d_guanying",

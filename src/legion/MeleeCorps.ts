@@ -7,6 +7,8 @@
  *     「只要军团主将，优先名将」]
  *     🔴 [2026-12-30 主人令「改回一律名将，优先名将，然后才是年龄」]
  *     🔴 [2026-12-28 主人令「一个军团可以带五个武将」「上场应该是平均分配兵马。不然其他人怎么上阵呀」]
+ *   · 兵力保底：一员一万，五员五万，首都带出来的不够就补齐，够了照原数带走；补的兵不从城里扣。
+ *     🔴 [2027-01-02 主人令「添加一条组建军团兵力，一个武将一万，五个武将五万，不够的话，自动补齐」]
  *   · 守城：绑定据点的武将守（归本家替本家守，被占领替占领方守），最多五员；空着的关隘要塞由派来的那一员守；其余没有绑定势力的城整局无武将，靠驻军；
  *     人多时同样按五员编制挑，几支军团会战也合起来挑五员。
  *   · 进战术模式：先算全军分几批（一批一万），一员打头阵、一员坐镇保底最后一批，其余匀在中间；谁在第几批开打时就排定，前面的败了也不提前来；这两位先尽名将，打完一场就换人，见 rotatedOrder、Scene13WarLayer.relayBatch。
@@ -60,13 +62,24 @@ export function pickCorpsStaff(leadId: string, idle: readonly string[]): string[
     return fillCorps([leadId], idle).slice(1);
 }
 
-/** 起兵时从首都给军团配副将，连主将最多五员 */
+/** 组建军团的兵力保底：一员一万，不够补齐 */
+export function topUpMeleeCorps(army: Army): void {
+    const floor = armyGenerals(army).length * TROOPS_PER_GENERAL;
+    if (army.getTroops() >= floor) return;
+    army.setTroops(floor);
+    army.restoreMaxTroops(floor);   // 后方补兵的上限跟着走
+}
+
+/** 起兵时从首都给军团配副将，连主将最多五员，兵不够的补齐 */
 export function musterMeleeCorps(army: Army, capital: City, busy: ReadonlySet<string>): void {
     if (!isMeleeWorld() || !army.generalId || capital.factionId !== army.getFactionId()) return;
     army.staffGeneralIds = pickCorpsStaff(army.generalId, idleMeleeGenerals(capital.id, new Set([...busy, army.generalId])));
     designateVanguard(armyGenerals(army));   // 上一支军团里点过名、没打成的，不带到这一支来
     remixMeleeGenerals(capital.factionId);   // 下次出征换一批人
+    topUpMeleeCorps(army);
 }
+
+const TROOPS_PER_GENERAL = 10_000;
 
 interface SideUnit { generalId?: string | null; factionId: string | null; unitType?: string; getEntity?(): any }
 

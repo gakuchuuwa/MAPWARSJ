@@ -104,7 +104,11 @@ function sites(tag: string, relay: boolean): void {
         // 一半场次让攻方只剩零头，守方兵多
         if (k % 2) for (const p of L.troopPools) if (p.f === 0) p.pool = Math.min(p.pool, 3);
         const all = (f: number): number => L.troopPools.reduce((n: number, p: any) => n + (p.f === f ? p.pool * p.pop : 0), 0), ahead = all(1) > all(0);
+        // 维序者人在城里时补兵：守军仍要在城门前列阵，不许整批被甩到攻方身后（2027-01-01 主人报）
+        const keeper = L.keeperMan; L.keeperMan = { f: 1, hp: 1, key: 'militia', x: L.deCityCenter.x, y: L.deCityCenter.y };
         L.batchCd = 0; L.men = []; L.spawnTick(0.1); L.men.forEach(where); same('同时补兵');
+        if (L.men.some((m: any) => m.f === 1 && m.outside1) && (L.keeperMan?.x !== L.deCityCenter.x || L.keeperMan?.y !== L.deCityCenter.y)) note(tag + ' 守军补兵把城里的维序者也算进贴墙校正');
+        L.keeperMan = keeper;
         if (L.men.some((m: any) => m.f === 0)) { turns.push(L.sitePick === door ? 0 : 1); run = L.sitePick === door ? run + 1 : 1; door = L.sitePick; if (run > 2) note(tag + ' 攻方连着三批走同一座门'); }
         const d = L.men.filter((m: any) => m.f === 1), city = d.filter((m: any) => !m.outside1).length, rest = live(1);
         if (city && city !== d.length) note(tag + ' 同一批守军里外都有');

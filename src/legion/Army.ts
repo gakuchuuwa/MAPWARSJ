@@ -200,6 +200,10 @@ export class Army implements IBattleUnit {
      * 奔着去的城刚被友军拿下（HasTarget 写入，紧接着那一次 FindTarget 用完即清）：从那座城接着往前打，不当场调头。
      */
     public lastLostTargetCityId?: string;
+    /** 最近亲手打下的城；跟随军团发现它丢了会回头夺一次（见 LegionBehaviors.pickLostWonCity） */
+    public lastWonCityId?: string;
+    /** 已经回头夺过的城，每座只回头一次 */
+    public readonly retakenCityIds = new Set<string>();
     /** 当前位置是否在海域 hex（WATER/OCEAN），用于海上船贴图（已去抖，见 updateTerrainSpeed） */
     public isOnSea: boolean = false;
     /** 反向判定已累计走过的距离（度）；见 updateTerrainSpeed 的翻转闸 */

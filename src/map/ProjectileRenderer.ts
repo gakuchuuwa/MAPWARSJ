@@ -153,13 +153,19 @@ export class ProjectileRenderer {
         }
     }
 
+    /** 战略画面看不见时清空：据点齐射走定时器，不会停，留着会堆成几万支 */
+    public clear(): void {
+        if (this.projectiles.length) this.projectiles = [];
+        if (this.navalFx.length) this.navalFx = [];
+    }
+
     public update(dt: number): void {
-        const finished: string[] = [];
+        let landed = false;
 
         for (const p of this.projectiles) {
             p.progress += (p.speed * dt) / 1000;
             if (p.progress >= 1.0) {
-                finished.push(p.id);
+                landed = true;
                 // 炮弹 / 石弹砸进海里 → DE 的落水水花。只认 naval 标志：
                 // 攻城战投石机同样走 'stone'，落点在城墙上，绝不能溅水。
                 if (p.naval && (p.type === 'cannon' || p.type === 'stone')) {
@@ -168,9 +174,7 @@ export class ProjectileRenderer {
             }
         }
 
-        if (finished.length > 0) {
-            this.projectiles = this.projectiles.filter(p => !finished.includes(p.id));
-        }
+        if (landed) this.projectiles = this.projectiles.filter(p => p.progress < 1.0);
 
         let fxDone = false;
         for (const fx of this.navalFx) {

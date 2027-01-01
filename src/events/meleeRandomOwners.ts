@@ -34,7 +34,7 @@ import {
     type MeleeRoster,
 } from './meleeSeating';
 
-/** 开局驻军按城里一员武将一万算；军团带多少兵与武将人数无关 */
+/** 开局驻军按城里一员武将一万算 */
 const MELEE_CORPS_TROOPS = 10_000;
 /** 军团溃败、丢了城的武将歇这么多游戏秒（一年）才能再守城、再出征 */
 const DEFEATED_REST_SECONDS = 60;
@@ -276,7 +276,7 @@ function generalCountAt(cityId: string): number {
 /**
  * 驻军长到多少为止：绑定据点仍归本家时，长到自己城型的上限（出征的兵都从此城出，不按武将人数封顶）；
  * 别处守将一员一万，内地城至少一万，边境城至少屯到上限的一半（萨珊势力屯满）。都不过上限。
- * 🔴 [2026-12-27 主人「增兵……优先安排到边境据点」「首都是不是也应该吞兵」；2026-12-28「军团是军团，跟每个武将带多少兵没有关系」]
+ * 🔴 [2026-12-27 主人「增兵……优先安排到边境据点」「首都是不是也应该吞兵」]
  */
 export function meleeGarrisonTarget(city: Pick<City, 'id' | 'type' | 'buildingStyle' | 'factionId'>, border: boolean): number {
     if (capitalOwner(city.id)) return getCityMaxTroops(city.type, city.buildingStyle);

@@ -231,7 +231,6 @@ export class LegionPhalanxDrawer {
         armored: 'champion',
         lancer: 'light_cavalry',
         heavy_cavalry: 'knight',
-        general_cavalry: 'cavalier',
         horse_archer: 'cav_archer',
         elephant: 'war_elephant',
     };
@@ -244,7 +243,7 @@ export class LegionPhalanxDrawer {
      * [2026-08-09 13场景阵型] 步兵类型判定：是否展开为 4×2 小阵。
      * 与 UnitAssets.ts / CultureFormations.ts 的步兵分类一致
      * （light_infantry/heavy_infantry/shield/spear/armored/axe + 华夏步兵）。
-     * 骑兵（lancer/heavy_cavalry/general_cavalry/horse_archer/huihui_cavalry）、
+     * 骑兵（lancer/heavy_cavalry/horse_archer/huihui_cavalry）、
      * 远程（archer/crossbow/ballista）、象兵（elephant）不是步兵，保持单格。
      */
     private static readonly INFANTRY_TYPES: ReadonlySet<string> = new Set([
@@ -273,13 +272,13 @@ export class LegionPhalanxDrawer {
         'tarkan', 'elite_tarkan', 'steppe_lancer', 'xianbei_raider',
         'tiger_rider', 'arambai', 'mangudai', 'keshik', 'boyar', 'savar',
         'elite_kipchak', 'camel_heavy', 'elite_steppe_lancer', 'paladin', 'coustillier',
-        'hei_kuang_heavy', 'mangudai_elite', 'steppe_horse_archer',
-        'mounted_crossbowman', 'mounted_crossbowman_heavy', 'khan', 'mounted_samurai',
+        'hei_kuang_heavy', 'mangudai_elite', 'caoyuan_qisheshou', 'steppe_horse_archer',
+        'mounted_crossbowman', 'mounted_crossbowman_heavy', 'khan', 'mounted_samurai', 'zhongyuan_jiaji',
     ]);
 
     /**
      * [2026-08-09 13场景阵型] 骑兵类型判定：是否展开为 1-2-3 六人小三角。
-     * 旧 S10DB 骑兵（lancer/heavy_cavalry/general_cavalry/horse_archer/huihui_cavalry + 任何含 cavalry 的兵种）
+     * 旧 S10DB 骑兵（lancer/heavy_cavalry/horse_archer/huihui_cavalry + 任何含 cavalry 的兵种）
      * + DE 骑兵（DE_CAVALRY_TYPES）。
      * public：GlobalUnitRenderer 的编队判定（视觉框收缩系数）也用它，两处必须同源。
      */
@@ -304,7 +303,6 @@ export class LegionPhalanxDrawer {
         return (
             type === 'lancer' ||
             type === 'heavy_cavalry' ||
-            type === 'general_cavalry' ||
             type === 'horse_archer' ||
             type === 'huihui_cavalry' ||
             type.includes('cavalry') ||

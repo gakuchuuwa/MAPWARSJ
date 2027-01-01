@@ -5250,7 +5250,7 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         enemyFactionId: 'heishi',
         enemyFactionName: '平氏',
         battleMonth: 10,
-        enemyGeneralId: 'bfe_cb_heishi_1',   // 🔴 [2026-10-20 经典战规则] 1180 富士川平家总帅平宗盛
+        enemyGeneralId: 'taira_pingweisheng',   // 1180 富士川平家追讨军主将平维盛
         enemyTroops: 20000,
         introLines: [
             { speaker: 'general', text: '平家暴虐荼毒朝纲，关东武士义旗已立！富士川群鸟齐飞惊破平氏胆魂，壮士，策马挽雕弓随某追杀，开创武家幕府！' },

@@ -1081,6 +1081,7 @@ export class SiegeManager {
                         attackerJu: capAttackerJu,
                         defenderGeneralId: capDefenderGeneralId,
                     });
+                    army.lastWonCityId = targetCity.id;
 
                     // [FIX] CityManager 的 updateCity 内部会触发 onCityUpdated 回调，自动调用 legionManager.refreshCityRegistry()
                     // 这里删除了重复调用，避免同一帧内对 607 个城市执行两次 O(N) 的物理引擎重建，解决 31ms 的性能毛刺
@@ -1123,6 +1124,7 @@ export class SiegeManager {
                         attackerFactionId: army.getDisplayFactionId(),
                         ju: failJu,
                         attackerSkillId: failAtkUnit?.battleOverriddenSkillId ?? null,
+                        attackerGeneralId: army.generalId,
                         cityName: targetCity.name,
                         defenderGeneralId: failDefGeneralId,
                     });
@@ -1273,6 +1275,7 @@ export class SiegeManager {
                     defenderHadNamedForce,
                     noBattleSurrender: true,
                 });
+                army.lastWonCityId = targetCity.id;
                 this.activeSieges.delete(targetCity.id);
                 army.clearExternalCombatState();
                 army.setVisible(true);
@@ -1334,6 +1337,7 @@ export class SiegeManager {
                         captorGeneralId: army.generalId,
                         defenderHadNamedForce,
                     });
+                    army.lastWonCityId = targetCity.id;
                     this.activeSieges.delete(targetCity.id);
                     army.clearExternalCombatState();
                     army.setVisible(true);
@@ -1455,6 +1459,7 @@ export class SiegeManager {
                         attackerFactionId: army.getDisplayFactionId(),
                         ju: failJu,
                         attackerSkillId: failAtkUnit?.battleOverriddenSkillId ?? null,
+                        attackerGeneralId: army.generalId,
                         cityName: targetCity.name,
                         defenderGeneralId: failDefGeneralId,
                     });

@@ -57,7 +57,7 @@ import {
     remixMeleeGenerals,
 } from '../events/meleeRandomOwners';
 import { pickLead } from '../legion/CorpsLineup';
-import { changeLead, musterMeleeCorps } from '../legion/MeleeCorps';
+import { changeLead, musterMeleeCorps, topUpMeleeCorps } from '../legion/MeleeCorps';
 import { PLAYER_CITY_ARRIVE_DIST, PLAYER_START_CITY_ID, PLAYER_START_OFFSET } from './PlayerConfig';
 import { BATTLEFIELDS, battlefieldBattleName, getBattlefield, type BattlefieldData } from '../data/Battlefields';
 import { EVENT_SITES, findEventSite } from '../data/eventSites';
@@ -1192,7 +1192,7 @@ export class PlayerQuestSystem {
             ?? getCityEliteLegionName(city.id, general.generalId)
             ?? `${general.generalName}部`;
         // 🔴 [2026-09-10 主人定] 玩家起兵 = 势力本身的兵力（本城城防），不凭空造固定值；
-        //    起兵即本城兵力转入军团（兵力守恒，和其他无关）。
+        //    起兵即本城兵力转入军团；乱斗组建军团另有一员一万的保底（见 MeleeCorps.topUpMeleeCorps）。
         // 🔴 [2026-09-17 主人报障「有的军团出征后，据点留守兵力是0」] 原来这里是**带走全部、city.troops = 0**，
         //    那是 9-10 定的老口径；9-17 已改定「据点**永**留 10% 驻军」，本路径没跟上，就成了唯一的归零点。
         //    现在与 AI 募兵同口径：征 90%，留 10%（RecruitmentSystem 那两处也是 Math.floor(troops * 0.9)）。
@@ -1216,7 +1216,7 @@ export class PlayerQuestSystem {
         );
         if (!army || !this.deps.legionManager.getLegionById(army.id)) return null;
         army.setTroops(troops);
-        // 扣掉带走的那部分，剩下的 10% 留城当驻军（兵力守恒不变，只是不再清零）
+        // 扣掉带走的那部分，剩下的 10% 留城当驻军
         // bf_* 假城不进城表：只改内存垫兵，不写回真城兵力
         if (!isBfSpawn) {
             city.troops = Math.max(0, (city.troops || 0) - troops);
@@ -2563,6 +2563,7 @@ export class PlayerQuestSystem {
             const busy = this.deps.legionManager.getActiveGeneralIds();
             host.staffGeneralIds = stranded.staff.filter((id) => !busy.has(id));
             host.setTroops(stranded.troops);
+            if (isMeleeWorld()) topUpMeleeCorps(host);
         }
         host.isOnSea = atSea;
         host.setPosition(pos.lat, pos.lng);
@@ -2780,6 +2781,7 @@ export class PlayerQuestSystem {
                     speechAnnouncer.announceSiegeFailure({
                         attackerFactionId: host.getDisplayFactionId(),
                         ju: 'balance',
+                        attackerGeneralId: host.generalId,
                         cityName: targetCity?.name ?? q.targetCityName,
                         defenderGeneralId: fbState.enemyGeneralId ?? null,
                     });
@@ -2788,6 +2790,7 @@ export class PlayerQuestSystem {
                         win: false,
                         followerFactionId: host.getDisplayFactionId(),
                         ju: 'balance',
+                        followerGeneralId: host.generalId,
                     });
                 }
             }

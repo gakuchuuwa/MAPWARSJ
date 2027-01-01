@@ -17,6 +17,7 @@ import { homeFactionOf } from "../data/FactionEra";
 import { dressWar } from "./WarCustoms";
 import { cityTakenLine, fieldLoseLine, fieldStartLine, fieldWinLine, siegeFailLine, siegeStartLine, sixLine, type Ju, type PickLine } from "./BattleLines";
 import { edgeTtsClient } from "./EdgeTtsClient";
+import { speechFactionId, speechFactionPair } from "./SpeechFaction";
 
 import { isGeneralOnStage } from "../data/generalOnStage";
 import { isBlankRebelFaction } from "../data/RebelFaction";
@@ -650,12 +651,13 @@ export class SpeechAnnouncer {
     defenderGeneralId?: string | null;
   }): void {
     if (!this.enabled) return;
-    if (this.told({ k: 'siege', own: getFactionNameForSpeech(opts.attackerFactionId), city: opts.cityName, pass: opts.isPass, ju: opts.ju, lead: opts.attackerGeneralId ?? null, foe: foeNameForSpeech(opts.defenderFactionId), guard: opts.defenderGeneralId ?? null })) return;
+    const [attackerFactionId, defenderFactionId] = speechFactionPair(opts.attackerGeneralId, opts.attackerFactionId, opts.defenderGeneralId, opts.defenderFactionId ?? null);
+    if (this.told({ k: 'siege', own: getFactionNameForSpeech(attackerFactionId), city: opts.cityName, pass: opts.isPass, ju: opts.ju, lead: opts.attackerGeneralId ?? null, foe: foeNameForSpeech(defenderFactionId), guard: opts.defenderGeneralId ?? null })) return;
     this.clearSkillQueue();
     const attGeneral = opts.attackerGeneralId
       ? getGeneralRecordByGeneralId(opts.attackerGeneralId)
       : null; // 攻方无将则不加将名，只用势力军（锚定将≠出征将）
-    const attFaction = getFactionNameForSpeech(opts.attackerFactionId);
+    const attFaction = getFactionNameForSpeech(attackerFactionId);
     const attackerLead = attGeneral
       ? `${getGeneralNameForSpeech(attGeneral.generalId, attGeneral.generalName)}率领${factionTroopsName(attFaction)}`
       : `${factionTroopsName(attFaction)}`;
@@ -668,8 +670,8 @@ export class SpeechAnnouncer {
       // 无将：一句带过
       text = `${attackerLead}，${opts.isPass ? "攻打" : "兵临"}${opts.cityName}`;
     } else {
-      const defFaction = opts.defenderFactionId ? getFactionNameForSpeech(opts.defenderFactionId) : "";
-      text = dressWar(siegeStartLine(opts.ju, opts.isPass, attackerLead, opts.cityName, guardPhrase(defGeneral.generalId, defFaction), pickLine), [{ factionId: opts.attackerFactionId, names: [attFaction] }]);
+      const defFaction = defenderFactionId ? getFactionNameForSpeech(defenderFactionId) : "";
+      text = dressWar(siegeStartLine(opts.ju, opts.isPass, attackerLead, opts.cityName, guardPhrase(defGeneral.generalId, defFaction), pickLine), [{ factionId: attackerFactionId, names: [attFaction] }]);
     }
     console.log("[Speech] 攻城:", text);
     this.speak(text);
@@ -687,15 +689,17 @@ export class SpeechAnnouncer {
     cityName: string;
     ju: CaptureJu;                        // 攻方这一仗的势（兵力比判定）
     attackerSkillId?: string | null;     // 保留
+    attackerGeneralId?: string | null;   // 攻方武将（历史模式播报念他自己的势力）
     defenderFactionId?: string | null;   // 守方势力（败方也要报势力名）
     defenderGeneralId?: string | null;   // 守方武将（无=无将，不续守方句）
     regionLabel?: string | null;         // 文化中心时传（S 级 + 前缀）
   }): void {
     if (!this.enabled) return;
-    if (this.told({ k: 'taken', own: getFactionNameForSpeech(opts.attackerFactionId), foe: foeNameForSpeech(opts.defenderFactionId), foeId: opts.defenderFactionId ?? null, city: opts.cityName, ju: opts.ju, guard: opts.defenderGeneralId ?? null })) return;
+    const [attackerFactionId, defenderFactionId] = speechFactionPair(opts.attackerGeneralId, opts.attackerFactionId, opts.defenderGeneralId, opts.defenderFactionId ?? null);
+    if (this.told({ k: 'taken', own: getFactionNameForSpeech(attackerFactionId), foe: foeNameForSpeech(defenderFactionId), foeId: defenderFactionId, city: opts.cityName, ju: opts.ju, guard: opts.defenderGeneralId ?? null })) return;
     this.clearSkillQueue(); // 攻占是战斗收尾，清掉未念完的技能脉冲
     this.sTierBusyUntilMs = 0;
-    const att = getFactionNameForSpeech(opts.attackerFactionId);
+    const att = getFactionNameForSpeech(attackerFactionId);
     const isCenter = !!opts.regionLabel;
     // 🔴 2026-09-11 主人定：攻占播报不加「XX中心」前缀，没有什么文化中心
     const cityPhrase = opts.cityName;
@@ -707,7 +711,7 @@ export class SpeechAnnouncer {
       // 守方无武将 → 简报
       text = `${factionTroopsName(att)}，攻占${cityPhrase}`;
     } else {
-      const defFaction = opts.defenderFactionId ? getFactionNameForSpeech(opts.defenderFactionId) : "";
+      const defFaction = defenderFactionId ? getFactionNameForSpeech(defenderFactionId) : "";
       text = cityTakenLine(ju, factionTroopsName(att), cityPhrase, guardPhrase(defGeneral.generalId, defFaction), pickLine);
     }
     console.log("[Speech] 攻占:", text);
@@ -727,15 +731,17 @@ export class SpeechAnnouncer {
   public announceCityYield(opts: {
     attackerFactionId: string;
     cityName: string;
+    attackerGeneralId?: string | null;
     defenderFactionId?: string | null;
     regionLabel?: string | null;
   }): void {
     if (!this.enabled) return;
-    if (this.told({ k: 'yield', own: getFactionNameForSpeech(opts.attackerFactionId), foe: foeNameForSpeech(opts.defenderFactionId), foeId: opts.defenderFactionId ?? null, city: opts.cityName })) return;
+    const attackerFactionId = speechFactionId(opts.attackerGeneralId, opts.attackerFactionId);
+    if (this.told({ k: 'yield', own: getFactionNameForSpeech(attackerFactionId), foe: foeNameForSpeech(opts.defenderFactionId), foeId: opts.defenderFactionId ?? null, city: opts.cityName })) return;
     this.clearSkillQueue();
     this.sTierBusyUntilMs = 0;
     // 🔴 [2026-11-09 主人「XX据点开城归附的时候，前面用的是势力……应该用据点」] 开城归附的主语是据点名，不是守方势力名
-    const att = getFactionNameForSpeech(opts.attackerFactionId);
+    const att = getFactionNameForSpeech(attackerFactionId);
     const city = (opts.cityName ?? "").trim();
     const text = city
       ? `${factionTroopsName(att)}，兵临城下，${city}开城归附`
@@ -763,7 +769,8 @@ export class SpeechAnnouncer {
     enemyGeneralId?: string | null;
   }): void {
     if (!this.enabled) return;
-    if (this.told({ k: 'field', own: getFactionNameForSpeech(opts.followerFactionId), foe: foeNameForSpeech(opts.enemyFactionId) ?? '敌军', ju: opts.ju, lead: opts.followerGeneralId ?? null, foeLead: opts.enemyGeneralId ?? null })) return;
+    const [followerFactionId, enemyFactionId] = speechFactionPair(opts.followerGeneralId, opts.followerFactionId, opts.enemyGeneralId, opts.enemyFactionId);
+    if (this.told({ k: 'field', own: getFactionNameForSpeech(followerFactionId), foe: foeNameForSpeech(enemyFactionId) ?? '敌军', ju: opts.ju, lead: opts.followerGeneralId ?? null, foeLead: opts.enemyGeneralId ?? null })) return;
     this.clearSkillQueue();
     const ju: CaptureJu = opts.ju;
     // 有将→「势力，[名将，]将名」；无将→「势力军」
@@ -772,8 +779,8 @@ export class SpeechAnnouncer {
       const name = namedGeneral(generalId);
       return name ? `${faction}${isFamousGeneral(generalId) ? "名将" : "的"}${name}` : factionTroopsName(faction);
     };
-    const fPart = namePart(opts.followerFactionId, opts.followerGeneralId);
-    const ePart = namePart(opts.enemyFactionId, opts.enemyGeneralId);
+    const fPart = namePart(followerFactionId, opts.followerGeneralId);
+    const ePart = namePart(enemyFactionId, opts.enemyGeneralId);
     const text = fieldStartLine(ju, fPart, ePart, pickLine);
     console.log("[Speech] 野战:", text);
     this.speak(text);
@@ -789,18 +796,20 @@ export class SpeechAnnouncer {
     followerFactionId: string;
     ju: CaptureJu;                        // 跟随军团这一仗的势（兵力比判定）
     followerSkillId?: string | null;     // 保留
+    followerGeneralId?: string | null;
     enemyFactionId?: string | null;
     enemyGeneralId?: string | null;
   }): void {
     if (!this.enabled) return;
     this.clearSkillQueue();
     this.sTierBusyUntilMs = 0;
-    if (this.told({ k: 'fieldEnd', win: opts.win, own: getFactionNameForSpeech(opts.followerFactionId), foe: foeNameForSpeech(opts.enemyFactionId), ju: opts.ju, foeLead: opts.enemyGeneralId ?? null })) return;
+    const [followerFactionId, enemyFactionId] = speechFactionPair(opts.followerGeneralId, opts.followerFactionId, opts.enemyGeneralId, opts.enemyFactionId ?? null);
+    if (this.told({ k: 'fieldEnd', win: opts.win, own: getFactionNameForSpeech(followerFactionId), foe: foeNameForSpeech(enemyFactionId), ju: opts.ju, foeLead: opts.enemyGeneralId ?? null })) return;
     const ju: CaptureJu = opts.ju;
-    const fFaction = getFactionNameForSpeech(opts.followerFactionId);
+    const fFaction = getFactionNameForSpeech(followerFactionId);
     // 跟随军团胜败都播；敌方有将念「某国的某将」，没有就念某国军
     const enemy = namedGeneral(opts.enemyGeneralId);
-    const eFaction = opts.enemyFactionId ? getFactionNameForSpeech(opts.enemyFactionId) : "";
+    const eFaction = enemyFactionId ? getFactionNameForSpeech(enemyFactionId) : "";
     const foe = enemy ? `${eFaction ? `${eFaction}的` : ""}${enemy}` : eFaction ? factionTroopsName(eFaction) : "敌军";
     const text = (opts.win ? fieldWinLine : fieldLoseLine)(ju, factionTroopsName(fFaction), foe, pickLine);
     console.log("[Speech] 野战结束:", text);
@@ -808,10 +817,11 @@ export class SpeechAnnouncer {
   }
 
   /** 野战、水战打平（史载相持未决）：「南宋军与大金军，相持未决」 */
-  public announceFieldBattleDraw(followerFactionId: string, enemyFactionId: string): void {
+  public announceFieldBattleDraw(followerFactionId: string, enemyFactionId: string, followerGeneralId?: string | null, enemyGeneralId?: string | null): void {
     if (!this.enabled) return;
     this.clearSkillQueue();
     this.sTierBusyUntilMs = 0;
+    [followerFactionId, enemyFactionId] = speechFactionPair(followerGeneralId, followerFactionId, enemyGeneralId, enemyFactionId);
     if (this.told({ k: 'draw', own: getFactionNameForSpeech(followerFactionId), foe: foeNameForSpeech(enemyFactionId) ?? '敌军' })) return;
     this.speak(`${factionTroopsName(getFactionNameForSpeech(followerFactionId))}与${factionTroopsName(getFactionNameForSpeech(enemyFactionId))}，相持未决`);
   }
@@ -824,15 +834,17 @@ export class SpeechAnnouncer {
     attackerFactionId: string;
     ju: CaptureJu;                        // 攻方这一仗的势（兵力比判定）
     attackerSkillId?: string | null;     // 保留
+    attackerGeneralId?: string | null;
     cityName: string;
     defenderGeneralId?: string | null;
   }): void {
     if (!this.enabled) return;
     this.clearSkillQueue();
     this.sTierBusyUntilMs = 0;
-    if (this.told({ k: 'siegeFail', own: getFactionNameForSpeech(opts.attackerFactionId), city: opts.cityName, ju: opts.ju, guard: opts.defenderGeneralId ?? null })) return;
+    const attackerFactionId = speechFactionId(opts.attackerGeneralId, opts.attackerFactionId);
+    if (this.told({ k: 'siegeFail', own: getFactionNameForSpeech(attackerFactionId), city: opts.cityName, ju: opts.ju, guard: opts.defenderGeneralId ?? null })) return;
     const ju: CaptureJu = opts.ju;
-    const fFaction = getFactionNameForSpeech(opts.attackerFactionId);
+    const fFaction = getFactionNameForSpeech(attackerFactionId);
     const text = siegeFailLine(ju, factionTroopsName(fFaction), opts.cityName, opts.defenderGeneralId ? guardPhrase(opts.defenderGeneralId, "") : null, pickLine);
     console.log("[Speech] 攻城失败:", text);
     this.speak(text);
@@ -868,7 +880,7 @@ export class SpeechAnnouncer {
     eliteName?: string | null;
   }): void {
     if (!this.enabled) return;
-    if (this.told({ k: 'hunger', own: getFactionNameForSpeech(opts.factionId), lead: opts.generalId ?? null })) return;
+    if (this.told({ k: 'hunger', own: getFactionNameForSpeech(speechFactionId(opts.generalId, opts.factionId)), lead: opts.generalId ?? null })) return;
     const lead = this.marchAttritionLead(opts);
     const text = `${lead}久离城邑，粮道不继，士卒饥疲，沿途逃散，日渐减员。`;
     console.log("[Speech] 远输减员:", text);
@@ -886,7 +898,7 @@ export class SpeechAnnouncer {
     eliteName?: string | null;
   }): void {
     if (!this.enabled) return;
-    if (this.told({ k: 'starved', own: getFactionNameForSpeech(opts.factionId), lead: opts.generalId ?? null })) return;
+    if (this.told({ k: 'starved', own: getFactionNameForSpeech(speechFactionId(opts.generalId, opts.factionId)), lead: opts.generalId ?? null })) return;
     const lead = this.marchAttritionLead(opts);
     const text = `${lead}粮尽援绝，饥疲交加，士卒溃散殆尽，未见敌而全军覆没于道。`;
     console.log("[Speech] 远输覆灭:", text);
@@ -898,7 +910,7 @@ export class SpeechAnnouncer {
     if (opts.generalName && opts.eliteName) {
       return `${getGeneralNameForSpeech(opts.generalId ?? undefined, opts.generalName)}所部${opts.eliteName}，`;
     }
-    return `${getFactionNameForSpeech(opts.factionId)}孤军，`;
+    return `${getFactionNameForSpeech(speechFactionId(opts.generalId, opts.factionId))}孤军，`;
   }
 
   /** 跟随的军团路过自家据点添了兵：只交给乱斗解说，别的模式不念 */
@@ -918,10 +930,11 @@ export class SpeechAnnouncer {
     battleSkillId?: string | null;       // 保留
   }): void {
     if (!this.enabled) return;
-    if (this.told({ k: 'join', own: getFactionNameForSpeech(opts.factionId), lead: opts.generalId ?? null, attack: opts.side === 'attacker', city: opts.cityName })) return;
+    const factionId = speechFactionId(opts.generalId, opts.factionId);
+    if (this.told({ k: 'join', own: getFactionNameForSpeech(factionId), lead: opts.generalId ?? null, attack: opts.side === 'attacker', city: opts.cityName })) return;
     const ju: CaptureJu = opts.ju;
     const action = opts.side === 'attacker' ? '攻打' : '救援';
-    const fFaction = getFactionNameForSpeech(opts.factionId);
+    const fFaction = getFactionNameForSpeech(factionId);
     const genLead = opts.generalName && opts.eliteName
       ? `${opts.generalName}亲率${opts.eliteName}`
       : `${fFaction}援军`;

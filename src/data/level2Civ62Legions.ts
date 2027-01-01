@@ -164,13 +164,13 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         name: '城堡时代蒙古军团', civ: '漠北蒙古', age: 'castle', deStyle: 'ASIA', region: 'STEPPE' as RegionType,
         buildingStyle: 'MONGOL',
         castleId: 'MONG_CASTLE_AGE3', castleName: '蒙古 哈拉和林木石大斡耳朵',
-        formationMode: 'fish_scale',
+        formationMode: 'balance_yoke',
         shipId: 'DEMO_RAFT',
         commanderUnit: 'hero_genghiskhan',
         slots: [
-            { type: 'steppe_lancer', count: 3 },
             { type: 'elite_keshik', count: 4 },
-            { type: 'mangudai_elite', count: 2 },
+            { type: 'khan', count: 2 },
+            { type: 'mangudai_elite', count: 3 },
         ],
     },
     {
@@ -348,7 +348,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         commanderUnit: 'hero_guanyu',
         slots: [
             { type: 'elite_fire_lancer', count: 4 },
-            { type: 'hei_kuang', count: 2 },
+            { type: 'zhongyuan_jiaji', count: 2 },
             { type: 'elite_chukonu', count: 3 },
         ],
     },
@@ -420,7 +420,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         shipId: 'WAR_GALLEY',
         commanderUnit: 'hero_tokhtamyshkhan',
         slots: [
-            { type: 'elite_fire_lancer', count: 4 },
+            { type: 'fire_lancer', count: 4 },
             { type: 'elite_iron_pagoda', count: 2 },
             { type: 'elite_fire_archer', count: 3 },
         ],
@@ -437,7 +437,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         shipId: 'LOU_CHUAN',
         commanderUnit: 'hero_lubu',
         slots: [
-            { type: 'fire_lancer', count: 4 },
+            { type: 'elite_fire_lancer', count: 4 },
             { type: 'elite_iron_pagoda', count: 2 },
             { type: 'elite_fire_archer', count: 3 },
         ],
@@ -486,12 +486,12 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         name: '城堡时代江南军团', civ: '江南', age: 'castle', deStyle: 'ASIA', region: 'JIANGNAN' as RegionType,
         buildingStyle: 'JIANGNAN',
         castleId: 'WU_CASTLE_AGE3', castleName: '江南 水乡飞檐水榭',
-        formationMode: 'fish_scale',
+        formationMode: 'echelon',
         shipId: 'JUNK',
-        commanderUnit: 'hero_sunjian',
+        commanderUnit: 'hero_sunce',
         slots: [
-            { type: 'elite_fire_lancer', count: 3 },
             { type: 'liao_dao', count: 4 },
+            { type: 'elite_fire_lancer', count: 3 },
             { type: 'elite_chukonu', count: 2 },
         ],
     },
@@ -505,7 +505,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         castleId: 'WU_CASTLE_AGE3', castleName: '江南 水乡飞檐水榭',
         formationMode: 'echelon',
         shipId: 'LOU_CHUAN',
-        commanderUnit: 'hero_sunce',
+        commanderUnit: 'hero_sunjian',
         slots: [
             { type: 'fire_lancer', count: 4 },
             { type: 'elite_fire_archer', count: 3 },
@@ -529,7 +529,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         commanderUnit: 'hero_liubei',
         slots: [
             { type: 'elite_white_feather_guard', count: 4 },
-            { type: 'chukonu', count: 3 },
+            { type: 'elite_chukonu', count: 3 },
             { type: 'fire_archer', count: 2 },
         ],
     },
@@ -634,11 +634,11 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         castleId: 'KHIT_CASTLE_AGE3', castleName: '河西 辽阳八角木石塔楼',
         formationMode: 'crescent',
         shipId: 'DEMO_RAFT',
-        commanderUnit: 'hero_subotai',
+        commanderUnit: 'hero_genghiskhan',
         slots: [
             { type: 'elite_keshik', count: 3 },
             { type: 'khan', count: 2 },
-            { type: 'chukonu', count: 4 },
+            { type: 'elite_chukonu', count: 4 },
         ],
     },
     // ── 河西 · 帝国时代 · 帝国时代陕甘军团　（本次新建）────────────────
@@ -726,7 +726,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         shipId: 'GALLEON',
         commanderUnit: 'hero_kotyankhan',
         slots: [
-            { type: 'iron_pagoda', count: 3 },
+            { type: 'elite_iron_pagoda', count: 3 },
             { type: 'elite_fire_archer', count: 4 },
             { type: 'cav_archer_heavy', count: 2 },
         ],
@@ -761,13 +761,13 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         name: '封建时代突厥军团', civ: '漠北蒙古', age: 'feudal', deStyle: 'ASIA', region: 'STEPPE' as RegionType,
         buildingStyle: 'MONGOL',
         castleId: 'MONG_CASTLE_AGE3', castleName: '蒙古 哈拉和林木石大斡耳朵',
-        formationMode: 'fish_scale',
+        formationMode: 'balance_yoke',
         shipId: 'DEMO_RAFT',
         commanderUnit: 'hero_shaybanikhan',
         slots: [
-            { type: 'scythian_axe_cavalry', count: 3 },
             { type: 'elite_steppe_lancer', count: 4 },
-            { type: 'khan', count: 2 },
+            { type: 'caoyuan_qisheshou', count: 2 },
+            { type: 'khan', count: 3 },
         ],
     },
     // ── 已存在的二级军团（本次不改编制，只补评级/描述/英雄队）：城堡时代蒙古军团
@@ -780,13 +780,13 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         name: '帝国时代蒙古军团', civ: '漠北蒙古', age: 'imperial', deStyle: 'ASIA', region: 'STEPPE' as RegionType,
         buildingStyle: 'MONGOL',
         castleId: 'MONG_CASTLE_AGE3', castleName: '蒙古 哈拉和林木石大斡耳朵',
-        formationMode: 'fish_scale',
+        formationMode: 'balance_yoke',
         shipId: 'DEMO_RAFT',
         commanderUnit: 'hero_kotyankhan',
         slots: [
-            { type: 'elite_steppe_lancer', count: 3 },
-            { type: 'keshik', count: 4 },
-            { type: 'mangudai', count: 2 },
+            { type: 'elite_iron_pagoda', count: 4 },
+            { type: 'khan', count: 2 },
+            { type: 'mangudai', count: 3 },
         ],
     },
 
@@ -4193,7 +4193,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         slots: [
             { type: 'elite_liao_dao', count: 4 },
             { type: 'hand_cannoneer', count: 2 },
-            { type: 'mangudai_elite', count: 3 },
+            { type: 'mangudai', count: 3 },
         ],
     },
 
@@ -4284,8 +4284,8 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         shipId: 'DEMO_RAFT',
         commanderUnit: 'hero_bledathehun',   // 🔴 [2026-10-19 主人令「古典军团的必须套用古典时代的英雄和精英兵」] 原 hero_kotyankhan（主将队须为古典时代的英雄或精英兵）
         slots: [
-            { type: 'elite_tiger_cavalry', count: 4 },
-            { type: 'khan', count: 2 },
+            { type: 'steppe_lancer', count: 4 },
+            { type: 'caoyuan_qisheshou', count: 2 },
             { type: 'xianbei_raider', count: 3 },
         ],
     },
@@ -4303,7 +4303,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         slots: [
             { type: 'hei_kuang_heavy', count: 4 },
             { type: 'antiquity_heavy_cavalry_archer', count: 2 },
-            { type: 'khan', count: 3 },
+            { type: 'caoyuan_qisheshou', count: 3 },
         ],
     },
     // ── 漠南 · 城堡时代 · 城堡时代漠南蒙古军团　（本次新建）────────────────
@@ -4316,10 +4316,10 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         castleId: 'MONG_CASTLE_AGE3', castleName: '漠南 塞外王帐石堡',
         formationMode: 'balance_yoke',
         shipId: 'DEMO_RAFT',
-        commanderUnit: 'hero_zhaoyun',
+        commanderUnit: 'hero_kotyankhan',
         slots: [
             { type: 'elite_keshik', count: 4 },
-            { type: 'khan', count: 2 },
+            { type: 'caoyuan_qisheshou', count: 2 },
             { type: 'mangudai_elite', count: 3 },
         ],
     },
@@ -4331,13 +4331,13 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         name: '帝国时代察哈尔军团', civ: '漠南', age: 'imperial', deStyle: 'ASIA', region: 'XIANBEI' as RegionType,
         buildingStyle: 'XIANBEI',
         castleId: 'MONG_CASTLE_AGE3', castleName: '漠南 塞外王帐石堡',
-        formationMode: 'fish_scale',
+        formationMode: 'balance_yoke',
         shipId: 'DEMO_RAFT',
         commanderUnit: 'hero_tamerlane',
         slots: [
-            { type: 'elite_steppe_lancer', count: 3 },
-            { type: 'iron_pagoda', count: 4 },
+            { type: 'elite_steppe_lancer', count: 4 },
             { type: 'mangudai', count: 2 },
+            { type: 'caoyuan_qisheshou', count: 3 },
         ],
     },
 

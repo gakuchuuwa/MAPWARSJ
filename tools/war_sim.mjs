@@ -65,7 +65,7 @@ const SIGHT_MAP = {
 
     elite_steppe_lancer: 200, elite_tarkan: 280, elite_white_feather_guard: 200, fire_archer: 400,
 
-    fire_lancer: 200, general_cavalry: 200, heavy_cavalry: 160, heavy_infantry: 160, heavy_pikeman: 160,
+    fire_lancer: 200, heavy_cavalry: 160, heavy_infantry: 160, heavy_pikeman: 160,
 
     hei_kuang: 160, hei_kuang_heavy: 160, horse_archer: 200, imperial_skirmisher: 280, iron_pagoda: 200,
 
@@ -81,7 +81,7 @@ const SIGHT_MAP = {
 
     steppe_lancer: 200, swordsman: 160, tarkan: 200, throwing_axeman: 200, tiger_rider: 200,
 
-    war_elephant: 280, white_feather_guard: 160, xianbei_raider: 240,
+    war_elephant: 280, white_feather_guard: 200, xianbei_raider: 240,
 
 };
 
@@ -177,10 +177,10 @@ const CAP2 = +(process.env.CAP ?? 500);
 
 const KITE_OVERRIDE = process.env.KITE === undefined ? null : +process.env.KITE;
 
-// 【骑射·边走边射】与游戏层 RIDE_SHOT_* 同步（2026-11-23）：起跑后再拉开 GAP 就停下站射；本场边跑边射累计路程（不分方向）满 RUN_MAX 就不再跑（2026-12-01）。
+// 【骑射·边走边射】与游戏层 RIDE_SHOT_* 同步（2026-11-23）：起跑后再拉开 GAP 就停下站射；连着跑满 RUN_MAX 就歇马，每秒缓 REST_SPD，缓到一半才再跑（2027-01-01）。
 // 游戏层按 DE 尺（1 格 = 53.67px）记 2 格 / 20 格；本量具是旧尺（1 格 = 40px），按格数换算。
 
-const RIDE_SHOT_GAP = 2 * 40, RIDE_SHOT_RUN_MAX = 20 * 40;
+const RIDE_SHOT_GAP = 2 * 40, RIDE_SHOT_RUN_MAX = 20 * 40, RIDE_SHOT_REST_SPD = 40;
 
 // AIM_JITTER（2026-08-17 实验）：每个兵出生时分到一个**固定**的落点偏移（半径 px，0=关=现行游戏行为）。
 
@@ -1180,8 +1180,8 @@ function run(keyA, keyB, spritesPerSide, seed = 7, spritesPerSideB = 0, opts = {
                 // 【骑射·边走边射】2026-11-23 起与游戏层同构（见 Scene13WarLayer 骑射分支）：
                 //   近战追兵逼进 kite 距离就拨马后撤，**跑的同时照常出手**（不 continue，落到下面的 dps）；
                 //   拉开到 kite + RIDE_SHOT_GAP 就停下站射。移动限制：追兵不比自己慢就不跑；
-                //   本场边跑边射累计路程（不分方向）满 RIDE_SHOT_RUN_MAX 就不再跑；不出场。
-                //   ⚠️ 量具只看当前目标（游戏层还会躲砍过自己、还盯着自己的近战兵），也没有「撞墙原地站一阵」那条。
+                //   连着跑满 RIDE_SHOT_RUN_MAX 就歇马，缓到一半才再跑；不出场。
+                //   ⚠️ 量具只看当前目标（游戏层还会躲砍过自己、正冲着自己来的近战兵，退到底会横着绕开），也没有「撞墙原地站一阵」那条。
                 //   取代 08-22 的段落式放风筝（跑的那一帧不出手、甩不开就本场放弃）。
 
                 const kiteV = KITE_OVERRIDE === null ? T.kite : KITE_OVERRIDE;
@@ -1193,9 +1193,12 @@ function run(keyA, keyB, spritesPerSide, seed = 7, spritesPerSideB = 0, opts = {
                     const back = m.f === 0 ? -1 : 1;                   // 本方后方（量具左右对阵：攻方在左）
 
 
+                    if (!m.kiting && m.rideRun) m.rideRun = Math.max(0, m.rideRun - RIDE_SHOT_REST_SPD * DT);
+                    if (m.rideSpent && m.rideRun <= RIDE_SHOT_RUN_MAX / 2) m.rideSpent = false;
+
                     const foeT = statsOf(m.foe.key);
 
-                    if (foeT.dmgType !== 'melee' || foeT.spd >= st.spd) m.kiting = false;
+                    if (foeT.dmgType !== 'melee' || foeT.spd >= st.spd || m.rideSpent) m.kiting = false;
 
                     else if (!m.kiting && d < kiteV) m.kiting = true;
 
@@ -1209,7 +1212,9 @@ function run(keyA, keyB, spritesPerSide, seed = 7, spritesPerSideB = 0, opts = {
 
                         const nx = m.x + ux * st.spd * DT, ny = m.y + uy * st.spd * DT;
 
-                        if (nx < 0 || nx > VW || ny < 0 || ny > VH || (m.rideRun ?? 0) + st.spd * DT > RIDE_SHOT_RUN_MAX) m.kiting = false;
+                        if ((m.rideRun ?? 0) + st.spd * DT > RIDE_SHOT_RUN_MAX) m.rideSpent = true;
+
+                        if (nx < 0 || nx > VW || ny < 0 || ny > VH || m.rideSpent) m.kiting = false;
 
                         else { m.x = nx; m.y = ny; m.rideRun = (m.rideRun ?? 0) + st.spd * DT; }
 
@@ -1476,7 +1481,7 @@ export function debugInit(keyA, keyB, spritesPerSide, seed, spritesPerSideB = 0,
 
 
 
-const NAME = { melee: '近战', heavy: '重步', shield: '近卫', spear: '青州', axe: '蛮斧', armored: '藤甲', cav: '骑兵', lancer: '轻骑', heavy_cavalry: '重骑', general_cavalry: '虎豹', ranged: '远程', horse_archer: '突骑' };
+const NAME = { melee: '近战', heavy: '重步', shield: '近卫', spear: '青州', axe: '蛮斧', armored: '藤甲', cav: '骑兵', lancer: '轻骑', heavy_cavalry: '重骑', ranged: '远程', horse_archer: '突骑' };
 
 if (import.meta.main) {
 

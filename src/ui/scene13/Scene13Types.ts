@@ -327,8 +327,13 @@ export interface WarMan {
     rideShot?: boolean;
     /** 【骑射】跑动帧的相位（每秒 +8，与走路同节奏）。攻击计时 ph 每轮出手归零，不能拿来推马腿 */
     ridePh?: number;
-    /** 【骑射】本场边跑边射已跑的累计路程（px，不分方向）；满 RIDE_SHOT_RUN_MAX 就不再跑 */
+    /** 【骑射】马力用掉多少（px）：边跑边射累加，站着缓回来；满 RIDE_SHOT_RUN_MAX 就歇马 */
     rideRun?: number;
+    /** 骑射：马力用完，站着缓到一半才再跑 */
+    rideSpent?: boolean;
+    /** 骑射：正冲着自己来的最近的近战敌兵，rideLook 是下次重找的时刻 */
+    chaser?: WarMan | null;
+    rideLook?: number;
     /** 【骑射】跑不动（撞墙、被挤住）后原地站射的剩余秒数，到零再试着跑 */
     rideHoldT?: number;
     /** 🔴 [2026-08-23 主人定] 攻城武器（士兵在城门前变出，见 convertSiegeEngines）：
@@ -471,6 +476,9 @@ export function shapeMan(s: WarMan): WarMan {
         rideShot: s.rideShot,
         ridePh: s.ridePh,
         rideRun: s.rideRun,
+        rideSpent: s.rideSpent,
+        chaser: s.chaser,
+        rideLook: s.rideLook,
         rideHoldT: s.rideHoldT,
         siegeW: s.siegeW,
         blockedBy: s.blockedBy,
@@ -495,7 +503,7 @@ export function shapeMan(s: WarMan): WarMan {
 }
 /** 编译期校验：上面的字段必须与 WarMan 完全一致（多了少了都报错） */
 const _SHAPE_MAN_FIELDS: Record<keyof WarMan, true> = {
-    f: true, key: true, lane: true, sq: true, hero: true, vt: true, leads: true, tally: true, zid: true, x: true, y: true, tx: true, ty: true, hp: true, dir: true, ph: true, st: true, foe: true, reservedFoe: true, aimFoe: true, rangeWait: true, hurtBy: true, hurtAt: true, answer: true, cutBy: true, cutAt: true, next: true, fightT: true, aimT: true, noFoeSec: true, rg: true, fadeT: true, fadeMax: true, atkFlip: true, sepX: true, sepY: true, sepR: true, sepLarge: true, sepPad: true, avoidT: true, arc: true, flk: true, volley: true, wadeAng: true, wadeT: true, dirCd: true, pendingDir: true, pendingDirT: true, idlePose: true, sortY: true, panicAng: true, panicTurnT: true, playerPanicTimer: true, casterPanic: true, casterConvertF: true, casterTurns: true, skillMaxHp: true, skillHealPerSec: true, defectInvulnTimer: true, lastObsSprite: true, lastObsAt: true, y0: true, guardPost: true, outside1: true, post: true, exitGate: true, exitViaGap: true, prevX: true, prevY: true, stepMax: true, walked: true, mvX: true, mvY: true, anchorX: true, anchorY: true, netT: true, stuckT: true, jx: true, jy: true, shot: true, slashed: true, chargeCd: true, flag: true, std: true, fo: true, march: true, co: true, kiting: true, rideShot: true, ridePh: true, rideRun: true, rideHoldT: true, siegeW: true, blockedBy: true, blockedAt: true, ownWallAt: true, ownWallStuckT: true, wallGhostT: true, port: true, dep: true, slotY: true, pop: true, claims: true, claimsNext: true, atkers: true, atkNext: true, lock: true, atkSt: true, accHit: true, hussiteSecondaryHits: true, unseen: true
+    f: true, key: true, lane: true, sq: true, hero: true, vt: true, leads: true, tally: true, zid: true, x: true, y: true, tx: true, ty: true, hp: true, dir: true, ph: true, st: true, foe: true, reservedFoe: true, aimFoe: true, rangeWait: true, hurtBy: true, hurtAt: true, answer: true, cutBy: true, cutAt: true, next: true, fightT: true, aimT: true, noFoeSec: true, rg: true, fadeT: true, fadeMax: true, atkFlip: true, sepX: true, sepY: true, sepR: true, sepLarge: true, sepPad: true, avoidT: true, arc: true, flk: true, volley: true, wadeAng: true, wadeT: true, dirCd: true, pendingDir: true, pendingDirT: true, idlePose: true, sortY: true, panicAng: true, panicTurnT: true, playerPanicTimer: true, casterPanic: true, casterConvertF: true, casterTurns: true, skillMaxHp: true, skillHealPerSec: true, defectInvulnTimer: true, lastObsSprite: true, lastObsAt: true, y0: true, guardPost: true, outside1: true, post: true, exitGate: true, exitViaGap: true, prevX: true, prevY: true, stepMax: true, walked: true, mvX: true, mvY: true, anchorX: true, anchorY: true, netT: true, stuckT: true, jx: true, jy: true, shot: true, slashed: true, chargeCd: true, flag: true, std: true, fo: true, march: true, co: true, kiting: true, rideShot: true, ridePh: true, rideRun: true, rideSpent: true, chaser: true, rideLook: true, rideHoldT: true, siegeW: true, blockedBy: true, blockedAt: true, ownWallAt: true, ownWallStuckT: true, wallGhostT: true, port: true, dep: true, slotY: true, pop: true, claims: true, claimsNext: true, atkers: true, atkNext: true, lock: true, atkSt: true, accHit: true, hussiteSecondaryHits: true, unseen: true
 };
 void _SHAPE_MAN_FIELDS;
 

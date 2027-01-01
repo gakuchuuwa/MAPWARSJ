@@ -4,7 +4,7 @@
  */
 
 export interface CompositionSlot {
-    type: string;  // RTSUnitConfig ID (e.g. 'general_cavalry', 'spear', 'lancer', 'crossbow')
+    type: string;  // RTSUnitConfig ID (e.g. 'tiger_rider', 'spear', 'lancer', 'crossbow')
     count: number; // Number of this unit type
     scale?: number; // [NEW] Optional scale override
 }
@@ -89,8 +89,8 @@ export function getCompositionTier(troops: number, _factionType: string = 'mixed
 
 /**
  * Expand slots into an ordered array of unit types for grid placement.
- * Example: [{type: 'general_cavalry', count: 1}, {type: 'spear', count: 3}]
- * Returns: ['general_cavalry', 'spear', 'spear', 'spear']
+ * Example: [{type: 'tiger_rider', count: 1}, {type: 'spear', count: 3}]
+ * Returns: ['tiger_rider', 'spear', 'spear', 'spear']
  */
 export function expandCompositionSlots(slots: CompositionSlot[]): string[] {
     const result: string[] = [];

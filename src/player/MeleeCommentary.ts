@@ -38,7 +38,7 @@ import {
     ADVANCES, BOWSHOTS, CLOSING, CLASH, CORPS_GONE, CORPS_LEFT, FLAG_HURT, FLANKS, GATE_HURT, GATE_LOW, GATE_WORK, GUARDS, GUARD_LOW, HEAVY, HUNTS, INSIDE, LAST_MEN, LOSSES,
     LOSSES_EVEN, PUSHES, REGROUPS, REGROUP_BOTH, SHIPS_AFIRE, SHIPS_LOCKED, SHIP_LOST, SHIP_TAKEN, SLAIN, SLAIN_BOTH, TOWERS, TOWER_DOWN, TOWER_NONE, WINGS, clashKind, isShooter, HOOK_ARMY, HOOK_CITY, PASS_FORMS, PASS_VOICES, RECAP_FORMS,
     RIDER_SCENES, RIDER_SEA, SOLO_ASIDES, SOLO_HOOKS, VERSES, VERSES_CITY, speakable, titleLines,
-    ENDINGS, FLEET_BROKEN, FLEET_CLEAR, FLEET_SKY, BAND, ENLIST, RESUPPLY, SHIP_RAM, TURN_FOE, TURN_HOME, TURN_HUNT, TURN_LEAVE, TURN_LOST, TURN_ORDER, TURN_OURS, TURN_RESUME, TURN_WEAK, UPWIND, GOAL_SHIFT, TURNCOAT,
+    ENDINGS, FLEET_BROKEN, FLEET_CLEAR, FLEET_SKY, BAND, ENLIST, RESUPPLY, SHIP_RAM, TURN_BACK, TURN_FOE, TURN_HOME, TURN_HUNT, TURN_LEAVE, TURN_LOST, TURN_ORDER, TURN_OURS, TURN_RESUME, TURN_WEAK, UPWIND, GOAL_SHIFT,
     type Clime, type Course, type Form, type Outcome, type Way,
 } from './MeleeStorytelling';
 import type { Heading, RoadSurvey } from './MeleeSurroundings';
@@ -454,7 +454,8 @@ export class MeleeCommentary {
     // ── 外面调的 ──
 
     /** 每 0.4 秒一次 */
-    update(v: MeleeView): void {
+    update(raw: MeleeView): void {
+        const v = this.homeNames(raw);
         this.view = v;
         if (v.classic) {
             const { id, name, generals } = v.classic;
@@ -594,9 +595,9 @@ export class MeleeCommentary {
             return this.lastSides;
         }
         if (l.scope === 'post' && this.lastSides.length) return this.lastSides;
-        const g = v?.goal, foe = g?.army?.factionId ?? g?.city?.factionId ?? null;
+        const g = v?.goal, foe = g?.army ?? (g?.city && v?.host ? this.foeOf(g.city, v.host) : null);
         const near = (id: string | null | undefined, name: string | null | undefined, ids: readonly string[] = []): WarSide => ({ factionId: id ?? null, names: [name ?? '', ...ids.map(x => realName(x) ?? '')] });
-        return v?.host ? [near(v.host.factionId, v.host.factionName, v.host.generals), near(foe, g?.army?.factionName ?? g?.city?.factionName, g?.army?.generals ?? g?.city?.guards)] : [];
+        return v?.host ? [near(v.host.factionId, v.host.factionName, v.host.generals), near(foe?.factionId, foe?.factionName, g?.army?.generals ?? g?.city?.guards)] : [];
     }
 
     /** 某一方出阵、进兵的声势 */
@@ -927,6 +928,7 @@ export class MeleeCommentary {
         this.seekKey = '';
         this.seekWas = '';
         this.tally = { fights: 0, wins: 0, cities: 0 };
+        this.wonCity = '';
         const lead = realName(h.generals[0] ?? ''), F = fac(h.factionName), men = cnTroops(h.troops);
         const with_ = this.staffOf(h);
         this.push(lead && h.band ? this.say('band', BAND)(lead, F, men) : lead ? this.say('join', [
@@ -987,15 +989,28 @@ export class MeleeCommentary {
         this.push(text, TONE.plain, 6.4, 25, 'road', { goal: true });
     }
 
-    /** 根本之地丢了，守将随城归了新主：名字和旗号对不上，交代一句出身，免得听着像报错了势力 */
-    private noteTurncoat(s: MeleeLive, id: string | null | undefined): void {
-        const g = id && realName(id), owner = s.factionIds[1], home = id ? getFactionIdOfGeneral(id) : null;
-        if (!g || !s.city || this.view?.classic || !owner || !home || home === owner) return;
-        const old = this.factionName(home), key = `turncoat:${id}:${owner}`;
-        if (!old || old === s.names[1] || this.now() - (this.toldAt.get(key) ?? -Infinity) < COOL_SCENE_MS) return;
-        const text = this.say('turncoat', TURNCOAT)(g, fac(old), fac(s.names[1]));
-        this.push(() => this.live?.key === s.key && !this.live.over ? text : null, TONE.record, 6.6, 18, 'fight', { mark: key, delayMs: 700 });
+    /** 守将自己的势力，和据点眼下归谁无关；查不到、或正与来攻的是一家，返回 null */
+    private homeOf(id: string | null | undefined, rival: string | null): { factionId: string; factionName: string } | null {
+        const factionId = id && realName(id) ? getFactionIdOfGeneral(id) : null, factionName = factionId && factionId !== rival ? this.factionName(factionId) : null;
+        return factionId && factionName ? { factionId, factionName } : null;
     }
+
+    /**
+     * 🔴 [2027-01-01 主人「采用武将原有的势力，虽然说据点已经被占领了，但是播报听着不是原势力会很别扭」「我说的就是乱斗模式要改」]
+     * 攻城战守方一律念头一位守将自己的势力，整场不换。史实战役的势力是那一场定好的，不动。
+     */
+    private homeNames(v: MeleeView): MeleeView {
+        const s = v.live, home = s?.city && !v.classic ? this.homeOf(s.lineup[1].find(id => realName(id)) ?? s.lead[1], s.factionIds[0]) : null;
+        return s && home ? { ...v, live: { ...s, names: [s.names[0], home.factionName], factionIds: [s.factionIds[0], home.factionId] } } : v;
+    }
+
+    /** 要去打的城由谁家的武将守着；没有守将就是城主家 */
+    private foeOf(c: MeleeCity, h: MeleeArmy): { factionId: string | null; factionName: string | null } {
+        return (this.view?.classic ? null : this.homeOf(c.guards.find(id => realName(id)), h.factionId)) ?? c;
+    }
+
+    /** 这支军团最近打下的城 */
+    private wonCity = '';
 
     /** 仗没打，半路上却换了去处：说清是改道，能看出缘故的说缘故 */
     private aboutTurn(h: MeleeArmy, was: { city: MeleeCity | null; army: MeleeArmy | null }, c: MeleeCity | null | undefined, a: MeleeArmy | null | undefined, v: MeleeView): string | null {
@@ -1007,6 +1022,7 @@ export class MeleeCommentary {
         if (!c) return null;
         if (c.factionId === h.factionId) return h.troops < 5000 ? this.say('turnWeak', TURN_WEAK)(H, cnTroops(h.troops), c.name) : this.say('turnHome', TURN_HOME)(H, c.name);
         const C = c.factionName ? `${fac(c.factionName)}的${c.name}` : c.name, old = was.city;
+        if (c.name === this.wonCity && c.factionName && old?.id !== c.id) return this.say('turnBack', TURN_BACK)(H, c.name, fac(c.factionName));
         if (was.army) return old?.id === c.id ? this.say('turnResume', TURN_RESUME)(H, who(was.army), c.name) : this.say('turnLeave', TURN_LEAVE)(H, who(was.army), C);
         if (!old || old.factionId === h.factionId) return null;
         const now = v.ownerOf?.(old.id) ?? null, taker = now && now !== old.factionId ? this.factionName(now) : null;
@@ -1048,16 +1064,16 @@ export class MeleeCommentary {
             return;
         }
         const F = fac(c.factionName), guard = c.guards.find(id => realName(id)), x = guard ? realName(guard)! : null;
-        const home = guard ? getFactionIdOfGeneral(guard) : null;
-        const old = home && home !== c.factionId ? this.factionName(home) : null;
+        const foe = this.foeOf(c, h), home = foe.factionId !== c.factionId && foe.factionName ? fac(foe.factionName) : null;
         const text = turn ?? (!x ? this.say('goalCity', [
             `${H}拔营起行，直指${C}。此城今在${F}手中。`,
             `军令一下，${H}便往${C}杀去。${C}今归${F}所有。`,
             `${H}往何处去？军令已下，去攻打${F}的${C}。`,
             `这一回要攻打的，是${F}的${C}。${H}已然上路。`,
-        ]) : old ? this.say('goalTurned', [
-            `${H}直指${C}。守城的${x}，原是${fac(old)}旧将，如今替${F}出力。`,
-            `此番要攻打的是${F}的${C}。守将${x}，本出自${fac(old)}，今已改换门庭。`,
+        ]) : home ? this.say('goalHomeGuard', [
+            `${H}直指${C}。守城的正是${home}的${x}。`,
+            `这一回要攻打的是${C}，把守在那里的，乃是${home}的${x}。`,
+            `军令一下，${H}便往${C}杀去。${home}的${x}，正在城中相候。`,
         ]) : this.say('goalGuard', [
             `${H}拔营起行，直指${C}。此城今归${F}，守将乃是${x}。`,
             `这一回要攻打的是${C}，眼下正由${F}的${x}把守。`,
@@ -1066,12 +1082,12 @@ export class MeleeCommentary {
             `中军帐里议了半晌，单攻${C}。${F}在那里留了${x}把守。${H}当下起行。`,
             `军令一下，${H}便往${C}杀去。${F}的${x}，正在城中相候。`,
         ]));
-        this.push(text, TONE.plain, 6, 25, 'road', !turn && old ? { mark: `turncoat:${guard}:${c.factionId}` } : {});
+        this.push(text, TONE.plain, 6, 25, 'road');
         if (c.capital) this.push(this.say('goalCapital', [
             `${C}正是${F}的都城，这一去，便是直捣腹心。`,
             `要知道，${C}乃${F}都城所在，此城若破，${F}根基便要动摇。`,
         ]), TONE.tease, 5, 45, 'road', { delayMs: 800 });
-        if (!this.queueTale(guard ? this.aboutPair(h.generals, c.guards, h.factionName, c.factionName, [h.factionId, c.factionId]) : null, 4, 90, 'road', 1200)) {
+        if (!this.queueTale(guard ? this.aboutPair(h.generals, c.guards, h.factionName, foe.factionName ?? c.factionName, [h.factionId, foe.factionId]) : null, 4, 90, 'road', 1200)) {
             this.queueTale(this.aboutCity(c) ?? this.aboutFaction(c.factionId, c.factionName), 4, 90, 'road', 1200);
         }
     }
@@ -1429,6 +1445,7 @@ export class MeleeCommentary {
         const C = e.city, foe = e.foe ? fac(e.foe) : null, seat = e.foe && this.capitalOf.get(C) === e.foe;
         this.capitalOf.delete(C);
         this.tally.cities++;
+        this.wonCity = C;
         this.deed = { text: e.k === 'yield' ? `兵不血刃得了${C}` : `拿下了${C}`, at: this.now() };
         if (e.k !== 'yield' && course?.how !== 'easy') verse(won, true);
         if (e.k === 'yield') push(this.say('yield', [
@@ -1581,7 +1598,6 @@ export class MeleeCommentary {
             ]);
             this.push(() => this.live?.key === s.key && !this.live.blooded ? van : null, TONE.enter, 7, 16, 'fight', { delayMs: 600 });
         }
-        this.noteTurncoat(s, s.lead[1]);
         const pair = this.aboutPair(s.lineup[m], s.lineup[other(m)], s.names[m], s.names[other(m)], [s.factionIds[m], s.factionIds[other(m)]]);
         if (pair?.tone === TONE.open && this.queueTale(pair, 6.2, 30, 'fight', 900)) this.done.add('pair');
     }
@@ -1615,7 +1631,8 @@ export class MeleeCommentary {
         const n = s.out[f];
         if (n <= p.out[f] || n < 2 || !this.once(`enter${f}${n}`)) return;
         if (s.risen?.[f].includes(s.lineup[f][n - 1])) return;   // 接过余部，不是新添人马，由 watchFallen 说他接掌帅旗
-        const g = realName(s.lineup[f][n - 1] ?? ''), own = this.side(s, f), foe = this.side(s, other(f));
+        const g = realName(s.lineup[f][n - 1] ?? ''), foe = this.side(s, other(f));
+        const home = f === 1 && s.city && !this.view?.classic ? this.homeOf(s.lineup[f][n - 1], s.factionIds[0]) : null, own = home ? fac(home.factionName) : this.side(s, f);
         const last = n >= s.lineup[f].length && n > 2, mood = this.mood(s, f);
         const text = !g ? this.say('enterPlain', [
             `${own}又有一路人马上阵！`,
@@ -1656,7 +1673,6 @@ export class MeleeCommentary {
         const id = s.lineup[f][n - 1] ?? '';
         if (id) this.genEnteredGap.set(id, s.troops[f] - s.troops[other(f)]);
         this.push(text, TONE.enter, 7, 9, 'fight');
-        if (f === 1) this.noteTurncoat(s, id);
         if (!this.climax && Math.min(...s.troops) >= 4000) {
             this.queueTale(g ? this.aboutGeneral(id) : null, 4, 22, 'fight', 800);
         }
@@ -2125,7 +2141,7 @@ export class MeleeCommentary {
             ]);
         }
         const foes = a?.generals ?? (c && c.factionId !== h.factionId ? c.guards : []);
-        const foe = a ?? (c && c.factionId !== h.factionId ? c : null);
+        const foe = a ?? (c && c.factionId !== h.factionId ? this.foeOf(c, h) : null);
         return this.mix([
             ['own', () => this.firstTale(h.generals)],
             ['foe', () => this.firstTale(foes)],
@@ -2368,7 +2384,7 @@ export class MeleeCommentary {
         }
         if (!c || !c.factionName || c.factionId === h.factionId || !c.troops || c.troops < 500) return null;
         const y = c.guards.map(id => realName(id)).find(Boolean), n = cnTroops(c.troops), at = c.pass ? '关上' : '城中';
-        return this.perGoal('across', () => y ? this.tell('across', ACROSS_CITY, c.name, y, n, at, this.hostName(h), fac(c.factionName!))
+        return this.perGoal('across', () => y ? this.tell('across', ACROSS_CITY, c.name, y, n, at, this.hostName(h), fac(this.foeOf(c, h).factionName!))
             : this.tell('acrossBare', ACROSS_BARE, c.name, n, at));
     }
 
@@ -2445,7 +2461,7 @@ export class MeleeCommentary {
             ['own', () => this.firstTale(h.generals)],
             ['city', () => this.aboutCity(c)],
             ['far', () => {
-                const b = a?.factionName ?? c?.factionName, A = fac(h.factionName);
+                const b = a?.factionName ?? (c && this.foeOf(c, h).factionName), A = fac(h.factionName);
                 if (!b || b === h.factionName) return null;
                 return a ? this.spareOf('farField', FAR_FIELD, '写景', TONE.tense, A, fac(b)) : this.spareOf('farWall', FAR_WALL, '写景', TONE.tense, A, fac(b), c!.name);
             }, '写景'],

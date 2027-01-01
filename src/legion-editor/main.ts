@@ -277,6 +277,7 @@ export const DE_UNITS_CATALOG: DeUnitDef[] = [
     { id: 'elite_kipchak', name: '库曼钦察弓骑精锐', category: 'cavalry', age: 'castle', pathPrefix: '/SUCAI/ELITE_KIPCHAK/' },
     { id: 'mangudai', name: '蒙古突骑', category: 'cavalry', age: 'castle', pathPrefix: '/SUCAI/MANGUDAI/' },
     { id: 'mangudai_elite', name: '蒙古突骑精锐', category: 'cavalry', age: 'castle', pathPrefix: '/SUCAI/MANGUDAI_ELITE/' },
+    { id: 'caoyuan_qisheshou', name: '草原骑射手', category: 'cavalry', age: 'castle', pathPrefix: '/SUCAI/SUBOTAI/' },   // [2027-01-01 主人令「用速不台兵模，做一个士兵，叫草原骑射手，能力和蒙古突骑精锐一致」]
     { id: 'rattan_archer', name: '越南藤弓兵', category: 'ranged', age: 'castle', pathPrefix: '/SUCAI/RATTAN_ARCHER/' },
     { id: 'rattan_archer_elite', name: '越南藤弓兵精锐', category: 'ranged', age: 'castle', pathPrefix: '/SUCAI/RATTAN_ARCHER_ELITE/' },
     { id: 'imperial_skirmisher', name: '越南掷矛手高级', category: 'ranged', age: 'imperial', pathPrefix: '/SUCAI/IMPERIAL_SKIRMISHER/' },
@@ -353,6 +354,7 @@ export const DE_UNITS_CATALOG: DeUnitDef[] = [
     { id: 'elite_hussite_wagon', name: '波希米亚胡斯战车精锐', category: 'siege', age: 'castle', pathPrefix: '/SUCAI/ELITEHUSSITEWAGON/' },
     { id: 'elite_ibirapema_warrior', name: '图皮战棍勇士高级', category: 'infantry', age: 'imperial', pathPrefix: '/SUCAI/ELITEIBIRAPEMAWARRIOR/' },
     { id: 'elite_iron_pagoda', name: '女真铁浮屠精锐', category: 'cavalry', age: 'castle', pathPrefix: '/SUCAI/ELITEIRONPAGODA/' },
+    { id: 'zhongyuan_jiaji', name: '中原甲骑', category: 'cavalry', age: 'castle', pathPrefix: '/SUCAI/CUMANCHIEF/' },   // [2027-01-01 主人令「用英雄巴奇曼的兵模，做一个士兵，命名是中原甲骑，属性参数和铁浮屠精锐一致」]
     { id: 'elite_jaguar_warrior', name: '阿兹特克豹勇士精锐', category: 'infantry', age: 'castle', pathPrefix: '/SUCAI/ELITEJAGUARWARRIOR/' },
     { id: 'elite_janissary', name: '土耳其苏丹亲兵精锐', category: 'ranged', age: 'imperial', pathPrefix: '/SUCAI/ELITEJANISSARY/' },
     { id: 'elite_kamayuk', name: '印加枪兵长精锐', category: 'infantry', age: 'castle', pathPrefix: '/SUCAI/ELITEKAMAYUK/' },
@@ -819,6 +821,8 @@ export const DE_UNITS_CATALOG: DeUnitDef[] = [
     { id: 'hero_tokhtamyshkhan', name: '英雄 脱脱迷失汗 鞑靼', category: 'hero', age: 'castle', pathPrefix: '/SUCAI/ELITEKESHIK/' },   // [2026-10-19 补入] DE「Tokhtamysh Khan」dat#1262；借用「鞑靼怯薛军精锐」兵模
     { id: 'hero_topayupanqui', name: '英雄 托巴 尤潘基 印加', category: 'hero', age: 'castle', pathPrefix: '/SUCAI/ELITEJAGUARWARRIOR/' },   // [2026-10-19 补入] DE「Topa Yupanqui」dat#703；借用「阿兹特克豹勇士精锐」兵模
     { id: 'hero_uruskhan', name: '英雄 兀鲁思汗 鞑靼', category: 'hero', age: 'feudal', pathPrefix: '/SUCAI/ELITE_KIPCHAK/' },   // [2026-10-19 补入] DE「Urus Khan」dat#1276；借用「库曼钦察弓骑精锐」兵模
+    { id: 'hero_yelvshi', name: '英雄 耶律氏 漠南', category: 'hero', age: 'castle', pathPrefix: '/SUCAI/CAV_ARCHER_HEAVY/' },   // [2027-01-01 主人令「用高级骑射手兵模，做一个英雄，叫耶律氏，能力在英雄骑射手中，能力适中」]
+    { id: 'hero_huoqubing', name: '英雄 霍去病 中原', category: 'hero', age: 'antiquity', pathPrefix: '/SUCAI/ANTIQUITY_CAVALRY_ARCHER/' },   // [2027-01-01 主人令「建立一个英雄，霍去病，用古典骑射手」「参数同吕布」]
     { id: 'hero_vascodagama', name: '英雄 瓦斯科 达 伽马 葡萄牙', category: 'hero', age: 'castle', pathPrefix: '/SUCAI/ELITE_CARAVEL/' },   // [2026-10-19 补入] DE「Vasco da Gama」dat#203；借用「卡拉维尔帆船高级」兵模
     { id: 'hero_jacquelineofhainaut', name: '英雄 埃诺的杰奎琳 勃艮第', category: 'hero', age: 'castle', pathPrefix: '/SUCAI/QUEEN_WEST/' },   // [2026-10-19 补入] DE「Jacqueline of Hainaut」dat#1692；素材 /SUCAI/QUEEN_WEST/
     { id: 'hero_dmitryofmoscow', name: '英雄 莫斯科的德米特里 斯拉夫', category: 'hero', age: 'castle', pathPrefix: '/SUCAI/CAVALIER/' },   // [2026-10-19 补入] DE「Dmitry of Moscow」dat#1730；借用「骑士高级」兵模
@@ -1026,7 +1030,7 @@ export const UNIT_SUBCATEGORY: Record<string, SubCategory> = {
     coustillier: 'melee_cav', camel_raider: 'melee_cav', camel_rider: 'melee_cav',
     camel_scout: 'melee_cav', cataphract: 'melee_cav', centurion: 'melee_cav', companion_cavalry: 'melee_cav', elite_companion_cavalry: 'melee_cav',
     elite_boyar: 'melee_cav', elite_cataphract: 'melee_cav', elite_centurion: 'melee_cav', elite_coustillier: 'melee_cav',
-    elite_iron_pagoda: 'melee_cav', elite_keshik: 'melee_cav', elite_kona: 'melee_cav', elite_konnik: 'melee_cav',
+    zhongyuan_jiaji: 'melee_cav', elite_iron_pagoda: 'melee_cav', elite_keshik: 'melee_cav', elite_kona: 'melee_cav', elite_konnik: 'melee_cav',
     elite_leitis: 'melee_cav', elite_magyar_huszar: 'melee_cav', elite_mameluke: 'melee_cav', elite_monaspa: 'melee_cav', elite_shrivamsha_rider: 'melee_cav',
     elite_tiger_cavalry: 'melee_cav', greek_noble_cavalry: 'melee_cav', hussar: 'melee_cav',
     imperial_camel_rider: 'melee_cav', imperial_centurion: 'melee_cav', knight: 'melee_cav', kona: 'melee_cav',
@@ -1038,7 +1042,7 @@ export const UNIT_SUBCATEGORY: Record<string, SubCategory> = {
     antiquity_scout_cavalry: 'melee_cav', mounted_samurai: 'melee_cav',
     // 弓骑（骑射/骑乘火器/标枪骑，class 36 + 23）
     xianbei_raider: 'horse_archer', kipchak: 'horse_archer', elite_kipchak: 'horse_archer', mangudai: 'horse_archer',
-    mangudai_elite: 'horse_archer', cav_archer: 'horse_archer', cav_archer_heavy: 'horse_archer', arambai: 'horse_archer',
+    caoyuan_qisheshou: 'horse_archer', mangudai_elite: 'horse_archer', cav_archer: 'horse_archer', cav_archer_heavy: 'horse_archer', arambai: 'horse_archer',
     bolas_rider: 'horse_archer', camel_archer: 'horse_archer', conquistador: 'horse_archer', elite_arambai: 'horse_archer',
     elite_bolas_rider: 'horse_archer', elite_camel_archer: 'horse_archer', elite_conquistador: 'horse_archer',
     elite_genitour: 'horse_archer', elite_scythian_horse_archer: 'horse_archer', genitour: 'horse_archer',
@@ -1217,6 +1221,8 @@ export const UNIT_SUBCATEGORY: Record<string, SubCategory> = {
     hero_tokhtamyshkhan: 'mounted_hero',
     hero_topayupanqui: 'foot_hero',
     hero_uruskhan: 'horse_archer_hero',
+    hero_yelvshi: 'horse_archer_hero',
+    hero_huoqubing: 'horse_archer_hero',
     hero_vascodagama: 'naval_hero',
     hero_jacquelineofhainaut: 'magic_hero',
     hero_dmitryofmoscow: 'mounted_hero',
@@ -1367,7 +1373,6 @@ const LEGACY_UNIT_NAMES: Record<string, string> = {
     'crossbow': '弩兵',
     'spear': '枪兵',
     'lancer': '轻骑兵',
-    'general_cavalry': '将骑兵',
     'light_infantry': '轻步兵',
     'heavy_infantry': '重步兵',
     'axe': '斧兵',
@@ -6365,7 +6370,6 @@ const LEGACY_TO_DE_FALLBACK: Record<string, string> = {
     'crossbow': 'crossbowman',
     'spear': 'pikeman',
     'lancer': 'light_cavalry',
-    'general_cavalry': 'tiger_rider',
     'light_infantry': 'swordsman',
     'heavy_infantry': 'heavy_pikeman',
     'axe': 'throwing_axeman',

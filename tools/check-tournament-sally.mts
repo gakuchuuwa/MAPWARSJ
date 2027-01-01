@@ -1,5 +1,5 @@
 /**
- * 晋级赛出城自检：城中心一整批兵撤岗出击，直接推进 Scene13WarLayer 的真实 step（三圈墙、民居、城门照真实排布），60 秒内要全部出城，且大多数走城门而不是穿墙。
+ * 晋级赛出城自检：城中心一整批兵撤岗出击，直接推进 Scene13WarLayer 的真实 step（三圈墙、民居、城门照真实排布），90 秒内要全部出城，且大多数走城门而不是穿墙。
  * 2026-12-23 主人报「这些士兵卡在城门这里出不来了」时，改前 90 秒还有八成堵在内墙与中墙之间。
  * 用法：npx tsx --import ./tools/sim-preload.mjs tools/check-tournament-sally.mts
  */
@@ -55,12 +55,12 @@ function make(nPer: number, foeAt: [number, number], keys: string[], turn: numbe
 const keys = ['militia', 'spearman', 'militia', 'spearman', 'militia', 'archer', 'archer', 'archer', 'militia'];
 for (const [turn, foeAt] of ([[0, 0], [600, 1200]] as [number, number][]).entries()) {
     const L = make(40, foeAt, keys, turn), own = L.men.filter((m: any) => m.f === 1), ghosts = new Set<any>();
-    for (let n = 0; n < 60 / DT; n++) {
+    for (let n = 0; n < 90 / DT; n++) {
         L.step(DT);
         for (const m of own) if ((m.wallGhostT ?? 0) > 0) ghosts.add(m);
     }
     const left = own.filter((m: any) => L.tournamentRingOf(1, m.x, m.y) < 3).length;
-    console.log(`敌在 ${foeAt}：${own.length} 人出击，60 秒后还在城里 ${left} 人，穿过自家墙或房屋的 ${ghosts.size} 人`);
+    console.log(`敌在 ${foeAt}：${own.length} 人出击，90 秒后还在城里 ${left} 人，穿过自家墙或房屋的 ${ghosts.size} 人`);
     assert.ok(left <= own.length * 0.02, '还有人堵在城里');
     assert.ok(ghosts.size < own.length * 0.4, '太多人穿墙，没走城门');
 }

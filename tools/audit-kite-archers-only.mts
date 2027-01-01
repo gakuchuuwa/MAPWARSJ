@@ -26,6 +26,7 @@ const ARCHER_CAVALRY: Readonly<Record<string, string>> = {
     horse_archer: '突骑兵',
     mangudai: '蒙古突骑（DE Mangudai，弓骑）',
     mangudai_elite: '蒙古突骑精锐',
+    caoyuan_qisheshou: '草原骑射手，2027-01-01 看 attack_2 帧图是骑马拉弓（速不台兵模）',
     kipchak: '库曼钦察弓骑',
     elite_kipchak: '库曼钦察弓骑精锐',
     scythian_horse_archer: '斯基泰骑射手',

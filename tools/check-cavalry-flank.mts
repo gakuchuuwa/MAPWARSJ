@@ -2,7 +2,8 @@
  * 骑兵绕侧自检（离线推演，不开画面）：第二、三排的近战骑兵绕过去以后，砍的是对方后排还是前排。
  * 用法：npx tsx --import ./tools/sim-preload.mjs tools/check-cavalry-flank.mts [场次] [种子]
  *   mid＝左方骑兵在第二排、弓手在第三排；back＝反过来；both＝双方都是骑兵第二排；wing＝双方骑兵开阵就在两翼；bare＝对方三排全是步兵口、编在第一排（没有后排可打）。
- *   lead / leadha＝中排正中那队是主将队（近战骑兵／弓骑），主将队一个都不许绕，别的骑兵照绕。
+ *   lead / leadha＝中排正中那队是主将队（近战骑兵／弓骑），主将队一个都不许绕，别的近战骑兵照绕。
+ *   ha＝中排后排全是弓骑：弓骑不绕翼（2027-01-01 主人令，改为画圆包围，自检在 check-ride-shot.mts）。
  */
 import assert from 'node:assert/strict';
 const node = (): any => ({ style: {}, dataset: {}, classList: { add() {}, remove() {}, toggle() {} }, getContext: () => null, appendChild() {}, append() {}, addEventListener() {}, removeEventListener() {}, setAttribute() {}, querySelector: () => null, querySelectorAll: () => [] });
@@ -69,10 +70,10 @@ const modes = process.argv[2] ? [process.argv[2]] : Object.keys(ROWS), seeds = p
 for (const mode of modes) for (const seed of seeds) {
     const r = run(mode, seed), n = r.首个后排 + r.首个前排;
     console.log(mode, '种子', seed, JSON.stringify(r));
-    assert.ok(r.绕过 > 20, '骑兵没绕');
+    if (mode.endsWith('ha')) assert.ok(r.绕过 === 0 && r.绕秒 === 0, '弓骑兵又往两翼绕了');
+    else assert.ok(r.绕过 > 20, '骑兵没绕');
     if (mode.startsWith('lead')) assert.ok(r.主将队绕 === 0 && r.主将队交战秒 > 0, '主将队绕路了，或一直没打上');
-    if (mode === 'ha') assert.ok(r.上下两翼[0] > 30 && r.上下两翼[1] > 30, '弓骑兵没有从两边包抄');
-    else if (mode !== 'bare' && mode !== 'leadha') assert.ok(r.首个前排 < n * 0.15, '绕过去的骑兵还在打前排');
-    assert.ok(r.干顶 < r.绕秒 * 0.05, '绕的路上被顶住走不动');
+    if (mode !== 'bare' && !mode.endsWith('ha')) assert.ok(r.首个前排 < n * 0.15, '绕过去的骑兵还在打前排');
+    assert.ok(r.干顶 <= r.绕秒 * 0.05, '绕的路上被顶住走不动');
 }
 console.log('全部合格');

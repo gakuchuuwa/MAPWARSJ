@@ -2,7 +2,7 @@
  * 战术开阵的像素排布（野战、攻城、晋级赛同一套；城里守军另见 planCityPosts）。
  * 规则唯一来源：LegionRowOrder.fieldFormationPlan。这里只负责：
  *   · 同排按真实队宽居中排，队间空隙固定；
- *   · 主将固定在中排正中（中排变成侧翼时主将独占中排中心）；
+ *   · 主将在「2 档那一排」的正中（那一排变成侧翼时主将独占中心）；
  *   · 侧翼左右分开，纵向中心与中排（主将和侧翼那一排）同深；
  *   · 相邻两排按真实队深 + 固定净空排，队宽队深不重叠。
  */
@@ -21,8 +21,8 @@ export interface FieldFormationUnit {
 }
 
 export interface FieldFormationPlacement {
-    /** 0 前 / 1 中（含侧翼） / 2 后 */
-    row: 0 | 1 | 2;
+    /** -1 方阵主将（前排之前） / 0 前 / 1 中（含侧翼） / 2 后 */
+    row: -1 | 0 | 1 | 2;
     wing: boolean;
     /** 横向偏移（px，右为正） */
     x: number;
@@ -69,7 +69,7 @@ export function placeFieldFormation(
         mainRows.set(row, list);
     }
 
-    // 每排按自己的真实队宽居中（主将在中排正中；前后排队数不同，不强行凑同列）
+    // 每排按自己的真实队宽居中（主将在自己那一排正中；各排队数不同，不强行凑同列）
     let mainHalf = 0;
     for (const list of mainRows.values()) {
         const total = list.reduce((n, i) => n + units[i].width, 0) + lateralGap * Math.max(0, list.length - 1);
@@ -122,7 +122,7 @@ export function placeFieldFormation(
         for (const r of rowIds) rowFwd.set(r, rowFwd.get(r)! - shift);
     }
     for (const [r, list] of mainRows) for (const i of list) placements[i].fwd = rowFwd.get(r) ?? 0;
-    // 侧翼与中排同深（主将在中排正中；同侧多队再围绕这个中点纵向叠列）
+    // 侧翼与中排同深（中排整排抽空时取首尾两排之间；同侧多队再围绕这个中点纵向叠列）
     const wingCenter = rowIds.includes(1)
         ? rowFwd.get(1)! + (extent(1).front - extent(1).back) / 2
         : rowIds.length ? (rowFwd.get(rowIds[0])! + rowFwd.get(rowIds[rowIds.length - 1])!) / 2 : 0;

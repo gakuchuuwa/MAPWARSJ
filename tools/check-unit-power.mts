@@ -1,5 +1,5 @@
 /**
- * 【同类战力自检】陆战七类：分类与兵种鉴赏的子类对得上、英雄强过同类最强兵、精锐强过普通。战船不查。
+ * 【同类战力自检】陆战七类：分类与兵种鉴赏的子类对得上、英雄强过同类最强兵、精锐强过普通（主人定为一致的除外）。战船不查。
  * 用法：npx tsx --import ./tools/sim-preload.mjs tools/check-unit-power.mts
  */
 import fs from 'node:fs';
@@ -25,6 +25,9 @@ const ALLOWED: Record<string, PowerCategory[]> = {
 };
 const isHero = (id: string) => DE_UNIT_SOURCE_TYPE[id] === 'hero' || /^hero_/.test(id) || WAR_TYPES[id].name.startsWith('英雄 ');
 
+/** [2027-01-01 主人令] 普通与精锐属性一致的兵：两档战力必须相等 */
+const SAME_AS_ELITE = new Set(['tiger_rider', 'white_feather_guard', 'liao_dao', 'steppe_lancer']);
+
 const bad: string[] = [];
 const land = Object.keys(WAR_TYPES).flatMap(id => {
     const p = getCombatPower(id);
@@ -33,7 +36,11 @@ const land = Object.keys(WAR_TYPES).flatMap(id => {
 for (const u of land) {
     const ok = ALLOWED[sub[u.id]];
     if (ok && !ok.includes(u.cat)) bad.push(`分类不符：${u.name}（${u.id}）子类 ${sub[u.id]}，战力类 ${POWER_CATEGORY_LABEL[u.cat]}`);
-    const base = land.find(b => b.id !== u.id && (u.id === `elite_${b.id}` || u.id === `${b.id}_elite` || u.id === `${b.id}_heavy`));
+    const base = land.find(b => b.id !== u.id && (u.id === `elite_${b.id}` || u.id === `${b.id}_elite` || u.id === `${b.id}_heavy` || (u.id === 'elite_tiger_cavalry' && b.id === 'tiger_rider')));
+    if (base && SAME_AS_ELITE.has(base.id)) {
+        if (base.cat !== u.cat || u.index !== base.index) bad.push(`普通与精锐应一致：${u.name} ${u.index}，${base.name} ${base.index}`);
+        continue;
+    }
     if (base && base.id !== 'guardsman' && (base.cat !== u.cat || u.index <= base.index)) bad.push(`精锐不强于普通：${u.name} ${u.index}，${base.name} ${base.index}`);
 }
 for (const cat of POWER_CATEGORY_ORDER) {

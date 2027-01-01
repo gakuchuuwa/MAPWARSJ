@@ -2052,7 +2052,7 @@ buildingStyle: 'BASHU', troops: 10000,
 
 
     // ── 2026-05-27 新增：蒯(房陵) ──
-    { id: 'city_fangling', name: '房陵', factionId: 'donghan', lat: 32.043007, lng: 110.692749, type: 'stockade', troops: 10000, region: 'CENTRAL', buildingStyle: 'CENTRAL', note: '[战国秦迁赵王迁于房陵、东汉末孟达刘封争房陵至唐废帝庐陵王流放州·武当南麓粉水夯土山州小邑] 秦汉流放王侯险僻山邑，建安二十四年刘封孟达自汉中顺流攻拔申耽房陵（《史记·秦始皇本纪》《三国志·刘封传》），唐房州全州四县仅一万余户，汉唐山谷夯土小城在城不足6000人，定城寨。' },
+    { id: 'city_fangling', name: '房陵', factionId: 'donghan', lat: 32.043007, lng: 110.692749, type: 'small_city', troops: 10000, region: 'CENTRAL', buildingStyle: 'CENTRAL', note: '[战国秦迁赵王迁于房陵、东汉末孟达刘封争房陵至唐废帝庐陵王流放州·武当南麓粉水山城] 秦汉流放王侯险僻山邑，建安二十四年刘封孟达自汉中顺流攻拔申耽房陵（《史记·秦始皇本纪》《三国志·刘封传》）；唐房州四县户一万余，城居峰值无确数；城垣始建明洪武十年、在宋城墙基础上扩修，下部砖墙上部夯土（房县文旅局《房县城墙》；同治《房县志》：北宋皇祐三年陈希亮营建城池，明洪武创建砖城、成化初增修）；按城居不足一万或查不到确数时石墙、包砖墙定小城，故为小城。' },
 
 
     // ── 2026-05-27 新增：庸(上庸) ──
@@ -4411,5 +4411,4 @@ buildingStyle: 'TIBET', troops: 10000,
 // region: 'CENTRAL',         // 北方
 // region: 'CENTRAL',       // 中原
 // region: 'JIANGNAN',      // 南方
-
 

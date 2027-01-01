@@ -18,8 +18,10 @@ const CONTRAST_COLORS: readonly string[] = ['#D0281E', '#D99A1E', '#1F4FB0', '#1
 
 /** 色差小于这么多，算撞色 */
 const CLASH_DIST = 15;
-/** 同一色系（色相差多少度以内）、明暗又差不多的，也算撞色：正红对暗红色差有 43，混战里照样分不清 */
-const CLASH_HUE = 10, CLASH_LIGHT = 10, GREY_CHROMA = 20;
+/** 同一色系（色相差多少度以内）、明暗又差不多的，也算撞色：正红对暗红色差有 43，混战里照样分不清。
+ *  🔴 [2027-01-01 主人「这不算撞色吗？」] 色相界从 10° 放到 20°：南宋 #DC4851 对东汉 #E0452C
+ *     明度几乎一样、色相差 13.8°，原阈值漏判成不撞色，两军都还是红旗。 */
+const CLASH_HUE = 20, CLASH_LIGHT = 10, GREY_CHROMA = 20;
 
 const MARK = '__away_';
 

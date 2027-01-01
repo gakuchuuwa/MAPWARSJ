@@ -513,7 +513,7 @@ function generalsOfFaction(f: string): string {
     console.log(`半路换人：${log.find(x => x.includes('张飞') && x.includes('诸葛亮'))}`);
 }
 
-// 势力不能说错：半路上城换了主人要改口；守将不是城主自家的人要交代出身
+// 势力不能说错：半路上城换了主人要改口；守将念他自己的势力，不念占了城的新主
 {
     let t = 0, finish: (() => void) | null = null, freeAt = 0;
     const log: string[] = [];
@@ -540,13 +540,30 @@ function generalsOfFaction(f: string): string {
     if (!after.some(x => x.includes(C) && x.includes(raw.name))) fail(`城半路换了主人却没改口：${after.join('｜')}`);
     if (after.some(x => new RegExp(`${raw.name}.*(?:归|在)${B}|${B}的${raw.name}`).test(x))) fail(`城已换主还报旧主：${after.join('｜')}`);
     const live: MeleeLive = {
-        key: 'turncoat', sea: false, city: { id: raw.id, name: raw.name }, mine: 0, deployLeft: 6, blooded: false, over: false, names: [A, C], troops: [20000, 20000], initial: [20000, 20000],
+        key: 'home', sea: false, city: { id: raw.id, name: raw.name }, mine: 0, deployLeft: 6, blooded: false, over: false, names: [A, C], troops: [20000, 20000], initial: [20000, 20000],
         factionIds: [fa, fc], lead: [lead, guard], lineup: [[lead], [guard]], out: [1, 1], fallen: [[], []], gate: false, casts: [0, 0], lastSix: [null, null], lastSkill: ['', ''], weather: null, rows: [['步兵'], ['步兵']], engines: [0, 0],
     } as unknown as MeleeLive;
     const m = log.length;
     step(40_000, { ...view(door(fc, C)), fighting: true, live });
-    const told = log.slice(m).filter(x => x.includes(realName(guard)!) && x.includes(B) && x.includes(C));
-    if (told.length !== 1) fail(`守将出身该交代一回，实说${told.length}回：${log.slice(m).join('｜')}`);
+    const told = log.slice(m);
+    if (!told.some(x => x.includes(B)) || told.some(x => x.includes(C) || /旧将|新主/.test(x))) fail(`守将没念自己的势力：${told.join('｜')}`);
+    const k = log.length;
+    step(40_000, view({ ...door(fc, C), id: 'home-goal', guards: [guard] }));
+    const road = log.slice(k).filter(x => x.includes(realName(guard)!));
+    if (!road.some(x => x.includes(`${B}的${realName(guard)}`)) || road.some(x => x.includes(`${C}的${realName(guard)}`))) fail(`路上没念守将自己的势力：${log.slice(k).join('｜')}`);
+    // 刚打下的城又丢了，半路掉头：说清是回去夺城
+    const other = { ...door(fc, C), id: 'next-goal', name: '长安' };
+    step(4000, view(door(fc, C)));
+    v.note({ k: 'taken', own: A, foe: C, foeId: fc, city: raw.name, ju: 'advantage', guard: null });
+    step(30_000, view(other));
+    const q = log.length;
+    step(20_000, view(door(fb, B)));
+    const turned = log.slice(q).find(x => x.includes(raw.name) && x.includes(B) && /夺/.test(x));
+    if (!turned) fail(`回头夺城没说缘故：${log.slice(q).join('｜')}`);
+    console.log(`回头夺城：${turned}`);
+    const v0 = log.length;
+    step(20_000, { ...view(door(fc, C)), fighting: true, classic: { id: 'x', name: '某地之战', generals: [lead, guard] }, live: { ...live, key: 'classic' } });
+    if (!log.slice(v0).some(x => x.includes(C)) || log.slice(v0).some(x => x.includes(B))) fail(`史实战役的势力被改了：${log.slice(v0).join('｜')}`);
     // 没掌过帅的败阵，不能说帅旗易手；掌帅的败阵才说谁接掌
     const trio = roster.find(f => f.generals.filter(id => realName(id)).length >= 3 && f.id !== fc)!, [g1, g2, g3] = trio.generals.filter(id => realName(id));
     const change = /接掌|改由|转听|接过/, war = (l: string, ...fallen: string[]): MeleeView => ({ ...view(door(fc, C)), fighting: true, live: { ...live, key: 'flag', deployLeft: 0, blooded: true, names: [factionName(trio.id)!, C], factionIds: [trio.id, fc], lead: [l, guard], lineup: [[g1, g2, g3], [guard]], out: [3, 1], fallen: [fallen, []] } });
@@ -556,7 +573,7 @@ function generalsOfFaction(f: string): string {
     if (moved.length !== 1 || !change.test(moved[0]) || !moved[0].includes(realName(g3)!)) fail(`掌帅的败阵没说谁接掌：${moved.join('｜')}`);
     if (kept.length !== 1 || change.test(kept[0]) || !kept[0].includes(realName(g3)!)) fail(`没掌过帅的败阵说成了帅旗易手：${kept.join('｜')}`);
     console.log(`帅旗：${moved[0]}｜${kept[0]}`);
-    console.log(`势力对账：${after.find(x => x.includes(C))}｜${told[0]}`);
+    console.log(`势力对账：${after.find(x => x.includes(C))}｜${road[0]}｜${told.find(x => x.includes(B))}`);
 }
 
 if (stat.repeat > stat.lines * 0.01) fail(`十分钟内重样太多：${stat.repeat}句`);

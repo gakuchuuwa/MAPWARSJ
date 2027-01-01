@@ -16,6 +16,13 @@ import type { GameApp } from '../app/GameApp';
 
 interface FrameSample { t: number; d: number; }
 
+/** 浏览器自己记的长帧：脚本、渲染各占多少（longtask 只有时长） */
+interface LongFrame extends PerformanceEntry {
+    renderStart: number;
+    styleAndLayoutStart: number;
+    scripts?: Array<PerformanceEntry & { invoker?: string; sourceURL?: string; sourceFunctionName?: string; forcedStyleAndLayoutDuration?: number }>;
+}
+
 const WINDOW_BEFORE_MS = 1500;
 const WINDOW_AFTER_MS = 3000;
 const REPORT_DELAY_MS = 3200;
@@ -27,6 +34,11 @@ export class ZoomPerfProbe {
     private frames: FrameSample[] = [];
     private longtasks: Array<{ t: number; dur: number; name: string }> = [];
     private handlerCost: Map<string, { n: number; total: number; max: number }> = new Map();
+    private longFrames: LongFrame[] = [];
+    /** 缩放动画起跳、收尾这几步 Leaflet 自己花的时间（含 zoomanim、viewreset 的全部监听器） */
+    private stepCost: Array<{ 步骤: string; t: number; ms: number }> = [];
+    /** 战斗画面最后一次开着的时刻：分清「刚打完仗回地图」和平时滚轮缩放 */
+    private lastSceneAt = -Infinity;
     private lastFrameAt = 0;
     private seq = 0;
 
@@ -40,7 +52,9 @@ export class ZoomPerfProbe {
     private start(app: GameApp): void {
         const leaflet = app.map.getLeafletMap();
 
-        this.startFrameRecorder();
+        this.startFrameRecorder(app);
+        this.startLongFrameObserver();
+        this.timeZoomSteps(leaflet);
         this.startLongtaskObserver();
         this.wrapMapHandlers(leaflet);
 
@@ -48,7 +62,9 @@ export class ZoomPerfProbe {
         let zoomStartAt = 0;
         let statsAtStart = this.readHillshadeStats(app);
 
+        let sinceBattleMs = Infinity;
         leaflet.on('zoomstart', () => {
+            sinceBattleMs = performance.now() - this.lastSceneAt;
             fromZoom = leaflet.getZoom();
             zoomStartAt = performance.now();
             statsAtStart = this.readHillshadeStats(app);
@@ -60,17 +76,71 @@ export class ZoomPerfProbe {
             const toZoom = leaflet.getZoom();
             const t0 = zoomStartAt || performance.now();
             const before = statsAtStart;
+            const sinceBattle = sinceBattleMs;
             window.setTimeout(() => {
-                this.report(app, leaflet, fromZoom, toZoom, t0, before);
+                this.report(app, leaflet, fromZoom, toZoom, t0, before, sinceBattle);
             }, REPORT_DELAY_MS);
         });
 
         console.log('[ZoomPerfProbe] 已启用：每次缩放自动落盘 scratch/zoom_perf_latest.json');
     }
 
-    private startFrameRecorder(): void {
+    private startLongFrameObserver(): void {
+        try {
+            new PerformanceObserver((list) => {
+                this.longFrames.push(...list.getEntries() as LongFrame[]);
+                if (this.longFrames.length > 200) this.longFrames.splice(0, this.longFrames.length - 200);
+            }).observe({ type: 'long-animation-frame' });
+        } catch { /* 浏览器不支持就没有这一栏 */ }
+    }
+
+    /**
+     * 只包地图自己的方法，不包 zoomanim 的监听器：每个据点标记都会挂上、摘下那个监听器，
+     * 换掉函数会让 Leaflet 摘不下来，越积越多。
+     */
+    private timeZoomSteps(leaflet: any): void {
+        for (const [name, label] of [['_animateZoom', '起跳'], ['_onZoomTransitionEnd', '收尾']]) {
+            const orig = leaflet[name];
+            if (typeof orig !== 'function') continue;
+            leaflet[name] = (...args: unknown[]) => {
+                const t = performance.now();
+                try {
+                    return orig.apply(leaflet, args);
+                } finally {
+                    this.stepCost.push({ 步骤: label, t, ms: performance.now() - t });
+                    if (this.stepCost.length > 40) this.stepCost.shift();
+                }
+            };
+        }
+    }
+
+    private describeLongFrame(e: LongFrame, t0: number) {
+        const end = e.startTime + e.duration;
+        const r0 = Math.round;
+        const scripts = e.scripts ?? [];
+        // 绘制回调算在渲染段里，所以「渲染段」要扣掉其中的脚本才是浏览器自己花的
+        const inRender = scripts.filter(s => e.renderStart > 0 && s.startTime >= e.renderStart).reduce((a, s) => a + s.duration, 0);
+        const all = scripts.reduce((a, s) => a + s.duration, 0);
+        const render = e.renderStart > 0 ? end - e.renderStart : 0;
+        return {
+            相对ms: r0(e.startTime - t0),
+            时长: r0(e.duration),
+            脚本ms: r0(all),
+            渲染段扣脚本ms: r0(Math.max(0, render - inRender)),
+            样式布局起到帧末ms: e.styleAndLayoutStart > 0 ? r0(end - e.styleAndLayoutStart) : 0,
+            未归因ms: r0(Math.max(0, e.duration - render - (all - inRender))),
+            脚本Top: [...scripts].sort((a, b) => b.duration - a.duration).slice(0, 3).map(s => ({
+                谁: `${s.sourceFunctionName || '(anon)'} @ ${(s.sourceURL || '?').replace(/^https?:\/\/[^/]+/, '').replace(/\?.*$/, '')} ← ${s.invoker || '?'}`,
+                ms: r0(s.duration),
+                强制布局ms: r0(s.forcedStyleAndLayoutDuration ?? 0),
+            })),
+        };
+    }
+
+    private startFrameRecorder(app: GameApp): void {
         const loop = () => {
             const now = performance.now();
+            if (app.battleScene?.isActive?.()) this.lastSceneAt = now;
             if (this.lastFrameAt) {
                 this.frames.push({ t: now, d: now - this.lastFrameAt });
                 if (this.frames.length > 4000) this.frames.shift();
@@ -143,7 +213,7 @@ export class ZoomPerfProbe {
         return hl?.getStats ? hl.getStats() : null;
     }
 
-    private report(app: GameApp, leaflet: any, fromZoom: number, toZoom: number, t0: number, before: any): void {
+    private report(app: GameApp, leaflet: any, fromZoom: number, toZoom: number, t0: number, before: any, sinceBattleMs: number): void {
         const lo = t0 - WINDOW_BEFORE_MS;
         const hi = t0 + WINDOW_AFTER_MS;
         const win = this.frames.filter(f => f.t >= lo && f.t <= hi);
@@ -183,6 +253,15 @@ export class ZoomPerfProbe {
             长任务总ms: Math.round(ltTotal),
             最长帧附近长任务ms: Math.round(ltNearWorst),
             长任务明细: ltWin.map(l => ({ 相对ms: Math.round(l.t - t0), 时长: Math.round(l.dur) })).slice(0, 10),
+            长帧拆分: this.longFrames
+                .filter(e => e.startTime + e.duration >= t0 - 50 && e.startTime <= hi && e.duration >= 80)
+                .sort((a, b) => b.duration - a.duration).slice(0, 5)
+                .map(e => this.describeLongFrame(e, t0)),
+            缩放步骤: this.stepCost.filter(s => s.t >= t0 - 50 && s.t <= hi)
+                .map(s => ({ 步骤: s.步骤, 相对ms: Math.round(s.t - t0), ms: Math.round(s.ms) })),
+            距上次战斗画面秒: Number.isFinite(sinceBattleMs) ? +(sinceBattleMs / 1000).toFixed(1) : null,
+            地图元素数: leaflet.getContainer().querySelectorAll('*').length,
+            随缩放动的元素数: leaflet.getContainer().querySelectorAll('.leaflet-zoom-animated').length,
             监听器耗时Top: handlers,
             山体瓦片: before && after ? {
                 本次新算: after.computed - before.computed,

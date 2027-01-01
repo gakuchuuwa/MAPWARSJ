@@ -549,6 +549,8 @@ export const TURN_LEAVE: Say<[string, string, string]> = [(h, x, c) => `${h}不�
 export const TURN_OURS: Say<[string, string, string]> = [(h, o, c) => `${o}已换上自家旗号，${h}不必再去，转攻${c}。`, (h, o, c) => `探马来报，${o}已归了自家。${h}便不停留，接着去打${c}。`];
 /** 要去的城叫别家先得了：军团、旧城、哪一家、新城 */
 export const TURN_LOST: Say<[string, string, string, string]> = [(h, o, f, c) => `${o}叫${f}先得了去，${h}只得改道，去打${c}。`, (h, o, f, c) => `来迟一步，${o}已归${f}。${h}另作打算，转往${c}。`];
+/** 刚打下的城又丢了，回头去夺：军团、城、如今归哪一家 */
+export const TURN_BACK: Say<[string, string, string]> = [(h, c, f) => `后方急报，才打下的${c}又叫${f}夺了去。${h}拨转马头，回去再夺一回。`, (h, c, f) => `${h}前脚刚走，${c}后脚便落到${f}手里。这口气如何咽得下？大军掉头，先夺回此城。`, (h, c, f) => `得而复失！${c}眼下换了${f}旗号，${h}不再前进，回师来夺。`];
 /** 说不出缘故的改道：军团、旧城、新城 */
 export const TURN_ORDER: Say<[string, string, string]> = [(h, o, c) => `军令忽改，${h}放下${o}，转攻${c}。`, (h, o, c) => `原说要去${o}，走到半路，${h}却改了主意，直奔${c}而去。`, (h, o, c) => `${o}暂且不打，${h}拨转方向，去打${c}。`];
 /** 折回自家的城：军团、城 */
@@ -619,12 +621,6 @@ export const GOAL_SHIFT: Say<[string, string, string]> = [
     (h, c, f) => `探马飞报，${c}已经易主，如今城头是${f}的旗号。${h}去处不改，仍奔此城。`,
     (h, c, f) => `走到半路，忽得消息，${c}换了主人，今归${f}。${h}照旧向前。`,
     (h, c, f) => `一城旗号，说换便换。${c}此刻已在${f}手中，${h}仍往那里去。`,
-];
-/** 守将本不是城主自家的人。人名、旧主、新主 */
-export const TURNCOAT: Say<[string, string, string]> = [
-    (g, o, f) => `看官休疑，${g}原是${o}的人，根本之地丢了以后，便归在${f}帐下，如今替新主守城。`,
-    (g, o, f) => `要问${g}怎么打着${f}旗号？此人本出自${o}，故城易主，已归${f}调遣。`,
-    (g, o, f) => `书中交代，${g}本是${o}旧将，城归了${f}，人也归了${f}。`,
 ];
 /** 夺下一座城时的对句，押韵同上 */
 export const VERSES_CITY: readonly string[] = [

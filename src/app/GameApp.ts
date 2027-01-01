@@ -653,6 +653,7 @@ export class GameApp {
                             speechAnnouncer.announceCityYield({
                                 attackerFactionId: event.newFactionId,
                                 cityName: event.cityName,
+                                attackerGeneralId: event.captorGeneralId,
                                 defenderFactionId: event.previousFactionId,
                                 regionLabel,
                             });
@@ -668,6 +669,7 @@ export class GameApp {
                                 cityName: event.cityName,
                                 ju: capJu,
                                 attackerSkillId: event.attackerSkillId,
+                                attackerGeneralId: event.captorGeneralId,
                                 defenderFactionId: defFactionForSpeech,
                                 defenderGeneralId: event.defenderGeneralId,
                                 regionLabel,
@@ -714,6 +716,7 @@ export class GameApp {
                             followerFactionId: army.getDisplayFactionId(),
                             ju: 'balance', // 援军覆没兜底：无战场可直接读比例
                             followerSkillId: info.battleSkillId ?? null,
+                            followerGeneralId: army.generalId,
                         });
                     }
 

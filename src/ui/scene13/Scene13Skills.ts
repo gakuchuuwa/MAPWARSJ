@@ -488,7 +488,8 @@ export function drainSidePool(this: Scene13WarLayer, side: 0 | 1, quotaPop: numb
  *     用守方最近一批在城外列阵的出兵口（defOutsideBase + outFwd/outSide），
  *     兵在口后排开，排法同第一波守军（该阵位本就排在墙外，不会进城墙圈）；城外守军打光后阵位照样能出兵。
  *   · 野战与攻城战（攻守双方一致）：🔴 [2026-11-01 主人令「攻城战中，守军的敌战计，增兵是在城内，请修改为和攻方一致的效果，在城外」]
- *     优先从敌军斜后方（城外）伏兵杀出；无在场敌兵时回退到敌方出兵口。
+ *     优先从敌军斜后方（城外）伏兵杀出；无在场敌兵时，攻方仍按上条从守方第一波城外阵地杀出，
+ *     守方改从本方城门外阵位（野战为本方出兵口）杀出，不落在攻方出兵口。
  * 返回 [锚点 x, y, 前进方向, 横排方向]；前进方向朝敌军（从敌方后方往前打）。
  */
 function ambushAnchors(this: Scene13WarLayer, f: 0 | 1): Array<{ x: number; y: number; fwd: { x: number; y: number }; side: { x: number; y: number } }> {
@@ -505,6 +506,21 @@ function ambushAnchors(this: Scene13WarLayer, f: 0 | 1): Array<{ x: number; y: n
             fwd: B.fwd, side: B.side,
         }));
     }
+    // 🔴 [2027-01-01 主人「守军出现在了攻方的出兵口出兵」] 守方放敌战计而攻方已无在场兵时，
+    //    以前回退到攻方出兵口，看着就是守军从攻方营里冒出来。守方改从本方城门外阵位（野战为本方出兵口）杀出。
+    if (f === 1) {
+        if (this.battleType === 'siege' && this.deCity) {
+            const B = this.defOutsideBase();
+            const own = this.spawns.filter((sp) => sp.f === 1 && !sp.playerElite && !sp.commander && sp.outFwd !== undefined && sp.outSide !== undefined);
+            if (own.length > 0) return own.map((sp) => ({
+                x: B.x + B.fwd.x * sp.outFwd! + B.side.x * sp.outSide!,
+                y: B.y + B.fwd.y * sp.outFwd! + B.side.y * sp.outSide!,
+                fwd: B.fwd, side: B.side,
+            }));
+        }
+        const own = this.spawns.filter((sp) => sp.f === 1 && !sp.playerElite && !sp.commander);
+        if (own.length > 0) return own.map((sp) => ({ x: sp.x, y: sp.y, fwd: this.advanceVec[1], side: this.sideVec[1] }));
+    }
     // 敌军从敌口往本方推进，伏兵在敌口追着敌军背后打 ⇒ 前进方向与敌军同向 = advanceVec[ef]
     return enemyPorts.map((sp) => ({ x: sp.x, y: sp.y, fwd: this.advanceVec[ef], side: this.sideVec[ef] }));
 }
@@ -518,36 +534,94 @@ function ambushAnchors(this: Scene13WarLayer, f: 0 | 1): Array<{ x: number; y: n
  *   · 沿所选 45°/135° 斜线方向直接量敌阵外沿（去掉两头各 10% 散兵后的 90% 分位），再往斜后方外推 AMBUSH_CLEARANCE（800px；
  *     🔴 2026-10-30 主人定「都 800」：野战、攻城同一个值，不按地图／城型分档），
  *     既不会贴脸刷在敌兵堆里，也不会被横向宽阵型连累推到地图边缘；
+ *   · 🔴 2027-01-01 主人同意：只量离交战重心 AMBUSH_NEAR_RADIUS（1500px）以内的敌兵，远处的后队、溃兵、未现身的不能把锚点拽远；
+ *     沿斜线外推的距离封顶 AMBUSH_MAX_DIST（2000px，避让推挪照旧）；800px 间隙、选翼、避水避墙照旧；
+ *   · 不量远处的后队，就得防着正好冒在后队人堆里：落点 AMBUSH_ROOM（400px）内有看得见的敌兵，就沿同一条斜线前后挪到空处，
+ *     一翼挪不开换另一翼，都挪不开取最空的；始终在斜后方，不退到正侧面。自检 tools/check-ambush-anchors.mts；
+ *   · 🔴 [2027-01-01 主人「守军出现在了攻方的出兵口出兵」] 斜后方落点压在敌军出兵口/营寨上时，
+ *     只在斜后方的两翼与 800–2000px 距离里改选离敌方出兵口最远的落点（AMBUSH_PORT_CLEAR=800px），不改成正侧面。
  *   · 各分队沿与斜线垂直的方向紧凑排开（间距 AMBUSH_FLANK_GAP=56px），队头顺着斜线直插敌军前线重心。
  */
 export function ambushFlankAnchors(this: Scene13WarLayer, f: 0 | 1, count: number): Array<{ x: number; y: number; fwd: { x: number; y: number }; side: { x: number; y: number } }> {
     const ef: 0 | 1 = f === 0 ? 1 : 0;
-    const enemies = this.men.filter((m) => m.f === ef && m.hp > 0 && !m.siegeW);
-    if (enemies.length === 0) return [];
+    const alive = this.men.filter((m) => m.f === ef && m.hp > 0 && !m.siegeW);
+    if (alive.length === 0) return [];
+    const seen = alive.filter((m) => !m.unseen), enemies = seen.length > 0 ? seen : alive;   // 没现身的忍者不算，免得落点替他露了行踪
     const AMBUSH_CLEARANCE = 800;   // 🔴 2026-10-30 主人定「都 800」：野战／攻城一律 800px（原 420px 太贴脸，进了敌弓 220px 射程边）
     const AMBUSH_FLANK_GAP = 56;
+    const AMBUSH_NEAR_RADIUS = 1500;   // 🔴 2027-01-01 主人同意：只量交战点附近的主战敌阵
+    const AMBUSH_MAX_DIST = 2000;      // 🔴 2027-01-01 主人同意：沿斜线外推的距离封顶
+    const AMBUSH_ROOM = 400;           // 落点周围至少空出这么远
+    const AMBUSH_MIN_DIST = 800;       // 往回挪时离交战重心不少于这么远
+    const AMBUSH_PORT_CLEAR = 800;     // 伏兵落点离敌方出兵口至少这么远（px）：不能看着像从敌方营里出兵
     const adv = this.advanceVec[f];          // 本方进攻方向：往这个方向走就是敌后
     const side = this.sideVec[f];
     const [fx, fy] = this.sideFrontCentroid(ef);
     const P0 = { x: fx, y: fy };
+    // 范围内没有敌兵才退回全体
+    const near = enemies.filter((m) => Math.hypot(m.x - P0.x, m.y - P0.y) <= AMBUSH_NEAR_RADIUS);
+    const measured = near.length > 0 ? near : enemies;
     const R2 = Math.SQRT1_2;
+    // 敌方出兵口（攻城战守方按城外实际阵位算；其余按本批阵位）——伏兵落点要避开，不能看着像从敌方营里出兵
+    const ports: { x: number; y: number }[] = [];
+    if (this.battleType === 'siege' && this.deCity && ef === 1 && typeof this.defOutsideBase === 'function') {
+        const B = this.defOutsideBase();
+        for (const sp of (this.spawns ?? []).filter((sp) => sp.f === ef && sp.outFwd !== undefined && sp.outSide !== undefined)) {
+            ports.push({ x: B.x + B.fwd.x * sp.outFwd! + B.side.x * sp.outSide!, y: B.y + B.fwd.y * sp.outFwd! + B.side.y * sp.outSide! });
+        }
+    } else {
+        for (const sp of (this.spawns ?? []).filter((sp) => sp.f === ef)) ports.push(...(sp.sites ?? [sp]));
+    }
+    const portClearOf = (pts: WingCand['pts']): number => {
+        let d2 = Infinity;
+        for (const p of pts) for (const q of ports) d2 = Math.min(d2, (p.x - q.x) ** 2 + (p.y - q.y) ** 2);
+        return pts.length > 0 && ports.length > 0 ? Math.sqrt(d2) : Infinity;
+    };
 
     type WingCand = {
         sign: 1 | -1;
         pts: Array<{ x: number; y: number; fwd: { x: number; y: number }; side: { x: number; y: number } }>;
         penalty: number;
+        room: number;   // 离最近的敌兵多远，够 AMBUSH_ROOM 就不再细分
+        portClear: number;   // 离敌方出兵口最近多远
+    };
+    const tried: WingCand[] = [];
+    const roomOf = (pts: WingCand['pts']): number => {
+        let d2 = AMBUSH_ROOM * AMBUSH_ROOM;
+        // 队头和队头后 200px（队尾一带）都要空
+        for (const p of pts) for (const back of [0, 200]) {
+            const x = p.x - p.fwd.x * back, y = p.y - p.fwd.y * back;
+            for (const m of enemies) d2 = Math.min(d2, (m.x - x) ** 2 + (m.y - y) ** 2);
+        }
+        return pts.length > 0 ? Math.sqrt(d2) : -1;
     };
     const buildWing = (sign: 1 | -1): WingCand => {
         // 斜线方向（我方 45° / 135° = 敌方斜后方）；队头朝向敌阵 = -diag；分队横排方向与斜线垂直
         const diag = { x: (adv.x + side.x * sign) * R2, y: (adv.y + side.y * sign) * R2 };
         const inward = { x: -diag.x, y: -diag.y };
         const colSide = { x: (adv.x - side.x * sign) * R2, y: (adv.y - side.y * sign) * R2 };
-        // 敌军在当前斜线方向上的投影（去掉外端 10% 散兵），从敌阵斜后外沿再往外留出 AMBUSH_CLEARANCE
-        const projs = enemies.map((m) => (m.x - P0.x) * diag.x + (m.y - P0.y) * diag.y).sort((a, b) => a - b);
+        // 敌军在当前斜线方向上的投影（只量交战重心附近的敌兵，去掉外端 10% 散兵），从敌阵斜后外沿再往外留出 AMBUSH_CLEARANCE
+        const projs = measured.map((m) => (m.x - P0.x) * diag.x + (m.y - P0.y) * diag.y).sort((a, b) => a - b);
         const idx90 = Math.min(projs.length - 1, Math.max(0, Math.floor(projs.length * 0.9)));
         const outerDiag = Math.max(80, projs[idx90] ?? 80);
-        const dist = outerDiag + AMBUSH_CLEARANCE;
-
+        const base = Math.min(outerDiag + AMBUSH_CLEARANCE, AMBUSH_MAX_DIST);
+        const tryAt = (dist: number): WingCand => {
+            const w = wingAt(sign, dist, diag, inward, colSide);
+            tried.push(w);
+            return w;
+        };
+        let best = tryAt(base);
+        for (let step = 100; step <= AMBUSH_MAX_DIST && (best.room < AMBUSH_ROOM || best.portClear < AMBUSH_PORT_CLEAR); step += 100) {
+            for (const dist of [base + step, base - step]) {
+                if (dist > AMBUSH_MAX_DIST || dist < AMBUSH_MIN_DIST) continue;
+                const w = tryAt(dist);
+                if (w.pts.length >= best.pts.length && w.room > best.room) best = w;
+            }
+        }
+        return best;
+    };
+    type Vec = { x: number; y: number };
+    const wingAt = (sign: 1 | -1, dist: number, diag: Vec, inward: Vec, colSide: Vec): WingCand => {
         const pts: Array<{ x: number; y: number; fwd: { x: number; y: number }; side: { x: number; y: number } }> = [];
         let penalty = 0;
         for (let i = 0; i < count; i++) {
@@ -581,17 +655,31 @@ export function ambushFlankAnchors(this: Scene13WarLayer, f: 0 | 1, count: numbe
             }
             pts.push({ x, y, fwd: inward, side: colSide });
         }
-        return { sign, pts, penalty };
+        return { sign, pts, penalty, room: roomOf(pts), portClear: portClearOf(pts) };
     };
 
     const wLeft = buildWing(-1);
     const wRight = buildWing(1);
-    const pick =
+    let pick =
         wLeft.pts.length !== wRight.pts.length
             ? (wLeft.pts.length > wRight.pts.length ? wLeft : wRight)
+            : Math.abs(wLeft.room - wRight.room) > 1
+            ? (wLeft.room > wRight.room ? wLeft : wRight)
             : Math.abs(wLeft.penalty - wRight.penalty) > 60
                 ? (wLeft.penalty < wRight.penalty ? wLeft : wRight)
                 : (Math.random() < 0.5 ? wLeft : wRight);
+    // 🔴 [2027-01-01 主人「守军出现在了攻方的出兵口出兵」] 斜后方落点压在敌军出兵口上，
+    //    看着就是从人家营里出兵。仍只在斜后方（不改正侧面）、仍限 2000px，沿同一条斜线在两翼
+    //    和各距离里挑离敌方出兵口至少 AMBUSH_PORT_CLEAR 的；实在都挪不开，取离出兵口最远的那处。
+    if (ports.length > 0 && pick.portClear < AMBUSH_PORT_CLEAR) {
+        const other = pick.sign === 1 ? wLeft : wRight;
+        const cands = [other, ...tried].filter((w) => w.pts.length >= pick.pts.length);
+        const clear = cands.find((w) => w.room >= AMBUSH_ROOM && w.portClear >= AMBUSH_PORT_CLEAR);
+        pick = clear ?? [...cands].sort((a, b) =>
+            Number(b.room >= 220) - Number(a.room >= 220)
+            || b.portClear - a.portClear
+            || b.room - a.room)[0] ?? pick;
+    }
     return pick.pts;
 }
 
@@ -680,7 +768,7 @@ export function spawnImmediateSkillReinforcements(this: Scene13WarLayer,
             stuckT: 0, sepX: 0, sepY: 0, y0: ambushOn ? spawnY : s.y,
             flag: bearer, fo: Math.random() * 600,
             march: false, port: null, dep, slotY, pop: manPop,
-            // 🔴 [2026-10-27 主人报「释放敌战计增兵后，士兵的寻敌会前后左右摇摆不定」] 伏兵出生在敌方出兵口，
+            // 🔴 [2026-10-27 主人报「释放敌战计增兵后，士兵的寻敌会前后左右摇摆不定」] 伏兵出生在敌军斜后方，
             //    离本队（s.lane）远隔整个战场：仍挂本队时，本队统一目标（laneTargets）每 0.2 秒把他从身边的敌人拽去
             //    远处的目标敌队（wrongLaneFoe / rangedMapFoe），脱战又被本队领队槽位拉回 ⇒ 来回摆。
             //    伏兵不入任何分队（lane=-1，同攻城武器），只按自己视野就近索敌，aimAt 落到 ①/④ 兜底。
@@ -772,7 +860,7 @@ export function triggerScene13Skill(this: Scene13WarLayer, f: 0 | 1, six: Tactic
     this.recentCastSkills[f] = [...this.recentCastSkills[f], six].slice(-SIX_RECENT_NO_REPEAT);
     this.lastCastSkillName[f] = skillName;
     // 计落在哪一方：攻/胜（固己防）作用在本方，乱阵/死战/倒戈作用在敌方（在执行效果前取，倒戈后敌兵就换边了）
-    // 【敌】伏兵出在敌方出兵口 ⇒ 镜头 / 特效落在伏兵出没处
+    // 【敌】伏兵出在敌军斜后方 ⇒ 镜头 / 特效落在伏兵出没处
     const ambushPts = six === 'dizhan' ? ambushAnchors.call(this, f) : [];
     const [camX, camY] = ambushPts.length > 0
         ? [ambushPts.reduce((a, p) => a + p.x, 0) / ambushPts.length, ambushPts.reduce((a, p) => a + p.y, 0) / ambushPts.length]

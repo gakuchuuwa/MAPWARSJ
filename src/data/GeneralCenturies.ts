@@ -1183,6 +1183,7 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     // 🔴 [2026-11-04] 'xinxibanya_laijiasipi' 已删除（同人并入 xishudongyin_lijiasipi，16 世纪事迹不变）
     'suwa_d_zoufanglaizhong': 16,                        // 诹访赖重 · suwa_d · 高岛
     'taira_pingzhisheng': 12,                            // 平知盛 · taira · 赤间关
+    'taira_pingweisheng': 12,                            // 平维盛 · taira · 赤间关
     'totomi_jiujingzhongci': 16,                         // 酒井忠次 · totomi · 浜松城
     'yamato_nanmuzhengcheng': 14,                        // 楠木正成 · yamato · 千早城
     'yamato_sakanouenotamuramaro': 8,                    // 坂上田村麻吕 · yamato · 京都
@@ -1835,6 +1836,8 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'song_zhangjianhou': 12,   // 张建侯
     'wuyue_caogui': 9,   // 曹圭
     'wuyue_caoxin': 9,   // 曹信
+    'wuyue_guquanwu': 10,   // 顾全武
+    'wuyue_qianyuanguan': 10,   // 钱元瓘
     'tang_tianjun': 9,   // 田頵
     'tang_qinyan': 9,   // 秦彦
     'chalkidike_lasiteniesi': -4,   // 拉斯特涅斯

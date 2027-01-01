@@ -400,7 +400,7 @@ function startFieldBattleBetween(
         const follower = endLegions[endIdx];
         const endEnemyPrimary = endOnAtt ? defenderPrimary : attackerPrimary;
         if (fieldBattleField.isDraw) {
-            speechAnnouncer.announceFieldBattleDraw(displayFactionOf(follower), displayFactionOf(endEnemyPrimary));
+            speechAnnouncer.announceFieldBattleDraw(displayFactionOf(follower), displayFactionOf(endEnemyPrimary), follower.generalId, endEnemyPrimary?.generalId ?? null);
             return;
         }
         const endFollowerFaction = endOnAtt ? attFaction : defFaction;
@@ -412,6 +412,7 @@ function startFieldBattleBetween(
             followerFactionId: displayFactionOf(follower),
             ju: endJu,
             followerSkillId: endUnits[endIdx]?.battleOverriddenSkillId ?? null,
+            followerGeneralId: follower?.generalId ?? null,
             enemyFactionId: endOnAtt ? displayFactionOf(defenderPrimary) : displayFactionOf(attackerPrimary),
             enemyGeneralId: endEnemyPrimary?.generalId ?? null,
         });

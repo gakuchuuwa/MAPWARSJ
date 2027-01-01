@@ -564,8 +564,8 @@ export class RecruitmentSystem {
             this.legionManager.removeArmy(newLegion);
             return null;
         }
+        city.troops = (city.troops || 0) - newLegion.getTroops();   // 先扣城里的兵：保底补的兵不从城里出
         musterMeleeCorps(newLegion, city, this.legionManager.getActiveGeneralIds());
-        city.troops = (city.troops || 0) - newLegion.getTroops();
 
         this.queueCityLabel(city.id);
 
@@ -652,7 +652,6 @@ export class RecruitmentSystem {
             const newLegion = this.spawnCandidate(city, armySize);
             if (!newLegion) continue;
             if (inViewport && visibleLegionCount < 2) {
-                (newLegion as { spawnedInViewport?: boolean }).spawnedInViewport = true;
                 visibleLegionCount++;
             }
 

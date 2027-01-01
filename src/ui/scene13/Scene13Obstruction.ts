@@ -91,7 +91,7 @@ export function resolveWorldObstructions(this: Scene13WarLayer, m: WarMan, activ
     const TILE_W = TAC_TILE_W, TILE_H = TAC_TILE_H;
     this.ensureGateInfo();
     const isPanicked = this.unitHasPanic(m);
-    // 被自家墙挡满 OWN_WALL_PASS_SEC 秒（见 step 里 ownWallStuckT 那段）：可穿自家的墙和房屋；敌方的墙照旧要砍开（混乱中不穿）
+    // 被自家墙挡满 OWN_WALL_PASS_SEC（5 秒，见 step 里 ownWallStuckT 那段）：可穿自家的墙和房屋；敌方的墙不在此列，照旧要砍开（混乱中不穿）
     const ghost = !isPanicked && (m.wallGhostT ?? 0) > 0;
     // 每轮按「最大穿透深度」优先解算：当士兵沿共线相邻墙段（W1→W2）贴墙滑行时，
     // 先由正对的墙面（penX 较小但 min(penX,penY) 最大）把士兵推出墙外表面，此时已不再与 W2 重叠；

@@ -227,7 +227,11 @@ const BY_FACTION: Readonly<Record<string, WarBooks>> = {
     tupi: BRAZIL, tamoyue: BRAZIL,
 };
 
+/** 查不到自家兵书、史诗出处的势力：不借文化代理去念别家的书（排湾是 JIANGNAN 代理文化，文化归属不动） */
+const NO_WAR_BOOKS: ReadonlySet<string> = new Set(['taiwan_none', 'bolinixiya', 'paiwan']);
+
 export function warBooksOf(factionId: string | null | undefined, when: keyof WarBooks): readonly string[] {
+    if (!factionId || NO_WAR_BOOKS.has(factionId)) return [];
     const folk = folkOf(factionId);
     if (!folk) return [];
     // 三层合在一处挑，家底厚的才不总念同一句
